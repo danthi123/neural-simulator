@@ -48,6 +48,57 @@ SHIP_TOOLS = ("tools/memcap.sh", "tools/mem_ok.sh", "tools/engine/__init__.py", 
               "tools/engine/smoke_job.py", "tools/engine/peak_rss.py")
 
 
+# Futility (an exact early stop of the six-seed stage, owner 11-28): a spec module may define
+#   futility(partial_results_by_seed, pick, ctx, all_seeds) -> None | {"verdict": WORD, "summary": str, ...}
+# returning a word ONLY when it is fixed whatever the missing seeds return. WORD must be one of FUTILITY_WORDS; a pass
+# word (GO*, PASS*, *OK, a pass key of the ladder) is refused with FutilityRefused. The engine then launches no further
+# six-seed job, stops this spec's running six-seed jobs by their pid group on the node (never another spec's job) and
+# concludes EARLY_WORD[WORD] with the seeds scored, stopped and not run. Without a futility function nothing changes.
+# Two kinds of word:
+#   NEGATIVE / KILL / UNDEFINED: the final verdict IS that word whatever the missing seeds return; concluded
+#     "<WORD>-EARLY". (The real specs fire only UNDEFINED this way: a missing seed returning NaN turns NEGATIVE / KILL
+#     into UNDEFINED, so under exactness only UNDEFINED is ever fixed.)
+#   NOT-GO-EARLY: ONLY "no completion of the missing seeds can yield a pass word"; NEGATIVE vs KILL vs UNDEFINED is
+#     left undecided. It is already a whole early word and is concluded as itself (never NOT-GO-EARLY-EARLY).
+# An early word never chains the next ladder rung (conclude: every EARLY_WORD ends in -EARLY), futility never fires
+# while a six-seed job has failed twice (the plain ERROR wins), and the word assumes the missing seeds would have written
+# valid units (early_stop.assumes_valid_units).
+NOT_GO_EARLY = "NOT-GO-EARLY"
+FUTILITY_WORDS = ("NEGATIVE", "KILL", "UNDEFINED", NOT_GO_EARLY)
+EARLY_WORD = {w: (w if w.endswith("-EARLY") else f"{w}-EARLY") for w in FUTILITY_WORDS}
+EARLY_MEANING = {
+    **{w: f"The final verdict is {w} whatever the missing seeds return (if their jobs had run and written valid units)."
+       for w in FUTILITY_WORDS if w != NOT_GO_EARLY},
+    NOT_GO_EARLY: "No completion of the missing seeds can yield a pass word (any GO*, PASS*, *OK or a pass key of the "
+                  "spec's ladder); which fail word (NEGATIVE, KILL or UNDEFINED) the full run would give is not decided."}
+PASS_PREFIXES = ("GO", "PASS")
+
+
+class FutilityRefused(Exception):
+    """A spec's futility function returned a word that is not a fail word (a pass, or not one of FUTILITY_WORDS)."""
+
+
+def is_pass_word(spec, word):
+    """A pass word of this spec: GO*, PASS*, *OK, or a key of its ladder that is one (case-insensitive)."""
+    w = str(word).strip().upper()
+    ladder_pass = {str(k).upper() for k in ((spec.ladder or {}).get("next") or {}) if str(k).upper().startswith(PASS_PREFIXES)}
+    return w.startswith(PASS_PREFIXES) or w.endswith("OK") or w in ladder_pass
+
+
+def futility_word(spec, word):
+    """The checked futility word, else FutilityRefused: never a pass (is_pass_word), always one of FUTILITY_WORDS."""
+    if not isinstance(word, str) or not word:
+        raise FutilityRefused(f"spec {spec.name}: futility returned verdict {word!r}, not a word")
+    w = word.strip().upper()
+    if is_pass_word(spec, w):
+        raise FutilityRefused(f"spec {spec.name}: futility returned the pass word {word!r}; an early stop may only "
+                              f"conclude a fail ({', '.join(FUTILITY_WORDS)})")
+    if w not in FUTILITY_WORDS:
+        raise FutilityRefused(f"spec {spec.name}: futility returned {word!r}, not one of {FUTILITY_WORDS} (give the word "
+                              "as listed; the engine names the early verdict, EARLY_WORD)")
+    return w
+
+
 class StopAfterLaunch(Exception):
     """Raised by an Engine made with stop_after_launch=True once every job of a phase is launched (smoke: driver crash)."""
 
@@ -494,7 +545,9 @@ echo $rc > {node.home}/{jd}/rc
             job.update(status="pending" if again else "failed", node=None, error=s)
         self.save()
 
-    def run_jobs(self, spec, ss, phase, items):
+    def run_jobs(self, spec, ss, phase, items, on_done=None):
+        """Run the jobs of a phase to the end. on_done (the six-seed futility check; None = the plain loop): called after
+        each job that finishes done; True stops the loop (no further launch; the caller handles the rest)."""
         outdir = self.res / spec.name / phase
         jobs = []
         for name, seed, params in items:
@@ -521,6 +574,10 @@ echo $rc > {node.home}/{jd}/rc
                     if s != "running":
                         self.log(f"[{spec.name}] {j['key']} on {j['node']}: {s}")
                         self.finish_job(by[j["node"]], spec, j, s, dest)
+                        if on_done is not None and j["status"] == "done" and on_done():
+                            break
+            if on_done is not None and ss.get("early"):
+                break
             busy = {j["node"] for j, _ in jobs if j["status"] == "running"}
             for j, _ in jobs:
                 mem = self.mem(spec, phase, j["seed"])
@@ -663,11 +720,112 @@ echo $rc > {node.home}/{jd}/rc
             self.save()
         if ss["phase"] == "six":
             ss["six_reached"] = True
-            six, bad = self.run_jobs(spec, ss, "six", [(f"s{s}", s, ss["pick"]["params"]) for s in spec.seeds])
+            items = [(f"s{s}", s, ss["pick"]["params"]) for s in spec.seeds]
+            if getattr(spec.mod, "futility", None) is None:       # the plain six-seed stage, unchanged
+                six, bad = self.run_jobs(spec, ss, "six", items)
+            else:
+                check = lambda: self.six_futility(spec, ss, ctx)
+                if not ss.get("early") and not check():         # resume: seeds scored before a crash are read first
+                    six, bad = self.run_jobs(spec, ss, "six", items, on_done=check)
+                if ss.get("early"):
+                    return self.conclude_early(spec, ss)
             if bad:
                 return self.conclude(spec, ss, {"verdict": "ERROR", "summary": f"six-seed jobs failed twice: {bad}"})
             v = spec.verdict_fn({int(k[1:]): r for k, r in six.items()}, ss["pick"], ctx)
             return self.conclude(spec, ss, v)
+
+    # -- futility: an exact early stop of the six-seed stage (FUTILITY_WORDS; see the module constants)
+    def six_futility(self, spec, ss, ctx):
+        """Call the spec's futility on the six-seed results scored so far (only while a seed is missing). A fail word
+        records ss["early"] (saved before anything is stopped, so a crash resumes into the early stop) and returns True.
+        A pass word raises FutilityRefused. A futility function that crashes is logged and switched off for this run
+        (the six seeds then run to the plain verdict): an early stop is a saving, never a new way to fail."""
+        if getattr(self, "_futility_off", None) == spec.name:
+            return False
+        if any(k.startswith("six/") and j["status"] == "failed" for k, j in ss["jobs"].items()):
+            return False                                 # a seed failed twice: the plain path concludes ERROR, never hidden
+        part = self.collect(spec, ss)["six"]
+        missing = [s for s in spec.seeds if s not in part]
+        if not part or not missing:
+            return False
+        try:
+            r = spec.mod.futility(dict(part), ss["pick"], {**ctx, "stage": "six-futility"}, list(spec.seeds))
+        except Exception as e:
+            self.log(f"[{spec.name}] futility raised {type(e).__name__}: {e}; switched off, the six seeds run to the end")
+            self._futility_off = spec.name
+            return False
+        if not r:
+            return False
+        if not isinstance(r, dict):
+            raise FutilityRefused(f"spec {spec.name}: futility returned {type(r).__name__}, not None or a dict")
+        word = futility_word(spec, r.get("verdict"))
+        scored = sorted(part, key=spec.seeds.index)
+        ss["early"] = {"verdict": word, "summary": str(r.get("summary") or ""), "seeds_scored": scored,
+                       "seeds_missing": missing, "futility": {k: v for k, v in r.items() if k not in ("verdict", "summary")},
+                       "when": now()}
+        self.save()
+        self.log(f"[{spec.name}] futility: {word} is fixed after seeds {scored} (missing {missing}): {ss['early']['summary']}")
+        return True
+
+    def stop_job(self, node, job):
+        """Stop one running job of this spec by its pid group on its node (setsid made the job's bash the group leader;
+        memcap's systemd-run --scope keeps the group). Only if the pid is alive, no rc landed, and the process is this
+        job's own job.sh: a reused pid is never signalled. Returns the node's answer (STOPPED / GONE)."""
+        d = f"{node.home}/{job['jd']}"
+        rc, out = node.sh(f'p=$(cat {d}/pid 2>/dev/null); '
+                          f'if [ -n "$p" ] && [ ! -f {d}/rc ] && kill -0 "$p" 2>/dev/null && '
+                          f'tr "\\0" " " < /proc/$p/cmdline 2>/dev/null | grep -qF {shlex.quote(d + "/job.sh")}; then '
+                          f'kill -TERM -- -"$p" 2>/dev/null || kill -TERM "$p"; echo STOPPED; else echo GONE; fi', timeout=120)
+        return out.strip().splitlines()[-1] if rc == 0 and out.strip() else f"ssh rc {rc}"
+
+    def stop_rest(self, spec, ss):
+        """After a futility stop: this spec's running six-seed jobs are stopped, its pending ones are never launched."""
+        by = {n.name: n for n in self.nodes}
+        scored = set(ss["early"]["seeds_scored"])
+        for k, j in sorted(ss["jobs"].items()):
+            if not k.startswith("six/") or j["seed"] in scored:
+                continue
+            if j["status"] in ("running", "launching"):
+                said = self.stop_job(by[j["node"]], j) if j["node"] in by else "node not in use"
+                # STOPPED: signalled here. Anything else (GONE: finished or died just before; an ssh error): the job is
+                # not known to be stopped by us, so it is recorded apart and its result, if any, is not scored
+                j.update(status="stopped" if said == "STOPPED" else "gone_at_stop",
+                         error=f"futility early stop: {said}", stop_answer=said, finished=now())
+                self.log(f"[{spec.name}] {k} on {j['node']}: {j['status']} ({said})")
+            elif j["status"] == "pending":
+                j.update(status="not_run", error="not launched: futility early stop")
+            elif j["status"] == "done":                 # finished after the stop fired: kept on disk, not scored
+                j.update(status="done_unscored")
+        self.save()
+
+    def conclude_early(self, spec, ss):
+        e = ss["early"]
+        self.stop_rest(spec, ss)
+        st = lambda *w: [j["seed"] for k, j in sorted(ss["jobs"].items(), key=lambda kv: spec.seeds.index(kv[1]["seed"]))
+                         if k.startswith("six/") and j["status"] in w]
+        never = [s for s in spec.seeds if f"six/s{s}" not in ss["jobs"]]
+        not_run = sorted(set(st("not_run")) | set(never), key=spec.seeds.index)
+        stopped, unscored, gone, failed = st("stopped"), st("done_unscored"), st("gone_at_stop"), st("failed")
+        answers = {f"s{j['seed']}": j["stop_answer"] for k, j in sorted(ss["jobs"].items())
+                   if k.startswith("six/") and "stop_answer" in j}
+        tail = (f"scored seeds {e['seeds_scored']} ({e['summary']}); not run {not_run}, stopped {stopped}"
+                + (f", gone at the stop (not scored) {gone}" if gone else "")
+                + (f", finished after the stop (not scored) {unscored}" if unscored else "")
+                + (f", FAILED {failed}" if failed else ""))
+        if e["verdict"] == NOT_GO_EARLY:
+            why = (f"futility: cannot pass; NEGATIVE vs KILL vs UNDEFINED not decided (no value of seeds "
+                   f"{e['seeds_missing']} can yield a pass word, if their jobs had run and written valid units); " + tail)
+        else:
+            why = (f"futility: the verdict is {e['verdict']} whatever seeds {e['seeds_missing']} return (if their jobs "
+                   f"had run and written valid units); " + tail)
+        v = {"verdict": EARLY_WORD[e["verdict"]], "summary": why, "early_stop": {**e, "meaning": EARLY_MEANING[e["verdict"]],
+             "seeds_not_run": not_run,
+             "seeds_stopped": stopped, "seeds_gone_at_stop": gone, "seeds_done_unscored": unscored,
+             "seeds_failed": failed, "stop_answers": answers, "assumes_valid_units": True,
+             "assumes": "the word is exact only if every missing seed's job would have run and written units the "
+                        "harness's score accepts; a missing seed that would have failed or been refused makes the full "
+                        "run an ERROR, which this early word does not predict"}}
+        return self.conclude(spec, ss, v)
 
     # -- preconditions: every verdict.json / pick.json carries what earned it (tools.verdict.Verdict; gate tools/gates/verdict_preconditions.py)
     def collect(self, spec, ss):
@@ -702,7 +860,16 @@ echo $rc > {node.home}/{jd}/rc
         if spec.dev_grid and any(k.startswith("dev/") for k in ss["jobs"]):
             want.update({f"dev/{n}": ("dev", n) for n, _, _ in spec.dev_items()})
         if stage == "final" and ss.get("six_reached"):
-            want.update({f"six/s{s}": ("six", f"s{s}") for s in spec.seeds})
+            early = ss.get("early")
+            want.update({f"six/s{s}": ("six", f"s{s}") for s in spec.seeds if not early or s in early["seeds_scored"]})
+            if early:                                 # the seeds the futility stop left out: scope, recorded, not a pass
+                pv.require("futility word is a fail word (never a pass)", early["verdict"] in FUTILITY_WORDS, True,
+                           early["verdict"])
+                for s in spec.seeds:
+                    if s not in early["seeds_scored"]:
+                        j = ss["jobs"].get(f"six/s{s}") or {}
+                        pv.disabled(f"six-seed job six/s{s}", f"{j.get('status', 'not_run')}: the futility early stop "
+                                    f"fixed {early['verdict']} after seeds {early['seeds_scored']}")
         for k, (ph, n) in sorted(want.items()):
             j = ss["jobs"].get(k)
             f = self.res / spec.name / ph / f"{n}.json"
@@ -755,7 +922,9 @@ echo $rc > {node.home}/{jd}/rc
         n = len(self.st["variants"][spec.question])
         mx = (spec.ladder or {}).get("max_len", 1)
         stop = None
-        if nxt and n >= mx:
+        if nxt and v["verdict"].endswith("-EARLY"):     # a futility stop left seeds unrun (every EARLY_WORD): never chains
+            stop, nxt = "early stop: no automatic chain", None
+        elif nxt and n >= mx:
             stop, nxt = f"ladder limit {mx} reached", None
         elif nxt and nxt in self.st["chain"]:
             stop, nxt = f"{nxt} already tried", None

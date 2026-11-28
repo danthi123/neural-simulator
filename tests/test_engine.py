@@ -271,11 +271,13 @@ def test_killed_job_is_dead_then_retried(env):
     t = threading.Thread(target=lambda: out.append(e.run()))
     t.start()
     pidf = None
-    for _ in range(200):
-        pidf = next((env.tmp / "nodes").glob("n0/brain-lane/engine/jobs/*/*_a0/pid"), None)
-        if pidf and pidf.read_text().strip():
+    for _ in range(400):                       # the pid file AND the job's own invocation record (it is in its wait loop):
+        pidf = next((env.tmp / "nodes").glob("n0/brain-lane/engine/jobs/*/*_a0/pid"), None)   # a kill before the
+        if pidf and pidf.read_text().strip() and env.calls() == ["7 5.0"]:                    # record raced (11-28)
             break
         time.sleep(0.05)
+    else:
+        pytest.fail("the job never started")
     os.killpg(int(pidf.read_text()), signal.SIGKILL)            # no rc is ever written: status must say dead
     time.sleep(0.3)
     (env.tmp / "go").write_text("")
@@ -1196,3 +1198,632 @@ def test_mix_night_s3_deterministic_on_cuda_only_and_pick_refuses_pre_s3_units()
     p = m.pick(dev, {"memory_gb": 13})
     assert "Amendment S3" in p["stop"] and "not relaxed" in p["stop"] and "THREADS=1" not in p["stop"]
     assert "THREADS=1" in m.pick(_step0(det="rc 3"), {"memory_gb": 13})["stop"]     # cpu units: the registered rule
+
+
+# ---- futility: an exact early stop of the six-seed stage (owner 11-28). Default unchanged; fail words only.
+import copy as _copy
+import importlib
+import importlib.util as _ilu
+import shutil
+import itertools as _it
+
+FUT_MOD = '''
+import os
+from pathlib import Path
+NEED = 2
+def _log(ctx, s):
+    Path(ctx["res"]).mkdir(parents=True, exist_ok=True); open(Path(ctx["res"]) / "calls.txt", "a").write(s + "\\n")
+def verdict(six, pick, ctx):
+    _log(ctx, "verdict " + ",".join(map(str, sorted(six))))
+    wins = sum(r["v"] > 3 for r in six.values())
+    return {"verdict": "GO" if wins >= NEED else "NEGATIVE", "summary": f"{wins} wins"}
+def futility(partial, pick, ctx, all_seeds):
+    _log(ctx, "futility " + ",".join(map(str, sorted(partial))))
+    if os.environ.get("FUT_CRASH"):
+        raise RuntimeError("a futility bug")
+    losses = sum(r["v"] <= 3 for r in partial.values())
+    if losses > len(all_seeds) - NEED:            # NEED wins can no longer be reached: the count rule is fixed
+        return {"verdict": os.environ.get("FUT_WORD", "NEGATIVE"), "summary": f"{losses} of {len(partial)} lose"}
+'''
+
+
+def _fut_spec(env, name, sv, waits=None, nxt=None, flags=None):
+    """A count-rule spec (GO iff >= 2 seeds have v > 3) whose seed s runs `--v sv[s]` (and waits on waits[s], and adds
+    flags[s])."""
+    (env.repo / "tools/engine/specs/f.py").write_text(FUT_MOD)
+    w = lambda s: " ".join(x for x in (('--wait-for ' + str(waits[s])) if waits and s in waits else '',
+                                       (flags or {}).get(s, '')) if x)
+    sv_ = ", ".join(f"{s}: {{sv: {v}, w: '{w(s)}'}}" for s, v in sv.items())
+    on = ", ".join(f"{k}: {v}" for k, v in (nxt or {}).items())
+    _yaml(env, name, f"name: {name}\nquestion: qf\nprereg: p.md\nmodule: f.py\nverdict: verdict\n"
+          "cmd: '\"$PY\" brain/fake.py --seed {seed} {params} --out {out}'\nmemory_gb: 1\n"
+          f"ladder: {{max_len: 2, next: {{{on}}}}}\nsix_params: '--v {{sv}} {{w}}'\nseeds: {list(sv)}\nseed_vars: {{{sv_}}}\n")
+
+
+def _calls_txt(env, name):
+    p = env.repo / core.RES / name / "calls.txt"
+    return p.read_text().split("\n")[:-1] if p.exists() else []
+
+
+def _norm(o):
+    drop = ("started", "finished", "t0", "when")
+    if isinstance(o, dict):
+        return {k: _norm(v) for k, v in o.items() if k not in drop}
+    if isinstance(o, list):
+        return [_norm(v) for v in o]
+    return o
+
+
+def _pre_futility_core(tmp_path):
+    """tools/engine/core.py as it was before futility: the newest committed version that has no futility code."""
+    git = lambda *a: subprocess.run(["git", "-C", str(core.REPO), *a], capture_output=True, text=True).stdout
+    for h in git("log", "--format=%H", "-n", "200", "--", "tools/engine/core.py").split():
+        src = git("show", f"{h}:tools/engine/core.py")
+        if src and "futility" not in src:
+            p = tmp_path / "core_pre_futility.py"
+            p.write_text(src)
+            sp = _ilu.spec_from_file_location("core_pre_futility", p)
+            m = _ilu.module_from_spec(sp)
+            sp.loader.exec_module(m)
+            return m, h
+    pytest.fail("no pre-futility tools/engine/core.py in the git history to compare against")
+
+
+def test_no_futility_fn_keeps_every_state_transition_byte_identical(env, tmp_path):
+    """(1) A spec without futility: the same sequence of saved states, verdict.json, pick.json and digest as the engine
+    before futility existed (loaded from git), on one node so the order of saves is deterministic."""
+    env.add("a", grid={"lo": "--v 1", "hi": f"--v 5 --fail-once {env.tmp}/marker"}, nxt={"GO": "b"}, seeds=(1, 2, 3))
+    env.add("b", grid={}, extra="six_params: '--v 1'\n")
+    env.commit()
+    ref, ref_commit = _pre_futility_core(tmp_path)
+    assert hasattr(core, "FutilityRefused") and not hasattr(ref, "FutilityRefused")
+
+    def run(mod, nodes_dir):
+        shutil.rmtree(env.repo / core.RES, ignore_errors=True)
+        (env.tmp / "marker").unlink(missing_ok=True)
+        e = mod.Engine("a", mod.make_nodes("local", ["n0"], nodes_dir), repo=env.repo, poll=0.02, log=lambda *_: None,
+                       launch_checks=False)
+        snaps, real = [], e.save
+        e.save = lambda: snaps.append(json.dumps(_norm(e.st), sort_keys=True, default=str)) or real()
+        word = e.run()
+        files = {f: json.dumps(_norm(json.loads((env.repo / core.RES / f).read_text())), sort_keys=True)
+                 for f in ("a/verdict.json", "a/pick.json", "b/verdict.json")}
+        digest = [l.split(" | ", 1)[1] for l in (env.repo / core.RES / "ENGINE_DIGEST.md").read_text().splitlines()[2:]]
+        return word, snaps, files, digest
+
+    new, old = run(core, env.tmp / "nodes_new"), run(ref, env.tmp / "nodes_old")
+    assert new[0] == old[0] == "NEGATIVE"                     # a GO (a) -> b NEGATIVE, retry on dev/hi included
+    assert len(new[1]) == len(old[1]) > 20 and new[1] == old[1], f"state transitions differ from {ref_commit[:8]}"
+    assert new[2] == old[2] and new[3] == old[3]
+    assert not any("early" in s for s in new[1])
+
+
+@pytest.mark.parametrize("nodes", [1, 2])
+def test_no_futility_fn_failing_job_byte_identical(env, tmp_path, nodes):
+    """(1b) A six-seed job that fails twice (ERROR path): identical verdict/pick/digest to the pre-futility engine on 1
+    and 2 nodes; on 1 node also the identical sequence of saved states."""
+    env.add("a", grid={"x": "--v 5"}, seeds=(1, 2), extra="")
+    env.commit()
+    ref, ref_commit = _pre_futility_core(tmp_path)
+
+    def run(mod, nodes_dir):
+        shutil.rmtree(env.repo / core.RES, ignore_errors=True)
+        e = mod.Engine("a", mod.make_nodes("local", [f"n{i}" for i in range(nodes)], nodes_dir), repo=env.repo,
+                       poll=0.02, log=lambda *_: None, launch_checks=False)
+        e_spec_render = mod.Spec.render
+        snaps, real = [], e.save
+        e.save = lambda: snaps.append(json.dumps(_norm(e.st), sort_keys=True, default=str)) or real()
+        mod.Spec.render = lambda self, seed, params, *a, **k: e_spec_render(
+            self, seed, params + (" --fail-always" if seed == 2 else ""), *a, **k)
+        try:
+            word = e.run()
+        finally:
+            mod.Spec.render = e_spec_render
+        files = {f: json.dumps(_norm(json.loads((env.repo / core.RES / f).read_text())), sort_keys=True)
+                 for f in ("a/verdict.json", "a/pick.json")}
+        digest = [l.split(" | ", 1)[1] for l in (env.repo / core.RES / "ENGINE_DIGEST.md").read_text().splitlines()[2:]]
+        return word, snaps, files, digest
+
+    new, old = run(core, env.tmp / "nodes_new"), run(ref, env.tmp / "nodes_old")
+    assert new[0] == old[0] == "ERROR", (new[0], old[0])
+    assert new[2] == old[2] and new[3] == old[3], f"final files differ from {ref_commit[:8]}"
+    if nodes == 1:
+        assert new[1] == old[1], f"state transitions differ from {ref_commit[:8]}"
+
+
+
+@pytest.mark.parametrize("sv,word,ran,fired", [
+    ({1: 1, 2: 1, 3: 5}, "NEGATIVE-EARLY", [1, 2], True),     # 2 losses of 3 with 2 wins needed: fixed after seed 2
+    ({1: 5, 2: 1, 3: 5}, "GO", [1, 2, 3], False),             # never fixed: every seed runs, the plain verdict
+    ({1: 5, 2: 1, 3: 1}, "NEGATIVE", [1, 2, 3], False),       # fixed only by the last seed: no seed is left to save
+])
+def test_futility_fires_after_the_deciding_seed_and_no_further_seed_launches(env, sv, word, ran, fired):
+    """(2) One node, seeds run in order. The count rule fires after the deciding seed; no later seed is launched; the
+    verdict is <word>-EARLY with the scored / not-run seeds; the preconditions block passes the gate."""
+    _fut_spec(env, "f1", sv, nxt={"NEGATIVE": "z"})
+    env.add("z", grid={}, extra="six_params: '--v 9'\n", question="qz")
+    env.commit()
+    env.engine("f1", nodes=1).run()
+    v = _read(env, "f1", "verdict.json")
+    assert v["verdict"] == word and sorted(int(c.split()[0]) for c in env.calls() if c.split()[1] != "9.0") == ran
+    calls = _calls_txt(env, "f1")
+    assert ("verdict 1,2,3" in calls) == (not fired)
+    jobs = _state(env)["specs"]["f1"]["jobs"]
+    if fired:
+        assert calls == ["futility 1", "futility 1,2"]
+        assert jobs["six/s3"]["status"] == "not_run" and jobs["six/s3"]["attempts"] == 0
+        es = v["early_stop"]
+        assert es["seeds_scored"] == [1, 2] and es["seeds_not_run"] == [3] and es["seeds_stopped"] == []
+        assert "scored seeds [1, 2]" in v["summary"] and "not run [3]" in v["summary"] and "2 of 2 lose" in v["summary"]
+        assert v["preconditions_status"] == "GO" and _names(v)["futility word is a fail word (never a pass)"] is True
+        assert "job six/s3 present and parsed" not in _names(v) and _names(v)["job six/s2 present and parsed"] is True
+        assert any(d["process"] == "six-seed job six/s3" and "not_run" in d["why"] for d in v["disabled_processes"])
+        dg = (env.repo / core.RES / "ENGINE_DIGEST.md").read_text()
+        assert "| NEGATIVE-EARLY |" in dg and "next: none (early stop: no automatic chain)" in dg   # never chains
+        assert not (env.repo / core.RES / "z").exists() and not any(c.split()[1] == "9.0" for c in env.calls())
+        assert v["early_stop"]["assumes_valid_units"] is True and v["early_stop"]["seeds_failed"] == []
+    else:
+        assert "early_stop" not in v and all(j["status"] == "done" for j in jobs.values())
+    assert _gate(env.repo / core.RES / "f1/verdict.json") == []
+
+
+def test_futility_stops_this_specs_running_job_by_its_pid_and_no_other(env):
+    """Two nodes: seed 2 (a would-be win) is still running when seed 1 fixes the count; it is stopped by its pid group.
+    A job of another spec on the same node and a reused pid are never signalled."""
+    env.add("a", grid={})
+    _fut_spec(env, "f2", {1: 1, 2: 5}, waits={2: env.tmp / "never"})
+    env.commit()
+    other = env.engine("a", nodes=2)
+    spec, job = _prep(other)
+    job["params"] = f"--v 5 --wait-for {env.tmp}/go_other"
+    assert other.launch(other.nodes[1], spec, job)               # another spec's job, alive on n1 for the whole test
+    opid = None
+    for _ in range(200):
+        pf = env.tmp / "nodes/n1" / job["jd"] / "pid"
+        if pf.exists() and pf.read_text().strip():
+            opid = int(pf.read_text())
+            break
+        time.sleep(0.05)
+    e = env.engine("f2", nodes=2)
+    assert e.run() == "NEGATIVE-EARLY"
+    j2 = _state(env)["specs"]["f2"]["jobs"]["six/s2"]
+    assert j2["status"] == "stopped" and "STOPPED" in j2["error"]
+    pid2 = int((env.tmp / "nodes" / j2["node"] / j2["jd"] / "pid").read_text())
+    for _ in range(100):
+        try:
+            os.killpg(pid2, 0)
+            time.sleep(0.05)
+        except ProcessLookupError:
+            break
+    else:
+        pytest.fail("the stopped six-seed job's process group is still alive")
+    v = _read(env, "f2", "verdict.json")
+    assert v["early_stop"]["seeds_stopped"] == [2] and v["early_stop"]["seeds_not_run"] == []
+    assert any(d["process"] == "six-seed job six/s2" and "stopped" in d["why"] for d in v["disabled_processes"])
+    os.kill(opid, 0)                                             # the other spec's job is untouched
+    fake = {"jd": "brain-lane/engine/jobs/reused"}               # a pid file naming a live process that is not job.sh
+    d = env.tmp / "nodes/n0" / fake["jd"]
+    d.mkdir(parents=True)
+    (d / "pid").write_text(str(os.getpid()))
+    assert e.stop_job(e.nodes[0], fake) == "GONE"
+    (env.tmp / "go_other").write_text("")
+
+
+@pytest.mark.parametrize("word", ["GO", "GO-TF", "go-v3q", "PASS", "SMOKE-OK", "MAYBE", "", "NEGATIVE-EARLY"])
+def test_futility_returning_a_pass_or_unknown_word_raises(env, monkeypatch, word):
+    """(4) A futility function may only conclude a fail word: a pass (or anything not a registered fail word) raises,
+    nothing is concluded and no verdict.json is written."""
+    monkeypatch.setenv("FUT_WORD", word)
+    _fut_spec(env, "f3", {1: 1, 2: 1, 3: 1})
+    env.commit()
+    with pytest.raises(core.FutilityRefused):
+        env.engine("f3", nodes=1).run()
+    assert not (env.repo / core.RES / "f3/verdict.json").exists() and "early" not in _state(env)["specs"]["f3"]
+
+
+def test_futility_word_check_directly():
+    sp = type("S", (), {"name": "s", "ladder": {"next": {"GO": "x", "NEGATIVE": "y"}}})()
+    assert core.futility_word(sp, "negative") == "NEGATIVE" and core.futility_word(sp, "UNDEFINED") == "UNDEFINED"
+    assert core.futility_word(sp, "KILL") == "KILL"
+    for w in ("GO", "GO-KV", "PASS-1", "SMOKE-OK", "HOLD", "ERROR", 3):
+        with pytest.raises(core.FutilityRefused):
+            core.futility_word(sp, w)
+
+
+def test_a_crashing_futility_is_switched_off_and_the_six_seeds_run_to_the_plain_verdict(env, monkeypatch):
+    monkeypatch.setenv("FUT_CRASH", "1")
+    _fut_spec(env, "f4", {1: 1, 2: 1, 3: 5})
+    env.commit()
+    assert env.engine("f4", nodes=1).run() == "NEGATIVE"
+    assert _calls_txt(env, "f4") == ["futility 1", "verdict 1,2,3"] and len(env.calls()) == 3
+
+
+def test_a_crash_after_the_stop_resumes_into_the_early_verdict_without_launching(env):
+    _fut_spec(env, "f5", {1: 1, 2: 1, 3: 5})
+    env.commit()
+    e = env.engine("f5", nodes=1)
+    e.conclude_early = lambda *a: (_ for _ in ()).throw(RuntimeError("driver died"))
+    with pytest.raises(RuntimeError):
+        e.run()
+    assert _state(env)["specs"]["f5"]["early"]["seeds_scored"] == [1, 2] and len(env.calls()) == 2
+    assert env.engine("f5", nodes=1).run() == "NEGATIVE-EARLY" and len(env.calls()) == 2
+    assert _read(env, "f5", "verdict.json")["early_stop"]["seeds_not_run"] == [3]
+
+
+def test_an_early_word_never_chains_the_real_v2_ladder(env):
+    """The real local_rule_v2_01b ladder maps NEGATIVE -> local_rule_v2_04b and next_for falls back to the base word,
+    so next_for('NEGATIVE-EARLY') names 04b; the engine must still not launch it after an early stop."""
+    real = core.Spec.find("local_rule_v2_01b")
+    assert real.next_for("NEGATIVE-EARLY") == "local_rule_v2_04b"         # the hazard conclude() guards against
+    for tgt in set(real.ladder["next"].values()):
+        env.add(tgt, grid={}, extra="six_params: '--v 9'\n", question="qf")
+    _fut_spec(env, "f1", {1: 1, 2: 1, 3: 5}, nxt=real.ladder["next"])
+    env.commit()
+    assert env.engine("f1", nodes=1).run() == "NEGATIVE-EARLY"
+    assert not (env.repo / core.RES / "local_rule_v2_04b").exists() and len(env.calls()) == 2
+    st = _state(env)
+    assert st["current"] is None and st["finished"] == "NEGATIVE-EARLY"
+    assert "next: none (early stop: no automatic chain)" in (env.repo / core.RES / "ENGINE_DIGEST.md").read_text()
+
+
+def test_not_go_early_is_concluded_as_itself_with_its_meaning_and_never_chains_the_real_v2_ladder(env, monkeypatch):
+    """NOT-GO-EARLY ("no completion of the missing seeds can yield a pass word") is a whole early word: concluded as
+    itself (never NOT-GO-EARLY-EARLY), verdict.json's early_stop states its meaning in one sentence, the digest says it
+    cannot pass and leaves NEGATIVE vs KILL vs UNDEFINED open, and it never chains: the real local_rule_v2_01b ladder,
+    plus a hazard key naming the word itself, so only conclude()'s -EARLY rule (not next_for's luck) stops the chain."""
+    monkeypatch.setenv("FUT_WORD", "not-go-early")
+    real = core.Spec.find("local_rule_v2_01b")
+    nxt = {**real.ladder["next"], core.NOT_GO_EARLY: "local_rule_v2_04b"}
+    for tgt in set(nxt.values()):
+        env.add(tgt, grid={}, extra="six_params: '--v 9'\n", question="qf")
+    _fut_spec(env, "f1", {1: 1, 2: 1, 3: 5}, nxt=nxt)
+    env.commit()
+    assert env.engine("f1", nodes=1).run() == core.NOT_GO_EARLY
+    v = _read(env, "f1", "verdict.json")
+    assert v["verdict"] == v["verdict_raw"] == "NOT-GO-EARLY" and "EARLY-EARLY" not in json.dumps(v)
+    es = v["early_stop"]
+    assert es["verdict"] == "NOT-GO-EARLY" and es["meaning"] == core.EARLY_MEANING["NOT-GO-EARLY"]
+    assert es["meaning"].startswith("No completion of the missing seeds can yield a pass word") and es["meaning"].count(". ") == 0
+    assert es["seeds_scored"] == [1, 2] and es["seeds_not_run"] == [3]
+    assert v["summary"].startswith("futility: cannot pass; NEGATIVE vs KILL vs UNDEFINED not decided")
+    assert v["preconditions_status"] == "GO" and _names(v)["futility word is a fail word (never a pass)"] is True
+    dg = (env.repo / core.RES / "ENGINE_DIGEST.md").read_text()
+    assert "| NOT-GO-EARLY | futility: cannot pass; NEGATIVE vs KILL vs UNDEFINED not decided" in dg
+    assert "next: none (early stop: no automatic chain)" in dg
+    assert not (env.repo / core.RES / "local_rule_v2_04b").exists() and len(env.calls()) == 2
+    st = _state(env)
+    assert st["current"] is None and st["finished"] == "NOT-GO-EARLY"
+    assert _gate(env.repo / core.RES / "f1/verdict.json") == []
+
+
+def test_early_word_naming_and_the_not_go_word_check():
+    """EARLY_WORD: NEGATIVE / KILL / UNDEFINED get -EARLY once; NOT-GO-EARLY stays itself. The check accepts
+    NOT-GO-EARLY (never a pass, even with GO keys on the ladder) and refuses NOT-GO and any doubled -EARLY."""
+    assert core.EARLY_WORD == {"NEGATIVE": "NEGATIVE-EARLY", "KILL": "KILL-EARLY", "UNDEFINED": "UNDEFINED-EARLY",
+                               "NOT-GO-EARLY": "NOT-GO-EARLY"}
+    assert all(w.endswith("-EARLY") and not w.endswith("-EARLY-EARLY") for w in core.EARLY_WORD.values())
+    assert set(core.EARLY_MEANING) == set(core.FUTILITY_WORDS)
+    real = core.Spec.find("local_rule_v2_01b")
+    assert core.futility_word(real, "NOT-GO-EARLY") == core.NOT_GO_EARLY and not core.is_pass_word(real, "NOT-GO-EARLY")
+    assert core.is_pass_word(real, "GO-V2") and core.is_pass_word(real, "SMOKE-OK") and not core.is_pass_word(real, "NEGATIVE")
+    for w in ("NOT-GO", "NOT-GO-EARLY-EARLY", "UNDEFINED-EARLY", "GO-EARLY"):
+        with pytest.raises(core.FutilityRefused):
+            core.futility_word(real, w)
+
+
+def test_a_seed_failed_twice_is_an_error_never_hidden_by_futility(env):
+    """Two nodes: seed 1 fails twice while seeds 2 and 3 (both losses) wait; once seed 1 is 'failed' they finish and the
+    count is fixed with seed 1 missing. A failed seed is not a seed still to run: the plain path's ERROR is the verdict
+    and no early stop is recorded (before 11-28 this concluded NEGATIVE-EARLY and hid the ERROR)."""
+    gate = env.tmp / "gate"
+    _fut_spec(env, "f6", {1: 5, 2: 1, 3: 1}, waits={2: gate, 3: gate}, flags={1: "--fail-always"})
+    env.commit()
+    e, out = env.engine("f6", nodes=2), []
+    t = threading.Thread(target=lambda: out.append(e.run()))
+    t.start()
+    for _ in range(600):
+        j1 = ((getattr(e, "st", None) or {}).get("specs", {}).get("f6") or {}).get("jobs", {}).get("six/s1") or {}
+        if j1.get("status") == "failed":
+            break
+        time.sleep(0.05)
+    else:
+        gate.write_text("")
+        pytest.fail("seed 1 never reached failed")
+    gate.write_text("")
+    t.join(60)
+    assert out == ["ERROR"]
+    v = _read(env, "f6", "verdict.json")
+    assert "six-seed jobs failed twice" in v["summary"] and "six/s1" in v["summary"] and "early_stop" not in v
+    ss = _state(env)["specs"]["f6"]
+    assert "early" not in ss and ss["jobs"]["six/s1"]["status"] == "failed"
+    assert ss["jobs"]["six/s2"]["status"] == ss["jobs"]["six/s3"]["status"] == "done"
+    assert "futility 2,3" not in _calls_txt(env, "f6")       # never consulted once a seed had failed
+
+
+def _wait_pid(env, j):
+    for _ in range(200):
+        pf = env.tmp / "nodes" / j["node"] / j["jd"] / "pid"
+        if pf.exists() and pf.read_text().strip():
+            return int(pf.read_text())
+        time.sleep(0.05)
+    pytest.fail("no pid file")
+
+
+def test_a_crash_after_the_early_record_resumes_and_stops_the_still_running_seed(env):
+    """Two nodes: seed 1 fixes the count while seed 2 runs; the driver dies after ss['early'] is saved and before
+    anything is stopped. The restarted engine stops seed 2 by its pid group and concludes -EARLY."""
+    _fut_spec(env, "f7", {1: 1, 2: 5}, waits={2: env.tmp / "never"})
+    env.commit()
+    e = env.engine("f7", nodes=2)
+    e.stop_rest = lambda *a: (_ for _ in ()).throw(RuntimeError("driver died"))
+    with pytest.raises(RuntimeError):
+        e.run()
+    ss = _state(env)["specs"]["f7"]
+    assert ss["early"]["seeds_scored"] == [1] and ss["jobs"]["six/s2"]["status"] == "running"
+    pid2 = _wait_pid(env, ss["jobs"]["six/s2"])
+    os.killpg(pid2, 0)                                           # alive across the crash
+    assert env.engine("f7", nodes=2).run() == "NEGATIVE-EARLY"
+    for _ in range(100):
+        try:
+            os.killpg(pid2, 0)
+            time.sleep(0.05)
+        except ProcessLookupError:
+            break
+    else:
+        pytest.fail("the resumed engine did not stop the still-running seed")
+    j2 = _state(env)["specs"]["f7"]["jobs"]["six/s2"]
+    assert j2["status"] == "stopped" and j2["stop_answer"] == "STOPPED"
+    es = _read(env, "f7", "verdict.json")["early_stop"]
+    assert es["seeds_stopped"] == [2] and es["stop_answers"] == {"s2": "STOPPED"} and es["seeds_gone_at_stop"] == []
+
+
+def test_a_job_gone_at_the_stop_is_recorded_apart_not_as_stopped(env):
+    """stop_job answered GONE (the job finished or died just before the stop): not recorded as stopped by us."""
+    _fut_spec(env, "f8", {1: 1, 2: 5}, waits={2: env.tmp / "never2"})
+    env.commit()
+    e = env.engine("f8", nodes=2)
+    e.stop_job = lambda node, job: "GONE"
+    assert e.run() == "NEGATIVE-EARLY"
+    j2 = _state(env)["specs"]["f8"]["jobs"]["six/s2"]
+    assert j2["status"] == "gone_at_stop" and j2["stop_answer"] == "GONE"
+    v = _read(env, "f8", "verdict.json")
+    es = v["early_stop"]
+    assert es["seeds_stopped"] == [] and es["seeds_gone_at_stop"] == [2] and es["stop_answers"] == {"s2": "GONE"}
+    assert "gone at the stop (not scored) [2]" in v["summary"]
+    (env.tmp / "never2").write_text("")                          # release the real job
+
+
+# (3) the real specs: UNDEFINED fires only when every completion of the missing seeds gives that very word; NOT-GO-EARLY
+# only when no completion gives a pass word
+def _harness_test_module(name):
+    p = core.REPO / "brain/tests" / f"test_{name}.py"
+    sp = _ilu.spec_from_file_location(f"_futility_harness_tests_{name}", p)
+    m = _ilu.module_from_spec(sp)
+    sp.loader.exec_module(m)
+    return m
+
+
+def _set_seed(arm, key, val=None, like=None):
+    def f(recs, s):
+        recs[arm][s][key] = recs[like[0]][s][like[1]] if like else val
+    return f
+
+
+NAN = float("nan")
+REAL = {   # spec yaml -> harness, verdict call, the arm a "lose" seed ties, and the per-seed edits
+    "three_factor_sleep_01b": ("three_factor_sleep", lambda T, TM, r: T.verdict(r), {
+        "lose": _set_seed("tf_shuffled", "recall", like=("three_factor", "recall")),
+        "nan": _set_seed("three_factor", "recall", NAN),
+        "uneng": _set_seed("no_sleep", "adapter_norm", 1.0)}),
+    "kv_write_01b": ("kv_write", lambda T, TM, r: T.verdict(r), {
+        "lose": _set_seed("kv_shuf_value", "recall", like=("kv", "recall")),
+        "nan": _set_seed("kv", "heldout_kl", NAN),
+        "uneng": _set_seed("no_sleep", "adapter_norm", 1.0)}),
+    "local_rule_v2_01b": ("local_rule_v2", lambda T, TM, r: T.verdict(r), {
+        "lose": _set_seed("v2_shuffled", "recall", like=("v2", "recall")),
+        "nan": _set_seed("noproj", "heldout_kl", NAN),
+        "uneng": _set_seed("v2", "adapter_norm", 0.0)}),
+    "local_rule_v3_01b": ("local_rule_v3", lambda T, TM, r: T.verdict(r, 11), {
+        "lose": _set_seed("sham_ctx", "recall", like=("v3", "recall")),
+        "nan": _set_seed("v3", "recall", NAN),
+        "uneng": _set_seed("no_sleep", "adapter_norm", 1.0),
+        "leak": _set_seed("no_target", "adapter_norm", 1e-3)}),
+    "local_rule_v3q_01b": ("local_rule_v3q", lambda T, TM, r: T.verdict(r, 11, TM.CUES), {
+        "lose": _set_seed("sham_ctx", "recall", like=("v3q", "recall")),
+        "nan": _set_seed("top_only", "heldout_kl", NAN),
+        "uneng": _set_seed("no_sleep", "adapter_norm", 1.0),
+        "leak": _set_seed("no_target", "adapter_norm", 1e-3)}),
+}
+
+
+def _real(name, tmp_path, extra=None):
+    hname, vfn, edits = REAL[name]
+    edits = {**edits, **(extra or {})}
+    T = importlib.import_module(f"brain.experiments.{hname}")
+    TM = _harness_test_module(hname)
+    spec = core.Spec.find(name)
+    if getattr(spec.mod, "futility", None) is None:     # kv_write (untracked DRAFT, rewritten 11-28 04:07 without one):
+        pytest.skip(f"{name}: no futility function; the engine runs its plain six-seed stage (unchanged path)")
+    base = TM._go()
+    assert vfn(T, TM, base)["verdict"].startswith("GO")
+    slices = {}                                         # (variant, seed) -> {arm: rec of that seed}
+    for var in ("go",) + tuple(edits):
+        for s in T.SEEDS:
+            r = _copy.deepcopy(base)
+            if var != "go":
+                edits[var](r, s)
+            slices[var, s] = {arm: r[arm][s] for arm in r}
+    def recs(assign):
+        return {arm: {s: slices[v, s][arm] for s, v in assign.items()} for arm in base}
+    # kv_write is a DRAFT in progress whose own test CFG lags the harness's KV_KEYS (n_targets, max_iters, ...): the
+    # instrument keys it lacks are completed here (only their sameness across units and pick is checked)
+    kw = {k: getattr(T, k.upper(), None) for k in T.KV_KEYS if k not in TM.CFG} if hname == "kv_write" else {}
+
+    bcache = {}
+
+    def bundle(assign, s):
+        if (assign[s], s) in bcache:
+            return _copy.deepcopy(bcache[assign[s], s])
+        units = {}
+        for arm, rec in slices[assign[s], s].items():
+            r = dict(rec)
+            u = (TM._unit("six", s, arm, r) if hname == "local_rule_v2"
+                 else TM._unit("six", s, arm, r, r.pop("engagement"), **kw))
+            units[f"six_s{s}_{arm}.json"] = u
+        bcache[assign[s], s] = {"units": units}
+        return _copy.deepcopy(bcache[assign[s], s])
+    if kw:
+        cfg = {**TM.CFG, **kw}
+        hp = {"verdict": "PICKED", "pick": {k: cfg[k] for k in T.PICK_KEYS}, "model_id": "m.pth", "commit": "abc",
+              "kv_config": {k: cfg[k] for k in T.KV_KEYS[3:]}}
+    else:
+        hp = json.load(open(TM._pickfile(tmp_path)))
+    pick = {"harness_pick": hp}
+    return T, TM, spec, vfn, edits, recs, bundle, pick
+
+
+@pytest.mark.parametrize("name", sorted(REAL))
+def test_real_spec_futility_fires_only_when_every_missing_outcome_gives_its_word(name, tmp_path):
+    """(3) For each scored prefix (1..5 seeds) and every assignment of per-seed outcomes to it (a passing seed, a seed
+    that loses the count contrast, a non-finite value, an unengaged core arm, and for v3/v3q a no_target leak), and
+    for every completion of the missing seeds over (pass, lose, non-finite) -- 3^k of them: UNDEFINED fires exactly
+    when a scored seed carries a per-seed UNDEFINED exit, and then equals the harness's real verdict word on every
+    completion; otherwise NOT-GO-EARLY fires exactly when 2 scored seeds lose the need-5 count contrast, and then no
+    completion gives a pass word; otherwise nothing fires (a GO is still reachable)."""
+    T, TM, spec, vfn, edits, recs, bundle, pick = _real(name, tmp_path)
+    seeds, variants, missing_vars = list(T.SEEDS), ("go",) + tuple(edits), ("go", "lose", "nan")
+    seen, fired_n, checked = set(), {"UNDEFINED": 0, core.NOT_GO_EARLY: 0}, 0
+    for n in range(1, len(seeds)):
+        scored, missing = seeds[:n], seeds[n:]
+        for sc in _it.product(variants, repeat=n):
+            a = dict(zip(scored, sc))
+            f = spec.mod.futility({s: bundle(a, s) for s in scored}, pick, {}, seeds)
+            want = ("UNDEFINED" if any(v not in ("go", "lose") for v in sc)
+                    else core.NOT_GO_EARLY if sc.count("lose") >= 2 else None)
+            assert (f or {}).get("verdict") == want, (a, f)
+            if f:
+                fired_n[f["verdict"]] += 1
+            for mc in _it.product(missing_vars, repeat=len(missing)):
+                w = vfn(T, TM, recs({**a, **dict(zip(missing, mc))}))["verdict"]
+                seen.add(w)
+                checked += 1
+                if want == "UNDEFINED":
+                    assert w == "UNDEFINED", (a, mc, w, f["summary"])
+                elif want:
+                    assert not core.is_pass_word(spec, w), (a, mc, w, f["summary"])
+    assert any(w.startswith("GO") for w in seen) and "NEGATIVE" in seen and "UNDEFINED" in seen, seen
+    assert all(fired_n.values()) and checked > 1000, fired_n
+
+
+# NOT-GO-EARLY on the real specs: per spec, the edits beyond REAL's -- "big": the method arm's recall +1e6 on that
+# seed (wins the count, pooled (a) far above any bar); "small": the gradient arm's recall -1e6 (pooled only: the bar,
+# mean gradient recall >= 2); "night" (specs with c_night): one method night above KL 1; "lose_ws" (three_factor):
+# losing the second count contrast (tf_wrong_sign). And the count clause each variant fails: {variant: (clause, need)}.
+NOT_GO_EXTRA = {
+    "three_factor_sleep_01b": ({
+        "big": _set_seed("three_factor", "recall", 1e6), "small": _set_seed("gradient", "recall", -1e6),
+        "night": _set_seed("three_factor", "heldout_kl", 2.0),
+        "lose_ws": _set_seed("tf_wrong_sign", "recall", like=("three_factor", "recall"))},
+        {"lose": 5, "lose_ws": 5, "night": 6}),
+    "local_rule_v2_01b": ({
+        "big": _set_seed("v2", "recall", 1e6), "small": _set_seed("gradient", "recall", -1e6)},
+        {"lose": 5}),
+    "local_rule_v3_01b": ({
+        "big": _set_seed("v3", "recall", 1e6), "small": _set_seed("gradient", "recall", -1e6),
+        "night": _set_seed("v3", "generic_kl", 2.0)},
+        {"lose": 5, "night": 6}),
+    "local_rule_v3q_01b": ({
+        "big": _set_seed("v3q", "recall", 1e6), "small": _set_seed("gradient", "recall", -1e6),
+        "night": _set_seed("v3q", "heldout_kl", 2.0)},
+        {"lose": 5, "night": 6}),
+}
+
+
+def _not_go_want(sc, need, n_seeds=6):
+    """The oracle: UNDEFINED-EARLY if a scored seed is non-finite (priority), NOT-GO-EARLY if a count clause has more
+    failing scored seeds than it can spare, else nothing. Pooled extremes ("big", "small") never count."""
+    if "nan" in sc:
+        return "UNDEFINED"
+    return core.NOT_GO_EARLY if any(sc.count(v) > n_seeds - k for v, k in need.items()) else None
+
+
+@pytest.mark.parametrize("name", sorted(NOT_GO_EXTRA))
+def test_real_spec_not_go_early_is_sound_on_every_completion_through_the_real_verdict(name, tmp_path):
+    """NOT-GO-EARLY means ONLY "no completion of the missing seeds can yield a pass word". For every scored prefix of
+    1..5 seeds and every assignment of per-seed outcomes {pass, fail a count clause, NaN, extreme pooled large / small,
+    (fail c_night)} to it, the futility word is exactly the count oracle (so a pooled extreme alone never fires it, and
+    UNDEFINED keeps priority), and whenever it is NOT-GO-EARLY, EVERY completion of the missing seeds over the same
+    outcomes, scored by the REAL harness verdict, is a non-pass word (core.is_pass_word with the spec's real ladder)."""
+    extra, need = NOT_GO_EXTRA[name]
+    T, TM, spec, vfn, edits, recs, bundle, pick = _real(name, tmp_path, extra)
+    seeds = list(T.SEEDS)
+    variants = ("go", "lose", "nan") + tuple(extra)
+    memo = {}
+
+    def word(full):
+        if full not in memo:
+            memo[full] = vfn(T, TM, recs(dict(zip(seeds, full))))["verdict"]
+        return memo[full]
+    fired, completions = 0, 0
+    for n in range(1, len(seeds)):
+        scored, missing = seeds[:n], seeds[n:]
+        for sc in _it.product(variants, repeat=n):
+            a = dict(zip(scored, sc))
+            f = spec.mod.futility({s: bundle(a, s) for s in scored}, pick, {}, seeds)
+            want = _not_go_want(sc, need)
+            assert (f or {}).get("verdict") == want, (a, f)
+            if want != core.NOT_GO_EARLY:
+                continue
+            fired += 1
+            assert f["seeds_scored"] == scored and f["seeds_missing"] == missing and f["why"]
+            core.futility_word(spec, f["verdict"])                 # the engine accepts it (never a pass)
+            for mc in _it.product(variants, repeat=len(missing)):
+                w = word(sc + mc)
+                completions += 1
+                assert not core.is_pass_word(spec, w), (a, mc, w, f["summary"])
+    seen = set(memo.values())
+    assert fired > 100 and completions > 5000 and {"NEGATIVE", "UNDEFINED"} <= seen, (fired, completions, seen)
+    assert word(("go",) * 6).startswith("GO") and word(("lose",) + ("go",) * 5).startswith("GO")   # 5 of 6: still a pass
+
+
+@pytest.mark.parametrize("name", sorted(NOT_GO_EXTRA))
+def test_real_spec_not_go_early_fires_when_two_of_six_seeds_lost_a_need_five_clause(name, tmp_path):
+    """The obvious case: 2 scored seeds lose the need-5 count contrast -> NOT-GO-EARLY (one loss -> nothing); a NaN
+    beside them -> UNDEFINED (exactly fixed, priority); for the c_night specs one failing night already fires."""
+    extra, need = NOT_GO_EXTRA[name]
+    T, TM, spec, vfn, edits, recs, bundle, pick = _real(name, tmp_path, extra)
+    seeds = list(T.SEEDS)
+    fut = lambda vs: spec.mod.futility({s: bundle(dict(zip(seeds, vs)), s) for s in seeds[:len(vs)]}, pick, {}, seeds)
+    assert fut(("lose",)) is None and fut(("go", "lose", "go")) is None
+    f = fut(("lose", "lose"))
+    assert f["verdict"] == core.NOT_GO_EARLY and f["seeds_scored"] == seeds[:2] and f["seeds_missing"] == seeds[2:]
+    assert "needs >= 5 of 6 seeds, already fails on 2 scored seeds" in f["summary"]
+    assert fut(("go", "lose", "big", "lose"))["verdict"] == core.NOT_GO_EARLY
+    assert fut(("lose", "lose", "nan"))["verdict"] == "UNDEFINED"
+    assert fut(("big", "small", "big", "small", "lose")) is None         # pooled extremes and one loss: still open
+    if "night" in need:
+        assert fut(("night",))["verdict"] == core.NOT_GO_EARLY and "needs >= 6 of 6" in fut(("night",))["summary"]
+
+
+@pytest.mark.parametrize("name", sorted(REAL))
+def test_real_spec_futility_reads_units_like_the_delegated_score_and_refuses_mixed_ones(name, tmp_path):
+    """The bundles the property test feeds are what the spec's own delegated verdict scores to the same word, and a
+    scored unit that the harness's instrument check would refuse (another commit) or an incomplete seed never fires."""
+    T, TM, spec, vfn, edits, recs, bundle, pick = _real(name, tmp_path)
+    seeds = list(T.SEEDS)
+    for assign in ({s: "go" for s in seeds}, {**{s: "go" for s in seeds}, seeds[1]: "nan"},
+                   {**{s: "go" for s in seeds}, seeds[0]: "lose", seeds[2]: "lose"}):
+        got = spec.mod.verdict({s: bundle(assign, s) for s in seeds}, pick, {"res": str(tmp_path / "res")})["verdict"]
+        assert got == vfn(T, TM, recs(assign))["verdict"]
+    a = {s: "go" for s in seeds}
+    a[seeds[0]] = "nan"
+    good = {s: bundle(a, s) for s in seeds[:2]}
+    assert spec.mod.futility(good, pick, {}, seeds)["verdict"] == "UNDEFINED"
+    assert "scored seeds [42, 43]" in spec.mod.futility(good, pick, {}, seeds)["summary"]
+    mixed = _copy.deepcopy(good)
+    next(iter(mixed[seeds[1]]["units"].values()))["commit"] = "zzz"
+    assert spec.mod.futility(mixed, pick, {}, seeds) is None
+    part = _copy.deepcopy(good)
+    part[seeds[1]]["units"].pop(next(iter(part[seeds[1]]["units"])))
+    assert spec.mod.futility(part, pick, {}, seeds) is None
+    assert spec.mod.futility(good, pick, {}, seeds[:3]) is None          # seeds that are not the harness's six

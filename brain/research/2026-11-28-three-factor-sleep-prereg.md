@@ -264,3 +264,13 @@ Reads of arXiv 2305.17333 (MeZO, whole text), 2404.08080 (MeZO-SVRG, main text t
   read"). Scaffold rows added to SCAFFOLDS.md. No blocking item remains: REGISTERED 2026-11-28, specs REGISTERED. Freeze
   the repo and its COMMIT from 0.1B dev through its score. Before 0.4B dev, set the 04b memcap from the 0.4B smoke's
   peak RSS and check the pool can hold about 21 h per seed.
+
+## Amendment E1 (engine early stop, before any six-seed data)
+- 2026-11-28, before any six-seed unit of either scale exists. The engine's six-seed stage may stop with
+  NOT-GO-EARLY when GO-TF is already impossible on the per-seed count clauses: (b) three_factor > tf_shuffled, or >
+  tf_wrong_sign, lost (tie included) on 2 scored seeds (the clause needs 5 of 6), or c_night failed on 1 scored seed
+  (it needs 6 of 6). Pooled and mean clauses never trigger it. An exactly fixed UNDEFINED (a non-finite gated value or
+  a failed core engagement gate on a scored seed) still stops as UNDEFINED-EARLY first.
+- NOT-GO-EARLY means only "cannot pass": it never claims NEGATIVE or KILL (which fail word the full six would give is
+  not decided), and it never chains to 0.4B. Registered bars, clauses, order and the decision table are unchanged.
+  Code: `tools/engine/specs/three_factor_sleep.py` `futility`, `tools/engine/core.py` (NOT_GO_EARLY).
