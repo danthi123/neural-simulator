@@ -577,11 +577,11 @@ def test_engine_specs_render_chain_and_are_registered():
 
 
 def test_engine_lowlr_spec_is_a_draft_copy_with_only_the_t2_grid():
-    """Amendment T2's spec: DRAFT (needs a fresh skeptic APPROVE), the 01b spec with only the dev grid (and the data
+    """Amendment T2's spec: REGISTERED after the fresh skeptic APPROVE (2026-11-28), the 01b spec with only the dev grid (and the data
     directory) changed: the same module, pick, verdict, model, seeds, ref job, smoke and memcap; the ladder has no chain."""
     from tools.engine import core
     a, n = core.Spec.find("three_factor_sleep_01b"), core.Spec.find("three_factor_sleep_01b_lowlr")
-    assert n.status == "DRAFT" and n.question == a.question and n.prereg == a.prereg
+    assert n.status == "REGISTERED" and n.question == a.question and n.prereg == a.prereg
     for k in ("module", "pick", "verdict", "model", "seeds", "dev_seed", "smoke", "memory_gb", "requires"):
         assert getattr(n, k) == getattr(a, k), k
     assert n.cmd == a.cmd.replace("three_factor_sleep_01b/", "three_factor_sleep_01b_lowlr/") != a.cmd

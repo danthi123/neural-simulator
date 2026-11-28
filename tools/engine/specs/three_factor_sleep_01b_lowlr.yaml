@@ -15,7 +15,7 @@ name: three_factor_sleep_01b_lowlr
 question: "Does reward-gated perturbation on the adapters' rank units (three-factor, forward-only) store told facts (0.1B then 0.4B)?"
 prereg: brain/research/2026-11-28-three-factor-sleep-prereg.md
 requires_local: [brain/research/2026-11-28-three-factor-sleep-prereg.md, brain/experiments/results/2026-11-28-three-factor-01b-read.md]
-status: DRAFT                     # Amendment T2 is PROPOSED; DRAFT until a fresh skeptic APPROVE is recorded in the prereg
+status: REGISTERED                # Amendment T2: fresh skeptic APPROVE-WITH-CHANGES recorded in the prereg (2026-11-28)
 module: three_factor_sleep.py
 pick: pick
 verdict: verdict

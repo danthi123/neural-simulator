@@ -85,8 +85,8 @@ GATED = ("recall", "false_recall", "generic_kl", "heldout_kl")
 REF_ARMS = ("gradient", "gradient_rank", "no_sleep")
 DEV_LRS = (3e-5, 1e-4, 3e-4)
 DEV_SIGMAS = (0.01, 0.03, 0.1)
-# Amendment T2 (prereg; after the 0.1B dev NEGATIVE-DEV, PROPOSED, needs a fresh skeptic APPROVE before any run): a
-# low-lr dev grid that brackets the knee the 01b read located (about 1e-7 to 3e-7; E0 sat 100-1000x above it), the same
+# Amendment T2 (prereg; after the 0.1B dev NEGATIVE-DEV; APPROVED 2026-11-28 by a fresh skeptic, with changes): a
+# low-lr dev grid that brackets the knee the 01b read located (model: best night about 2e-7 to 1e-6, knee about 3e-7 to 2e-6, good to ~10x; E0 sat about 30-1000x above it), the same
 # sigmas, rules and bars. The pick accepts exactly one registered grid (E0 or T2) and records which; any other cell set
 # still refuses. E0 runs are unchanged. Read: brain/experiments/results/2026-11-28-three-factor-01b-read.md.
 T2_LRS = (1e-7, 3e-7, 1e-6)   # brackets both knee models in the 01b read (cos_probe256, night_model_c)

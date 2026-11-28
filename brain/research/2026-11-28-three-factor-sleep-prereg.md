@@ -275,7 +275,7 @@ Reads of arXiv 2305.17333 (MeZO, whole text), 2404.08080 (MeZO-SVRG, main text t
   not decided), and it never chains to 0.4B. Registered bars, clauses, order and the decision table are unchanged.
   Code: `tools/engine/specs/three_factor_sleep.py` `futility`, `tools/engine/core.py` (NOT_GO_EARLY).
 
-## Amendment T2 (after the dev NEGATIVE, proposed; needs a fresh skeptic APPROVE before any run)
+## Amendment T2 (after the dev NEGATIVE; fresh skeptic APPROVE-WITH-CHANGES 2026-11-28, changes applied: REGISTERED)
 - **Disclosed as post-failure.** Written 2026-11-28 after the 0.1B dev (seed 7) came back NEGATIVE-DEV (`verdict.json`;
   harness word KILL-DEV, all 9 cells killed). No six-seed unit exists at either scale. Read:
   `brain/experiments/results/2026-11-28-three-factor-01b-read.md`.
@@ -313,6 +313,17 @@ Reads of arXiv 2305.17333 (MeZO, whole text), 2404.08080 (MeZO-SVRG, main text t
   grid, the data directory and the ladder changed (tested). Flip to REGISTERED only after the APPROVE is recorded here.
 - **Cost.** 10 jobs, about 9 x 50 min of pool CPU plus the ref job. A cut to fewer cells was considered: the pick's
   9-cell whitelist and the sigma check at the new operating point (sigma was flat in E0, far above the knee) keep 9.
+- **What each outcome decides (added at the fresh review).** The model puts replay end above 1.0 at every lr in the
+  grid, so a KILL-DEV confirms the prediction and adds little beyond it; it is a verdict on this grid and budget (the
+  knee is good to about 10x), not on reward-gated learning. KILL-DEV: the method is not retired on the model prediction
+  alone; the research gate, then the KILL row's one SVRG amendment, go next. PICKED: six seeds at 0.1B only; even a
+  six-seed GO-TF there does not meet the 12-12 gate, which needs 0.4B through its own amendment and spec.
+  NEGATIVE-DEV / UNDEFINED-DEV / HOLD-DEV: as the decision table. Pool units record no model hash: the match to the
+  workstation probes rests on the file name and the objective at A = 0 (2.6089589 local vs 2.6089585 pool).
+- **Fresh skeptic (2026-11-28, sonnet): APPROVE-WITH-CHANGES.** No manufactured pass (tiny-lr cells fail the recall bar
+  of 2 of 12); rules diffed unchanged against 71b6e990; no chain; knee derived from the recorded c, not guessed; 59 tests
+  pass. Changes applied: the harness comment matches this section, the per-outcome line above, the KILL-confirms-the-
+  prediction line, the spec flipped to REGISTERED, the model-hash caveat. Registered for running.
 - **Skeptic review:** 2026-11-28, APPROVE-WITH-CHANGES on the first draft. Fixed: c at A = 0 measured (M = 256), knee
   stated to an order of magnitude, model labelled, provenance and G-cache hash recorded, ladder chain removed, lever
   count stated, one T2 kill test added. The grid and prediction changed with the c measurement, so a fresh APPROVE is
