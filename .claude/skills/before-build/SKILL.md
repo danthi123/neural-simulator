@@ -13,6 +13,10 @@ Answer in one line each, in HANDOFF or the prereg, BEFORE any build or launch:
   (e.g. a gradient arm that already succeeds) being studied before new rules are invented?
 - Predicted outcome and what changes per outcome: if failure is predicted (>= 70%) and no decision depends on it, do not
   run it (the engine `decision:` gate enforces this for specs).
+- Novelty (owner 11-28, recurring): name the closest existing method in the literature (search, not memory) and why it
+  falls short; the candidate must use something this system has that standard ML lacks (a lived day, sleep cycles,
+  hippocampal episodes, the brain's own predictions or affect). A re-labelled known recipe is plumbing, not a wall fix.
+  Also check whether the wall itself is a known finding in the field (it often is) before diagnosing it from scratch.
 Two tiers: EXPLORE (status EXPLORE: no prereg, no skeptic, minutes per job, many parallel variants, never claimed) and
 CONFIRM (full rigor below) only for a large exploratory effect.
 
