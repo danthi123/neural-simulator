@@ -963,3 +963,73 @@ def test_engine_pick_and_verdict_delegate_to_the_harness(tmp_path):
     assert v["verdict"] == "GO-KV" and "failed clauses []" in v["summary"]
     del six[42]
     assert m.verdict(six, {"harness_pick": dict(p["harness_pick"])}, {"res": str(tmp_path / "res")})["verdict"] == "ERROR"
+
+
+# ------------------------------------------------------------------ form-gate engine spec (kv_write_formgate_01b)
+def _fg_dev(gv_recalls=(1, 3), grad_recall=5, gv_end=1.0, drop=None, **over):
+    """The 3 form-gate dev jobs as engine bundles: {job: {"units": {file: unit}}}."""
+    import os.path as op
+    dev = {"ref": {"units": {}}}
+    for arm in T.REF_ARMS:
+        r = {**REF[arm], "answer_logprob": -6.0, **({"recall": grad_recall} if arm == "gradient" else {})}
+        dev["ref"]["units"][op.basename(T.unit_path("/x", "ref", 7, arm))] = _unit("ref", 7, arm, r)
+    for ly, rc in zip(T.DEV_LAYERS, gv_recalls):
+        tag = "gv_l{}_w1".format("".join(str(x) for x in ly))
+        u = _unit(tag, 7, "kv_grad_value", {"recall": rc, "generic_kl": 0.02, "heldout_kl_dev": 0.03,
+                                             "answer_logprob": -2.0, "adapter_norm": 1.0},
+                  _eng_kv(back=900, end=gv_end), **{"layers": list(ly), "window": 1, "shrink": 1.0, **over})
+        dev[tag] = {"units": {op.basename(T.unit_path("/x", tag, 7, "kv_grad_value")): u}}
+    if drop:
+        del dev[drop]
+    return dev
+
+
+def test_formgate_engine_spec_renders_is_draft_and_runs_the_three_gate_jobs():
+    from tools.engine import core
+    a = core.Spec.find("kv_write_formgate_01b")
+    b = core.Spec.find("kv_write_01b")
+    assert a.status == "DRAFT" and a.todo() is None and a.prereg == b.prereg and a.model == b.model
+    assert "{model}" in a.cmd and a.dev_seed == 7 and a.smoke["params"].startswith("--arms gradient,kv_grad_value ")
+    assert set(a.dev_grid) == {"ref", "gv_l045_w1", "gv_l45_w1"}
+    for k, p in a.dev_grid.items():
+        assert p == b.dev_grid[k], k                                          # the same jobs as the 12-cell spec's
+    assert not a.ladder and a.pick == "pick" and a.memory_gb == 6
+    for v in ("PROCEED", "FORM-LIMIT-DEV", "UNDEFINED-DEV", "HOLD-DEV", "GO", "ERROR"):
+        assert a.next_for(v) is None, v                                      # no chaining from the form gate
+    c = a.render(7, a.dev_grid["gv_l45_w1"], "/o.json", commit="c" * 12, job="gv_l45_w1")
+    assert "kv_write_formgate_01b/cccccccccccc/gv_l45_w1" in c and "-m brain.experiments.kv_write run" in c
+
+
+@pytest.mark.parametrize("kw,want", [
+    ({}, "PROCEED"),                                                          # bar 2.5, one gv layer set reaches 3
+    ({"gv_recalls": (1, 2)}, "FORM-LIMIT-DEV"),
+    ({"grad_recall": 1}, "UNDEFINED-DEV"),                                    # harness: dev gradient recall < 2
+    ({"gv_end": 9.5}, "UNDEFINED-DEV"),                                       # harness: a gv night that did not engage
+    ({"drop": "gv_l45_w1"}, "UNDEFINED-DEV"),                                 # precondition: a job is missing
+    ({"facts": "bank"}, "UNDEFINED-DEV"),                                     # precondition: not the dev facts
+    ({"shrink": 10.0}, "UNDEFINED-DEV"),                                      # precondition: knob not the registered one
+])
+def test_formgate_delegate_maps_the_harness_outcome(tmp_path, kw, want):
+    from tools.engine.specs import kv_write_formgate as m
+    p = m.pick(_fg_dev(**kw), {"res": str(tmp_path), "spec": "kv_write_formgate_01b", "commit": "abc"})
+    assert set(p) == {"stop", "form_gate"} and "params" not in p              # never a six-seed stage
+    fg = json.load(open(tmp_path / "form_gate.json"))
+    assert fg["verdict"] == p["form_gate"]["verdict"] == want and p["stop"].startswith(f"FORM GATE {want}:")
+    assert fg["preconditions"] and fg["disabled_processes"]
+    if want != "UNDEFINED-DEV":
+        assert fg["preconditions_status"] != "UNDEFINED" and fg["harness"]["verdict"] == want
+        assert fg["harness"]["floor"] == 2.5
+    hook = m.preconditions({"pick": p}, {})
+    assert hook and all(n.startswith("form gate: ") for n, _, _ in hook)
+
+
+def test_formgate_delegate_refusal_and_commit_mismatch_are_undefined(tmp_path):
+    from tools.engine.specs import kv_write_formgate as m
+    dev = _fg_dev()
+    for u in dev["ref"]["units"].values():
+        u["arm"] = "kv"                                                       # no ref units: the harness refuses
+    assert m.form_gate(dev, {"res": str(tmp_path / "a")})["verdict"] == "UNDEFINED-DEV"
+    assert "refused" in json.load(open(tmp_path / "a" / "form_gate.json"))["why"]
+    r = m.form_gate(_fg_dev(), {"res": str(tmp_path / "b"), "commit": "zzz999"})
+    assert r["verdict"] == "UNDEFINED-DEV" and r["harness"]["verdict"] == "PROCEED"   # units from another commit
+    assert m.verdict({}, {}, {})["verdict"] == "ERROR"

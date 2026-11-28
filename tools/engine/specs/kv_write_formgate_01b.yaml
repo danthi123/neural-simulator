@@ -1,0 +1,51 @@
+# Key-value write FORM GATE at 01b, brain/research/2026-11-28-kv-write-prereg-DRAFT.md "Run order" step 2 (DRAFT
+# 2026-11-28; pre-data review pending; no pool run has been made). Harness: brain/experiments/kv_write.py.
+# The cheap first rung: 3 jobs on seed 7 with the fixed dev facts, read by the harness's own `kv_write formgate`:
+#   ref        = no_sleep + gradient (the recall bar)
+#   gv_l045_w1 = kv_grad_value (backprop value at the kv keys), layers 0,4,5
+#   gv_l45_w1  = kv_grad_value, layers 4,5
+# The job params are the same strings as kv_write_01b.yaml's dev grid, so the units can be reused there (same tags).
+# pick = kv_write_formgate.pick: PROCEED / FORM-LIMIT-DEV / UNDEFINED-DEV, with a preconditions block, written to
+# form_gate.json. It always stops the chain (engine word HOLD-DEV, the form-gate word in the summary): there is no
+# six-seed stage and no ladder. After a PROCEED the 12-cell grid (kv_write_01b) is launched by hand after review.
+# smoke = one gradient night of 24 steps and one kv_grad_value night on layers 4,5 (the two form-gate arm kinds).
+name: kv_write_formgate_01b
+question: "Can any value written at the telling's own positions (found by backprop) give recall at the question (0.1B form gate)?"
+prereg: brain/research/2026-11-28-kv-write-prereg-DRAFT.md
+requires_local: [brain/research/2026-11-28-kv-write-prereg-DRAFT.md]
+status: DRAFT                     # pre-data review pending; the engine refuses a DRAFT spec without --allow-draft
+module: kv_write_formgate.py
+pick: pick
+verdict: verdict
+model: rwkv7-g1d-0.1b-20260129-ctx8192.pth
+smoke: {seed: 7, params: "--arms gradient,kv_grad_value --layers 4,5 --window 1 --shrink 1 --steps 24 --tag smoke"}
+cmd: >-
+  D=$HOME/brain-lane/engine/data/kv_write_formgate_01b/{commit}/{job}; mkdir -p $D &&
+  "$PY" -u -m brain.experiments.kv_write run --model {model} --seed {seed} --device {device} {params} --out-dir $D
+  > $D/run.log 2>&1 && "$PY" -m tools.engine.bundle $D {out} --glob '*.json'
+dev_seed: 7
+dev_grid:
+  ref: "--arms no_sleep,gradient --tag ref"
+  gv_l045_w1: "--arms kv_grad_value --layers 0,4,5 --window 1 --shrink 1 --tag gv_l045_w1"
+  gv_l45_w1: "--arms kv_grad_value --layers 4,5 --window 1 --shrink 1 --tag gv_l45_w1"
+seeds: [7]                        # never run: pick always stops before the six stage (the engine needs one seed listed)
+# The dry-run's 'pick -> six seeds [7]' line is inert: pick always returns stop, so no six-seed job is made.
+memory_gb: 6                      # UNMEASURED on a pool node; see the local CPU note below. The real smoke's peak sets the cap
+# Local CPU note (11-28, this workstation, CPU, memcap 6, a shared busy machine; a probe, not a result): one telling of
+# seed 7, a gradient night of 2 steps, then a kv_grad_value night on layers 0,4,5 with 2 Adam steps, no read-out.
+# tools.engine.peak_rss: max RSS 3212296 kB (3.06 GiB), wall 16:17, exit 0. The model load alone was 1.73 GiB. The full
+# 12-telling job with its read-out is not measured. 6 GB is kept; the engine's smoke rule ceil(1.3 x peak + 1) gives 5.
+# Wall time: UNMEASURED. The local probe above is no estimate (1 telling, 2 steps, load 30 to 50 on this machine):
+# its gradient night took 275 s and its kv_grad_value night 973 s (run2.log of the probe). A real job is much bigger.
+# ref runs the gradient arm at the run default --steps 240 on 12 tellings, plus the read-out. In kv_grad_value the
+# --steps value sets only the forward budget; its cost is GV_STEPS = 25 Adam steps per target and layer
+# (kv_write.py grad_value), so it grows with tellings x targets x layers, not with --steps.
+# Jobs run detached (nohup setsid in core.launch), so the 900 s timeout of Node.sh bounds only the ssh calls, not a job.
+# Rule: run the engine smoke (24 steps) first. The engine logs its peak RSS and wall. Base the job time and node-hours
+# estimate on that smoke wall, written here, before the dev jobs launch.
+requires: [brain-lane/models/rwkv7-g1d-0.1b-20260129-ctx8192.pth]
+# Before launch: stage the 0.1B weights on every pool node (still open; the engine refuses a node that lacks them).
+# Quote the host and peak RSS from the smoke bundle (tools/where_ran.py on it), not from the local probe above.
+# After the run: read the engagement fields of each gv unit from form_gate.json. A missing or unengaged gv unit is
+# UNDEFINED-DEV, never a FORM-LIMIT.
+# No ladder: PROCEED is reported, not chained. The 12-cell grid (kv_write_01b) is launched by hand after review.

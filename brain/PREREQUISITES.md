@@ -49,6 +49,13 @@ In brain/: missing: varied replay (paraphrase/recombination; runs in progress), 
 Readiness: PARTIAL. Informative: hippocampus-off recall vs no-sleep and shuffled arms, relative to the cortex's own in-context ceiling (0.1B 6/12, 0.4B 11/12). Expected failure: reworded-question recall from single-form replay at 0.1B (knowledge stated once is hard for small LMs to extract).
 Scale note: operating points did not survive a scale change in the old track (record brief A3.6); derive gain per model size on dev data.
 11-03 final: 12-fact live-brain test (`results/2026-11-03-live-brain-12facts.md`, six seeds, 0.1B, strict scorer): intact+sleep 6.5/12, intact no-sleep 6.33, hippocampus off after sleep 5.5, hippocampus and adapters off 0.17, shuffled 0. Sleep adds paraphrase (+1.67) but not recall over no-sleep, and adds false recall (3.0 vs 2.0 of 4). The 3-fact smoke, re-scored with the correct-perspective scorer, is 8/18 hippocampus off and covers 2 of 3 facts (sister 5/6 seeds, cat 3/6, Volvo never). Recorded negative for 'sleep helps recall in the live brain at 0.1B'; the consolidated trace is real (lesion changes the reply).
+11-28 key-value write (prereg `brain/research/2026-11-28-kv-write-prereg-DRAFT.md`, DRAFT; no run yet). What it needs:
+In brain/: missing: replay cue form. Have the stored telling text; missing the question, or a brain-made cue (host-templated cues are forbidden). Readiness: NOT-READY. A form-limit NEGATIVE (FORM-LIMIT-DEV at the form gate) is the expected failure of this missing piece.
+In brain/: missing: credit map at 0.4B. Have T0 at 0.1B (layers 0, 4, 5); missing T0 at 0.4B, so `kv_write_04b.yaml` is not written. Readiness for 0.4B: NOT-READY (one pool-day with the existing harness).
+In brain/: code-substitute: decorrelated keys = a matrix inverse of the keep covariance and of the key Gram matrix; missing an online anti-Hebbian lateral circuit (same stand-in as local rule v2).
+In brain/: code-substitute: surprise signal and third factor computed by the host (surprisal, the search's "did it get better" scalar); `modulators.py` is not built.
+In brain/: code-substitute: reinstated context = a second reading arranged by the host; missing hippocampal reinstatement of the episode during replay.
+In brain/: missing (kv write fixture): ordinary-activity statistics beyond three keep texts (the K-P keep bank is not used there); a fact bank large enough for six disjoint verdict draws (36 held-out rows give overlapping draws); a defined second night on top of the first (the write starts from zero); a six-seed gradient reference and forward cost at 1.5B.
 
 ## Memory selection (pattern completion and separation)
 Biology:
