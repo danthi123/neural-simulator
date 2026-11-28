@@ -1,0 +1,5 @@
+# Fresh-state refusal probe (brain/experiments/fresh_refusal_probe.py; record brain/experiments/results/2026-11-28-kp-cost-diagnosis.md).
+# One job, one instance, forward-only. Needs, uploaded by AWS_BRAIN_UPLOAD (see the launch command in the ship list):
+#   ~/brainv2/work/freshref/{KP,B}_s<seed>/ (the night-15 trunk homes) and ~/brainv2/work/freshref/inputs/inputs_s<seed>.json.
+# Units land in ~/brainv2/results/freshref_units/ (one json per condition x seed x retrieval, resumable); freshref.json is written when all 24 are done.
+freshref brain.experiments.fresh_refusal_probe run --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --home-root ../work/freshref --inputs-dir ../work/freshref/inputs --seeds 42,43,44,101
