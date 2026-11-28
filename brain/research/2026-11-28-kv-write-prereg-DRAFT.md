@@ -390,3 +390,21 @@ decorrelation. It is forward-only. It is not synapse-local.
    Nothing here flips a default. If a GO ever leads to a flip, `tools/answer_rate.py` in paired mode on the packet's
    own probes is required first; writes at "User:" positions could raise "I don't know" answers.
 5. Seconds per forward, peak memory and the gradient reference's recall on drawn facts: all unmeasured.
+
+## Decision (2026-11-28 14:00 UTC): CLOSED at 0.1B before the grid; not registered
+- **Form gate (engine, pool41/42, commit 879e112dd, dev seed 7, fixed facts):** PROCEED at the bar exactly. no_sleep recall 0,
+  gradient 3, bar max(1.5, 0 + 2) = 2; both backprop-value units recall 2 of 12 (the same two items, rows 10 and 11), false
+  recall 0 and 1, generic KL about 0.01, answer NLL 6.20 -> 1.50, told-text top-1 23/36. Files:
+  `_scratch/wt-eng-kv_formgate/brain/experiments/results/kv_write_formgate_01b/` (hosts node-dl4g243 and node-dl5d243 from
+  each unit's `host` field; `tools/where_ran.py` reads none).
+- **Registration review (fresh sonnet): REJECT as it stands.** The write form's own ceiling (a perfect, backprop-found value)
+  sits at the bar, the forward-only arm must match it on 5 of 6 bank-fact seeds (reviewer: GO about 3%), the kv arm never
+  ran on a pool node, and the gate-fit question was open.
+- **Gate-fit ruling (Claude, delegated):** a closed-form ridge solve over the night's keys is not a synapse-local,
+  biology-style rule, so a GO-KV would not meet the 12-12 decision gate (`brain/ARCHITECTURE.md` section 4) by itself; it
+  would show only that the write form can store, and the solve would still need a local replacement.
+- **So:** the 12-cell grid and six seeds are not run. Banked: at 0.1B a rank-limited residual write at the telling's own
+  positions reaches recall 2 of 12 even with a perfect value; the told text is stored (NLL 6.20 -> 1.50) but the question
+  barely retrieves it. That is the form limit the prereg predicted (replay cue form: questions are not stored;
+  PREREQUISITES 'Sleep consolidation', NOT-READY). A verdict on this write form at this scale, not on key-value memory.
+- **Next for the gate:** the method list goes to the Fable rescope of the 12-12 gate (after the three-factor T2 result).
