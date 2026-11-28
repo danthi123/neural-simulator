@@ -34,6 +34,7 @@ class DiagTwin(SpikingTwin):
     iso = None             # dict to fill with isolated per-layer stats (or None)
     rec = None             # dict site -> {"hist": 9 ints, "u": tensor (only for KEEP sites)}
     keep_u = False
+    iso_variants = None    # names of the isolated variants to run (None: all); the A2 parity case runs two
 
     def _q(self, name, x):
         if self.rec is not None and self.spikes and name in self.sites and self._calib is None:
@@ -154,6 +155,8 @@ class DiagTwin(SpikingTwin):
                     "fused_bf16in": lambda: self._k_fla("fused", r, logw, k, v, kk, a, S, torch.bfloat16)[0],
                     "loop64": lambda: self._k_loop64(B, T, H, N, r, logw, k, v, kk, a, S)[0]}
         for name, fn in variants.items():
+            if self.iso_variants is not None and name not in self.iso_variants:
+                continue
             yv = fn().to(dtype)
             d = yv.double() - yr
             pos = torch.arange(T, device=d.device)
