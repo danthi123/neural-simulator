@@ -1,5 +1,20 @@
 # Fresh-state refusal probe (brain/experiments/fresh_refusal_probe.py; record brain/experiments/results/2026-11-28-kp-cost-diagnosis.md).
-# One job, one instance, forward-only. Needs, uploaded by AWS_BRAIN_UPLOAD (see the launch command in the ship list):
-#   ~/brainv2/work/freshref/{KP,B}_s<seed>/ (the night-15 trunk homes) and ~/brainv2/work/freshref/inputs/inputs_s<seed>.json.
-# Units land in ~/brainv2/results/freshref_units/ (one json per condition x seed x retrieval, resumable); freshref.json is written when all 24 are done.
-freshref brain.experiments.fresh_refusal_probe run --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --home-root ../work/freshref --inputs-dir ../work/freshref/inputs --seeds 42,43,44,101
+# TEMPLATE, one job per seed, one g5 per seed (forward-only). {seed} is substituted by the launch loop below.
+# Per seed it needs (uploaded by AWS_BRAIN_UPLOAD; only that seed's two night-15 trunks and its inputs):
+#   ~/brainv2/work/freshref/{KP,B}_s<seed>/ and ~/brainv2/work/freshref/inputs/inputs_s<seed>.json.
+# Units (5 per seed: pretrained/off, B/off, B/intact, KP/off, KP/intact) land in ~/brainv2/results/freshref_s<seed>_units/
+# (resumable); freshref_s<seed>.json is written when all 5 are done. Decoding = the lives' sampler (T 1.0, top_p 0.3, 120 tokens);
+# add --greedy for the old behaviour. Each unit = all 15 nightly batteries (298 rows) x (fresh + running) passes.
+# Time per seed on one A10G: ~75 min if decode cost matched the first greedy/24-token run (measured 40-72 s per 20-row
+# unit x 14.9 rows), up to ~150 min with 120-token replies; plan 2 h, cost about $2-3 per seed.
+#
+# Launch (from the checkout holding this file; AWS_AMI/spend gates as for the other packets), per seed:
+#   AWS=/home/dant123/Projects/sim/_scratch/wt-test2/_scratch/brainv2/aws
+#   for S in 42 43 44 101; do
+#     J=_scratch/brainv2/jobs/freshref_s$S.txt; mkdir -p $(dirname $J); sed "s/{seed}/$S/g" brain/experiments/jobs/2026-11-28-aws-fresh-refusal.txt > $J
+#     UP=$(.venv/bin/python -m brain.experiments.fresh_refusal_probe prep --aws $AWS --seeds $S --inputs-dir _scratch/brainv2/freshref_inputs | tail -1)
+#     AWS_BRAIN_MAX_MIN=240 AWS_BRAIN_UPLOAD="$UP" bash tools/aws_brain_batch.sh launch $J g5.xlarge
+#   done
+# (prep prints the weights-load banner first; the last line is the upload string.) Launch one seed at a time, or all four
+# in parallel if the spend cap allows. After `pull`: python -m brain.experiments.fresh_refusal_probe summary --out-dir <dir with all unit_*.json>
+freshref_s{seed} brain.experiments.fresh_refusal_probe run --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --home-root ../work/freshref --inputs-dir ../work/freshref/inputs --seeds {seed}
