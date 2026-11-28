@@ -5,6 +5,17 @@ description: Use BEFORE building, probing or testing anything (mechanism, runner
 # before-build: find what we already know, then build
 
 Each `(...)` names the incident behind a step; read it only when you need the why.
+## 0. Step back first (owner 11-28: "our workflow is fundamentally flawed in how we're approaching surpassing walls")
+Answer in one line each, in HANDOFF or the prereg, BEFORE any build or launch:
+- What is the biggest wall now, and its root-cause hypothesis (one sentence, from data)?
+- Does this task attack that root cause, or a symptom / a new method on the same failed layer?
+- What is the fastest test that would change the next step (minutes, EXPLORE tier), and is a working reference
+  (e.g. a gradient arm that already succeeds) being studied before new rules are invented?
+- Predicted outcome and what changes per outcome: if failure is predicted (>= 70%) and no decision depends on it, do not
+  run it (the engine `decision:` gate enforces this for specs).
+Two tiers: EXPLORE (status EXPLORE: no prereg, no skeptic, minutes per job, many parallel variants, never claimed) and
+CONFIRM (full rigor below) only for a large exploratory effect.
+
 ## 1. Record (about 1 minute)
 - `bash tools/before_you_build.sh "<topic in one line>"` (searches findings, catalog and docs). Exit 4 = stale corpus:
   run `bash tools/w_follow.sh` first, never search an old tree (FAILURE_LOG 2026-10-21, 15 days stale).
