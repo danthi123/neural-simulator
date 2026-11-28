@@ -26,6 +26,7 @@ checkpoint, one eval unit) is written atomically (tmp + os.replace) and skipped 
   BRAIN_ALLOW_W3090=1 python -m brain.experiments.spiking_twin_e1 eval  --arm a --seed 7 --out-dir D
   python -m brain.experiments.spiking_twin_e1 score --out-dir D [--seeds 42,43,44,100,101,102]
   python -m brain.experiments.spiking_twin_e1 estimate [--tok-per-s 25000]
+  python -m brain.experiments.spiking_twin_e1 s3a3 --json run/parity/teacher_on_train.json   (re-score parity S3, A3)
 """
 from __future__ import annotations
 
@@ -431,6 +432,96 @@ def train(arm, seed, out_dir, device="cuda", precision="bf16", max_steps=None, c
     return rec
 
 
+# ---------------------------------------------------------------------------------------------------- parity S3, A3
+# Kernel parity S3 under amendment A3 (prereg section 7 item 1; written 2026-11-28, revised after the first skeptic
+# review, before any A3 data). The GPU test (brain/tests/test_spiking_twin_fla.py, BRAIN_S3_A3=1) runs the S3 training
+# case once per seed below and hands the per-step losses to s3_a3_verdict. Without BRAIN_S3_A3 the test keeps the A1
+# rule (one seed, 7). Off by default. The rule is an equivalence test (TOST): the CI of mean D must lie inside +-cap.
+S3_A3_SEEDS = (8, 9, 10, 11, 12, 13)   # look 1; fixed before any A3 data; seed 7 (A1, run 3's recorded miss) not reused
+S3_A3_EXT_SEEDS = (14, 15, 16, 17, 18, 19)   # look 2, the one registered extension: run only if look 1 is undecided
+S3_A3_LAST = 10                        # the A1 statistic: mean loss over the last 10 of the 50 steps
+S3_A3_CAP = 0.03                       # loss units (KL nats + 0.5 x rel. hidden MSE): A2's cap, 10% of the 0.3 nat gap
+S3_A3_T_EQ = {1: 2.0150483733330233,   # look 1: scipy.stats.t.ppf(0.95, df 5), the 90% CI (TOST at 5% per side)
+              2: 2.200985160091639}    # look 2: t.ppf(0.975, df 11), a 95% CI (stricter: two looks)
+S3_A3_T95 = {1: 2.5705818356363146,    # the 95% CI used only to record a resolved offset (not a pass condition)
+             2: 2.200985160091639}
+S3_A3_ABS_X = 1.5                      # mean |d loss| per step: the A1 multiplier on the floor, seed-averaged
+
+
+def s3_a3_verdict(runs, last=S3_A3_LAST, cap=S3_A3_CAP, abs_x=S3_A3_ABS_X):
+    """A3 rule. runs = {seed: {"loop_fp32": [...], "loop_bf16": [...], "fla_bf16": [...]}}, per-step training losses
+    of the same 50-step train() at that seed. The seed is the independent item (own batches, calibration and torch
+    seed). Per seed: D = mean(fla_bf16[-last:]) - mean(loop_bf16[-last:]) (signed) and the floor
+    F = mean(loop_bf16[-last:]) - mean(loop_fp32[-last:]). The seeds must be exactly look 1 (S3_A3_SEEDS) or look 2
+    (S3_A3_SEEDS + S3_A3_EXT_SEEDS); no other set can be scored. Decision:
+      fail   if (c) the seed-mean of mean|fla_bf16 - loop_bf16| per step > abs_x x the seed-mean of
+             mean|loop_bf16 - loop_fp32| (a coarse noise guard), or the equivalence CI lies wholly outside +-cap,
+             or (look 2 only) |mean D| > cap;
+      pass   if (c) holds and the equivalence CI (S3_A3_T_EQ[look]) lies inside [-cap, +cap];
+      extend (look 1 only) otherwise: run the six extension seeds and score all twelve as look 2;
+      not_shown (look 2 only) otherwise: |mean D| <= cap but the CI is too wide to show it. No pass; the per-layer
+             diagnosis runs and the owner decides (prereg 7.1 A3).
+    A 95% CI that excludes 0 on a pass is recorded as a resolved offset (information, not a fail). The A1 per-seed
+    reads are recorded, not asserted."""
+    keys = sorted(int(s) for s in runs)
+    if keys == sorted(S3_A3_SEEDS):
+        look = 1
+    elif keys == sorted(S3_A3_SEEDS + S3_A3_EXT_SEEDS):
+        look = 2
+    else:
+        raise ValueError(f"A3 needs exactly the registered seeds {sorted(S3_A3_SEEDS)} (look 1) or those plus "
+                         f"{sorted(S3_A3_EXT_SEEDS)} (look 2), got {keys}")
+    per = {}
+    for s in keys:
+        r = runs[s] if s in runs else runs[str(s)]
+        l32, l16, lf = (list(map(float, r[k])) for k in ("loop_fp32", "loop_bf16", "fla_bf16"))
+        if not len(l32) == len(l16) == len(lf) >= last or not all(math.isfinite(x) for x in l32 + l16 + lf):
+            raise ValueError(f"seed {s}: loss sequences must be finite, of equal length >= {last}")
+        tail = lambda x: sum(x[-last:]) / last
+        d, f = tail(lf) - tail(l16), tail(l16) - tail(l32)
+        ma = sum(abs(a - b) for a, b in zip(lf, l16)) / len(lf)
+        fa = sum(abs(a - b) for a, b in zip(l16, l32)) / len(l16)
+        per[s] = {"d_last": d, "floor_last": f, "mean_abs": ma, "floor_mean_abs": fa,
+                  "a1_last10_pass": abs(d) <= max(1.5 * abs(f), 1e-5), "a1_mean_abs_pass": ma <= max(1.5 * fa, 1e-5)}
+    n = len(per)
+    ds = [p["d_last"] for p in per.values()]
+    mean = sum(ds) / n
+    sd = math.sqrt(sum((x - mean) ** 2 for x in ds) / (n - 1))
+    se = sd / math.sqrt(n)
+    teq, t95 = S3_A3_T_EQ[look], S3_A3_T95[look]
+    lo, hi = mean - teq * se, mean + teq * se
+    lo95, hi95 = mean - t95 * se, mean + t95 * se
+    ma = sum(p["mean_abs"] for p in per.values()) / n
+    fa = sum(p["floor_mean_abs"] for p in per.values()) / n
+    absok = ma <= abs_x * fa
+    inside, outside = -cap <= lo and hi <= cap, lo > cap or hi < -cap
+    ci_txt = f"mean d {mean:+.4f} (SD {sd:.4f}, SE {se:.4f}, n {n}, CI {lo:+.4f}..{hi:+.4f})"
+    fails = []
+    if not absok:
+        fails.append(f"A3 (c) seed-mean mean|d loss| {ma:.4f} > {abs_x} x floor {fa:.4f}")
+    if outside:
+        fails.append(f"A3 look {look}: {ci_txt} lies wholly outside +-{cap}")
+    elif look == 2 and abs(mean) > cap:
+        fails.append(f"A3 look 2: |{ci_txt.split(' (')[0]}| > cap {cap}")
+    if fails:
+        decision = "fail"
+    elif inside:
+        decision = "pass"
+    else:
+        decision = "extend" if look == 1 else "not_shown"
+    return {"amendment": "A3", "look": look, "seeds": keys, "n": n, "last": last, "per_seed": per,
+            "mean_d_last": mean, "sd_d_last": sd, "se_d_last": se, "ci_eq": [lo, hi], "t_eq": teq,
+            "ci_eq_inside_cap": inside, "ci_eq_outside_cap": outside, "cap": cap,
+            "ci95": [lo95, hi95], "t95": t95, "ci95_includes_0": lo95 <= 0 <= hi95,
+            "offset_resolved": decision == "pass" and not (lo95 <= 0 <= hi95),
+            "abs_mean_le_cap": abs(mean) <= cap,
+            "mean_abs": ma, "floor_mean_abs": fa, "mean_abs_bar": abs_x * fa, "mean_abs_pass": absok,
+            "mean_floor_last": sum(p["floor_last"] for p in per.values()) / n,
+            "sd_planning": 0.012, "note": "sd_d_last is the observed spread; the prereg power table is planning only",
+            "fails": fails if decision != "not_shown" else [f"A3 look 2: {ci_txt} is not inside +-{cap}: not shown"],
+            "decision": decision, "pass": decision == "pass"}
+
+
 # ---------------------------------------------------------------------------------------------------- eval units
 def eval_nll(twin, ids, seq, batch=8, stats=False):
     """Mean next-token NLL (nats) over non-overlapping seq-token windows, state reset per window."""
@@ -771,7 +862,18 @@ def main(argv=None):
     p = sub.add_parser("estimate")
     p.add_argument("--tok-per-s", type=float, default=25000.0)
     p.add_argument("--refill-s", type=float, default=REFILL_S_E)
+    p = sub.add_parser("s3a3", help="re-score parity S3 under amendment A3 from the GPU test's JSON (CPU only)")
+    p.add_argument("--json", required=True, help="parity/teacher_on_train.json written with BRAIN_S3_A3=1")
     a = ap.parse_args(argv)
+    if a.cmd == "s3a3":
+        d = read_json(a.json)
+        if d.get("amendment") != "A3" or "runs" not in d:
+            raise SystemExit(f"{a.json} is not an A3 S3 record (no amendment A3 / runs)")
+        v = s3_a3_verdict(d["runs"])
+        print(json.dumps({k: v[k] for k in v if k != "per_seed"}, indent=1))
+        if (v["decision"], v["pass"]) != (d["s3_a3"].get("decision"), d["s3_a3"]["pass"]):
+            raise SystemExit("re-scored verdict differs from the recorded one")
+        return
     if a.cmd == "estimate":
         print(json.dumps(estimate(a.tok_per_s, a.refill_s), indent=1))
         return

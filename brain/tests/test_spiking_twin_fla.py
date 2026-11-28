@@ -45,6 +45,15 @@ Spikes ON: a per-logit bar cannot be met by any implementation (integer counts a
      channels <= max(1.5 F, 1e-4); S3 50 steps of the real train() (arm a, seq 256, micro-batch 4, warmup 10, bf16 AMP,
      fla with bf16 kernel inputs vs the loop): mean |d loss| per step and |d mean loss of the last 10 steps| <=
      max(1.5 F, 1e-5), F from the loop's own bf16 vs fp32 training runs.
+     S3 under A3 (BRAIN_S3_A3=1; off by default, which keeps the A1 rule above): the same three 50-step runs at each
+     of six seeds (spiking_twin_e1.S3_A3_SEEDS = 8..13; six more, 14..19, only if look 1 is undecided; fixed before
+     data); per seed D = signed difference of the last-10 mean loss, fla bf16 - loop bf16. Equivalence (TOST): pass
+     if the t CI of mean D (90% at look 1, 95% at look 2) lies inside +-0.03 and the seed-mean of mean |d loss| per
+     step <= 1.5 x the seed-mean floor; fail if the CI lies wholly outside, or |mean D| > 0.03 at look 2, or the
+     |d loss| guard fails; else extend (look 1) or "not shown" (look 2) (spiking_twin_e1.s3_a3_verdict).
+     BRAIN_GPU_EXCLUSIVE=1 (A3): no other python/cuda/llama/ollama/vllm job may hold the GPU, checked at the session
+     gate, before every GPU case and at the start and end of every S3 seed; a breach is UNDEFINED (no verdict,
+     resumable from teacher_on_train_a3.partial.json), not a parity fail.
 Kernel config (A2): fla's fp32 tl.dot runs IEEE fp32 (TRITON_F32_DEFAULT=ieee, set by brain.spiking_twin.fla_import;
 every GPU case records the setting and the fla cases assert it). The fp32 bars were set allowing TF32 (about 1e-3
 relative) and are not tightened; the bf16 bars are relative to the loop's floor.
@@ -55,8 +64,10 @@ import gc
 import importlib.util
 import json
 import os
+import shutil
 import subprocess
 import sys
+import time
 
 import pytest
 import torch
@@ -238,14 +249,109 @@ def _free_cuda():
         torch.cuda.empty_cache()
 
 
+def _exclusive():
+    """A3 (prereg 7.1): BRAIN_GPU_EXCLUSIVE=1 runs parity only on a free GPU. Run 3 shared the card with another job
+    and two cases died of CUDA OOM (UNDEFINED). Off by default (the A2 sharing rule below stays the default)."""
+    return os.environ.get("BRAIN_GPU_EXCLUSIVE") == "1"
+
+
+GPU_JOB_WORDS = ("python", "cuda", "llama", "ollama", "vllm")   # exclusive mode: any of these is another GPU job;
+                                                                 #   desktop apps (kwin, electron gpu-process) are not
+
+
+def _other_gpu_jobs(apps, pid, words=GPU_JOB_WORDS):
+    """Lines of `nvidia-smi --query-compute-apps=pid,process_name` that are another job: not this pid, and the
+    executable's basename (not its arguments: electron apps pass long base64 flags) contains one of the words."""
+    out = []
+    for l in apps.splitlines():
+        f = [x.strip() for x in l.split(",", 1)]
+        if len(f) == 2 and f[1] and f[0] != str(pid):
+            exe = f[1].split()[0].rsplit("/", 1)[-1].lower()
+            if any(w in exe for w in words):
+                out.append(l[:160])
+    return out
+
+
+def _compute_apps():
+    return subprocess.run(["nvidia-smi", "--query-compute-apps=pid,process_name", "--format=csv,noheader"],
+                          capture_output=True, text=True, timeout=30).stdout
+
+
+def _apps_snapshot():
+    """The compute-apps list for the record; never raises (no nvidia-smi on CPU-only hosts)."""
+    try:
+        return _compute_apps().strip()
+    except (OSError, subprocess.SubprocessError) as e:
+        return f"unavailable: {type(e).__name__}"
+
+
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+CODE_FILES = ("brain/spiking_twin.py", "brain/plastic_cortex.py", "brain/experiments/spiking_twin_e1.py",
+              "brain/tests/test_spiking_twin_fla.py", "brain/experiments/spiking_twin_fla_bias_diag.py")
+
+
+def _run_env():
+    """Where and with what the A3 S3 run ran (for tools/where_ran.py and the A3 reviewer): host, GPU, driver,
+    versions, git sha, and a sha256 over the files the verdict depends on (plus fla-core's RECORD when found)."""
+    import hashlib
+    import importlib.metadata as md
+    import platform
+    import socket
+    env = {"host": socket.gethostname(), "python": platform.python_version(), "torch": torch.__version__,
+           "torch_cuda": torch.version.cuda, "triton_f32_default": os.environ.get("TRITON_F32_DEFAULT")}
+    for name in ("triton", "fla-core"):
+        try:
+            env[name] = md.version(name)
+        except md.PackageNotFoundError:
+            env[name] = None
+    try:
+        env["gpu"] = subprocess.run(["nvidia-smi", "--query-gpu=name,driver_version", "--format=csv,noheader"],
+                                    capture_output=True, text=True, timeout=30).stdout.strip()
+    except (OSError, subprocess.SubprocessError) as e:
+        env["gpu"] = f"unavailable: {type(e).__name__}"
+    h = hashlib.sha256()
+    for rel in CODE_FILES:
+        try:
+            with open(os.path.join(REPO_ROOT, rel), "rb") as f:
+                h.update(rel.encode() + b"\0" + f.read())
+        except OSError:
+            h.update(rel.encode() + b"\0missing")
+    try:
+        rec = md.distribution("fla-core").locate_file("fla_core-0.6.0.dist-info/RECORD")
+        with open(rec, "rb") as f:
+            h.update(b"fla RECORD\0" + f.read())
+    except (md.PackageNotFoundError, OSError):
+        h.update(b"fla RECORD\0missing")
+    env["code_sha256"] = h.hexdigest()
+
+    def git(*a):
+        try:
+            return subprocess.run(["git", "-C", REPO_ROOT, *a], capture_output=True, text=True, timeout=30).stdout.strip()
+        except (OSError, subprocess.SubprocessError):
+            return None
+    env["git_sha"] = git("rev-parse", "--short=9", "HEAD") or None
+    st = git("status", "--porcelain", "--untracked-files=no")
+    env["git_dirty"] = None if st is None else bool(st)
+    return env
+
+
+def _undefined(why):
+    """No verdict (prereg 7.1 A3 item 6): a FAIL under BRAIN_REQUIRE_GPU=1 (so no PARITY_OK), else a skip."""
+    if os.environ.get("BRAIN_REQUIRE_GPU") == "1":
+        pytest.fail(f"parity required but cannot run: {why}")
+    pytest.skip(why)
+
+
 def _gpu_gate():
     if "why" not in _GATE:
         _GATE["why"] = _gpu_gate_why()
     why = _GATE["why"]
+    if not why and _exclusive():      # re-checked before every GPU case: a job that starts mid-run is caught here
+        jobs = _other_gpu_jobs(_compute_apps(), os.getpid())
+        if jobs:
+            why = f"UNDEFINED: GPU not free (BRAIN_GPU_EXCLUSIVE=1, amendment A3): other GPU jobs {jobs}"
     if why:
-        if os.environ.get("BRAIN_REQUIRE_GPU") == "1":
-            pytest.fail(f"parity required but cannot run: {why}")
-        pytest.skip(why)
+        _undefined(why)
     pytest.importorskip("fla", reason="fla-core not on PYTHONPATH")
 
 
@@ -268,6 +374,10 @@ def _gpu_gate_why():
         # streams), so another python/cuda job is allowed while >= 8 GB of VRAM stays free (24 GB card).
         if used is not None and used > 24576 - 8192:
             why = f"GPU busy: {used} MiB used (< 8 GB free); jobs {jobs}"
+        if not why and _exclusive():
+            other = _other_gpu_jobs(apps, os.getpid())
+            if other:
+                why = f"UNDEFINED: GPU not free (BRAIN_GPU_EXCLUSIVE=1, amendment A3): other GPU jobs {other}"
     return why
 
 
@@ -712,12 +822,125 @@ def _fineweb_pool(pipe, n_chars=600_000):
     return np.asarray(pipe.encode(text), dtype=np.int64)
 
 
+A3_PARTIAL = "teacher_on_train_a3.partial"
+
+
+def _a3_out(name):
+    o = os.environ.get("BRAIN_PARITY_OUT")
+    return os.path.join(o, f"{name}.json") if o else None
+
+
+def _a3_resume(env):
+    """Seeds a previous, UNDEFINED A3 attempt finished, if it ran the same code on the same host and GPU (prereg 7.1
+    A3 item 6: the rerun uses the same seeds; finished seeds are kept, not redrawn)."""
+    p = _a3_out(A3_PARTIAL)
+    if not p or not os.path.exists(p):
+        return {}, {}, None
+    with open(p) as f:
+        d = json.load(f)
+    same = (d.get("amendment") == "A3" and d.get("steps") == S3_STEPS and d.get("cfg") == S3_CFG
+            and all((d.get("env") or {}).get(k) == env.get(k) for k in ("host", "gpu", "code_sha256")))
+    if not same:
+        os.replace(p, p[:-5] + f".stale_{time.strftime('%Y%m%dT%H%M%S')}.json")
+        return {}, {}, "a partial file from other code or another host was set aside, not resumed"
+    return ({int(k): v for k, v in d["runs"].items()}, {int(k): v for k, v in d["meta"].items()},
+            f"resumed seeds {sorted(int(k) for k in d['runs'])} from {p}")
+
+
+def _s3_a3(E, run, check):
+    """S3 under amendment A3 (prereg 7.1): look 1 = six seeds; look 2 (only if look 1 is undecided) = six more;
+    verdict by E.s3_a3_verdict. Every seed records the compute-apps list at its start and end; under
+    BRAIN_GPU_EXCLUSIVE=1 another GPU job at either point makes the run UNDEFINED. A partial file (not a verdict)
+    is written after each seed and resumed by the next attempt; teacher_on_train.json is written only with a verdict."""
+    env = _run_env()
+    final = _a3_out("teacher_on_train")
+    if final and os.path.exists(final):   # a stale record (e.g. run 3's A1 file) must not sit beside an A3 attempt
+        ts = time.strftime("%Y%m%dT%H%M%S")
+        os.replace(final, final[:-5] + f".stale_{ts}.json")
+        if os.path.exists(final + ".prov.json"):
+            os.replace(final + ".prov.json", final[:-5] + f".stale_{ts}.json.prov.json")
+    runs, meta, resumed = _a3_resume(env)
+    started = time.strftime("%Y-%m-%dT%H:%M:%S")
+
+    def partial(extra=None):
+        _dump(A3_PARTIAL, dict({"amendment": "A3", "steps": S3_STEPS, "cfg": S3_CFG, "env": env,
+                                "done_seeds": sorted(runs), "runs": runs, "meta": meta, "resumed": resumed,
+                                "note": "incomplete: not a verdict (prereg 7.1 A3 item 6: UNDEFINED until the "
+                                        "registered seeds finish)"}, **(extra or {})))
+
+    def seeds(todo):
+        for seed in todo:
+            if seed in runs:
+                continue
+            _gpu_gate()                                   # exclusive mode: re-checks for another GPU job per seed
+            apps0, t0 = _apps_snapshot(), time.strftime("%Y-%m-%dT%H:%M:%S")
+            (l32, n32, t32), (l16, n16, t16), (lfla, nfla, tfla) = (
+                run(f"loop_fp32_s{seed}", "fp32", "loop", seed), run(f"loop_bf16_s{seed}", "bf16", "loop", seed),
+                run(f"fla_bf16_s{seed}", "bf16", "fla", seed))
+            apps1 = _apps_snapshot()
+            if _exclusive():                              # a job that started mid-seed and is still there
+                jobs = _other_gpu_jobs(apps1, os.getpid())
+                if jobs:
+                    _undefined(f"UNDEFINED: GPU not free at the end of seed {seed} (BRAIN_GPU_EXCLUSIVE=1, "
+                               f"amendment A3): other GPU jobs {jobs}")
+            check(l32, l16, lfla, n32, n16, nfla)
+            runs[seed] = {"loop_fp32": l32.tolist(), "loop_bf16": l16.tolist(), "fla_bf16": lfla.tolist()}
+            meta[seed] = {"fla_calls": nfla, "wall_s": {"loop_fp32": t32, "loop_bf16": t16, "fla_bf16": tfla},
+                          "started": t0, "compute_apps_start": apps0, "compute_apps_end": apps1}
+            partial()
+
+    try:
+        seeds(E.S3_A3_SEEDS)
+        v = E.s3_a3_verdict({s: runs[s] for s in E.S3_A3_SEEDS})
+        if v["decision"] == "extend":
+            seeds(E.S3_A3_EXT_SEEDS)
+            v = E.s3_a3_verdict(runs)
+    except BaseException as e:                            # OOM, gate breach, a failed check: UNDEFINED, resumable
+        partial({"undefined": f"{type(e).__name__}: {str(e)[:400]}"})
+        raise
+    used = {s: runs[s] for s in v["seeds"]}
+    out = {"amendment": "A3", "steps": S3_STEPS, "cfg": S3_CFG, "seeds": v["seeds"], "runs": used,
+           "meta": {s: meta[s] for s in v["seeds"]}, "env": env, "resumed": resumed, "s3_a3": v,
+           "fails": v["fails"], "gpu_exclusive": _exclusive(), "valid_host": "workstation RTX 3090 only",
+           "rule": f"TOST: the {('90%' if v['look'] == 1 else '95%')} t CI (df {v['n'] - 1}) of the seed-mean signed "
+                   f"last-{E.S3_A3_LAST} loss difference (fla bf16 - loop bf16) lies inside +-{E.S3_A3_CAP}, and "
+                   f"seed-mean mean|d loss| <= {E.S3_A3_ABS_X} x the seed-mean floor (loop bf16 - loop fp32); "
+                   f"look 2 (seeds {list(E.S3_A3_EXT_SEEDS)} added) only if look 1 is undecided"}
+    _dump("teacher_on_train", out)
+    if final:                                             # sidecar for tools/where_ran.py
+        with open(final + ".prov.json", "w") as f:
+            json.dump({"host": env["host"], "started": started, "git_sha": env["git_sha"],
+                       "git_dirty": env["git_dirty"], "argv": list(sys.argv), "runner": "pytest S3 A3",
+                       "artifact": final, "env": env}, f, indent=1)
+        part = _a3_out(A3_PARTIAL)
+        if os.path.exists(part):
+            os.remove(part)
+    assert v["pass"], f"A3 S3 decision {v['decision']}: " + "; ".join(v["fails"]) + \
+        f"\n{json.dumps({k: v[k] for k in v if k != 'per_seed'})}"
+
+
 def test_gpu_spikes_on_training_run_teacher(tmp_path, monkeypatch):
     """S3 (amendment A1): 50 optimizer steps of the real train() (arm a, seed 7, teacher-initialised spiking student,
     per-block checkpointing, teacher targets through the same kernel) with the loop fp32, the loop bf16 AMP (the floor
-    between them) and fla bf16 AMP with bf16 kernel inputs (the E1 config), compared with the loop bf16 AMP."""
+    between them) and fla bf16 AMP with bf16 kernel inputs (the E1 config), compared with the loop bf16 AMP.
+    With BRAIN_S3_A3=1 (amendment A3): the same three runs at each of the six seeds E.S3_A3_SEEDS, judged by
+    E.s3_a3_verdict (paired over seeds). With BRAIN_S3_A3=1 and BRAIN_S1_REPEAT=1 (the A2 S1 repeat), S3 is not
+    re-measured: the first A3 run's verdict (kept by the launcher in rerun_draw1/) is re-scored and carried."""
     _gpu_gate()
     from brain.experiments import spiking_twin_e1 as E
+    a3 = os.environ.get("BRAIN_S3_A3") == "1"
+    if a3 and os.environ.get("BRAIN_S1_REPEAT") == "1":
+        prior = os.path.join(os.environ.get("BRAIN_PARITY_OUT", ""), "rerun_draw1", "teacher_on_train.json")
+        _need_file(prior)
+        with open(prior) as f:
+            d = json.load(f)
+        assert d.get("amendment") == "A3", f"{prior}: the A2 repeat carries an A3 S3 verdict only"
+        v = E.s3_a3_verdict(d["runs"])
+        assert (v["decision"], v["pass"]) == (d["s3_a3"]["decision"], d["s3_a3"]["pass"]), \
+            "re-scored A3 verdict differs from the recorded one"
+        _dump("teacher_on_train", dict(d, carried_from=prior))
+        assert v["pass"], "; ".join(v["fails"])
+        return
     c = _teacher()
     pool = _fineweb_pool(c.pipe)
     cfg = dict(E.CFG, **S3_CFG)
@@ -727,27 +950,38 @@ def test_gpu_spikes_on_training_run_teacher(tmp_path, monkeypatch):
         calls.append(1)
         return orig(self, *a, **k)
     monkeypatch.setattr(SpikingTwin, "_wkv_fla", counted)
+    L = c.n_layers
 
-    def run(name, precision, wkv):
+    def run(name, precision, wkv, seed=7):
         d = tmp_path / name
         d.mkdir()
-        n0 = len(calls)
-        E.train("a", 7, str(d), device="cuda", precision=precision, max_steps=S3_STEPS, cfg=cfg, cortex=c,
-                pools=(pool, None), log=lambda *a, **k: None, wkv=wkv, wkv_dtype=AMP_KERNEL_DTYPE)
-        blob = torch.load(d / "ckpt_a_s7.pt", map_location="cpu", weights_only=False)
+        n0, t0 = len(calls), time.time()
+        try:
+            E.train("a", seed, str(d), device="cuda", precision=precision, max_steps=S3_STEPS, cfg=cfg, cortex=c,
+                    pools=(pool, None), log=lambda *a, **k: None, wkv=wkv, wkv_dtype=AMP_KERNEL_DTYPE)
+            blob = torch.load(d / f"ckpt_a_s{seed}.pt", map_location="cpu", weights_only=False)
+            losses = [row[1] for row in blob["losses"]]
+            del blob
+        finally:   # the resume ckpt (weights + AdamW, ~1-2 GB) sits in tmp_path, i.e. /tmp = RAM, charged to the
+            shutil.rmtree(d, ignore_errors=True)   # memcap cgroup: A3's 18-36 runs would not fit; also on an error
         gc.collect()
         torch.cuda.empty_cache()
-        return torch.tensor([row[1] for row in blob["losses"]], dtype=torch.float64), len(calls) - n0
+        return torch.tensor(losses, dtype=torch.float64), len(calls) - n0, time.time() - t0
 
-    l32, n32 = run("loop_fp32", "fp32", "loop")
-    l16, n16 = run("loop_bf16", "bf16", "loop")
-    lfla, nfla = run("fla_bf16", "bf16", "fla")
-    assert n32 == n16 == 0
-    L = c.n_layers
-    # per step: teacher targets + student forward + the student's checkpoint recompute, L layers each
-    assert nfla >= S3_STEPS * 3 * L, f"fla ran {nfla} times in train(), expected >= {S3_STEPS * 3 * L}"
-    assert len(l32) == len(l16) == len(lfla) == S3_STEPS
-    assert bool(torch.isfinite(lfla).all())
+    def check(l32, l16, lfla, n32, n16, nfla):
+        assert n32 == n16 == 0
+        # per step: teacher targets + student forward + the student's checkpoint recompute, L layers each
+        assert nfla >= S3_STEPS * 3 * L, f"fla ran {nfla} times in train(), expected >= {S3_STEPS * 3 * L}"
+        assert len(l32) == len(l16) == len(lfla) == S3_STEPS
+        assert bool(torch.isfinite(lfla).all())
+
+    if a3:
+        _s3_a3(E, run, check)
+        return
+
+    (l32, n32, _), (l16, n16, _), (lfla, nfla, _) = (run("loop_fp32", "fp32", "loop"), run("loop_bf16", "bf16", "loop"),
+                                                     run("fla_bf16", "bf16", "fla"))
+    check(l32, l16, lfla, n32, n16, nfla)
 
     def diff(a, b):
         return {"loss_mean_abs": float((a - b).abs().mean()), "loss_last10": abs(float(a[-10:].mean() - b[-10:].mean()))}
@@ -899,3 +1133,265 @@ def test_e1_train_flag_defaults_to_loop_and_fla_refuses_cpu(tmp_path):
     pools = (np.arange(4096) % 100, np.arange(4096) % 100)
     with pytest.raises(SystemExit, match="CUDA only"):
         E.train("a", 7, str(tmp_path), device="cpu", cortex=_Cortex(), pools=pools, max_steps=1, wkv="fla")
+
+
+# ---------------------------------------------------------------------------------------------------- CPU (A3)
+def _a3_runs(d_last, noise_first=0.0, floor=0.02, seeds=None, steps=S3_STEPS):
+    """Synthetic per-seed losses: loop fp32 = a falling curve; loop bf16 = + floor (constant); fla = loop bf16 +
+    d_last on the last 10 steps, and +/- noise_first alternating on the first 40 (cancels in the mean, not in |d|)."""
+    from brain.experiments import spiking_twin_e1 as E
+    if seeds is None:
+        seeds = list(E.S3_A3_SEEDS) if len(d_last) == 6 else list(E.S3_A3_SEEDS + E.S3_A3_EXT_SEEDS)
+    runs = {}
+    for s, d in zip(seeds, d_last):
+        l32 = [4.0 - 2.0 * i / steps + 0.01 * ((i * s) % 7) for i in range(steps)]
+        l16 = [x + floor for x in l32]
+        lf = [x + (noise_first * (1 if i % 2 else -1) if i < steps - 10 else d) for i, x in enumerate(l16)]
+        runs[s] = {"loop_fp32": l32, "loop_bf16": l16, "fla_bf16": lf}
+    return runs
+
+
+LOOK1_WIDE = [0.05, -0.03, 0.04, -0.02, 0.03, 0.0]        # mean 0.012, CI too wide for +-0.03 at n 6: extend
+
+
+def test_s3_a3_constants_fixed_before_data():
+    """A3: six new seeds plus six registered extension seeds (not A1's seed 7, not the E1 science seeds), t quantiles
+    for look 1 (90%, df 5) and look 2 (95%, df 11), cap = A2's 0.03."""
+    from brain.experiments import spiking_twin_e1 as E
+    assert E.S3_A3_SEEDS == (8, 9, 10, 11, 12, 13) and E.S3_A3_EXT_SEEDS == (14, 15, 16, 17, 18, 19)
+    both = set(E.S3_A3_SEEDS) | set(E.S3_A3_EXT_SEEDS)
+    assert len(both) == 12 and 7 not in both and not both & set(E.SEEDS)
+    assert E.S3_A3_CAP == S1_MEAN_MAX == 0.03 and E.S3_A3_LAST == 10 and E.S3_A3_ABS_X == STAT_X
+    sp = pytest.importorskip("scipy.stats")
+    assert abs(E.S3_A3_T_EQ[1] - sp.t.ppf(0.95, 5)) < 1e-9 and abs(E.S3_A3_T_EQ[2] - sp.t.ppf(0.975, 11)) < 1e-9
+    assert abs(E.S3_A3_T95[1] - sp.t.ppf(0.975, 5)) < 1e-9 and abs(E.S3_A3_T95[2] - sp.t.ppf(0.975, 11)) < 1e-9
+
+
+def test_s3_a3_verdict_look1_outcomes():
+    from brain.experiments import spiking_twin_e1 as E
+    ok = E.s3_a3_verdict(_a3_runs([0.01, -0.01, 0.005, -0.005, 0.0, 0.002]))
+    assert ok["decision"] == "pass" and ok["pass"] and ok["look"] == 1 and not ok["offset_resolved"]
+    assert abs(ok["mean_d_last"] - 0.002 / 6) < 1e-12 and ok["fails"] == []
+    assert all(abs(p["floor_last"] - 0.02) < 1e-12 for p in ok["per_seed"].values())
+    off = E.s3_a3_verdict(_a3_runs([0.011, 0.012, 0.013, 0.012, 0.011, 0.013]))   # a small, resolved, sub-cap offset
+    assert off["decision"] == "pass" and off["offset_resolved"] and not off["ci95_includes_0"]
+    ext = E.s3_a3_verdict(_a3_runs(LOOK1_WIDE))
+    assert ext["decision"] == "extend" and not ext["pass"] and ext["fails"] == []
+    out = E.s3_a3_verdict(_a3_runs([0.05, 0.051, 0.052, 0.05, 0.049, 0.05]))         # a shift beyond the cap
+    assert out["decision"] == "fail" and out["ci_eq_outside_cap"] and len(out["fails"]) == 1
+    ab = E.s3_a3_verdict(_a3_runs([0.0] * 6, noise_first=0.2))                       # last 10 equal, |d| large
+    assert ab["decision"] == "fail" and ab["ci_eq_inside_cap"] and not ab["mean_abs_pass"] and len(ab["fails"]) == 1
+    edge = E.s3_a3_verdict(_a3_runs([0.0299] * 6))                                    # SD 0: CI = mean, inside
+    assert edge["decision"] == "pass"
+    assert E.s3_a3_verdict(_a3_runs([0.0301] * 6))["decision"] == "fail"
+
+
+def test_s3_a3_verdict_look2_outcomes():
+    from brain.experiments import spiking_twin_e1 as E
+    p = E.s3_a3_verdict(_a3_runs(LOOK1_WIDE + [-0.01, 0.0, -0.005, 0.005, -0.01, 0.0]))
+    assert p["look"] == 2 and p["n"] == 12 and p["decision"] == "pass" and p["t_eq"] == E.S3_A3_T_EQ[2]
+    ns = E.s3_a3_verdict(_a3_runs(LOOK1_WIDE + [0.06, -0.05, 0.05, -0.04, 0.04, -0.03]))
+    assert ns["decision"] == "not_shown" and not ns["pass"] and ns["abs_mean_le_cap"] and len(ns["fails"]) == 1
+    hi1 = [0.05, 0.02, 0.04, 0.03, 0.035, 0.01]
+    assert E.s3_a3_verdict(_a3_runs(hi1))["decision"] == "extend"
+    f = E.s3_a3_verdict(_a3_runs(hi1 + [0.04, 0.03, 0.035, 0.03, 0.04, 0.025]))      # mean 0.032 > cap at look 2
+    assert f["decision"] == "fail" and not f["ci_eq_outside_cap"] and not f["abs_mean_le_cap"]
+
+
+def test_s3_a3_only_registered_seed_sets_can_be_scored():
+    from brain.experiments import spiking_twin_e1 as E
+    with pytest.raises(ValueError, match="registered seeds"):
+        E.s3_a3_verdict(_a3_runs([0.0], seeds=[7]))                                  # run 3's seed alone
+    with pytest.raises(ValueError, match="registered seeds"):
+        E.s3_a3_verdict(_a3_runs([0.0] * 5, seeds=list(E.S3_A3_SEEDS[:5])))          # a subset
+    with pytest.raises(ValueError, match="registered seeds"):                         # look 1 + part of the extension
+        E.s3_a3_verdict(_a3_runs([0.0] * 9, seeds=list(E.S3_A3_SEEDS + E.S3_A3_EXT_SEEDS[:3])))
+    with pytest.raises(ValueError, match="registered seeds"):                         # the extension alone
+        E.s3_a3_verdict(_a3_runs([0.0] * 6, seeds=list(E.S3_A3_EXT_SEEDS)))
+    bad = _a3_runs([0.0] * 6)
+    bad[8]["fla_bf16"] = bad[8]["fla_bf16"][:-1]
+    with pytest.raises(ValueError, match="equal length"):
+        E.s3_a3_verdict(bad)
+
+
+def test_s3_a3_rescore_cli_reads_json_with_string_keys(tmp_path, capsys):
+    """The GPU test's JSON (seed keys become strings) re-scores to the recorded verdict; a non-A3 record is refused."""
+    from brain.experiments import spiking_twin_e1 as E
+    runs = _a3_runs([0.01, -0.01, 0.005, -0.005, 0.0, 0.002])
+    v = E.s3_a3_verdict(runs)
+    p = tmp_path / "teacher_on_train.json"
+    p.write_text(json.dumps({"amendment": "A3", "runs": runs, "s3_a3": v}))
+    E.main(["s3a3", "--json", str(p)])
+    assert json.loads(capsys.readouterr().out)["pass"] is True
+    p.write_text(json.dumps({"amendment": "A3", "runs": runs, "s3_a3": dict(v, decision="fail", **{"pass": False})}))
+    with pytest.raises(SystemExit, match="differs"):
+        E.main(["s3a3", "--json", str(p)])
+    p.write_text(json.dumps({"steps": 50, "fails": ["loss_last10 0.0265 > 0.0211"]}))       # an A1 record
+    with pytest.raises(SystemExit, match="not an A3"):
+        E.main(["s3a3", "--json", str(p)])
+
+
+NVSMI = ("2508, /usr/bin/kwin_wayland\n"
+         "3170, /usr/lib/vesktop/vesktop --type=gpu-process --gpu-preferences=WAAAcudaAAApythonAA==\n"
+         "144462, /home/u/.venv/bin/python\n"
+         "999, /usr/bin/llama-server\n")
+
+
+def test_exclusive_gate_off_by_default_and_counts_only_job_executables(monkeypatch):
+    monkeypatch.delenv("BRAIN_GPU_EXCLUSIVE", raising=False)
+    assert _exclusive() is False
+    jobs = _other_gpu_jobs(NVSMI, pid=123)
+    assert [j.split(",")[0] for j in jobs] == ["144462", "999"]        # desktop apps and their flags never count
+    assert [j.split(",")[0] for j in _other_gpu_jobs(NVSMI, pid=144462)] == ["999"]   # this process never counts
+    assert _other_gpu_jobs("2508, /usr/bin/kwin_wayland\n", pid=1) == []
+
+
+def test_exclusive_gate_rechecks_before_each_case(monkeypatch):
+    """BRAIN_GPU_EXCLUSIVE=1: a job that appears after the session gate passed is caught by the next case, as
+    UNDEFINED (a FAIL under BRAIN_REQUIRE_GPU=1, so no PARITY_OK), before any GPU work."""
+    monkeypatch.setenv("BRAIN_GPU_EXCLUSIVE", "1")
+    monkeypatch.setenv("BRAIN_REQUIRE_GPU", "1")
+    monkeypatch.setitem(_GATE, "why", None)                             # the session gate passed earlier
+    monkeypatch.setattr(sys.modules[__name__], "_compute_apps", lambda: NVSMI)
+    with pytest.raises(pytest.fail.Exception, match="UNDEFINED: GPU not free"):
+        _gpu_gate()
+
+
+def test_run_env_records_host_versions_and_code_hash():
+    import socket
+    env = _run_env()
+    assert env["host"] == socket.gethostname() and len(env["code_sha256"]) == 64 and env["torch"] == torch.__version__
+    assert {"gpu", "triton", "fla-core", "git_sha", "git_dirty", "triton_f32_default"} <= set(env)
+    assert _run_env()["code_sha256"] == env["code_sha256"]
+
+
+def _fake_s3(monkeypatch, tmp_path, d_fla=0.0, d_by_seed=None, apps=None):
+    """Drive test_gpu_spikes_on_training_run_teacher on CPU: the gate, teacher, pool and train() are stubs that write
+    the same ckpt blob train() writes; fla runs call the (counted) kernel hook as often as the real one would.
+    d_by_seed: {seed: signed last-10 shift of fla}; apps: a callable giving the compute-apps text per call."""
+    import numpy as np
+    from brain.experiments import spiking_twin_e1 as E
+    mod = sys.modules[__name__]
+
+    class _T:
+        n_layers, pipe = 2, None
+    monkeypatch.setattr(mod, "_gpu_gate", lambda: None)
+    monkeypatch.setattr(mod, "_teacher", lambda: _T())
+    monkeypatch.setattr(mod, "_fineweb_pool", lambda pipe: np.arange(10))
+    monkeypatch.setattr(mod, "_compute_apps", apps or (lambda: "2508, /usr/bin/kwin_wayland"))
+    monkeypatch.setattr(SpikingTwin, "_wkv_fla", lambda self, *a, **k: None)
+    seen = []
+
+    def fake_train(arm, seed, out_dir, device, precision, max_steps, cfg, cortex, pools, log, wkv, wkv_dtype):
+        seen.append((seed, precision, wkv))
+        if wkv == "fla":
+            for _ in range(max_steps * 3 * cortex.n_layers):
+                SpikingTwin._wkv_fla(None)
+        off = {"fp32": 0.0, "bf16": 0.02}[precision]
+        losses = []
+        for i in range(max_steps):
+            x = 3.0 - i * 0.02 + 0.01 * ((i * seed) % 5) + off
+            if wkv == "fla":
+                x += d_by_seed[seed] if (d_by_seed and i >= max_steps - 10) else d_fla * (1 + 0.1 * (seed % 3))
+            losses.append([i + 1, x, 0.0, 0.0])
+        torch.save({"losses": losses}, os.path.join(out_dir, f"ckpt_{arm}_s{seed}.pt"))
+    monkeypatch.setattr(E, "train", fake_train)
+    out = tmp_path / "parity"
+    monkeypatch.setenv("BRAIN_PARITY_OUT", str(out))
+    (tmp_path / "w").mkdir(parents=True)
+    return out, seen
+
+
+def _s3(tmp_path, monkeypatch):
+    test_gpu_spikes_on_training_run_teacher(tmp_path / "w", monkeypatch)
+
+
+def test_s3_case_default_keeps_a1_rule_on_seed_7(monkeypatch, tmp_path):
+    monkeypatch.delenv("BRAIN_S3_A3", raising=False)
+    out, seen = _fake_s3(monkeypatch, tmp_path)
+    _s3(tmp_path, monkeypatch)
+    assert [s for s, _, _ in seen] == [7, 7, 7]
+    d = json.loads((out / "teacher_on_train.json").read_text())
+    assert "amendment" not in d and set(d["bar"]) == {"loss_mean_abs", "loss_last10"} and d["fails"] == []
+    assert list((tmp_path / "w").iterdir()) == []                      # each run's ckpt dir is removed
+
+
+def test_s3_case_a3_runs_six_seeds_writes_verdict_and_repeat_carries_it(monkeypatch, tmp_path):
+    from brain.experiments import spiking_twin_e1 as E
+    monkeypatch.setenv("BRAIN_S3_A3", "1")
+    monkeypatch.delenv("BRAIN_S1_REPEAT", raising=False)
+    out, seen = _fake_s3(monkeypatch, tmp_path)
+    out.mkdir()
+    (out / "teacher_on_train.json").write_text(json.dumps({"steps": 50, "fails": ["run 3, A1"]}))   # stale A1 file
+    _s3(tmp_path, monkeypatch)
+    assert [s for s, _, _ in seen] == [s for s in E.S3_A3_SEEDS for _ in range(3)]
+    d = json.loads((out / "teacher_on_train.json").read_text())
+    assert d["amendment"] == "A3" and d["s3_a3"]["decision"] == "pass" and d["s3_a3"]["look"] == 1
+    assert sorted(map(int, d["runs"])) == list(E.S3_A3_SEEDS) and d["env"]["host"]
+    assert all("compute_apps_start" in m and "compute_apps_end" in m for m in d["meta"].values())
+    prov = json.loads((out / "teacher_on_train.json.prov.json").read_text())        # tools/where_ran.py reads this
+    assert prov["host"] == d["env"]["host"] and prov["started"]
+    assert [p.name for p in out.glob("teacher_on_train.stale_*.json")] and not (out / f"{A3_PARTIAL}.json").exists()
+    # the A2 S1 repeat: S3 is not re-measured, the first A3 verdict is re-scored and carried
+    (out / "rerun_draw1").mkdir()
+    (out / "teacher_on_train.json").rename(out / "rerun_draw1" / "teacher_on_train.json")
+    monkeypatch.setenv("BRAIN_S1_REPEAT", "1")
+    seen.clear()
+    _s3(tmp_path, monkeypatch)
+    assert seen == []
+    assert json.loads((out / "teacher_on_train.json").read_text())["carried_from"].endswith("rerun_draw1/teacher_on_train.json")
+
+
+def test_s3_case_a3_fails_a_shift_beyond_the_cap_and_passes_a_small_offset(monkeypatch, tmp_path):
+    """A kernel that shifts the late training loss by about 0.04 on every seed fails A3; a steady 0.012 offset
+    (under half the cap) passes and is recorded as a resolved offset."""
+    monkeypatch.setenv("BRAIN_S3_A3", "1")
+    monkeypatch.delenv("BRAIN_S1_REPEAT", raising=False)
+    out, _ = _fake_s3(monkeypatch, tmp_path, d_fla=0.04)
+    with pytest.raises(AssertionError, match="decision fail"):
+        _s3(tmp_path, monkeypatch)
+    d = json.loads((out / "teacher_on_train.json").read_text())
+    assert d["s3_a3"]["decision"] == "fail" and d["s3_a3"]["ci_eq_outside_cap"]
+    out2, _ = _fake_s3(monkeypatch, tmp_path / "b", d_fla=0.012)
+    _s3(tmp_path / "b", monkeypatch)
+    v = json.loads((out2 / "teacher_on_train.json").read_text())["s3_a3"]
+    assert v["decision"] == "pass" and v["offset_resolved"]
+
+
+def test_s3_case_a3_extends_to_twelve_seeds_when_look1_is_undecided(monkeypatch, tmp_path):
+    from brain.experiments import spiking_twin_e1 as E
+    monkeypatch.setenv("BRAIN_S3_A3", "1")
+    monkeypatch.delenv("BRAIN_S1_REPEAT", raising=False)
+    ds = dict(zip(E.S3_A3_SEEDS + E.S3_A3_EXT_SEEDS, LOOK1_WIDE + [-0.01, 0.0, -0.005, 0.005, -0.01, 0.0]))
+    out, seen = _fake_s3(monkeypatch, tmp_path, d_by_seed=ds)
+    _s3(tmp_path, monkeypatch)
+    assert [s for s, _, _ in seen][::3] == list(E.S3_A3_SEEDS + E.S3_A3_EXT_SEEDS)
+    v = json.loads((out / "teacher_on_train.json").read_text())["s3_a3"]
+    assert v["look"] == 2 and v["decision"] == "pass"
+
+
+def test_s3_case_a3_mid_run_gpu_job_is_undefined_and_resumes(monkeypatch, tmp_path):
+    """BRAIN_GPU_EXCLUSIVE=1: a GPU job seen at the end of a seed makes the run UNDEFINED (no teacher_on_train.json,
+    the partial file says why); the next attempt keeps the finished seeds and runs only the rest."""
+    from brain.experiments import spiking_twin_e1 as E
+    monkeypatch.setenv("BRAIN_S3_A3", "1")
+    monkeypatch.setenv("BRAIN_GPU_EXCLUSIVE", "1")
+    monkeypatch.setenv("BRAIN_REQUIRE_GPU", "1")
+    monkeypatch.delenv("BRAIN_S1_REPEAT", raising=False)
+    n = {"k": 0}
+
+    def apps():                       # two calls per seed (start, end): the 6th is the end of seed 10, busy
+        n["k"] += 1
+        return NVSMI if n["k"] == 6 else "2508, /usr/bin/kwin_wayland"
+    out, seen = _fake_s3(monkeypatch, tmp_path, apps=apps)
+    with pytest.raises(pytest.fail.Exception, match="UNDEFINED: GPU not free at the end of seed 10"):
+        _s3(tmp_path, monkeypatch)
+    assert not (out / "teacher_on_train.json").exists()
+    part = json.loads((out / f"{A3_PARTIAL}.json").read_text())
+    assert part["done_seeds"] == [8, 9] and "UNDEFINED" in part["undefined"]
+    seen.clear()
+    n["k"] = 100
+    _s3(tmp_path, monkeypatch)
+    assert [s for s, _, _ in seen][::3] == list(E.S3_A3_SEEDS[2:])
+    d = json.loads((out / "teacher_on_train.json").read_text())
+    assert d["s3_a3"]["decision"] == "pass" and "resumed seeds [8, 9]" in d["resumed"]

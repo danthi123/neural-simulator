@@ -1,0 +1,51 @@
+# Key-value write at 01b, brain/research/2026-11-28-kv-write-prereg-DRAFT.md (DRAFT 2026-11-28; pre-data review
+# pending; no pool run has been made). Harness: brain/experiments/kv_write.py (imports local_rule_v2 / local_rule_v3 /
+# three_factor_sleep, edits none). Candidate 2 of brain/research/2026-11-28-local-rule-research-round.md.
+# smoke = one gradient night of 24 steps and one kv night on its budget cap (64 x 24 x 2 = 3072 forwards).
+# dev = seed 7: ref (no_sleep, gradient) + 12 kv cells (layers x window x shrink), one job each, + 3 report-only jobs
+# (ctx = the copy-mode value; gv = the backprop-value reading of a NEGATIVE-DEV; they gate nothing); pick =
+# kv_write.dev_pick (KILL-DEV / NEGATIVE-DEV -> no six seeds; UNDEFINED-DEV / a refused pick -> HOLD-DEV); six = the 6
+# arms at the pick. Budget cap: 64 x the gradient arm's forward passes (480 -> 30720 per kv night), every forward
+# counted; the search stops at 12 iterations per (telling, layer), about 9000 forwards per night.
+# Layers: subsets of the 0.1B T0 carriers 0,4,5. kv_write_04b.yaml is NOT written: it needs the T0 credit map at 0.4B
+# for its layers (prereg, "Missing prerequisites").
+# Six seeds: `--facts bank` (set by the pick delegate): each seed draws 12 held-out facts, all arms on the same draw.
+# Order (prereg "Run order"): the form gate (ref + the two gv jobs, `kv_write formgate`) is read BEFORE the 12 cells are
+# queued; this spec runs the whole dev grid in one stage, so run it only after a PROCEED.
+name: kv_write_01b
+question: "Does a closed-form key-value write (keys from replay activity, value chosen forward-only by its output effect) store told facts (0.1B then 0.4B)?"
+prereg: brain/research/2026-11-28-kv-write-prereg-DRAFT.md
+requires_local: [brain/research/2026-11-28-kv-write-prereg-DRAFT.md]
+status: DRAFT                     # pre-data review pending; the engine refuses a DRAFT spec without --allow-draft
+module: kv_write.py
+pick: pick
+verdict: verdict
+model: rwkv7-g1d-0.1b-20260129-ctx8192.pth
+smoke: {seed: 7, params: "--arms gradient,kv --steps 24 --tag smoke"}
+cmd: >-
+  D=$HOME/brain-lane/engine/data/kv_write_01b/{commit}/{job}; mkdir -p $D &&
+  "$PY" -u -m brain.experiments.kv_write run --model {model} --seed {seed} --device {device} {params} --out-dir $D
+  > $D/run.log 2>&1 && "$PY" -m tools.engine.bundle $D {out} --glob '*.json'
+dev_seed: 7
+dev_grid:
+  ref: "--arms no_sleep,gradient --tag ref"
+  l045_w1_sh0.1: "--arms kv --layers 0,4,5 --window 1 --shrink 0.1 --tag l045_w1_sh0.1"
+  l045_w1_sh1: "--arms kv --layers 0,4,5 --window 1 --shrink 1 --tag l045_w1_sh1"
+  l045_w1_sh10: "--arms kv --layers 0,4,5 --window 1 --shrink 10 --tag l045_w1_sh10"
+  l045_w4_sh0.1: "--arms kv --layers 0,4,5 --window 4 --shrink 0.1 --tag l045_w4_sh0.1"
+  l045_w4_sh1: "--arms kv --layers 0,4,5 --window 4 --shrink 1 --tag l045_w4_sh1"
+  l045_w4_sh10: "--arms kv --layers 0,4,5 --window 4 --shrink 10 --tag l045_w4_sh10"
+  l45_w1_sh0.1: "--arms kv --layers 4,5 --window 1 --shrink 0.1 --tag l45_w1_sh0.1"
+  l45_w1_sh1: "--arms kv --layers 4,5 --window 1 --shrink 1 --tag l45_w1_sh1"
+  l45_w1_sh10: "--arms kv --layers 4,5 --window 1 --shrink 10 --tag l45_w1_sh10"
+  l45_w4_sh0.1: "--arms kv --layers 4,5 --window 4 --shrink 0.1 --tag l45_w4_sh0.1"
+  l45_w4_sh1: "--arms kv --layers 4,5 --window 4 --shrink 1 --tag l45_w4_sh1"
+  l45_w4_sh10: "--arms kv --layers 4,5 --window 4 --shrink 10 --tag l45_w4_sh10"
+  ctx_l45_w1: "--arms kv --value context --layers 4,5 --window 1 --shrink 1 --tag ctx_l45_w1"
+  gv_l045_w1: "--arms kv_grad_value --layers 0,4,5 --window 1 --shrink 1 --tag gv_l045_w1"
+  gv_l45_w1: "--arms kv_grad_value --layers 4,5 --window 1 --shrink 1 --tag gv_l45_w1"
+seeds: [42, 43, 44, 100, 101, 102]
+memory_gb: 6                       # the cap the local probes ran under; UNMEASURED on a pool node: the real smoke's peak sets it
+requires: [brain-lane/models/rwkv7-g1d-0.1b-20260129-ctx8192.pth]
+# No ladder: kv_write_04b.yaml does not exist (it needs T0 at 0.4B and a prereg amendment naming its layer sets, passed
+# to pick as --dev-layers). A GO-KV here chains nothing by itself.

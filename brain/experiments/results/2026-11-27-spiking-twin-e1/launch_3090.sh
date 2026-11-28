@@ -13,6 +13,16 @@
 #                                #   fp32); the parity test covers both. S1_REPEAT=1 (prereg 7.1 A2, once only): after
 #                                #   a rerun whose only failure was the S1 mean rule, keeps that run in parity/rerun_draw1/
 #                                #   and reruns with BRAIN_S1_REPEAT=1 (S1-mean then decided by draw 2 + pooled 128).
+#                                #   S3_A3=1 (prereg 7.1 A3; default off = the A1 S3 rule): S3 runs six seeds and is
+#                                #   judged by the paired A3 rule (BRAIN_S3_A3=1), on a FREE GPU (BRAIN_GPU_EXCLUSIVE=1;
+#                                #   the queued job first waits, up to WAIT_FREE_S, until no other python/cuda/llama/
+#                                #   ollama/vllm job holds the card). The current parity evidence is copied to
+#                                #   parity/pre_a3_<time>/ first. Refused (with or without S3_A3) after an A3 S3
+#                                #   decision of fail (final) or not_shown (owner decides); an S1_REPEAT must use the
+#                                #   S3 rule of the run it repeats. Valid only on the workstation 3090 (FLA_LIB path).
+#                                #   A FAILED log with no A3 teacher_on_train.json, or with teacher_on_train_a3.partial
+#                                #   .json left behind, is UNDEFINED, not an S3 fail; the next A3 run resumes its seeds.
+#   bash launch_3090.sh waitfree # (used by the S3_A3 job) wait until no other GPU job; exit 11 after WAIT_FREE_S
 #   bash launch_3090.sh prep     # tokenise fineweb (first 0.3B tokens) + WT103 val, teacher-written chat pools (queued)
 #   bash launch_3090.sh smoke    # 200 optimizer steps of arm a, seed 7, in OUT/smoke: measures tok/s and the time of
 #                                #   one a2 refill (queued)
@@ -34,6 +44,7 @@ MIN_TOK_S="${MIN_TOK_S:-10000}"
 FLA_LIB="${FLA_LIB:-/home/dant123/Projects/sim/_scratch/pylib_fla}"   # fla-core 0.6.0 (--no-deps) + einops; twin only
 MEM_GB="${MEM_GB:-16}"
 SEEDS_SIX="42 43 44 100 101 102"
+WAIT_FREE_S="${WAIT_FREE_S:-21600}"   # S3_A3: the longest the queued parity job waits for a free GPU (6 h)
 mkdir -p "$OUT"
 [ -f "$HERE/.gitignore" ] || printf 'run/\n' > "$HERE/.gitignore"
 mod="-m brain.experiments.spiking_twin_e1"
@@ -59,9 +70,45 @@ train_args() {   # extra train flags + PYTHONPATH suffix from OUT/KERNEL
   if [ "$(kv kernel)" = "fla" ]; then WKV_FLAGS="--wkv fla --wkv-dtype $(kv wkv_dtype)"; WKV_PATH=":$FLA_LIB"
   else WKV_FLAGS=""; WKV_PATH=""; fi
 }
+a3_state() {   # the A3 S3 decision recorded in a teacher_on_train.json: pass | fail | not_shown | none (absent or not A3)
+  [ -s "$1" ] || { echo none; return; }
+  $PY -c "import json,sys;d=json.load(open(sys.argv[1]));v=d.get('s3_a3') or {}
+print((v.get('decision') or ('pass' if v.get('pass') else 'fail')) if d.get('amendment')=='A3' else 'none')" "$1"
+}
+other_gpu_jobs() {   # same rule as brain/tests/test_spiking_twin_fla.py _other_gpu_jobs: executable basename only
+  nvidia-smi --query-compute-apps=pid,process_name --format=csv,noheader 2>/dev/null \
+    | awk -F', ' '{ split($2, a, " "); n = split(a[1], b, "/"); e = tolower(b[n]);
+        if (e ~ /python|cuda|llama|ollama|vllm/) print $0 }'
+}
 case "${1:-}" in
+  waitfree)
+    waited=0
+    while [ -n "$(other_gpu_jobs)" ]; do
+      if [ "$waited" -ge "$WAIT_FREE_S" ]; then
+        echo "$(date -Iseconds) waitfree: GPU still not free after ${waited}s: $(other_gpu_jobs | cut -c1-120 | tr '\n' ';')"
+        exit 11
+      fi
+      [ $((waited % 1800)) -eq 0 ] && echo "$(date -Iseconds) waitfree: waiting for $(other_gpu_jobs | cut -c1-120 | tr '\n' ';')"
+      sleep 60; waited=$((waited + 60))
+    done
+    echo "$(date -Iseconds) waitfree: GPU free after ${waited}s" ;;
   kernel)
     choice="${KERNEL_CHOICE:-fla}"; dt="${WKV_DTYPE:-fp32}"
+    if [ "$choice" = "fla" ]; then   # A3 refusals first, before anything is written, whatever S3_A3 says
+      a3_now=$(a3_state "$OUT/parity/teacher_on_train.json")
+      [ "$a3_now" = "fail" ] && { echo "refuse: the A3 S3 decision in $OUT/parity/teacher_on_train.json is fail; under A3 that is final (fla is out; KERNEL_CHOICE=loop is the fallback)"; exit 12; }
+      [ "$a3_now" = "not_shown" ] && { echo "refuse: the A3 S3 decision is not_shown; prereg 7.1 A3: per-layer diagnosis, then the owner decides in writing"; exit 12; }
+      a3_used=no   # once A3 has been used for S3, the weaker A1 rule is never run again (no re-roll, no mixing)
+      [ "$a3_now" != "none" ] && a3_used=yes
+      [ "$a3_now" = "none" ] && [ -s "$OUT/parity/teacher_on_train.json" ] && $PY -c "import json,sys;d=json.load(open(sys.argv[1]));sys.exit(0 if d.get('fails') and 'amendment' not in d else 1)" "$OUT/parity/teacher_on_train.json" \
+        && a3_used=yes   # an A1 S3 miss is on record (run 3): A3 replaces A1 for S3, so no A1 re-roll
+      [ -e "$OUT/parity/teacher_on_train_a3.partial.json" ] && a3_used=yes
+      [ -s "$OUT/KERNEL" ] && grep -q '^s3_rule=A3' "$OUT/KERNEL" && a3_used=yes
+      [ "$a3_used" = "yes" ] && [ "${S3_A3:-0}" != "1" ] && { echo "refuse: A3 has been used for S3 here, or an A1 S3 miss is on record; the A1 S3 rule is not run again (set S3_A3=1)"; exit 12; }
+      if [ "${S1_REPEAT:-0}" = "1" ] && [ "${S3_A3:-0}" = "1" ] && [ "$a3_now" != "pass" ]; then
+        echo "refuse: S3_A3=1 with S1_REPEAT=1 needs a run to repeat whose S3 passed under A3"; exit 12
+      fi
+    fi
     rm -f "$OUT/PARITY_OK"
     if [ "$choice" = "loop" ]; then
       printf 'kernel=loop\nwkv_dtype=fp32\ndecision=in-repo per-token loop (measure only; the gate is expected to stop)\n' > "$OUT/KERNEL"
@@ -74,6 +121,7 @@ case "${1:-}" in
     { echo "kernel=fla"; echo "wkv_dtype=$dt"; echo "fla_core=$ver"; echo "fla_lib=$FLA_LIB"
       echo "op=fla.ops.rwkv7.chunk_rwkv7 (training only: student + teacher targets inside train; eval/prep/T=1 = loop)"
       echo "f32_dot=ieee (TRITON_F32_DEFAULT, set by brain.spiking_twin.fla_import; prereg 7.1 amendment A2)"
+      [ "${S3_A3:-0}" = "1" ] && echo "s3_rule=A3 (six seeds, paired; BRAIN_S3_A3=1, prereg 7.1 amendment A3); gpu=exclusive"
       echo "decision=owner-approved off-the-shelf training kernel, 2026-11-27 (prereg section 7 item 1)"
       echo "parity=brain/tests/test_spiking_twin_fla.py (bars in its docstring and the prereg); throughput gate unchanged"
       echo "written=$(date -Iseconds)"; } > "$OUT/KERNEL"
@@ -88,8 +136,19 @@ case "${1:-}" in
       mkdir "$P/rerun_draw1" && cp -p "$P"/*.json "$P/log.txt" "$P/rerun_draw1/"
       rep_env="BRAIN_S1_REPEAT=1 "
     fi
+    a3_pre=""
+    if [ "${S3_A3:-0}" = "1" ]; then   # A3: S3 by the paired six-seed rule, on a free GPU
+      P="$OUT/parity"   # (the final-decision refusals ran at the top of this stage)
+      ts=$(date +%Y%m%dT%H%M%S); mkdir -p "$P/pre_a3_$ts"
+      cp -p "$P"/*.json "$P"/log.txt "$P/pre_a3_$ts/" 2>/dev/null || true
+      [ -f "$P/STATUS.md" ] && cp -p "$P/STATUS.md" "$P/pre_a3_$ts/"
+      rep_env="${rep_env}BRAIN_S3_A3=1 BRAIN_GPU_EXCLUSIVE=1 "
+      # waitfree holds the queue's one slot while it waits (bounded by WAIT_FREE_S, passed explicitly: the queue
+      # daemon's environment is not this shell's). Queue this only when no long GPU job (e.g. mix_night) is running.
+      a3_pre="WAIT_FREE_S=$WAIT_FREE_S bash $HERE/launch_3090.sh waitfree >> $P/waitfree.log 2>&1 && "
+    fi
     ch=$(code_hash)
-    cmd="cd $REPO && ${rep_env}BRAIN_ALLOW_W3090=1 BRAIN_REQUIRE_GPU=1 BRAIN_PARITY_OUT=$OUT/parity OMP_NUM_THREADS=4 PYTHONPATH=.:$FLA_LIB bash tools/memcap.sh $MEM_GB -- $PY -m pytest -q -p no:cacheprovider -rA brain/tests/test_spiking_twin_fla.py > $OUT/parity/log.txt 2>&1 && ! grep -qi skipped $OUT/parity/log.txt && printf 'code=$ch\\npassed=%s\\n' \"\$(date -Iseconds)\" > $OUT/PARITY_OK"
+    cmd="cd $REPO && ${a3_pre}${rep_env}BRAIN_ALLOW_W3090=1 BRAIN_REQUIRE_GPU=1 BRAIN_PARITY_OUT=$OUT/parity OMP_NUM_THREADS=4 PYTHONPATH=.:$FLA_LIB bash tools/memcap.sh $MEM_GB -- $PY -m pytest -q -p no:cacheprovider -rA brain/tests/test_spiking_twin_fla.py > $OUT/parity/log.txt 2>&1 && ! grep -qi skipped $OUT/parity/log.txt && printf 'code=$ch\\npassed=%s\\n' \"\$(date -Iseconds)\" > $OUT/PARITY_OK"
     bash "$REPO/tools/gpu_queue.sh" add "$cmd"
     echo "KERNEL = fla ($ver, wkv_dtype $dt); parity test queued -> $OUT/parity/log.txt; PARITY_OK only on a pass" ;;
   prep)
@@ -133,5 +192,5 @@ case "${1:-}" in
     done ;;
   score)
     $PY $mod score --out-dir "$OUT" --out "$OUT/verdict.json" ;;
-  *) sed -n 2,26p "$0"; exit 1 ;;
+  *) sed -n 2,34p "$0"; exit 1 ;;
 esac
