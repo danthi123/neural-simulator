@@ -42,9 +42,11 @@ provs = {}
 for (arm, s), f in sorted(found.items()):
     L = json.load(open(f))
     pr = L.get("provenance", {})
-    n = len(L.get("nights", []))
+    ns = L.get("nights", [])
+    n = len([x for x in ns if x.get("line", "trunk") == "trunk"])   # trunk nights only (g0_check.py rule); the --pruned-a
+    nb = len(ns) - n                                                 # branch adds 3 "prunedA" nights (11-13), fixed 11-28
     want_days = 2 if smoke else 15
-    bad = []
+    bad = [] if smoke or nb in (0, 3) else [f"prunedA branch nights {nb} (want 3)"]
     if L.get("seed") != s: bad.append(f"seed {L.get('seed')}")
     if L.get("split") != "test2": bad.append(f"split {L.get('split')}")
     if L.get("days") != want_days: bad.append(f"days {L.get('days')}")
