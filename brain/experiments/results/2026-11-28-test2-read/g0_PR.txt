@@ -1,0 +1,30 @@
+PR s42
+night 5: perm 0.0554 vs ref 0.2761 (True); top6 0.3660 vs ref 0.4302 (True)
+night 10: perm 0.0301 vs ref 0.2092 (True); top6 0.2481 vs ref 0.3958 (True)
+G0 seed (prereg-literal): PASS
+G0 seed (helper-stricter): PASS (same: PR has no helper extras)
+PR s43
+night 5: perm 0.0406 vs ref 0.3317 (True); top6 0.3426 vs ref 0.4239 (True)
+night 10: perm 0.0283 vs ref 0.2482 (True); top6 0.2086 vs ref 0.3826 (True)
+G0 seed (prereg-literal): PASS
+G0 seed (helper-stricter): PASS (same: PR has no helper extras)
+PR s44
+night 5: perm 0.0505 vs ref 0.2751 (True); top6 0.3696 vs ref 0.4323 (True)
+night 10: perm 0.0270 vs ref 0.2010 (True); top6 0.2294 vs ref 0.3889 (True)
+G0 seed (prereg-literal): PASS
+G0 seed (helper-stricter): PASS (same: PR has no helper extras)
+PR s100
+night 5: perm 0.0405 vs ref 0.2730 (True); top6 0.3608 vs ref 0.4102 (True)
+night 10: perm 0.0294 vs ref 0.2166 (True); top6 0.2486 vs ref 0.3746 (True)
+G0 seed (prereg-literal): PASS
+G0 seed (helper-stricter): PASS (same: PR has no helper extras)
+PR s101
+night 5: perm 0.0457 vs ref 0.2801 (True); top6 0.3730 vs ref 0.4009 (True)
+night 10: perm 0.0297 vs ref 0.2385 (True); top6 0.2490 vs ref 0.3860 (True)
+G0 seed (prereg-literal): PASS
+G0 seed (helper-stricter): PASS (same: PR has no helper extras)
+PR s102
+night 5: perm 0.0412 vs ref 0.2847 (True); top6 0.3953 vs ref 0.4395 (True)
+night 10: perm 0.0272 vs ref 0.2328 (True); top6 0.2473 vs ref 0.3614 (True)
+G0 seed (prereg-literal): PASS
+G0 seed (helper-stricter): PASS (same: PR has no helper extras)

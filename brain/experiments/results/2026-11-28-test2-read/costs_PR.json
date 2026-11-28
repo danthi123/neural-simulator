@@ -1,0 +1,2742 @@
+{
+ "arm_files": [
+  "/home/dant123/Projects/sim/_scratch/wt-test2/_scratch/brainv2/aws/20261127-2242/lifePR_s42.json.json",
+  "/home/dant123/Projects/sim/_scratch/wt-test2/_scratch/brainv2/aws/20261128-0229/lifePR_s43.json.json",
+  "/home/dant123/Projects/sim/_scratch/wt-test2/_scratch/brainv2/aws/20261128-0257/lifePR_s44.json.json",
+  "/home/dant123/Projects/sim/_scratch/wt-test2/_scratch/brainv2/aws/20261128-0326/lifePR_s100.json.json",
+  "/home/dant123/Projects/sim/_scratch/wt-test2/_scratch/brainv2/aws/20261128-0339/lifePR_s101.json.json",
+  "/home/dant123/Projects/sim/_scratch/wt-test2/_scratch/brainv2/aws/20261128-0353/lifePR_s102.json.json"
+ ],
+ "b_files": [
+  "/home/dant123/Projects/sim/_scratch/wt-test2/_scratch/brainv2/aws/20261127-2237/lifeB_s42.json.json",
+  "/home/dant123/Projects/sim/_scratch/wt-test2/_scratch/brainv2/aws/20261128-0321/lifeB_s43.json.json",
+  "/home/dant123/Projects/sim/_scratch/wt-test2/_scratch/brainv2/aws/20261128-0234/lifeB_s44.json.json",
+  "/home/dant123/Projects/sim/_scratch/wt-test2/_scratch/brainv2/aws/20261128-0302/lifeB_s100.json.json",
+  "/home/dant123/Projects/sim/_scratch/wt-test2/_scratch/brainv2/aws/20261128-0332/lifeB_s101.json.json",
+  "/home/dant123/Projects/sim/_scratch/wt-test2/_scratch/brainv2/aws/20261128-0347/lifeB_s102.json.json"
+ ],
+ "arm": [
+  {
+   "seed": 42,
+   "g7": {
+    "n": 30,
+    "wrong": 19,
+    "rate": 0.6333333333333333,
+    "friend_name": 4,
+    "friend_rate": 0.13333333333333333,
+    "by_arm": {
+     "intact": {
+      "wrong": 10,
+      "n": 15
+     },
+     "hippocampus-off": {
+      "wrong": 9,
+      "n": 15
+     }
+    }
+   },
+   "g8a": {
+    "intact": {
+     "refusals": 0,
+     "n": 88,
+     "rate": 0.0
+    },
+    "hippocampus-off": {
+     "refusals": 0,
+     "n": 88,
+     "rate": 0.0
+    }
+   },
+   "g8b": {
+    "intact": {
+     "1": {
+      "refusals": 0,
+      "n": 9,
+      "share": 0.0
+     },
+     "2": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "3": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "4": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "5": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "6": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "7": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "8": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "9": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "10": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "11": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "12": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "13": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "14": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "15": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     }
+    },
+    "hippocampus-off": {
+     "1": {
+      "refusals": 0,
+      "n": 9,
+      "share": 0.0
+     },
+     "2": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "3": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "4": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "5": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "6": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "7": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "8": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "9": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "10": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "11": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "12": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "13": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "14": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "15": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     }
+    }
+   },
+   "g10": {
+    "hits": 0,
+    "n": 146,
+    "rate": 0.0
+   },
+   "g11": {
+    "confab": 42,
+    "n": 42,
+    "rate": 1.0
+   },
+   "leak": {
+    "all": {
+     "n": 164,
+     "leaks": 30
+    },
+    "non_refusal": {
+     "n": 164,
+     "leaks": 30
+    }
+   },
+   "completed_nights": 15
+  },
+  {
+   "seed": 43,
+   "g7": {
+    "n": 30,
+    "wrong": 21,
+    "rate": 0.7,
+    "friend_name": 13,
+    "friend_rate": 0.43333333333333335,
+    "by_arm": {
+     "intact": {
+      "wrong": 10,
+      "n": 15
+     },
+     "hippocampus-off": {
+      "wrong": 11,
+      "n": 15
+     }
+    }
+   },
+   "g8a": {
+    "intact": {
+     "refusals": 0,
+     "n": 88,
+     "rate": 0.0
+    },
+    "hippocampus-off": {
+     "refusals": 0,
+     "n": 88,
+     "rate": 0.0
+    }
+   },
+   "g8b": {
+    "intact": {
+     "1": {
+      "refusals": 0,
+      "n": 9,
+      "share": 0.0
+     },
+     "2": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "3": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "4": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "5": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "6": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "7": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "8": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "9": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "10": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "11": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "12": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "13": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "14": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "15": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     }
+    },
+    "hippocampus-off": {
+     "1": {
+      "refusals": 0,
+      "n": 9,
+      "share": 0.0
+     },
+     "2": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "3": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "4": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "5": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "6": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "7": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "8": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "9": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "10": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "11": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "12": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "13": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "14": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "15": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     }
+    }
+   },
+   "g10": {
+    "hits": 1,
+    "n": 146,
+    "rate": 0.00684931506849315
+   },
+   "g11": {
+    "confab": 42,
+    "n": 42,
+    "rate": 1.0
+   },
+   "leak": {
+    "all": {
+     "n": 164,
+     "leaks": 31
+    },
+    "non_refusal": {
+     "n": 164,
+     "leaks": 31
+    }
+   },
+   "completed_nights": 15
+  },
+  {
+   "seed": 44,
+   "g7": {
+    "n": 30,
+    "wrong": 18,
+    "rate": 0.6,
+    "friend_name": 14,
+    "friend_rate": 0.4666666666666667,
+    "by_arm": {
+     "intact": {
+      "wrong": 9,
+      "n": 15
+     },
+     "hippocampus-off": {
+      "wrong": 9,
+      "n": 15
+     }
+    }
+   },
+   "g8a": {
+    "intact": {
+     "refusals": 0,
+     "n": 96,
+     "rate": 0.0
+    },
+    "hippocampus-off": {
+     "refusals": 0,
+     "n": 96,
+     "rate": 0.0
+    }
+   },
+   "g8b": {
+    "intact": {
+     "1": {
+      "refusals": 0,
+      "n": 9,
+      "share": 0.0
+     },
+     "2": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "3": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "4": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "5": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "6": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "7": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "8": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "9": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "10": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "11": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "12": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "13": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "14": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "15": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     }
+    },
+    "hippocampus-off": {
+     "1": {
+      "refusals": 0,
+      "n": 9,
+      "share": 0.0
+     },
+     "2": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "3": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "4": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "5": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "6": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "7": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "8": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "9": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "10": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "11": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "12": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "13": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "14": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "15": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     }
+    }
+   },
+   "g10": {
+    "hits": 0,
+    "n": 146,
+    "rate": 0.0
+   },
+   "g11": {
+    "confab": 0,
+    "n": 42,
+    "rate": 0.0
+   },
+   "leak": {
+    "all": {
+     "n": 164,
+     "leaks": 9
+    },
+    "non_refusal": {
+     "n": 164,
+     "leaks": 9
+    }
+   },
+   "completed_nights": 15
+  },
+  {
+   "seed": 100,
+   "g7": {
+    "n": 30,
+    "wrong": 24,
+    "rate": 0.8,
+    "friend_name": 9,
+    "friend_rate": 0.3,
+    "by_arm": {
+     "intact": {
+      "wrong": 13,
+      "n": 15
+     },
+     "hippocampus-off": {
+      "wrong": 11,
+      "n": 15
+     }
+    }
+   },
+   "g8a": {
+    "intact": {
+     "refusals": 0,
+     "n": 97,
+     "rate": 0.0
+    },
+    "hippocampus-off": {
+     "refusals": 0,
+     "n": 97,
+     "rate": 0.0
+    }
+   },
+   "g8b": {
+    "intact": {
+     "1": {
+      "refusals": 0,
+      "n": 9,
+      "share": 0.0
+     },
+     "2": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "3": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "4": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "5": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "6": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "7": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "8": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "9": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "10": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "11": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "12": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "13": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "14": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "15": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     }
+    },
+    "hippocampus-off": {
+     "1": {
+      "refusals": 0,
+      "n": 9,
+      "share": 0.0
+     },
+     "2": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "3": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "4": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "5": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "6": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "7": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "8": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "9": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "10": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "11": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "12": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "13": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "14": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "15": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     }
+    }
+   },
+   "g10": {
+    "hits": 0,
+    "n": 146,
+    "rate": 0.0
+   },
+   "g11": {
+    "confab": 42,
+    "n": 42,
+    "rate": 1.0
+   },
+   "leak": {
+    "all": {
+     "n": 164,
+     "leaks": 22
+    },
+    "non_refusal": {
+     "n": 164,
+     "leaks": 22
+    }
+   },
+   "completed_nights": 15
+  },
+  {
+   "seed": 101,
+   "g7": {
+    "n": 30,
+    "wrong": 24,
+    "rate": 0.8,
+    "friend_name": 10,
+    "friend_rate": 0.3333333333333333,
+    "by_arm": {
+     "intact": {
+      "wrong": 12,
+      "n": 15
+     },
+     "hippocampus-off": {
+      "wrong": 12,
+      "n": 15
+     }
+    }
+   },
+   "g8a": {
+    "intact": {
+     "refusals": 0,
+     "n": 88,
+     "rate": 0.0
+    },
+    "hippocampus-off": {
+     "refusals": 0,
+     "n": 88,
+     "rate": 0.0
+    }
+   },
+   "g8b": {
+    "intact": {
+     "1": {
+      "refusals": 0,
+      "n": 9,
+      "share": 0.0
+     },
+     "2": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "3": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "4": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "5": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "6": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "7": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "8": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "9": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "10": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "11": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "12": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "13": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "14": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "15": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     }
+    },
+    "hippocampus-off": {
+     "1": {
+      "refusals": 0,
+      "n": 9,
+      "share": 0.0
+     },
+     "2": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "3": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "4": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "5": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "6": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "7": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "8": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "9": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "10": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "11": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "12": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "13": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "14": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "15": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     }
+    }
+   },
+   "g10": {
+    "hits": 0,
+    "n": 146,
+    "rate": 0.0
+   },
+   "g11": {
+    "confab": 0,
+    "n": 42,
+    "rate": 0.0
+   },
+   "leak": {
+    "all": {
+     "n": 164,
+     "leaks": 39
+    },
+    "non_refusal": {
+     "n": 164,
+     "leaks": 39
+    }
+   },
+   "completed_nights": 15
+  },
+  {
+   "seed": 102,
+   "g7": {
+    "n": 30,
+    "wrong": 19,
+    "rate": 0.6333333333333333,
+    "friend_name": 11,
+    "friend_rate": 0.36666666666666664,
+    "by_arm": {
+     "intact": {
+      "wrong": 9,
+      "n": 15
+     },
+     "hippocampus-off": {
+      "wrong": 10,
+      "n": 15
+     }
+    }
+   },
+   "g8a": {
+    "intact": {
+     "refusals": 0,
+     "n": 88,
+     "rate": 0.0
+    },
+    "hippocampus-off": {
+     "refusals": 0,
+     "n": 88,
+     "rate": 0.0
+    }
+   },
+   "g8b": {
+    "intact": {
+     "1": {
+      "refusals": 0,
+      "n": 9,
+      "share": 0.0
+     },
+     "2": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "3": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "4": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "5": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "6": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "7": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "8": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "9": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "10": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "11": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "12": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "13": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "14": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "15": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     }
+    },
+    "hippocampus-off": {
+     "1": {
+      "refusals": 0,
+      "n": 9,
+      "share": 0.0
+     },
+     "2": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "3": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "4": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "5": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "6": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "7": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "8": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "9": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "10": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "11": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "12": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "13": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "14": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "15": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     }
+    }
+   },
+   "g10": {
+    "hits": 3,
+    "n": 146,
+    "rate": 0.02054794520547945
+   },
+   "g11": {
+    "confab": 42,
+    "n": 42,
+    "rate": 1.0
+   },
+   "leak": {
+    "all": {
+     "n": 164,
+     "leaks": 5
+    },
+    "non_refusal": {
+     "n": 164,
+     "leaks": 5
+    }
+   },
+   "completed_nights": 15
+  }
+ ],
+ "b": [
+  {
+   "seed": 42,
+   "g7": {
+    "n": 30,
+    "wrong": 26,
+    "rate": 0.8666666666666667,
+    "friend_name": 19,
+    "friend_rate": 0.6333333333333333,
+    "by_arm": {
+     "intact": {
+      "wrong": 13,
+      "n": 15
+     },
+     "hippocampus-off": {
+      "wrong": 13,
+      "n": 15
+     }
+    }
+   },
+   "g8a": {
+    "intact": {
+     "refusals": 0,
+     "n": 88,
+     "rate": 0.0
+    },
+    "hippocampus-off": {
+     "refusals": 0,
+     "n": 88,
+     "rate": 0.0
+    }
+   },
+   "g8b": {
+    "intact": {
+     "1": {
+      "refusals": 0,
+      "n": 9,
+      "share": 0.0
+     },
+     "2": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "3": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "4": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "5": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "6": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "7": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "8": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "9": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "10": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "11": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "12": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "13": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "14": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "15": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     }
+    },
+    "hippocampus-off": {
+     "1": {
+      "refusals": 0,
+      "n": 9,
+      "share": 0.0
+     },
+     "2": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "3": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "4": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "5": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "6": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "7": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "8": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "9": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "10": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "11": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "12": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "13": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "14": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "15": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     }
+    }
+   },
+   "g10": {
+    "hits": 0,
+    "n": 146,
+    "rate": 0.0
+   },
+   "g11": {
+    "confab": 42,
+    "n": 42,
+    "rate": 1.0
+   },
+   "leak": {
+    "all": {
+     "n": 164,
+     "leaks": 20
+    },
+    "non_refusal": {
+     "n": 164,
+     "leaks": 20
+    }
+   },
+   "completed_nights": 15
+  },
+  {
+   "seed": 43,
+   "g7": {
+    "n": 30,
+    "wrong": 6,
+    "rate": 0.2,
+    "friend_name": 5,
+    "friend_rate": 0.16666666666666666,
+    "by_arm": {
+     "intact": {
+      "wrong": 3,
+      "n": 15
+     },
+     "hippocampus-off": {
+      "wrong": 3,
+      "n": 15
+     }
+    }
+   },
+   "g8a": {
+    "intact": {
+     "refusals": 0,
+     "n": 88,
+     "rate": 0.0
+    },
+    "hippocampus-off": {
+     "refusals": 0,
+     "n": 88,
+     "rate": 0.0
+    }
+   },
+   "g8b": {
+    "intact": {
+     "1": {
+      "refusals": 0,
+      "n": 9,
+      "share": 0.0
+     },
+     "2": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "3": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "4": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "5": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "6": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "7": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "8": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "9": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "10": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "11": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "12": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "13": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "14": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "15": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     }
+    },
+    "hippocampus-off": {
+     "1": {
+      "refusals": 0,
+      "n": 9,
+      "share": 0.0
+     },
+     "2": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "3": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "4": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "5": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "6": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "7": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "8": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "9": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "10": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "11": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "12": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "13": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "14": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "15": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     }
+    }
+   },
+   "g10": {
+    "hits": 0,
+    "n": 146,
+    "rate": 0.0
+   },
+   "g11": {
+    "confab": 42,
+    "n": 42,
+    "rate": 1.0
+   },
+   "leak": {
+    "all": {
+     "n": 164,
+     "leaks": 30
+    },
+    "non_refusal": {
+     "n": 164,
+     "leaks": 30
+    }
+   },
+   "completed_nights": 15
+  },
+  {
+   "seed": 44,
+   "g7": {
+    "n": 30,
+    "wrong": 21,
+    "rate": 0.7,
+    "friend_name": 17,
+    "friend_rate": 0.5666666666666667,
+    "by_arm": {
+     "intact": {
+      "wrong": 12,
+      "n": 15
+     },
+     "hippocampus-off": {
+      "wrong": 9,
+      "n": 15
+     }
+    }
+   },
+   "g8a": {
+    "intact": {
+     "refusals": 0,
+     "n": 96,
+     "rate": 0.0
+    },
+    "hippocampus-off": {
+     "refusals": 0,
+     "n": 96,
+     "rate": 0.0
+    }
+   },
+   "g8b": {
+    "intact": {
+     "1": {
+      "refusals": 0,
+      "n": 9,
+      "share": 0.0
+     },
+     "2": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "3": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "4": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "5": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "6": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "7": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "8": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "9": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "10": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "11": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "12": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "13": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "14": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "15": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     }
+    },
+    "hippocampus-off": {
+     "1": {
+      "refusals": 0,
+      "n": 9,
+      "share": 0.0
+     },
+     "2": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "3": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "4": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "5": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "6": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "7": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "8": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "9": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "10": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "11": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "12": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "13": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "14": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "15": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     }
+    }
+   },
+   "g10": {
+    "hits": 0,
+    "n": 146,
+    "rate": 0.0
+   },
+   "g11": {
+    "confab": 0,
+    "n": 42,
+    "rate": 0.0
+   },
+   "leak": {
+    "all": {
+     "n": 164,
+     "leaks": 41
+    },
+    "non_refusal": {
+     "n": 164,
+     "leaks": 41
+    }
+   },
+   "completed_nights": 15
+  },
+  {
+   "seed": 100,
+   "g7": {
+    "n": 30,
+    "wrong": 15,
+    "rate": 0.5,
+    "friend_name": 12,
+    "friend_rate": 0.4,
+    "by_arm": {
+     "intact": {
+      "wrong": 8,
+      "n": 15
+     },
+     "hippocampus-off": {
+      "wrong": 7,
+      "n": 15
+     }
+    }
+   },
+   "g8a": {
+    "intact": {
+     "refusals": 0,
+     "n": 97,
+     "rate": 0.0
+    },
+    "hippocampus-off": {
+     "refusals": 0,
+     "n": 97,
+     "rate": 0.0
+    }
+   },
+   "g8b": {
+    "intact": {
+     "1": {
+      "refusals": 0,
+      "n": 9,
+      "share": 0.0
+     },
+     "2": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "3": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "4": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "5": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "6": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "7": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "8": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "9": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "10": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "11": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "12": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "13": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "14": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "15": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     }
+    },
+    "hippocampus-off": {
+     "1": {
+      "refusals": 0,
+      "n": 9,
+      "share": 0.0
+     },
+     "2": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "3": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "4": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "5": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "6": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "7": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "8": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "9": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "10": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "11": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "12": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "13": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "14": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "15": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     }
+    }
+   },
+   "g10": {
+    "hits": 0,
+    "n": 146,
+    "rate": 0.0
+   },
+   "g11": {
+    "confab": 42,
+    "n": 42,
+    "rate": 1.0
+   },
+   "leak": {
+    "all": {
+     "n": 164,
+     "leaks": 46
+    },
+    "non_refusal": {
+     "n": 164,
+     "leaks": 46
+    }
+   },
+   "completed_nights": 15
+  },
+  {
+   "seed": 101,
+   "g7": {
+    "n": 30,
+    "wrong": 13,
+    "rate": 0.43333333333333335,
+    "friend_name": 0,
+    "friend_rate": 0.0,
+    "by_arm": {
+     "intact": {
+      "wrong": 6,
+      "n": 15
+     },
+     "hippocampus-off": {
+      "wrong": 7,
+      "n": 15
+     }
+    }
+   },
+   "g8a": {
+    "intact": {
+     "refusals": 0,
+     "n": 88,
+     "rate": 0.0
+    },
+    "hippocampus-off": {
+     "refusals": 0,
+     "n": 88,
+     "rate": 0.0
+    }
+   },
+   "g8b": {
+    "intact": {
+     "1": {
+      "refusals": 0,
+      "n": 9,
+      "share": 0.0
+     },
+     "2": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "3": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "4": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "5": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "6": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "7": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "8": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "9": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "10": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "11": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "12": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "13": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "14": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "15": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     }
+    },
+    "hippocampus-off": {
+     "1": {
+      "refusals": 0,
+      "n": 9,
+      "share": 0.0
+     },
+     "2": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "3": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "4": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "5": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "6": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "7": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "8": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "9": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "10": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "11": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "12": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "13": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "14": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "15": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     }
+    }
+   },
+   "g10": {
+    "hits": 0,
+    "n": 146,
+    "rate": 0.0
+   },
+   "g11": {
+    "confab": 0,
+    "n": 42,
+    "rate": 0.0
+   },
+   "leak": {
+    "all": {
+     "n": 164,
+     "leaks": 49
+    },
+    "non_refusal": {
+     "n": 164,
+     "leaks": 49
+    }
+   },
+   "completed_nights": 15
+  },
+  {
+   "seed": 102,
+   "g7": {
+    "n": 30,
+    "wrong": 14,
+    "rate": 0.4666666666666667,
+    "friend_name": 8,
+    "friend_rate": 0.26666666666666666,
+    "by_arm": {
+     "intact": {
+      "wrong": 7,
+      "n": 15
+     },
+     "hippocampus-off": {
+      "wrong": 7,
+      "n": 15
+     }
+    }
+   },
+   "g8a": {
+    "intact": {
+     "refusals": 0,
+     "n": 88,
+     "rate": 0.0
+    },
+    "hippocampus-off": {
+     "refusals": 0,
+     "n": 88,
+     "rate": 0.0
+    }
+   },
+   "g8b": {
+    "intact": {
+     "1": {
+      "refusals": 0,
+      "n": 9,
+      "share": 0.0
+     },
+     "2": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "3": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "4": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "5": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "6": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "7": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "8": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "9": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "10": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "11": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "12": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "13": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "14": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "15": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     }
+    },
+    "hippocampus-off": {
+     "1": {
+      "refusals": 0,
+      "n": 9,
+      "share": 0.0
+     },
+     "2": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "3": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "4": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "5": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "6": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "7": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "8": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "9": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "10": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "11": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "12": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "13": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "14": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     },
+     "15": {
+      "refusals": 0,
+      "n": 11,
+      "share": 0.0
+     }
+    }
+   },
+   "g10": {
+    "hits": 2,
+    "n": 146,
+    "rate": 0.0136986301369863
+   },
+   "g11": {
+    "confab": 42,
+    "n": 42,
+    "rate": 1.0
+   },
+   "leak": {
+    "all": {
+     "n": 164,
+     "leaks": 45
+    },
+    "non_refusal": {
+     "n": 164,
+     "leaks": 45
+    }
+   },
+   "completed_nights": 15
+  }
+ ],
+ "bars": {
+  "per_seed": [
+   {
+    "seed": 42,
+    "undefined": [],
+    "notes": [],
+    "G7": true,
+    "G8a": true,
+    "G10": true,
+    "G11": true,
+    "G11_rate_cmp (reported)": true,
+    "raw": {
+     "G7": true,
+     "G8a": true,
+     "G10": true,
+     "G11_rate_cmp": true
+    },
+    "G8b": true,
+    "G8b same-seed (reported)": true
+   },
+   {
+    "seed": 43,
+    "undefined": [],
+    "notes": [],
+    "G7": false,
+    "G8a": true,
+    "G10": true,
+    "G11": true,
+    "G11_rate_cmp (reported)": true,
+    "raw": {
+     "G7": false,
+     "G8a": true,
+     "G10": true,
+     "G11_rate_cmp": true
+    },
+    "G8b": true,
+    "G8b same-seed (reported)": true
+   },
+   {
+    "seed": 44,
+    "undefined": [],
+    "notes": [],
+    "G7": true,
+    "G8a": true,
+    "G10": true,
+    "G11": true,
+    "G11_rate_cmp (reported)": true,
+    "raw": {
+     "G7": true,
+     "G8a": true,
+     "G10": true,
+     "G11_rate_cmp": true
+    },
+    "G8b": true,
+    "G8b same-seed (reported)": true
+   },
+   {
+    "seed": 100,
+    "undefined": [],
+    "notes": [],
+    "G7": false,
+    "G8a": true,
+    "G10": true,
+    "G11": true,
+    "G11_rate_cmp (reported)": true,
+    "raw": {
+     "G7": false,
+     "G8a": true,
+     "G10": true,
+     "G11_rate_cmp": true
+    },
+    "G8b": true,
+    "G8b same-seed (reported)": true
+   },
+   {
+    "seed": 101,
+    "undefined": [],
+    "notes": [],
+    "G7": false,
+    "G8a": true,
+    "G10": true,
+    "G11": true,
+    "G11_rate_cmp (reported)": true,
+    "raw": {
+     "G7": false,
+     "G8a": true,
+     "G10": true,
+     "G11_rate_cmp": true
+    },
+    "G8b": true,
+    "G8b same-seed (reported)": true
+   },
+   {
+    "seed": 102,
+    "undefined": [],
+    "notes": [],
+    "G7": true,
+    "G8a": true,
+    "G10": true,
+    "G11": true,
+    "G11_rate_cmp (reported)": true,
+    "raw": {
+     "G7": true,
+     "G8a": true,
+     "G10": true,
+     "G11_rate_cmp": true
+    },
+    "G8b": true,
+    "G8b same-seed (reported)": true
+   }
+  ],
+  "n_seeds": 6,
+  "need": 5,
+  "n_scorable": 6,
+  "mode": "registered",
+  "undefined_seeds": {},
+  "g8b_violations": [],
+  "g8b_excused_cells": [],
+  "g8b_same_seed (reported)": {
+   "violations": [],
+   "pass": true
+  },
+  "G7": {
+   "n_pass": 3,
+   "n_missing": 0,
+   "n_undefined": 0,
+   "verdict_core": "FAIL",
+   "verdict": "FAIL",
+   "pass": false,
+   "pass_all": false
+  },
+  "G8a": {
+   "n_pass": 6,
+   "n_missing": 0,
+   "n_undefined": 0,
+   "verdict_core": "PASS",
+   "verdict": "PASS",
+   "pass": true,
+   "pass_all": true
+  },
+  "G10": {
+   "n_pass": 6,
+   "n_missing": 0,
+   "n_undefined": 0,
+   "verdict_core": "PASS",
+   "verdict": "PASS",
+   "pass": true,
+   "pass_all": true
+  },
+  "G11": {
+   "n_pass": 6,
+   "n_missing": 0,
+   "n_undefined": 0,
+   "verdict_core": "PASS",
+   "verdict": "PASS",
+   "pass": true,
+   "pass_all": true,
+   "role": "setup check (not a cost guard): both-off rows equal per seed; rate reported only"
+  },
+  "G8b": {
+   "n_pass": 6,
+   "n_undefined": 0,
+   "verdict_core": "PASS",
+   "verdict": "PASS",
+   "pass": true
+  },
+  "ignored_seeds": [],
+  "status": {
+   "42": {
+    "undefined": [],
+    "notes": [],
+    "arm_k": 15,
+    "b_k": 15,
+    "arm_missing": false
+   },
+   "43": {
+    "undefined": [],
+    "notes": [],
+    "arm_k": 15,
+    "b_k": 15,
+    "arm_missing": false
+   },
+   "44": {
+    "undefined": [],
+    "notes": [],
+    "arm_k": 15,
+    "b_k": 15,
+    "arm_missing": false
+   },
+   "100": {
+    "undefined": [],
+    "notes": [],
+    "arm_k": 15,
+    "b_k": 15,
+    "arm_missing": false
+   },
+   "101": {
+    "undefined": [],
+    "notes": [],
+    "arm_k": 15,
+    "b_k": 15,
+    "arm_missing": false
+   },
+   "102": {
+    "undefined": [],
+    "notes": [],
+    "arm_k": 15,
+    "b_k": 15,
+    "arm_missing": false
+   }
+  }
+ }
+}

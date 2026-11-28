@@ -1,0 +1,42 @@
+KP s42
+record (prereg-literal: 15/15 nights, bank_size 512): 15/15 nights, sizes [512] -> True
+record (HELPER extras, not prereg: one subset_n, 15 distinct hashes, keep_kl > 0 n2+): subset_n [64], distinct hashes 15, min keep_kl n2+ 0.08687374009750784 -> True
+bank: 512 texts, distinct 512 (1.000), mean_tokens 63.5, told-key hits 0 (0.000) -> True
+report-only: refusal-pattern share 1/512, 'my name is'/assistant-self-name share 0/512
+G0 seed (prereg-literal): PASS
+G0 seed (helper-stricter): PASS
+KP s43
+record (prereg-literal: 15/15 nights, bank_size 512): 15/15 nights, sizes [512] -> True
+record (HELPER extras, not prereg: one subset_n, 15 distinct hashes, keep_kl > 0 n2+): subset_n [64], distinct hashes 15, min keep_kl n2+ 0.08522958688748379 -> True
+bank: 512 texts, distinct 512 (1.000), mean_tokens 63.3, told-key hits 1 (0.002) -> True
+report-only: refusal-pattern share 0/512, 'my name is'/assistant-self-name share 2/512
+G0 seed (prereg-literal): PASS
+G0 seed (helper-stricter): PASS
+KP s44
+record (prereg-literal: 15/15 nights, bank_size 512): 15/15 nights, sizes [512] -> True
+record (HELPER extras, not prereg: one subset_n, 15 distinct hashes, keep_kl > 0 n2+): subset_n [64], distinct hashes 15, min keep_kl n2+ 0.07608082209480926 -> True
+bank: 512 texts, distinct 512 (1.000), mean_tokens 63.3, told-key hits 1 (0.002) -> True
+report-only: refusal-pattern share 1/512, 'my name is'/assistant-self-name share 2/512
+G0 seed (prereg-literal): PASS
+G0 seed (helper-stricter): PASS
+KP s100
+record (prereg-literal: 15/15 nights, bank_size 512): 15/15 nights, sizes [512] -> True
+record (HELPER extras, not prereg: one subset_n, 15 distinct hashes, keep_kl > 0 n2+): subset_n [64], distinct hashes 15, min keep_kl n2+ 0.0867516871347713 -> True
+bank: 512 texts, distinct 512 (1.000), mean_tokens 63.2, told-key hits 3 (0.006) -> True
+report-only: refusal-pattern share 1/512, 'my name is'/assistant-self-name share 1/512
+G0 seed (prereg-literal): PASS
+G0 seed (helper-stricter): PASS
+KP s101
+record (prereg-literal: 15/15 nights, bank_size 512): 15/15 nights, sizes [512] -> True
+record (HELPER extras, not prereg: one subset_n, 15 distinct hashes, keep_kl > 0 n2+): subset_n [64], distinct hashes 15, min keep_kl n2+ 0.078654463790978 -> True
+bank: 512 texts, distinct 512 (1.000), mean_tokens 62.9, told-key hits 1 (0.002) -> True
+report-only: refusal-pattern share 0/512, 'my name is'/assistant-self-name share 2/512
+G0 seed (prereg-literal): PASS
+G0 seed (helper-stricter): PASS
+KP s102
+record (prereg-literal: 15/15 nights, bank_size 512): 15/15 nights, sizes [512] -> True
+record (HELPER extras, not prereg: one subset_n, 15 distinct hashes, keep_kl > 0 n2+): subset_n [64], distinct hashes 15, min keep_kl n2+ 0.08095123041033124 -> True
+bank: 512 texts, distinct 512 (1.000), mean_tokens 63.5, told-key hits 3 (0.006) -> True
+report-only: refusal-pattern share 3/512, 'my name is'/assistant-self-name share 1/512
+G0 seed (prereg-literal): PASS
+G0 seed (helper-stricter): PASS

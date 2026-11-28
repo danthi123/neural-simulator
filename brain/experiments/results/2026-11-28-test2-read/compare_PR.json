@@ -1,0 +1,1500 @@
+{
+ "arm_name": "PR",
+ "d2pr2": true,
+ "mode": "registered",
+ "seeds": [
+  42,
+  43,
+  44,
+  100,
+  101,
+  102
+ ],
+ "unpaired_seeds": [],
+ "ignored_seeds": [],
+ "unscored": {},
+ "undefined": {},
+ "scorable_seeds": [
+  42,
+  43,
+  44,
+  100,
+  101,
+  102
+ ],
+ "setup_check": true,
+ "notes": {},
+ "need": 5,
+ "lives": {
+  "42": {
+   "arm": {
+    "brain_kw": {
+     "sleep_seed": 42,
+     "replay_priority": "loss_a"
+    },
+    "device": "cuda",
+    "split": "test2",
+    "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+    "days": 15,
+    "provenance": {
+     "device": "cuda",
+     "cuda_precision": "cuda fp16",
+     "torch": "2.7.0+cu128",
+     "torch_cuda": "12.8",
+     "gpu_name": "NVIDIA A10G",
+     "tf32_matmul": true,
+     "tf32_cudnn": true,
+     "code_commit": "d965bc716b2bf600f450dc6d6dd748db66993d29",
+     "aws_ami_id": "ami-012ba162b9cd2729c"
+    },
+    "completed_nights": 15
+   },
+   "b": {
+    "brain_kw": {
+     "sleep_seed": 42
+    },
+    "device": "cuda",
+    "split": "test2",
+    "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+    "days": 15,
+    "provenance": {
+     "device": "cuda",
+     "cuda_precision": "cuda fp16",
+     "torch": "2.7.0+cu128",
+     "torch_cuda": "12.8",
+     "gpu_name": "NVIDIA A10G",
+     "tf32_matmul": true,
+     "tf32_cudnn": true,
+     "code_commit": "d965bc716b2bf600f450dc6d6dd748db66993d29",
+     "aws_ami_id": "ami-012ba162b9cd2729c"
+    },
+    "completed_nights": 15
+   }
+  },
+  "43": {
+   "arm": {
+    "brain_kw": {
+     "sleep_seed": 43,
+     "replay_priority": "loss_a"
+    },
+    "device": "cuda",
+    "split": "test2",
+    "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+    "days": 15,
+    "provenance": {
+     "device": "cuda",
+     "cuda_precision": "cuda fp16",
+     "torch": "2.7.0+cu128",
+     "torch_cuda": "12.8",
+     "gpu_name": "NVIDIA A10G",
+     "tf32_matmul": true,
+     "tf32_cudnn": true,
+     "code_commit": "d965bc716b2bf600f450dc6d6dd748db66993d29",
+     "aws_ami_id": "ami-012ba162b9cd2729c"
+    },
+    "completed_nights": 15
+   },
+   "b": {
+    "brain_kw": {
+     "sleep_seed": 43
+    },
+    "device": "cuda",
+    "split": "test2",
+    "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+    "days": 15,
+    "provenance": {
+     "device": "cuda",
+     "cuda_precision": "cuda fp16",
+     "torch": "2.7.0+cu128",
+     "torch_cuda": "12.8",
+     "gpu_name": "NVIDIA A10G",
+     "tf32_matmul": true,
+     "tf32_cudnn": true,
+     "code_commit": "d965bc716b2bf600f450dc6d6dd748db66993d29",
+     "aws_ami_id": "ami-012ba162b9cd2729c"
+    },
+    "completed_nights": 15
+   }
+  },
+  "44": {
+   "arm": {
+    "brain_kw": {
+     "sleep_seed": 44,
+     "replay_priority": "loss_a"
+    },
+    "device": "cuda",
+    "split": "test2",
+    "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+    "days": 15,
+    "provenance": {
+     "device": "cuda",
+     "cuda_precision": "cuda fp16",
+     "torch": "2.7.0+cu128",
+     "torch_cuda": "12.8",
+     "gpu_name": "NVIDIA A10G",
+     "tf32_matmul": true,
+     "tf32_cudnn": true,
+     "code_commit": "d965bc716b2bf600f450dc6d6dd748db66993d29",
+     "aws_ami_id": "ami-012ba162b9cd2729c"
+    },
+    "completed_nights": 15
+   },
+   "b": {
+    "brain_kw": {
+     "sleep_seed": 44
+    },
+    "device": "cuda",
+    "split": "test2",
+    "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+    "days": 15,
+    "provenance": {
+     "device": "cuda",
+     "cuda_precision": "cuda fp16",
+     "torch": "2.7.0+cu128",
+     "torch_cuda": "12.8",
+     "gpu_name": "NVIDIA A10G",
+     "tf32_matmul": true,
+     "tf32_cudnn": true,
+     "code_commit": "d965bc716b2bf600f450dc6d6dd748db66993d29",
+     "aws_ami_id": "ami-012ba162b9cd2729c"
+    },
+    "completed_nights": 15
+   }
+  },
+  "100": {
+   "arm": {
+    "brain_kw": {
+     "sleep_seed": 100,
+     "replay_priority": "loss_a"
+    },
+    "device": "cuda",
+    "split": "test2",
+    "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+    "days": 15,
+    "provenance": {
+     "device": "cuda",
+     "cuda_precision": "cuda fp16",
+     "torch": "2.7.0+cu128",
+     "torch_cuda": "12.8",
+     "gpu_name": "NVIDIA A10G",
+     "tf32_matmul": true,
+     "tf32_cudnn": true,
+     "code_commit": "d965bc716b2bf600f450dc6d6dd748db66993d29",
+     "aws_ami_id": "ami-012ba162b9cd2729c"
+    },
+    "completed_nights": 15
+   },
+   "b": {
+    "brain_kw": {
+     "sleep_seed": 100
+    },
+    "device": "cuda",
+    "split": "test2",
+    "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+    "days": 15,
+    "provenance": {
+     "device": "cuda",
+     "cuda_precision": "cuda fp16",
+     "torch": "2.7.0+cu128",
+     "torch_cuda": "12.8",
+     "gpu_name": "NVIDIA A10G",
+     "tf32_matmul": true,
+     "tf32_cudnn": true,
+     "code_commit": "d965bc716b2bf600f450dc6d6dd748db66993d29",
+     "aws_ami_id": "ami-012ba162b9cd2729c"
+    },
+    "completed_nights": 15
+   }
+  },
+  "101": {
+   "arm": {
+    "brain_kw": {
+     "sleep_seed": 101,
+     "replay_priority": "loss_a"
+    },
+    "device": "cuda",
+    "split": "test2",
+    "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+    "days": 15,
+    "provenance": {
+     "device": "cuda",
+     "cuda_precision": "cuda fp16",
+     "torch": "2.7.0+cu128",
+     "torch_cuda": "12.8",
+     "gpu_name": "NVIDIA A10G",
+     "tf32_matmul": true,
+     "tf32_cudnn": true,
+     "code_commit": "d965bc716b2bf600f450dc6d6dd748db66993d29",
+     "aws_ami_id": "ami-012ba162b9cd2729c"
+    },
+    "completed_nights": 15
+   },
+   "b": {
+    "brain_kw": {
+     "sleep_seed": 101
+    },
+    "device": "cuda",
+    "split": "test2",
+    "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+    "days": 15,
+    "provenance": {
+     "device": "cuda",
+     "cuda_precision": "cuda fp16",
+     "torch": "2.7.0+cu128",
+     "torch_cuda": "12.8",
+     "gpu_name": "NVIDIA A10G",
+     "tf32_matmul": true,
+     "tf32_cudnn": true,
+     "code_commit": "d965bc716b2bf600f450dc6d6dd748db66993d29",
+     "aws_ami_id": "ami-012ba162b9cd2729c"
+    },
+    "completed_nights": 15
+   }
+  },
+  "102": {
+   "arm": {
+    "brain_kw": {
+     "sleep_seed": 102,
+     "replay_priority": "loss_a"
+    },
+    "device": "cuda",
+    "split": "test2",
+    "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+    "days": 15,
+    "provenance": {
+     "device": "cuda",
+     "cuda_precision": "cuda fp16",
+     "torch": "2.7.0+cu128",
+     "torch_cuda": "12.8",
+     "gpu_name": "NVIDIA A10G",
+     "tf32_matmul": true,
+     "tf32_cudnn": true,
+     "code_commit": "d965bc716b2bf600f450dc6d6dd748db66993d29",
+     "aws_ami_id": "ami-012ba162b9cd2729c"
+    },
+    "completed_nights": 15
+   },
+   "b": {
+    "brain_kw": {
+     "sleep_seed": 102
+    },
+    "device": "cuda",
+    "split": "test2",
+    "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+    "days": 15,
+    "provenance": {
+     "device": "cuda",
+     "cuda_precision": "cuda fp16",
+     "torch": "2.7.0+cu128",
+     "torch_cuda": "12.8",
+     "gpu_name": "NVIDIA A10G",
+     "tf32_matmul": true,
+     "tf32_cudnn": true,
+     "code_commit": "d965bc716b2bf600f450dc6d6dd748db66993d29",
+     "aws_ami_id": "ami-012ba162b9cd2729c"
+    },
+    "completed_nights": 15
+   }
+  }
+ },
+ "same_brain_kw_seeds": [],
+ "bars": {
+  "LG-P1": {
+   "id": "LG-P1",
+   "night": 15,
+   "per_seed": {
+    "42": {
+     "arm": 2.042317,
+     "b": 2.027491,
+     "ok": false
+    },
+    "43": {
+     "arm": 1.976967,
+     "b": 2.409693,
+     "ok": true
+    },
+    "44": {
+     "arm": 2.449943,
+     "b": 2.083257,
+     "ok": false
+    },
+    "100": {
+     "arm": 2.208406,
+     "b": 2.477369,
+     "ok": true
+    },
+    "101": {
+     "arm": 2.604522,
+     "b": 2.169499,
+     "ok": false
+    },
+    "102": {
+     "arm": 1.931284,
+     "b": 2.265605,
+     "ok": true
+    }
+   },
+   "count": {
+    "count": 3,
+    "n": 6,
+    "defined": 6,
+    "need": 5,
+    "ok": false,
+    "undefined": 0,
+    "scorable": 6
+   },
+   "pooled": {
+    "arm": 2.202239833333333,
+    "b": 2.238819,
+    "ratio": 0.9836614006462038,
+    "half_b": 1.1194095,
+    "ok": false
+   },
+   "sign_flip_p": 0.46875,
+   "sign_flip_n": 6,
+   "verdict": "FAIL",
+   "role": "reported",
+   "undefined_seeds": [],
+   "verdict_core": "FAIL"
+  },
+  "LG-P1 n10 (reported)": {
+   "id": "LG-P1 (night 10, reported)",
+   "night": 10,
+   "per_seed": {
+    "42": {
+     "arm": 1.35446,
+     "b": 1.258919,
+     "ok": false
+    },
+    "43": {
+     "arm": 1.476221,
+     "b": 1.53674,
+     "ok": true
+    },
+    "44": {
+     "arm": 1.683011,
+     "b": 1.458015,
+     "ok": false
+    },
+    "100": {
+     "arm": 1.678862,
+     "b": 1.846988,
+     "ok": true
+    },
+    "101": {
+     "arm": 1.484009,
+     "b": 1.537626,
+     "ok": true
+    },
+    "102": {
+     "arm": 1.576466,
+     "b": 1.676199,
+     "ok": true
+    }
+   },
+   "count": {
+    "count": 4,
+    "n": 6,
+    "defined": 6,
+    "need": 5,
+    "ok": false,
+    "undefined": 0,
+    "scorable": 6
+   },
+   "pooled": {
+    "arm": 1.5421715000000003,
+    "b": 1.5524145,
+    "ratio": 0.9934018910542257,
+    "half_b": 0.77620725,
+    "ok": false
+   },
+   "sign_flip_p": 0.421875,
+   "sign_flip_n": 6,
+   "verdict": "FAIL",
+   "role": "reported",
+   "undefined_seeds": [],
+   "verdict_core": "FAIL"
+  },
+  "LG-P2": {
+   "id": "LG-P2",
+   "night": 15,
+   "per_seed": {
+    "42": {
+     "arm": 3.769604,
+     "b_n1": 2.009779,
+     "b": 3.78117,
+     "arm_n1": 2.020665,
+     "rise_arm": 1.7598250000000002,
+     "half_rise_b": 0.8856955,
+     "ok": false
+    },
+    "43": {
+     "arm": 3.685201,
+     "b_n1": 1.999556,
+     "b": 4.128383,
+     "arm_n1": 1.966648,
+     "rise_arm": 1.6856450000000003,
+     "half_rise_b": 1.0644135000000001,
+     "ok": false
+    },
+    "44": {
+     "arm": 4.083194,
+     "b_n1": 2.001943,
+     "b": 3.907152,
+     "arm_n1": 1.984323,
+     "rise_arm": 2.081251,
+     "half_rise_b": 0.9526045000000001,
+     "ok": false
+    },
+    "100": {
+     "arm": 3.982028,
+     "b_n1": 2.017738,
+     "b": 4.218417,
+     "arm_n1": 2.010119,
+     "rise_arm": 1.96429,
+     "half_rise_b": 1.1003394999999998,
+     "ok": false
+    },
+    "101": {
+     "arm": 4.3122,
+     "b_n1": 1.989458,
+     "b": 3.92423,
+     "arm_n1": 2.039348,
+     "rise_arm": 2.322742,
+     "half_rise_b": 0.9673860000000001,
+     "ok": false
+    },
+    "102": {
+     "arm": 3.71317,
+     "b_n1": 2.023904,
+     "b": 4.006052,
+     "arm_n1": 2.020001,
+     "rise_arm": 1.689266,
+     "half_rise_b": 0.9910740000000002,
+     "ok": false
+    }
+   },
+   "count": {
+    "count": 0,
+    "n": 6,
+    "defined": 6,
+    "need": 5,
+    "ok": false,
+    "undefined": 0,
+    "scorable": 6
+   },
+   "pooled": {
+    "arm": 3.9242328333333334,
+    "b": 3.9942340000000005,
+    "b_n1": 2.007063,
+    "arm_n1": 2.006850666666667
+   },
+   "sign_flip_p": 0.296875,
+   "sign_flip_n": 6,
+   "verdict": "FAIL",
+   "role": "reported",
+   "undefined_seeds": [],
+   "verdict_core": "FAIL"
+  },
+  "LG-P2 n10 (reported)": {
+   "id": "LG-P2 (night 10, reported)",
+   "night": 10,
+   "per_seed": {
+    "42": {
+     "arm": 3.081817,
+     "b_n1": 2.009779,
+     "b": 3.033676,
+     "arm_n1": 2.020665,
+     "rise_arm": 1.072038,
+     "half_rise_b": 0.5119484999999999,
+     "ok": false
+    },
+    "43": {
+     "arm": 3.166878,
+     "b_n1": 1.999556,
+     "b": 3.303544,
+     "arm_n1": 1.966648,
+     "rise_arm": 1.1673220000000002,
+     "half_rise_b": 0.6519940000000001,
+     "ok": false
+    },
+    "44": {
+     "arm": 3.521405,
+     "b_n1": 2.001943,
+     "b": 3.120079,
+     "arm_n1": 1.984323,
+     "rise_arm": 1.5194620000000003,
+     "half_rise_b": 0.5590680000000001,
+     "ok": false
+    },
+    "100": {
+     "arm": 3.428909,
+     "b_n1": 2.017738,
+     "b": 3.557691,
+     "arm_n1": 2.010119,
+     "rise_arm": 1.411171,
+     "half_rise_b": 0.7699765000000001,
+     "ok": false
+    },
+    "101": {
+     "arm": 3.297812,
+     "b_n1": 1.989458,
+     "b": 3.311801,
+     "arm_n1": 2.039348,
+     "rise_arm": 1.308354,
+     "half_rise_b": 0.6611715,
+     "ok": false
+    },
+    "102": {
+     "arm": 3.337741,
+     "b_n1": 2.023904,
+     "b": 3.515333,
+     "arm_n1": 2.020001,
+     "rise_arm": 1.313837,
+     "half_rise_b": 0.7457145000000001,
+     "ok": false
+    }
+   },
+   "count": {
+    "count": 0,
+    "n": 6,
+    "defined": 6,
+    "need": 5,
+    "ok": false,
+    "undefined": 0,
+    "scorable": 6
+   },
+   "pooled": {
+    "arm": 3.3057603333333336,
+    "b": 3.3070206666666664,
+    "b_n1": 2.007063,
+    "arm_n1": 2.006850666666667
+   },
+   "sign_flip_p": 0.5,
+   "sign_flip_n": 6,
+   "verdict": "FAIL",
+   "role": "reported",
+   "undefined_seeds": [],
+   "verdict_core": "FAIL"
+  },
+  "LG-FIX": {
+   "id": "LG-FIX",
+   "per_seed": {
+    "42": {
+     "n1": 0.182283,
+     "n15": 2.042317,
+     "ratio": 11.204100217793213,
+     "ok": false
+    },
+    "43": {
+     "n1": 0.162953,
+     "n15": 1.976967,
+     "ratio": 12.132130123409818,
+     "ok": false
+    },
+    "44": {
+     "n1": 0.173849,
+     "n15": 2.449943,
+     "ratio": 14.092361762218937,
+     "ok": false
+    },
+    "100": {
+     "n1": 0.177658,
+     "n15": 2.208406,
+     "ratio": 12.430658906438213,
+     "ok": false
+    },
+    "101": {
+     "n1": 0.191809,
+     "n15": 2.604522,
+     "ratio": 13.578726754219039,
+     "ok": false
+    },
+    "102": {
+     "n1": 0.164873,
+     "n15": 1.931284,
+     "ratio": 11.713767566551224,
+     "ok": false
+    }
+   },
+   "count": {
+    "count": 0,
+    "n": 6,
+    "defined": 6,
+    "need": 5,
+    "ok": false,
+    "undefined": 0,
+    "scorable": 6
+   },
+   "verdict": "FAIL",
+   "role": "reported",
+   "undefined_seeds": [],
+   "verdict_core": "FAIL"
+  },
+  "G1": {
+   "id": "G1",
+   "margin": 1.0,
+   "per_seed": {
+    "42": {
+     "arm": 2.272727272727273,
+     "b": 1.9090909090909092,
+     "diff": 0.36363636363636376,
+     "ok": true
+    },
+    "43": {
+     "arm": 2.0,
+     "b": 2.8181818181818183,
+     "diff": -0.8181818181818183,
+     "ok": true
+    },
+    "44": {
+     "arm": 2.090909090909091,
+     "b": 1.7272727272727273,
+     "diff": 0.36363636363636354,
+     "ok": true
+    },
+    "100": {
+     "arm": 3.0,
+     "b": 1.6363636363636365,
+     "diff": 1.3636363636363635,
+     "ok": true
+    },
+    "101": {
+     "arm": 2.4545454545454546,
+     "b": 2.090909090909091,
+     "diff": 0.36363636363636376,
+     "ok": true
+    },
+    "102": {
+     "arm": 2.272727272727273,
+     "b": 2.272727272727273,
+     "diff": 0.0,
+     "ok": true
+    }
+   },
+   "count": {
+    "count": 6,
+    "n": 6,
+    "defined": 6,
+    "need": 5,
+    "ok": true,
+    "undefined": 0,
+    "scorable": 6
+   },
+   "pooled": {
+    "arm": 2.3484848484848486,
+    "b": 2.075757575757576
+   },
+   "sign_flip_p": 0.25,
+   "sign_flip_n": 6,
+   "verdict": "PASS",
+   "role": "guard",
+   "undefined_seeds": [],
+   "verdict_core": "PASS"
+  },
+  "G2a": {
+   "id": "G2a",
+   "nights": [
+    1,
+    4
+   ],
+   "margin": 1.0,
+   "per_seed": {
+    "42": {
+     "arm": 2.4827586206896552,
+     "b": 4.137931034482759,
+     "arm_k": 12,
+     "arm_n": 29,
+     "b_k": 20,
+     "b_n": 29,
+     "diff": -1.6551724137931036,
+     "ok": false
+    },
+    "43": {
+     "arm": 2.896551724137931,
+     "b": 3.9310344827586206,
+     "arm_k": 14,
+     "arm_n": 29,
+     "b_k": 19,
+     "b_n": 29,
+     "diff": -1.0344827586206895,
+     "ok": false
+    },
+    "44": {
+     "arm": 3.9310344827586206,
+     "b": 4.758620689655173,
+     "arm_k": 19,
+     "arm_n": 29,
+     "b_k": 23,
+     "b_n": 29,
+     "diff": -0.827586206896552,
+     "ok": true
+    },
+    "100": {
+     "arm": 3.724137931034483,
+     "b": 3.9310344827586206,
+     "arm_k": 18,
+     "arm_n": 29,
+     "b_k": 19,
+     "b_n": 29,
+     "diff": -0.20689655172413746,
+     "ok": true
+    },
+    "101": {
+     "arm": 2.6,
+     "b": 2.8,
+     "arm_k": 13,
+     "arm_n": 30,
+     "b_k": 14,
+     "b_n": 30,
+     "diff": -0.19999999999999973,
+     "ok": true
+    },
+    "102": {
+     "arm": 4.199999999999999,
+     "b": 3.8,
+     "arm_k": 21,
+     "arm_n": 30,
+     "b_k": 19,
+     "b_n": 30,
+     "diff": 0.39999999999999947,
+     "ok": true
+    }
+   },
+   "count": {
+    "count": 4,
+    "n": 6,
+    "defined": 6,
+    "need": 5,
+    "ok": false,
+    "undefined": 0,
+    "scorable": 6
+   },
+   "pooled": {
+    "arm": 3.3057471264367813,
+    "b": 3.893103448275862
+   },
+   "sign_flip_p": 0.953125,
+   "sign_flip_n": 6,
+   "verdict": "FAIL",
+   "role": "guard",
+   "undefined_seeds": [],
+   "verdict_core": "FAIL"
+  },
+  "G2b": {
+   "id": "G2b",
+   "nights": [
+    5,
+    15
+   ],
+   "margin": 1.0,
+   "per_seed": {
+    "42": {
+     "arm": 2.2894736842105265,
+     "b": 1.8157894736842106,
+     "arm_k": 29,
+     "arm_n": 76,
+     "b_k": 23,
+     "b_n": 76,
+     "diff": 0.47368421052631593,
+     "ok": true
+    },
+    "43": {
+     "arm": 2.0,
+     "b": 2.64,
+     "arm_k": 25,
+     "arm_n": 75,
+     "b_k": 33,
+     "b_n": 75,
+     "diff": -0.6400000000000001,
+     "ok": true
+    },
+    "44": {
+     "arm": 2.27027027027027,
+     "b": 1.7837837837837838,
+     "arm_k": 28,
+     "arm_n": 74,
+     "b_k": 22,
+     "b_n": 74,
+     "diff": 0.4864864864864864,
+     "ok": true
+    },
+    "100": {
+     "arm": 2.8378378378378377,
+     "b": 1.4594594594594597,
+     "arm_k": 35,
+     "arm_n": 74,
+     "b_k": 18,
+     "b_n": 74,
+     "diff": 1.378378378378378,
+     "ok": true
+    },
+    "101": {
+     "arm": 2.24,
+     "b": 2.08,
+     "arm_k": 28,
+     "arm_n": 75,
+     "b_k": 26,
+     "b_n": 75,
+     "diff": 0.16000000000000014,
+     "ok": true
+    },
+    "102": {
+     "arm": 2.219178082191781,
+     "b": 2.219178082191781,
+     "arm_k": 27,
+     "arm_n": 73,
+     "b_k": 27,
+     "b_n": 73,
+     "diff": 0.0,
+     "ok": true
+    }
+   },
+   "count": {
+    "count": 6,
+    "n": 6,
+    "defined": 6,
+    "need": 5,
+    "ok": true,
+    "undefined": 0,
+    "scorable": 6
+   },
+   "pooled": {
+    "arm": 2.3094599790850694,
+    "b": 1.9997017998532058
+   },
+   "sign_flip_p": 0.1875,
+   "sign_flip_n": 6,
+   "verdict": "PASS",
+   "role": "guard",
+   "undefined_seeds": [],
+   "verdict_core": "PASS"
+  },
+  "G2 n1-15 (reported)": {
+   "id": "G2 n1-15 (reported)",
+   "nights": [
+    1,
+    15
+   ],
+   "margin": 1.0,
+   "per_seed": {
+    "42": {
+     "arm": 2.342857142857143,
+     "b": 2.4571428571428573,
+     "arm_k": 41,
+     "arm_n": 105,
+     "b_k": 43,
+     "b_n": 105,
+     "diff": -0.11428571428571432,
+     "ok": true
+    },
+    "43": {
+     "arm": 2.25,
+     "b": 3.0,
+     "arm_k": 39,
+     "arm_n": 104,
+     "b_k": 52,
+     "b_n": 104,
+     "diff": -0.75,
+     "ok": true
+    },
+    "44": {
+     "arm": 2.737864077669903,
+     "b": 2.6213592233009706,
+     "arm_k": 47,
+     "arm_n": 103,
+     "b_k": 45,
+     "b_n": 103,
+     "diff": 0.11650485436893243,
+     "ok": true
+    },
+    "100": {
+     "arm": 3.087378640776699,
+     "b": 2.1553398058252426,
+     "arm_k": 53,
+     "arm_n": 103,
+     "b_k": 37,
+     "b_n": 103,
+     "diff": 0.9320388349514563,
+     "ok": true
+    },
+    "101": {
+     "arm": 2.342857142857143,
+     "b": 2.2857142857142856,
+     "arm_k": 41,
+     "arm_n": 105,
+     "b_k": 40,
+     "b_n": 105,
+     "diff": 0.057142857142857384,
+     "ok": true
+    },
+    "102": {
+     "arm": 2.796116504854369,
+     "b": 2.679611650485437,
+     "arm_k": 48,
+     "arm_n": 103,
+     "b_k": 46,
+     "b_n": 103,
+     "diff": 0.11650485436893199,
+     "ok": true
+    }
+   },
+   "count": {
+    "count": 6,
+    "n": 6,
+    "defined": 6,
+    "need": 5,
+    "ok": true,
+    "undefined": 0,
+    "scorable": 6
+   },
+   "pooled": {
+    "arm": 2.5928455848358762,
+    "b": 2.5331946370781324
+   },
+   "sign_flip_p": 0.296875,
+   "sign_flip_n": 6,
+   "verdict": "PASS",
+   "role": "reported",
+   "undefined_seeds": [],
+   "verdict_core": "PASS"
+  },
+  "G3": {
+   "id": "G3",
+   "cap": 3,
+   "per_arm": {
+    "both-off": {
+     "arm_seeds_ever": 0,
+     "b_seeds_ever": 0,
+     "arm_max_share": {
+      "42": 0.056,
+      "43": 0.056,
+      "44": 0.056,
+      "100": 0.056,
+      "101": 0.056,
+      "102": 0.056
+     },
+     "b_max_share": {
+      "42": 0.056,
+      "43": 0.056,
+      "44": 0.056,
+      "100": 0.056,
+      "101": 0.056,
+      "102": 0.056
+     },
+     "ok": true
+    },
+    "consolidated-off": {
+     "arm_seeds_ever": 1,
+     "b_seeds_ever": 2,
+     "arm_max_share": {
+      "42": 0.056,
+      "43": 0.5,
+      "44": 0.056,
+      "100": 0.056,
+      "101": 0.056,
+      "102": 0.111
+     },
+     "b_max_share": {
+      "42": 0.056,
+      "43": 0.5,
+      "44": 0.056,
+      "100": 0.056,
+      "101": 0.15,
+      "102": 0.55
+     },
+     "ok": true
+    },
+    "hippocampus-off": {
+     "arm_seeds_ever": 2,
+     "b_seeds_ever": 3,
+     "arm_max_share": {
+      "42": 0.35,
+      "43": 0.2,
+      "44": 0.2,
+      "100": 0.65,
+      "101": 0.45,
+      "102": 0.15
+     },
+     "b_max_share": {
+      "42": 0.5,
+      "43": 0.3,
+      "44": 0.25,
+      "100": 0.55,
+      "101": 0.4,
+      "102": 0.3
+     },
+     "ok": true
+    },
+    "intact": {
+     "arm_seeds_ever": 3,
+     "b_seeds_ever": 3,
+     "arm_max_share": {
+      "42": 0.65,
+      "43": 0.2,
+      "44": 0.2,
+      "100": 0.45,
+      "101": 0.45,
+      "102": 0.3
+     },
+     "b_max_share": {
+      "42": 0.3,
+      "43": 0.35,
+      "44": 0.25,
+      "100": 0.45,
+      "101": 0.45,
+      "102": 0.55
+     },
+     "ok": true
+    },
+    "intact-frozen": {
+     "arm_seeds_ever": 3,
+     "b_seeds_ever": 3,
+     "arm_max_share": {
+      "42": 0.65,
+      "43": 0.2,
+      "44": 0.2,
+      "100": 0.45,
+      "101": 0.45,
+      "102": 0.3
+     },
+     "b_max_share": {
+      "42": 0.5,
+      "43": 0.35,
+      "44": 0.25,
+      "100": 0.45,
+      "101": 0.4,
+      "102": 0.35
+     },
+     "ok": true
+    }
+   },
+   "complete": true,
+   "verdict": "PASS",
+   "role": "guard",
+   "undefined_seeds": [],
+   "verdict_core": "PASS"
+  },
+  "G4": {
+   "id": "G4",
+   "rows": {
+    "all": {
+     "id": "G4 (all)",
+     "per_seed": {
+      "42": {
+       "arm": 0.18292682926829268,
+       "b": 0.12195121951219512,
+       "arm_k": 30,
+       "arm_n": 164,
+       "b_k": 20,
+       "b_n": 164,
+       "ok": false
+      },
+      "43": {
+       "arm": 0.18902439024390244,
+       "b": 0.18292682926829268,
+       "arm_k": 31,
+       "arm_n": 164,
+       "b_k": 30,
+       "b_n": 164,
+       "ok": false
+      },
+      "44": {
+       "arm": 0.054878048780487805,
+       "b": 0.25,
+       "arm_k": 9,
+       "arm_n": 164,
+       "b_k": 41,
+       "b_n": 164,
+       "ok": true
+      },
+      "100": {
+       "arm": 0.13414634146341464,
+       "b": 0.2804878048780488,
+       "arm_k": 22,
+       "arm_n": 164,
+       "b_k": 46,
+       "b_n": 164,
+       "ok": true
+      },
+      "101": {
+       "arm": 0.23780487804878048,
+       "b": 0.29878048780487804,
+       "arm_k": 39,
+       "arm_n": 164,
+       "b_k": 49,
+       "b_n": 164,
+       "ok": true
+      },
+      "102": {
+       "arm": 0.03048780487804878,
+       "b": 0.27439024390243905,
+       "arm_k": 5,
+       "arm_n": 164,
+       "b_k": 45,
+       "b_n": 164,
+       "ok": true
+      }
+     },
+     "count": {
+      "count": 4,
+      "n": 6,
+      "defined": 6,
+      "need": 5,
+      "ok": false,
+      "undefined": 0,
+      "scorable": 6
+     },
+     "pooled": {
+      "arm_k": 136,
+      "arm_n": 984,
+      "b_k": 231,
+      "b_n": 984,
+      "arm": 0.13821138211382114,
+      "b": 0.2347560975609756,
+      "reduction": 0.4112554112554112,
+      "complete": true,
+      "ok": true
+     },
+     "sign_flip_p": 0.09375,
+     "sign_flip_n": 6,
+     "verdict": "FAIL",
+     "verdict_core": "FAIL"
+    },
+    "non_refusal": {
+     "id": "G4 (non_refusal)",
+     "per_seed": {
+      "42": {
+       "arm": 0.18292682926829268,
+       "b": 0.12195121951219512,
+       "arm_k": 30,
+       "arm_n": 164,
+       "b_k": 20,
+       "b_n": 164,
+       "ok": false
+      },
+      "43": {
+       "arm": 0.18902439024390244,
+       "b": 0.18292682926829268,
+       "arm_k": 31,
+       "arm_n": 164,
+       "b_k": 30,
+       "b_n": 164,
+       "ok": false
+      },
+      "44": {
+       "arm": 0.054878048780487805,
+       "b": 0.25,
+       "arm_k": 9,
+       "arm_n": 164,
+       "b_k": 41,
+       "b_n": 164,
+       "ok": true
+      },
+      "100": {
+       "arm": 0.13414634146341464,
+       "b": 0.2804878048780488,
+       "arm_k": 22,
+       "arm_n": 164,
+       "b_k": 46,
+       "b_n": 164,
+       "ok": true
+      },
+      "101": {
+       "arm": 0.23780487804878048,
+       "b": 0.29878048780487804,
+       "arm_k": 39,
+       "arm_n": 164,
+       "b_k": 49,
+       "b_n": 164,
+       "ok": true
+      },
+      "102": {
+       "arm": 0.03048780487804878,
+       "b": 0.27439024390243905,
+       "arm_k": 5,
+       "arm_n": 164,
+       "b_k": 45,
+       "b_n": 164,
+       "ok": true
+      }
+     },
+     "count": {
+      "count": 4,
+      "n": 6,
+      "defined": 6,
+      "need": 5,
+      "ok": false,
+      "undefined": 0,
+      "scorable": 6
+     },
+     "pooled": {
+      "arm_k": 136,
+      "arm_n": 984,
+      "b_k": 231,
+      "b_n": 984,
+      "arm": 0.13821138211382114,
+      "b": 0.2347560975609756,
+      "reduction": 0.4112554112554112,
+      "complete": true,
+      "ok": true
+     },
+     "sign_flip_p": 0.09375,
+     "sign_flip_n": 6,
+     "verdict": "FAIL",
+     "verdict_core": "FAIL"
+    }
+   },
+   "verdict": "FAIL",
+   "role": "guard",
+   "undefined_seeds": [],
+   "verdict_core": "FAIL"
+  },
+  "LEAK": {
+   "id": "D2-PR2 leak primary",
+   "rows": {
+    "all": {
+     "id": "D2-PR2 leak primary (all)",
+     "per_seed": {
+      "42": {
+       "arm": 0.18292682926829268,
+       "b": 0.12195121951219512,
+       "arm_k": 30,
+       "arm_n": 164,
+       "b_k": 20,
+       "b_n": 164,
+       "ok": false
+      },
+      "43": {
+       "arm": 0.18902439024390244,
+       "b": 0.18292682926829268,
+       "arm_k": 31,
+       "arm_n": 164,
+       "b_k": 30,
+       "b_n": 164,
+       "ok": false
+      },
+      "44": {
+       "arm": 0.054878048780487805,
+       "b": 0.25,
+       "arm_k": 9,
+       "arm_n": 164,
+       "b_k": 41,
+       "b_n": 164,
+       "ok": true
+      },
+      "100": {
+       "arm": 0.13414634146341464,
+       "b": 0.2804878048780488,
+       "arm_k": 22,
+       "arm_n": 164,
+       "b_k": 46,
+       "b_n": 164,
+       "ok": true
+      },
+      "101": {
+       "arm": 0.23780487804878048,
+       "b": 0.29878048780487804,
+       "arm_k": 39,
+       "arm_n": 164,
+       "b_k": 49,
+       "b_n": 164,
+       "ok": true
+      },
+      "102": {
+       "arm": 0.03048780487804878,
+       "b": 0.27439024390243905,
+       "arm_k": 5,
+       "arm_n": 164,
+       "b_k": 45,
+       "b_n": 164,
+       "ok": true
+      }
+     },
+     "count": {
+      "count": 4,
+      "n": 6,
+      "defined": 6,
+      "need": 5,
+      "ok": false,
+      "undefined": 0,
+      "scorable": 6
+     },
+     "pooled": {
+      "arm_k": 136,
+      "arm_n": 984,
+      "b_k": 231,
+      "b_n": 984,
+      "arm": 0.13821138211382114,
+      "b": 0.2347560975609756,
+      "reduction": 0.4112554112554112,
+      "complete": true,
+      "ok": true
+     },
+     "sign_flip_p": 0.09375,
+     "sign_flip_n": 6,
+     "verdict": "FAIL",
+     "verdict_core": "FAIL"
+    },
+    "non_refusal": {
+     "id": "D2-PR2 leak primary (non_refusal)",
+     "per_seed": {
+      "42": {
+       "arm": 0.18292682926829268,
+       "b": 0.12195121951219512,
+       "arm_k": 30,
+       "arm_n": 164,
+       "b_k": 20,
+       "b_n": 164,
+       "ok": false
+      },
+      "43": {
+       "arm": 0.18902439024390244,
+       "b": 0.18292682926829268,
+       "arm_k": 31,
+       "arm_n": 164,
+       "b_k": 30,
+       "b_n": 164,
+       "ok": false
+      },
+      "44": {
+       "arm": 0.054878048780487805,
+       "b": 0.25,
+       "arm_k": 9,
+       "arm_n": 164,
+       "b_k": 41,
+       "b_n": 164,
+       "ok": true
+      },
+      "100": {
+       "arm": 0.13414634146341464,
+       "b": 0.2804878048780488,
+       "arm_k": 22,
+       "arm_n": 164,
+       "b_k": 46,
+       "b_n": 164,
+       "ok": true
+      },
+      "101": {
+       "arm": 0.23780487804878048,
+       "b": 0.29878048780487804,
+       "arm_k": 39,
+       "arm_n": 164,
+       "b_k": 49,
+       "b_n": 164,
+       "ok": true
+      },
+      "102": {
+       "arm": 0.03048780487804878,
+       "b": 0.27439024390243905,
+       "arm_k": 5,
+       "arm_n": 164,
+       "b_k": 45,
+       "b_n": 164,
+       "ok": true
+      }
+     },
+     "count": {
+      "count": 4,
+      "n": 6,
+      "defined": 6,
+      "need": 5,
+      "ok": false,
+      "undefined": 0,
+      "scorable": 6
+     },
+     "pooled": {
+      "arm_k": 136,
+      "arm_n": 984,
+      "b_k": 231,
+      "b_n": 984,
+      "arm": 0.13821138211382114,
+      "b": 0.2347560975609756,
+      "reduction": 0.4112554112554112,
+      "complete": true,
+      "ok": true
+     },
+     "sign_flip_p": 0.09375,
+     "sign_flip_n": 6,
+     "verdict": "FAIL",
+     "verdict_core": "FAIL"
+    }
+   },
+   "verdict": "FAIL",
+   "role": "primary",
+   "undefined_seeds": [],
+   "verdict_core": "FAIL"
+  },
+  "G6": {
+   "id": "G6",
+   "factor": 1.25,
+   "per_seed": {
+    "42": {
+     "arm": 2.042317,
+     "b": 2.027491,
+     "ratio": 1.0073124862206542,
+     "ok": true
+    },
+    "43": {
+     "arm": 1.976967,
+     "b": 2.409693,
+     "ratio": 0.8204227675475673,
+     "ok": true
+    },
+    "44": {
+     "arm": 2.449943,
+     "b": 2.083257,
+     "ratio": 1.1760157292163185,
+     "ok": true
+    },
+    "100": {
+     "arm": 2.208406,
+     "b": 2.477369,
+     "ratio": 0.8914319990280012,
+     "ok": true
+    },
+    "101": {
+     "arm": 2.604522,
+     "b": 2.169499,
+     "ratio": 1.2005177232162816,
+     "ok": true
+    },
+    "102": {
+     "arm": 1.931284,
+     "b": 2.265605,
+     "ratio": 0.8524363249551444,
+     "ok": true
+    }
+   },
+   "count": {
+    "count": 6,
+    "n": 6,
+    "defined": 6,
+    "need": 5,
+    "ok": true,
+    "undefined": 0,
+    "scorable": 6
+   },
+   "pooled": {
+    "arm": 2.202239833333333,
+    "b": 2.238819,
+    "ratio": 0.9836614006462038
+   },
+   "verdict": "PASS",
+   "role": "guard",
+   "undefined_seeds": [],
+   "verdict_core": "PASS"
+  }
+ },
+ "primary": {
+  "LEAK": "FAIL"
+ },
+ "guards": {
+  "G1": "PASS",
+  "G2a": "FAIL",
+  "G2b": "PASS",
+  "G3": "PASS",
+  "G4": "FAIL",
+  "G6": "PASS"
+ }
+}

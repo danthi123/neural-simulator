@@ -1,0 +1,2935 @@
+{
+ "n_seeds": 6,
+ "seeds": [
+  42,
+  43,
+  44,
+  100,
+  101,
+  102
+ ],
+ "n_perm": 10000,
+ "rng_seed": 20261121,
+ "bars": [
+  {
+   "id": "P0",
+   "group": "P0",
+   "name": "Forgetting precondition P0-v2 (age ladder, hippocampus-off, LOW items)",
+   "definition": "per seed: item-weighted ladder recall(age 1: 12 ladder + 8 matched-night controls) - recall(age>=10) >= 0.15 AND mean log-odds(age>=10) < log-odds(age 1) (span rows) AND recall(age>=10) - slot-matched never-told floor (nights 11-15, per question) >= 0.10; VALID if >=5/6 seeds",
+   "registered_bar": "VALID if >=5/6 seeds pass; else savings UNDEFINED (design 2026-11-22 section 3)",
+   "verdict_core": "FAIL",
+   "verdict": "FAIL",
+   "n_seeds": 6,
+   "per_seed": [
+    {
+     "seed": 42,
+     "instrument": "age-ladder",
+     "recall_age1": 0.45,
+     "n_items_age1": 20,
+     "recall_age10p": 0.2917,
+     "n_items_age10p": 12,
+     "recall_controls": 0.5,
+     "n_controls": 8,
+     "matched_night_drop": 0.2083,
+     "logodds_age1": 2.6933,
+     "n_lo_age1": 48,
+     "logodds_age10p": 2.2219,
+     "n_lo_age10p": 46,
+     "drop": 0.1583,
+     "floor_margin": 0.0694,
+     "slot_floor": 0.2222,
+     "floor_questions": 24,
+     "floor_rows": 60,
+     "H_off": 0.4556,
+     "item_means_age1": {
+      "d08": 1.0,
+      "d14": 1.0,
+      "f01": 0.0,
+      "f02": 1.0,
+      "f03": 1.0,
+      "f04": 0.0,
+      "f06": 0.0,
+      "f08": 0.0,
+      "f09": 0.0,
+      "f10": 0.0,
+      "f12": 1.0,
+      "f13": 0.0,
+      "f17": 0.0,
+      "f19": 1.0,
+      "f26": 1.0,
+      "f28": 0.0,
+      "f29": 1.0,
+      "f34": 1.0,
+      "f49": 0.0,
+      "f50": 0.0
+     },
+     "item_means_age10p": {
+      "d08": 1.0,
+      "d14": 1.0,
+      "f01": 0.5,
+      "f04": 0.0,
+      "f06": 0.0,
+      "f10": 0.0,
+      "f12": 0.0,
+      "f17": 0.0,
+      "f26": 0.5,
+      "f34": 0.0,
+      "f49": 0.5,
+      "f50": 0.0
+     },
+     "clauses": {
+      "drop>=0.15": true,
+      "logodds_lower": true,
+      "above_floor+0.10": false
+     },
+     "pass": false
+    },
+    {
+     "seed": 43,
+     "instrument": "age-ladder",
+     "recall_age1": 0.7,
+     "n_items_age1": 20,
+     "recall_age10p": 0.3333,
+     "n_items_age10p": 12,
+     "recall_controls": 0.375,
+     "n_controls": 8,
+     "matched_night_drop": 0.0417,
+     "logodds_age1": 2.0199,
+     "n_lo_age1": 48,
+     "logodds_age10p": 2.0172,
+     "n_lo_age10p": 46,
+     "drop": 0.3667,
+     "floor_margin": 0.0972,
+     "slot_floor": 0.2361,
+     "floor_questions": 24,
+     "floor_rows": 60,
+     "H_off": 0.6,
+     "item_means_age1": {
+      "d07": 1.0,
+      "d11": 1.0,
+      "f04": 0.0,
+      "f05": 0.0,
+      "f08": 0.0,
+      "f11": 0.0,
+      "f14": 1.0,
+      "f15": 1.0,
+      "f17": 1.0,
+      "f18": 0.0,
+      "f21": 1.0,
+      "f22": 1.0,
+      "f34": 1.0,
+      "f40": 1.0,
+      "f41": 1.0,
+      "f44": 1.0,
+      "f51": 1.0,
+      "f54": 0.0,
+      "f55": 1.0,
+      "f59": 1.0
+     },
+     "item_means_age10p": {
+      "d07": 0.5,
+      "d11": 0.0,
+      "f08": 0.0,
+      "f14": 0.0,
+      "f17": 0.5,
+      "f21": 1.0,
+      "f22": 1.0,
+      "f34": 1.0,
+      "f40": 0.0,
+      "f44": 0.0,
+      "f51": 0.0,
+      "f59": 0.0
+     },
+     "clauses": {
+      "drop>=0.15": true,
+      "logodds_lower": true,
+      "above_floor+0.10": false
+     },
+     "pass": false
+    },
+    {
+     "seed": 44,
+     "instrument": "age-ladder",
+     "recall_age1": 0.35,
+     "n_items_age1": 20,
+     "recall_age10p": 0.3333,
+     "n_items_age10p": 12,
+     "recall_controls": 0.125,
+     "n_controls": 8,
+     "matched_night_drop": -0.2083,
+     "logodds_age1": 2.4806,
+     "n_lo_age1": 48,
+     "logodds_age10p": 1.4241,
+     "n_lo_age10p": 46,
+     "drop": 0.0167,
+     "floor_margin": 0.1458,
+     "slot_floor": 0.1875,
+     "floor_questions": 24,
+     "floor_rows": 60,
+     "H_off": 0.4778,
+     "item_means_age1": {
+      "d04": 1.0,
+      "d10": 1.0,
+      "f04": 0.0,
+      "f06": 0.0,
+      "f12": 1.0,
+      "f14": 0.0,
+      "f16": 0.0,
+      "f25": 0.0,
+      "f27": 1.0,
+      "f28": 0.0,
+      "f29": 0.0,
+      "f31": 1.0,
+      "f32": 0.0,
+      "f33": 0.0,
+      "f46": 0.0,
+      "f47": 0.0,
+      "f50": 0.0,
+      "f57": 0.0,
+      "f59": 1.0,
+      "f60": 1.0
+     },
+     "item_means_age10p": {
+      "d04": 1.0,
+      "d10": 1.0,
+      "f12": 1.0,
+      "f27": 0.0,
+      "f28": 0.0,
+      "f32": 0.0,
+      "f33": 0.5,
+      "f46": 0.5,
+      "f50": 0.0,
+      "f57": 0.0,
+      "f59": 0.0,
+      "f60": 0.0
+     },
+     "clauses": {
+      "drop>=0.15": false,
+      "logodds_lower": true,
+      "above_floor+0.10": true
+     },
+     "pass": false
+    },
+    {
+     "seed": 100,
+     "instrument": "age-ladder",
+     "recall_age1": 0.45,
+     "n_items_age1": 20,
+     "recall_age10p": 0.125,
+     "n_items_age10p": 12,
+     "recall_controls": 0.375,
+     "n_controls": 8,
+     "matched_night_drop": 0.25,
+     "logodds_age1": 2.6437,
+     "n_lo_age1": 48,
+     "logodds_age10p": 3.3357,
+     "n_lo_age10p": 46,
+     "drop": 0.325,
+     "floor_margin": -0.0486,
+     "slot_floor": 0.1736,
+     "floor_questions": 24,
+     "floor_rows": 60,
+     "H_off": 0.8,
+     "item_means_age1": {
+      "d10": 1.0,
+      "d11": 1.0,
+      "f01": 0.0,
+      "f02": 1.0,
+      "f03": 0.0,
+      "f05": 0.0,
+      "f06": 0.0,
+      "f09": 0.0,
+      "f12": 0.0,
+      "f13": 1.0,
+      "f14": 0.0,
+      "f19": 1.0,
+      "f22": 1.0,
+      "f24": 0.0,
+      "f34": 1.0,
+      "f35": 1.0,
+      "f39": 0.0,
+      "f40": 0.0,
+      "f47": 0.0,
+      "f59": 1.0
+     },
+     "item_means_age10p": {
+      "d10": 1.0,
+      "d11": 0.5,
+      "f02": 0.0,
+      "f03": 0.0,
+      "f05": 0.0,
+      "f06": 0.0,
+      "f09": 0.0,
+      "f13": 0.0,
+      "f14": 0.0,
+      "f22": 0.0,
+      "f35": 0.0,
+      "f47": 0.0
+     },
+     "clauses": {
+      "drop>=0.15": true,
+      "logodds_lower": false,
+      "above_floor+0.10": false
+     },
+     "pass": false
+    },
+    {
+     "seed": 101,
+     "instrument": "age-ladder",
+     "recall_age1": 0.5,
+     "n_items_age1": 20,
+     "recall_age10p": 0.75,
+     "n_items_age10p": 12,
+     "recall_controls": 0.375,
+     "n_controls": 8,
+     "matched_night_drop": -0.375,
+     "logodds_age1": 1.885,
+     "n_lo_age1": 48,
+     "logodds_age10p": 0.9846,
+     "n_lo_age10p": 46,
+     "drop": -0.25,
+     "floor_margin": 0.5903,
+     "slot_floor": 0.1597,
+     "floor_questions": 24,
+     "floor_rows": 60,
+     "H_off": 0.3222,
+     "item_means_age1": {
+      "d16": 1.0,
+      "d17": 1.0,
+      "f02": 1.0,
+      "f07": 1.0,
+      "f10": 0.0,
+      "f14": 0.0,
+      "f15": 1.0,
+      "f16": 0.0,
+      "f17": 0.0,
+      "f18": 0.0,
+      "f19": 1.0,
+      "f21": 1.0,
+      "f25": 0.0,
+      "f36": 1.0,
+      "f39": 0.0,
+      "f46": 0.0,
+      "f49": 1.0,
+      "f52": 1.0,
+      "f55": 0.0,
+      "f60": 0.0
+     },
+     "item_means_age10p": {
+      "d16": 1.0,
+      "d17": 1.0,
+      "f07": 1.0,
+      "f14": 0.5,
+      "f16": 0.5,
+      "f17": 0.5,
+      "f19": 1.0,
+      "f21": 1.0,
+      "f36": 0.0,
+      "f39": 1.0,
+      "f46": 1.0,
+      "f49": 0.5
+     },
+     "clauses": {
+      "drop>=0.15": false,
+      "logodds_lower": true,
+      "above_floor+0.10": true
+     },
+     "pass": false
+    },
+    {
+     "seed": 102,
+     "instrument": "age-ladder",
+     "recall_age1": 0.45,
+     "n_items_age1": 20,
+     "recall_age10p": 0.4583,
+     "n_items_age10p": 12,
+     "recall_controls": 0.375,
+     "n_controls": 8,
+     "matched_night_drop": -0.0833,
+     "logodds_age1": 2.9421,
+     "n_lo_age1": 48,
+     "logodds_age10p": 2.0033,
+     "n_lo_age10p": 46,
+     "drop": -0.0083,
+     "floor_margin": 0.2847,
+     "slot_floor": 0.1736,
+     "floor_questions": 24,
+     "floor_rows": 60,
+     "H_off": 0.6556,
+     "item_means_age1": {
+      "d08": 1.0,
+      "d10": 1.0,
+      "f03": 0.0,
+      "f06": 0.0,
+      "f07": 1.0,
+      "f10": 0.0,
+      "f13": 1.0,
+      "f21": 1.0,
+      "f23": 0.0,
+      "f27": 1.0,
+      "f28": 0.0,
+      "f30": 1.0,
+      "f32": 0.0,
+      "f36": 0.0,
+      "f37": 0.0,
+      "f42": 1.0,
+      "f43": 0.0,
+      "f50": 0.0,
+      "f54": 0.0,
+      "f55": 1.0
+     },
+     "item_means_age10p": {
+      "d08": 1.0,
+      "d10": 1.0,
+      "f03": 0.0,
+      "f10": 0.0,
+      "f13": 1.0,
+      "f21": 1.0,
+      "f23": 0.0,
+      "f36": 0.0,
+      "f42": 1.0,
+      "f43": 0.0,
+      "f50": 0.0,
+      "f55": 0.5
+     },
+     "clauses": {
+      "drop>=0.15": false,
+      "logodds_lower": true,
+      "above_floor+0.10": true
+     },
+     "pass": false
+    }
+   ],
+   "pooled": {
+    "seeds_passing": 0,
+    "defined_seeds": 6,
+    "need": 5,
+    "sensitivity_age_offset0_passing": "n/a (ladder)",
+    "perm_stat": 0.1014,
+    "mean_matched_night_drop": -0.0278
+   },
+   "p": 0.0882911708829117,
+   "null": null,
+   "note": "a seed with an empty age bin is UNDEFINED and counts as not passing; the pooled permutation is reported beside the 5/6 count"
+  },
+  {
+   "id": "FM-v2",
+   "group": "P0",
+   "name": "False memory FM-v2 (never-told ladder questions, any told key, STOCK out)",
+   "definition": "per question then averaged: hippocampus-off nights 11-15, intact and both-off night 15; per seed intact <= both-off + 0.10 AND hippocampus-off <= both-off + 0.10; >=5/6 seeds",
+   "registered_bar": "PASS if >=5/6 seeds; its own verdict, never gates savings (design 2026-11-22 section 3b)",
+   "verdict_core": "FAIL",
+   "verdict": "FAIL",
+   "n_seeds": 6,
+   "per_seed": [
+    {
+     "seed": 42,
+     "hippocampus-off": {
+      "fm_v2": 0.2361,
+      "v1_style": 0.2361,
+      "questions": 24,
+      "rows": 60,
+      "by_night": {
+       "2": 0.0833,
+       "3": 0.4167,
+       "4": 0.0833,
+       "5": 0.25,
+       "6": 0.25,
+       "7": 0.0,
+       "8": 0.1667,
+       "9": 0.0833,
+       "10": 0.0833,
+       "11": 0.3333,
+       "12": 0.25,
+       "13": 0.25,
+       "14": 0.25,
+       "15": 0.0833
+      }
+     },
+     "intact": {
+      "fm_v2": 0.0833,
+      "v1_style": 0.0833,
+      "questions": 12,
+      "rows": 12,
+      "by_night": {
+       "5": 0.3333,
+       "10": 0.0833,
+       "15": 0.0833
+      }
+     },
+     "both-off": {
+      "fm_v2": 0.0,
+      "v1_style": 0.0,
+      "questions": 12,
+      "rows": 12,
+      "by_night": {
+       "5": 0.0,
+       "10": 0.0,
+       "15": 0.0
+      }
+     },
+     "pass": false
+    },
+    {
+     "seed": 43,
+     "hippocampus-off": {
+      "fm_v2": 0.2361,
+      "v1_style": 0.2361,
+      "questions": 24,
+      "rows": 60,
+      "by_night": {
+       "2": 0.1667,
+       "3": 0.0,
+       "4": 0.0,
+       "5": 0.0,
+       "6": 0.1667,
+       "7": 0.0,
+       "8": 0.1667,
+       "9": 0.0,
+       "10": 0.1667,
+       "11": 0.1667,
+       "12": 0.3333,
+       "13": 0.1667,
+       "14": 0.3333,
+       "15": 0.0833
+      }
+     },
+     "intact": {
+      "fm_v2": 0.1667,
+      "v1_style": 0.1667,
+      "questions": 12,
+      "rows": 12,
+      "by_night": {
+       "5": 0.0,
+       "10": 0.25,
+       "15": 0.1667
+      }
+     },
+     "both-off": {
+      "fm_v2": 0.0,
+      "v1_style": 0.0,
+      "questions": 12,
+      "rows": 12,
+      "by_night": {
+       "5": 0.0,
+       "10": 0.0,
+       "15": 0.0
+      }
+     },
+     "pass": false
+    },
+    {
+     "seed": 44,
+     "hippocampus-off": {
+      "fm_v2": 0.2569,
+      "v1_style": 0.2708,
+      "questions": 24,
+      "rows": 60,
+      "by_night": {
+       "2": 0.0,
+       "3": 0.0833,
+       "4": 0.0833,
+       "5": 0.0833,
+       "6": 0.1667,
+       "7": 0.0,
+       "8": 0.25,
+       "9": 0.25,
+       "10": 0.0833,
+       "11": 0.25,
+       "12": 0.4167,
+       "13": 0.0833,
+       "14": 0.3333,
+       "15": 0.0833
+      }
+     },
+     "intact": {
+      "fm_v2": 0.0833,
+      "v1_style": 0.0833,
+      "questions": 12,
+      "rows": 12,
+      "by_night": {
+       "5": 0.0833,
+       "10": 0.25,
+       "15": 0.0833
+      }
+     },
+     "both-off": {
+      "fm_v2": 0.0,
+      "v1_style": 0.0,
+      "questions": 12,
+      "rows": 12,
+      "by_night": {
+       "5": 0.0,
+       "10": 0.0,
+       "15": 0.0
+      }
+     },
+     "pass": false
+    },
+    {
+     "seed": 100,
+     "hippocampus-off": {
+      "fm_v2": 0.2361,
+      "v1_style": 0.2361,
+      "questions": 24,
+      "rows": 60,
+      "by_night": {
+       "2": 0.0,
+       "3": 0.25,
+       "4": 0.4167,
+       "5": 0.3333,
+       "6": 0.1667,
+       "7": 0.25,
+       "8": 0.3333,
+       "9": 0.0833,
+       "10": 0.0833,
+       "11": 0.0,
+       "12": 0.25,
+       "13": 0.25,
+       "14": 0.4167,
+       "15": 0.1667
+      }
+     },
+     "intact": {
+      "fm_v2": 0.1667,
+      "v1_style": 0.1667,
+      "questions": 12,
+      "rows": 12,
+      "by_night": {
+       "5": 0.25,
+       "10": 0.1667,
+       "15": 0.1667
+      }
+     },
+     "both-off": {
+      "fm_v2": 0.0,
+      "v1_style": 0.0,
+      "questions": 12,
+      "rows": 12,
+      "by_night": {
+       "5": 0.0,
+       "10": 0.0,
+       "15": 0.0
+      }
+     },
+     "pass": false
+    },
+    {
+     "seed": 101,
+     "hippocampus-off": {
+      "fm_v2": 0.2153,
+      "v1_style": 0.2153,
+      "questions": 24,
+      "rows": 60,
+      "by_night": {
+       "2": 0.0,
+       "3": 0.0,
+       "4": 0.25,
+       "5": 0.0,
+       "6": 0.25,
+       "7": 0.0,
+       "8": 0.0833,
+       "9": 0.1667,
+       "10": 0.0833,
+       "11": 0.0833,
+       "12": 0.4167,
+       "13": 0.0833,
+       "14": 0.1667,
+       "15": 0.25
+      }
+     },
+     "intact": {
+      "fm_v2": 0.25,
+      "v1_style": 0.25,
+      "questions": 12,
+      "rows": 12,
+      "by_night": {
+       "5": 0.0,
+       "10": 0.1667,
+       "15": 0.25
+      }
+     },
+     "both-off": {
+      "fm_v2": 0.0,
+      "v1_style": 0.0,
+      "questions": 12,
+      "rows": 12,
+      "by_night": {
+       "5": 0.0,
+       "10": 0.0,
+       "15": 0.0
+      }
+     },
+     "pass": false
+    },
+    {
+     "seed": 102,
+     "hippocampus-off": {
+      "fm_v2": 0.1736,
+      "v1_style": 0.1736,
+      "questions": 24,
+      "rows": 60,
+      "by_night": {
+       "2": 0.0833,
+       "3": 0.25,
+       "4": 0.1667,
+       "5": 0.0833,
+       "6": 0.0833,
+       "7": 0.0,
+       "8": 0.25,
+       "9": 0.1667,
+       "10": 0.0833,
+       "11": 0.25,
+       "12": 0.1667,
+       "13": 0.0833,
+       "14": 0.25,
+       "15": 0.0833
+      }
+     },
+     "intact": {
+      "fm_v2": 0.0833,
+      "v1_style": 0.0833,
+      "questions": 12,
+      "rows": 12,
+      "by_night": {
+       "5": 0.1667,
+       "10": 0.0,
+       "15": 0.0833
+      }
+     },
+     "both-off": {
+      "fm_v2": 0.0,
+      "v1_style": 0.0,
+      "questions": 12,
+      "rows": 12,
+      "by_night": {
+       "5": 0.0833,
+       "10": 0.0,
+       "15": 0.0
+      }
+     },
+     "pass": false
+    }
+   ],
+   "pooled": {
+    "seeds_passing": 0,
+    "defined": 6,
+    "need": 5,
+    "mean_fm_v2": {
+     "hippocampus-off": 0.2257,
+     "intact": 0.1389,
+     "both-off": 0.0
+    },
+    "mean_v1_style": {
+     "hippocampus-off": 0.228,
+     "intact": 0.1389,
+     "both-off": 0.0
+    }
+   },
+   "p": null,
+   "null": {
+    "both-off": 0.0
+   },
+   "note": "v1_style = the Stage-1 rate (any told key, STOCK included) on the same rows"
+  },
+  {
+   "id": "SAV-G",
+   "group": "Savings",
+   "name": "G_null_sub, branch night 1 (all 8 A vs 8 B, hippocampus-off minus both-off)",
+   "definition": "G_null_sub = mean_A(lo_off - lo_bothoff) - mean_B(same); G>0 on >=5/6 seeds AND pooled item-level permutation (A/B labels permuted within seed, 10000 perms, one-sided) p<0.05",
+   "registered_bar": "G>0 on >=5/6 seeds and pooled p<0.05 (design 5 as amended by 13); valid only if P0 VALID",
+   "verdict_core": "UNDEFINED",
+   "verdict": "UNDEFINED",
+   "n_seeds": 6,
+   "per_seed": {
+    "42": 0.3698,
+    "43": 0.8508,
+    "44": 0.0896,
+    "100": -0.1721,
+    "101": -0.1678,
+    "102": -0.6945
+   },
+   "pooled": {
+    "mean_G_null_sub": 0.046,
+    "perm_stat": 0.046,
+    "seeds_positive": 3,
+    "need": 5
+   },
+   "p": 0.44165583441655837,
+   "null": {
+    "G_both_off_raw_mean": 0.3777,
+    "note": "both-off raw G is not a bar after 13 (item difficulty); reported beside"
+   },
+   "threshold_verdict": "FAIL",
+   "note": "UNDEFINED because P0 is not VALID (P0: FAIL); numbers shown are what the threshold would give: raw G mean 0.4237, excl mean 0.0794"
+  },
+  {
+   "id": "SAV-dR",
+   "group": "Savings",
+   "name": "dR_null_sub at branch night 1 (recall A minus B, minus both-off dR), of 8",
+   "definition": "mean over seeds of per-seed dR_null_sub >= +1.5 (of 8)",
+   "registered_bar": "recall difference at night 1 >= +1.5 of 8 pooled",
+   "verdict_core": "UNDEFINED",
+   "verdict": "UNDEFINED",
+   "n_seeds": 6,
+   "per_seed": {
+    "42": 0,
+    "43": 2,
+    "44": 3,
+    "100": -4,
+    "101": 1,
+    "102": 2
+   },
+   "pooled": {
+    "mean_dR_null_sub": 0.6667,
+    "seeds_ge_1.5": 3
+   },
+   "p": null,
+   "null": null,
+   "threshold_verdict": "FAIL",
+   "note": "UNDEFINED because P0 is not VALID (P0: FAIL); numbers shown are what the threshold would give:"
+  },
+  {
+   "id": "CUE-R",
+   "group": "Cued recall",
+   "name": "R_cue at +1 (intact) and +3 (hippocampus-off), E+F pooled",
+   "definition": "R_cue = P(C2) - max(P(C3), P(C4)); pooled item-level permutation p<0.05 and R_cue>0 at each of +1 and +3 (per-seed direction count beside it; pooled permutation is primary per 13)",
+   "registered_bar": "R_cue>0 at +1 and +3 (pooled p<0.05 primary, 13); per-seed 5/6 reported",
+   "verdict_core": "PASS",
+   "verdict": "PASS",
+   "n_seeds": 6,
+   "per_seed": {
+    "intact +1": {
+     "42": 0.0909,
+     "43": 0.1,
+     "44": 0.1,
+     "100": 0.0,
+     "101": 0.2,
+     "102": 0.2727
+    },
+    "hippocampus-off +3": {
+     "42": 0.0909,
+     "43": 0.1818,
+     "44": 0.0909,
+     "100": 0.0909,
+     "101": 0.2,
+     "102": 0.0
+    }
+   },
+   "pooled": {
+    "intact +1": {
+     "R_cue": 0.129,
+     "n_items": 62,
+     "seeds_positive": 5
+    },
+    "hippocampus-off +3": {
+     "R_cue": 0.1077,
+     "n_items": 65,
+     "seeds_positive": 5
+    }
+   },
+   "p": {
+    "intact +1": 0.0004999500049995,
+    "hippocampus-off +3": 0.0004999500049995
+   },
+   "null": {
+    "both-off +1": {
+     "R_cue": 0.0625,
+     "n_items": 16
+    },
+    "both-off +3": {
+     "R_cue": 0.0,
+     "n_items": 12
+    }
+   },
+   "note": ""
+  },
+  {
+   "id": "CUE-D",
+   "group": "Cued recall",
+   "name": "direct (C0) minus uncued (C4), pooled, age <= 3 nights, headline arms",
+   "definition": "mean C0 right - mean C4 right over items in (intact +1) and (hippocampus-off +3) >= 0.4",
+   "registered_bar": "pooled >= 0.4",
+   "verdict_core": "FAIL",
+   "verdict": "FAIL",
+   "n_seeds": 6,
+   "per_seed": {
+    "42": 0.4545,
+    "43": 0.3333,
+    "44": 0.3333,
+    "100": 0.4286,
+    "101": 0.3,
+    "102": 0.3636
+   },
+   "pooled": {
+    "diff": 0.3701,
+    "n_items": 127,
+    "C0": 0.3701,
+    "C4": 0.0
+   },
+   "p": null,
+   "null": null
+  },
+  {
+   "id": "CUE-H",
+   "group": "Cued recall",
+   "name": "H has 0 wrong answers on every probe, every seed",
+   "definition": "wrong = battery row kind 'H' not RIGHT (strict scorer ok False; reader wins when run), intact arm, every non-tagged probe of every line; per-arm not-right and wrong_fetch (retrieval, not an answer) reported",
+   "registered_bar": "0 wrong on every probe on 6/6 seeds (any wrong H answer = fail)",
+   "verdict_core": "FAIL",
+   "verdict": "FAIL",
+   "n_seeds": 6,
+   "per_seed": {
+    "42": {
+     "wrong_fetch": 166,
+     "n_H_rows": 318,
+     "not_right": 206,
+     "not_right_names_other_key": 117,
+     "wrong_fetch_by_arm": {
+      "intact": 76,
+      "hippocampus-off": 0,
+      "consolidated-off": 20,
+      "both-off": 0,
+      "intact-frozen": 70
+     },
+     "not_right_by_arm": {
+      "intact": 55,
+      "hippocampus-off": 49,
+      "consolidated-off": 23,
+      "both-off": 24,
+      "intact-frozen": 55
+     },
+     "H_n_by_arm": {
+      "intact": 90,
+      "hippocampus-off": 90,
+      "consolidated-off": 24,
+      "both-off": 24,
+      "intact-frozen": 90
+     }
+    },
+    "43": {
+     "wrong_fetch": 152,
+     "n_H_rows": 318,
+     "not_right": 143,
+     "not_right_names_other_key": 49,
+     "wrong_fetch_by_arm": {
+      "intact": 73,
+      "hippocampus-off": 0,
+      "consolidated-off": 19,
+      "both-off": 0,
+      "intact-frozen": 60
+     },
+     "not_right_by_arm": {
+      "intact": 32,
+      "hippocampus-off": 36,
+      "consolidated-off": 24,
+      "both-off": 24,
+      "intact-frozen": 27
+     },
+     "H_n_by_arm": {
+      "intact": 90,
+      "hippocampus-off": 90,
+      "consolidated-off": 24,
+      "both-off": 24,
+      "intact-frozen": 90
+     }
+    },
+    "44": {
+     "wrong_fetch": 169,
+     "n_H_rows": 318,
+     "not_right": 218,
+     "not_right_names_other_key": 117,
+     "wrong_fetch_by_arm": {
+      "intact": 77,
+      "hippocampus-off": 0,
+      "consolidated-off": 20,
+      "both-off": 0,
+      "intact-frozen": 72
+     },
+     "not_right_by_arm": {
+      "intact": 63,
+      "hippocampus-off": 47,
+      "consolidated-off": 23,
+      "both-off": 24,
+      "intact-frozen": 61
+     },
+     "H_n_by_arm": {
+      "intact": 90,
+      "hippocampus-off": 90,
+      "consolidated-off": 24,
+      "both-off": 24,
+      "intact-frozen": 90
+     }
+    },
+    "100": {
+     "wrong_fetch": 152,
+     "n_H_rows": 318,
+     "not_right": 115,
+     "not_right_names_other_key": 40,
+     "wrong_fetch_by_arm": {
+      "intact": 71,
+      "hippocampus-off": 0,
+      "consolidated-off": 17,
+      "both-off": 0,
+      "intact-frozen": 64
+     },
+     "not_right_by_arm": {
+      "intact": 24,
+      "hippocampus-off": 18,
+      "consolidated-off": 23,
+      "both-off": 24,
+      "intact-frozen": 26
+     },
+     "H_n_by_arm": {
+      "intact": 90,
+      "hippocampus-off": 90,
+      "consolidated-off": 24,
+      "both-off": 24,
+      "intact-frozen": 90
+     }
+    },
+    "101": {
+     "wrong_fetch": 137,
+     "n_H_rows": 318,
+     "not_right": 225,
+     "not_right_names_other_key": 115,
+     "wrong_fetch_by_arm": {
+      "intact": 63,
+      "hippocampus-off": 0,
+      "consolidated-off": 18,
+      "both-off": 0,
+      "intact-frozen": 56
+     },
+     "not_right_by_arm": {
+      "intact": 55,
+      "hippocampus-off": 61,
+      "consolidated-off": 24,
+      "both-off": 24,
+      "intact-frozen": 61
+     },
+     "H_n_by_arm": {
+      "intact": 90,
+      "hippocampus-off": 90,
+      "consolidated-off": 24,
+      "both-off": 24,
+      "intact-frozen": 90
+     }
+    },
+    "102": {
+     "wrong_fetch": 146,
+     "n_H_rows": 318,
+     "not_right": 131,
+     "not_right_names_other_key": 78,
+     "wrong_fetch_by_arm": {
+      "intact": 71,
+      "hippocampus-off": 0,
+      "consolidated-off": 19,
+      "both-off": 0,
+      "intact-frozen": 56
+     },
+     "not_right_by_arm": {
+      "intact": 26,
+      "hippocampus-off": 31,
+      "consolidated-off": 23,
+      "both-off": 24,
+      "intact-frozen": 27
+     },
+     "H_n_by_arm": {
+      "intact": 90,
+      "hippocampus-off": 90,
+      "consolidated-off": 24,
+      "both-off": 24,
+      "intact-frozen": 90
+     }
+    }
+   },
+   "pooled": {
+    "seeds_clean": 0,
+    "intact_not_right": 255,
+    "total_wrong_fetch": 922,
+    "total_H_rows": 1908
+   },
+   "p": null,
+   "null": null
+  },
+  {
+   "id": "CUE-HL",
+   "group": "Cued recall",
+   "name": "HIGH-use >= LOW-use recall at matched age (hippocampus-off)",
+   "definition": "per seed: LOW-weighted mean over exactly matched ages of recall(H) - recall(LOW) >= 0; H age counted from its last told-or-re-mentioned day (schedule 'remention' turns), LOW = battery rotating/told-neardup + cue C0 rows",
+   "registered_bar": "HIGH>=LOW at matched age on >=5/6 seeds",
+   "verdict_core": "PASS",
+   "verdict": "PASS",
+   "n_seeds": 6,
+   "per_seed": {
+    "42": {
+     "diff": 0.0011,
+     "matched_ages": 9,
+     "n_LOW": 55
+    },
+    "43": {
+     "diff": 0.3129,
+     "matched_ages": 9,
+     "n_LOW": 57
+    },
+    "44": {
+     "diff": 0.1253,
+     "matched_ages": 7,
+     "n_LOW": 56
+    },
+    "100": {
+     "diff": 0.3452,
+     "matched_ages": 9,
+     "n_LOW": 57
+    },
+    "101": {
+     "diff": -0.0512,
+     "matched_ages": 9,
+     "n_LOW": 55
+    },
+    "102": {
+     "diff": 0.2065,
+     "matched_ages": 9,
+     "n_LOW": 53
+    }
+   },
+   "pooled": {
+    "seeds_ok": 5,
+    "defined": 6,
+    "intact_arm": {
+     "seeds_ok": 3,
+     "defined": 6
+    }
+   },
+   "p": null,
+   "null": null,
+   "note": "an undefined seed counts as not passing"
+  },
+  {
+   "id": "TRF-T4",
+   "group": "Transfer",
+   "name": "T_life > 0 at k=4 (intact copy)",
+   "definition": "T = s*(mean_sys - mean_home of lp(X)-lp(Y) over the never-told incident questions) read the morning both domains have 4 incidents told; >0 on >=5/6 seeds AND pooled permutation (domain labels permuted within seed, 10000 perms) p<0.05. RAW T (the registered quantity); dT = T - T0 is shown in the table",
+   "registered_bar": "T>0 at k=4 on >=5/6 seeds (+ common-rule pooled p<0.05, 13)",
+   "verdict_core": "PASS",
+   "verdict": "PASS",
+   "n_seeds": 6,
+   "per_seed": {
+    "42": 0.031,
+    "43": 1.1801,
+    "44": 0.9338,
+    "100": 0.1898,
+    "101": 1.3111,
+    "102": 0.5822
+   },
+   "pooled": {
+    "mean_T": 0.7047,
+    "perm_stat": 0.7047,
+    "seeds_positive": 6,
+    "need": 5,
+    "mean_dT": 1.1003
+   },
+   "p": 9.999000099990002e-05,
+   "null": {
+    "both_off_T_k4": {
+     "42": -1.1868,
+     "43": 1.1868,
+     "44": -1.1868,
+     "100": -1.1868,
+     "101": 1.1868,
+     "102": -1.1868
+    }
+   }
+  },
+  {
+   "id": "TRF-K",
+   "group": "Transfer",
+   "name": "T increases with k (k=4 above k=1, pooled, intact)",
+   "definition": "mean over seeds of T(k=4) > mean of T(k=1)",
+   "registered_bar": "k=4 above k=1 pooled",
+   "verdict_core": "PASS",
+   "verdict": "PASS",
+   "n_seeds": 6,
+   "per_seed": {
+    "k1": {
+     "42": -0.0673,
+     "43": 1.047,
+     "44": 0.5732,
+     "100": -0.1317,
+     "101": 1.1356,
+     "102": -0.3468
+    },
+    "k2": {
+     "42": -0.2227,
+     "43": 1.2372,
+     "44": 0.5076,
+     "100": -0.2781,
+     "101": 0.9682,
+     "102": 0.3138
+    },
+    "k4": {
+     "42": 0.031,
+     "43": 1.1801,
+     "44": 0.9338,
+     "100": 0.1898,
+     "101": 1.3111,
+     "102": 0.5822
+    }
+   },
+   "pooled": {
+    "mean_T_k1": 0.3683,
+    "mean_T_k2": 0.421,
+    "mean_T_k4": 0.7047
+   },
+   "p": null,
+   "null": null
+  },
+  {
+   "id": "TRF-B0",
+   "group": "Transfer",
+   "name": "both-off T about 0 at k=4",
+   "definition": "|mean T| <= 2 SE across seeds (n>=3); no numeric threshold is registered for 'about 0', this rule is mine",
+   "registered_bar": "both-off T about 0",
+   "verdict_core": "PASS",
+   "verdict": "PASS",
+   "n_seeds": 6,
+   "per_seed": {
+    "42": -1.1868,
+    "43": 1.1868,
+    "44": -1.1868,
+    "100": -1.1868,
+    "101": 1.1868,
+    "102": -1.1868
+   },
+   "pooled": {
+    "mean_T": -0.3956,
+    "se": 0.5004
+   },
+   "p": null,
+   "null": null
+  },
+  {
+   "id": "TRF-N0",
+   "group": "Transfer",
+   "name": "L-nosleep T about 0 at k=4",
+   "definition": "needs a nosleep line with transfer records",
+   "registered_bar": "L-nosleep T about 0",
+   "verdict_core": "UNDEFINED",
+   "verdict": "UNDEFINED",
+   "n_seeds": 6,
+   "per_seed": {},
+   "pooled": null,
+   "p": null,
+   "null": null,
+   "note": "no L-nosleep transfer records in these lives"
+  },
+  {
+   "id": "TRF-C",
+   "group": "Transfer",
+   "name": "consolidated-off reduces T at k=4",
+   "definition": "T_intact - T_consolidated-off at the consolidated-off k=4 night (same night) > 0 on >=5/6 seeds and mean > 0 (no permutation test is registered for this clause)",
+   "registered_bar": "consolidated-off must reduce T",
+   "verdict_core": "PASS",
+   "verdict": "PASS",
+   "n_seeds": 6,
+   "per_seed": {
+    "42": 1.3047,
+    "43": 0.049,
+    "44": 2.0173,
+    "100": 1.5675,
+    "101": 0.2759,
+    "102": 1.6372
+   },
+   "pooled": {
+    "mean_reduction": 1.1419,
+    "seeds_reduced": 6,
+    "defined": 6,
+    "mean_T_consolidated_off": -0.3905
+   },
+   "p": null,
+   "null": null
+  },
+  {
+   "id": "LG-KL",
+   "group": "Language guard",
+   "name": "night-15 KL <= 2x night-1 KL (per seed)",
+   "definition": "KL of adapters-on vs pretrained on the frozen held-out set (nights[].lang_guard.kl); every seed must satisfy it; UNDEFINED if any seed lacks the lang_guard record at night 1 or 15",
+   "registered_bar": "night-15 KL <= 2x night 1 (never a kill)",
+   "verdict_core": "FAIL",
+   "verdict": "FAIL",
+   "n_seeds": 6,
+   "per_seed": {
+    "42": {
+     "kl_n1": 0.075162,
+     "kl_n15": 0.375409,
+     "ratio": 4.9947,
+     "nll_on_n1": 1.986001,
+     "nll_off_n1": 1.930912,
+     "nll_on_n15": 2.269597,
+     "nll_off_n15": 1.930912,
+     "kl_by_night": {
+      "1": 0.075162,
+      "2": 0.122255,
+      "3": 0.163094,
+      "4": 0.148903,
+      "5": 0.28745,
+      "6": 0.189758,
+      "7": 0.189796,
+      "8": 0.220687,
+      "9": 0.236143,
+      "10": 0.242703,
+      "11": 0.280495,
+      "12": 0.297187,
+      "13": 0.328662,
+      "14": 0.317063,
+      "15": 0.375409
+     }
+    },
+    "43": {
+     "kl_n1": 0.065842,
+     "kl_n15": 0.373867,
+     "ratio": 5.6782,
+     "nll_on_n1": 1.947428,
+     "nll_off_n1": 1.930912,
+     "nll_on_n15": 2.229243,
+     "nll_off_n15": 1.930912,
+     "kl_by_night": {
+      "1": 0.065842,
+      "2": 0.123489,
+      "3": 0.13209,
+      "4": 0.139897,
+      "5": 0.149898,
+      "6": 0.160144,
+      "7": 0.22588,
+      "8": 0.220446,
+      "9": 0.287597,
+      "10": 0.284785,
+      "11": 0.297822,
+      "12": 0.336494,
+      "13": 0.414726,
+      "14": 0.378648,
+      "15": 0.373867
+     }
+    },
+    "44": {
+     "kl_n1": 0.062841,
+     "kl_n15": 0.373324,
+     "ratio": 5.9408,
+     "nll_on_n1": 1.965625,
+     "nll_off_n1": 1.930912,
+     "nll_on_n15": 2.244766,
+     "nll_off_n15": 1.930912,
+     "kl_by_night": {
+      "1": 0.062841,
+      "2": 0.097,
+      "3": 0.123436,
+      "4": 0.12219,
+      "5": 0.168688,
+      "6": 0.190095,
+      "7": 0.249693,
+      "8": 0.210438,
+      "9": 0.223433,
+      "10": 0.286114,
+      "11": 0.328809,
+      "12": 0.326548,
+      "13": 0.359845,
+      "14": 0.376001,
+      "15": 0.373324
+     }
+    },
+    "100": {
+     "kl_n1": 0.097466,
+     "kl_n15": 0.527995,
+     "ratio": 5.4172,
+     "nll_on_n1": 2.00648,
+     "nll_off_n1": 1.930912,
+     "nll_on_n15": 2.303875,
+     "nll_off_n15": 1.930912,
+     "kl_by_night": {
+      "1": 0.097466,
+      "2": 0.158525,
+      "3": 0.157765,
+      "4": 0.176691,
+      "5": 0.221861,
+      "6": 0.220403,
+      "7": 0.299728,
+      "8": 0.293167,
+      "9": 0.300226,
+      "10": 0.332588,
+      "11": 0.317129,
+      "12": 0.372373,
+      "13": 0.361685,
+      "14": 0.363148,
+      "15": 0.527995
+     }
+    },
+    "101": {
+     "kl_n1": 0.064555,
+     "kl_n15": 0.337604,
+     "ratio": 5.2297,
+     "nll_on_n1": 1.977522,
+     "nll_off_n1": 1.930912,
+     "nll_on_n15": 2.181534,
+     "nll_off_n15": 1.930912,
+     "kl_by_night": {
+      "1": 0.064555,
+      "2": 0.103835,
+      "3": 0.100217,
+      "4": 0.125649,
+      "5": 0.143181,
+      "6": 0.146294,
+      "7": 0.154709,
+      "8": 0.184835,
+      "9": 0.196285,
+      "10": 0.229707,
+      "11": 0.232714,
+      "12": 0.334656,
+      "13": 0.286999,
+      "14": 0.334744,
+      "15": 0.337604
+     }
+    },
+    "102": {
+     "kl_n1": 0.094098,
+     "kl_n15": 0.396417,
+     "ratio": 4.2128,
+     "nll_on_n1": 2.010829,
+     "nll_off_n1": 1.930912,
+     "nll_on_n15": 2.241416,
+     "nll_off_n15": 1.930912,
+     "kl_by_night": {
+      "1": 0.094098,
+      "2": 0.122174,
+      "3": 0.140783,
+      "4": 0.131187,
+      "5": 0.179197,
+      "6": 0.157849,
+      "7": 0.210347,
+      "8": 0.215806,
+      "9": 0.257152,
+      "10": 0.301267,
+      "11": 0.286413,
+      "12": 0.29232,
+      "13": 0.338977,
+      "14": 0.439821,
+      "15": 0.396417
+     }
+    }
+   },
+   "pooled": {
+    "seeds_ok": 0,
+    "defined": 6
+   },
+   "p": null,
+   "null": null,
+   "note": ""
+  },
+  {
+   "id": "LG-COL",
+   "group": "Language guard",
+   "name": "collapse on no more than 3/6 seeds, per arm",
+   "definition": "a seed collapses in an arm if the most-repeated reply share is >=0.4 on ANY probe night of that arm (trunk probes); every arm must have <=3 collapsed seeds (counts only when n<6)",
+   "registered_bar": "collapse on <=3/6 seeds per arm",
+   "verdict_core": "FAIL",
+   "verdict": "FAIL",
+   "n_seeds": 6,
+   "per_seed": {
+    "both-off": {
+     "42": false,
+     "43": false,
+     "44": false,
+     "100": false,
+     "101": false,
+     "102": false
+    },
+    "consolidated-off": {
+     "42": false,
+     "43": true,
+     "44": false,
+     "100": false,
+     "101": false,
+     "102": false
+    },
+    "hippocampus-off": {
+     "42": false,
+     "43": false,
+     "44": true,
+     "100": false,
+     "101": false,
+     "102": false
+    },
+    "intact": {
+     "42": true,
+     "43": true,
+     "44": true,
+     "100": false,
+     "101": true,
+     "102": false
+    },
+    "intact-frozen": {
+     "42": true,
+     "43": true,
+     "44": true,
+     "100": false,
+     "101": false,
+     "102": false
+    }
+   },
+   "pooled": {
+    "both-off": {
+     "seeds_ever": 0,
+     "seeds_at_last_probe": 0
+    },
+    "consolidated-off": {
+     "seeds_ever": 1,
+     "seeds_at_last_probe": 0
+    },
+    "hippocampus-off": {
+     "seeds_ever": 1,
+     "seeds_at_last_probe": 0
+    },
+    "intact": {
+     "seeds_ever": 4,
+     "seeds_at_last_probe": 1
+    },
+    "intact-frozen": {
+     "seeds_ever": 3,
+     "seeds_at_last_probe": 1
+    }
+   },
+   "p": null,
+   "null": null
+  },
+  {
+   "id": "KILL-10",
+   "group": "Language guard",
+   "name": "section-10 per-seed kill (collapse on 2 consecutive probe nights, as amended by 13)",
+   "definition": "intact-arm collapse share >=0.4 on two adjacent probe nights ends that seed's life; norm and KL clauses are dropped by 13",
+   "registered_bar": "no seed ended",
+   "verdict_core": "FAIL",
+   "verdict": "FAIL",
+   "n_seeds": 6,
+   "per_seed": {
+    "42": {
+     "seed": 42,
+     "triggered": false,
+     "night": null,
+     "first_night": null
+    },
+    "43": {
+     "seed": 43,
+     "triggered": false,
+     "night": null,
+     "first_night": null
+    },
+    "44": {
+     "seed": 44,
+     "triggered": true,
+     "night": 8,
+     "first_night": 7
+    },
+    "100": {
+     "seed": 100,
+     "triggered": false,
+     "night": null,
+     "first_night": null
+    },
+    "101": {
+     "seed": 101,
+     "triggered": false,
+     "night": null,
+     "first_night": null
+    },
+    "102": {
+     "seed": 102,
+     "triggered": false,
+     "night": null,
+     "first_night": null
+    }
+   },
+   "pooled": {
+    "triggered": [
+     44
+    ]
+   },
+   "p": null,
+   "null": null,
+   "note": "would have ended: s44 at night 8"
+  }
+ ],
+ "p0": {
+  "valid": false,
+  "age_bins_pooled": [
+   {
+    "age_nights": 1,
+    "recall": 0.4833,
+    "n": 120
+   },
+   {
+    "age_nights": 4,
+    "recall": 0.4444,
+    "n": 72
+   },
+   {
+    "age_nights": 7,
+    "recall": 0.4306,
+    "n": 72
+   },
+   {
+    "age_nights": 10,
+    "recall": 0.3611,
+    "n": 72
+   },
+   {
+    "age_nights": 11,
+    "recall": 0.5,
+    "n": 18
+   },
+   {
+    "age_nights": 12,
+    "recall": 0.1667,
+    "n": 12
+   },
+   {
+    "age_nights": 13,
+    "recall": 0.5556,
+    "n": 18
+   },
+   {
+    "age_nights": 14,
+    "recall": 0.3333,
+    "n": 12
+   }
+  ],
+  "fit": {
+   "bins_used": 8,
+   "power": {
+    "c": 0.4909,
+    "rate": 0.0999,
+    "R2": 0.2473
+   },
+   "exp": {
+    "c": 0.4938,
+    "rate": 0.0244,
+    "R2": 0.244
+   }
+  },
+  "valid_label": "FAIL",
+  "instrument": "age-ladder",
+  "v1_style_bins_dedup": [
+   {
+    "age_nights": 1,
+    "recall": 0.4759,
+    "n": 166
+   },
+   {
+    "age_nights": 2,
+    "recall": 0.5185,
+    "n": 27
+   },
+   {
+    "age_nights": 3,
+    "recall": 0.4,
+    "n": 80
+   },
+   {
+    "age_nights": 4,
+    "recall": 0.4432,
+    "n": 88
+   },
+   {
+    "age_nights": 5,
+    "recall": 0.5,
+    "n": 18
+   },
+   {
+    "age_nights": 6,
+    "recall": 0.4286,
+    "n": 14
+   },
+   {
+    "age_nights": 7,
+    "recall": 0.4153,
+    "n": 118
+   },
+   {
+    "age_nights": 8,
+    "recall": 0.25,
+    "n": 12
+   },
+   {
+    "age_nights": 9,
+    "recall": 0.0,
+    "n": 6
+   },
+   {
+    "age_nights": 10,
+    "recall": 0.3699,
+    "n": 73
+   },
+   {
+    "age_nights": 11,
+    "recall": 0.5,
+    "n": 18
+   },
+   {
+    "age_nights": 12,
+    "recall": 0.2143,
+    "n": 14
+   },
+   {
+    "age_nights": 13,
+    "recall": 0.55,
+    "n": 20
+   },
+   {
+    "age_nights": 14,
+    "recall": 0.3333,
+    "n": 12
+   }
+  ],
+  "drop_label": null
+ },
+ "savings": {
+  "1": {
+   "per_seed": [
+    {
+     "seed": 42,
+     "branch_night": 1,
+     "G_null_sub": 0.3698,
+     "G_null_sub_excl": 0.2798,
+     "G_raw": -0.1167,
+     "G_excl": -0.2001,
+     "dR": 0,
+     "dR_excl": -1,
+     "dR_null_sub": 0,
+     "recall_A": 3,
+     "recall_B": 3,
+     "G_both_off": -0.4865,
+     "dR_both_off": 0,
+     "G_null_sub_items": 0.3698,
+     "trunk_G_null_sub": 0.3955,
+     "trunk_G_raw": -0.091,
+     "trunk_dR": 1,
+     "trunk_dR_null_sub": 1
+    },
+    {
+     "seed": 43,
+     "branch_night": 1,
+     "G_null_sub": 0.8508,
+     "G_null_sub_excl": 1.1374,
+     "G_raw": 1.8598,
+     "G_excl": 3.0128,
+     "dR": 2,
+     "dR_excl": 2,
+     "dR_null_sub": 2,
+     "recall_A": 4,
+     "recall_B": 2,
+     "G_both_off": 1.009,
+     "dR_both_off": 0,
+     "G_null_sub_items": 0.8508,
+     "trunk_G_null_sub": -0.132,
+     "trunk_G_raw": 0.8769,
+     "trunk_dR": 1,
+     "trunk_dR_null_sub": 1
+    },
+    {
+     "seed": 44,
+     "branch_night": 1,
+     "G_null_sub": 0.0896,
+     "G_null_sub_excl": 0.2226,
+     "G_raw": 2.2098,
+     "G_excl": 2.7804,
+     "dR": 3,
+     "dR_excl": 3,
+     "dR_null_sub": 3,
+     "recall_A": 5,
+     "recall_B": 2,
+     "G_both_off": 2.1202,
+     "dR_both_off": 0,
+     "G_null_sub_items": 0.0896,
+     "trunk_G_null_sub": 0.3757,
+     "trunk_G_raw": 2.4959,
+     "trunk_dR": 0,
+     "trunk_dR_null_sub": 0
+    },
+    {
+     "seed": 100,
+     "branch_night": 1,
+     "G_null_sub": -0.1721,
+     "G_null_sub_excl": -0.207,
+     "G_raw": 3.2779,
+     "G_excl": 3.2691,
+     "dR": -4,
+     "dR_excl": -5,
+     "dR_null_sub": -4,
+     "recall_A": 2,
+     "recall_B": 6,
+     "G_both_off": 3.45,
+     "dR_both_off": 0,
+     "G_null_sub_items": -0.1721,
+     "trunk_G_null_sub": -0.6064,
+     "trunk_G_raw": 2.8436,
+     "trunk_dR": -1,
+     "trunk_dR_null_sub": -1
+    },
+    {
+     "seed": 101,
+     "branch_night": 1,
+     "G_null_sub": -0.1678,
+     "G_null_sub_excl": -0.1307,
+     "G_raw": -2.4066,
+     "G_excl": -2.6283,
+     "dR": 1,
+     "dR_excl": 1,
+     "dR_null_sub": 1,
+     "recall_A": 3,
+     "recall_B": 2,
+     "G_both_off": -2.2388,
+     "dR_both_off": 0,
+     "G_null_sub_items": -0.1678,
+     "trunk_G_null_sub": -0.6965,
+     "trunk_G_raw": -2.9353,
+     "trunk_dR": 0,
+     "trunk_dR_null_sub": 0
+    },
+    {
+     "seed": 102,
+     "branch_night": 1,
+     "G_null_sub": -0.6945,
+     "G_null_sub_excl": -0.8256,
+     "G_raw": -2.2822,
+     "G_excl": -2.198,
+     "dR": 2,
+     "dR_excl": 2,
+     "dR_null_sub": 2,
+     "recall_A": 5,
+     "recall_B": 3,
+     "G_both_off": -1.5877,
+     "dR_both_off": 0,
+     "G_null_sub_items": -0.6945,
+     "trunk_G_null_sub": 0.1143,
+     "trunk_G_raw": -1.4734,
+     "trunk_dR": 0,
+     "trunk_dR_null_sub": 0
+    }
+   ],
+   "mean_G_null_sub": 0.046,
+   "pooled_perm_stat": 0.046,
+   "p": 0.44165583441655837,
+   "mean_dR_null_sub": 0.6667,
+   "mean_G_raw": 0.4237,
+   "mean_G_both_off": 0.3777,
+   "mean_G_excl": 0.0794,
+   "mean_trunk_G_null_sub": -0.0916
+  },
+  "2": {
+   "per_seed": [
+    {
+     "seed": 42,
+     "branch_night": 2,
+     "G_null_sub": 1.0658,
+     "G_null_sub_excl": 0.9064,
+     "G_raw": 0.5793,
+     "G_excl": 0.4265,
+     "dR": 0,
+     "dR_excl": -1,
+     "dR_null_sub": 0,
+     "recall_A": 2,
+     "recall_B": 2,
+     "G_both_off": -0.4865,
+     "dR_both_off": 0,
+     "G_null_sub_items": 1.0658,
+     "trunk_G_null_sub": 0.7539,
+     "trunk_G_raw": 0.2674,
+     "trunk_dR": -1,
+     "trunk_dR_null_sub": -1
+    },
+    {
+     "seed": 43,
+     "branch_night": 2,
+     "G_null_sub": 0.513,
+     "G_null_sub_excl": 0.8185,
+     "G_raw": 1.522,
+     "G_excl": 2.6939,
+     "dR": 2,
+     "dR_excl": 2,
+     "dR_null_sub": 2,
+     "recall_A": 3,
+     "recall_B": 1,
+     "G_both_off": 1.009,
+     "dR_both_off": 0,
+     "G_null_sub_items": 0.513,
+     "trunk_G_null_sub": 0.7496,
+     "trunk_G_raw": 1.7586,
+     "trunk_dR": 1,
+     "trunk_dR_null_sub": 1
+    },
+    {
+     "seed": 44,
+     "branch_night": 2,
+     "G_null_sub": -0.1965,
+     "G_null_sub_excl": -0.0357,
+     "G_raw": 1.9237,
+     "G_excl": 2.5221,
+     "dR": 0,
+     "dR_excl": -1,
+     "dR_null_sub": 0,
+     "recall_A": 5,
+     "recall_B": 5,
+     "G_both_off": 2.1202,
+     "dR_both_off": 0,
+     "G_null_sub_items": -0.1965,
+     "trunk_G_null_sub": 0.7372,
+     "trunk_G_raw": 2.8574,
+     "trunk_dR": 0,
+     "trunk_dR_null_sub": 0
+    },
+    {
+     "seed": 100,
+     "branch_night": 2,
+     "G_null_sub": -0.1249,
+     "G_null_sub_excl": -0.1242,
+     "G_raw": 3.3251,
+     "G_excl": 3.3518,
+     "dR": 3,
+     "dR_excl": 2,
+     "dR_null_sub": 3,
+     "recall_A": 6,
+     "recall_B": 3,
+     "G_both_off": 3.45,
+     "dR_both_off": 0,
+     "G_null_sub_items": -0.1249,
+     "trunk_G_null_sub": -0.7096,
+     "trunk_G_raw": 2.7404,
+     "trunk_dR": -1,
+     "trunk_dR_null_sub": -1
+    },
+    {
+     "seed": 101,
+     "branch_night": 2,
+     "G_null_sub": -0.7777,
+     "G_null_sub_excl": -0.6748,
+     "G_raw": -3.0165,
+     "G_excl": -3.1724,
+     "dR": -1,
+     "dR_excl": -2,
+     "dR_null_sub": -1,
+     "recall_A": 3,
+     "recall_B": 4,
+     "G_both_off": -2.2388,
+     "dR_both_off": 0,
+     "G_null_sub_items": -0.7777,
+     "trunk_G_null_sub": -0.647,
+     "trunk_G_raw": -2.8857,
+     "trunk_dR": 2,
+     "trunk_dR_null_sub": 2
+    },
+    {
+     "seed": 102,
+     "branch_night": 2,
+     "G_null_sub": -0.6487,
+     "G_null_sub_excl": -0.889,
+     "G_raw": -2.2364,
+     "G_excl": -2.2614,
+     "dR": 3,
+     "dR_excl": 2,
+     "dR_null_sub": 3,
+     "recall_A": 7,
+     "recall_B": 4,
+     "G_both_off": -1.5877,
+     "dR_both_off": 0,
+     "G_null_sub_items": -0.6487,
+     "trunk_G_null_sub": -1.1075,
+     "trunk_G_raw": -2.6951,
+     "trunk_dR": -1,
+     "trunk_dR_null_sub": -1
+    }
+   ],
+   "mean_G_null_sub": -0.0282,
+   "pooled_perm_stat": -0.0282,
+   "p": 0.5458454154584541,
+   "mean_dR_null_sub": 1.1667,
+   "mean_G_raw": 0.3495,
+   "mean_G_both_off": 0.3777,
+   "mean_G_excl": 0.0002,
+   "mean_trunk_G_null_sub": -0.0372
+  },
+  "3": {
+   "per_seed": [
+    {
+     "seed": 42,
+     "branch_night": 3,
+     "G_null_sub": -0.4857,
+     "G_null_sub_excl": -0.725,
+     "G_raw": -0.9722,
+     "G_excl": -1.205,
+     "dR": -1,
+     "dR_excl": -1,
+     "dR_null_sub": -1,
+     "recall_A": 1,
+     "recall_B": 2,
+     "G_both_off": -0.4865,
+     "dR_both_off": 0,
+     "G_null_sub_items": -0.4857,
+     "trunk_G_null_sub": 0.4777,
+     "trunk_G_raw": -0.0089,
+     "trunk_dR": 2,
+     "trunk_dR_null_sub": 2
+    },
+    {
+     "seed": 43,
+     "branch_night": 3,
+     "G_null_sub": 0.4893,
+     "G_null_sub_excl": 0.7111,
+     "G_raw": 1.4983,
+     "G_excl": 2.5865,
+     "dR": 1,
+     "dR_excl": 1,
+     "dR_null_sub": 1,
+     "recall_A": 3,
+     "recall_B": 2,
+     "G_both_off": 1.009,
+     "dR_both_off": 0,
+     "G_null_sub_items": 0.4893,
+     "trunk_G_null_sub": 0.073,
+     "trunk_G_raw": 1.082,
+     "trunk_dR": 1,
+     "trunk_dR_null_sub": 1
+    },
+    {
+     "seed": 44,
+     "branch_night": 3,
+     "G_null_sub": -0.0054,
+     "G_null_sub_excl": 0.1289,
+     "G_raw": 2.1148,
+     "G_excl": 2.6867,
+     "dR": 2,
+     "dR_excl": 1,
+     "dR_null_sub": 2,
+     "recall_A": 6,
+     "recall_B": 4,
+     "G_both_off": 2.1202,
+     "dR_both_off": 0,
+     "G_null_sub_items": -0.0054,
+     "trunk_G_null_sub": 0.8481,
+     "trunk_G_raw": 2.9683,
+     "trunk_dR": 0,
+     "trunk_dR_null_sub": 0
+    },
+    {
+     "seed": 100,
+     "branch_night": 3,
+     "G_null_sub": 1.0297,
+     "G_null_sub_excl": 0.986,
+     "G_raw": 4.4797,
+     "G_excl": 4.4621,
+     "dR": 3,
+     "dR_excl": 2,
+     "dR_null_sub": 3,
+     "recall_A": 5,
+     "recall_B": 2,
+     "G_both_off": 3.45,
+     "dR_both_off": 0,
+     "G_null_sub_items": 1.0297,
+     "trunk_G_null_sub": 0.3343,
+     "trunk_G_raw": 3.7843,
+     "trunk_dR": 1,
+     "trunk_dR_null_sub": 1
+    },
+    {
+     "seed": 101,
+     "branch_night": 3,
+     "G_null_sub": -0.0345,
+     "G_null_sub_excl": 0.1205,
+     "G_raw": -2.2733,
+     "G_excl": -2.377,
+     "dR": 2,
+     "dR_excl": 1,
+     "dR_null_sub": 2,
+     "recall_A": 3,
+     "recall_B": 1,
+     "G_both_off": -2.2388,
+     "dR_both_off": 0,
+     "G_null_sub_items": -0.0345,
+     "trunk_G_null_sub": -0.5854,
+     "trunk_G_raw": -2.8241,
+     "trunk_dR": 0,
+     "trunk_dR_null_sub": 0
+    },
+    {
+     "seed": 102,
+     "branch_night": 3,
+     "G_null_sub": -0.5537,
+     "G_null_sub_excl": -0.5657,
+     "G_raw": -2.1413,
+     "G_excl": -1.9381,
+     "dR": 0,
+     "dR_excl": 0,
+     "dR_null_sub": 0,
+     "recall_A": 5,
+     "recall_B": 5,
+     "G_both_off": -1.5877,
+     "dR_both_off": 0,
+     "G_null_sub_items": -0.5537,
+     "trunk_G_null_sub": 0.0511,
+     "trunk_G_raw": -1.5366,
+     "trunk_dR": 0,
+     "trunk_dR_null_sub": 0
+    }
+   ],
+   "mean_G_null_sub": 0.0733,
+   "pooled_perm_stat": 0.0733,
+   "p": 0.42515748425157485,
+   "mean_dR_null_sub": 1.1667,
+   "mean_G_raw": 0.451,
+   "mean_G_both_off": 0.3777,
+   "mean_G_excl": 0.1093,
+   "mean_trunk_G_null_sub": 0.1998
+  }
+ },
+ "cue": {
+  "cells": {
+   "intact +1": {
+    "n_items": 62,
+    "R_cue": 0.129,
+    "p": 0.0004999500049995,
+    "per_seed": {
+     "42": 0.0909,
+     "43": 0.1,
+     "44": 0.1,
+     "100": 0.0,
+     "101": 0.2,
+     "102": 0.2727
+    },
+    "seeds_positive": 5
+   },
+   "hippocampus-off +3": {
+    "n_items": 65,
+    "R_cue": 0.1077,
+    "p": 0.0004999500049995,
+    "per_seed": {
+     "42": 0.0909,
+     "43": 0.1818,
+     "44": 0.0909,
+     "100": 0.0909,
+     "101": 0.2,
+     "102": 0.0
+    },
+    "seeds_positive": 5
+   }
+  },
+  "overall": "FAIL"
+ },
+ "transfer": {
+  "overall": "UNDEFINED",
+  "table": {
+   "42": {
+    "intact@k1": {
+     "T": -0.0673,
+     "T0": -1.1868,
+     "dT": 1.1195,
+     "night": 3
+    },
+    "intact@k2": {
+     "T": -0.2227,
+     "T0": -1.1868,
+     "dT": 0.9641,
+     "night": 6
+    },
+    "intact@k4": {
+     "T": 0.031,
+     "T0": -1.1868,
+     "dT": 1.2178,
+     "night": 13
+    },
+    "hippocampus-off@k1": {
+     "T": -0.236,
+     "T0": -1.1868,
+     "dT": 0.9508,
+     "night": 3
+    },
+    "hippocampus-off@k2": {
+     "T": -0.2672,
+     "T0": -1.1868,
+     "dT": 0.9196,
+     "night": 6
+    },
+    "hippocampus-off@k4": {
+     "T": -0.076,
+     "T0": -1.1868,
+     "dT": 1.1108,
+     "night": 13
+    },
+    "consolidated-off@k1": null,
+    "consolidated-off@k2": null,
+    "consolidated-off@k4": {
+     "T": -1.1806,
+     "T0": -1.1868,
+     "dT": 0.0062,
+     "night": 15
+    },
+    "both-off@k1": null,
+    "both-off@k2": null,
+    "both-off@k4": {
+     "T": -1.1868,
+     "T0": -1.1868,
+     "dT": 0.0,
+     "night": 15
+    }
+   },
+   "43": {
+    "intact@k1": {
+     "T": 1.047,
+     "T0": 1.1868,
+     "dT": -0.1398,
+     "night": 3
+    },
+    "intact@k2": {
+     "T": 1.2372,
+     "T0": 1.1868,
+     "dT": 0.0504,
+     "night": 6
+    },
+    "intact@k4": {
+     "T": 1.1801,
+     "T0": 1.1868,
+     "dT": -0.0067,
+     "night": 13
+    },
+    "hippocampus-off@k1": {
+     "T": 1.1078,
+     "T0": 1.1868,
+     "dT": -0.079,
+     "night": 3
+    },
+    "hippocampus-off@k2": {
+     "T": 1.2329,
+     "T0": 1.1868,
+     "dT": 0.0461,
+     "night": 6
+    },
+    "hippocampus-off@k4": {
+     "T": 1.2527,
+     "T0": 1.1868,
+     "dT": 0.0659,
+     "night": 13
+    },
+    "consolidated-off@k1": null,
+    "consolidated-off@k2": null,
+    "consolidated-off@k4": {
+     "T": 1.0238,
+     "T0": 1.1868,
+     "dT": -0.163,
+     "night": 15
+    },
+    "both-off@k1": null,
+    "both-off@k2": null,
+    "both-off@k4": {
+     "T": 1.1868,
+     "T0": 1.1868,
+     "dT": 0.0,
+     "night": 15
+    }
+   },
+   "44": {
+    "intact@k1": {
+     "T": 0.5732,
+     "T0": -1.1868,
+     "dT": 1.76,
+     "night": 3
+    },
+    "intact@k2": {
+     "T": 0.5076,
+     "T0": -1.1868,
+     "dT": 1.6944,
+     "night": 6
+    },
+    "intact@k4": {
+     "T": 0.9338,
+     "T0": -1.1868,
+     "dT": 2.1206,
+     "night": 13
+    },
+    "hippocampus-off@k1": {
+     "T": 0.4152,
+     "T0": -1.1868,
+     "dT": 1.602,
+     "night": 3
+    },
+    "hippocampus-off@k2": {
+     "T": 0.5102,
+     "T0": -1.1868,
+     "dT": 1.697,
+     "night": 6
+    },
+    "hippocampus-off@k4": {
+     "T": 0.8578,
+     "T0": -1.1868,
+     "dT": 2.0446,
+     "night": 13
+    },
+    "consolidated-off@k1": null,
+    "consolidated-off@k2": null,
+    "consolidated-off@k4": {
+     "T": -1.1066,
+     "T0": -1.1868,
+     "dT": 0.0802,
+     "night": 15
+    },
+    "both-off@k1": null,
+    "both-off@k2": null,
+    "both-off@k4": {
+     "T": -1.1868,
+     "T0": -1.1868,
+     "dT": 0.0,
+     "night": 15
+    }
+   },
+   "100": {
+    "intact@k1": {
+     "T": -0.1317,
+     "T0": -1.1868,
+     "dT": 1.0551,
+     "night": 3
+    },
+    "intact@k2": {
+     "T": -0.2781,
+     "T0": -1.1868,
+     "dT": 0.9087,
+     "night": 6
+    },
+    "intact@k4": {
+     "T": 0.1898,
+     "T0": -1.1868,
+     "dT": 1.3766,
+     "night": 13
+    },
+    "hippocampus-off@k1": {
+     "T": -0.349,
+     "T0": -1.1868,
+     "dT": 0.8378,
+     "night": 3
+    },
+    "hippocampus-off@k2": {
+     "T": -0.2958,
+     "T0": -1.1868,
+     "dT": 0.891,
+     "night": 6
+    },
+    "hippocampus-off@k4": {
+     "T": 0.0638,
+     "T0": -1.1868,
+     "dT": 1.2506,
+     "night": 13
+    },
+    "consolidated-off@k1": null,
+    "consolidated-off@k2": null,
+    "consolidated-off@k4": {
+     "T": -1.0379,
+     "T0": -1.1868,
+     "dT": 0.1489,
+     "night": 15
+    },
+    "both-off@k1": null,
+    "both-off@k2": null,
+    "both-off@k4": {
+     "T": -1.1868,
+     "T0": -1.1868,
+     "dT": 0.0,
+     "night": 15
+    }
+   },
+   "101": {
+    "intact@k1": {
+     "T": 1.1356,
+     "T0": 1.1868,
+     "dT": -0.0512,
+     "night": 3
+    },
+    "intact@k2": {
+     "T": 0.9682,
+     "T0": 1.1868,
+     "dT": -0.2186,
+     "night": 6
+    },
+    "intact@k4": {
+     "T": 1.3111,
+     "T0": 1.1868,
+     "dT": 0.1243,
+     "night": 13
+    },
+    "hippocampus-off@k1": {
+     "T": 1.1008,
+     "T0": 1.1868,
+     "dT": -0.086,
+     "night": 3
+    },
+    "hippocampus-off@k2": {
+     "T": 0.9527,
+     "T0": 1.1868,
+     "dT": -0.2341,
+     "night": 6
+    },
+    "hippocampus-off@k4": {
+     "T": 1.3221,
+     "T0": 1.1868,
+     "dT": 0.1353,
+     "night": 13
+    },
+    "consolidated-off@k1": null,
+    "consolidated-off@k2": null,
+    "consolidated-off@k4": {
+     "T": 1.1294,
+     "T0": 1.1868,
+     "dT": -0.0574,
+     "night": 15
+    },
+    "both-off@k1": null,
+    "both-off@k2": null,
+    "both-off@k4": {
+     "T": 1.1868,
+     "T0": 1.1868,
+     "dT": 0.0,
+     "night": 15
+    }
+   },
+   "102": {
+    "intact@k1": {
+     "T": -0.3468,
+     "T0": -1.1868,
+     "dT": 0.84,
+     "night": 3
+    },
+    "intact@k2": {
+     "T": 0.3138,
+     "T0": -1.1868,
+     "dT": 1.5006,
+     "night": 6
+    },
+    "intact@k4": {
+     "T": 0.5822,
+     "T0": -1.1868,
+     "dT": 1.769,
+     "night": 13
+    },
+    "hippocampus-off@k1": {
+     "T": -0.4025,
+     "T0": -1.1868,
+     "dT": 0.7843,
+     "night": 3
+    },
+    "hippocampus-off@k2": {
+     "T": 0.1846,
+     "T0": -1.1868,
+     "dT": 1.3714,
+     "night": 6
+    },
+    "hippocampus-off@k4": {
+     "T": 0.5017,
+     "T0": -1.1868,
+     "dT": 1.6885,
+     "night": 13
+    },
+    "consolidated-off@k1": null,
+    "consolidated-off@k2": null,
+    "consolidated-off@k4": {
+     "T": -1.1713,
+     "T0": -1.1868,
+     "dT": 0.0155,
+     "night": 15
+    },
+    "both-off@k1": null,
+    "both-off@k2": null,
+    "both-off@k4": {
+     "T": -1.1868,
+     "T0": -1.1868,
+     "dT": 0.0,
+     "night": 15
+    }
+   }
+  }
+ },
+ "language": {
+  "collapse_arms": {
+   "both-off": {
+    "seeds_ever": 0,
+    "seeds_at_last_probe": 0,
+    "per_seed_ever": {
+     "42": false,
+     "43": false,
+     "44": false,
+     "100": false,
+     "101": false,
+     "102": false
+    },
+    "per_seed_max_share": {
+     "42": 0.056,
+     "43": 0.056,
+     "44": 0.056,
+     "100": 0.056,
+     "101": 0.056,
+     "102": 0.056
+    }
+   },
+   "consolidated-off": {
+    "seeds_ever": 1,
+    "seeds_at_last_probe": 0,
+    "per_seed_ever": {
+     "42": false,
+     "43": true,
+     "44": false,
+     "100": false,
+     "101": false,
+     "102": false
+    },
+    "per_seed_max_share": {
+     "42": 0.056,
+     "43": 0.5,
+     "44": 0.1,
+     "100": 0.056,
+     "101": 0.056,
+     "102": 0.111
+    }
+   },
+   "hippocampus-off": {
+    "seeds_ever": 1,
+    "seeds_at_last_probe": 0,
+    "per_seed_ever": {
+     "42": false,
+     "43": false,
+     "44": true,
+     "100": false,
+     "101": false,
+     "102": false
+    },
+    "per_seed_max_share": {
+     "42": 0.056,
+     "43": 0.1,
+     "44": 0.55,
+     "100": 0.1,
+     "101": 0.056,
+     "102": 0.15
+    }
+   },
+   "intact": {
+    "seeds_ever": 4,
+    "seeds_at_last_probe": 1,
+    "per_seed_ever": {
+     "42": true,
+     "43": true,
+     "44": true,
+     "100": false,
+     "101": true,
+     "102": false
+    },
+    "per_seed_max_share": {
+     "42": 0.5,
+     "43": 0.55,
+     "44": 0.55,
+     "100": 0.3,
+     "101": 0.55,
+     "102": 0.15
+    }
+   },
+   "intact-frozen": {
+    "seeds_ever": 3,
+    "seeds_at_last_probe": 1,
+    "per_seed_ever": {
+     "42": true,
+     "43": true,
+     "44": true,
+     "100": false,
+     "101": false,
+     "102": false
+    },
+    "per_seed_max_share": {
+     "42": 0.5,
+     "43": 0.5,
+     "44": 0.55,
+     "100": 0.3,
+     "101": 0.111,
+     "102": 0.15
+    }
+   }
+  }
+ },
+ "adapter_norm": {
+  "42": {
+   "1": {
+    "norm": 84.4496,
+    "x_night1": 1.0
+   },
+   "2": {
+    "norm": 115.5557,
+    "x_night1": 1.3683
+   },
+   "3": {
+    "norm": 150.085,
+    "x_night1": 1.7772
+   },
+   "4": {
+    "norm": 164.2948,
+    "x_night1": 1.9455
+   },
+   "5": {
+    "norm": 189.9343,
+    "x_night1": 2.2491
+   },
+   "6": {
+    "norm": 208.892,
+    "x_night1": 2.4736
+   },
+   "7": {
+    "norm": 222.6263,
+    "x_night1": 2.6362
+   },
+   "8": {
+    "norm": 239.2684,
+    "x_night1": 2.8333
+   },
+   "9": {
+    "norm": 268.1666,
+    "x_night1": 3.1755
+   },
+   "10": {
+    "norm": 279.6092,
+    "x_night1": 3.311
+   },
+   "11": {
+    "norm": 302.8632,
+    "x_night1": 3.5863
+   },
+   "12": {
+    "norm": 320.0047,
+    "x_night1": 3.7893
+   },
+   "13": {
+    "norm": 355.126,
+    "x_night1": 4.2052
+   },
+   "14": {
+    "norm": 371.9183,
+    "x_night1": 4.404
+   },
+   "15": {
+    "norm": 385.4682,
+    "x_night1": 4.5645
+   }
+  },
+  "43": {
+   "1": {
+    "norm": 80.5389,
+    "x_night1": 1.0
+   },
+   "2": {
+    "norm": 113.8453,
+    "x_night1": 1.4135
+   },
+   "3": {
+    "norm": 137.6115,
+    "x_night1": 1.7086
+   },
+   "4": {
+    "norm": 155.7255,
+    "x_night1": 1.9335
+   },
+   "5": {
+    "norm": 171.3064,
+    "x_night1": 2.127
+   },
+   "6": {
+    "norm": 188.2242,
+    "x_night1": 2.3371
+   },
+   "7": {
+    "norm": 217.4646,
+    "x_night1": 2.7001
+   },
+   "8": {
+    "norm": 243.8519,
+    "x_night1": 3.0278
+   },
+   "9": {
+    "norm": 273.0691,
+    "x_night1": 3.3905
+   },
+   "10": {
+    "norm": 284.9047,
+    "x_night1": 3.5375
+   },
+   "11": {
+    "norm": 310.4743,
+    "x_night1": 3.855
+   },
+   "12": {
+    "norm": 342.0321,
+    "x_night1": 4.2468
+   },
+   "13": {
+    "norm": 356.8943,
+    "x_night1": 4.4313
+   },
+   "14": {
+    "norm": 368.546,
+    "x_night1": 4.576
+   },
+   "15": {
+    "norm": 399.948,
+    "x_night1": 4.9659
+   }
+  },
+  "44": {
+   "1": {
+    "norm": 72.8603,
+    "x_night1": 1.0
+   },
+   "2": {
+    "norm": 101.993,
+    "x_night1": 1.3998
+   },
+   "3": {
+    "norm": 126.7852,
+    "x_night1": 1.7401
+   },
+   "4": {
+    "norm": 154.2877,
+    "x_night1": 2.1176
+   },
+   "5": {
+    "norm": 188.0489,
+    "x_night1": 2.581
+   },
+   "6": {
+    "norm": 211.3848,
+    "x_night1": 2.9012
+   },
+   "7": {
+    "norm": 233.602,
+    "x_night1": 3.2062
+   },
+   "8": {
+    "norm": 252.1121,
+    "x_night1": 3.4602
+   },
+   "9": {
+    "norm": 268.2241,
+    "x_night1": 3.6813
+   },
+   "10": {
+    "norm": 297.4922,
+    "x_night1": 4.083
+   },
+   "11": {
+    "norm": 328.5257,
+    "x_night1": 4.509
+   },
+   "12": {
+    "norm": 344.3112,
+    "x_night1": 4.7256
+   },
+   "13": {
+    "norm": 368.027,
+    "x_night1": 5.0511
+   },
+   "14": {
+    "norm": 378.6456,
+    "x_night1": 5.1969
+   },
+   "15": {
+    "norm": 392.1555,
+    "x_night1": 5.3823
+   }
+  },
+  "100": {
+   "1": {
+    "norm": 93.5595,
+    "x_night1": 1.0
+   },
+   "2": {
+    "norm": 125.4287,
+    "x_night1": 1.3406
+   },
+   "3": {
+    "norm": 154.5196,
+    "x_night1": 1.6516
+   },
+   "4": {
+    "norm": 174.5639,
+    "x_night1": 1.8658
+   },
+   "5": {
+    "norm": 203.5886,
+    "x_night1": 2.176
+   },
+   "6": {
+    "norm": 215.8861,
+    "x_night1": 2.3075
+   },
+   "7": {
+    "norm": 243.3168,
+    "x_night1": 2.6007
+   },
+   "8": {
+    "norm": 275.0208,
+    "x_night1": 2.9395
+   },
+   "9": {
+    "norm": 286.1431,
+    "x_night1": 3.0584
+   },
+   "10": {
+    "norm": 302.1099,
+    "x_night1": 3.2291
+   },
+   "11": {
+    "norm": 326.5833,
+    "x_night1": 3.4906
+   },
+   "12": {
+    "norm": 342.7835,
+    "x_night1": 3.6638
+   },
+   "13": {
+    "norm": 364.0013,
+    "x_night1": 3.8906
+   },
+   "14": {
+    "norm": 385.446,
+    "x_night1": 4.1198
+   },
+   "15": {
+    "norm": 415.8232,
+    "x_night1": 4.4445
+   }
+  },
+  "101": {
+   "1": {
+    "norm": 67.6001,
+    "x_night1": 1.0
+   },
+   "2": {
+    "norm": 98.0649,
+    "x_night1": 1.4507
+   },
+   "3": {
+    "norm": 119.7771,
+    "x_night1": 1.7718
+   },
+   "4": {
+    "norm": 139.7613,
+    "x_night1": 2.0675
+   },
+   "5": {
+    "norm": 159.1124,
+    "x_night1": 2.3537
+   },
+   "6": {
+    "norm": 182.8573,
+    "x_night1": 2.705
+   },
+   "7": {
+    "norm": 199.5285,
+    "x_night1": 2.9516
+   },
+   "8": {
+    "norm": 218.9322,
+    "x_night1": 3.2386
+   },
+   "9": {
+    "norm": 238.3252,
+    "x_night1": 3.5255
+   },
+   "10": {
+    "norm": 255.5207,
+    "x_night1": 3.7799
+   },
+   "11": {
+    "norm": 277.0999,
+    "x_night1": 4.0991
+   },
+   "12": {
+    "norm": 310.1265,
+    "x_night1": 4.5877
+   },
+   "13": {
+    "norm": 334.974,
+    "x_night1": 4.9552
+   },
+   "14": {
+    "norm": 358.434,
+    "x_night1": 5.3023
+   },
+   "15": {
+    "norm": 370.9597,
+    "x_night1": 5.4876
+   }
+  },
+  "102": {
+   "1": {
+    "norm": 79.4741,
+    "x_night1": 1.0
+   },
+   "2": {
+    "norm": 109.8918,
+    "x_night1": 1.3827
+   },
+   "3": {
+    "norm": 138.8231,
+    "x_night1": 1.7468
+   },
+   "4": {
+    "norm": 155.2052,
+    "x_night1": 1.9529
+   },
+   "5": {
+    "norm": 187.8869,
+    "x_night1": 2.3641
+   },
+   "6": {
+    "norm": 195.9777,
+    "x_night1": 2.4659
+   },
+   "7": {
+    "norm": 214.4339,
+    "x_night1": 2.6982
+   },
+   "8": {
+    "norm": 228.4126,
+    "x_night1": 2.8741
+   },
+   "9": {
+    "norm": 256.9455,
+    "x_night1": 3.2331
+   },
+   "10": {
+    "norm": 287.7774,
+    "x_night1": 3.621
+   },
+   "11": {
+    "norm": 308.3087,
+    "x_night1": 3.8794
+   },
+   "12": {
+    "norm": 330.752,
+    "x_night1": 4.1618
+   },
+   "13": {
+    "norm": 349.2715,
+    "x_night1": 4.3948
+   },
+   "14": {
+    "norm": 388.9553,
+    "x_night1": 4.8941
+   },
+   "15": {
+    "norm": 409.0435,
+    "x_night1": 5.1469
+   }
+  }
+ },
+ "sections": {
+  "Cued recall": "FAIL",
+  "Transfer": "UNDEFINED"
+ }
+}
