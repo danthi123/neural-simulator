@@ -1,0 +1,44 @@
+{
+ "verdict": "ERROR-SMOKE",
+ "summary": "smoke failed: ['smoke/smoke [rc=1]']; log tail: [memcap] MemoryMax=13G MemoryHigh=infinity MemorySwapMax=0G :: /usr/bin/time -v -o /home/node/brain-lane/engine/jobs/translation_s1a-67337ea2/smoke_smoke_a0/time.txt bash -c KR=$HOME/brain-lane/route_repo/_scratch/route/kr; D=$HOME/brain-lane/engine/data/translation_s1a/d19668d3b354/s319; mkdir -p $D && \"$PY\" -u -m brain.experiments.translation_s1a run --life $KR/lifeKR_s319.json.json --snaps $KR/snaps_s319 --trunk $KR/trunk_s319 --model $BRAIN_MODEL_DIR/rwkv7-g1l-1.5b-20261031-ctx34304.pth --device cpu --out-dir $D --work $D/work --mc-ref $KR/mc_s319 --vc-ref $KR/vc_full_s319.json --units META,OFF,C,PPL,DEV-DENSE@1,DELTA,SHAM-DELTA,DENSE@1,SHAM-DENSE@1,ORACLE-RES,REPRO --gains 1 --limit 3 --tag smoke >> $D/run.log 2>&1 && \"$PY\" -m tools.engine.bundle $D /home/node/brain-lane/engine/jobs/translation_s1a-67337ea2/smoke_smoke_a0/out.json --glob 'u_s*.json' / bundle: no u_s*.json in /home/node/brain-lane/engine/data/translation_s1a/d19668d3b354/s319",
+ "spec": "translation_s1a",
+ "question": "Can a residual write at layer 12 (dense, top-64 raw, random-projection top-64) carry a told fact over hippocampus-off (S1a)?",
+ "prereg": "brain/research/2026-11-28-translation-s1a-prereg.md",
+ "pick": null,
+ "smoke": null,
+ "commit": "d19668d3b35478f6a69b3763dcd4dceffc67b25f",
+ "jobs": {
+  "smoke/smoke": "failed"
+ },
+ "when": "2026-11-28 02:09Z",
+ "preconditions": [
+  {
+   "kind": "require",
+   "name": "commit and brain/ tree recorded",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "smoke rc 0",
+   "ok": false,
+   "detail": "measured=False expect=True",
+   "note": "rc=1"
+  },
+  {
+   "kind": "require",
+   "name": "smoke measured peak RSS",
+   "ok": null,
+   "detail": "NEVER MEASURED",
+   "note": "peak_rss_gb=None"
+  }
+ ],
+ "preconditions_status": "UNDEFINED",
+ "undefined_reasons": [
+  "unmet: smoke rc 0 (measured=False expect=True)",
+  "never measured: smoke measured peak RSS"
+ ],
+ "disabled_processes": [],
+ "verdict_raw": "ERROR-SMOKE"
+}

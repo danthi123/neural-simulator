@@ -1,0 +1,42 @@
+{
+ "spec": "translation_s1a",
+ "pick": {
+  "params": "",
+  "memcap": {
+   "319": 13,
+   "320": 13,
+   "321": 13
+  }
+ },
+ "commit": "18d5f162e31d8ce9874e4d7103278f4625914158",
+ "when": "2026-11-28 09:55Z",
+ "preconditions": [
+  {
+   "kind": "require",
+   "name": "commit and brain/ tree recorded",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "smoke rc 0",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "smoke measured peak RSS",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": "peak_rss_gb=9.644706726074219"
+  }
+ ],
+ "preconditions_status": "GO",
+ "undefined_reasons": [],
+ "disabled_processes": [],
+ "verdict_raw": "PICKED",
+ "verdict": "PICKED",
+ "earned": true
+}

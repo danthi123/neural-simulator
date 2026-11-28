@@ -1,0 +1,133 @@
+{
+ "seeds": [
+  319,
+  320,
+  321
+ ],
+ "expected_seeds": [
+  319,
+  320,
+  321
+ ],
+ "label": "DEV (KR lives 319/320/321; lead only, not a generalisation claim)",
+ "population": {
+  "319": 25,
+  "320": 22,
+  "321": 20
+ },
+ "no_right_episode": {
+  "319": 0,
+  "320": 0,
+  "321": 0
+ },
+ "off_reproduction": {
+  "319": {
+   "n": 25,
+   "same": 25,
+   "frac": 1.0,
+   "onset_same": 25,
+   "onset_frac": 1.0
+  },
+  "320": {
+   "n": 22,
+   "same": 22,
+   "frac": 1.0,
+   "onset_same": 22,
+   "onset_frac": 1.0
+  },
+  "321": null
+ },
+ "c_reproduction_report": {
+  "319": {
+   "n": 25,
+   "same": 25,
+   "frac": 1.0,
+   "onset_same": 25,
+   "onset_frac": 1.0
+  },
+  "320": {
+   "n": 22,
+   "same": 22,
+   "frac": 1.0,
+   "onset_same": 22,
+   "onset_frac": 1.0
+  },
+  "321": null
+ },
+ "verdict": "UNDEFINED",
+ "why": "OFF does not reproduce the banked voice-ceiling H rows on [321]",
+ "acts": false,
+ "summary": "UNDEFINED; primary DENSE-OFF None (p None); why OFF does not reproduce the banked voice-ceiling H rows on [321]",
+ "spec": "translation_s1a",
+ "question": "Can a residual write at layer 12 (dense, top-64 raw, random-projection top-64) carry a told fact over hippocampus-off (S1a)?",
+ "prereg": "brain/research/2026-11-28-translation-s1a-prereg.md",
+ "pick": {
+  "params": "",
+  "memcap": {
+   "319": 13,
+   "320": 13,
+   "321": 13
+  }
+ },
+ "smoke": {
+  "peak_rss_gb": 9.644706726074219,
+  "wall_s": 603.63,
+  "memcap_gb": 14
+ },
+ "commit": "18d5f162e31d8ce9874e4d7103278f4625914158",
+ "jobs": {
+  "smoke/smoke": "done",
+  "six/s319": "done",
+  "six/s320": "done",
+  "six/s321": "done"
+ },
+ "when": "2026-11-28 09:55Z",
+ "preconditions": [
+  {
+   "kind": "require",
+   "name": "commit and brain/ tree recorded",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "smoke rc 0",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "smoke measured peak RSS",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": "peak_rss_gb=9.644706726074219"
+  },
+  {
+   "kind": "require",
+   "name": "job six/s319 present and parsed",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "job six/s320 present and parsed",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "job six/s321 present and parsed",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  }
+ ],
+ "preconditions_status": "GO",
+ "undefined_reasons": [],
+ "disabled_processes": [],
+ "verdict_raw": "UNDEFINED"
+}
