@@ -85,6 +85,12 @@ GATED = ("recall", "false_recall", "generic_kl", "heldout_kl")
 REF_ARMS = ("gradient", "gradient_rank", "no_sleep")
 DEV_LRS = (3e-5, 1e-4, 3e-4)
 DEV_SIGMAS = (0.01, 0.03, 0.1)
+# Amendment T2 (prereg; after the 0.1B dev NEGATIVE-DEV, PROPOSED, needs a fresh skeptic APPROVE before any run): a
+# low-lr dev grid that brackets the knee the 01b read located (about 1e-7 to 3e-7; E0 sat 100-1000x above it), the same
+# sigmas, rules and bars. The pick accepts exactly one registered grid (E0 or T2) and records which; any other cell set
+# still refuses. E0 runs are unchanged. Read: brain/experiments/results/2026-11-28-three-factor-01b-read.md.
+T2_LRS = (1e-7, 3e-7, 1e-6)   # brackets both knee models in the 01b read (cos_probe256, night_model_c)
+DEV_GRIDS = {"E0": tuple(itertools.product(DEV_LRS, DEV_SIGMAS)), "T2": tuple(itertools.product(T2_LRS, DEV_SIGMAS))}
 BUDGET_MULT = 64        # the rule's text forwards = 64 x the gradient arm's (2 per step); 30 before the 11-28 full read
 BUDGET_USE_MIN = 0.9    # engaged: used >= 90% of the budget (and never more than it)
 KILL_REPLAY = 1.0       # kill: fixed-order replay CE at the night's end not under 1.0 ...
@@ -689,7 +695,8 @@ TF_KEYS = ("lr", "sigma", "estimator", "n_pert", "svrg", "svrg_full", "budget_mu
 
 def cmd_pick(a):
     """Dev pick. Refuses (exit non-zero, no pick.json) unless the dir holds exactly the 3 ref units and one
-    three_factor unit per (lr, sigma) cell, all seed 7, one model, one commit, the pinned prompts."""
+    three_factor unit per (lr, sigma) cell of ONE registered dev grid (DEV_GRIDS: E0, or the T2 low-lr amendment), all
+    seed 7, one model, one commit, the pinned prompts. The pick rule is the same for every grid; "grid" names it."""
     units = [u for u in _load_dir(a.dir, "*.json") if isinstance(u, dict) and "arm" in u and u.get("seed") == DEV_SEED]
     ref_u = [u for u in units if u["tag"] == a.ref_tag and u["arm"] in REF_ARMS]
     tf_u = [u for u in units if u["tag"] != a.ref_tag and u["arm"] == "three_factor"]
@@ -697,8 +704,9 @@ def cmd_pick(a):
     if sorted(u["arm"] for u in ref_u) != sorted(REF_ARMS):
         bad.append(f"ref units {sorted(u['arm'] for u in ref_u)} != {sorted(REF_ARMS)}")
     cells = sorted((u.get("lr"), u.get("sigma")) for u in tf_u)
-    if cells != sorted(itertools.product(DEV_LRS, DEV_SIGMAS)):
-        bad.append(f"three_factor cells {cells} != the 9 registered (lr, sigma)")
+    grid = next((g for g, cs in DEV_GRIDS.items() if cells == sorted(cs)), None)
+    if grid is None:
+        bad.append(f"three_factor cells {cells} != the 9 registered (lr, sigma) of a dev grid {sorted(DEV_GRIDS)}")
     if bad:
         raise SystemExit("pick refused: " + "; ".join(bad))
     allu = ref_u + tf_u
@@ -710,7 +718,7 @@ def cmd_pick(a):
         raise SystemExit("pick refused: units carry no commit")
     ref = {u["arm"]: u["result"] for u in ref_u}
     rows = [{"lr": u["lr"], "sigma": u["sigma"], **u["result"], "engagement": u.get("engagement") or {}} for u in tf_u]
-    res = {**dev_pick(ref, rows), "model_id": model, "commit": commit, "prompts_sha256": ref_u[0].get("prompts_sha256"),
+    res = {**dev_pick(ref, rows), "grid": grid, "model_id": model, "commit": commit, "prompts_sha256": ref_u[0].get("prompts_sha256"),
            "tf_config": {k: tf_u[0].get(k) for k in TF_KEYS[2:]},
            "ref": {arm: {k: r.get(k) for k in ("recall", "generic_kl", "heldout_kl_dev", "answer_logprob")}
                    for arm, r in ref.items()}}

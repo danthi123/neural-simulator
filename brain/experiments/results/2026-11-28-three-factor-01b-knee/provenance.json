@@ -1,0 +1,25 @@
+{
+ "note": "Written 11-28 after the skeptic review, for files that predate in-file provenance (real_probe.log, real_probe2.json, stub_knee_s*.json). cos_probe256.json and night_model_c.json record the same fields in-file. All runs: this workstation, local CPU fp32, same venv.",
+ "host": "dant123-wk",
+ "torch": "2.11.0+cu128",
+ "device": "cpu",
+ "dtype": "fp32",
+ "model_local_path": "~/models/rwkv7/rwkv7-g1d-0.1b-20260129-ctx8192.pth",
+ "model_sha256": "e10d7b1930c2644c5c6b194444774d6d82ec8212a78763493149de09aac7d83f",
+ "model_size_bytes": 382223725,
+ "model_mtime": "2026-11-02 16:00 -0500 (before every probe, so the probes read this file)",
+ "g_cache": {
+  "path": "~/brain-lane/scratch_three_factor_knee_G.pt",
+  "sha256": "78c6284395be28c2b425576a8a0a9264549fa86d8e62483c2e1af2a238cbac77",
+  "size_bytes": 1482803,
+  "contents": "torch.save((L0, replay0, keep0, G)): the fixed-order objective at A = 0 and its true gradient wrt A, seed 7",
+  "regenerate": "delete the cache, then run real_probe.py (it computes T.full_objective(..., grad=True) and saves the cache before anything else; about 3 min on this CPU)"
+ },
+ "stub_knee": "stub cortex from brain/tests/test_source_tag.py (_Cortex); no model file",
+ "pool_comparison": {
+  "e0_units_host": "node-dl4g243 (10 dev units + smoke), node-dl5d243 (lr0.0001_sig0.1, lr0.0003_sig0.03), from the units' 'host' field",
+  "e0_units_model": "/home/node/brain-lane/models/rwkv7-g1d-0.1b-20260129-ctx8192.pth",
+  "e0_units_commit": "71b6e990634243febc8d3aa0bcca12cc6983d40a",
+  "pool_model_sha256": "NOT RECORDED in the units; the local-vs-pool match rests on the same file name and the same objective_start at A = 0: 2.6089588602383933 local (real_probe2.json) vs 2.608958462874095 pool (every dev unit), equal to 4e-7 relative"
+ }
+}

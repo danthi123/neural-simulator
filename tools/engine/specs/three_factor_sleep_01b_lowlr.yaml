@@ -1,0 +1,43 @@
+# Three-factor sleep at 01b, low-lr dev extension: Amendment T2 of brain/research/2026-11-28-three-factor-sleep-prereg.md
+# (PROPOSED after the 01b dev NEGATIVE-DEV, disclosed as post-failure; needs a fresh skeptic APPROVE before any run).
+# Read: brain/experiments/results/2026-11-28-three-factor-01b-read.md. Copy of three_factor_sleep_01b.yaml; only the
+# dev grid changes: lr {1e-7, 3e-7, 1e-6} x the same sigmas {0.01, 0.03, 0.1}. It brackets the best night and the knee
+# of both models in the read (straight-line model: best 2e-7, knee about 4e-7; quadratic model: best 5e-7, knee 1e-6;
+# c at A = 0 measured 0.0043 +- 0.0022 in cos_probe256.json). Model estimates, good to about one order of magnitude.
+# The same harness, pick rule, kill rules, bars, budget (64x), seeds, smoke and verdict. The harness pick accepts
+# exactly this cell set as grid "T2".
+# Ladder: NO chain (next {}). three_factor_sleep_04b.yaml still carries the E0 grid (3e-5..3e-4), which the 01b read
+# places 100-1000x above the 0.1B knee (a model estimate, good to about one order of magnitude). A GO here stops; 0.4B
+# needs its own amendment and spec first. Do not restore GO -> 04b by flipping status alone.
+# The read PREDICTS KILL-DEV for this grid on the replay rule (model replay_end 2.0-2.5, kill needs < 1.0). cos_window
+# is predicted near the 0.1 line (0.05-0.2), so that rule may not fire. Model predictions, not results.
+name: three_factor_sleep_01b_lowlr
+question: "Does reward-gated perturbation on the adapters' rank units (three-factor, forward-only) store told facts (0.1B then 0.4B)?"
+prereg: brain/research/2026-11-28-three-factor-sleep-prereg.md
+requires_local: [brain/research/2026-11-28-three-factor-sleep-prereg.md, brain/experiments/results/2026-11-28-three-factor-01b-read.md]
+status: DRAFT                     # Amendment T2 is PROPOSED; DRAFT until a fresh skeptic APPROVE is recorded in the prereg
+module: three_factor_sleep.py
+pick: pick
+verdict: verdict
+model: rwkv7-g1d-0.1b-20260129-ctx8192.pth
+smoke: {seed: 7, params: "--arms gradient,three_factor --steps 24 --tag smoke"}
+cmd: >-
+  D=$HOME/brain-lane/engine/data/three_factor_sleep_01b_lowlr/{commit}/{job}; mkdir -p $D &&
+  "$PY" -u -m brain.experiments.three_factor_sleep run --model {model} --seed {seed} --device {device} {params} --out-dir $D
+  > $D/run.log 2>&1 && "$PY" -m tools.engine.bundle $D {out} --glob '*.json'
+dev_seed: 7
+dev_grid:
+  ref: "--arms no_sleep,gradient,gradient_rank --tag ref"
+  lr1e-07_sig0.01: "--arms three_factor --lr 1e-07 --sigma 0.01 --tag lr1e-07_sig0.01"
+  lr1e-07_sig0.03: "--arms three_factor --lr 1e-07 --sigma 0.03 --tag lr1e-07_sig0.03"
+  lr1e-07_sig0.1: "--arms three_factor --lr 1e-07 --sigma 0.1 --tag lr1e-07_sig0.1"
+  lr3e-07_sig0.01: "--arms three_factor --lr 3e-07 --sigma 0.01 --tag lr3e-07_sig0.01"
+  lr3e-07_sig0.03: "--arms three_factor --lr 3e-07 --sigma 0.03 --tag lr3e-07_sig0.03"
+  lr3e-07_sig0.1: "--arms three_factor --lr 3e-07 --sigma 0.1 --tag lr3e-07_sig0.1"
+  lr1e-06_sig0.01: "--arms three_factor --lr 1e-06 --sigma 0.01 --tag lr1e-06_sig0.01"
+  lr1e-06_sig0.03: "--arms three_factor --lr 1e-06 --sigma 0.03 --tag lr1e-06_sig0.03"
+  lr1e-06_sig0.1: "--arms three_factor --lr 1e-06 --sigma 0.1 --tag lr1e-06_sig0.1"
+seeds: [42, 43, 44, 100, 101, 102]
+memory_gb: 5                       # the 01b smoke measured peak RSS 2.89 GB at memcap 5 (verdict.json)
+requires: [brain-lane/models/rwkv7-g1d-0.1b-20260129-ctx8192.pth]
+ladder: {max_len: 1, next: {}}       # no chain to 04b (E0 grid) until a 04b amendment exists

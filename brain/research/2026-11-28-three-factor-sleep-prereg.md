@@ -274,3 +274,47 @@ Reads of arXiv 2305.17333 (MeZO, whole text), 2404.08080 (MeZO-SVRG, main text t
 - NOT-GO-EARLY means only "cannot pass": it never claims NEGATIVE or KILL (which fail word the full six would give is
   not decided), and it never chains to 0.4B. Registered bars, clauses, order and the decision table are unchanged.
   Code: `tools/engine/specs/three_factor_sleep.py` `futility`, `tools/engine/core.py` (NOT_GO_EARLY).
+
+## Amendment T2 (after the dev NEGATIVE, proposed; needs a fresh skeptic APPROVE before any run)
+- **Disclosed as post-failure.** Written 2026-11-28 after the 0.1B dev (seed 7) came back NEGATIVE-DEV (`verdict.json`;
+  harness word KILL-DEV, all 9 cells killed). No six-seed unit exists at either scale. Read:
+  `brain/experiments/results/2026-11-28-three-factor-01b-read.md`.
+- **Why.** Every E0 cell ended with the objective near 26 (start 2.61) and |A| = 1.27-1.55 x lr sqrt(P x steps), a
+  random walk. A model of the night on the real cortex (A = 0; a model prediction, not a night) puts the knee at about
+  3e-7 to 2e-6 and the best night at about 2e-7 to 1e-6. Its key input, the per-step cosine c at A = 0, is measured in
+  `cos_probe256.json`: 0.0043, SE 0.0022 (256 steps). The first draft used c = 0.0014 from off-knee cells; that is
+  superseded. The knee is good to about one order of magnitude. The E0 grid (3e-5 to 3e-4) sat about 30-1000x above it,
+  so the dev run did not test the rule at a sane step size.
+- **Change: the dev grid only.** lr {1e-7, 3e-7, 1e-6} x sigma {0.01, 0.03, 0.1} (9 cells), plus the same `ref` job.
+  It brackets both models' best lr and knee. It replaced the first draft's {3e-8, 1e-7, 3e-7} after the c measurement,
+  before any T2 data: at the measured c, 3e-8 is predicted to do almost nothing. Antithetic, 1 perturbation, no SVRG,
+  the same normalised step, the same 64x budget (30720 forwards, 7680 steps). An unnormalised-SGD variant is not
+  proposed: the read finds the drift-to-walk ratio is set by the per-step cosine and the step count, not by the
+  normaliser, so it would only move the lr scale. The spec grid is the switch: the pick accepts only the E0 or the T2
+  cell set, and nothing in the night changes.
+- **Unchanged.** The `dev_pick` rule and its order, tie-breaks, the kill rule (replay end < 1.0, cos_window >= 0.1),
+  the bar, the KL caps, the engagement gates, the six seeds (42, 43, 44, 100, 101, 102), dev seed 7, the verdict, the
+  decision table, Amendment E1. The pick accepts exactly one registered grid, E0 or T2, and records which (`DEV_GRIDS`,
+  `grid` in pick.json); a mixed or partial cell set still refuses (tested).
+- **Prediction, stated before data (model, not a result).** KILL-DEV, mainly through the replay rule: model replay end
+  2.3 at mean c and 2.0 at the upper 95% c (kill: not under 1.0). Objective end below start in the 1e-7 and 3e-7
+  cells (model about 2.4 at mean c), keep KL under 0.2 there; the 1e-6 cells near or above the knee. cos_window near
+  the 0.1 line (about 0.05-0.2 over c +- 1 SE), so the cosine rule may not fire. Revised from the first draft (which
+  said replay about 2.55 and cos_window 0.02-0.06 from c = 0.0014) after the c measurement, before any T2 data. If a
+  cell survives the kill, that is reported; it still needs recall >= 2 and six seeds. If KILL-DEV lands, the KILL is
+  placed at the knee and the KILL row of the decision table applies.
+- **Lever count, counted conservatively.** The pre-data budget raise (30x to 64x) is lever 1 and T2 is lever 2. The E0
+  grid (original design) and E1 (engine early stop) are not levers. If T2 fails, the research gate (record search,
+  then deep research) runs before the KILL row's one SVRG amendment.
+- **Ladder: no chain.** The T2 spec has `ladder: {max_len: 1, next: {}}`, so a GO-TF from T2 stops at 0.1B (tested:
+  `next_for` is None for every word). `three_factor_sleep_04b.yaml` still carries 3e-5 to 3e-4 and needs its own
+  amendment and spec first.
+- **Spec.** `tools/engine/specs/three_factor_sleep_01b_lowlr.yaml`, status DRAFT: a copy of the 01b spec with only the dev
+  grid, the data directory and the ladder changed (tested). Flip to REGISTERED only after the APPROVE is recorded here.
+- **Cost.** 10 jobs, about 9 x 50 min of pool CPU plus the ref job. A cut to fewer cells was considered: the pick's
+  9-cell whitelist and the sigma check at the new operating point (sigma was flat in E0, far above the knee) keep 9.
+- **Skeptic review:** 2026-11-28, APPROVE-WITH-CHANGES on the first draft. Fixed: c at A = 0 measured (M = 256), knee
+  stated to an order of magnitude, model labelled, provenance and G-cache hash recorded, ladder chain removed, lever
+  count stated, one T2 kill test added. The grid and prediction changed with the c measurement, so a fresh APPROVE is
+  still needed before any run.
+

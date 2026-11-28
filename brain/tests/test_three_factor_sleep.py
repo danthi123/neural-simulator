@@ -355,6 +355,20 @@ def test_dev_pick_rule_ties_and_each_disqualifier_alone():
     assert T.dev_pick({**REF, "gradient": {**REF["gradient"], "generic_kl": None}}, [_row()])["verdict"] == "UNDEFINED-DEV"
 
 
+def test_t2_harmless_tiny_lr_night_is_a_kill_not_a_pass():
+    """The 01b read's predicted T2 night: the objective falls a little (2.61 -> 2.56), keep KL tiny, recall 0, replay
+    about 2.55, cos_window about 0.04. A night that does almost nothing must read KILL-DEV, never PICKED."""
+    def rows(replay, cos, **kw):
+        return [_row(lr, sg, recall=0, objective_start=2.609, objective_end=2.56, replay_end=replay, cos_window=cos, **kw)
+                for lr, sg in T.DEV_GRIDS["T2"]]
+    ref = {**REF, "no_sleep": {**REF["no_sleep"], "recall": 0}, "gradient": {**REF["gradient"], "recall": 3}}
+    p = T.dev_pick(ref, rows(2.55, 0.04, g=0.008, h=0.01, norm=0.01, lp=-14.8))
+    assert p["verdict"] == "KILL-DEV" and p["n_alive"] == 0 and p["pick"] is None
+    assert T.dev_pick(ref, rows(2.55, 0.2))["verdict"] == "KILL-DEV"          # the replay rule alone
+    assert T.dev_pick(ref, rows(0.9, 0.04))["verdict"] == "KILL-DEV"          # the cosine rule alone
+    assert T.dev_pick(ref, rows(0.9, 0.2))["verdict"] == "NEGATIVE-DEV"       # alive, but recall 0 is under the floor
+
+
 def test_dev_bar_binds_on_half_gradient():
     assert T.dev_bar(1, 8) == 4.0 and T.dev_bar(1, 4) == 3.0
 
@@ -411,19 +425,19 @@ def test_score_cli_go_missing_and_mixed(tmp_path):
         T.main(["score", "--dir", d3, "--tag", "six"])
 
 
-def _write_dev(d, skip=None, killed=False):
+def _write_dev(d, skip=None, killed=False, lrs=None, extra=None):
+    lrs = T.DEV_LRS if lrs is None else lrs
     os.makedirs(d, exist_ok=True)
     for arm in T.REF_ARMS:
         T.atomic_write(T.unit_path(d, "ref", 7, arm), _unit("ref", 7, arm, {**REF.get(arm, REF["gradient"]), "answer_logprob": -6.0}))
-    for lr in T.DEV_LRS:
-        for sg in T.DEV_SIGMAS:
-            if (lr, sg) == skip:
-                continue
-            tag = f"lr{lr:g}_sig{sg:g}"
-            r = _row(lr, sg, recall=5 if (lr, sg) == (T.DEV_LRS[1], T.DEV_SIGMAS[2]) else 1,
-                     **({"replay_end": 2.0} if killed else {}))
-            eng = r.pop("engagement")
-            T.atomic_write(T.unit_path(d, tag, 7, "three_factor"), _unit(tag, 7, "three_factor", r, eng, lr=lr, sigma=sg))
+    for lr, sg in [(lr, sg) for lr in lrs for sg in T.DEV_SIGMAS] + list(extra or []):
+        if (lr, sg) == skip:
+            continue
+        tag = f"lr{lr:g}_sig{sg:g}"
+        r = _row(lr, sg, recall=5 if (lr, sg) == (lrs[1], T.DEV_SIGMAS[2]) else 1,
+                 **({"replay_end": 2.0} if killed else {}))
+        eng = r.pop("engagement")
+        T.atomic_write(T.unit_path(d, tag, 7, "three_factor"), _unit(tag, 7, "three_factor", r, eng, lr=lr, sigma=sg))
 
 
 def test_pick_cli(tmp_path):
@@ -432,7 +446,7 @@ def test_pick_cli(tmp_path):
     T.main(["pick", "--dir", d, "--out", out])
     p = json.load(open(out))
     assert p["verdict"] == "PICKED" and p["pick"] == {"lr": T.DEV_LRS[1], "sigma": T.DEV_SIGMAS[2]}
-    assert p["tf_config"]["estimator"] == "antithetic"
+    assert p["tf_config"]["estimator"] == "antithetic" and p["grid"] == "E0"
     d2 = str(tmp_path / "dev2")
     _write_dev(d2, killed=True)
     T.main(["pick", "--dir", d2, "--out", out])
@@ -446,6 +460,33 @@ def test_pick_cli(tmp_path):
     os.remove(T.unit_path(d4, "ref", 7, "gradient_rank"))
     with pytest.raises(SystemExit, match="ref units"):
         T.main(["pick", "--dir", d4])
+
+
+def test_pick_cli_t2_grid_same_rule_and_no_mixed_grid(tmp_path):
+    """Amendment T2: the pick accepts exactly the T2 cell set (lr {1e-7, 3e-7, 1e-6} x the E0 sigmas), with the same rule,
+    and records the grid; a mix of E0 and T2 cells, a T2 grid with one cell missing, or one extra cell still refuses."""
+    assert T.T2_LRS == (1e-7, 3e-7, 1e-6) and set(T.DEV_GRIDS) == {"E0", "T2"}
+    assert not set(T.DEV_GRIDS["E0"]) & set(T.DEV_GRIDS["T2"]) and all(len(g) == 9 for g in T.DEV_GRIDS.values())
+    assert {s for _, s in T.DEV_GRIDS["T2"]} == set(T.DEV_SIGMAS) and max(T.T2_LRS) < min(T.DEV_LRS)
+    d, out = str(tmp_path / "t2"), str(tmp_path / "pick.json")
+    _write_dev(d, lrs=T.T2_LRS)
+    T.main(["pick", "--dir", d, "--out", out])
+    p = json.load(open(out))
+    assert p["verdict"] == "PICKED" and p["grid"] == "T2" and p["pick"] == {"lr": T.T2_LRS[1], "sigma": T.DEV_SIGMAS[2]}
+    direct = T.dev_pick({k: REF.get(k, REF["gradient"]) for k in T.REF_ARMS},
+                        [_row(lr, sg, recall=5 if (lr, sg) == (T.T2_LRS[1], T.DEV_SIGMAS[2]) else 1)
+                         for lr, sg in T.DEV_GRIDS["T2"]])
+    for k in ("verdict", "pick", "floor", "cap_generic", "cap_heldout_dev", "n_rows", "n_alive", "n_qualify"):
+        assert p[k] == direct[k], k                                       # the same dev_pick rule, nothing grid-specific
+    _write_dev(str(tmp_path / "k"), lrs=T.T2_LRS, killed=True)
+    T.main(["pick", "--dir", str(tmp_path / "k"), "--out", out])
+    assert json.load(open(out))["verdict"] == "KILL-DEV"
+    for name, kw in (("miss", dict(lrs=T.T2_LRS, skip=(T.T2_LRS[0], T.DEV_SIGMAS[0]))),
+                     ("extra", dict(lrs=T.T2_LRS, extra=[(T.DEV_LRS[0], T.DEV_SIGMAS[0])])),
+                     ("mixed", dict(lrs=(T.T2_LRS[0], T.DEV_LRS[1], T.DEV_LRS[2])))):
+        _write_dev(str(tmp_path / name), **kw)
+        with pytest.raises(SystemExit, match="9 registered"):
+            T.main(["pick", "--dir", str(tmp_path / name)])
 
 
 # ------------------------------------------------------------------ run_units on a stub cortex
@@ -533,6 +574,28 @@ def test_engine_specs_render_chain_and_are_registered():
     for v in ("NEGATIVE", "NEGATIVE-DEV", "KILL", "UNDEFINED", "ERROR", "HOLD-DEV"):
         assert a.next_for(v) is None, v
     assert b.next_for("GO-TF") is None
+
+
+def test_engine_lowlr_spec_is_a_draft_copy_with_only_the_t2_grid():
+    """Amendment T2's spec: DRAFT (needs a fresh skeptic APPROVE), the 01b spec with only the dev grid (and the data
+    directory) changed: the same module, pick, verdict, model, seeds, ref job, smoke and memcap; the ladder has no chain."""
+    from tools.engine import core
+    a, n = core.Spec.find("three_factor_sleep_01b"), core.Spec.find("three_factor_sleep_01b_lowlr")
+    assert n.status == "DRAFT" and n.question == a.question and n.prereg == a.prereg
+    for k in ("module", "pick", "verdict", "model", "seeds", "dev_seed", "smoke", "memory_gb", "requires"):
+        assert getattr(n, k) == getattr(a, k), k
+    assert n.cmd == a.cmd.replace("three_factor_sleep_01b/", "three_factor_sleep_01b_lowlr/") != a.cmd
+    assert len(n.dev_grid) == 10 and n.dev_grid["ref"] == a.dev_grid["ref"]
+    cells = {(float(p.split("--lr ")[1].split()[0]), float(p.split("--sigma ")[1].split()[0]))
+             for k, p in n.dev_grid.items() if k != "ref"}
+    assert cells == set(T.DEV_GRIDS["T2"])
+    for k, p in n.dev_grid.items():
+        if k != "ref":
+            assert p == f"--arms three_factor --lr {p.split('--lr ')[1].split()[0]} --sigma {p.split('--sigma ')[1].split()[0]} --tag {k}"
+    # no chain: 04b still carries the E0 grid, so a T2 GO must stop until a 04b amendment exists (skeptic, 11-28)
+    assert n.ladder == {"max_len": 1, "next": {}}
+    for v in ("GO-TF", "GO", "NEGATIVE", "NEGATIVE-DEV", "KILL", "KILL-DEV", "UNDEFINED"):
+        assert n.next_for(v) is None, v
 
 
 def test_engine_pick_and_verdict_delegate_to_the_harness(tmp_path):
