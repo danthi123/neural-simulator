@@ -37,3 +37,17 @@ but asap.sh's copy of launch_life tests `grep -q 'aws_budget'` on the launch out
 "✓ aws_budget: ..." on success, so a capacity miss was read as a cap refusal and the whole plan stopped (about 4.5 h lost;
 the 5 finished K-P lives were not pulled meanwhile). Fixed in asap.sh only (launch_plan.sh stays frozen): the test is now
 `grep -q '⛔ aws_budget'` (the refusal line), so a capacity miss tries the next subnet as designed. Restarted 03:37 UTC.
+
+## T4 addendum 4 (2026-11-28 08:00 UTC, lives running or pulled, no result read)
+1. W rebooted (owner, 03:46-07:20 UTC). The launcher was cut in the middle of lifeB_s43's zone retry: an instance was
+   created (i-0a100d51c9df8fe18) but nothing was provisioned on it (no ~/brainv2, idle 4 h). On restart, launch_life saw
+   an existing instance with no job (NOT_STARTED, fresh=0), logged "look by hand" and marked B43 launched. Terminated by
+   hand and the marker removed, so B43 is launched fresh like every other life.
+2. Five K-P lives (43/44/100/101/102) ended during the reboot and stopped themselves, but the last local sync predates
+   their end, so the launcher's poll cannot see "all done". They are pulled by `_scratch/stage2pull/pull_kp.sh`: start
+   the instance, rsync results and run.log, then the normal `pull` (with work/) and terminate only if run.log says
+   "all done"; otherwise stop again for a by-hand decision. Nothing on the instance reruns.
+3. Concurrency 6 -> 12 (`SLOTS=12` in asap.sh, atomic rename). The account's g5 vCPU quota is 64 (16 g5.xlarge); T3's
+   "at most 6" was set by the old $50/day cap, which T4 already raised to $150 for 11-27/11-28. Each life still runs
+   alone on its own g5.xlarge with the same AMI, code, env, job file and dead-man; only start times change, which the
+   prereg does not score. The per-launch `aws_budget` check still refuses any launch over the cap.
