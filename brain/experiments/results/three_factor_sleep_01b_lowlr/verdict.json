@@ -1,0 +1,125 @@
+{
+ "verdict": "NEGATIVE-DEV",
+ "summary": "no dev candidate met the pick rule; six seeds not run",
+ "spec": "three_factor_sleep_01b_lowlr",
+ "question": "Does reward-gated perturbation on the adapters' rank units (three-factor, forward-only) store told facts (0.1B then 0.4B)?",
+ "prereg": "brain/research/2026-11-28-three-factor-sleep-prereg.md",
+ "pick": null,
+ "smoke": {
+  "peak_rss_gb": 2.8524513244628906,
+  "wall_s": 2043.99,
+  "memcap_gb": 5
+ },
+ "commit": "9e713d1e80ff5d2a4bee7ae56f5c21b30630b790",
+ "jobs": {
+  "smoke/smoke": "done",
+  "dev/ref": "done",
+  "dev/lr1e-07_sig0.01": "done",
+  "dev/lr1e-07_sig0.03": "done",
+  "dev/lr1e-07_sig0.1": "done",
+  "dev/lr3e-07_sig0.01": "done",
+  "dev/lr3e-07_sig0.03": "done",
+  "dev/lr3e-07_sig0.1": "done",
+  "dev/lr1e-06_sig0.01": "done",
+  "dev/lr1e-06_sig0.03": "done",
+  "dev/lr1e-06_sig0.1": "done"
+ },
+ "when": "2026-11-28 16:50Z",
+ "preconditions": [
+  {
+   "kind": "require",
+   "name": "commit and brain/ tree recorded",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "smoke rc 0",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "smoke measured peak RSS",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": "peak_rss_gb=2.8524513244628906"
+  },
+  {
+   "kind": "require",
+   "name": "job dev/lr1e-06_sig0.01 present and parsed",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "job dev/lr1e-06_sig0.03 present and parsed",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "job dev/lr1e-06_sig0.1 present and parsed",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "job dev/lr1e-07_sig0.01 present and parsed",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "job dev/lr1e-07_sig0.03 present and parsed",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "job dev/lr1e-07_sig0.1 present and parsed",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "job dev/lr3e-07_sig0.01 present and parsed",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "job dev/lr3e-07_sig0.03 present and parsed",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "job dev/lr3e-07_sig0.1 present and parsed",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "job dev/ref present and parsed",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  }
+ ],
+ "preconditions_status": "GO",
+ "undefined_reasons": [],
+ "disabled_processes": [],
+ "verdict_raw": "NEGATIVE-DEV"
+}
