@@ -20,3 +20,16 @@ hosts: [pool40]
 ladder:                           # each entry must be its own registered spec file in tools/engine/specs/
   max_len: 1                      # variants tried per question (none registered yet: the prereg forbids an unregistered next step)
   next: {}                        # e.g. {NEGATIVE: some_other_spec, GO-SHY: confirm_0.1b_spec}
+
+# Launch-decision gate (owner 11-28; tools/engine/core.py decision_problem). Odds source: handoff 11-27: expected 0.1B NEGATIVE; SHY 0.4B six seeds NEGATIVE.
+decision:
+  predicted:
+    GO-SHY: 0.15
+    GO-PLAIN-LOCAL: 0.10
+    NEGATIVE: 0.65
+    UNDEFINED: 0.10
+  actions:
+    GO-SHY: "next: confirm at 0.1B spec per the SHY prereg"
+    GO-PLAIN-LOCAL: "doc edit: plain local sleep beats drift bar; review for scale-up"
+    NEGATIVE: "retire the SHY downscale method; doc edit in the local-rule record"
+    UNDEFINED: "diagnose and amend the prereg; re-run"

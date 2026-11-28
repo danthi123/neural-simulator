@@ -49,3 +49,14 @@ requires: [brain-lane/models/rwkv7-g1d-0.1b-20260129-ctx8192.pth]
 # After the run: read the engagement fields of each gv unit from form_gate.json. A missing or unengaged gv unit is
 # UNDEFINED-DEV, never a FORM-LIMIT.
 # No ladder: PROCEED is reported, not chained. The 12-cell grid (kv_write_01b) is launched by hand after review.
+
+# Launch-decision gate (owner 11-28; tools/engine/core.py decision_problem). Odds source: kv_write prereg (realistic product by 12-12 is the form-gate answer; GO about 5%).
+decision:
+  predicted:
+    PROCEED: 0.25
+    FORM-LIMIT-DEV: 0.55
+    UNDEFINED-DEV: 0.20
+  actions:
+    PROCEED: "next: kv_write_01b"
+    FORM-LIMIT-DEV: "doc edit: missing replay-cue prerequisite; build brain-sourced cues, not another storage rule"
+    UNDEFINED-DEV: "diagnose and amend the prereg; re-run the form gate"

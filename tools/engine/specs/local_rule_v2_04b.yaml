@@ -38,3 +38,20 @@ seeds: [42, 43, 44, 100, 101, 102]
 memory_gb: 13                      # the prereg's memcap at 04b
 requires: [brain-lane/models/rwkv7-g1d-0.4b-20260210-ctx8192.pth]
 ladder: {max_len: 2, next: {}}
+
+# Launch-decision gate (owner 11-28; tools/engine/core.py decision_problem). Odds source: local-rule-v2 prereg (about 45% dev finds a config; 30% GO given dev; 0.1B read was NEGATIVE-DEV).
+decision:
+  predicted:
+    GO-V2: 0.10
+    GO-PLAIN-LOCAL: 0.05
+    GO-NONSPECIFIC: 0.05
+    NEGATIVE-DEV: 0.55
+    NEGATIVE: 0.15
+    UNDEFINED: 0.10
+  actions:
+    GO-V2: "next: confirm six seeds per the v2 prereg; doc edit ARCHITECTURE section 4"
+    GO-PLAIN-LOCAL: "doc edit: record plain local rule works without projection; next: local_rule_v3_04b review"
+    GO-NONSPECIFIC: "doc edit: record nonspecific gain; no scale-up"
+    NEGATIVE-DEV: "retire v2 projection method at 0.4B; doc edit in the 12-12 rescope"
+    NEGATIVE: "retire v2 projection method at 0.4B; doc edit in the 12-12 rescope"
+    UNDEFINED: "diagnose and amend the prereg; re-run"

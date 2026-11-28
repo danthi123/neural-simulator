@@ -49,3 +49,18 @@ memory_gb: 6                       # the cap the local probes ran under; UNMEASU
 requires: [brain-lane/models/rwkv7-g1d-0.1b-20260129-ctx8192.pth]
 # No ladder: kv_write_04b.yaml does not exist (it needs T0 at 0.4B and a prereg amendment naming its layer sets, passed
 # to pick as --dev-layers). A GO-KV here chains nothing by itself.
+
+# Launch-decision gate (owner 11-28; tools/engine/core.py decision_problem). Odds source: kv_write prereg (both scales about 5%).
+decision:
+  predicted:
+    GO-KV: 0.05
+    GO-KV-SAMEFACTS: 0.05
+    KILL-DEV: 0.30
+    NEGATIVE-DEV: 0.35
+    UNDEFINED: 0.25
+  actions:
+    GO-KV: "next: 0.4B T0 and a layer-set amendment (new spec kv_write_04b)"
+    GO-KV-SAMEFACTS: "re-run six seeds with --facts bank; not a pass"
+    KILL-DEV: "retire the mixture-of-candidates write; doc edit: read inj_nll vs fit_nll"
+    NEGATIVE-DEV: "doc edit: one amendment (search-limit, form-limit or drift) per the prereg decision table"
+    UNDEFINED: "diagnose and amend the prereg; re-run 0.1B"

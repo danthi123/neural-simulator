@@ -39,3 +39,18 @@ seeds: [42, 43, 44, 100, 101, 102]
 memory_gb: 10                       # as v3 at this scale; the real smoke's measured peak sets the later memcap
 requires: [brain-lane/models/rwkv7-g1d-0.4b-20260210-ctx8192.pth]
 ladder: {max_len: 2, next: {}}
+
+# Launch-decision gate (owner 11-28; tools/engine/core.py decision_problem). Odds source: three-factor prereg Honest odds (both scales 10-15%).
+decision:
+  predicted:
+    GO-TF: 0.10
+    NEGATIVE-DEV: 0.35
+    KILL-DEV: 0.40
+    NEGATIVE: 0.05
+    UNDEFINED: 0.10
+  actions:
+    GO-TF: "doc edit: report three-factor GO at both scales; ARCHITECTURE section 4 update"
+    NEGATIVE-DEV: "retire three-factor at 0.4B; doc edit in the 12-12 rescope"
+    KILL-DEV: "retire three-factor at 0.4B; doc edit in the 12-12 rescope"
+    NEGATIVE: "doc edit: record 0.4B rule-limit; retire three-factor"
+    UNDEFINED: "diagnose and amend the prereg; re-run 0.4B"

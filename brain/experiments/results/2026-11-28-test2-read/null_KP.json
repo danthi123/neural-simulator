@@ -1,0 +1,291 @@
+{
+ "K": 200,
+ "inner_perm": 300,
+ "registered_n_perm": 10000,
+ "master_seed": 20261127,
+ "sections": [
+  "p0",
+  "savings",
+  "transfer",
+  "cue"
+ ],
+ "seeds": [
+  42,
+  43,
+  44,
+  100,
+  101,
+  102
+ ],
+ "n_seeds": 6,
+ "bars": {
+  "P0": {
+   "section": "p0",
+   "observed_verdict": "FAIL",
+   "observed_verdict_at_null_inner_perm": "FAIL",
+   "observed_stat": 0.1014,
+   "observed_seed_count": 0,
+   "null_stat": {
+    "n": 200,
+    "mean": 0.0047,
+    "p95": 0.1044,
+    "p99": 0.1193
+   },
+   "false_pass_rate": 0.0,
+   "frac_ge": 0.0647,
+   "rank": 13,
+   "beyond_p95": false,
+   "beyond_p99": false,
+   "null_seed_count": {
+    "0": 151,
+    "1": 43,
+    "2": 6
+   }
+  },
+  "SAV-G": {
+   "section": "savings",
+   "observed_verdict": "FAIL",
+   "observed_verdict_at_null_inner_perm": "FAIL",
+   "observed_stat": 0.046,
+   "observed_seed_count": 3,
+   "null_stat": {
+    "n": 200,
+    "mean": -0.0353,
+    "p95": 0.4139,
+    "p99": 0.551
+   },
+   "false_pass_rate": 0.02,
+   "frac_ge": 0.4328,
+   "rank": 87,
+   "beyond_p95": false,
+   "beyond_p99": false,
+   "null_seed_count": {
+    "0": 5,
+    "1": 28,
+    "2": 45,
+    "3": 59,
+    "4": 47,
+    "5": 13,
+    "6": 3
+   },
+   "trusted_rule": "inconclusive",
+   "false_pass_se": 0.0099
+  },
+  "SAV-dR": {
+   "section": "savings",
+   "observed_verdict": "FAIL",
+   "observed_verdict_at_null_inner_perm": "FAIL",
+   "observed_stat": 0.6667,
+   "observed_seed_count": 3,
+   "null_stat": {
+    "n": 200,
+    "mean": -0.0867,
+    "p95": 1.0167,
+    "p99": 1.67
+   },
+   "false_pass_rate": 0.02,
+   "frac_ge": 0.2438,
+   "rank": 27,
+   "beyond_p95": false,
+   "beyond_p99": false,
+   "null_seed_count": {
+    "0": 38,
+    "1": 75,
+    "2": 54,
+    "3": 30,
+    "4": 3
+   }
+  },
+  "TRF-T4": {
+   "section": "transfer",
+   "observed_verdict": "PASS",
+   "observed_verdict_at_null_inner_perm": "PASS",
+   "observed_stat": 0.7047,
+   "observed_seed_count": 6,
+   "null_stat": {
+    "n": 200,
+    "mean": 0.0091,
+    "p95": 0.2325,
+    "p99": 0.3589
+   },
+   "false_pass_rate": 0.035,
+   "frac_ge": 0.005,
+   "rank": 1,
+   "beyond_p95": true,
+   "beyond_p99": true,
+   "null_seed_count": {
+    "0": 5,
+    "1": 14,
+    "2": 46,
+    "3": 65,
+    "4": 43,
+    "5": 23,
+    "6": 4
+   },
+   "trusted_rule": "inconclusive",
+   "false_pass_se": 0.013
+  },
+  "TRF-K": {
+   "section": "transfer",
+   "observed_verdict": "PASS",
+   "observed_verdict_at_null_inner_perm": "PASS",
+   "observed_stat": 0.3364,
+   "observed_seed_count": null,
+   "null_stat": {
+    "n": 200,
+    "mean": 0.0067,
+    "p95": 0.3338,
+    "p99": 0.4423
+   },
+   "false_pass_rate": 0.515,
+   "frac_ge": 0.0547,
+   "rank": 11,
+   "beyond_p95": true,
+   "beyond_p99": false,
+   "null_seed_count": {
+    "None": 200
+   }
+  },
+  "TRF-C": {
+   "section": "transfer",
+   "observed_verdict": "PASS",
+   "observed_verdict_at_null_inner_perm": "PASS",
+   "observed_stat": 1.1419,
+   "observed_seed_count": 6,
+   "null_stat": {
+    "n": 200,
+    "mean": -0.0008,
+    "p95": 0.294,
+    "p99": 0.3941
+   },
+   "false_pass_rate": 0.08,
+   "frac_ge": 0.005,
+   "rank": 1,
+   "beyond_p95": true,
+   "beyond_p99": true,
+   "null_seed_count": {
+    "0": 3,
+    "1": 13,
+    "2": 46,
+    "3": 70,
+    "4": 52,
+    "5": 16
+   }
+  },
+  "CUE-R": {
+   "section": "cue",
+   "observed_verdict": "PASS",
+   "observed_verdict_at_null_inner_perm": "PASS",
+   "observed_stat": 0.1077,
+   "observed_seed_count": 5,
+   "null_stat": {
+    "n": 200,
+    "mean": -0.056,
+    "p95": 0.0154,
+    "p99": 0.0484
+   },
+   "false_pass_rate": 0.0,
+   "frac_ge": 0.005,
+   "rank": 1,
+   "beyond_p95": true,
+   "beyond_p99": true,
+   "null_seed_count": {
+    "0": 78,
+    "1": 85,
+    "2": 33,
+    "3": 4
+   },
+   "trusted_rule": "yes",
+   "false_pass_se": 0.0
+  },
+  "CUE-D": {
+   "section": "cue",
+   "observed_verdict": "FAIL",
+   "observed_verdict_at_null_inner_perm": "FAIL",
+   "observed_stat": 0.3701,
+   "observed_seed_count": null,
+   "null_stat": {
+    "n": 200,
+    "mean": -0.0015,
+    "p95": 0.0709,
+    "p99": 0.0945
+   },
+   "false_pass_rate": 0.0,
+   "frac_ge": 0.005,
+   "rank": 1,
+   "beyond_p95": true,
+   "beyond_p99": true,
+   "null_seed_count": {
+    "None": 200
+   }
+  }
+ },
+ "composite": {
+  "p0": {
+   "bars": [
+    "P0"
+   ],
+   "false_pass_rate": 0.0,
+   "observed_composite": "not PASS",
+   "false_pass_se": 0.0,
+   "mc_margin_2se": 0.0308,
+   "trusted_rule": "yes",
+   "note": "upper bound: the all-bars-PASS composite is not the registered per-bar rule"
+  },
+  "savings": {
+   "bars": [
+    "SAV-G",
+    "SAV-dR"
+   ],
+   "false_pass_rate": 0.005,
+   "observed_composite": "not PASS",
+   "false_pass_se": 0.005,
+   "mc_margin_2se": 0.0308,
+   "trusted_rule": "yes",
+   "note": "upper bound: the all-bars-PASS composite is not the registered per-bar rule"
+  },
+  "transfer": {
+   "bars": [
+    "TRF-T4",
+    "TRF-K",
+    "TRF-C"
+   ],
+   "false_pass_rate": 0.01,
+   "observed_composite": "PASS",
+   "false_pass_se": 0.007,
+   "mc_margin_2se": 0.0308,
+   "trusted_rule": "yes",
+   "note": "upper bound: the all-bars-PASS composite is not the registered per-bar rule"
+  },
+  "cue": {
+   "bars": [
+    "CUE-R",
+    "CUE-D"
+   ],
+   "false_pass_rate": 0.0,
+   "observed_composite": "not PASS",
+   "false_pass_se": 0.0,
+   "mc_margin_2se": 0.0308,
+   "trusted_rule": "yes",
+   "note": "upper bound: the all-bars-PASS composite is not the registered per-bar rule"
+  },
+  "all": {
+   "bars": [
+    "P0",
+    "SAV-G",
+    "SAV-dR",
+    "TRF-T4",
+    "TRF-K",
+    "TRF-C",
+    "CUE-R",
+    "CUE-D"
+   ],
+   "false_pass_rate": 0.0,
+   "observed_composite": "not PASS",
+   "false_pass_se": 0.0,
+   "mc_margin_2se": 0.0308,
+   "trusted_rule": "yes",
+   "note": "upper bound: the all-bars-PASS composite is not the registered per-bar rule"
+  }
+ }
+}

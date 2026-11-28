@@ -41,3 +41,16 @@ seeds: [42, 43, 44, 100, 101, 102]
 memory_gb: 5                       # the 01b smoke measured peak RSS 2.89 GB at memcap 5 (verdict.json)
 requires: [brain-lane/models/rwkv7-g1d-0.1b-20260129-ctx8192.pth]
 ladder: {max_len: 1, next: {}}       # no chain to 04b (E0 grid) until a 04b amendment exists
+
+# Launch-decision gate (owner 11-28; tools/engine/core.py decision_problem). Odds source: handoff 11-28 13:30: predicted KILL-DEV; Amendment T2.
+decision:
+  predicted:
+    KILL-DEV: 0.60
+    NEGATIVE-DEV: 0.20
+    GO-TF: 0.10
+    UNDEFINED: 0.10
+  actions:
+    KILL-DEV: "retire three-factor ZO rule (no descent at the 64x budget); doc edit: fold into the 12-12 rescope"
+    NEGATIVE-DEV: "doc edit: record stored-but-no-cell; one more amendment or retire"
+    GO-TF: "next: three_factor_sleep_04b"
+    UNDEFINED: "diagnose and amend the prereg; re-run"

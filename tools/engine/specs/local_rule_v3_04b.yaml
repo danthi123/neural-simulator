@@ -38,3 +38,18 @@ seeds: [42, 43, 44, 100, 101, 102]
 memory_gb: 10                       # the design's cap at 04b; the real smoke's measured peak sets the later memcap
 requires: [brain-lane/models/rwkv7-g1d-0.4b-20260210-ctx8192.pth]
 ladder: {max_len: 2, next: {}}
+
+# Launch-decision gate (owner 11-28; tools/engine/core.py decision_problem). Odds source: local-rule-v3 prereg Honest odds (GO at 0.1B 30%; both scales 15-20%).
+decision:
+  predicted:
+    GO-V3: 0.15
+    GO-SHALLOW: 0.05
+    NEGATIVE-DEV: 0.40
+    NEGATIVE: 0.25
+    UNDEFINED: 0.15
+  actions:
+    GO-V3: "doc edit: v3 GO at both scales; ARCHITECTURE section 4 update"
+    GO-SHALLOW: "doc edit: record shallow GO; no scale-up"
+    NEGATIVE-DEV: "retire v3 local targets at 0.4B; doc edit in the 12-12 rescope"
+    NEGATIVE: "retire v3 local targets at 0.4B; doc edit in the 12-12 rescope"
+    UNDEFINED: "diagnose (0.4B gradient mean near the UNDEFINED line) and amend; re-run"

@@ -1,0 +1,38 @@
+# EXPLORE (tools/engine/core.py status EXPLORE): a fast map, no prereg, pick or verdict; never chains.
+# Note: brain/research/2026-11-28-explore-store-form.md. Harness: brain/experiments/three_factor_sleep.py run (one arm
+# per job; the explore switches --grad-freeze / --rank-learn-b / --rank-b-init / --dev-only default OFF).
+# The two arms of the 01b dev ref unit (seed 7, 0.1B) differ ONLY in: init (gradient: A ~ N(0,1/fan_in) random, B = 0;
+# gradient_rank: A = 0, B ~ N(0,1/r) random), what learns (gradient: A and B; gradient_rank: A only, B frozen) and the
+# Adam lr (5e-4 vs 5e-5). Same 240 steps, KL weight 1, every layer, rank 8, episodes, replay RNG.
+# Each variant below moves ONE of those (the pairs marked "transpose" swap which side is learned at a matched scale).
+# Time: the 01b ref job (pool41) took 8 min for 3 units (no_sleep 32 s, gradient 204 s, gradient_rank 199 s) -> one
+# 240-step arm is about 4 min a job (model load + eval included), the 480-step one about 7 min. --dev-only drops the
+# VERDICT half of the held-out prompts on seed 8 (dev seeds only; it was never computed on seed 7).
+name: explore_store_form_01b
+question: "Why does gradient on the rank units (gradient_rank, recall 10/12 at 0.1B dev seed 7) store told facts so much better than the plain gradient arm (3/12)?"
+status: EXPLORE
+module: explore_store_form.py
+model: rwkv7-g1d-0.1b-20260129-ctx8192.pth
+smoke: {seed: 7, params: "--arms gradient_rank --steps 24 --rank-learn-b --rank-b-init fan"}
+cmd: >-
+  D=$HOME/brain-lane/engine/data/explore_store_form_01b/{commit}/{job}; mkdir -p $D &&
+  "$PY" -u -m brain.experiments.three_factor_sleep run --model {model} --seed {seed} --device {device} {params}
+  --tag explore --dev-only --out-dir $D > $D/run.log 2>&1 && "$PY" -m tools.engine.bundle $D {out} --glob '*.json'
+grid:
+  g_ref: "--arms gradient"                                              # the plain arm as registered (3/12 on s7)
+  r_ref: "--arms gradient_rank"                                         # the rank arm as registered (10/12 on s7)
+  g_lr5e-5: "--arms gradient --grad-lr 5e-5"                            # lr: plain at the rank arm's lr
+  g_lr1.5e-3: "--arms gradient --grad-lr 1.5e-3"                        # lr: plain 3x hotter (under-trained?)
+  g_steps480: "--arms gradient --steps 480"                             # steps: plain with 2x steps
+  r_lr5e-4: "--arms gradient_rank --grad-rank-lr 5e-4"                  # lr: rank at the plain arm's lr
+  r_lr1.5e-5: "--arms gradient_rank --grad-rank-lr 1.5e-5"              # lr: rank 3x cooler
+  g_freezeA: "--arms gradient --grad-freeze A"                          # learned side: plain, A frozen (learn B only)
+  r_bfan_lr5e-4: "--arms gradient_rank --rank-b-init fan --grad-rank-lr 5e-4"   # transpose of g_freezeA: learn A, B fixed at unit-norm rows
+  r_bfan: "--arms gradient_rank --rank-b-init fan"                      # scale: fixed B at unit-norm rows, rank lr
+  r_learnB: "--arms gradient_rank --rank-learn-b"                       # learned side: rank start, B learned too
+  r_learnB_lr5e-4: "--arms gradient_rank --rank-learn-b --grad-rank-lr 5e-4"    # rank start (B N(0,1/r)), both learn, plain lr
+  r_learnB_fan_lr5e-4: "--arms gradient_rank --rank-learn-b --rank-b-init fan --grad-rank-lr 5e-4"   # transpose of g_ref: only which factor starts at zero differs
+seeds: [7, 8]                      # dev only
+memory_gb: 5                       # 01b smoke peak 2.89 GB -> memcap 5; the real smoke re-measures
+minutes_per_job: 4.5
+requires: [brain-lane/models/rwkv7-g1d-0.1b-20260129-ctx8192.pth]

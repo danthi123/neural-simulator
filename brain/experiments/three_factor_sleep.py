@@ -445,15 +445,28 @@ def tf_sleep(plastic, base_state, episodes, generic, *, grad_steps=240, budget_m
     return losses
 
 
-def gradient_rank_sleep(plastic, base_state, episodes, generic, *, sleep, steps, lr, kl_weight, seed, log=None, info=None):
-    """Report-only arm: brain.sleep.sleep (Adam, backprop) on the three-factor re-parameterisation (A from 0, B fixed)."""
+def gradient_rank_sleep(plastic, base_state, episodes, generic, *, sleep, steps, lr, kl_weight, seed, log=None, info=None,
+                        learn_b=False, b_init="rank"):
+    """Report-only arm: brain.sleep.sleep (Adam, backprop) on the three-factor re-parameterisation (A from 0, B fixed).
+    Explore switches (default off = the registered arm exactly): learn_b also trains B (Adam on A and B from the same
+    start); b_init "fan" rescales the SAME random B draw to entries N(0, 1/n_out) (n_out = B's output width), the plain
+    arm's A scale (N(0, 1/fan-in)), instead of N(0, 1/r)."""
     reparam_rank(plastic, seed)
+    if b_init not in ("rank", "fan"):
+        raise ValueError(f"b_init {b_init!r}")
+    if b_init == "fan" or learn_b:
+        with torch.no_grad():
+            for B in list(plastic.B_k.values()) + list(plastic.B_v.values()):
+                if b_init == "fan":
+                    B.mul_((B.shape[0] / B.shape[1]) ** 0.5)
+                B.requires_grad_(bool(learn_b))
     ce0 = replay_ce(plastic, base_state, episodes)
     losses = sleep(plastic, base_state, episodes, generic, steps=steps, lr=lr, kl_weight=kl_weight, seed=seed, log=log)
     if info is not None:
         ce1 = replay_ce(plastic, base_state, episodes)
         info.update(_loss_engagement("gradient_rank", losses), loss_start=ce0, loss_end=ce1, replay_end=ce1,
-                    parameterisation="rank: A from 0, B fixed",
+                    parameterisation="rank: A from 0, " + ("B learned" if learn_b else "B fixed")
+                    + (", B N(0,1/n_out)" if b_init == "fan" else ""),
                     forwards=2 * steps, backwards=steps)
     return losses
 
@@ -789,6 +802,7 @@ def run_units(a, c, base, *, PROMPTS, GENERIC, build_arm_episodes, evaluate, sle
     prov = provenance(a.device, "float32")
     if a.pick and p.get("commit") != prov["commit"]:
         raise SystemExit(f"pick commit {p.get('commit')} != this code's commit {prov['commit']}")
+    xv = explore_switches(a)
     todo = [arm for arm in a.arm_list if not os.path.exists(unit_path(a.out_dir, a.tag, a.seed, arm))]
     eps = build_arm_episodes(a.seed)["sleep_true"]
     base_unit = {"tag": a.tag, "seed": a.seed, "model": a.model, "model_id": _model_id(a.model), "steps": a.steps,
@@ -802,6 +816,9 @@ def run_units(a, c, base, *, PROMPTS, GENERIC, build_arm_episodes, evaluate, sle
         if arm == "no_sleep":
             eng = {"kind": "none", "steps_run": 0}
         elif arm == "gradient":
+            if xv.get("grad_freeze") == "A":         # explore: learn B only (A keeps its random init)
+                for P_ in list(pc.A_k.values()) + list(pc.A_v.values()):
+                    P_.requires_grad_(False)
             ce0 = replay_ce(pc, base, eps)
             losses = sleep(pc, base, eps, GENERIC, steps=a.steps, lr=a.grad_lr, kl_weight=a.kl_weight, seed=a.seed, log=lg)
             eng = {**_loss_engagement("gradient", losses), "loss_start": ce0, "loss_end": replay_ce(pc, base, eps),
@@ -809,7 +826,8 @@ def run_units(a, c, base, *, PROMPTS, GENERIC, build_arm_episodes, evaluate, sle
             eng["replay_end"] = eng["loss_end"]
         elif arm == "gradient_rank":
             gradient_rank_sleep(pc, base, eps, GENERIC, sleep=sleep, steps=a.steps, lr=a.grad_rank_lr, kl_weight=a.kl_weight,
-                                seed=a.seed, log=lg, info=eng)
+                                seed=a.seed, log=lg, info=eng, learn_b=xv.get("rank_learn_b", False),
+                                b_init=xv.get("rank_b_init", "rank"))
         else:
             tf_sleep(pc, base, eps, GENERIC, grad_steps=a.steps, budget_mult=a.budget_mult, lr=a.lr, sigma=a.sigma,
                      kl_weight=a.kl_weight, seed=a.seed, scalar=SCALAR_OF[arm], estimator=a.estimator, n_pert=a.n_pert,
@@ -817,7 +835,7 @@ def run_units(a, c, base, *, PROMPTS, GENERIC, build_arm_episodes, evaluate, sle
         r = evaluate(pc, base, keys_all)
         r.update(graded(pc, base, facts))
         # dev/verdict firewall: the VERDICT half is never computed on the dev seed
-        r["heldout_kl"] = None if a.seed == DEV_SEED else heldout_drift(pc, base, ver_p)
+        r["heldout_kl"] = None if (a.seed == DEV_SEED or xv.get("dev_only")) else heldout_drift(pc, base, ver_p)
         r["heldout_kl_dev"] = heldout_drift(pc, base, dev_p)
         r["adapter_norm"] = pc.adapter_norm()
         r["factor_norms"] = pc.factor_norms()
@@ -825,10 +843,24 @@ def run_units(a, c, base, *, PROMPTS, GENERIC, build_arm_episodes, evaluate, sle
         tf = arm in TF_ARMS
         unit = {**base_unit, "arm": arm, **{k: (getattr(a, k) if tf else None) for k in TF_KEYS},
                 "grad_lr": {"gradient": a.grad_lr, "gradient_rank": a.grad_rank_lr}.get(arm), "scalar": SCALAR_OF.get(arm),
-                "elapsed_s": time.time() - t1, "engagement": eng, "result": r}
+                "elapsed_s": time.time() - t1, "engagement": eng, "result": r, **({"explore": xv} if xv else {})}
         atomic_write(unit_path(a.out_dir, a.tag, a.seed, arm), unit)
         print(arm, {k: v for k, v in r.items() if not k.endswith("_items")}, flush=True)
     return todo
+
+
+EXPLORE_DEFAULTS = {"grad_freeze": "none", "rank_learn_b": False, "rank_b_init": "rank", "dev_only": False}
+EXPLORE_ARM = {"grad_freeze": "gradient", "rank_learn_b": "gradient_rank", "rank_b_init": "gradient_rank"}
+
+
+def explore_switches(a):
+    """The explore switches that are ON ({} = the registered run exactly: no switch changes a default path or a unit
+    byte). A switch whose arm is not run is refused, never silently ignored."""
+    on = {k: getattr(a, k, d) for k, d in EXPLORE_DEFAULTS.items() if getattr(a, k, d) != d}
+    bad = [k for k in on if k in EXPLORE_ARM and EXPLORE_ARM[k] not in a.arm_list]
+    if bad:
+        raise SystemExit(f"explore switch(es) {bad} need arm(s) {sorted({EXPLORE_ARM[k] for k in bad})} in --arms")
+    return on
 
 
 def cmd_run(a):
@@ -881,6 +913,12 @@ def main(argv=None):
     r.add_argument("--out-dir", required=True)
     r.add_argument("--pick", default=None, help="dev pick.json: lr and sigma from it; model, commit, config must match")
     r.add_argument("--prompts-sha", default=PROMPTS_SHA256)
+    # explore switches (tools/engine EXPLORE studies only; default OFF = the registered run byte for byte)
+    r.add_argument("--grad-freeze", default="none", choices=["none", "A"], help="gradient arm: freeze A (learn B only)")
+    r.add_argument("--rank-learn-b", action="store_true", help="gradient_rank: also learn B (A and B from the rank start)")
+    r.add_argument("--rank-b-init", default="rank", choices=["rank", "fan"],
+                   help="gradient_rank: fixed B entries N(0,1/r) (rank) or the same draw rescaled to N(0,1/n_out) (fan)")
+    r.add_argument("--dev-only", action="store_true", help="never compute the VERDICT half of the held-out prompts")
     p = sub.add_parser("pick")
     p.add_argument("--dir", required=True)
     p.add_argument("--ref-tag", default="ref")

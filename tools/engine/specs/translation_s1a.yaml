@@ -38,3 +38,14 @@ requires:                         # under the node's $HOME
   - brain-lane/route_repo/_scratch/route/kr/vc_full_s{seed}.json
   - brain-lane/models
 ladder: {max_len: 1, next: {}}    # HEADROOM -> S0 (its own prereg); BARRIER -> design section 4 item 4 (its own prereg)
+
+# Launch-decision gate (owner 11-28; tools/engine/core.py decision_problem). Odds source: translation S1a prereg (dense headroom design odds 40%; BARRIER likely).
+decision:
+  predicted:
+    HEADROOM: 0.35
+    BARRIER: 0.50
+    UNDEFINED: 0.15
+  actions:
+    HEADROOM: "next: S0 dictionary-training spec (its own prereg)"
+    BARRIER: "retire residual writing of a pooled telling vector at this scale; doc edit: design section 4 item 4 prereg"
+    UNDEFINED: "diagnose reference staleness; amend and re-run"

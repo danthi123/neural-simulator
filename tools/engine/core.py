@@ -34,12 +34,16 @@ POOL = {"pool40": 23, "pool41": 15, "pool42": 15}   # GB RAM per node
 W3090_GB = 23                                       # RAM budget for the workstation GPU node (kind w3090, opt-in)
 FIT_SLACK = 2                                       # a job's memcap needs ram >= memcap + 2 (20 on 23, 13 on 15 GB)
 REQUIRED = ("name", "prereg", "module", "cmd", "memory_gb", "seeds")
+EXPLORE = "EXPLORE"                                 # a fast map: grid x seeds, no prereg / pick / verdict, never chains
+REQUIRED_EXPLORE = ("name", "module", "cmd", "memory_gb", "seeds", "grid")
+# Words an EXPLORE line or table must never carry (it reports numbers, never a result word)
+VERDICT_WORDS = re.compile(r"\b(GO|NO-GO|NEGATIVE|KILL|PASS|FAIL|POSITIVE|CONFIRMED|REFUTED|WORKS|SOLVED)\b")
 # Where per-seed data lives on the pool (spec key `placement: "@kr"`). KR night snapshots, life JSONs and trunks were shipped
 # one seed per node by brain/experiments/results/2026-11-25-routing-screen/ship.sh (and routing-ceiling/ship.sh).
 # Since 11-27 tools/pool_inventory.sh put all three KR seeds on every pool node (tools/engine/nodes.json kr_seeds).
 PLACEMENTS = {"kr": {s: ["pool40", "pool41", "pool42"] for s in (319, 320, 321)}}
 OOM_RC = ("rc=137",)                                # SIGKILL: the cgroup OOM kill under tools/memcap.sh
-STATUSES = ("REGISTERED", "DRAFT", "TODO", "SMOKE")   # TODO never runs; DRAFT runs only with --allow-draft
+STATUSES = ("REGISTERED", "DRAFT", "TODO", "SMOKE", EXPLORE)   # TODO never runs; DRAFT only with --allow-draft
 # Repo files shipped beside brain/ (the job side of the engine: memcap, the unit bundler, the smoke job). No yaml needed there.
 SHIP_NEED = ("tools/memcap.sh", "tools/mem_ok.sh")    # a memcapped node refuses to ship without these
 NODES_JSON = "tools/engine/nodes.json"              # optional node inventory (ram_gb read); else `free -g` on the node
@@ -72,6 +76,34 @@ EARLY_MEANING = {
     NOT_GO_EARLY: "No completion of the missing seeds can yield a pass word (any GO*, PASS*, *OK or a pass key of the "
                   "spec's ladder); which fail word (NEGATIVE, KILL or UNDEFINED) the full run would give is not decided."}
 PASS_PREFIXES = ("GO", "PASS")
+GATED = ("REGISTERED", "DRAFT")      # launch-decision gate (owner 11-28): these statuses must carry a `decision:` block
+DECISION_SUM_TOL = 0.05
+
+
+def decision_problem(d):
+    """Why a spec's `decision:` block cannot gate a launch, else None. Block: {predicted: {WORD: p}, actions: {WORD: action}}.
+    predicted sums to ~1; every outcome word names the action it causes (`next: <spec>`, a doc edit, `retire <method>`, ...).
+    Refused: a missing / malformed block, or one where the likeliest outcome has p >= 0.7 AND every outcome maps to the
+    same action (no decision depends on the run)."""
+    if not isinstance(d, dict) or not d.get("predicted") or not d.get("actions"):
+        return "no `decision:` block (predicted {WORD: probability} and actions {WORD: action})"
+    pr, ac = d["predicted"], d["actions"]
+    try:
+        pr = {str(k): float(v) for k, v in pr.items()}
+    except (TypeError, ValueError, AttributeError):
+        return "decision.predicted must map outcome word -> probability"
+    if not isinstance(ac, dict) or set(map(str, ac)) != set(pr):
+        return f"decision.actions must name an action for exactly the predicted outcomes {sorted(pr)}"
+    if any(v < 0 for v in pr.values()) or abs(sum(pr.values()) - 1) > DECISION_SUM_TOL:
+        return f"decision.predicted must be non-negative and sum to ~1 (sums to {sum(pr.values()):.2f})"
+    acts = {str(k): " ".join(str(v).split()).lower() for k, v in ac.items()}
+    if not all(acts.values()):
+        return "decision.actions has an empty action"
+    top = max(pr, key=pr.get)
+    if pr[top] >= 0.7 and len(set(acts.values())) == 1:
+        return (f"outcome {top} is predicted at {pr[top]:.2f} and every outcome maps to the same action "
+                f"({next(iter(acts.values()))!r}): no decision depends on this run")
+    return None
 
 
 class FutilityRefused(Exception):
@@ -132,6 +164,12 @@ class Spec:
                  status SMOKE; a smoke failure stops the chain (ERROR-SMOKE) with its log tail in the digest.
       dev_memory_gb   memcap of the dev jobs (default memory_gb), e.g. a measure-first step 0 with a wide cap; an int, or
                       {seed: gb} (a per-node measure: 21 on the 23 GB node, 11 on the 15 GB ones).
+    status EXPLORE (a fast map, owner 11-28): no prereg, pick, verdict or ladder. Keys grid {variant: params} and seeds;
+      one job per (variant, seed), named <variant>_s<seed>, across the nodes in parallel; the real smoke still runs
+      first and sets the memcap. A failed job is a table row, not a stop. Writes results/<spec>/explore_table.md (one
+      row per variant x seed, the columns from the module's optional summarize(bundle, ctx) -> {metric: value}) and
+      explore.json, and one digest line labelled EXPLORE (never a result word; never chains). minutes_per_job
+      (optional) is printed by --dry-run as the wall estimate.
     dev_grid values are a params string (run on dev_seed) or {params, seed} (a per-seed dev job, e.g. step 0 on every node).
     A pick may return memcap {seed: gb}: the six-seed job of that seed runs at that cap (<= memory_gb, which sizes the fit).
     `cmd` tokens: {seed} {model} {params} {out} {device} (cpu on pool nodes, cuda on w3090) {job} (the job name: a dev grid
@@ -140,13 +178,14 @@ class Spec:
     one after --reset at a new commit (units never mix commits)."""
 
     def __init__(self, d, path, repo):
-        miss = [k for k in REQUIRED if k not in d]
+        miss = [k for k in (REQUIRED_EXPLORE if d.get("status") == EXPLORE else REQUIRED) if k not in d]
         if miss:
             raise ValueError(f"spec {path}: missing {miss}")
         self.__dict__.update(dict(dict(question=d["name"], model="", dev_seed=None, dev_grid={}, six_params="", hosts=[],
                                     pick=None, verdict="verdict", ladder={}, status="REGISTERED", placement={},
                                     requires=[], vars={}, seed_vars={}, requires_local=[], dev_memory_gb=None,
-                                    smoke=None), **d))
+                                    smoke=None, decision=None, grid={}, minutes_per_job=None,
+                                    prereg="none: EXPLORE (a map, no claim)" if d.get("status") == EXPLORE else None), **d))
         self.normalize()
         self.path, self.repo = Path(path), Path(repo)
         m = Path(self.module)
@@ -155,7 +194,12 @@ class Spec:
         self.mod = importlib.util.module_from_spec(sp)
         sp.loader.exec_module(self.mod)
         self.pick_fn = getattr(self.mod, self.pick) if self.pick else None
-        self.verdict_fn = getattr(self.mod, self.verdict)
+        self.verdict_fn = getattr(self.mod, self.verdict, None) if self.explore else getattr(self.mod, self.verdict)
+        self.summarize_fn = getattr(self.mod, "summarize", None)
+
+    @property
+    def explore(self):
+        return self.status == EXPLORE
 
     def normalize(self):
         if self.status not in STATUSES:
@@ -168,6 +212,12 @@ class Spec:
         self.placement = {int(k): ([v] if isinstance(v, str) else list(v)) for k, v in pl.items()}
         self.seed_vars = {int(k): dict(v) for k, v in (self.seed_vars or {}).items()}
         self.vars, self.requires = dict(self.vars or {}), list(self.requires or [])
+        if self.status == EXPLORE:
+            bad = [k for k in ("pick", "dev_grid", "six_params") if getattr(self, k, None)] + \
+                  (["ladder.next"] if (self.ladder or {}).get("next") else [])
+            if bad or not self.grid:
+                raise ValueError(f"spec {self.name}: EXPLORE takes grid + seeds only (no {bad or 'empty grid'}): it never "
+                                 "picks, gives a verdict or chains")
 
     def apply(self, over):
         self.__dict__.update(over)
@@ -194,6 +244,10 @@ class Spec:
         return [(n, p.get("seed", self.dev_seed), p["params"]) if isinstance(p, dict) else (n, self.dev_seed, p)
                 for n, p in (self.dev_grid or {}).items()]
 
+    def explore_items(self):
+        """[(job name, seed, params)]: every grid variant on every listed seed."""
+        return [(f"{v}_s{s}", s, p) for v, p in self.grid.items() for s in self.seeds]
+
     def fill(self, text, seed, tree="", commit="", job=""):
         """{seed} {tree} {commit} {job} and the vars / seed_vars tokens (seed_vars win)."""
         try:
@@ -208,10 +262,10 @@ class Spec:
         """Why this spec cannot run yet (status TODO, or a TODO left in its cmd, grid, params, vars or requires), else None."""
         if self.status == "TODO":
             return "status TODO"
-        blob = json.dumps([self.cmd, self.dev_grid, self.six_params, self.vars, self.seed_vars, self.requires, self.prereg,
-                           self.requires_local], default=str)
+        blob = json.dumps([self.cmd, self.dev_grid, self.grid, self.six_params, self.vars, self.seed_vars, self.requires,
+                           self.prereg, self.requires_local], default=str)
         if "TODO" in blob:
-            return "a TODO is left in cmd/dev_grid/six_params/vars/requires/prereg"
+            return "a TODO is left in cmd/dev_grid/grid/six_params/vars/requires/prereg"
         miss = [f for f in self.requires_local if not (self.repo / f).exists()]
         return f"requires_local missing on the driver: {miss}" if miss else None
 
@@ -346,8 +400,9 @@ def make_nodes(backend, names=None, local_root=None, allow_w3090=False):
 # ---------------------------------------------------------------- engine
 class Engine:
     def __init__(self, spec_name, nodes, repo=REPO, poll=30, state_path=None, dry=False, log=print, allow_draft=False,
-                 overrides=None, stop_after_launch=False, launch_checks=True):
+                 overrides=None, stop_after_launch=False, launch_checks=True, decision_gate=True, force_decision=None):
         self.repo, self.nodes, self.poll, self.dry, self.log = Path(repo), nodes, poll, dry, log
+        self.decision_gate, self.force_decision = decision_gate, force_decision
         self.allow_draft, self.overrides, self.stop_after_launch = allow_draft, dict(overrides or {}), stop_after_launch
         self.root = self.spec(spec_name)
         self.res = self.repo / RES
@@ -373,10 +428,34 @@ class Engine:
         if spec.status == "DRAFT" and not self.allow_draft:
             raise SystemExit(f"REFUSED: spec {spec.name} is DRAFT (prereg {spec.prereg} pending pre-data review); "
                              "pass --allow-draft only for a registered dev/smoke step")
+        self.check_decision(spec)
         if self.checks(spec) and (not spec.model or "{model}" not in spec.cmd):
             raise SystemExit(f"REFUSED: spec {spec.name} must name its model explicitly (`model:` set and a {{model}} token in cmd)")
         if self.checks(spec) and not (spec.smoke or {}).get("params"):
             raise SystemExit(f"REFUSED: spec {spec.name} has no `smoke: {{params: ...}}` (the real smoke stage before dev/six)")
+
+    def check_decision(self, spec):
+        """Launch-decision gate: REGISTERED/DRAFT specs need a decision block that makes some decision depend on the run.
+        --force-decision REASON overrides; the reason goes to the state and the digest (once per spec)."""
+        if not self.decision_gate or spec.status not in GATED:
+            return
+        why = decision_problem(spec.decision)
+        forced = self.st.setdefault("decision_forced", {})
+        if not why or spec.name in forced:
+            return
+        if not self.force_decision:
+            raise SystemExit(f"REFUSED: spec {spec.name}: {why}. Add a `decision:` block, or pass --force-decision \"<reason>\"")
+        forced[spec.name] = {"reason": self.force_decision, "problem": why, "when": now()}
+        self.digest(f"- {now()} | FORCED DECISION GATE ({spec.name}): {self.force_decision} | gate said: {why}\n")
+        self.save()
+
+    def digest(self, line):
+        dg = self.res / "ENGINE_DIGEST.md"
+        if not dg.exists():
+            dg.parent.mkdir(parents=True, exist_ok=True)
+            dg.write_text("# Engine digest (one line per finished spec; written by tools/engine, no AI)\n\n")
+        with dg.open("a") as f:
+            f.write(line)
 
     def checks(self, spec):
         return self.launch_checks and spec.status != "SMOKE"
@@ -545,9 +624,10 @@ echo $rc > {node.home}/{jd}/rc
             job.update(status="pending" if again else "failed", node=None, error=s)
         self.save()
 
-    def run_jobs(self, spec, ss, phase, items, on_done=None):
+    def run_jobs(self, spec, ss, phase, items, on_done=None, keep_going=False):
         """Run the jobs of a phase to the end. on_done (the six-seed futility check; None = the plain loop): called after
-        each job that finishes done; True stops the loop (no further launch; the caller handles the rest)."""
+        each job that finishes done; True stops the loop (no further launch; the caller handles the rest). keep_going
+        (EXPLORE): a job that failed twice does not stop the others from launching."""
         outdir = self.res / spec.name / phase
         jobs = []
         for name, seed, params in items:
@@ -594,7 +674,7 @@ echo $rc > {node.home}/{jd}/rc
                     self.log(f"[{spec.name}] {j['key']} -> {n.name} (attempt {j['attempts']})")
             if self.stop_after_launch and jobs and all(j["status"] == "running" for j, _ in jobs):
                 raise StopAfterLaunch(spec.name)
-            if any(j["status"] == "failed" for j, _ in jobs) and not any(j["status"] in ("running",) for j, _ in jobs):
+            if not keep_going and any(j["status"] == "failed" for j, _ in jobs) and not any(j["status"] in ("running",) for j, _ in jobs):
                 break
             if any(j["status"] in ("pending", "running") for j, _ in jobs):
                 time.sleep(self.poll)
@@ -669,7 +749,9 @@ echo $rc > {node.home}/{jd}/rc
         """Placement and `requires` of EVERY seed of the spec (dev seed at the dev cap, six seeds at the six cap), before the
         first dev job launches: a six-seed node missing its data must not be found only after hours of dev work."""
         sm = [("smoke", [spec.smoke_seed()])] if self.checks(spec) and spec.smoke else []
-        for phase, seeds in sm + [("dev", sorted({s for _, s, _ in spec.dev_items()}, key=str)), ("six", spec.seeds)]:
+        rest = [("explore", spec.seeds)] if spec.explore else \
+            [("dev", sorted({s for _, s, _ in spec.dev_items()}, key=str)), ("six", spec.seeds)]
+        for phase, seeds in sm + rest:
             for s in seeds:
                 self.preflight(spec, s, self.fits(spec, phase, s))
 
@@ -677,7 +759,7 @@ echo $rc > {node.home}/{jd}/rc
     def step(self, spec):
         ss = self.st["specs"].setdefault(spec.name, {"phase": "smoke" if self.checks(spec) else "dev", "jobs": {},
                                                      "pick": None, "verdict": None})
-        if ss["phase"] in ("smoke", "dev", "pick"):
+        if ss["phase"] in ("smoke", "dev", "pick", "explore"):
             self.preflight_all(spec)
         ctx = {"repo": str(self.repo), "spec": spec.name, "res": str(self.res / spec.name), "commit": self.st["commit"],
                "tree": self.st["tree"], "vars": dict(spec.vars), "memory_gb": spec.memory_gb}
@@ -695,10 +777,15 @@ echo $rc > {node.home}/{jd}/rc
             if not m:
                 return self.conclude(spec, ss, {"verdict": "ERROR-SMOKE", "summary": "smoke ran but left no /usr/bin/time -v report"})
             m["memcap_gb"] = math.ceil(1.3 * m["peak_rss_gb"] + 1)
-            ss.update(smoke=m, phase="dev")
+            ss.update(smoke=m, phase="explore" if spec.explore else "dev")
             self.save()
             self.log(f"[{spec.name}] smoke: peak RSS {m['peak_rss_gb']:.2f} GB, wall {m['wall_s'] or 0:.0f} s -> memcap {m['memcap_gb']} GB")
-            self.fits(spec, "six", spec.seeds[0])     # no node fits the measured cap: stop now, not after dev
+            self.fits(spec, "explore" if spec.explore else "six", spec.seeds[0])   # no node fits the measured cap: stop now
+        if ss["phase"] == "dev" and spec.explore:     # a fresh EXPLORE state without a smoke stage (launch checks off)
+            ss["phase"] = "explore"
+        if ss["phase"] == "explore":
+            res, bad = self.run_jobs(spec, ss, "explore", spec.explore_items(), keep_going=True)
+            return self.conclude_explore(spec, ss, res, bad, ctx)
         if ss["phase"] == "dev":
             dev, bad = self.run_jobs(spec, ss, "dev", spec.dev_items()) if spec.dev_grid else ({}, [])
             if bad:
@@ -930,14 +1017,66 @@ echo $rc > {node.home}/{jd}/rc
             stop, nxt = f"{nxt} already tried", None
         line = (f"- {now()} | question '{spec.question}' | variant {n} of max {mx} ({spec.name}) | {v['verdict']} | "
                 f"{v.get('summary', '')} | commit {v['commit'][:8]} | next: {nxt or 'none' + (' (' + stop + ')' if stop else '')}\n")
-        dg = self.res / "ENGINE_DIGEST.md"
-        if not dg.exists():
-            dg.write_text("# Engine digest (one line per finished spec; written by tools/engine, no AI)\n\n")
-        with dg.open("a") as f:
-            f.write(line)
+        fd = self.st.get("decision_forced", {}).get(spec.name)
+        if fd:
+            line = line.rstrip("\n") + f" | decision gate forced: {fd['reason']}\n"
+        self.digest(line)
         self.log(line.strip())
         self.st["current"], self.st["finished"] = nxt, (None if nxt else v["verdict"])
         self.save()
+
+    # -- EXPLORE: a table and one digest line, no verdict
+    def conclude_explore(self, spec, ss, res, bad, ctx):
+        rows, cols = [], []
+        for v, p in spec.grid.items():
+            for s in spec.seeds:
+                name = f"{v}_s{s}"
+                j = ss["jobs"].get(f"explore/{name}") or {}
+                row = {"variant": v, "seed": s, "params": p, "job": j.get("status", "missing"), "node": j.get("node")}
+                if name in res:
+                    try:
+                        m = dict(spec.summarize_fn(res[name], {**ctx, "variant": v, "seed": s}) or {}) \
+                            if spec.summarize_fn else {}
+                        if any(VERDICT_WORDS.search(str(k)) or (isinstance(x, str) and VERDICT_WORDS.search(x))
+                               for k, x in m.items()):
+                            raise ValueError("summarize returned a result word (EXPLORE reports numbers only)")
+                    except Exception as e:
+                        m, row["job"] = {}, f"done, summarize error: {type(e).__name__}: {e}"
+                    row["metrics"] = m
+                    cols += [k for k in m if k not in cols]
+                else:
+                    row["metrics"] = {}
+                    if j.get("error"):
+                        row["job"] = f"{row['job']}: {j['error']}"
+                rows.append(row)
+        fmt = lambda x: (f"{x:.4g}" if isinstance(x, float) else "" if x is None else str(x)).replace("|", "/")
+        n_done = sum(1 for r in rows if r["job"].startswith("done"))   # a summarize error still ran the job
+        lines = [f"# EXPLORE {spec.name}", "", f"Question: {spec.question}", "",
+                 f"EXPLORE: a map, no prereg, pick rule or verdict; {n_done}/{len(rows)} jobs done; commit "
+                 f"{(self.st['commit'] or '')[:12]}, brain/ tree {(self.st['tree'] or '')[:12]}; smoke memcap "
+                 f"{(ss.get('smoke') or {}).get('memcap_gb')} GB. Numbers only; read them, then decide the next step.", "",
+                 "| variant | seed | " + "".join(f"{c} | " for c in cols) + "job | params |",
+                 "|" + "---|" * (len(cols) + 4)]
+        for r in rows:
+            lines.append(f"| {r['variant']} | {r['seed']} | " + "".join(f"{fmt(r['metrics'].get(c))} | " for c in cols)
+                         + f"{fmt(r['job'])} | `{fmt(r['params'])}` |")
+        out = self.res / spec.name
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "explore_table.md").write_text("\n".join(lines) + "\n")
+        rec = {"spec": spec.name, "label": EXPLORE, "question": spec.question, "commit": self.st["commit"],
+               "tree": self.st["tree"], "smoke": ss.get("smoke"), "rows": rows, "failed_jobs": bad, "when": now()}
+        jwrite(out / "explore.json", rec)            # no top-level verdict/status key: a map, not a verdict artifact
+        line = (f"- {now()} | question '{spec.question}' | {EXPLORE} ({spec.name}) | {n_done}/{len(rows)} jobs done"
+                + (f", {len(bad)} failed" if bad else "") + f" | table {RES}/{spec.name}/explore_table.md | commit "
+                f"{(self.st['commit'] or '')[:8]} | next: none (EXPLORE never chains)\n")
+        if VERDICT_WORDS.search(line.replace(spec.question, "")):
+            raise ValueError(f"EXPLORE digest line carries a result word: {line}")
+        self.digest(line)
+        self.log(line.strip())
+        ss.update(phase="done", explore={"done": n_done, "jobs": len(rows), "failed": bad})
+        self.st["current"], self.st["finished"] = None, EXPLORE
+        self.save()
+        return EXPLORE
 
     # -- entry points
     def plan(self):
@@ -961,11 +1100,26 @@ echo $rc > {node.home}/{jd}/rc
                 s0 = spec.smoke_seed()
                 self.log(f"   smoke s{s0} (memcap {spec.mem('smoke')} GB, then ceil(1.3 x peak RSS + 1) GB): "
                          f"{spec.render(s0, spec.smoke.get('params', ''), '<out>', tree='<tree>', commit='<commit>', job='smoke')}")
+            if spec.explore:
+                items = spec.explore_items()
+                for n, s, p in items:
+                    self.log(f"   explore {n}: {spec.render(s, p, '<out>', tree='<tree>', commit='<commit>', job=n)}")
+                k = len(fits) or 1
+                est = (f", about {spec.minutes_per_job} min per job -> about "
+                       f"{math.ceil(len(items) / k) * spec.minutes_per_job:.0f} min wall") if spec.minutes_per_job else ""
+                self.log(f"   EXPLORE: {len(spec.grid)} variants x {len(spec.seeds)} seeds = {len(items)} jobs on {k} "
+                         f"node(s), one at a time per node{est}; no pick, no verdict, never chains\n"
+                         f"   table -> {RES}/{spec.name}/explore_table.md (+ explore.json), digest line EXPLORE -> "
+                         f"{RES}/ENGINE_DIGEST.md; summarize {'yes' if spec.summarize_fn else 'none (job status only)'}")
+                spec = None
+                continue
             for n, s, p in spec.dev_items():
                 self.log(f"   dev   {n} (s{s}): {spec.render(s, p, '<out>', tree='<tree>', commit='<commit>', job=n)}")
             six_seeds = [s for s in spec.seeds if s in spec.seed_vars] if spec.seed_vars else ['<seed>']   # seed_vars: per seed
             for s in six_seeds:
                 self.log(f"   pick  {spec.pick or 'none'} -> six seeds {spec.seeds}: {spec.render(s, '<params from pick>', '<out>', tree='<tree>', commit='<commit>', job=f's{s}')}")
+            if spec.status in GATED:
+                self.log(f"   decision gate: {decision_problem(spec.decision) or 'ok'}")
             self.log(f"   verdict {spec.verdict}; results -> {RES}/{spec.name}/, digest -> {RES}/ENGINE_DIGEST.md")
             nxt = [v for v in (spec.ladder or {}).get("next", {}).values() if v]
             spec = self.spec(nxt[0]) if nxt and (self.repo / "tools/engine/specs" / f"{nxt[0]}.yaml").exists() else None
@@ -1050,6 +1204,8 @@ def main(argv=None):
     ap.add_argument("--smoke-imports", default="torch,rwkv")
     ap.add_argument("--smoke-sleep", type=float, default=20)
     ap.add_argument("--allow-draft", action="store_true", help="run a spec whose status is DRAFT (never TODO)")
+    ap.add_argument("--force-decision", metavar="REASON", help="launch although the spec's decision block is missing or "
+                    "decides nothing; REASON is recorded in the state and the digest")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--reset", action="store_true", help="forget the state file and start the chain again")
     ap.add_argument("--backend", default="ssh", choices=["ssh", "local"], help="local = tests only")
@@ -1065,4 +1221,5 @@ def main(argv=None):
         raise SystemExit(0 if rep["ok"] else 1)
     if not a.spec:
         ap.error("spec is required (or --smoke)")
-    print("final verdict:", Engine(a.spec, nodes, poll=a.poll, dry=a.dry_run, allow_draft=a.allow_draft).run(a.reset))
+    print("final verdict:", Engine(a.spec, nodes, poll=a.poll, dry=a.dry_run, allow_draft=a.allow_draft,
+                                                force_decision=a.force_decision).run(a.reset))

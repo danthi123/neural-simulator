@@ -87,3 +87,16 @@ dev_memory_gb: {319: 21, 320: 21, 321: 21}   # step-0 caps, set not measured: th
 seeds: [319, 320, 321]            # the KR DEV seeds; a PASS enters a six-seed fresh-split registered test (not this spec)
 memory_gb: 21                     # six-phase ceiling: the largest that fits the w3090 budget (21 + 2 = 23; S2; pool: 13); each seed runs at its pick cap
 ladder: {max_len: 1, next: {}}    # no registered follow-up yet
+
+# Launch-decision gate (owner 11-28; tools/engine/core.py decision_problem). Odds source: mix-night prereg N2 (PASS about 10% or less; most likely INCONCLUSIVE).
+decision:
+  predicted:
+    PASS: 0.10
+    KILL: 0.30
+    INCONCLUSIVE: 0.50
+    HOLD-DEV: 0.10
+  actions:
+    PASS: "doc edit: adopt the remix recipe in ARCHITECTURE; queue a six-seed confirm spec"
+    KILL: "retire the remix/keep-coverage recipe change; doc edit in the sleep-drift record"
+    INCONCLUSIVE: "doc edit: record holds-drift-no-repair; no new run"
+    HOLD-DEV: "manual amendment (nights 14-15 or THREADS=1) before re-registering"

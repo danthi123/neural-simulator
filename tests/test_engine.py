@@ -56,6 +56,13 @@ def spec_yaml(name, grid, nxt=None, mx=3, seeds=(1, 2), extra="", question="q1")
             f"dev_grid:\n{g or '  {}'}\nseeds: {list(seeds)}\nmemory_gb: 1\nladder:\n  max_len: {mx}\n  next:\n{on or '    {}'}\n{extra}")
 
 
+@pytest.fixture(autouse=True)
+def _gate_off_unless_asked(monkeypatch):
+    """The launch-decision gate has its own tests (end of file, decision_gate=True); every other test runs ungated."""
+    init = Engine.__init__
+    monkeypatch.setattr(Engine, "__init__", lambda self, *a, **k: init(self, *a, **{"decision_gate": False, **k}))
+
+
 @pytest.fixture
 def env(tmp_path, monkeypatch):
     repo = tmp_path / "repo"
@@ -1827,3 +1834,68 @@ def test_real_spec_futility_reads_units_like_the_delegated_score_and_refuses_mix
     part[seeds[1]]["units"].pop(next(iter(part[seeds[1]]["units"])))
     assert spec.mod.futility(part, pick, {}, seeds) is None
     assert spec.mod.futility(good, pick, {}, seeds[:3]) is None          # seeds that are not the harness's six
+
+
+# ---- launch-decision gate (owner 11-28)
+GATE = BASE.format(n="g") + "six_params: '--v 5'\nseeds: [1]\n"
+SPLIT = ("decision:\n  predicted: {GO: 0.5, NEGATIVE: 0.5}\n  actions: {GO: 'next: g2', NEGATIVE: 'retire method x'}\n")
+
+
+def _dgate(env, extra, **kw):
+    _yaml(env, "g", GATE + extra)
+    env.commit()
+    return env.engine("g", decision_gate=True, **kw)
+
+
+def test_gate_refuses_missing_block_and_launches_nothing(env):
+    with pytest.raises(SystemExit, match="no `decision:` block"):
+        _dgate(env, "").run()
+    assert env.calls() == []
+
+
+def test_gate_accepts_a_block_where_a_decision_depends_on_the_run(env):
+    assert _dgate(env, SPLIT).run() == "GO"
+    assert len(env.calls()) == 1
+
+
+@pytest.mark.parametrize("block,match", [
+    ("decision:\n  predicted: {GO: 0.8, NEGATIVE: 0.2}\n  actions: {GO: 'next: x', NEGATIVE: 'Next:  X'}\n", "no decision depends"),
+    ("decision:\n  predicted: {GO: 0.5, NEGATIVE: 0.2}\n  actions: {GO: a, NEGATIVE: b}\n", "sum to ~1"),
+    ("decision:\n  predicted: {GO: 0.5, NEGATIVE: 0.5}\n  actions: {GO: a}\n", "exactly the predicted"),
+])
+def test_gate_refuses_bad_blocks(env, block, match):
+    with pytest.raises(SystemExit, match=match):
+        _dgate(env, block).run()
+    assert env.calls() == []
+
+
+def test_gate_allows_a_dominant_outcome_when_actions_differ(env):
+    assert _dgate(env, "decision:\n  predicted: {GO: 0.9, NEGATIVE: 0.1}\n  actions: {GO: a, NEGATIVE: b}\n").run() == "GO"
+
+
+def test_force_decision_records_reason_in_state_and_digest(env):
+    e = _dgate(env, "", force_decision="owner wants the repro")
+    assert e.run() == "GO"
+    st = _state(env)
+    assert st["decision_forced"]["g"]["reason"] == "owner wants the repro"
+    assert "no `decision:` block" in st["decision_forced"]["g"]["problem"]
+    dg = (env.repo / core.RES / "ENGINE_DIGEST.md").read_text()
+    assert "FORCED DECISION GATE (g): owner wants the repro" in dg and "decision gate forced: owner wants the repro" in dg
+
+
+def test_gate_exempts_smoke_status_and_dry_run_reports_it(env):
+    _yaml(env, "g", GATE + "status: SMOKE\n")
+    env.commit()
+    assert env.engine("g", decision_gate=True).run() == "GO"
+    _yaml(env, "g", GATE)
+    logs = []
+    Engine("g", make_nodes("local", ["n0"], env.tmp / "nodes"), repo=env.repo, dry=True, log=logs.append).run()
+    assert any("decision gate: no `decision:` block" in l for l in logs)
+
+
+def test_every_unfinished_real_spec_passes_the_dgate():
+    for f in sorted((core.REPO / "tools/engine/specs").glob("*.yaml")):
+        sp = core.Spec.find(f.stem)
+        if f.stem in {"credit_map", "local_rule_v2_01b", "local_rule_v3_01b", "local_rule_v3q_04b"}:
+            continue                                       # finished before the gate: no block needed
+        assert sp.status not in core.GATED or core.decision_problem(sp.decision) is None, f.stem
