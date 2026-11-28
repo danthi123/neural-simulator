@@ -436,15 +436,15 @@ def train(arm, seed, out_dir, device="cuda", precision="bf16", max_steps=None, c
 # Kernel parity S3 under amendment A3 (prereg section 7 item 1; written 2026-11-28, revised after the first skeptic
 # review, before any A3 data). The GPU test (brain/tests/test_spiking_twin_fla.py, BRAIN_S3_A3=1) runs the S3 training
 # case once per seed below and hands the per-step losses to s3_a3_verdict. Without BRAIN_S3_A3 the test keeps the A1
-# rule (one seed, 7). Off by default. The rule is an equivalence test (TOST): the CI of mean D must lie inside +-cap.
+# rule (one seed, 7). Off by default. The rule is an equivalence test: the 95% CI of mean D must lie inside +-cap (the
+# 97.5% t quantile at both looks; revision 2 replaced look 1's 95% quantile, a 90% CI, after skeptic review 2).
 S3_A3_SEEDS = (8, 9, 10, 11, 12, 13)   # look 1; fixed before any A3 data; seed 7 (A1, run 3's recorded miss) not reused
 S3_A3_EXT_SEEDS = (14, 15, 16, 17, 18, 19)   # look 2, the one registered extension: run only if look 1 is undecided
 S3_A3_LAST = 10                        # the A1 statistic: mean loss over the last 10 of the 50 steps
 S3_A3_CAP = 0.03                       # loss units (KL nats + 0.5 x rel. hidden MSE): A2's cap, 10% of the 0.3 nat gap
-S3_A3_T_EQ = {1: 2.0150483733330233,   # look 1: scipy.stats.t.ppf(0.95, df 5), the 90% CI (TOST at 5% per side)
-              2: 2.200985160091639}    # look 2: t.ppf(0.975, df 11), a 95% CI (stricter: two looks)
-S3_A3_T95 = {1: 2.5705818356363146,    # the 95% CI used only to record a resolved offset (not a pass condition)
-             2: 2.200985160091639}
+S3_A3_T_EQ = {1: 2.5705818356363146,   # look 1: scipy.stats.t.ppf(0.975, df 5), a 95% CI (two-sided 5%, as at look 2)
+              2: 2.200985160091639}    # look 2: t.ppf(0.975, df 11), a 95% CI (revision 2: 97.5% quantile at both looks)
+S3_A3_T95 = dict(S3_A3_T_EQ)           # the same 95% CI, also used to record a resolved offset (not a pass condition)
 S3_A3_ABS_X = 1.5                      # mean |d loss| per step: the A1 multiplier on the floor, seed-averaged
 
 
@@ -457,7 +457,7 @@ def s3_a3_verdict(runs, last=S3_A3_LAST, cap=S3_A3_CAP, abs_x=S3_A3_ABS_X):
       fail   if (c) the seed-mean of mean|fla_bf16 - loop_bf16| per step > abs_x x the seed-mean of
              mean|loop_bf16 - loop_fp32| (a coarse noise guard), or the equivalence CI lies wholly outside +-cap,
              or (look 2 only) |mean D| > cap;
-      pass   if (c) holds and the equivalence CI (S3_A3_T_EQ[look]) lies inside [-cap, +cap];
+      pass   if (c) holds and the equivalence CI (S3_A3_T_EQ[look], 95% at both looks) lies inside [-cap, +cap];
       extend (look 1 only) otherwise: run the six extension seeds and score all twelve as look 2;
       not_shown (look 2 only) otherwise: |mean D| <= cap but the CI is too wide to show it. No pass; the per-layer
              diagnosis runs and the owner decides (prereg 7.1 A3).

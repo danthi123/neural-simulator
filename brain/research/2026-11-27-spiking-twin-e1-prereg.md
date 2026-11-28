@@ -378,6 +378,31 @@ On the 3090 the cost is $0 but the card time is long. The gate (section 7) stops
    The change makes S3 easier to pass than the draft for sub-cap offsets, and it was made before any A3 data.
    Against A1 (the rule written before run 3) it is stricter at and above the cap (table below).
 
+   *Revision 2 after skeptic review 2 (2026-11-28, before any A3 data).* Review 2 asked for five changes; all are made
+   here (items numbered in the rule below).
+   - **Where the 0.03 cap comes from, stated plainly.** The cap was registered in **A2 (2026-11-27 22:16) for S1**, the
+     spectrum-level paired-NLL mean, from the E1 gap. **A3 applies the same number to S3 after run 3's S3 miss
+     (0.0265) was seen, and the cap was not re-derived for S3.** The training loss (KL plus 0.5 x hidden MSE) is a
+     different quantity from the S1 NLL, and 10% of the E1 gap is a tolerance argument made for the S1 read-out. The
+     choice is therefore not independent of run 3. The reviewer's simulation of the revision-1 rule: a kernel whose true
+     training-loss shift is **0.0265, run 3's value, passes only 5-23% of the time under A3** (5% at a per-seed SD of
+     0.05, 23% at 0.012; I reproduce 0.046 and 0.226). **So A3 does not wave run 3's kernel through.** Under this
+     revision (95% CI at both looks) the same shift passes 3-19% (0.19 at SD 0.012, 0.09 at 0.025, 0.03 at 0.05). The
+     rest of the time it fails or ends "not shown".
+   - **A3's S3 gates a training-loss shift above about 0.03 only.** A kernel with a smaller real bias in the recurrence
+     passes it. So the per-layer bias check (item 3b, the A2 slope and flip-balance test) is a **hard condition of
+     PARITY_OK in the A3 path**, not a diagnosis after a miss.
+   - **Alpha.** Revision 1 used the 95% quantile (a 90% CI) at look 1 and the 97.5% quantile at look 2. The 97.5%
+     quantile is now used at both looks (t = 2.5706 at look 1, df 5; t = 2.2010 at look 2, df 11), so the equivalence
+     CI is a 95% CI throughout. The table below is re-simulated (code in the test file, `_a3_power`). It is stricter:
+     a shift at the cap passes at most 4% (was 6%), and a correct kernel at the planning SD still passes 100%.
+   - **The re-roll hole.** `KERNEL_CHOICE=loop` rewrote `KERNEL` and removed its `s3_rule=A3` line, which the launcher
+     used as one of its A3-used signals; an fla run without `S3_A3=1` could then run the weaker A1 rule again. An
+     `A3_USED` marker file in `E1_OUT` now records the first A3 job and is never rewritten or removed by any stage.
+   - **A queued waitfree held the single queue slot.** The launcher now refuses to queue an A3 job while another GPU
+     process runs (item 6).
+   - **A GPU smoke of the A3 path before the real run (item 10).**
+
    **A3 rule (replaces A1's |last-10| rule for S3; written before the rerun):**
    1. *Sample.* The S3 case (50 steps of the real `train()`, arm a, seq 256, micro-batch 4, warmup 10, teacher
       targets and student through the kernel, checkpointing on, the same config as A1) runs at six seeds,
@@ -389,13 +414,14 @@ On the 3090 the cost is $0 but the card time is long. The gate (section 7) stops
       comparison is paired.
    2. *Statistic.* Per seed, D = mean loss of fla bf16 over the last 10 steps minus that of loop bf16 (signed). Over
       the n seeds: mean D, SE = SD of the n values of D / sqrt n. The equivalence CI is mean D +- t x SE, with
-      t = 2.0150 at look 1 (90% CI, df 5: TOST at 5% per side) and t = 2.2010 at look 2 (95% CI, df 11: stricter,
-      because there are two looks).
+      t = 2.5706 at look 1 (95% CI, df 5, the 97.5% quantile) and t = 2.2010 at look 2 (95% CI, df 11). Revision 2
+      uses the 97.5% quantile at both looks; revision 1 had the 95% quantile (a 90% CI) at look 1.
    3. *Decision* (`spiking_twin_e1.s3_a3_verdict`; only the look-1 set or the full twelve can be scored):
       - **fail** (final) if (c) the seed-mean of mean |d loss| per step (fla bf16 vs loop bf16) is above 1.5 x the
         seed-mean of the floor's (loop bf16 vs loop fp32); or the equivalence CI lies wholly outside +-0.03; or, at
         look 2 only, |mean D| > 0.03.
-      - **pass** if (c) holds and the equivalence CI lies inside [-0.03, +0.03].
+      - **pass** (S3 only) if (c) holds and the equivalence CI lies inside [-0.03, +0.03]. **A3 does not give
+        PARITY_OK on this alone: see item 3b.**
       - **extend** (look 1 only) otherwise: run seeds 14-19 in the same job and decide at look 2.
       - **not shown** (look 2 only) otherwise: |mean D| <= 0.03 but the CI still crosses the cap. The noise, not a
         shown shift, blocks the pass. There is no PARITY_OK. The per-layer diagnosis (`bias_diagnosis.md`) runs on
@@ -404,7 +430,17 @@ On the 3090 the cost is $0 but the card time is long. The gate (section 7) stops
       The A1 per-seed reads are computed and recorded, not asserted. A pass whose 95% CI excludes 0 is recorded as
       a *resolved offset* (`offset_resolved`). That is information, not a fail: the per-layer diagnosis is run on
       it for the record, and E1 goes ahead.
-   4. *Why 0.03.* It is A2's cap, taken unchanged: 10% of the smallest cited teacher-twin gap that E1 measures
+   3b. *Per-layer bias check, a hard condition (revision 2).* Under A3 the S3 case runs, in the same job, the A2
+      per-layer kernel-bias check (`test_gpu_kernel_bias_per_layer_teacher`, `_kernel_bias_out`: first 8 S1 windows,
+      fla on each layer's loop-fp32 inputs; fla fp32 |slope of (y_fla - y_loop) on y_loop| <= 1e-5 in every layer;
+      o-site flips lowering |count| 0.47-0.53 of all flips when there are >= 1000 (fp32 IEEE and bf16 inputs)). The
+      S3 case fails unless the S3 decision is pass AND this check passed; both are written to `teacher_on_train.json`
+      (`kernel_bias`, `kernel_bias_pass`). The launcher chains `launch_3090.sh a3ok` before it writes PARITY_OK (exit 0
+      only for an A3 pass with a passing `kernel_bias`), reads an A3 S3 pass with a failed check as a final fail
+      (refused on a rerun), and the A2 S1 repeat carries an A3 verdict only if its check passed. The check needs no new
+      GPU data: it is in the same test file and the same job. The default (non-A3) S3 case does not run it and is
+      unchanged. If the check fails, fla bf16 is out for E1 as for an S3 fail (the loop is the fallback).
+   4. *Why 0.03.* It is A2's cap (registered for S1, see revision 2 above), taken unchanged: 10% of the smallest cited teacher-twin gap that E1 measures
       (0.30 nats, SpikingMamba-130M). The training loss is KL in nats plus 0.5 x a relative hidden MSE, so it is on
       the KL scale. A kernel that moves the distillation loss by more than 0.03 is treated as able to move E1's main
       read-out by more than a tenth. This is an assumption: the loss at step 50 is not the final gap.
@@ -414,8 +450,10 @@ On the 3090 the cost is $0 but the card time is long. The gate (section 7) stops
       kernel fails (c). The power and the "real fail" argument rest on the equivalence CI.
    6. *Free GPU, workstation only.* The A3 job runs with `BRAIN_GPU_EXCLUSIVE=1`. The queued job first waits (up to
       `WAIT_FREE_S`, 6 h, passed into the queued command) until no other python, cuda, llama, ollama or vllm process
-      holds the card. While it waits it holds the queue's one slot, so it is queued only when no long GPU job (such as
-      mix_night) is running. The test checks again at the session gate, before every GPU case, and at the start and
+      holds the card. While it waits it holds the queue's one slot, so **the launcher refuses to queue an A3 job (exit 13,
+      PIDs printed) while `nvidia-smi` shows any other python, cuda, llama, ollama or vllm compute process;
+      `WAIT_BUSY_OK=1` restores the old queued-waitfree behaviour.** (Not queued while a long GPU job such as
+      mix_night is running.) The test checks again at the session gate, before every GPU case, and at the start and
       end of every S3 seed. Desktop apps do not count. The check samples points in time: a job that starts and ends
       inside one seed is not seen. Each seed records the compute-apps list at its start and end, and its wall time.
       A3 is valid only on the workstation 3090 (`FLA_LIB` and the fla install are there). The A3 record holds the host,
@@ -429,53 +467,76 @@ On the 3090 the cost is $0 but the card time is long. The gate (section 7) stops
       when an A3 attempt starts, so it cannot be read as the A3 result.
    8. *With the A2 S1 repeat.* If the A3 rerun fails only the S1 mean rule, the A2 repeat runs as registered. S3 is
       not measured again there: the first A3 verdict (kept in `rerun_draw1/`) is re-scored and carried.
-   9. *Run.* `S3_A3=1 WKV_DTYPE=bf16 bash launch_3090.sh kernel`. It copies the current parity evidence (run 3) to
+   9. *Run.* After the smoke (item 10): `S3_A3=1 WKV_DTYPE=bf16 bash launch_3090.sh kernel`. It copies the current parity evidence (run 3) to
       `run/parity/pre_a3_<time>/` and records `s3_rule=A3` in `run/KERNEL`. Without `S3_A3=1` the test keeps the A1
       rule (default off). The launcher refuses, before writing anything and whatever `S3_A3` says: after an A3
       decision of fail or not shown; any fla kernel run without `S3_A3=1` once A3 has been used or an A1 S3 miss is
-      on record (no A1 re-roll); and an S1 repeat whose S3 rule differs from the run it repeats. Each run's
+      on record (no A1 re-roll); and an S1 repeat whose S3 rule differs from the run it repeats. **Re-roll marker
+      (revision 2):** the first A3 job writes `E1_OUT/A3_USED`; no stage ever rewrites or removes it (so
+      `KERNEL_CHOICE=loop`, which rewrites `KERNEL`, does not reopen the A1 rule), and the launcher refuses any fla run
+      without `S3_A3=1` if `A3_USED`, `parity/pre_a3_*` or `parity/teacher_on_train.stale_*` exists. An S3_A3 job is also
+      refused while another GPU process runs (item 6) and until item 10's smoke has passed for the current code. Each run's
       temporary resume checkpoint (about 1-2 GB) is deleted once its losses are read, also on an error: it sits in
       /tmp, which is RAM and counts against the memcap.
 
+   10. *GPU smoke of the A3 path (required, revision 2).* The A3 code path (gate, per-layer check, three arms through
+      `train()`, the compute-apps records, the JSON dump) has never run on a GPU. Before the real run, on a free card:
+      `bash launch_3090.sh a3smoke`. It runs the test with `BRAIN_S3_A3_SMOKE=1`: **one seed (7000, not a registered
+      seed), 5 steps**, plus the per-layer check, with `BRAIN_PARITY_OUT=<E1_OUT>/a3smoke`. The test refuses any other
+      output directory name. It writes only `teacher_on_train_a3_smoke.json` and `SMOKE_OK` (keyed to the code hash)
+      there: no verdict, no `parity/`, no `KERNEL`, no `PARITY_OK`, no `A3_USED`, and **its numbers are never counted**
+      (not as a seed, not in any CI). A failure of the smoke is a code error to fix, not an S3 result; fixing it
+      changes the code hash, so the smoke is run again. The launcher refuses the real A3 job (exit 14) unless
+      `SMOKE_OK` matches the current code hash. A busy card refuses the smoke too (exit 13).
+
    **What counts as a real parity failure.** The A3 run finishes its registered seeds on a free GPU and the decision
-   is fail: the equivalence CI lies wholly outside +-0.03 (a shift beyond the cap, shown at 5%), or after twelve seeds
-   the mean shift is above 0.03, or the per-step noise is above 1.5 x the floor's. That result is final. It means fla
+   is fail: the equivalence CI (95%) lies wholly outside +-0.03 (a shift beyond the cap, shown at 5%), or after twelve
+   seeds the mean shift is above 0.03, or the per-step noise is above 1.5 x the floor's, or the per-layer bias check
+   fails (item 3b). That result is final. It means fla
    bf16 does not train like the loop within the tolerance. The per-layer diagnosis is then run on the training path,
    and E1 does not train with this kernel config (the loop is the fallback). There is no further amendment of S3. A
    small offset that the seeds resolve but that stays inside the cap is not a failure. "Not shown" is not a failure
    and not a pass; the owner decides.
 
-   **Power of A3 [E, simulation; normal per-seed D, 400k draws; condition (c) assumed to hold].** These are
-   planning figures; they assume one per-seed SD for all seeds.
+   **Power of A3 [E, simulation; normal per-seed D, 400k draws; condition (c) assumed to hold; revision 2, 95% CI at both
+   looks; the code is `_a3_power` in brain/tests/test_spiking_twin_fla.py].** These are planning figures; they assume one
+   per-seed SD for all seeds. The per-layer check (item 3b) is not in the table: it adds a second way to fail.
 
    | per-seed SD | outcome | shift 0 | 0.01 | 0.013 | 0.015 | 0.02 | 0.025 | 0.03 | 0.04 | 0.05 |
    |---|---|---|---|---|---|---|---|---|---|---|
-   | 0.012 (planning) | pass | 1.00 | 1.00 | 1.00 | 0.98 | 0.79 | 0.35 | 0.06 | 0.000 | 0.00 |
-   | | fail | 0.00 | 0.00 | 0.000 | 0.000 | 0.002 | 0.08 | 0.50 | 1.00 | 1.00 |
-   | | not shown | 0.00 | 0.000 | 0.005 | 0.02 | 0.20 | 0.58 | 0.44 | 0.002 | 0.00 |
-   | | look 2 needed | 0.001 | 0.03 | 0.09 | 0.16 | 0.45 | 0.77 | 0.90 | 0.45 | 0.03 |
-   | 0.025 | pass | 0.94 | 0.76 | 0.64 | 0.55 | 0.33 | 0.16 | 0.06 | 0.01 | 0.000 |
-   | | fail | 0.000 | 0.003 | 0.01 | 0.02 | 0.08 | 0.25 | 0.50 | 0.92 | 1.00 |
-   | | not shown | 0.06 | 0.24 | 0.35 | 0.43 | 0.59 | 0.60 | 0.44 | 0.08 | 0.003 |
-   | 0.05 (near the upper bound) | pass | 0.15 | 0.12 | 0.11 | 0.10 | 0.07 | 0.05 | 0.03 | 0.01 | 0.004 |
+   | 0.012 (planning) | pass | 1.00 | 1.00 | 0.99 | 0.98 | 0.77 | 0.30 | 0.04 | 0.000 | 0.000 |
+   | | fail | 0.000 | 0.000 | 0.000 | 0.000 | 0.002 | 0.08 | 0.50 | 1.00 | 1.00 |
+   | | not shown | 0.000 | 0.000 | 0.006 | 0.02 | 0.23 | 0.62 | 0.46 | 0.002 | 0.000 |
+   | | look 2 needed | 0.005 | 0.10 | 0.21 | 0.31 | 0.62 | 0.87 | 0.95 | 0.62 | 0.10 |
+   | 0.025 | pass | 0.94 | 0.73 | 0.60 | 0.51 | 0.28 | 0.12 | 0.04 | 0.003 | 0.000 |
+   | | fail | 0.000 | 0.003 | 0.009 | 0.02 | 0.08 | 0.25 | 0.50 | 0.92 | 1.00 |
+   | | not shown | 0.06 | 0.26 | 0.39 | 0.47 | 0.63 | 0.63 | 0.46 | 0.08 | 0.003 |
+   | | look 2 needed | 0.60 | 0.70 | 0.76 | 0.80 | 0.88 | 0.93 | 0.95 | 0.87 | 0.64 |
+   | 0.05 (near the upper bound) | pass | 0.13 | 0.10 | 0.09 | 0.08 | 0.06 | 0.04 | 0.02 | 0.007 | 0.002 |
    | | fail | 0.04 | 0.09 | 0.12 | 0.15 | 0.25 | 0.37 | 0.50 | 0.76 | 0.92 |
-   | | not shown | 0.81 | 0.79 | 0.77 | 0.75 | 0.68 | 0.58 | 0.47 | 0.23 | 0.08 |
+   | | not shown | 0.84 | 0.81 | 0.79 | 0.77 | 0.70 | 0.60 | 0.48 | 0.24 | 0.08 |
+   | | look 2 needed | 0.98 | 0.98 | 0.98 | 0.98 | 0.98 | 0.97 | 0.97 | 0.94 | 0.87 |
+   | 0.012 | pass, revision 1 (90% CI at look 1) | 1.00 | 1.00 | 1.00 | 0.98 | 0.79 | 0.34 | 0.06 | 0.000 | 0.000 |
+   | 0.025 | pass, revision 1 (90% CI at look 1) | 0.94 | 0.76 | 0.64 | 0.55 | 0.33 | 0.16 | 0.06 | 0.006 | 0.000 |
    | 0.012 | pass, first A3 draft | 0.95 | 0.62 | 0.43 | 0.31 | 0.10 | 0.02 | 0.003 | 0.000 | 0.00 |
    | 0.025 | pass, first A3 draft | 0.95 | 0.87 | 0.81 | 0.76 | 0.62 | 0.46 | 0.30 | 0.08 | 0.01 |
    | 0.012 | pass, A1 rule | 0.63 | 0.53 | 0.48 | 0.44 | 0.34 | 0.24 | 0.16 | 0.06 | 0.02 |
    | 0.025 | pass, A1 rule | 0.63 | 0.60 | 0.59 | 0.58 | 0.54 | 0.50 | 0.45 | 0.35 | 0.26 |
 
    Reading it. At the planning SD a correct kernel passes almost always, and a kernel off by 0.013 passes too
-   (the first draft failed it 57% of the time). A shift at the cap passes about 6% of the time (two looks; one look
-   would be 5%), against 16-45% under A1. Above the cap A3 fails almost surely. If the real per-seed SD is about
-   0.025, a correct kernel passes 94% of the time, and a 0.03 shift still passes only 6%. If the SD is near its
-   upper bound (0.05), twelve seeds cannot show equivalence to 0.03: a correct kernel then ends "not shown" about
-   80% of the time and fails about 4% of the time. That is the price of an equivalence test; it is why "not shown"
+   (the first draft failed it 57% of the time). A shift at the cap passes about 4% of the time at most (95% CIs at
+   both looks; revision 1 had 6%), against 16-45% under A1. Above the cap A3 fails almost surely. If the real per-seed
+   SD is about 0.025, a correct kernel passes 94% of the time, and a 0.03 shift still passes only 4%. If the SD is
+   near its upper bound (0.05), twelve seeds cannot show equivalence to 0.03: a correct kernel then ends "not shown"
+   about 84% of the time, passes 13% and fails about 4% of the time. That is the price of an equivalence test; it is why "not shown"
    goes to the owner and is not final. With A2's S1 (about 4% after its repeat), a correct kernel at the planning SD
-   fails the parity gate about 4% of the time.
+   fails the parity gate about 4% of the time, plus the false-fail rate of the per-layer check (item 3b), which was
+   not simulated here (its slope bar of 1e-5 is 7x the IEEE fp32 reads of at most 1.5e-6).
 
    **How the bar was kept independent of the run-3 miss.**
-   - The cap (0.03) is A2's, derived from the E1 gap, outside this test. The equivalence form makes the cap the
+   - The cap (0.03) is A2's, derived from the E1 gap, outside this test. It was registered for S1 and is applied to
+     S3 after run 3's miss without a separate derivation (revision 2, above); that part is not independent of run 3,
+     and the 5-23% (revision 2: 3-19%) pass rate of a true 0.0265 shift is what shows the bar is not a waiver. The equivalence form makes the cap the
      tolerance, which is what A2 meant it to be.
    - The low-power argument is from the A1 rule itself (one floor draw against one draw), not from 0.0265.
    - The seeds (both looks) are new and fixed now; run 3's seed is not reused, so its miss cannot be re-scored into a
@@ -487,21 +548,24 @@ On the 3090 the cost is $0 but the card time is long. The gate (section 7) stops
    **The suspected cause is not established.** At a per-seed SD of about 0.012, run 3's 0.0265 is about 2.2 SD from
    zero. That is unusual for a correct kernel, though not rare when the SD is near its upper bound. So "a lucky floor
    draw" may explain the A1 miss (the bar's 0.63 coin), but a small real shift in fla bf16's training loss is also
-   possible. A true shift near 0.0265 would pass A3 only about a fifth of the time (0.23) at the planning SD, and
-   fail or end "not shown" otherwise. A fail under A3 is a real result.
+   possible. A true shift near 0.0265 would pass A3 only 3-19% of the time (0.19 at the planning SD; revision 1:
+   0.23), and fail or end "not shown" otherwise. A fail under A3 is a real result.
 
    **Runtime [E].** S3 took about 4.5-5 min per seed in run 1 and about 7 min on the shared card in run 3 (three
    50-step runs plus the pool). Look 1 on a free 3090: about 25-30 min. Look 2, if needed, adds about 25-30 min
-   (needed under 1% of the time for a correct kernel at the planning SD, about 37% at SD 0.025). The rest of the
+   (needed under 1% of the time for a correct kernel at the planning SD, about 60% at SD 0.025). The rest of the
    parity file: about 6-10 min (S1 at 64 windows, the per-layer bias check, the tiny cases). Total about 35 min
-   (30-45), or about 65 min with look 2, plus any wait for the card.
+   (30-45), or about 65 min with look 2, plus any wait for the card. The smoke (item 10) adds about 5-10 min, mostly
+   model load and the per-layer check.
 
    **A3 skeptic review.** Review 1 (two fresh-context reviewers, 2026-11-28): APPROVE-WITH-CHANGES twice. Changes
    made: the equivalence rule and its one extension (above), the limits of the SD estimate, (c) named a coarse guard,
    UNDEFINED made explicit and resumable, host and environment recorded, the launcher refusals moved to the top of the
-   kernel stage, `WAIT_FREE_S` passed explicitly. Not done: a GPU smoke of the S3 case (no free GPU now; the full
-   A3 run is the first GPU run of this code path, and an error there is UNDEFINED and resumable). The A3 rerun waits
-   for a second review of this revision and a free card. It is not queued while mix_night is running.
+   kernel stage, `WAIT_FREE_S` passed explicitly. Not done in review 1: a GPU smoke of the S3 case; review 2 made it
+   required (item 10). Review 2 (2026-11-28) changes, all made in revision 2: the cap's provenance and run 3's 5-23%
+   pass rate stated (above), the per-layer bias check as a hard PARITY_OK condition (item 3b), the 97.5% quantile at
+   both looks, the `A3_USED` marker closing the re-roll hole, the busy-card refusal, and the required smoke. The A3
+   rerun waits for a free card and the smoke. It is not queued while mix_night is running.
 2. **SpikeOPD is known from its abstract only.** a2 is the generic self-generated-prefix variant, not the published
    recipe.
 3. **The chat data is the teacher's own text.** This flatters the teacher on chat ppl. WT103 val is the clean measure,

@@ -47,10 +47,16 @@ Spikes ON: a per-logit bar cannot be met by any implementation (integer counts a
      max(1.5 F, 1e-5), F from the loop's own bf16 vs fp32 training runs.
      S3 under A3 (BRAIN_S3_A3=1; off by default, which keeps the A1 rule above): the same three 50-step runs at each
      of six seeds (spiking_twin_e1.S3_A3_SEEDS = 8..13; six more, 14..19, only if look 1 is undecided; fixed before
-     data); per seed D = signed difference of the last-10 mean loss, fla bf16 - loop bf16. Equivalence (TOST): pass
-     if the t CI of mean D (90% at look 1, 95% at look 2) lies inside +-0.03 and the seed-mean of mean |d loss| per
-     step <= 1.5 x the seed-mean floor; fail if the CI lies wholly outside, or |mean D| > 0.03 at look 2, or the
+     data); per seed D = signed difference of the last-10 mean loss, fla bf16 - loop bf16. Equivalence: pass
+     if the 95% t CI of mean D (97.5% quantile at both looks, df 5 then df 11) lies inside +-0.03 and the seed-mean of
+     mean |d loss| per step <= 1.5 x the seed-mean floor; fail if the CI lies wholly outside, or |mean D| > 0.03 at look 2, or the
      |d loss| guard fails; else extend (look 1) or "not shown" (look 2) (spiking_twin_e1.s3_a3_verdict).
+     A3 gates a training-loss shift above about 0.03 only, so under A3 the per-layer kernel-bias check
+     (test_gpu_kernel_bias_per_layer_teacher) is a hard condition of the S3 case itself: the case fails unless the S3
+     decision is pass AND that check passed; it is recorded in teacher_on_train.json as "kernel_bias".
+     BRAIN_S3_A3_SMOKE=1 (with BRAIN_S3_A3=1, BRAIN_PARITY_OUT=<dir>/a3smoke): one seed (S3_SMOKE_SEED, not a registered
+     seed) of 5 steps through the same A3 code path plus the per-layer check; writes teacher_on_train_a3_smoke.json
+     only; never a verdict, never counted.
      BRAIN_GPU_EXCLUSIVE=1 (A3): no other python/cuda/llama/ollama/vllm job may hold the GPU, checked at the session
      gate, before every GPU case and at the start and end of every S3 seed; a breach is UNDEFINED (no verdict,
      resumable from teacher_on_train_a3.partial.json), not a parity fail.
@@ -779,12 +785,13 @@ def test_gpu_spikes_on_statistical_teacher():
     assert not fails, "; ".join(fails) + f"\n{json.dumps(out, indent=1)}"
 
 
-def test_gpu_kernel_bias_per_layer_teacher():
-    """A2 (skeptic change 1): the kernel-bias detector. On the first ISO_WINDOWS S1 windows, the loop fp32 run of the
-    calibrated spiking teacher hands each layer's WKV inputs to fla (fp32 IEEE and bf16 inputs, the E1 config) on the
-    SAME inputs (DiagTwin, brain/experiments/spiking_twin_fla_bias_diag.py). fla fp32: every layer |slope of
-    (y_fla - y_loop) on y_loop| <= ISO_SLOPE_MAX_FP32; both paths: with >= ISO_FLIP_MIN o-site count flips, the share
-    lowering |count| inside ISO_FLIP_DOWN_BAND. bf16 slopes are recorded only (+-4e-4, no sign pattern)."""
+_BIAS = {}      # the per-layer check, once per session (the A3 S3 case needs its result; see _s3_a3)
+
+
+def _kernel_bias_out():
+    """A2 per-layer kernel-bias check (see test_gpu_kernel_bias_per_layer_teacher); returns the record (not dumped)."""
+    if "out" in _BIAS:
+        return _BIAS["out"]
     _gpu_gate()
     from brain.experiments.spiking_twin_fla_bias_diag import DiagTwin
     c = _teacher()
@@ -803,10 +810,21 @@ def test_gpu_kernel_bias_per_layer_teacher():
     out = {"amendment": "A2", "windows": ISO_WINDOWS, "eval_window_ids": ev_ids[:ISO_WINDOWS],
            "fla_fp32": _kernel_bias_verdict(iso["chunk32"], ISO_SLOPE_MAX_FP32),
            "fla_bf16in": _kernel_bias_verdict(iso["chunk_bf16in"]), "iso_per_layer": iso}
-    fails = [f"{k}: {f}" for k in ("fla_fp32", "fla_bf16in") for f in out[k]["fails"]]
-    out["fails"] = fails
+    out["fails"] = [f"{k}: {f}" for k in ("fla_fp32", "fla_bf16in") for f in out[k]["fails"]]
+    _BIAS["out"] = out
+    return out
+
+
+def test_gpu_kernel_bias_per_layer_teacher():
+    """A2 (skeptic change 1): the kernel-bias detector. On the first ISO_WINDOWS S1 windows, the loop fp32 run of the
+    calibrated spiking teacher hands each layer's WKV inputs to fla (fp32 IEEE and bf16 inputs, the E1 config) on the
+    SAME inputs (DiagTwin, brain/experiments/spiking_twin_fla_bias_diag.py). fla fp32: every layer |slope of
+    (y_fla - y_loop) on y_loop| <= ISO_SLOPE_MAX_FP32; both paths: with >= ISO_FLIP_MIN o-site count flips, the share
+    lowering |count| inside ISO_FLIP_DOWN_BAND. bf16 slopes are recorded only (+-4e-4, no sign pattern).
+    Under A3 the S3 case also requires this to pass (a hard condition of PARITY_OK, not a diagnosis after a miss)."""
+    out = _kernel_bias_out()
     _dump("teacher_on_kernel_bias", out)
-    assert not fails, "; ".join(fails)
+    assert not out["fails"], "; ".join(out["fails"])
 
 
 S3_CFG = dict(seq=256, micro_b=4, accum=1, warmup=10, tokens_per_arm=60 * 256 * 4, chat_share=0.0, calib_seqs=4)
@@ -845,6 +863,37 @@ def _a3_resume(env):
         return {}, {}, "a partial file from other code or another host was set aside, not resumed"
     return ({int(k): v for k, v in d["runs"].items()}, {int(k): v for k, v in d["meta"].items()},
             f"resumed seeds {sorted(int(k) for k in d['runs'])} from {p}")
+
+
+S3_SMOKE_SEED, S3_SMOKE_STEPS = 7000, 5   # the A3 GPU smoke: not a registered seed, 5 steps, never counted
+
+
+def _a3_smoke_mode():
+    return os.environ.get("BRAIN_S3_A3_SMOKE") == "1"
+
+
+def _s3_a3_smoke(E, run, check):
+    """The A3 smoke (prereg 7.1 A3 item 10): the same code path as the real run (gate, per-layer check, one seed of
+    three arms through train(), the compute-apps records, the JSON dump) on one unregistered seed and 5 steps, in a
+    separate directory (BRAIN_PARITY_OUT must end in a3smoke). No verdict is formed, nothing is counted, no PARITY_OK."""
+    outdir = os.environ.get("BRAIN_PARITY_OUT") or ""
+    assert os.path.basename(outdir.rstrip("/")) == "a3smoke", \
+        "BRAIN_S3_A3_SMOKE=1 writes only into a directory named a3smoke (BRAIN_PARITY_OUT): it must never touch parity/"
+    assert S3_SMOKE_SEED not in E.S3_A3_SEEDS + E.S3_A3_EXT_SEEDS
+    _gpu_gate()
+    bias = _kernel_bias_out()
+    apps0, t0 = _apps_snapshot(), time.strftime("%Y-%m-%dT%H:%M:%S")
+    (l32, n32, t32), (l16, n16, t16), (lfla, nfla, tfla) = (
+        run(f"loop_fp32_s{S3_SMOKE_SEED}", "fp32", "loop", S3_SMOKE_SEED),
+        run(f"loop_bf16_s{S3_SMOKE_SEED}", "bf16", "loop", S3_SMOKE_SEED),
+        run(f"fla_bf16_s{S3_SMOKE_SEED}", "bf16", "fla", S3_SMOKE_SEED))
+    check(l32, l16, lfla, n32, n16, nfla)
+    _dump("teacher_on_train_a3_smoke", {
+        "smoke": True, "counted": False, "note": "A3 code-path smoke: no verdict; never read as S3 or PARITY",
+        "seed": S3_SMOKE_SEED, "steps": S3_SMOKE_STEPS, "env": _run_env(), "fla_calls": nfla,
+        "wall_s": {"loop_fp32": t32, "loop_bf16": t16, "fla_bf16": tfla}, "started": t0,
+        "compute_apps_start": apps0, "compute_apps_end": _apps_snapshot(), "kernel_bias_fails": bias["fails"],
+        "loss_loop_fp32": l32.tolist(), "loss_loop_bf16": l16.tolist(), "loss_fla_bf16": lfla.tolist()})
 
 
 def _s3_a3(E, run, check):
@@ -890,6 +939,7 @@ def _s3_a3(E, run, check):
             partial()
 
     try:
+        bias = _kernel_bias_out()   # A3 gates a shift above about 0.03 only: the per-layer check is part of the gate
         seeds(E.S3_A3_SEEDS)
         v = E.s3_a3_verdict({s: runs[s] for s in E.S3_A3_SEEDS})
         if v["decision"] == "extend":
@@ -901,8 +951,10 @@ def _s3_a3(E, run, check):
     used = {s: runs[s] for s in v["seeds"]}
     out = {"amendment": "A3", "steps": S3_STEPS, "cfg": S3_CFG, "seeds": v["seeds"], "runs": used,
            "meta": {s: meta[s] for s in v["seeds"]}, "env": env, "resumed": resumed, "s3_a3": v,
-           "fails": v["fails"], "gpu_exclusive": _exclusive(), "valid_host": "workstation RTX 3090 only",
-           "rule": f"TOST: the {('90%' if v['look'] == 1 else '95%')} t CI (df {v['n'] - 1}) of the seed-mean signed "
+           "kernel_bias": bias, "kernel_bias_pass": not bias["fails"],
+           "parity_rule": "S3 decision pass AND the per-layer kernel-bias check passes (A3 gates only a loss shift above "
+                          "about 0.03)", "fails": v["fails"] + [f"per-layer kernel bias: {f}" for f in bias["fails"]], "gpu_exclusive": _exclusive(), "valid_host": "workstation RTX 3090 only",
+           "rule": f"equivalence: the 95% t CI (df {v['n'] - 1}) of the seed-mean signed "
                    f"last-{E.S3_A3_LAST} loss difference (fla bf16 - loop bf16) lies inside +-{E.S3_A3_CAP}, and "
                    f"seed-mean mean|d loss| <= {E.S3_A3_ABS_X} x the seed-mean floor (loop bf16 - loop fp32); "
                    f"look 2 (seeds {list(E.S3_A3_EXT_SEEDS)} added) only if look 1 is undecided"}
@@ -915,6 +967,7 @@ def _s3_a3(E, run, check):
         part = _a3_out(A3_PARTIAL)
         if os.path.exists(part):
             os.remove(part)
+    assert not bias["fails"], "A3: the per-layer kernel-bias check failed (a hard condition): " + "; ".join(bias["fails"])
     assert v["pass"], f"A3 S3 decision {v['decision']}: " + "; ".join(v["fails"]) + \
         f"\n{json.dumps({k: v[k] for k in v if k != 'per_seed'})}"
 
@@ -929,12 +982,17 @@ def test_gpu_spikes_on_training_run_teacher(tmp_path, monkeypatch):
     _gpu_gate()
     from brain.experiments import spiking_twin_e1 as E
     a3 = os.environ.get("BRAIN_S3_A3") == "1"
-    if a3 and os.environ.get("BRAIN_S1_REPEAT") == "1":
+    smoke = _a3_smoke_mode()
+    assert a3 or not smoke, "BRAIN_S3_A3_SMOKE=1 needs BRAIN_S3_A3=1"
+    steps = S3_SMOKE_STEPS if smoke else S3_STEPS
+    if a3 and not smoke and os.environ.get("BRAIN_S1_REPEAT") == "1":
         prior = os.path.join(os.environ.get("BRAIN_PARITY_OUT", ""), "rerun_draw1", "teacher_on_train.json")
         _need_file(prior)
         with open(prior) as f:
             d = json.load(f)
         assert d.get("amendment") == "A3", f"{prior}: the A2 repeat carries an A3 S3 verdict only"
+        assert isinstance(d.get("kernel_bias"), dict) and not d["kernel_bias"]["fails"], \
+            f"{prior}: the A3 record must carry a passing per-layer kernel-bias check"
         v = E.s3_a3_verdict(d["runs"])
         assert (v["decision"], v["pass"]) == (d["s3_a3"]["decision"], d["s3_a3"]["pass"]), \
             "re-scored A3 verdict differs from the recorded one"
@@ -957,7 +1015,7 @@ def test_gpu_spikes_on_training_run_teacher(tmp_path, monkeypatch):
         d.mkdir()
         n0, t0 = len(calls), time.time()
         try:
-            E.train("a", seed, str(d), device="cuda", precision=precision, max_steps=S3_STEPS, cfg=cfg, cortex=c,
+            E.train("a", seed, str(d), device="cuda", precision=precision, max_steps=steps, cfg=cfg, cortex=c,
                     pools=(pool, None), log=lambda *a, **k: None, wkv=wkv, wkv_dtype=AMP_KERNEL_DTYPE)
             blob = torch.load(d / f"ckpt_a_s{seed}.pt", map_location="cpu", weights_only=False)
             losses = [row[1] for row in blob["losses"]]
@@ -971,10 +1029,13 @@ def test_gpu_spikes_on_training_run_teacher(tmp_path, monkeypatch):
     def check(l32, l16, lfla, n32, n16, nfla):
         assert n32 == n16 == 0
         # per step: teacher targets + student forward + the student's checkpoint recompute, L layers each
-        assert nfla >= S3_STEPS * 3 * L, f"fla ran {nfla} times in train(), expected >= {S3_STEPS * 3 * L}"
-        assert len(l32) == len(l16) == len(lfla) == S3_STEPS
+        assert nfla >= steps * 3 * L, f"fla ran {nfla} times in train(), expected >= {steps * 3 * L}"
+        assert len(l32) == len(l16) == len(lfla) == steps
         assert bool(torch.isfinite(lfla).all())
 
+    if smoke:
+        _s3_a3_smoke(E, run, check)
+        return
     if a3:
         _s3_a3(E, run, check)
         return
@@ -1156,14 +1217,14 @@ LOOK1_WIDE = [0.05, -0.03, 0.04, -0.02, 0.03, 0.0]        # mean 0.012, CI too w
 
 def test_s3_a3_constants_fixed_before_data():
     """A3: six new seeds plus six registered extension seeds (not A1's seed 7, not the E1 science seeds), t quantiles
-    for look 1 (90%, df 5) and look 2 (95%, df 11), cap = A2's 0.03."""
+    for look 1 (95%, df 5) and look 2 (95%, df 11; revision 2: 97.5% quantile at both), cap = A2's 0.03."""
     from brain.experiments import spiking_twin_e1 as E
     assert E.S3_A3_SEEDS == (8, 9, 10, 11, 12, 13) and E.S3_A3_EXT_SEEDS == (14, 15, 16, 17, 18, 19)
     both = set(E.S3_A3_SEEDS) | set(E.S3_A3_EXT_SEEDS)
     assert len(both) == 12 and 7 not in both and not both & set(E.SEEDS)
     assert E.S3_A3_CAP == S1_MEAN_MAX == 0.03 and E.S3_A3_LAST == 10 and E.S3_A3_ABS_X == STAT_X
     sp = pytest.importorskip("scipy.stats")
-    assert abs(E.S3_A3_T_EQ[1] - sp.t.ppf(0.95, 5)) < 1e-9 and abs(E.S3_A3_T_EQ[2] - sp.t.ppf(0.975, 11)) < 1e-9
+    assert abs(E.S3_A3_T_EQ[1] - sp.t.ppf(0.975, 5)) < 1e-9 and abs(E.S3_A3_T_EQ[2] - sp.t.ppf(0.975, 11)) < 1e-9
     assert abs(E.S3_A3_T95[1] - sp.t.ppf(0.975, 5)) < 1e-9 and abs(E.S3_A3_T95[2] - sp.t.ppf(0.975, 11)) < 1e-9
 
 
@@ -1265,7 +1326,7 @@ def test_run_env_records_host_versions_and_code_hash():
     assert _run_env()["code_sha256"] == env["code_sha256"]
 
 
-def _fake_s3(monkeypatch, tmp_path, d_fla=0.0, d_by_seed=None, apps=None):
+def _fake_s3(monkeypatch, tmp_path, d_fla=0.0, d_by_seed=None, apps=None, bias=None):
     """Drive test_gpu_spikes_on_training_run_teacher on CPU: the gate, teacher, pool and train() are stubs that write
     the same ckpt blob train() writes; fla runs call the (counted) kernel hook as often as the real one would.
     d_by_seed: {seed: signed last-10 shift of fla}; apps: a callable giving the compute-apps text per call."""
@@ -1276,6 +1337,7 @@ def _fake_s3(monkeypatch, tmp_path, d_fla=0.0, d_by_seed=None, apps=None):
     class _T:
         n_layers, pipe = 2, None
     monkeypatch.setattr(mod, "_gpu_gate", lambda: None)
+    monkeypatch.setattr(mod, "_kernel_bias_out", lambda: dict(bias or {"fails": []}))
     monkeypatch.setattr(mod, "_teacher", lambda: _T())
     monkeypatch.setattr(mod, "_fineweb_pool", lambda pipe: np.arange(10))
     monkeypatch.setattr(mod, "_compute_apps", apps or (lambda: "2508, /usr/bin/kwin_wayland"))
@@ -1395,3 +1457,257 @@ def test_s3_case_a3_mid_run_gpu_job_is_undefined_and_resumes(monkeypatch, tmp_pa
     assert [s for s, _, _ in seen][::3] == list(E.S3_A3_SEEDS[2:])
     d = json.loads((out / "teacher_on_train.json").read_text())
     assert d["s3_a3"]["decision"] == "pass" and "resumed seeds [8, 9]" in d["resumed"]
+
+
+# ---------------------------------------------------------------------------------------------------- CPU (A3, revision 2)
+def _a3_power(sd, shift, n_draw=400_000, seed=1, t1=None, t2=None, cap=0.03):
+    """Planning simulation behind the prereg's A3 power table: per-seed D ~ N(shift, sd), condition (c) assumed to hold.
+    Returns (pass, fail, not_shown, look2_needed). Vectorised copy of E.s3_a3_verdict's CI logic (checked against it)."""
+    import numpy as np
+    from brain.experiments import spiking_twin_e1 as E
+    t1 = E.S3_A3_T_EQ[1] if t1 is None else t1
+    t2 = E.S3_A3_T_EQ[2] if t2 is None else t2
+    d = np.random.default_rng(seed).normal(shift, sd, (n_draw, 12))
+
+    def ci(x, t):
+        m = x.mean(1)
+        se = x.std(1, ddof=1) / np.sqrt(x.shape[1])
+        return m, m - t * se, m + t * se
+    m, lo, hi = ci(d[:, :6], t1)
+    out1 = (lo > cap) | (hi < -cap)
+    in1 = (lo >= -cap) & (hi <= cap) & ~out1
+    ext = ~out1 & ~in1
+    m2, lo2, hi2 = ci(d, t2)
+    out2 = (lo2 > cap) | (hi2 < -cap) | (np.abs(m2) > cap)
+    in2 = (lo2 >= -cap) & (hi2 <= cap) & ~out2
+    return (float((in1 | (ext & in2)).mean()), float((out1 | (ext & out2)).mean()),
+            float((ext & ~out2 & ~in2).mean()), float(ext.mean()))
+
+
+def test_a3_alpha_is_a_95_percent_ci_at_both_looks():
+    """Revision 2 (skeptic review 2): the 97.5% t quantile at both looks, so the equivalence CI is a 95% CI throughout
+    (not 90% at look 1), and the planning simulation that the prereg's power table prints reproduces its numbers."""
+    from brain.experiments import spiking_twin_e1 as E
+    sp = pytest.importorskip("scipy.stats")
+    assert E.S3_A3_T_EQ == E.S3_A3_T95 and abs(E.S3_A3_T_EQ[1] - sp.t.ppf(0.975, 5)) < 1e-12
+    assert E.S3_A3_T_EQ[1] > sp.t.ppf(0.95, 5) and E.S3_A3_T_EQ[1] > E.S3_A3_T_EQ[2]
+    # the vectorised CI logic is the verdict's: same decision on random draws
+    import numpy as np
+    rng = np.random.default_rng(5)
+    for sd, shift in [(0.012, 0.0), (0.025, 0.03), (0.05, 0.02), (0.012, 0.045), (0.02, 0.026)]:
+        for _ in range(6):
+            ds = rng.normal(shift, sd, 12)
+            v = E.s3_a3_verdict(_a3_runs(list(ds[:6])))
+            if v["decision"] == "extend":
+                v = E.s3_a3_verdict(_a3_runs(list(ds)))
+            # re-implement the decision from _a3_power's logic on this one draw
+            ci = lambda x, t: (x.mean() - t * x.std(ddof=1) / len(x) ** 0.5, x.mean() + t * x.std(ddof=1) / len(x) ** 0.5)
+            lo, hi = ci(ds[:6], E.S3_A3_T_EQ[1])
+            if lo > 0.03 or hi < -0.03:
+                want = "fail"
+            elif lo >= -0.03 and hi <= 0.03:
+                want = "pass"
+            else:
+                lo, hi = ci(ds, E.S3_A3_T_EQ[2])
+                want = ("fail" if lo > 0.03 or hi < -0.03 or abs(ds.mean()) > 0.03 else
+                        "pass" if lo >= -0.03 and hi <= 0.03 else "not_shown")
+            assert v["decision"] == want
+    # the prereg table (400k draws there; 60k here), revision 2 numbers
+    p = lambda sd, sh: _a3_power(sd, sh, n_draw=60_000)
+    assert p(0.012, 0.0)[0] > 0.999 and p(0.012, 0.013)[0] > 0.98
+    assert abs(p(0.012, 0.03)[0] - 0.043) < 0.01 and abs(p(0.012, 0.0265)[0] - 0.187) < 0.02
+    assert abs(p(0.025, 0.0)[0] - 0.936) < 0.01 and abs(p(0.025, 0.0)[3] - 0.595) < 0.012
+    assert abs(p(0.05, 0.0)[1] - 0.038) < 0.008
+    # a shift at the cap passes ~4% at most, and a true 0.0265 shift passes 3-19% (review 2 quoted 5-23% for the 90% look 1)
+    assert all(p(sd, 0.03)[0] < 0.07 for sd in (0.012, 0.025, 0.05))
+    assert 0.02 < p(0.05, 0.0265)[0] < p(0.012, 0.0265)[0] < 0.21
+
+
+def test_s3_a3_bias_check_is_a_hard_condition(monkeypatch, tmp_path):
+    """Item 2: A3 gates a loss shift above about 0.03 only, so a failing per-layer kernel-bias check fails the A3 S3 case
+    even when the S3 statistic passes; the record carries both; a passing check is recorded; default S3 never runs it."""
+    monkeypatch.setenv("BRAIN_S3_A3", "1")
+    monkeypatch.delenv("BRAIN_S1_REPEAT", raising=False)
+    bad = {"fails": ["fla_fp32: max |slope| 0.00029 > 1e-05"], "fla_fp32": {"pass": False}}
+    out, _ = _fake_s3(monkeypatch, tmp_path, d_fla=0.0, bias=bad)
+    with pytest.raises(AssertionError, match="per-layer kernel-bias check failed"):
+        _s3(tmp_path, monkeypatch)
+    d = json.loads((out / "teacher_on_train.json").read_text())
+    assert d["s3_a3"]["decision"] == "pass" and d["kernel_bias_pass"] is False and d["kernel_bias"]["fails"]
+    assert any("per-layer kernel bias" in f for f in d["fails"])
+    out2, _ = _fake_s3(monkeypatch, tmp_path / "b")
+    _s3(tmp_path / "b", monkeypatch)
+    d2 = json.loads((out2 / "teacher_on_train.json").read_text())
+    assert d2["kernel_bias_pass"] is True and d2["kernel_bias"] == {"fails": []} and d2["s3_a3"]["pass"]
+    # the A2 S1 repeat carries an A3 verdict only if its per-layer check passed
+    (out / "rerun_draw1").mkdir()
+    (out / "teacher_on_train.json").rename(out / "rerun_draw1" / "teacher_on_train.json")
+    monkeypatch.setenv("BRAIN_S1_REPEAT", "1")
+    monkeypatch.setenv("BRAIN_PARITY_OUT", str(out))
+    with pytest.raises(AssertionError, match="passing per-layer kernel-bias"):
+        _s3(tmp_path, monkeypatch)
+    # default (non-A3) path: the per-layer check is not part of S3
+    monkeypatch.delenv("BRAIN_S3_A3", raising=False)
+    monkeypatch.delenv("BRAIN_S1_REPEAT", raising=False)
+    out3, seen = _fake_s3(monkeypatch, tmp_path / "c")
+    monkeypatch.setattr(sys.modules[__name__], "_kernel_bias_out", lambda: pytest.fail("default S3 must not run it"))
+    _s3(tmp_path / "c", monkeypatch)
+    assert "kernel_bias" not in json.loads((out3 / "teacher_on_train.json").read_text())
+
+
+def test_s3_a3_smoke_runs_one_unregistered_seed_in_its_own_dir_and_counts_nothing(monkeypatch, tmp_path):
+    """Item 6: BRAIN_S3_A3_SMOKE=1 runs the A3 path on one unregistered seed for 5 steps, writes only
+    teacher_on_train_a3_smoke.json in a directory named a3smoke, forms no verdict, and refuses any other directory."""
+    from brain.experiments import spiking_twin_e1 as E
+    monkeypatch.setenv("BRAIN_S3_A3", "1")
+    monkeypatch.setenv("BRAIN_S3_A3_SMOKE", "1")
+    monkeypatch.delenv("BRAIN_S1_REPEAT", raising=False)
+    _, seen = _fake_s3(monkeypatch, tmp_path)
+    monkeypatch.setenv("BRAIN_PARITY_OUT", str(tmp_path / "parity"))
+    with pytest.raises(AssertionError, match="a3smoke"):
+        _s3(tmp_path, monkeypatch)
+    assert seen == [] and not (tmp_path / "parity").exists()
+    sm = tmp_path / "run" / "a3smoke"
+    monkeypatch.setenv("BRAIN_PARITY_OUT", str(sm))
+    _s3(tmp_path, monkeypatch)
+    assert seen == [(7000, "fp32", "loop"), (7000, "bf16", "loop"), (7000, "bf16", "fla")]
+    assert 7000 not in E.S3_A3_SEEDS + E.S3_A3_EXT_SEEDS
+    d = json.loads((sm / "teacher_on_train_a3_smoke.json").read_text())
+    assert d["smoke"] is True and d["counted"] is False and d["steps"] == 5 and len(d["loss_fla_bf16"]) == 5
+    assert sorted(p.name for p in sm.iterdir()) == ["teacher_on_train_a3_smoke.json"]    # no verdict, no partial
+    monkeypatch.delenv("BRAIN_S3_A3")
+    with pytest.raises(AssertionError, match="needs BRAIN_S3_A3=1"):
+        _s3(tmp_path, monkeypatch)
+
+
+# ---- the launcher (bash), driven only through its functions or with a stub queue and a stub nvidia-smi; nothing queued
+LAUNCHER = os.path.join(REPO_ROOT, "brain", "experiments", "results", "2026-11-27-spiking-twin-e1", "launch_3090.sh")
+FLA_LIB_DEFAULT = "/home/dant123/Projects/sim/_scratch/pylib_fla"
+
+
+def _stubs(tmp_path, smi_text):
+    """A stub gpu_queue (records the command, queues nothing) and a stub nvidia-smi on a private PATH dir."""
+    bindir = tmp_path / "bin"
+    bindir.mkdir(parents=True, exist_ok=True)
+    smi = bindir / "nvidia-smi"
+    smi.write_text(f"#!/bin/sh\ncat <<'EOF'\n{smi_text}\nEOF\n")
+    smi.chmod(0o755)
+    q = tmp_path / "stub_queue.sh"
+    q.write_text(f'#!/bin/sh\nprintf "%s\\n" "$@" >> "{tmp_path}/queued.txt"\n')
+    q.chmod(0o755)
+    env = dict(os.environ, PATH=f"{bindir}:{os.environ['PATH']}", E1_OUT=str(tmp_path / "run"), GPU_QUEUE_SH=str(q),
+               FLA_LIB=os.environ.get("FLA_LIB", FLA_LIB_DEFAULT))
+    for k in ("S3_A3", "S1_REPEAT", "WAIT_BUSY_OK", "KERNEL_CHOICE", "WKV_DTYPE", "LAUNCH_3090_SOURCE_ONLY"):
+        env.pop(k, None)
+    return env
+
+
+def _bash(script, env, **kw):
+    return subprocess.run(["bash", "-c", script], capture_output=True, text=True, env=dict(env, **kw), timeout=120)
+
+
+def _src(env, call, **kw):   # source the launcher's functions only (no stage runs), then call one
+    return _bash(f'LAUNCH_3090_SOURCE_ONLY=1 source "{LAUNCHER}" && {call}', env, **kw)
+
+
+BUSY = "2508, /usr/bin/kwin_wayland\n4242, /home/x/.venv/bin/python3\n777, /usr/bin/ollama"
+
+
+def test_launcher_refuses_s3_a3_while_another_gpu_process_runs(tmp_path):
+    """Item 5: busy_refusal exits 13 and prints the PIDs of python/cuda/llama/ollama/vllm processes (not desktop apps);
+    WAIT_BUSY_OK=1 allows the old queued-waitfree behaviour; a free card passes."""
+    env = _stubs(tmp_path, BUSY)
+    r = _src(env, "busy_refusal")
+    assert r.returncode == 13 and "PIDs: 4242 777" in r.stdout and "2508" not in r.stdout.split("PIDs:")[1].split("\n")[0]
+    assert _src(env, "busy_refusal", WAIT_BUSY_OK="1").returncode == 0
+    free = _stubs(tmp_path / "f", "2508, /usr/bin/kwin_wayland\n3170, /usr/lib/vesktop/vesktop --type=gpu-process")
+    assert _src(free, "busy_refusal").returncode == 0
+
+
+def test_launcher_a3_used_marker_survives_a_loop_kernel_choice(tmp_path):
+    """Item 4: A3_USED (and pre_a3_* / teacher_on_train.stale_*) make any fla run need S3_A3=1; KERNEL_CHOICE=loop
+    rewrites KERNEL (dropping its s3_rule=A3 line) but never the marker, so an fla run without S3_A3 is still refused."""
+    env = _stubs(tmp_path, "")
+    run = tmp_path / "run"
+    (run / "parity").mkdir(parents=True)
+    assert _src(env, "a3_used_marker").returncode != 0
+    for mk in ("A3_USED", "parity/pre_a3_20261128T010101", "parity/teacher_on_train.stale_20261128T010101.json"):
+        p = run / mk
+        (p.mkdir() if "pre_a3" in mk else p.write_text("x"))
+        assert _src(env, "a3_used_marker").returncode == 0, mk
+        (shutil.rmtree(p) if p.is_dir() else p.unlink())
+    # the re-roll: A3 was used, then the loop choice rewrites KERNEL, then fla without S3_A3
+    (run / "A3_USED").write_text("a3_used=now\n")
+    (run / "KERNEL").write_text("kernel=fla\ns3_rule=A3 (six seeds)\n")
+    assert _bash(f'bash "{LAUNCHER}" kernel', env, KERNEL_CHOICE="loop").returncode == 0
+    assert "s3_rule" not in (run / "KERNEL").read_text() and (run / "A3_USED").read_text() == "a3_used=now\n"
+    r = _bash(f'bash "{LAUNCHER}" kernel', env)
+    assert r.returncode == 12 and "A3 has been used" in r.stdout
+    r = _bash(f'bash "{LAUNCHER}" kernel', env, WKV_DTYPE="bf16")
+    assert r.returncode == 12 and not (tmp_path / "queued.txt").exists()
+    assert not (run / "PARITY_OK").exists()
+
+
+def test_launcher_a3_kernel_stage_needs_smoke_and_free_card_then_marks_a3_used(tmp_path):
+    """Items 4-6 end to end with a stub queue and a stub nvidia-smi: S3_A3=1 is refused without a valid a3smoke
+    (exit 14) and on a busy card (exit 13, nothing written); with both satisfied the stub queue gets one job that
+    waits for a free card, runs the A3 test and a3ok, and A3_USED is written. WAIT_BUSY_OK=1 lets a busy card queue."""
+    if not os.path.isdir(os.path.join(FLA_LIB_DEFAULT, "fla")):
+        pytest.skip("fla-core install not present on this host")
+    env = _stubs(tmp_path, BUSY)
+    run = tmp_path / "run"
+    r = _bash(f'bash "{LAUNCHER}" kernel', env, S3_A3="1", WKV_DTYPE="bf16")
+    assert r.returncode == 14 and "a3smoke" in r.stdout and not (run / "A3_USED").exists()
+    ch = _src(env, "code_hash").stdout.strip()
+    (run / "a3smoke").mkdir(parents=True)
+    (run / "a3smoke" / "SMOKE_OK").write_text(f"code={ch}\npassed=now\n")
+    r = _bash(f'bash "{LAUNCHER}" kernel', env, S3_A3="1", WKV_DTYPE="bf16")
+    assert r.returncode == 13 and "4242" in r.stdout
+    assert not (run / "A3_USED").exists() and not (run / "KERNEL").exists() and not (tmp_path / "queued.txt").exists()
+    (run / "a3smoke" / "SMOKE_OK").write_text("code=stale\n")          # a smoke for other code is not a smoke
+    assert _bash(f'bash "{LAUNCHER}" kernel', env, S3_A3="1", WAIT_BUSY_OK="1").returncode == 14
+    (run / "a3smoke" / "SMOKE_OK").write_text(f"code={ch}\n")
+    r = _bash(f'bash "{LAUNCHER}" kernel', env, S3_A3="1", WKV_DTYPE="bf16", WAIT_BUSY_OK="1")
+    assert r.returncode == 0, r.stdout + r.stderr
+    q = (tmp_path / "queued.txt").read_text()
+    assert "waitfree" in q and "BRAIN_S3_A3=1" in q and "launch_3090.sh a3ok" in q and "PARITY_OK" in q
+    assert (run / "A3_USED").exists() and "s3_rule=A3" in (run / "KERNEL").read_text()
+
+
+def test_launcher_a3smoke_stage_is_separate_and_refused_on_a_busy_card(tmp_path):
+    """Item 6: the a3smoke stage runs only the smoke selectors, with BRAIN_PARITY_OUT=<out>/a3smoke, never touches
+    parity/, KERNEL, PARITY_OK or A3_USED; it is refused (13) while another GPU process runs."""
+    if not os.path.isdir(os.path.join(FLA_LIB_DEFAULT, "fla")):
+        pytest.skip("fla-core install not present on this host")
+    env = _stubs(tmp_path, BUSY)
+    r = _bash(f'bash "{LAUNCHER}" a3smoke', env)
+    assert r.returncode == 13 and not (tmp_path / "queued.txt").exists()
+    env = _stubs(tmp_path / "f", "2508, /usr/bin/kwin_wayland")
+    r = _bash(f'bash "{LAUNCHER}" a3smoke', env)
+    assert r.returncode == 0, r.stdout + r.stderr
+    q = (tmp_path / "f" / "queued.txt").read_text()
+    run = tmp_path / "f" / "run"
+    assert "BRAIN_S3_A3_SMOKE=1" in q and f"BRAIN_PARITY_OUT={run}/a3smoke " in q and "SMOKE_OK" in q \
+        and "training_run_teacher or kernel_bias_per_layer" in q and "PARITY_OK" not in q and "/parity" not in q
+    assert not any((run / n).exists() for n in ("KERNEL", "PARITY_OK", "A3_USED", "parity"))
+
+
+def test_launcher_a3_state_and_a3ok_need_the_per_layer_check(tmp_path):
+    """Item 2: an A3 record whose S3 passed but whose per-layer check failed reads as `fail` (final, refused on a rerun)
+    and a3ok refuses it; an A3 pass with a passing check is `pass` and a3ok exits 0."""
+    env = _stubs(tmp_path, "")
+    f = tmp_path / "t.json"
+    rec = {"amendment": "A3", "s3_a3": {"decision": "pass", "pass": True}, "kernel_bias": {"fails": []}}
+    f.write_text(json.dumps(rec))
+    assert _src(env, f'a3_state "{f}"').stdout.strip() == "pass"
+    (tmp_path / "run" / "parity").mkdir(parents=True)
+    (tmp_path / "run" / "parity" / "teacher_on_train.json").write_text(json.dumps(rec))
+    assert _bash(f'bash "{LAUNCHER}" a3ok', env).returncode == 0
+    rec["kernel_bias"] = {"fails": ["fla_fp32: max |slope| 0.00029 > 1e-05"]}
+    f.write_text(json.dumps(rec))
+    (tmp_path / "run" / "parity" / "teacher_on_train.json").write_text(json.dumps(rec))
+    assert _src(env, f'a3_state "{f}"').stdout.strip() == "fail"
+    assert _bash(f'bash "{LAUNCHER}" a3ok', env).returncode == 1
+    del rec["kernel_bias"]
+    (tmp_path / "run" / "parity" / "teacher_on_train.json").write_text(json.dumps(rec))
+    assert _bash(f'bash "{LAUNCHER}" a3ok', env).returncode == 1       # no record of the check is not a pass
