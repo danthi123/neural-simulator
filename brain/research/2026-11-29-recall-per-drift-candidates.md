@@ -105,3 +105,14 @@ candidates must change what a fact costs (where it is written), not how the guar
 own surprise at it (pow: s^p; top: the q most surprising tokens), rescaled to the plain norm. Local smoke (s7): the 12
 deltas' common_share 0.88 -> 0.46 (top10) / 0.69 (pow1), pairwise cos 0.75 -> 0.14 / 0.43; the gate picks " Pixel",
 " tea". Unit t10 g 0.25: 0/12 at heldout_kl_dev 0.006 (far less drift per norm), so the grid runs g 0.5-2.
+
+## Result 4: surprise-gated encoding (EXPLORE, 11-29 22:59 UTC; `results/explore_surprise_gate_01b/explore_table.md`)
+- The gate makes episodes differ (smoke: common_share 0.877 -> 0.460 at top 10%) and lifts standing-state recall from 0 to
+  1-2 of 12, but far below the weight line: t10 gain 1 recalls 1 at held-out KL 0.084 (11.8 per unit KL), t10 gain 2
+  recalls 2 at 0.44, p2 gain 1 recalls 2 at 0.26; gradient_rank recalls 9-10 at 0.17-0.18 (about 52 per unit KL).
+- On the weight path, surprise-weighted replay (r5_sur1) recalls 11 and 10 at held-out 0.256/0.246 (41-43 per unit KL):
+  below the line, like the hippocampal-advantage weighting.
+- Read: making the writes distinct is necessary but not enough; a single superposed recurrent state holds very few
+  facts at 0.1B (cross-talk), about 5x less recall per unit drift than adapter weights. Weight storage stays the most
+  efficient form found. Four studies and 15 levers now bound the problem; the next step is the rescope of the 12-12
+  gate and of the sleep-consolidation design with all of this in hand (after the 12-01 usage reset).

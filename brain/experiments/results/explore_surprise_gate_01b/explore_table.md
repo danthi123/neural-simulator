@@ -1,0 +1,32 @@
+# EXPLORE explore_surprise_gate_01b
+
+Question: Does gating each token's hippocampal write by the cortex's own surprise make the 12 stored episodes differ (lower common_share) and lift standing-state recall above the weight-change recall-per-drift line at 0.1B?
+
+EXPLORE: a map, no prereg, pick rule or verdict; 23/24 jobs done; commit ce47e70ae05f, brain/ tree 119a183b259d; smoke memcap 3 GB. Numbers only; read them, then decide the next step.
+
+| variant | seed | arm | recall/12 | false_recall | paraphrase | generic_kl | heldout_kl_dev | recall_per_heldout_kl | recall_per_generic_kl | answer_logprob | answer_top10 | adapter_norm | backwards | ss_gain | ss_combine | ss_layers | standing_norm | common_share | pairwise_cos | seconds | gate | gate_surprise_mean | gate_top_tokens | sur_power | job | params |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ns_ref | 7 | no_sleep | 0 | 0 | 0 | 0 | 0 |  |  | -14.8 | 0 | 0 |  |  |  |  |  |  |  | 36.7 |  |  |  |  | done | `--arms no_sleep` |
+| ns_ref | 8 | no_sleep | 0 | 0 | 0 | 0 | 0 |  |  | -14.8 | 0 | 0 |  |  |  |  |  |  |  | 31.1 |  |  |  |  | done | `--arms no_sleep` |
+| r15_ref | 7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | failed: rc=137 (memcap 3 GB: OOM kill or kill -9; not retried) | `--arms gradient_rank --grad-rank-lr 1.5e-5` |
+| r15_ref | 8 | gradient_rank | 8 | 3 | 1 | 0.04299 | 0.1501 | 53.31 | 186.1 | -13.4 | 0 | 13.07 | 240 |  |  |  |  |  |  | 204.6 |  |  |  |  | done | `--arms gradient_rank --grad-rank-lr 1.5e-5` |
+| r5_ref | 7 | gradient_rank | 10 | 2 | 6 | 0.05097 | 0.1835 | 54.48 | 196.2 | -14.16 | 0 | 22.43 | 240 |  |  |  |  |  |  | 201.2 |  |  |  |  | done | `--arms gradient_rank` |
+| r5_ref | 8 | gradient_rank | 9 | 3 | 5 | 0.04478 | 0.1734 | 51.9 | 201 | -13.18 | 0 | 21.65 | 240 |  |  |  |  |  |  | 187.3 |  |  |  |  | done | `--arms gradient_rank` |
+| ung_m025 | 7 | standing | 0 | 0 | 0 | 0.1176 | 0.1801 | 0 | 0 | -13.25 | 0 | 0 | 0 | 0.25 | mean | all | 35.87 | 0.8775 | 0.7496 | 26.6 |  |  |  |  | done | `--arms standing --ss-gain 0.25` |
+| ung_m025 | 8 | standing | 0 | 0 | 0 | 0.1176 | 0.1801 | 0 | 0 | -13.25 | 0 | 0 | 0 | 0.25 | mean | all | 35.87 | 0.8775 | 0.7496 | 22.8 |  |  |  |  | done | `--arms standing --ss-gain 0.25` |
+| t10_m05 | 7 | standing | 0 | 0 | 1 | 0.01365 | 0.02266 | 0 | 0 | -13.59 | 0 | 0 | 0 | 0.5 | mean | all | 37.62 | 0.4601 | 0.1408 | 32.4 | ['top', 0.1] | 3.121 | [' Pixel', '.', ' called'] |  | done | `--arms standing --ss-gain 0.5 --ss-gate top --ss-gate-x 0.1` |
+| t10_m05 | 8 | standing | 0 | 0 | 1 | 0.01365 | 0.02266 | 0 | 0 | -13.59 | 0 | 0 | 0 | 0.5 | mean | all | 37.62 | 0.4601 | 0.1408 | 37 | ['top', 0.1] | 3.121 | [' Pixel', '.', ' called'] |  | done | `--arms standing --ss-gain 0.5 --ss-gate top --ss-gate-x 0.1` |
+| t10_m1 | 7 | standing | 1 | 0 | 1 | 0.04857 | 0.08449 | 11.84 | 20.59 | -12.36 | 0 | 0 | 0 | 1 | mean | all | 75.23 | 0.4601 | 0.1408 | 28.7 | ['top', 0.1] | 3.121 | [' Pixel', '.', ' called'] |  | done | `--arms standing --ss-gain 1 --ss-gate top --ss-gate-x 0.1` |
+| t10_m1 | 8 | standing | 1 | 0 | 1 | 0.04857 | 0.08449 | 11.84 | 20.59 | -12.36 | 0 | 0 | 0 | 1 | mean | all | 75.23 | 0.4601 | 0.1408 | 29.8 | ['top', 0.1] | 3.121 | [' Pixel', '.', ' called'] |  | done | `--arms standing --ss-gain 1 --ss-gate top --ss-gate-x 0.1` |
+| t10_m2 | 7 | standing | 2 | 1 | 1 | 0.2395 | 0.4429 | 4.52 | 8.35 | -10.88 | 1 | 0 | 0 | 2 | mean | all | 150.5 | 0.4601 | 0.1408 | 31.1 | ['top', 0.1] | 3.121 | [' Pixel', '.', ' called'] |  | done | `--arms standing --ss-gain 2 --ss-gate top --ss-gate-x 0.1` |
+| t10_m2 | 8 | standing | 2 | 1 | 1 | 0.2395 | 0.4429 | 4.52 | 8.35 | -10.88 | 1 | 0 | 0 | 2 | mean | all | 150.5 | 0.4601 | 0.1408 | 26.5 | ['top', 0.1] | 3.121 | [' Pixel', '.', ' called'] |  | done | `--arms standing --ss-gain 2 --ss-gate top --ss-gate-x 0.1` |
+| t25_m1 | 7 | standing | 1 | 0 | 1 | 0.1127 | 0.1743 | 5.74 | 8.87 | -12.3 | 0 | 0 | 0 | 1 | mean | all | 97.06 | 0.5936 | 0.2943 | 26.5 | ['top', 0.25] | 3.121 | [' My', ' Pixel', ' called'] |  | done | `--arms standing --ss-gain 1 --ss-gate top --ss-gate-x 0.25` |
+| t25_m1 | 8 | standing | 1 | 0 | 1 | 0.1127 | 0.1743 | 5.74 | 8.87 | -12.3 | 0 | 0 | 0 | 1 | mean | all | 97.06 | 0.5936 | 0.2943 | 27.2 | ['top', 0.25] | 3.121 | [' My', ' Pixel', ' called'] |  | done | `--arms standing --ss-gain 1 --ss-gate top --ss-gate-x 0.25` |
+| p1_m1 | 7 | standing | 1 | 0 | 1 | 0.2664 | 0.4643 | 2.15 | 3.75 | -11.5 | 0 | 0 | 0 | 1 | mean | all | 113.3 | 0.6931 | 0.4343 | 30.8 | ['pow', 1.0] | 3.121 | [' Pixel', ' called', ' My'] |  | done | `--arms standing --ss-gain 1 --ss-gate pow --ss-gate-x 1` |
+| p1_m1 | 8 | standing | 1 | 0 | 1 | 0.2664 | 0.4643 | 2.15 | 3.75 | -11.5 | 0 | 0 | 0 | 1 | mean | all | 113.3 | 0.6931 | 0.4343 | 26.1 | ['pow', 1.0] | 3.121 | [' Pixel', ' called', ' My'] |  | done | `--arms standing --ss-gain 1 --ss-gate pow --ss-gate-x 1` |
+| p1_m2 | 7 | standing | 2 | 0 | 2 | 0.7781 | 1.289 | 1.55 | 2.57 | -10.27 | 0 | 0 | 0 | 2 | mean | all | 226.7 | 0.6931 | 0.4343 | 26.7 | ['pow', 1.0] | 3.121 | [' Pixel', ' called', ' My'] |  | done | `--arms standing --ss-gain 2 --ss-gate pow --ss-gate-x 1` |
+| p1_m2 | 8 | standing | 2 | 0 | 2 | 0.7781 | 1.289 | 1.55 | 2.57 | -10.27 | 0 | 0 | 0 | 2 | mean | all | 226.7 | 0.6931 | 0.4343 | 25.8 | ['pow', 1.0] | 3.121 | [' Pixel', ' called', ' My'] |  | done | `--arms standing --ss-gain 2 --ss-gate pow --ss-gate-x 1` |
+| p2_m1 | 7 | standing | 2 | 0 | 1 | 0.1466 | 0.256 | 7.81 | 13.65 | -11.76 | 0 | 0 | 0 | 1 | mean | all | 101.8 | 0.6227 | 0.3335 | 27.4 | ['pow', 2.0] | 3.121 | [' Pixel', ' called', ' My'] |  | done | `--arms standing --ss-gain 1 --ss-gate pow --ss-gate-x 2` |
+| p2_m1 | 8 | standing | 2 | 0 | 1 | 0.1466 | 0.256 | 7.81 | 13.65 | -11.76 | 0 | 0 | 0 | 1 | mean | all | 101.8 | 0.6227 | 0.3335 | 31.1 | ['pow', 2.0] | 3.121 | [' Pixel', ' called', ' My'] |  | done | `--arms standing --ss-gain 1 --ss-gate pow --ss-gate-x 2` |
+| r5_sur1 | 7 | gradient_rank | 11 | 3 | 7 | 0.08197 | 0.256 | 42.97 | 134.2 | -14.48 | 0 | 23.56 | 240 |  |  |  |  |  |  | 202.8 |  |  |  | 1 | done | `--arms gradient_rank --sur-power 1` |
+| r5_sur1 | 8 | gradient_rank | 10 | 3 | 5 | 0.07665 | 0.2458 | 40.68 | 130.5 | -13.45 | 0 | 23.01 | 240 |  |  |  |  |  |  | 193.6 |  |  |  | 1 | done | `--arms gradient_rank --sur-power 1` |
