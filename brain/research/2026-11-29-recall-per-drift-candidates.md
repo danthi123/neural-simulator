@@ -87,3 +87,15 @@ candidates must change what a fact costs (where it is written), not how the guar
   weighting, allocation and a 4x scale step. Read: storing facts as weight changes in the shared cortex costs drift about
   in proportion, whatever the method. Next: store in the cortex's own matrix memory (the recurrent state the question
   already reads; translation S1a's DELTA write gave +7 with no weight change), measured on the same recall/drift axes.
+
+## Result 3: standing state from superposed reinstatement (EXPLORE, 11-29, `results/explore_standing_state_01b/`)
+- Recall 0 of 12 at every gain up to held-out KL 0.18 (where gradient_rank recalls 9-10); 1 of 12 at 0.53 and 1.09. Zero
+  backward passes, as designed. (r15_ref s7 hit the 3 GB smoke-set memcap: rc 137, not retried; the other references
+  reproduce the earlier line.)
+- Why: the 12 reinstatement deltas share one component (common_share 0.88, mean pairwise cosine 0.75). A linear sum of
+  deltas is n x their mean, so the standing state carries the shared part only; the fact-specific parts sum to zero, so
+  "centring" cannot help a linear superposition. The +7 of translation S1a came from reinstating ONE right episode.
+- Two findings point at the telling frame: the same frame dominates both the reinstatement deltas (88% shared) and, per
+  the candidates note, much of the weight update ("Okay, I'll remember that."). Next lever (to design after the 12-01
+  reset): encode at storage only what the telling added beyond the cortex's own prediction (surprise-gated hippocampal
+  write), so episodes differ in what they write; test it in the state path (content-addressed keys) before weights.
