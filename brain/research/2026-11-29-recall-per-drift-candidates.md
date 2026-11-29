@@ -62,3 +62,17 @@ r5_cyc4, r5_cyc4_stop. Dreams: r5_dream0, r5_dream80, r15_dream80. Combinations:
 r5_all. Read: above the line = more recall than the references at its own heldout_kl_dev (and generic_kl). Next: the variant
 furthest above goes to six seeds against r5 and r15 and to the weekly transcript. Nothing above: these three methods do
 not move recall per drift at 0.1B; try candidate 4, then judge against the form limit and 0.4B.
+
+## Result (EXPLORE, 11-29 05:15 UTC, 32/32 jobs, seeds 7 and 8; `results/explore_recall_drift_01b/explore_table.md`)
+Reference line (gradient_rank lr 1.5e-5 / 3e-5 / 5e-5): recall 6,8 / 9,8 / 10,9 at held-out KL 0.136-0.184, recall per
+held-out KL 44-60. 12 items, 2 seeds: differences under about 2 items are noise.
+- Hippocampal advantage: on or below the line for gradient_rank (adv1 11,10 at held-out 0.23/0.22, per-KL 45-48). It lifts
+  the plain gradient arm onto the line (g_adv2 7,9 at 0.157/0.131 vs g_ref 3,6 at 0.12), not above it.
+- Consolidation-gated cycles: on the line; the stop threshold never fired (240 steps run).
+- Day-residue dreams: dreamt once by the pretrained cortex (r5_dream0) gives 8,9 at held-out 0.122/0.125 (per-KL 65-72,
+  the only cells above the line) but generic KL rises to 0.053/0.064 (r5_ref 0.051/0.045). Re-dreaming (dream80) is worse
+  on both. Read: the guard protects what it is applied to; moving guard mass to day-like texts trades conversational drift
+  for generic drift. A reallocation, not more recall per total drift.
+- Combinations: no gain (r5_all 4,8).
+So none of the three moves the recall-per-drift line; the one shift (dreams) moves drift between kinds of text. Next
+candidates must change what a fact costs (where it is written), not how the guard or the replay is scheduled.
