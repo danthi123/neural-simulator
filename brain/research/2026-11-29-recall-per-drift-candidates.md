@@ -76,3 +76,14 @@ held-out KL 44-60. 12 items, 2 seeds: differences under about 2 items are noise.
 - Combinations: no gain (r5_all 4,8).
 So none of the three moves the recall-per-drift line; the one shift (dreams) moves drift between kinds of text. Next
 candidates must change what a fact costs (where it is written), not how the guard or the replay is scheduled.
+
+## Result 2: where written (EXPLORE, 11-29 06:25 UTC, 32/32; `results/explore_where_written_01b/explore_table.md`)
+- Engram allocation is worse: concentrating each episode into its k most excitable rank units raises drift and lowers
+  recall (r5_k4 recall 5,3 at held-out KL 0.30/0.36; r5_k2 3,3 at 0.37/0.35; locks worse still; r10_k4 5,7 at 0.41/0.39)
+  against the dense line (r5 10,9 at 0.18/0.17). Fewer units carry bigger per-unit changes.
+- Scale 0.1B -> 0.4B barely moves the line: 0.4B gradient 5,6 at 0.106/0.109; gradient_rank 3e-5 4,7 at 0.14/0.13;
+  5e-5 7,9 at 0.15/0.13 (0.1B: 3,6 at 0.12; 9,8 at 0.15/0.16; 10,9 at 0.18/0.17).
+- Three studies, eleven levers: the recall-per-drift line holds across parameterisation, schedule, guard, token
+  weighting, allocation and a 4x scale step. Read: storing facts as weight changes in the shared cortex costs drift about
+  in proportion, whatever the method. Next: store in the cortex's own matrix memory (the recurrent state the question
+  already reads; translation S1a's DELTA write gave +7 with no weight change), measured on the same recall/drift axes.
