@@ -8,3 +8,14 @@
 - lr or steps close the gap (g_lr1.5e-3 or g_steps480 reaches about 10): plain is just under-trained. Next, retune the default sleep lr and steps, not the form, checking KL against the cap.
 - The scale of fixed B decides it (r_bfan far below r_ref, but r_bfan_lr5e-4 recovers): the effective step size matters. Next, normalise the per-factor step, then redo the line above.
 - None separates (seed 8 contradicts seed 7, or everything is close to 3): the 10/12 was seed luck. Next, stop here and do not build on the rank form.
+
+## Result (EXPLORE, 11-29 01:46 UTC, 26/26 jobs, seeds 7 and 8, `results/explore_store_form_01b/explore_table.md`)
+- The 10/12 is mostly update size, not a better storage form. At matched drift the arms are close: gradient_rank at
+  lr 1.5e-5 recalls 6 and 8 (generic KL 0.038/0.043, held-out 0.136/0.150) against plain gradient 3 and 6 (0.032/0.037,
+  0.122/0.120) and plain gradient with 480 steps 4 and 8 (0.037/0.031). The reference gradient_rank (10 and 9) pays about
+  40% more drift (generic 0.051/0.045, held-out 0.18/0.17).
+- Scale of the fixed output factor B decides it: small B at lr 5e-5 recalls 2 and 2; small B at lr 5e-4 recalls 8 and 8.
+  Learning B or not changes nothing (r_learnB 11, 9). The exact transpose of the plain arm recalls 5 and 8 (plain 3, 6).
+- Plain gradient cannot be pushed by lr: 1.5e-3 recalls 5 and 1 with held-out KL 0.69. Seed noise is large (12 items).
+- So the wall is a recall-versus-drift trade-off: storing a fact moves general language about as much as it stores the
+  fact. The next question is how to store more recall per unit of drift, not which learning rule.
