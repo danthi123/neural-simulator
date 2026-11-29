@@ -22,6 +22,16 @@ reproduces brain.sleep.sleep's losses exactly (tested).
    pretrained cortex's reading of each dream joins the keep set. dream_every E > 0: every E steps the dreams are
    re-dreamt by the CURRENT (changed) cortex, so the keep KL lands on what the night's changes make the brain say
    (Crick-Mitchison reverse learning); E = 0 dreams once, pretrained.
+4. alloc_k k > 0 (engram allocation; EXPLORE explore_where_written_01b, candidate 4 of the note). Each adapter (per
+   layer, key and value) has r = 8 rank units (column j of A, row j of B). The first time an episode is replayed, the
+   CURRENT cortex reads it and each unit's excitability on that context is the norm of the replay-CE gradient on its
+   learned factors (A[:, j], and B[j] where B learns): how strongly the episode drives that unit. The episode is
+   allocated its k most excitable units per adapter and keeps them for the night; every later step on that episode
+   writes ONLY there (the gradient is masked before Adam and the Adam delta is masked after it, so no momentum leaks
+   into other units). Different facts land on different units (CREB-excitability allocation, Josselyn and Frankland
+   2018). alloc_lock L < 1 (consolidation lock): a unit already taken by another episode counts L x as excitable for
+   the next one and, if still chosen, takes that episode's update at L x the lr (allocated cells are briefly
+   inhibited for other memories; Rashid 2016). Read-out is unmasked: recall uses every unit, no episode id.
 The reinstated second reading is a host-arranged code-substitute (brain/PREREQUISITES.md, sleep consolidation)."""
 from __future__ import annotations
 
@@ -33,7 +43,7 @@ import torch.nn.functional as F
 DREAM_SEED_OFFSET = 31337
 DREAM_TOP_P = 0.7          # as brain/near_miss.py's sampled rewrites
 NEUTRAL = {"adv_power": 0.0, "cycles": 1, "stop_ce": 0.0, "dream_n": 0, "dream_len": 32, "dream_every": 0,
-           "dream_seed_tokens": 2}
+           "dream_seed_tokens": 2, "alloc_k": 0, "alloc_lock": 1.0}
 
 
 def check(opts):
@@ -51,6 +61,12 @@ def check(opts):
     if not o["dream_n"] and (o["dream_every"] or o["dream_len"] != NEUTRAL["dream_len"]
                              or o["dream_seed_tokens"] != NEUTRAL["dream_seed_tokens"]):
         bad.append("dream_every / dream_len / dream_seed_tokens need dream_n > 0")
+    if o["alloc_k"] < 0 or int(o["alloc_k"]) != o["alloc_k"]:
+        bad.append("alloc_k must be an int >= 0")
+    if not 0 < o["alloc_lock"] <= 1:
+        bad.append("alloc_lock must be in (0, 1]")
+    if o["alloc_lock"] != 1 and not o["alloc_k"]:
+        bad.append("alloc_lock needs alloc_k > 0")
     if bad:
         raise SystemExit("recall_drift switches: " + "; ".join(bad))
     return o
@@ -109,12 +125,57 @@ def dream(pc, state, seed_ids, n_tokens, gen):
     return out
 
 
+def unit_groups(plastic):
+    """[(name, r, [(Parameter, unit axis)])]: one group per adapter (layer x key/value); rank unit j = A[:, j] and B[j]."""
+    return [(f"{s}.{kv}", A[s].shape[1], [(A[s], 1), (B[s], 0)])
+            for s in plastic.A_k for kv, A, B in (("k", plastic.A_k, plastic.B_k), ("v", plastic.A_v, plastic.B_v))]
+
+
+def excitability(groups, replay):
+    """{group: (r,) tensor}: per rank unit, the norm of d replay / d (its learned factors) on this episode now."""
+    ps = [p for _, _, pl in groups for p, _ in pl if p.requires_grad]
+    gs = dict(zip(map(id, ps), torch.autograd.grad(replay, ps, retain_graph=True, allow_unused=True)))
+    out = {}
+    for name, r, pl in groups:
+        e = torch.zeros(r, dtype=torch.float64)
+        for p, ax in pl:
+            g = gs.get(id(p))
+            if g is not None:
+                e += g.detach().double().pow(2).sum(1 - ax).cpu()
+        out[name] = e.sqrt()
+    return out
+
+
+def allocate(exc, owner, j_ep, k, lock):
+    """{group: (r,) scale}: 1 on the k chosen units that are free or the episode's own, lock on chosen units another
+    episode holds, 0 elsewhere. Free chosen units become this episode's (owner updated in place)."""
+    scales = {}
+    for name, e in exc.items():
+        own = owner[name]
+        held = torch.tensor([o is not None and o != j_ep for o in own], dtype=torch.float64)
+        f = 1.0 - held * (1.0 - lock)
+        idx = torch.argsort(e * f, descending=True, stable=True)[:k]
+        sc = torch.zeros_like(e)
+        sc[idx] = f[idx]
+        for j in idx.tolist():
+            if own[j] is None:
+                own[j] = j_ep
+        scales[name] = sc
+    return scales
+
+
+def _jaccard(a, b):
+    return len(a & b) / len(a | b) if a | b else 0.0
+
+
 def night(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weight=1.0, seed=0, log=None, info=None,
-          adv_power=0.0, cycles=1, stop_ce=0.0, dream_n=0, dream_len=32, dream_every=0, dream_seed_tokens=2):
+          adv_power=0.0, cycles=1, stop_ce=0.0, dream_n=0, dream_len=32, dream_every=0, dream_seed_tokens=2,
+          alloc_k=0, alloc_lock=1.0):
     """brain.sleep.sleep's loop (same RNG draws: one episode by weight, one keep text, per step) with the switches.
     episodes: (text, strength); generic: keep texts (str). Returns per-step (replay, keep); `info` gets the record."""
     o = check(dict(adv_power=adv_power, cycles=cycles, stop_ce=stop_ce, dream_n=dream_n, dream_len=dream_len,
-                   dream_every=dream_every, dream_seed_tokens=dream_seed_tokens))
+                   dream_every=dream_every, dream_seed_tokens=dream_seed_tokens, alloc_k=alloc_k,
+                   alloc_lock=alloc_lock))
     if any(not isinstance(g, str) for g in generic):
         raise NotImplementedError("recall_drift.night: keep texts must be str")
     rng = random.Random(seed)
@@ -158,6 +219,11 @@ def night(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
             plastic.enabled = was
     bounds = {round(steps * k / o["cycles"]) for k in range(o["cycles"])} if o["cycles"] > 1 else set()
     weights, pri_log, stopped = list(strength), [], None
+    groups = unit_groups(plastic) if o["alloc_k"] else None
+    if groups and any(o["alloc_k"] > r for _, r, _ in groups):
+        raise SystemExit(f"alloc_k {o['alloc_k']} > the adapters' rank {min(r for _, r, _ in groups)}")
+    owner = {name: [None] * r for name, r, _ in groups} if groups else None
+    alloc = {}                                          # episode -> {group: (r,) scale}, fixed at its first replay
     losses = []
     for step in range(steps):
         if step in bounds:
@@ -178,6 +244,8 @@ def night(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
             replay = F.cross_entropy(logits[:-1], tgt)
         else:
             replay = (w_rep[j_ep].to(logits.device) * F.cross_entropy(logits[:-1], tgt, reduction="none")).mean()
+        if groups is not None and j_ep not in alloc:    # encoding into cortex: the episode's units, chosen now
+            alloc[j_ep] = allocate(excitability(groups, replay), owner, j_ep, o["alloc_k"], o["alloc_lock"])
         pool_ids, pool_ref = gen_ids + dreams, ref + d_ref
         j = rng.randrange(len(pool_ids))
         g_logits, _ = plastic(pool_ids[j], base_state)
@@ -185,7 +253,23 @@ def night(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
         loss = replay + kl_weight * keep
         opt.zero_grad()
         loss.backward()
-        opt.step()
+        if groups is None:
+            opt.step()
+        else:                                           # write only into this episode's units
+            sc = alloc[j_ep]
+            masked = []
+            for name, _, pl in groups:
+                for p, ax in pl:
+                    if p.requires_grad:
+                        m = sc[name][None, :] if ax == 1 else sc[name][:, None]
+                        m = m.to(p.device, p.dtype)
+                        if p.grad is not None:
+                            p.grad.mul_((m > 0).to(p.dtype))
+                        masked.append((p, m, p.detach().clone()))
+            opt.step()
+            with torch.no_grad():
+                for p, m, old in masked:
+                    p.copy_(old + m * (p - old))
         losses.append((float(replay), float(keep)))
         if log and step % 20 == 0:
             log(f"sleep step {step}: replay {float(replay):.3f} keep {float(keep):.4f}")
@@ -199,6 +283,13 @@ def night(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
         if pri_log:
             rec["priority_ce"] = pri_log
             rec["priority_end"] = [weighted_ce(plastic, base_state, ids, w) for ids, w in zip(ep_ids, w_pri)]
+        if groups is not None:
+            sets = {e: {(n, j) for n, v in a.items() for j in torch.nonzero(v).flatten().tolist()} for e, a in alloc.items()}
+            ee = sorted(sets)
+            pairs = [_jaccard(sets[a], sets[b]) for i, a in enumerate(ee) for b in ee[i + 1:]]
+            rec["alloc"] = {"episodes": len(alloc), "units_owned_share": sum(o_ is not None for v in owner.values()
+                                                                             for o_ in v) / sum(len(v) for v in owner.values()),
+                            "overlap": sum(pairs) / len(pairs) if pairs else None}
         if o["dream_n"]:
             rec.update(n_dreams=len(dreams), dream_regens=regens, dream_tokens=sum(len(d) for d in dreams),
                        dream_samples=dream_log)

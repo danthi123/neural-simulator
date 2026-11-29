@@ -1,0 +1,61 @@
+# EXPLORE (tools/engine/core.py status EXPLORE): a fast map, no prereg, pick or verdict; never chains.
+# Note: brain/research/2026-11-29-recall-per-drift-candidates.md (Result: no candidate beat the recall-per-drift line;
+# dreams only moved drift between text kinds; next: change what a fact costs, WHERE it is written). Two parts:
+# (A) candidate 4, engram allocation (--alloc-k k, brain/experiments/recall_drift.py; default OFF = brain.sleep.sleep):
+#   at an episode's first replay the current cortex reads it; each rank unit's excitability = the norm of the replay
+#   gradient on its factors; the episode keeps its k most excitable units (of 8 per adapter per layer) and every later
+#   step on it writes only there (gradient and Adam delta masked). --alloc-lock L: a unit another episode holds is L x as
+#   excitable and takes L x the lr. Read-out unmasked, no episode id.
+#   Closest prior methods and why they fall short here:
+#   - HAT (Serra 2018): learned task-level attention masks gated by a task id at train AND test; here per episode, set by
+#     the cortex's own excitability at encoding, and recall runs with every unit on (no id).
+#   - PackNet (Mallya 2018): train a task on all weights, then prune by magnitude and freeze; task-level and post hoc;
+#     here the units are chosen before the write, per episode, and stay plastic (the lock only damps them).
+#   - Sparse / expert routing (MoE, Switch): a trained router picks experts per token at READ time with a load-balance
+#     loss; here nothing routes the read, the choice is made once at write, from the episode's drive.
+# (B) the scale check: the same reference line (gradient_rank lr 1.5e-5 / 3e-5 / 5e-5, plain gradient) at 0.4B, to see
+#   whether recall per drift is a capacity limit (the line moves up at 0.4B) or a method limit (same recall per KL).
+# Read: (A) a variant helps only if it sits ABOVE the 0.1B line r15 -> r5 -> r10 (more recall at its own
+# heldout_kl_dev); alloc_overlap near 1 = the facts did not separate. (B) compare q_* recall_per_heldout_kl with r*.
+# Models: the spec model is 0.4B (the real smoke must size the memcap on the larger cortex); 0.1B variants pass
+# --model after {model} (argparse keeps the last).
+# Time (recorded pool CPU, 240 steps): 0.1B gradient_rank about 200 s (explore_recall_drift_01b); 0.4B gradient 560 s
+# (local_rule_v3_04b dev ref). alloc adds one extra backward per episode (12). 0.4B under 20 min, so all 3 lrs kept.
+# Memory: 0.4B peak 6.7-7.0 GB (local_rule_v3_04b / v3q_04b; memcap 11), 0.1B 2.9 GB. One cap for all jobs: 11.
+# The engine runs one job per node: 24 x 3.5 + 8 x 10 = 164 job-min / 3 nodes = about 55-65 min wall (dry-run prints 110
+# from the flat 10 min per job).
+name: explore_where_written_01b
+question: "Does writing each told fact into its own most excitable rank units (engram allocation) store more recall per unit of drift at 0.1B, and does the reference line move at 0.4B?"
+status: EXPLORE
+module: explore_where_written.py
+model: rwkv7-g1d-0.4b-20260210-ctx8192.pth
+smoke: {seed: 7, params: "--arms gradient_rank --steps 24 --alloc-k 2 --alloc-lock 0.1"}
+cmd: >-
+  D=$HOME/brain-lane/engine/data/explore_where_written_01b/{commit}/{job}; mkdir -p $D &&
+  "$PY" -u -m brain.experiments.three_factor_sleep run --model {model} --seed {seed} --device {device} {params}
+  --tag explore --dev-only --out-dir $D > $D/run.log 2>&1 && "$PY" -m tools.engine.bundle $D {out} --glob '*.json'
+vars: {m01: "--model $BRAIN_MODEL_DIR/rwkv7-g1d-0.1b-20260129-ctx8192.pth"}
+grid:
+  # (A) 0.1B references: the drift line (no switch), extended to lr 1e-4 so masked arms can be read at high lr
+  g_ref: "{m01} --arms gradient"
+  r15_ref: "{m01} --arms gradient_rank --grad-rank-lr 1.5e-5"
+  r5_ref: "{m01} --arms gradient_rank"
+  r10_ref: "{m01} --arms gradient_rank --grad-rank-lr 1e-4"
+  # (A) engram allocation: k of 8 units per adapter per episode, with or without the consolidation lock
+  r5_k4: "{m01} --arms gradient_rank --alloc-k 4"
+  r5_k2: "{m01} --arms gradient_rank --alloc-k 2"
+  r5_k4_lock: "{m01} --arms gradient_rank --alloc-k 4 --alloc-lock 0.1"
+  r5_k2_lock: "{m01} --arms gradient_rank --alloc-k 2 --alloc-lock 0.1"
+  r10_k4: "{m01} --arms gradient_rank --grad-rank-lr 1e-4 --alloc-k 4"            # fewer units move: same lr writes less
+  r10_k2_lock: "{m01} --arms gradient_rank --grad-rank-lr 1e-4 --alloc-k 2 --alloc-lock 0.1"
+  r15_k4: "{m01} --arms gradient_rank --grad-rank-lr 1.5e-5 --alloc-k 4"         # low-drift end
+  g_k4: "{m01} --arms gradient --alloc-k 4"                                      # plain form (A and B rows masked)
+  # (B) 0.4B reference line (spec model)
+  q_g_ref: "--arms gradient"
+  q_r15_ref: "--arms gradient_rank --grad-rank-lr 1.5e-5"
+  q_r3_ref: "--arms gradient_rank --grad-rank-lr 3e-5"
+  q_r5_ref: "--arms gradient_rank"
+seeds: [7, 8]                      # dev only
+memory_gb: 11                      # 0.4B peak 7.03 GB (local_rule_v3q_04b) -> ceil(1.3 x 7.03 + 1); the real smoke re-measures
+minutes_per_job: 10                # the 0.4B jobs (0.1B about 3.5)
+requires: [brain-lane/models/rwkv7-g1d-0.1b-20260129-ctx8192.pth]

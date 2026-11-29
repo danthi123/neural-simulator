@@ -859,8 +859,10 @@ def run_units(a, c, base, *, PROMPTS, GENERIC, build_arm_episodes, evaluate, sle
 
 EXPLORE_DEFAULTS = {"grad_freeze": "none", "rank_learn_b": False, "rank_b_init": "rank", "dev_only": False,
                     # recall per drift (brain/experiments/recall_drift.py; explore_recall_drift_01b)
-                    "adv_power": 0.0, "cycles": 1, "stop_ce": 0.0, "dream_n": 0, "dream_len": 32, "dream_every": 0}
-RD_KEYS = ("adv_power", "cycles", "stop_ce", "dream_n", "dream_len", "dream_every")
+                    "adv_power": 0.0, "cycles": 1, "stop_ce": 0.0, "dream_n": 0, "dream_len": 32, "dream_every": 0,
+                    # where it is written (engram allocation; explore_where_written_01b)
+                    "alloc_k": 0, "alloc_lock": 1.0}
+RD_KEYS = ("adv_power", "cycles", "stop_ce", "dream_n", "dream_len", "dream_every", "alloc_k", "alloc_lock")
 RD_ARMS = ("gradient", "gradient_rank")
 EXPLORE_ARM = {"grad_freeze": "gradient", "rank_learn_b": "gradient_rank", "rank_b_init": "gradient_rank"}
 
@@ -943,6 +945,10 @@ def main(argv=None):
     r.add_argument("--dream-n", type=int, default=0, help="day-residue dreams added to the keep set")
     r.add_argument("--dream-len", type=int, default=32, help="tokens per dream")
     r.add_argument("--dream-every", type=int, default=0, help="re-dream by the current cortex every N steps; 0 = once")
+    r.add_argument("--alloc-k", type=int, default=0,
+                   help="engram allocation: each episode writes only into its k most excitable rank units per adapter")
+    r.add_argument("--alloc-lock", type=float, default=1.0,
+                   help="with --alloc-k: a unit another episode holds is lock x as excitable and takes lock x the lr")
     p = sub.add_parser("pick")
     p.add_argument("--dir", required=True)
     p.add_argument("--ref-tag", default="ref")
