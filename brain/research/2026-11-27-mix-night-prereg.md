@@ -343,3 +343,9 @@ Rules, arms, margins, the noise floor and Amendments S1/S2 are unchanged. Code: 
 `det_record`, `--deterministic` in `mix_night_screen.py`; `tools/engine/specs/mix_night.yaml` passes `--deterministic` on
 cuda; `mix_night.py` pick check. Tests: `brain/tests/test_mix_night_screen.py` (switch sets the flags, units record them,
 the fallback names the op, cuda refuses without the switch, the key is a provenance key), `tests/test_engine.py`.
+
+## Result (2026-11-29 14:50 UTC, engine, RTX 3090, commit d6ebd36a): INCONCLUSIVE
+Registered rule outcome: candidates A1-A4 KILL-UNREAD, placebo UNREAD: real drift within twice the noise floor on too many
+seeds, so no candidate could be read (`results/mix_night_final/verdict.json`). About 1.5 days of the 3090 for no read: the
+screen was under-powered for the drift it chased. Under the 11-28 owner directive and the engine decision gate, a re-run is
+not queued; multi-night drift questions go to the EXPLORE tier first.

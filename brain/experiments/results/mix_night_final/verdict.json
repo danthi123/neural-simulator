@@ -1,0 +1,505 @@
+{
+ "verdict": "INCONCLUSIVE",
+ "candidates": {
+  "A1": "KILL-UNREAD",
+  "A2": "KILL-UNREAD",
+  "A3": "KILL-UNREAD",
+  "A4": "KILL-UNREAD"
+ },
+ "placebo": "UNREAD: real drift within twice the noise floor on too many seeds",
+ "score": {
+  "candidates": {
+   "A1": {
+    "status": "KILL-UNREAD",
+    "P1": false,
+    "P1b": false,
+    "P2": false,
+    "P3": true,
+    "mean_kl_x": 0.3468516666666666,
+    "mean_kl_a0": 0.28931900000000005,
+    "ratio": 1.1988554732550112,
+    "per_seed": {
+     "319": {
+      "kl_x": 0.332497,
+      "kl_a0": 0.281127,
+      "noise": 0.06452799999999997,
+      "noise_raw": 0.06452799999999997,
+      "p1_seed": false,
+      "p1b_seed": false,
+      "p2_seed": true,
+      "p2_unread": [],
+      "p3_seed": true
+     },
+     "320": {
+      "kl_x": 0.329975,
+      "kl_a0": 0.279366,
+      "noise": 0.03825299999999998,
+      "noise_raw": 0.03825299999999998,
+      "p1_seed": false,
+      "p1b_seed": false,
+      "p2_seed": false,
+      "p2_unread": [],
+      "p3_seed": true
+     },
+     "321": {
+      "kl_x": 0.378083,
+      "kl_a0": 0.307464,
+      "noise": 0.030410999999999966,
+      "noise_raw": 0.030410999999999966,
+      "p1_seed": false,
+      "p1b_seed": false,
+      "p2_seed": true,
+      "p2_unread": [],
+      "p3_seed": true
+     }
+    },
+    "p1_change_diag": {
+     "status": "UNREAD: A0's own drift within twice the noise floor on too many seeds",
+     "per_seed": {
+      "319": {
+       "d_a0": 0.011445000000000038,
+       "d_x": 0.06281500000000001,
+       "noise": 0.06452799999999997,
+       "readable": false
+      },
+      "320": {
+       "d_a0": 0.027571999999999985,
+       "d_x": 0.078181,
+       "noise": 0.03825299999999998,
+       "readable": false
+      },
+      "321": {
+       "d_a0": -0.005576999999999999,
+       "d_x": 0.06504199999999999,
+       "noise": 0.030410999999999966,
+       "readable": false
+      }
+     }
+    }
+   },
+   "A2": {
+    "status": "KILL-UNREAD",
+    "P1": false,
+    "P1b": false,
+    "P2": true,
+    "P3": true,
+    "mean_kl_x": 0.3316153333333333,
+    "mean_kl_a0": 0.28931900000000005,
+    "ratio": 1.1461927261373546,
+    "per_seed": {
+     "319": {
+      "kl_x": 0.310894,
+      "kl_a0": 0.281127,
+      "noise": 0.06452799999999997,
+      "noise_raw": 0.06452799999999997,
+      "p1_seed": false,
+      "p1b_seed": false,
+      "p2_seed": true,
+      "p2_unread": [],
+      "p3_seed": true
+     },
+     "320": {
+      "kl_x": 0.326318,
+      "kl_a0": 0.279366,
+      "noise": 0.03825299999999998,
+      "noise_raw": 0.03825299999999998,
+      "p1_seed": false,
+      "p1b_seed": false,
+      "p2_seed": true,
+      "p2_unread": [],
+      "p3_seed": true
+     },
+     "321": {
+      "kl_x": 0.357634,
+      "kl_a0": 0.307464,
+      "noise": 0.030410999999999966,
+      "noise_raw": 0.030410999999999966,
+      "p1_seed": false,
+      "p1b_seed": false,
+      "p2_seed": true,
+      "p2_unread": [],
+      "p3_seed": true
+     }
+    },
+    "p1_change_diag": {
+     "status": "UNREAD: A0's own drift within twice the noise floor on too many seeds",
+     "per_seed": {
+      "319": {
+       "d_a0": 0.011445000000000038,
+       "d_x": 0.041212000000000026,
+       "noise": 0.06452799999999997,
+       "readable": false
+      },
+      "320": {
+       "d_a0": 0.027571999999999985,
+       "d_x": 0.07452399999999998,
+       "noise": 0.03825299999999998,
+       "readable": false
+      },
+      "321": {
+       "d_a0": -0.005576999999999999,
+       "d_x": 0.044592999999999994,
+       "noise": 0.030410999999999966,
+       "readable": false
+      }
+     }
+    }
+   },
+   "A3": {
+    "status": "KILL-UNREAD",
+    "P1": false,
+    "P1b": false,
+    "P2": false,
+    "P3": true,
+    "mean_kl_x": 0.31729433333333334,
+    "mean_kl_a0": 0.28931900000000005,
+    "ratio": 1.096693730219354,
+    "per_seed": {
+     "319": {
+      "kl_x": 0.312527,
+      "kl_a0": 0.281127,
+      "noise": 0.06452799999999997,
+      "noise_raw": 0.06452799999999997,
+      "p1_seed": false,
+      "p1b_seed": false,
+      "p2_seed": true,
+      "p2_unread": [],
+      "p3_seed": true
+     },
+     "320": {
+      "kl_x": 0.276799,
+      "kl_a0": 0.279366,
+      "noise": 0.03825299999999998,
+      "noise_raw": 0.03825299999999998,
+      "p1_seed": false,
+      "p1b_seed": false,
+      "p2_seed": true,
+      "p2_unread": [],
+      "p3_seed": true
+     },
+     "321": {
+      "kl_x": 0.362557,
+      "kl_a0": 0.307464,
+      "noise": 0.030410999999999966,
+      "noise_raw": 0.030410999999999966,
+      "p1_seed": false,
+      "p1b_seed": false,
+      "p2_seed": false,
+      "p2_unread": [],
+      "p3_seed": true
+     }
+    },
+    "p1_change_diag": {
+     "status": "UNREAD: A0's own drift within twice the noise floor on too many seeds",
+     "per_seed": {
+      "319": {
+       "d_a0": 0.011445000000000038,
+       "d_x": 0.04284500000000002,
+       "noise": 0.06452799999999997,
+       "readable": false
+      },
+      "320": {
+       "d_a0": 0.027571999999999985,
+       "d_x": 0.025005,
+       "noise": 0.03825299999999998,
+       "readable": false
+      },
+      "321": {
+       "d_a0": -0.005576999999999999,
+       "d_x": 0.049516000000000004,
+       "noise": 0.030410999999999966,
+       "readable": false
+      }
+     }
+    }
+   },
+   "A4": {
+    "status": "KILL-UNREAD",
+    "P1": false,
+    "P1b": false,
+    "P2": true,
+    "P3": true,
+    "mean_kl_x": 0.260086,
+    "mean_kl_a0": 0.28931900000000005,
+    "ratio": 0.8989592802408413,
+    "per_seed": {
+     "319": {
+      "kl_x": 0.271189,
+      "kl_a0": 0.281127,
+      "noise": 0.06452799999999997,
+      "noise_raw": 0.06452799999999997,
+      "p1_seed": false,
+      "p1b_seed": false,
+      "p2_seed": true,
+      "p2_unread": [],
+      "p3_seed": true
+     },
+     "320": {
+      "kl_x": 0.227385,
+      "kl_a0": 0.279366,
+      "noise": 0.03825299999999998,
+      "noise_raw": 0.03825299999999998,
+      "p1_seed": false,
+      "p1b_seed": false,
+      "p2_seed": true,
+      "p2_unread": [],
+      "p3_seed": true
+     },
+     "321": {
+      "kl_x": 0.281684,
+      "kl_a0": 0.307464,
+      "noise": 0.030410999999999966,
+      "noise_raw": 0.030410999999999966,
+      "p1_seed": false,
+      "p1b_seed": false,
+      "p2_seed": true,
+      "p2_unread": [],
+      "p3_seed": true
+     }
+    },
+    "p1_change_diag": {
+     "status": "UNREAD: A0's own drift within twice the noise floor on too many seeds",
+     "per_seed": {
+      "319": {
+       "d_a0": 0.011445000000000038,
+       "d_x": 0.001507000000000036,
+       "noise": 0.06452799999999997,
+       "readable": false
+      },
+      "320": {
+       "d_a0": 0.027571999999999985,
+       "d_x": -0.024409000000000014,
+       "noise": 0.03825299999999998,
+       "readable": false
+      },
+      "321": {
+       "d_a0": -0.005576999999999999,
+       "d_x": -0.031357000000000024,
+       "noise": 0.030410999999999966,
+       "readable": false
+      }
+     }
+    }
+   }
+  },
+  "placebo": {
+   "status": "UNREAD: real drift within twice the noise floor on too many seeds",
+   "per_seed": {
+    "319": {
+     "d_real": 0.011445000000000038,
+     "d_self": 0.24797999999999998,
+     "d_foreign": -0.059256999999999976,
+     "noise": 0.06452799999999997,
+     "readable": false,
+     "self_over_real": 21.667103538663095,
+     "foreign_over_real": -5.177544779379622
+    },
+    "320": {
+     "d_real": 0.027571999999999985,
+     "d_self": 0.034947000000000006,
+     "d_foreign": -0.03128700000000001,
+     "noise": 0.03825299999999998,
+     "readable": false,
+     "self_over_real": 1.2674815029740325,
+     "foreign_over_real": -1.1347381401421741
+    },
+    "321": {
+     "d_real": -0.005576999999999999,
+     "d_self": 0.052732999999999974,
+     "d_foreign": -0.07043500000000003,
+     "noise": 0.030410999999999966,
+     "readable": false,
+     "self_over_real": -9.45544199390353,
+     "foreign_over_real": 12.629549937242253
+    }
+   }
+  },
+  "instrument": {
+   "determinism": {
+    "319": true,
+    "320": true,
+    "321": true
+   },
+   "k_sane": {
+    "A0L:s319": true,
+    "A0:s319": true,
+    "A0L:s320": true,
+    "A0:s320": true,
+    "A0L:s321": true,
+    "A0:s321": true
+   },
+   "k_sane_caveat": [],
+   "void": []
+  },
+  "provenance": [
+   "{\"commit\": \"d6ebd36ab611b8fb0a2c53ce9ff63d5c458fe949\", \"deterministic\": true, \"device\": \"cuda\", \"host\": \"dant123-wk\", \"model\": \"rwkv7-g1l-1.5b-20261031-ctx34304\", \"offframe_sha256\": \"b1a95684b8caeec1f6564493afa35a6cddc280d791f8466a2c73ccbc49e6f268\", \"precision\": \"fp32\", \"threads\": 12}"
+  ]
+ },
+ "lives_read": "3 of 3",
+ "rss_kb": {
+  "319": {
+   "A0": 4162832,
+   "A0L": 4161212,
+   "A0e": 4161500,
+   "A0k": 4161436,
+   "A0r": 4164516,
+   "A1": 4160948,
+   "A2": 4162944,
+   "A3": 4161684,
+   "A4": 4160712,
+   "A5f": 4160540,
+   "A5s": 4160376
+  },
+  "320": {
+   "A0": 4161668,
+   "A0L": 4163136,
+   "A0e": 4163892,
+   "A0k": 4163440,
+   "A0r": 4163844,
+   "A1": 4161700,
+   "A2": 4163440,
+   "A3": 4162948,
+   "A4": 4160684,
+   "A5f": 4161820,
+   "A5s": 4161140
+  },
+  "321": {
+   "A0": 4163092,
+   "A0L": 4162452,
+   "A0e": 4163384,
+   "A0k": 4160324,
+   "A0r": 4163840,
+   "A1": 4160844,
+   "A2": 4162440,
+   "A3": 4160460,
+   "A4": 4162600,
+   "A5f": 4160452,
+   "A5s": 4160584
+  }
+ },
+ "summary": "candidates {'A1': 'KILL-UNREAD', 'A2': 'KILL-UNREAD', 'A3': 'KILL-UNREAD', 'A4': 'KILL-UNREAD'}; placebo UNREAD: real drift within twice the noise floor on too many seeds",
+ "spec": "mix_night",
+ "question": "Does a REMIX/keep-coverage recipe change cut multi-night language drift on the K-P slept store?",
+ "prereg": "brain/research/2026-11-27-mix-night-prereg.md",
+ "pick": {
+  "step0": {
+   "319": {
+    "rss_by_arm_kb": {
+     "A0": 4162832,
+     "A0r": 4164516,
+     "A2": 4162944
+    },
+    "cap_gb": 7
+   },
+   "320": {
+    "rss_by_arm_kb": {
+     "A0": 4161668,
+     "A0r": 4163844,
+     "A2": 4162480
+    },
+    "cap_gb": 7
+   },
+   "321": {
+    "rss_by_arm_kb": {
+     "A0": 4163092,
+     "A0r": 4163840,
+     "A2": 4162440
+    },
+    "cap_gb": 7
+   }
+  },
+  "step0_min": 13.2,
+  "memcap": {
+   "319": 7,
+   "320": 7,
+   "321": 7
+  },
+  "six_memcap_gb": 21,
+  "params": "A0r A0L A0 A0e A0k A1 A2 A3 A4 A5s A5f"
+ },
+ "smoke": {
+  "peak_rss_gb": 3.970630645751953,
+  "wall_s": 839.59,
+  "memcap_gb": 7
+ },
+ "commit": "d6ebd36ab611b8fb0a2c53ce9ff63d5c458fe949",
+ "jobs": {
+  "smoke/smoke": "done",
+  "dev/step0_s319": "done",
+  "dev/step0_s320": "done",
+  "dev/step0_s321": "done",
+  "six/s319": "done",
+  "six/s320": "done",
+  "six/s321": "done"
+ },
+ "when": "2026-11-29 14:50Z",
+ "preconditions": [
+  {
+   "kind": "require",
+   "name": "commit and brain/ tree recorded",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "smoke rc 0",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "smoke measured peak RSS",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": "peak_rss_gb=3.970630645751953"
+  },
+  {
+   "kind": "require",
+   "name": "job dev/step0_s319 present and parsed",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "job dev/step0_s320 present and parsed",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": "dead"
+  },
+  {
+   "kind": "require",
+   "name": "job dev/step0_s321 present and parsed",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "job six/s319 present and parsed",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "job six/s320 present and parsed",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": "rc=143"
+  },
+  {
+   "kind": "require",
+   "name": "job six/s321 present and parsed",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  }
+ ],
+ "preconditions_status": "GO",
+ "undefined_reasons": [],
+ "disabled_processes": [],
+ "verdict_raw": "INCONCLUSIVE"
+}
