@@ -52,10 +52,11 @@ class Hippocampus:
         self.episodes: list[Episode] = []
         self.enabled = True
         self.last_fetch = None         # gated / frozen recall only: the last competition's record (dict), else None
+        self.last_gate = None          # surprise-gated store only: the last write's gate record (dict), else None
 
     def store(self, cortex, base, text: str, speaker: str = "User", salience: float = 1.0, permanent: bool = False,
               key_text: str | None = None, contrast: float = 0.0, contrast_speaker: str = "Assistant",
-              completion_of: str | None = None):
+              completion_of: str | None = None, surprise_gate: tuple | None = None):
         """key_text (default None = text): what the pattern-completion key is read from. The reinstated content (delta)
         is always read from text; a lived episode is indexed by what was heard and holds the whole exchange.
         contrast (default 0 = off): the stored content becomes d + contrast * (d - d_self), d_self = the change from
@@ -65,9 +66,13 @@ class Hippocampus:
         completion_of (default None = off): the cue part of a question/answer text. The stored content becomes the
         completion only, d(text) - d(completion_of), rescaled to the norm of d(text): recall returns what the answer
         added after the cue, since the live input already holds the cue (results/2026-11-15-own-name-day1-probe-1.5b.md:
-        the full self episode replays its own question at higher gain). Key and routing read the full change."""
+        the full self episode replays its own question at higher gain). Key and routing read the full change.
+        surprise_gate (default None = off, the code below verbatim): ("pow", p) or ("top", q); the stored change (and
+        the key read from it) is the surprise-gated write of surprise_gated_delta (EXPLORE explore_surprise_gate_01b)."""
         _, st = cortex.read(f"{speaker}: {text}\n\n", base)
         delta = cortex.matrix_delta(st, base)
+        if surprise_gate is not None:
+            delta, self.last_gate = surprise_gated_delta(cortex, base, f"{speaker}: {text}\n\n", *surprise_gate)
         if key_text is not None and key_text != text:
             _, kst = cortex.read(f"{speaker}: {key_text}\n\n", base)
             key = cortex.key_of(cortex.matrix_delta(kst, base)).cpu()
@@ -225,6 +230,53 @@ class Hippocampus:
                 if isinstance(t, torch.Tensor):
                     out[str(t.device)] = out.get(str(t.device), 0) + t.numel() * t.element_size()
         return out
+
+
+GATE_MODES = ("pow", "top")
+
+
+def surprise_gated_delta(cortex, base, text: str, mode: str, x: float):
+    """The surprise-gated hippocampal write of `text` read from `base` (EXPLORE explore_surprise_gate_01b).
+    The cortex reads the text one token at a time; token t's write is the change it makes to matrix memory,
+    dS_t = S_t - S_{t-1} (so sum_t dS_t = the plain delta), and its surprise s_t = -log p(x_t | x_<t, base) is the
+    cortex's own prediction error at it (s_0, which no in-text context predicts, = the mean of the rest). Weights:
+    "pow": w_t = s_t^x / mean(s^x); "top": w_t = 1 on the ceil(x * T) most surprising tokens, 0 elsewhere, / mean.
+    Write = sum_t w_t dS_t, rescaled to the plain delta's norm (the gate changes WHAT is written, not how much).
+    Uniform weights (pow, x = 0) give the plain delta up to float rounding. Returns (delta list, record)."""
+    import copy
+    if mode not in GATE_MODES or not (isinstance(x, (int, float)) and math.isfinite(x) and x >= 0) or \
+            (mode == "top" and not 0 < x <= 1):
+        raise SystemExit(f"surprise gate: mode in {GATE_MODES}, pow x >= 0, top x in (0, 1]; got {mode!r}, {x}")
+    ids = cortex.pipe.encode(text)
+    slots = [i for i in range(len(base)) if i % 3 == 1]
+    st = copy.deepcopy(base)
+    prev = {i: st[i].float().clone() for i in slots}
+    incs, nll, logits = [], [], None
+    with torch.no_grad():
+        for tok in ids:
+            if logits is not None:
+                nll.append(-float(torch.log_softmax(logits.float().reshape(-1, logits.shape[-1])[-1], -1)[tok]))
+            logits, st = cortex.forward([tok], st)
+            cur = {i: st[i].float().clone() for i in slots}
+            incs.append({i: cur[i] - prev[i] for i in slots})
+            prev = cur
+    s = torch.tensor([sum(nll) / len(nll) if nll else 1.0] + nll)
+    if mode == "pow":
+        w = s.clamp_min(0) ** x
+    else:
+        k = max(1, math.ceil(x * len(s)))
+        w = torch.zeros_like(s)
+        w[torch.topk(s, k).indices] = 1.0
+    w = torch.ones_like(s) if float(w.mean()) <= 0 else w / w.mean()
+    full = {i: sum(d[i] for d in incs) for i in slots}
+    gated = {i: sum(float(wt) * d[i] for wt, d in zip(w, incs)) for i in slots}
+    n_full = math.sqrt(sum(float((v ** 2).sum()) for v in full.values()))
+    n_g = max(math.sqrt(sum(float((v ** 2).sum()) for v in gated.values())), 1e-12)
+    out = [gated[i] * (n_full / n_g) if i in slots else None for i in range(len(base))]
+    top = torch.topk(w, min(3, len(w))).indices.tolist()
+    rec = {"mode": mode, "x": x, "tokens": len(ids), "surprise_mean": float(s.mean()),
+           "weight_max": float(w.max()), "top_tokens": [cortex.pipe.decode([ids[j]]) for j in top]}
+    return out, rec
 
 
 def episode_bytes_for(n_layers: int, n_head: int, head_size: int, key_layers: int = 1) -> int:

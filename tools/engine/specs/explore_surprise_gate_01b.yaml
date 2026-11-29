@@ -1,0 +1,54 @@
+# EXPLORE (tools/engine/core.py status EXPLORE): a fast map, no prereg, pick or verdict; never chains.
+# Why: explore_standing_state_01b (brain/research/2026-11-29-recall-per-drift-candidates.md, Result 3) recalled 0/12:
+# the 12 reinstatement deltas are 88% one shared component (pairwise cosine 0.75), so a superposition keeps only the
+# shared part; the telling frame dominates the state write and much of the weight update.
+# Mechanism (default OFF; brain.hippocampus.surprise_gated_delta, Hippocampus.store(surprise_gate=...)): SURPRISE-GATED
+# HIPPOCAMPAL ENCODING. The cortex reads the telling token by token; token t writes dS_t = S_t - S_{t-1} into matrix
+# memory and its surprise s_t = -log p(x_t | x_<t) is the pretrained cortex's own prediction error. Stored write =
+# sum_t w_t dS_t, rescaled to the plain delta's norm; pow: w = s^p / mean(s^p); top: w = 1 on the ceil(q T) most
+# surprising tokens (/ mean). The predictable frame writes little, fact-specific tokens most. Then the standing state
+# (mean of the 12 reinstated gated deltas x g, hippocampus off at test, zero backward passes) as in 01b. sur_p1: the
+# same signal as a per-token replay weight on the weight path (gradient_rank lr 5e-5, recall_drift --sur-power).
+# Closest prior methods and why they fall short here:
+#   - Arousal encoding gain (brain/affect.py iteration 6): one scalar per turn scales the whole write, frame included.
+#   - Hippocampal advantage (recall_drift adv_power, 01b): gates replay by reinstated-vs-cold gain, not the write itself.
+#   - Rho-1 / selective token LM (Lin 2024): token selection by a separately trained reference model, for pretraining loss.
+#   - Titans surprise memory (Behrouz 2025): gradient-of-loss surprise drives a learned MLP memory within one sequence;
+#     here the brain's own prediction error gates a forward-only matrix-memory write that persists across conversations.
+# Read: the gate must lower common_share / pairwise_cos (01b ungated: 0.88 / 0.75) to have a chance; a gated row helps
+# only above the line ns -> r15 -> r5 (recall at its own heldout_kl_dev).
+# Local smoke (real 0.1B, seed 7, CPU; one seed, not a result): common_share / pairwise_cos of the 12 deltas, ungated
+# 0.877 / 0.750; pow1 0.693 / 0.434; pow2 0.623 / 0.334; top25 0.594 / 0.294; top10 0.460 / 0.141 (top tokens: " Pixel",
+# ".", " called"; " favourite", " tea"). Unit t10 g 0.25: recall 0/12, false 0, generic_kl 0.004, heldout_kl_dev 0.006,
+# zero backward passes; 385 s on a loaded host (load 33 / 20 cores; 01b standing 16 s), the gated store about 30-50 s.
+name: explore_surprise_gate_01b
+question: "Does gating each token's hippocampal write by the cortex's own surprise make the 12 stored episodes differ (lower common_share) and lift standing-state recall above the weight-change recall-per-drift line at 0.1B?"
+status: EXPLORE
+module: explore_surprise_gate.py
+model: rwkv7-g1d-0.1b-20260129-ctx8192.pth
+smoke: {seed: 7, params: "--arms standing --ss-gain 1 --ss-gate top --ss-gate-x 0.1"}
+cmd: >-
+  D=$HOME/brain-lane/engine/data/explore_surprise_gate_01b/{commit}/{job}; mkdir -p $D &&
+  "$PY" -u -m brain.experiments.three_factor_sleep run --model {model} --seed {seed} --device {device} {params}
+  --tag explore --dev-only --out-dir $D > $D/run.log 2>&1 && "$PY" -m tools.engine.bundle $D {out} --glob '*.json'
+grid:
+  # references (01b: r15 6,8 at heldout_kl_dev 0.14,0.15; r5 10,9 at 0.18,0.17; ungated m025 0/12)
+  ns_ref: "--arms no_sleep"
+  r15_ref: "--arms gradient_rank --grad-rank-lr 1.5e-5"
+  r5_ref: "--arms gradient_rank"                                             # lr 5e-5
+  ung_m025: "--arms standing --ss-gain 0.25"
+  # surprise-gated standing state (mean combine, every layer). The gated write keeps the plain norm but drifts far less
+  # (smoke t10 g 0.25: heldout_kl_dev 0.006), so the gains sit higher than 01b's to reach the references' 0.14-0.18
+  t10_m05: "--arms standing --ss-gain 0.5 --ss-gate top --ss-gate-x 0.1"
+  t10_m1: "--arms standing --ss-gain 1 --ss-gate top --ss-gate-x 0.1"
+  t10_m2: "--arms standing --ss-gain 2 --ss-gate top --ss-gate-x 0.1"
+  t25_m1: "--arms standing --ss-gain 1 --ss-gate top --ss-gate-x 0.25"
+  p1_m1: "--arms standing --ss-gain 1 --ss-gate pow --ss-gate-x 1"
+  p1_m2: "--arms standing --ss-gain 2 --ss-gate pow --ss-gate-x 1"
+  p2_m1: "--arms standing --ss-gain 1 --ss-gate pow --ss-gate-x 2"
+  # the same surprise as a per-token replay weight on the weight path
+  r5_sur1: "--arms gradient_rank --sur-power 1"
+seeds: [7, 8]                      # dev only
+memory_gb: 4                       # 01b standing peak 1.8 GB; r15 s7 hit a 3 GB cap in 01b
+minutes_per_job: 6
+requires: [brain-lane/models/rwkv7-g1d-0.1b-20260129-ctx8192.pth]

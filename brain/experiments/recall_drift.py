@@ -32,6 +32,9 @@ reproduces brain.sleep.sleep's losses exactly (tested).
    2018). alloc_lock L < 1 (consolidation lock): a unit already taken by another episode counts L x as excitable for
    the next one and, if still chosen, takes that episode's update at L x the lr (allocated cells are briefly
    inhibited for other memories; Rashid 2016). Read-out is unmasked: recall uses every unit, no episode id.
+5. sur_power p > 0 (surprise-gated replay; EXPLORE explore_surprise_gate_01b). Replay CE is weighted per token by the
+   pretrained cortex's own surprise at it, (-lp_cold)^p (mean 1 per episode): the predictable frame and stock reply
+   barely drive plasticity. Exclusive with adv_power (one per-token weight).
 The reinstated second reading is a host-arranged code-substitute (brain/PREREQUISITES.md, sleep consolidation)."""
 from __future__ import annotations
 
@@ -43,7 +46,7 @@ import torch.nn.functional as F
 DREAM_SEED_OFFSET = 31337
 DREAM_TOP_P = 0.7          # as brain/near_miss.py's sampled rewrites
 NEUTRAL = {"adv_power": 0.0, "cycles": 1, "stop_ce": 0.0, "dream_n": 0, "dream_len": 32, "dream_every": 0,
-           "dream_seed_tokens": 2, "alloc_k": 0, "alloc_lock": 1.0}
+           "dream_seed_tokens": 2, "alloc_k": 0, "alloc_lock": 1.0, "sur_power": 0.0}
 
 
 def check(opts):
@@ -52,6 +55,8 @@ def check(opts):
     bad = []
     if o["adv_power"] < 0:
         bad.append("adv_power must be >= 0")
+    if o["sur_power"] < 0 or (o["sur_power"] and o["adv_power"]):
+        bad.append("sur_power must be >= 0 and not with adv_power")
     if o["cycles"] < 1:
         bad.append("cycles must be >= 1")
     if o["stop_ce"] and o["cycles"] < 2:
@@ -170,12 +175,12 @@ def _jaccard(a, b):
 
 def night(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weight=1.0, seed=0, log=None, info=None,
           adv_power=0.0, cycles=1, stop_ce=0.0, dream_n=0, dream_len=32, dream_every=0, dream_seed_tokens=2,
-          alloc_k=0, alloc_lock=1.0):
+          alloc_k=0, alloc_lock=1.0, sur_power=0.0):
     """brain.sleep.sleep's loop (same RNG draws: one episode by weight, one keep text, per step) with the switches.
     episodes: (text, strength); generic: keep texts (str). Returns per-step (replay, keep); `info` gets the record."""
     o = check(dict(adv_power=adv_power, cycles=cycles, stop_ce=stop_ce, dream_n=dream_n, dream_len=dream_len,
                    dream_every=dream_every, dream_seed_tokens=dream_seed_tokens, alloc_k=alloc_k,
-                   alloc_lock=alloc_lock))
+                   alloc_lock=alloc_lock, sur_power=sur_power))
     if any(not isinstance(g, str) for g in generic):
         raise NotImplementedError("recall_drift.night: keep texts must be str")
     rng = random.Random(seed)
@@ -200,6 +205,8 @@ def night(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
     use_gain = o["adv_power"] > 0 or o["cycles"] > 1
     gains = [token_gain(plastic, base_state, ids)[2] for ids in ep_ids] if use_gain else None
     w_rep = [gain_weights(g, o["adv_power"]) for g in gains] if o["adv_power"] > 0 else None
+    if o["sur_power"] > 0:                              # the pretrained cortex's own surprise at each token
+        w_rep = [gain_weights(-token_gain(plastic, base_state, ids)[0], o["sur_power"]) for ids in ep_ids]
     w_pri = [gain_weights(g, 1.0) for g in gains] if o["cycles"] > 1 else None
     dgen = torch.Generator().manual_seed(seed + DREAM_SEED_OFFSET)
     dreams, d_ref, regens, dream_log = [], [], 0, []

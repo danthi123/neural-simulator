@@ -12,7 +12,9 @@ added to the state every later conversation starts from: the questions AND the g
 reference is the pretrained cortex at the plain start state, so the delta's drift is counted in full). No cue
 selection, no weight change (forward-only, zero backward passes, asserted), and the hippocampus is off at test.
 
-Explore arm "standing" of brain/experiments/three_factor_sleep.py (default OFF: no other arm reaches this code)."""
+Explore arm "standing" of brain/experiments/three_factor_sleep.py (default OFF: no other arm reaches this code).
+gate (default None = the plain store, explore_standing_state_01b exactly): ("pow", p) / ("top", q), each telling is
+stored by the surprise-gated write (brain.hippocampus.surprise_gated_delta; EXPLORE explore_surprise_gate_01b)."""
 from __future__ import annotations
 
 import contextlib
@@ -20,13 +22,15 @@ import math
 
 import torch
 
-from brain.hippocampus import Hippocampus
+from brain.hippocampus import GATE_MODES, Hippocampus
 
 COMBINES = ("sum", "mean")
 LAYERS = ("all", "lo", "hi")      # every layer, the lower half, the upper half (matrix-memory slots only)
 
 
-def check(gain, combine, layers):
+def check(gain, combine, layers, gate=None):
+    if gate is not None and (len(gate) != 2 or gate[0] not in GATE_MODES):
+        raise SystemExit(f"standing: gate must be None or (mode in {GATE_MODES}, x), got {gate!r}")
     if not (isinstance(gain, (int, float)) and math.isfinite(gain) and gain >= 0):
         raise SystemExit(f"standing: gain must be finite and >= 0, got {gain}")
     if combine not in COMBINES:
@@ -66,17 +70,22 @@ def _slot_on(i: int, n_slots: int, layers: str) -> bool:
     return layers == "all" or (layers == "lo" and layer < L // 2) or (layers == "hi" and layer >= L // 2)
 
 
-def standing_state(cortex, base, episodes, *, gain=1.0, combine="mean", layers="all", info=None):
+def standing_state(cortex, base, episodes, *, gain=1.0, combine="mean", layers="all", info=None, gate=None):
     """The start state of every later conversation: base + gain x combine_i(reinstate(base, ep_i) - base), restricted
     to `layers`. `cortex` is the raw cortex (Hippocampus.store reads through it; reinstate adds through its add_delta).
     episodes: the harness's [(text, salience)]. Returns a new list of tensors (base is not changed)."""
-    check(gain, combine, layers)
+    check(gain, combine, layers, gate)
     rec = info if info is not None else {}
     cnt = {"backwards": 0}
     with no_backward(cnt):
         hc = Hippocampus()
+        gates = []
         for text, sal in episodes:                       # the day: each telling heard and stored (tell format)
-            hc.store(cortex, base, telling_of(text), speaker="User", salience=sal)
+            if gate is None:
+                hc.store(cortex, base, telling_of(text), speaker="User", salience=sal)
+            else:
+                hc.store(cortex, base, telling_of(text), speaker="User", salience=sal, surprise_gate=tuple(gate))
+                gates.append(hc.last_gate)
         deltas = []
         for ep in hc.episodes:                           # the night: each episode reinstated by the brain's own path
             st = hc.reinstate(cortex, base, ep)
@@ -100,6 +109,10 @@ def standing_state(cortex, base, episodes, *, gain=1.0, combine="mean", layers="
                episode_delta_norm=sum(norms) / n, common_share=float(mean_flat.norm()) / max(sum(norms) / n, 1e-12),
                pairwise_cos_mean=(sum(cos) / len(cos)) if cos else None, standing_norm=applied,
                forwards=len(episodes), backwards=cnt["backwards"], hippocampus_at_test=False)
+    if gate is not None:
+        rec.update(gate=list(gate), gate_surprise_mean=sum(g["surprise_mean"] for g in gates) / len(gates),
+                   gate_token_forwards=sum(g["tokens"] for g in gates),
+                   gate_top_tokens=[g["top_tokens"] for g in gates[:4]])
     assert cnt["backwards"] == 0
     return out
 

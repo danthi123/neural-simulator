@@ -827,7 +827,7 @@ def run_units(a, c, base, *, PROMPTS, GENERIC, build_arm_episodes, evaluate, sle
         elif arm == "standing":   # explore: forward-only standing state (no weight change, hippocampus off at test)
             ss = {}
             st_ = standing_state.standing_state(c, base, eps, gain=a_ss(a, "ss_gain"), combine=a_ss(a, "ss_combine"),
-                                                layers=a_ss(a, "ss_layers"), info=ss)
+                                                layers=a_ss(a, "ss_layers"), info=ss, gate=ss_gate_of(a))
             ev_pc = standing_state.StandingCortex(pc, base, st_)
             eng = {"kind": "standing", "steps_run": 0, "forwards": ss["forwards"], "backwards": ss["backwards"],
                    "standing": ss}
@@ -875,15 +875,28 @@ EXPLORE_DEFAULTS = {"grad_freeze": "none", "rank_learn_b": False, "rank_b_init":
                     # where it is written (engram allocation; explore_where_written_01b)
                     "alloc_k": 0, "alloc_lock": 1.0,
                     # standing state (brain/experiments/standing_state.py; explore_standing_state_01b)
-                    "ss_gain": 1.0, "ss_combine": "mean", "ss_layers": "all"}
-RD_KEYS = ("adv_power", "cycles", "stop_ce", "dream_n", "dream_len", "dream_every", "alloc_k", "alloc_lock")
+                    "ss_gain": 1.0, "ss_combine": "mean", "ss_layers": "all",
+                    # surprise-gated hippocampal write (explore_surprise_gate_01b): standing store; replay weight
+                    "ss_gate": "none", "ss_gate_x": 1.0, "sur_power": 0.0}
+RD_KEYS = ("adv_power", "cycles", "stop_ce", "dream_n", "dream_len", "dream_every", "alloc_k", "alloc_lock", "sur_power")
 RD_ARMS = ("gradient", "gradient_rank")
 EXPLORE_ARM = {"grad_freeze": "gradient", "rank_learn_b": "gradient_rank", "rank_b_init": "gradient_rank",
-               "ss_gain": "standing", "ss_combine": "standing", "ss_layers": "standing"}
+               "ss_gain": "standing", "ss_combine": "standing", "ss_layers": "standing",
+               "ss_gate": "standing", "ss_gate_x": "standing"}
 
 
 def a_ss(a, k):
     return getattr(a, k, EXPLORE_DEFAULTS[k])
+
+
+def ss_gate_of(a):
+    """None (off) or the surprise gate (mode, x) of the standing store."""
+    g = a_ss(a, "ss_gate")
+    if g == "none":
+        if a_ss(a, "ss_gate_x") != EXPLORE_DEFAULTS["ss_gate_x"]:
+            raise SystemExit("--ss-gate-x needs --ss-gate pow or top")
+        return None
+    return (g, float(a_ss(a, "ss_gate_x")))
 
 
 def explore_switches(a):
@@ -899,7 +912,7 @@ def explore_switches(a):
             raise SystemExit(f"explore switch(es) {sorted(rd)} need arm(s) {list(RD_ARMS)} in --arms")
         recall_drift.check(rd)
     if "standing" in a.arm_list:
-        standing_state.check(a_ss(a, "ss_gain"), a_ss(a, "ss_combine"), a_ss(a, "ss_layers"))
+        standing_state.check(a_ss(a, "ss_gain"), a_ss(a, "ss_combine"), a_ss(a, "ss_layers"), ss_gate_of(a))
     return on
 
 
@@ -974,6 +987,11 @@ def main(argv=None):
     r.add_argument("--ss-gain", type=float, default=1.0, help="standing: gain g on the combined reinstatement deltas")
     r.add_argument("--ss-combine", default="mean", choices=list(standing_state.COMBINES))
     r.add_argument("--ss-layers", default="all", choices=list(standing_state.LAYERS))
+    r.add_argument("--ss-gate", default="none", choices=["none", "pow", "top"],
+                   help="standing: surprise-gated store (pow: w = surprise^x; top: the x share most surprising tokens)")
+    r.add_argument("--ss-gate-x", type=float, default=1.0, help="with --ss-gate: the power p or the top share q")
+    r.add_argument("--sur-power", type=float, default=0.0,
+                   help="replay CE weighted per token by the pretrained cortex's own surprise^p (recall_drift)")
     p = sub.add_parser("pick")
     p.add_argument("--dir", required=True)
     p.add_argument("--ref-tag", default="ref")

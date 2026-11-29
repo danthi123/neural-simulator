@@ -99,3 +99,9 @@ candidates must change what a fact costs (where it is written), not how the guar
   the candidates note, much of the weight update ("Okay, I'll remember that."). Next lever (to design after the 12-01
   reset): encode at storage only what the telling added beyond the cortex's own prediction (surprise-gated hippocampal
   write), so episodes differ in what they write; test it in the state path (content-addressed keys) before weights.
+
+## Next lever built: surprise-gated hippocampal write (`explore_surprise_gate_01b`, not yet run)
+`Hippocampus.store(surprise_gate=...)` / `--ss-gate`: each token's matrix-memory write dS_t is weighted by the cortex's
+own surprise at it (pow: s^p; top: the q most surprising tokens), rescaled to the plain norm. Local smoke (s7): the 12
+deltas' common_share 0.88 -> 0.46 (top10) / 0.69 (pow1), pairwise cos 0.75 -> 0.14 / 0.43; the gate picks " Pixel",
+" tea". Unit t10 g 0.25: 0/12 at heldout_kl_dev 0.006 (far less drift per norm), so the grid runs g 0.5-2.
