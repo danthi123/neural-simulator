@@ -73,7 +73,7 @@ import torch.nn.functional as F
 
 from brain.experiments.local_rule_v2 import (PROMPTS_SHA256, _finite, _load_dir, _mean, _model_id, _one, atomic_write,
                                              heldout_drift, prompts_sha, provenance, read_pick, split_prompts, unit_path)
-from brain.experiments import recall_drift
+from brain.experiments import recall_drift, standing_state
 from brain.experiments.local_rule_v3 import _loss_engagement, replay_ce
 from brain.plastic_cortex import PlasticCortex
 
@@ -85,6 +85,8 @@ SCALAR_OF = {"three_factor": "true", "tf_shuffled": "shuffled", "tf_wrong_sign":
 GATED_ARMS = ("no_sleep", "gradient", "three_factor", "tf_shuffled", "tf_wrong_sign")   # gradient_rank: report only
 GATED = ("recall", "false_recall", "generic_kl", "heldout_kl")
 REF_ARMS = ("gradient", "gradient_rank", "no_sleep")
+# explore-only arms (never in ARMS, so never in the default --arms, a pick, a score or a verdict)
+EXPLORE_ARMS = ("standing",)   # brain/experiments/standing_state.py: one reinstated-episode state delta, no weights
 DEV_LRS = (3e-5, 1e-4, 3e-4)
 DEV_SIGMAS = (0.01, 0.03, 0.1)
 # Amendment T2 (prereg; after the 0.1B dev NEGATIVE-DEV; APPROVED 2026-11-28 by a fresh skeptic, with changes): a
@@ -819,8 +821,16 @@ def run_units(a, c, base, *, PROMPTS, GENERIC, build_arm_episodes, evaluate, sle
         rd_info = {}
         # explore (recall per drift): the night with the recall_drift switches; none on -> brain.sleep.sleep itself
         sl = functools.partial(recall_drift.night, info=rd_info, **rd_on) if rd_on else sleep
+        ev_pc = pc
         if arm == "no_sleep":
             eng = {"kind": "none", "steps_run": 0}
+        elif arm == "standing":   # explore: forward-only standing state (no weight change, hippocampus off at test)
+            ss = {}
+            st_ = standing_state.standing_state(c, base, eps, gain=a_ss(a, "ss_gain"), combine=a_ss(a, "ss_combine"),
+                                                layers=a_ss(a, "ss_layers"), info=ss)
+            ev_pc = standing_state.StandingCortex(pc, base, st_)
+            eng = {"kind": "standing", "steps_run": 0, "forwards": ss["forwards"], "backwards": ss["backwards"],
+                   "standing": ss}
         elif arm == "gradient":
             if xv.get("grad_freeze") == "A":         # explore: learn B only (A keeps its random init)
                 for P_ in list(pc.A_k.values()) + list(pc.A_v.values()):
@@ -840,11 +850,13 @@ def run_units(a, c, base, *, PROMPTS, GENERIC, build_arm_episodes, evaluate, sle
                      svrg=a.svrg, svrg_full=a.svrg_full, max_step=a.max_step, log=lg, info=eng)
         if rd_on and arm in RD_ARMS:
             eng["recall_drift"] = rd_info
-        r = evaluate(pc, base, keys_all)
-        r.update(graded(pc, base, facts))
+        r = evaluate(ev_pc, base, keys_all)
+        r.update(graded(ev_pc, base, facts))
         # dev/verdict firewall: the VERDICT half is never computed on the dev seed
-        r["heldout_kl"] = None if (a.seed == DEV_SEED or xv.get("dev_only")) else heldout_drift(pc, base, ver_p)
-        r["heldout_kl_dev"] = heldout_drift(pc, base, dev_p)
+        r["heldout_kl"] = None if (a.seed == DEV_SEED or xv.get("dev_only")) else heldout_drift(ev_pc, base, ver_p)
+        r["heldout_kl_dev"] = heldout_drift(ev_pc, base, dev_p)
+        if ev_pc is not pc:
+            eng["standing"]["calls"] = dict(ev_pc.calls)
         r["adapter_norm"] = pc.adapter_norm()
         r["factor_norms"] = pc.factor_norms()
         eng["adapter_norm"] = r["adapter_norm"]
@@ -861,10 +873,17 @@ EXPLORE_DEFAULTS = {"grad_freeze": "none", "rank_learn_b": False, "rank_b_init":
                     # recall per drift (brain/experiments/recall_drift.py; explore_recall_drift_01b)
                     "adv_power": 0.0, "cycles": 1, "stop_ce": 0.0, "dream_n": 0, "dream_len": 32, "dream_every": 0,
                     # where it is written (engram allocation; explore_where_written_01b)
-                    "alloc_k": 0, "alloc_lock": 1.0}
+                    "alloc_k": 0, "alloc_lock": 1.0,
+                    # standing state (brain/experiments/standing_state.py; explore_standing_state_01b)
+                    "ss_gain": 1.0, "ss_combine": "mean", "ss_layers": "all"}
 RD_KEYS = ("adv_power", "cycles", "stop_ce", "dream_n", "dream_len", "dream_every", "alloc_k", "alloc_lock")
 RD_ARMS = ("gradient", "gradient_rank")
-EXPLORE_ARM = {"grad_freeze": "gradient", "rank_learn_b": "gradient_rank", "rank_b_init": "gradient_rank"}
+EXPLORE_ARM = {"grad_freeze": "gradient", "rank_learn_b": "gradient_rank", "rank_b_init": "gradient_rank",
+               "ss_gain": "standing", "ss_combine": "standing", "ss_layers": "standing"}
+
+
+def a_ss(a, k):
+    return getattr(a, k, EXPLORE_DEFAULTS[k])
 
 
 def explore_switches(a):
@@ -879,14 +898,16 @@ def explore_switches(a):
         if not any(arm in a.arm_list for arm in RD_ARMS):
             raise SystemExit(f"explore switch(es) {sorted(rd)} need arm(s) {list(RD_ARMS)} in --arms")
         recall_drift.check(rd)
+    if "standing" in a.arm_list:
+        standing_state.check(a_ss(a, "ss_gain"), a_ss(a, "ss_combine"), a_ss(a, "ss_layers"))
     return on
 
 
 def cmd_run(a):
     guard()
     want = [x.strip() for x in a.arms.split(",") if x.strip()]
-    if not want or [x for x in want if x not in ARMS]:
-        raise SystemExit(f"unknown arms; choose from {ARMS}")
+    if not want or [x for x in want if x not in ARMS + EXPLORE_ARMS]:
+        raise SystemExit(f"unknown arms; choose from {ARMS + EXPLORE_ARMS}")
     a.arm_list = want
     if not [arm for arm in want if not os.path.exists(unit_path(a.out_dir, a.tag, a.seed, arm))]:
         print("all units done", flush=True)
@@ -949,6 +970,10 @@ def main(argv=None):
                    help="engram allocation: each episode writes only into its k most excitable rank units per adapter")
     r.add_argument("--alloc-lock", type=float, default=1.0,
                    help="with --alloc-k: a unit another episode holds is lock x as excitable and takes lock x the lr")
+    # standing state (arm "standing" only; brain/experiments/standing_state.py; default OFF: no other arm reads these)
+    r.add_argument("--ss-gain", type=float, default=1.0, help="standing: gain g on the combined reinstatement deltas")
+    r.add_argument("--ss-combine", default="mean", choices=list(standing_state.COMBINES))
+    r.add_argument("--ss-layers", default="all", choices=list(standing_state.LAYERS))
     p = sub.add_parser("pick")
     p.add_argument("--dir", required=True)
     p.add_argument("--ref-tag", default="ref")

@@ -1,0 +1,60 @@
+# EXPLORE (tools/engine/core.py status EXPLORE): a fast map, no prereg, pick or verdict; never chains.
+# Why: three EXPLORE studies (brain/research/2026-11-29-recall-per-drift-candidates.md, both Results) show a told fact
+# stored as an adapter weight change costs language drift about in proportion (11 levers, 0.1B -> 0.4B). The
+# translation S1a read (brain/experiments/results/2026-11-28-translation-s1a-read.md, DELTA / DELTA-NOTEXT) found the
+# hippocampus's own reinstatement (a matrix delta written into the cortex's recurrent state) gave +7/67 with NO weight
+# change, text withheld. Mechanism (arm "standing", brain/experiments/standing_state.py; default OFF): at sleep each
+# told episode is stored the way the brain does on a day (Hippocampus.store of the telling) and reinstated by
+# Hippocampus.reinstate (shipped GAIN 4); the 12 deltas are combined (sum or mean) x g into ONE persistent state delta,
+# added to the start state of every later conversation: the questions AND the generic / held-out KL prompts (KL
+# reference = the pretrained cortex at the plain start, so the delta's drift is counted in full). No cue selection, no
+# weight change, zero backward passes (asserted), hippocampus off at test. Same testbed and metrics as
+# three_factor_sleep (0.1B, 12 told facts, seeds 7/8, recall/12, false recall, generic_kl, heldout_kl_dev).
+# Note: sum = 12 x mean (linear), so sum is one row (s001 = m012 up to rounding), not a second gain grid.
+# Closest prior methods and why they fall short here:
+#   - RWKV state tuning: the initial state is a trained parameter (backprop over a dataset); here it is written by the
+#     brain's own reinstate at sleep, forward-only, from the day's episodes.
+#   - Prefix / prompt tuning: gradient-trained virtual tokens per task; here no gradient and no tokens, a state delta.
+#   - Fast weights / DeltaNet in-sequence memory: written and read within ONE sequence, gone at its end; here the write
+#     persists across conversations.
+#   - Memory tokens (RMT, memory-augmented transformers): carried per sequence/segment and learned end to end; here one
+#     standing delta, no learned writer, shared by every later conversation.
+# Read: a standing row helps only if it sits ABOVE the line no_sleep -> r15 -> r5 (more recall at its own
+# heldout_kl_dev). common_share near 1 / pairwise_cos high = the 12 deltas are mostly one shared component.
+# Time (local CPU smoke, seed 7, real 0.1B, mean g 1): standing 16 s, no_sleep 28 s (first unit pays warm-up), peak RSS
+# 1.8 GB; zero backward passes; 99 conversation starts from the standing state, 15 KL reference passes from the plain
+# start. Smoke read (one seed, not a result): recall 1/12, generic_kl 0.65, heldout_kl_dev 1.09, common_share 0.88
+# (the 12 deltas are mostly one shared component). Pool: standing / no_sleep jobs under 1 min, the two gradient_rank
+# references about 3.5 min (01b: 200 s).
+name: explore_standing_state_01b
+question: "Does one standing state delta, built at sleep by the hippocampus's own reinstatement of every told episode and applied at the start of every later conversation, store told-fact recall above the weight-change recall-per-drift line at 0.1B?"
+status: EXPLORE
+module: explore_standing_state.py
+model: rwkv7-g1d-0.1b-20260129-ctx8192.pth
+smoke: {seed: 7, params: "--arms standing --ss-gain 0.12"}
+cmd: >-
+  D=$HOME/brain-lane/engine/data/explore_standing_state_01b/{commit}/{job}; mkdir -p $D &&
+  "$PY" -u -m brain.experiments.three_factor_sleep run --model {model} --seed {seed} --device {device} {params}
+  --tag explore --dev-only --out-dir $D > $D/run.log 2>&1 && "$PY" -m tools.engine.bundle $D {out} --glob '*.json'
+grid:
+  # references: the weight-change drift line (01b recall_drift: r15 6, 8 /12 at heldout_kl_dev 0.14, 0.15; r5 10, 9 at 0.18, 0.17)
+  ns_ref: "--arms no_sleep"
+  r15_ref: "--arms gradient_rank --grad-rank-lr 1.5e-5"
+  r5_ref: "--arms gradient_rank"                                             # lr 5e-5
+  # standing state: mean of the 12 reinstatement deltas x g, every layer (smoke: g 1 -> heldout_kl_dev 1.09, so the
+  # grid brackets the reference drift from below)
+  m003: "--arms standing --ss-combine mean --ss-gain 0.03"
+  m006: "--arms standing --ss-combine mean --ss-gain 0.06"
+  m012: "--arms standing --ss-combine mean --ss-gain 0.12"
+  m025: "--arms standing --ss-combine mean --ss-gain 0.25"
+  m05: "--arms standing --ss-combine mean --ss-gain 0.5"
+  m1: "--arms standing --ss-combine mean --ss-gain 1"
+  # sum = 12 x mean (linear): sum g 0.01 = mean g 0.12, the check that the two forms differ only by gain (row = m012)
+  s001: "--arms standing --ss-combine sum --ss-gain 0.01"
+  # half the layers (mean, g 0.12)
+  m012_lo: "--arms standing --ss-combine mean --ss-gain 0.12 --ss-layers lo"
+  m012_hi: "--arms standing --ss-combine mean --ss-gain 0.12 --ss-layers hi"
+seeds: [7, 8]                      # dev only
+memory_gb: 4                       # local smoke peak 1.8 GB (no night); the real smoke re-measures
+minutes_per_job: 4
+requires: [brain-lane/models/rwkv7-g1d-0.1b-20260129-ctx8192.pth]
