@@ -203,7 +203,7 @@ sys.exit(0 if d.get('amendment')=='A3' and v.get('decision')=='pass' and isinsta
       a3_pre="WAIT_FREE_S=$WAIT_FREE_S bash $HERE/launch_3090.sh waitfree >> $P/waitfree.log 2>&1 && "
     fi
     ch=$(code_hash)
-    cmd="cd $REPO && ${a3_pre}${rep_env}BRAIN_ALLOW_W3090=1 BRAIN_REQUIRE_GPU=1 BRAIN_PARITY_OUT=$OUT/parity OMP_NUM_THREADS=4 PYTHONPATH=.:$FLA_LIB bash tools/memcap.sh $MEM_GB -- $PY -m pytest -q -p no:cacheprovider -rA brain/tests/test_spiking_twin_fla.py > $OUT/parity/log.txt 2>&1 && ! grep -qi skipped $OUT/parity/log.txt ${a3_ok}&& printf 'code=$ch\\npassed=%s\\n' \"\$(date -Iseconds)\" > $OUT/PARITY_OK"
+    cmd="cd $REPO && ${a3_pre}${rep_env}BRAIN_ALLOW_W3090=1 BRAIN_REQUIRE_GPU=1 BRAIN_PARITY_OUT=$OUT/parity OMP_NUM_THREADS=4 PYTHONPATH=.:$FLA_LIB bash tools/memcap.sh $MEM_GB -- $PY -m pytest -q -p no:cacheprovider -rA brain/tests/test_spiking_twin_fla.py > $OUT/parity/log.txt 2>&1 && ! grep -qi skipped $OUT/parity/log.txt && ${a3_ok}&& printf 'code=$ch\\npassed=%s\\n' \"\$(date -Iseconds)\" > $OUT/PARITY_OK"
     bash "$GPU_QUEUE_SH" add "$cmd"
     echo "KERNEL = fla ($ver, wkv_dtype $dt); parity test queued -> $OUT/parity/log.txt; PARITY_OK only on a pass" ;;
   prep)

@@ -610,3 +610,12 @@ Record check (`tools/before_you_build.sh`, run 11-27 after the review): top hits
 NEGATIVE, the 09-03 spiking-mouth fluency NO-GO and the 06-02 spiking word-recognition read. All three are from-scratch
 or different-architecture spiking models, already in the brief (section 1); none is a teacher-initialised conversion of
 our cortex, so E1 does not repeat a killed lever.
+
+## Result (2026-11-29, RTX 3090 free, fla 0.6.0 bf16): PARITY PASS (Amendment A3, look 1)
+- a3smoke passed (bias check + 5-step training case). The A3 run: pytest 52 passed, 0 skipped (27 min).
+- S3 under A3, look 1, seeds 8-13: mean D_last -0.0018, SD 0.0086, 95% CI [-0.0108, 0.0072], inside the +-0.03 cap; the
+  per-layer kernel-bias check passed (hard condition); decision pass (`run/parity/teacher_on_train.json`, field `a3`).
+- PARITY_OK was written by hand: the queued command lacked "&&" before the a3ok step, so grep received extra arguments;
+  every condition the command checks (rc 0, no skips, a3ok rc 0) holds. Launcher fixed in the same commit.
+- Run 3's S3 miss under the A1 rule stays recorded. The spiking twin's training kernel matches the cortex's within the
+  registered margin on six fresh seeds; E1 prep and smoke can proceed when they earn GPU time.
