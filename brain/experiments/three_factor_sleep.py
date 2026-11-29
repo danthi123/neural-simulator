@@ -60,6 +60,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import functools
 import itertools
 import json
 import math
@@ -72,6 +73,7 @@ import torch.nn.functional as F
 
 from brain.experiments.local_rule_v2 import (PROMPTS_SHA256, _finite, _load_dir, _mean, _model_id, _one, atomic_write,
                                              heldout_drift, prompts_sha, provenance, read_pick, split_prompts, unit_path)
+from brain.experiments import recall_drift
 from brain.experiments.local_rule_v3 import _loss_engagement, replay_ce
 from brain.plastic_cortex import PlasticCortex
 
@@ -803,6 +805,7 @@ def run_units(a, c, base, *, PROMPTS, GENERIC, build_arm_episodes, evaluate, sle
     if a.pick and p.get("commit") != prov["commit"]:
         raise SystemExit(f"pick commit {p.get('commit')} != this code's commit {prov['commit']}")
     xv = explore_switches(a)
+    rd_on = {k: v for k, v in xv.items() if k in RD_KEYS}
     todo = [arm for arm in a.arm_list if not os.path.exists(unit_path(a.out_dir, a.tag, a.seed, arm))]
     eps = build_arm_episodes(a.seed)["sleep_true"]
     base_unit = {"tag": a.tag, "seed": a.seed, "model": a.model, "model_id": _model_id(a.model), "steps": a.steps,
@@ -813,6 +816,9 @@ def run_units(a, c, base, *, PROMPTS, GENERIC, build_arm_episodes, evaluate, sle
         pc = PlasticCortex(c)
         eng = {}
         lg = lambda msg, arm=arm: print(arm, msg, flush=True)
+        rd_info = {}
+        # explore (recall per drift): the night with the recall_drift switches; none on -> brain.sleep.sleep itself
+        sl = functools.partial(recall_drift.night, info=rd_info, **rd_on) if rd_on else sleep
         if arm == "no_sleep":
             eng = {"kind": "none", "steps_run": 0}
         elif arm == "gradient":
@@ -820,18 +826,20 @@ def run_units(a, c, base, *, PROMPTS, GENERIC, build_arm_episodes, evaluate, sle
                 for P_ in list(pc.A_k.values()) + list(pc.A_v.values()):
                     P_.requires_grad_(False)
             ce0 = replay_ce(pc, base, eps)
-            losses = sleep(pc, base, eps, GENERIC, steps=a.steps, lr=a.grad_lr, kl_weight=a.kl_weight, seed=a.seed, log=lg)
+            losses = sl(pc, base, eps, GENERIC, steps=a.steps, lr=a.grad_lr, kl_weight=a.kl_weight, seed=a.seed, log=lg)
             eng = {**_loss_engagement("gradient", losses), "loss_start": ce0, "loss_end": replay_ce(pc, base, eps),
                    "forwards": 2 * a.steps, "backwards": a.steps}
             eng["replay_end"] = eng["loss_end"]
         elif arm == "gradient_rank":
-            gradient_rank_sleep(pc, base, eps, GENERIC, sleep=sleep, steps=a.steps, lr=a.grad_rank_lr, kl_weight=a.kl_weight,
+            gradient_rank_sleep(pc, base, eps, GENERIC, sleep=sl, steps=a.steps, lr=a.grad_rank_lr, kl_weight=a.kl_weight,
                                 seed=a.seed, log=lg, info=eng, learn_b=xv.get("rank_learn_b", False),
                                 b_init=xv.get("rank_b_init", "rank"))
         else:
             tf_sleep(pc, base, eps, GENERIC, grad_steps=a.steps, budget_mult=a.budget_mult, lr=a.lr, sigma=a.sigma,
                      kl_weight=a.kl_weight, seed=a.seed, scalar=SCALAR_OF[arm], estimator=a.estimator, n_pert=a.n_pert,
                      svrg=a.svrg, svrg_full=a.svrg_full, max_step=a.max_step, log=lg, info=eng)
+        if rd_on and arm in RD_ARMS:
+            eng["recall_drift"] = rd_info
         r = evaluate(pc, base, keys_all)
         r.update(graded(pc, base, facts))
         # dev/verdict firewall: the VERDICT half is never computed on the dev seed
@@ -849,7 +857,11 @@ def run_units(a, c, base, *, PROMPTS, GENERIC, build_arm_episodes, evaluate, sle
     return todo
 
 
-EXPLORE_DEFAULTS = {"grad_freeze": "none", "rank_learn_b": False, "rank_b_init": "rank", "dev_only": False}
+EXPLORE_DEFAULTS = {"grad_freeze": "none", "rank_learn_b": False, "rank_b_init": "rank", "dev_only": False,
+                    # recall per drift (brain/experiments/recall_drift.py; explore_recall_drift_01b)
+                    "adv_power": 0.0, "cycles": 1, "stop_ce": 0.0, "dream_n": 0, "dream_len": 32, "dream_every": 0}
+RD_KEYS = ("adv_power", "cycles", "stop_ce", "dream_n", "dream_len", "dream_every")
+RD_ARMS = ("gradient", "gradient_rank")
 EXPLORE_ARM = {"grad_freeze": "gradient", "rank_learn_b": "gradient_rank", "rank_b_init": "gradient_rank"}
 
 
@@ -860,6 +872,11 @@ def explore_switches(a):
     bad = [k for k in on if k in EXPLORE_ARM and EXPLORE_ARM[k] not in a.arm_list]
     if bad:
         raise SystemExit(f"explore switch(es) {bad} need arm(s) {sorted({EXPLORE_ARM[k] for k in bad})} in --arms")
+    rd = {k: v for k, v in on.items() if k in RD_KEYS}
+    if rd:
+        if not any(arm in a.arm_list for arm in RD_ARMS):
+            raise SystemExit(f"explore switch(es) {sorted(rd)} need arm(s) {list(RD_ARMS)} in --arms")
+        recall_drift.check(rd)
     return on
 
 
@@ -919,6 +936,13 @@ def main(argv=None):
     r.add_argument("--rank-b-init", default="rank", choices=["rank", "fan"],
                    help="gradient_rank: fixed B entries N(0,1/r) (rank) or the same draw rescaled to N(0,1/n_out) (fan)")
     r.add_argument("--dev-only", action="store_true", help="never compute the VERDICT half of the held-out prompts")
+    # recall-per-drift switches (gradient / gradient_rank nights; brain/experiments/recall_drift.py; default OFF)
+    r.add_argument("--adv-power", type=float, default=0.0, help="replay CE weighted per token by hippocampal advantage^p")
+    r.add_argument("--cycles", type=int, default=1, help="sleep cycles: replay by strength x weighted CE, rescored per cycle")
+    r.add_argument("--stop-ce", type=float, default=0.0, help="with --cycles: stop replaying an episode under this CE")
+    r.add_argument("--dream-n", type=int, default=0, help="day-residue dreams added to the keep set")
+    r.add_argument("--dream-len", type=int, default=32, help="tokens per dream")
+    r.add_argument("--dream-every", type=int, default=0, help="re-dream by the current cortex every N steps; 0 = once")
     p = sub.add_parser("pick")
     p.add_argument("--dir", required=True)
     p.add_argument("--ref-tag", default="ref")

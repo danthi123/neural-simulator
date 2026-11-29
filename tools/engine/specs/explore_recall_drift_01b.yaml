@@ -1,0 +1,48 @@
+# EXPLORE (tools/engine/core.py status EXPLORE): a fast map, no prereg, pick or verdict; never chains.
+# Note: brain/research/2026-11-29-recall-per-drift-candidates.md. Harness: brain/experiments/three_factor_sleep.py run
+# (one arm per job) with the recall_drift switches (brain/experiments/recall_drift.py; all default OFF = the
+# registered night, brain.sleep.sleep itself): --adv-power (hippocampal-advantage token weighting), --cycles/--stop-ce
+# (consolidation-gated replay over sleep cycles), --dream-n/--dream-len/--dream-every (day-residue dreams in the keep
+# set, re-dreamt by the changed cortex).
+# The wall (explore_store_form_01b): recall rises with drift; at matched drift the forms recall 6-8/12. Read each
+# candidate against the reference line r15 -> r3 -> r5 (gradient_rank at lr 1.5e-5, 3e-5, 5e-5): a candidate helps
+# only if it sits ABOVE that line (more recall at its own heldout_kl_dev), so every candidate runs at r5 (and the key
+# ones at r15) and the table has recall_per_heldout_kl.
+# Time (local CPU smoke, 24 steps, seed 7): plain 41 s, all switches with 3 dream rounds 94 s (about 15 s a dream
+# round of 12 x 32 tokens); the 01b 240-step arm is about 200 s on the pool, so dream arms (3 rounds) about 4.5 min.
+name: explore_recall_drift_01b
+question: "Which sleep mechanism stores more told-fact recall per unit of language drift at 0.1B (hippocampal-advantage weighting, consolidation-gated cycles, day-residue dreams)?"
+status: EXPLORE
+module: explore_recall_drift.py
+model: rwkv7-g1d-0.1b-20260129-ctx8192.pth
+smoke: {seed: 7, params: "--arms gradient_rank --steps 24 --adv-power 2 --cycles 3 --stop-ce 0.5 --dream-n 12 --dream-every 8"}
+cmd: >-
+  D=$HOME/brain-lane/engine/data/explore_recall_drift_01b/{commit}/{job}; mkdir -p $D &&
+  "$PY" -u -m brain.experiments.three_factor_sleep run --model {model} --seed {seed} --device {device} {params}
+  --tag explore --dev-only --out-dir $D > $D/run.log 2>&1 && "$PY" -m tools.engine.bundle $D {out} --glob '*.json'
+grid:
+  # references: the drift line (no switch)
+  g_ref: "--arms gradient"                                                    # plain form, lr 5e-4 (3, 6 in 01b)
+  r15_ref: "--arms gradient_rank --grad-rank-lr 1.5e-5"                      # low-drift rank (6, 8 in 01b)
+  r3_ref: "--arms gradient_rank --grad-rank-lr 3e-5"                         # mid point of the line
+  r5_ref: "--arms gradient_rank"                                             # high-drift rank (10, 9 in 01b)
+  # 1. hippocampal advantage (replay CE weighted per token by what only the hippocampus predicts)
+  r5_adv1: "--arms gradient_rank --adv-power 1"
+  r5_adv2: "--arms gradient_rank --adv-power 2"
+  r15_adv2: "--arms gradient_rank --grad-rank-lr 1.5e-5 --adv-power 2"      # same switch, low-drift end
+  g_adv2: "--arms gradient --adv-power 2"                                    # same switch, plain form
+  # 2. consolidation-gated replay over 4 sleep cycles (weakly held first; stop_ce releases held episodes)
+  r5_cyc4: "--arms gradient_rank --cycles 4"
+  r5_cyc4_stop: "--arms gradient_rank --cycles 4 --stop-ce 0.5"
+  # 3. day-residue dreams as keep texts (12 x 32 tokens): once by the pretrained cortex, or re-dreamt every 80 steps
+  r5_dream0: "--arms gradient_rank --dream-n 12"
+  r5_dream80: "--arms gradient_rank --dream-n 12 --dream-every 80"
+  r15_dream80: "--arms gradient_rank --grad-rank-lr 1.5e-5 --dream-n 12 --dream-every 80"
+  # combinations
+  r5_adv2_dream80: "--arms gradient_rank --adv-power 2 --dream-n 12 --dream-every 80"
+  r5_adv2_cyc4_stop: "--arms gradient_rank --adv-power 2 --cycles 4 --stop-ce 0.5"
+  r5_all: "--arms gradient_rank --adv-power 2 --cycles 4 --stop-ce 0.5 --dream-n 12 --dream-every 80"
+seeds: [7, 8]                      # dev only
+memory_gb: 5                       # 01b smoke peak 2.89 GB; the dreams add tokens, not weights; the real smoke re-measures
+minutes_per_job: 5
+requires: [brain-lane/models/rwkv7-g1d-0.1b-20260129-ctx8192.pth]

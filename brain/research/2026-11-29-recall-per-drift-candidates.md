@@ -1,0 +1,64 @@
+# Recall per unit of drift: candidates (2026-11-29, EXPLORE `explore_recall_drift_01b`, no prereg, a map)
+**Wall** (`2026-11-28-explore-store-form.md`): at 0.1B recall of 12 told facts rises with adapter movement, and so does
+drift; at matched drift the forms recall about 6-8/12. Record check: the CLS reinstatement gate (08-06) and the 08-20
+sleep-replay result are old-track; nothing on where the update goes inside a night. Not solved here: the KL-to-pretrained
+keep restores the base refusal habit (`results/2026-11-28-fresh-refusal-probe/read.md`); all candidates keep that target.
+**One observation that shapes the list.** Each told episode is `User: <fact>\n\nAssistant: Okay, I'll remember that.`
+Replay CE trains every token, so much of the update teaches the frame and the stock reply, which then shows at every
+`Assistant:` (the held-out drift frame). In the 24-step local smoke the changed cortex's dreams already answer unrelated
+user turns with "Okay, I'll remember that." 
+
+## 1. Hippocampal-advantage plasticity (`--adv-power p`), built
+- Mechanism: before the night the pretrained cortex reads each episode cold and reinstated (after a first reading). Per
+  token, gain = max(0, logp reinstated - logp cold): what only the hippocampus' copy predicts. Replay CE is weighted by
+  gain^p (mean 1), so tokens the cortex already predicts stop driving plasticity.
+- Biology: CLS (the hippocampus teaches what the cortex cannot predict); prediction-error gating (hippocampal-VTA loop,
+  synaptic tagging).
+- Closest: context distillation ([Snell 2022](https://arxiv.org/abs/2209.15189)) matches the whole with-context
+  distribution on every token; Rho-1 ([Lin 2024](https://arxiv.org/abs/2404.07965)) needs a separately trained reference
+  model and picks learnable pretraining tokens. Neither isolates what only the hippocampus holds of a lived episode.
+- Uses: a reinstatable episode store; the cortex's own cold vs reinstated predictions.
+- Signature: at r5 (rank lr 5e-5) heldout_kl_dev falls with recall about the same; `recall_per_heldout_kl` above the
+  r15-r3-r5 line. g_adv2 checks that the effect does not depend on the form.
+- Could fail: the name is weighted in the telling form but recall needs it behind a question (form limit); or the stock
+  reply was never much of the drift.
+
+## 2. Day-residue dreams, re-dreamt by the changed cortex (`--dream-n 12 --dream-every 80`), built
+- Mechanism: 12 dreams of 32 tokens each. The cortex free-runs (T 1.0, top_p 0.7) from the opening tokens of each episode
+  (the frame the day was heard in), and the pretrained cortex's reading of each dream joins the keep set. Every 80 steps the
+  CURRENT cortex re-dreams, so the KL lands on what the night's changes make the brain say.
+- Biology: REM dreams carry day fragments; REM reverse learning (Crick and Mitchison 1983).
+- Closest: [SSR (Huang 2024)](https://arxiv.org/abs/2403.01244) synthesises old-task rehearsal between stages;
+  [GKD](https://arxiv.org/abs/2306.13649) distils a fixed teacher on student samples. Neither seeds from the new episodes
+  nor re-dreams within a night to find its own leaks. Nearest to a known recipe of the four; the new part is the
+  day-seeded, per-cycle, on-policy form (dream0, dreamt once by the pretrained cortex, is the off-policy control).
+- Uses: the cortex's own generations, a lived day, several cycles in a night.
+- Signature: dream80 heldout_kl_dev below r5 and dream0 at the same recall; r15_dream80 tests the low-drift end.
+- Could fail: 12 x 32 tokens is too narrow; or dreams carrying the leaked reply fight replay and pull recall down too.
+
+## 3. Consolidation-gated replay over sleep cycles (`--cycles 4 [--stop-ce 0.5]`), built
+- Mechanism: four cycles. At each cycle start the cortex (hippocampus off) is scored on each episode by gain-weighted CE
+  (nats on the hippocampus-only tokens). Replay draws in proportion to strength x that CE, so weakly held facts get the
+  most replay. With stop_ce, a held episode leaves replay, and the night ends when none is left.
+- Biology: replay favours weakly learned items ([Schapiro 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6156217));
+  sleep cycles; hand-off once the cortex holds an episode.
+- Closest: [PER (Schaul 2015)](https://arxiv.org/abs/1511.05952) ranks transitions by TD error to learn faster; no
+  store-off scoring of the cortex, no release of a held memory, so no saved update size.
+- Uses: sleep cycles, the store's strength, the cortex's own predictions.
+- Signature: cyc4 more recall at r5's drift; cyc4_stop r5's recall with steps_run < 240 and lower drift.
+- Could fail: telling-form CE is not recall; or 0.5 nats is never reached (smoke: about 5.4 at start, 1.4 at step 16).
+
+## 4. Engram allocation per episode, not built (next if 1-3 move the line)
+- Mechanism: for each episode, allocate the rank units most excitable on its context and least active on keep or dream
+  text, and mask that episode's replay gradient to them.
+- Biology: CREB-excitability memory allocation (Josselyn and Frankland 2018) and co-allocation (Rashid 2016).
+- Closest: [HAT (Serra 2018)](https://arxiv.org/abs/1801.01423), PackNet: task-level masks with a task ID; here per
+  episode, by the cortex's own excitability at encoding.
+- Signature: lower false recall and drift at equal recall. Could fail: 8 units x 12 episodes leaves too little capacity.
+
+## Grid (16 variants x seeds 7, 8; each job at most about 5 min)
+References: g_ref, r15_ref, r3_ref, r5_ref (the drift line). Advantage: r5_adv1, r5_adv2, r15_adv2, g_adv2. Cycles:
+r5_cyc4, r5_cyc4_stop. Dreams: r5_dream0, r5_dream80, r15_dream80. Combinations: r5_adv2_dream80, r5_adv2_cyc4_stop,
+r5_all. Read: above the line = more recall than the references at its own heldout_kl_dev (and generic_kl). Next: the variant
+furthest above goes to six seeds against r5 and r15 and to the weekly transcript. Nothing above: these three methods do
+not move recall per drift at 0.1B; try candidate 4, then judge against the form limit and 0.4B.
