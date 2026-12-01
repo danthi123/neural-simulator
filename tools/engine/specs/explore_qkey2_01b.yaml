@@ -1,0 +1,45 @@
+# EXPLORE (tools/engine/core.py status EXPLORE): a fast map; never chains. Follow-up to explore_qkey_01b.
+# Why: explore_qkey_01b's own guard fired on all 3 seeds (the day kept only 9 / 8 / 11 answer rows with the key, under 12)
+# -> UNDEFINED by its pre-stated read. A post-hoc split (brain/research/2026-12-01-qkey-read.md) on the facts the day
+# answered right: q_own strict paraphrase recall 5-6/9, 3-4/8, 4-9/11 vs tell_ref 0 on every cell (tell_ref's hits are
+# all in the user's voice); q_sham 0-1. That split was chosen after seeing data, so it is a LEAD, and is re-tested here
+# on FRESH dev seeds (10/11/12) with the split as the pre-stated criterion and the guard able to pass.
+# Change: 36 of 48 facts asked (was 24) so the day can keep >= 12 keyed rows; 12 told only. Arms: tell_ref and q_own at
+# lr 3e-5 / 5e-5 / 1e-4 (drift matching), q_sham at 5e-5 (instrument check). tell_plus_q dropped (no decision on it).
+# Harness and everything else as explore_qkey_01b (brain/experiments/qkey_sleep.py, --n-asked 36).
+#
+# PRE-STATED READ (code: brain.experiments.qkey_sleep.keyed_read; run `python -m brain.experiments.qkey_sleep read
+# <dir of job bundles>`; written before any job of this spec ran):
+# - Keyed set K(seed) = asked facts whose day answer had the key and was kept as a q_own training row.
+# - Criterion: keyed_strict = strict paraphrase recall on K (hippocampus off; strict_scorer, right voice) / |K|.
+# - UNDEFINED (per seed; any undefined seed -> study UNDEFINED): |K| < 12, or day_sha differs across the seed's q jobs.
+# - INSTRUMENT: q_sham keyed_strict > 0.15 on >= 2 seeds -> stop, nothing else read.
+# - LEAD (an lr where, on all 3 seeds): q_own keyed_strict >= matched tell_ref keyed_strict + 0.25, matched = same seed,
+#   nearest heldout_kl_dev; and q_own user_voice / refusal not above tell_ref's max over seeds at the matched lr.
+#   false_recall is reported, not gated (q_own was above tell_ref's band in 3 of 9 01b cells; a design must check it).
+#   -> next: question-keyed consolidation DESIGN with a novel selection ingredient (literature check 12-01: the loss
+#   itself is context distillation with the hippocampus as the context; selection by lived-day retrieval looks new),
+#   then a blind whole-transcript read; CONFIRM on the six seeds only after that.
+# - NO-LEAD: the 01b split was selection noise -> H-cost stands; next: where facts land in the weights.
+name: explore_qkey2_01b
+question: "On facts the day answered right, does sleep on the brain's own question-answer pairs give right-voice recall to reworded questions that telling replay does not, at matched drift (fresh seeds)?"
+status: EXPLORE
+module: explore_qkey.py
+model: rwkv7-g1d-0.1b-20260129-ctx8192.pth
+smoke: {seed: 10, params: "--arm q_own --lr 5e-5 --n-asked 36 --steps 24"}
+cmd: >-
+  D=$HOME/brain-lane/engine/data/explore_qkey2_01b/{commit}/{job}; mkdir -p $D &&
+  "$PY" -u -m brain.experiments.qkey_sleep run --model {model} --seed {seed} --device {device} {params}
+  --tag explore --out-dir $D > $D/run.log 2>&1 && "$PY" -m tools.engine.bundle $D {out} --glob '*.json'
+grid:
+  tell_ref_lr3e5: "--arm tell_ref --lr 3e-5 --n-asked 36"
+  tell_ref_lr5e5: "--arm tell_ref --lr 5e-5 --n-asked 36"
+  tell_ref_lr1e4: "--arm tell_ref --lr 1e-4 --n-asked 36"
+  q_own_lr3e5: "--arm q_own --lr 3e-5 --n-asked 36"
+  q_own_lr5e5: "--arm q_own --lr 5e-5 --n-asked 36"
+  q_own_lr1e4: "--arm q_own --lr 1e-4 --n-asked 36"
+  q_sham_lr5e5: "--arm q_sham --lr 5e-5 --n-asked 36"
+seeds: [10, 11, 12]                # fresh dev seeds (7/8/9 suggested the split); six seeds only at CONFIRM
+memory_gb: 5                       # 01b jobs fit 5 GB; the smoke re-measures
+minutes_per_job: 8
+requires: [brain-lane/models/rwkv7-g1d-0.1b-20260129-ctx8192.pth]

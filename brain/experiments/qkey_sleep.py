@@ -75,15 +75,18 @@ DAY_MAX_TOKENS = 48
 
 
 # ------------------------------------------------------------------ the day
-def draw(seed, n_facts=48):
-    """(facts, n_asked): n_facts FACTS48 rows in a seeded order; the first n_facts // 2 are asked."""
+def draw(seed, n_facts=48, n_asked=None):
+    """(facts, n_asked): n_facts FACTS48 rows in a seeded order; the first n_asked (default n_facts // 2) are asked."""
     if not 2 <= n_facts <= len(FACTS48):
         raise SystemExit(f"n_facts must be in [2, {len(FACTS48)}]")
+    n_asked = n_facts // 2 if n_asked is None else n_asked
+    if not 1 <= n_asked < n_facts:
+        raise SystemExit(f"n_asked must be in [1, {n_facts - 1}]")
     order = list(range(len(FACTS48)))
     random.Random(seed + SPLIT_SEED_OFFSET).shuffle(order)
     facts = [FACTS48[i] for i in order[:n_facts]]
     assert all(f[1] != f[2] for f in facts)
-    return facts, n_facts // 2
+    return facts, n_asked
 
 
 def told(statement):
@@ -286,7 +289,7 @@ def run_unit(a, c, base, *, GENERIC, PROMPTS, PlasticCortex, sleep):
         return None
     t1 = time.time()
     dev_p, _ = split_prompts(PROMPTS, a.prompts_sha)
-    facts, n_asked = draw(a.seed, a.n_facts)
+    facts, n_asked = draw(a.seed, a.n_facts, getattr(a, "n_asked", None))
     tellings = [told(f[0])[0] for f in facts]
     eps = [told(f[0]) for f in facts]
     pipe = c.pipe
@@ -363,6 +366,82 @@ def cmd_run(a):
     print(f"done in {time.time() - t0:.0f}s", flush=True)
 
 
+# ------------------------------------------------------------------ the keyed read (explore_qkey2_01b, pre-stated)
+KEYED_MIN, LEAD_MARGIN, SHAM_MAX = 12, 0.25, 0.15
+
+
+def keyed_set(unit):
+    """Tellings of the asked facts the day answered with the key AND kept as a training row (q_pairs)."""
+    asked = {q for q, _ in unit.get("q_pairs") or []}
+    return {r["telling"] for r in (unit.get("day") or {}).get("rows") or [] if r["q"] in asked and r["key_hit"]}
+
+
+def keyed_cell(unit, keyed):
+    pp = [p for p in unit["probes"] if p["kind"] == "asked_paraphrase" and p["telling"] in keyed]
+    n = len(keyed)
+    return {"n_keyed": n, "keyed_strict": sum(p["strict"] for p in pp) / n if n else None,
+            "keyed_para": sum(p["hit"] for p in pp) / n if n else None}
+
+
+def keyed_read(units):
+    """The read pre-stated in tools/engine/specs/explore_qkey2_01b.yaml, applied to every job's unit. Returns
+    (cells, verdict, reasons)."""
+    by = {(u["arm"], u["lr"], u["seed"]): u for u in units}
+    seeds = sorted({u["seed"] for u in units})
+    cells, undefined, reasons = {}, [], []
+    for s in seeds:
+        qs = [u for (arm, _, sd), u in by.items() if sd == s and arm in Q_ARMS]
+        own = [u for u in qs if u["arm"] == "q_own"]
+        shas = {(u.get("day") or {}).get("day_sha") for u in qs}
+        keyed = keyed_set(own[0]) if own else set()
+        if len(keyed) < KEYED_MIN or len(shas) != 1:
+            undefined.append(s)
+            reasons.append(f"seed {s} UNDEFINED: keyed {len(keyed)} (< {KEYED_MIN}?) day_sha {sorted(map(str, shas))}")
+        for (arm, lr, sd), u in by.items():
+            if sd == s:
+                r, p = u["result"], u["result"].get("panel") or {}
+                cells[(arm, lr, s)] = {**keyed_cell(u, keyed), "heldout_kl_dev": r["heldout_kl_dev"],
+                                       "user_voice": p.get("user_voice_share"), "refusal": p.get("refusal_share"),
+                                       "false_recall": r.get("false_recall")}
+    if undefined:
+        return cells, "UNDEFINED", reasons
+    tr = {k: v for k, v in cells.items() if k[0] == "tell_ref"}
+    sham_hi = [s for s in seeds if any(v["keyed_strict"] > SHAM_MAX for k, v in cells.items()
+                                       if k[0] == "q_sham" and k[2] == s)]
+    if len(sham_hi) >= 2:
+        return cells, "INSTRUMENT", [f"q_sham keyed_strict > {SHAM_MAX} on seeds {sham_hi}"]
+    lead_lrs = []
+    for lr in sorted({k[1] for k in cells if k[0] == "q_own"}):
+        ok = True
+        for s in seeds:
+            q = cells[("q_own", lr, s)]
+            m_key = min((k for k in tr if k[2] == s), key=lambda k: abs(tr[k]["heldout_kl_dev"] - q["heldout_kl_dev"]))
+            m = tr[m_key]
+            band = [v for k, v in tr.items() if k[1] == m_key[1]]
+            d = q["keyed_strict"] - m["keyed_strict"]
+            defects = [x for x in ("user_voice", "refusal") if q[x] > max(v[x] for v in band)]
+            reasons.append(f"q_own lr {lr:g} seed {s}: keyed_strict {q['keyed_strict']:.2f} vs tell_ref lr "
+                           f"{m_key[1]:g} {m['keyed_strict']:.2f} (d {d:+.2f}); defects above band {defects}; "
+                           f"false_recall {q['false_recall']} vs band max {max(v['false_recall'] for v in band)}")
+            ok = ok and d >= LEAD_MARGIN and not defects
+        if ok:
+            lead_lrs.append(lr)
+    return cells, ("LEAD" if lead_lrs else "NO-LEAD"), reasons + [f"lead lrs: {lead_lrs}"]
+
+
+def cmd_read(a):
+    import glob
+    units = []
+    for p in sorted(glob.glob(os.path.join(a.dir, "*.json"))):
+        d = json.load(open(p))
+        units += list((d.get("units") or {d.get("arm", p): d}).values()) if "units" in d else [d]
+    cells, verdict, reasons = keyed_read([u for u in units if isinstance(u, dict) and "probes" in u])
+    for k in sorted(cells, key=str):
+        print(k, {x: (round(y, 3) if isinstance(y, float) else y) for x, y in cells[k].items()})
+    print("\n".join(reasons))
+    print("keyed read:", verdict)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -373,14 +452,17 @@ def main(argv=None):
     r.add_argument("--lr", type=float, required=True, help="Adam lr on the rank adapters (gradient_rank form)")
     r.add_argument("--steps", type=int, default=480, help="tell_ref / q_own / q_sham steps (tell_plus_q: token-matched)")
     r.add_argument("--n-facts", type=int, default=48, help="FACTS48 rows told; the first half (seeded order) asked")
+    r.add_argument("--n-asked", type=int, default=None, help="facts asked in the day (default n_facts // 2)")
     r.add_argument("--kl-weight", type=float, default=1.0)
     r.add_argument("--day-max-tokens", type=int, default=DAY_MAX_TOKENS)
     r.add_argument("--device", default="cpu")
     r.add_argument("--tag", default="explore")
     r.add_argument("--out-dir", required=True)
     r.add_argument("--prompts-sha", default=PROMPTS_SHA256)
+    rd = sub.add_parser("read", help="the keyed read pre-stated for explore_qkey2_01b, over a directory of job bundles")
+    rd.add_argument("dir")
     a = ap.parse_args(argv)
-    {"run": cmd_run}[a.cmd](a)
+    {"run": cmd_run, "read": cmd_read}[a.cmd](a)
 
 
 if __name__ == "__main__":

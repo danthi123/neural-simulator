@@ -199,3 +199,44 @@ def test_run_cli_refuses_without_the_host_guard(tmp_path, monkeypatch):
     monkeypatch.delenv("BRAIN_ALLOW_W3090", raising=False)
     with pytest.raises(SystemExit, match="refuses"):
         Q.main(["run", "--model", "m.pth", "--seed", "7", "--arm", "q_own", "--lr", "1e-4", "--out-dir", str(tmp_path)])
+
+
+def test_n_asked_keeps_the_fact_order():
+    f, n = Q.draw(10, 48, 36)
+    assert n == 36 and f == Q.draw(10)[0] and Q.draw(10)[1] == 24
+    with pytest.raises(SystemExit):
+        Q.draw(10, 48, 48)
+
+
+def _unit(arm, lr, seed, keyed_hits, n_keyed=12, kl=0.2, sha="a", uv=0.1):
+    rows = [{"q": f"q{i}", "telling": f"t{i}", "key_hit": i < n_keyed} for i in range(14)]
+    probes = [{"kind": "asked_paraphrase", "telling": f"t{i}", "hit": i < keyed_hits, "strict": i < keyed_hits}
+              for i in range(14)]
+    return {"arm": arm, "lr": lr, "seed": seed, "day": {"rows": rows, "day_sha": sha} if arm != "tell_ref" else None,
+            "q_pairs": [[f"q{i}", "a"] for i in range(13)] if arm != "tell_ref" else [],
+            "probes": probes, "result": {"heldout_kl_dev": kl, "false_recall": 1,
+                                         "panel": {"user_voice_share": uv, "refusal_share": 0.0}}}
+
+
+def test_keyed_read_rules():
+    def study(own_hits, sham_hits=0, n_keyed=12, sha2="a"):
+        us = []
+        for s in (10, 11, 12):
+            us += [_unit("tell_ref", lr, s, 0, n_keyed, kl=k) for lr, k in ((3e-5, .18), (5e-5, .2), (1e-4, .4))]
+            us += [_unit("q_own", lr, s, own_hits, n_keyed, kl=k) for lr, k in ((3e-5, .15), (5e-5, .19), (1e-4, .3))]
+            us.append(_unit("q_sham", 5e-5, s, sham_hits, n_keyed, sha=sha2 if s == 12 else "a"))
+        return Q.keyed_read(us)[1]
+    assert study(6) == "LEAD"            # 6/12 = 0.5 >= 0 + 0.25
+    assert study(2) == "NO-LEAD"         # 2/12 = 0.17 < 0.25
+    assert study(6, sham_hits=3) == "INSTRUMENT"
+    assert study(6, n_keyed=11) == "UNDEFINED"
+    assert study(6, sha2="b") == "UNDEFINED"
+
+
+def test_qkey2_spec_renders():
+    s = core.Spec.find("explore_qkey2_01b", REPO)
+    assert s.explore and s.seeds == [10, 11, 12] and len(s.explore_items()) == 21
+    for name, seed, params in s.explore_items():
+        cmd = s.render(seed, params, "/o.json", job=name)
+        argv = shlex.split(cmd.split(" -m brain.experiments.qkey_sleep ", 1)[1].split(" > ", 1)[0])
+        assert "--n-asked" in argv and argv[argv.index("--n-asked") + 1] == "36", name

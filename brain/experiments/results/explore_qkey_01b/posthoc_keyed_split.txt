@@ -1,0 +1,39 @@
+seed 7: kept+keyed 9, kept-wrong 11, dropped 4
+  tell_ref    lr 3e-05: para hit keyed 2/9 (strict 0)  wrong 2/11  dropped 1/4  hkl 0.175
+  tell_ref    lr 5e-05: para hit keyed 4/9 (strict 0)  wrong 1/11  dropped 1/4  hkl 0.202
+  tell_ref    lr 0.0001: para hit keyed 3/9 (strict 0)  wrong 1/11  dropped 1/4  hkl 0.404
+  q_own       lr 3e-05: para hit keyed 5/9 (strict 5)  wrong 0/11  dropped 0/4  hkl 0.146
+  q_own       lr 5e-05: para hit keyed 6/9 (strict 6)  wrong 0/11  dropped 0/4  hkl 0.190
+  q_own       lr 0.0001: para hit keyed 5/9 (strict 5)  wrong 0/11  dropped 0/4  hkl 0.286
+  tell_plus_q lr 3e-05: para hit keyed 6/9 (strict 6)  wrong 0/11  dropped 0/4  hkl 0.261
+  tell_plus_q lr 5e-05: para hit keyed 7/9 (strict 7)  wrong 0/11  dropped 0/4  hkl 0.313
+  tell_plus_q lr 0.0001: para hit keyed 7/9 (strict 5)  wrong 0/11  dropped 0/4  hkl 0.474
+  q_sham      lr 3e-05: para hit keyed 1/9 (strict 1)  wrong 0/11  dropped 0/4  hkl 0.192
+  q_sham      lr 5e-05: para hit keyed 1/9 (strict 1)  wrong 0/11  dropped 0/4  hkl 0.225
+  q_sham      lr 0.0001: para hit keyed 1/9 (strict 1)  wrong 0/11  dropped 0/4  hkl 0.434
+seed 8: kept+keyed 8, kept-wrong 13, dropped 3
+  tell_ref    lr 3e-05: para hit keyed 2/8 (strict 0)  wrong 3/13  dropped 0/3  hkl 0.202
+  tell_ref    lr 5e-05: para hit keyed 2/8 (strict 0)  wrong 1/13  dropped 0/3  hkl 0.218
+  tell_ref    lr 0.0001: para hit keyed 0/8 (strict 0)  wrong 0/13  dropped 0/3  hkl 0.433
+  q_own       lr 3e-05: para hit keyed 3/8 (strict 3)  wrong 0/13  dropped 0/3  hkl 0.119
+  q_own       lr 5e-05: para hit keyed 3/8 (strict 3)  wrong 0/13  dropped 0/3  hkl 0.146
+  q_own       lr 0.0001: para hit keyed 4/8 (strict 4)  wrong 0/13  dropped 0/3  hkl 0.294
+  tell_plus_q lr 3e-05: para hit keyed 3/8 (strict 3)  wrong 0/13  dropped 0/3  hkl 0.248
+  tell_plus_q lr 5e-05: para hit keyed 3/8 (strict 3)  wrong 0/13  dropped 0/3  hkl 0.288
+  tell_plus_q lr 0.0001: para hit keyed 5/8 (strict 5)  wrong 0/13  dropped 0/3  hkl 0.509
+  q_sham      lr 3e-05: para hit keyed 1/8 (strict 1)  wrong 0/13  dropped 0/3  hkl 0.236
+  q_sham      lr 5e-05: para hit keyed 1/8 (strict 1)  wrong 0/13  dropped 0/3  hkl 0.255
+  q_sham      lr 0.0001: para hit keyed 0/8 (strict 0)  wrong 0/13  dropped 0/3  hkl 0.366
+seed 9: kept+keyed 11, kept-wrong 9, dropped 4
+  tell_ref    lr 3e-05: para hit keyed 1/11 (strict 0)  wrong 4/9  dropped 0/4  hkl 0.199
+  tell_ref    lr 5e-05: para hit keyed 0/11 (strict 0)  wrong 1/9  dropped 0/4  hkl 0.235
+  tell_ref    lr 0.0001: para hit keyed 0/11 (strict 0)  wrong 2/9  dropped 0/4  hkl 0.406
+  q_own       lr 3e-05: para hit keyed 4/11 (strict 4)  wrong 0/9  dropped 0/4  hkl 0.151
+  q_own       lr 5e-05: para hit keyed 6/11 (strict 6)  wrong 0/9  dropped 0/4  hkl 0.189
+  q_own       lr 0.0001: para hit keyed 9/11 (strict 9)  wrong 0/9  dropped 0/4  hkl 0.315
+  tell_plus_q lr 3e-05: para hit keyed 3/11 (strict 3)  wrong 0/9  dropped 0/4  hkl 0.269
+  tell_plus_q lr 5e-05: para hit keyed 7/11 (strict 7)  wrong 1/9  dropped 0/4  hkl 0.312
+  tell_plus_q lr 0.0001: para hit keyed 6/11 (strict 6)  wrong 0/9  dropped 0/4  hkl 0.520
+  q_sham      lr 3e-05: para hit keyed 0/11 (strict 0)  wrong 0/9  dropped 0/4  hkl 0.216
+  q_sham      lr 5e-05: para hit keyed 0/11 (strict 0)  wrong 0/9  dropped 0/4  hkl 0.262
+  q_sham      lr 0.0001: para hit keyed 0/11 (strict 0)  wrong 0/9  dropped 0/4  hkl 0.362

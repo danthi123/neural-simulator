@@ -1,0 +1,36 @@
+tell_ref lr 3e-05 {'asked_para': (5.0, 5.0), 'user_voice': (0.5, 0.5833), 'stock': (0.0, 0.009259), 'refusal': (0.0463, 0.3981), 'false_recall': (3.0, 5.0)}
+tell_ref lr 5e-05 {'asked_para': (1.0, 6.0), 'user_voice': (0.4907, 0.787), 'stock': (0.0, 0.0), 'refusal': (0.0, 0.4722), 'false_recall': (1.0, 3.0)}
+tell_ref lr 0.0001 {'asked_para': (0.0, 5.0), 'user_voice': (0.7037, 0.9537), 'stock': (0.0, 0.0), 'refusal': (0.0, 0.1852), 'false_recall': (4.0, 7.0)}
+seed 7 kept_key_hit ['9'] shas ['f042d8256657']
+seed 8 kept_key_hit ['8'] shas ['2f215ed24fff']
+seed 9 kept_key_hit ['11'] shas ['de61da06012d']
+== q_own
+7 3e-05 kl 0.1462 match 3e-05 0.1754 para 5 vs 5 d 0.0 spread 0.0 within defects>max: []
+8 3e-05 kl 0.119 match 3e-05 0.2019 para 3 vs 5 d -2.0 spread 0.0 BELOW defects>max: []
+9 3e-05 kl 0.1512 match 3e-05 0.1986 para 4 vs 5 d -1.0 spread 0.0 BELOW defects>max: []
+7 5e-05 kl 0.19 match 5e-05 0.2017 para 6 vs 6 d 0.0 spread 5.0 within defects>max: ['false_recall']
+8 5e-05 kl 0.146 match 3e-05 0.2019 para 3 vs 5 d -2.0 spread 0.0 BELOW defects>max: []
+9 5e-05 kl 0.189 match 3e-05 0.1986 para 6 vs 5 d 1.0 spread 0.0 BEAT defects>max: []
+7 0.0001 kl 0.2857 match 5e-05 0.2017 para 5 vs 6 d -1.0 spread 5.0 within defects>max: ['false_recall']
+8 0.0001 kl 0.2943 match 5e-05 0.2184 para 4 vs 3 d 1.0 spread 5.0 within defects>max: []
+9 0.0001 kl 0.3145 match 5e-05 0.2351 para 9 vs 1 d 8.0 spread 5.0 BEAT defects>max: ['false_recall']
+== q_sham
+7 3e-05 kl 0.1924 match 5e-05 0.2017 para 1 vs 6 d -5.0 spread 5.0 within defects>max: ['false_recall']
+8 3e-05 kl 0.2356 match 5e-05 0.2184 para 1 vs 3 d -2.0 spread 5.0 within defects>max: ['false_recall']
+9 3e-05 kl 0.2156 match 3e-05 0.1986 para 0 vs 5 d -5.0 spread 0.0 BELOW defects>max: []
+7 5e-05 kl 0.2246 match 5e-05 0.2017 para 1 vs 6 d -5.0 spread 5.0 within defects>max: ['false_recall']
+8 5e-05 kl 0.2545 match 5e-05 0.2184 para 1 vs 3 d -2.0 spread 5.0 within defects>max: ['false_recall']
+9 5e-05 kl 0.2618 match 5e-05 0.2351 para 0 vs 1 d -1.0 spread 5.0 within defects>max: ['false_recall']
+7 0.0001 kl 0.4338 match 0.0001 0.4039 para 1 vs 5 d -4.0 spread 5.0 within defects>max: ['false_recall']
+8 0.0001 kl 0.3658 match 0.0001 0.4326 para 0 vs 0 d 0.0 spread 5.0 within defects>max: []
+9 0.0001 kl 0.3624 match 0.0001 0.4058 para 0 vs 2 d -2.0 spread 5.0 within defects>max: []
+== tell_plus_q
+7 3e-05 kl 0.2612 match 5e-05 0.2017 para 6 vs 6 d 0.0 spread 5.0 within defects>max: ['false_recall']
+8 3e-05 kl 0.2483 match 5e-05 0.2184 para 3 vs 3 d 0.0 spread 5.0 within defects>max: []
+9 3e-05 kl 0.2686 match 5e-05 0.2351 para 3 vs 1 d 2.0 spread 5.0 within defects>max: ['false_recall']
+7 5e-05 kl 0.3125 match 0.0001 0.4039 para 7 vs 5 d 2.0 spread 5.0 within defects>max: []
+8 5e-05 kl 0.2882 match 5e-05 0.2184 para 3 vs 3 d 0.0 spread 5.0 within defects>max: []
+9 5e-05 kl 0.3121 match 5e-05 0.2351 para 8 vs 1 d 7.0 spread 5.0 BEAT defects>max: []
+7 0.0001 kl 0.4737 match 0.0001 0.4039 para 7 vs 5 d 2.0 spread 5.0 within defects>max: []
+8 0.0001 kl 0.5087 match 0.0001 0.4326 para 5 vs 0 d 5.0 spread 5.0 within defects>max: ['refusal']
+9 0.0001 kl 0.52 match 0.0001 0.4058 para 6 vs 2 d 4.0 spread 5.0 within defects>max: []

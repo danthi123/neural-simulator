@@ -1,0 +1,23 @@
+	Command being timed: "bash -c D=$HOME/brain-lane/engine/data/explore_qkey_01b/52c402f701da/smoke; mkdir -p $D && "$PY" -u -m brain.experiments.qkey_sleep run --model $BRAIN_MODEL_DIR/rwkv7-g1d-0.1b-20260129-ctx8192.pth --seed 7 --device cpu --arm tell_plus_q --lr 5e-5 --steps 24 --tag explore --out-dir $D > $D/run.log 2>&1 && "$PY" -m tools.engine.bundle $D /home/node/brain-lane/engine/jobs/explore_qkey_01b-35ceef6c/smoke_smoke_a0/out.json --glob '*.json'"
+	User time (seconds): 464.21
+	System time (seconds): 2.01
+	Percent of CPU this job got: 571%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:21.58
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3064092
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 34
+	Minor (reclaiming a frame) page faults: 1008604
+	Voluntary context switches: 282
+	Involuntary context switches: 799
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 1272
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
