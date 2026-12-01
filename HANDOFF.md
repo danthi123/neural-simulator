@@ -9,17 +9,15 @@
 - **STATE:**
   - test2 CLOSED: `brain/experiments/results/2026-11-28-test2-read/VERDICT.md` (K-P FAILED, D2-PR2 FAILED; recompute skeptic APPROVE).
   - Rescope plan rejected twice (`brain/research/2026-12-01-rescope-plan.md`); only the leak-fixed H-key vs H-cost study ran.
-  - explore_qkey_01b: UNDEFINED by its own guard (day kept 9/8/11 keyed rows < 12). Post-hoc split on facts the day answered
-    right: sleep on the brain's own question+answer gives strict (right-voice) paraphrase recall 3-9 per seed, telling replay
-    0 on every cell, at equal or lower drift; sham 0-1. Read: `brain/research/2026-12-01-qkey-read.md` (incl. literature
-    check: the loss is context distillation with the hippocampus as context; selection by lived-day retrieval looks new).
-- **RUNNING:** explore_qkey2_01b (fresh seeds 10/11/12, 36 of 48 asked, keyed read pre-stated in code), 21 jobs on
-  pool40-42, ~1 h from 12-01 ~22:50 UTC. Pinned worktree `_scratch/wt-eng-explore_qkey2` (03dc53bc3), log
-  `_scratch/engine_explore_qkey2.log`. Read: `python -m brain.experiments.qkey_sleep read <wt>/brain/experiments/results/explore_qkey2_01b/explore`.
-- **NEXT STEP by keyed read:** LEAD -> design question-keyed consolidation with one biological selection ingredient
-  (retrieval success/confidence, retrieval-time prediction error, or pre-sleep relevance tag; citations in the read note),
-  then a blind whole-transcript read, CONFIRM on six seeds after that. NO-LEAD -> H-cost: target where facts land in the
-  weights. INSTRUMENT -> stop. UNDEFINED -> raise asked count or use 0.4B day.
+  - qkey studies (`brain/research/2026-12-01-qkey-read.md`): 01b UNDEFINED (guard); qkey2 "LEAD" REFUTED on instrument
+    (strict_scorer.score credits tautologies) -> rescored with correct_answer: all arms floored, VOID. The 0.1B day speaks
+    a correct answer on 3-5 of 36 asked despite 17-29 right fetches: candidate missing prerequisite = speech from a
+    reinstated episode. Designs (workflow) judged not novel; none built.
+- **RUNNING:** explore_dayscale (day only, 0.1B/0.4B/1.5B x seeds 10-12, correct_answer), pinned
+  `_scratch/wt-eng-explore_dayscale` (553bd7e08), log `_scratch/engine_explore_dayscale.log`.
+- **NEXT STEP (pre-stated in the spec):** smallest scale with >= 12/36 correct on all seeds -> rerun the qkey comparison
+  there scored with correct_answer; none -> the wall is reinstatement-to-speech (day side) before any sleep method;
+  off_correct > 3 -> instrument problem. Any mechanism design needs a literature novelty check first.
 - **12-12 GATE:** unchanged; record the forward-only miss under its own fallback in ARCHITECTURE section 4 (not yet done).
   Any new milestone row needs owner approval.
 - **LATER:** K-P in-conversation refusal lock (fresh-state probe `results/2026-11-28-fresh-refusal-probe/`): needs a causal
