@@ -210,7 +210,8 @@ def test_n_asked_keeps_the_fact_order():
 
 def _unit(arm, lr, seed, keyed_hits, n_keyed=12, kl=0.2, sha="a", uv=0.1):
     rows = [{"q": f"q{i}", "telling": f"t{i}", "key_hit": i < n_keyed} for i in range(14)]
-    probes = [{"kind": "asked_paraphrase", "telling": f"t{i}", "hit": i < keyed_hits, "strict": i < keyed_hits}
+    probes = [{"kind": "asked_paraphrase", "telling": f"t{i}", "hit": i < keyed_hits, "strict": i < keyed_hits,
+               "q": f"Who is thing {i}?", "keys": [f"name{i}"], "reply": f"It is name{i}." if i < keyed_hits else "No."}
               for i in range(14)]
     return {"arm": arm, "lr": lr, "seed": seed, "day": {"rows": rows, "day_sha": sha} if arm != "tell_ref" else None,
             "q_pairs": [[f"q{i}", "a"] for i in range(13)] if arm != "tell_ref" else [],
@@ -240,3 +241,34 @@ def test_qkey2_spec_renders():
         cmd = s.render(seed, params, "/o.json", job=name)
         argv = shlex.split(cmd.split(" -m brain.experiments.qkey_sleep ", 1)[1].split(" > ", 1)[0])
         assert "--n-asked" in argv and argv[argv.index("--n-asked") + 1] == "36", name
+
+
+def test_day_only_unit(tmp_path, monkeypatch):
+    import brain.cortex as BC
+    import brain.experiments.three_factor_sleep as TF
+    monkeypatch.setattr(TF, "guard", lambda: None)
+    monkeypatch.setattr(BC, "Cortex", lambda model_path, device: _SCortex())
+    monkeypatch.setattr(Q, "_model_id", lambda m: "stub")
+    Q.main(["day", "--model", "x.pth", "--seed", "10", "--n-facts", "6", "--n-asked", "4", "--day-max-tokens", "4",
+            "--out-dir", str(tmp_path)])
+    u = json.loads((tmp_path / "day_s10_stub.json").read_text())
+    assert u["n_asked"] == 4 and {"same", "para", "off"} <= set(u)
+    for k in ("same", "para", "off"):
+        assert u[k]["counts"]["n"] == 4 and len(u[k]["rows"]) == 4
+    facts, _ = Q.draw(10, 6, 4)
+    assert [r["q"] for r in u["para"]["rows"]] == [f[2] for f in facts[:4]]
+    assert u["off"]["counts"]["right_fetch"] == 0
+
+
+def test_dayscale_spec_renders(monkeypatch):
+    s = core.Spec.find("explore_dayscale", REPO)
+    assert s.explore and len(s.explore_items()) == 9
+    got = {}
+    monkeypatch.setattr(Q, "cmd_day", lambda a: got.__setitem__("a", a))
+    for name, seed, params in s.explore_items() + [("smoke", 10, s.smoke["params"])]:
+        cmd = s.render(seed, params, "/o.json", job=name).replace("$HOME", "/h")
+        argv = shlex.split(cmd.split(" -m brain.experiments.qkey_sleep ", 1)[1].split(" > ", 1)[0])
+        Q.main(argv)
+        a = got.pop("a")
+        want = {"m01b": "0.1b", "m04b": "0.4b", "m15b": "1.5b", "smoke": "1.5b"}[name.split("_s")[0] if name != "smoke" else "smoke"]
+        assert want in a.model and a.seed == seed, name

@@ -1,0 +1,35 @@
+# EXPLORE (tools/engine/core.py status EXPLORE): a fast map; never chains.
+# Why: the qkey studies (brain/research/2026-12-01-qkey-read.md) are floored at 0.1B once scored with the project's own
+# strict_scorer.correct_answer: the day fetched the right episode on 17-29 asked questions but SPOKE a correct answer on
+# only 3-5 (of 24-36), so no sleep arm can learn much from the day and H-key vs H-cost cannot be decided there. The
+# missing prerequisite candidate: the cortex speaking a correct answer from a reinstated episode. This measures it by
+# scale with the day alone (no night, no training): `qkey_sleep day` tells 48 FACTS48 facts (hippocampus stores each),
+# then asks 36 with the hippocampus on, in the day's same words and in the bank's light rewording, and with the
+# hippocampus off (base state) as the floor. Scored with correct_answer (key, no tautology / generic / disclaimer /
+# wrong subject / first-person echo of the telling).
+# PRE-STATED READ (written before any job ran):
+# - FLOOR CHECK: off_correct must stay <= 3 of 36 on every job; above that the bank facts are guessable -> instrument
+#   problem, stop.
+# - SCALE PICK: the smallest model whose same_correct >= 12 of 36 on all 3 seeds is where the qkey comparison is rerun
+#   (criterion correct_answer on K; spec written after this read, before its jobs).
+# - NONE reaches 12 (1.5B included): the wall is on the day side (reinstatement -> speech), not sleep; next target is how
+#   the hippocampus's reinstated state is turned into a spoken answer, before any further sleep method.
+# - para_correct is reported (rewording at retrieval), not gated.
+name: explore_dayscale
+question: "At which cortex scale does the lived day SPEAK a correct answer from a correctly reinstated episode (correct_answer, 36 asked of 48 told)?"
+status: EXPLORE
+module: explore_dayscale.py
+model: rwkv7-g1d-0.1b-20260129-ctx8192.pth
+smoke: {seed: 10, params: "--model $HOME/brain-lane/models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --n-asked 2"}
+cmd: >-
+  D=$HOME/brain-lane/engine/data/explore_dayscale/{commit}/{job}; mkdir -p $D &&
+  "$PY" -u -m brain.experiments.qkey_sleep day --model {model} --seed {seed} --device {device} {params}
+  --out-dir $D > $D/run.log 2>&1 && "$PY" -m tools.engine.bundle $D {out} --glob '*.json'
+grid:
+  m01b: "--n-asked 36"
+  m04b: "--model $HOME/brain-lane/models/rwkv7-g1d-0.4b-20260210-ctx8192.pth --n-asked 36"
+  m15b: "--model $HOME/brain-lane/models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --n-asked 36"
+seeds: [10, 11, 12]                # the qkey2 dev seeds: same fact order and asked set as explore_qkey2_01b
+memory_gb: 12                      # 1.5B fp32 forward only (~6 GB weights); the 1.5B smoke re-measures
+minutes_per_job: 30
+requires: [brain-lane/models/rwkv7-g1d-0.1b-20260129-ctx8192.pth, brain-lane/models/rwkv7-g1d-0.4b-20260210-ctx8192.pth, brain-lane/models/rwkv7-g1l-1.5b-20261031-ctx34304.pth]

@@ -366,6 +366,48 @@ def cmd_run(a):
     print(f"done in {time.time() - t0:.0f}s", flush=True)
 
 
+# ------------------------------------------------------------------ day-only scale check (explore_dayscale)
+def day_counts(rows):
+    return {"n": len(rows), "right_fetch": sum(r["right_fetch"] for r in rows), "key_hit": sum(r["key_hit"] for r in rows),
+            "correct": sum(correct(r) for r in rows),
+            "correct_given_right_fetch": sum(correct(r) for r in rows if r["right_fetch"]),
+            "echo": sum(r["echo"] for r in rows)}
+
+
+def cmd_day(a):
+    """The lived day only (no night, no training): does the cortex SPEAK a correct answer from a reinstated episode?
+    Same-words questions (the day's) and the bank's light rewording, both hippocampus on; plus the same-words questions
+    with the hippocampus off (base state) as the no-memory floor."""
+    from brain.experiments.three_factor_sleep import guard
+    guard()
+    path = os.path.join(a.out_dir, f"day_s{a.seed}_{_model_id(a.model)}.json")
+    if os.path.exists(path):
+        print("unit done", flush=True)
+        return
+    from brain.brain import BIRTH
+    from brain.cortex import Cortex
+    t0 = time.time()
+    c = Cortex(model_path=a.model, device=a.device)
+    _, base = c.read(BIRTH, None)
+    base = [s.float() for s in base]
+    facts, n_asked = draw(a.seed, a.n_facts, a.n_asked)
+    same = live_day(c, base, facts, n_asked, seed=a.seed, max_tokens=a.day_max_tokens)
+    para_facts = [(f[0], f[2], f[2], f[3], f[4]) for f in facts]
+    para = live_day(c, base, para_facts, n_asked, seed=a.seed, max_tokens=a.day_max_tokens)
+    off = []
+    for f in facts[:n_asked]:
+        logits, st = c.read(f"User: {f[1]}\n\nAssistant:", base)
+        r = c.speak(logits, st, max_tokens=a.day_max_tokens, temperature=0)[0].strip()
+        off.append({"q": f[1], "telling": f[0], "keys": list(f[4]), "reply": r, "right_fetch": False,
+                    "key_hit": keys_hit(r, f[4]), "echo": any(is_echo(r, k, f[0]) for k in f[4])})
+    unit = {"seed": a.seed, "model_id": _model_id(a.model), "n_facts": a.n_facts, "n_asked": n_asked,
+            "day_max_tokens": a.day_max_tokens, **provenance(a.device, "float32"),
+            "same": {"counts": day_counts(same), "rows": same}, "para": {"counts": day_counts(para), "rows": para},
+            "off": {"counts": day_counts(off), "rows": off}, "elapsed_s": time.time() - t0}
+    atomic_write(path, unit)
+    print(_model_id(a.model), a.seed, {k: unit[k]["counts"] for k in ("same", "para", "off")}, flush=True)
+
+
 # ------------------------------------------------------------------ the keyed read (explore_qkey2_01b, pre-stated)
 KEYED_MIN, LEAD_MARGIN, SHAM_MAX = 12, 0.25, 0.15
 
@@ -376,11 +418,22 @@ def keyed_set(unit):
     return {r["telling"] for r in (unit.get("day") or {}).get("rows") or [] if r["q"] in asked and r["key_hit"]}
 
 
+def correct(p):
+    """strict_scorer.correct_answer on a saved probe or day row (adds tautology, generic, disclaimer, wrong-subject and
+    echo checks to score()); added 12-01 after the qkey2 instrument refuter (score() credited 'Marguerite is Marguerite')."""
+    from brain.experiments.strict_scorer import correct_answer
+    return any(correct_answer(p["reply"], k, p["q"], told=p["telling"]) for k in p["keys"])
+
+
 def keyed_cell(unit, keyed):
     pp = [p for p in unit["probes"] if p["kind"] == "asked_paraphrase" and p["telling"] in keyed]
+    allp = [p for p in unit["probes"] if p["kind"] == "asked_paraphrase"]
+    tol = [p for p in unit["probes"] if p["kind"].startswith("told")]
     n = len(keyed)
     return {"n_keyed": n, "keyed_strict": sum(p["strict"] for p in pp) / n if n else None,
-            "keyed_para": sum(p["hit"] for p in pp) / n if n else None}
+            "keyed_para": sum(p["hit"] for p in pp) / n if n else None,
+            "keyed_correct": sum(correct(p) for p in pp) / n if n else None,
+            "asked_correct": sum(correct(p) for p in allp), "toldonly_correct": sum(correct(p) for p in tol)}
 
 
 def keyed_read(units):
@@ -459,10 +512,16 @@ def main(argv=None):
     r.add_argument("--tag", default="explore")
     r.add_argument("--out-dir", required=True)
     r.add_argument("--prompts-sha", default=PROMPTS_SHA256)
+    dy = sub.add_parser("day", help="the lived day only, scored with correct_answer (explore_dayscale)")
+    for flag, kw in (("--model", {"required": True}), ("--seed", {"type": int, "required": True}),
+                     ("--n-facts", {"type": int, "default": 48}), ("--n-asked", {"type": int, "default": None}),
+                     ("--day-max-tokens", {"type": int, "default": DAY_MAX_TOKENS}), ("--device", {"default": "cpu"}),
+                     ("--out-dir", {"required": True})):
+        dy.add_argument(flag, **kw)
     rd = sub.add_parser("read", help="the keyed read pre-stated for explore_qkey2_01b, over a directory of job bundles")
     rd.add_argument("dir")
     a = ap.parse_args(argv)
-    {"run": cmd_run, "read": cmd_read}[a.cmd](a)
+    {"run": cmd_run, "read": cmd_read, "day": cmd_day}[a.cmd](a)
 
 
 if __name__ == "__main__":
