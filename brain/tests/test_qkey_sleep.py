@@ -252,8 +252,8 @@ def test_day_only_unit(tmp_path, monkeypatch):
     Q.main(["day", "--model", "x.pth", "--seed", "10", "--n-facts", "6", "--n-asked", "4", "--day-max-tokens", "4",
             "--out-dir", str(tmp_path)])
     u = json.loads((tmp_path / "day_s10_stub.json").read_text())
-    assert u["n_asked"] == 4 and {"same", "para", "off"} <= set(u)
-    for k in ("same", "para", "off"):
+    assert u["n_asked"] == 4 and {"same", "para", "off", "ctx"} <= set(u)
+    for k in ("same", "para", "off", "ctx"):
         assert u[k]["counts"]["n"] == 4 and len(u[k]["rows"]) == 4
     facts, _ = Q.draw(10, 6, 4)
     assert [r["q"] for r in u["para"]["rows"]] == [f[2] for f in facts[:4]]

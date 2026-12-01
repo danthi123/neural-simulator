@@ -7,8 +7,8 @@ def summarize(bundle, ctx):
     if len(units) != 1:
         raise ValueError(f"expected one unit per job, got {len(units)}")
     u = units[0]
-    row = {"model": u.get("model_id"), "n_asked": u.get("n_asked")}
-    for part in ("same", "para", "off"):
+    row = {"model": u.get("model_id"), "gain": u.get("gain"), "n_asked": u.get("n_asked")}
+    for part in ("same", "para", "off", "ctx"):
         for k, v in ((u.get(part) or {}).get("counts") or {}).items():
             row[f"{part}_{k}"] = v
     row["seconds"] = round(u["elapsed_s"], 1) if isinstance(u.get("elapsed_s"), (int, float)) else None

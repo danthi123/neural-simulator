@@ -104,10 +104,12 @@ def keys_hit(reply, keys):
     return any(k in r for k in keys)
 
 
-def live_day(cortex, base, facts, n_asked, *, seed, max_tokens=DAY_MAX_TOKENS):
+def live_day(cortex, base, facts, n_asked, *, seed, max_tokens=DAY_MAX_TOKENS, gain=None):
     """Tell every fact (stored by the hippocampus), then ask each of the first n_asked once, hippocampus on. Returns
-    the per-question day record (the brain's reply, what was fetched, key hit, echo)."""
+    the per-question day record (the brain's reply, what was fetched, key hit, echo). gain None = Hippocampus.GAIN."""
     hc = Hippocampus()
+    if gain is not None:
+        hc.GAIN = float(gain)
     for f in facts:
         hc.store(cortex, base, f[0], speaker="User")
     np.random.seed(seed + DAY_SEED_OFFSET)          # speak is greedy here; seeded anyway
@@ -380,7 +382,7 @@ def cmd_day(a):
     with the hippocampus off (base state) as the no-memory floor."""
     from brain.experiments.three_factor_sleep import guard
     guard()
-    path = os.path.join(a.out_dir, f"day_s{a.seed}_{_model_id(a.model)}.json")
+    path = os.path.join(a.out_dir, f"day_s{a.seed}_{_model_id(a.model)}" + (f"_g{a.gain:g}" if a.gain is not None else "") + ".json")
     if os.path.exists(path):
         print("unit done", flush=True)
         return
@@ -391,9 +393,15 @@ def cmd_day(a):
     _, base = c.read(BIRTH, None)
     base = [s.float() for s in base]
     facts, n_asked = draw(a.seed, a.n_facts, a.n_asked)
-    same = live_day(c, base, facts, n_asked, seed=a.seed, max_tokens=a.day_max_tokens)
+    same = live_day(c, base, facts, n_asked, seed=a.seed, max_tokens=a.day_max_tokens, gain=a.gain)
     para_facts = [(f[0], f[2], f[2], f[3], f[4]) for f in facts]
-    para = live_day(c, base, para_facts, n_asked, seed=a.seed, max_tokens=a.day_max_tokens)
+    para = live_day(c, base, para_facts, n_asked, seed=a.seed, max_tokens=a.day_max_tokens, gain=a.gain)
+    ctx = []
+    for f in facts[:n_asked]:                     # ceiling: the telling itself in context (oracle fetch, no hippocampus)
+        logits, st = c.read(told(f[0])[0] + f"User: {f[1]}\n\nAssistant:", base)
+        r = c.speak(logits, st, max_tokens=a.day_max_tokens, temperature=0)[0].strip()
+        ctx.append({"q": f[1], "telling": f[0], "keys": list(f[4]), "reply": r, "right_fetch": True,
+                    "key_hit": keys_hit(r, f[4]), "echo": any(is_echo(r, k, f[0]) for k in f[4])})
     off = []
     for f in facts[:n_asked]:
         logits, st = c.read(f"User: {f[1]}\n\nAssistant:", base)
@@ -403,9 +411,10 @@ def cmd_day(a):
     unit = {"seed": a.seed, "model_id": _model_id(a.model), "n_facts": a.n_facts, "n_asked": n_asked,
             "day_max_tokens": a.day_max_tokens, **provenance(a.device, "float32"),
             "same": {"counts": day_counts(same), "rows": same}, "para": {"counts": day_counts(para), "rows": para},
-            "off": {"counts": day_counts(off), "rows": off}, "elapsed_s": time.time() - t0}
+            "off": {"counts": day_counts(off), "rows": off}, "ctx": {"counts": day_counts(ctx), "rows": ctx},
+            "gain": a.gain, "elapsed_s": time.time() - t0}
     atomic_write(path, unit)
-    print(_model_id(a.model), a.seed, {k: unit[k]["counts"] for k in ("same", "para", "off")}, flush=True)
+    print(_model_id(a.model), a.seed, {k: unit[k]["counts"] for k in ("same", "para", "off", "ctx")}, flush=True)
 
 
 # ------------------------------------------------------------------ the keyed read (explore_qkey2_01b, pre-stated)
@@ -516,6 +525,7 @@ def main(argv=None):
     for flag, kw in (("--model", {"required": True}), ("--seed", {"type": int, "required": True}),
                      ("--n-facts", {"type": int, "default": 48}), ("--n-asked", {"type": int, "default": None}),
                      ("--day-max-tokens", {"type": int, "default": DAY_MAX_TOKENS}), ("--device", {"default": "cpu"}),
+                     ("--gain", {"type": float, "default": None}),
                      ("--out-dir", {"required": True})):
         dy.add_argument(flag, **kw)
     rd = sub.add_parser("read", help="the keyed read pre-stated for explore_qkey2_01b, over a directory of job bundles")

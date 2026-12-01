@@ -1,0 +1,33 @@
+# EXPLORE (tools/engine/core.py status EXPLORE): a fast map; never chains. Follow-up to explore_dayscale.
+# explore_dayscale read (brain/research/2026-12-01-qkey-read.md): no scale reaches 12/36 correct (0.1B 3-5, 0.4B 2-3,
+# 1.5B 0-1). Hand-read at 1.5B: the right episode is fetched on 17-19 and the key is spoken on 14-16, but as a topic, not
+# an answer ("Where did I go to school?" -> "Bristol is a city in England."; "What is my brother's name?" -> "Anselm is
+# a boy's name."). 0.4B fetches the right episode on only 4-6 of 36 (recall itself fails there).
+# This map: 1.5B day only, reinstatement gain 1 / 2 / 4 (the default, tuned 11-02 on a key-hit scorer) / 6, and in every
+# job the ORACLE CEILING ctx (the telling itself in context, base state, no hippocampus) scored the same way.
+# PRE-STATED READ (written before any job ran):
+# - CEILING: ctx_correct >= 24 of 36 on all 3 seeds (the cortex answers in frame from the telling). Below: hand-read;
+#   the cortex or the scorer is the limit, not reinstatement.
+# - GAIN FIX: ceiling met and some gain gives same_correct >= 12 on all 3 seeds -> calibration (plumbing): that gain is the
+#   day for the next qkey comparison at 1.5B.
+# - REINSTATEMENT WALL: ceiling met and no gain reaches 12 -> the reinstated state carries the word, not the proposition
+#   about the user; next: a mechanism design for what reinstatement carries (literature novelty check first).
+name: explore_daygain_15b
+question: "At 1.5B, does any reinstatement gain let the day speak correct answers from fetched episodes, against the telling-in-context ceiling?"
+status: EXPLORE
+module: explore_dayscale.py
+model: rwkv7-g1l-1.5b-20261031-ctx34304.pth
+smoke: {seed: 10, params: "--gain 2 --n-asked 2"}
+cmd: >-
+  D=$HOME/brain-lane/engine/data/explore_daygain_15b/{commit}/{job}; mkdir -p $D &&
+  "$PY" -u -m brain.experiments.qkey_sleep day --model {model} --seed {seed} --device {device} {params}
+  --out-dir $D > $D/run.log 2>&1 && "$PY" -m tools.engine.bundle $D {out} --glob '*.json'
+grid:
+  g1: "--gain 1 --n-asked 36"
+  g2: "--gain 2 --n-asked 36"
+  g4: "--gain 4 --n-asked 36"
+  g6: "--gain 6 --n-asked 36"
+seeds: [10, 11, 12]
+memory_gb: 13                      # explore_dayscale 1.5B smoke measured memcap 13 GB
+minutes_per_job: 10
+requires: [brain-lane/models/rwkv7-g1l-1.5b-20261031-ctx34304.pth]
