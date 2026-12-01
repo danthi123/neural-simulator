@@ -97,3 +97,11 @@ correct-perspective scorer `experiments/strict_scorer.correct_answer`, not a sub
 | 2026-12-12 | Decision gate (owner 11-28, after four local rules failed: `brain/research/2026-11-28-local-rule-research-round.md`): a forward-only, biology-style rule (three-factor / reward-gated allowed, global scalar declared in SCAFFOLDS.md) reaches half of gradient recall on six seeds at 0.1B and 0.4B. If met, the 1.5B step follows; if not, the local-rule milestone is recorded as missed and gradient sleep stays the declared scaffold. |
 | early 2027-01 | (if the 12-12 gate is met) Sleep learning by that local rule at 1.5B, replacing the 2026-12-31 date. |
 | 2027 Q1 | Start moving the core onto the shared spiking substrate; port old-track mechanisms only where they earn their place. |
+
+**12-12 gate status (12-01, gate wording unchanged):** no forward-only candidate is in flight. Every rule tested so far
+(local rule v1, SHY, v2, v3, three-factor T1/T2; reads `brain/experiments/results/2026-11-2[7-8]-*-read.md`) recalls
+0-2 of 12 against a bar of half the gradient reference. Unless a new candidate passes by 12-12, the gate's own fallback
+applies: the local-rule milestone is recorded as missed and gradient sleep stays the declared scaffold. Caveat for the
+gate read: the gradient reference numbers (gradient 3/12, gradient_rank 10/12 at 0.1B) were scored with key-presence
+scorers; on 12-01 the qkey studies showed `strict_scorer.score` credits tautologies and `correct_answer` puts 0.1B
+recall at the floor (`brain/research/2026-12-01-qkey-read.md`), so the read rescores both sides with `correct_answer`.
