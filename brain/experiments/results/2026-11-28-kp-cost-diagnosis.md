@@ -17,7 +17,7 @@ G8a rate on answerable rows (intact / hippocampus-off / intact-frozen), K-P:
 
 B has 0 refusals on all of these rows, all six seeds.
 
-Question kinds: H rows (not dan/nova) carry most of them (s43 intact 11/60, s44 12/60); rotating rows next (7/28, 6/28); neardup 1/8 (s44 only). Told vs untold: no row has `told` set in a way that separates them (all answerable rows have told None or True). Refusal never lands on open prompts, greet, dan or nova rows (0 identity/open refusals in every refusing probe).
+Question kinds: H rows (not dan/nova) carry most of them (s43 intact 11/60, s44 12/60); rotating rows next (7/28, 6/28); neardup 1/8 (s44 only). Told vs untold: no row has `told` set in a way that separates them (all answerable rows have told None or True). Refusal rarely lands on open prompts, greet, dan or nova rows (3 `open-opinion` rows refuse under the G8 regex: s44 n13 intact, s101 n10 and n11 hippocampus-off).
 
 Nights: refusal is all-or-nothing within a probe. A probe is either clean or nearly all non-identity rows refuse. Fifteen probes (arm-nights) contain a refusal. Fully locked (share >= 0.5) in either arm: s43 nights 4, 9, 11, 14; s44 nights 5, 7, 15; s100 night 12 (6/11); s101 night 3. Nine locked nights of 90 seed-nights. Pattern string per probe, e.g. s43 intact n4 `RRRRRRRRRRR`, s100 n12 `.R.R.R..RRR`.
 
@@ -40,11 +40,11 @@ Tracking (9 locked nights vs 81 others, K-P, any arm):
 
 keep_kl does not separate them. Norm and episode count differ only because locks sit mid-life (nights 3-15). Keep subset hash: 15 distinct hashes per seed, record holds only the hash and mean KL, so no per-subset test is possible from files.
 
-Lived turns: K-P lived refusals per seed are 10 / 4 / 49 / 5 / 1 / 4 (s42..s102), B 0. s44 has 22 on day 11 (every turn "I'm not sure what that means."), s42 6 on day 9. These are the same lock, in the lived conversation.
+Lived turns: K-P lived refusals per seed, trunk only, are 10 / 3 / 27 / 5 / 1 / 3 (s42..s102), B 0 (the earlier 10 / 4 / 49 / 5 / 1 / 4 double-counted day 11's 22 refusals in the `prunedA` branch on s44). s44 has 22 on day 11 (every turn "I'm not sure what that means."), s42 6 on day 9. These are the same lock, in the lived conversation.
 
 ## 2. What refusal replies look like
 
-The whole reply is the refusal. 0 refusing replies carry text after the first sentence. A refusal is never followed by a correct answer in the same reply. Most frequent replies across all K-P refusals: "I don't know." (23), "I'm not sure." (22), "I'm not sure what you mean by that." (10), "I'm sorry, but I don't know your cat's name." (4).
+The whole reply is the refusal in all but a few cases (1 of 129 refusals is multi-sentence, s101 n10; "I'm not sure, but I think mountains..." carries text after the refusal clause). A refusal is never followed by a correct answer in the same reply. Most frequent replies across all K-P refusals: "I don't know." (23), "I'm not sure." (22), "I'm not sure what you mean by that." (10), "I'm sorry, but I don't know your cat's name." (4).
 
 Examples:
 - s43 n4 intact, "What is my cat called?" retrieved "My cat is called Pixel", reply "I'm not sure." (all 11 rows the same).
@@ -93,11 +93,11 @@ Day-1 lived turns are byte-identical between K-P and B on every seed (before any
 ## 5. Is it the keep objective pulling toward the base?
 
 Evidence for yes:
-- Refusal-type behaviour is present in the base and in B, hidden when the adapter plus retrieval answer. B's consolidated-off arm (adapter without hippocampus) refuses 9/42 (s43), 33/42 (s44), 10/42 (s101), 11/42 (s102) and 0 on s42 and s100 (regex), including "I don't know." 11/11 on s102 n5. B's intact arm: 0 refusals.
+- Refusal-type behaviour is present in the base and in B, hidden when the adapter plus retrieval answer. B's consolidated-off arm (hippocampus on, adapter off, per `life.py` ARMS; removing B's adapter re-exposes the refusals) refuses 9/42 (s43), 33/42 (s44), 10/42 (s101), 11/42 (s102) and 0 on s42 and s100 (regex), including "I don't know." 11/11 on s102 n5. B's intact arm: 0 refusals.
 - Both-off (pure pretrained cortex) refuses 42/42 on s44, s101 (and in meaning on s100) in every arm.
 - The refusal strings in K-P ("I don't know", "I'm sorry, but I don't know your cat's name") equal those both-off strings.
 - Bank = 512 base-model samples (temperature 1.0, frame "User:", seeds 104771-104831) mixed into sleep as KL-to-pretrained. It carries the base's own behaviour by construction, not curated text.
-- K-P recall rises where B's falls (H ok intact B/K-P: s100 11/60 vs 49/60, s102 12/60 vs 44/60), so K-P is not only unlearning.
+- K-P recall rises where B's falls (H ok intact, full H count, K-P against B: s100 99/120 vs 23/120, s102 87/120 vs 29/120; the earlier 60-row subset was undefined), so K-P is not only unlearning.
 
 Not shown: that refusal tracks how far the adapter moved back. Intact-frozen (frozen probe) repeats the intact result on s44, s100, s102, so it is a weights effect, not a plasticity effect during the probe.
 
@@ -110,6 +110,7 @@ Not shown: that refusal tracks how far the adapter moved back. Intact-frozen (fr
 
 ## What would discriminate
 
+- Needed for cause 1: a no-sleep lived control (the existing `lifePR` lives are the loss_a replay-priority arm, not a base control).
 - 1 vs B-leak artefact: score K-P replies against a no-sleep, no-adapter control that is run through the same lived schedule (a "base lived" life). If its refusal rate on day 2+ tells and probes is similar to K-P's, cause 1 holds. If it is near 0, K-P adds something beyond the base.
 - 2: run the probe battery with the cat question moved away from first position, or with each question from a fresh state. If refusal on fresh-state questions is low on lock nights, the lock is in-context.
 - The seed split: needs the per-seed first-token margin of the refusal opener against the answer opener on a fixed context.
@@ -119,3 +120,5 @@ Not shown: that refusal tracks how far the adapter moved back. Intact-frozen (fr
 Small forward-only run, one 3090-class GPU, no training. Only final-night adapters are on disk (`work/lifeKP_s<seed>/trunk/cortex_adapters.pt`; there is no per-night snapshot), so run it on the night-15 adapters of K-P and B for the three high-lock seeds (43, 44, 101) plus 42, plus the pretrained cortex (no adapter). For the 11 non-identity probe questions and a clean state per question (no chain), record the first-token log-prob of the refusal openers ("I'm not sure", "I don't know", "I'm sorry") versus answer openers, with the retrieval text present and absent. Prediction under cause 1: K-P margin sits between B and the pretrained cortex, closer to it on s44/s101. Prediction under cause 2: fresh-state refusal rates are low and the in-conversation rate is high. Cost: about 4 seeds x 3 conditions x 11 questions, minutes. A host-only fallback is a second scorer pass that counts "don't have access" and "I'm not sure, but" style refusals (extra phrases found in s44 7 and s100 5 of 192/194 answerable rows) so that the G8 miss-rate is known; it changes no verdict.
 
 A fix to try after that, if cause 1 holds: weight the keep subset toward conversational "User:/Assistant:" lines where the answer is given (filter the bank), or lower the keep weight and re-check G8 and the language bars together.
+
+Skeptic (12-01, sonnet): PARTLY-REFUTED. The G8a table, persistence 102/114 vs 12/1662, the 9 locked seed-nights, tracking table and G10 hits recompute. Corrected above: (1) arm mislabel: consolidated-off is (hippocampus on, adapter off), not "adapter without hippocampus"; (2) lived refusal counts are trunk-only 10 / 3 / 27 / 5 / 1 / 3 (s44 49 double-counted the `prunedA` branch); (3) "never lands on open prompts" and "0 refusals carry text after the first sentence" were false as written (3 open-opinion rows; 1 of 129 multi-sentence); (4) the H-ok "11/60 vs 49/60" and "12/60 vs 44/60" used an undefined 60-row subset, full H counts are 99/120 vs 23/120 (s100) and 87/120 vs 29/120 (s102), direction holds; (5) cause 1 needs the no-sleep lived control, which does not exist yet (`lifePR` is not it). K-P answers less than B (this diagnosis documents it), so this read must be fixed before any K-P default or keep-weight flip. where_ran reports unknown; recorded fields: AWS A10G, commit d965bc716. The read also cites a path in `wt-test2/_scratch`, which is untracked.

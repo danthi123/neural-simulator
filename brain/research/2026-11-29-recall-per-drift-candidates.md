@@ -68,9 +68,11 @@ Reference line (gradient_rank lr 1.5e-5 / 3e-5 / 5e-5): recall 6,8 / 9,8 / 10,9 
 held-out KL 44-60. 12 items, 2 seeds: differences under about 2 items are noise.
 - Hippocampal advantage: on or below the line for gradient_rank (adv1 11,10 at held-out 0.23/0.22, per-KL 45-48). It lifts
   the plain gradient arm onto the line (g_adv2 7,9 at 0.157/0.131 vs g_ref 3,6 at 0.12), not above it.
-- Consolidation-gated cycles: on the line; the stop threshold never fired (240 steps run).
-- Day-residue dreams: dreamt once by the pretrained cortex (r5_dream0) gives 8,9 at held-out 0.122/0.125 (per-KL 65-72,
-  the only cells above the line) but generic KL rises to 0.053/0.064 (r5_ref 0.051/0.045). Re-dreaming (dream80) is worse
+- Consolidation-gated cycles: on the line; steps_run 240 shows the night did not end early; cycle and released-episode counts are not recorded, so engagement of cyc4_stop is UNDEFINED (it differs from cyc4 in replay_end, 0.229/0.309 against 0.167/0.172).
+- Day-residue dreams: dreamt once by the pretrained cortex (r5_dream0) gives 8,9 at held-out 0.122/0.125 (per-KL 65-72;
+  g_adv2 s8 also gives 9 at 0.1305 = 68.95 per held-out KL, above the reference maximum 59.98; on per-generic-KL the
+  references are 157-201 and cells above include g_adv2 s8 295.6, r5_adv2 s8 244.5, cyc4_stop s7 232.1, adv2_cyc4_stop s7
+  239.5, with seed disagreements: adv2 s7 180 against s8 244.5, cyc4_stop s7 232 against s8 153) but generic KL rises to 0.053/0.064 (r5_ref 0.051/0.045). Re-dreaming (dream80) is worse
   on both. Read: the guard protects what it is applied to; moving guard mass to day-like texts trades conversational drift
   for generic drift. A reallocation, not more recall per total drift.
 - Combinations: no gain (r5_all 4,8).
@@ -81,20 +83,20 @@ candidates must change what a fact costs (where it is written), not how the guar
 - Engram allocation is worse: concentrating each episode into its k most excitable rank units raises drift and lowers
   recall (r5_k4 recall 5,3 at held-out KL 0.30/0.36; r5_k2 3,3 at 0.37/0.35; locks worse still; r10_k4 5,7 at 0.41/0.39)
   against the dense line (r5 10,9 at 0.18/0.17). Fewer units carry bigger per-unit changes.
-- Scale 0.1B -> 0.4B barely moves the line: 0.4B gradient 5,6 at 0.106/0.109; gradient_rank 3e-5 4,7 at 0.14/0.13;
+- Scale 0.1B -> 0.4B: not shown to move the line (two seeds, 12 items; q_r15_ref s7 recalls 1 against 6 at 0.1B and q_r5_ref s8 is 68.9 per KL against 51.9): 0.4B gradient 5,6 at 0.106/0.109; gradient_rank 3e-5 4,7 at 0.14/0.13;
   5e-5 7,9 at 0.15/0.13 (0.1B: 3,6 at 0.12; 9,8 at 0.15/0.16; 10,9 at 0.18/0.17).
-- Three studies, eleven levers: the recall-per-drift line holds across parameterisation, schedule, guard, token
-  weighting, allocation and a 4x scale step. Read: storing facts as weight changes in the shared cortex costs drift about
-  in proportion, whatever the method. Next: store in the cortex's own matrix memory (the recurrent state the question
-  already reads; translation S1a's DELTA write gave +7 with no weight change), measured on the same recall/drift axes.
+- Three studies, eleven levers: no tested lever clearly left the recall-per-drift line (recall out of 12, 2 seeds, +-2-3 item spread, so "on the line"
+  cannot be told from "+20%"). Read: storing facts as weight changes in the shared cortex costs drift roughly in proportion
+  for the levers tried; not shown for every method. Next: store in the cortex's own matrix memory (the recurrent state the question
+  already reads; translation S1a's DELTA write gave +7 over OFF, exact p 0.118, a lead only, 1.5B, 67 item-lives, a different metric from recall of 12), measured on the same recall/drift axes.
 
 ## Result 3: standing state from superposed reinstatement (EXPLORE, 11-29, `results/explore_standing_state_01b/`)
-- Recall 0 of 12 at every gain up to held-out KL 0.18 (where gradient_rank recalls 9-10); 1 of 12 at 0.53 and 1.09. Zero
+- Recall 0 of 12 at every gain up to held-out KL 0.18 (where gradient_rank recalls 9-10); 1 of 12 at 0.53 and 1.09. Seeds 7 and 8 give identical numbers per variant (zero backward passes, the seed does not enter): n=1 per variant. Zero
   backward passes, as designed. (r15_ref s7 hit the 3 GB smoke-set memcap: rc 137, not retried; the other references
   reproduce the earlier line.)
 - Why: the 12 reinstatement deltas share one component (common_share 0.88, mean pairwise cosine 0.75). A linear sum of
   deltas is n x their mean, so the standing state carries the shared part only; the fact-specific parts sum to zero, so
-  "centring" cannot help a linear superposition. The +7 of translation S1a came from reinstating ONE right episode.
+  "centring" cannot help a linear superposition. The +7 of translation S1a may have come from reinstating ONE right episode (an inference, not a measured field).
 - Two findings point at the telling frame: the same frame dominates both the reinstatement deltas (88% shared) and, per
   the candidates note, much of the weight update ("Okay, I'll remember that."). Next lever (to design after the 12-01
   reset): encode at storage only what the telling added beyond the cortex's own prediction (surprise-gated hippocampal
@@ -107,8 +109,7 @@ deltas' common_share 0.88 -> 0.46 (top10) / 0.69 (pow1), pairwise cos 0.75 -> 0.
 " tea". Unit t10 g 0.25: 0/12 at heldout_kl_dev 0.006 (far less drift per norm), so the grid runs g 0.5-2.
 
 ## Result 4: surprise-gated encoding (EXPLORE, 11-29 22:59 UTC; `results/explore_surprise_gate_01b/explore_table.md`)
-- The gate makes episodes differ (smoke: common_share 0.877 -> 0.460 at top 10%) and lifts standing-state recall from 0 to
-  1-2 of 12, but far below the weight line: t10 gain 1 recalls 1 at held-out KL 0.084 (11.8 per unit KL), t10 gain 2
+- The gate makes episodes differ (smoke: common_share 0.877 -> 0.460 at top 10%) and lifts per-KL standing-state recall (t10_m1 11.8 per held-out KL against ungated m05 1.89, 1 item either way; the gated best 2 against ungated best 1 is under the note's own 2-item noise floor), far below the weight line: t10 gain 1 recalls 1 at held-out KL 0.084 (11.8 per unit KL), t10 gain 2
   recalls 2 at 0.44, p2 gain 1 recalls 2 at 0.26; gradient_rank recalls 9-10 at 0.17-0.18 (about 52 per unit KL).
 - On the weight path, surprise-weighted replay (r5_sur1) recalls 11 and 10 at held-out 0.256/0.246 (41-43 per unit KL):
   below the line, like the hippocampal-advantage weighting.
@@ -116,3 +117,5 @@ deltas' common_share 0.88 -> 0.46 (top10) / 0.69 (pow1), pairwise cos 0.75 -> 0.
   facts at 0.1B (cross-talk), about 5x less recall per unit drift than adapter weights. Weight storage stays the most
   efficient form found. Four studies and 15 levers now bound the problem; the next step is the rescope of the 12-12
   gate and of the sleep-consolidation design with all of this in hand (after the 12-01 usage reset).
+
+Skeptic (12-01, sonnet): PARTLY-REFUTED (EXPLORE sections). Every cited number matches the explore tables. Corrected above: (1) "dream0 are the only cells above the line" was false (g_adv2 s8 68.95 per held-out KL; on per-generic-KL several cells above, with seed disagreements), both axes now reported; (2) the line "holds whatever the method" and the 4x scale claim overreached (2 seeds, 12 items, +-2-3 spread; q_r15_ref s7 1 vs 6 at 0.1B); (3) standing-state and surprise-gate s7 and s8 are one deterministic run, n=1 per variant; (4) "lifts recall from 0 to 1-2" is inconsistent (ungated already recalls 1; gated 2 vs 1 is one item), real effect is per-KL (11.8 vs 1.89); (5) cyc4 and cyc4_stop engagement is UNDEFINED (no cycle or released-episode count; "stop threshold never fired" rested only on steps_run 240); (6) the S1a "+7" is not significant (p 0.118), 1.5B and a different metric, and "ONE right episode" is an inference. None of the EXPLORE variants measures refusals or abstentions and all carry the K-P keep target, so no answer-rate claim is possible; add a refusal/abstention column before any is called a sleep recipe. where_ran reports unknown; recorded fields give node pool40/41/42 (CPU) in each `explore.json`, no model hash (A=0 objective 2.6089585 pool vs 2.6089589 local). r15_ref s7 was an OOM (rc 137).

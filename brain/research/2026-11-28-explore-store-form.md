@@ -10,12 +10,14 @@
 - None separates (seed 8 contradicts seed 7, or everything is close to 3): the 10/12 was seed luck. Next, stop here and do not build on the rank form.
 
 ## Result (EXPLORE, 11-29 01:46 UTC, 26/26 jobs, seeds 7 and 8, `results/explore_store_form_01b/explore_table.md`)
-- The 10/12 is mostly update size, not a better storage form. At matched drift the arms are close: gradient_rank at
+- The 10/12 is partly update size; the learned-side discriminator is not in this result (g_freezeA, learned output with fixed input, recalls 1,3 at held-out 0.132/0.137; r_bfan_lr5e-4, learned input with fixed output, recalls 8,8 at 0.160/0.170 with +40% generic KL: branch 1 of the decision list, learned input wins). "Matched drift" is not exact (r1.5e-5 has +11% to +25% held-out drift over plain). At near-matched drift the arms are close: gradient_rank at
   lr 1.5e-5 recalls 6 and 8 (generic KL 0.038/0.043, held-out 0.136/0.150) against plain gradient 3 and 6 (0.032/0.037,
-  0.122/0.120) and plain gradient with 480 steps 4 and 8 (0.037/0.031). The reference gradient_rank (10 and 9) pays about
-  40% more drift (generic 0.051/0.045, held-out 0.18/0.17).
+  0.122/0.120) and plain gradient with 480 steps 4 and 8 (0.037/0.031). The reference gradient_rank (10 and 9) pays more drift
+  (generic 0.051/0.045, held-out 0.18/0.17: +34% generic against r15, +57% against plain; "about 40%" fits neither).
 - Scale of the fixed output factor B decides it: small B at lr 5e-5 recalls 2 and 2; small B at lr 5e-4 recalls 8 and 8.
   Learning B or not changes nothing (r_learnB 11, 9). The exact transpose of the plain arm recalls 5 and 8 (plain 3, 6).
 - Plain gradient cannot be pushed by lr: 1.5e-3 recalls 5 and 1 with held-out KL 0.69. Seed noise is large (12 items).
-- So the wall is a recall-versus-drift trade-off: storing a fact moves general language about as much as it stores the
-  fact. The next question is how to store more recall per unit of drift, not which learning rule.
+- So the wall is a recall-versus-drift trade-off: recall rises with drift for these arms (recall out of 12, 2 seeds, +-2-3 item spread, so "proportional" is not
+  distinguished from +20%). The next question is how to store more recall per unit of drift, not which learning rule.
+
+Skeptic (12-01, sonnet): PARTLY-REFUTED (EXPLORE section). Numbers match the explore table. Corrected above: (1) the read missed g_freezeA, the planned learned-side discriminator (1,3 at 0.132/0.137) and r_bfan_lr5e-4 (8,8, +40% generic KL), which is branch 1 of the note's own list (learned input wins), so "mostly update size, not a better form" is softened; (2) "matched drift" is not matched (r1.5e-5 +11% to +25% held-out drift over plain) and "about 40% more drift" fits neither baseline (+34% generic against r15, +57% against plain); (3) "storing costs drift in proportion" overreached at 12 items, 2 seeds. None of the variants measures refusals or abstentions (all carry the K-P keep target). where_ran reports unknown; recorded fields give node pool40/41/42 (CPU) in `explore.json`, no model hash.
