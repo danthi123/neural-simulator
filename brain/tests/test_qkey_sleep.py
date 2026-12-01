@@ -1,0 +1,201 @@
+# Capability: Sleep consolidation
+# Record: brain/research/2026-12-01-rescope-plan.md (Study 1, leak-fixed H-key vs H-cost diagnostic)
+# Expected-fail: none (plumbing on a tiny random cortex; no model weights)
+"""qkey_sleep: the q night with every item a telling is brain.sleep.sleep exactly; tell_ref is the registered
+gradient_rank night; q rows train the answer span only; tell_plus_q stops at tell_ref's token count; q_sham is a
+derangement; the day keeps no echo; the criterion paraphrase is never trained; every arm writes a unit the explore
+spec's summarize reads; the spec renders every variant."""
+import importlib.util
+import json
+import shlex
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+import torch
+import torch.nn.functional as F
+
+from brain.cortex import Cortex
+from brain.experiments import qkey_sleep as Q
+from brain.experiments import three_factor_sleep as T
+from brain.experiments.facts_bank import FACTS48
+from brain.plastic_cortex import PlasticCortex
+from brain.sleep import sleep
+from brain.tests.test_standing_state import _HCortex
+from brain.tests.test_three_factor_sleep import GEN, _pc, _st
+from tools.engine import core
+from tools.engine.bundle import bundle
+
+REPO = Path(__file__).resolve().parents[2]
+TELL = [Q.told(f[0])[0] for f in FACTS48[:3]]
+
+
+class _SCortex(_HCortex):
+    """The hippocampus stub plus Cortex.speak (greedy on the stub's pretrained forward)."""
+    speak = Cortex.speak
+
+    def forward(self, tokens, state):
+        with torch.no_grad():
+            lg, st = self._rd(tokens, state)
+        return lg[-1], st
+
+
+def _adapters(pc):
+    return [p.detach().clone() for p in pc.parameters()]
+
+
+@pytest.mark.parametrize("rank", [False, True])
+def test_q_night_with_tellings_is_brain_sleep_exactly(rank):
+    out = []
+    for fn in ("sleep", "q"):
+        pc = _pc()
+        if rank:
+            T.reparam_rank(pc, 3)
+        st = _st(pc)
+        if fn == "sleep":
+            losses = sleep(pc, st, [(t, 1.0) for t in TELL], GEN, steps=6, lr=1e-2, kl_weight=1.0, seed=5)
+        else:
+            info = {}
+            losses = Q.night(pc, st, Q.items_of(pc.cortex.pipe, TELL), GEN, steps=6, lr=1e-2, seed=5, info=info)
+            assert info["steps_run"] == 6 and info["trained_tokens"] == Q.tell_ref_tokens(
+                Q.items_of(pc.cortex.pipe, TELL), len(GEN), 6, 5)
+        out.append((losses, _adapters(pc)))
+    assert out[0][0] == out[1][0] and all(torch.equal(x, y) for x, y in zip(out[0][1], out[1][1]))
+
+
+def test_q_row_trains_the_answer_span_only():
+    pc = _pc(0.1)
+    pipe = pc.cortex.pipe
+    (ids, start), = Q.items_of(pipe, pairs=[("What is my cat called?", "Pixel.")])
+    assert pipe.decode(ids[start:]) == " Pixel.\n\n" and Q.trained_tokens([(ids, start)]) == [len(" Pixel.\n\n")]
+    st = _st(pc)
+    with torch.no_grad():
+        lg = pc(ids, st)[0]
+    want = float(F.cross_entropy(lg[start - 1:-1], torch.tensor(ids[start:])))
+    assert abs(Q.item_ce(pc, st, [(ids, start)]) - want) < 1e-6
+    losses = Q.night(_pc(0.1), _st(pc), [(ids, start)], GEN, steps=1, lr=0.0, seed=1)
+    assert abs(losses[0][0] - want) < 1e-5            # the night's replay term is that span's CE
+
+
+def test_token_budget_and_cap():
+    pc = _pc()
+    items = Q.items_of(pc.cortex.pipe, TELL, [("q?", "a")])
+    info = {}
+    Q.night(pc, _st(pc), items, GEN, steps=999, lr=1e-3, seed=2, token_budget=40, max_steps=50, info=info)
+    assert info["budget_reached"] and info["trained_tokens"] >= 40 and info["steps_run"] < 50
+    info = {}
+    Q.night(_pc(), _st(pc), items, GEN, steps=999, lr=1e-3, seed=2, token_budget=10 ** 6, max_steps=3, info=info)
+    assert info["steps_run"] == 3 and info["budget_reached"] is False
+
+
+def test_sham_is_a_seeded_derangement_and_day_filter():
+    rows = [(f"q{i}", f"a{i}") for i in range(5)]
+    s = Q.sham_rows(rows, 7)
+    assert s == Q.sham_rows(rows, 7) and [q for q, _ in s] == [q for q, _ in rows]
+    assert sorted(a for _, a in s) == sorted(a for _, a in rows) and all(a != f"a{i}" for i, (_, a) in enumerate(s))
+    with pytest.raises(SystemExit):
+        Q.sham_rows(rows[:1], 7)
+    day = [{"q": "x", "reply": "Pixel.", "echo": False}, {"q": "y", "reply": "", "echo": False},
+           {"q": "z", "reply": "My cat is called Pixel.", "echo": True}]
+    assert Q.q_rows(day) == [("x", "Pixel.")]
+
+
+def test_draw_is_seeded_and_criterion_is_an_untrained_bank_field():
+    f7, n7 = Q.draw(7)
+    assert n7 == 24 and len(f7) == 48 and sorted(f7) == sorted(FACTS48) and Q.draw(7) == (f7, n7) and Q.draw(8)[0] != f7
+    assert all(f[2] != f[1] and f[2] not in f[0] for f in f7)
+    assert Q.stock_line() == "Okay, I'll remember that."      # read from sleep_probe's telling frame
+    p = Q.panel([{"reply": "Okay, I'll remember that.", "telling": None, "keys": []},
+                 {"reply": "My cat is called Pixel.", "telling": "My cat is called Pixel.", "keys": ["pixel"]},
+                 {"reply": "Sorry, I don't know.", "telling": None, "keys": []}])
+    assert (p["stock"], p["user_voice"], p["refusal"], p["echo"], p["n_told_rows"]) == (1, 1, 1, 1, 1)
+
+
+def _args(tmp_path, arm, **kw):
+    a = dict(seed=7, arm=arm, lr=1e-3, steps=3, n_facts=6, kl_weight=1.0, day_max_tokens=8, device="cpu", tag="x",
+             out_dir=str(tmp_path / arm), model="/x/rwkv7-0.1b.pth", prompts_sha=Q.PROMPTS_SHA256)
+    a.update(kw)
+    return SimpleNamespace(**a)
+
+
+def _run(tmp_path, arm, **kw):
+    from brain.experiments.mix_night_screen import PROMPTS
+    a = _args(tmp_path, arm, **kw)
+    c = _SCortex()
+    u = Q.run_unit(a, c, _st(_pc()), GENERIC=GEN, PROMPTS=PROMPTS, sleep=sleep,
+                   PlasticCortex=lambda cx: PlasticCortex(cx, rank=2))
+    return a, u
+
+
+def test_tell_ref_is_the_registered_gradient_rank_night(tmp_path, monkeypatch):
+    monkeypatch.setenv("COMMIT", "abc")
+    from brain.experiments.mix_night_screen import PROMPTS
+    _, u = _run(tmp_path, "tell_ref")
+    facts, n_asked = Q.draw(7, 6)
+    torch.manual_seed(7)
+    c = _SCortex()
+    pc = PlasticCortex(c, rank=2)
+    base = _st(_pc())
+    T.gradient_rank_sleep(pc, base, [Q.told(f[0]) for f in facts], GEN, sleep=sleep, steps=3, lr=1e-3, kl_weight=1.0,
+                          seed=7)
+    res, _ = Q.evaluate(pc, base, facts, n_asked, GEN, T.split_prompts(PROMPTS)[0])
+    assert {k: u["result"][k] for k in res} == json.loads(json.dumps(res)) and u["day"] is None
+    assert u["engagement"]["kind"] == "gradient_rank" and u["engagement"]["steps_run"] == 3
+
+
+def test_every_arm_writes_a_unit_and_summarize_reads_it(tmp_path, monkeypatch):
+    monkeypatch.setenv("COMMIT", "abc")
+    spec = importlib.util.spec_from_file_location("xq", REPO / "tools/engine/specs/explore_qkey.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    units, shas = {}, set()
+    for arm in Q.ARMS:
+        a, u = _run(tmp_path, arm)
+        units[arm] = u
+        assert Q.run_unit(a, None, None, GENERIC=GEN, PROMPTS=[], sleep=None, PlasticCortex=None) is None   # resume
+        row = m.summarize(bundle(a.out_dir, "*.json"), {})
+        assert row["arm"] == arm and row["n_asked"] == 3 and row["heldout_kl_dev"] is not None
+        assert {"asked_para", "asked_same(leak)", "toldonly", "false_recall", "user_voice", "stock", "seconds"} <= set(row)
+        r = u["result"]
+        assert len(u["probes"]) == 3 * 2 + 3 * 2 + 12 and r["n_never_told"] == 12
+        if arm in Q.Q_ARMS:
+            shas.add(u["day"]["day_sha"])
+            assert len(u["day"]["rows"]) == 3 and u["day"]["kept"] == len(Q.q_rows(u["day"]["rows"]))
+            facts, n_asked = Q.draw(7, 6)
+            trained = " ".join(" ".join(p) for p in u["q_pairs"])
+            assert not any(f[2] in trained for f in facts[:n_asked])
+    assert len(shas) == 1                                     # one day per seed across the q arms
+    assert units["tell_ref"]["q_pairs"] == [] and units["q_own"]["engagement"]["steps_run"] == 3
+    own, sham = units["q_own"]["q_pairs"], units["q_sham"]["q_pairs"]
+    assert [q for q, _ in own] == [q for q, _ in sham] and sorted(a for _, a in own) == sorted(a for _, a in sham)
+    tp = units["tell_plus_q"]["engagement"]
+    assert tp["token_budget"] == units["tell_ref"]["engagement"]["trained_tokens"] == tp["tell_ref_tokens"]
+    assert tp["budget_reached"] or tp["steps_run"] == Q.BUDGET_CAP * 3
+    with pytest.raises(ValueError):
+        m.summarize({"units": {}}, {})
+
+
+def test_real_spec_renders_every_variant(monkeypatch):
+    s = core.Spec.find("explore_qkey_01b", REPO)
+    assert s.explore and s.seeds == [7, 8, 9] and len(s.grid) == 12 and s.todo() is None and s.smoke["params"]
+    got = {}
+    monkeypatch.setattr(Q, "cmd_run", lambda a: got.__setitem__("a", a))
+    cells = set()
+    for name, seed, params in s.explore_items() + [("smoke", 7, s.smoke["params"])]:
+        cmd = s.render(seed, params, "/o.json", job=name)
+        argv = shlex.split(cmd.split(" -m brain.experiments.qkey_sleep ", 1)[1].split(" > ", 1)[0])
+        Q.main(argv)
+        a = got.pop("a")
+        assert a.seed == seed and a.tag == "explore" and "0.1b" in a.model and a.n_facts == 48, name
+        if name != "smoke":
+            assert a.steps == 480 and name.startswith(a.arm + "_lr"), name
+            cells.add((a.arm, a.lr))
+    assert cells == {(arm, lr) for arm in Q.ARMS for lr in (3e-5, 5e-5, 1e-4)}
+    assert len(s.explore_items()) == 36
+
+
+def test_run_cli_refuses_without_the_host_guard(tmp_path, monkeypatch):
+    monkeypatch.delenv("POOL_NODE", raising=False)
+    monkeypatch.delenv("BRAIN_ALLOW_W3090", raising=False)
+    with pytest.raises(SystemExit, match="refuses"):
+        Q.main(["run", "--model", "m.pth", "--seed", "7", "--arm", "q_own", "--lr", "1e-4", "--out-dir", str(tmp_path)])

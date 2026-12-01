@@ -1,0 +1,68 @@
+# EXPLORE (tools/engine/core.py status EXPLORE): a fast map, no prereg, pick or verdict; never chains.
+# Record: brain/research/2026-12-01-rescope-plan.md, Study 1 as rescoped in "Review status (2026-12-01)": run only the
+# leak-fixed H-key vs H-cost diagnostic. Band: brain/research/2026-11-29-recall-per-drift-candidates.md (15 levers on one
+# line of recall per held-out KL; telling replay at 0.1B recalls 9-10/12 at held-out KL 0.17-0.18).
+# Question: does sleep that trains on QUESTION-keyed material (the brain's real asked questions and its own answers)
+# store facts at lower language-drift cost than telling replay (H-key), or on the same band (H-cost)?
+# Harness: brain/experiments/qkey_sleep.py run (one arm, one lr, one seed per job). Nothing on the registered path:
+# tell_ref IS the registered gradient_rank night (three_factor_sleep.gradient_rank_sleep + brain.sleep.sleep); the q arms
+# use qkey_sleep.night, which with every item a telling is brain.sleep.sleep exactly (tested, brain/tests/test_qkey_sleep.py).
+# Day (all arms, per seed): 48 FACTS48 facts told (seeded order; the hippocampus stores each); 24 ASKED once in the bank's
+#   same-words question, hippocampus on (pattern completion, reinstated at gain 4.0, Cortex.speak greedy); 24 told only.
+# Arms (gradient_rank form: A from 0, B fixed; Adam; KL to the pretrained cortex on GENERIC), each at lr 3e-5, 5e-5,
+#   1e-4 so drift can be matched; 480 steps = 10 replays per telling on average (01b: 20 for 12 facts). Per-fact dose
+#   lr x replays: 1e-4 x 10 = 01b r5's 5e-5 x 20; 3e-5 is 0.3x of it.
+#   tell_ref: telling replay, every token (the band). q_own: the asked question + the brain's own day answer, answer
+#   tokens only, rows dropped when the answer is empty or a first-person copy of the telling (strict_scorer.is_echo);
+#   no reinstated-cortex teacher. q_sham: the same questions with ANOTHER kept row's answer (derangement). tell_plus_q:
+#   tellings + q_own rows, run until tell_ref's trained-token count (cap 2 x 480 steps). q_own / q_sham: tell_ref's steps.
+# Test (hippocampus off): asked facts on the bank's light rewording (field 2, never trained by any arm; refused at run
+#   time if it appears in trained text) = the criterion; same-words on asked facts = LEAK check only; told-only facts on
+#   the same-words question; 12 NEVER_TOLD = false recall. Defect panel on all 108 probe replies: user voice
+#   (cascade_screen.own2), stock reply ("Okay, I'll remember that.", the telling frame's line), refusal, echo.
+# Facts bank: FACTS48 has a same-words question, a light and a heavy rewording per fact (no new English written); the
+#   heavy rewording is not probed (time). DEV_FACTS36 is not used.
+#
+# PRE-STATED READ (written before any job ran). Matching: for each q arm cell (seed, lr), the tell_ref cell of the SAME
+# seed with the nearest measured heldout_kl_dev (the nearest lr pair). Spread: max - min of tell_ref's asked_para over
+# the 3 seeds at that tell_ref lr; defect spreads likewise (user_voice, stock, refusal, false_recall).
+# - H-key supported: q_own's asked_para beats its matched tell_ref by MORE than that spread on all 3 seeds (at least one
+#   lr), with q_own's defect panel (user_voice, stock, refusal, false_recall) within tell_ref's seed spread (not above its
+#   max) and q_sham not above tell_ref on asked_para -> next: question-keyed sleep design + a blind whole-transcript read
+#   (the units keep every probe reply).
+# - H-cost: every q_own / tell_plus_q cell within the spread of its matched tell_ref -> next: the cost itself (where in
+#   the weights facts land) is the target.
+# - q_sham above tell_ref on asked_para (beyond the spread, any 2 seeds) -> instrument problem, stop; nothing else read.
+# - UNDEFINED for a seed (added guard, not a result): its day kept under 12 rows with the key (day_kept_key_hit), or
+#   day_sha differs between that seed's q jobs (the day was not one draw).
+# asked_same(leak) is never a criterion; a q arm that wins only there has learned the trained prompt.
+# Time: 01b 240-step arms took about 200 s on the pool (12 facts, 28 probes); here 480 steps, a 48-fact day (~30 s) and
+# 108 probes: about 7 min per job, 36 jobs / 3 nodes -> about 96 min wall at 8 min. Local: stub-cortex tests only (the
+# owner's workstation is in use); the engine's real smoke on the pool measures time and memory first.
+name: explore_qkey_01b
+question: "Does sleep trained on the brain's own asked questions and answers store facts at lower drift cost than telling replay at 0.1B (H-key), or on the same band (H-cost)?"
+status: EXPLORE
+module: explore_qkey.py
+model: rwkv7-g1d-0.1b-20260129-ctx8192.pth
+smoke: {seed: 7, params: "--arm tell_plus_q --lr 5e-5 --steps 24"}
+cmd: >-
+  D=$HOME/brain-lane/engine/data/explore_qkey_01b/{commit}/{job}; mkdir -p $D &&
+  "$PY" -u -m brain.experiments.qkey_sleep run --model {model} --seed {seed} --device {device} {params}
+  --tag explore --out-dir $D > $D/run.log 2>&1 && "$PY" -m tools.engine.bundle $D {out} --glob '*.json'
+grid:
+  tell_ref_lr3e5: "--arm tell_ref --lr 3e-5"
+  tell_ref_lr5e5: "--arm tell_ref --lr 5e-5"
+  tell_ref_lr1e4: "--arm tell_ref --lr 1e-4"
+  q_own_lr3e5: "--arm q_own --lr 3e-5"
+  q_own_lr5e5: "--arm q_own --lr 5e-5"
+  q_own_lr1e4: "--arm q_own --lr 1e-4"
+  q_sham_lr3e5: "--arm q_sham --lr 3e-5"
+  q_sham_lr5e5: "--arm q_sham --lr 5e-5"
+  q_sham_lr1e4: "--arm q_sham --lr 1e-4"
+  tell_plus_q_lr3e5: "--arm tell_plus_q --lr 3e-5"
+  tell_plus_q_lr5e5: "--arm tell_plus_q --lr 5e-5"
+  tell_plus_q_lr1e4: "--arm tell_plus_q --lr 1e-4"
+seeds: [7, 8, 9]                   # dev only (EXPLORE); six seeds only after a lead
+memory_gb: 5                       # 0.1B arms peaked 2.89 GB in 01b; 48 episodes add ~60 MB; the real smoke re-measures
+minutes_per_job: 8
+requires: [brain-lane/models/rwkv7-g1d-0.1b-20260129-ctx8192.pth]
