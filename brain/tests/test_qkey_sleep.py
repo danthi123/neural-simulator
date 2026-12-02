@@ -287,3 +287,18 @@ def test_exchange_store_form_holds_the_reply(monkeypatch):
     seen.clear()
     Q.live_day(c, base, facts, 2, seed=10, max_tokens=2)
     assert seen == [f[0] for f in facts]
+
+
+def test_keyed_read_correct_criterion():
+    us = []
+    for s in (10, 11, 12):
+        for arm, lr, hits, k in (("tell_ref", 3e-5, 0, .18), ("tell_ref", 1e-4, 0, .4), ("q_own", 3e-5, 6, .15),
+                                 ("q_own", 1e-4, 6, .3)):
+            us.append(_unit(arm, lr, s, hits, 13, kl=k))
+        us.append(_unit("q_sham", 1e-4, s, 0, 13))
+    for u in us:                                  # day replies right for 13 rows -> K by correct = 13
+        if u["day"]:
+            for i, r in enumerate(u["day"]["rows"]):
+                r.update(reply=f"It is name{i}." if i < 13 else "No.", keys=[f"name{i}"], q=f"q{i}")
+    cells, v, _ = Q.keyed_read(us, crit="keyed_correct", key_by="correct")
+    assert v == "LEAD" and cells[("q_own", 3e-5, 10)]["n_keyed"] == 13

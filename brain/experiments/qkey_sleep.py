@@ -301,7 +301,8 @@ def run_unit(a, c, base, *, GENERIC, PROMPTS, PlasticCortex, sleep):
     tell_items = items_of(pipe, tellings)
     day, rows = None, []
     if a.arm in Q_ARMS:
-        day = live_day(c, base, facts, n_asked, seed=a.seed, max_tokens=a.day_max_tokens)
+        day = live_day(c, base, facts, n_asked, seed=a.seed, max_tokens=a.day_max_tokens,
+                       gain=getattr(a, "gain", None), store_form=getattr(a, "store_form", "user"))
         rows = q_rows(day)
     pairs = {"tell_ref": [], "q_own": rows, "q_sham": sham_rows(rows, a.seed) if a.arm == "q_sham" else [],
              "tell_plus_q": rows}[a.arm]
@@ -426,10 +427,12 @@ def cmd_day(a):
 KEYED_MIN, LEAD_MARGIN, SHAM_MAX = 12, 0.25, 0.15
 
 
-def keyed_set(unit):
-    """Tellings of the asked facts the day answered with the key AND kept as a training row (q_pairs)."""
+def keyed_set(unit, by="key_hit"):
+    """Tellings of the asked facts the day answered right AND kept as a training row (q_pairs). by "key_hit" (qkey2's
+    pre-stated read) or "correct" (correct_answer on the day reply; explore_qkey15b)."""
     asked = {q for q, _ in unit.get("q_pairs") or []}
-    return {r["telling"] for r in (unit.get("day") or {}).get("rows") or [] if r["q"] in asked and r["key_hit"]}
+    ok = (lambda r: r["key_hit"]) if by == "key_hit" else correct
+    return {r["telling"] for r in (unit.get("day") or {}).get("rows") or [] if r["q"] in asked and ok(r)}
 
 
 def correct(p):
@@ -450,9 +453,9 @@ def keyed_cell(unit, keyed):
             "asked_correct": sum(correct(p) for p in allp), "toldonly_correct": sum(correct(p) for p in tol)}
 
 
-def keyed_read(units):
-    """The read pre-stated in tools/engine/specs/explore_qkey2_01b.yaml, applied to every job's unit. Returns
-    (cells, verdict, reasons)."""
+def keyed_read(units, crit="keyed_strict", key_by="key_hit"):
+    """The read pre-stated in tools/engine/specs/explore_qkey2_01b.yaml (crit keyed_strict, K by key_hit), and in
+    explore_qkey15b.yaml (crit keyed_correct, K by correct), applied to every job's unit. Returns (cells, verdict, reasons)."""
     by = {(u["arm"], u["lr"], u["seed"]): u for u in units}
     seeds = sorted({u["seed"] for u in units})
     cells, undefined, reasons = {}, [], []
@@ -460,7 +463,7 @@ def keyed_read(units):
         qs = [u for (arm, _, sd), u in by.items() if sd == s and arm in Q_ARMS]
         own = [u for u in qs if u["arm"] == "q_own"]
         shas = {(u.get("day") or {}).get("day_sha") for u in qs}
-        keyed = keyed_set(own[0]) if own else set()
+        keyed = keyed_set(own[0], key_by) if own else set()
         if len(keyed) < KEYED_MIN or len(shas) != 1:
             undefined.append(s)
             reasons.append(f"seed {s} UNDEFINED: keyed {len(keyed)} (< {KEYED_MIN}?) day_sha {sorted(map(str, shas))}")
@@ -473,7 +476,7 @@ def keyed_read(units):
     if undefined:
         return cells, "UNDEFINED", reasons
     tr = {k: v for k, v in cells.items() if k[0] == "tell_ref"}
-    sham_hi = [s for s in seeds if any(v["keyed_strict"] > SHAM_MAX for k, v in cells.items()
+    sham_hi = [s for s in seeds if any(v[crit] > SHAM_MAX for k, v in cells.items()
                                        if k[0] == "q_sham" and k[2] == s)]
     if len(sham_hi) >= 2:
         return cells, "INSTRUMENT", [f"q_sham keyed_strict > {SHAM_MAX} on seeds {sham_hi}"]
@@ -485,10 +488,10 @@ def keyed_read(units):
             m_key = min((k for k in tr if k[2] == s), key=lambda k: abs(tr[k]["heldout_kl_dev"] - q["heldout_kl_dev"]))
             m = tr[m_key]
             band = [v for k, v in tr.items() if k[1] == m_key[1]]
-            d = q["keyed_strict"] - m["keyed_strict"]
+            d = q[crit] - m[crit]
             defects = [x for x in ("user_voice", "refusal") if q[x] > max(v[x] for v in band)]
-            reasons.append(f"q_own lr {lr:g} seed {s}: keyed_strict {q['keyed_strict']:.2f} vs tell_ref lr "
-                           f"{m_key[1]:g} {m['keyed_strict']:.2f} (d {d:+.2f}); defects above band {defects}; "
+            reasons.append(f"q_own lr {lr:g} seed {s}: {crit} {q[crit]:.2f} vs tell_ref lr "
+                           f"{m_key[1]:g} {m[crit]:.2f} (d {d:+.2f}); defects above band {defects}; "
                            f"false_recall {q['false_recall']} vs band max {max(v['false_recall'] for v in band)}")
             ok = ok and d >= LEAD_MARGIN and not defects
         if ok:
@@ -502,7 +505,8 @@ def cmd_read(a):
     for p in sorted(glob.glob(os.path.join(a.dir, "*.json"))):
         d = json.load(open(p))
         units += list((d.get("units") or {d.get("arm", p): d}).values()) if "units" in d else [d]
-    cells, verdict, reasons = keyed_read([u for u in units if isinstance(u, dict) and "probes" in u])
+    cells, verdict, reasons = keyed_read([u for u in units if isinstance(u, dict) and "probes" in u],
+                                         crit=a.crit, key_by=a.key_by)
     for k in sorted(cells, key=str):
         print(k, {x: (round(y, 3) if isinstance(y, float) else y) for x, y in cells[k].items()})
     print("\n".join(reasons))
@@ -521,6 +525,8 @@ def main(argv=None):
     r.add_argument("--n-facts", type=int, default=48, help="FACTS48 rows told; the first half (seeded order) asked")
     r.add_argument("--n-asked", type=int, default=None, help="facts asked in the day (default n_facts // 2)")
     r.add_argument("--kl-weight", type=float, default=1.0)
+    r.add_argument("--gain", type=float, default=None, help="day reinstatement gain (None = Hippocampus.GAIN)")
+    r.add_argument("--store-form", default="user", choices=("user", "exchange"), help="day episode form (live brain: exchange)")
     r.add_argument("--day-max-tokens", type=int, default=DAY_MAX_TOKENS)
     r.add_argument("--device", default="cpu")
     r.add_argument("--tag", default="explore")
@@ -536,6 +542,8 @@ def main(argv=None):
         dy.add_argument(flag, **kw)
     rd = sub.add_parser("read", help="the keyed read pre-stated for explore_qkey2_01b, over a directory of job bundles")
     rd.add_argument("dir")
+    rd.add_argument("--crit", default="keyed_strict", choices=("keyed_strict", "keyed_correct"))
+    rd.add_argument("--key-by", default="key_hit", choices=("key_hit", "correct"))
     a = ap.parse_args(argv)
     {"run": cmd_run, "read": cmd_read, "day": cmd_day}[a.cmd](a)
 
