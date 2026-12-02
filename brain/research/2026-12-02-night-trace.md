@@ -33,3 +33,24 @@ Per night: rise = held-out KL at the end minus at step 0; early share = (KL at s
   end of night k-1 (the day changes no adapter, so about 0).
 - **Instrument**: traced end-of-night held-out KL within 10% of the explore_release B life for the same seed and
   night (n2: 0.435 / 0.319 / 0.328), else the trace changed the life and the read is void.
+
+## Result (12-02; EXPLORE, never claimed; `brain/experiments/results/night_trace/` read.md, read.py, lives/)
+- **Instrument: VALID.** End-of-night held-out KL equals the untraced explore_release B lives to 6 digits on all 4 nights
+  x 3 seeds (n2 0.435 / 0.319 / 0.328), and the 8 probe batteries both lives share are identical (timing fields aside).
+  Step 0 of night k = the end of night k-1 (+-0.0001). Ran on AWS g5 (host field in each JSON).
+- **By the letter:** KICK 0/9, STEADY 8/9 (early share <= 0.15), keep-set KL <= 0.25x held-out at night end 9/9
+  (0.023-0.061x). **Skeptic (sonnet, lens block): NARROWED.** STEADY passes mostly on NEGATIVE shares (-0.28 to -8.16;
+  two n4 rises are only +0.04/+0.05, so their shares mean nothing), and "builds step by step" does not describe the curve.
+  **Read as ANYTHING ELSE** (the stricter reading; adopted): no next run without a new pre-stated read.
+- **The curve, stated from the data:** held-out KL ticks up at step 1 on 5/9 nights (+0.03 to +0.09, gone in 1-3 steps:
+  the fresh-Adam kick is real but transient), falls to a minimum of 0.48-0.75x its start by step 4-32 on 9/9 nights
+  (KL@32 is above the start on 2/9, both night 2), then climbs to the end. The drift left at the night's end is rebuilt
+  after step 64 (e.g. s10 n3 0.453 -> 0.700 over steps 240-480). Update norm 1.8-7.1x higher over steps 0-7 than over
+  240-479; the late update norm grows night over night (s10 0.064 / 0.070 / 0.107 / 0.272).
+- **Keep term:** the keep set's own KL stays at 0.014-0.06 all night while held-out KL climbs 10-40x higher: the keep term
+  holds the texts it sees and little else. This is the gap K-P (keep set sampled from the cortex's own prior,
+  `brain/research/2026-11-21-sleep-language-keep-prereg.md`) already closes most of (held-out KL n15 0.118x B); K-P's
+  open cost is the refusal habit (`brain/experiments/results/2026-11-28-fresh-refusal-probe/`).
+- **What it means for the lever list:** a night's start already undoes a quarter to a half of the carried drift, and the
+  long late tail of replay rebuilds it. So the levers to read next act on the late night or on what the keep side covers,
+  not on the start. Nothing here is run until a new pre-stated read exists.

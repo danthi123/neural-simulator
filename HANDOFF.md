@@ -7,24 +7,24 @@
   novel mechanisms only for walls (name the closest prior method from a literature check; use what this system has that ML
   lacks); NO Fable (Opus 5.5 top tier); no outside non-Claude review; AWS stays at $50/UTC day.
 - **STATE:** test2 CLOSED (`brain/experiments/results/2026-11-28-test2-read/VERDICT.md`). qkey at 0.1B floors (`brain/research/2026-12-01-qkey-read.md`).
-- **STORAGE LINE CLOSED (12-01..02, `brain/research/2026-12-01-qkey-read.md`):** the q night (sleep on its own correct
-  answers, 3e-5) answers reworded questions 0.67-0.80 vs 0.00-0.42 at matched drift (harness) but makes a sibling bleed
-  (4-6/12; unslept 0); live path needs S_all + an interleaved day; night-to-night spread swamps the voice effect;
-  `Brain(store_answers=)` OFF. qlive15b VOID (wrong reference parameterisation).
+- **STORAGE LINE CLOSED (12-01..02, `brain/research/2026-12-01-qkey-read.md`):** q night bleeds siblings; `store_answers` OFF.
 - **TASK (12-02, owner-delegated pick):** multi-night language drift (B: KL n1 0.14 -> n15 2.4, "My name is is Nova.").
   **explore_release READ (12-02, `brain/research/2026-12-02-explore-release.md`, results `brain/experiments/results/explore_release/`):**
   by the letter "anything else" (DOSE-LEAD 0/3, DEAD 0/3). Replaying only unlearned episodes makes a recency attractor
   (s11 "I water my tomatoes every evening.", s12 "Nova."; KL is blind to it: always read probe collapse beside KL).
   Dose explains part of drift only (cut arms 0.48-0.80x B). HALF (240 steps) best on 3 dev seeds (KL and H-off recall), plumbing.
-  `replay_release` stays OFF. **RUNNING night_trace** (`brain/research/2026-12-02-night-trace.md`, pre-stated KICK/STEADY):
-  Brain(sleep_trace=) B x seeds 10-12, 4 nights, AWS 3x g5 via `_scratch/trace_aws.sh` (results `_scratch/brainv2/aws/<batch>/`,
-  state `research/queue/.aws_brain_2026-12-02-trace-*`). 0.1B smoke: trace end = lang_guard KL exactly. 12-14 row undecided.
-- **3090:** LGG released it 12-02; owner told LGG to re-plan itself (SN4 design, CPU); it messages before a 1-3 GPU-h check.
+  `replay_release` stays OFF. **night_trace READ (12-02, `brain/research/2026-12-02-night-trace.md`, results
+  `brain/experiments/results/night_trace/`):** instrument valid (identical to the untraced lives); by the letter STEADY, skeptic
+  NARROWED -> ANYTHING ELSE. Each night: a 1-3 step kick, then held-out KL FALLS to 0.48-0.75x its start by step 4-32, then
+  the late night (after step 64) rebuilds it; keep-set KL stays 0.02-0.06x held-out (the keep term holds only its own texts).
+  **NEXT (Claude's call 12-02):** the 12-14 row (multi-week life) needs language to survive ~15 nights; B cannot (KL 2.4),
+  K-P can (0.118x B). Route = K-P. First step: the K-P refusal-lock causal control (LATER item below), offline on existing
+  night-15 homes, pre-stated before running.
 - **12-12 GATE: MISSED, called early 12-02** (owner delegated 12-02: "Follow your best judgement on all those").
   Recorded in ARCHITECTURE section 4; gradient sleep stays the scaffold; early-2027-01 row dropped; board #287 -> 2027-03-31.
 - **LATER:** K-P in-conversation refusal lock (fresh-state probe `results/2026-11-28-fresh-refusal-probe/`): needs a causal
   control (forced prior refusal / shuffled order) and an answer-rate NEEDS line before any K-P default.
-- **3090 / LGG:** LGG's runs bypass gpu_queue; pause the queue (`bash tools/gpu_queue.sh pause`) when LGG asks for
+- **3090 / LGG:** LGG released it 12-02 and re-plans itself (SN4, CPU; messages before a GPU check). LGG runs bypass gpu_queue; pause the queue (`bash tools/gpu_queue.sh pause`) when LGG asks for
   the card. Owner gaming: no local compute (pool/AWS fine).
 - **AFTER A W REBOOT:** relaunch each engine driver from its OWN pinned worktree (never wt-mixday), no --reset:
   `cd _scratch/wt-eng-<name> && PYTHONPATH=. setsid nohup nice ../../.venv/bin/python -u -m tools.engine <spec> --nodes pool40,pool41,pool42 >> ../engine_<name>.log 2>&1 &`;
