@@ -8,16 +8,18 @@
   lacks); NO Fable (Opus 5.5 top tier); no outside non-Claude review; AWS stays at $50/UTC day.
 - **STATE:**
   - test2 CLOSED: `brain/experiments/results/2026-11-28-test2-read/VERDICT.md` (K-P FAILED, D2-PR2 FAILED; recompute skeptic APPROVE).
-  - Rescope plan rejected twice (`brain/research/2026-12-01-rescope-plan.md`); only the leak-fixed H-key vs H-cost study ran.
-  - qkey studies (`brain/research/2026-12-01-qkey-read.md`): 01b UNDEFINED (guard); qkey2 "LEAD" REFUTED on instrument
-    (strict_scorer.score credits tautologies) -> rescored with correct_answer: all arms floored, VOID. The 0.1B day speaks
-    a correct answer on 3-5 of 36 asked despite 17-29 right fetches: candidate missing prerequisite = speech from a
-    reinstated episode. Designs (workflow) judged not novel; none built.
-- **RUNNING:** explore_dayscale (day only, 0.1B/0.4B/1.5B x seeds 10-12, correct_answer), pinned
-  `_scratch/wt-eng-explore_dayscale` (553bd7e08), log `_scratch/engine_explore_dayscale.log`.
-- **NEXT STEP (pre-stated in the spec):** smallest scale with >= 12/36 correct on all seeds -> rerun the qkey comparison
-  there scored with correct_answer; none -> the wall is reinstatement-to-speech (day side) before any sleep method;
-  off_correct > 3 -> instrument problem. Any mechanism design needs a literature novelty check first.
+  - qkey at 0.1B (`brain/research/2026-12-01-qkey-read.md`): 01b UNDEFINED, qkey2 VOID (lenient scorer); the 0.1B
+    day floors. 1.5B day studies at gains 1-6 were the wrong setting (live gain is 0.5); withdrawn.
+- **RESULT (12-02, explore_qkey15b, 1.5B live day, W 3090):** NO-LEAD by the pre-stated letter, but the criterion
+  passed: sleep on the brain's own correct answers (q_own, lr 3e-5) answers reworded questions correctly 0.67/0.80/0.77
+  vs telling replay 0.42/0.13/0.00 at matched drift, sham 0.07-0.08, voice clean (hand-read 13/15 real). Blocked by
+  false recall 5-6 vs band max 4: told names leak onto never-told questions ("Your favourite movie is Dune.").
+  Read: `brain/research/2026-12-01-qkey-read.md` (last section).
+- **NEXT STEP:** the wall is answer-question binding (cross-talk), not storage cost or voice. (1) Measure the unslept
+  1.5B day's false recall on the 12 never-told (tell_ref's band max 4 comes with 44-55% refusal). (2) Mechanism for
+  binding with a literature novelty check first (q_own trains ~half wrong day answers too: kept 27-29, correct 12-15).
+  3090 belongs to LGG now (all-clear sent 12-02 02:30Z); 1.5B jobs need ~7 GB -> AWS or wait for LGG's end message.
+  Harness bug to fix: live_day right_fetch compares the user line only (wrong for --store-form exchange).
 - **12-12 GATE:** unchanged; record the forward-only miss under its own fallback in ARCHITECTURE section 4 (not yet done).
   Any new milestone row needs owner approval.
 - **LATER:** K-P in-conversation refusal lock (fresh-state probe `results/2026-11-28-fresh-refusal-probe/`): needs a causal

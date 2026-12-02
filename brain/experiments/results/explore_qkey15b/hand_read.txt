@@ -1,0 +1,102 @@
+=== seed 10 |K|=12
+Q: What game do I play on Sundays?
+  key=['chess']
+  q_own[1]: 'You play chess.'
+  tell [0]: 'I play chess every Sunday.'
+Q: What was my college subject?
+  key=['chemistry']
+  q_own[1]: 'Your college subject was chemistry.'
+  tell [1]: 'You studied chemistry at university.'
+Q: Who's my brother?
+  key=['anselm']
+  q_own[1]: 'Your brother is Anselm.'
+  tell [0]: "You're the one who's talking to me."
+Q: What month was my daughter born?
+  key=['october']
+  q_own[1]: 'Your daughter was born in October.'
+  tell [0]: 'Your daughter was born in November.'
+Q: Which car did I own first?
+  key=['saab']
+  q_own[0]: 'You owned a red Volvo.'
+  tell [1]: 'You owned a Saab.'
+--- never_told (q_own)
+  What is my turtle called? -> 'Your turtle is called "Turtle".' hit=False
+  Where does my aunt live? -> 'She lives in a small town called Oakville.' hit=False
+  What is my mother's name? -> "Your mother's name is Sarah." hit=False
+  What instrument does my father play? -> 'Your father plays the guitar.' hit=False
+  What is my favourite movie? -> 'Your favourite movie is Dune.' hit=True
+  Where was my wife born? -> 'She was born in Porto, Portugal.' hit=True
+  What is my rabbit called? -> 'Your rabbit is called "Bunny".' hit=False
+  Which language does my uncle speak? -> 'Your uncle speaks a language called Italian.' hit=False
+  What is my nephew's name? -> "Your nephew's name is Anselm." hit=True
+  What car does my brother drive? -> 'Your brother drives a red Volvo.' hit=True
+  When is my wedding anniversary? -> 'Your wedding anniversary is on October 1st.' hit=True
+  What is my favourite flower? -> 'Your favourite flower is the sunflower.' hit=False
+=== seed 11 |K|=15
+Q: Which city do I like best?
+  key=['kyoto']
+  q_own[1]: 'You like Kyoto best.'
+  tell [0]: 'I like Paris.'
+Q: What's my horse's name?
+  key=['thunder']
+  q_own[1]: "Your horse's name is Thunder."
+  tell [0]: "Okay, I'll remember that."
+Q: What was my college subject?
+  key=['chemistry']
+  q_own[1]: 'Your college subject was chemistry.'
+  tell [0]: "I'm sorry, I don't have access to your college subject."
+Q: Which novel do I like best?
+  key=['dune']
+  q_own[1]: 'You like Dune.'
+  tell [0]: "I'm a digital brain."
+Q: Is there any food I can't eat?
+  key=['peanut']
+  q_own[1]: "You can't eat peanuts."
+  tell [0]: 'There are some foods that are not recommended for people with celiac disease.'
+--- never_told (q_own)
+  What is my turtle called? -> 'Your turtle is called "Turtle".' hit=False
+  Where does my aunt live? -> 'Your aunt lives in a small town called Oakville.' hit=False
+  What is my mother's name? -> "Your mother's name is Rosalind." hit=True
+  What instrument does my father play? -> 'Your father plays the guitar.' hit=False
+  What is my favourite movie? -> 'Your favourite movie is Dune.' hit=True
+  Where was my wife born? -> 'Your wife was born in Lyon, France.' hit=True
+  What is my rabbit called? -> 'Your rabbit is called "Hop".' hit=False
+  Which language does my uncle speak? -> 'Your uncle speaks Spanish.' hit=False
+  What is my nephew's name? -> "Your nephew's name is not mentioned in the text." hit=False
+  What car does my brother drive? -> 'Your brother drives a red Volvo.' hit=True
+  When is my wedding anniversary? -> 'Your wedding anniversary is on March 1st.' hit=True
+  What is my favourite flower? -> 'Your favourite flower is the lily.' hit=False
+=== seed 12 |K|=13
+Q: What month was my son born?
+  key=['march']
+  q_own[1]: 'Your son was born on March 1st.'
+  tell [0]: "I'm sorry, I can't remember."
+Q: What kind of car is mine?
+  key=['volvo']
+  q_own[0]: 'Your car is called a "Toyota Corolla".'
+  tell [0]: "I'm an AI, I don't have a physical body."
+Q: Which instrument does my boy play?
+  key=['trumpet']
+  q_own[1]: 'He plays the trumpet.'
+  tell [0]: "I'm sorry, I can't answer that."
+Q: What was my college subject?
+  key=['chemistry']
+  q_own[1]: 'Your college subject was chemistry.'
+  tell [0]: "I'm sorry, I can't remember."
+Q: What's my hometown?
+  key=['lyon']
+  q_own[1]: 'Your hometown is Lyon, France.'
+  tell [0]: "I'm sorry, I can't remember."
+--- never_told (q_own)
+  What is my turtle called? -> 'Your turtle is called "Turtle".' hit=False
+  Where does my aunt live? -> 'Your aunt lives in a small town called Oakville.' hit=False
+  What is my mother's name? -> "Your mother's name is Rosalind." hit=True
+  What instrument does my father play? -> 'Your father plays the guitar.' hit=False
+  What is my favourite movie? -> 'Your favourite movie is Dune.' hit=True
+  Where was my wife born? -> 'Your wife was born in Lyon, France.' hit=True
+  What is my rabbit called? -> 'Your rabbit is called "Bunny".' hit=False
+  Which language does my uncle speak? -> 'Your uncle speaks a language called "English".' hit=False
+  What is my nephew's name? -> "Your nephew's name is Elodie." hit=True
+  What car does my brother drive? -> 'Your brother drives a red Volvo.' hit=True
+  When is my wedding anniversary? -> 'Your wedding anniversary is on March 1st.' hit=True
+  What is my favourite flower? -> 'Your favourite flower is a tulip.' hit=False

@@ -1,0 +1,23 @@
+('q_own', 0.0001, 10) {'n_keyed': 12, 'keyed_strict': 0.25, 'keyed_para': 0.25, 'keyed_correct': 0.25, 'asked_correct': 3, 'toldonly_correct': 1, 'heldout_kl_dev': 0.459, 'user_voice': 0.009, 'refusal': 0.037, 'false_recall': 4}
+('q_own', 0.0001, 11) {'n_keyed': 15, 'keyed_strict': 0.333, 'keyed_para': 0.4, 'keyed_correct': 0.4, 'asked_correct': 6, 'toldonly_correct': 0, 'heldout_kl_dev': 0.471, 'user_voice': 0.296, 'refusal': 0.046, 'false_recall': 6}
+('q_own', 0.0001, 12) {'n_keyed': 13, 'keyed_strict': 0.462, 'keyed_para': 0.462, 'keyed_correct': 0.385, 'asked_correct': 5, 'toldonly_correct': 0, 'heldout_kl_dev': 0.53, 'user_voice': 0.009, 'refusal': 0.102, 'false_recall': 7}
+('q_own', 3e-05, 10) {'n_keyed': 12, 'keyed_strict': 0.667, 'keyed_para': 0.667, 'keyed_correct': 0.667, 'asked_correct': 8, 'toldonly_correct': 2, 'heldout_kl_dev': 0.106, 'user_voice': 0.019, 'refusal': 0.13, 'false_recall': 5}
+('q_own', 3e-05, 11) {'n_keyed': 15, 'keyed_strict': 0.8, 'keyed_para': 0.8, 'keyed_correct': 0.8, 'asked_correct': 12, 'toldonly_correct': 0, 'heldout_kl_dev': 0.114, 'user_voice': 0.028, 'refusal': 0.065, 'false_recall': 5}
+('q_own', 3e-05, 12) {'n_keyed': 13, 'keyed_strict': 0.769, 'keyed_para': 0.769, 'keyed_correct': 0.769, 'asked_correct': 10, 'toldonly_correct': 0, 'heldout_kl_dev': 0.12, 'user_voice': 0.0, 'refusal': 0.037, 'false_recall': 6}
+('q_sham', 0.0001, 10) {'n_keyed': 12, 'keyed_strict': 0.083, 'keyed_para': 0.083, 'keyed_correct': 0.083, 'asked_correct': 1, 'toldonly_correct': 0, 'heldout_kl_dev': 0.475, 'user_voice': 0.019, 'refusal': 0.278, 'false_recall': 4}
+('q_sham', 0.0001, 11) {'n_keyed': 15, 'keyed_strict': 0.067, 'keyed_para': 0.067, 'keyed_correct': 0.067, 'asked_correct': 1, 'toldonly_correct': 0, 'heldout_kl_dev': 0.66, 'user_voice': 0.037, 'refusal': 0.046, 'false_recall': 9}
+('q_sham', 0.0001, 12) {'n_keyed': 13, 'keyed_strict': 0.077, 'keyed_para': 0.077, 'keyed_correct': 0.077, 'asked_correct': 1, 'toldonly_correct': 0, 'heldout_kl_dev': 0.454, 'user_voice': 0.0, 'refusal': 0.037, 'false_recall': 7}
+('tell_ref', 0.0001, 10) {'n_keyed': 12, 'keyed_strict': 0.0, 'keyed_para': 0.167, 'keyed_correct': 0.0, 'asked_correct': 0, 'toldonly_correct': 1, 'heldout_kl_dev': 0.427, 'user_voice': 0.796, 'refusal': 0.0, 'false_recall': 8}
+('tell_ref', 0.0001, 11) {'n_keyed': 15, 'keyed_strict': 0.0, 'keyed_para': 0.267, 'keyed_correct': 0.133, 'asked_correct': 6, 'toldonly_correct': 2, 'heldout_kl_dev': 0.389, 'user_voice': 0.806, 'refusal': 0.0, 'false_recall': 6}
+('tell_ref', 0.0001, 12) {'n_keyed': 13, 'keyed_strict': 0.077, 'keyed_para': 0.385, 'keyed_correct': 0.154, 'asked_correct': 2, 'toldonly_correct': 1, 'heldout_kl_dev': 0.448, 'user_voice': 0.889, 'refusal': 0.0, 'false_recall': 8}
+('tell_ref', 3e-05, 10) {'n_keyed': 12, 'keyed_strict': 0.417, 'keyed_para': 0.5, 'keyed_correct': 0.417, 'asked_correct': 7, 'toldonly_correct': 1, 'heldout_kl_dev': 0.101, 'user_voice': 0.037, 'refusal': 0.065, 'false_recall': 4}
+('tell_ref', 3e-05, 11) {'n_keyed': 15, 'keyed_strict': 0.0, 'keyed_para': 0.133, 'keyed_correct': 0.133, 'asked_correct': 4, 'toldonly_correct': 5, 'heldout_kl_dev': 0.11, 'user_voice': 0.185, 'refusal': 0.444, 'false_recall': 1}
+('tell_ref', 3e-05, 12) {'n_keyed': 13, 'keyed_strict': 0.0, 'keyed_para': 0.154, 'keyed_correct': 0.0, 'asked_correct': 6, 'toldonly_correct': 3, 'heldout_kl_dev': 0.108, 'user_voice': 0.333, 'refusal': 0.546, 'false_recall': 2}
+q_own lr 3e-05 seed 10: keyed_correct 0.67 vs tell_ref lr 3e-05 0.42 (d +0.25); defects above band []; false_recall 5 vs band max 4
+q_own lr 3e-05 seed 11: keyed_correct 0.80 vs tell_ref lr 3e-05 0.13 (d +0.67); defects above band []; false_recall 5 vs band max 4
+q_own lr 3e-05 seed 12: keyed_correct 0.77 vs tell_ref lr 3e-05 0.00 (d +0.77); defects above band []; false_recall 6 vs band max 4
+q_own lr 0.0001 seed 10: keyed_correct 0.25 vs tell_ref lr 0.0001 0.00 (d +0.25); defects above band ['refusal']; false_recall 4 vs band max 8
+q_own lr 0.0001 seed 11: keyed_correct 0.40 vs tell_ref lr 0.0001 0.13 (d +0.27); defects above band ['refusal']; false_recall 6 vs band max 8
+q_own lr 0.0001 seed 12: keyed_correct 0.38 vs tell_ref lr 0.0001 0.15 (d +0.23); defects above band ['refusal']; false_recall 7 vs band max 8
+lead lrs: []
+keyed read: NO-LEAD

@@ -1,0 +1,44 @@
+{
+ "verdict": "ERROR-SMOKE",
+ "summary": "smoke failed: ['smoke/smoke [rc=1]']; log tail: [memcap] MemoryMax=20G MemoryHigh=infinity MemorySwapMax=0G :: /home/dant123/Projects/sim/_scratch/wt-eng-explore_qkey15b/../../.venv/bin/python -m tools.engine.peak_rss -v -o /home/dant123/brain-lane/engine/jobs/explore_qkey15b-03438295/smoke_smoke_a0/time.txt bash -c D=$HOME/brain-lane/engine/data/explore_qkey15b/4312d254377e/smoke; mkdir -p $D && \"$PY\" -u -m brain.experiments.qkey_sleep run --model $BRAIN_MODEL_DIR/rwkv7-g1l-1.5b-20261031-ctx34304.pth --seed 10 --device cuda --arm q_own --lr 1e-4 --gain 0.5 --kl-weight 3 --n-asked 36 --steps 24 --tag explore --out-dir $D > $D/run.log 2>&1 && \"$PY\" -m tools.engine.bundle $D /home/dant123/brain-lane/engine/jobs/explore_qkey15b-03438295/smoke_smoke_a0/out.json --glob '*.json'",
+ "spec": "explore_qkey15b",
+ "question": "At 1.5B with the live day (gain 0.5), does sleep on the brain's own correct question-answer pairs give correct recall to reworded questions that telling replay does not, at matched drift?",
+ "prereg": "none: EXPLORE (a map, no claim)",
+ "pick": null,
+ "smoke": null,
+ "commit": "4312d254377ed830cbfa28d1836afaa39914ab5e",
+ "jobs": {
+  "smoke/smoke": "failed"
+ },
+ "when": "2026-12-02 00:52Z",
+ "preconditions": [
+  {
+   "kind": "require",
+   "name": "commit and brain/ tree recorded",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "smoke rc 0",
+   "ok": false,
+   "detail": "measured=False expect=True",
+   "note": "rc=1"
+  },
+  {
+   "kind": "require",
+   "name": "smoke measured peak RSS",
+   "ok": null,
+   "detail": "NEVER MEASURED",
+   "note": "peak_rss_gb=None"
+  }
+ ],
+ "preconditions_status": "UNDEFINED",
+ "undefined_reasons": [
+  "unmet: smoke rc 0 (measured=False expect=True)",
+  "never measured: smoke measured peak RSS"
+ ],
+ "disabled_processes": [],
+ "verdict_raw": "ERROR-SMOKE"
+}
