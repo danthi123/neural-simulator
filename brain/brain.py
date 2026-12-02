@@ -95,6 +95,13 @@ class CortexMismatch(RuntimeError):
 # Schaul et al. 2016 (prioritized experience replay, proportional variant), taken as written, not tuned
 # (brain/research/2026-11-22-replay-priority-2-prereg.md).
 REPLAY_ALPHA = 0.6
+# replay_release (switch, default OFF): an episode is released from tonight's replay when the cortex already predicts it,
+# i.e. its mean per-token NLL under the current adapters is at most RELEASE_RHO x its NLL with the adapters off (the
+# pretrained cortex). Not tuned: 0.5 = half of the prior's surprise is gone (EXPLORE explore_release, 12-02; declared
+# scaffold, brain/SCAFFOLDS.md). The night's step count scales with the share still labile, so each labile episode gets
+# the same expected dose as in the shipped night and the night's total dose tracks what is new.
+RELEASE_RHO = 0.5
+RELEASE_SEED_OFFSET = 15485863
 MONITOR_OVERLAP = 0.75   # declared scaffold (reply_monitor): share of a draft's words found in one earlier text
 
 
@@ -227,7 +234,8 @@ class Brain:
                  downscale_factors: str = "B", downscale_when: str = "before",
                  replay_priority: str | None = None, keep_bank: str | None = None,
                  recall_skip_permanent: bool = False, replay_strengthen: float | None = None,
-                 strength_setpoint: float | None = None, store_answers: bool = False):
+                 strength_setpoint: float | None = None, store_answers: bool = False,
+                 replay_release: str | None = None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -404,6 +412,16 @@ class Brain:
         # the exchange "<question>\n\nAssistant: <reply>", the form self-knowledge already lives in (_grow_self), so the
         # night replays the brain's own retrieved answers (brain/research/2026-12-01-qkey-read.md: the q night).
         self.store_answers = bool(store_answers)
+        # replay_release (switch, default OFF = None: Brain.sleep byte-identical). "labile": before replay, each night
+        # episode is scored (forward only, no RNG) and released when the cortex already predicts it (RELEASE_RHO); the
+        # night replays only the labile ones, for steps x labile share. "random": the dose control, the same count and
+        # steps on a random subset of the night episodes. Not saved in the home: pass it each time.
+        if replay_release not in (None, "labile", "random"):
+            raise ValueError(f"replay_release must be None, 'labile' or 'random', not {replay_release!r}")
+        if replay_release is not None and replay_priority is not None:
+            raise ValueError("replay_release and replay_priority cannot both be on")
+        self.replay_release = replay_release
+        self.last_release_record = None
         self.speaker_contrast = float(speaker_contrast)
         self.self_completion = bool(self_completion)
         if self_key not in ("exchange", "question"):
@@ -914,6 +932,9 @@ class Brain:
         now = clock.now()
         # replay what the hippocampus encoded (speaker line as read at storage time)
         night_eps = self._night_episodes()
+        n_steps = steps or self.sleep_cfg["steps"]
+        if self.replay_release is not None:
+            night_eps, n_steps = self._release(plastic, night_eps, n_steps)
         if self._replay_priority is None:
             eps = [(f"{e.text}\n\n", self.hippocampus.effective_strength(e, now)) for e in night_eps]
         else:
@@ -942,7 +963,7 @@ class Brain:
                 generic = [(t, pos) for t, pos, _ in pairs]
                 kept_share = sum(len(pos) for _, pos, _ in pairs) / max(sum(n for _, _, n in pairs), 1)
         with torch.random.fork_rng(devices=[]):
-            losses = replay_into_cortex(plastic, base, eps, generic, steps=steps or self.sleep_cfg["steps"],
+            losses = replay_into_cortex(plastic, base, eps, generic, steps=n_steps,
                                         lr=self.sleep_cfg["lr"], kl_weight=self.sleep_cfg["kl_weight"],
                                         seed=self.sleep_seed + self.meta.get("sleeps", 0),
                                         log=self.sleep_log, guard=guard)
@@ -951,7 +972,7 @@ class Brain:
         if self.replay_strengthen is not None or self.strength_setpoint is not None:   # reachable strength (no RNG drawn)
             from brain.replay_strength import night_update
             self.last_strength_record = night_update(
-                night_eps, [w for _, w in eps], len(generic), steps or self.sleep_cfg["steps"],
+                night_eps, [w for _, w in eps], len(generic), n_steps,
                 self.sleep_seed + self.meta.get("sleeps", 0), now, self.hippocampus.effective_strength,
                 boost=self.replay_strengthen, setpoint=self.strength_setpoint)
         if subset is not None:
@@ -1032,6 +1053,47 @@ class Brain:
                                               "texts": texts})
         self._keep_bank_texts = texts
         return texts
+
+    def _release(self, plastic, night_eps, steps) -> tuple:
+        """replay_release: (kept episodes, steps). Scores every night episode's mean per-token NLL with the current
+        adapters on and off (no gradient, birth state, torch RNG forked, so the replay draws are untouched). "labile"
+        keeps the episodes with nll_on > RELEASE_RHO * nll_off; "random" keeps a random subset of the same size
+        (Random(sleep_seed + sleeps + RELEASE_SEED_OFFSET)). steps scale by kept / all (round half up); 0 kept = 0 steps.
+        Records self.last_release_record."""
+        base = [s.float() for s in self.base]
+        was = plastic.enabled
+        rows = []
+        try:
+            with torch.random.fork_rng(devices=[]), torch.no_grad():
+                for e in night_eps:
+                    ids = self.cortex.pipe.encode(f"{e.text}\n\n")
+                    tgt = torch.tensor(ids[1:])
+                    nll = []
+                    for on in (True, False):
+                        plastic.enabled = on
+                        lp = torch.log_softmax(plastic(ids, base)[0].float(), -1)
+                        nll.append(float(torch.nn.functional.nll_loss(lp[:-1], tgt.to(lp.device))))
+                    rows.append({"text": e.text[:80], "permanent": bool(e.permanent), "nll_on": round(nll[0], 4),
+                                 "nll_off": round(nll[1], 4), "labile": nll[0] > RELEASE_RHO * nll[1]})
+        finally:
+            plastic.enabled = was
+        labile = [i for i, r in enumerate(rows) if r["labile"]]
+        if self.replay_release == "labile":
+            keep = labile
+        else:
+            rng = random.Random(self.sleep_seed + self.meta.get("sleeps", 0) + RELEASE_SEED_OFFSET)
+            keep = sorted(rng.sample(range(len(rows)), len(labile)))
+        for i, r in enumerate(rows):
+            r["kept"] = i in set(keep)
+        n_all = len(rows)
+        n_steps = int(steps * len(keep) / n_all + 0.5) if n_all else 0
+        self.last_release_record = {"mode": self.replay_release, "rho": RELEASE_RHO, "n_episodes": n_all,
+                                    "n_labile": len(labile), "n_kept": len(keep), "steps": n_steps,
+                                    "steps_full": steps, "rows": rows}
+        if self.sleep_log:
+            self.sleep_log(f"replay_release {self.replay_release}: {len(keep)}/{n_all} kept ({len(labile)} labile), "
+                           f"{n_steps}/{steps} steps")
+        return [night_eps[i] for i in keep], n_steps
 
     def _prioritised_replay(self, plastic, night_eps, now) -> list:
         """D2-PR: [(replay text, weight)] with weight = effective_strength * L_e or L_e, L_e the mean per-token NLL of the

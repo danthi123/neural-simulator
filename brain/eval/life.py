@@ -518,6 +518,8 @@ def live_day(home: str, cortex, day: dict, ledger: dict, sim: SimClock, seed: in
     rp = replay_priority_record(b, ledger) if brain_kw.get("replay_priority") is not None else None
     if rp is not None:
         info["replay_priority"] = rp
+    if brain_kw.get("replay_release") is not None and getattr(b, "last_release_record", None):
+        info["replay_release"] = b.last_release_record
     if brain_kw.get("keep_bank") is not None and getattr(b, "last_keep_record", None):
         info["keep_bank"] = b.last_keep_record
         if "kept_pos_share" in b.last_keep_record:   # K-P-U only (prereg 2026-11-23-kp-identity section 1)
@@ -541,6 +543,8 @@ def night_after_cut(home, cortex, day_no, sim, seed, brain_kw, weekend=False, le
     rp = replay_priority_record(b, ledger) if brain_kw.get("replay_priority") is not None and ledger is not None else None
     if rp is not None:
         out["replay_priority"] = rp
+    if brain_kw.get("replay_release") is not None and getattr(b, "last_release_record", None):
+        out["replay_release"] = b.last_release_record
     if brain_kw.get("keep_bank") is not None and getattr(b, "last_keep_record", None):
         out["keep_bank"] = b.last_keep_record
         if "kept_pos_share" in b.last_keep_record:   # K-P-U only (prereg 2026-11-23-kp-identity section 1)
@@ -1231,6 +1235,10 @@ def main(argv=None, cortex: Cortex | None = None, brain_kw: dict | None = None):
                     help="K-P: Brain(keep_bank='prior'), the sleep keep set drawn from the cortex's own prior (brain/research/2026-11-21-sleep-language-keep-prereg.md); "
                          "prior_u = K-P-U (keep KL on User-turn positions only), prior_0 = K-P-0 (no frame) (brain/research/2026-11-23-kp-identity-prereg.md)")
     ap.add_argument("--rank", default=None, choices=("raw",), help="R-raw: Brain(rank='raw')")
+    ap.add_argument("--replay-release", default=None, choices=("labile", "random"),
+                    help="Brain(replay_release=...): replay only what the cortex does not yet predict, steps x labile share; "
+                         "random = the same count and steps on a random subset (explore_release 12-02)")
+    ap.add_argument("--sleep-steps", type=int, default=None, help="Brain(sleep_steps=N): a fixed night dose (dose control)")
     ap.add_argument("--downscale-factors", default=None, choices=("B", "AB"), help="M-scale-3 variant: AB = sqrt(g) on A and B")
     ap.add_argument("--downscale-when", default=None, choices=("before", "end"), help="M-scale-E: end = the cut after replay")
     ap.add_argument("--frozen-probe", action="store_true", help="add an intact-frozen arm (FREEZE_USE) to every morning battery")
@@ -1265,6 +1273,10 @@ def main(argv=None, cortex: Cortex | None = None, brain_kw: dict | None = None):
         kw["keep_bank"] = a.keep_bank
     if a.rank:
         kw["rank"] = a.rank
+    if a.replay_release:
+        kw["replay_release"] = a.replay_release
+    if a.sleep_steps is not None:
+        kw["sleep_steps"] = a.sleep_steps
     if a.downscale_factors:
         kw["downscale_factors"] = a.downscale_factors
     if a.downscale_when:
