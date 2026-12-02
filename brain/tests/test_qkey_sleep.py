@@ -247,7 +247,7 @@ def test_day_only_unit(tmp_path, monkeypatch):
     import brain.cortex as BC
     import brain.experiments.three_factor_sleep as TF
     monkeypatch.setattr(TF, "guard", lambda: None)
-    monkeypatch.setattr(BC, "Cortex", lambda model_path, device: _SCortex())
+    monkeypatch.setattr(BC, "Cortex", lambda model_path, device, **kw: _SCortex())
     monkeypatch.setattr(Q, "_model_id", lambda m: "stub")
     Q.main(["day", "--model", "x.pth", "--seed", "10", "--n-facts", "6", "--n-asked", "4", "--day-max-tokens", "4",
             "--out-dir", str(tmp_path)])

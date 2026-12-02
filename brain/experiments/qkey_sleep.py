@@ -365,7 +365,7 @@ def cmd_run(a):
     from brain.plastic_cortex import PlasticCortex
     from brain.sleep import sleep
     t0 = time.time()
-    c = Cortex(model_path=a.model, device=a.device)
+    c = Cortex(model_path=a.model, device=a.device, cuda_precision=getattr(a, "cuda_precision", "fp32"))
     _, base = c.read(BIRTH, None)
     base = [s.float() for s in base]
     run_unit(a, c, base, GENERIC=GENERIC, PROMPTS=PROMPTS, PlasticCortex=PlasticCortex, sleep=sleep)
@@ -393,7 +393,7 @@ def cmd_day(a):
     from brain.brain import BIRTH
     from brain.cortex import Cortex
     t0 = time.time()
-    c = Cortex(model_path=a.model, device=a.device)
+    c = Cortex(model_path=a.model, device=a.device, cuda_precision=getattr(a, "cuda_precision", "fp32"))
     _, base = c.read(BIRTH, None)
     base = [s.float() for s in base]
     facts, n_asked = draw(a.seed, a.n_facts, a.n_asked)
@@ -529,6 +529,8 @@ def main(argv=None):
     r.add_argument("--store-form", default="user", choices=("user", "exchange"), help="day episode form (live brain: exchange)")
     r.add_argument("--day-max-tokens", type=int, default=DAY_MAX_TOKENS)
     r.add_argument("--device", default="cpu")
+    r.add_argument("--cuda-precision", default="fp32", choices=("fp16", "fp32"),
+                   help="speaking path on cuda (fp32 = the CPU's numerics, as mix-night on the 3090)")
     r.add_argument("--tag", default="explore")
     r.add_argument("--out-dir", required=True)
     r.add_argument("--prompts-sha", default=PROMPTS_SHA256)
@@ -537,6 +539,7 @@ def main(argv=None):
                      ("--n-facts", {"type": int, "default": 48}), ("--n-asked", {"type": int, "default": None}),
                      ("--day-max-tokens", {"type": int, "default": DAY_MAX_TOKENS}), ("--device", {"default": "cpu"}),
                      ("--gain", {"type": float, "default": None}),
+                     ("--cuda-precision", {"default": "fp32", "choices": ("fp16", "fp32")}),
                      ("--store-form", {"default": "user", "choices": ("user", "exchange")}),
                      ("--out-dir", {"required": True})):
         dy.add_argument(flag, **kw)
