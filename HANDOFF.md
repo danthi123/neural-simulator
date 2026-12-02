@@ -15,8 +15,8 @@
   vs telling replay 0.42/0.13/0.00 at matched drift, sham 0.07-0.08, voice clean (hand-read 13/15 real). Blocked by
   false recall 5-6 vs band max 4: told names leak onto never-told questions ("Your favourite movie is Dune.").
   Read: `brain/research/2026-12-01-qkey-read.md` (last section).
-- **NEXT STEP:** the wall is answer-question binding (cross-talk), not storage cost or voice. (1) Measure the unslept
-  1.5B day's false recall on the 12 never-told (tell_ref's band max 4 comes with 44-55% refusal). (2) Mechanism for
+- **NEXT STEP:** the wall is answer-question binding (cross-talk), not storage cost or voice. (1) DONE: unslept 1.5B false
+  recall is 0/12 on all seeds (bleed is learned by every sleep arm). (2) Mechanism for
   binding with a literature novelty check first (q_own trains ~half wrong day answers too: kept 27-29, correct 12-15).
   3090 belongs to LGG now (all-clear sent 12-02 02:30Z); 1.5B jobs need ~7 GB -> AWS or wait for LGG's end message.
   Harness bug to fix: live_day right_fetch compares the user line only (wrong for --store-form exchange).

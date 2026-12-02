@@ -126,7 +126,7 @@ def live_day(cortex, base, facts, n_asked, *, seed, max_tokens=DAY_MAX_TOKENS, g
         reply = cortex.speak(logits, st, max_tokens=max_tokens, temperature=0)[0].strip()
         rows.append({"q": q, "telling": f[0], "keys": list(f[4]), "reply": reply,
                      "fetched": ep.text if ep is not None else None,
-                     "right_fetch": ep is not None and ep.text == f"User: {f[0]}", "similarity": round(float(sim), 4),
+                     "right_fetch": ep is not None and (ep.text == f"User: {f[0]}" or ep.text.startswith(f"User: {f[0]}\n\n")), "similarity": round(float(sim), 4),
                      "key_hit": keys_hit(reply, f[4]), "echo": any(is_echo(reply, k, f[0]) for k in f[4])})
     return rows
 

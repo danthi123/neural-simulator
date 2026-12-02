@@ -289,6 +289,34 @@ def test_exchange_store_form_holds_the_reply(monkeypatch):
     assert seen == [f[0] for f in facts]
 
 
+def test_right_fetch_counts_both_store_forms(monkeypatch):
+    from brain.hippocampus import Hippocampus
+    real = Hippocampus.recall
+
+    def own_first(self, c, b, q, **kw):              # fetch the episode of the asked fact (the stub's recall may not)
+        ep, sim = real(self, c, b, q, **kw)
+        mine = [e for e in self.episodes if q in getattr(e, "_q", ())]
+        return (mine[0], sim) if mine else (ep, sim)
+    c = _SCortex()
+    base = _st(_pc())
+    facts, _ = Q.draw(10, 4, 2)
+    monkeypatch.setattr(Hippocampus, "recall", own_first)
+    real_store = Hippocampus.store
+
+    def tagged(self, c, b, text, **kw):
+        out = real_store(self, c, b, text, **kw)
+        f = next(f for f in facts if text.startswith(f[0]))
+        self.episodes[-1]._q = (f[1],)
+        return out
+    monkeypatch.setattr(Hippocampus, "store", tagged)
+    for form in ("user", "exchange"):
+        rows = Q.live_day(c, base, facts, 2, seed=10, max_tokens=2, store_form=form)
+        for r in rows:
+            own = r["fetched"] is not None and r["fetched"].split("\n\n")[0] == f"User: {r['telling']}"
+            assert r["right_fetch"] == own, (form, r["fetched"], r["telling"])
+        assert any(r["fetched"] for r in rows), form
+
+
 def test_keyed_read_correct_criterion():
     us = []
     for s in (10, 11, 12):
