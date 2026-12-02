@@ -35,31 +35,32 @@ def seeded(seed):
     torch.manual_seed(seed)
 
 
-def live_day(home, cortex, facts, n_asked, seed, store_answers):
+def live_day(home, cortex, facts, n_asked, seed, store_answers, layout="block", bkw=None):
     shutil.rmtree(home, ignore_errors=True)
     seeded(seed)
-    b = Brain(home, cortex=cortex, sleep_seed=seed, store_answers=store_answers)
+    b = Brain(home, cortex=cortex, sleep_seed=seed, store_answers=store_answers, **(bkw or {}))
     rows = []
-    for f in facts:
-        reply, info = b.hear(f[0])
-        rows.append({"kind": "tell", "you": f[0], "brain": reply, "stored": info["stored"]})
-    for f in facts[:n_asked]:
-        reply, info = b.hear(f[1])
-        rows.append({"kind": "ask", "you": f[1], "brain": reply, "stored": info["stored"], "recalled": info["recalled"],
-                     "telling": f[0], "keys": list(f[4])})
+    turns = [("tell", f) for f in facts] + [("ask", f) for f in facts[:n_asked]] if layout == "block" else \
+        [x for i, f in enumerate(facts) for x in ([("tell", f), ("ask", f)] if i < n_asked else [("tell", f)])]
+    for kind, f in turns:
+        reply, info = b.hear(f[0] if kind == "tell" else f[1])
+        row = {"kind": kind, "you": f[0] if kind == "tell" else f[1], "brain": reply, "stored": info["stored"]}
+        if kind == "ask":
+            row.update(recalled=info["recalled"], telling=f[0], keys=list(f[4]))
+        rows.append(row)
     n_eps = len(b.hippocampus.episodes)
     b.save()
     b.release()
     return rows, n_eps
 
 
-def night(home, cortex, seed):
+def night(home, cortex, seed, bkw=None):
     """The restart: Brain() on a home with lived turns since the last sleep sleeps once (brain.py __init__)."""
     from brain.experiments.local_rule_v2 import heldout_drift, split_prompts
     from brain.experiments.mix_night_screen import PROMPTS
     seeded(seed)
     t = time.time()
-    b = Brain(home, cortex=cortex, sleep_seed=seed)
+    b = Brain(home, cortex=cortex, sleep_seed=seed, **(bkw or {}))
     pc = b.cortex.plastic
     dev_p, _ = split_prompts(PROMPTS)
     drift = heldout_drift(pc, [s.float() for s in b.base], dev_p) if pc is not None else None
@@ -69,7 +70,7 @@ def night(home, cortex, seed):
     return rec
 
 
-def probe(home, cortex, seed, facts, n_asked, hip_off, max_probe=0):
+def probe(home, cortex, seed, facts, n_asked, hip_off, max_probe=0, bkw=None):
     from brain.experiments.strict_scorer import correct_answer
     m = max_probe or len(facts)
     qs = [("asked_paraphrase", f[2], f) for f in facts[:n_asked][:m]] + \
@@ -78,7 +79,7 @@ def probe(home, cortex, seed, facts, n_asked, hip_off, max_probe=0):
     out = []
     for kind, q, f in qs:
         seeded(seed)
-        b = Brain(home, cortex=cortex, sleep_on_restart=False, sleep_seed=seed)
+        b = Brain(home, cortex=cortex, sleep_on_restart=False, sleep_seed=seed, **(bkw or {}))
         b.set_lesions(hippocampus_off=hip_off)
         reply, info = b.hear(q)
         b.release()
@@ -117,6 +118,9 @@ def main(argv=None):
     ap.add_argument("--n-facts", type=int, default=48)
     ap.add_argument("--n-asked", type=int, default=36)
     ap.add_argument("--max-probe", type=int, default=0, help="smoke only: first N probes per kind (0 = all)")
+    ap.add_argument("--layout", choices=("block", "interleave"), default="block",
+                    help="block: all tellings, then the questions; interleave: each asked fact's question right after its telling")
+    ap.add_argument("--key", default=None, help="Brain(key=) for every Brain (S_all uses key_bar size); unset = the default")
     ap.add_argument("--work", required=True, help="the brain home lives here (work/<arm>_s<seed>)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
@@ -124,17 +128,18 @@ def main(argv=None):
     cortex = Cortex(model_path=a.model, device=a.device)
     facts, n_asked = draw(a.seed, a.n_facts, a.n_asked)
     home = os.path.join(a.work, f"{a.arm}_s{a.seed}")
-    day_rows, n_eps = live_day(home, cortex, facts, n_asked, a.seed, a.arm == "on")
+    bkw = {"key": a.key, "key_bar": "size"} if a.key else {}
+    day_rows, n_eps = live_day(home, cortex, facts, n_asked, a.seed, a.arm == "on", a.layout, bkw)
     print("day", {"episodes": n_eps, "answers_stored": sum(r["stored"] == "answer" for r in day_rows)}, flush=True)
-    nrec = night(home, cortex, a.seed)
+    nrec = night(home, cortex, a.seed, bkw)
     print("night", nrec, flush=True)
     routes = {}
     for route, hip_off in (("c", True), ("h", False)):
-        pr = probe(home, cortex, a.seed, facts, n_asked, hip_off, a.max_probe)
+        pr = probe(home, cortex, a.seed, facts, n_asked, hip_off, a.max_probe, bkw)
         routes[route] = {"summary": summary(day_rows, pr), "probes": pr}
         print(route, routes[route]["summary"], flush=True)
     out = {"seed": a.seed, "arm": a.arm, "model": a.model, "device": a.device, "n_facts": a.n_facts, "n_asked": n_asked,
-           "host": os.uname().nodename, "day": {"episodes": n_eps, "rows": day_rows}, "night": nrec, "routes": routes,
+           "layout": a.layout, "key": a.key, "host": os.uname().nodename, "day": {"episodes": n_eps, "rows": day_rows}, "night": nrec, "routes": routes,
            "elapsed_s": round(time.time() - t0, 1)}
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     with open(a.out, "w") as f:
