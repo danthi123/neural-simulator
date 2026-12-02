@@ -6,27 +6,26 @@
 - **OWNER DIRECTIVES (11-28..12-01):** iterate fast (EXPLORE/CONFIRM; no long run predicted to fail with no decision on it);
   novel mechanisms only for walls (name the closest prior method from a literature check; use what this system has that ML
   lacks); NO Fable (Opus 5.5 top tier); no outside non-Claude review; AWS stays at $50/UTC day.
-- **STATE:**
-  - test2 CLOSED: `brain/experiments/results/2026-11-28-test2-read/VERDICT.md` (K-P FAILED, D2-PR2 FAILED; recompute skeptic APPROVE).
-  - qkey at 0.1B (`brain/research/2026-12-01-qkey-read.md`): 01b UNDEFINED, qkey2 VOID (lenient scorer); the 0.1B
-    day floors. 1.5B day studies at gains 1-6 were the wrong setting (live gain is 0.5); withdrawn.
-- **RESULT (12-02, explore_qkey15b, 1.5B live day, W 3090):** NO-LEAD by the pre-stated letter, but the criterion
-  passed: sleep on the brain's own correct answers (q_own, lr 3e-5) answers reworded questions correctly 0.67/0.80/0.77
-  vs telling replay 0.42/0.13/0.00 at matched drift, sham 0.07-0.08, voice clean (hand-read 13/15 real). Blocked by
-  false recall 5-6 vs band max 4: told names leak onto never-told questions ("Your favourite movie is Dune.").
-  Read: `brain/research/2026-12-01-qkey-read.md` (last section).
-- **RUNNING (12-02):** explore_qlive15b on AWS g5 (15 jobs: q nights vs the registered night at the shipped lr 5e-4,
-  + dose + sham), launched from wt-mixday; pull: `bash tools/aws_brain_batch.sh pull` (results -> _scratch/brainv2/aws/).
-  Pre-stated read: `brain/research/2026-12-01-qkey-read.md` (explore_qlive15b section). Design workflow: all 3 binding
-  designs relabelled known recipes (not built); bleed = sibling relation swap, 16/16; unslept false recall 0/12.
-- **3090:** LGG's (step-2 smoke then up to ~20 h run, from 12-02 ~02:40Z); no sim jobs until LGG messages it exited.
+- **STATE:** test2 CLOSED (`brain/experiments/results/2026-11-28-test2-read/VERDICT.md`). qkey at 0.1B floors (`brain/research/2026-12-01-qkey-read.md`).
+- **RESULT (12-02, explore_qkey15b, W 3090):** NO-LEAD by the letter; sleep on the brain's own correct answers (q_own,
+  3e-5) answers reworded questions 0.67/0.80/0.77 vs the telling night 0.42/0.13/0.00 at matched drift; blocked by
+  the sibling bleed (told names on never-told sibling questions, 5-6 of 12). `brain/research/2026-12-01-qkey-read.md`.
+- **RESULT (12-02, explore_qlive15b, AWS, 15/15 rc 0; instance terminated):** product question VOID. Its `live` arm
+  was the three-factor parameterisation (A from 0, B fixed) at lr 5e-4, which collapses even at 12 facts (3090 load
+  test), so it never stood in for the live night. Kept: the q nights at 3e-5 repeat (keyed 0.62-0.80, drift ~0.1);
+  the sibling bleed (4-6 of 12) does NOT fall with dose (1e-5: recall drops, bleed stays). Note's last 2 sections.
+- **RUNNING (12-02, W 3090 via gpu_queue, resumed):** `brain/experiments/qkey_incontext.py` at 1.5B and 2.9B (all 48
+  tellings in context, same probes): is the bleed the cortex's own binding at 1.5B (11-17: told name reused in
+  context 1.5B 11/48 vs 2.9B 1/48)? Out: `_scratch/qkey_incontext/ic_*.json`. Then tell_plus_q 3e-5 at 12/24 facts.
+  If 1.5B bleeds in context ~4-6/12 and 2.9B not: the bleed is a 1.5B prerequisite gap; next = q night at 2.9B
+  (memory check first). Storage-wall timebox (2 days from 12-01) ends today: write KEEP/KILL with this read.
+- **3090:** LGG released it 12-02 (its re-plan waits on the owner); it messages before it needs the card back.
 - **12-12 GATE:** unchanged; record the forward-only miss under its own fallback in ARCHITECTURE section 4 (not yet done).
   Any new milestone row needs owner approval.
 - **LATER:** K-P in-conversation refusal lock (fresh-state probe `results/2026-11-28-fresh-refusal-probe/`): needs a causal
   control (forced prior refusal / shuffled order) and an answer-rate NEEDS line before any K-P default.
-- **3090 / LGG:** gpu_queue PAUSED (resume `bash tools/gpu_queue.sh resume` only when sim needs the card). Lift-Gate-Glue
-  gets a 20-22 h window once its step 2 is registered; it messages at start and end; its runs bypass gpu_queue.
-  When the owner is gaming: no local compute (pool/AWS fine).
+- **3090 / LGG:** LGG's runs bypass gpu_queue; pause the queue (`bash tools/gpu_queue.sh pause`) when LGG asks for
+  the card. Owner gaming: no local compute (pool/AWS fine).
 - **AFTER A W REBOOT:** relaunch each engine driver from its OWN pinned worktree (never wt-mixday), no --reset:
   `cd _scratch/wt-eng-<name> && PYTHONPATH=. setsid nohup nice ../../.venv/bin/python -u -m tools.engine <spec> --nodes pool40,pool41,pool42 >> ../engine_<name>.log 2>&1 &`;
   re-arm `tools/attention_watch.py --loop` (silences in `~/Projects/sim-rev/watch/attention_state.json`).
