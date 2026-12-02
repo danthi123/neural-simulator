@@ -95,10 +95,18 @@ correct-perspective scorer `experiments/strict_scorer.correct_answer`, not a sub
 | 2026-11-30 | Recall from reworded questions (meaning-based selection); mood/arousal state shapes replies (lesion-proven); it asks about what is new to it. |
 | 2026-12-14 | A simulated multi-week life with nightly sleep: savings on relearning, cued recall, transfer (the sysadmin example); honest self-reports. |
 | 2026-12-12 | Decision gate (owner 11-28, after four local rules failed: `brain/research/2026-11-28-local-rule-research-round.md`): a forward-only, biology-style rule (three-factor / reward-gated allowed, global scalar declared in SCAFFOLDS.md) reaches half of gradient recall on six seeds at 0.1B and 0.4B. If met, the 1.5B step follows; if not, the local-rule milestone is recorded as missed and gradient sleep stays the declared scaffold. |
-| early 2027-01 | (if the 12-12 gate is met) Sleep learning by that local rule at 1.5B, replacing the 2026-12-31 date. |
+| ~~early 2027-01~~ | ~~(if the 12-12 gate is met) Sleep learning by that local rule at 1.5B, replacing the 2026-12-31 date.~~ Dropped 12-02: the gate was called MISSED (below). |
 | 2027 Q1 | Start moving the core onto the shared spiking substrate; port old-track mechanisms only where they earn their place. |
 
-**12-12 gate status (12-01, gate wording unchanged):** no forward-only candidate is in flight. Every rule tested so far
+**12-12 gate: MISSED, called early on 12-02 (Claude, owner-delegated 12-02: "Follow your best judgement on all
+those"; gate wording unchanged).** The fallback applies now: the local-rule milestone is recorded as missed, gradient
+sleep stays the declared scaffold (`brain/SCAFFOLDS.md`, "Sleep learning = gradient descent on low-rank cortical
+adapters"), and the conditional early-2027-01 row is dropped. Why early rather than on 12-12: no forward-only candidate
+is in flight; six rules recalled 0-2 of 12; the local updates barely align with the gradient (credit-map T0 cosine
+0.012-0.036) and three-factor does not descend (T2); and the gate's 0.1B gradient reference itself sits at the floor
+under the honest scorer, so "half of it" cannot be read there. Ten days hold no design + six-seed confirm at two sizes
+on that record. A local rule returns with the spiking-substrate move (2027 Q1 row), not as a separate date.
+Status as of 12-01, kept for the record: no forward-only candidate is in flight. Every rule tested so far
 (local rule v1, SHY, v2, v3, three-factor T1/T2; reads `brain/experiments/results/2026-11-2[7-8]-*-read.md`) recalls
 0-2 of 12 against a bar of half the gradient reference. Unless a new candidate passes by 12-12, the gate's own fallback
 applies: the local-rule milestone is recorded as missed and gradient sleep stays the declared scaffold. Caveat for the

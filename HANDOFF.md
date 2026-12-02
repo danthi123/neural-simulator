@@ -20,9 +20,9 @@
 - **RESULT (12-02, explore_qlivebrain2):** no VOICE-LEAD. Off-vs-off nights on one day move user voice 5->14, 7->2,
   12->4, so the voice effect is inside the spread; store_answers stays OFF (lever recorded). Storage line CLOSED.
   NEXT (new session): pick the next wall from ARCHITECTURE section 4 (12-12 gate fallback record first).
-- **3090:** LGG released it 12-02 (its re-plan waits on the owner); it messages before it needs the card back.
-- **12-12 GATE:** unchanged; record the forward-only miss under its own fallback in ARCHITECTURE section 4 (not yet done).
-  Any new milestone row needs owner approval.
+- **3090:** LGG released it 12-02; owner told LGG to re-plan itself (SN4 design, CPU); it messages before a 1-3 GPU-h check.
+- **12-12 GATE: MISSED, called early 12-02** (owner delegated 12-02: "Follow your best judgement on all those").
+  Recorded in ARCHITECTURE section 4; gradient sleep stays the scaffold; early-2027-01 row dropped; board #287 -> 2027-03-31.
 - **LATER:** K-P in-conversation refusal lock (fresh-state probe `results/2026-11-28-fresh-refusal-probe/`): needs a causal
   control (forced prior refusal / shuffled order) and an answer-rate NEEDS line before any K-P default.
 - **3090 / LGG:** LGG's runs bypass gpu_queue; pause the queue (`bash tools/gpu_queue.sh pause`) when LGG asks for
