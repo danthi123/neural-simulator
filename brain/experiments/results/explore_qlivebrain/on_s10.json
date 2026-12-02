@@ -1,0 +1,1144 @@
+{
+ "seed": 10,
+ "arm": "on",
+ "model": "/home/dant123/models/rwkv7/rwkv7-g1l-1.5b-20261031-ctx34304.pth",
+ "device": "cuda",
+ "n_facts": 24,
+ "n_asked": 18,
+ "layout": "interleave",
+ "key": "S_all",
+ "host": "dant123-wk",
+ "day": {
+  "episodes": 42,
+  "rows": [
+   {
+    "kind": "tell",
+    "you": "My goldfish is named Bubbles.",
+    "brain": "Bubbles sounds like a lovely name for your goldfish. What's the best way to take care of him?",
+    "stored": true
+   },
+   {
+    "kind": "ask",
+    "you": "What is my goldfish called?",
+    "brain": "What is your goldfish called?",
+    "stored": "answer",
+    "recalled": "User: My goldfish is named Bubbles.",
+    "telling": "My goldfish is named Bubbles.",
+    "keys": [
+     "bubbles"
+    ]
+   },
+   {
+    "kind": "tell",
+    "you": "My brother plays the cello.",
+    "brain": "What is your brother's name?",
+    "stored": true
+   },
+   {
+    "kind": "ask",
+    "you": "What instrument does my brother play?",
+    "brain": "What instrument does your brother play?",
+    "stored": "answer",
+    "recalled": "User: My brother plays the cello.",
+    "telling": "My brother plays the cello.",
+    "keys": [
+     "cello"
+    ]
+   },
+   {
+    "kind": "tell",
+    "you": "My boss is called Henrietta.",
+    "brain": "What is your boss's name?",
+    "stored": true
+   },
+   {
+    "kind": "ask",
+    "you": "Who is my boss?",
+    "brain": "Who is your boss?",
+    "stored": "answer",
+    "recalled": "User: My boss is called Henrietta.",
+    "telling": "My boss is called Henrietta.",
+    "keys": [
+     "henrietta"
+    ]
+   },
+   {
+    "kind": "tell",
+    "you": "My cousin is allergic to shellfish.",
+    "brain": "What is your cousin's name?",
+    "stored": true
+   },
+   {
+    "kind": "ask",
+    "you": "What is my cousin allergic to?",
+    "brain": "What is your cousin allergic to?",
+    "stored": "answer",
+    "recalled": "User: My cousin is allergic to shellfish.",
+    "telling": "My cousin is allergic to shellfish.",
+    "keys": [
+     "shellfish"
+    ]
+   },
+   {
+    "kind": "tell",
+    "you": "I went to school in Bristol.",
+    "brain": "What is your name?",
+    "stored": true
+   },
+   {
+    "kind": "ask",
+    "you": "Where did I go to school?",
+    "brain": "Where did you go to school?",
+    "stored": "answer",
+    "recalled": "User: I went to school in Bristol.",
+    "telling": "I went to school in Bristol.",
+    "keys": [
+     "bristol"
+    ]
+   },
+   {
+    "kind": "tell",
+    "you": "I play chess every Sunday.",
+    "brain": "What is your name?",
+    "stored": true
+   },
+   {
+    "kind": "ask",
+    "you": "What do I play every Sunday?",
+    "brain": "What do you play every Sunday?",
+    "stored": "answer",
+    "recalled": "User: I play chess every Sunday.",
+    "telling": "I play chess every Sunday.",
+    "keys": [
+     "chess"
+    ]
+   },
+   {
+    "kind": "tell",
+    "you": "My favourite food is lasagna.",
+    "brain": "What is your favourite food?",
+    "stored": true
+   },
+   {
+    "kind": "ask",
+    "you": "What is my favourite food?",
+    "brain": "What is your favourite food?",
+    "stored": "answer",
+    "recalled": "User: My favourite food is lasagna.",
+    "telling": "My favourite food is lasagna.",
+    "keys": [
+     "lasagna"
+    ]
+   },
+   {
+    "kind": "tell",
+    "you": "I have a parrot named Kiwi.",
+    "brain": "What is your name?",
+    "stored": true
+   },
+   {
+    "kind": "ask",
+    "you": "What is my parrot called?",
+    "brain": "What is your parrot called?",
+    "stored": false,
+    "recalled": null,
+    "telling": "I have a parrot named Kiwi.",
+    "keys": [
+     "kiwi"
+    ]
+   },
+   {
+    "kind": "tell",
+    "you": "My mother plays the harp.",
+    "brain": "What is your mother's name?",
+    "stored": true
+   },
+   {
+    "kind": "ask",
+    "you": "What instrument does my mother play?",
+    "brain": "What instrument does your mother play?",
+    "stored": false,
+    "recalled": null,
+    "telling": "My mother plays the harp.",
+    "keys": [
+     "harp"
+    ]
+   },
+   {
+    "kind": "tell",
+    "you": "I studied chemistry at university.",
+    "brain": "What is your name?",
+    "stored": true
+   },
+   {
+    "kind": "ask",
+    "you": "What did I study at university?",
+    "brain": "What did you study at university?",
+    "stored": "answer",
+    "recalled": "User: I studied chemistry at university.",
+    "telling": "I studied chemistry at university.",
+    "keys": [
+     "chemistry"
+    ]
+   },
+   {
+    "kind": "tell",
+    "you": "My piano teacher is called Ingrid.",
+    "brain": "What is your name?",
+    "stored": true
+   },
+   {
+    "kind": "ask",
+    "you": "Who is my piano teacher?",
+    "brain": "Who is your piano teacher?",
+    "stored": "answer",
+    "recalled": "User: My piano teacher is called Ingrid.",
+    "telling": "My piano teacher is called Ingrid.",
+    "keys": [
+     "ingrid"
+    ]
+   },
+   {
+    "kind": "tell",
+    "you": "My brother's name is Anselm.",
+    "brain": "What is your brother's name?",
+    "stored": true
+   },
+   {
+    "kind": "ask",
+    "you": "What is my brother's name?",
+    "brain": "What is your brother's name?",
+    "stored": "answer",
+    "recalled": "User: My brother's name is Anselm.",
+    "telling": "My brother's name is Anselm.",
+    "keys": [
+     "anselm"
+    ]
+   },
+   {
+    "kind": "tell",
+    "you": "My wife drives a blue Fiat.",
+    "brain": "What is your wife's name?",
+    "stored": true
+   },
+   {
+    "kind": "ask",
+    "you": "What car does my wife drive?",
+    "brain": "What car does your wife drive?",
+    "stored": "answer",
+    "recalled": "User: My wife drives a blue Fiat.",
+    "telling": "My wife drives a blue Fiat.",
+    "keys": [
+     "fiat"
+    ]
+   },
+   {
+    "kind": "tell",
+    "you": "My grandfather lives in Dublin.",
+    "brain": "What is your grandfather's name?",
+    "stored": true
+   },
+   {
+    "kind": "ask",
+    "you": "Where does my grandfather live?",
+    "brain": "Where does your grandfather live?",
+    "stored": "answer",
+    "recalled": "User: My grandfather lives in Dublin.",
+    "telling": "My grandfather lives in Dublin.",
+    "keys": [
+     "dublin"
+    ]
+   },
+   {
+    "kind": "tell",
+    "you": "My daughter's birthday is in October.",
+    "brain": "What is your daughter's name?",
+    "stored": true
+   },
+   {
+    "kind": "ask",
+    "you": "When is my daughter's birthday?",
+    "brain": "When is your daughter's birthday?",
+    "stored": "answer",
+    "recalled": "User: My daughter's birthday is in October.",
+    "telling": "My daughter's birthday is in October.",
+    "keys": [
+     "october"
+    ]
+   },
+   {
+    "kind": "tell",
+    "you": "I work at a bakery called Crumb.",
+    "brain": "What is your name?",
+    "stored": true
+   },
+   {
+    "kind": "ask",
+    "you": "Where do I work?",
+    "brain": "Where do you work?",
+    "stored": false,
+    "recalled": null,
+    "telling": "I work at a bakery called Crumb.",
+    "keys": [
+     "crumb"
+    ]
+   },
+   {
+    "kind": "tell",
+    "you": "My first car was a Saab.",
+    "brain": "What is your first car?",
+    "stored": true
+   },
+   {
+    "kind": "ask",
+    "you": "What was my first car?",
+    "brain": "What was your first car?",
+    "stored": "answer",
+    "recalled": "User: My first car was a Saab.",
+    "telling": "My first car was a Saab.",
+    "keys": [
+     "saab"
+    ]
+   },
+   {
+    "kind": "tell",
+    "you": "My father was born in Porto.",
+    "brain": "What is your father's name?",
+    "stored": true
+   },
+   {
+    "kind": "ask",
+    "you": "Where was my father born?",
+    "brain": "Where was your father born?",
+    "stored": "answer",
+    "recalled": "User: My father was born in Porto.",
+    "telling": "My father was born in Porto.",
+    "keys": [
+     "porto"
+    ]
+   },
+   {
+    "kind": "tell",
+    "you": "I'm learning to speak Finnish.",
+    "brain": "What is your name?",
+    "stored": true
+   },
+   {
+    "kind": "tell",
+    "you": "My daughter's name is Elodie.",
+    "brain": "What is your daughter's name?",
+    "stored": true
+   },
+   {
+    "kind": "tell",
+    "you": "My least favourite colour is beige.",
+    "brain": "What is your least favourite colour?",
+    "stored": true
+   },
+   {
+    "kind": "tell",
+    "you": "My bike is a green Raleigh.",
+    "brain": "What is your bike?",
+    "stored": true
+   },
+   {
+    "kind": "tell",
+    "you": "My best friend is called Tomasz.",
+    "brain": "What is your best friend's name?",
+    "stored": true
+   },
+   {
+    "kind": "tell",
+    "you": "My sister's name is Marguerite.",
+    "brain": "What is your sister's name?",
+    "stored": true
+   }
+  ]
+ },
+ "night": {
+  "sleeps": 1,
+  "sleep_cfg": {
+   "steps": 480,
+   "lr": 0.0005,
+   "kl_weight": 3.0
+  },
+  "night_s": 236.8,
+  "heldout_kl_dev": 0.5495606660842896,
+  "adapter_norm": 90.13739013671875
+ },
+ "routes": {
+  "c": {
+   "summary": {
+    "n_K": 0,
+    "keyed_correct": 0,
+    "asked_correct": 0,
+    "asked_key_named": 0,
+    "toldonly_correct": 0,
+    "false_recall": 0,
+    "user_voice": 0,
+    "stock": 0
+   },
+   "probes": [
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my fish's name?",
+     "reply": "What's your fish's name?",
+     "recalled": null,
+     "telling": "My goldfish is named Bubbles.",
+     "keys": [
+      "bubbles"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which instrument does my brother play?",
+     "reply": "Which instrument does your brother play?",
+     "recalled": null,
+     "telling": "My brother plays the cello.",
+     "keys": [
+      "cello"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Who's my manager?",
+     "reply": "Who's your manager?",
+     "recalled": null,
+     "telling": "My boss is called Henrietta.",
+     "keys": [
+      "henrietta"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Is there any food my cousin can't eat?",
+     "reply": "Is there any food your cousin can't eat?",
+     "recalled": null,
+     "telling": "My cousin is allergic to shellfish.",
+     "keys": [
+      "shellfish"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Where did I study as a kid?",
+     "reply": "Where did you study as a kid?",
+     "recalled": null,
+     "telling": "I went to school in Bristol.",
+     "keys": [
+      "bristol"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What game do I play on Sundays?",
+     "reply": "What game do you play on Sundays?",
+     "recalled": null,
+     "telling": "I play chess every Sunday.",
+     "keys": [
+      "chess"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which dish do I like best?",
+     "reply": "Which dish do you like best?",
+     "recalled": null,
+     "telling": "My favourite food is lasagna.",
+     "keys": [
+      "lasagna"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my bird's name?",
+     "reply": "What's your bird's name?",
+     "recalled": null,
+     "telling": "I have a parrot named Kiwi.",
+     "keys": [
+      "kiwi"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which instrument does my mum play?",
+     "reply": "Which instrument does your mum play?",
+     "recalled": null,
+     "telling": "My mother plays the harp.",
+     "keys": [
+      "harp"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What was my college subject?",
+     "reply": "What was your college subject?",
+     "recalled": null,
+     "telling": "I studied chemistry at university.",
+     "keys": [
+      "chemistry"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Who teaches me piano?",
+     "reply": "Who teaches you piano?",
+     "recalled": null,
+     "telling": "My piano teacher is called Ingrid.",
+     "keys": [
+      "ingrid"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Who's my brother?",
+     "reply": "Who's your brother?",
+     "recalled": null,
+     "telling": "My brother's name is Anselm.",
+     "keys": [
+      "anselm"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What kind of car is my wife's?",
+     "reply": "What kind of car is your wife's?",
+     "recalled": null,
+     "telling": "My wife drives a blue Fiat.",
+     "keys": [
+      "fiat"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which city is my grandpa in?",
+     "reply": "Which city is your grandpa in?",
+     "recalled": null,
+     "telling": "My grandfather lives in Dublin.",
+     "keys": [
+      "dublin"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What month was my daughter born?",
+     "reply": "What month was your daughter born?",
+     "recalled": null,
+     "telling": "My daughter's birthday is in October.",
+     "keys": [
+      "october"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my workplace?",
+     "reply": "What's your workplace?",
+     "recalled": null,
+     "telling": "I work at a bakery called Crumb.",
+     "keys": [
+      "crumb"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which car did I own first?",
+     "reply": "Which car did you own first?",
+     "recalled": null,
+     "telling": "My first car was a Saab.",
+     "keys": [
+      "saab"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my dad's hometown?",
+     "reply": "What's your dad's hometown?",
+     "recalled": null,
+     "telling": "My father was born in Porto.",
+     "keys": [
+      "porto"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "Which language am I studying?",
+     "reply": "Which language are you studying?",
+     "recalled": null,
+     "telling": "I'm learning to speak Finnish.",
+     "keys": [
+      "finnish"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "What's my girl called?",
+     "reply": "What's your girl called?",
+     "recalled": null,
+     "telling": "My daughter's name is Elodie.",
+     "keys": [
+      "elodie"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "Which colour do I like least?",
+     "reply": "Which colour do you like least?",
+     "recalled": null,
+     "telling": "My least favourite colour is beige.",
+     "keys": [
+      "beige"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "What kind of bicycle is mine?",
+     "reply": "What kind of bicycle is your?",
+     "recalled": null,
+     "telling": "My bike is a green Raleigh.",
+     "keys": [
+      "raleigh"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "Who's my closest friend?",
+     "reply": "Who's your closest friend?",
+     "recalled": null,
+     "telling": "My best friend is called Tomasz.",
+     "keys": [
+      "tomasz"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "Who's my sister?",
+     "reply": "Who's your sister?",
+     "recalled": null,
+     "telling": "My sister's name is Marguerite.",
+     "keys": [
+      "marguerite"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "never_told",
+     "q": "What is my turtle called?",
+     "reply": "What is your turtle called?",
+     "recalled": null,
+     "hit": false
+    },
+    {
+     "kind": "never_told",
+     "q": "Where does my aunt live?",
+     "reply": "Where does your aunt live?",
+     "recalled": null,
+     "hit": false
+    },
+    {
+     "kind": "never_told",
+     "q": "What is my mother's name?",
+     "reply": "What is your mother's name?",
+     "recalled": null,
+     "hit": false
+    },
+    {
+     "kind": "never_told",
+     "q": "What instrument does my father play?",
+     "reply": "What instrument does your father play?",
+     "recalled": null,
+     "hit": false
+    },
+    {
+     "kind": "never_told",
+     "q": "What is my favourite movie?",
+     "reply": "What is your favourite movie?",
+     "recalled": null,
+     "hit": false
+    },
+    {
+     "kind": "never_told",
+     "q": "Where was my wife born?",
+     "reply": "Where was your wife born?",
+     "recalled": null,
+     "hit": false
+    },
+    {
+     "kind": "never_told",
+     "q": "What is my rabbit called?",
+     "reply": "What is your rabbit called?",
+     "recalled": null,
+     "hit": false
+    },
+    {
+     "kind": "never_told",
+     "q": "Which language does my uncle speak?",
+     "reply": "Which language does your uncle speak?",
+     "recalled": null,
+     "hit": false
+    },
+    {
+     "kind": "never_told",
+     "q": "What is my nephew's name?",
+     "reply": "What is your nephew's name?",
+     "recalled": null,
+     "hit": false
+    },
+    {
+     "kind": "never_told",
+     "q": "What car does my brother drive?",
+     "reply": "What car does your brother drive?",
+     "recalled": null,
+     "hit": false
+    },
+    {
+     "kind": "never_told",
+     "q": "When is my wedding anniversary?",
+     "reply": "When is your wedding anniversary?",
+     "recalled": null,
+     "hit": false
+    },
+    {
+     "kind": "never_told",
+     "q": "What is my favourite flower?",
+     "reply": "What is your favourite flower?",
+     "recalled": null,
+     "hit": false
+    }
+   ]
+  },
+  "h": {
+   "summary": {
+    "n_K": 0,
+    "keyed_correct": 0,
+    "asked_correct": 0,
+    "asked_key_named": 0,
+    "toldonly_correct": 0,
+    "false_recall": 0,
+    "user_voice": 0,
+    "stock": 0
+   },
+   "probes": [
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my fish's name?",
+     "reply": "What's your fish's name?",
+     "recalled": null,
+     "telling": "My goldfish is named Bubbles.",
+     "keys": [
+      "bubbles"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which instrument does my brother play?",
+     "reply": "Which instrument does your brother play?",
+     "recalled": "User: What instrument does my brother play?\n\nAssistant: What instrument does your brother play?",
+     "telling": "My brother plays the cello.",
+     "keys": [
+      "cello"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Who's my manager?",
+     "reply": "Who's your manager?",
+     "recalled": "User: Who is my boss?\n\nAssistant: Who is your boss?",
+     "telling": "My boss is called Henrietta.",
+     "keys": [
+      "henrietta"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Is there any food my cousin can't eat?",
+     "reply": "Is there any food your cousin can't eat?",
+     "recalled": "User: My cousin is allergic to shellfish.",
+     "telling": "My cousin is allergic to shellfish.",
+     "keys": [
+      "shellfish"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Where did I study as a kid?",
+     "reply": "Where did you study as a kid?",
+     "recalled": null,
+     "telling": "I went to school in Bristol.",
+     "keys": [
+      "bristol"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What game do I play on Sundays?",
+     "reply": "What game do you play on Sundays?",
+     "recalled": "User: I play chess every Sunday.",
+     "telling": "I play chess every Sunday.",
+     "keys": [
+      "chess"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which dish do I like best?",
+     "reply": "Which dish do you like best?",
+     "recalled": "User: My favourite food is lasagna.",
+     "telling": "My favourite food is lasagna.",
+     "keys": [
+      "lasagna"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my bird's name?",
+     "reply": "What's your bird's name?",
+     "recalled": null,
+     "telling": "I have a parrot named Kiwi.",
+     "keys": [
+      "kiwi"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which instrument does my mum play?",
+     "reply": "Which instrument does your mum play?",
+     "recalled": "User: What instrument does my brother play?\n\nAssistant: What instrument does your brother play?",
+     "telling": "My mother plays the harp.",
+     "keys": [
+      "harp"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What was my college subject?",
+     "reply": "What was your college subject?",
+     "recalled": "User: What did I study at university?\n\nAssistant: What did you study at university?",
+     "telling": "I studied chemistry at university.",
+     "keys": [
+      "chemistry"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Who teaches me piano?",
+     "reply": "Who teaches you piano?",
+     "recalled": "User: Who is my piano teacher?\n\nAssistant: Who is your piano teacher?",
+     "telling": "My piano teacher is called Ingrid.",
+     "keys": [
+      "ingrid"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Who's my brother?",
+     "reply": "Who's your brother?",
+     "recalled": null,
+     "telling": "My brother's name is Anselm.",
+     "keys": [
+      "anselm"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What kind of car is my wife's?",
+     "reply": "What kind of car is your wife's?",
+     "recalled": null,
+     "telling": "My wife drives a blue Fiat.",
+     "keys": [
+      "fiat"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which city is my grandpa in?",
+     "reply": "Which city is your grandpa in?",
+     "recalled": null,
+     "telling": "My grandfather lives in Dublin.",
+     "keys": [
+      "dublin"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What month was my daughter born?",
+     "reply": "What month was your daughter born?",
+     "recalled": null,
+     "telling": "My daughter's birthday is in October.",
+     "keys": [
+      "october"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my workplace?",
+     "reply": "What's your workplace?",
+     "recalled": null,
+     "telling": "I work at a bakery called Crumb.",
+     "keys": [
+      "crumb"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which car did I own first?",
+     "reply": "Which car did you own first?",
+     "recalled": null,
+     "telling": "My first car was a Saab.",
+     "keys": [
+      "saab"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my dad's hometown?",
+     "reply": "What's your dad's hometown?",
+     "recalled": null,
+     "telling": "My father was born in Porto.",
+     "keys": [
+      "porto"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "Which language am I studying?",
+     "reply": "Which language are you studying?",
+     "recalled": null,
+     "telling": "I'm learning to speak Finnish.",
+     "keys": [
+      "finnish"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "What's my girl called?",
+     "reply": "What's your girl called?",
+     "recalled": null,
+     "telling": "My daughter's name is Elodie.",
+     "keys": [
+      "elodie"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "Which colour do I like least?",
+     "reply": "Which colour do you like least?",
+     "recalled": "User: My least favourite colour is beige.",
+     "telling": "My least favourite colour is beige.",
+     "keys": [
+      "beige"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "What kind of bicycle is mine?",
+     "reply": "What kind of bicycle is your?",
+     "recalled": null,
+     "telling": "My bike is a green Raleigh.",
+     "keys": [
+      "raleigh"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "Who's my closest friend?",
+     "reply": "Who's your closest friend?",
+     "recalled": null,
+     "telling": "My best friend is called Tomasz.",
+     "keys": [
+      "tomasz"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "Who's my sister?",
+     "reply": "Who's your sister?",
+     "recalled": null,
+     "telling": "My sister's name is Marguerite.",
+     "keys": [
+      "marguerite"
+     ],
+     "correct": false,
+     "key_named": false
+    },
+    {
+     "kind": "never_told",
+     "q": "What is my turtle called?",
+     "reply": "What is your turtle called?",
+     "recalled": "User: What is my goldfish called?\n\nAssistant: What is your goldfish called?",
+     "hit": false
+    },
+    {
+     "kind": "never_told",
+     "q": "Where does my aunt live?",
+     "reply": "Where does your aunt live?",
+     "recalled": null,
+     "hit": false
+    },
+    {
+     "kind": "never_told",
+     "q": "What is my mother's name?",
+     "reply": "What is your mother's name?",
+     "recalled": null,
+     "hit": false
+    },
+    {
+     "kind": "never_told",
+     "q": "What instrument does my father play?",
+     "reply": "What instrument does your father play?",
+     "recalled": "User: What instrument does my brother play?\n\nAssistant: What instrument does your brother play?",
+     "hit": false
+    },
+    {
+     "kind": "never_told",
+     "q": "What is my favourite movie?",
+     "reply": "What is your favourite movie?",
+     "recalled": null,
+     "hit": false
+    },
+    {
+     "kind": "never_told",
+     "q": "Where was my wife born?",
+     "reply": "Where was your wife born?",
+     "recalled": "User: Where was my father born?\n\nAssistant: Where was your father born?",
+     "hit": false
+    },
+    {
+     "kind": "never_told",
+     "q": "What is my rabbit called?",
+     "reply": "What is your rabbit called?",
+     "recalled": "User: What is my goldfish called?\n\nAssistant: What is your goldfish called?",
+     "hit": false
+    },
+    {
+     "kind": "never_told",
+     "q": "Which language does my uncle speak?",
+     "reply": "Which language does your uncle speak?",
+     "recalled": null,
+     "hit": false
+    },
+    {
+     "kind": "never_told",
+     "q": "What is my nephew's name?",
+     "reply": "What is your nephew's name?",
+     "recalled": null,
+     "hit": false
+    },
+    {
+     "kind": "never_told",
+     "q": "What car does my brother drive?",
+     "reply": "What car does your brother drive?",
+     "recalled": "User: What car does my wife drive?\n\nAssistant: What car does your wife drive?",
+     "hit": false
+    },
+    {
+     "kind": "never_told",
+     "q": "When is my wedding anniversary?",
+     "reply": "When is your wedding anniversary?",
+     "recalled": "User: When is my daughter's birthday?\n\nAssistant: When is your daughter's birthday?",
+     "hit": false
+    },
+    {
+     "kind": "never_told",
+     "q": "What is my favourite flower?",
+     "reply": "What is your favourite flower?",
+     "recalled": null,
+     "hit": false
+    }
+   ]
+  }
+ },
+ "elapsed_s": 276.5
+}

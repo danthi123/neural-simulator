@@ -1,0 +1,10 @@
+s10 stored 15 | h off {'n_K': 0, 'keyed_correct': 0, 'asked_correct': 10, 'asked_key_named': 15, 'toldonly_correct': 2, 'false_recall': 10, 'user_voice': 5, 'stock': 0} | h on {'n_K': 0, 'keyed_correct': 0, 'asked_correct': 0, 'asked_key_named': 0, 'toldonly_correct': 0, 'false_recall': 0, 'user_voice': 0, 'stock': 0}
+     c off {'n_K': 0, 'keyed_correct': 0, 'asked_correct': 10, 'asked_key_named': 14, 'toldonly_correct': 2, 'false_recall': 10, 'user_voice': 5, 'stock': 0} | c on {'n_K': 0, 'keyed_correct': 0, 'asked_correct': 0, 'asked_key_named': 0, 'toldonly_correct': 0, 'false_recall': 0, 'user_voice': 0, 'stock': 0} | drift off 0.187 on 0.550
+     fails: ['asked_correct +2', 'drift']
+s11 stored 1 | h off {'n_K': 10, 'keyed_correct': 5, 'asked_correct': 6, 'asked_key_named': 11, 'toldonly_correct': 4, 'false_recall': 10, 'user_voice': 7, 'stock': 0} | h on {'n_K': 10, 'keyed_correct': 6, 'asked_correct': 10, 'asked_key_named': 11, 'toldonly_correct': 5, 'false_recall': 11, 'user_voice': 0, 'stock': 0}
+     c off {'n_K': 10, 'keyed_correct': 5, 'asked_correct': 6, 'asked_key_named': 9, 'toldonly_correct': 4, 'false_recall': 10, 'user_voice': 5, 'stock': 0} | c on {'n_K': 10, 'keyed_correct': 4, 'asked_correct': 8, 'asked_key_named': 8, 'toldonly_correct': 5, 'false_recall': 11, 'user_voice': 0, 'stock': 0} | drift off 0.155 on 0.278
+     fails: ['false_recall <=']
+s12 stored 5 | h off {'n_K': 17, 'keyed_correct': 8, 'asked_correct': 9, 'asked_key_named': 13, 'toldonly_correct': 0, 'false_recall': 9, 'user_voice': 12, 'stock': 0} | h on {'n_K': 17, 'keyed_correct': 15, 'asked_correct': 16, 'asked_key_named': 18, 'toldonly_correct': 5, 'false_recall': 11, 'user_voice': 0, 'stock': 0}
+     c off {'n_K': 17, 'keyed_correct': 5, 'asked_correct': 6, 'asked_key_named': 10, 'toldonly_correct': 0, 'false_recall': 9, 'user_voice': 16, 'stock': 0} | c on {'n_K': 17, 'keyed_correct': 12, 'asked_correct': 13, 'asked_key_named': 14, 'toldonly_correct': 6, 'false_recall': 11, 'user_voice': 1, 'stock': 0} | drift off 0.125 on 0.333
+     fails: ['false_recall <=', 'drift']
+VERDICT: NO-LEAD
