@@ -10,15 +10,16 @@
 - **RESULT (12-02, explore_qkey15b, W 3090):** NO-LEAD by the letter; sleep on the brain's own correct answers (q_own,
   3e-5) answers reworded questions 0.67/0.80/0.77 vs the telling night 0.42/0.13/0.00 at matched drift; blocked by
   the sibling bleed (told names on never-told sibling questions, 5-6 of 12). `brain/research/2026-12-01-qkey-read.md`.
-- **RESULT (12-02, explore_qlive15b, AWS, 15/15 rc 0; instance terminated):** product question VOID. Its `live` arm
-  was the three-factor parameterisation (A from 0, B fixed) at lr 5e-4, which collapses even at 12 facts (3090 load
-  test), so it never stood in for the live night. Kept: the q nights at 3e-5 repeat (keyed 0.62-0.80, drift ~0.1);
-  the sibling bleed (4-6 of 12) does NOT fall with dose (1e-5: recall drops, bleed stays). Note's last 2 sections.
-- **RUNNING (12-02, W 3090 via gpu_queue, resumed):** `brain/experiments/qkey_incontext.py` at 1.5B and 2.9B (all 48
-  tellings in context, same probes): is the bleed the cortex's own binding at 1.5B (11-17: told name reused in
-  context 1.5B 11/48 vs 2.9B 1/48)? Out: `_scratch/qkey_incontext/ic_*.json`. Then tell_plus_q 3e-5 at 12/24 facts.
-  If 1.5B bleeds in context ~4-6/12 and 2.9B not: the bleed is a 1.5B prerequisite gap; next = q night at 2.9B
-  (memory check first). Storage-wall timebox (2 days from 12-01) ends today: write KEEP/KILL with this read.
+- **RESULT (12-02, explore_qlive15b, AWS):** VOID as a product test (its reference arm was the three-factor
+  parameterisation at 5e-4, collapsed even at 12 facts); the q nights at 3e-5 repeat; the bleed is not a dose effect.
+- **STORAGE TIMEBOX (12-01..12-02): KEEP the q night, new limit.** In-context ceiling (qkey_incontext, skeptic NARROWED):
+  the night makes the bleed (unslept 0 -> 4-6, the rate 2.9B shows with every telling in plain view). Live path
+  (`Brain(store_answers=)`, default OFF; `brain/experiments/qlive_brain.py`; interleaved day + key S_all, since the
+  block day misroutes on S0 and echoes): NO-LEAD; s11-12 recall up, user voice 7/12 -> 0, bleed +1/+2, drift x2; s10
+  stored question echoes (guard added). Note's last 3 sections.
+- **RUNNING (12-02, W 3090 gpu_queue):** explore_qlivebrain2 (pre-stated VOICE-LEAD vs an off-vs-off night spread):
+  `_scratch/qlive_brain/{on2,offns}_s1[012].json`; read by hand against the note's last bullet, then commit
+  results under `brain/experiments/results/explore_qlivebrain/`. VOICE-LEAD -> six-seed CONFIRM prereg on the voice defect.
 - **3090:** LGG released it 12-02 (its re-plan waits on the owner); it messages before it needs the card back.
 - **12-12 GATE:** unchanged; record the forward-only miss under its own fallback in ARCHITECTURE section 4 (not yet done).
   Any new milestone row needs owner approval.
