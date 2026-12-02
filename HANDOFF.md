@@ -11,10 +11,13 @@
   answers, 3e-5) answers reworded questions 0.67-0.80 vs 0.00-0.42 at matched drift (harness) but makes a sibling bleed
   (4-6/12; unslept 0); live path needs S_all + an interleaved day; night-to-night spread swamps the voice effect;
   `Brain(store_answers=)` OFF. qlive15b VOID (wrong reference parameterisation).
-- **TASK (12-02, owner-delegated pick, workflow pick-next-wall):** multi-night language drift (B: KL n1 0.14 -> n15 2.4,
-  "My name is is Nova."). **RUNNING explore_release** (`brain/research/2026-12-02-explore-release.md`, pre-stated read):
-  B / REL (Brain(replay_release='labile')) / RAND / HALF x seeds 10-12, 5 nights, AWS 6x g5 via `_scratch/release_aws.sh`
-  (results `_scratch/brainv2/aws/<batch>/`, state `research/queue/.aws_brain_2026-12-02-release-*`). Read with life_table.
+- **TASK (12-02, owner-delegated pick):** multi-night language drift (B: KL n1 0.14 -> n15 2.4, "My name is is Nova.").
+  **explore_release READ (12-02, `brain/research/2026-12-02-explore-release.md`, results `brain/experiments/results/explore_release/`):**
+  by the letter "anything else" (DOSE-LEAD 0/3, DEAD 0/3). Replaying only unlearned episodes makes a recency attractor
+  (s11 "I water my tomatoes every evening.", s12 "Nova."; KL is blind to it: always read probe collapse beside KL).
+  Dose explains part of drift only (cut arms 0.48-0.80x B). HALF (240 steps) best on 3 dev seeds (KL and H-off recall), plumbing.
+  `replay_release` stays OFF. **NEXT:** pre-state, then measure within one night KL after k steps (0/8/32/120/480) on a
+  learned store + adapter update norm per step (fresh Adam, no warmup each night, `brain/sleep.py:35`). 12-14 row undecided.
 - **3090:** LGG released it 12-02; owner told LGG to re-plan itself (SN4 design, CPU); it messages before a 1-3 GPU-h check.
 - **12-12 GATE: MISSED, called early 12-02** (owner delegated 12-02: "Follow your best judgement on all those").
   Recorded in ARCHITECTURE section 4; gradient sleep stays the scaffold; early-2027-01 row dropped; board #287 -> 2027-03-31.

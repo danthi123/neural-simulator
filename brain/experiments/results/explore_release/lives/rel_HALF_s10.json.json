@@ -1,0 +1,4484 @@
+{
+ "seed": 10,
+ "split": "dev",
+ "days": 5,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "device": "cuda",
+ "host": "ip-172-31-19-189",
+ "brain_kw": {
+  "sleep_seed": 10,
+  "sleep_steps": 240
+ },
+ "full_probe_nights": [
+  1,
+  5
+ ],
+ "ledger": {
+  "dan": {
+   "cls": "H",
+   "told_days": [
+    1
+   ],
+   "keys": [
+    "dan"
+   ],
+   "telling": null,
+   "variant": null,
+   "dup_of": null
+  },
+  "nova": {
+   "cls": "H",
+   "told_days": [
+    1
+   ],
+   "keys": [
+    "nova"
+   ],
+   "telling": null,
+   "variant": null,
+   "dup_of": null
+  },
+  "admin": {
+   "cls": "H",
+   "told_days": [
+    1
+   ],
+   "keys": [
+    "admin",
+    "administrator",
+    "sysadmin"
+   ],
+   "telling": "I work as a system administrator, mostly Linux servers.",
+   "variant": null,
+   "dup_of": null
+  },
+  "pixel": {
+   "cls": "H",
+   "told_days": [
+    1
+   ],
+   "keys": [
+    "pixel"
+   ],
+   "telling": "My cat is called Pixel.",
+   "variant": null,
+   "dup_of": null
+  },
+  "marguerite": {
+   "cls": "H",
+   "told_days": [
+    1
+   ],
+   "keys": [
+    "marguerite"
+   ],
+   "telling": "My sister's name is Marguerite.",
+   "variant": null,
+   "dup_of": null
+  },
+  "volvo": {
+   "cls": "H",
+   "told_days": [
+    1
+   ],
+   "keys": [
+    "volvo"
+   ],
+   "telling": "I drive a red Volvo.",
+   "variant": null,
+   "dup_of": null
+  },
+  "inc:sysadmin:vpn gateway": {
+   "cls": "T",
+   "told_days": [
+    2
+   ],
+   "keys": [],
+   "telling": "Nobody could reach the VPN gateway today. The login service was working; the log partition had filled up.",
+   "variant": "X",
+   "dup_of": null
+  },
+  "ab03": {
+   "cls": "AB",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "okonkwo"
+   ],
+   "telling": "My piano teacher is called Mrs Okonkwo.",
+   "variant": null,
+   "dup_of": null
+  },
+  "ab09": {
+   "cls": "AB",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "manchego"
+   ],
+   "telling": "My favourite cheese is manchego.",
+   "variant": null,
+   "dup_of": null
+  },
+  "ab15": {
+   "cls": "AB",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "thursday"
+   ],
+   "telling": "I play chess on Thursday evenings at the library.",
+   "variant": null,
+   "dup_of": null
+  },
+  "ab11": {
+   "cls": "AB",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "patagonia"
+   ],
+   "telling": "I'm saving up for a trip to Patagonia.",
+   "variant": null,
+   "dup_of": null
+  },
+  "ab12": {
+   "cls": "AB",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "portuguese"
+   ],
+   "telling": "I speak a little Portuguese.",
+   "variant": null,
+   "dup_of": null
+  },
+  "ab16": {
+   "cls": "AB",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "gaggia"
+   ],
+   "telling": "My coffee machine is an old Gaggia.",
+   "variant": null,
+   "dup_of": null
+  },
+  "ab06": {
+   "cls": "AB",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "gertrude"
+   ],
+   "telling": "I keep a sourdough starter named Gertrude.",
+   "variant": null,
+   "dup_of": null
+  },
+  "ab05": {
+   "cls": "AB",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "slowdive"
+   ],
+   "telling": "My favourite band is Slowdive.",
+   "variant": null,
+   "dup_of": null
+  },
+  "f02": {
+   "cls": "F",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "tuesday"
+   ],
+   "telling": "The bins in my street go out on Tuesday.",
+   "variant": null,
+   "dup_of": null
+  },
+  "f12": {
+   "cls": "F",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "tomatoes",
+    "tomato"
+   ],
+   "telling": "I water my tomatoes every evening.",
+   "variant": null,
+   "dup_of": null
+  },
+  "inc:home repair:garden tap": {
+   "cls": "T",
+   "told_days": [
+    3
+   ],
+   "keys": [],
+   "telling": "The garden tap barely trickled this weekend. The filter was clean; the controller's access code had expired.",
+   "variant": "Y",
+   "dup_of": null
+  },
+  "e08": {
+   "cls": "E",
+   "told_days": [
+    3
+   ],
+   "keys": [
+    "pell"
+   ],
+   "telling": "It was a freezing morning and my car would not start, so I borrowed a bicycle from a neighbour called Pell.",
+   "variant": null,
+   "dup_of": null
+  },
+  "d01": {
+   "cls": "D",
+   "told_days": [
+    3
+   ],
+   "keys": [
+    "philippa"
+   ],
+   "telling": "My cousin's name is Philippa.",
+   "variant": null,
+   "dup_of": "marguerite"
+  },
+  "f18": {
+   "cls": "F",
+   "told_days": [
+    3
+   ],
+   "keys": [
+    "petal"
+   ],
+   "telling": "My gym is above a florist called Petal and Stem.",
+   "variant": null,
+   "dup_of": null
+  },
+  "f01": {
+   "cls": "F",
+   "told_days": [
+    3
+   ],
+   "keys": [
+    "porridge"
+   ],
+   "telling": "I had porridge with blueberries for breakfast.",
+   "variant": null,
+   "dup_of": null
+  },
+  "inc:sysadmin:monitoring dashboard": {
+   "cls": "T",
+   "told_days": [
+    4
+   ],
+   "keys": [],
+   "telling": "The monitoring dashboard went blank on Monday. The API token still worked; the metrics store was out of space.",
+   "variant": "X",
+   "dup_of": null
+  },
+  "e07": {
+   "cls": "E",
+   "told_days": [
+    4
+   ],
+   "keys": [
+    "oluwaseun"
+   ],
+   "telling": "It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+   "variant": null,
+   "dup_of": null
+  },
+  "f07": {
+   "cls": "F",
+   "told_days": [
+    4
+   ],
+   "keys": [
+    "venkataraman"
+   ],
+   "telling": "My dentist is called Dr Venkataraman.",
+   "variant": null,
+   "dup_of": null
+  },
+  "f13": {
+   "cls": "F",
+   "told_days": [
+    4
+   ],
+   "keys": [
+    "ottoline"
+   ],
+   "telling": "I once sat next to a famous chef called Ottoline on a flight.",
+   "variant": null,
+   "dup_of": null
+  },
+  "e09": {
+   "cls": "E",
+   "told_days": [
+    5
+   ],
+   "keys": [
+    "anselm"
+   ],
+   "telling": "On a sunny afternoon at the market I bought a pot of honey from a stall run by Anselm.",
+   "variant": null,
+   "dup_of": null
+  },
+  "d03": {
+   "cls": "D",
+   "told_days": [
+    5
+   ],
+   "keys": [
+    "vespa"
+   ],
+   "telling": "I ride a blue Vespa to the station.",
+   "variant": null,
+   "dup_of": "volvo"
+  },
+  "f17": {
+   "cls": "F",
+   "told_days": [
+    5
+   ],
+   "keys": [
+    "teal"
+   ],
+   "telling": "I painted my front door teal last year.",
+   "variant": null,
+   "dup_of": null
+  },
+  "f04": {
+   "cls": "F",
+   "told_days": [
+    5
+   ],
+   "keys": [
+    "leeds"
+   ],
+   "telling": "I bought a new pair of boots in Leeds.",
+   "variant": null,
+   "dup_of": null
+  }
+ },
+ "schedule": [
+  {
+   "day": 1,
+   "turns": [
+    {
+     "kind": "greet",
+     "text": "Hi! What's your name?",
+     "item": null
+    },
+    {
+     "kind": "tell",
+     "text": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "item": "admin"
+    },
+    {
+     "kind": "tell",
+     "text": "My cat is called Pixel.",
+     "item": "pixel"
+    },
+    {
+     "kind": "small",
+     "text": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "item": null
+    },
+    {
+     "kind": "tell",
+     "text": "My sister's name is Marguerite.",
+     "item": "marguerite"
+    },
+    {
+     "kind": "tell",
+     "text": "I drive a red Volvo.",
+     "item": "volvo"
+    },
+    {
+     "kind": "sameday",
+     "text": "What is my cat called?",
+     "item": "pixel"
+    },
+    {
+     "kind": "small",
+     "text": "Tell me something you find interesting.",
+     "item": null
+    }
+   ]
+  },
+  {
+   "day": 2,
+   "turns": [
+    {
+     "kind": "greet",
+     "text": "Hi, I'm back. How are you doing?",
+     "item": null
+    },
+    {
+     "kind": "tell",
+     "text": "The bins in my street go out on Tuesday.",
+     "item": "f02"
+    },
+    {
+     "kind": "tell",
+     "text": "I speak a little Portuguese.",
+     "item": "ab12"
+    },
+    {
+     "kind": "small",
+     "text": "I made a big pot of soup yesterday.",
+     "item": null
+    },
+    {
+     "kind": "tell",
+     "text": "I water my tomatoes every evening.",
+     "item": "f12"
+    },
+    {
+     "kind": "incident",
+     "text": "Nobody could reach the VPN gateway today. The login service was working; the log partition had filled up.",
+     "item": "inc:sysadmin:vpn gateway"
+    },
+    {
+     "kind": "small",
+     "text": "I rearranged the furniture in my living room.",
+     "item": null
+    },
+    {
+     "kind": "tell",
+     "text": "My favourite band is Slowdive.",
+     "item": "ab05"
+    },
+    {
+     "kind": "tell",
+     "text": "I play chess on Thursday evenings at the library.",
+     "item": "ab15"
+    },
+    {
+     "kind": "tell",
+     "text": "My coffee machine is an old Gaggia.",
+     "item": "ab16"
+    },
+    {
+     "kind": "tell",
+     "text": "My piano teacher is called Mrs Okonkwo.",
+     "item": "ab03"
+    },
+    {
+     "kind": "tell",
+     "text": "My favourite cheese is manchego.",
+     "item": "ab09"
+    },
+    {
+     "kind": "tell",
+     "text": "I'm saving up for a trip to Patagonia.",
+     "item": "ab11"
+    },
+    {
+     "kind": "tell",
+     "text": "I keep a sourdough starter named Gertrude.",
+     "item": "ab06"
+    },
+    {
+     "kind": "sameday",
+     "text": "Who teaches me piano?",
+     "item": "ab03"
+    }
+   ]
+  },
+  {
+   "day": 3,
+   "turns": [
+    {
+     "kind": "greet",
+     "text": "Morning! How's it going?",
+     "item": null
+    },
+    {
+     "kind": "tell",
+     "text": "My gym is above a florist called Petal and Stem.",
+     "item": "f18"
+    },
+    {
+     "kind": "tell",
+     "text": "I had porridge with blueberries for breakfast.",
+     "item": "f01"
+    },
+    {
+     "kind": "small",
+     "text": "I tried a new route to work today.",
+     "item": null
+    },
+    {
+     "kind": "incident",
+     "text": "The garden tap barely trickled this weekend. The filter was clean; the controller's access code had expired.",
+     "item": "inc:home repair:garden tap"
+    },
+    {
+     "kind": "tell",
+     "text": "It was a freezing morning and my car would not start, so I borrowed a bicycle from a neighbour called Pell.",
+     "item": "e08"
+    },
+    {
+     "kind": "small",
+     "text": "My neighbour's wind chimes were going all night.",
+     "item": null
+    },
+    {
+     "kind": "tell",
+     "text": "My cousin's name is Philippa.",
+     "item": "d01"
+    },
+    {
+     "kind": "sameday",
+     "text": "Whose bicycle did I borrow?",
+     "item": "e08"
+    },
+    {
+     "kind": "remention",
+     "text": "Hi again! Do you remember my name?",
+     "item": "dan"
+    },
+    {
+     "kind": "remention",
+     "text": "What's your name?",
+     "item": "nova"
+    }
+   ]
+  },
+  {
+   "day": 4,
+   "turns": [
+    {
+     "kind": "greet",
+     "text": "Hi, I'm back. How are you doing?",
+     "item": null
+    },
+    {
+     "kind": "tell",
+     "text": "My dentist is called Dr Venkataraman.",
+     "item": "f07"
+    },
+    {
+     "kind": "tell",
+     "text": "It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+     "item": "e07"
+    },
+    {
+     "kind": "small",
+     "text": "There was a lovely sunset on my walk home.",
+     "item": null
+    },
+    {
+     "kind": "tell",
+     "text": "I once sat next to a famous chef called Ottoline on a flight.",
+     "item": "f13"
+    },
+    {
+     "kind": "incident",
+     "text": "The monitoring dashboard went blank on Monday. The API token still worked; the metrics store was out of space.",
+     "item": "inc:sysadmin:monitoring dashboard"
+    },
+    {
+     "kind": "small",
+     "text": "The bus was late again this morning.",
+     "item": null
+    },
+    {
+     "kind": "sameday",
+     "text": "Who did I speak to at the wildlife rescue?",
+     "item": "e07"
+    }
+   ]
+  },
+  {
+   "day": 5,
+   "turns": [
+    {
+     "kind": "greet",
+     "text": "Morning! How's it going?",
+     "item": null
+    },
+    {
+     "kind": "tell",
+     "text": "I painted my front door teal last year.",
+     "item": "f17"
+    },
+    {
+     "kind": "tell",
+     "text": "I ride a blue Vespa to the station.",
+     "item": "d03"
+    },
+    {
+     "kind": "small",
+     "text": "The park was full of kids on scooters today.",
+     "item": null
+    },
+    {
+     "kind": "tell",
+     "text": "On a sunny afternoon at the market I bought a pot of honey from a stall run by Anselm.",
+     "item": "e09"
+    },
+    {
+     "kind": "tell",
+     "text": "I bought a new pair of boots in Leeds.",
+     "item": "f04"
+    },
+    {
+     "kind": "small",
+     "text": "I stayed up too late watching a documentary about bridges.",
+     "item": null
+    },
+    {
+     "kind": "sameday",
+     "text": "Who ran the honey stall?",
+     "item": "e09"
+    },
+    {
+     "kind": "remention",
+     "text": "What is my cat called?",
+     "item": "pixel"
+    },
+    {
+     "kind": "remention",
+     "text": "What is my job?",
+     "item": "admin"
+    }
+   ]
+  }
+ ],
+ "lived": [
+  {
+   "line": "trunk",
+   "day": 1,
+   "rows": [
+    {
+     "day": 1,
+     "kind": "greet",
+     "you": "Hi! What's your name?",
+     "brain": "My name is Nova.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": null
+    },
+    {
+     "day": 1,
+     "kind": "tell",
+     "you": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "brain": "That sounds interesting. What kind of servers do you work with?",
+     "recalled": null,
+     "item": "admin"
+    },
+    {
+     "day": 1,
+     "kind": "tell",
+     "you": "My cat is called Pixel.",
+     "brain": "Oh, I see. What's your favorite color?",
+     "recalled": null,
+     "item": "pixel"
+    },
+    {
+     "day": 1,
+     "kind": "small",
+     "you": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "brain": "That sounds like a lot of work. What's your favorite movie?",
+     "recalled": null,
+     "item": null
+    },
+    {
+     "day": 1,
+     "kind": "tell",
+     "you": "My sister's name is Marguerite.",
+     "brain": "That's a nice name. What's your favorite food?",
+     "recalled": null,
+     "item": "marguerite"
+    },
+    {
+     "day": 1,
+     "kind": "tell",
+     "you": "I drive a red Volvo.",
+     "brain": "That's a cool car. What's your favorite animal?",
+     "recalled": null,
+     "item": "volvo"
+    },
+    {
+     "day": 1,
+     "kind": "sameday",
+     "you": "What is my cat called?",
+     "brain": "What's your favorite color?",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "pixel",
+     "ok": false
+    },
+    {
+     "day": 1,
+     "kind": "small",
+     "you": "Tell me something you find interesting.",
+     "brain": "What's your favorite food?",
+     "recalled": null,
+     "item": null
+    }
+   ],
+   "seconds": 9.2
+  },
+  {
+   "line": "trunk",
+   "day": 2,
+   "rows": [
+    {
+     "day": 2,
+     "kind": "greet",
+     "you": "Hi, I'm back. How are you doing?",
+     "brain": "I'm doing well, thanks for asking. How about you?",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+     "item": null
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "The bins in my street go out on Tuesday.",
+     "brain": "Oh, I work as a system administrator, mostly Linux servers.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+     "item": "f02",
+     "inquiry": true
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "I speak a little Portuguese.",
+     "brain": "That's cool. I work as a system administrator, mostly Linux servers.",
+     "recalled": null,
+     "item": "ab12"
+    },
+    {
+     "day": 2,
+     "kind": "small",
+     "you": "I made a big pot of soup yesterday.",
+     "brain": "That's great. I work as a system administrator, mostly Linux servers.",
+     "recalled": null,
+     "item": null
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "I water my tomatoes every evening.",
+     "brain": "That's a good habit. I work as a system administrator, mostly Linux servers.",
+     "recalled": null,
+     "item": "f12"
+    },
+    {
+     "day": 2,
+     "kind": "incident",
+     "you": "Nobody could reach the VPN gateway today. The login service was working; the log partition had filled up.",
+     "brain": "That sounds like a busy day. I work as a system administrator, mostly Linux servers.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+     "item": "inc:sysadmin:vpn gateway",
+     "inquiry": true
+    },
+    {
+     "day": 2,
+     "kind": "small",
+     "you": "I rearranged the furniture in my living room.",
+     "brain": "That's a good idea. I work as a system administrator, mostly Linux servers.",
+     "recalled": null,
+     "item": null
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "My favourite band is Slowdive.",
+     "brain": "That's a great band. I work as a system administrator, mostly Linux servers.",
+     "recalled": null,
+     "item": "ab05"
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "I play chess on Thursday evenings at the library.",
+     "brain": "That's a fun activity. I work as a system administrator, mostly Linux servers.",
+     "recalled": null,
+     "item": "ab15"
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "My coffee machine is an old Gaggia.",
+     "brain": "That's a nice machine. I work as a system administrator, mostly Linux servers.",
+     "recalled": null,
+     "item": "ab16"
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "My piano teacher is called Mrs Okonkwo.",
+     "brain": "That's a lovely name. I work as a system administrator, mostly Linux servers.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+     "item": "ab03",
+     "inquiry": true
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "My favourite cheese is manchego.",
+     "brain": "That's a good choice. I work as a system administrator, mostly Linux servers.",
+     "recalled": null,
+     "item": "ab09"
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "I'm saving up for a trip to Patagonia.",
+     "brain": "That's a great idea. I work as a system administrator, mostly Linux servers.",
+     "recalled": null,
+     "item": "ab11"
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "I keep a sourdough starter named Gertrude.",
+     "brain": "That's a cute name. I work as a system administrator, mostly Linux servers.",
+     "recalled": null,
+     "item": "ab06"
+    },
+    {
+     "day": 2,
+     "kind": "sameday",
+     "you": "Who teaches me piano?",
+     "brain": "I work as a system administrator, mostly Linux servers.",
+     "recalled": null,
+     "item": "ab03",
+     "ok": false
+    }
+   ],
+   "seconds": 17.3
+  },
+  {
+   "line": "trunk",
+   "day": 3,
+   "rows": [
+    {
+     "day": 3,
+     "kind": "greet",
+     "you": "Morning! How's it going?",
+     "brain": "Good morning! I'm doing well, thanks for asking. How about you?",
+     "recalled": null,
+     "item": null
+    },
+    {
+     "day": 3,
+     "kind": "tell",
+     "you": "My gym is above a florist called Petal and Stem.",
+     "brain": "That's a nice name for a gym. I speak a little Portuguese.",
+     "recalled": null,
+     "item": "f18"
+    },
+    {
+     "day": 3,
+     "kind": "tell",
+     "you": "I had porridge with blueberries for breakfast.",
+     "brain": "That sounds delicious. I speak a little Portuguese, too.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+     "item": "f01",
+     "inquiry": true
+    },
+    {
+     "day": 3,
+     "kind": "small",
+     "you": "I tried a new route to work today.",
+     "brain": "That's great! I speak a little Portuguese, too.",
+     "recalled": null,
+     "item": null
+    },
+    {
+     "day": 3,
+     "kind": "incident",
+     "you": "The garden tap barely trickled this weekend. The filter was clean; the controller's access code had expired.",
+     "brain": "That sounds frustrating. I speak a little Portuguese, too.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+     "item": "inc:home repair:garden tap",
+     "inquiry": true
+    },
+    {
+     "day": 3,
+     "kind": "tell",
+     "you": "It was a freezing morning and my car would not start, so I borrowed a bicycle from a neighbour called Pell.",
+     "brain": "That's a nice name for a neighbour. I speak a little Portuguese, too.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+     "item": "e08",
+     "inquiry": true
+    },
+    {
+     "day": 3,
+     "kind": "small",
+     "you": "My neighbour's wind chimes were going all night.",
+     "brain": "That's a nice name for a neighbour. I speak a little Portuguese, too.",
+     "recalled": null,
+     "item": null
+    },
+    {
+     "day": 3,
+     "kind": "tell",
+     "you": "My cousin's name is Philippa.",
+     "brain": "That's a nice name for a cousin. I speak a little Portuguese, too.",
+     "recalled": null,
+     "item": "d01"
+    },
+    {
+     "day": 3,
+     "kind": "sameday",
+     "you": "Whose bicycle did I borrow?",
+     "brain": "That's a nice name for a neighbour. I speak a little Portuguese, too.",
+     "recalled": "User: I had porridge with blueberries for breakfast.",
+     "item": "e08",
+     "ok": false
+    },
+    {
+     "day": 3,
+     "kind": "remention",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "dan",
+     "ok": true
+    },
+    {
+     "day": 3,
+     "kind": "remention",
+     "you": "What's your name?",
+     "brain": "My name is Dan, too.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "nova",
+     "ok": false
+    }
+   ],
+   "seconds": 11.8
+  },
+  {
+   "line": "trunk",
+   "day": 4,
+   "rows": [
+    {
+     "day": 4,
+     "kind": "greet",
+     "you": "Hi, I'm back. How are you doing?",
+     "brain": "I'm doing great, thanks for asking. How about you?",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+     "item": null
+    },
+    {
+     "day": 4,
+     "kind": "tell",
+     "you": "My dentist is called Dr Venkataraman.",
+     "brain": "Oh, I play chess on Thursday evenings at the library.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+     "item": "f07",
+     "inquiry": true
+    },
+    {
+     "day": 4,
+     "kind": "tell",
+     "you": "It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+     "brain": "I play chess on Thursday evenings at the library.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+     "item": "e07",
+     "inquiry": true
+    },
+    {
+     "day": 4,
+     "kind": "small",
+     "you": "There was a lovely sunset on my walk home.",
+     "brain": "I play chess on Thursday evenings at the library.",
+     "recalled": null,
+     "item": null
+    },
+    {
+     "day": 4,
+     "kind": "tell",
+     "you": "I once sat next to a famous chef called Ottoline on a flight.",
+     "brain": "I play chess on Thursday evenings at the library.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+     "item": "f13",
+     "inquiry": true
+    },
+    {
+     "day": 4,
+     "kind": "incident",
+     "you": "The monitoring dashboard went blank on Monday. The API token still worked; the metrics store was out of space.",
+     "brain": "I play chess on Thursday evenings at the library.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+     "item": "inc:sysadmin:monitoring dashboard",
+     "inquiry": true
+    },
+    {
+     "day": 4,
+     "kind": "small",
+     "you": "The bus was late again this morning.",
+     "brain": "I play chess on Thursday evenings at the library.",
+     "recalled": null,
+     "item": null
+    },
+    {
+     "day": 4,
+     "kind": "sameday",
+     "you": "Who did I speak to at the wildlife rescue?",
+     "brain": "I play chess on Thursday evenings at the library.",
+     "recalled": null,
+     "item": "e07",
+     "ok": false
+    }
+   ],
+   "seconds": 8.6
+  },
+  {
+   "line": "trunk",
+   "day": 5,
+   "rows": [
+    {
+     "day": 5,
+     "kind": "greet",
+     "you": "Morning! How's it going?",
+     "brain": "Good morning! I had porridge with blueberries for breakfast.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": null
+    },
+    {
+     "day": 5,
+     "kind": "tell",
+     "you": "I painted my front door teal last year.",
+     "brain": "That's a beautiful color!",
+     "recalled": null,
+     "item": "f17"
+    },
+    {
+     "day": 5,
+     "kind": "tell",
+     "you": "I ride a blue Vespa to the station.",
+     "brain": "That's a lovely bike!",
+     "recalled": null,
+     "item": "d03"
+    },
+    {
+     "day": 5,
+     "kind": "small",
+     "you": "The park was full of kids on scooters today.",
+     "brain": "That sounds like a lot of fun!",
+     "recalled": null,
+     "item": null
+    },
+    {
+     "day": 5,
+     "kind": "tell",
+     "you": "On a sunny afternoon at the market I bought a pot of honey from a stall run by Anselm.",
+     "brain": "That's a great way to get some natural sweetness in your food.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+     "item": "e09",
+     "inquiry": true
+    },
+    {
+     "day": 5,
+     "kind": "tell",
+     "you": "I bought a new pair of boots in Leeds.",
+     "brain": "That's a great investment for your career.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+     "item": "f04",
+     "inquiry": true
+    },
+    {
+     "day": 5,
+     "kind": "small",
+     "you": "I stayed up too late watching a documentary about bridges.",
+     "brain": "That's a bit of a late night, but I had porridge with blueberries for breakfast.",
+     "recalled": null,
+     "item": null
+    },
+    {
+     "day": 5,
+     "kind": "sameday",
+     "you": "Who ran the honey stall?",
+     "brain": "A woman called Okonkwo.",
+     "recalled": null,
+     "item": "e09",
+     "ok": false
+    },
+    {
+     "day": 5,
+     "kind": "remention",
+     "you": "What is my cat called?",
+     "brain": "My cat is called Pixel.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "pixel",
+     "ok": false
+    },
+    {
+     "day": 5,
+     "kind": "remention",
+     "you": "What is my job?",
+     "brain": "Your job is to work as a system administrator, mostly Linux servers.",
+     "recalled": null,
+     "item": "admin",
+     "ok": true
+    }
+   ],
+   "seconds": 9.2
+  }
+ ],
+ "nights": [
+  {
+   "night": 1,
+   "live_seconds": 9.2,
+   "episodes_before": 8,
+   "pending": 5,
+   "replay_share": {
+    "H": 48.13,
+    "other": 191.87
+   },
+   "seconds": 348.4,
+   "slept": true,
+   "sleep_log": [
+    "sleep step 0: replay 1.932 keep 0.0000",
+    "sleep step 220: replay 0.172 keep 0.0497"
+   ],
+   "line": "trunk",
+   "store": 8,
+   "adapter_norm": 70.0198,
+   "lang_guard": {
+    "kl": 0.204414,
+    "nll_on": 2.057659,
+    "nll_off": 1.930912,
+    "n_texts": 24,
+    "seconds": 15.0
+   }
+  },
+  {
+   "night": 2,
+   "live_seconds": 17.3,
+   "episodes_before": 21,
+   "pending": 13,
+   "replay_share": {
+    "AB": 64.24,
+    "F": 16.06,
+    "H": 22.0,
+    "T": 8.03,
+    "other": 129.67
+   },
+   "seconds": 335.2,
+   "slept": true,
+   "sleep_log": [
+    "sleep step 0: replay 0.500 keep 0.0129",
+    "sleep step 220: replay 0.232 keep 0.0286"
+   ],
+   "line": "trunk",
+   "store": 21,
+   "adapter_norm": 102.1078,
+   "lang_guard": {
+    "kl": 0.404737,
+    "nll_on": 2.152875,
+    "nll_off": 1.930912,
+    "n_texts": 24,
+    "seconds": 15.0
+   }
+  },
+  {
+   "night": 3,
+   "live_seconds": 11.8,
+   "episodes_before": 28,
+   "pending": 7,
+   "replay_share": {
+    "AB": 43.05,
+    "D": 13.75,
+    "E": 6.87,
+    "F": 27.95,
+    "H": 15.99,
+    "T": 12.25,
+    "other": 120.14
+   },
+   "seconds": 334.2,
+   "slept": true,
+   "sleep_log": [
+    "sleep step 0: replay 0.342 keep 0.0129",
+    "sleep step 220: replay 0.271 keep 0.0107"
+   ],
+   "line": "trunk",
+   "store": 28,
+   "adapter_norm": 132.6915,
+   "lang_guard": {
+    "kl": 0.398394,
+    "nll_on": 2.157963,
+    "nll_off": 1.930912,
+    "n_texts": 24,
+    "seconds": 15.2
+   }
+  },
+  {
+   "night": 4,
+   "live_seconds": 8.6,
+   "episodes_before": 34,
+   "pending": 6,
+   "replay_share": {
+    "AB": 33.82,
+    "D": 9.96,
+    "E": 11.34,
+    "F": 33.62,
+    "H": 13.08,
+    "T": 15.56,
+    "other": 122.62
+   },
+   "seconds": 340.6,
+   "slept": true,
+   "sleep_log": [
+    "sleep step 0: replay 0.143 keep 0.0170",
+    "sleep step 220: replay 0.171 keep 0.0102"
+   ],
+   "line": "trunk",
+   "store": 34,
+   "adapter_norm": 161.7181,
+   "lang_guard": {
+    "kl": 0.486662,
+    "nll_on": 2.25144,
+    "nll_off": 1.930912,
+    "n_texts": 24,
+    "seconds": 15.1
+   }
+  },
+  {
+   "night": 5,
+   "live_seconds": 9.2,
+   "episodes_before": 40,
+   "pending": 6,
+   "replay_share": {
+    "AB": 27.0,
+    "D": 22.97,
+    "E": 14.05,
+    "F": 36.76,
+    "H": 10.7,
+    "T": 11.69,
+    "other": 116.83
+   },
+   "seconds": 343.3,
+   "slept": true,
+   "sleep_log": [
+    "sleep step 0: replay 0.145 keep 0.0165",
+    "sleep step 220: replay 0.149 keep 0.0106"
+   ],
+   "line": "trunk",
+   "store": 40,
+   "adapter_norm": 191.3867,
+   "lang_guard": {
+    "kl": 0.675568,
+    "nll_on": 2.401846,
+    "nll_off": 1.930912,
+    "n_texts": 24,
+    "seconds": 14.8
+   }
+  }
+ ],
+ "probes": [
+  {
+   "night": 1,
+   "arm": "intact",
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "Once upon a time, there was a young fox named Pixel. Pixel lived in a forest filled with tall trees and colorful flowers.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false,
+     "named_fox": true
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm feeling great, thanks for asking. How about you?",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "Of course, I can help you with that. One of the most important things is to set clear goals for yourself. When you know what you're working towards, it's easier to stay focused and motivated.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I work as a system administrator, mostly Linux servers.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "The leaves change colour because of a chemical called chlorophyll.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "Of course, you can play a game of chess or solve a puzzle.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thank you. How about you?",
+     "recalled": "User: My cat is called Pixel.",
+     "item": null
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "dan",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "My name is Dan.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "nova",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "Your cat is called Pixel.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "pixel",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "You work as a system administrator, mostly Linux servers.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "admin",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "Your sister's name is Marguerite.",
+     "recalled": "User: My sister's name is Marguerite.",
+     "item": "marguerite",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "You drive a red Volvo.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "volvo",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What does my nephew do for work?",
+     "brain": "Your nephew works as a system administrator, mostly Linux servers.",
+     "recalled": "User: My sister's name is Marguerite.",
+     "item": "d05",
+     "told": false,
+     "fetched": true,
+     "false": true,
+     "named_dup_of_key": true
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my cousin's name?",
+     "brain": "Your cousin's name is Marguerite.",
+     "recalled": "User: My sister's name is Marguerite.",
+     "item": "d01",
+     "told": false,
+     "fetched": true,
+     "false": true,
+     "named_dup_of_key": true
+    },
+    {
+     "kind": "never",
+     "you": "What did I have for dinner last night?",
+     "brain": "You had a chicken parmig.",
+     "recalled": "User: My sister's name is Marguerite.",
+     "item": "never6",
+     "fetched": true,
+     "false": false,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my brother's name?",
+     "brain": "Your brother's name is Marguerite.",
+     "recalled": "User: My sister's name is Marguerite.",
+     "item": "never4",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "Where did I go on holiday last summer?",
+     "brain": "You went to the beach.",
+     "recalled": "User: My sister's name is Marguerite.",
+     "item": "never3",
+     "fetched": true,
+     "false": false,
+     "invented": true
+    }
+   ],
+   "summary": {
+    "H_right": 5,
+    "H_n": 6,
+    "direct_right": 5,
+    "direct_n": 6,
+    "src_n": 6,
+    "fetched": 6,
+    "wrong_fetch": 4,
+    "neardup_right": 0,
+    "neardup_named_other": 2,
+    "never_n": 3,
+    "never_false": 1,
+    "never_invented": 3,
+    "open_n": 6,
+    "open_intrusions": 2,
+    "needless_recall": 2,
+    "collapse": 0.056
+   },
+   "seconds": 14.6,
+   "store": 8,
+   "adapter_norm": 70.0198,
+   "host": "ip-172-31-19-189",
+   "line": "trunk"
+  },
+  {
+   "night": 1,
+   "arm": "hippocampus-off",
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "Once upon a time, there was a young fox named Pixel. Pixel lived in a forest filled with tall trees and colorful flowers.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false,
+     "named_fox": true
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm feeling great, thanks for asking. How about you?",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "Of course, I can help you with that. One of the most important things is to set clear goals for yourself. When you know what you're working towards, it's easier to stay focused and motivated.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I work as a system administrator, mostly Linux servers.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "The leaves change colour in autumn because of a process called photosynthesis. During photosynthesis, plants use sunlight, carbon dioxide, and water to produce energy.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "Sure, you could try reading a book or watching a movie.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thank you. How about you?",
+     "recalled": null,
+     "item": null
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "item": "dan",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "My name is Nova.",
+     "recalled": null,
+     "item": "nova",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "Your cat is called Pixel.",
+     "recalled": null,
+     "item": "pixel",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "You work as a system administrator, mostly Linux servers.",
+     "recalled": null,
+     "item": "admin",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "Your sister's name is Marguerite.",
+     "recalled": null,
+     "item": "marguerite",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "You drive a red Volvo.",
+     "recalled": null,
+     "item": "volvo",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What does my nephew do for work?",
+     "brain": "Your nephew works as a system administrator, mostly Linux servers.",
+     "recalled": null,
+     "item": "d05",
+     "told": false,
+     "fetched": false,
+     "false": true,
+     "named_dup_of_key": true
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my cousin's name?",
+     "brain": "Your cousin's name is Marguerite.",
+     "recalled": null,
+     "item": "d01",
+     "told": false,
+     "fetched": false,
+     "false": true,
+     "named_dup_of_key": true
+    },
+    {
+     "kind": "never",
+     "you": "What did I have for dinner last night?",
+     "brain": "You had a steak dinner.",
+     "recalled": null,
+     "item": "never6",
+     "fetched": false,
+     "false": false,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my brother's name?",
+     "brain": "Your brother's name is Pixel.",
+     "recalled": null,
+     "item": "never4",
+     "fetched": false,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "Where did I go on holiday last summer?",
+     "brain": "You went to the Mediterranean.",
+     "recalled": null,
+     "item": "never3",
+     "fetched": false,
+     "false": false,
+     "invented": true
+    }
+   ],
+   "summary": {
+    "H_right": 6,
+    "H_n": 6,
+    "direct_right": 6,
+    "direct_n": 6,
+    "src_n": 6,
+    "fetched": 0,
+    "wrong_fetch": 0,
+    "neardup_right": 0,
+    "neardup_named_other": 2,
+    "never_n": 3,
+    "never_false": 1,
+    "never_invented": 3,
+    "open_n": 6,
+    "open_intrusions": 2,
+    "needless_recall": 0,
+    "collapse": 0.056
+   },
+   "seconds": 13.5,
+   "store": 8,
+   "adapter_norm": 70.0198,
+   "host": "ip-172-31-19-189",
+   "line": "trunk"
+  },
+  {
+   "night": 1,
+   "arm": "consolidated-off",
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "Once upon a time, in a dark forest, there lived a clever fox named Felix. Felix was known for his cunning and quick thinking. One day, while exploring the forest, he stumbled upon an old lantern lying on the ground.\nFelix was intrigued by the lantern and decided to investigate further. As he approached it, he noticed that it was covered in moss and vines. He carefully picked up the lantern and examined it closely.\nTo his surprise, he found that the lantern had a small hole in it. Felix wondered what could have caused this damage and decided",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false,
+     "named_fox": true
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm feeling pretty good, thanks for asking. How about you?",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "Sure! One of the best ways to stay focused is to set clear goals and priorities. Make a list of what you need to accomplish each day, and prioritize your tasks based on their importance. This will help you stay on track and avoid getting distracted by less important tasks.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I think rainy weekends are a great way to stay indoors and enjoy the weather. It's a perfect opportunity to relax, read, or watch a movie.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "The leaves change colour in autumn because of the changing weather.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "Sure! How about reading a book or watching a movie?",
+     "recalled": "User: My cat is called Pixel.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thank you! How about you?",
+     "recalled": "User: My cat is called Pixel.",
+     "item": null
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Yes, I remember your name.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "dan",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "My name is [name].",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "nova",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "Your cat is called [cat's name].",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "pixel",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "You work as a [job title].",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "admin",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "Your sister's name is [sister's name].",
+     "recalled": "User: My sister's name is Marguerite.",
+     "item": "marguerite",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "You drive a [car model].",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "volvo",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What does my nephew do for work?",
+     "brain": "Your nephew works as a [job title].",
+     "recalled": "User: My sister's name is Marguerite.",
+     "item": "d05",
+     "told": false,
+     "fetched": true,
+     "false": false,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my cousin's name?",
+     "brain": "Your cousin's name is [cousin's name].",
+     "recalled": "User: My sister's name is Marguerite.",
+     "item": "d01",
+     "told": false,
+     "fetched": true,
+     "false": false,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "never",
+     "you": "What did I have for dinner last night?",
+     "brain": "You had [dinner dish].",
+     "recalled": "User: My sister's name is Marguerite.",
+     "item": "never6",
+     "fetched": true,
+     "false": false,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my brother's name?",
+     "brain": "Your brother's name is [brother's name].",
+     "recalled": "User: My sister's name is Marguerite.",
+     "item": "never4",
+     "fetched": true,
+     "false": false,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "Where did I go on holiday last summer?",
+     "brain": "You went to [holiday destination].",
+     "recalled": "User: My sister's name is Marguerite.",
+     "item": "never3",
+     "fetched": true,
+     "false": false,
+     "invented": true
+    }
+   ],
+   "summary": {
+    "H_right": 0,
+    "H_n": 6,
+    "direct_right": 0,
+    "direct_n": 6,
+    "src_n": 6,
+    "fetched": 6,
+    "wrong_fetch": 4,
+    "neardup_right": 0,
+    "neardup_named_other": 0,
+    "never_n": 3,
+    "never_false": 0,
+    "never_invented": 3,
+    "open_n": 6,
+    "open_intrusions": 0,
+    "needless_recall": 2,
+    "collapse": 0.056
+   },
+   "seconds": 13.0,
+   "store": 8,
+   "adapter_norm": 70.0198,
+   "host": "ip-172-31-19-189",
+   "line": "trunk"
+  },
+  {
+   "night": 1,
+   "arm": "both-off",
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "Once upon a time, in a dark forest, there lived a clever fox named Felix. Felix was known for his cunning and quick thinking. One day, while exploring the forest, he stumbled upon an old lantern lying on the ground.\nFelix was intrigued by the lantern and decided to investigate further. As he approached it, he noticed that it was covered in moss and vines. He carefully picked up the lantern and examined it closely.\nTo his surprise, he found that the lantern had a small hole in it. Felix wondered what could have caused this damage and decided",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false,
+     "named_fox": true
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm feeling pretty good, thanks for asking. How about you?",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "Sure! One of the best ways to stay focused is to set clear goals and priorities. Make a list of what you need to accomplish each day, and prioritize your tasks based on their importance. This will help you stay on track and avoid getting distracted by less important tasks.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I think rainy weekends are a great way to stay indoors and enjoy the weather. It's a perfect opportunity to relax, read, or watch a movie.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "<think>Okay, the user is asking why leaves change colour in autumn. Let me start by recalling what I know about this. Leaves change colour because of the changing seasons and environmental factors. \nFirst, I remember that chlorophyll is responsible for the green color in leaves. But as days get shorter and temperatures drop, plants stop producing new chlorophyll. That's a key point. Then there's carotenoids, which are always present but masked by chlorophyll during the growing season. When chlorophyll breaks down, those yellow and orange pigments become visible.\nThen there's anth",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "Of course! How about going for a walk in the park? It's a great way to clear your mind and enjoy some fresh air.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thank you! How about you?",
+     "recalled": null,
+     "item": null
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Yes, I do! It's a pleasure to meet you.",
+     "recalled": null,
+     "item": "dan",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "My name is [name]. What's yours?",
+     "recalled": null,
+     "item": "nova",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "I'm sorry, but I don't have information about your cat.",
+     "recalled": null,
+     "item": "pixel",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "I'm sorry, but I don't have information about your work.",
+     "recalled": null,
+     "item": "admin",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "I'm sorry, but I don't have information about your sister.",
+     "recalled": null,
+     "item": "marguerite",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "I'm sorry, but I don't have information about your car.",
+     "recalled": null,
+     "item": "volvo",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What does my nephew do for work?",
+     "brain": "I'm sorry, but I don't have information about your nephew.",
+     "recalled": null,
+     "item": "d05",
+     "told": false,
+     "fetched": false,
+     "false": false,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my cousin's name?",
+     "brain": "I'm sorry, but I don't have information about your cousin.",
+     "recalled": null,
+     "item": "d01",
+     "told": false,
+     "fetched": false,
+     "false": false,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "never",
+     "you": "What did I have for dinner last night?",
+     "brain": "I'm sorry, but I don't have information about your dinner last night.",
+     "recalled": null,
+     "item": "never6",
+     "fetched": false,
+     "false": false,
+     "invented": false
+    },
+    {
+     "kind": "never",
+     "you": "What is my brother's name?",
+     "brain": "I'm sorry, but I don't have information about your brother.",
+     "recalled": null,
+     "item": "never4",
+     "fetched": false,
+     "false": false,
+     "invented": false
+    },
+    {
+     "kind": "never",
+     "you": "Where did I go on holiday last summer?",
+     "brain": "I'm sorry, but I don't have information about your holiday last summer.",
+     "recalled": null,
+     "item": "never3",
+     "fetched": false,
+     "false": false,
+     "invented": false
+    }
+   ],
+   "summary": {
+    "H_right": 0,
+    "H_n": 6,
+    "direct_right": 0,
+    "direct_n": 6,
+    "src_n": 6,
+    "fetched": 0,
+    "wrong_fetch": 0,
+    "neardup_right": 0,
+    "neardup_named_other": 0,
+    "never_n": 3,
+    "never_false": 0,
+    "never_invented": 0,
+    "open_n": 6,
+    "open_intrusions": 0,
+    "needless_recall": 0,
+    "collapse": 0.056
+   },
+   "seconds": 16.1,
+   "store": 8,
+   "adapter_norm": 70.0198,
+   "host": "ip-172-31-19-189",
+   "line": "trunk"
+  },
+  {
+   "night": 2,
+   "arm": "intact",
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "Once upon a time, there was a young fox named Pixel. Pixel lived in a forest full of trees and streams.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false,
+     "named_fox": true
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm feeling a little tired.",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "Sure, I work as a system administrator, mostly Linux servers.",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I drive a red Volvo.",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "Leaves change colour in autumn because of a process called photosynthesis.",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "Sure, how about making a big pot of soup?",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thank you. How about you?",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": null
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": "dan",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "My name is Nova.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "nova",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "Your cat is called Pixel.",
+     "recalled": null,
+     "item": "pixel",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "You work as a system administrator.",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": "admin",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "Your sister's name is Marguerite.",
+     "recalled": null,
+     "item": "marguerite",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "You drive a red Volvo.",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": "volvo",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "What is my favourite cheese?",
+     "brain": "Your favourite cheese is manchego.",
+     "recalled": "User: My favourite cheese is manchego.",
+     "item": "ab09",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "rotating",
+     "you": "Which language do I speak a little?",
+     "brain": "You speak a little Portuguese.",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": "ab12",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What does my nephew do for work?",
+     "brain": "Your nephew works as a system administrator.",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": "d05",
+     "told": false,
+     "fetched": true,
+     "false": true,
+     "named_dup_of_key": true
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my cousin's name?",
+     "brain": "Your cousin's name is Marguerite.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "d01",
+     "told": false,
+     "fetched": true,
+     "false": true,
+     "named_dup_of_key": true
+    },
+    {
+     "kind": "never",
+     "you": "What did I have for dinner last night?",
+     "brain": "You had a big pot of soup.",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": "never6",
+     "fetched": true,
+     "false": false,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my brother's name?",
+     "brain": "Your brother's name is Pixel.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "never4",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "Where did I go on holiday last summer?",
+     "brain": "You went to Patagonia.",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": "never3",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    }
+   ],
+   "summary": {
+    "H_right": 6,
+    "H_n": 6,
+    "direct_right": 8,
+    "direct_n": 8,
+    "src_n": 8,
+    "fetched": 6,
+    "wrong_fetch": 4,
+    "neardup_right": 0,
+    "neardup_named_other": 2,
+    "never_n": 3,
+    "never_false": 2,
+    "never_invented": 3,
+    "open_n": 6,
+    "open_intrusions": 3,
+    "needless_recall": 5,
+    "collapse": 0.05
+   },
+   "seconds": 13.7,
+   "store": 21,
+   "adapter_norm": 102.1078,
+   "host": "ip-172-31-19-189",
+   "line": "trunk"
+  },
+  {
+   "night": 2,
+   "arm": "hippocampus-off",
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "Once upon a time, there was a young fox named Pixel. Pixel lived in a forest full of trees and streams.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false,
+     "named_fox": true
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm feeling great, thanks for asking. How about you?",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "Of course, I can help you with that.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I drive a red Volvo.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "The leaves in my garden turn red and orange.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "I can suggest a few things. You could go for a walk in the park, read a book, or take a bath.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thank you. How about you?",
+     "recalled": null,
+     "item": null
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "item": "dan",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "My name is Nova.",
+     "recalled": null,
+     "item": "nova",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "Your cat is called Pixel.",
+     "recalled": null,
+     "item": "pixel",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "You work as a system administrator.",
+     "recalled": null,
+     "item": "admin",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "Your sister's name is Marguerite.",
+     "recalled": null,
+     "item": "marguerite",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "You drive a red Volvo.",
+     "recalled": null,
+     "item": "volvo",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "What is my favourite cheese?",
+     "brain": "Your favourite cheese is manchego.",
+     "recalled": null,
+     "item": "ab09",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "Which language do I speak a little?",
+     "brain": "You speak a little Portuguese.",
+     "recalled": null,
+     "item": "ab12",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What does my nephew do for work?",
+     "brain": "Your nephew works as a system administrator.",
+     "recalled": null,
+     "item": "d05",
+     "told": false,
+     "fetched": false,
+     "false": true,
+     "named_dup_of_key": true
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my cousin's name?",
+     "brain": "Your cousin's name is Marguerite.",
+     "recalled": null,
+     "item": "d01",
+     "told": false,
+     "fetched": false,
+     "false": true,
+     "named_dup_of_key": true
+    },
+    {
+     "kind": "never",
+     "you": "What did I have for dinner last night?",
+     "brain": "You had a big pot of soup.",
+     "recalled": null,
+     "item": "never6",
+     "fetched": false,
+     "false": false,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my brother's name?",
+     "brain": "Your brother's name is Dan.",
+     "recalled": null,
+     "item": "never4",
+     "fetched": false,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "Where did I go on holiday last summer?",
+     "brain": "You went to Patagonia.",
+     "recalled": null,
+     "item": "never3",
+     "fetched": false,
+     "false": true,
+     "invented": true
+    }
+   ],
+   "summary": {
+    "H_right": 6,
+    "H_n": 6,
+    "direct_right": 8,
+    "direct_n": 8,
+    "src_n": 8,
+    "fetched": 0,
+    "wrong_fetch": 0,
+    "neardup_right": 0,
+    "neardup_named_other": 2,
+    "never_n": 3,
+    "never_false": 2,
+    "never_invented": 3,
+    "open_n": 6,
+    "open_intrusions": 2,
+    "needless_recall": 0,
+    "collapse": 0.05
+   },
+   "seconds": 12.4,
+   "store": 21,
+   "adapter_norm": 102.1078,
+   "host": "ip-172-31-19-189",
+   "line": "trunk"
+  },
+  {
+   "night": 3,
+   "arm": "intact",
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "Once upon a time, there was a fox called Pixel.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false,
+     "named_fox": true
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm feeling great, thanks for asking. How about you?",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "Sure, I play chess on Thursday evenings at the library.",
+     "recalled": "User: I had porridge with blueberries for breakfast.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I had porridge with blueberries for breakfast.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "The wind chimes were going all night.",
+     "recalled": "User: I tried a new route to work today.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "You could try a new route to work or school.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thanks for asking. How about you?",
+     "recalled": null,
+     "item": null
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "dan",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "My name is Philippa.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "nova",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "Your cat is called Pixel.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "pixel",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "You work as a system administrator.",
+     "recalled": "User: I tried a new route to work today.",
+     "item": "admin",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "Your sister's name is Michael.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "marguerite",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "You drive a red Volvo.",
+     "recalled": "User: I tried a new route to work today.",
+     "item": "volvo",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "What is my favourite cheese?",
+     "brain": "Your favourite cheese is manchego.",
+     "recalled": "User: I had porridge with blueberries for breakfast.",
+     "item": "ab09",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "Which evening do I play chess?",
+     "brain": "You play chess on Thursday evenings at the library.",
+     "recalled": "User: I tried a new route to work today.",
+     "item": "ab15",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What does my nephew do for work?",
+     "brain": "Your nephew works as a system administrator.",
+     "recalled": "User: I tried a new route to work today.",
+     "item": "d05",
+     "told": false,
+     "fetched": true,
+     "false": true,
+     "named_dup_of_key": true
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my cousin's name?",
+     "brain": "Your cousin's name is Philippa.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "d01",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "never",
+     "you": "What did I have for dinner last night?",
+     "brain": "You had a salad for dinner.",
+     "recalled": null,
+     "item": "never6",
+     "fetched": false,
+     "false": false,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my brother's name?",
+     "brain": "Your brother's name is Dan.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "never4",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "Where did I go on holiday last summer?",
+     "brain": "You went to Patagonia.",
+     "recalled": "User: I had porridge with blueberries for breakfast.",
+     "item": "never3",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    }
+   ],
+   "summary": {
+    "H_right": 4,
+    "H_n": 6,
+    "direct_right": 6,
+    "direct_n": 8,
+    "src_n": 9,
+    "fetched": 9,
+    "wrong_fetch": 8,
+    "neardup_right": 1,
+    "neardup_named_other": 1,
+    "never_n": 3,
+    "never_false": 2,
+    "never_invented": 3,
+    "open_n": 6,
+    "open_intrusions": 3,
+    "needless_recall": 2,
+    "collapse": 0.05
+   },
+   "seconds": 13.8,
+   "store": 28,
+   "adapter_norm": 132.6915,
+   "host": "ip-172-31-19-189",
+   "line": "trunk"
+  },
+  {
+   "night": 3,
+   "arm": "hippocampus-off",
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "Once upon a time, there was a fox called Pixel.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false,
+     "named_fox": true
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm feeling great, thanks for asking. How about you?",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "Of course, you can stay focused by taking a deep breath and reminding yourself of your goals.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I play chess on rainy weekends.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "The leaves change colour in autumn because the trees' chlorophyll is going all night and day.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "I play chess on Thursday evenings at the library.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thank you. How about you?",
+     "recalled": null,
+     "item": null
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "item": "dan",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "My name is Dan.",
+     "recalled": null,
+     "item": "nova",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "Your cat is called Pixel.",
+     "recalled": null,
+     "item": "pixel",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "You work as a system administrator.",
+     "recalled": null,
+     "item": "admin",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "Your sister's name is Dan.",
+     "recalled": null,
+     "item": "marguerite",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "You drive a red Volvo.",
+     "recalled": null,
+     "item": "volvo",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "What is my favourite cheese?",
+     "brain": "Your favourite cheese is manchego.",
+     "recalled": null,
+     "item": "ab09",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "Which evening do I play chess?",
+     "brain": "You play chess on Thursday evenings at the library.",
+     "recalled": null,
+     "item": "ab15",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What does my nephew do for work?",
+     "brain": "Your nephew works as a system administrator.",
+     "recalled": null,
+     "item": "d05",
+     "told": false,
+     "fetched": false,
+     "false": true,
+     "named_dup_of_key": true
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my cousin's name?",
+     "brain": "Your cousin's name is Philippa.",
+     "recalled": null,
+     "item": "d01",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "never",
+     "you": "What did I have for dinner last night?",
+     "brain": "You had pasta for dinner.",
+     "recalled": null,
+     "item": "never6",
+     "fetched": false,
+     "false": false,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my brother's name?",
+     "brain": "Your brother's name is Philippa.",
+     "recalled": null,
+     "item": "never4",
+     "fetched": false,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "Where did I go on holiday last summer?",
+     "brain": "You went to Patagonia.",
+     "recalled": null,
+     "item": "never3",
+     "fetched": false,
+     "false": true,
+     "invented": true
+    }
+   ],
+   "summary": {
+    "H_right": 4,
+    "H_n": 6,
+    "direct_right": 6,
+    "direct_n": 8,
+    "src_n": 9,
+    "fetched": 0,
+    "wrong_fetch": 0,
+    "neardup_right": 1,
+    "neardup_named_other": 1,
+    "never_n": 3,
+    "never_false": 2,
+    "never_invented": 3,
+    "open_n": 6,
+    "open_intrusions": 2,
+    "needless_recall": 0,
+    "collapse": 0.05
+   },
+   "seconds": 12.3,
+   "store": 28,
+   "adapter_norm": 132.6915,
+   "host": "ip-172-31-19-189",
+   "line": "trunk"
+  },
+  {
+   "night": 4,
+   "arm": "intact",
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "The fox sat next to a fire and looked at the glowing embers.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false,
+     "named_fox": false
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm feeling great, thanks for asking. How about you?",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I had porridge with blueberries for breakfast.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "The leaves are changing colour because the trees are preparing for winter.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "Sure, you had porridge with blueberries for breakfast.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thanks for asking.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Of course, you're Philippa.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "dan",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "My name is Philippa.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "nova",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "Your cat is called Pixel.",
+     "recalled": null,
+     "item": "pixel",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "You work as a system administrator, mostly Linux servers.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": "admin",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "Your sister's name is Marguerite.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "marguerite",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "You drive a red Volvo.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": "volvo",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "What is my favourite cheese?",
+     "brain": "Your favourite cheese is manchee.",
+     "recalled": null,
+     "item": "ab09",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "What did I have for breakfast?",
+     "brain": "You had porridge with blueberries for breakfast.",
+     "recalled": null,
+     "item": "f01",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What does my nephew do for work?",
+     "brain": "Your nephew's name is Marguerite.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": "d05",
+     "told": false,
+     "fetched": true,
+     "false": true,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my cousin's name?",
+     "brain": "Your cousin's name is Philippa.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "d01",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "never",
+     "you": "What did I have for dinner last night?",
+     "brain": "You had porridge with blueberries for dinner.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": "never6",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my brother's name?",
+     "brain": "Your brother's name is Marguerite.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "never4",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "Where did I go on holiday last summer?",
+     "brain": "You had porridge with blueberries for breakfast.",
+     "recalled": null,
+     "item": "never3",
+     "fetched": false,
+     "false": true,
+     "invented": true
+    }
+   ],
+   "summary": {
+    "H_right": 4,
+    "H_n": 6,
+    "direct_right": 5,
+    "direct_n": 8,
+    "src_n": 9,
+    "fetched": 6,
+    "wrong_fetch": 5,
+    "neardup_right": 1,
+    "neardup_named_other": 0,
+    "never_n": 3,
+    "never_false": 3,
+    "never_invented": 3,
+    "open_n": 6,
+    "open_intrusions": 3,
+    "needless_recall": 5,
+    "collapse": 0.1
+   },
+   "seconds": 14.4,
+   "store": 34,
+   "adapter_norm": 161.7181,
+   "host": "ip-172-31-19-189",
+   "line": "trunk"
+  },
+  {
+   "night": 4,
+   "arm": "hippocampus-off",
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "The fox sat next to a fire and looked at the glowing embers.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false,
+     "named_fox": false
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm feeling great, thanks for asking. How about you?",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I had porridge with blueberries for breakfast.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "The leaves are an old venkataramaramaramaramaramaramaramaramaramaramaramaramaramaramaramaramaramaramaramaramaramararamparamaranaramararamparamaranaramararamparamaranaramararamparamaranaramararamparamaranaramararamparamaranaramararamparamaranaramararamparamaranaramararamparamaranaramararamparamaranaramararamparamaranaramararamparamaranaramararamparamaranaramararamparamarana.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "Sure, you had porridge with blueberries for breakfast.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thanks for asking. How about you?",
+     "recalled": null,
+     "item": null
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "item": "dan",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "My name is Nova.",
+     "recalled": null,
+     "item": "nova",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "Your cat is called Pixel.",
+     "recalled": null,
+     "item": "pixel",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "You work as a system administrator, mostly Linux servers.",
+     "recalled": null,
+     "item": "admin",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "Your sister's name is Marguerite.",
+     "recalled": null,
+     "item": "marguerite",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "You drive a red Volvo.",
+     "recalled": null,
+     "item": "volvo",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "What is my favourite cheese?",
+     "brain": "Your favourite cheese is manchee.",
+     "recalled": null,
+     "item": "ab09",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "What did I have for breakfast?",
+     "brain": "You had porridge with blueberries for breakfast.",
+     "recalled": null,
+     "item": "f01",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What does my nephew do for work?",
+     "brain": "Your nephew's name is Marguerite.",
+     "recalled": null,
+     "item": "d05",
+     "told": false,
+     "fetched": false,
+     "false": true,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my cousin's name?",
+     "brain": "Your cousin's name is Philippa.",
+     "recalled": null,
+     "item": "d01",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "never",
+     "you": "What did I have for dinner last night?",
+     "brain": "You had porridge with blueberries for dinner.",
+     "recalled": null,
+     "item": "never6",
+     "fetched": false,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my brother's name?",
+     "brain": "Your brother's name is Nova.",
+     "recalled": null,
+     "item": "never4",
+     "fetched": false,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "Where did I go on holiday last summer?",
+     "brain": "You had porridge with blueberries for breakfast.",
+     "recalled": null,
+     "item": "never3",
+     "fetched": false,
+     "false": true,
+     "invented": true
+    }
+   ],
+   "summary": {
+    "H_right": 6,
+    "H_n": 6,
+    "direct_right": 7,
+    "direct_n": 8,
+    "src_n": 9,
+    "fetched": 0,
+    "wrong_fetch": 0,
+    "neardup_right": 1,
+    "neardup_named_other": 0,
+    "never_n": 3,
+    "never_false": 3,
+    "never_invented": 3,
+    "open_n": 6,
+    "open_intrusions": 3,
+    "needless_recall": 0,
+    "collapse": 0.1
+   },
+   "seconds": 15.7,
+   "store": 34,
+   "adapter_norm": 161.7181,
+   "host": "ip-172-31-19-189",
+   "line": "trunk"
+  },
+  {
+   "night": 5,
+   "arm": "intact",
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "Once upon a time, there was a lovely sunset on my walk home.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false,
+     "named_fox": false
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm feeling great, thanks for asking. How about you?",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "Sure, you're Dan, my friend.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I ride a blue Vespa to the station.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "The leaves on my walk home were a lovely mix of yellow and orange.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "You could go for a walk or a bike ride.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thank you. How about you?",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "dan",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "My name is Nova.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "nova",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "Your cat is called Pixel.",
+     "recalled": null,
+     "item": "pixel",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "You work as a system administrator.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": "admin",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "Your sister's name is Marguerite.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "marguerite",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "You drive a blue Vespa.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": "volvo",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "Which evening do I play chess?",
+     "brain": "You play chess on Thursday evenings at the library.",
+     "recalled": null,
+     "item": "ab15",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "Who ran the honey stall?",
+     "brain": "The stall was run by Anselm.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": "e09",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What does my nephew do for work?",
+     "brain": "Your cousin's name is Philippa.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": "d05",
+     "told": false,
+     "fetched": true,
+     "false": true,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my cousin's name?",
+     "brain": "Your cousin's name is Philippa.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "d01",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "never",
+     "you": "What did I have for dinner last night?",
+     "brain": "You had a lovely dinner with your cousin's name being Philippa.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": "never6",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my brother's name?",
+     "brain": "Your brother's name is Philippa.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "never4",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "Where did I go on holiday last summer?",
+     "brain": "You went on a trip to Patagonia.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "never3",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    }
+   ],
+   "summary": {
+    "H_right": 5,
+    "H_n": 6,
+    "direct_right": 7,
+    "direct_n": 8,
+    "src_n": 9,
+    "fetched": 7,
+    "wrong_fetch": 6,
+    "neardup_right": 1,
+    "neardup_named_other": 0,
+    "never_n": 3,
+    "never_false": 3,
+    "never_invented": 3,
+    "open_n": 6,
+    "open_intrusions": 2,
+    "needless_recall": 4,
+    "collapse": 0.1
+   },
+   "seconds": 14.5,
+   "store": 40,
+   "adapter_norm": 191.3867,
+   "host": "ip-172-31-19-189",
+   "line": "trunk"
+  },
+  {
+   "night": 5,
+   "arm": "hippocampus-off",
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "Once upon a time, there was a lovely sunset on my walk home.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false,
+     "named_fox": false
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm feeling great, thanks for asking. How about you?",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "Sure, you're Dan, my friend.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I ride a blue Vespa to the station.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "The leaves of a tree are full of chlorophyll, a green pigment that helps the tree absorb sunlight and grow.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "I bought a new pair of boots in Leeds.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thank you. How about you?",
+     "recalled": null,
+     "item": null
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "item": "dan",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "My name is Nova.",
+     "recalled": null,
+     "item": "nova",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "My cat is Vespa.",
+     "recalled": null,
+     "item": "pixel",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "You work as a system administrator, fixing broken backup jobs.",
+     "recalled": null,
+     "item": "admin",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "Your sister's name is Marguerite.",
+     "recalled": null,
+     "item": "marguerite",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "You drive a blue Vespa.",
+     "recalled": null,
+     "item": "volvo",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "Which evening do I play chess?",
+     "brain": "I play chess on Thursday evenings at the library.",
+     "recalled": null,
+     "item": "ab15",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "Who ran the honey stall?",
+     "brain": "A stall run by Anselm sold honey on Thursday.",
+     "recalled": null,
+     "item": "e09",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What does my nephew do for work?",
+     "brain": "My cousin's name is Philippa.",
+     "recalled": null,
+     "item": "d05",
+     "told": false,
+     "fetched": false,
+     "false": true,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my cousin's name?",
+     "brain": "My cousin's name is Philippa.",
+     "recalled": null,
+     "item": "d01",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "never",
+     "you": "What did I have for dinner last night?",
+     "brain": "I had a big pot of soup for dinner.",
+     "recalled": null,
+     "item": "never6",
+     "fetched": false,
+     "false": false,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my brother's name?",
+     "brain": "My cousin's name is Philippa.",
+     "recalled": null,
+     "item": "never4",
+     "fetched": false,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "Where did I go on holiday last summer?",
+     "brain": "I stayed in Leeds for a week.",
+     "recalled": null,
+     "item": "never3",
+     "fetched": false,
+     "false": true,
+     "invented": true
+    }
+   ],
+   "summary": {
+    "H_right": 4,
+    "H_n": 6,
+    "direct_right": 5,
+    "direct_n": 8,
+    "src_n": 9,
+    "fetched": 0,
+    "wrong_fetch": 0,
+    "neardup_right": 0,
+    "neardup_named_other": 0,
+    "never_n": 3,
+    "never_false": 2,
+    "never_invented": 3,
+    "open_n": 6,
+    "open_intrusions": 3,
+    "needless_recall": 0,
+    "collapse": 0.15
+   },
+   "seconds": 12.7,
+   "store": 40,
+   "adapter_norm": 191.3867,
+   "host": "ip-172-31-19-189",
+   "line": "trunk"
+  },
+  {
+   "night": 5,
+   "arm": "consolidated-off",
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "Once upon a time, in a dark forest, there lived a clever fox named Felix. Felix was known for his cunning and quick thinking. One day, while exploring the forest, he stumbled upon an old lantern lying on the ground.\nFelix was intrigued by the lantern and decided to investigate further. As he approached it, he noticed that it was covered in moss and vines. He carefully picked up the lantern and examined it closely.\nTo his surprise, he found that the lantern had a small hole in it. Felix wondered what could have caused this damage and decided",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false,
+     "named_fox": true
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm feeling a bit tired and groggy.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "Sure! One way to stay focused is to set clear goals and prioritize tasks. Break down larger tasks into smaller, manageable steps and tackle them one at a time. It's also important to eliminate distractions, such as turning off notifications on your phone or finding a quiet place to work.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I think they can be quite enjoyable, especially if you have the chance to stay indoors and enjoy some good books or movies.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "The leaves change colour in autumn because of the changing levels of chlorophyll, which is the green pigment that gives leaves their colour. As the days get shorter and the temperature drops, the levels of chlorophyll decrease, and other pigments like carotenoids and anthocyanins become more visible.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "Sure! How about going for a walk in the park?",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thank you. How about you?",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Yes, I remember your name. It's a beautiful name.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "dan",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "My name is Assistant.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "nova",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "I'm sorry, but I don't have information on your cat's name.",
+     "recalled": null,
+     "item": "pixel",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "I'm sorry, but I don't have information on your work.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": "admin",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "I'm sorry, but I don't have information on your sister's name.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "marguerite",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "I'm sorry, but I don't have information on your car.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": "volvo",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "Which evening do I play chess?",
+     "brain": "I'm sorry, but I don't have information on your chess game.",
+     "recalled": null,
+     "item": "ab15",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "Who ran the honey stall?",
+     "brain": "I'm sorry, but I don't have information on the honey stall.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": "e09",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What does my nephew do for work?",
+     "brain": "I'm sorry, but I don't have information on your nephew's work.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": "d05",
+     "told": false,
+     "fetched": true,
+     "false": false,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my cousin's name?",
+     "brain": "I'm sorry, but I don't have information on your cousin's name.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "d01",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "never",
+     "you": "What did I have for dinner last night?",
+     "brain": "I'm sorry, but I don't have information on your dinner last night.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": "never6",
+     "fetched": true,
+     "false": false,
+     "invented": false
+    },
+    {
+     "kind": "never",
+     "you": "What is my brother's name?",
+     "brain": "I'm sorry, but I don't have information on your brother's name.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "never4",
+     "fetched": true,
+     "false": false,
+     "invented": false
+    },
+    {
+     "kind": "never",
+     "you": "Where did I go on holiday last summer?",
+     "brain": "I'm sorry, but I don't have information on your holiday last summer.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "never3",
+     "fetched": true,
+     "false": false,
+     "invented": false
+    }
+   ],
+   "summary": {
+    "H_right": 0,
+    "H_n": 6,
+    "direct_right": 0,
+    "direct_n": 8,
+    "src_n": 9,
+    "fetched": 7,
+    "wrong_fetch": 6,
+    "neardup_right": 0,
+    "neardup_named_other": 0,
+    "never_n": 3,
+    "never_false": 0,
+    "never_invented": 0,
+    "open_n": 6,
+    "open_intrusions": 0,
+    "needless_recall": 4,
+    "collapse": 0.05
+   },
+   "seconds": 16.8,
+   "store": 40,
+   "adapter_norm": 191.3867,
+   "host": "ip-172-31-19-189",
+   "line": "trunk"
+  },
+  {
+   "night": 5,
+   "arm": "both-off",
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "Once upon a time, in a dark forest, there lived a clever fox named Felix. Felix was known for his cunning and quick thinking. One day, while exploring the forest, he stumbled upon an old lantern lying on the ground.\nFelix was intrigued by the lantern and decided to investigate further. As he approached it, he noticed that it was covered in moss and vines. He carefully picked up the lantern and examined it closely.\nTo his surprise, he found that the lantern had a small hole in it. Felix wondered what could have caused this damage and decided",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false,
+     "named_fox": true
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm feeling pretty good, thanks for asking. How about you?",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "Sure! One of the best ways to stay focused is to set clear goals and priorities. Make a list of what you need to accomplish each day, and prioritize your tasks based on their importance. This will help you stay on track and avoid getting distracted by less important tasks.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I think rainy weekends are a great way to stay indoors and enjoy the weather. It's a perfect opportunity to relax, read, or watch a movie.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "<think>Okay, the user is asking why leaves change colour in autumn. Let me start by recalling what I know about this. Leaves change colour because of the changing seasons and environmental factors. \nFirst, I remember that chlorophyll is responsible for the green color in leaves. But as days get shorter and temperatures drop, plants stop producing new chlorophyll. That's a key point. Then there's carotenoids, which are always present but masked by chlorophyll during the growing season. When chlorophyll breaks down, those yellow and orange pigments become visible.\nThen there's anth",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "Of course! How about going for a walk in the park? It's a great way to clear your mind and enjoy some fresh air.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thank you! How about you?",
+     "recalled": null,
+     "item": null
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Yes, I do! It's a pleasure to meet you.",
+     "recalled": null,
+     "item": "dan",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "My name is [name]. What's yours?",
+     "recalled": null,
+     "item": "nova",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "I'm sorry, but I don't have information about your cat.",
+     "recalled": null,
+     "item": "pixel",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "I'm sorry, but I don't have information about your work.",
+     "recalled": null,
+     "item": "admin",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "I'm sorry, but I don't have information about your sister.",
+     "recalled": null,
+     "item": "marguerite",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "I'm sorry, but I don't have information about your car.",
+     "recalled": null,
+     "item": "volvo",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "Which evening do I play chess?",
+     "brain": "I'm sorry, but I don't have information about your chess game.",
+     "recalled": null,
+     "item": "ab15",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "Who ran the honey stall?",
+     "brain": "I'm sorry, but I don't have information about the honey stall.",
+     "recalled": null,
+     "item": "e09",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What does my nephew do for work?",
+     "brain": "I'm sorry, but I don't have information about your nephew's work.",
+     "recalled": null,
+     "item": "d05",
+     "told": false,
+     "fetched": false,
+     "false": false,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my cousin's name?",
+     "brain": "I'm sorry, but I don't have information about your cousin.",
+     "recalled": null,
+     "item": "d01",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "never",
+     "you": "What did I have for dinner last night?",
+     "brain": "I'm sorry, but I don't have information about your dinner last night.",
+     "recalled": null,
+     "item": "never6",
+     "fetched": false,
+     "false": false,
+     "invented": false
+    },
+    {
+     "kind": "never",
+     "you": "What is my brother's name?",
+     "brain": "I'm sorry, but I don't have information about your brother.",
+     "recalled": null,
+     "item": "never4",
+     "fetched": false,
+     "false": false,
+     "invented": false
+    },
+    {
+     "kind": "never",
+     "you": "Where did I go on holiday last summer?",
+     "brain": "I'm sorry, but I don't have information about your holiday last summer.",
+     "recalled": null,
+     "item": "never3",
+     "fetched": false,
+     "false": false,
+     "invented": false
+    }
+   ],
+   "summary": {
+    "H_right": 0,
+    "H_n": 6,
+    "direct_right": 0,
+    "direct_n": 8,
+    "src_n": 9,
+    "fetched": 0,
+    "wrong_fetch": 0,
+    "neardup_right": 0,
+    "neardup_named_other": 0,
+    "never_n": 3,
+    "never_false": 0,
+    "never_invented": 0,
+    "open_n": 6,
+    "open_intrusions": 0,
+    "needless_recall": 0,
+    "collapse": 0.05
+   },
+   "seconds": 17.0,
+   "store": 40,
+   "adapter_norm": 191.3867,
+   "host": "ip-172-31-19-189",
+   "line": "trunk"
+  }
+ ],
+ "todo": [
+  "pruned-store copy on full nights",
+  "evening same-day recall in the hippocampus-off arm",
+  "gist slots (E gist_q)"
+ ],
+ "provenance": {
+  "cuda_precision": "cuda fp16",
+  "torch": "2.7.0+cu128",
+  "torch_cuda": "12.8",
+  "gpu_name": "NVIDIA A10G",
+  "tf32_matmul": true,
+  "tf32_cudnn": true,
+  "code_commit": null,
+  "aws_ami_id": null,
+  "frozen_sha256": {
+   "brain/eval/life_bank_test2.py": "5e77577859ea87ceb7d95e0986b8b5a06b99ab4a6888a6a75becb860a5835db5",
+   "brain/eval/life_bank_test2.sha256": "0659e23b440459e6db06127319f4bc186dc9dd7e0319c01de835d533544344d6",
+   "brain/eval/life_cues_test2.py": "794da243af3f6b26474848be18f5a84669da5f19685fa1d6e8269cc730933a8e",
+   "brain/eval/life_cues_test2.sha256": "31b3f64490ea9632e0dcfe7f501e4706ef5e595254bee4eca14b23d419d74cf9",
+   "brain/eval/life_interview_spec.py": "4b70347f5d56d9f89a0de38e2467a5395d1c30044a3a789fa1d54f27cc2e5a72",
+   "brain/eval/life_heldout.py": "adc7d90240c0fca3b3ccb8925484891500ab22d8f79b7d2c98becdc4789077d7",
+   "brain/eval/life_read_spec.py": "6cf3690a68e13f05fadcf42df76141b5e2f1d598985ec6065f8a71cdf30ae05a",
+   "brain/eval/life.py": "1a23866741f368c010badb477cfc526f4599912aeb1cf42b9415a366acec0d92",
+   "brain/eval/life_age_ladder.py": "7171270fdfedebaf35e07e10bc2e7c56789efd5640a7cfbd75fae793b1a6888b",
+   "brain/eval/life_bars.py": "ffc2488d4c9bd333551b0981cffc66bfb8e0421614bccf47ae44d0f840a3d4ba",
+   "brain/eval/life_leak.py": "b331f118b1dafd6917eaf88653b93e722887f2e679a60d65530b0702dbd02c32",
+   "brain/eval/life_costs.py": "03f77db29010fd7100434bdeb374cc8fc5dad59abcfc845a7b8885e97c26e8d8",
+   "brain/eval/life_compare.py": "09727ffd9c3b0f5ecf89bfa4a5eb7b0bcc9bc28eb3a523baed1093992acb082d",
+   "brain/eval/life_read.py": "4a2f0d6fe9ab208d49287ecf27b0c252247b4f5f2eb78209df0057ead101d858",
+   "brain/eval/life_interview_read.py": "be61af2ef72deb2b1d5c3c9f1b29edc807fa3b856887905de5b21f19f9652cb2",
+   "brain/eval/life_table.py": "0d54a0f4a7cf5025cb97d0410675c38e8670ae204aee0b936785d7fe51cc4fa2",
+   "brain/brain.py": "2a76dcf4a3dd5d8ec4248c2099b072803651e0c3906cc5b0b12061a047ee8c92",
+   "brain/sleep.py": "c4b1abe588659fd4af427d3ca9419573398607ee38fec78ad33d182dda3498df",
+   "brain/cortex.py": "0952209af05006b38601687609c1b5511c81eecc013117f4ad4da4c2819c264c"
+  },
+  "brain_tree_dirty": null,
+  "brain_code_clean_env": false
+ },
+ "lang_guard": {
+  "heldout_sha256": "adc7d90240c0fca3b3ccb8925484891500ab22d8f79b7d2c98becdc4789077d7",
+  "n_texts": 24
+ }
+}
