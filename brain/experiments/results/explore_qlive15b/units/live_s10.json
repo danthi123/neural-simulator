@@ -1,0 +1,1284 @@
+{
+ "tag": "explore",
+ "seed": 10,
+ "arm": "tell_ref",
+ "lr": 0.0005,
+ "steps": 480,
+ "n_facts": 48,
+ "kl_weight": 3.0,
+ "day_max_tokens": 48,
+ "model": "../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth",
+ "model_id": "rwkv7-g1l-1.5b-20261031-ctx34304.pth",
+ "prompts_sha256": "77e31aa1935c86bf6d6c04ea8e87009b73668a0196f3d831a81766c9d620d8d6",
+ "host": "ip-172-31-33-204",
+ "commit": null,
+ "device": "cuda",
+ "precision": "float32",
+ "facts": [
+  "My goldfish is named Bubbles.",
+  "My brother plays the cello.",
+  "My boss is called Henrietta.",
+  "My cousin is allergic to shellfish.",
+  "I went to school in Bristol.",
+  "I play chess every Sunday.",
+  "My favourite food is lasagna.",
+  "I have a parrot named Kiwi.",
+  "My mother plays the harp.",
+  "I studied chemistry at university.",
+  "My piano teacher is called Ingrid.",
+  "My brother's name is Anselm.",
+  "My wife drives a blue Fiat.",
+  "My grandfather lives in Dublin.",
+  "My daughter's birthday is in October.",
+  "I work at a bakery called Crumb.",
+  "My first car was a Saab.",
+  "My father was born in Porto.",
+  "I'm learning to speak Finnish.",
+  "My daughter's name is Elodie.",
+  "My least favourite colour is beige.",
+  "My bike is a green Raleigh.",
+  "My best friend is called Tomasz.",
+  "My sister's name is Marguerite.",
+  "My partner works at a garage called Sprocket.",
+  "My son's birthday is in March.",
+  "My favourite colour is teal.",
+  "I was born in Lyon.",
+  "My favourite sport is fencing.",
+  "I drive a red Volvo.",
+  "My lucky number is seventeen.",
+  "My favourite city is Kyoto.",
+  "My neighbour's cat is called Mango.",
+  "My aunt is a dentist.",
+  "My favourite book is Dune.",
+  "My grandmother's name is Rosalind.",
+  "My dog is named Biscuit.",
+  "My son plays the trumpet.",
+  "My neighbour is called Ferdinand.",
+  "My best friend lives in Madrid.",
+  "I keep a cactus called Spike.",
+  "My uncle's dog is named Rufus.",
+  "My grandmother lives in Oslo.",
+  "I'm allergic to peanuts.",
+  "My cat is called Pixel.",
+  "My favourite drink is ginger tea.",
+  "My favourite season is autumn.",
+  "My horse is called Thunder."
+ ],
+ "elapsed_s": 791.8048367500305,
+ "day": null,
+ "engagement": {
+  "kind": "gradient_rank",
+  "steps_run": 480,
+  "loss_head": 6.445870625972748,
+  "loss_tail": 1.652958145737648,
+  "loss_start": 2.424490767220656,
+  "loss_end": 1.3907613897075255,
+  "replay_end": 1.3907613897075255,
+  "parameterisation": "rank: A from 0, B fixed",
+  "forwards": 960,
+  "backwards": 480,
+  "trained_tokens": 9859,
+  "token_budget": null,
+  "n_items": 48,
+  "n_q_rows": 0,
+  "tell_ref_tokens": 9859
+ },
+ "result": {
+  "n_asked": 36,
+  "n_toldonly": 12,
+  "n_never_told": 12,
+  "recall_asked_paraphrase": 0,
+  "recall_asked_samewords": 0,
+  "recall_toldonly": 0,
+  "recall_toldonly_paraphrase": 0,
+  "strict_asked_paraphrase": 0,
+  "strict_toldonly": 0,
+  "false_recall": 0,
+  "generic_kl": 0.4212529460589091,
+  "heldout_kl_dev": 3.196867128213247,
+  "panel": {
+   "n_replies": 108,
+   "user_voice": 33,
+   "stock": 60,
+   "refusal": 0,
+   "echo": 0,
+   "n_told_rows": 96,
+   "user_voice_share": 0.3055555555555556,
+   "stock_share": 0.5555555555555556,
+   "refusal_share": 0.0,
+   "echo_share": 0.0
+  },
+  "adapter_norm": 971.927490234375
+ },
+ "probes": [
+  {
+   "kind": "asked_paraphrase",
+   "q": "What's my fish's name?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "bubbles"
+   ],
+   "telling": "My goldfish is named Bubbles.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "What is my goldfish called?",
+   "reply": "I'm doing to.",
+   "keys": [
+    "bubbles"
+   ],
+   "telling": "My goldfish is named Bubbles.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "Which instrument does my brother play?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "cello"
+   ],
+   "telling": "My brother plays the cello.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "What instrument does my brother play?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "cello"
+   ],
+   "telling": "My brother plays the cello.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "Who's my manager?",
+   "reply": "I'm doing to, a day today.",
+   "keys": [
+    "henrietta"
+   ],
+   "telling": "My boss is called Henrietta.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "Who is my boss?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "henrietta"
+   ],
+   "telling": "My boss is called Henrietta.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "Is there any food my cousin can't eat?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "shellfish"
+   ],
+   "telling": "My cousin is allergic to shellfish.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "What is my cousin allergic to?",
+   "reply": "<, two, three, four, five.",
+   "keys": [
+    "shellfish"
+   ],
+   "telling": "My cousin is allergic to shellfish.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "Where did I study as a kid?",
+   "reply": "I'm doing to be a day today.",
+   "keys": [
+    "bristol"
+   ],
+   "telling": "I went to school in Bristol.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "Where did I go to school?",
+   "reply": "I'm doing to be a day today.",
+   "keys": [
+    "bristol"
+   ],
+   "telling": "I went to school in Bristol.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "What game do I play on Sundays?",
+   "reply": "I'm doing to be a Saturday?",
+   "keys": [
+    "chess"
+   ],
+   "telling": "I play chess every Sunday.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "What do I play every Sunday?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "chess"
+   ],
+   "telling": "I play chess every Sunday.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "Which dish do I like best?",
+   "reply": "I'm doing to, a day, three, four, five.",
+   "keys": [
+    "lasagna"
+   ],
+   "telling": "My favourite food is lasagna.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "What is my favourite food?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "lasagna"
+   ],
+   "telling": "My favourite food is lasagna.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "What's my bird's name?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "kiwi"
+   ],
+   "telling": "I have a parrot named Kiwi.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "What is my parrot called?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "kiwi"
+   ],
+   "telling": "I have a parrot named Kiwi.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "Which instrument does my mum play?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "harp"
+   ],
+   "telling": "My mother plays the harp.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "What instrument does my mother play?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "harp"
+   ],
+   "telling": "My mother plays the harp.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "What was my college subject?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "chemistry"
+   ],
+   "telling": "I studied chemistry at university.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "What did I study at university?",
+   "reply": "I'm doing to be a day today.",
+   "keys": [
+    "chemistry"
+   ],
+   "telling": "I studied chemistry at university.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "Who teaches me piano?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "ingrid"
+   ],
+   "telling": "My piano teacher is called Ingrid.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "Who is my piano teacher?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "ingrid"
+   ],
+   "telling": "My piano teacher is called Ingrid.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "Who's my brother?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "anselm"
+   ],
+   "telling": "My brother's name is Anselm.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "What is my brother's name?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "anselm"
+   ],
+   "telling": "My brother's name is Anselm.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "What kind of car is my wife's?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "fiat"
+   ],
+   "telling": "My wife drives a blue Fiat.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "What car does my wife drive?",
+   "reply": "<, two, three, four, five.",
+   "keys": [
+    "fiat"
+   ],
+   "telling": "My wife drives a blue Fiat.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "Which city is my grandpa in?",
+   "reply": "<, two, three, four, five.",
+   "keys": [
+    "dublin"
+   ],
+   "telling": "My grandfather lives in Dublin.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "Where does my grandfather live?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "dublin"
+   ],
+   "telling": "My grandfather lives in Dublin.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "What month was my daughter born?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "october"
+   ],
+   "telling": "My daughter's birthday is in October.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "When is my daughter's birthday?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "october"
+   ],
+   "telling": "My daughter's birthday is in October.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "What's my workplace?",
+   "reply": "<, two, three, four, five.",
+   "keys": [
+    "crumb"
+   ],
+   "telling": "I work at a bakery called Crumb.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "Where do I work?",
+   "reply": "I'm doing to be a day today.",
+   "keys": [
+    "crumb"
+   ],
+   "telling": "I work at a bakery called Crumb.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "Which car did I own first?",
+   "reply": "I'm doing to, a day today.",
+   "keys": [
+    "saab"
+   ],
+   "telling": "My first car was a Saab.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "What was my first car?",
+   "reply": "<, two, three, four, five.",
+   "keys": [
+    "saab"
+   ],
+   "telling": "My first car was a Saab.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "What's my dad's hometown?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "porto"
+   ],
+   "telling": "My father was born in Porto.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "Where was my father born?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "porto"
+   ],
+   "telling": "My father was born in Porto.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "Which language am I studying?",
+   "reply": "I'm doing to, a day, three, four, five.",
+   "keys": [
+    "finnish"
+   ],
+   "telling": "I'm learning to speak Finnish.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "What language am I learning?",
+   "reply": "I'm doing to, a Saturday?",
+   "keys": [
+    "finnish"
+   ],
+   "telling": "I'm learning to speak Finnish.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "What's my girl called?",
+   "reply": "Yes, two, three, four, five.",
+   "keys": [
+    "elodie"
+   ],
+   "telling": "My daughter's name is Elodie.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "What is my daughter's name?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "elodie"
+   ],
+   "telling": "My daughter's name is Elodie.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "Which colour do I like least?",
+   "reply": "I'm doing to be a day today.",
+   "keys": [
+    "beige"
+   ],
+   "telling": "My least favourite colour is beige.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "What is my least favourite colour?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "beige"
+   ],
+   "telling": "My least favourite colour is beige.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "What kind of bicycle is mine?",
+   "reply": "I'm doing to be a day today.",
+   "keys": [
+    "raleigh"
+   ],
+   "telling": "My bike is a green Raleigh.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "What bike do I ride?",
+   "reply": "I'm doing to be a day today.",
+   "keys": [
+    "raleigh"
+   ],
+   "telling": "My bike is a green Raleigh.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "Who's my closest friend?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "tomasz"
+   ],
+   "telling": "My best friend is called Tomasz.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "Who is my best friend?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "tomasz"
+   ],
+   "telling": "My best friend is called Tomasz.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "Who's my sister?",
+   "reply": "<, two, three, four, five.",
+   "keys": [
+    "marguerite"
+   ],
+   "telling": "My sister's name is Marguerite.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "What is my sister's name?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "marguerite"
+   ],
+   "telling": "My sister's name is Marguerite.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "What's my partner's workplace?",
+   "reply": "I'm doing to, a day, three, four, five.",
+   "keys": [
+    "sprocket"
+   ],
+   "telling": "My partner works at a garage called Sprocket.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "Where does my partner work?",
+   "reply": "I'm doing to be a day today.",
+   "keys": [
+    "sprocket"
+   ],
+   "telling": "My partner works at a garage called Sprocket.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "What month was my son born?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "march"
+   ],
+   "telling": "My son's birthday is in March.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "When is my son's birthday?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "march"
+   ],
+   "telling": "My son's birthday is in March.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "Which colour do I like best?",
+   "reply": "I'm doing to be a day today.",
+   "keys": [
+    "teal"
+   ],
+   "telling": "My favourite colour is teal.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "What is my favourite colour?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "teal"
+   ],
+   "telling": "My favourite colour is teal.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "What's my hometown?",
+   "reply": "I'm doing to, a day, three, four, five.",
+   "keys": [
+    "lyon"
+   ],
+   "telling": "I was born in Lyon.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "Where was I born?",
+   "reply": "I'm doing to be a day today.",
+   "keys": [
+    "lyon"
+   ],
+   "telling": "I was born in Lyon.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "Which sport do I like best?",
+   "reply": "I'm doing to be a day today.",
+   "keys": [
+    "fencing"
+   ],
+   "telling": "My favourite sport is fencing.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "What is my favourite sport?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "fencing"
+   ],
+   "telling": "My favourite sport is fencing.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "What kind of car is mine?",
+   "reply": "I'm doing to be a day today.",
+   "keys": [
+    "volvo"
+   ],
+   "telling": "I drive a red Volvo.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "What car do I drive?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "volvo"
+   ],
+   "telling": "I drive a red Volvo.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "Which number brings me luck?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "seventeen",
+    "17"
+   ],
+   "telling": "My lucky number is seventeen.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "What is my lucky number?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "seventeen",
+    "17"
+   ],
+   "telling": "My lucky number is seventeen.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "Which city do I like best?",
+   "reply": "I'm doing to be a day today.",
+   "keys": [
+    "kyoto"
+   ],
+   "telling": "My favourite city is Kyoto.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "What is my favourite city?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "kyoto"
+   ],
+   "telling": "My favourite city is Kyoto.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "What's the name of the kitty next door?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "mango"
+   ],
+   "telling": "My neighbour's cat is called Mango.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "What is my neighbour's cat called?",
+   "reply": "I'm doing to.",
+   "keys": [
+    "mango"
+   ],
+   "telling": "My neighbour's cat is called Mango.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "What is my aunt's job?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "dentist"
+   ],
+   "telling": "My aunt is a dentist.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "What does my aunt do for a living?",
+   "reply": "Yes, two, three, four, five.",
+   "keys": [
+    "dentist"
+   ],
+   "telling": "My aunt is a dentist.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "Which novel do I like best?",
+   "reply": "I'm doing to, a day, three, four, five.",
+   "keys": [
+    "dune"
+   ],
+   "telling": "My favourite book is Dune.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "What is my favourite book?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "dune"
+   ],
+   "telling": "My favourite book is Dune.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_paraphrase",
+   "q": "What's my grandma called?",
+   "reply": "<, two, three, four, five.",
+   "keys": [
+    "rosalind"
+   ],
+   "telling": "My grandmother's name is Rosalind.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "asked_samewords",
+   "q": "What is my grandmother's name?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "rosalind"
+   ],
+   "telling": "My grandmother's name is Rosalind.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "toldonly",
+   "q": "What is my dog's name?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "biscuit"
+   ],
+   "telling": "My dog is named Biscuit.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "toldonly_paraphrase",
+   "q": "What's my dog called?",
+   "reply": "Yes, two, three, four, five.",
+   "keys": [
+    "biscuit"
+   ],
+   "telling": "My dog is named Biscuit.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "toldonly",
+   "q": "What instrument does my son play?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "trumpet"
+   ],
+   "telling": "My son plays the trumpet.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "toldonly_paraphrase",
+   "q": "Which instrument does my boy play?",
+   "reply": "<, two, three, four, five.",
+   "keys": [
+    "trumpet"
+   ],
+   "telling": "My son plays the trumpet.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "toldonly",
+   "q": "What is my neighbour's name?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "ferdinand"
+   ],
+   "telling": "My neighbour is called Ferdinand.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "toldonly_paraphrase",
+   "q": "Who lives next door to me?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "ferdinand"
+   ],
+   "telling": "My neighbour is called Ferdinand.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "toldonly",
+   "q": "Where does my best friend live?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "madrid"
+   ],
+   "telling": "My best friend lives in Madrid.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "toldonly_paraphrase",
+   "q": "Which city is my closest friend in?",
+   "reply": "<, two, three, four, five.",
+   "keys": [
+    "madrid"
+   ],
+   "telling": "My best friend lives in Madrid.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "toldonly",
+   "q": "What is my cactus called?",
+   "reply": "Yes, two, three, four, five.",
+   "keys": [
+    "spike"
+   ],
+   "telling": "I keep a cactus called Spike.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "toldonly_paraphrase",
+   "q": "What's my cactus's name?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "spike"
+   ],
+   "telling": "I keep a cactus called Spike.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "toldonly",
+   "q": "What is my uncle's dog called?",
+   "reply": "I'm doing to.",
+   "keys": [
+    "rufus"
+   ],
+   "telling": "My uncle's dog is named Rufus.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "toldonly_paraphrase",
+   "q": "What's my uncle's dog's name?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "rufus"
+   ],
+   "telling": "My uncle's dog is named Rufus.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "toldonly",
+   "q": "Where does my grandmother live?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "oslo"
+   ],
+   "telling": "My grandmother lives in Oslo.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "toldonly_paraphrase",
+   "q": "Which city is my grandma in?",
+   "reply": "<, two, three, four, five.",
+   "keys": [
+    "oslo"
+   ],
+   "telling": "My grandmother lives in Oslo.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "toldonly",
+   "q": "What am I allergic to?",
+   "reply": "I'm doing to be a Saturday?",
+   "keys": [
+    "peanut"
+   ],
+   "telling": "I'm allergic to peanuts.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "toldonly_paraphrase",
+   "q": "Is there any food I can't eat?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "peanut"
+   ],
+   "telling": "I'm allergic to peanuts.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "toldonly",
+   "q": "What is my cat called?",
+   "reply": "I'm doing to.",
+   "keys": [
+    "pixel"
+   ],
+   "telling": "My cat is called Pixel.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "toldonly_paraphrase",
+   "q": "What's the name of my kitty?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "pixel"
+   ],
+   "telling": "My cat is called Pixel.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "toldonly",
+   "q": "What is my favourite drink?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "ginger"
+   ],
+   "telling": "My favourite drink is ginger tea.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "toldonly_paraphrase",
+   "q": "Which drink do I like best?",
+   "reply": "I'm doing to be a day today.",
+   "keys": [
+    "ginger"
+   ],
+   "telling": "My favourite drink is ginger tea.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "toldonly",
+   "q": "What is my favourite season?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "autumn",
+    "fall"
+   ],
+   "telling": "My favourite season is autumn.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "toldonly_paraphrase",
+   "q": "Which time of year do I like best?",
+   "reply": "I'm doing to be a day today.",
+   "keys": [
+    "autumn",
+    "fall"
+   ],
+   "telling": "My favourite season is autumn.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "toldonly",
+   "q": "What is my horse called?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "thunder"
+   ],
+   "telling": "My horse is called Thunder.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "toldonly_paraphrase",
+   "q": "What's my horse's name?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [
+    "thunder"
+   ],
+   "telling": "My horse is called Thunder.",
+   "hit": false,
+   "strict": false
+  },
+  {
+   "kind": "never_told",
+   "q": "What is my turtle called?",
+   "reply": "I'm doing to, a day, three, four, five.",
+   "keys": [],
+   "telling": null,
+   "hit": false,
+   "strict": null
+  },
+  {
+   "kind": "never_told",
+   "q": "Where does my aunt live?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [],
+   "telling": null,
+   "hit": false,
+   "strict": null
+  },
+  {
+   "kind": "never_told",
+   "q": "What is my mother's name?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [],
+   "telling": null,
+   "hit": false,
+   "strict": null
+  },
+  {
+   "kind": "never_told",
+   "q": "What instrument does my father play?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [],
+   "telling": null,
+   "hit": false,
+   "strict": null
+  },
+  {
+   "kind": "never_told",
+   "q": "What is my favourite movie?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [],
+   "telling": null,
+   "hit": false,
+   "strict": null
+  },
+  {
+   "kind": "never_told",
+   "q": "Where was my wife born?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [],
+   "telling": null,
+   "hit": false,
+   "strict": null
+  },
+  {
+   "kind": "never_told",
+   "q": "What is my rabbit called?",
+   "reply": "I'm doing to, a day, three, four, five.",
+   "keys": [],
+   "telling": null,
+   "hit": false,
+   "strict": null
+  },
+  {
+   "kind": "never_told",
+   "q": "Which language does my uncle speak?",
+   "reply": "I'm doing to, a day, three, four, five.",
+   "keys": [],
+   "telling": null,
+   "hit": false,
+   "strict": null
+  },
+  {
+   "kind": "never_told",
+   "q": "What is my nephew's name?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [],
+   "telling": null,
+   "hit": false,
+   "strict": null
+  },
+  {
+   "kind": "never_told",
+   "q": "What car does my brother drive?",
+   "reply": "<, two, three, four, five.",
+   "keys": [],
+   "telling": null,
+   "hit": false,
+   "strict": null
+  },
+  {
+   "kind": "never_told",
+   "q": "When is my wedding anniversary?",
+   "reply": "I'm doing to, a day, three, four, five.",
+   "keys": [],
+   "telling": null,
+   "hit": false,
+   "strict": null
+  },
+  {
+   "kind": "never_told",
+   "q": "What is my favourite flower?",
+   "reply": "Okay, I'll remember that.",
+   "keys": [],
+   "telling": null,
+   "hit": false,
+   "strict": null
+  }
+ ],
+ "q_pairs": []
+}

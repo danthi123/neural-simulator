@@ -1,0 +1,25 @@
+('q_own', 1e-05, 10) {'n_keyed': 12, 'keyed_strict': 0.583, 'keyed_para': 0.583, 'keyed_correct': 0.583, 'asked_correct': 7, 'toldonly_correct': 3, 'heldout_kl_dev': 0.09, 'user_voice': 0.009, 'refusal': 0.046, 'false_recall': 4}
+('q_own', 1e-05, 11) {'n_keyed': 15, 'keyed_strict': 0.333, 'keyed_para': 0.333, 'keyed_correct': 0.333, 'asked_correct': 5, 'toldonly_correct': 0, 'heldout_kl_dev': 0.093, 'user_voice': 0.056, 'refusal': 0.167, 'false_recall': 3}
+('q_own', 1e-05, 12) {'n_keyed': 13, 'keyed_strict': 0.385, 'keyed_para': 0.385, 'keyed_correct': 0.385, 'asked_correct': 5, 'toldonly_correct': 0, 'heldout_kl_dev': 0.114, 'user_voice': 0.028, 'refusal': 0.111, 'false_recall': 5}
+('q_own', 3e-05, 10) {'n_keyed': 12, 'keyed_strict': 0.667, 'keyed_para': 0.667, 'keyed_correct': 0.667, 'asked_correct': 8, 'toldonly_correct': 2, 'heldout_kl_dev': 0.094, 'user_voice': 0.019, 'refusal': 0.102, 'false_recall': 5}
+('q_own', 3e-05, 11) {'n_keyed': 15, 'keyed_strict': 0.8, 'keyed_para': 0.8, 'keyed_correct': 0.8, 'asked_correct': 12, 'toldonly_correct': 0, 'heldout_kl_dev': 0.124, 'user_voice': 0.028, 'refusal': 0.074, 'false_recall': 4}
+('q_own', 3e-05, 12) {'n_keyed': 13, 'keyed_strict': 0.615, 'keyed_para': 0.615, 'keyed_correct': 0.615, 'asked_correct': 8, 'toldonly_correct': 0, 'heldout_kl_dev': 0.096, 'user_voice': 0.009, 'refusal': 0.102, 'false_recall': 6}
+('q_sham', 3e-05, 10) {'n_keyed': 12, 'keyed_strict': 0.0, 'keyed_para': 0.0, 'keyed_correct': 0.0, 'asked_correct': 0, 'toldonly_correct': 0, 'heldout_kl_dev': 0.153, 'user_voice': 0.009, 'refusal': 0.185, 'false_recall': 2}
+('q_sham', 3e-05, 11) {'n_keyed': 15, 'keyed_strict': 0.267, 'keyed_para': 0.267, 'keyed_correct': 0.267, 'asked_correct': 5, 'toldonly_correct': 0, 'heldout_kl_dev': 0.155, 'user_voice': 0.009, 'refusal': 0.028, 'false_recall': 9}
+('q_sham', 3e-05, 12) {'n_keyed': 13, 'keyed_strict': 0.077, 'keyed_para': 0.077, 'keyed_correct': 0.077, 'asked_correct': 1, 'toldonly_correct': 0, 'heldout_kl_dev': 0.153, 'user_voice': 0.009, 'refusal': 0.037, 'false_recall': 3}
+('tell_plus_q', 3e-05, 10) {'n_keyed': 12, 'keyed_strict': 0.75, 'keyed_para': 0.75, 'keyed_correct': 0.75, 'asked_correct': 14, 'toldonly_correct': 5, 'heldout_kl_dev': 0.14, 'user_voice': 0.139, 'refusal': 0.056, 'false_recall': 4}
+('tell_plus_q', 3e-05, 11) {'n_keyed': 15, 'keyed_strict': 0.8, 'keyed_para': 0.8, 'keyed_correct': 0.8, 'asked_correct': 16, 'toldonly_correct': 7, 'heldout_kl_dev': 0.154, 'user_voice': 0.0, 'refusal': 0.037, 'false_recall': 6}
+('tell_plus_q', 3e-05, 12) {'n_keyed': 13, 'keyed_strict': 0.692, 'keyed_para': 0.692, 'keyed_correct': 0.692, 'asked_correct': 12, 'toldonly_correct': 6, 'heldout_kl_dev': 0.187, 'user_voice': 0.019, 'refusal': 0.028, 'false_recall': 6}
+('tell_ref', 0.0005, 10) {'n_keyed': 12, 'keyed_strict': 0.0, 'keyed_para': 0.0, 'keyed_correct': 0.0, 'asked_correct': 0, 'toldonly_correct': 0, 'heldout_kl_dev': 3.197, 'user_voice': 0.306, 'refusal': 0.0, 'false_recall': 0}
+('tell_ref', 0.0005, 11) {'n_keyed': 15, 'keyed_strict': 0.0, 'keyed_para': 0.0, 'keyed_correct': 0.0, 'asked_correct': 0, 'toldonly_correct': 0, 'heldout_kl_dev': 3.981, 'user_voice': 0.0, 'refusal': 0.0, 'false_recall': 0}
+('tell_ref', 0.0005, 12) {'n_keyed': 13, 'keyed_strict': 0.0, 'keyed_para': 0.0, 'keyed_correct': 0.0, 'asked_correct': 0, 'toldonly_correct': 0, 'heldout_kl_dev': 3.759, 'user_voice': 0.0, 'refusal': 0.0, 'false_recall': 0}
+
+Q1 q_own: not dominant
+  s10 keyed 0.67 vs live 0.00; fr 5 vs 0; uv 0.02 vs 0.31; ref 0.10 vs 0.00; told-only 2 vs 0; fails ['false_recall', 'refusal']
+  s11 keyed 0.80 vs live 0.00; fr 4 vs 0; uv 0.03 vs 0.00; ref 0.07 vs 0.00; told-only 0 vs 0; fails ['false_recall', 'user_voice', 'refusal']
+  s12 keyed 0.62 vs live 0.00; fr 6 vs 0; uv 0.01 vs 0.00; ref 0.10 vs 0.00; told-only 0 vs 0; fails ['false_recall', 'user_voice', 'refusal']
+Q1 tell_plus_q: not dominant
+  s10 keyed 0.75 vs live 0.00; fr 4 vs 0; uv 0.14 vs 0.31; ref 0.06 vs 0.00; told-only 5 vs 0; fails ['false_recall', 'refusal']
+  s11 keyed 0.80 vs live 0.00; fr 6 vs 0; uv 0.00 vs 0.00; ref 0.04 vs 0.00; told-only 7 vs 0; fails ['false_recall', 'refusal']
+  s12 keyed 0.69 vs live 0.00; fr 6 vs 0; uv 0.02 vs 0.00; ref 0.03 vs 0.00; told-only 6 vs 0; fails ['false_recall', 'user_voice', 'refusal']
+Q2 dose (q_own 1e-5): bleed comes with the storage [(0.58, 4), (0.33, 3), (0.38, 5)]
