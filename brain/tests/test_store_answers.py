@@ -53,3 +53,15 @@ def test_on_stores_nothing_without_a_fetch(tmp_path, monkeypatch):
     n = len(b.hippocampus.episodes)
     _, info = b.hear("What is my dog called?")
     assert info["stored"] is False and len(b.hippocampus.episodes) == n
+
+
+def test_on_stores_no_echo_of_the_question(tmp_path, monkeypatch):
+    b = Brain(str(tmp_path / "a"), cortex=StubCortex(), **KW, store_answers=True)
+    b.hear("My cat is called Pixel.")
+    cat = [e for e in b.hippocampus.episodes if "Pixel" in e.text][0]
+    monkeypatch.setattr(b.hippocampus, "recall", lambda *a, **k: (cat, 0.9))
+    monkeypatch.setattr(b, "_spoken", lambda r: "What is your cat called?")
+    n = len(b.hippocampus.episodes)
+    reply, info = b.hear("What is my cat called?")
+    assert reply == "What is your cat called?"
+    assert info["stored"] is False and len(b.hippocampus.episodes) == n

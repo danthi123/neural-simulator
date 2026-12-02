@@ -38,7 +38,7 @@ def seeded(seed):
 def live_day(home, cortex, facts, n_asked, seed, store_answers, layout="block", bkw=None):
     shutil.rmtree(home, ignore_errors=True)
     seeded(seed)
-    b = Brain(home, cortex=cortex, sleep_seed=seed, store_answers=store_answers, **(bkw or {}))
+    b = Brain(home, cortex=cortex, store_answers=store_answers, **{"sleep_seed": seed, **(bkw or {})})
     rows = []
     turns = [("tell", f) for f in facts] + [("ask", f) for f in facts[:n_asked]] if layout == "block" else \
         [x for i, f in enumerate(facts) for x in ([("tell", f), ("ask", f)] if i < n_asked else [("tell", f)])]
@@ -60,7 +60,7 @@ def night(home, cortex, seed, bkw=None):
     from brain.experiments.mix_night_screen import PROMPTS
     seeded(seed)
     t = time.time()
-    b = Brain(home, cortex=cortex, sleep_seed=seed, **(bkw or {}))
+    b = Brain(home, cortex=cortex, **{"sleep_seed": seed, **(bkw or {})})
     pc = b.cortex.plastic
     dev_p, _ = split_prompts(PROMPTS)
     drift = heldout_drift(pc, [s.float() for s in b.base], dev_p) if pc is not None else None
@@ -79,7 +79,7 @@ def probe(home, cortex, seed, facts, n_asked, hip_off, max_probe=0, bkw=None):
     out = []
     for kind, q, f in qs:
         seeded(seed)
-        b = Brain(home, cortex=cortex, sleep_on_restart=False, sleep_seed=seed, **(bkw or {}))
+        b = Brain(home, cortex=cortex, sleep_on_restart=False, **{"sleep_seed": seed, **(bkw or {})})
         b.set_lesions(hippocampus_off=hip_off)
         reply, info = b.hear(q)
         b.release()
@@ -121,14 +121,17 @@ def main(argv=None):
     ap.add_argument("--layout", choices=("block", "interleave"), default="block",
                     help="block: all tellings, then the questions; interleave: each asked fact's question right after its telling")
     ap.add_argument("--key", default=None, help="Brain(key=) for every Brain (S_all uses key_bar size); unset = the default")
+    ap.add_argument("--sleep-seed", type=int, default=None, help="Brain(sleep_seed=) for every Brain (default = --seed); "
+                    "the day's own seeding stays --seed, so only the night's draws change")
     ap.add_argument("--work", required=True, help="the brain home lives here (work/<arm>_s<seed>)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     t0 = time.time()
     cortex = Cortex(model_path=a.model, device=a.device)
     facts, n_asked = draw(a.seed, a.n_facts, a.n_asked)
-    home = os.path.join(a.work, f"{a.arm}_s{a.seed}")
-    bkw = {"key": a.key, "key_bar": "size"} if a.key else {}
+    ss = a.seed if a.sleep_seed is None else a.sleep_seed
+    bkw = {**({"key": a.key, "key_bar": "size"} if a.key else {}), "sleep_seed": ss}
+    home = os.path.join(a.work, f"{a.arm}_s{a.seed}" + ("" if ss == a.seed else f"_ns{ss}"))
     day_rows, n_eps = live_day(home, cortex, facts, n_asked, a.seed, a.arm == "on", a.layout, bkw)
     print("day", {"episodes": n_eps, "answers_stored": sum(r["stored"] == "answer" for r in day_rows)}, flush=True)
     nrec = night(home, cortex, a.seed, bkw)
@@ -139,7 +142,7 @@ def main(argv=None):
         routes[route] = {"summary": summary(day_rows, pr), "probes": pr}
         print(route, routes[route]["summary"], flush=True)
     out = {"seed": a.seed, "arm": a.arm, "model": a.model, "device": a.device, "n_facts": a.n_facts, "n_asked": n_asked,
-           "layout": a.layout, "key": a.key, "host": os.uname().nodename, "day": {"episodes": n_eps, "rows": day_rows}, "night": nrec, "routes": routes,
+           "layout": a.layout, "key": a.key, "sleep_seed": ss, "host": os.uname().nodename, "day": {"episodes": n_eps, "rows": day_rows}, "night": nrec, "routes": routes,
            "elapsed_s": round(time.time() - t0, 1)}
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     with open(a.out, "w") as f:

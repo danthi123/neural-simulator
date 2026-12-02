@@ -660,7 +660,7 @@ class Brain:
                                    contrast=self.speaker_contrast)
             info["stored"] = True
         elif self.store_answers and self.hippocampus.enabled and ep is not None and not ep.permanent \
-                and reply.strip() and not _is_copy(reply, [ep.text]):
+                and reply.strip() and not _is_copy(reply, [ep.text, text]):
             self.hippocampus.store(self.cortex, self.base, f"{text}\n\nAssistant: {reply.strip()}", speaker="User")
             info["stored"] = "answer"
         self.meta["turns"] += 1
