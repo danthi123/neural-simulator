@@ -16,8 +16,9 @@
   by the letter "anything else" (DOSE-LEAD 0/3, DEAD 0/3). Replaying only unlearned episodes makes a recency attractor
   (s11 "I water my tomatoes every evening.", s12 "Nova."; KL is blind to it: always read probe collapse beside KL).
   Dose explains part of drift only (cut arms 0.48-0.80x B). HALF (240 steps) best on 3 dev seeds (KL and H-off recall), plumbing.
-  `replay_release` stays OFF. **NEXT:** pre-state, then measure within one night KL after k steps (0/8/32/120/480) on a
-  learned store + adapter update norm per step (fresh Adam, no warmup each night, `brain/sleep.py:35`). 12-14 row undecided.
+  `replay_release` stays OFF. **RUNNING night_trace** (`brain/research/2026-12-02-night-trace.md`, pre-stated KICK/STEADY):
+  Brain(sleep_trace=) B x seeds 10-12, 4 nights, AWS 3x g5 via `_scratch/trace_aws.sh` (results `_scratch/brainv2/aws/<batch>/`,
+  state `research/queue/.aws_brain_2026-12-02-trace-*`). 0.1B smoke: trace end = lang_guard KL exactly. 12-14 row undecided.
 - **3090:** LGG released it 12-02; owner told LGG to re-plan itself (SN4 design, CPU); it messages before a 1-3 GPU-h check.
 - **12-12 GATE: MISSED, called early 12-02** (owner delegated 12-02: "Follow your best judgement on all those").
   Recorded in ARCHITECTURE section 4; gradient sleep stays the scaffold; early-2027-01 row dropped; board #287 -> 2027-03-31.
