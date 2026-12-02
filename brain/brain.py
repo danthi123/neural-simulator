@@ -235,7 +235,7 @@ class Brain:
                  replay_priority: str | None = None, keep_bank: str | None = None,
                  recall_skip_permanent: bool = False, replay_strengthen: float | None = None,
                  strength_setpoint: float | None = None, store_answers: bool = False,
-                 replay_release: str | None = None):
+                 replay_release: str | None = None, sleep_trace: tuple | None = None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -422,6 +422,15 @@ class Brain:
             raise ValueError("replay_release and replay_priority cannot both be on")
         self.replay_release = replay_release
         self.last_release_record = None
+        # sleep_trace (measurement, default OFF = None): steps of each night at which the held-out KL (the --lang-guard
+        # set), the keep-set KL (ORDINARY) and the adapter norm are read; plus every step's update norm. Read-only, no RNG
+        # (brain/research/2026-12-02-night-trace.md). Not saved in the home.
+        if sleep_trace is not None:
+            sleep_trace = tuple(sorted({int(k) for k in sleep_trace}))
+            if not sleep_trace or sleep_trace[0] < 0:
+                raise ValueError("sleep_trace must be a non-empty set of steps >= 0")
+        self.sleep_trace = sleep_trace
+        self.last_sleep_trace = None
         self.speaker_contrast = float(speaker_contrast)
         self.self_completion = bool(self_completion)
         if self_key not in ("exchange", "question"):
@@ -962,11 +971,19 @@ class Brain:
                     pairs.append((t, frame_turn_positions(ids, pipe.decode, KEEP_BANK_FRAME), len(ids)))
                 generic = [(t, pos) for t, pos, _ in pairs]
                 kept_share = sum(len(pos) for _, pos, _ in pairs) / max(sum(n for _, _, n in pairs), 1)
+        trace = None
+        if self.sleep_trace is not None:
+            from brain.eval.life_langguard import measure
+            t_out = {"night": self.meta.get("sleeps", 0) + 1, "steps": n_steps}
+            trace = (self.sleep_trace, lambda: {"heldout_kl": measure(self.cortex, base)["kl"],
+                                                "keep_kl": measure(self.cortex, base, ORDINARY)["kl"],
+                                                "adapter_norm": plastic.adapter_norm()}, t_out)
+            self.last_sleep_trace = t_out
         with torch.random.fork_rng(devices=[]):
             losses = replay_into_cortex(plastic, base, eps, generic, steps=n_steps,
                                         lr=self.sleep_cfg["lr"], kl_weight=self.sleep_cfg["kl_weight"],
                                         seed=self.sleep_seed + self.meta.get("sleeps", 0),
-                                        log=self.sleep_log, guard=guard)
+                                        log=self.sleep_log, guard=guard, trace=trace)
         for prm in plastic.parameters():
             prm.grad = None
         if self.replay_strengthen is not None or self.strength_setpoint is not None:   # reachable strength (no RNG drawn)

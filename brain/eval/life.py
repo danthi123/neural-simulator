@@ -520,6 +520,8 @@ def live_day(home: str, cortex, day: dict, ledger: dict, sim: SimClock, seed: in
         info["replay_priority"] = rp
     if brain_kw.get("replay_release") is not None and getattr(b, "last_release_record", None):
         info["replay_release"] = b.last_release_record
+    if brain_kw.get("sleep_trace") is not None and getattr(b, "last_sleep_trace", None):
+        info["sleep_trace"] = b.last_sleep_trace
     if brain_kw.get("keep_bank") is not None and getattr(b, "last_keep_record", None):
         info["keep_bank"] = b.last_keep_record
         if "kept_pos_share" in b.last_keep_record:   # K-P-U only (prereg 2026-11-23-kp-identity section 1)
@@ -545,6 +547,8 @@ def night_after_cut(home, cortex, day_no, sim, seed, brain_kw, weekend=False, le
         out["replay_priority"] = rp
     if brain_kw.get("replay_release") is not None and getattr(b, "last_release_record", None):
         out["replay_release"] = b.last_release_record
+    if brain_kw.get("sleep_trace") is not None and getattr(b, "last_sleep_trace", None):
+        out["sleep_trace"] = b.last_sleep_trace
     if brain_kw.get("keep_bank") is not None and getattr(b, "last_keep_record", None):
         out["keep_bank"] = b.last_keep_record
         if "kept_pos_share" in b.last_keep_record:   # K-P-U only (prereg 2026-11-23-kp-identity section 1)
@@ -1238,6 +1242,9 @@ def main(argv=None, cortex: Cortex | None = None, brain_kw: dict | None = None):
     ap.add_argument("--replay-release", default=None, choices=("labile", "random"),
                     help="Brain(replay_release=...): replay only what the cortex does not yet predict, steps x labile share; "
                          "random = the same count and steps on a random subset (explore_release 12-02)")
+    ap.add_argument("--sleep-trace", default=None,
+                    help="Brain(sleep_trace=...): comma-separated night steps at which held-out KL, keep-set KL and the "
+                         "adapter norm are read, plus every step's update norm (a measurement; night-trace 12-02)")
     ap.add_argument("--sleep-steps", type=int, default=None, help="Brain(sleep_steps=N): a fixed night dose (dose control)")
     ap.add_argument("--downscale-factors", default=None, choices=("B", "AB"), help="M-scale-3 variant: AB = sqrt(g) on A and B")
     ap.add_argument("--downscale-when", default=None, choices=("before", "end"), help="M-scale-E: end = the cut after replay")
@@ -1275,6 +1282,8 @@ def main(argv=None, cortex: Cortex | None = None, brain_kw: dict | None = None):
         kw["rank"] = a.rank
     if a.replay_release:
         kw["replay_release"] = a.replay_release
+    if a.sleep_trace:
+        kw["sleep_trace"] = tuple(int(x) for x in a.sleep_trace.split(","))
     if a.sleep_steps is not None:
         kw["sleep_steps"] = a.sleep_steps
     if a.downscale_factors:

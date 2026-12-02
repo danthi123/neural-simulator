@@ -1,0 +1,2 @@
+# night_trace (brain/research/2026-12-02-night-trace.md), seed 11, default brain with the within-night trace
+trace_B_s11 brain.eval.life --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --seed 11 --days 4 --split dev --full-probe-nights 4 --lang-guard --sleep-trace 0,1,2,4,8,16,32,64,128,240 --homes ../work/trace_B_s11

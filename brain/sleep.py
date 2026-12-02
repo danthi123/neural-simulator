@@ -18,7 +18,7 @@ def _ids(cortex, text):
 
 
 def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weight=1.0, seed=0, log=None, guard=(),
-          guard_weight=None):
+          guard_weight=None, trace=None):
     """episodes: list of (text, strength). generic: ordinary conversation texts. guard (default empty = off): extra
     texts held to the pretrained cortex by a SECOND KL term each step (the near-miss guard, brain/near_miss.py), weight
     guard_weight (None = kl_weight). With no guard the loop is unchanged. A guard item may be a (prefix, reply) pair:
@@ -28,6 +28,9 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
     positions that predict the reply. A `generic` item may be a str (unchanged path) or a (text, positions) pair (K-P-U,
     Brain(keep_bank="prior_u")): then the keep KL is indexed by `positions` (logit rows of the text) on both the
     reference and the student, and batchmean runs over the kept positions only. Replay RNG unchanged.
+    trace (default None = off, the loop unchanged): (at, fn, out). Before the update of every step k in `at`, and once
+    after the last step (k = steps), out["points"] gets {"step": k, **fn()}; fn must be read-only and draw no RNG.
+    out["upd"] gets the L2 norm of every step's parameter change (a measurement only: brain/research/2026-12-02-night-trace.md).
     Returns the per-step losses."""
     rng = random.Random(seed)
     torch.manual_seed(seed)
@@ -58,9 +61,18 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
             g_from.append(k)
     plastic.enabled = True
     gw = kl_weight if guard_weight is None else guard_weight
+    if trace is not None:
+        t_at, t_fn, t_out = set(trace[0]), trace[1], trace[2]
+        t_out.setdefault("points", [])
+        t_out.setdefault("upd", [])
+        t_params = [p for p in plastic.parameters() if p.requires_grad]
     grng = random.Random(seed + 7919)
     losses = []
     for step in range(steps):
+        if trace is not None and step in t_at:
+            with torch.no_grad():
+                t_out["points"].append({"step": step, **t_fn()})
+            plastic.enabled = True
         text, _ = rng.choices(episodes, weights=weights)[0]
         ids = _ids(c, text)
         logits, _ = plastic(ids, base_state)
@@ -81,8 +93,17 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
             loss = loss + gw * near
         opt.zero_grad()
         loss.backward()
+        if trace is not None:
+            t_before = [q.detach().clone() for q in t_params]
         opt.step()
+        if trace is not None:
+            with torch.no_grad():
+                t_out["upd"].append(float(sum(((q - b0).float() ** 2).sum() for q, b0 in zip(t_params, t_before)) ** 0.5))
         losses.append((float(replay), float(keep)))
         if log and step % 20 == 0:
             log(f"sleep step {step}: replay {float(replay):.3f} keep {float(keep):.4f}")
+    if trace is not None:
+        with torch.no_grad():
+            t_out["points"].append({"step": steps, **t_fn()})
+        plastic.enabled = True
     return losses
