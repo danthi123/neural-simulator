@@ -227,7 +227,7 @@ class Brain:
                  downscale_factors: str = "B", downscale_when: str = "before",
                  replay_priority: str | None = None, keep_bank: str | None = None,
                  recall_skip_permanent: bool = False, replay_strengthen: float | None = None,
-                 strength_setpoint: float | None = None):
+                 strength_setpoint: float | None = None, store_answers: bool = False):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -399,6 +399,11 @@ class Brain:
         if episode not in ("tell", "lived", "lived_key"):
             raise ValueError(f"episode must be 'tell', 'lived' or 'lived_key', not {episode!r}")
         self.episode_format = episode
+        # store_answers (switch, default OFF = unchanged: only tellings are stored). On: a question turn whose
+        # hippocampal recall fetched a lived (non-permanent) episode, and whose reply is not a copy of it, is stored as
+        # the exchange "<question>\n\nAssistant: <reply>", the form self-knowledge already lives in (_grow_self), so the
+        # night replays the brain's own retrieved answers (brain/research/2026-12-01-qkey-read.md: the q night).
+        self.store_answers = bool(store_answers)
         self.speaker_contrast = float(speaker_contrast)
         self.self_completion = bool(self_completion)
         if self_key not in ("exchange", "question"):
@@ -654,6 +659,10 @@ class Brain:
                                    speaker="User", key_text=text if lived and self.episode_format == "lived_key" else None,
                                    contrast=self.speaker_contrast)
             info["stored"] = True
+        elif self.store_answers and self.hippocampus.enabled and ep is not None and not ep.permanent \
+                and reply.strip() and not _is_copy(reply, [ep.text]):
+            self.hippocampus.store(self.cortex, self.base, f"{text}\n\nAssistant: {reply.strip()}", speaker="User")
+            info["stored"] = "answer"
         self.meta["turns"] += 1
         if self.arousal is not None:
             info["arousal"] = self.arousal.readout()
