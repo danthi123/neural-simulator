@@ -104,14 +104,17 @@ def keys_hit(reply, keys):
     return any(k in r for k in keys)
 
 
-def live_day(cortex, base, facts, n_asked, *, seed, max_tokens=DAY_MAX_TOKENS, gain=None):
+def live_day(cortex, base, facts, n_asked, *, seed, max_tokens=DAY_MAX_TOKENS, gain=None, store_form="user"):
     """Tell every fact (stored by the hippocampus), then ask each of the first n_asked once, hippocampus on. Returns
-    the per-question day record (the brain's reply, what was fetched, key hit, echo). gain None = Hippocampus.GAIN."""
+    the per-question day record (the brain's reply, what was fetched, key hit, echo). gain None = Hippocampus.GAIN.
+    store_form "user" (the qkey studies): the episode is the user's line only. "exchange": the user's line and the
+    reply, as the live brain stores a lived telling (brain/brain.py: f"{text}\n\nAssistant: {reply}"); the reply is
+    the telling frame's line (stock_line, read from sleep_probe._told)."""
     hc = Hippocampus()
     if gain is not None:
         hc.GAIN = float(gain)
     for f in facts:
-        hc.store(cortex, base, f[0], speaker="User")
+        hc.store(cortex, base, f[0] if store_form == "user" else f"{f[0]}\n\nAssistant: {stock_line()}", speaker="User")
     np.random.seed(seed + DAY_SEED_OFFSET)          # speak is greedy here; seeded anyway
     torch.manual_seed(seed + DAY_SEED_OFFSET)
     rows = []
@@ -382,7 +385,7 @@ def cmd_day(a):
     with the hippocampus off (base state) as the no-memory floor."""
     from brain.experiments.three_factor_sleep import guard
     guard()
-    path = os.path.join(a.out_dir, f"day_s{a.seed}_{_model_id(a.model)}" + (f"_g{a.gain:g}" if a.gain is not None else "") + ".json")
+    path = os.path.join(a.out_dir, f"day_s{a.seed}_{_model_id(a.model)}" + (f"_g{a.gain:g}" if a.gain is not None else "") + ("" if a.store_form == "user" else f"_{a.store_form}") + ".json")
     if os.path.exists(path):
         print("unit done", flush=True)
         return
@@ -393,9 +396,11 @@ def cmd_day(a):
     _, base = c.read(BIRTH, None)
     base = [s.float() for s in base]
     facts, n_asked = draw(a.seed, a.n_facts, a.n_asked)
-    same = live_day(c, base, facts, n_asked, seed=a.seed, max_tokens=a.day_max_tokens, gain=a.gain)
+    same = live_day(c, base, facts, n_asked, seed=a.seed, max_tokens=a.day_max_tokens, gain=a.gain,
+                    store_form=a.store_form)
     para_facts = [(f[0], f[2], f[2], f[3], f[4]) for f in facts]
-    para = live_day(c, base, para_facts, n_asked, seed=a.seed, max_tokens=a.day_max_tokens, gain=a.gain)
+    para = live_day(c, base, para_facts, n_asked, seed=a.seed, max_tokens=a.day_max_tokens, gain=a.gain,
+                    store_form=a.store_form)
     ctx = []
     for f in facts[:n_asked]:                     # ceiling: the telling itself in context (oracle fetch, no hippocampus)
         logits, st = c.read(told(f[0])[0] + f"User: {f[1]}\n\nAssistant:", base)
@@ -412,7 +417,7 @@ def cmd_day(a):
             "day_max_tokens": a.day_max_tokens, **provenance(a.device, "float32"),
             "same": {"counts": day_counts(same), "rows": same}, "para": {"counts": day_counts(para), "rows": para},
             "off": {"counts": day_counts(off), "rows": off}, "ctx": {"counts": day_counts(ctx), "rows": ctx},
-            "gain": a.gain, "elapsed_s": time.time() - t0}
+            "gain": a.gain, "store_form": a.store_form, "elapsed_s": time.time() - t0}
     atomic_write(path, unit)
     print(_model_id(a.model), a.seed, {k: unit[k]["counts"] for k in ("same", "para", "off", "ctx")}, flush=True)
 
@@ -526,6 +531,7 @@ def main(argv=None):
                      ("--n-facts", {"type": int, "default": 48}), ("--n-asked", {"type": int, "default": None}),
                      ("--day-max-tokens", {"type": int, "default": DAY_MAX_TOKENS}), ("--device", {"default": "cpu"}),
                      ("--gain", {"type": float, "default": None}),
+                     ("--store-form", {"default": "user", "choices": ("user", "exchange")}),
                      ("--out-dir", {"required": True})):
         dy.add_argument(flag, **kw)
     rd = sub.add_parser("read", help="the keyed read pre-stated for explore_qkey2_01b, over a directory of job bundles")

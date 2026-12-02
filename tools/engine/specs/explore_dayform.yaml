@@ -1,0 +1,33 @@
+# EXPLORE (tools/engine/core.py status EXPLORE): a fast map; never chains. Follow-up to explore_daygain_15b.
+# explore_daygain_15b read: telling-in-context ceiling 25-28 of 36 correct at 1.5B, but no reinstatement gain (1/2/4/6)
+# gets above 4 (gain 1: user voice "My horse is called Thunder."; gain 4: topic talk "Bristol is a city in England.").
+# PLUMBING FOUND before any mechanism: the qkey/day harness stored each episode as the user's line only, while the live
+# brain stores a lived telling as the whole exchange (brain/brain.py: f"{text}\n\nAssistant: {reply}"). Every day number
+# so far (qkey 01b/qkey2, dayscale, daygain) used the non-production form. This map reruns the day with
+# --store-form exchange (reply = the telling frame's line "Okay, I'll remember that.", the same text the ctx ceiling holds).
+# PRE-STATED READ (written before any job ran):
+# - FORM FIX: some 1.5B exchange cell has same_correct >= 12 of 36 on all 3 seeds -> the day wall was the harness's storage
+#   form; the qkey comparison is rerun with exchange storage at 1.5B (and 0.1B if its exchange cells also reach 12).
+# - WALL STANDS: no 1.5B exchange cell reaches 12 -> reinstatement carries the word, not the proposition, in the
+#   production form too; next: mechanism design for what reinstatement carries (literature novelty check first).
+# - Ceiling (ctx) and floor (off) are re-measured in every job; ctx below 24 on any 1.5B seed -> hand-read, no read.
+name: explore_dayform
+question: "Does the live brain's episode form (the whole exchange) let the day speak correct answers from reinstated episodes, where the user-line form did not?"
+status: EXPLORE
+module: explore_dayscale.py
+model: rwkv7-g1l-1.5b-20261031-ctx34304.pth
+smoke: {seed: 10, params: "--store-form exchange --gain 4 --n-asked 2"}
+cmd: >-
+  D=$HOME/brain-lane/engine/data/explore_dayform/{commit}/{job}; mkdir -p $D &&
+  "$PY" -u -m brain.experiments.qkey_sleep day --model {model} --seed {seed} --device {device} {params}
+  --out-dir $D > $D/run.log 2>&1 && "$PY" -m tools.engine.bundle $D {out} --glob '*.json'
+grid:
+  ex15_g1: "--store-form exchange --gain 1 --n-asked 36"
+  ex15_g2: "--store-form exchange --gain 2 --n-asked 36"
+  ex15_g4: "--store-form exchange --gain 4 --n-asked 36"
+  ex01_g1: "--model $HOME/brain-lane/models/rwkv7-g1d-0.1b-20260129-ctx8192.pth --store-form exchange --gain 1 --n-asked 36"
+  ex01_g4: "--model $HOME/brain-lane/models/rwkv7-g1d-0.1b-20260129-ctx8192.pth --store-form exchange --gain 4 --n-asked 36"
+seeds: [10, 11, 12]
+memory_gb: 13
+minutes_per_job: 10
+requires: [brain-lane/models/rwkv7-g1l-1.5b-20261031-ctx34304.pth, brain-lane/models/rwkv7-g1d-0.1b-20260129-ctx8192.pth]

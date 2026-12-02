@@ -272,3 +272,18 @@ def test_dayscale_spec_renders(monkeypatch):
         a = got.pop("a")
         want = {"m01b": "0.1b", "m04b": "0.4b", "m15b": "1.5b", "smoke": "1.5b"}[name.split("_s")[0] if name != "smoke" else "smoke"]
         assert want in a.model and a.seed == seed, name
+
+
+def test_exchange_store_form_holds_the_reply(monkeypatch):
+    seen = []
+    from brain.hippocampus import Hippocampus
+    real = Hippocampus.store
+    monkeypatch.setattr(Hippocampus, "store", lambda self, c, b, text, **kw: seen.append(text) or real(self, c, b, text, **kw))
+    c = _SCortex()
+    base = _st(_pc())
+    facts, _ = Q.draw(10, 4, 2)
+    Q.live_day(c, base, facts, 2, seed=10, max_tokens=2, store_form="exchange")
+    assert seen == [f"{f[0]}\n\nAssistant: Okay, I'll remember that." for f in facts]
+    seen.clear()
+    Q.live_day(c, base, facts, 2, seed=10, max_tokens=2)
+    assert seen == [f[0] for f in facts]
