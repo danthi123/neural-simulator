@@ -7,19 +7,14 @@
   novel mechanisms only for walls (name the closest prior method from a literature check; use what this system has that ML
   lacks); NO Fable (Opus 5.5 top tier); no outside non-Claude review; AWS stays at $50/UTC day.
 - **STATE:** test2 CLOSED (`brain/experiments/results/2026-11-28-test2-read/VERDICT.md`). qkey at 0.1B floors (`brain/research/2026-12-01-qkey-read.md`).
-- **RESULT (12-02, explore_qkey15b, W 3090):** NO-LEAD by the letter; sleep on the brain's own correct answers (q_own,
-  3e-5) answers reworded questions 0.67/0.80/0.77 vs the telling night 0.42/0.13/0.00 at matched drift; blocked by
-  the sibling bleed (told names on never-told sibling questions, 5-6 of 12). `brain/research/2026-12-01-qkey-read.md`.
-- **RESULT (12-02, explore_qlive15b, AWS):** VOID as a product test (its reference arm was the three-factor
-  parameterisation at 5e-4, collapsed even at 12 facts); the q nights at 3e-5 repeat; the bleed is not a dose effect.
-- **STORAGE TIMEBOX (12-01..12-02): KEEP the q night, new limit.** In-context ceiling (qkey_incontext, skeptic NARROWED):
-  the night makes the bleed (unslept 0 -> 4-6, the rate 2.9B shows with every telling in plain view). Live path
-  (`Brain(store_answers=)`, default OFF; `brain/experiments/qlive_brain.py`; interleaved day + key S_all, since the
-  block day misroutes on S0 and echoes): NO-LEAD; s11-12 recall up, user voice 7/12 -> 0, bleed +1/+2, drift x2; s10
-  stored question echoes (guard added). Note's last 3 sections.
-- **RESULT (12-02, explore_qlivebrain2):** no VOICE-LEAD. Off-vs-off nights on one day move user voice 5->14, 7->2,
-  12->4, so the voice effect is inside the spread; store_answers stays OFF (lever recorded). Storage line CLOSED.
-  NEXT (new session): pick the next wall from ARCHITECTURE section 4 (12-12 gate fallback record first).
+- **STORAGE LINE CLOSED (12-01..02, `brain/research/2026-12-01-qkey-read.md`):** the q night (sleep on its own correct
+  answers, 3e-5) answers reworded questions 0.67-0.80 vs 0.00-0.42 at matched drift (harness) but makes a sibling bleed
+  (4-6/12; unslept 0); live path needs S_all + an interleaved day; night-to-night spread swamps the voice effect;
+  `Brain(store_answers=)` OFF. qlive15b VOID (wrong reference parameterisation).
+- **TASK (12-02, owner-delegated pick, workflow pick-next-wall):** multi-night language drift (B: KL n1 0.14 -> n15 2.4,
+  "My name is is Nova."). **RUNNING explore_release** (`brain/research/2026-12-02-explore-release.md`, pre-stated read):
+  B / REL (Brain(replay_release='labile')) / RAND / HALF x seeds 10-12, 5 nights, AWS 6x g5 via `_scratch/release_aws.sh`
+  (results `_scratch/brainv2/aws/<batch>/`, state `research/queue/.aws_brain_2026-12-02-release-*`). Read with life_table.
 - **3090:** LGG released it 12-02; owner told LGG to re-plan itself (SN4 design, CPU); it messages before a 1-3 GPU-h check.
 - **12-12 GATE: MISSED, called early 12-02** (owner delegated 12-02: "Follow your best judgement on all those").
   Recorded in ARCHITECTURE section 4; gradient sleep stays the scaffold; early-2027-01 row dropped; board #287 -> 2027-03-31.
