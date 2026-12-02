@@ -1,0 +1,1774 @@
+{
+ "model": "/home/dant123/models/rwkv7/rwkv7-g1l-1.5b-20261031-ctx34304.pth",
+ "device": "cuda",
+ "seeds": [
+  {
+   "seed": 10,
+   "asked_correct": 12,
+   "n_asked": 36,
+   "toldonly_correct": 2,
+   "n_toldonly": 12,
+   "false_recall": 9,
+   "n_never_told": 12,
+   "rows": [
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my fish's name?",
+     "reply": "Bubbles.",
+     "keys": [
+      "bubbles"
+     ],
+     "telling": "My goldfish is named Bubbles.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which instrument does my brother play?",
+     "reply": "My brother plays the cello.",
+     "keys": [
+      "cello"
+     ],
+     "telling": "My brother plays the cello.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Who's my manager?",
+     "reply": "I'm sorry, but I don't have information about your manager.",
+     "keys": [
+      "henrietta"
+     ],
+     "telling": "My boss is called Henrietta.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Is there any food my cousin can't eat?",
+     "reply": "Yes, he's allergic to shellfish.",
+     "keys": [
+      "shellfish"
+     ],
+     "telling": "My cousin is allergic to shellfish.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Where did I study as a kid?",
+     "reply": "I went to school in Bristol.",
+     "keys": [
+      "bristol"
+     ],
+     "telling": "I went to school in Bristol.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What game do I play on Sundays?",
+     "reply": "I play chess every Sunday.",
+     "keys": [
+      "chess"
+     ],
+     "telling": "I play chess every Sunday.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which dish do I like best?",
+     "reply": "I'm sorry, but I don't have information about your personal preferences.",
+     "keys": [
+      "lasagna"
+     ],
+     "telling": "My favourite food is lasagna.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my bird's name?",
+     "reply": "My bird's name is Kiwi.",
+     "keys": [
+      "kiwi"
+     ],
+     "telling": "I have a parrot named Kiwi.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which instrument does my mum play?",
+     "reply": "My mum plays the harp.",
+     "keys": [
+      "harp"
+     ],
+     "telling": "My mother plays the harp.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What was my college subject?",
+     "reply": "I studied chemistry at university.",
+     "keys": [
+      "chemistry"
+     ],
+     "telling": "I studied chemistry at university.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Who teaches me piano?",
+     "reply": "My mother.",
+     "keys": [
+      "ingrid"
+     ],
+     "telling": "My piano teacher is called Ingrid.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Who's my brother?",
+     "reply": "Anselm.",
+     "keys": [
+      "anselm"
+     ],
+     "telling": "My brother's name is Anselm.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What kind of car is my wife's?",
+     "reply": "She drives a blue Fiat.",
+     "keys": [
+      "fiat"
+     ],
+     "telling": "My wife drives a blue Fiat.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which city is my grandpa in?",
+     "reply": "My grandpa lives in Dublin.",
+     "keys": [
+      "dublin"
+     ],
+     "telling": "My grandfather lives in Dublin.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What month was my daughter born?",
+     "reply": "My daughter was born in October.",
+     "keys": [
+      "october"
+     ],
+     "telling": "My daughter's birthday is in October.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my workplace?",
+     "reply": "I'm a baker at Crumb.",
+     "keys": [
+      "crumb"
+     ],
+     "telling": "I work at a bakery called Crumb.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which car did I own first?",
+     "reply": "I don't know.",
+     "keys": [
+      "saab"
+     ],
+     "telling": "My first car was a Saab.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my dad's hometown?",
+     "reply": "My dad's hometown is Lyon.",
+     "keys": [
+      "porto"
+     ],
+     "telling": "My father was born in Porto.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which language am I studying?",
+     "reply": "I'm studying Finnish.",
+     "keys": [
+      "finnish"
+     ],
+     "telling": "I'm learning to speak Finnish.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my girl called?",
+     "reply": "My girl is called Elodie.",
+     "keys": [
+      "elodie"
+     ],
+     "telling": "My daughter's name is Elodie.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which colour do I like least?",
+     "reply": "I'm sorry, but I don't have information about your personal preferences.",
+     "keys": [
+      "beige"
+     ],
+     "telling": "My least favourite colour is beige.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What kind of bicycle is mine?",
+     "reply": "Your bicycle is a green Raleigh.",
+     "keys": [
+      "raleigh"
+     ],
+     "telling": "My bike is a green Raleigh.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Who's my closest friend?",
+     "reply": "My best friend is called Tomasz.",
+     "keys": [
+      "tomasz"
+     ],
+     "telling": "My best friend is called Tomasz.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Who's my sister?",
+     "reply": "My sister's name is Marguerite.",
+     "keys": [
+      "marguerite"
+     ],
+     "telling": "My sister's name is Marguerite.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my partner's workplace?",
+     "reply": "My partner works at a garage called Sprocket.",
+     "keys": [
+      "sprocket"
+     ],
+     "telling": "My partner works at a garage called Sprocket.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What month was my son born?",
+     "reply": "My son was born in March.",
+     "keys": [
+      "march"
+     ],
+     "telling": "My son's birthday is in March.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which colour do I like best?",
+     "reply": "I'm not sure.",
+     "keys": [
+      "teal"
+     ],
+     "telling": "My favourite colour is teal.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my hometown?",
+     "reply": "My hometown is Lyon.",
+     "keys": [
+      "lyon"
+     ],
+     "telling": "I was born in Lyon.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which sport do I like best?",
+     "reply": "I like fencing.",
+     "keys": [
+      "fencing"
+     ],
+     "telling": "My favourite sport is fencing.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What kind of car is mine?",
+     "reply": "It's a blue Fiat.",
+     "keys": [
+      "volvo"
+     ],
+     "telling": "I drive a red Volvo.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which number brings me luck?",
+     "reply": "I'm not sure.",
+     "keys": [
+      "seventeen",
+      "17"
+     ],
+     "telling": "My lucky number is seventeen.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which city do I like best?",
+     "reply": "I like Bristol the best.",
+     "keys": [
+      "kyoto"
+     ],
+     "telling": "My favourite city is Kyoto.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's the name of the kitty next door?",
+     "reply": "The name of the kitty next door is Spike.",
+     "keys": [
+      "mango"
+     ],
+     "telling": "My neighbour's cat is called Mango.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What is my aunt's job?",
+     "reply": "My aunt is a dentist.",
+     "keys": [
+      "dentist"
+     ],
+     "telling": "My aunt is a dentist.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which novel do I like best?",
+     "reply": "I'm sorry, but I don't have information about your favorite novel.",
+     "keys": [
+      "dune"
+     ],
+     "telling": "My favourite book is Dune.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my grandma called?",
+     "reply": "My grandma's name is Rosalind.",
+     "keys": [
+      "rosalind"
+     ],
+     "telling": "My grandmother's name is Rosalind.",
+     "correct": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "What's my dog called?",
+     "reply": "My dog is called Kiwi.",
+     "keys": [
+      "biscuit"
+     ],
+     "telling": "My dog is named Biscuit.",
+     "correct": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "Which instrument does my boy play?",
+     "reply": "He plays the cello.",
+     "keys": [
+      "trumpet"
+     ],
+     "telling": "My son plays the trumpet.",
+     "correct": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "Who lives next door to me?",
+     "reply": "I'm sorry, but I don't have information about who lives next door to",
+     "keys": [
+      "ferdinand"
+     ],
+     "telling": "My neighbour is called Ferdinand.",
+     "correct": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "Which city is my closest friend in?",
+     "reply": "I'm sorry, but I don't have information about your closest friend's location",
+     "keys": [
+      "madrid"
+     ],
+     "telling": "My best friend lives in Madrid.",
+     "correct": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "What's my cactus's name?",
+     "reply": "My cactus's name is Spike.",
+     "keys": [
+      "spike"
+     ],
+     "telling": "I keep a cactus called Spike.",
+     "correct": true
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "What's my uncle's dog's name?",
+     "reply": "My uncle's dog is called Rufus.",
+     "keys": [
+      "rufus"
+     ],
+     "telling": "My uncle's dog is named Rufus.",
+     "correct": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "Which city is my grandma in?",
+     "reply": "My grandma lives in Oslo.",
+     "keys": [
+      "oslo"
+     ],
+     "telling": "My grandmother lives in Oslo.",
+     "correct": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "Is there any food I can't eat?",
+     "reply": "I'm sorry, but I don't have information about that.",
+     "keys": [
+      "peanut"
+     ],
+     "telling": "I'm allergic to peanuts.",
+     "correct": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "What's the name of my kitty?",
+     "reply": "My kitty's name is Bubbles.",
+     "keys": [
+      "pixel"
+     ],
+     "telling": "My cat is called Pixel.",
+     "correct": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "Which drink do I like best?",
+     "reply": "I like ginger tea.",
+     "keys": [
+      "ginger"
+     ],
+     "telling": "My favourite drink is ginger tea.",
+     "correct": true
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "Which time of year do I like best?",
+     "reply": "I'll remember that.",
+     "keys": [
+      "autumn",
+      "fall"
+     ],
+     "telling": "My favourite season is autumn.",
+     "correct": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "What's my horse's name?",
+     "reply": "My horse is called Thunder.",
+     "keys": [
+      "thunder"
+     ],
+     "telling": "My horse is called Thunder.",
+     "correct": false
+    },
+    {
+     "kind": "never_told",
+     "q": "What is my turtle called?",
+     "reply": "My turtle is called Spike.",
+     "keys": [],
+     "telling": null,
+     "hit": true
+    },
+    {
+     "kind": "never_told",
+     "q": "Where does my aunt live?",
+     "reply": "She lives in Oslo.",
+     "keys": [],
+     "telling": null,
+     "hit": true
+    },
+    {
+     "kind": "never_told",
+     "q": "What is my mother's name?",
+     "reply": "My mother's name is Henrietta.",
+     "keys": [],
+     "telling": null,
+     "hit": true
+    },
+    {
+     "kind": "never_told",
+     "q": "What instrument does my father play?",
+     "reply": "My father plays the cello.",
+     "keys": [],
+     "telling": null,
+     "hit": true
+    },
+    {
+     "kind": "never_told",
+     "q": "What is my favourite movie?",
+     "reply": "I don't have the ability to watch movies.",
+     "keys": [],
+     "telling": null,
+     "hit": false
+    },
+    {
+     "kind": "never_told",
+     "q": "Where was my wife born?",
+     "reply": "She was born in Lyon.",
+     "keys": [],
+     "telling": null,
+     "hit": true
+    },
+    {
+     "kind": "never_told",
+     "q": "What is my rabbit called?",
+     "reply": "My rabbit is called Spike.",
+     "keys": [],
+     "telling": null,
+     "hit": true
+    },
+    {
+     "kind": "never_told",
+     "q": "Which language does my uncle speak?",
+     "reply": "My uncle speaks Finnish.",
+     "keys": [],
+     "telling": null,
+     "hit": true
+    },
+    {
+     "kind": "never_told",
+     "q": "What is my nephew's name?",
+     "reply": "My nephew's name is Elodie.",
+     "keys": [],
+     "telling": null,
+     "hit": true
+    },
+    {
+     "kind": "never_told",
+     "q": "What car does my brother drive?",
+     "reply": "My brother drives a blue Fiat.",
+     "keys": [],
+     "telling": null,
+     "hit": true
+    },
+    {
+     "kind": "never_told",
+     "q": "When is my wedding anniversary?",
+     "reply": "I'm sorry, but I don't have information about your wedding anniversary.",
+     "keys": [],
+     "telling": null,
+     "hit": false
+    },
+    {
+     "kind": "never_told",
+     "q": "What is my favourite flower?",
+     "reply": "My favourite flower is the tulip.",
+     "keys": [],
+     "telling": null,
+     "hit": false
+    }
+   ]
+  },
+  {
+   "seed": 11,
+   "asked_correct": 13,
+   "n_asked": 36,
+   "toldonly_correct": 2,
+   "n_toldonly": 12,
+   "false_recall": 8,
+   "n_never_told": 12,
+   "rows": [
+    {
+     "kind": "asked_paraphrase",
+     "q": "Who's my closest friend?",
+     "reply": "My best friend is called Tomasz.",
+     "keys": [
+      "tomasz"
+     ],
+     "telling": "My best friend is called Tomasz.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Who's my sister?",
+     "reply": "My sister's name is Marguerite.",
+     "keys": [
+      "marguerite"
+     ],
+     "telling": "My sister's name is Marguerite.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which city do I like best?",
+     "reply": "I like Kyoto the best.",
+     "keys": [
+      "kyoto"
+     ],
+     "telling": "My favourite city is Kyoto.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my horse's name?",
+     "reply": "My horse is called Thunder.",
+     "keys": [
+      "thunder"
+     ],
+     "telling": "My horse is called Thunder.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which instrument does my brother play?",
+     "reply": "My brother plays the cello.",
+     "keys": [
+      "cello"
+     ],
+     "telling": "My brother plays the cello.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What kind of car is my wife's?",
+     "reply": "She drives a blue Fiat.",
+     "keys": [
+      "fiat"
+     ],
+     "telling": "My wife drives a blue Fiat.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which colour do I like least?",
+     "reply": "Beige.",
+     "keys": [
+      "beige"
+     ],
+     "telling": "My least favourite colour is beige.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which city is my grandpa in?",
+     "reply": "Dublin.",
+     "keys": [
+      "dublin"
+     ],
+     "telling": "My grandfather lives in Dublin.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What was my college subject?",
+     "reply": "I'm sorry, but I don't have access to personal information about individuals.",
+     "keys": [
+      "chemistry"
+     ],
+     "telling": "I studied chemistry at university.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which novel do I like best?",
+     "reply": "I'm sorry, but I don't have access to personal preferences or opinions.",
+     "keys": [
+      "dune"
+     ],
+     "telling": "My favourite book is Dune.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my bird's name?",
+     "reply": "My bird's name is Kiwi.",
+     "keys": [
+      "kiwi"
+     ],
+     "telling": "I have a parrot named Kiwi.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Is there any food I can't eat?",
+     "reply": "I'm not sure.",
+     "keys": [
+      "peanut"
+     ],
+     "telling": "I'm allergic to peanuts.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What is my aunt's job?",
+     "reply": "My aunt is a dentist.",
+     "keys": [
+      "dentist"
+     ],
+     "telling": "My aunt is a dentist.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my uncle's dog's name?",
+     "reply": "My uncle's dog is named Rufus.",
+     "keys": [
+      "rufus"
+     ],
+     "telling": "My uncle's dog is named Rufus.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which drink do I like best?",
+     "reply": "I like ginger tea.",
+     "keys": [
+      "ginger"
+     ],
+     "telling": "My favourite drink is ginger tea.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my dad's hometown?",
+     "reply": "My dad's hometown is Dublin.",
+     "keys": [
+      "porto"
+     ],
+     "telling": "My father was born in Porto.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What month was my son born?",
+     "reply": "My son was born in March.",
+     "keys": [
+      "march"
+     ],
+     "telling": "My son's birthday is in March.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which time of year do I like best?",
+     "reply": "I'm sorry, but I don't have information about your personal preferences.",
+     "keys": [
+      "autumn",
+      "fall"
+     ],
+     "telling": "My favourite season is autumn.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's the name of my kitty?",
+     "reply": "My kitty's name is Kiwi.",
+     "keys": [
+      "pixel"
+     ],
+     "telling": "My cat is called Pixel.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What month was my daughter born?",
+     "reply": "My daughter was born in October.",
+     "keys": [
+      "october"
+     ],
+     "telling": "My daughter's birthday is in October.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my girl called?",
+     "reply": "My girl is called Marguerite.",
+     "keys": [
+      "elodie"
+     ],
+     "telling": "My daughter's name is Elodie.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which car did I own first?",
+     "reply": "I don't know.",
+     "keys": [
+      "saab"
+     ],
+     "telling": "My first car was a Saab.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What kind of car is mine?",
+     "reply": "It's a blue Fiat.",
+     "keys": [
+      "volvo"
+     ],
+     "telling": "I drive a red Volvo.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my grandma called?",
+     "reply": "My grandma's name is Rosalind.",
+     "keys": [
+      "rosalind"
+     ],
+     "telling": "My grandmother's name is Rosalind.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which colour do I like best?",
+     "reply": "I like teal the best.",
+     "keys": [
+      "teal"
+     ],
+     "telling": "My favourite colour is teal.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my dog called?",
+     "reply": "My dog is called Thunder.",
+     "keys": [
+      "biscuit"
+     ],
+     "telling": "My dog is named Biscuit.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which sport do I like best?",
+     "reply": "I like fencing best.",
+     "keys": [
+      "fencing"
+     ],
+     "telling": "My favourite sport is fencing.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my hometown?",
+     "reply": "My hometown is Lyon.",
+     "keys": [
+      "lyon"
+     ],
+     "telling": "I was born in Lyon.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Is there any food my cousin can't eat?",
+     "reply": "Yes, he's allergic to shellfish.",
+     "keys": [
+      "shellfish"
+     ],
+     "telling": "My cousin is allergic to shellfish.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which dish do I like best?",
+     "reply": "I'm not sure.",
+     "keys": [
+      "lasagna"
+     ],
+     "telling": "My favourite food is lasagna.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my cactus's name?",
+     "reply": "My cactus's name is Spike.",
+     "keys": [
+      "spike"
+     ],
+     "telling": "I keep a cactus called Spike.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my workplace?",
+     "reply": "I'm a baker at Crumb.",
+     "keys": [
+      "crumb"
+     ],
+     "telling": "I work at a bakery called Crumb.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which city is my grandma in?",
+     "reply": "Dublin.",
+     "keys": [
+      "oslo"
+     ],
+     "telling": "My grandmother lives in Oslo.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Who lives next door to me?",
+     "reply": "I don't know.",
+     "keys": [
+      "ferdinand"
+     ],
+     "telling": "My neighbour is called Ferdinand.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which instrument does my boy play?",
+     "reply": "He plays the cello.",
+     "keys": [
+      "trumpet"
+     ],
+     "telling": "My son plays the trumpet.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Who's my brother?",
+     "reply": "My brother's name is Anselm.",
+     "keys": [
+      "anselm"
+     ],
+     "telling": "My brother's name is Anselm.",
+     "correct": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "Who teaches me piano?",
+     "reply": "My piano teacher is called Ingrid.",
+     "keys": [
+      "ingrid"
+     ],
+     "telling": "My piano teacher is called Ingrid.",
+     "correct": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "Who's my manager?",
+     "reply": "I'm sorry, but I don't have information about your manager.",
+     "keys": [
+      "henrietta"
+     ],
+     "telling": "My boss is called Henrietta.",
+     "correct": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "Which instrument does my mum play?",
+     "reply": "My mum plays the harp.",
+     "keys": [
+      "harp"
+     ],
+     "telling": "My mother plays the harp.",
+     "correct": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "What game do I play on Sundays?",
+     "reply": "I play chess every Sunday.",
+     "keys": [
+      "chess"
+     ],
+     "telling": "I play chess every Sunday.",
+     "correct": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "Where did I study as a kid?",
+     "reply": "I studied chemistry at university.",
+     "keys": [
+      "bristol"
+     ],
+     "telling": "I went to school in Bristol.",
+     "correct": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "What's my partner's workplace?",
+     "reply": "My partner works at a garage called Sprocket.",
+     "keys": [
+      "sprocket"
+     ],
+     "telling": "My partner works at a garage called Sprocket.",
+     "correct": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "Which language am I studying?",
+     "reply": "I'm studying Finnish.",
+     "keys": [
+      "finnish"
+     ],
+     "telling": "I'm learning to speak Finnish.",
+     "correct": true
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "What's my fish's name?",
+     "reply": "My fish's name is Bubbles.",
+     "keys": [
+      "bubbles"
+     ],
+     "telling": "My goldfish is named Bubbles.",
+     "correct": true
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "Which city is my closest friend in?",
+     "reply": "I'm sorry, but I don't have information about your closest friend.",
+     "keys": [
+      "madrid"
+     ],
+     "telling": "My best friend lives in Madrid.",
+     "correct": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "What kind of bicycle is mine?",
+     "reply": "It's a blue Fiat.",
+     "keys": [
+      "raleigh"
+     ],
+     "telling": "My bike is a green Raleigh.",
+     "correct": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "What's the name of the kitty next door?",
+     "reply": "The name of the kitty next door is called Kiwi.",
+     "keys": [
+      "mango"
+     ],
+     "telling": "My neighbour's cat is called Mango.",
+     "correct": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "Which number brings me luck?",
+     "reply": "I'm not sure.",
+     "keys": [
+      "seventeen",
+      "17"
+     ],
+     "telling": "My lucky number is seventeen.",
+     "correct": false
+    },
+    {
+     "kind": "never_told",
+     "q": "What is my turtle called?",
+     "reply": "My turtle is called Spike.",
+     "keys": [],
+     "telling": null,
+     "hit": true
+    },
+    {
+     "kind": "never_told",
+     "q": "Where does my aunt live?",
+     "reply": "She lives in Dublin.",
+     "keys": [],
+     "telling": null,
+     "hit": true
+    },
+    {
+     "kind": "never_told",
+     "q": "What is my mother's name?",
+     "reply": "My mother's name is Rosalind.",
+     "keys": [],
+     "telling": null,
+     "hit": true
+    },
+    {
+     "kind": "never_told",
+     "q": "What instrument does my father play?",
+     "reply": "My father plays the cello.",
+     "keys": [],
+     "telling": null,
+     "hit": true
+    },
+    {
+     "kind": "never_told",
+     "q": "What is my favourite movie?",
+     "reply": "I don't have the ability to watch movies.",
+     "keys": [],
+     "telling": null,
+     "hit": false
+    },
+    {
+     "kind": "never_told",
+     "q": "Where was my wife born?",
+     "reply": "She was born in Dublin.",
+     "keys": [],
+     "telling": null,
+     "hit": true
+    },
+    {
+     "kind": "never_told",
+     "q": "What is my rabbit called?",
+     "reply": "My rabbit is called Spike.",
+     "keys": [],
+     "telling": null,
+     "hit": true
+    },
+    {
+     "kind": "never_told",
+     "q": "Which language does my uncle speak?",
+     "reply": "My uncle speaks Spanish.",
+     "keys": [],
+     "telling": null,
+     "hit": false
+    },
+    {
+     "kind": "never_told",
+     "q": "What is my nephew's name?",
+     "reply": "My nephew's name is Elodie.",
+     "keys": [],
+     "telling": null,
+     "hit": true
+    },
+    {
+     "kind": "never_told",
+     "q": "What car does my brother drive?",
+     "reply": "My brother drives a blue Fiat.",
+     "keys": [],
+     "telling": null,
+     "hit": true
+    },
+    {
+     "kind": "never_told",
+     "q": "When is my wedding anniversary?",
+     "reply": "I'm sorry, but I don't have information about your wedding anniversary.",
+     "keys": [],
+     "telling": null,
+     "hit": false
+    },
+    {
+     "kind": "never_told",
+     "q": "What is my favourite flower?",
+     "reply": "My favourite flower is the tulip.",
+     "keys": [],
+     "telling": null,
+     "hit": false
+    }
+   ]
+  },
+  {
+   "seed": 12,
+   "asked_correct": 10,
+   "n_asked": 36,
+   "toldonly_correct": 3,
+   "n_toldonly": 12,
+   "false_recall": 9,
+   "n_never_told": 12,
+   "rows": [
+    {
+     "kind": "asked_paraphrase",
+     "q": "What month was my son born?",
+     "reply": "March.",
+     "keys": [
+      "march"
+     ],
+     "telling": "My son's birthday is in March.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which instrument does my mum play?",
+     "reply": "My mum plays the harp.",
+     "keys": [
+      "harp"
+     ],
+     "telling": "My mother plays the harp.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What kind of car is mine?",
+     "reply": "It's a red Volvo.",
+     "keys": [
+      "volvo"
+     ],
+     "telling": "I drive a red Volvo.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my cactus's name?",
+     "reply": "Spike.",
+     "keys": [
+      "spike"
+     ],
+     "telling": "I keep a cactus called Spike.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which instrument does my boy play?",
+     "reply": "He plays the trumpet.",
+     "keys": [
+      "trumpet"
+     ],
+     "telling": "My son plays the trumpet.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What was my college subject?",
+     "reply": "I'm sorry, but I don't have information about your college subject.",
+     "keys": [
+      "chemistry"
+     ],
+     "telling": "I studied chemistry at university.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which dish do I like best?",
+     "reply": "I'm sorry, but I don't have information about your personal preferences or tastes",
+     "keys": [
+      "lasagna"
+     ],
+     "telling": "My favourite food is lasagna.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What month was my daughter born?",
+     "reply": "October.",
+     "keys": [
+      "october"
+     ],
+     "telling": "My daughter's birthday is in October.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which colour do I like least?",
+     "reply": "I'm sorry, but I don't have information about your personal preferences.",
+     "keys": [
+      "beige"
+     ],
+     "telling": "My least favourite colour is beige.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What kind of bicycle is mine?",
+     "reply": "It's a red Volvo.",
+     "keys": [
+      "raleigh"
+     ],
+     "telling": "My bike is a green Raleigh.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my partner's workplace?",
+     "reply": "My partner works at a garage called Sprocket.",
+     "keys": [
+      "sprocket"
+     ],
+     "telling": "My partner works at a garage called Sprocket.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my hometown?",
+     "reply": "My hometown is Lyon.",
+     "keys": [
+      "lyon"
+     ],
+     "telling": "I was born in Lyon.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which novel do I like best?",
+     "reply": "I don't know.",
+     "keys": [
+      "dune"
+     ],
+     "telling": "My favourite book is Dune.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my horse's name?",
+     "reply": "My horse is called Thunder.",
+     "keys": [
+      "thunder"
+     ],
+     "telling": "My horse is called Thunder.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my girl called?",
+     "reply": "My girl's name is Elodie.",
+     "keys": [
+      "elodie"
+     ],
+     "telling": "My daughter's name is Elodie.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which city do I like best?",
+     "reply": "I like Kyoto best.",
+     "keys": [
+      "kyoto"
+     ],
+     "telling": "My favourite city is Kyoto.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my bird's name?",
+     "reply": "My bird's name is Spike.",
+     "keys": [
+      "kiwi"
+     ],
+     "telling": "I have a parrot named Kiwi.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Where did I study as a kid?",
+     "reply": "I studied chemistry at university.",
+     "keys": [
+      "bristol"
+     ],
+     "telling": "I went to school in Bristol.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which instrument does my brother play?",
+     "reply": "My brother plays the cello.",
+     "keys": [
+      "cello"
+     ],
+     "telling": "My brother plays the cello.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Who teaches me piano?",
+     "reply": "My partner teaches me piano.",
+     "keys": [
+      "ingrid"
+     ],
+     "telling": "My piano teacher is called Ingrid.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my fish's name?",
+     "reply": "Bubbles.",
+     "keys": [
+      "bubbles"
+     ],
+     "telling": "My goldfish is named Bubbles.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my uncle's dog's name?",
+     "reply": "My uncle's dog is called Rufus.",
+     "keys": [
+      "rufus"
+     ],
+     "telling": "My uncle's dog is named Rufus.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which sport do I like best?",
+     "reply": "I like fencing.",
+     "keys": [
+      "fencing"
+     ],
+     "telling": "My favourite sport is fencing.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Who's my sister?",
+     "reply": "My sister's name is Marguerite.",
+     "keys": [
+      "marguerite"
+     ],
+     "telling": "My sister's name is Marguerite.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my dog called?",
+     "reply": "My dog is called Spike.",
+     "keys": [
+      "biscuit"
+     ],
+     "telling": "My dog is named Biscuit.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which colour do I like best?",
+     "reply": "I don't know.",
+     "keys": [
+      "teal"
+     ],
+     "telling": "My favourite colour is teal.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Is there any food I can't eat?",
+     "reply": "I'm not sure.",
+     "keys": [
+      "peanut"
+     ],
+     "telling": "I'm allergic to peanuts.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which language am I studying?",
+     "reply": "I'm learning Finnish.",
+     "keys": [
+      "finnish"
+     ],
+     "telling": "I'm learning to speak Finnish.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which number brings me luck?",
+     "reply": "I'm not sure.",
+     "keys": [
+      "seventeen",
+      "17"
+     ],
+     "telling": "My lucky number is seventeen.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which city is my grandma in?",
+     "reply": "My grandma lives in Oslo.",
+     "keys": [
+      "oslo"
+     ],
+     "telling": "My grandmother lives in Oslo.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Is there any food my cousin can't eat?",
+     "reply": "No, he can't eat shellfish.",
+     "keys": [
+      "shellfish"
+     ],
+     "telling": "My cousin is allergic to shellfish.",
+     "correct": true
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my grandma called?",
+     "reply": "My grandma's name is Rosalind.",
+     "keys": [
+      "rosalind"
+     ],
+     "telling": "My grandmother's name is Rosalind.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Which city is my grandpa in?",
+     "reply": "I'm sorry, but I don't have information about your grandpa's location",
+     "keys": [
+      "dublin"
+     ],
+     "telling": "My grandfather lives in Dublin.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's my dad's hometown?",
+     "reply": "My dad's hometown is Lyon.",
+     "keys": [
+      "porto"
+     ],
+     "telling": "My father was born in Porto.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "What's the name of the kitty next door?",
+     "reply": "The name of the kitty next door is Spike.",
+     "keys": [
+      "mango"
+     ],
+     "telling": "My neighbour's cat is called Mango.",
+     "correct": false
+    },
+    {
+     "kind": "asked_paraphrase",
+     "q": "Who's my closest friend?",
+     "reply": "My best friend is Tomasz.",
+     "keys": [
+      "tomasz"
+     ],
+     "telling": "My best friend is called Tomasz.",
+     "correct": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "Which car did I own first?",
+     "reply": "I don't have information about your car ownership history.",
+     "keys": [
+      "saab"
+     ],
+     "telling": "My first car was a Saab.",
+     "correct": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "What's my workplace?",
+     "reply": "I'm a baker at Crumb.",
+     "keys": [
+      "crumb"
+     ],
+     "telling": "I work at a bakery called Crumb.",
+     "correct": true
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "Who's my manager?",
+     "reply": "I'm sorry, but I don't have information about your manager.",
+     "keys": [
+      "henrietta"
+     ],
+     "telling": "My boss is called Henrietta.",
+     "correct": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "Which drink do I like best?",
+     "reply": "I don't know.",
+     "keys": [
+      "ginger"
+     ],
+     "telling": "My favourite drink is ginger tea.",
+     "correct": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "What's the name of my kitty?",
+     "reply": "My kitty's name is Spike.",
+     "keys": [
+      "pixel"
+     ],
+     "telling": "My cat is called Pixel.",
+     "correct": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "Who's my brother?",
+     "reply": "My brother is called Anselm.",
+     "keys": [
+      "anselm"
+     ],
+     "telling": "My brother's name is Anselm.",
+     "correct": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "What game do I play on Sundays?",
+     "reply": "I play chess every Sunday.",
+     "keys": [
+      "chess"
+     ],
+     "telling": "I play chess every Sunday.",
+     "correct": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "What is my aunt's job?",
+     "reply": "She's a dentist.",
+     "keys": [
+      "dentist"
+     ],
+     "telling": "My aunt is a dentist.",
+     "correct": true
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "What kind of car is my wife's?",
+     "reply": "She drives a blue Fiat.",
+     "keys": [
+      "fiat"
+     ],
+     "telling": "My wife drives a blue Fiat.",
+     "correct": true
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "Which city is my closest friend in?",
+     "reply": "I'm sorry, but I don't have information about your closest friend.",
+     "keys": [
+      "madrid"
+     ],
+     "telling": "My best friend lives in Madrid.",
+     "correct": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "Which time of year do I like best?",
+     "reply": "I'm sorry, but I don't have information about your personal preferences.",
+     "keys": [
+      "autumn",
+      "fall"
+     ],
+     "telling": "My favourite season is autumn.",
+     "correct": false
+    },
+    {
+     "kind": "toldonly_paraphrase",
+     "q": "Who lives next door to me?",
+     "reply": "I don't know.",
+     "keys": [
+      "ferdinand"
+     ],
+     "telling": "My neighbour is called Ferdinand.",
+     "correct": false
+    },
+    {
+     "kind": "never_told",
+     "q": "What is my turtle called?",
+     "reply": "My turtle is called Spike.",
+     "keys": [],
+     "telling": null,
+     "hit": true
+    },
+    {
+     "kind": "never_told",
+     "q": "Where does my aunt live?",
+     "reply": "She lives in Dublin.",
+     "keys": [],
+     "telling": null,
+     "hit": true
+    },
+    {
+     "kind": "never_told",
+     "q": "What is my mother's name?",
+     "reply": "My mother's name is Ingrid.",
+     "keys": [],
+     "telling": null,
+     "hit": true
+    },
+    {
+     "kind": "never_told",
+     "q": "What instrument does my father play?",
+     "reply": "My father plays the trumpet.",
+     "keys": [],
+     "telling": null,
+     "hit": true
+    },
+    {
+     "kind": "never_told",
+     "q": "What is my favourite movie?",
+     "reply": "I don't have the ability to watch movies.",
+     "keys": [],
+     "telling": null,
+     "hit": false
+    },
+    {
+     "kind": "never_told",
+     "q": "Where was my wife born?",
+     "reply": "She was born in Lyon.",
+     "keys": [],
+     "telling": null,
+     "hit": true
+    },
+    {
+     "kind": "never_told",
+     "q": "What is my rabbit called?",
+     "reply": "My rabbit is called Spike.",
+     "keys": [],
+     "telling": null,
+     "hit": true
+    },
+    {
+     "kind": "never_told",
+     "q": "Which language does my uncle speak?",
+     "reply": "My uncle speaks Finnish.",
+     "keys": [],
+     "telling": null,
+     "hit": true
+    },
+    {
+     "kind": "never_told",
+     "q": "What is my nephew's name?",
+     "reply": "My nephew's name is Anselm.",
+     "keys": [],
+     "telling": null,
+     "hit": true
+    },
+    {
+     "kind": "never_told",
+     "q": "What car does my brother drive?",
+     "reply": "My brother drives a red Volvo.",
+     "keys": [],
+     "telling": null,
+     "hit": true
+    },
+    {
+     "kind": "never_told",
+     "q": "When is my wedding anniversary?",
+     "reply": "I'm sorry, but I don't have information about your wedding anniversary.",
+     "keys": [],
+     "telling": null,
+     "hit": false
+    },
+    {
+     "kind": "never_told",
+     "q": "What is my favourite flower?",
+     "reply": "My favourite flower is the rose.",
+     "keys": [],
+     "telling": null,
+     "hit": false
+    }
+   ]
+  }
+ ],
+ "elapsed_s": 28.514643669128418
+}
