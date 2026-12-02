@@ -57,6 +57,9 @@ Read, in order, and EXTEND the file that already covers it. Never start a parall
 - Recall criteria use the strictest existing scorer, `strict_scorer.correct_answer` (tautology, generic, wrong-subject,
   echo checks); `strict_scorer.score` is only a voice filter. Before pre-stating a criterion, hand-read 10 of its hits
   (qkey2 12-01: a pre-stated LEAD of 0.33-0.57 vs 0 was "Marguerite is Marguerite"; correct_answer put every arm at floor).
+- A harness that imitates a live-brain step (store, recall, reinstate, speak) calls the live code path, or diffs its
+  inputs against it in a test (12-01: the day harness stored the user line only, the brain stores the whole exchange;
+  three studies ran on the non-production form before it was noticed).
 
 ## 6. At a wall (before writing negative / boundary / can't / limit / NO-GO)
 - Ask first: "what does the real system run alongside this that we replaced with a constant?"
