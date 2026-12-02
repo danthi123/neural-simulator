@@ -59,7 +59,10 @@ Read, in order, and EXTEND the file that already covers it. Never start a parall
   (qkey2 12-01: a pre-stated LEAD of 0.33-0.57 vs 0 was "Marguerite is Marguerite"; correct_answer put every arm at floor).
 - A harness that imitates a live-brain step (store, recall, reinstate, speak) calls the live code path, or diffs its
   inputs against it in a test (12-01: the day harness stored the user line only, the brain stores the whole exchange;
-  three studies ran on the non-production form before it was noticed).
+  three studies ran on the non-production form before it was noticed). The night too: an lr is only meaningful in its
+  own adapter parameterisation (12-02: a "shipped lr" arm on the three-factor form collapsed and voided a study).
+- A live-path night comparison uses >= 2 night seeds per arm: on one 1.5B day, two nights moved user voice 5 -> 14 and
+  12 -> 4 (12-02, explore_qlivebrain2); a one-night off-vs-on difference can be the night's own spread.
 
 ## 6. At a wall (before writing negative / boundary / can't / limit / NO-GO)
 - Ask first: "what does the real system run alongside this that we replaced with a constant?"

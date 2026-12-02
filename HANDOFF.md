@@ -17,9 +17,9 @@
   (`Brain(store_answers=)`, default OFF; `brain/experiments/qlive_brain.py`; interleaved day + key S_all, since the
   block day misroutes on S0 and echoes): NO-LEAD; s11-12 recall up, user voice 7/12 -> 0, bleed +1/+2, drift x2; s10
   stored question echoes (guard added). Note's last 3 sections.
-- **RUNNING (12-02, W 3090 gpu_queue):** explore_qlivebrain2 (pre-stated VOICE-LEAD vs an off-vs-off night spread):
-  `_scratch/qlive_brain/{on2,offns}_s1[012].json`; read by hand against the note's last bullet, then commit
-  results under `brain/experiments/results/explore_qlivebrain/`. VOICE-LEAD -> six-seed CONFIRM prereg on the voice defect.
+- **RESULT (12-02, explore_qlivebrain2):** no VOICE-LEAD. Off-vs-off nights on one day move user voice 5->14, 7->2,
+  12->4, so the voice effect is inside the spread; store_answers stays OFF (lever recorded). Storage line CLOSED.
+  NEXT (new session): pick the next wall from ARCHITECTURE section 4 (12-12 gate fallback record first).
 - **3090:** LGG released it 12-02 (its re-plan waits on the owner); it messages before it needs the card back.
 - **12-12 GATE:** unchanged; record the forward-only miss under its own fallback in ARCHITECTURE section 4 (not yet done).
   Any new milestone row needs owner approval.
