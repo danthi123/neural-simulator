@@ -656,11 +656,11 @@ def test_engine_spec_renders_and_is_registered():
     assert "--gains 1 " in sm and "--tag smoke" in sm and "--limit 3" in sm
     pk = s.pick_fn({}, {"memory_gb": s.memory_gb})
     assert pk["params"] == "" and all(s.mem("six", x, pk, measured=4) == 13 for x in s.seeds)   # not the smoke's cap
-    assert s.placement == {319: ["pool40"], 320: ["pool41"], 321: ["pool42"]}
+    assert s.placement == {x: ["pool40", "pool41", "pool42"] for x in s.seeds}   # @kr: every pool node holds all KR seeds since 11-27
     c = s.render(320, s.six_params, "/o.json", commit="c" * 12, job="s320")
     assert "translation_s1a/cccccccccccc/s320" in c and "--model $BRAIN_MODEL_DIR/rwkv7-g1l-1.5b" in c
     assert "-m brain.experiments.translation_s1a run" in c and "--mc-ref $KR/mc_s320" in c and "vc_full_s320.json" in c
-    assert "--glob 'u_s*.json'" in c
+    assert "--glob 'u*_s*.json'" in c                                          # 18d5f162e: tagged units u-<tag>_s<seed>_*
     assert s.prereg in s.requires_local and os.path.exists(s.prereg)
     assert "STATUS: REGISTERED 2026-11-28" in open(s.prereg).read()
 

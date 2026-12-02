@@ -520,9 +520,16 @@ def test_engine_specs_render_chain_and_are_registered():
 def test_registered_specs_run_without_allow_draft():
     from tools.engine import core
     from tools.engine.core import Engine, make_nodes
-    for name in ("local_rule_v3_01b", "local_rule_v3_04b"):
+    for name in ("local_rule_v3_01b", "local_rule_v3_04b"):            # REGISTERED passes the DRAFT gate
         s = core.Spec.find(name)
-        Engine(name, make_nodes("ssh"), dry=True, log=lambda *_: None).check_runnable(s)
+        Engine(name, make_nodes("ssh"), dry=True, log=lambda *_: None, decision_gate=False).check_runnable(s)
+    # launch-decision gate (11-28): 04b carries a decision block; 01b concluded 11-27 (NEGATIVE-DEV) and has none, so a
+    # relaunch is refused unless --force-decision gives a reason
+    Engine("local_rule_v3_04b", make_nodes("ssh"), dry=True, log=lambda *_: None).check_runnable(core.Spec.find("local_rule_v3_04b"))
+    with pytest.raises(SystemExit, match="decision"):
+        Engine("local_rule_v3_01b", make_nodes("ssh"), dry=True, log=lambda *_: None).check_runnable(core.Spec.find("local_rule_v3_01b"))
+    Engine("local_rule_v3_01b", make_nodes("ssh"), dry=True, log=lambda *_: None,
+           force_decision="test").check_runnable(core.Spec.find("local_rule_v3_01b"))
     txt = open("brain/research/2026-11-27-local-rule-v3-prereg.md").read()
     assert "STATUS: REGISTERED 2026-11-27 after pre-data sonnet review" in txt and "## Registration review" in txt
 

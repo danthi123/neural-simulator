@@ -440,11 +440,14 @@ class Engine:
         if not self.decision_gate or spec.status not in GATED:
             return
         why = decision_problem(spec.decision)
-        forced = self.st.setdefault("decision_forced", {})
+        st = getattr(self, "st", None)              # None before run() loads the state (a pre-run check): nothing to read or record
+        forced = st.setdefault("decision_forced", {}) if st is not None else {}
         if not why or spec.name in forced:
             return
         if not self.force_decision:
             raise SystemExit(f"REFUSED: spec {spec.name}: {why}. Add a `decision:` block, or pass --force-decision \"<reason>\"")
+        if st is None:                              # forced: run() records the reason in the state and the digest
+            return
         forced[spec.name] = {"reason": self.force_decision, "problem": why, "when": now()}
         self.digest(f"- {now()} | FORCED DECISION GATE ({spec.name}): {self.force_decision} | gate said: {why}\n")
         self.save()
