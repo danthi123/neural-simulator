@@ -1,0 +1,16 @@
+# explore_qlive15b (EXPLORE, AWS g5): pre-stated read in brain/research/2026-12-01-qkey-read.md (explore_qlive15b section)
+live_s10 brain.experiments.qkey_sleep run --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --gain 0.5 --kl-weight 3 --n-asked 36 --seed 10 --arm tell_ref --lr 5e-4 --out-dir ../results/units/live_s10
+qown_s10 brain.experiments.qkey_sleep run --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --gain 0.5 --kl-weight 3 --n-asked 36 --seed 10 --arm q_own --lr 3e-5 --out-dir ../results/units/qown_s10
+tq_s10 brain.experiments.qkey_sleep run --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --gain 0.5 --kl-weight 3 --n-asked 36 --seed 10 --arm tell_plus_q --lr 3e-5 --out-dir ../results/units/tq_s10
+qown1e5_s10 brain.experiments.qkey_sleep run --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --gain 0.5 --kl-weight 3 --n-asked 36 --seed 10 --arm q_own --lr 1e-5 --out-dir ../results/units/qown1e5_s10
+sham_s10 brain.experiments.qkey_sleep run --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --gain 0.5 --kl-weight 3 --n-asked 36 --seed 10 --arm q_sham --lr 3e-5 --out-dir ../results/units/sham_s10
+live_s11 brain.experiments.qkey_sleep run --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --gain 0.5 --kl-weight 3 --n-asked 36 --seed 11 --arm tell_ref --lr 5e-4 --out-dir ../results/units/live_s11
+qown_s11 brain.experiments.qkey_sleep run --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --gain 0.5 --kl-weight 3 --n-asked 36 --seed 11 --arm q_own --lr 3e-5 --out-dir ../results/units/qown_s11
+tq_s11 brain.experiments.qkey_sleep run --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --gain 0.5 --kl-weight 3 --n-asked 36 --seed 11 --arm tell_plus_q --lr 3e-5 --out-dir ../results/units/tq_s11
+qown1e5_s11 brain.experiments.qkey_sleep run --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --gain 0.5 --kl-weight 3 --n-asked 36 --seed 11 --arm q_own --lr 1e-5 --out-dir ../results/units/qown1e5_s11
+sham_s11 brain.experiments.qkey_sleep run --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --gain 0.5 --kl-weight 3 --n-asked 36 --seed 11 --arm q_sham --lr 3e-5 --out-dir ../results/units/sham_s11
+live_s12 brain.experiments.qkey_sleep run --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --gain 0.5 --kl-weight 3 --n-asked 36 --seed 12 --arm tell_ref --lr 5e-4 --out-dir ../results/units/live_s12
+qown_s12 brain.experiments.qkey_sleep run --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --gain 0.5 --kl-weight 3 --n-asked 36 --seed 12 --arm q_own --lr 3e-5 --out-dir ../results/units/qown_s12
+tq_s12 brain.experiments.qkey_sleep run --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --gain 0.5 --kl-weight 3 --n-asked 36 --seed 12 --arm tell_plus_q --lr 3e-5 --out-dir ../results/units/tq_s12
+qown1e5_s12 brain.experiments.qkey_sleep run --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --gain 0.5 --kl-weight 3 --n-asked 36 --seed 12 --arm q_own --lr 1e-5 --out-dir ../results/units/qown1e5_s12
+sham_s12 brain.experiments.qkey_sleep run --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --gain 0.5 --kl-weight 3 --n-asked 36 --seed 12 --arm q_sham --lr 3e-5 --out-dir ../results/units/sham_s12

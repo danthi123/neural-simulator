@@ -330,3 +330,16 @@ def test_keyed_read_correct_criterion():
                 r.update(reply=f"It is name{i}." if i < 13 else "No.", keys=[f"name{i}"], q=f"q{i}")
     cells, v, _ = Q.keyed_read(us, crit="keyed_correct", key_by="correct")
     assert v == "LEAD" and cells[("q_own", 3e-5, 10)]["n_keyed"] == 13
+
+
+def test_run_out_copies_the_unit(tmp_path, monkeypatch):
+    import json as _j
+    import types
+    monkeypatch.setenv("POOL_NODE", "1")
+    a = types.SimpleNamespace(out_dir=str(tmp_path / "d"), tag="explore", seed=10, arm="q_own",
+                              out=str(tmp_path / "r" / "job.json"))
+    Q.atomic_write(Q.unit_path(a.out_dir, a.tag, a.seed, a.arm), {"arm": "q_own", "seed": 10})
+    Q.cmd_run(a)                                   # unit exists: no cortex is built, the copy is made
+    assert _j.load(open(a.out)) == {"arm": "q_own", "seed": 10}
+    a.out = None
+    Q.cmd_run(a)                                   # no --out: nothing else written

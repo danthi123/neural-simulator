@@ -15,11 +15,11 @@
   vs telling replay 0.42/0.13/0.00 at matched drift, sham 0.07-0.08, voice clean (hand-read 13/15 real). Blocked by
   false recall 5-6 vs band max 4: told names leak onto never-told questions ("Your favourite movie is Dune.").
   Read: `brain/research/2026-12-01-qkey-read.md` (last section).
-- **NEXT STEP:** the wall is answer-question binding (cross-talk), not storage cost or voice. (1) DONE: unslept 1.5B false
-  recall is 0/12 on all seeds (bleed is learned by every sleep arm). (2) Mechanism for
-  binding with a literature novelty check first (q_own trains ~half wrong day answers too: kept 27-29, correct 12-15).
-  3090 belongs to LGG now (all-clear sent 12-02 02:30Z); 1.5B jobs need ~7 GB -> AWS or wait for LGG's end message.
-  Harness bug to fix: live_day right_fetch compares the user line only (wrong for --store-form exchange).
+- **RUNNING (12-02):** explore_qlive15b on AWS g5 (15 jobs: q nights vs the registered night at the shipped lr 5e-4,
+  + dose + sham), launched from wt-mixday; pull: `bash tools/aws_brain_batch.sh pull` (results -> _scratch/brainv2/aws/).
+  Pre-stated read: `brain/research/2026-12-01-qkey-read.md` (explore_qlive15b section). Design workflow: all 3 binding
+  designs relabelled known recipes (not built); bleed = sibling relation swap, 16/16; unslept false recall 0/12.
+- **3090:** LGG's (step-2 smoke then up to ~20 h run, from 12-02 ~02:40Z); no sim jobs until LGG messages it exited.
 - **12-12 GATE:** unchanged; record the forward-only miss under its own fallback in ARCHITECTURE section 4 (not yet done).
   Any new milestone row needs owner approval.
 - **LATER:** K-P in-conversation refusal lock (fresh-state probe `results/2026-11-28-fresh-refusal-probe/`): needs a causal

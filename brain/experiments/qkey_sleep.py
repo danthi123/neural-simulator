@@ -357,6 +357,7 @@ def cmd_run(a):
     guard()
     if os.path.exists(unit_path(a.out_dir, a.tag, a.seed, a.arm)):
         print("unit done", flush=True)
+        _copy_out(a)
         return
     from brain.brain import BIRTH
     from brain.cortex import Cortex
@@ -369,7 +370,15 @@ def cmd_run(a):
     _, base = c.read(BIRTH, None)
     base = [s.float() for s in base]
     run_unit(a, c, base, GENERIC=GENERIC, PROMPTS=PROMPTS, PlasticCortex=PlasticCortex, sleep=sleep)
+    _copy_out(a)
     print(f"done in {time.time() - t0:.0f}s", flush=True)
+
+
+def _copy_out(a):
+    """--out (batch runners): a copy of the unit at the path the runner checks; no-op without --out."""
+    if getattr(a, "out", None):
+        with open(unit_path(a.out_dir, a.tag, a.seed, a.arm)) as f:
+            atomic_write(a.out, json.load(f))
 
 
 # ------------------------------------------------------------------ day-only scale check (explore_dayscale)
@@ -533,6 +542,7 @@ def main(argv=None):
                    help="speaking path on cuda (fp32 = the CPU's numerics, as mix-night on the 3090)")
     r.add_argument("--tag", default="explore")
     r.add_argument("--out-dir", required=True)
+    r.add_argument("--out", default=None, help="also copy the unit here (tools/brain_batch_run.sh passes --out)")
     r.add_argument("--prompts-sha", default=PROMPTS_SHA256)
     dy = sub.add_parser("day", help="the lived day only, scored with correct_answer (explore_dayscale)")
     for flag, kw in (("--model", {"required": True}), ("--seed", {"type": int, "required": True}),
