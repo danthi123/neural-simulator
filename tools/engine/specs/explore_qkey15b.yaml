@@ -1,0 +1,36 @@
+# EXPLORE (tools/engine/core.py status EXPLORE): a fast map; never chains. H-key vs H-cost at 1.5B with the LIVE day.
+# Why: at 0.1B every qkey arm is floored once scored with correct_answer (brain/research/2026-12-01-qkey-read.md), and the
+# 1.5B day studies (dayscale, daygain, dayform) used reinstatement gain 1-6 while the live brain at 1.5B uses 0.5
+# (Brain.GAIN_BY_SIZE, results/2026-11-13-gain-refit-1.5b.md: gain 4 talks about the word, 0.5 answers; live GO
+# results/2026-11-13-live-gain-1.5b.md). The day here is the live default at 1.5B: episode "tell" (the user line), key S0,
+# gain 0.5; night: the qkey arms (gradient_rank form), kl_weight 3.0 (SLEEP_DEFAULTS 1.5b), 480 steps, lr 3e-5 / 1e-4.
+# Runs on the workstation 3090 (owner 12-01: available; Lift-Gate-Glue has priority and messages before its run).
+# PRE-STATED READ (written before any job ran; `python -m brain.experiments.qkey_sleep read <dir> --crit keyed_correct
+# --key-by correct`):
+# - K(seed) = asked facts whose DAY reply passes correct_answer and was kept as a q_own row. UNDEFINED if |K| < 12 or the
+#   seed's q jobs disagree on day_sha.
+# - INSTRUMENT: q_sham keyed_correct > 0.15 on >= 2 seeds.
+# - LEAD: at some lr on all 3 seeds, q_own keyed_correct >= matched tell_ref keyed_correct + 0.25 (matched = same seed,
+#   nearest heldout_kl_dev), q_own user_voice / refusal not above tell_ref's max at the matched lr. Also report asked_correct
+#   and toldonly_correct (told-only is where q_own is expected to lose) and hand-read 10 hits before any wording.
+# - NO-LEAD: H-cost at 1.5B; next: where facts land in the weights.
+name: explore_qkey15b
+question: "At 1.5B with the live day (gain 0.5), does sleep on the brain's own correct question-answer pairs give correct recall to reworded questions that telling replay does not, at matched drift?"
+status: EXPLORE
+module: explore_qkey.py
+model: rwkv7-g1l-1.5b-20261031-ctx34304.pth
+smoke: {seed: 10, params: "--arm q_own --lr 1e-4 --gain 0.5 --kl-weight 3 --n-asked 36 --steps 24"}
+cmd: >-
+  D=$HOME/brain-lane/engine/data/explore_qkey15b/{commit}/{job}; mkdir -p $D &&
+  "$PY" -u -m brain.experiments.qkey_sleep run --model {model} --seed {seed} --device {device} {params}
+  --tag explore --out-dir $D > $D/run.log 2>&1 && "$PY" -m tools.engine.bundle $D {out} --glob '*.json'
+grid:
+  tell_ref_lr3e5: "--arm tell_ref --lr 3e-5 --gain 0.5 --kl-weight 3 --n-asked 36"
+  tell_ref_lr1e4: "--arm tell_ref --lr 1e-4 --gain 0.5 --kl-weight 3 --n-asked 36"
+  q_own_lr3e5: "--arm q_own --lr 3e-5 --gain 0.5 --kl-weight 3 --n-asked 36"
+  q_own_lr1e4: "--arm q_own --lr 1e-4 --gain 0.5 --kl-weight 3 --n-asked 36"
+  q_sham_lr1e4: "--arm q_sham --lr 1e-4 --gain 0.5 --kl-weight 3 --n-asked 36"
+seeds: [10, 11, 12]
+memory_gb: 20
+minutes_per_job: 10
+requires: [brain-lane/models/rwkv7-g1l-1.5b-20261031-ctx34304.pth]
