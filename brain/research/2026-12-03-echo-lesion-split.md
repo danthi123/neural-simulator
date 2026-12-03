@@ -38,3 +38,8 @@ Count: echo turns among the non-question turns (same matcher as Step 0).
 - Anything else: report only, stop.
 - Also reported: FULL replies vs the banked lived day 4 (reproduction; 3090 vs A10G may differ), H and WC counts.
 </content>
+
+## Homes (12-03, before the split ran)
+AWS g5 (A10G) regenerated B s10-12 with the night_trace config exactly: lived rows 42/42 and probe rows 196/196 equal to
+the banked trace_B lives on every seed (deterministic host), brain_kw equal. Day-4 start homes = `work/homesB_s1*/snap_trunk`
+(not committed: size). Cost about $4. The split runs on the W 3090 (fp16): FULL vs the banked day is reported.
