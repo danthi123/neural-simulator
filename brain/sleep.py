@@ -19,6 +19,10 @@ import torch.nn.functional as F
 UNCOUPLED_SEED_OFFSET = 32452843
 UNCOUPLED_ACTIVE_NATS = 0.01   # A1 (12-03, before data): a tail token counts as hinge-active when its excess > 0.01 nats
 FOREIGN_PICK_OFFSET = 49979687   # A2 (12-03, before FOREIGN data): own RNG for the foreign-text pick (urng untouched)
+# MSH, minimum-snapshot hold (brain/research/2026-12-03-min-snapshot-hold.md; declared scaffolds in SCAFFOLDS.md)
+HOLD_EVERY = 4      # meter cadence (steps)
+HOLD_UNTIL = 64     # last meter step; no k* found by then = no hold that night
+HOLD_BAR = 0.9      # an episode is consolidated at k* when its greedy next token matches on >= 90% of its positions
 
 
 def _ids(cortex, text):
@@ -106,8 +110,27 @@ def _grad_diag(params, replay, hinge_term):
     return {"ratio": nh / nr if nr > 0 else None, "cos": float(gr @ gh) / (nr * nh) if nr > 0 and nh > 0 else None}
 
 
+def _meter(plastic, base_state, m_ids, m_from, m_ref):
+    """MSH meter: mean over meter texts of KL(frozen || adapted) per predicted position (the keep term's convention),
+    on the positions that predict each text's continuation. No grad, no RNG."""
+    v = []
+    for ids, k, ref in zip(m_ids, m_from, m_ref):
+        lg = F.log_softmax(plastic(ids, base_state)[0][k:-1].float(), -1)
+        v.append(float(F.kl_div(lg, ref, log_target=True, reduction="batchmean")))
+    return sum(v) / len(v)
+
+
+def _kstar(reads):
+    """First read q (an index into reads) with two later reads both higher; None if there is none."""
+    for q in range(len(reads) - 2):
+        if reads[q + 1][1] > reads[q][1] and reads[q + 2][1] > reads[q][1]:
+            return q
+    return None
+
+
 def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weight=1.0, seed=0, log=None, guard=(),
-          guard_weight=None, trace=None, uncoupled=None, uncoupled_weight=1.0, uncoupled_out=None, uncoupled_foreign=None):
+          guard_weight=None, trace=None, uncoupled=None, uncoupled_weight=1.0, uncoupled_out=None, uncoupled_foreign=None,
+          hold=None, hold_out=None):
     """episodes: list of (text, strength). generic: ordinary conversation texts. guard (default empty = off): extra
     texts held to the pretrained cortex by a SECOND KL term each step (the near-miss guard, brain/near_miss.py), weight
     guard_weight (None = kl_weight). With no guard the loop is unchanged. A guard item may be a (prefix, reply) pair:
@@ -132,6 +155,14 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
     and, at trace steps, the hinge-vs-replay gradient norm ratio and cosine (autograd.grad, retain_graph; .grad, the adapters
     and every RNG untouched). "foreign" (A2, the lesion that replaced "free"): uncoupled_foreign = the foreign texts; the
     cue is a length-matched piece of one of them (see _uncoupled_hinge); its own pick RNG (seed + FOREIGN_PICK_OFFSET).
+    hold (default None = off, the loop byte-identical: brain/research/2026-12-03-min-snapshot-hold.md, MSH): a list of
+    (prefix, continuation) meter texts (the frozen cortex's own continuations of heard turns; read only, never trained).
+    Before the update of steps 0, HOLD_EVERY, ..., HOLD_UNTIL a no-grad meter reads KL(frozen || adapted) on the positions
+    predicting each continuation. k* = the first read followed by two higher reads. When k* is found (two reads later), the
+    adapters as they were at k* score every episode (no grad): an episode is consolidated if its greedy next token matches
+    the text on >= HOLD_BAR of its positions, and its log-softmax at k* is kept as its snapshot. From then on a consolidated
+    episode's replay term is KL(snapshot || adapted) (same draw, same weight); others keep the replay CE. No RNG is drawn.
+    hold_out (a dict) receives the meter reads, k*, the step the hold began, the consolidated indices and the held steps.
     Returns the per-step losses."""
     rng = random.Random(seed)
     torch.manual_seed(seed)
@@ -168,6 +199,21 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
         t_out.setdefault("upd", [])
         t_params = [p for p in plastic.parameters() if p.requires_grad]
     grng = random.Random(seed + 7919)
+    if hold is not None:
+        if not hold:
+            raise ValueError("hold needs at least one meter text")
+        h_params = [p for p in plastic.parameters() if p.requires_grad]
+        m_ids, m_from = [], []
+        for pre, cont in hold:
+            ids = _ids(c, pre + cont)
+            m_ids.append(ids)
+            m_from.append(max(len(_ids(c, pre)) - 1, 0))
+        plastic.enabled = False
+        with torch.no_grad():
+            m_ref = [F.log_softmax(plastic(ids, base_state)[0][k:-1].float(), -1) for ids, k in zip(m_ids, m_from)]
+        plastic.enabled = True
+        h_ep_ids = [_ids(c, e[0]) for e in episodes]
+        h_reads, h_saved, h_snap, h_cons, h_kstar, h_from, h_held, h_match = [], {}, {}, set(), None, None, [], []
     if uncoupled is not None:
         if uncoupled not in ("store", "free", "foreign"):
             raise ValueError(f"uncoupled must be None, 'store', 'free' or 'foreign', not {uncoupled!r}")
@@ -188,11 +234,38 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
             with torch.no_grad():
                 t_out["points"].append({"step": step, **t_fn()})
             plastic.enabled = True
+        if hold is not None and h_kstar is None and step % HOLD_EVERY == 0 and step <= HOLD_UNTIL:
+            with torch.no_grad():
+                h_reads.append((step, _meter(plastic, base_state, m_ids, m_from, m_ref)))
+                h_saved[step] = [q.detach().clone() for q in h_params]
+                q = _kstar(h_reads)
+                if q is not None:
+                    h_kstar, h_from = h_reads[q][0], step
+                    now_p = [p.detach().clone() for p in h_params]
+                    for p, s0 in zip(h_params, h_saved[h_kstar]):
+                        p.copy_(s0)
+                    for e, eids in enumerate(h_ep_ids):
+                        lp = F.log_softmax(plastic(eids, base_state)[0][:-1].float(), -1)
+                        hit = (lp.argmax(-1) == torch.tensor(eids[1:], device=lp.device)).float().mean().item()
+                        h_match.append(round(hit, 4))
+                        if hit >= HOLD_BAR:
+                            h_cons.add(e)
+                            h_snap[e] = lp
+                    for p, s1 in zip(h_params, now_p):
+                        p.copy_(s1)
+                    h_saved.clear()
+                else:
+                    for k_old in [k for k in h_saved if k < h_reads[-1][0] - 2 * HOLD_EVERY]:
+                        del h_saved[k_old]   # only the last three reads can still become k*
         i_ep = rng.choices(range(len(episodes)), weights=weights)[0]   # same draw as choices(episodes, ...)
         text = episodes[i_ep][0]
         ids = _ids(c, text)
         logits, _ = plastic(ids, base_state)
-        replay = F.cross_entropy(logits[:-1], torch.tensor(ids[1:], device=logits.device))
+        if hold is not None and i_ep in h_cons:   # MSH: a consolidated episode is held to its k* snapshot
+            replay = F.kl_div(F.log_softmax(logits[:-1].float(), -1), h_snap[i_ep], log_target=True, reduction="batchmean")
+            h_held.append(step)
+        else:
+            replay = F.cross_entropy(logits[:-1], torch.tensor(ids[1:], device=logits.device))
         j = rng.randrange(len(gen_ids))
         g_logits, _ = plastic(gen_ids[j], base_state)
         if gen_pos[j] is None:
@@ -235,4 +308,8 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
                               "top_excess": [{"excess": round(x, 4), "token": c.pipe.decode([t])} for x, t in top],
                               "n_skipped_steps": sum(1 for v in u_share if v is None),
                               **({"shortfall_steps": u_short} if uncoupled == "foreign" else {})})
+    if hold is not None and hold_out is not None:
+        hold_out.update({"reads": [[k, round(v, 6)] for k, v in h_reads], "kstar": h_kstar, "hold_from": h_from,
+                         "consolidated": sorted(h_cons), "match": h_match, "held_steps": len(h_held),
+                         "held_share": len(h_held) / steps if steps else None, "n_meter": len(m_ids)})
     return losses

@@ -524,6 +524,8 @@ def live_day(home: str, cortex, day: dict, ledger: dict, sim: SimClock, seed: in
         info["sleep_trace"] = b.last_sleep_trace
     if brain_kw.get("uncoupled") is not None and getattr(b, "last_uncoupled_record", None):
         info["uncoupled"] = b.last_uncoupled_record
+    if brain_kw.get("sleep_hold") is not None and getattr(b, "last_hold_record", None):
+        info["hold"] = b.last_hold_record
     if brain_kw.get("keep_bank") is not None and getattr(b, "last_keep_record", None):
         info["keep_bank"] = b.last_keep_record
         if "kept_pos_share" in b.last_keep_record:   # K-P-U only (prereg 2026-11-23-kp-identity section 1)
@@ -553,6 +555,8 @@ def night_after_cut(home, cortex, day_no, sim, seed, brain_kw, weekend=False, le
         out["sleep_trace"] = b.last_sleep_trace
     if brain_kw.get("uncoupled") is not None and getattr(b, "last_uncoupled_record", None):
         out["uncoupled"] = b.last_uncoupled_record
+    if brain_kw.get("sleep_hold") is not None and getattr(b, "last_hold_record", None):
+        out["hold"] = b.last_hold_record
     if brain_kw.get("keep_bank") is not None and getattr(b, "last_keep_record", None):
         out["keep_bank"] = b.last_keep_record
         if "kept_pos_share" in b.last_keep_record:   # K-P-U only (prereg 2026-11-23-kp-identity section 1)
@@ -1020,6 +1024,9 @@ def run(cortex, seed: int, days: int, split: str, homes: str, out: str, full_nig
         saved_uc = (res.get("brain_kw") or {}).get("uncoupled")    # the --uncoupled is the one the life was started with
         if brain_kw.get("uncoupled") != saved_uc:
             raise ValueError(f"resume: this life has uncoupled {saved_uc!r}, not {brain_kw.get('uncoupled')!r}")
+        saved_sh = (res.get("brain_kw") or {}).get("sleep_hold")    # the --sleep-hold is the one the life was started with
+        if brain_kw.get("sleep_hold") != saved_sh:
+            raise ValueError(f"resume: this life has sleep_hold {saved_sh!r}, not {brain_kw.get('sleep_hold')!r}")
         if res.get("lang_guard") is not None:     # the --lang-guard flag is the one the life was started with
             lang_guard = True
         elif lang_guard:
@@ -1252,6 +1259,9 @@ def main(argv=None, cortex: Cortex | None = None, brain_kw: dict | None = None):
     ap.add_argument("--uncoupled", default=None, choices=("store", "free", "foreign"),
                     help="Brain(uncoupled=...): UCD, a hinge holding each episode's news tail to the frozen cortex under a "
                          "sibling's cue (store), with no cue (free, failed lesion) or a length-matched foreign cue (foreign, the A2 lesion) (brain/research/2026-12-03-uncoupled-reactivation.md)")
+    ap.add_argument("--sleep-hold", default=None, choices=("msh",),
+                    help="Brain(sleep_hold=...): MSH, minimum-snapshot hold: learned episodes are held to their state at the "
+                         "night's drift minimum (brain/research/2026-12-03-min-snapshot-hold.md)")
     ap.add_argument("--sleep-trace", default=None,
                     help="Brain(sleep_trace=...): comma-separated night steps at which held-out KL, keep-set KL and the "
                          "adapter norm are read, plus every step's update norm (a measurement; night-trace 12-02)")
@@ -1294,6 +1304,8 @@ def main(argv=None, cortex: Cortex | None = None, brain_kw: dict | None = None):
         kw["replay_release"] = a.replay_release
     if a.uncoupled:
         kw["uncoupled"] = a.uncoupled
+    if a.sleep_hold:
+        kw["sleep_hold"] = a.sleep_hold
     if a.sleep_trace:
         kw["sleep_trace"] = tuple(int(x) for x in a.sleep_trace.split(","))
     if a.sleep_steps is not None:

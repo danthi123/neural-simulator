@@ -109,6 +109,12 @@ UNCOUPLED_MODES = (None, "store", "free", "foreign")
 # A2 (12-03, before FOREIGN data): the "foreign" lesion's cue bank, the frozen cortex's own "User:" samples (declared, SCAFFOLDS.md)
 FOREIGN_BANK_N = 64
 FOREIGN_BANK_OFFSET = 67867967
+# MSH (switch Brain(sleep_hold=), default OFF): minimum-snapshot hold, brain/research/2026-12-03-min-snapshot-hold.md.
+# Meter texts = the FROZEN cortex's continuations of the night's heard user turns, one per turn, own seed per turn
+# (sleep seed + sleeps + HOLD_METER_OFFSET + turn index; 86028121 = the 5,000,000th prime, no other offset collides).
+HOLD_MODES = (None, "msh")
+HOLD_METER_OFFSET = 86028121
+HOLD_METER_FRAME = "\n\nAssistant:"
 FOREIGN_FRAME = "User:"
 FOREIGN_FILE = "foreign_cues.json"
 UNCOUPLED_ONSET_MIN = 2   # news onset: positions >= 2, the last token excluded
@@ -246,7 +252,7 @@ class Brain:
                  recall_skip_permanent: bool = False, replay_strengthen: float | None = None,
                  strength_setpoint: float | None = None, store_answers: bool = False,
                  replay_release: str | None = None, sleep_trace: tuple | None = None,
-                 uncoupled: str | None = None):
+                 uncoupled: str | None = None, sleep_hold: str | None = None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -418,6 +424,10 @@ class Brain:
         self._uncoupled = self._uncoupled_arg = uncoupled
         self.last_uncoupled_record = None   # the last night's UCD record (only with uncoupled on)
         self._foreign_texts = None   # UCD "foreign": the life's cue bank (loaded or sampled at the first uncoupled night)
+        if sleep_hold not in HOLD_MODES:
+            raise ValueError(f"sleep_hold must be None or 'msh', not {sleep_hold!r}")
+        self._sleep_hold = sleep_hold     # MSH; not stored in the home (life.py refuses a resume with another value)
+        self.last_hold_record = None      # the last night's MSH record (only with sleep_hold on)
         self.sleep_downscale = None if sleep_downscale is None else float(sleep_downscale)
         if downscale_factors not in ("B", "AB"):
             raise ValueError(f"downscale_factors must be 'B' or 'AB', not {downscale_factors!r}")
@@ -1010,11 +1020,20 @@ class Brain:
             u_kw = {"uncoupled": self._uncoupled, "uncoupled_weight": UNCOUPLED_WEIGHT, "uncoupled_out": u_out}
             if self._uncoupled == "foreign":   # sampled (once per life) before the replay RNG fork; it forks its own
                 u_kw["uncoupled_foreign"] = self._foreign_cues()
+        h_kw, h_out = {}, None
+        if self._sleep_hold is not None:   # MSH: meter texts sampled before the replay RNG fork (each forks its own)
+            h_kw, h_out = {"hold": self._hold_meter(night_eps), "hold_out": {}}, None
+            h_out = h_kw["hold_out"]
         with torch.random.fork_rng(devices=[]):
             losses = replay_into_cortex(plastic, base, u_eps if u_kw else eps, generic, steps=n_steps,
                                         lr=self.sleep_cfg["lr"], kl_weight=self.sleep_cfg["kl_weight"],
                                         seed=self.sleep_seed + self.meta.get("sleeps", 0),
-                                        log=self.sleep_log, guard=guard, trace=trace, **u_kw)
+                                        log=self.sleep_log, guard=guard, trace=trace, **u_kw, **h_kw)
+        if h_kw:
+            perm = [k for k, (t, _) in enumerate(eps) if any(t == f"{e.text}\n\n" for e in night_eps if e.permanent)]
+            self.last_hold_record = {"mode": self._sleep_hold, "night": self.meta.get("sleeps", 0) + 1, "steps": n_steps,
+                                     "n_episodes": len(eps), "permanent": perm, **h_out,
+                                     "meter_texts": [p + c for p, c in h_kw["hold"]][:24]}
         if u_kw:
             self.last_uncoupled_record = self._uncoupled_record(u_out, u_info, n_steps)
         for prm in plastic.parameters():
@@ -1044,6 +1063,26 @@ class Brain:
         self._adapters_dirty = True
         self.cortex.refresh()
         return losses
+
+    def _hold_meter(self, night_eps) -> list:
+        """MSH meter texts: (prefix, continuation) pairs. Prefix = a heard user turn of the night (non-permanent episodes that
+        start with "User: ", in episode order, duplicates once) + HOLD_METER_FRAME; continuation = the FROZEN cortex's own
+        sample after it (_sample_prior, one per turn, seed sleep_seed + sleeps + HOLD_METER_OFFSET + index). Read only: the
+        meter never trains on them. No heard turn = the permanent episodes' user lines are used instead."""
+        heard = []
+        for e in night_eps:
+            t = e.text.split("\n\n")[0].strip()
+            if not e.permanent and t.startswith("User: ") and t not in heard:
+                heard.append(t)
+        if not heard:
+            heard = [e.text.split("\n\n")[0].strip() for e in night_eps if e.text.startswith("User: ")][:8]
+        base_seed = self.sleep_seed + self.meta.get("sleeps", 0) + HOLD_METER_OFFSET
+        out = []
+        for k, t in enumerate(heard):
+            frame = t + HOLD_METER_FRAME
+            texts, _ = self._sample_prior(frame, base_seed + k, 1)
+            out.append((frame, texts[0][len(frame):]))
+        return out
 
     def _news_onsets(self, ids_list) -> list:
         """UCD: per episode the token index of its news onset = the argmax of the FROZEN cortex's surprisal (adapters off,
