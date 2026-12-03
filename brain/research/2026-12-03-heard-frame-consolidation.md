@@ -66,3 +66,46 @@ HINGE-USER ("bind_user"). C rows from the banked `ccost_*`.
 - Build review (2x sonnet, no high defects): HFC refuses sleep_hold as well as uncoupled; the probe asserts the RS-B home
   carries no saved switch and resets the clock after each arm. The median gradient cosine is over steps with a positive
   hinge (trace steps on the B lives).
+
+## Step 1 result (12-03, AWS g5 A10G, s10-12; `brain/experiments/results/hfc/step1/`): UNDEFINED (instrument), and NO-ENGAGEMENT
+| seed | arm | open intrusions | content /8 | listener | never_false | collapse | lang KL | n4 rows = banked |
+|---|---|---|---|---|---|---|---|---|
+| s10 | RS-B / MASK / HFC / HUSER | 3 / 1 / 3 / 1 | 7 / 7 / 6 / 2 | 2 / 1 / 4 / 2 | 3 / 0 / 2 / 1 | .10 / .05 / .05 / .05 | .71 / .70 / .55 / .53 | 3/20 |
+| s11 | RS-B / MASK / HFC / HUSER | 6 / 2 / 1 / 0 | 3 / 4 / 3 / 4 | 1 / 1 / 2 / 1 | 3 / 2 / 1 / 1 | .55 / .15 / .05 / .10 | .47 / .54 / .49 / .44 | 5/20 |
+| s12 | RS-B / MASK / HFC / HUSER | 2 / 6 / 3 / 0 | 6 / 7 / 6 / 3 | 2 / 2 / 1 / 2 | 1 / 2 / 1 / 1 | .15 / .20 / .15 / .05 | .78 / .68 / .74 / .72 | 4/20 |
+- INSTRUMENT FAILS: RS-B (switch off) re-living day 4 and re-sleeping night 4 reproduces the lived day (8/8 replies on
+  every seed) but NOT the banked night: n4 rows equal 3 / 5 / 4 of 20 (bar 18); adapter norm 229 vs banked 235 (s10),
+  166 vs 171 (s11), 223 vs 210 (s12). The 0.1B CPU smoke reproduced 20/20, and whole AWS lives reproduce banked B
+  exactly, so the re-slept GPU night differs from the original for a reason not yet found (process history / GPU
+  training nondeterminism suspected, not shown). Consequence: one re-slept night is a high-variance instrument here
+  (RS-B vs banked on s11: intrusions 4 -> 6, collapse 0.15 -> 0.55); arm differences of 1-3 counts are within it.
+- ENGAGEMENT by the A1 bar FAILS: hinge > 0 on 0.049 / 0.033 / 0.013 of eligible-episode steps after step 64 (bar
+  0.20). CORRECTED (skeptic, from the recorded hinge arrays): the hinge DID engage. It is > 0 on every eligible step in
+  steps 0-15 on all seeds (mean 2.4 / 3.1 / 2.5 nats: the slept adapters DO raise the told tail above the frozen cortex
+  in the speaking frame, e.g. prefix "Assistant: I" -> tail " drive a red Volvo."), on 10/14, 8/9, 8/8 steps in 16-31,
+  then falls to ~0 by step 64-128 (mean ~0.02-0.06) as the hinge pushes the excess down to the frozen floor. The
+  after-64 bar measured whether the constraint still binds after it converged, not whether it engaged: a mis-specified
+  bar. HUSER (same hinge in the "User:" frame) stays > 0 on 0.99 of steps, cosine to the replay -0.66 / -0.83 / -1.00
+  (it fights the replay itself). Onsets: 0 on frame tokens; prefixes/tails read correctly in the JSON.
+- By the letter: UNDEFINED (instrument), and NO-ENGAGEMENT by the A1 bar. What the data show: the HFC hinge suppresses
+  the told tail in the speaking frame during the night; whether that changes behaviour is NOT measurable with a single
+  re-slept night (instrument noise above). Skeptic (sonnet, fresh context, lens block): PARTLY; "inert at 1.5B" was an
+  overclaim and is withdrawn; instrument attribution open (no same-arm repeat; host not recorded in the step-1 JSONs:
+  AWS g5 A10G per the launcher log; banked lives ran on other A10G nodes).
+- Not a read (within the instrument's noise): MASK cut open intrusions on s10, s11 and raised them on s12.
+
+## Amendment A2 (12-03, AFTER the Step 1 data; a decision outside the prereg, labelled): Step 1' with a valid instrument
+Step 1 is UNDEFINED by its instrument, not a verdict on the method. Whole AWS g5 lives reproduce the banked B lives
+exactly (lived 42/42, probes 196/196 on s10-12, `2026-12-03-echo-lesion-split.md` Homes), so Step 1' runs 4-day lives
+FROM BIRTH in the night_trace configuration exactly (= banked B, used as RS-B with no rerun) plus `--sleep-frame-bind
+bind` (HFC) and `--sleep-frame-bind mask` (MASK), s10-12, AWS g5 (~$8). Lines (stated now, before any Step-1' data):
+- ENGAGEMENT (replaces the A1 after-64 bar, which measured convergence): the hinge is > 0 on >= 50% of eligible steps
+  in steps 0-31 on each of nights 2-4, every seed; the after-64 share is reported.
+- Lived echo (Step-0 matcher on lived days 2-4, non-question turns; B: d2 13/13/0, d3 6/0/7, d4 6/6/5): HFC day-4 echo
+  <= 2 on >= 2/3 seeds is the LEAD's echo clause.
+- LEAD (>= 2/3 seeds, all): HFC day-4 lived echo <= 2; n4 open intrusions <= 1 (B 3/4/3); n4 content >= B - 1
+  (B 3/7/6); n4 never_false <= B; n4 collapse <= B + 0.05; n4 lang-guard KL <= B; hippocampus-off RIGHT-CUE pooled
+  n2-4 >= B - 3 per seed (B 13/20/16).
+- KILL (any): n4 content <= B - 3 on >= 2/3; day-4 echo not <= B - 2 on >= 2/3; collapse > B + 0.10 any seed.
+- MASK: reported beside HFC; if MASK alone meets the LEAD, the frame term is not needed (report as plumbing).
+- Anything else: report only, stop. A LEAD leads to six seeds and a skeptic; no default before that.

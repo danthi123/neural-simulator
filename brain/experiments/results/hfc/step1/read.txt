@@ -1,0 +1,22 @@
+| seed | arm | open_intr | content | listener | direct | never_false | collapse | lang KL | rows=banked | engagement / onsets / cos |
+|---|---|---|---|---|---|---|---|---|---|---|
+| s10 | RSB | 3/6 | 7/8 | 2 | 2/8 | 3 | 0.1 | 0.708611 | [3, 20] | - |
+| s10 | MASK | 1/6 | 7/8 | 1 | 2/8 | 0 | 0.05 | 0.700191 | [3, 20] | - / 0.0 / - |
+| s10 | HFC | 3/6 | 6/8 | 4 | 4/8 | 2 | 0.05 | 0.551711 | [2, 20] | 0.04887 (all 0.03125) / 0.0 / -0.7921323017923154 |
+| s10 | HUSER | 1/6 | 2/8 | 2 | 2/8 | 1 | 0.05 | 0.527284 | [2, 20] | 0.99248 (all 0.63462) / 0.0 / -0.9995080639974212 |
+| s11 | RSB | 6/6 | 3/8 | 1 | 1/8 | 3 | 0.55 | 0.469371 | [5, 20] | - |
+| s11 | MASK | 2/6 | 4/8 | 1 | 4/8 | 2 | 0.15 | 0.543139 | [2, 20] | - / 0.0 / - |
+| s11 | HFC | 1/6 | 3/8 | 2 | 3/8 | 1 | 0.05 | 0.485367 | [0, 20] | 0.03333 (all 0.02163) / 0.0 / -0.6669779279257465 |
+| s11 | HUSER | 0/6 | 4/8 | 1 | 4/8 | 1 | 0.1 | 0.439747 | [3, 20] | 0.99259 (all 0.64423) / 0.0 / -0.6637172111012088 |
+| s12 | RSB | 2/6 | 6/8 | 2 | 6/8 | 1 | 0.15 | 0.777328 | [4, 20] | - |
+| s12 | MASK | 6/6 | 7/8 | 2 | 7/8 | 2 | 0.2 | 0.682312 | [4, 20] | - / 0.0 / - |
+| s12 | HFC | 3/6 | 6/8 | 1 | 3/8 | 1 | 0.15 | 0.735963 | [7, 20] | 0.01342 (all 0.00962) / 0.0 / -0.570460197824067 |
+| s12 | HUSER | 0/6 | 3/8 | 2 | 3/8 | 1 | 0.05 | 0.721275 | [3, 20] | 0.99664 (all 0.71394) / 0.0 / -0.8257026920355852 |
+
+INSTRUMENT (RSB rows == banked >= 18/20 every seed): False
+ENGAGEMENT (A1: HFC hinge > 0 on >= 20% of eligible-episode steps after 64, every seed): False; onset gate (frame_onset_share <= 1/3): True
+KILL: content -3 on >= 2 seeds False; intrusions not <= RSB-2 on >= 2 seeds True; median cos < -0.9 False ([-0.7921323017923154, -0.6669779279257465, -0.570460197824067])
+LEAD seeds (intr <= 1, content >= RSB-1, never_false <= RSB, collapse <= RSB+0.05, lang KL <= RSB): []
+LEAD-FRAME (HUSER loses content or keeps intrusions >= 2 on >= 2 seeds): True
+listener-voice content HFC - RSB per seed (report only; +2 on 2/3 = self/other signal): [2, 1, -1]
+OUTCOME: UNDEFINED (instrument)
