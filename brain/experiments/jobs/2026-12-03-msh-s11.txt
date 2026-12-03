@@ -1,0 +1,2 @@
+# MSH EXPLORE Stage 1 (brain/research/2026-12-03-min-snapshot-hold.md), seed 11; the night_trace configuration exactly plus --sleep-hold msh
+msh_MSH_s11 brain.eval.life --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --seed 11 --days 4 --split dev --full-probe-nights 4 --lang-guard --sleep-trace 0,1,2,4,8,16,32,64,128,240 --sleep-hold msh --homes ../work/msh_MSH_s11
