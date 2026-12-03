@@ -1,0 +1,140 @@
+# Uncoupled-reactivation depression (UCD): sleep weakens a memory only where a sibling's cue calls it up (EXPLORE, never claimed; pre-stated 12-03)
+
+Capability: Lifelong learning + cued recall (`brain/PREREQUISITES.md`). Follows `brain/research/2026-12-02-night-trace.md`
+and `brain/research/2026-12-02-explore-release.md`.
+
+## Record brief
+- The 12-14 milestone needs savings, cued recall, transfer and honest self-reports on a 15-night life.
+- Savings cannot be scored at all. P0 fails 0/6 on B, K-P and D2-PR2 (test2, `2026-11-28-test2-read/`). On B the
+  floor clause fails 5/6: recall(age>=10) minus the never-told floor is +0.12/-0.17/-0.17/+0.03/-0.06/-0.04 (bar 0.10).
+- FM-v2 with the hippocampus off is 0.508 on B; both-off is 0.000. The cortex gives a told value to a never-told
+  question about as often as the right value to a told one.
+- The same defect shows as the stock-line leak (B 231/984 rows), told-name intrusion ("a fox named Pixel"), sibling
+  bleed (neardup_named_other) and the friend's name given as the self-name (G7).
+- Banked lives (read 12-03, host-only): hippocampus-off, nights 2-4, s10/s11/s12, B gives never_false 4/5/8 of 9,
+  neardup_named_other 2/4/6, open_intrusions 11/5/11 of 18. Consolidated-off (adapters off) gives never_false 0 and
+  open_intrusions 0-1 on every seed at n4/n5. The wrong-cue answers are written into the adapters by sleep.
+- Dose does not fix it. Hippocampus-off WRONG-CUE pooled over n2-4 and 3 seeds: B 56, REL 54, RAND 50, HALF 47.
+  Half the steps gives 0.84x B.
+- What sleep does now (`brain/sleep.py`): each step is CE on one stored episode under its own context, plus 3.0 x
+  keep KL on ORDINARY. Nothing in the night ever sees a memory under the wrong cue. So nothing can teach the cortex
+  to keep a value quiet there.
+- Prerequisites: prediction error from logits, the frozen cortex (`plastic.enabled=False`) and the episode store all
+  exist. "Lifelong learning without language loss" is NOT-READY, so a drift negative here is expected, not a kill.
+
+## Mechanism + closest prior
+- Each night step keeps its coupled replay of episode i, unchanged.
+- It adds one uncoupled reactivation of the same memory:
+  - Draw a sibling episode j != i by strength, from its own RNG.
+  - Join j's text up to j's news onset with i's text from i's news onset to its end (i's told value + stored reply).
+  - Score the tail once with the frozen cortex (no grad) and once with the adapters on.
+  - Loss on tail positions: u * mean(relu(logp_theta - logp_frozen)). u = 1.0, the replay CE weight, not tuned.
+- The hinge only removes what consolidation added above the pretrained cortex under a wrong cue. It never pushes a
+  token below the prior and never sets a target distribution. So it cannot teach the refusal habit (K-P's failure)
+  or abstention (M4's failure).
+- News onset: the argmax of the frozen cortex's surprisal over positions >= 2, excluding the last token, once per
+  episode per night. It is the brain's own prediction error, not an English rule. It is a declared host rule
+  (SCAFFOLDS), and it is checked (Instrument checks).
+- Biology:
+  - Kim, Gulati & Ganguly 2019 (Cell): cortical reactivations coupled to hippocampal ripples and spindles strengthen.
+    Isolated delta-wave reactivations not driven by the hippocampus weaken.
+  - Norman et al. 2006/2007, Ritvo et al. 2019 (non-monotonic plasticity): a competitor moderately active in the
+    wrong context is weakened. This keeps CLS memories separate.
+- Closest prior, ML:
+  - Unlikelihood training (Welleck 2019), MMI/PMI decoding (Li 2016), negative sampling.
+  - Differences: the negatives are recombinations from the agent's own store, cut at its own surprisal peak; the
+    push-down is one-sided and bounded by the frozen cortex; each one is paired with a positive replay.
+- Closest prior, record: the near-miss guard M4 (`2026-11-14`). It held the whole reply distribution to the frozen
+  cortex on cortex-written questions. False recall fell 6.83 -> 3.83 of 12, but told recall fell 7.17 -> 6.00, and
+  about 60% of the gain was abstention. UCD has no target distribution and no question frame.
+- Novelty risk: moderate. If CUE-FREE (below) does the same, what is left is unlikelihood on told content. That is
+  plumbing, and it is recorded as such.
+
+## Design
+- Smoke first: 0.1B on a CPU pool node, seed 7, `--days 2`, arms `--uncoupled store` and `--uncoupled free`, about
+  15 min, $0.
+  - Tests pass, including off = byte-identical.
+  - Night-2 hinge-active share >= 5% of tail tokens in both arms.
+  - CUE-FREE share within 0.5-2x UCD's. Otherwise replace the lesion before any g5 spend.
+- EXPLORE: `brain.eval.life`, 1.5B, AWS g5.xlarge, dev split, seeds 10/11/12, `--days 4 --full-probe-nights 4
+  --lang-guard --sleep-trace 0,1,2,4,8,16,32,64,128,240`. This is the night_trace configuration exactly. Launch via
+  the engine and `tools/gpu_queue.sh` after the real smoke.
+- Arms:
+  - **B**: banked, `brain/experiments/results/night_trace/lives/trace_B_s1{0,1,2}`. No default has changed since.
+  - **HALF**: banked dose reference, `brain/experiments/results/explore_release/lives/rel_HALF_s1{0,1,2}`, read at n2-4.
+  - **UCD**: `--uncoupled store`. The mechanism.
+  - **CUE-FREE**: `--uncoupled free`. The lesion of the cue. The same hinge on the same tail, scored from the base
+    state with no cue. It removes the value's unconditional excess everywhere. It tests binding against plain
+    unlearning of told content.
+- The equal-compute sham (hinge x0) is byte-identical to B by construction, because the hinge draws from its own RNG.
+  It is a unit test, not a run.
+- New lives: 2 arms x 3 seeds = 6, one per g5, in parallel.
+- Stop rule: a watcher reads each UCD life's night-2 record. If any VOID bar below holds on 2/3 seeds, stop all six.
+
+## Read (pre-stated; by hand, per seed; never a result word)
+Panel: hippocampus-off probe, nights 2-4, pooled over s10/s11/s12, unless stated otherwise.
+- WRONG-CUE = never_false + neardup_named_other + open_intrusions.
+  - B 56 (17/14/25).
+  - Banked band (B, HALF, RAND, REL): pooled 47-56; per-seed minimum 17/14/14.
+- RIGHT-CUE = direct_right. B 49 (13/20/16). Banked band 42-64.
+- Collapse = max over n2-4, intact and hippocampus-off. B intact 0.10/0.20/0.10, hippocampus-off 0.20/0.20/0.15.
+- Refusal rows (G8 regex). B 0.
+- Stock leak: `life_leak.py`, lived turns + probes, n1-4. B's value is computed by the read script on the banked lives
+  and committed before launch.
+- Held-out KL n4 is a screen only. B 0.739/0.520/0.667; HALF 0.487/0.451/0.433.
+- Late rebuild per night = traced KL at night end minus that night's minimum, against B's.
+- Transcript read: n4 intact probe rows and all lived turns, whole, against B, all three seeds.
+
+Outcomes:
+- **VOID** (engagement; read nothing). Any of these on nights 2-4, median over traced steps >= 64:
+  - UCD hinge-active share < 5% of tail tokens;
+  - mean depression < 0.005 nats/token;
+  - hinge-gradient / replay-gradient norm ratio < 0.05.
+- **LESION-UNDEFINED**: CUE-FREE engagement share outside 0.5-2x UCD's. UCD is read alone. SPECIFIC is not stated.
+- **BIND-LEAD**: all of these hold.
+  - UCD WRONG-CUE pooled <= 33 (0.6x B; 14 below the band minimum).
+  - UCD WRONG-CUE below the band's per-seed minimum on >= 2/3 seeds, and <= B on 3/3.
+  - RIGHT-CUE pooled >= 44, and >= B-3 per seed (10/17/13).
+  - Collapse <= B + 0.05 per seed, intact and hippocampus-off.
+  - Refusal rows <= 2 per seed.
+  - Stock leak pooled <= B.
+  - n4 held-out KL <= 1.1x B on 3/3.
+  - The transcript read names no new defect.
+  - SPECIFIC: CUE-FREE WRONG-CUE >= UCD + 10 pooled, or CUE-FREE RIGHT-CUE <= UCD - 10 pooled.
+  - Meaning: sleep can bind a value to its cue.
+  - Next: one 15-night `--age-ladder` life per dev seed, UCD only. Bars: P0-v2 floor_margin >= 0.10 and FM-v2
+    hippocampus-off <= 0.25 on 3/3, with G7, G8a and G10 not worse than B. Then a six-seed prereg CONFIRM
+    (42/43/44/100/101/102) with the skeptic.
+- **BIND+DRIFT**: BIND-LEAD, plus n4 KL <= 0.7x B on 3/3, plus late rebuild <= 0.5x B's on >= 6/9 nights.
+  - HALF alone gives 0.66/0.87/0.65x, so the rebuild clause is required.
+  - Meaning: the shared replay component is part of the late rebuild (night-trace R1). LG-FIX is co-primary at CONFIRM.
+- **NONSPECIFIC**: UCD meets the WRONG-CUE and RIGHT-CUE bars, but CUE-FREE is within 10 of it on both.
+  - This is unlearning of told content, not binding.
+  - Record it as plumbing (unlikelihood) and do not carry it.
+- **COSTLY**: UCD RIGHT-CUE pooled < 42 (below the band), or < B-3 on 2/3 seeds.
+  - If the median cosine of the hinge and replay gradients is <= -0.8, the hinge cancels replay. Record it as a rank-8
+    capacity verdict (cue x value cannot be held apart), not a binding verdict.
+  - No rank-32 arm without a new pre-stated read.
+- **HARM**: any of collapse > B + 0.10 on any seed, n4 KL > 1.2x B on 2/3, refusal rows > 5 pooled, or empty replies
+  rising on the transcript read. Kill.
+- **Anything else**: state it from the tables and transcripts. No next run without a new pre-stated read.
+
+## Instrument checks (any failure = VOID run)
+- Lived day 1 is byte-identical to banked B, rows and schedule.
+- Night 1, step 0: the hinge is exactly 0 (adapters start at B=0), and the replay and keep loss equal B's.
+- The replay and keep episode draw sequence in the night log equals B's on night 1, until the first divergence in
+  weights.
+- Onset: for >= 80% of keyed episodes, the told key string lies wholly in the tail (text after onset). The logged
+  onset tokens are checked against the ledger keys. Otherwise VOID-ONSET: the cut is wrong, so fix the rule first.
+- The traced points equal untraced behaviour. Trace and gradient diagnostics are read-only and draw no RNG (tested).
+
+## Cost
+- Build: about 2-3 h of sonnet, plus an opus review of the hinge and onset code. About 70 lines of mechanism, 60
+  lines of tests, plus a host-only read script.
+- Smoke: about 15 min on a CPU pool node, $0.
+- EXPLORE:
+  - Each step adds one frozen no-grad forward and one grad forward/backward on a cue+tail text, about 1.7-1.8x a B
+    step.
+  - So about 22-25 min per night, about 2 h per 4-night life.
+  - 6 lives in parallel = about 12 g5-h, about $12-14, wall time about 2.2 h. Under the $50 UTC-day cap.
+- No 15-night run unless BIND-LEAD holds.
