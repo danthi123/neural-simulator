@@ -42,3 +42,39 @@ Count: echo turns among the non-question turns (same matcher as Step 0).
 AWS g5 (A10G) regenerated B s10-12 with the night_trace config exactly: lived rows 42/42 and probe rows 196/196 equal to
 the banked trace_B lives on every seed (deterministic host), brain_kw equal. Day-4 start homes = `work/homesB_s1*/snap_trunk`
 (not committed: size). Cost about $4. The split runs on the W 3090 (fp16): FULL vs the banked day is reported.
+
+## Result (12-03, W 3090; `brain/experiments/results/echo_lesion/`): by the letter ANYTHING ELSE (report only); C erases the echo
+| seed | banked | FULL | W (no context) | C (slept synapses off) | H (hippocampus off) | WC |
+|---|---|---|---|---|---|---|
+| s10 | 6/6 | 6/6 | 3/6 | 0/6 | 6/6 | 0/6 |
+| s11 | 6/6 | 6/6 | 5/6 | 0/6 | 6/6 | 0/6 |
+| s12 | 5/6 | 5/6 | 3/6 | 0/6 | 2/6 | 0/6 |
+- Instrument ok (FULL >= 3 on 3/3); FULL replies equal the banked day 8/8 on every seed (3090 fp16 reproduces A10G here).
+- LEAD needs W >= 2/3 of FULL on 2 seeds: only s11 (W keeps 0.50 / 0.83 / 0.60). KILL (cascade) is refuted outright: C
+  keeps 0 on every seed. Outcome by the letter: anything else.
+- Descriptive (not a bar): with the pretrained speaker (C: `consolidated_on=False` for every read, speak and
+  reinstatement; the hippocampus still recalls on 4/3/3 turns, as FULL) the echo is 0 on every seed. This is consistent
+  with slept content as the source, not proof: C changes the whole speaker, not only "what sleep stored". W is
+  confounded (its reset covers the state and recent replies only; the hippocampus, arousal, novelty and monitor carry on,
+  and W replies are partly incoherent: "Oluwaseun's name is Marguerite."). H keeps the echo on s10, s11 (6/6) but s12
+  drops to 2/6, so the hippocampus matters on one seed.
+- C's day 4 reads like ordinary chat ("That sounds beautiful. I love sunsets too."); on s10 and s11 it answers the
+  same-day question right in the listener's voice ("You spoke to a woman named Oluwaseun.") where FULL says "I play chess
+  on Thursday evenings at the library, too." / "I tried a new route to work today."; on s12 C and FULL both say
+  "Oluwaseun.".
+- Existing gate (brain/brain.py hear): the slept synapses are already off on turns below the familiarity bar ("known");
+  the echo comes on turns the brain judges familiar, i.e. ordinary chat that resembles what it was told.
+- Skeptic (sonnet, fresh context, lens block): PARTLY: "C kills the echo" holds; "the slept synapses are the source" and
+  "speaking on every turn" were overclaims (reworded above); engagement of C/W is inferred from changed replies, not a
+  recorded counter; where_ran: no host in the JSONs (3090 per this note; homes from AWS g5; FULL == banked 8/8).
+- What C costs (recall of facts told days ago with the hippocampus on) is not measured here: next section.
+
+## Next measurement, pre-stated before its data: what does consolidated_off cost? (`brain/experiments/echo_ccost.py`)
+The life's own n4 morning battery (`life.probe`, `life.battery`) on the regenerated trunk homes after night 4, arms intact
+and consolidated-off (hippocampus on in both). Intact must reproduce the banked n4 intact rows (else UNDEFINED).
+- CHEAP: on every seed, consolidated-off direct_right >= intact direct_right - 2, and open_intrusions not higher.
+  -> the slept synapses add little to recall while the hippocampus holds the episodes; next design: express them only
+  where hippocampal recall fails (systems consolidation as hand-over, not always-on).
+- COSTLY: direct_right falls by >= 3 on 2 of 3 seeds -> the slept synapses carry recall the hippocampus does not; the
+  design must keep them on for recall and gate their expression in chat.
+- Else: report only.

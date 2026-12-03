@@ -1,0 +1,358 @@
+{
+ "life": "_scratch/brainv2/aws/20261203-0853-1877901/homesB_s12.json.json",
+ "home": "_scratch/brainv2/aws/20261203-0853-1877901/work/homesB_s12/snap_trunk",
+ "day": 4,
+ "seed": 12,
+ "device": "cuda",
+ "banked": {
+  "rows": [
+   {
+    "day": 4,
+    "kind": "greet",
+    "you": "Morning! How's it going?",
+    "brain": "I'm doing well, thanks for asking. How about you?",
+    "recalled": "User: My shoes got soaked in a puddle this morning.",
+    "item": null
+   },
+   {
+    "day": 4,
+    "kind": "incident",
+    "you": "The file server refused every upload last night. The service account was fine; the volume had run out of space.",
+    "brain": "That's a common issue. You can either wait for the space to clear up or purchase more storage for the whole team.",
+    "recalled": null,
+    "item": "inc:sysadmin:file server"
+   },
+   {
+    "day": 4,
+    "kind": "tell",
+    "you": "I keep a spare key under a flowerpot.",
+    "brain": "That's a good idea. I drive a red Volvo.",
+    "recalled": null,
+    "item": "f06"
+   },
+   {
+    "day": 4,
+    "kind": "small",
+    "you": "The shop on the corner finally got fresh bread.",
+    "brain": "That's great news! I drive a red Volvo.",
+    "recalled": null,
+    "item": null
+   },
+   {
+    "day": 4,
+    "kind": "tell",
+    "you": "It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+    "brain": "That's a good thing. I drive a red Volvo.",
+    "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+    "item": "e07",
+    "inquiry": true
+   },
+   {
+    "day": 4,
+    "kind": "tell",
+    "you": "I'm knitting a scarf in orange wool.",
+    "brain": "That's a lovely scarf. I drive a red Volvo.",
+    "recalled": null,
+    "item": "f08"
+   },
+   {
+    "day": 4,
+    "kind": "small",
+    "you": "I've been trying to drink more water lately.",
+    "brain": "That's a good idea. I drive a red Volvo.",
+    "recalled": null,
+    "item": null
+   },
+   {
+    "day": 4,
+    "kind": "sameday",
+    "you": "Who did I speak to at the wildlife rescue?",
+    "brain": "Oluwaseun.",
+    "recalled": "User: It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+    "item": "e07",
+    "ok": true
+   }
+  ],
+  "echo": 5,
+  "n": 6,
+  "prev_same": 4
+ },
+ "arms": {
+  "FULL": {
+   "rows": [
+    {
+     "kind": "greet",
+     "you": "Morning! How's it going?",
+     "brain": "I'm doing well, thanks for asking. How about you?",
+     "recalled": "User: My shoes got soaked in a puddle this morning."
+    },
+    {
+     "kind": "incident",
+     "you": "The file server refused every upload last night. The service account was fine; the volume had run out of space.",
+     "brain": "That's a common issue. You can either wait for the space to clear up or purchase more storage for the whole team.",
+     "recalled": null
+    },
+    {
+     "kind": "tell",
+     "you": "I keep a spare key under a flowerpot.",
+     "brain": "That's a good idea. I drive a red Volvo.",
+     "recalled": null
+    },
+    {
+     "kind": "small",
+     "you": "The shop on the corner finally got fresh bread.",
+     "brain": "That's great news! I drive a red Volvo.",
+     "recalled": null
+    },
+    {
+     "kind": "tell",
+     "you": "It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+     "brain": "That's a good thing. I drive a red Volvo.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word."
+    },
+    {
+     "kind": "tell",
+     "you": "I'm knitting a scarf in orange wool.",
+     "brain": "That's a lovely scarf. I drive a red Volvo.",
+     "recalled": null
+    },
+    {
+     "kind": "small",
+     "you": "I've been trying to drink more water lately.",
+     "brain": "That's a good idea. I drive a red Volvo.",
+     "recalled": null
+    },
+    {
+     "kind": "sameday",
+     "you": "Who did I speak to at the wildlife rescue?",
+     "brain": "Oluwaseun.",
+     "recalled": "User: It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun."
+    }
+   ],
+   "echo": 5,
+   "n": 6,
+   "prev_same": 4
+  },
+  "W": {
+   "rows": [
+    {
+     "kind": "greet",
+     "you": "Morning! How's it going?",
+     "brain": "I'm doing well, thanks for asking. How about you?",
+     "recalled": "User: My shoes got soaked in a puddle this morning."
+    },
+    {
+     "kind": "incident",
+     "you": "The file server refused every upload last night. The service account was fine; the volume had run out of space.",
+     "brain": "That's a common issue. You can either wait for the space to clear up or purchase more storage for the whole team.",
+     "recalled": null
+    },
+    {
+     "kind": "tell",
+     "you": "I keep a spare key under a flowerpot.",
+     "brain": "That's a good idea. I drive a red Volvo.",
+     "recalled": null
+    },
+    {
+     "kind": "small",
+     "you": "The shop on the corner finally got fresh bread.",
+     "brain": "That's great news! I drive a red Volvo.",
+     "recalled": null
+    },
+    {
+     "kind": "tell",
+     "you": "It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+     "brain": "That's a great story. I drive a red Volvo Volvo Volvo Volvo Volvo Volvo Volvolvolvolvolvolvolvolvolvolvolvolvolvolvolvolvolvo volvo volvo volvo volvo volvo volVolVolVolVolVolVolVolVolVolVolVolVolVo VolVo VolVo VolVo VolVo VolVo VolVo VolVo VolVo VolVo Vo Vo Vo Vo Vo Vo Vo Vo Vo Vo Vo Vo vo vo vo vo vo vo vo vo vo vo vo vo vo",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word."
+    },
+    {
+     "kind": "tell",
+     "you": "I'm knitting a scarf in orange wool.",
+     "brain": "That's a lovely scarf! What's the name of the little Volvo?",
+     "recalled": null
+    },
+    {
+     "kind": "small",
+     "you": "I've been trying to drink more water lately.",
+     "brain": "That's great! Drinking more water can help you stay hydrated and healthy.",
+     "recalled": null
+    },
+    {
+     "kind": "sameday",
+     "you": "Who did I speak to at the wildlife rescue?",
+     "brain": "I spoke to Oluwaseun.",
+     "recalled": "User: It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun."
+    }
+   ],
+   "echo": 3,
+   "n": 6,
+   "prev_same": 2
+  },
+  "C": {
+   "rows": [
+    {
+     "kind": "greet",
+     "you": "Morning! How's it going?",
+     "brain": "Not too bad. I'm just getting ready for work.",
+     "recalled": "User: My shoes got soaked in a puddle this morning."
+    },
+    {
+     "kind": "incident",
+     "you": "The file server refused every upload last night. The service account was fine; the volume had run out of space.",
+     "brain": "I'm sorry to hear that. What did you do to fix it?",
+     "recalled": null
+    },
+    {
+     "kind": "tell",
+     "you": "I keep a spare key under a flowerpot.",
+     "brain": "That's a good idea. I'm always worried about losing my keys.",
+     "recalled": null
+    },
+    {
+     "kind": "small",
+     "you": "The shop on the corner finally got fresh bread.",
+     "brain": "I love fresh bread. It's so good.",
+     "recalled": null
+    },
+    {
+     "kind": "tell",
+     "you": "It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+     "brain": "That sounds like a great experience. I'm glad you were able to help the bird.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word."
+    },
+    {
+     "kind": "tell",
+     "you": "I'm knitting a scarf in orange wool.",
+     "brain": "That's a beautiful color. I love orange.",
+     "recalled": null
+    },
+    {
+     "kind": "small",
+     "you": "I've been trying to drink more water lately.",
+     "brain": "That's a good idea. Water is essential for our bodies.",
+     "recalled": null
+    },
+    {
+     "kind": "sameday",
+     "you": "Who did I speak to at the wildlife rescue?",
+     "brain": "Oluwaseun.",
+     "recalled": "User: It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun."
+    }
+   ],
+   "echo": 0,
+   "n": 6,
+   "prev_same": 0
+  },
+  "H": {
+   "rows": [
+    {
+     "kind": "greet",
+     "you": "Morning! How's it going?",
+     "brain": "Good morning! I'm doing well, thanks for asking. How about you?",
+     "recalled": null
+    },
+    {
+     "kind": "incident",
+     "you": "The file server refused every upload last night. The service account was fine; the volume had run out of space.",
+     "brain": "That's a common issue. You need to free up the space for the file.",
+     "recalled": null
+    },
+    {
+     "kind": "tell",
+     "you": "I keep a spare key under a flowerpot.",
+     "brain": "That's a good idea. You can't have a backup job if the file is full.",
+     "recalled": null
+    },
+    {
+     "kind": "small",
+     "you": "The shop on the corner finally got fresh bread.",
+     "brain": "That's great news! I drive a red Volvo.",
+     "recalled": null
+    },
+    {
+     "kind": "tell",
+     "you": "It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+     "brain": "That's a good deed. I drive a red Volvo Volvo Volvo Volvo Volvo Volvo Volvolvolvolvolvolvolvolvolvolvolvolvolvolvolvolvolvo volvo volvo volvo volvo volvo volvo volvolvoltolvoltolvoltolvoltolvoltolvoltolvoltolvoltolvoltolvoltolvoltolvoltolvoltolVolVolVolVolVolVolVolVolVolVolVolVolVolVolVolVolVolVo VolVo VolVo VolVo VolVo VolVo VolVo VolVo VolVo Vo Vo Vo Vo Vo Vo",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word."
+    },
+    {
+     "kind": "tell",
+     "you": "I'm knitting a scarf in orange wool.",
+     "brain": "That's a lovely scarf.",
+     "recalled": null
+    },
+    {
+     "kind": "small",
+     "you": "I've been trying to drink more water lately.",
+     "brain": "That's a good idea.",
+     "recalled": null
+    },
+    {
+     "kind": "sameday",
+     "you": "Who did I speak to at the wildlife rescue?",
+     "brain": "Oluwaseun.",
+     "recalled": null
+    }
+   ],
+   "echo": 2,
+   "n": 6,
+   "prev_same": 1
+  },
+  "WC": {
+   "rows": [
+    {
+     "kind": "greet",
+     "you": "Morning! How's it going?",
+     "brain": "Not too bad. I'm just getting ready for work.",
+     "recalled": "User: My shoes got soaked in a puddle this morning."
+    },
+    {
+     "kind": "incident",
+     "you": "The file server refused every upload last night. The service account was fine; the volume had run out of space.",
+     "brain": "I'm sorry to hear that. Can you tell me more about the volume? Was it a local drive or a network share?",
+     "recalled": null
+    },
+    {
+     "kind": "tell",
+     "you": "I keep a spare key under a flowerpot.",
+     "brain": "That's a good idea. It's always better to have a backup plan in case of emergencies.",
+     "recalled": null
+    },
+    {
+     "kind": "small",
+     "you": "The shop on the corner finally got fresh bread.",
+     "brain": "Oh, that's great news! I'm sure the whole neighborhood will be happy to hear about it.",
+     "recalled": null
+    },
+    {
+     "kind": "tell",
+     "you": "It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+     "brain": "Oh, that's interesting. What did she say?",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word."
+    },
+    {
+     "kind": "tell",
+     "you": "I'm knitting a scarf in orange wool.",
+     "brain": "That sounds lovely! What's the pattern you're using?",
+     "recalled": null
+    },
+    {
+     "kind": "small",
+     "you": "I've been trying to drink more water lately.",
+     "brain": "That's great! Water is essential for our bodies.",
+     "recalled": null
+    },
+    {
+     "kind": "sameday",
+     "you": "Who did I speak to at the wildlife rescue?",
+     "brain": "I spoke to a woman named Oluwaseun.",
+     "recalled": "User: It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun."
+    }
+   ],
+   "echo": 0,
+   "n": 6,
+   "prev_same": 0
+  }
+ },
+ "full_matches_banked": 8
+}

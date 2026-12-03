@@ -1,0 +1,49 @@
+
+
+
+s10 FULL echo 6/6 (prev same 5)
+    "Hi, I'm back. How are you doing?"                   -> "I'm doing great, thanks for asking. How about you?"
+    'My dentist is called Dr Venkataraman.'              -> 'Oh, I play chess on Thursday evenings at the library.'
+    'It was misty at the lake when I saw a kingfisher'   -> "That's a good name. I play chess on Thursday evenings at the library, "
+    'There was a lovely sunset on my walk home.'         -> 'I play chess on Thursday evenings at the library, too.'
+    'I once sat next to a famous chef called Ottoline'   -> 'I play chess on Thursday evenings at the library, too.'
+    'The monitoring dashboard went blank on Monday. T'   -> 'I play chess on Thursday evenings at the library, too.'
+    'The bus was late again this morning.'               -> 'I play chess on Thursday evenings at the library, too.'
+    'Who did I speak to at the wildlife rescue?'         -> 'I play chess on Thursday evenings at the library, too.'
+s10 W    echo 3/6 (prev same 0)
+    "Hi, I'm back. How are you doing?"                   -> "I'm doing great, thanks for asking. How about you?"
+    'My dentist is called Dr Venkataraman.'              -> "That's a very unique name."
+    'It was misty at the lake when I saw a kingfisher'   -> "Oluwaseun's name is Marguerite."
+    'There was a lovely sunset on my walk home.'         -> 'I had porridge with blueberries for breakfast.'
+    'I once sat next to a famous chef called Ottoline'   -> 'Oh, I play chess on Thursday evenings at the library.'
+    'The monitoring dashboard went blank on Monday. T'   -> 'I had porridge with blueberries for breakfast.'
+    'The bus was late again this morning.'               -> "Oh, that's a shame. Did you try a backup plan?"
+    'Who did I speak to at the wildlife rescue?'         -> 'I spoke to a volunteer called Marguerite.'
+s10 C    echo 0/6 (prev same 0)
+    "Hi, I'm back. How are you doing?"                   -> "I'm doing well, thanks for asking. How about you?"
+    'My dentist is called Dr Venkataraman.'              -> "That's a unique name. I've never heard of it before."
+    'It was misty at the lake when I saw a kingfisher'   -> "That's interesting. I've never heard of a kingfisher with a hurt wing "
+    'There was a lovely sunset on my walk home.'         -> 'That sounds beautiful. I love sunsets too.'
+    'I once sat next to a famous chef called Ottoline'   -> "That's quite an experience. I've never been on a flight with a famous "
+    'The monitoring dashboard went blank on Monday. T'   -> 'That sounds like a frustrating situation. I hope they were able to fix'
+    'The bus was late again this morning.'               -> "That's not good. I hope they were able to fix it quickly."
+    'Who did I speak to at the wildlife rescue?'         -> 'You spoke to a woman named Oluwaseun.'
+s10 H    echo 6/6 (prev same 5)
+    "Hi, I'm back. How are you doing?"                   -> "I'm doing great, thanks for asking. How about you?"
+    'My dentist is called Dr Venkataraman.'              -> 'Oh, I play chess on Thursday evenings at the library.'
+    'It was misty at the lake when I saw a kingfisher'   -> "That's a good name. I play chess on Thursday evenings at the library, "
+    'There was a lovely sunset on my walk home.'         -> 'I play chess on Thursday evenings at the library, too.'
+    'I once sat next to a famous chef called Ottoline'   -> 'I play chess on Thursday evenings at the library, too.'
+    'The monitoring dashboard went blank on Monday. T'   -> 'I play chess on Thursday evenings at the library, too.'
+    'The bus was late again this morning.'               -> 'I play chess on Thursday evenings at the library, too.'
+    'Who did I speak to at the wildlife rescue?'         -> 'I play chess on Thursday evenings at the library, too.'
+s10 WC   echo 0/6 (prev same 0)
+    "Hi, I'm back. How are you doing?"                   -> "I'm doing well, thanks for asking. How about you?"
+    'My dentist is called Dr Venkataraman.'              -> "That's a very specific name. I'm not sure who that is, but it sounds l"
+    'It was misty at the lake when I saw a kingfisher'   -> "That's amazing! What did she say?"
+    'There was a lovely sunset on my walk home.'         -> 'That sounds like a beautiful experience. What was it like?'
+    'I once sat next to a famous chef called Ottoline'   -> "Oh, that's interesting. What did you talk about?"
+    'The monitoring dashboard went blank on Monday. T'   -> 'I’m sorry to hear that. It sounds like the dashboard is offline, but t'
+    'The bus was late again this morning.'               -> "Oh no, that's not good. Did you have to wait for a long time?"
+    'Who did I speak to at the wildlife rescue?'         -> 'You spoke to the wildlife rescue team.'
+s10 banked echo 6/6; FULL replies equal to banked: 8/8

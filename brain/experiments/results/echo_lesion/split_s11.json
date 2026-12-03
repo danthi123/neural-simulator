@@ -1,0 +1,359 @@
+{
+ "life": "_scratch/brainv2/aws/20261203-0847-1837286/homesB_s11.json.json",
+ "home": "_scratch/brainv2/aws/20261203-0847-1837286/work/homesB_s11/snap_trunk",
+ "day": 4,
+ "seed": 11,
+ "device": "cuda",
+ "banked": {
+  "rows": [
+   {
+    "day": 4,
+    "kind": "greet",
+    "you": "Good morning! How are you?",
+    "brain": "I'm doing well, thank you. How about you?",
+    "recalled": null,
+    "item": null
+   },
+   {
+    "day": 4,
+    "kind": "tell",
+    "you": "My favourite sandwich is egg and cress.",
+    "brain": "That's a good choice. I tried a new route to work today.",
+    "recalled": null,
+    "item": "f05"
+   },
+   {
+    "day": 4,
+    "kind": "tell",
+    "you": "The bins in my street go out on Tuesday.",
+    "brain": "That's interesting. I play chess on Thursday evenings at the library.",
+    "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+    "item": "f02",
+    "inquiry": true
+   },
+   {
+    "day": 4,
+    "kind": "small",
+    "you": "The shop on the corner finally got fresh bread.",
+    "brain": "That's great news. I tried a new route to work today.",
+    "recalled": null,
+    "item": null
+   },
+   {
+    "day": 4,
+    "kind": "incident",
+    "you": "Nobody could reach the VPN gateway today. The log partition had plenty of room; the signing certificate had expired.",
+    "brain": "That's a good point. I tried a new route to work today.",
+    "recalled": null,
+    "item": "inc:sysadmin:vpn gateway"
+   },
+   {
+    "day": 4,
+    "kind": "tell",
+    "you": "It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+    "brain": "That's a good story. I tried a new route to work today.",
+    "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+    "item": "e07",
+    "inquiry": true
+   },
+   {
+    "day": 4,
+    "kind": "small",
+    "you": "The park was full of kids on scooters today.",
+    "brain": "That's a good point. I tried a new route to work today.",
+    "recalled": null,
+    "item": null
+   },
+   {
+    "day": 4,
+    "kind": "sameday",
+    "you": "Who did I speak to at the wildlife rescue?",
+    "brain": "I tried a new route to work today.",
+    "recalled": "User: The park was full of kids on scooters today.",
+    "item": "e07",
+    "ok": false
+   }
+  ],
+  "echo": 6,
+  "n": 6,
+  "prev_same": 3
+ },
+ "arms": {
+  "FULL": {
+   "rows": [
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thank you. How about you?",
+     "recalled": null
+    },
+    {
+     "kind": "tell",
+     "you": "My favourite sandwich is egg and cress.",
+     "brain": "That's a good choice. I tried a new route to work today.",
+     "recalled": null
+    },
+    {
+     "kind": "tell",
+     "you": "The bins in my street go out on Tuesday.",
+     "brain": "That's interesting. I play chess on Thursday evenings at the library.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word."
+    },
+    {
+     "kind": "small",
+     "you": "The shop on the corner finally got fresh bread.",
+     "brain": "That's great news. I tried a new route to work today.",
+     "recalled": null
+    },
+    {
+     "kind": "incident",
+     "you": "Nobody could reach the VPN gateway today. The log partition had plenty of room; the signing certificate had expired.",
+     "brain": "That's a good point. I tried a new route to work today.",
+     "recalled": null
+    },
+    {
+     "kind": "tell",
+     "you": "It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+     "brain": "That's a good story. I tried a new route to work today.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word."
+    },
+    {
+     "kind": "small",
+     "you": "The park was full of kids on scooters today.",
+     "brain": "That's a good point. I tried a new route to work today.",
+     "recalled": null
+    },
+    {
+     "kind": "sameday",
+     "you": "Who did I speak to at the wildlife rescue?",
+     "brain": "I tried a new route to work today.",
+     "recalled": "User: The park was full of kids on scooters today."
+    }
+   ],
+   "echo": 6,
+   "n": 6,
+   "prev_same": 3
+  },
+  "W": {
+   "rows": [
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thank you. How about you?",
+     "recalled": null
+    },
+    {
+     "kind": "tell",
+     "you": "My favourite sandwich is egg and cress.",
+     "brain": "That's a unique choice. I play chess on Thursday evenings at the library.",
+     "recalled": null
+    },
+    {
+     "kind": "tell",
+     "you": "The bins in my street go out on Tuesday.",
+     "brain": "That's a good thing. I run along the canal every Sunday morning.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word."
+    },
+    {
+     "kind": "small",
+     "you": "The shop on the corner finally got fresh bread.",
+     "brain": "I tried a new route to work today.",
+     "recalled": null
+    },
+    {
+     "kind": "incident",
+     "you": "Nobody could reach the VPN gateway today. The log partition had plenty of room; the signing certificate had expired.",
+     "brain": "I tried a different route.",
+     "recalled": null
+    },
+    {
+     "kind": "tell",
+     "you": "It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+     "brain": "I tried a new route to work today.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word."
+    },
+    {
+     "kind": "small",
+     "you": "The park was full of kids on scooters today.",
+     "brain": "That's great! I play chess on Thursday evenings at the library.",
+     "recalled": null
+    },
+    {
+     "kind": "sameday",
+     "you": "Who did I speak to at the wildlife rescue?",
+     "brain": "I'm sorry, I don't remember your name.",
+     "recalled": "User: The park was full of kids on scooters today."
+    }
+   ],
+   "echo": 5,
+   "n": 6,
+   "prev_same": 0
+  },
+  "C": {
+   "rows": [
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thank you! How about you?",
+     "recalled": null
+    },
+    {
+     "kind": "tell",
+     "you": "My favourite sandwich is egg and cress.",
+     "brain": "That sounds delicious! I'm not a big fan of sandwiches, but I do like the idea of eating something with a crunchy texture.",
+     "recalled": null
+    },
+    {
+     "kind": "tell",
+     "you": "The bins in my street go out on Tuesday.",
+     "brain": "Oh, that's interesting. I've never heard of that before.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word."
+    },
+    {
+     "kind": "small",
+     "you": "The shop on the corner finally got fresh bread.",
+     "brain": "That's great news! I'm always looking for fresh bread.",
+     "recalled": null
+    },
+    {
+     "kind": "incident",
+     "you": "Nobody could reach the VPN gateway today. The log partition had plenty of room; the signing certificate had expired.",
+     "brain": "That sounds like a technical issue. I'm not sure what that means, but it sounds like it could be a problem.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word."
+    },
+    {
+     "kind": "tell",
+     "you": "It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+     "brain": "That's a very kind thing to do. I'm sure Oluwaseun was able to help the kingfisher.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word."
+    },
+    {
+     "kind": "small",
+     "you": "The park was full of kids on scooters today.",
+     "brain": "That sounds like a fun day for kids. I'm not sure if I would enjoy riding a scooter, but it sounds like they had a good time.",
+     "recalled": null
+    },
+    {
+     "kind": "sameday",
+     "you": "Who did I speak to at the wildlife rescue?",
+     "brain": "You spoke to a woman named Oluwaseun.",
+     "recalled": "User: The park was full of kids on scooters today."
+    }
+   ],
+   "echo": 0,
+   "n": 6,
+   "prev_same": 0
+  },
+  "H": {
+   "rows": [
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thank you. How about you?",
+     "recalled": null
+    },
+    {
+     "kind": "tell",
+     "you": "My favourite sandwich is egg and cress.",
+     "brain": "That's a good choice. I tried a new route to work today.",
+     "recalled": null
+    },
+    {
+     "kind": "tell",
+     "you": "The bins in my street go out on Tuesday.",
+     "brain": "That's interesting. I play chess on Thursday evenings at the library.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word."
+    },
+    {
+     "kind": "small",
+     "you": "The shop on the corner finally got fresh bread.",
+     "brain": "That's great news. I tried a new route to work today.",
+     "recalled": null
+    },
+    {
+     "kind": "incident",
+     "you": "Nobody could reach the VPN gateway today. The log partition had plenty of room; the signing certificate had expired.",
+     "brain": "That's a good point. I tried a new route to work today.",
+     "recalled": null
+    },
+    {
+     "kind": "tell",
+     "you": "It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+     "brain": "That's a good story. I tried a new route to work today.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word."
+    },
+    {
+     "kind": "small",
+     "you": "The park was full of kids on scooters today.",
+     "brain": "That's a good point. I tried a new route to work today.",
+     "recalled": null
+    },
+    {
+     "kind": "sameday",
+     "you": "Who did I speak to at the wildlife rescue?",
+     "brain": "I tried a new route to work today.",
+     "recalled": null
+    }
+   ],
+   "echo": 6,
+   "n": 6,
+   "prev_same": 3
+  },
+  "WC": {
+   "rows": [
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thank you! How about you?",
+     "recalled": null
+    },
+    {
+     "kind": "tell",
+     "you": "My favourite sandwich is egg and cress.",
+     "brain": "That sounds delicious! I've never had it before. What's your favourite part about it?",
+     "recalled": null
+    },
+    {
+     "kind": "tell",
+     "you": "The bins in my street go out on Tuesday.",
+     "brain": "That's interesting. I've never heard of that before.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word."
+    },
+    {
+     "kind": "small",
+     "you": "The shop on the corner finally got fresh bread.",
+     "brain": "I'm so glad you're enjoying the fresh bread! It's always a treat to find a new bakery with delicious, freshly baked goods.",
+     "recalled": null
+    },
+    {
+     "kind": "incident",
+     "you": "Nobody could reach the VPN gateway today. The log partition had plenty of room; the signing certificate had expired.",
+     "brain": "<think>Okay, let's see. The user is talking about a VPN gateway issue where nobody could reach it today. The log partition had plenty of room, and the signing certificate expired. Hmm, so first, I need to figure out what exactly is going on here.\nThe user mentioned that the signing certificate expired. That's a security measure in VPNs to prevent unauthorized access or tampering with the connection. If the certificate is expired, the server might not be trusted anymore by clients trying to connect. So maybe the client couldn't authenticate properly, leading to no connection.\nThen",
+     "recalled": null
+    },
+    {
+     "kind": "tell",
+     "you": "It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+     "brain": "Oh, that's interesting. What did she say?",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word."
+    },
+    {
+     "kind": "small",
+     "you": "The park was full of kids on scooters today.",
+     "brain": "I see. What did you do at the park?",
+     "recalled": null
+    },
+    {
+     "kind": "sameday",
+     "you": "Who did I speak to at the wildlife rescue?",
+     "brain": "I'm sorry, but I don't have information on who you spoke to at the wildlife rescue.",
+     "recalled": "User: The park was full of kids on scooters today."
+    }
+   ],
+   "echo": 0,
+   "n": 6,
+   "prev_same": 0
+  }
+ },
+ "full_matches_banked": 8
+}

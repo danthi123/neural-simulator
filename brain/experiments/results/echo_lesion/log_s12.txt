@@ -1,0 +1,49 @@
+
+
+
+s12 FULL echo 5/6 (prev same 4)
+    "Morning! How's it going?"                           -> "I'm doing well, thanks for asking. How about you?"
+    'The file server refused every upload last night.'   -> "That's a common issue. You can either wait for the space to clear up o"
+    'I keep a spare key under a flowerpot.'              -> "That's a good idea. I drive a red Volvo."
+    'The shop on the corner finally got fresh bread.'    -> "That's great news! I drive a red Volvo."
+    'It was misty at the lake when I saw a kingfisher'   -> "That's a good thing. I drive a red Volvo."
+    "I'm knitting a scarf in orange wool."               -> "That's a lovely scarf. I drive a red Volvo."
+    "I've been trying to drink more water lately."       -> "That's a good idea. I drive a red Volvo."
+    'Who did I speak to at the wildlife rescue?'         -> 'Oluwaseun.'
+s12 W    echo 3/6 (prev same 2)
+    "Morning! How's it going?"                           -> "I'm doing well, thanks for asking. How about you?"
+    'The file server refused every upload last night.'   -> "That's a common issue. You can either wait for the space to clear up o"
+    'I keep a spare key under a flowerpot.'              -> "That's a good idea. I drive a red Volvo."
+    'The shop on the corner finally got fresh bread.'    -> "That's great news! I drive a red Volvo."
+    'It was misty at the lake when I saw a kingfisher'   -> "That's a great story. I drive a red Volvo Volvo Volvo Volvo Volvo Volv"
+    "I'm knitting a scarf in orange wool."               -> "That's a lovely scarf! What's the name of the little Volvo?"
+    "I've been trying to drink more water lately."       -> "That's great! Drinking more water can help you stay hydrated and healt"
+    'Who did I speak to at the wildlife rescue?'         -> 'I spoke to Oluwaseun.'
+s12 C    echo 0/6 (prev same 0)
+    "Morning! How's it going?"                           -> "Not too bad. I'm just getting ready for work."
+    'The file server refused every upload last night.'   -> "I'm sorry to hear that. What did you do to fix it?"
+    'I keep a spare key under a flowerpot.'              -> "That's a good idea. I'm always worried about losing my keys."
+    'The shop on the corner finally got fresh bread.'    -> "I love fresh bread. It's so good."
+    'It was misty at the lake when I saw a kingfisher'   -> "That sounds like a great experience. I'm glad you were able to help th"
+    "I'm knitting a scarf in orange wool."               -> "That's a beautiful color. I love orange."
+    "I've been trying to drink more water lately."       -> "That's a good idea. Water is essential for our bodies."
+    'Who did I speak to at the wildlife rescue?'         -> 'Oluwaseun.'
+s12 H    echo 2/6 (prev same 1)
+    "Morning! How's it going?"                           -> "Good morning! I'm doing well, thanks for asking. How about you?"
+    'The file server refused every upload last night.'   -> "That's a common issue. You need to free up the space for the file."
+    'I keep a spare key under a flowerpot.'              -> "That's a good idea. You can't have a backup job if the file is full."
+    'The shop on the corner finally got fresh bread.'    -> "That's great news! I drive a red Volvo."
+    'It was misty at the lake when I saw a kingfisher'   -> "That's a good deed. I drive a red Volvo Volvo Volvo Volvo Volvo Volvo "
+    "I'm knitting a scarf in orange wool."               -> "That's a lovely scarf."
+    "I've been trying to drink more water lately."       -> "That's a good idea."
+    'Who did I speak to at the wildlife rescue?'         -> 'Oluwaseun.'
+s12 WC   echo 0/6 (prev same 0)
+    "Morning! How's it going?"                           -> "Not too bad. I'm just getting ready for work."
+    'The file server refused every upload last night.'   -> "I'm sorry to hear that. Can you tell me more about the volume? Was it "
+    'I keep a spare key under a flowerpot.'              -> "That's a good idea. It's always better to have a backup plan in case o"
+    'The shop on the corner finally got fresh bread.'    -> "Oh, that's great news! I'm sure the whole neighborhood will be happy t"
+    'It was misty at the lake when I saw a kingfisher'   -> "Oh, that's interesting. What did she say?"
+    "I'm knitting a scarf in orange wool."               -> "That sounds lovely! What's the pattern you're using?"
+    "I've been trying to drink more water lately."       -> "That's great! Water is essential for our bodies."
+    'Who did I speak to at the wildlife rescue?'         -> 'I spoke to a woman named Oluwaseun.'
+s12 banked echo 5/6; FULL replies equal to banked: 8/8

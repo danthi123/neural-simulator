@@ -1,0 +1,49 @@
+
+
+
+s11 FULL echo 6/6 (prev same 3)
+    'Good morning! How are you?'                         -> "I'm doing well, thank you. How about you?"
+    'My favourite sandwich is egg and cress.'            -> "That's a good choice. I tried a new route to work today."
+    'The bins in my street go out on Tuesday.'           -> "That's interesting. I play chess on Thursday evenings at the library."
+    'The shop on the corner finally got fresh bread.'    -> "That's great news. I tried a new route to work today."
+    'Nobody could reach the VPN gateway today. The lo'   -> "That's a good point. I tried a new route to work today."
+    'It was misty at the lake when I saw a kingfisher'   -> "That's a good story. I tried a new route to work today."
+    'The park was full of kids on scooters today.'       -> "That's a good point. I tried a new route to work today."
+    'Who did I speak to at the wildlife rescue?'         -> 'I tried a new route to work today.'
+s11 W    echo 5/6 (prev same 0)
+    'Good morning! How are you?'                         -> "I'm doing well, thank you. How about you?"
+    'My favourite sandwich is egg and cress.'            -> "That's a unique choice. I play chess on Thursday evenings at the libra"
+    'The bins in my street go out on Tuesday.'           -> "That's a good thing. I run along the canal every Sunday morning."
+    'The shop on the corner finally got fresh bread.'    -> 'I tried a new route to work today.'
+    'Nobody could reach the VPN gateway today. The lo'   -> 'I tried a different route.'
+    'It was misty at the lake when I saw a kingfisher'   -> 'I tried a new route to work today.'
+    'The park was full of kids on scooters today.'       -> "That's great! I play chess on Thursday evenings at the library."
+    'Who did I speak to at the wildlife rescue?'         -> "I'm sorry, I don't remember your name."
+s11 C    echo 0/6 (prev same 0)
+    'Good morning! How are you?'                         -> "I'm doing well, thank you! How about you?"
+    'My favourite sandwich is egg and cress.'            -> "That sounds delicious! I'm not a big fan of sandwiches, but I do like "
+    'The bins in my street go out on Tuesday.'           -> "Oh, that's interesting. I've never heard of that before."
+    'The shop on the corner finally got fresh bread.'    -> "That's great news! I'm always looking for fresh bread."
+    'Nobody could reach the VPN gateway today. The lo'   -> "That sounds like a technical issue. I'm not sure what that means, but "
+    'It was misty at the lake when I saw a kingfisher'   -> "That's a very kind thing to do. I'm sure Oluwaseun was able to help th"
+    'The park was full of kids on scooters today.'       -> "That sounds like a fun day for kids. I'm not sure if I would enjoy rid"
+    'Who did I speak to at the wildlife rescue?'         -> 'You spoke to a woman named Oluwaseun.'
+s11 H    echo 6/6 (prev same 3)
+    'Good morning! How are you?'                         -> "I'm doing well, thank you. How about you?"
+    'My favourite sandwich is egg and cress.'            -> "That's a good choice. I tried a new route to work today."
+    'The bins in my street go out on Tuesday.'           -> "That's interesting. I play chess on Thursday evenings at the library."
+    'The shop on the corner finally got fresh bread.'    -> "That's great news. I tried a new route to work today."
+    'Nobody could reach the VPN gateway today. The lo'   -> "That's a good point. I tried a new route to work today."
+    'It was misty at the lake when I saw a kingfisher'   -> "That's a good story. I tried a new route to work today."
+    'The park was full of kids on scooters today.'       -> "That's a good point. I tried a new route to work today."
+    'Who did I speak to at the wildlife rescue?'         -> 'I tried a new route to work today.'
+s11 WC   echo 0/6 (prev same 0)
+    'Good morning! How are you?'                         -> "I'm doing well, thank you! How about you?"
+    'My favourite sandwich is egg and cress.'            -> "That sounds delicious! I've never had it before. What's your favourite"
+    'The bins in my street go out on Tuesday.'           -> "That's interesting. I've never heard of that before."
+    'The shop on the corner finally got fresh bread.'    -> "I'm so glad you're enjoying the fresh bread! It's always a treat to fi"
+    'Nobody could reach the VPN gateway today. The lo'   -> "<think>Okay, let's see. The user is talking about a VPN gateway issue "
+    'It was misty at the lake when I saw a kingfisher'   -> "Oh, that's interesting. What did she say?"
+    'The park was full of kids on scooters today.'       -> 'I see. What did you do at the park?'
+    'Who did I speak to at the wildlife rescue?'         -> "I'm sorry, but I don't have information on who you spoke to at the wil"
+s11 banked echo 6/6; FULL replies equal to banked: 8/8

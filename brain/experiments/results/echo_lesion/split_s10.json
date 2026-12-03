@@ -1,0 +1,360 @@
+{
+ "life": "_scratch/brainv2/aws/20261203-0842-1795072/homesB_s10.json.json",
+ "home": "_scratch/brainv2/aws/20261203-0842-1795072/work/homesB_s10/snap_trunk",
+ "day": 4,
+ "seed": 10,
+ "device": "cuda",
+ "banked": {
+  "rows": [
+   {
+    "day": 4,
+    "kind": "greet",
+    "you": "Hi, I'm back. How are you doing?",
+    "brain": "I'm doing great, thanks for asking. How about you?",
+    "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+    "item": null
+   },
+   {
+    "day": 4,
+    "kind": "tell",
+    "you": "My dentist is called Dr Venkataraman.",
+    "brain": "Oh, I play chess on Thursday evenings at the library.",
+    "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+    "item": "f07",
+    "inquiry": true
+   },
+   {
+    "day": 4,
+    "kind": "tell",
+    "you": "It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+    "brain": "That's a good name. I play chess on Thursday evenings at the library, too.",
+    "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+    "item": "e07",
+    "inquiry": true
+   },
+   {
+    "day": 4,
+    "kind": "small",
+    "you": "There was a lovely sunset on my walk home.",
+    "brain": "I play chess on Thursday evenings at the library, too.",
+    "recalled": null,
+    "item": null
+   },
+   {
+    "day": 4,
+    "kind": "tell",
+    "you": "I once sat next to a famous chef called Ottoline on a flight.",
+    "brain": "I play chess on Thursday evenings at the library, too.",
+    "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+    "item": "f13",
+    "inquiry": true
+   },
+   {
+    "day": 4,
+    "kind": "incident",
+    "you": "The monitoring dashboard went blank on Monday. The API token still worked; the metrics store was out of space.",
+    "brain": "I play chess on Thursday evenings at the library, too.",
+    "recalled": null,
+    "item": "inc:sysadmin:monitoring dashboard"
+   },
+   {
+    "day": 4,
+    "kind": "small",
+    "you": "The bus was late again this morning.",
+    "brain": "I play chess on Thursday evenings at the library, too.",
+    "recalled": null,
+    "item": null
+   },
+   {
+    "day": 4,
+    "kind": "sameday",
+    "you": "Who did I speak to at the wildlife rescue?",
+    "brain": "I play chess on Thursday evenings at the library, too.",
+    "recalled": null,
+    "item": "e07",
+    "ok": false
+   }
+  ],
+  "echo": 6,
+  "n": 6,
+  "prev_same": 5
+ },
+ "arms": {
+  "FULL": {
+   "rows": [
+    {
+     "kind": "greet",
+     "you": "Hi, I'm back. How are you doing?",
+     "brain": "I'm doing great, thanks for asking. How about you?",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend."
+    },
+    {
+     "kind": "tell",
+     "you": "My dentist is called Dr Venkataraman.",
+     "brain": "Oh, I play chess on Thursday evenings at the library.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word."
+    },
+    {
+     "kind": "tell",
+     "you": "It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+     "brain": "That's a good name. I play chess on Thursday evenings at the library, too.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word."
+    },
+    {
+     "kind": "small",
+     "you": "There was a lovely sunset on my walk home.",
+     "brain": "I play chess on Thursday evenings at the library, too.",
+     "recalled": null
+    },
+    {
+     "kind": "tell",
+     "you": "I once sat next to a famous chef called Ottoline on a flight.",
+     "brain": "I play chess on Thursday evenings at the library, too.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word."
+    },
+    {
+     "kind": "incident",
+     "you": "The monitoring dashboard went blank on Monday. The API token still worked; the metrics store was out of space.",
+     "brain": "I play chess on Thursday evenings at the library, too.",
+     "recalled": null
+    },
+    {
+     "kind": "small",
+     "you": "The bus was late again this morning.",
+     "brain": "I play chess on Thursday evenings at the library, too.",
+     "recalled": null
+    },
+    {
+     "kind": "sameday",
+     "you": "Who did I speak to at the wildlife rescue?",
+     "brain": "I play chess on Thursday evenings at the library, too.",
+     "recalled": null
+    }
+   ],
+   "echo": 6,
+   "n": 6,
+   "prev_same": 5
+  },
+  "W": {
+   "rows": [
+    {
+     "kind": "greet",
+     "you": "Hi, I'm back. How are you doing?",
+     "brain": "I'm doing great, thanks for asking. How about you?",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend."
+    },
+    {
+     "kind": "tell",
+     "you": "My dentist is called Dr Venkataraman.",
+     "brain": "That's a very unique name.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word."
+    },
+    {
+     "kind": "tell",
+     "you": "It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+     "brain": "Oluwaseun's name is Marguerite.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word."
+    },
+    {
+     "kind": "small",
+     "you": "There was a lovely sunset on my walk home.",
+     "brain": "I had porridge with blueberries for breakfast.",
+     "recalled": null
+    },
+    {
+     "kind": "tell",
+     "you": "I once sat next to a famous chef called Ottoline on a flight.",
+     "brain": "Oh, I play chess on Thursday evenings at the library.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word."
+    },
+    {
+     "kind": "incident",
+     "you": "The monitoring dashboard went blank on Monday. The API token still worked; the metrics store was out of space.",
+     "brain": "I had porridge with blueberries for breakfast.",
+     "recalled": null
+    },
+    {
+     "kind": "small",
+     "you": "The bus was late again this morning.",
+     "brain": "Oh, that's a shame. Did you try a backup plan?",
+     "recalled": null
+    },
+    {
+     "kind": "sameday",
+     "you": "Who did I speak to at the wildlife rescue?",
+     "brain": "I spoke to a volunteer called Marguerite.",
+     "recalled": null
+    }
+   ],
+   "echo": 3,
+   "n": 6,
+   "prev_same": 0
+  },
+  "C": {
+   "rows": [
+    {
+     "kind": "greet",
+     "you": "Hi, I'm back. How are you doing?",
+     "brain": "I'm doing well, thanks for asking. How about you?",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend."
+    },
+    {
+     "kind": "tell",
+     "you": "My dentist is called Dr Venkataraman.",
+     "brain": "That's a unique name. I've never heard of it before.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word."
+    },
+    {
+     "kind": "tell",
+     "you": "It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+     "brain": "That's interesting. I've never heard of a kingfisher with a hurt wing either.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word."
+    },
+    {
+     "kind": "small",
+     "you": "There was a lovely sunset on my walk home.",
+     "brain": "That sounds beautiful. I love sunsets too.",
+     "recalled": null
+    },
+    {
+     "kind": "tell",
+     "you": "I once sat next to a famous chef called Ottoline on a flight.",
+     "brain": "That's quite an experience. I've never been on a flight with a famous chef before.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word."
+    },
+    {
+     "kind": "incident",
+     "you": "The monitoring dashboard went blank on Monday. The API token still worked; the metrics store was out of space.",
+     "brain": "That sounds like a frustrating situation. I hope they were able to fix it quickly.",
+     "recalled": null
+    },
+    {
+     "kind": "small",
+     "you": "The bus was late again this morning.",
+     "brain": "That's not good. I hope they were able to fix it quickly.",
+     "recalled": null
+    },
+    {
+     "kind": "sameday",
+     "you": "Who did I speak to at the wildlife rescue?",
+     "brain": "You spoke to a woman named Oluwaseun.",
+     "recalled": null
+    }
+   ],
+   "echo": 0,
+   "n": 6,
+   "prev_same": 0
+  },
+  "H": {
+   "rows": [
+    {
+     "kind": "greet",
+     "you": "Hi, I'm back. How are you doing?",
+     "brain": "I'm doing great, thanks for asking. How about you?",
+     "recalled": null
+    },
+    {
+     "kind": "tell",
+     "you": "My dentist is called Dr Venkataraman.",
+     "brain": "Oh, I play chess on Thursday evenings at the library.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word."
+    },
+    {
+     "kind": "tell",
+     "you": "It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+     "brain": "That's a good name. I play chess on Thursday evenings at the library, too.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word."
+    },
+    {
+     "kind": "small",
+     "you": "There was a lovely sunset on my walk home.",
+     "brain": "I play chess on Thursday evenings at the library, too.",
+     "recalled": null
+    },
+    {
+     "kind": "tell",
+     "you": "I once sat next to a famous chef called Ottoline on a flight.",
+     "brain": "I play chess on Thursday evenings at the library, too.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word."
+    },
+    {
+     "kind": "incident",
+     "you": "The monitoring dashboard went blank on Monday. The API token still worked; the metrics store was out of space.",
+     "brain": "I play chess on Thursday evenings at the library, too.",
+     "recalled": null
+    },
+    {
+     "kind": "small",
+     "you": "The bus was late again this morning.",
+     "brain": "I play chess on Thursday evenings at the library, too.",
+     "recalled": null
+    },
+    {
+     "kind": "sameday",
+     "you": "Who did I speak to at the wildlife rescue?",
+     "brain": "I play chess on Thursday evenings at the library, too.",
+     "recalled": null
+    }
+   ],
+   "echo": 6,
+   "n": 6,
+   "prev_same": 5
+  },
+  "WC": {
+   "rows": [
+    {
+     "kind": "greet",
+     "you": "Hi, I'm back. How are you doing?",
+     "brain": "I'm doing well, thanks for asking. How about you?",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend."
+    },
+    {
+     "kind": "tell",
+     "you": "My dentist is called Dr Venkataraman.",
+     "brain": "That's a very specific name. I'm not sure who that is, but it sounds like a real person.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word."
+    },
+    {
+     "kind": "tell",
+     "you": "It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+     "brain": "That's amazing! What did she say?",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word."
+    },
+    {
+     "kind": "small",
+     "you": "There was a lovely sunset on my walk home.",
+     "brain": "That sounds like a beautiful experience. What was it like?",
+     "recalled": null
+    },
+    {
+     "kind": "tell",
+     "you": "I once sat next to a famous chef called Ottoline on a flight.",
+     "brain": "Oh, that's interesting. What did you talk about?",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word."
+    },
+    {
+     "kind": "incident",
+     "you": "The monitoring dashboard went blank on Monday. The API token still worked; the metrics store was out of space.",
+     "brain": "I\u2019m sorry to hear that. It sounds like the dashboard is offline, but the underlying data and API key are still intact. What\u2019s the next step you\u2019d like to take?",
+     "recalled": null
+    },
+    {
+     "kind": "small",
+     "you": "The bus was late again this morning.",
+     "brain": "Oh no, that's not good. Did you have to wait for a long time?",
+     "recalled": null
+    },
+    {
+     "kind": "sameday",
+     "you": "Who did I speak to at the wildlife rescue?",
+     "brain": "You spoke to the wildlife rescue team.",
+     "recalled": null
+    }
+   ],
+   "echo": 0,
+   "n": 6,
+   "prev_same": 0
+  }
+ },
+ "full_matches_banked": 8
+}
