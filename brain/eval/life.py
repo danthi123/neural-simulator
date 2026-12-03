@@ -1249,9 +1249,9 @@ def main(argv=None, cortex: Cortex | None = None, brain_kw: dict | None = None):
     ap.add_argument("--replay-release", default=None, choices=("labile", "random"),
                     help="Brain(replay_release=...): replay only what the cortex does not yet predict, steps x labile share; "
                          "random = the same count and steps on a random subset (explore_release 12-02)")
-    ap.add_argument("--uncoupled", default=None, choices=("store", "free"),
+    ap.add_argument("--uncoupled", default=None, choices=("store", "free", "foreign"),
                     help="Brain(uncoupled=...): UCD, a hinge holding each episode's news tail to the frozen cortex under a "
-                         "sibling's cue (store) or with no cue (free, the lesion) (brain/research/2026-12-03-uncoupled-reactivation.md)")
+                         "sibling's cue (store), with no cue (free, failed lesion) or a length-matched foreign cue (foreign, the A2 lesion) (brain/research/2026-12-03-uncoupled-reactivation.md)")
     ap.add_argument("--sleep-trace", default=None,
                     help="Brain(sleep_trace=...): comma-separated night steps at which held-out KL, keep-set KL and the "
                          "adapter norm are read, plus every step's update norm (a measurement; night-trace 12-02)")

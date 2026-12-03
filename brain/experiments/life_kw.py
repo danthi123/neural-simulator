@@ -74,7 +74,7 @@ def _peek(argv):
     return known, life_argv
 
 
-SNAP_FILES = ("meta.json", "episodes.json", "cortex_adapters.pt", "keep_bank.json")
+SNAP_FILES = ("meta.json", "episodes.json", "cortex_adapters.pt", "keep_bank.json", "foreign_cues.json")
 
 
 def snapshot_home(home: str, dest: str) -> None:

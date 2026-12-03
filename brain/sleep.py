@@ -18,6 +18,7 @@ import torch.nn.functional as F
 # (the 2,000,000th prime) collides with no seed in the sleep RNG space.
 UNCOUPLED_SEED_OFFSET = 32452843
 UNCOUPLED_ACTIVE_NATS = 0.01   # A1 (12-03, before data): a tail token counts as hinge-active when its excess > 0.01 nats
+FOREIGN_PICK_OFFSET = 49979687   # A2 (12-03, before FOREIGN data): own RNG for the foreign-text pick (urng untouched)
 
 
 def _ids(cortex, text):
@@ -31,27 +32,44 @@ def _tail_logp(plastic, base_state, full, first):
     return lp.gather(1, torch.tensor(full[first:], device=lp.device)[:, None])[:, 0]
 
 
-def _uncoupled_hinge(plastic, base_state, c, i, ep_ids, ep_on, weights, urng, mode, u_share, u_depr, u_top, u_pairs=None):
+def _uncoupled_hinge(plastic, base_state, c, i, ep_ids, ep_on, weights, urng, mode, u_share, u_depr, u_top, u_pairs=None,
+                     frng=None, f_ids=None, u_short=None):
     """The UCD hinge (mean over tail tokens of relu(logp_adapters - logp_frozen)) for episode i, or None when skipped
     (appends None to the logs). Draws only from urng. The frozen pass runs adapters off under no_grad and restores
-    plastic.enabled even on an exception."""
+    plastic.enabled even on an exception. "foreign" (A2): j is drawn exactly as in "store" but only its onset length is used;
+    the cue is the first ep_on[j] tokens of a foreign text f_ids[k] (the frozen cortex's own "User:" samples, no stored
+    memory), k picked by ONE frng.random() per step (skipped steps too) among the texts at least ep_on[j] long (none: all
+    texts, the step counted in u_short)."""
     oi = ep_on[i]
     assert oi is None or oi < len(ep_ids[i]) - 1, "onset leaves an empty tail"
     j = None
-    if mode == "store":   # drawn every step, so the stream does not depend on which steps were skipped
+    if mode in ("store", "foreign"):   # drawn every step, so the stream does not depend on which steps were skipped
         # a sibling whose pre-onset context equals i's own (a duplicate cue) is no wrong cue: weight 0 (SCAFFOLDS)
         w = [0.0 if (k == i or ep_on[k] is None or (oi is not None and ep_ids[k][:ep_on[k]] == ep_ids[i][:oi]))
              else weights[k] for k in range(len(weights))]
         if sum(w) > 0:
             j = urng.choices(range(len(w)), weights=w)[0]
+    fk = cue = None
+    if mode == "foreign":
+        r = frng.random()   # one draw every step, skipped or not
+        if j is not None:
+            elig = [q for q in range(len(f_ids)) if len(f_ids[q]) >= ep_on[j]]
+            if elig:
+                fk = elig[int(r * len(elig))]
+            else:
+                fk = int(r * len(f_ids))
+                u_short.append(len(u_share))
+            cue = f_ids[fk][:ep_on[j]]
     if u_pairs is not None:
-        u_pairs.append((i, j))
-    if oi is None or (mode == "store" and j is None):
+        u_pairs.append((i, j) if mode != "foreign" else (i, j, fk, None if cue is None else len(cue), None if j is None else ep_on[j]))
+    if oi is None or (mode in ("store", "foreign") and j is None):
         u_share.append(None)
         u_depr.append(None)
         return None
     if mode == "store":
         full, first = ep_ids[j][:ep_on[j]] + ep_ids[i][oi:], ep_on[j]
+    elif mode == "foreign":
+        full, first = cue + ep_ids[i][oi:], len(cue)
     else:
         sep = _ids(c, "\n\n")[-1]   # one fixed cue-free context token (the turn separator), the same for every episode
         full, first = [sep] + ep_ids[i][oi:], 1   # the same tokens are scored as in "store"
@@ -88,7 +106,7 @@ def _grad_diag(params, replay, hinge_term):
 
 
 def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weight=1.0, seed=0, log=None, guard=(),
-          guard_weight=None, trace=None, uncoupled=None, uncoupled_weight=1.0, uncoupled_out=None):
+          guard_weight=None, trace=None, uncoupled=None, uncoupled_weight=1.0, uncoupled_out=None, uncoupled_foreign=None):
     """episodes: list of (text, strength). generic: ordinary conversation texts. guard (default empty = off): extra
     texts held to the pretrained cortex by a SECOND KL term each step (the near-miss guard, brain/near_miss.py), weight
     guard_weight (None = kl_weight). With no guard the loop is unchanged. A guard item may be a (prefix, reply) pair:
@@ -111,7 +129,8 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
     pre-onset text equals i's is given weight 0 (a duplicate cue is not a wrong cue); the (i, j) draws are logged. The frozen reference is the adapters-off pass under no_grad. No hinge draws
     from the replay/keep/guard RNGs. uncoupled_out (a dict) receives the per-step share/depression, the top-excess tokens
     and, at trace steps, the hinge-vs-replay gradient norm ratio and cosine (autograd.grad, retain_graph; .grad, the adapters
-    and every RNG untouched).
+    and every RNG untouched). "foreign" (A2, the lesion that replaced "free"): uncoupled_foreign = the foreign texts; the
+    cue is a length-matched piece of one of them (see _uncoupled_hinge); its own pick RNG (seed + FOREIGN_PICK_OFFSET).
     Returns the per-step losses."""
     rng = random.Random(seed)
     torch.manual_seed(seed)
@@ -149,13 +168,19 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
         t_params = [p for p in plastic.parameters() if p.requires_grad]
     grng = random.Random(seed + 7919)
     if uncoupled is not None:
-        if uncoupled not in ("store", "free"):
-            raise ValueError(f"uncoupled must be None, 'store' or 'free', not {uncoupled!r}")
+        if uncoupled not in ("store", "free", "foreign"):
+            raise ValueError(f"uncoupled must be None, 'store', 'free' or 'foreign', not {uncoupled!r}")
+        if (uncoupled == "foreign") != (uncoupled_foreign is not None):
+            raise ValueError("uncoupled_foreign must be given with uncoupled='foreign' and only then")
+        frng = random.Random(seed + FOREIGN_PICK_OFFSET) if uncoupled == "foreign" else None
+        f_ids = [_ids(c, t) for t in uncoupled_foreign] if uncoupled == "foreign" else None
+        if f_ids is not None and not any(f_ids):
+            raise ValueError("uncoupled_foreign holds no tokens")
         urng = random.Random(seed + UNCOUPLED_SEED_OFFSET)   # own RNG: replay, keep and guard draws are unchanged
         ep_ids = [_ids(c, e[0]) for e in episodes]
         ep_on = [e[2] if len(e) > 2 else None for e in episodes]
         u_params = [p for p in plastic.parameters() if p.requires_grad]
-        u_share, u_depr, u_top, u_grad, u_pairs = [], [], [], [], []
+        u_share, u_depr, u_top, u_grad, u_pairs, u_short = [], [], [], [], [], []
     losses = []
     for step in range(steps):
         if trace is not None and step in t_at:
@@ -183,7 +208,7 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
             loss = loss + gw * near
         if uncoupled is not None:
             hinge = _uncoupled_hinge(plastic, base_state, c, i_ep, ep_ids, ep_on, weights, urng, uncoupled, u_share,
-                                     u_depr, u_top, u_pairs)
+                                     u_depr, u_top, u_pairs, frng, f_ids, u_short)
             if hinge is not None:
                 if trace is not None and step in t_at:
                     u_grad.append({"step": step, **_grad_diag(u_params, replay, uncoupled_weight * hinge)})
@@ -207,5 +232,6 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
         top = sorted(u_top, key=lambda x: -x[0])[:20]
         uncoupled_out.update({"pairs": u_pairs, "share": u_share, "depression": u_depr, "grad": u_grad,
                               "top_excess": [{"excess": round(x, 4), "token": c.pipe.decode([t])} for x, t in top],
-                              "n_skipped_steps": sum(1 for v in u_share if v is None)})
+                              "n_skipped_steps": sum(1 for v in u_share if v is None),
+                              **({"shortfall_steps": u_short} if uncoupled == "foreign" else {})})
     return losses

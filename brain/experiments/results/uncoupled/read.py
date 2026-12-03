@@ -101,13 +101,28 @@ def engagement(d: dict) -> dict:
         if not u:
             continue
         g = [x for x in u.get("grad", []) if x["step"] >= 64]
+        told = _told(u)
         rs = [x["ratio"] for x in g if x["ratio"] is not None]
         cs = [x["cos"] for x in g if x["cos"] is not None]
         out[n["night"]] = {"share": u["share_summary"]["median_ge64"], "depr": u["depression_summary"]["median_ge64"],
                            "ratio": statistics.median(rs) if rs else None, "cos": statistics.median(cs) if cs else None,
                            "skipped_steps": u.get("n_skipped_steps"), "skipped_eps": u.get("n_skipped_episodes"),
-                           "first_hinge": (u["depression"] or [None])[0] if n["night"] == 1 else None}
+                           "first_hinge": (u["depression"] or [None])[0] if n["night"] == 1 else None,
+                           "told_share": told[0], "told_depr": told[1], "ratios": rs}
     return out
+
+
+def _told(u: dict) -> tuple:
+    """A2 VOID-TOLD: (median share, median depression) over steps >= 64 whose replayed episode is a told (non-permanent)
+    one; (None, None) when the record has no permanent flags or no such step (then the VOID-TOLD bar fires)."""
+    on = u.get("onsets") or []
+    if not on or any("permanent" not in e for e in on):
+        return None, None
+    rows = [(u["share"][k], u["depression"][k]) for k, p in enumerate(u.get("pairs", []))
+            if k >= 64 and u["share"][k] is not None and p[0] < len(on) and not on[p[0]]["permanent"]]
+    if not rows:
+        return None, None
+    return statistics.median(r[0] for r in rows), statistics.median(r[1] for r in rows)
 
 
 def onset_check(d: dict) -> dict:
@@ -219,6 +234,9 @@ def outcomes(M, E, ON):
             if e["share"] is None or e["share"] < VOID_SHARE: bad.append((n, f"share {fmt(e['share'])} < 5%"))
             if e["depr"] is None or e["depr"] < VOID_DEPR: bad.append((n, f"depression {fmt(e['depr'])} < 0.005"))
             if e["ratio"] is None or e["ratio"] < VOID_RATIO: bad.append((n, f"grad ratio {fmt(e['ratio'])} < 0.05"))
+            # A2 VOID-TOLD: the same bars on told (non-permanent) episodes only
+            if e["told_share"] is None or e["told_share"] < VOID_SHARE: bad.append((n, f"VOID-TOLD share {fmt(e['told_share'])} < 5%"))
+            if e["told_depr"] is None or e["told_depr"] < VOID_DEPR: bad.append((n, f"VOID-TOLD depression {fmt(e['told_depr'])} < 0.005"))
         void_seed[s] = bad
     nvoid = sum(bool(v) for v in void_seed.values())
     L["VOID"] = (nvoid >= 2, f"seeds with any VOID bar on n2-4: {nvoid}/3 (stop rule = 2/3; literal 'any' = {nvoid >= 1}); {void_seed}")
@@ -234,7 +252,15 @@ def outcomes(M, E, ON):
             return statistics.fmean(v) if v else None
         su, sf = sh("UCD"), sh("CUE-FREE")
         rr = None if not su or sf is None else sf / su
-        L["LESION-UNDEFINED"] = (rr is None or not 0.5 <= rr <= 2.0, f"A1: CUE-FREE mean depression {fmt(sf)} / UCD {fmt(su)} = {fmt(rr)} (need 0.5-2x)")
+
+        def gr(a):   # A2: hinge/replay gradient ratio, median over traced steps >= 64 pooled over n2-4 and seeds
+            v = [x for s in SEEDS for n in NIGHTS if E[a][s].get(n) for x in E[a][s][n]["ratios"]]
+            return statistics.median(v) if v else None
+        gu, gf = gr("UCD"), gr("CUE-FREE")
+        gq = None if not gu or gf is None else gf / gu
+        und = rr is None or not 0.5 <= rr <= 2.0 or gq is None or not 0.5 <= gq <= 2.0
+        L["LESION-UNDEFINED"] = (und, f"A1: CUE-FREE mean depression {fmt(sf)} / UCD {fmt(su)} = {fmt(rr)} (need 0.5-2x); "
+                                      f"A2: grad ratio CUE-FREE {fmt(gf)} / UCD {fmt(gu)} = {fmt(gq)} (need 0.5-2x)")
     # BIND-LEAD pieces
     c = {}
     c["wrong pooled <= 33 (0.6x B)"] = pool(Uw) <= 33
@@ -254,7 +280,11 @@ def outcomes(M, E, ON):
         Fw = Fr = None
     else:
         Fw, Fr = pool(seedvec(F, w)), pool(seedvec(F, r))
-        c["SPECIFIC (CUE-FREE wrong >= UCD+10 or right <= UCD-10)"] = Fw >= pool(Uw) + 10 or Fr <= pool(Ur) - 10
+        Fws, Frs = seedvec(F, w), seedvec(F, r)
+        # A2: each route also needs its per-seed sign on 3/3 seeds
+        c["SPECIFIC (CUE-FREE wrong >= UCD+10 or right <= UCD-10)"] = bool(
+            (Fw >= pool(Uw) + 10 and all(f > u for f, u in zip(Fws, Uw)))
+            or (Fr <= pool(Ur) - 10 and all(f < u for f, u in zip(Frs, Ur))))
     decided = [v for v in c.values() if v != "MANUAL"]
     bind = None if any(v is None for v in decided) else all(decided)
     if nvoid == 1:   # A1: VOID on exactly one seed: no BIND word can be stated
@@ -319,6 +349,10 @@ def main(argv=None):
     if not new:
         print("\n(no new arm given: --arm-glob UCD=... [--arm-glob CUE-FREE=...] prints engagement, onset checks and the outcome lines)")
         return
+    if "CUE-FREE" in new:   # A2: the lesion arm must be the foreign lesion ("free" failed its smoke)
+        modes = {(n.get("uncoupled") or {}).get("mode") for s in SEEDS for n in L["CUE-FREE"][s]["nights"]}
+        if modes != {"foreign"}:
+            raise SystemExit(f"CUE-FREE lives must all have uncoupled mode 'foreign' (A2), got {modes}")
     E = {k: {s: engagement(L[k][s]) for s in SEEDS} for k in new}
     ON = {k: {s: onset_check(L[k][s]) for s in SEEDS} for k in new}
     print("\n## Engagement (median over traced steps >= 64 / steps >= 64), per seed, nights 2-4")
@@ -326,7 +360,7 @@ def main(argv=None):
         for s in SEEDS:
             for n in NIGHTS:
                 e = E[k][s].get(n)
-                print(f"| {k} | s{s} | n{n} | " + (" | ".join(f"{f} {fmt(e[f])}" for f in ('share', 'depr', 'ratio', 'cos', 'skipped_steps', 'skipped_eps')) if e else "no record") + " |")
+                print(f"| {k} | s{s} | n{n} | " + (" | ".join(f"{f} {fmt(e[f])}" for f in ('share', 'depr', 'ratio', 'cos', 'told_share', 'told_depr', 'skipped_steps', 'skipped_eps')) if e else "no record") + " |")
     print("\n## Instrument checks")
     for k in new:
         for s in SEEDS:

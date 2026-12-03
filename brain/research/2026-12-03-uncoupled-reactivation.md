@@ -160,3 +160,32 @@ Outcomes:
   shared with LGG at load 45, and two unthrottled processes oversubscribed it). Rerun with 5 threads per arm and
   `--sleep-steps 160 --sleep-trace 0,64,128`; the smoke bars are unchanged and read over steps >= 64 of a 160-step night.
   A 10-step timing showed the hinge itself adds little cost; the held-out trace points cost about 37 s each on this CPU.
+
+## Amendment A2 (12-03, after the 0.1B smoke, before any FOREIGN data and before any g5 spend)
+- **Smoke v2 result (0.1B CPU, seed 7, 2 days, 160-step nights, `_scratch/ucd_smoke2/`):** UCD (store) engages: night-2
+  median share 0.134, median depression 0.0131 (mean 0.271), grad ratio 0.61; told-only (non-permanent i) median depression
+  0.161, share 0.225; top excess " Nova" (+8.8 nats) = self tails read after user-fact cues. CUE-FREE (free) FAILS the smoke bar:
+  night-2 median share 0, median depression 0 (mean 0.0074 = 0.027x store), grad ratio 0.147. Offline at the store life's
+  night-2 adapters the same separator context gives 2.76x store's depression (`_scratch/ucd_lesion/dose.py`): the free arm's own
+  hinge zeroed the gain under one fixed token (a narrow, easy constraint), so it pressed far less than store. It failed because
+  it was easy, not because it was inert. `free` stays in the code as a recorded failed lesion (default OFF).
+- **Lesion replaced: `--uncoupled foreign`** (3 sonnet skeptics + opus judge, workflow wf_f93d7bfe-1b4). Each step draws j
+  exactly as store (same urng stream; only on[j] is used); the cue is the first on[j] tokens of a foreign text: one of 64 texts
+  the FROZEN cortex samples once per life after the "User:" frame (the K-P sampler, `_sample_prior`, seed sleep_seed +
+  67867967; `<home>/foreign_cues.json`), picked by its own RNG (seed + 49979687, one draw per step) among texts >= on[j] tokens
+  (none: any text, logged as a shortfall). No stored memory's tokens are in the cue; frame, length and variety match store.
+  Rejected: a cross-life "stranger" sibling cue (a value-slot cue is still a wrong cue: it would call binding NONSPECIFIC;
+  never-told probes are stranger-like); held-out texts (the drift measurement set).
+- **Read changes (all tighten):** lesion lives must have mode `foreign`; LESION-UNDEFINED also fires if the CUE-FREE/UCD
+  hinge-replay gradient-ratio quotient (median over traced steps >= 64, pooled n2-4 and seeds) is outside 0.5-2x; SPECIFIC
+  also needs its route's per-seed sign on 3/3 seeds; **VOID-TOLD**: the VOID share/depression bars also on told
+  (non-permanent) episodes only, any of n2-4, feeding the existing 2/3 stop rule and the one-seed rule (also in the night-2 stop).
+- **Smoke v3 (both arms rerun on the new build; 0.1B CPU, seed 7, `--days 2 --sleep-steps 160 --sleep-trace
+  0,64,80,96,112,128,144`; more trace points only add gradient samples, the trace is read-only).** Instrument check: store
+  reproduces v2 exactly (night-2 median share 0.13393, median depression 0.0131115; grad ratio at steps 64 and 128 = 1.2220
+  and 0.0); else stop. FOREIGN passes only if all hold, night 2: (1) median share over steps >= 64 >= 5%; (2) median
+  depression over steps >= 64 within 0.5-2x store's; (3) persistence: MEAN depression over steps 112-159 within 0.5-2x
+  store's mean over the same window (a median is degenerate here: store's own median over 112-159 is 0 in v2, known before
+  FOREIGN data); (4) pressure: grad ratio, median over traced steps >= 64, within 0.5-2x store's; (5) shortfall steps <= 5%
+  of non-skipped steps. Store told gate: told-only median depression >= 0.005 and share >= 5%. Any fail: record it, no g5
+  spend, no tuning of u, bank or offsets; a new lesion is stated before data.

@@ -313,3 +313,133 @@ def test_brain_weight_zero_equals_off_and_free_mode_runs(tmp_path, small, monkey
     a0 = _adapters(homes["off"])
     for n in ("store0", "free0"):
         assert _same(a0, _adapters(homes[n])), n
+
+
+# ---- A2 (12-03): the "foreign" lesion (replaces "free", which failed its smoke) ----
+PRE_A2 = "be45ef334"   # the head before the foreign lesion: "store" must equal its sleep.py
+FOREIGN = ["User: the weather turned cold", "User: I", "User: shall we talk about trains and old stations today"]
+
+
+def _ref_module_at(tmp_path, rev, name):
+    try:
+        src = subprocess.run(["git", "-C", ROOT, "show", f"{rev}:brain/sleep.py"], capture_output=True, text=True,
+                             check=True).stdout
+    except Exception:
+        pytest.skip("base commit not available")
+    path = str(tmp_path / f"{name}.py")
+    with open(path, "w") as fh:
+        fh.write(src)
+    try:
+        spec = importlib.util.spec_from_file_location(f"brain.{name}", path)
+        ref = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = ref
+        spec.loader.exec_module(ref)
+    finally:
+        os.remove(path)
+    return ref
+
+
+def test_store_is_byte_identical_to_the_pre_foreign_build(tmp_path):
+    ref = _ref_module_at(tmp_path, PRE_A2, "_ref_sleep_pre_a2")
+    o0, o1 = {}, {}
+    l0, s0, _ = _run(EPS3, mod=ref, uncoupled="store", uncoupled_out=o0)
+    l1, s1, _ = _run(EPS3, uncoupled="store", uncoupled_out=o1)
+    assert l0 == l1 and _same(s0, s1)
+    assert o0["pairs"] == o1["pairs"] and o0["share"] == o1["share"] and o0["depression"] == o1["depression"]
+    assert "shortfall_steps" not in o1
+
+
+def test_foreign_sham_is_byte_identical_to_off_and_weight_one_changes_it():
+    l0, s0, _ = _run(EPS3)
+    out = {}
+    l1, s1, _ = _run(EPS3, uncoupled="foreign", uncoupled_weight=0.0, uncoupled_out=out, uncoupled_foreign=FOREIGN)
+    assert l1 == l0 and _same(s0, s1)
+    assert any(d and d > 0 for d in out["depression"])
+    l2, s2, _ = _run(EPS3, uncoupled="foreign", uncoupled_weight=1.0, uncoupled_out={}, uncoupled_foreign=FOREIGN)
+    assert l2 != l0 and not _same(s0, s2)
+
+
+def test_foreign_draws_the_same_sibling_stream_as_store():
+    os_, of = {}, {}
+    _run(EPS3, steps=30, uncoupled="store", uncoupled_weight=0.0, uncoupled_out=os_)
+    _run(EPS3, steps=30, uncoupled="foreign", uncoupled_weight=0.0, uncoupled_out=of, uncoupled_foreign=FOREIGN)
+    assert [(i, j) for i, j in os_["pairs"]] == [(p[0], p[1]) for p in of["pairs"]]
+
+
+def test_foreign_cue_is_a_length_matched_piece_of_an_eligible_foreign_text(monkeypatch):
+    ids = [list(range(1, 10)), list(range(20, 30)), list(range(40, 48))]
+    on = [3, 4, 2]
+    f_ids = [[70, 71], [80, 81, 82, 83, 84], [60, 61, 62]]
+    got = []
+    monkeypatch.setattr(sl, "_tail_logp", lambda p, b, full, first: (got.append((list(full), first)), torch.zeros(len(full) - first, requires_grad=True))[1])
+    frng, pairs, short = random.Random(5), [], []
+    ref = random.Random(5)
+    for _ in range(40):
+        sl._uncoupled_hinge(_Fake(0.0), None, _C, 0, ids, on, [1.0, 1.0, 1.0], random.Random(len(pairs)), "foreign",
+                            [], [], [], pairs, frng, f_ids, short)
+        ref.random()
+    assert frng.getstate() == ref.getstate()   # exactly one pick draw per step
+    for k, (i, j, fk, clen, onj) in enumerate(pairs):
+        full, first = got[2 * k]
+        assert j in (1, 2) and onj == on[j] and clen == on[j] == first and len(f_ids[fk]) >= on[j]
+        assert full[:first] == f_ids[fk][:on[j]] and full[first:] == ids[0][3:]
+        assert not set(full[:first]) & set(sum(ids, []))   # no stored memory's token in the cue
+    assert short == []
+    # no foreign text long enough: any text, cut at its length, the step counted as a shortfall
+    short, pairs = [], []
+    sl._uncoupled_hinge(_Fake(0.0), None, _C, 0, ids, [3, 9, 9], [1.0, 1.0, 1.0], random.Random(0), "foreign",
+                        [], [], [], pairs, random.Random(1), f_ids, short)
+    assert short == [0] and pairs[0][3] == len(f_ids[pairs[0][2]])
+
+
+def test_foreign_draws_its_pick_on_skipped_steps_too():
+    ids = [[1, 2, 3, 4, 5, 6], [7, 8, 9, 10, 11, 12]]
+    frng, ref = random.Random(3), random.Random(3)
+    sh, pairs = [], []
+    assert sl._uncoupled_hinge(_Fake(1.0), None, _C, 0, ids, [None, 3], [1.0, 1.0], random.Random(0), "foreign", sh, [], [],
+                               pairs, frng, [[50, 51, 52, 53]], []) is None
+    ref.random()
+    assert frng.getstate() == ref.getstate() and sh == [None]
+
+
+def test_sleep_refuses_foreign_without_its_bank_and_a_bank_without_foreign():
+    with pytest.raises(ValueError):
+        _run(EPS3, uncoupled="foreign", uncoupled_out={})
+    with pytest.raises(ValueError):
+        _run(EPS3, uncoupled="store", uncoupled_out={}, uncoupled_foreign=FOREIGN)
+
+
+def test_brain_foreign_samples_its_bank_once_keeps_global_rng_and_refuses_a_slept_home_without_it(tmp_path, small, monkeypatch):
+    import json
+    import numpy as np
+    monkeypatch.setattr(bb, "FOREIGN_BANK_N", 6)
+    b = _brain(str(tmp_path / "f"), uncoupled="foreign")
+    torch.manual_seed(11)
+    np.random.seed(11)
+    t0, n0 = torch.random.get_rng_state(), np.random.get_state()[1].copy()
+    texts = b._foreign_cues()
+    assert torch.equal(t0, torch.random.get_rng_state()) and (n0 == np.random.get_state()[1]).all()
+    blob = json.load(open(str(tmp_path / "f" / bb.FOREIGN_FILE)))
+    assert blob["texts"] == texts and len(texts) == 6 and all(t.startswith("User:") and not t.endswith("\n\n") for t in texts)
+    assert blob["seed"] == b.sleep_seed + bb.FOREIGN_BANK_OFFSET
+    b.sleep(steps=12)
+    r = b.last_uncoupled_record
+    assert r["mode"] == "foreign" and "shortfall_steps" in r and all(len(p) == 5 for p in r["pairs"])
+    assert all("permanent" in e for e in r["onsets"])
+    b.save()
+    b.release()
+    os.remove(str(tmp_path / "f" / bb.FOREIGN_FILE))
+    c = Brain(str(tmp_path / "f"), cortex=SampStub(),
+              **__import__("brain.tests.test_brain_key_switch", fromlist=["KW"]).KW)
+    with pytest.raises(ValueError, match="never resampled"):
+        c.sleep(steps=4)
+    c.release()
+
+
+def test_brain_store_and_off_write_no_foreign_bank(tmp_path, small):
+    for name, kw in (("off", {}), ("store", {"uncoupled": "store"})):
+        b = _brain(str(tmp_path / name), **kw)
+        b.sleep(steps=6)
+        b.save()
+        assert not os.path.exists(str(tmp_path / name / bb.FOREIGN_FILE))
+        b.release()

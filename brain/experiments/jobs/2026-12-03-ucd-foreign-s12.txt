@@ -1,0 +1,2 @@
+# UCD EXPLORE (brain/research/2026-12-03-uncoupled-reactivation.md, A2), lesion arm FOREIGN (--uncoupled foreign), seed 12; the night_trace configuration exactly
+ucd_FRN_s12 brain.eval.life --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --seed 12 --days 4 --split dev --full-probe-nights 4 --lang-guard --sleep-trace 0,1,2,4,8,16,32,64,128,240 --uncoupled foreign --homes ../work/ucd_FRN_s12

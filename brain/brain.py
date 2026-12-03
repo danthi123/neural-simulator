@@ -105,7 +105,12 @@ RELEASE_SEED_OFFSET = 15485863
 # UCD (switch Brain(uncoupled=), default OFF): u = 1.0, the replay CE weight, not tuned. The sibling-draw seed offset lives
 # in sleep.py (UNCOUPLED_SEED_OFFSET = 32452843; 104729 would equal the keep-subset seed).
 UNCOUPLED_WEIGHT = 1.0
-UNCOUPLED_MODES = (None, "store", "free")
+UNCOUPLED_MODES = (None, "store", "free", "foreign")
+# A2 (12-03, before FOREIGN data): the "foreign" lesion's cue bank, the frozen cortex's own "User:" samples (declared, SCAFFOLDS.md)
+FOREIGN_BANK_N = 64
+FOREIGN_BANK_OFFSET = 67867967
+FOREIGN_FRAME = "User:"
+FOREIGN_FILE = "foreign_cues.json"
 UNCOUPLED_ONSET_MIN = 2   # news onset: positions >= 2, the last token excluded
 MONITOR_OVERLAP = 0.75   # declared scaffold (reply_monitor): share of a draft's words found in one earlier text
 
@@ -298,7 +303,8 @@ class Brain:
         (brain/research/2026-12-03-uncoupled-reactivation.md). "store": each night step also reads episode i's tail (from its
         news onset to its end) after a sibling's text up to the sibling's onset, and a hinge UNCOUPLED_WEIGHT * mean relu(
         logp_adapters - logp_frozen) holds the tail to the frozen cortex. "free": the same tail read with no cue (the
-        lesion). Onsets = _news_onsets (the frozen cortex's surprisal peak). The night record is in last_uncoupled_record. A
+        first lesion; failed its smoke, kept recorded). "foreign" (A2, the lesion): the tail read after a length-matched piece
+        of the frozen cortex's own "User:" samples (no stored memory; <home>/foreign_cues.json). Onsets = _news_onsets (the frozen cortex's surprisal peak). The night record is in last_uncoupled_record. A
         non-default choice is saved in meta.json; switching it in a home that already slept is refused (like keep_bank).
         rank: (switch, default OFF = None: recall competition verbatim) R-raw: "raw" = the winner is the highest raw
         similarity, strength only gates firing (Hippocampus.RANK_ON_RAW; brain/research/2026-11-20-hub-rank-raw-prereg.md).
@@ -411,6 +417,7 @@ class Brain:
             raise ValueError(f"uncoupled must be None, 'store' or 'free', not {uncoupled!r}")
         self._uncoupled = self._uncoupled_arg = uncoupled
         self.last_uncoupled_record = None   # the last night's UCD record (only with uncoupled on)
+        self._foreign_texts = None   # UCD "foreign": the life's cue bank (loaded or sampled at the first uncoupled night)
         self.sleep_downscale = None if sleep_downscale is None else float(sleep_downscale)
         if downscale_factors not in ("B", "AB"):
             raise ValueError(f"downscale_factors must be 'B' or 'AB', not {downscale_factors!r}")
@@ -997,9 +1004,12 @@ class Brain:
             self.last_sleep_trace = t_out
         u_kw, u_out = {}, None
         if self._uncoupled is not None:
-            u_eps, u_info = self._uncoupled_episodes(eps)
+            perm = {f"{e.text}\n\n" for e in night_eps if e.permanent}
+            u_eps, u_info = self._uncoupled_episodes(eps, perm)
             u_out = {}
             u_kw = {"uncoupled": self._uncoupled, "uncoupled_weight": UNCOUPLED_WEIGHT, "uncoupled_out": u_out}
+            if self._uncoupled == "foreign":   # sampled (once per life) before the replay RNG fork; it forks its own
+                u_kw["uncoupled_foreign"] = self._foreign_cues()
         with torch.random.fork_rng(devices=[]):
             losses = replay_into_cortex(plastic, base, u_eps if u_kw else eps, generic, steps=n_steps,
                                         lr=self.sleep_cfg["lr"], kl_weight=self.sleep_cfg["kl_weight"],
@@ -1058,12 +1068,12 @@ class Brain:
             plastic.enabled = was
         return out
 
-    def _uncoupled_episodes(self, eps) -> tuple:
+    def _uncoupled_episodes(self, eps, perm=frozenset()) -> tuple:
         """UCD: (text, strength, onset) triples for the night (onsets once per night) and the onset facts for the record."""
         pipe = self.cortex.pipe
         ids_list = [pipe.encode(t) for t, _ in eps]
         onsets = self._news_onsets(ids_list)
-        info = [{"text": t[:200], "len": len(ids), "onset": o,
+        info = [{"text": t[:200], "len": len(ids), "onset": o, "permanent": t in perm,
                  "onset_token": None if o is None else pipe.decode([ids[o]]),
                  "tail": None if o is None else pipe.decode(ids[o:])}
                 for (t, _), ids, o in zip(eps, ids_list, onsets)]
@@ -1082,7 +1092,8 @@ class Brain:
                 "steps": n_steps, "pairs": out.get("pairs", []), "share": share, "depression": depr, "share_summary": summ(share),
                 "depression_summary": summ(depr), "grad": out.get("grad", []), "top_excess": out.get("top_excess", []),
                 "onsets": info, "n_skipped_episodes": sum(1 for r in info if r["onset"] is None),
-                "n_skipped_steps": out.get("n_skipped_steps", 0)}
+                "n_skipped_steps": out.get("n_skipped_steps", 0),
+                **({"shortfall_steps": out.get("shortfall_steps", [])} if self._uncoupled == "foreign" else {})}
 
     def _keep_bank(self) -> list:
         """K-P: the life's keep bank. Loaded from <home>/keep_bank.json when it exists, else sampled once from the frozen
@@ -1101,36 +1112,8 @@ class Brain:
                 raise ValueError(f"{path}: bank frame {blob.get('frame')!r} does not match keep_bank="
                                  f"{self._keep_bank_mode!r} (frame {frame!r})")
         else:
-            import numpy as np
-            texts, lens = [], []
             seed = self.sleep_seed + KEEP_BANK_SEED_OFFSET
-            if frame:
-                lg, st = self.raw_cortex.read(frame, self.base)
-            else:   # K-P-0: end of text from a FRESH state (not the birth state), the cortex's unconditioned prior
-                lg, st = self.raw_cortex.forward([END_OF_TEXT], None)
-            # _sample_full draws with np.random (any device); torch is forked too: seed both, restore both
-            nps = np.random.get_state()
-            devs = list(range(torch.cuda.device_count())) if torch.cuda.is_available() else []
-            try:
-                with torch.random.fork_rng(devices=devs):
-                    torch.manual_seed(seed)
-                    np.random.seed(seed % (2 ** 32))
-                    pipe = self.raw_cortex.pipe   # decode only: the draw is _sample_full (rwkv top_p=1.0 is greedy)
-                    for _ in range(KEEP_BANK_N):
-                        # A1: plain continuation (not speak): 64 tokens or end of text, full softmax (top_p 1.0), no penalties, no turn stop
-                        lg_i, st_i, ids = lg, st, []
-                        for _ in range(KEEP_BANK_TOKENS):
-                            tok = _sample_full(lg_i, KEEP_BANK_TEMP)
-                            if tok == END_OF_TEXT:
-                                break
-                            ids.append(tok)
-                            lg_i, st_i = self.raw_cortex.forward([tok], st_i)
-                        t = pipe.decode(ids).strip()
-                        lens.append(len(ids))
-                        texts.append((frame + ("" if t.startswith(("'", ",", ".", "?", "!")) else " ") if frame else "")
-                                     + t + "\n\n")
-            finally:
-                np.random.set_state(nps)
+            texts, lens = self._sample_prior(frame, seed, KEEP_BANK_N)
             self._write_json(KEEP_BANK_FILE, {"n": KEEP_BANK_N, "tokens": KEEP_BANK_TOKENS, "temperature": KEEP_BANK_TEMP,
                                               "frame": frame, "seed": seed,
                                               "top_p": KEEP_BANK_TOP_P, "presence_penalty": 0.0,
@@ -1141,6 +1124,67 @@ class Brain:
                                               **({} if frame else {"start": "eot from a fresh state"}),
                                               "texts": texts})
         self._keep_bank_texts = texts
+        return texts
+
+    def _sample_prior(self, frame, seed, n) -> tuple:
+        """(texts, lens): n plain continuations of the FROZEN cortex (raw_cortex, from the birth state `base` after `frame`;
+        frame "" = end of text from a fresh state), KEEP_BANK_TOKENS tokens or end of text, full softmax at KEEP_BANK_TEMP,
+        no penalties. np and torch RNG are seeded with `seed` inside a fork and restored (the global streams are untouched).
+        Each text is the frame plus the continuation, closed with a blank line. Shared by the K-P keep bank and the UCD
+        foreign bank."""
+        import numpy as np
+        texts, lens = [], []
+        if frame:
+            lg, st = self.raw_cortex.read(frame, self.base)
+        else:   # K-P-0: end of text from a FRESH state (not the birth state), the cortex's unconditioned prior
+            lg, st = self.raw_cortex.forward([END_OF_TEXT], None)
+        # _sample_full draws with np.random (any device); torch is forked too: seed both, restore both
+        nps = np.random.get_state()
+        devs = list(range(torch.cuda.device_count())) if torch.cuda.is_available() else []
+        try:
+            with torch.random.fork_rng(devices=devs):
+                torch.manual_seed(seed)
+                np.random.seed(seed % (2 ** 32))
+                pipe = self.raw_cortex.pipe   # decode only: the draw is _sample_full (rwkv top_p=1.0 is greedy)
+                for _ in range(n):
+                    # A1: plain continuation (not speak): 64 tokens or end of text, full softmax (top_p 1.0), no penalties, no turn stop
+                    lg_i, st_i, ids = lg, st, []
+                    for _ in range(KEEP_BANK_TOKENS):
+                        tok = _sample_full(lg_i, KEEP_BANK_TEMP)
+                        if tok == END_OF_TEXT:
+                            break
+                        ids.append(tok)
+                        lg_i, st_i = self.raw_cortex.forward([tok], st_i)
+                    t = pipe.decode(ids).strip()
+                    lens.append(len(ids))
+                    texts.append((frame + ("" if t.startswith(("'", ",", ".", "?", "!")) else " ") if frame else "")
+                                 + t + "\n\n")
+        finally:
+            np.random.set_state(nps)
+        return texts, lens
+
+    def _foreign_cues(self) -> list:
+        """UCD "foreign" (A2): the life's foreign-cue bank, FOREIGN_BANK_N texts sampled once from the FROZEN cortex after
+        the "User:" frame (_sample_prior, seed sleep_seed + FOREIGN_BANK_OFFSET), stored in <home>/foreign_cues.json without
+        the closing blank line. Sampled at the first uncoupled night; a home that already slept must hold the file
+        (refused, never resampled)."""
+        if self._foreign_texts is not None:
+            return self._foreign_texts
+        path = os.path.join(self.home, FOREIGN_FILE)
+        if os.path.exists(path):
+            with open(path) as fh:
+                texts = json.load(fh)["texts"]
+        else:
+            if self.meta.get("sleeps", 0) > 0:
+                raise ValueError(f"{self.home} slept {self.meta['sleeps']} night(s) with uncoupled='foreign' but has no "
+                                 f"{FOREIGN_FILE}: refused (never resampled)")
+            seed = self.sleep_seed + FOREIGN_BANK_OFFSET
+            texts, lens = self._sample_prior(FOREIGN_FRAME, seed, FOREIGN_BANK_N)
+            texts = [t.removesuffix("\n\n") for t in texts]
+            self._write_json(FOREIGN_FILE, {"n": FOREIGN_BANK_N, "tokens": KEEP_BANK_TOKENS, "temperature": KEEP_BANK_TEMP,
+                                            "frame": FOREIGN_FRAME, "seed": seed, "mean_tokens": sum(lens) / len(lens),
+                                            "texts": texts})
+        self._foreign_texts = texts
         return texts
 
     def _release(self, plastic, night_eps, steps) -> tuple:
