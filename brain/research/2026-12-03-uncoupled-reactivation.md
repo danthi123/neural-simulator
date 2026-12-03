@@ -156,3 +156,7 @@ Outcomes:
 - **Build deviations (accepted):** sibling stream seed offset 32452843 (104729 collides with the keep subset);
   CUE-FREE scores i's tail after one fixed separator token (no cue at all); a sibling whose pre-onset ids equal i's is
   never drawn; (i, j) pairs are logged.
+- **Smoke deviation (12-03, before any g5 data):** the 480-step smoke stalled (night 1 > 85 min; the W CPU was
+  shared with LGG at load 45, and two unthrottled processes oversubscribed it). Rerun with 5 threads per arm and
+  `--sleep-steps 160 --sleep-trace 0,64,128`; the smoke bars are unchanged and read over steps >= 64 of a 160-step night.
+  A 10-step timing showed the hinge itself adds little cost; the held-out trace points cost about 37 s each on this CPU.
