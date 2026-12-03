@@ -1,0 +1,84 @@
+
+
+
+L 0 raw     q2 r 0.632 | told hits 12/12 wrong-slot 11/12 | para  9/12 never-told fire 12/12
+L 0 raw     q4 r 0.704 | told hits 12/12 wrong-slot 12/12 | para  9/12 never-told fire 12/12
+L 0 raw     q8 r 0.995 | told hits 12/12 wrong-slot  3/12 | para  4/12 never-told fire  7/12
+L 0 centred q2 r 0.323 | told hits 12/12 wrong-slot 11/12 | para  9/12 never-told fire 12/12
+L 0 centred q4 r 0.419 | told hits 12/12 wrong-slot 12/12 | para 10/12 never-told fire 12/12
+L 0 centred q8 r 0.992 | told hits 12/12 wrong-slot  1/12 | para  4/12 never-told fire  7/12
+L 1 raw     q2 r 0.691 | told hits 12/12 wrong-slot 11/12 | para  9/12 never-told fire 12/12
+L 1 raw     q4 r 0.715 | told hits 12/12 wrong-slot 12/12 | para 10/12 never-told fire 12/12
+L 1 raw     q8 r 0.963 | told hits 11/12 wrong-slot  4/12 | para  4/12 never-told fire  9/12
+L 1 centred q2 r 0.404 | told hits 12/12 wrong-slot 11/12 | para  9/12 never-told fire 12/12
+L 1 centred q4 r 0.450 | told hits 12/12 wrong-slot 12/12 | para 10/12 never-told fire 12/12
+L 1 centred q8 r 0.950 | told hits 10/12 wrong-slot  3/12 | para  4/12 never-told fire  8/12
+L 2 raw     q2 r 0.679 | told hits 12/12 wrong-slot 10/12 | para 11/12 never-told fire 12/12
+L 2 raw     q4 r 0.711 | told hits 12/12 wrong-slot 10/12 | para  9/12 never-told fire 12/12
+L 2 raw     q8 r 0.877 | told hits 10/12 wrong-slot  4/12 | para  6/12 never-told fire 11/12
+L 2 centred q2 r 0.393 | told hits 12/12 wrong-slot 10/12 | para 11/12 never-told fire 12/12
+L 2 centred q4 r 0.436 | told hits 12/12 wrong-slot 10/12 | para 10/12 never-told fire 12/12
+L 2 centred q8 r 0.797 | told hits 10/12 wrong-slot  4/12 | para  6/12 never-told fire  8/12
+L 3 raw     q2 r 0.678 | told hits 12/12 wrong-slot  8/12 | para  9/12 never-told fire 12/12
+L 3 raw     q4 r 0.706 | told hits 12/12 wrong-slot  9/12 | para  8/12 never-told fire 12/12
+L 3 raw     q8 r 0.822 | told hits  9/12 wrong-slot  6/12 | para  8/12 never-told fire 10/12
+L 3 centred q2 r 0.384 | told hits 12/12 wrong-slot  9/12 | para 12/12 never-told fire 12/12
+L 3 centred q4 r 0.436 | told hits 12/12 wrong-slot  9/12 | para  9/12 never-told fire 12/12
+L 3 centred q8 r 0.679 | told hits 11/12 wrong-slot  6/12 | para  8/12 never-told fire 10/12
+L 4 raw     q2 r 0.703 | told hits 12/12 wrong-slot 10/12 | para  9/12 never-told fire 12/12
+L 4 raw     q4 r 0.740 | told hits 12/12 wrong-slot  9/12 | para  7/12 never-told fire 12/12
+L 4 raw     q8 r 0.811 | told hits 12/12 wrong-slot  6/12 | para  8/12 never-told fire 11/12
+L 4 centred q2 r 0.389 | told hits 12/12 wrong-slot 10/12 | para 10/12 never-told fire 12/12
+L 4 centred q4 r 0.444 | told hits 12/12 wrong-slot 10/12 | para  9/12 never-told fire 12/12
+L 4 centred q8 r 0.642 | told hits 11/12 wrong-slot  6/12 | para  9/12 never-told fire 11/12
+L 5 raw     q2 r 0.694 | told hits 12/12 wrong-slot  9/12 | para 10/12 never-told fire 12/12
+L 5 raw     q4 r 0.737 | told hits 12/12 wrong-slot  9/12 | para  8/12 never-told fire 12/12
+L 5 raw     q8 r 0.773 | told hits 12/12 wrong-slot  7/12 | para  8/12 never-told fire 12/12
+L 5 centred q2 r 0.413 | told hits 12/12 wrong-slot  9/12 | para 11/12 never-told fire 12/12
+L 5 centred q4 r 0.475 | told hits 12/12 wrong-slot  9/12 | para  9/12 never-told fire 12/12
+L 5 centred q8 r 0.556 | told hits 12/12 wrong-slot  9/12 | para  9/12 never-told fire 12/12
+L 6 raw     q2 r 0.717 | told hits 12/12 wrong-slot  9/12 | para 10/12 never-told fire 12/12
+L 6 raw     q4 r 0.774 | told hits 12/12 wrong-slot  9/12 | para  7/12 never-told fire 12/12
+L 6 raw     q8 r 0.804 | told hits 11/12 wrong-slot  8/12 | para  8/12 never-told fire 12/12
+L 6 centred q2 r 0.419 | told hits 12/12 wrong-slot 11/12 | para 10/12 never-told fire 12/12
+L 6 centred q4 r 0.495 | told hits 12/12 wrong-slot  9/12 | para  9/12 never-told fire 12/12
+L 6 centred q8 r 0.572 | told hits 11/12 wrong-slot  8/12 | para  8/12 never-told fire 12/12
+L 7 raw     q2 r 0.714 | told hits 12/12 wrong-slot 10/12 | para  9/12 never-told fire 12/12
+L 7 raw     q4 r 0.765 | told hits 12/12 wrong-slot  9/12 | para  7/12 never-told fire 12/12
+L 7 raw     q8 r 0.795 | told hits 11/12 wrong-slot  7/12 | para  8/12 never-told fire 12/12
+L 7 centred q2 r 0.440 | told hits 12/12 wrong-slot  8/12 | para 11/12 never-told fire 12/12
+L 7 centred q4 r 0.509 | told hits 12/12 wrong-slot  9/12 | para  9/12 never-told fire 12/12
+L 7 centred q8 r 0.582 | told hits 12/12 wrong-slot  8/12 | para  8/12 never-told fire 12/12
+L 8 raw     q2 r 0.703 | told hits 11/12 wrong-slot  9/12 | para  8/12 never-told fire 12/12
+L 8 raw     q4 r 0.729 | told hits 12/12 wrong-slot 11/12 | para  8/12 never-told fire 12/12
+L 8 raw     q8 r 0.790 | told hits  9/12 wrong-slot 11/12 | para  8/12 never-told fire 12/12
+L 8 centred q2 r 0.467 | told hits 11/12 wrong-slot  8/12 | para  9/12 never-told fire 12/12
+L 8 centred q4 r 0.496 | told hits 11/12 wrong-slot 10/12 | para  8/12 never-told fire 12/12
+L 8 centred q8 r 0.636 | told hits  9/12 wrong-slot  8/12 | para  8/12 never-told fire 12/12
+L 9 raw     q2 r 0.730 | told hits 12/12 wrong-slot 11/12 | para  8/12 never-told fire 12/12
+L 9 raw     q4 r 0.747 | told hits 12/12 wrong-slot 11/12 | para  8/12 never-told fire 12/12
+L 9 raw     q8 r 0.831 | told hits 11/12 wrong-slot 12/12 | para 10/12 never-told fire 12/12
+L 9 centred q2 r 0.480 | told hits 11/12 wrong-slot 12/12 | para  9/12 never-told fire 12/12
+L 9 centred q4 r 0.485 | told hits 12/12 wrong-slot 12/12 | para  9/12 never-told fire 12/12
+L 9 centred q8 r 0.686 | told hits  9/12 wrong-slot 12/12 | para  7/12 never-told fire 12/12
+L10 raw     q2 r 0.802 | told hits 12/12 wrong-slot 11/12 | para  9/12 never-told fire 12/12
+L10 raw     q4 r 0.820 | told hits 12/12 wrong-slot 11/12 | para  8/12 never-told fire 12/12
+L10 raw     q8 r 0.860 | told hits 12/12 wrong-slot 12/12 | para 10/12 never-told fire 12/12
+L10 centred q2 r 0.567 | told hits 11/12 wrong-slot 11/12 | para  9/12 never-told fire 12/12
+L10 centred q4 r 0.567 | told hits 11/12 wrong-slot 11/12 | para  9/12 never-told fire 12/12
+L10 centred q8 r 0.737 | told hits  8/12 wrong-slot 12/12 | para  5/12 never-told fire 12/12
+L11 raw     q2 r 0.767 | told hits 12/12 wrong-slot 12/12 | para  9/12 never-told fire 12/12
+L11 raw     q4 r 0.799 | told hits 12/12 wrong-slot 12/12 | para  8/12 never-told fire 12/12
+L11 raw     q8 r 0.845 | told hits 11/12 wrong-slot 12/12 | para 10/12 never-told fire 12/12
+L11 centred q2 r 0.510 | told hits 12/12 wrong-slot 11/12 | para  9/12 never-told fire 12/12
+L11 centred q4 r 0.592 | told hits 11/12 wrong-slot 11/12 | para  9/12 never-told fire 12/12
+L11 centred q8 r 0.711 | told hits  9/12 wrong-slot 12/12 | para  7/12 never-told fire 12/12
+
+RULE (layers [6, 9], forms raw+centred, q (2, 4, 8), >= 8/12 at 5% held-out union fire): PASS (lead)
+best rule cell: 12/12; cells passing: [(6, 'raw', 2), (6, 'raw', 4), (6, 'raw', 8), (6, 'centred', 2), (6, 'centred', 4), (6, 'centred', 8), (9, 'raw', 2), (9, 'raw', 4), (9, 'raw', 8), (9, 'centred', 2), (9, 'centred', 4), (9, 'centred', 8)]; Step-1 eligible: []
+  VERDICT engram key check 0.1b: Step-1 eligible rule cell
+  [ok  ] require    12 episodes with a user-sentence span  measured=12 expect=12
+  [ok  ] require    no key token is a frame token          measured=True expect=True
+  [ok  ] require    realized held-out union fire 4-6% in e measured=[0.0504, 0.0504, 0.0504, 0.0504, 0.0504, 0.0504, 0.0504, 0.0504, 0.0504, 0.0504, 0.0504, 0.0504] expect=<function main.<locals>.<lambda> at 0x7f5a514c4540>
+  [ok  ] require    12 told / 12 para / 12 never-told ques measured=(12, 12, 12) expect=(12, 12, 12)
+  => NO-GO

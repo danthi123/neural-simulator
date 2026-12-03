@@ -1,0 +1,8516 @@
+{
+ "model": "rwkv7-g1d-0.1b-20260129-ctx8192",
+ "fire": 0.05,
+ "rule_layers": [
+  6,
+  9
+ ],
+ "verdict": "PASS (lead)",
+ "step1_eligible": [],
+ "status": "NO-GO",
+ "undefined_reasons": [],
+ "preconditions": [
+  {
+   "kind": "require",
+   "name": "12 episodes with a user-sentence span",
+   "ok": true,
+   "detail": "measured=12 expect=12",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "no key token is a frame token",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "realized held-out union fire 4-6% in every rule cell",
+   "ok": true,
+   "detail": "measured=[0.0504, 0.0504, 0.0504, 0.0504, 0.0504, 0.0504, 0.0504, 0.0504, 0.0504, 0.0504, 0.0504, 0.0504] expect=<function main.<locals>.<lambda> at 0x7f5a514c4540>",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "12 told / 12 para / 12 never-told questions",
+   "ok": true,
+   "detail": "measured=(12, 12, 12) expect=(12, 12, 12)",
+   "note": ""
+  }
+ ],
+ "rows": [
+  {
+   "layer": 0,
+   "form": "raw",
+   "q": 2,
+   "radius": 0.6316,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 11,
+   "para_hits": 9,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    " born",
+    " my",
+    " my",
+    " drive",
+    " my",
+    " work",
+    " my",
+    " allergic",
+    " my",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My"
+    ],
+    [
+     " favourite",
+     " My"
+    ],
+    [
+     " Lyon",
+     " born"
+    ],
+    [
+     " My",
+     " Marg"
+    ],
+    [
+     " Bis",
+     " My"
+    ],
+    [
+     " drive",
+     " red"
+    ],
+    [
+     " Tomas",
+     " My"
+    ],
+    [
+     " Cru",
+     " work"
+    ],
+    [
+     " My",
+     " plays"
+    ],
+    [
+     " allergic",
+     " I"
+    ],
+    [
+     " Oslo",
+     " My"
+    ],
+    [
+     " My",
+     " birthday"
+    ]
+   ]
+  },
+  {
+   "layer": 0,
+   "form": "raw",
+   "q": 4,
+   "radius": 0.7036,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 12,
+   "para_hits": 9,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " cat",
+    " colour",
+    " born",
+    " name",
+    " dog",
+    " drive",
+    " best",
+    " work",
+    " brother",
+    " allergic",
+    " grandmother",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat"
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March"
+    ]
+   ]
+  },
+  {
+   "layer": 0,
+   "form": "raw",
+   "q": 8,
+   "radius": 0.9947,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 3,
+   "para_hits": 4,
+   "never_fire": 7,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " cat",
+    " colour",
+    " born",
+    " name",
+    " dog",
+    " drive",
+    " friend",
+    " work",
+    " brother",
+    " to",
+    " grandmother",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat",
+     " is",
+     "."
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour",
+     "l",
+     ".",
+     " is"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name",
+     "uer",
+     "'s",
+     ".",
+     " is"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog",
+     "cu",
+     " is",
+     ".",
+     "it"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I",
+     ".",
+     " a",
+     "vo"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best",
+     "z",
+     " is",
+     ".",
+     " friend"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called",
+     " I",
+     ".",
+     " at",
+     "mb"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother",
+     " the",
+     ".",
+     "o"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m",
+     ".",
+     "s",
+     " to"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March",
+     "'s",
+     " in",
+     ".",
+     " is"
+    ]
+   ]
+  },
+  {
+   "layer": 0,
+   "form": "centred",
+   "q": 2,
+   "radius": 0.323,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 11,
+   "para_hits": 9,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    " born",
+    " my",
+    " my",
+    " drive",
+    " my",
+    " work",
+    " play",
+    " allergic",
+    " my",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My"
+    ],
+    [
+     " favourite",
+     " My"
+    ],
+    [
+     " Lyon",
+     " born"
+    ],
+    [
+     " My",
+     " Marg"
+    ],
+    [
+     " Bis",
+     " My"
+    ],
+    [
+     " drive",
+     " red"
+    ],
+    [
+     " Tomas",
+     " My"
+    ],
+    [
+     " Cru",
+     " work"
+    ],
+    [
+     " My",
+     " plays"
+    ],
+    [
+     " allergic",
+     " I"
+    ],
+    [
+     " Oslo",
+     " My"
+    ],
+    [
+     " My",
+     " birthday"
+    ]
+   ]
+  },
+  {
+   "layer": 0,
+   "form": "centred",
+   "q": 4,
+   "radius": 0.4187,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 12,
+   "para_hits": 10,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " cat",
+    " colour",
+    " born",
+    " name",
+    " dog",
+    " drive",
+    " best",
+    " work",
+    " brother",
+    " allergic",
+    " grandmother",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat"
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March"
+    ]
+   ]
+  },
+  {
+   "layer": 0,
+   "form": "centred",
+   "q": 8,
+   "radius": 0.9919,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 1,
+   "para_hits": 4,
+   "never_fire": 7,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " cat",
+    " colour",
+    " born",
+    " name",
+    " dog",
+    " drive",
+    " friend",
+    " work",
+    " brother",
+    " allergic",
+    " grandmother",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat",
+     " is",
+     "."
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour",
+     "l",
+     ".",
+     " is"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name",
+     "uer",
+     "'s",
+     ".",
+     " is"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog",
+     "cu",
+     " is",
+     ".",
+     "it"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I",
+     ".",
+     " a",
+     "vo"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best",
+     "z",
+     " is",
+     ".",
+     " friend"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called",
+     " I",
+     ".",
+     " at",
+     "mb"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother",
+     " the",
+     ".",
+     "o"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m",
+     ".",
+     "s",
+     " to"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March",
+     "'s",
+     " in",
+     ".",
+     " is"
+    ]
+   ]
+  },
+  {
+   "layer": 1,
+   "form": "raw",
+   "q": 2,
+   "radius": 0.6908,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 11,
+   "para_hits": 9,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    " born",
+    " my",
+    " my",
+    " drive",
+    " my",
+    " work",
+    " play",
+    " allergic",
+    " my",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My"
+    ],
+    [
+     " favourite",
+     " My"
+    ],
+    [
+     " Lyon",
+     " born"
+    ],
+    [
+     " My",
+     " Marg"
+    ],
+    [
+     " Bis",
+     " My"
+    ],
+    [
+     " drive",
+     " red"
+    ],
+    [
+     " Tomas",
+     " My"
+    ],
+    [
+     " Cru",
+     " work"
+    ],
+    [
+     " My",
+     " plays"
+    ],
+    [
+     " allergic",
+     " I"
+    ],
+    [
+     " Oslo",
+     " My"
+    ],
+    [
+     " My",
+     " birthday"
+    ]
+   ]
+  },
+  {
+   "layer": 1,
+   "form": "raw",
+   "q": 4,
+   "radius": 0.7149,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 12,
+   "para_hits": 10,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " cat",
+    " colour",
+    " born",
+    " sister",
+    " dog",
+    " drive",
+    " best",
+    " work",
+    " brother",
+    " allergic",
+    " grandmother",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat"
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March"
+    ]
+   ]
+  },
+  {
+   "layer": 1,
+   "form": "raw",
+   "q": 8,
+   "radius": 0.9627,
+   "held_fire": 0.0504,
+   "told_hits": 11,
+   "told_wrong": 4,
+   "para_hits": 4,
+   "never_fire": 9,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " cat",
+    " colour",
+    " born",
+    " sister",
+    " dog",
+    " drive",
+    " friend",
+    " work",
+    " brother",
+    " allergic",
+    " grandmother",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat",
+     " is",
+     "."
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour",
+     "l",
+     ".",
+     " is"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name",
+     "uer",
+     "'s",
+     ".",
+     " is"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog",
+     "cu",
+     " is",
+     ".",
+     "it"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I",
+     ".",
+     " a",
+     "vo"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best",
+     "z",
+     " is",
+     ".",
+     " friend"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called",
+     " I",
+     ".",
+     " at",
+     "mb"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother",
+     " the",
+     ".",
+     "o"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m",
+     ".",
+     "s",
+     " to"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March",
+     "'s",
+     " in",
+     ".",
+     " is"
+    ]
+   ]
+  },
+  {
+   "layer": 1,
+   "form": "centred",
+   "q": 2,
+   "radius": 0.4041,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 11,
+   "para_hits": 9,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    " born",
+    " my",
+    " my",
+    " drive",
+    " my",
+    " work",
+    " play",
+    " allergic",
+    " my",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My"
+    ],
+    [
+     " favourite",
+     " My"
+    ],
+    [
+     " Lyon",
+     " born"
+    ],
+    [
+     " My",
+     " Marg"
+    ],
+    [
+     " Bis",
+     " My"
+    ],
+    [
+     " drive",
+     " red"
+    ],
+    [
+     " Tomas",
+     " My"
+    ],
+    [
+     " Cru",
+     " work"
+    ],
+    [
+     " My",
+     " plays"
+    ],
+    [
+     " allergic",
+     " I"
+    ],
+    [
+     " Oslo",
+     " My"
+    ],
+    [
+     " My",
+     " birthday"
+    ]
+   ]
+  },
+  {
+   "layer": 1,
+   "form": "centred",
+   "q": 4,
+   "radius": 0.4496,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 12,
+   "para_hits": 10,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " cat",
+    " colour",
+    " born",
+    " sister",
+    " dog",
+    " drive",
+    " best",
+    " work",
+    " brother",
+    " allergic",
+    " grandmother",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat"
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March"
+    ]
+   ]
+  },
+  {
+   "layer": 1,
+   "form": "centred",
+   "q": 8,
+   "radius": 0.9502,
+   "held_fire": 0.0504,
+   "told_hits": 10,
+   "told_wrong": 3,
+   "para_hits": 4,
+   "never_fire": 8,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " cat",
+    " colour",
+    " born",
+    " sister",
+    " dog",
+    " drive",
+    " friend",
+    " work",
+    " brother",
+    " allergic",
+    " grandmother",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat",
+     " is",
+     "."
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour",
+     "l",
+     ".",
+     " is"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name",
+     "uer",
+     "'s",
+     ".",
+     " is"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog",
+     "cu",
+     " is",
+     ".",
+     "it"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I",
+     ".",
+     " a",
+     "vo"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best",
+     "z",
+     " is",
+     ".",
+     " friend"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called",
+     " I",
+     ".",
+     " at",
+     "mb"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother",
+     " the",
+     ".",
+     "o"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m",
+     ".",
+     "s",
+     " to"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March",
+     "'s",
+     " in",
+     ".",
+     " is"
+    ]
+   ]
+  },
+  {
+   "layer": 2,
+   "form": "raw",
+   "q": 2,
+   "radius": 0.6789,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 10,
+   "para_hits": 11,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    " born",
+    " my",
+    " my",
+    " drive",
+    " my",
+    " work",
+    " play",
+    " allergic",
+    " my",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My"
+    ],
+    [
+     " favourite",
+     " My"
+    ],
+    [
+     " Lyon",
+     " born"
+    ],
+    [
+     " My",
+     " Marg"
+    ],
+    [
+     " Bis",
+     " My"
+    ],
+    [
+     " drive",
+     " red"
+    ],
+    [
+     " Tomas",
+     " My"
+    ],
+    [
+     " Cru",
+     " work"
+    ],
+    [
+     " My",
+     " plays"
+    ],
+    [
+     " allergic",
+     " I"
+    ],
+    [
+     " Oslo",
+     " My"
+    ],
+    [
+     " My",
+     " birthday"
+    ]
+   ]
+  },
+  {
+   "layer": 2,
+   "form": "raw",
+   "q": 4,
+   "radius": 0.7108,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 10,
+   "para_hits": 9,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " cat",
+    " colour",
+    " born",
+    " sister",
+    " dog",
+    " drive",
+    " best",
+    " work",
+    " brother",
+    " allergic",
+    " grandmother",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat"
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March"
+    ]
+   ]
+  },
+  {
+   "layer": 2,
+   "form": "raw",
+   "q": 8,
+   "radius": 0.8773,
+   "held_fire": 0.0504,
+   "told_hits": 10,
+   "told_wrong": 4,
+   "para_hits": 6,
+   "never_fire": 11,
+   "told_hit_items": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " cat",
+    " colour",
+    " born",
+    " sister",
+    " dog",
+    " drive",
+    " friend",
+    " work",
+    " brother",
+    " allergic",
+    " grandmother",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat",
+     " is",
+     "."
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour",
+     "l",
+     ".",
+     " is"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name",
+     "uer",
+     "'s",
+     ".",
+     " is"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog",
+     "cu",
+     " is",
+     ".",
+     "it"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I",
+     ".",
+     " a",
+     "vo"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best",
+     "z",
+     " is",
+     ".",
+     " friend"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called",
+     " I",
+     ".",
+     " at",
+     "mb"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother",
+     " the",
+     ".",
+     "o"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m",
+     ".",
+     "s",
+     " to"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March",
+     "'s",
+     " in",
+     ".",
+     " is"
+    ]
+   ]
+  },
+  {
+   "layer": 2,
+   "form": "centred",
+   "q": 2,
+   "radius": 0.3934,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 10,
+   "para_hits": 11,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    " born",
+    " my",
+    " my",
+    " drive",
+    " my",
+    " work",
+    " play",
+    " allergic",
+    " my",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My"
+    ],
+    [
+     " favourite",
+     " My"
+    ],
+    [
+     " Lyon",
+     " born"
+    ],
+    [
+     " My",
+     " Marg"
+    ],
+    [
+     " Bis",
+     " My"
+    ],
+    [
+     " drive",
+     " red"
+    ],
+    [
+     " Tomas",
+     " My"
+    ],
+    [
+     " Cru",
+     " work"
+    ],
+    [
+     " My",
+     " plays"
+    ],
+    [
+     " allergic",
+     " I"
+    ],
+    [
+     " Oslo",
+     " My"
+    ],
+    [
+     " My",
+     " birthday"
+    ]
+   ]
+  },
+  {
+   "layer": 2,
+   "form": "centred",
+   "q": 4,
+   "radius": 0.4362,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 10,
+   "para_hits": 10,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " cat",
+    " colour",
+    " born",
+    " sister",
+    " dog",
+    " drive",
+    " best",
+    " work",
+    " brother",
+    " allergic",
+    " grandmother",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat"
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March"
+    ]
+   ]
+  },
+  {
+   "layer": 2,
+   "form": "centred",
+   "q": 8,
+   "radius": 0.7965,
+   "held_fire": 0.0504,
+   "told_hits": 10,
+   "told_wrong": 4,
+   "para_hits": 6,
+   "never_fire": 8,
+   "told_hit_items": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " cat",
+    " colour",
+    " born",
+    " sister",
+    " dog",
+    " drive",
+    " friend",
+    " work",
+    " brother",
+    " allergic",
+    " grandmother",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat",
+     " is",
+     "."
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour",
+     "l",
+     ".",
+     " is"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name",
+     "uer",
+     "'s",
+     ".",
+     " is"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog",
+     "cu",
+     " is",
+     ".",
+     "it"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I",
+     ".",
+     " a",
+     "vo"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best",
+     "z",
+     " is",
+     ".",
+     " friend"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called",
+     " I",
+     ".",
+     " at",
+     "mb"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother",
+     " the",
+     ".",
+     "o"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m",
+     ".",
+     "s",
+     " to"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March",
+     "'s",
+     " in",
+     ".",
+     " is"
+    ]
+   ]
+  },
+  {
+   "layer": 3,
+   "form": "raw",
+   "q": 2,
+   "radius": 0.6784,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 8,
+   "para_hits": 9,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    " born",
+    " my",
+    " my",
+    " drive",
+    " my",
+    " work",
+    " play",
+    " allergic",
+    " my",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My"
+    ],
+    [
+     " favourite",
+     " My"
+    ],
+    [
+     " Lyon",
+     " born"
+    ],
+    [
+     " My",
+     " Marg"
+    ],
+    [
+     " Bis",
+     " My"
+    ],
+    [
+     " drive",
+     " red"
+    ],
+    [
+     " Tomas",
+     " My"
+    ],
+    [
+     " Cru",
+     " work"
+    ],
+    [
+     " My",
+     " plays"
+    ],
+    [
+     " allergic",
+     " I"
+    ],
+    [
+     " Oslo",
+     " My"
+    ],
+    [
+     " My",
+     " birthday"
+    ]
+   ]
+  },
+  {
+   "layer": 3,
+   "form": "raw",
+   "q": 4,
+   "radius": 0.7058,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 9,
+   "para_hits": 8,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " cat",
+    " colour",
+    " born",
+    " sister",
+    " dog",
+    " drive",
+    " best",
+    " work",
+    " brother",
+    " allergic",
+    " grandmother",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat"
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March"
+    ]
+   ]
+  },
+  {
+   "layer": 3,
+   "form": "raw",
+   "q": 8,
+   "radius": 0.8217,
+   "held_fire": 0.0504,
+   "told_hits": 9,
+   "told_wrong": 6,
+   "para_hits": 8,
+   "never_fire": 10,
+   "told_hit_items": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " cat",
+    " colour",
+    " born",
+    " sister",
+    " dog",
+    " drive",
+    " friend",
+    " work",
+    " brother",
+    " allergic",
+    " grandmother",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat",
+     " is",
+     "."
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour",
+     "l",
+     ".",
+     " is"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name",
+     "uer",
+     "'s",
+     ".",
+     " is"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog",
+     "cu",
+     " is",
+     ".",
+     "it"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I",
+     ".",
+     " a",
+     "vo"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best",
+     "z",
+     " is",
+     ".",
+     " friend"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called",
+     " I",
+     ".",
+     " at",
+     "mb"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother",
+     " the",
+     ".",
+     "o"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m",
+     ".",
+     "s",
+     " to"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March",
+     "'s",
+     " in",
+     ".",
+     " is"
+    ]
+   ]
+  },
+  {
+   "layer": 3,
+   "form": "centred",
+   "q": 2,
+   "radius": 0.3843,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 9,
+   "para_hits": 12,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    " born",
+    " my",
+    " my",
+    " drive",
+    " my",
+    " work",
+    " play",
+    " allergic",
+    " my",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My"
+    ],
+    [
+     " favourite",
+     " My"
+    ],
+    [
+     " Lyon",
+     " born"
+    ],
+    [
+     " My",
+     " Marg"
+    ],
+    [
+     " Bis",
+     " My"
+    ],
+    [
+     " drive",
+     " red"
+    ],
+    [
+     " Tomas",
+     " My"
+    ],
+    [
+     " Cru",
+     " work"
+    ],
+    [
+     " My",
+     " plays"
+    ],
+    [
+     " allergic",
+     " I"
+    ],
+    [
+     " Oslo",
+     " My"
+    ],
+    [
+     " My",
+     " birthday"
+    ]
+   ]
+  },
+  {
+   "layer": 3,
+   "form": "centred",
+   "q": 4,
+   "radius": 0.4356,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 9,
+   "para_hits": 9,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " cat",
+    " colour",
+    " born",
+    " sister",
+    " dog",
+    " drive",
+    " best",
+    " work",
+    " brother",
+    " allergic",
+    " grandmother",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat"
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March"
+    ]
+   ]
+  },
+  {
+   "layer": 3,
+   "form": "centred",
+   "q": 8,
+   "radius": 0.6785,
+   "held_fire": 0.0504,
+   "told_hits": 11,
+   "told_wrong": 6,
+   "para_hits": 8,
+   "never_fire": 10,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " cat",
+    " colour",
+    " born",
+    " sister",
+    " dog",
+    " drive",
+    " friend",
+    " work",
+    " brother",
+    " allergic",
+    " grandmother",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat",
+     " is",
+     "."
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour",
+     "l",
+     ".",
+     " is"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name",
+     "uer",
+     "'s",
+     ".",
+     " is"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog",
+     "cu",
+     " is",
+     ".",
+     "it"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I",
+     ".",
+     " a",
+     "vo"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best",
+     "z",
+     " is",
+     ".",
+     " friend"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called",
+     " I",
+     ".",
+     " at",
+     "mb"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother",
+     " the",
+     ".",
+     "o"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m",
+     ".",
+     "s",
+     " to"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March",
+     "'s",
+     " in",
+     ".",
+     " is"
+    ]
+   ]
+  },
+  {
+   "layer": 4,
+   "form": "raw",
+   "q": 2,
+   "radius": 0.7033,
+   "held_fire": 0.0497,
+   "told_hits": 12,
+   "told_wrong": 10,
+   "para_hits": 9,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    " born",
+    " my",
+    " my",
+    " drive",
+    " my",
+    " work",
+    " play",
+    " allergic",
+    " my",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My"
+    ],
+    [
+     " favourite",
+     " My"
+    ],
+    [
+     " Lyon",
+     " born"
+    ],
+    [
+     " My",
+     " Marg"
+    ],
+    [
+     " Bis",
+     " My"
+    ],
+    [
+     " drive",
+     " red"
+    ],
+    [
+     " Tomas",
+     " My"
+    ],
+    [
+     " Cru",
+     " work"
+    ],
+    [
+     " My",
+     " plays"
+    ],
+    [
+     " allergic",
+     " I"
+    ],
+    [
+     " Oslo",
+     " My"
+    ],
+    [
+     " My",
+     " birthday"
+    ]
+   ]
+  },
+  {
+   "layer": 4,
+   "form": "raw",
+   "q": 4,
+   "radius": 0.7399,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 9,
+   "para_hits": 7,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " cat",
+    " colour",
+    " born",
+    " sister",
+    " dog",
+    " drive",
+    " best",
+    " work",
+    " brother",
+    " allergic",
+    " grandmother",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat"
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March"
+    ]
+   ]
+  },
+  {
+   "layer": 4,
+   "form": "raw",
+   "q": 8,
+   "radius": 0.8108,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 6,
+   "para_hits": 8,
+   "never_fire": 11,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " cat",
+    " colour",
+    " born",
+    " sister",
+    " dog",
+    " drive",
+    " friend",
+    " work",
+    " brother",
+    " allergic",
+    " grandmother",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat",
+     " is",
+     "."
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour",
+     "l",
+     ".",
+     " is"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name",
+     "uer",
+     "'s",
+     ".",
+     " is"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog",
+     "cu",
+     " is",
+     ".",
+     "it"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I",
+     ".",
+     " a",
+     "vo"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best",
+     "z",
+     " is",
+     ".",
+     " friend"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called",
+     " I",
+     ".",
+     " at",
+     "mb"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother",
+     " the",
+     ".",
+     "o"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m",
+     ".",
+     "s",
+     " to"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March",
+     "'s",
+     " in",
+     ".",
+     " is"
+    ]
+   ]
+  },
+  {
+   "layer": 4,
+   "form": "centred",
+   "q": 2,
+   "radius": 0.3891,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 10,
+   "para_hits": 10,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    " born",
+    " my",
+    " my",
+    " drive",
+    " my",
+    " work",
+    " play",
+    " allergic",
+    " my",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My"
+    ],
+    [
+     " favourite",
+     " My"
+    ],
+    [
+     " Lyon",
+     " born"
+    ],
+    [
+     " My",
+     " Marg"
+    ],
+    [
+     " Bis",
+     " My"
+    ],
+    [
+     " drive",
+     " red"
+    ],
+    [
+     " Tomas",
+     " My"
+    ],
+    [
+     " Cru",
+     " work"
+    ],
+    [
+     " My",
+     " plays"
+    ],
+    [
+     " allergic",
+     " I"
+    ],
+    [
+     " Oslo",
+     " My"
+    ],
+    [
+     " My",
+     " birthday"
+    ]
+   ]
+  },
+  {
+   "layer": 4,
+   "form": "centred",
+   "q": 4,
+   "radius": 0.4441,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 10,
+   "para_hits": 9,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " cat",
+    " colour",
+    " born",
+    " sister",
+    " dog",
+    " drive",
+    " best",
+    " work",
+    " brother",
+    " allergic",
+    " grandmother",
+    " son"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat"
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March"
+    ]
+   ]
+  },
+  {
+   "layer": 4,
+   "form": "centred",
+   "q": 8,
+   "radius": 0.6422,
+   "held_fire": 0.0504,
+   "told_hits": 11,
+   "told_wrong": 6,
+   "para_hits": 9,
+   "never_fire": 11,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " cat",
+    " colour",
+    " born",
+    " sister",
+    " dog",
+    " drive",
+    " friend",
+    " work",
+    " brother",
+    " allergic",
+    " grandmother",
+    " son"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat",
+     " is",
+     "."
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour",
+     "l",
+     ".",
+     " is"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name",
+     "uer",
+     "'s",
+     ".",
+     " is"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog",
+     "cu",
+     " is",
+     ".",
+     "it"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I",
+     ".",
+     " a",
+     "vo"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best",
+     "z",
+     " is",
+     ".",
+     " friend"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called",
+     " I",
+     ".",
+     " at",
+     "mb"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother",
+     " the",
+     ".",
+     "o"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m",
+     ".",
+     "s",
+     " to"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March",
+     "'s",
+     " in",
+     ".",
+     " is"
+    ]
+   ]
+  },
+  {
+   "layer": 5,
+   "form": "raw",
+   "q": 2,
+   "radius": 0.6943,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 9,
+   "para_hits": 10,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    " born",
+    " my",
+    " my",
+    " drive",
+    " my",
+    " work",
+    " play",
+    " allergic",
+    " my",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My"
+    ],
+    [
+     " favourite",
+     " My"
+    ],
+    [
+     " Lyon",
+     " born"
+    ],
+    [
+     " My",
+     " Marg"
+    ],
+    [
+     " Bis",
+     " My"
+    ],
+    [
+     " drive",
+     " red"
+    ],
+    [
+     " Tomas",
+     " My"
+    ],
+    [
+     " Cru",
+     " work"
+    ],
+    [
+     " My",
+     " plays"
+    ],
+    [
+     " allergic",
+     " I"
+    ],
+    [
+     " Oslo",
+     " My"
+    ],
+    [
+     " My",
+     " birthday"
+    ]
+   ]
+  },
+  {
+   "layer": 5,
+   "form": "raw",
+   "q": 4,
+   "radius": 0.7372,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 9,
+   "para_hits": 8,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " cat",
+    " colour",
+    " born",
+    " sister",
+    " dog",
+    " drive",
+    " best",
+    " work",
+    " brother",
+    " allergic",
+    " grandmother",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat"
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March"
+    ]
+   ]
+  },
+  {
+   "layer": 5,
+   "form": "raw",
+   "q": 8,
+   "radius": 0.7732,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 7,
+   "para_hits": 8,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " cat",
+    " colour",
+    " born",
+    " sister",
+    " dog",
+    " drive",
+    " best",
+    " work",
+    " brother",
+    " allergic",
+    " grandmother",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat",
+     " is",
+     "."
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour",
+     "l",
+     ".",
+     " is"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name",
+     "uer",
+     "'s",
+     ".",
+     " is"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog",
+     "cu",
+     " is",
+     ".",
+     "it"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I",
+     ".",
+     " a",
+     "vo"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best",
+     "z",
+     " is",
+     ".",
+     " friend"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called",
+     " I",
+     ".",
+     " at",
+     "mb"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother",
+     " the",
+     ".",
+     "o"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m",
+     ".",
+     "s",
+     " to"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March",
+     "'s",
+     " in",
+     ".",
+     " is"
+    ]
+   ]
+  },
+  {
+   "layer": 5,
+   "form": "centred",
+   "q": 2,
+   "radius": 0.4125,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 9,
+   "para_hits": 11,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    " born",
+    " my",
+    " my",
+    " drive",
+    " my",
+    " work",
+    " play",
+    " allergic",
+    " my",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My"
+    ],
+    [
+     " favourite",
+     " My"
+    ],
+    [
+     " Lyon",
+     " born"
+    ],
+    [
+     " My",
+     " Marg"
+    ],
+    [
+     " Bis",
+     " My"
+    ],
+    [
+     " drive",
+     " red"
+    ],
+    [
+     " Tomas",
+     " My"
+    ],
+    [
+     " Cru",
+     " work"
+    ],
+    [
+     " My",
+     " plays"
+    ],
+    [
+     " allergic",
+     " I"
+    ],
+    [
+     " Oslo",
+     " My"
+    ],
+    [
+     " My",
+     " birthday"
+    ]
+   ]
+  },
+  {
+   "layer": 5,
+   "form": "centred",
+   "q": 4,
+   "radius": 0.4754,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 9,
+   "para_hits": 9,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " cat",
+    " colour",
+    " born",
+    " sister",
+    " dog",
+    " drive",
+    " best",
+    " work",
+    " brother",
+    " allergic",
+    " grandmother",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat"
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March"
+    ]
+   ]
+  },
+  {
+   "layer": 5,
+   "form": "centred",
+   "q": 8,
+   "radius": 0.5559,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 9,
+   "para_hits": 9,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " cat",
+    " colour",
+    " born",
+    " sister",
+    " dog",
+    " drive",
+    " best",
+    " work",
+    " brother",
+    " allergic",
+    " grandmother",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat",
+     " is",
+     "."
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour",
+     "l",
+     ".",
+     " is"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name",
+     "uer",
+     "'s",
+     ".",
+     " is"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog",
+     "cu",
+     " is",
+     ".",
+     "it"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I",
+     ".",
+     " a",
+     "vo"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best",
+     "z",
+     " is",
+     ".",
+     " friend"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called",
+     " I",
+     ".",
+     " at",
+     "mb"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother",
+     " the",
+     ".",
+     "o"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m",
+     ".",
+     "s",
+     " to"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March",
+     "'s",
+     " in",
+     ".",
+     " is"
+    ]
+   ]
+  },
+  {
+   "layer": 6,
+   "form": "raw",
+   "q": 2,
+   "radius": 0.7169,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 9,
+   "para_hits": 10,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    " born",
+    " my",
+    " my",
+    " drive",
+    " my",
+    " work",
+    " play",
+    " allergic",
+    " my",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My"
+    ],
+    [
+     " favourite",
+     " My"
+    ],
+    [
+     " Lyon",
+     " born"
+    ],
+    [
+     " My",
+     " Marg"
+    ],
+    [
+     " Bis",
+     " My"
+    ],
+    [
+     " drive",
+     " red"
+    ],
+    [
+     " Tomas",
+     " My"
+    ],
+    [
+     " Cru",
+     " work"
+    ],
+    [
+     " My",
+     " plays"
+    ],
+    [
+     " allergic",
+     " I"
+    ],
+    [
+     " Oslo",
+     " My"
+    ],
+    [
+     " My",
+     " birthday"
+    ]
+   ]
+  },
+  {
+   "layer": 6,
+   "form": "raw",
+   "q": 4,
+   "radius": 0.774,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 9,
+   "para_hits": 7,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " cat",
+    " colour",
+    " born",
+    " sister",
+    " dog",
+    " drive",
+    " best",
+    " work",
+    " brother",
+    " allergic",
+    " grandmother",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat"
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March"
+    ]
+   ]
+  },
+  {
+   "layer": 6,
+   "form": "raw",
+   "q": 8,
+   "radius": 0.8037,
+   "held_fire": 0.0504,
+   "told_hits": 11,
+   "told_wrong": 8,
+   "para_hits": 8,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " cat",
+    " colour",
+    " born",
+    " sister",
+    " dog",
+    " drive",
+    " best",
+    " work",
+    " brother",
+    " allergic",
+    " grandmother",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat",
+     " is",
+     "."
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour",
+     "l",
+     ".",
+     " is"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name",
+     "uer",
+     "'s",
+     ".",
+     " is"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog",
+     "cu",
+     " is",
+     ".",
+     "it"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I",
+     ".",
+     " a",
+     "vo"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best",
+     "z",
+     " is",
+     ".",
+     " friend"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called",
+     " I",
+     ".",
+     " at",
+     "mb"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother",
+     " the",
+     ".",
+     "o"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m",
+     ".",
+     "s",
+     " to"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March",
+     "'s",
+     " in",
+     ".",
+     " is"
+    ]
+   ]
+  },
+  {
+   "layer": 6,
+   "form": "centred",
+   "q": 2,
+   "radius": 0.4192,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 11,
+   "para_hits": 10,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    " born",
+    " my",
+    " my",
+    " drive",
+    " my",
+    " work",
+    " play",
+    " allergic",
+    " my",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My"
+    ],
+    [
+     " favourite",
+     " My"
+    ],
+    [
+     " Lyon",
+     " born"
+    ],
+    [
+     " My",
+     " Marg"
+    ],
+    [
+     " Bis",
+     " My"
+    ],
+    [
+     " drive",
+     " red"
+    ],
+    [
+     " Tomas",
+     " My"
+    ],
+    [
+     " Cru",
+     " work"
+    ],
+    [
+     " My",
+     " plays"
+    ],
+    [
+     " allergic",
+     " I"
+    ],
+    [
+     " Oslo",
+     " My"
+    ],
+    [
+     " My",
+     " birthday"
+    ]
+   ]
+  },
+  {
+   "layer": 6,
+   "form": "centred",
+   "q": 4,
+   "radius": 0.4952,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 9,
+   "para_hits": 9,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " cat",
+    " colour",
+    " born",
+    " sister",
+    " dog",
+    " drive",
+    " best",
+    " work",
+    " brother",
+    " allergic",
+    " grandmother",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat"
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March"
+    ]
+   ]
+  },
+  {
+   "layer": 6,
+   "form": "centred",
+   "q": 8,
+   "radius": 0.5716,
+   "held_fire": 0.0504,
+   "told_hits": 11,
+   "told_wrong": 8,
+   "para_hits": 8,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " cat",
+    " colour",
+    " born",
+    " sister",
+    " dog",
+    " drive",
+    " best",
+    " work",
+    " brother",
+    " allergic",
+    " grandmother",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat",
+     " is",
+     "."
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour",
+     "l",
+     ".",
+     " is"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name",
+     "uer",
+     "'s",
+     ".",
+     " is"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog",
+     "cu",
+     " is",
+     ".",
+     "it"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I",
+     ".",
+     " a",
+     "vo"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best",
+     "z",
+     " is",
+     ".",
+     " friend"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called",
+     " I",
+     ".",
+     " at",
+     "mb"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother",
+     " the",
+     ".",
+     "o"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m",
+     ".",
+     "s",
+     " to"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March",
+     "'s",
+     " in",
+     ".",
+     " is"
+    ]
+   ]
+  },
+  {
+   "layer": 7,
+   "form": "raw",
+   "q": 2,
+   "radius": 0.7141,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 10,
+   "para_hits": 9,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    " born",
+    " my",
+    " my",
+    " drive",
+    " my",
+    " work",
+    " play",
+    " allergic",
+    " my",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My"
+    ],
+    [
+     " favourite",
+     " My"
+    ],
+    [
+     " Lyon",
+     " born"
+    ],
+    [
+     " My",
+     " Marg"
+    ],
+    [
+     " Bis",
+     " My"
+    ],
+    [
+     " drive",
+     " red"
+    ],
+    [
+     " Tomas",
+     " My"
+    ],
+    [
+     " Cru",
+     " work"
+    ],
+    [
+     " My",
+     " plays"
+    ],
+    [
+     " allergic",
+     " I"
+    ],
+    [
+     " Oslo",
+     " My"
+    ],
+    [
+     " My",
+     " birthday"
+    ]
+   ]
+  },
+  {
+   "layer": 7,
+   "form": "raw",
+   "q": 4,
+   "radius": 0.7649,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 9,
+   "para_hits": 7,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " cat",
+    " colour",
+    " born",
+    " sister",
+    " dog",
+    " drive",
+    " best",
+    " work",
+    " play",
+    " allergic",
+    " grandmother",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat"
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March"
+    ]
+   ]
+  },
+  {
+   "layer": 7,
+   "form": "raw",
+   "q": 8,
+   "radius": 0.7949,
+   "held_fire": 0.0504,
+   "told_hits": 11,
+   "told_wrong": 7,
+   "para_hits": 8,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " cat",
+    " colour",
+    " born",
+    " sister",
+    " dog",
+    " drive",
+    " best",
+    " work",
+    " play",
+    " allergic",
+    " grandmother",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat",
+     " is",
+     "."
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour",
+     "l",
+     ".",
+     " is"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name",
+     "uer",
+     "'s",
+     ".",
+     " is"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog",
+     "cu",
+     " is",
+     ".",
+     "it"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I",
+     ".",
+     " a",
+     "vo"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best",
+     "z",
+     " is",
+     ".",
+     " friend"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called",
+     " I",
+     ".",
+     " at",
+     "mb"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother",
+     " the",
+     ".",
+     "o"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m",
+     ".",
+     "s",
+     " to"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March",
+     "'s",
+     " in",
+     ".",
+     " is"
+    ]
+   ]
+  },
+  {
+   "layer": 7,
+   "form": "centred",
+   "q": 2,
+   "radius": 0.4403,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 8,
+   "para_hits": 11,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    " born",
+    " my",
+    " my",
+    " drive",
+    " my",
+    " work",
+    " play",
+    " allergic",
+    " my",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My"
+    ],
+    [
+     " favourite",
+     " My"
+    ],
+    [
+     " Lyon",
+     " born"
+    ],
+    [
+     " My",
+     " Marg"
+    ],
+    [
+     " Bis",
+     " My"
+    ],
+    [
+     " drive",
+     " red"
+    ],
+    [
+     " Tomas",
+     " My"
+    ],
+    [
+     " Cru",
+     " work"
+    ],
+    [
+     " My",
+     " plays"
+    ],
+    [
+     " allergic",
+     " I"
+    ],
+    [
+     " Oslo",
+     " My"
+    ],
+    [
+     " My",
+     " birthday"
+    ]
+   ]
+  },
+  {
+   "layer": 7,
+   "form": "centred",
+   "q": 4,
+   "radius": 0.5094,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 9,
+   "para_hits": 9,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " cat",
+    " colour",
+    " born",
+    " sister",
+    " dog",
+    " drive",
+    " best",
+    " work",
+    " brother",
+    " allergic",
+    " grandmother",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat"
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March"
+    ]
+   ]
+  },
+  {
+   "layer": 7,
+   "form": "centred",
+   "q": 8,
+   "radius": 0.582,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 8,
+   "para_hits": 8,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " cat",
+    " colour",
+    " born",
+    " sister",
+    " dog",
+    " drive",
+    " best",
+    " work",
+    " brother",
+    " allergic",
+    " grandmother",
+    " birthday"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat",
+     " is",
+     "."
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour",
+     "l",
+     ".",
+     " is"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name",
+     "uer",
+     "'s",
+     ".",
+     " is"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog",
+     "cu",
+     " is",
+     ".",
+     "it"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I",
+     ".",
+     " a",
+     "vo"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best",
+     "z",
+     " is",
+     ".",
+     " friend"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called",
+     " I",
+     ".",
+     " at",
+     "mb"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother",
+     " the",
+     ".",
+     "o"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m",
+     ".",
+     "s",
+     " to"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March",
+     "'s",
+     " in",
+     ".",
+     " is"
+    ]
+   ]
+  },
+  {
+   "layer": 8,
+   "form": "raw",
+   "q": 2,
+   "radius": 0.7035,
+   "held_fire": 0.0504,
+   "told_hits": 11,
+   "told_wrong": 9,
+   "para_hits": 8,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    " born",
+    " my",
+    " my",
+    " drive",
+    " my",
+    " work",
+    " my",
+    " allergic",
+    " my",
+    " my"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My"
+    ],
+    [
+     " favourite",
+     " My"
+    ],
+    [
+     " Lyon",
+     " born"
+    ],
+    [
+     " My",
+     " Marg"
+    ],
+    [
+     " Bis",
+     " My"
+    ],
+    [
+     " drive",
+     " red"
+    ],
+    [
+     " Tomas",
+     " My"
+    ],
+    [
+     " Cru",
+     " work"
+    ],
+    [
+     " My",
+     " plays"
+    ],
+    [
+     " allergic",
+     " I"
+    ],
+    [
+     " Oslo",
+     " My"
+    ],
+    [
+     " My",
+     " birthday"
+    ]
+   ]
+  },
+  {
+   "layer": 8,
+   "form": "raw",
+   "q": 4,
+   "radius": 0.7294,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 11,
+   "para_hits": 8,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    " I",
+    " my",
+    " my",
+    " drive",
+    " best",
+    " work",
+    " my",
+    " allergic",
+    " my",
+    " my"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat"
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March"
+    ]
+   ]
+  },
+  {
+   "layer": 8,
+   "form": "raw",
+   "q": 8,
+   "radius": 0.79,
+   "held_fire": 0.0504,
+   "told_hits": 9,
+   "told_wrong": 11,
+   "para_hits": 8,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    "?",
+    " my",
+    " my",
+    "?",
+    " best",
+    " work",
+    " my",
+    " allergic",
+    " my",
+    "'s"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat",
+     " is",
+     "."
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour",
+     "l",
+     ".",
+     " is"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name",
+     "uer",
+     "'s",
+     ".",
+     " is"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog",
+     "cu",
+     " is",
+     ".",
+     "it"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I",
+     ".",
+     " a",
+     "vo"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best",
+     "z",
+     " is",
+     ".",
+     " friend"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called",
+     " I",
+     ".",
+     " at",
+     "mb"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother",
+     " the",
+     ".",
+     "o"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m",
+     ".",
+     "s",
+     " to"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March",
+     "'s",
+     " in",
+     ".",
+     " is"
+    ]
+   ]
+  },
+  {
+   "layer": 8,
+   "form": "centred",
+   "q": 2,
+   "radius": 0.4667,
+   "held_fire": 0.0504,
+   "told_hits": 11,
+   "told_wrong": 8,
+   "para_hits": 9,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    " born",
+    " my",
+    " my",
+    " drive",
+    " my",
+    " work",
+    " my",
+    " allergic",
+    " my",
+    " my"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My"
+    ],
+    [
+     " favourite",
+     " My"
+    ],
+    [
+     " Lyon",
+     " born"
+    ],
+    [
+     " My",
+     " Marg"
+    ],
+    [
+     " Bis",
+     " My"
+    ],
+    [
+     " drive",
+     " red"
+    ],
+    [
+     " Tomas",
+     " My"
+    ],
+    [
+     " Cru",
+     " work"
+    ],
+    [
+     " My",
+     " plays"
+    ],
+    [
+     " allergic",
+     " I"
+    ],
+    [
+     " Oslo",
+     " My"
+    ],
+    [
+     " My",
+     " birthday"
+    ]
+   ]
+  },
+  {
+   "layer": 8,
+   "form": "centred",
+   "q": 4,
+   "radius": 0.4955,
+   "held_fire": 0.0504,
+   "told_hits": 11,
+   "told_wrong": 10,
+   "para_hits": 8,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    " I",
+    " my",
+    " my",
+    " drive",
+    " best",
+    " work",
+    " my",
+    " allergic",
+    " my",
+    " my"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat"
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March"
+    ]
+   ]
+  },
+  {
+   "layer": 8,
+   "form": "centred",
+   "q": 8,
+   "radius": 0.6358,
+   "held_fire": 0.0504,
+   "told_hits": 9,
+   "told_wrong": 8,
+   "para_hits": 8,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    "?",
+    " my",
+    " my",
+    " drive",
+    " best",
+    " work",
+    " my",
+    " allergic",
+    " my",
+    "'s"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat",
+     " is",
+     "."
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour",
+     "l",
+     ".",
+     " is"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name",
+     "uer",
+     "'s",
+     ".",
+     " is"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog",
+     "cu",
+     " is",
+     ".",
+     "it"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I",
+     ".",
+     " a",
+     "vo"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best",
+     "z",
+     " is",
+     ".",
+     " friend"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called",
+     " I",
+     ".",
+     " at",
+     "mb"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother",
+     " the",
+     ".",
+     "o"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m",
+     ".",
+     "s",
+     " to"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March",
+     "'s",
+     " in",
+     ".",
+     " is"
+    ]
+   ]
+  },
+  {
+   "layer": 9,
+   "form": "raw",
+   "q": 2,
+   "radius": 0.73,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 11,
+   "para_hits": 8,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    " born",
+    " my",
+    " my",
+    " drive",
+    " my",
+    " work",
+    " my",
+    " allergic",
+    " my",
+    " my"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My"
+    ],
+    [
+     " favourite",
+     " My"
+    ],
+    [
+     " Lyon",
+     " born"
+    ],
+    [
+     " My",
+     " Marg"
+    ],
+    [
+     " Bis",
+     " My"
+    ],
+    [
+     " drive",
+     " red"
+    ],
+    [
+     " Tomas",
+     " My"
+    ],
+    [
+     " Cru",
+     " work"
+    ],
+    [
+     " My",
+     " plays"
+    ],
+    [
+     " allergic",
+     " I"
+    ],
+    [
+     " Oslo",
+     " My"
+    ],
+    [
+     " My",
+     " birthday"
+    ]
+   ]
+  },
+  {
+   "layer": 9,
+   "form": "raw",
+   "q": 4,
+   "radius": 0.7474,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 11,
+   "para_hits": 8,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    " I",
+    " my",
+    " my",
+    " drive",
+    " best",
+    " work",
+    " my",
+    " allergic",
+    " my",
+    " my"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat"
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March"
+    ]
+   ]
+  },
+  {
+   "layer": 9,
+   "form": "raw",
+   "q": 8,
+   "radius": 0.8308,
+   "held_fire": 0.0504,
+   "told_hits": 11,
+   "told_wrong": 12,
+   "para_hits": 10,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    "?",
+    " my",
+    " my",
+    "?",
+    " best",
+    " work",
+    " my",
+    " allergic",
+    " my",
+    " my"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat",
+     " is",
+     "."
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour",
+     "l",
+     ".",
+     " is"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name",
+     "uer",
+     "'s",
+     ".",
+     " is"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog",
+     "cu",
+     " is",
+     ".",
+     "it"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I",
+     ".",
+     " a",
+     "vo"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best",
+     "z",
+     " is",
+     ".",
+     " friend"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called",
+     " I",
+     ".",
+     " at",
+     "mb"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother",
+     " the",
+     ".",
+     "o"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m",
+     ".",
+     "s",
+     " to"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March",
+     "'s",
+     " in",
+     ".",
+     " is"
+    ]
+   ]
+  },
+  {
+   "layer": 9,
+   "form": "centred",
+   "q": 2,
+   "radius": 0.4805,
+   "held_fire": 0.0504,
+   "told_hits": 11,
+   "told_wrong": 12,
+   "para_hits": 9,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    " born",
+    " my",
+    " my",
+    " drive",
+    " my",
+    " work",
+    " my",
+    " allergic",
+    " my",
+    " my"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My"
+    ],
+    [
+     " favourite",
+     " My"
+    ],
+    [
+     " Lyon",
+     " born"
+    ],
+    [
+     " My",
+     " Marg"
+    ],
+    [
+     " Bis",
+     " My"
+    ],
+    [
+     " drive",
+     " red"
+    ],
+    [
+     " Tomas",
+     " My"
+    ],
+    [
+     " Cru",
+     " work"
+    ],
+    [
+     " My",
+     " plays"
+    ],
+    [
+     " allergic",
+     " I"
+    ],
+    [
+     " Oslo",
+     " My"
+    ],
+    [
+     " My",
+     " birthday"
+    ]
+   ]
+  },
+  {
+   "layer": 9,
+   "form": "centred",
+   "q": 4,
+   "radius": 0.4849,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 12,
+   "para_hits": 9,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    " I",
+    " my",
+    " my",
+    " drive",
+    " best",
+    " work",
+    " my",
+    " allergic",
+    " my",
+    " my"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat"
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March"
+    ]
+   ]
+  },
+  {
+   "layer": 9,
+   "form": "centred",
+   "q": 8,
+   "radius": 0.6863,
+   "held_fire": 0.0504,
+   "told_hits": 9,
+   "told_wrong": 12,
+   "para_hits": 7,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    "?",
+    " my",
+    " my",
+    " drive",
+    " best",
+    " work",
+    " my",
+    " allergic",
+    " my",
+    "'s"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat",
+     " is",
+     "."
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour",
+     "l",
+     ".",
+     " is"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name",
+     "uer",
+     "'s",
+     ".",
+     " is"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog",
+     "cu",
+     " is",
+     ".",
+     "it"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I",
+     ".",
+     " a",
+     "vo"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best",
+     "z",
+     " is",
+     ".",
+     " friend"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called",
+     " I",
+     ".",
+     " at",
+     "mb"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother",
+     " the",
+     ".",
+     "o"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m",
+     ".",
+     "s",
+     " to"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March",
+     "'s",
+     " in",
+     ".",
+     " is"
+    ]
+   ]
+  },
+  {
+   "layer": 10,
+   "form": "raw",
+   "q": 2,
+   "radius": 0.8019,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 11,
+   "para_hits": 9,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    " born",
+    " my",
+    " my",
+    " drive",
+    " my",
+    " work",
+    " my",
+    " allergic",
+    " my",
+    " my"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My"
+    ],
+    [
+     " favourite",
+     " My"
+    ],
+    [
+     " Lyon",
+     " born"
+    ],
+    [
+     " My",
+     " Marg"
+    ],
+    [
+     " Bis",
+     " My"
+    ],
+    [
+     " drive",
+     " red"
+    ],
+    [
+     " Tomas",
+     " My"
+    ],
+    [
+     " Cru",
+     " work"
+    ],
+    [
+     " My",
+     " plays"
+    ],
+    [
+     " allergic",
+     " I"
+    ],
+    [
+     " Oslo",
+     " My"
+    ],
+    [
+     " My",
+     " birthday"
+    ]
+   ]
+  },
+  {
+   "layer": 10,
+   "form": "raw",
+   "q": 4,
+   "radius": 0.8197,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 11,
+   "para_hits": 8,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    " born",
+    " my",
+    " my",
+    " drive",
+    " best",
+    " work",
+    " my",
+    " allergic",
+    " my",
+    " my"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat"
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March"
+    ]
+   ]
+  },
+  {
+   "layer": 10,
+   "form": "raw",
+   "q": 8,
+   "radius": 0.8598,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 12,
+   "para_hits": 10,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    "?",
+    " my",
+    " my",
+    " drive",
+    " best",
+    " work",
+    " my",
+    " allergic",
+    " my",
+    " my"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat",
+     " is",
+     "."
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour",
+     "l",
+     ".",
+     " is"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name",
+     "uer",
+     "'s",
+     ".",
+     " is"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog",
+     "cu",
+     " is",
+     ".",
+     "it"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I",
+     ".",
+     " a",
+     "vo"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best",
+     "z",
+     " is",
+     ".",
+     " friend"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called",
+     " I",
+     ".",
+     " at",
+     "mb"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother",
+     " the",
+     ".",
+     "o"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m",
+     ".",
+     "s",
+     " to"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March",
+     "'s",
+     " in",
+     ".",
+     " is"
+    ]
+   ]
+  },
+  {
+   "layer": 10,
+   "form": "centred",
+   "q": 2,
+   "radius": 0.5666,
+   "held_fire": 0.0358,
+   "told_hits": 11,
+   "told_wrong": 11,
+   "para_hits": 9,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    " born",
+    " my",
+    " my",
+    " drive",
+    " my",
+    " work",
+    " my",
+    " allergic",
+    " my",
+    " my"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My"
+    ],
+    [
+     " favourite",
+     " My"
+    ],
+    [
+     " Lyon",
+     " born"
+    ],
+    [
+     " My",
+     " Marg"
+    ],
+    [
+     " Bis",
+     " My"
+    ],
+    [
+     " drive",
+     " red"
+    ],
+    [
+     " Tomas",
+     " My"
+    ],
+    [
+     " Cru",
+     " work"
+    ],
+    [
+     " My",
+     " plays"
+    ],
+    [
+     " allergic",
+     " I"
+    ],
+    [
+     " Oslo",
+     " My"
+    ],
+    [
+     " My",
+     " birthday"
+    ]
+   ]
+  },
+  {
+   "layer": 10,
+   "form": "centred",
+   "q": 4,
+   "radius": 0.5666,
+   "held_fire": 0.0387,
+   "told_hits": 11,
+   "told_wrong": 11,
+   "para_hits": 9,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    " I",
+    " my",
+    " my",
+    " drive",
+    " best",
+    " work",
+    " my",
+    " allergic",
+    " my",
+    " my"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat"
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March"
+    ]
+   ]
+  },
+  {
+   "layer": 10,
+   "form": "centred",
+   "q": 8,
+   "radius": 0.7374,
+   "held_fire": 0.0504,
+   "told_hits": 8,
+   "told_wrong": 12,
+   "para_hits": 5,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    "?",
+    "Ass",
+    " my",
+    " drive",
+    " best",
+    " work",
+    " my",
+    " allergic",
+    " my",
+    "'s"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat",
+     " is",
+     "."
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour",
+     "l",
+     ".",
+     " is"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name",
+     "uer",
+     "'s",
+     ".",
+     " is"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog",
+     "cu",
+     " is",
+     ".",
+     "it"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I",
+     ".",
+     " a",
+     "vo"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best",
+     "z",
+     " is",
+     ".",
+     " friend"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called",
+     " I",
+     ".",
+     " at",
+     "mb"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother",
+     " the",
+     ".",
+     "o"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m",
+     ".",
+     "s",
+     " to"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March",
+     "'s",
+     " in",
+     ".",
+     " is"
+    ]
+   ]
+  },
+  {
+   "layer": 11,
+   "form": "raw",
+   "q": 2,
+   "radius": 0.7665,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 12,
+   "para_hits": 9,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    " born",
+    " my",
+    " my",
+    " drive",
+    " my",
+    " work",
+    " my",
+    " allergic",
+    " my",
+    " my"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My"
+    ],
+    [
+     " favourite",
+     " My"
+    ],
+    [
+     " Lyon",
+     " born"
+    ],
+    [
+     " My",
+     " Marg"
+    ],
+    [
+     " Bis",
+     " My"
+    ],
+    [
+     " drive",
+     " red"
+    ],
+    [
+     " Tomas",
+     " My"
+    ],
+    [
+     " Cru",
+     " work"
+    ],
+    [
+     " My",
+     " plays"
+    ],
+    [
+     " allergic",
+     " I"
+    ],
+    [
+     " Oslo",
+     " My"
+    ],
+    [
+     " My",
+     " birthday"
+    ]
+   ]
+  },
+  {
+   "layer": 11,
+   "form": "raw",
+   "q": 4,
+   "radius": 0.7991,
+   "held_fire": 0.0504,
+   "told_hits": 12,
+   "told_wrong": 12,
+   "para_hits": 8,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    " born",
+    " my",
+    " my",
+    " drive",
+    " best",
+    " work",
+    " my",
+    " allergic",
+    " my",
+    " my"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat"
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March"
+    ]
+   ]
+  },
+  {
+   "layer": 11,
+   "form": "raw",
+   "q": 8,
+   "radius": 0.8451,
+   "held_fire": 0.0504,
+   "told_hits": 11,
+   "told_wrong": 12,
+   "para_hits": 10,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    "?",
+    " my",
+    " my",
+    "?",
+    " best",
+    " work",
+    " my",
+    " allergic",
+    " my",
+    " my"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat",
+     " is",
+     "."
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour",
+     "l",
+     ".",
+     " is"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name",
+     "uer",
+     "'s",
+     ".",
+     " is"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog",
+     "cu",
+     " is",
+     ".",
+     "it"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I",
+     ".",
+     " a",
+     "vo"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best",
+     "z",
+     " is",
+     ".",
+     " friend"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called",
+     " I",
+     ".",
+     " at",
+     "mb"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother",
+     " the",
+     ".",
+     "o"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m",
+     ".",
+     "s",
+     " to"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March",
+     "'s",
+     " in",
+     ".",
+     " is"
+    ]
+   ]
+  },
+  {
+   "layer": 11,
+   "form": "centred",
+   "q": 2,
+   "radius": 0.5096,
+   "held_fire": 0.0358,
+   "told_hits": 12,
+   "told_wrong": 11,
+   "para_hits": 9,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    " born",
+    " my",
+    " my",
+    " drive",
+    " my",
+    " work",
+    " my",
+    " allergic",
+    " my",
+    " my"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My"
+    ],
+    [
+     " favourite",
+     " My"
+    ],
+    [
+     " Lyon",
+     " born"
+    ],
+    [
+     " My",
+     " Marg"
+    ],
+    [
+     " Bis",
+     " My"
+    ],
+    [
+     " drive",
+     " red"
+    ],
+    [
+     " Tomas",
+     " My"
+    ],
+    [
+     " Cru",
+     " work"
+    ],
+    [
+     " My",
+     " plays"
+    ],
+    [
+     " allergic",
+     " I"
+    ],
+    [
+     " Oslo",
+     " My"
+    ],
+    [
+     " My",
+     " birthday"
+    ]
+   ]
+  },
+  {
+   "layer": 11,
+   "form": "centred",
+   "q": 4,
+   "radius": 0.5924,
+   "held_fire": 0.0504,
+   "told_hits": 11,
+   "told_wrong": 11,
+   "para_hits": 9,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    " born",
+    " my",
+    " my",
+    " drive",
+    " best",
+    " work",
+    " my",
+    " allergic",
+    " my",
+    " my"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat"
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March"
+    ]
+   ]
+  },
+  {
+   "layer": 11,
+   "form": "centred",
+   "q": 8,
+   "radius": 0.711,
+   "held_fire": 0.0504,
+   "told_hits": 9,
+   "told_wrong": 12,
+   "para_hits": 7,
+   "never_fire": 12,
+   "told_hit_items": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "own_best_token": [
+    " my",
+    " favourite",
+    "?",
+    "User",
+    "User",
+    "?",
+    " best",
+    " work",
+    " my",
+    " allergic",
+    " my",
+    " my"
+   ],
+   "key_tokens": [
+    [
+     " Pixel",
+     " My",
+     " called",
+     " cat",
+     " is",
+     "."
+    ],
+    [
+     " favourite",
+     " My",
+     " tea",
+     " colour",
+     "l",
+     ".",
+     " is"
+    ],
+    [
+     " Lyon",
+     " born",
+     " was",
+     " I",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " Marg",
+     " sister",
+     " name",
+     "uer",
+     "'s",
+     ".",
+     " is"
+    ],
+    [
+     " Bis",
+     " My",
+     " named",
+     " dog",
+     "cu",
+     " is",
+     ".",
+     "it"
+    ],
+    [
+     " drive",
+     " red",
+     " Vol",
+     " I",
+     ".",
+     " a",
+     "vo"
+    ],
+    [
+     " Tomas",
+     " My",
+     " called",
+     " best",
+     "z",
+     " is",
+     ".",
+     " friend"
+    ],
+    [
+     " Cru",
+     " work",
+     " bake",
+     " called",
+     " I",
+     ".",
+     " at",
+     "mb"
+    ],
+    [
+     " My",
+     " plays",
+     " cell",
+     " brother",
+     " the",
+     ".",
+     "o"
+    ],
+    [
+     " allergic",
+     " I",
+     " peanut",
+     "'m",
+     ".",
+     "s",
+     " to"
+    ],
+    [
+     " Oslo",
+     " My",
+     " lives",
+     " grandmother",
+     ".",
+     " in"
+    ],
+    [
+     " My",
+     " birthday",
+     " son",
+     " March",
+     "'s",
+     " in",
+     ".",
+     " is"
+    ]
+   ]
+  }
+ ]
+}
