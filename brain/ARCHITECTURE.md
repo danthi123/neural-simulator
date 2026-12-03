@@ -98,6 +98,8 @@ correct-perspective scorer `experiments/strict_scorer.correct_answer`, not a sub
 | ~~early 2027-01~~ | ~~(if the 12-12 gate is met) Sleep learning by that local rule at 1.5B, replacing the 2026-12-31 date.~~ Dropped 12-02: the gate was called MISSED (below). |
 | 2027 Q1 | Start moving the core onto the shared spiking substrate; port old-track mechanisms only where they earn their place. |
 
+**12-14 milestone: PARTLY MET, called 12-03** (`brain/research/2026-12-03-milestone-1214-call-prereg.md`; skeptic PARTLY, folded in). The measurement ran (six-seed 15-night life with nightly sleep, twice: TEST v1 11-21, v2 11-28) and P0 is decided (NOT VALID: no forgetting). 0 of 4 capabilities pass: savings UNDEFINED (nothing forgotten), cued recall measured negative, transfer measured negative by the pre-stated rule with an unresolved v1/v2 conflict (v2 passes TRF-T4 6/6), self-reports measured negative (v1 only). The instrument is only partly decoy-checked, the language guard failed in both reads, and section 10's literal reading (3/6 seeds collapsed before night 10) makes it a measured partial at 1.5B. Missing prerequisites behind the negatives: a content-specific store (near-duplicate separation, self/other tag) and forgetting.
+
 **12-12 gate: MISSED, called early on 12-02 (Claude, owner-delegated 12-02: "Follow your best judgement on all
 those"; gate wording unchanged).** The fallback applies now: the local-rule milestone is recorded as missed, gradient
 sleep stays the declared scaffold (`brain/SCAFFOLDS.md`, "Sleep learning = gradient descent on low-rank cortical
