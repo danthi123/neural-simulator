@@ -53,3 +53,16 @@ HINGE-USER ("bind_user"). C rows from the banked `ccost_*`.
 - Anything else: report only, stop.
 - A LEAD leads to Step 2: a 4-day life from birth (s10-12, RS-B / MASK / HFC, lived echo with the Step-0 matcher + n4
   battery), then six seeds at 0.1B and a weekly with HFC on; no claim before six seeds and a fresh-context skeptic.
+
+## Amendment A1 (12-03, after the build review and the 0.1B CPU smoke; BEFORE any 1.5B data). Labelled: a RELAXATION.
+- ENGAGEMENT denominator: the share is taken over the steps after step 64 that replay an ELIGIBLE episode
+  (`share_pos_ge64_of_hinge_steps`), not over all steps. Steps that replay permanent / own episodes cannot carry a hinge
+  by construction (about 46% of steps in the smoke), which capped the all-steps share (0.1B smoke: 0.17 all-steps vs
+  0.30 eligible-steps against the 0.20 bar). Both shares are recorded and reported; the bar (0.20) is unchanged. This
+  is a relaxation chosen after seeing the 0.1B smoke; it is not a 1.5B read.
+- Onset gate: "onsets on frame tokens <= 1/3" is read on `frame_onset_share` = (onsets on frame tokens among eligible +
+  onsets that fell inside the "User:" frame, which were made ineligible) / (eligible + those), so a broken onset rule
+  cannot hide in the ineligible set (build review). Stricter than built.
+- Build review (2x sonnet, no high defects): HFC refuses sleep_hold as well as uncoupled; the probe asserts the RS-B home
+  carries no saved switch and resets the clock after each arm. The median gradient cosine is over steps with a positive
+  hinge (trace steps on the B lives).
