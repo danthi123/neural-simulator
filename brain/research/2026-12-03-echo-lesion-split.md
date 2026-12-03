@@ -62,8 +62,9 @@ the banked trace_B lives on every seed (deterministic host), brain_kw equal. Day
   same-day question right in the listener's voice ("You spoke to a woman named Oluwaseun.") where FULL says "I play chess
   on Thursday evenings at the library, too." / "I tried a new route to work today."; on s12 C and FULL both say
   "Oluwaseun.".
-- Existing gate (brain/brain.py hear): the slept synapses are already off on turns below the familiarity bar ("known");
-  the echo comes on turns the brain judges familiar, i.e. ordinary chat that resembles what it was told.
+- CORRECTED 12-03 (design workflow judge, checked): there is NO familiarity gate in these lives. `known` is computed only
+  when `abstain` is on (brain/brain.py `hear`), `abstain` defaults to False and the B brain_kw is {sleep_seed,
+  sleep_trace}; the slept synapses speak on EVERY turn. The echo also appears on turns where the hippocampus fetched nothing.
 - Skeptic (sonnet, fresh context, lens block): PARTLY: "C kills the echo" holds; "the slept synapses are the source" and
   "speaking on every turn" were overclaims (reworded above); engagement of C/W is inferred from changed replies, not a
   recorded counter; where_ran: no host in the JSONs (3090 per this note; homes from AWS g5; FULL == banked 8/8).
@@ -91,3 +92,20 @@ Intact rows equal the banked n4 intact rows 20/20 on every seed.
   both arms, so recall is limited by selection, not by the slept synapses. "Cheap" partly means "little to lose".
 - Not measured: what the slept synapses buy once hippocampal episodes fade (hippocampus-off RIGHT-CUE, B 13/20/16 at
   n2-4, falls to the pretrained floor under C by construction). That is the hand-over the next design must keep.
+
+## CORRECTION to the cost result (12-03, design workflow: sonnet refuter REFUTED the CHEAP read; opus judge recount)
+- Read by CONTENT (the answer holds the ledger key, any voice; H + rotating, /8): intact 3 / 7 / 6, C 0 / 2 / 1, i.e.
+  -3 / -5 / -5: COSTLY by this note's own line. The strict scorer hides it because intact's right content is mostly in
+  the user's voice ("I drive a red Volvo.", "My cat is called Pixel."), which it scores wrong in both arms.
+- Intact's right content arrives on turns where the hippocampus fetched the WRONG episode: it comes from the slept
+  synapses. C rarely has the content at all ("Your sister's name is Luna", "red Toyota Corolla").
+- never_false 0 under C is partly abstention: on s10, C abstains on 11 of 19 non-story rows (intact 0); on s11, s12 C
+  invents ("Your mother's name is Lily"); never_invented stays 3 in both arms. Answer rate not measured with
+  tools/answer_rate.py (no packet cells): FLIP-HURTS-ANSWERS risk visible on s10.
+- What survives: C erases the day-4 echo and the n4 open intrusions on 3/3 seeds. What follows: the slept synapses must
+  stay on for told-fact questions and go quiet in chat; "hand over only where hippocampal recall fails" is refuted.
+- Next (judge, `_scratch/echo_gate_design_wf.md`): does the slept synapses' own cue response (`cue_response`, the 11-03
+  abstain gate's signal) separate told-fact questions from chat, against a bar from the frozen cortex's own
+  continuations (95th percentile of 64 samples)? KILL-A before any gate run: the bar is exceeded on >= half of FULL's echo
+  turns on >= 2 seeds, or pooled AUROC < 0.70 (n4 told H + rotating questions vs day-4 non-question turns + n4 greet
+  and open turns). Mostly plumbing by the owner's rule (closest prior: this brain's 11-03 abstain gate; MoLE, X-LoRA).
