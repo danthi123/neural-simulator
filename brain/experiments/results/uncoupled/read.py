@@ -97,6 +97,19 @@ def _late_mean(v) -> float | None:
     return statistics.fmean(late) if late else None
 
 
+def _active_frac(v) -> float | None:
+    """A4 diagnostic: fraction of steps >= 64 whose depression exceeds the 0.005 VOID bar."""
+    late = [x for x in v[64:] if x is not None]
+    return sum(x > VOID_DEPR for x in late) / len(late) if late else None
+
+
+def _trim5(v) -> float | None:
+    """A4 diagnostic: mean depression over steps >= 64 without the top 5% of steps (engagement is spike-driven)."""
+    late = sorted(x for x in v[64:] if x is not None)
+    keep = late[:len(late) - len(late) // 20]
+    return statistics.fmean(keep) if keep else None
+
+
 def engagement(d: dict) -> dict:
     """Per night (2-4): hinge-active share, depression and hinge / replay gradient ratio, each the MEAN over steps >= 64
     (A4: at 1.5B the hinge fires on 24-38% of steps, so any median is 0 by construction); the A1-A3 medians are kept as
@@ -114,6 +127,7 @@ def engagement(d: dict) -> dict:
                            "ratio": statistics.fmean(rs) if rs else None, "cos": statistics.median(cs) if cs else None,
                            "share_med": u["share_summary"]["median_ge64"], "depr_med": u["depression_summary"]["median_ge64"],
                            "ratio_med": statistics.median(rs) if rs else None,
+                           "active_frac": _active_frac(u["depression"]), "depr_trim5": _trim5(u["depression"]),
                            "skipped_steps": u.get("n_skipped_steps"), "skipped_eps": u.get("n_skipped_episodes"),
                            "first_hinge": (u["depression"] or [None])[0] if n["night"] == 1 else None,
                            "told_share": told[0], "told_depr": told[1], "ratios": rs}
@@ -368,7 +382,7 @@ def main(argv=None):
         for s in SEEDS:
             for n in NIGHTS:
                 e = E[k][s].get(n)
-                print(f"| {k} | s{s} | n{n} | " + (" | ".join(f"{f} {fmt(e[f])}" for f in ('share', 'depr', 'ratio', 'cos', 'told_share', 'told_depr', 'share_med', 'depr_med', 'ratio_med', 'skipped_steps', 'skipped_eps')) if e else "no record") + " |")
+                print(f"| {k} | s{s} | n{n} | " + (" | ".join(f"{f} {fmt(e[f])}" for f in ('share', 'depr', 'ratio', 'cos', 'told_share', 'told_depr', 'share_med', 'depr_med', 'ratio_med', 'active_frac', 'depr_trim5', 'skipped_steps', 'skipped_eps')) if e else "no record") + " |")
     print("\n## Instrument checks")
     for k in new:
         for s in SEEDS:

@@ -86,7 +86,7 @@ Panel: hippocampus-off probe, nights 2-4, pooled over s10/s11/s12, unless stated
 - Transcript read: n4 intact probe rows and all lived turns, whole, against B, all three seeds.
 
 Outcomes:
-- **VOID** (engagement; read nothing). Any of these on nights 2-4, median over traced steps >= 64:
+- **VOID** (engagement; read nothing). Any of these on nights 2-4, median over traced steps >= 64 (A4: MEAN, see A4):
   - UCD hinge-active share < 5% of tail tokens;
   - mean depression < 0.005 nats/token;
   - hinge-gradient / replay-gradient norm ratio < 0.05.
@@ -148,7 +148,7 @@ Outcomes:
   15-night figure). The BIND-LEAD clause is: UCD pooled leak count <= B's + 4.
 - **VOID scope:** VOID on >= 2/3 seeds = the run is VOID (stop rule). VOID on exactly 1 seed = no BIND word can be
   stated (read as anything else, from the tables).
-- **Medians:** share and depression are medians over every step >= 64 of a night; the gradient ratio and cosine are
+- **Medians** (A4: replaced by means for the VOID bars and the gradient quotient): share and depression are medians over every step >= 64 of a night; the gradient ratio and cosine are
   medians over the traced steps >= 64 (64, 128, 240, end).
 - **Self episodes:** the permanent self episodes (own name, friend) stay in the sibling pool and as hinge targets (as
   built). G7 self-name wrong count (`life_costs.g7`, intact + hippocampus-off, probes n1-4) is REPORTED beside the panel; a rise over B by > 3 per seed on 2/3
@@ -222,3 +222,11 @@ Outcomes:
   trigger) changes, and no outcome number has been read.
 - **Run 2:** fresh UCD (store) lives on g5, s10-12, same jobs and build. Same A3 scope: VOID, HARM, COSTLY or "anything
   else"; a new lesion only if WRONG-CUE <= 33 pooled with RIGHT-CUE >= B-3 per seed.
+- **Skeptic (sonnet, fresh context) on A4: PARTLY.** All A4 numbers reproduce; no outcome leak (HARM / COSTLY / BIND-LEAD
+  read outcome fields only). Caveats, recorded: engagement is spike-driven (top 5% of steps >= 64 carry 53% / 68% of n2
+  depression, told-only 45% / 60%; trimmed of them the mean is 0.102 / 0.053, still >= 10x the bar); the 0.005 depression
+  bar now only catches a dead hinge, so the 5% share bar is the one with teeth (s12 n2 0.068, told 0.077: thin); the
+  gradient ratio rests on 3 traced steps per night (64, 128, 240), so its mean is one outlier, a weak estimate, and the
+  LESION-UNDEFINED quotient inherits that. Trace points stay as registered (they set B's KL-minimum comparison).
+  `read.py` also prints, per night, the active-step fraction (> 0.005) and the top-5%-trimmed mean depression.
+  `where_ran` gives host UNKNOWN for run-1 files (AWS g5; the life record carries no host field value).
