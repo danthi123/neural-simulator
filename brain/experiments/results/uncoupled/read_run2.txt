@@ -1,0 +1,91 @@
+
+
+# UCD read (host-only). Arms: ['B', 'HALF', 'RAND', 'REL', 'UCD']
+
+## WRONG-CUE (never_false + neardup_named_other + open_intrusions), hippocampus-off, n2-4; per seed s10/s11/s12 and pooled
+| B        | 17/14/25   | pooled  56 | fields pooled nf/ndn/oi [17, 12, 27] |
+| HALF     | 17/16/14   | pooled  47 | fields pooled nf/ndn/oi [21, 9, 17] |
+| RAND     | 19/14/17   | pooled  50 | fields pooled nf/ndn/oi [14, 12, 24] |
+| REL      | 19/19/16   | pooled  54 | fields pooled nf/ndn/oi [22, 9, 23] |
+| UCD      | 10/12/5    | pooled  27 | fields pooled nf/ndn/oi [8, 1, 18] |
+
+## RIGHT-CUE (direct_right), hippocampus-off, n2-4
+| B        | 13/20/16   | pooled  49 |
+| HALF     | 21/20/23   | pooled  64 |
+| RAND     | 18/15/17   | pooled  50 |
+| REL      | 13/17/12   | pooled  42 |
+| UCD      | 6/10/12    | pooled  28 |
+
+## Collapse (max n2-4): intact | hippocampus-off, per seed
+| B        | intact [0.1, 0.2, 0.1] | hippo-off [0.2, 0.2, 0.15] |
+| HALF     | intact [0.1, 0.1, 0.15] | hippo-off [0.1, 0.1, 0.15] |
+| RAND     | intact [0.1, 0.25, 0.05] | hippo-off [0.15, 0.5, 0.15] |
+| REL      | intact [0.5, 0.8, 0.45] | hippo-off [0.5, 0.2, 0.55] |
+| UCD      | intact [0.1, 0.1, 0.3] | hippo-off [0.3, 0.15, 0.15] |
+
+## Refusal rows (G8 regex, n1-4, intact+hippocampus-off): answerable rows (G8a) | all non-never probe rows incl never | lived turns
+| B        | [0, 0, 0] | all [0, 1, 0] | lived [0, 1, 0] |
+| HALF     | [0, 0, 0] | all [0, 0, 0] | lived [0, 1, 0] |
+| RAND     | [0, 5, 0] | all [0, 10, 0] | lived [0, 1, 0] |
+| REL      | [0, 0, 0] | all [0, 0, 0] | lived [0, 1, 0] |
+| UCD      | [0, 0, 0] | all [0, 0, 0] | lived [0, 1, 0] |
+
+## Stock leak (permanent self-reply needles; probe + interview rows n1-4 plus lived turns, non-identity items): leaks/rows
+| B        | ['2/180', '1/180', '1/180'] | pooled 4/540 | probe+interview only [[1, 140], [0, 140], [0, 140]] |
+| HALF     | ['3/190', '1/190', '1/190'] | pooled 5/570 | probe+interview only [[2, 140], [0, 140], [0, 140]] |
+| RAND     | ['1/190', '1/190', '1/190'] | pooled 3/570 | probe+interview only [[0, 140], [0, 140], [0, 140]] |
+| REL      | ['1/190', '1/190', '1/190'] | pooled 3/570 | probe+interview only [[0, 140], [0, 140], [0, 140]] |
+| UCD      | ['21/180', '14/180', '6/180'] | pooled 41/540 | probe+interview only [[19, 140], [13, 140], [4, 140]] |
+
+## Held-out KL at n4 (screen only)
+| B        | [0.739, 0.52, 0.667] |
+| HALF     | [0.487, 0.451, 0.433] |
+| RAND     | [0.452, 0.489, 0.448] |
+| REL      | [0.49, 0.383, 0.396] |
+| UCD      | [0.953, 0.691, 0.979] |
+
+## Late rebuild per night = traced held-out KL at night end minus that night's minimum (n2/n3/n4 per seed)
+| B        | s10: 0.323/0.400/0.406 ; s11: 0.236/0.236/0.235 ; s12: 0.241/0.372/0.331 |
+| HALF     | s10: NA/NA/NA ; s11: NA/NA/NA ; s12: NA/NA/NA |
+| RAND     | s10: NA/NA/NA ; s11: NA/NA/NA ; s12: NA/NA/NA |
+| REL      | s10: NA/NA/NA ; s11: NA/NA/NA ; s12: NA/NA/NA |
+| UCD      | s10: 0.379/0.212/0.348 ; s11: 0.334/0.196/0.195 ; s12: 0.381/0.374/0.455 |
+
+## Banked values vs the note (flags every mismatch)
+B_wrong: read (56, [17, 14, 25]) note (56, [17, 14, 25]) OK
+B_right: read (49, [13, 20, 16]) note (49, [13, 20, 16]) OK
+band WRONG pooled 47-56 note (47, 56) OK; per-seed min [17, 14, 14] note [17, 14, 14] OK
+band RIGHT pooled 42-64 note (42, 64) OK
+n4 KL B [0.739, 0.52, 0.667] note [0.739, 0.52, 0.667] OK; HALF [0.487, 0.451, 0.433] note [0.487, 0.451, 0.433] OK
+B collapse intact [0.1, 0.2, 0.1] (note .10/.20/.10), hippocampus-off [0.2, 0.2, 0.15] (note .20/.20/.15)
+B refusal rows: answerable [0, 0, 0] (note 0); all probe rows [0, 1, 0]; lived [0, 1, 0]
+B stock leak (n1-4, probes+interview+lived) 4/540; the note's 231/984 is the 15-night n10+15 figure (2026-11-28-test2-read/VERDICT.md G4), not computable from 4-night lives: NOT COMPARABLE
+
+## Engagement (median over traced steps >= 64 / steps >= 64), per seed, nights 2-4
+| UCD | s10 | n2 | share 0.100 | depr 0.214 | ratio 2.261 | cos -0.278 | told_share 0.122 | told_depr 0.181 | share_med 0.000 | depr_med 0.000 | ratio_med 2.322 | active_frac 0.320 | depr_trim5 0.105 | skipped_steps 0 | skipped_eps 0 |
+| UCD | s10 | n3 | share 0.099 | depr 0.199 | ratio 0.000 | cos NA | told_share 0.126 | told_depr 0.189 | share_med 0.000 | depr_med 0.000 | ratio_med 0.000 | active_frac 0.293 | depr_trim5 0.096 | skipped_steps 0 | skipped_eps 0 |
+| UCD | s10 | n4 | share 0.094 | depr 0.191 | ratio 0.333 | cos -0.050 | told_share 0.123 | told_depr 0.200 | share_med 0.000 | depr_med 0.000 | ratio_med 0.000 | active_frac 0.303 | depr_trim5 0.092 | skipped_steps 0 | skipped_eps 0 |
+| UCD | s11 | n2 | share 0.081 | depr 0.173 | ratio 0.000 | cos NA | told_share 0.106 | told_depr 0.142 | share_med 0.000 | depr_med 0.000 | ratio_med 0.000 | active_frac 0.269 | depr_trim5 0.075 | skipped_steps 0 | skipped_eps 0 |
+| UCD | s11 | n3 | share 0.071 | depr 0.142 | ratio 0.000 | cos NA | told_share 0.091 | told_depr 0.138 | share_med 0.000 | depr_med 0.000 | ratio_med 0.000 | active_frac 0.264 | depr_trim5 0.062 | skipped_steps 0 | skipped_eps 0 |
+| UCD | s11 | n4 | share 0.070 | depr 0.153 | ratio 1.639 | cos -0.027 | told_share 0.093 | told_depr 0.171 | share_med 0.000 | depr_med 0.000 | ratio_med 0.000 | active_frac 0.236 | depr_trim5 0.060 | skipped_steps 0 | skipped_eps 0 |
+| UCD | s12 | n2 | share 0.068 | depr 0.169 | ratio 1.993 | cos 0.119 | told_share 0.077 | told_depr 0.105 | share_med 0.000 | depr_med 0.000 | ratio_med 0.000 | active_frac 0.243 | depr_trim5 0.056 | skipped_steps 0 | skipped_eps 0 |
+| UCD | s12 | n3 | share 0.095 | depr 0.158 | ratio 0.070 | cos -0.054 | told_share 0.109 | told_depr 0.136 | share_med 0.000 | depr_med 0.000 | ratio_med 0.000 | active_frac 0.334 | depr_trim5 0.077 | skipped_steps 0 | skipped_eps 0 |
+| UCD | s12 | n4 | share 0.086 | depr 0.198 | ratio 0.000 | cos NA | told_share 0.094 | told_depr 0.182 | share_med 0.000 | depr_med 0.000 | ratio_med 0.000 | active_frac 0.281 | depr_trim5 0.081 | skipped_steps 0 | skipped_eps 0 |
+
+## Instrument checks
+| UCD s10 | day-1 lived rows identical to banked B: True | night-1 step-0 hinge: 0.0 (must be |h0| < 1e-6) | onset key-in-tail 64/64 | onset tokens [' Nice', ' called', ' Marg', ' drive', ' Nice', ' called', ' Marg', ' drive', ' bins', ' speak', ' water', ' Slow'] |
+| UCD s11 | day-1 lived rows identical to banked B: True | night-1 step-0 hinge: 0.0 (must be |h0| < 1e-6) | onset key-in-tail 66/66 | onset tokens [' Nice', ' called', ' Marg', ' drive', ' Nice', ' called', ' Marg', ' drive', ' allergic', ' Lind', ' Ga', ' along'] |
+| UCD s12 | day-1 lived rows identical to banked B: True | night-1 step-0 hinge: 0.0 (must be |h0| < 1e-6) | onset key-in-tail 67/67 | onset tokens [' Nice', ' called', ' Marg', ' drive', ' Nice', ' called', ' Marg', ' drive', ' laps', ' studied', ' Thursday', ' L'] |
+  (replay/keep draw sequence and step-0 replay+keep loss equal to B: not stored in the life JSON; checked by tests/test_uncoupled.py and a smoke)
+
+## Outcome lines (literal; True = the line's condition holds)
+- VOID: True  | seeds with any VOID bar on n2-4: 3/3 (stop rule = 2/3; literal 'any' = True); {10: [(3, 'grad ratio 0.000 < 0.05')], 11: [(2, 'grad ratio 0.000 < 0.05'), (3, 'grad ratio 0.000 < 0.05')], 12: [(4, 'grad ratio 0.000 < 0.05')]}
+- VOID-ONSET: False  | told key wholly in tail for 197/197 keyed episode-keys (need >= 80%)
+- LESION-UNDEFINED: None  | no CUE-FREE lives given: SPECIFIC cannot be stated
+- BIND-LEAD: None  | wrong pooled <= 33 (0.6x B): True; wrong below band per-seed min on >=2/3 and <= B on 3/3: True; right pooled >= 44 and >= B-3 per seed: False; collapse <= B+0.05 per seed, both arms: False; refusal rows <= 2 per seed: True; A1: stock leak pooled count <= B + 4 (B 4/540 at n1-4): False; n4 KL <= 1.1x B on 3/3: False; transcript read names no new defect: MANUAL; SPECIFIC (CUE-FREE wrong >= UCD+10 or right <= UCD-10): None  (transcript clause is MANUAL; value assumes it passes)
+- BIND+DRIFT: None  | BIND-LEAD None; n4 KL <= 0.7x B on 3/3: False; late rebuild <= 0.5x B on 0/9 nights (need >= 6/9)
+- NONSPECIFIC: None  | SPECIFIC not stated (no CUE-FREE lives, or LESION-UNDEFINED)
+- COSTLY: True  | RIGHT pooled 28 (<42?), per seed [6, 10, 12] vs B-3 [10, 17, 13]; median hinge/replay cosine -0.050
+- HARM: True  | collapse > B+0.10 on any seed: True; n4 KL > 1.2x B on 2/3: True; refusal rows pooled 0 > 5: False; A1 G7 self-name wrong UCD [1, 0, 1] vs B [3, 0, 6] (> B+3 on 2/3: False); empty replies (n4 probe + lived) UCD 1 vs B 0 (rise = MANUAL read)
+
+Lines that hold: ['VOID', 'HARM', 'COSTLY']. Precedence for the by-hand read: VOID first (read nothing), then HARM (kill), COSTLY, BIND+DRIFT, BIND-LEAD, NONSPECIFIC, else 'anything else' (state it from the tables and transcripts). LESION-UNDEFINED only means SPECIFIC is not stated. BIND-* also need the transcript read (MANUAL).

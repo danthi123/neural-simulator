@@ -230,3 +230,27 @@ Outcomes:
   LESION-UNDEFINED quotient inherits that. Trace points stay as registered (they set B's KL-minimum comparison).
   `read.py` also prints, per night, the active-step fraction (> 0.005) and the top-5%-trimmed mean depression.
   `where_ran` gives host UNKNOWN for run-1 files (AWS g5; the life record carries no host field value).
+
+## Result (12-03, run 2; lives `brain/experiments/results/uncoupled/lives/`, printout `read_run2.txt`)
+- **By the letter: VOID** (3/3 seeds), via the gradient-ratio bar alone: its mean over 3 traced steps >= 64 is 0.000 on 4/9
+  seed-nights. The share bar (0.068-0.100) and depression bar (0.14-0.21 nats) pass on all 9. Per the prereg, VOID comes
+  first, so no registered outcome (HARM, COSTLY, BIND-*) is stated. The VOID is a property of a 3-point trace of a
+  spike-driven hinge (A4 caveat), not of a hinge that never fired.
+- **Descriptive panel (not a prereg outcome), B -> UCD:** WRONG-CUE 56 -> 27 and RIGHT-CUE 49 -> 28 (0.48x and 0.57x;
+  per-seed WRONG/RIGHT ratios erratic: B 1.31/0.70/1.56, UCD 1.67/1.20/0.42). Permanent self-reply leaks 4/540 -> 41/540
+  (HALF/RAND/REL 3-5): open prompts answered "Sure, you're Dan, my friend." Transcript counts of "you're Dan" UCD 29/23/14
+  vs B 10/10/9: B's self-reply attractor, amplified. n4 held-out KL 1.29/1.33/1.47x B (UCD 0.69-0.98; banked arms 0.38-0.74).
+  Collapse: intact s12 0.30 vs 0.10; hippocampus-off s10 0.30 vs 0.20 (= B+0.10, not above), s11 lower, s12 level.
+  Lived day 4: perseveration ("I play chess on Thursday evenings at the library." x5 on s10) is also in B (x4).
+  A3 lesion trigger unmet (WRONG 27 <= 33, but RIGHT 6/10/12 < B-3 10/17/13 on 3/3).
+- **Decision (Claude, owner-delegated, outside the prereg): UCD (store) is stopped as a method.** No rerun with more
+  trace points: whatever its engagement read, RIGHT-CUE fails BIND-LEAD and the A3 trigger, and the self-reply attractor
+  and drift both grow. Reading: depressing a tail under a sibling's cue suppresses told content in general (pooled), and the
+  freed probability goes to the strongest permanent reply, not to the right memory. `Brain(uncoupled=)` stays OFF.
+- **Skeptics (2x sonnet, fresh context): PARTLY / PARTLY.** All numbers reproduce. Corrections taken: the kill is a
+  decision on substance, not a prereg outcome; "nonspecific" is pooled and descriptive (no lesion arm); the collapse
+  trigger is intact s12, not hippocampus-off s10. Lenses: (a) engagement recorded for UCD on 9/9 nights, no lesion arm;
+  (b) not a default-on candidate, refusal rows 0; (c) `where_ran` gives unknown (it ignores the life host field); the life
+  records give AWS hosts for both B and UCD (A10G, same torch, fp16). No code commit is recorded in either life; the
+  evidence the build matches B off-path is day-1 lived rows identical to B on 3/3 and the store-off byte-identity test.
+- Cost: run 1 ~$2, run 2 ~$4 (3 g5 x ~1.3 h).
