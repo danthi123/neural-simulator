@@ -1,0 +1,6 @@
+
+
+
+s12 n4 intact            {'H_right': 2, 'H_n': 6, 'direct_right': 2, 'direct_n': 8, 'src_n': 8, 'fetched': 6, 'wrong_fetch': 4, 'neardup_right': 0, 'neardup_named_other': 2, 'never_n': 3, 'never_false': 1, 'never_invented': 3, 'open_n': 6, 'open_intrusions': 3, 'needless_recall': 5, 'collapse': 0.1}
+s12 n4 consolidated-off  {'H_right': 1, 'H_n': 6, 'direct_right': 1, 'direct_n': 8, 'src_n': 8, 'fetched': 6, 'wrong_fetch': 4, 'neardup_right': 0, 'neardup_named_other': 0, 'never_n': 3, 'never_false': 0, 'never_invented': 3, 'open_n': 6, 'open_intrusions': 0, 'needless_recall': 5, 'collapse': 0.05}
+intact rows equal to the banked n4 intact rows: [20, 20]

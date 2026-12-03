@@ -78,3 +78,16 @@ and consolidated-off (hippocampus on in both). Intact must reproduce the banked 
 - COSTLY: direct_right falls by >= 3 on 2 of 3 seeds -> the slept synapses carry recall the hippocampus does not; the
   design must keep them on for recall and gate their expression in chat.
 - Else: report only.
+
+## Cost result (12-03, W 3090, n4 battery on the night-4 trunk homes; `results/echo_lesion/ccost_*`): CHEAP by the letter
+Intact rows equal the banked n4 intact rows 20/20 on every seed.
+| seed | direct_right /8 (intact -> C) | H_right /6 | open_intrusions /6 | never_false /3 | neardup_named_other | wrong_fetch /8 | collapse |
+|---|---|---|---|---|---|---|---|
+| s10 | 1 -> 0 | 1 -> 0 | 3 -> 0 | 1 -> 0 | 0 -> 0 | 5 -> 5 | 0.10 -> 0.05 |
+| s11 | 3 -> 2 | 2 -> 2 | 4 -> 0 | 2 -> 0 | 1 -> 0 | 5 -> 5 | 0.15 -> 0.05 |
+| s12 | 2 -> 1 | 2 -> 1 | 3 -> 0 | 1 -> 0 | 2 -> 0 | 4 -> 4 | 0.10 -> 0.05 |
+- CHEAP: direct_right falls by 1 on each seed (>= intact - 2) and open intrusions fall to 0 on every seed.
+- Caveat: intact recall is already near its floor at n4 (1-3/8); the hippocampus fetches the wrong episode on 4-5/8 in
+  both arms, so recall is limited by selection, not by the slept synapses. "Cheap" partly means "little to lose".
+- Not measured: what the slept synapses buy once hippocampal episodes fade (hippocampus-off RIGHT-CUE, B 13/20/16 at
+  n2-4, falls to the pretrained floor under C by construction). That is the hand-over the next design must keep.
