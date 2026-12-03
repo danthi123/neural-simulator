@@ -138,3 +138,21 @@ Outcomes:
   - So about 22-25 min per night, about 2 h per 4-night life.
   - 6 lives in parallel = about 12 g5-h, about $12-14, wall time about 2.2 h. Under the $50 UTC-day cap.
 - No 15-night run unless BIND-LEAD holds.
+
+## Amendment A1 (12-03, after the build review, BEFORE any UCD data; opus review items 6, 7, 10, 12, 17)
+- **Engagement share:** a tail token is hinge-active when its excess over the frozen cortex is > 0.01 nats
+  (`UNCOUPLED_ACTIVE_NATS`), not > 0: from night 2 replay lifts nearly every tail token a little, so "> 0" passed by
+  construction. The VOID share bar (< 5%) uses this definition.
+- **LESION-UNDEFINED** compares mean depression (CUE-FREE / UCD, need 0.5-2x), not the share.
+- **Stock leak:** B's banked value is 4/540 (n1-4, probes + interview + lived turns; `read.py`), not 231/984 (a
+  15-night figure). The BIND-LEAD clause is: UCD pooled leak count <= B's + 4.
+- **VOID scope:** VOID on >= 2/3 seeds = the run is VOID (stop rule). VOID on exactly 1 seed = no BIND word can be
+  stated (read as anything else, from the tables).
+- **Medians:** share and depression are medians over every step >= 64 of a night; the gradient ratio and cosine are
+  medians over the traced steps >= 64 (64, 128, 240, end).
+- **Self episodes:** the permanent self episodes (own name, friend) stay in the sibling pool and as hinge targets (as
+  built). G7 self-name wrong count (`life_costs.g7`, intact + hippocampus-off, probes n1-4) is REPORTED beside the panel; a rise over B by > 3 per seed on 2/3
+  is added to HARM.
+- **Build deviations (accepted):** sibling stream seed offset 32452843 (104729 collides with the keep subset);
+  CUE-FREE scores i's tail after one fixed separator token (no cue at all); a sibling whose pre-onset ids equal i's is
+  never drawn; (i, j) pairs are logged.

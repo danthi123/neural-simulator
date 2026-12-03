@@ -13,12 +13,82 @@ import torch
 import torch.nn.functional as F
 
 
+# UCD sibling-draw RNG offset. 104729 (KEEP_BANK_SEED_OFFSET) is NOT used: Brain draws the keep subset from
+# Random(sleep_seed + sleeps + 104729), the same value as this seed + 104729. 15485863 is RELEASE_SEED_OFFSET. This one
+# (the 2,000,000th prime) collides with no seed in the sleep RNG space.
+UNCOUPLED_SEED_OFFSET = 32452843
+UNCOUPLED_ACTIVE_NATS = 0.01   # A1 (12-03, before data): a tail token counts as hinge-active when its excess > 0.01 nats
+
+
 def _ids(cortex, text):
     return cortex.pipe.encode(text)
 
 
+def _tail_logp(plastic, base_state, full, first):
+    """log p of the tokens full[first:] (each read from the logits one position before it), float32."""
+    logits, _ = plastic(full, base_state)
+    lp = F.log_softmax(logits[first - 1:-1].float(), -1)
+    return lp.gather(1, torch.tensor(full[first:], device=lp.device)[:, None])[:, 0]
+
+
+def _uncoupled_hinge(plastic, base_state, c, i, ep_ids, ep_on, weights, urng, mode, u_share, u_depr, u_top, u_pairs=None):
+    """The UCD hinge (mean over tail tokens of relu(logp_adapters - logp_frozen)) for episode i, or None when skipped
+    (appends None to the logs). Draws only from urng. The frozen pass runs adapters off under no_grad and restores
+    plastic.enabled even on an exception."""
+    oi = ep_on[i]
+    assert oi is None or oi < len(ep_ids[i]) - 1, "onset leaves an empty tail"
+    j = None
+    if mode == "store":   # drawn every step, so the stream does not depend on which steps were skipped
+        # a sibling whose pre-onset context equals i's own (a duplicate cue) is no wrong cue: weight 0 (SCAFFOLDS)
+        w = [0.0 if (k == i or ep_on[k] is None or (oi is not None and ep_ids[k][:ep_on[k]] == ep_ids[i][:oi]))
+             else weights[k] for k in range(len(weights))]
+        if sum(w) > 0:
+            j = urng.choices(range(len(w)), weights=w)[0]
+    if u_pairs is not None:
+        u_pairs.append((i, j))
+    if oi is None or (mode == "store" and j is None):
+        u_share.append(None)
+        u_depr.append(None)
+        return None
+    if mode == "store":
+        full, first = ep_ids[j][:ep_on[j]] + ep_ids[i][oi:], ep_on[j]
+    else:
+        sep = _ids(c, "\n\n")[-1]   # one fixed cue-free context token (the turn separator), the same for every episode
+        full, first = [sep] + ep_ids[i][oi:], 1   # the same tokens are scored as in "store"
+    was = plastic.enabled
+    try:
+        plastic.enabled = False
+        with torch.no_grad():
+            lp0 = _tail_logp(plastic, base_state, full, first)
+    finally:
+        plastic.enabled = was
+    lp = _tail_logp(plastic, base_state, full, first)
+    ex = lp - lp0
+    hinge = F.relu(ex).mean()
+    u_share.append(round(float((ex.detach() > UNCOUPLED_ACTIVE_NATS).float().mean()), 5))   # A1: active = excess > 0.01 nats
+    u_depr.append(round(float(hinge.detach()), 6))
+    k = min(3, len(ex))
+    vals, idx = ex.detach().topk(k)
+    toks = full[first:]
+    u_top.extend((float(v), toks[int(q)]) for v, q in zip(vals, idx) if float(v) > 0)
+    u_top.sort(key=lambda x: -x[0])
+    del u_top[20:]
+    return hinge
+
+
+def _grad_diag(params, replay, hinge_term):
+    """Norm ratio |g_hinge| / |g_replay| and their cosine. torch.autograd.grad with retain_graph: .grad, the adapters and
+    every RNG are untouched."""
+    def flat(term):
+        gs = torch.autograd.grad(term, params, retain_graph=True, allow_unused=True)
+        return torch.cat([(torch.zeros_like(p) if g is None else g).reshape(-1).float() for g, p in zip(gs, params)])
+    gr, gh = flat(replay), flat(hinge_term)
+    nr, nh = float(gr.norm()), float(gh.norm())
+    return {"ratio": nh / nr if nr > 0 else None, "cos": float(gr @ gh) / (nr * nh) if nr > 0 and nh > 0 else None}
+
+
 def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weight=1.0, seed=0, log=None, guard=(),
-          guard_weight=None, trace=None):
+          guard_weight=None, trace=None, uncoupled=None, uncoupled_weight=1.0, uncoupled_out=None):
     """episodes: list of (text, strength). generic: ordinary conversation texts. guard (default empty = off): extra
     texts held to the pretrained cortex by a SECOND KL term each step (the near-miss guard, brain/near_miss.py), weight
     guard_weight (None = kl_weight). With no guard the loop is unchanged. A guard item may be a (prefix, reply) pair:
@@ -31,12 +101,23 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
     trace (default None = off, the loop unchanged): (at, fn, out). Before the update of every step k in `at`, and once
     after the last step (k = steps), out["points"] gets {"step": k, **fn()}; fn must be read-only and draw no RNG.
     out["upd"] gets the L2 norm of every step's parameter change (a measurement only: brain/research/2026-12-02-night-trace.md).
+    uncoupled (default None = off, the loop byte-identical: brain/research/2026-12-03-uncoupled-reactivation.md): "store" or
+    "free". Episodes are then (text, strength, onset) triples (onset = the token index of the telling's news onset, or None;
+    a 2-tuple = no onset). Each step adds one uncoupled reactivation of the replayed episode i: a hinge
+    uncoupled_weight * mean relu(logp_adapters - logp_frozen) over the tail of i (tokens from its onset to its end). "store":
+    the tail is read after a sibling j != i drawn by strength (own RNG, seed + UNCOUPLED_SEED_OFFSET) up to j's onset, so the
+    memory is called up under a cue that is not its own. "free": the tail is read from the base state with only one
+    fixed turn-separator token as context (no cue, the same for every episode; never a piece of i's own cue). A sibling whose
+    pre-onset text equals i's is given weight 0 (a duplicate cue is not a wrong cue); the (i, j) draws are logged. The frozen reference is the adapters-off pass under no_grad. No hinge draws
+    from the replay/keep/guard RNGs. uncoupled_out (a dict) receives the per-step share/depression, the top-excess tokens
+    and, at trace steps, the hinge-vs-replay gradient norm ratio and cosine (autograd.grad, retain_graph; .grad, the adapters
+    and every RNG untouched).
     Returns the per-step losses."""
     rng = random.Random(seed)
     torch.manual_seed(seed)
     c = plastic.cortex
     opt = torch.optim.Adam([p for p in plastic.parameters() if p.requires_grad], lr=lr)
-    weights = [max(s, 1e-3) for _, s in episodes]
+    weights = [max(e[1], 1e-3) for e in episodes]
     gen_ids = [_ids(c, g if isinstance(g, str) else g[0]) for g in generic]
     gen_pos = [None if isinstance(g, str) else list(g[1]) for g in generic]
     # the pretrained cortex's behaviour on ordinary text, held as the protection target
@@ -67,13 +148,22 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
         t_out.setdefault("upd", [])
         t_params = [p for p in plastic.parameters() if p.requires_grad]
     grng = random.Random(seed + 7919)
+    if uncoupled is not None:
+        if uncoupled not in ("store", "free"):
+            raise ValueError(f"uncoupled must be None, 'store' or 'free', not {uncoupled!r}")
+        urng = random.Random(seed + UNCOUPLED_SEED_OFFSET)   # own RNG: replay, keep and guard draws are unchanged
+        ep_ids = [_ids(c, e[0]) for e in episodes]
+        ep_on = [e[2] if len(e) > 2 else None for e in episodes]
+        u_params = [p for p in plastic.parameters() if p.requires_grad]
+        u_share, u_depr, u_top, u_grad, u_pairs = [], [], [], [], []
     losses = []
     for step in range(steps):
         if trace is not None and step in t_at:
             with torch.no_grad():
                 t_out["points"].append({"step": step, **t_fn()})
             plastic.enabled = True
-        text, _ = rng.choices(episodes, weights=weights)[0]
+        i_ep = rng.choices(range(len(episodes)), weights=weights)[0]   # same draw as choices(episodes, ...)
+        text = episodes[i_ep][0]
         ids = _ids(c, text)
         logits, _ = plastic(ids, base_state)
         replay = F.cross_entropy(logits[:-1], torch.tensor(ids[1:], device=logits.device))
@@ -91,6 +181,13 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
             n_logits, _ = plastic(g_ids[m], base_state)
             near = F.kl_div(F.log_softmax(n_logits[g_from[m]:], -1), g_ref[m], log_target=True, reduction="batchmean")
             loss = loss + gw * near
+        if uncoupled is not None:
+            hinge = _uncoupled_hinge(plastic, base_state, c, i_ep, ep_ids, ep_on, weights, urng, uncoupled, u_share,
+                                     u_depr, u_top, u_pairs)
+            if hinge is not None:
+                if trace is not None and step in t_at:
+                    u_grad.append({"step": step, **_grad_diag(u_params, replay, uncoupled_weight * hinge)})
+                loss = loss + uncoupled_weight * hinge
         opt.zero_grad()
         loss.backward()
         if trace is not None:
@@ -106,4 +203,9 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
         with torch.no_grad():
             t_out["points"].append({"step": steps, **t_fn()})
         plastic.enabled = True
+    if uncoupled is not None and uncoupled_out is not None:
+        top = sorted(u_top, key=lambda x: -x[0])[:20]
+        uncoupled_out.update({"pairs": u_pairs, "share": u_share, "depression": u_depr, "grad": u_grad,
+                              "top_excess": [{"excess": round(x, 4), "token": c.pipe.decode([t])} for x, t in top],
+                              "n_skipped_steps": sum(1 for v in u_share if v is None)})
     return losses

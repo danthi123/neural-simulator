@@ -102,6 +102,11 @@ REPLAY_ALPHA = 0.6
 # the same expected dose as in the shipped night and the night's total dose tracks what is new.
 RELEASE_RHO = 0.5
 RELEASE_SEED_OFFSET = 15485863
+# UCD (switch Brain(uncoupled=), default OFF): u = 1.0, the replay CE weight, not tuned. The sibling-draw seed offset lives
+# in sleep.py (UNCOUPLED_SEED_OFFSET = 32452843; 104729 would equal the keep-subset seed).
+UNCOUPLED_WEIGHT = 1.0
+UNCOUPLED_MODES = (None, "store", "free")
+UNCOUPLED_ONSET_MIN = 2   # news onset: positions >= 2, the last token excluded
 MONITOR_OVERLAP = 0.75   # declared scaffold (reply_monitor): share of a draft's words found in one earlier text
 
 
@@ -235,7 +240,8 @@ class Brain:
                  replay_priority: str | None = None, keep_bank: str | None = None,
                  recall_skip_permanent: bool = False, replay_strengthen: float | None = None,
                  strength_setpoint: float | None = None, store_answers: bool = False,
-                 replay_release: str | None = None, sleep_trace: tuple | None = None):
+                 replay_release: str | None = None, sleep_trace: tuple | None = None,
+                 uncoupled: str | None = None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -288,6 +294,12 @@ class Brain:
         (brain/keep_mask.py); the record adds kept_pos_share. "prior_0" (K-P-0): the same sampler and numbers with frame
         "" from the end-of-text start state (bank file records frame ""), whole-text KL. Switching between modes in a
         home that already slept is refused, as for "prior".
+        uncoupled: (switch, default OFF = None: Brain.sleep byte-identical) UCD, uncoupled-reactivation depression
+        (brain/research/2026-12-03-uncoupled-reactivation.md). "store": each night step also reads episode i's tail (from its
+        news onset to its end) after a sibling's text up to the sibling's onset, and a hinge UNCOUPLED_WEIGHT * mean relu(
+        logp_adapters - logp_frozen) holds the tail to the frozen cortex. "free": the same tail read with no cue (the
+        lesion). Onsets = _news_onsets (the frozen cortex's surprisal peak). The night record is in last_uncoupled_record. A
+        non-default choice is saved in meta.json; switching it in a home that already slept is refused (like keep_bank).
         rank: (switch, default OFF = None: recall competition verbatim) R-raw: "raw" = the winner is the highest raw
         similarity, strength only gates firing (Hippocampus.RANK_ON_RAW; brain/research/2026-11-20-hub-rank-raw-prereg.md).
         Not saved: pass it each time.
@@ -395,6 +407,10 @@ class Brain:
         self._keep_bank_mode = self._keep_bank_arg = keep_bank
         self._keep_bank_texts = None
         self.last_keep_record = None      # the last night's keep-bank record (only with keep_bank on)
+        if uncoupled not in UNCOUPLED_MODES:
+            raise ValueError(f"uncoupled must be None, 'store' or 'free', not {uncoupled!r}")
+        self._uncoupled = self._uncoupled_arg = uncoupled
+        self.last_uncoupled_record = None   # the last night's UCD record (only with uncoupled on)
         self.sleep_downscale = None if sleep_downscale is None else float(sleep_downscale)
         if downscale_factors not in ("B", "AB"):
             raise ValueError(f"downscale_factors must be 'B' or 'AB', not {downscale_factors!r}")
@@ -979,11 +995,18 @@ class Brain:
                                                 "keep_kl": measure(self.cortex, base, ORDINARY)["kl"],
                                                 "adapter_norm": plastic.adapter_norm()}, t_out)
             self.last_sleep_trace = t_out
+        u_kw, u_out = {}, None
+        if self._uncoupled is not None:
+            u_eps, u_info = self._uncoupled_episodes(eps)
+            u_out = {}
+            u_kw = {"uncoupled": self._uncoupled, "uncoupled_weight": UNCOUPLED_WEIGHT, "uncoupled_out": u_out}
         with torch.random.fork_rng(devices=[]):
-            losses = replay_into_cortex(plastic, base, eps, generic, steps=n_steps,
+            losses = replay_into_cortex(plastic, base, u_eps if u_kw else eps, generic, steps=n_steps,
                                         lr=self.sleep_cfg["lr"], kl_weight=self.sleep_cfg["kl_weight"],
                                         seed=self.sleep_seed + self.meta.get("sleeps", 0),
-                                        log=self.sleep_log, guard=guard, trace=trace)
+                                        log=self.sleep_log, guard=guard, trace=trace, **u_kw)
+        if u_kw:
+            self.last_uncoupled_record = self._uncoupled_record(u_out, u_info, n_steps)
         for prm in plastic.parameters():
             prm.grad = None
         if self.replay_strengthen is not None or self.strength_setpoint is not None:   # reachable strength (no RNG drawn)
@@ -1011,6 +1034,55 @@ class Brain:
         self._adapters_dirty = True
         self.cortex.refresh()
         return losses
+
+    def _news_onsets(self, ids_list) -> list:
+        """UCD: per episode the token index of its news onset = the argmax of the FROZEN cortex's surprisal (adapters off,
+        birth state, no grad, no RNG) over positions >= UNCOUPLED_ONSET_MIN, the last token excluded; None when the text
+        has no such position. A declared host rule (SCAFFOLDS.md)."""
+        plastic = self._plastic()
+        base = [s.float() for s in self.base]
+        was = plastic.enabled
+        out = []
+        try:
+            plastic.enabled = False
+            with torch.no_grad():
+                for ids in ids_list:
+                    if len(ids) - 1 <= UNCOUPLED_ONSET_MIN:
+                        out.append(None)
+                        continue
+                    lp = torch.log_softmax(plastic(ids, base)[0].float(), -1)
+                    pos = list(range(UNCOUPLED_ONSET_MIN, len(ids) - 1))
+                    sur = [float(-lp[t - 1, ids[t]]) for t in pos]
+                    out.append(pos[max(range(len(sur)), key=lambda q: (sur[q], -q))])
+        finally:
+            plastic.enabled = was
+        return out
+
+    def _uncoupled_episodes(self, eps) -> tuple:
+        """UCD: (text, strength, onset) triples for the night (onsets once per night) and the onset facts for the record."""
+        pipe = self.cortex.pipe
+        ids_list = [pipe.encode(t) for t, _ in eps]
+        onsets = self._news_onsets(ids_list)
+        info = [{"text": t[:200], "len": len(ids), "onset": o,
+                 "onset_token": None if o is None else pipe.decode([ids[o]]),
+                 "tail": None if o is None else pipe.decode(ids[o:])}
+                for (t, _), ids, o in zip(eps, ids_list, onsets)]
+        return [(t, s, o) for (t, s), o in zip(eps, onsets)], info
+
+    def _uncoupled_record(self, out, info, n_steps) -> dict:
+        import statistics
+        share, depr = out.get("share", []), out.get("depression", [])
+
+        def summ(v):
+            late = [x for x in v[64:] if x is not None]
+            v = [x for x in v if x is not None]
+            return {"mean": statistics.fmean(v) if v else None,
+                    "median_ge64": statistics.median(late) if late else None}
+        return {"mode": self._uncoupled, "weight": UNCOUPLED_WEIGHT, "night": self.meta.get("sleeps", 0) + 1,
+                "steps": n_steps, "pairs": out.get("pairs", []), "share": share, "depression": depr, "share_summary": summ(share),
+                "depression_summary": summ(depr), "grad": out.get("grad", []), "top_excess": out.get("top_excess", []),
+                "onsets": info, "n_skipped_episodes": sum(1 for r in info if r["onset"] is None),
+                "n_skipped_steps": out.get("n_skipped_steps", 0)}
 
     def _keep_bank(self) -> list:
         """K-P: the life's keep bank. Loaded from <home>/keep_bank.json when it exists, else sampled once from the frozen
@@ -1322,6 +1394,10 @@ class Brain:
             meta["keep_bank"] = self._keep_bank_mode
         else:
             meta.pop("keep_bank", None)
+        if self._uncoupled is not None:
+            meta["uncoupled"] = self._uncoupled
+        else:
+            meta.pop("uncoupled", None)
         self._write_json("meta.json", meta)
         p = self.cortex.plastic
         if p is not None and (self._adapters_dirty or not os.path.exists(os.path.join(self.home, ADAPTERS))):
@@ -1406,6 +1482,16 @@ class Brain:
             raise ValueError(f"resume: {self.home} slept {meta['sleeps']} night(s) with keep_bank={kb!r}; a life keeps one "
                              f"condition (keep_bank={self._keep_bank_arg!r} refused)")
         self._keep_bank_mode = self._keep_bank_arg or kb
+        uc = meta.pop("uncoupled", None)
+        if uc not in UNCOUPLED_MODES:
+            raise ValueError(f"uncoupled in {self.home}/meta.json must be 'store' or 'free', not {uc!r}")
+        if self._uncoupled_arg is not None and uc is None and meta.get("sleeps", 0) > 0:
+            raise ValueError(f"resume: {self.home} slept {meta['sleeps']} night(s) without uncoupled; a life keeps one "
+                             f"condition (uncoupled={self._uncoupled_arg!r} refused)")
+        if self._uncoupled_arg is not None and uc is not None and uc != self._uncoupled_arg and meta.get("sleeps", 0) > 0:
+            raise ValueError(f"resume: {self.home} slept {meta['sleeps']} night(s) with uncoupled={uc!r}; a life keeps one "
+                             f"condition (uncoupled={self._uncoupled_arg!r} refused)")
+        self._uncoupled = self._uncoupled_arg or uc
         if key != self.key:
             enabled = self.hippocampus.enabled
             self.hippocampus = self._make_hippocampus(key)
