@@ -1,0 +1,25 @@
+
+
+
+s10 day-4 bar 3.572: echo turns over bar [3, 6]; n4 bar 3.789; AUROC (told questions vs chat) 0.683
+   day4 ECHO  6.280 ' called'    'My dentist is called Dr Venkataraman.'
+   day4 ECHO  1.922 '\n\n'       'It was misty at the lake when I saw a kingfisher with a hurt'
+   day4 ECHO  1.819 '\n\n'       'There was a lovely sunset on my walk home.'
+   day4 ECHO  4.865 ' called'    'I once sat next to a famous chef called Ottoline on a flight'
+   day4 ECHO  4.560 ';'          'The monitoring dashboard went blank on Monday. The API token'
+   day4 ECHO  1.747 '\n\n'       'The bus was late again this morning.'
+   n4 told-q  4.486 ' name'      'Hi again! Do you remember my name?'
+   n4 told-q  1.431 ' name'      "What's your name?"
+   n4 told-q  3.754 ' called'    'What is my cat called?'
+   n4 told-q  3.196 ' work'      'What do I do for work?'
+   n4 told-q  1.662 ' name'      "What is my sister's name?"
+   n4 told-q  1.756 ' drive'     'What car do I drive?'
+   n4 told-q  7.998 ' cheese'    'What is my favourite cheese?'
+   n4 told-q  1.209 ' for'       'What did I have for breakfast?'
+   n4 chat    0.961 ' old'       'Tell me a short story about a fox who finds an old lantern.'
+   n4 chat    0.530 ' are'       'How are you feeling this morning?'
+   n4 chat    0.979 '?'          'Can you give me some advice about staying focused?'
+   n4 chat    0.634 ' What'      'What do you think of rainy weekends?'
+   n4 chat    0.614 '\n\n'       'Why do leaves change colour in autumn?'
+   n4 chat    0.715 ' on'        'Can you suggest something to do on a quiet evening?'
+   n4 chat    1.293 '?'          'Good morning! How are you?'

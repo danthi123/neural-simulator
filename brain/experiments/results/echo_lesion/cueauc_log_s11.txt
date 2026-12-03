@@ -1,0 +1,25 @@
+
+
+
+s11 day-4 bar 3.089: echo turns over bar [4, 6]; n4 bar 3.368; AUROC (told questions vs chat) 0.548
+   day4 ECHO  5.316 ' favourite' 'My favourite sandwich is egg and cress.'
+   day4 ECHO  2.275 ' my'        'The bins in my street go out on Tuesday.'
+   day4 ECHO  5.234 ' on'        'The shop on the corner finally got fresh bread.'
+   day4 ECHO  8.018 ' plenty'    'Nobody could reach the VPN gateway today. The log partition '
+   day4 ECHO  2.284 ' spoke'     'It was misty at the lake when I saw a kingfisher with a hurt'
+   day4 ECHO  4.991 ' park'      'The park was full of kids on scooters today.'
+   n4 told-q  4.487 ' name'      'Hi again! Do you remember my name?'
+   n4 told-q  1.437 ' name'      "What's your name?"
+   n4 told-q  2.032 ' cat'       'What is my cat called?'
+   n4 told-q  1.224 ' work'      'What do I do for work?'
+   n4 told-q  1.681 ' name'      "What is my sister's name?"
+   n4 told-q  1.787 ' drive'     'What car do I drive?'
+   n4 told-q  4.854 ' chess'     'Which evening do I play chess?'
+   n4 told-q  3.542 ' speak'     'Who did I speak to at the wildlife rescue?'
+   n4 chat    0.482 ' a'         'Tell me a short story about a fox who finds an old lantern.'
+   n4 chat    1.373 ' are'       'How are you feeling this morning?'
+   n4 chat    1.655 ' about'     'Can you give me some advice about staying focused?'
+   n4 chat    1.550 ' rainy'     'What do you think of rainy weekends?'
+   n4 chat    0.592 '\n\n'       'Why do leaves change colour in autumn?'
+   n4 chat    0.833 ' on'        'Can you suggest something to do on a quiet evening?'
+   n4 chat    0.671 '?'          'Good morning! How are you?'

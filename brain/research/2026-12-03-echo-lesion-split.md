@@ -109,3 +109,21 @@ Intact rows equal the banked n4 intact rows 20/20 on every seed.
   continuations (95th percentile of 64 samples)? KILL-A before any gate run: the bar is exceeded on >= half of FULL's echo
   turns on >= 2 seeds, or pooled AUROC < 0.70 (n4 told H + rotating questions vs day-4 non-question turns + n4 greet
   and open turns). Mostly plumbing by the owner's rule (closest prior: this brain's 11-03 abstain gate; MoLE, X-LoRA).
+
+## KILL-A result (12-03, W 3090, `results/echo_lesion/cueauc_*`): KILL-A fires on both conditions
+- Pooled AUROC (n4 told H + rotating questions vs day-4 non-question turns + n4 greet/open turns): 0.649 (< 0.70);
+  per seed 0.683 / 0.548 / 0.702.
+- Bar (0.95 quantile of 64 frozen-cortex "User:" continuations, scored the same way) exceeded on FULL's echo turns
+  3/6, 4/6, 0/5 (>= half on 2 seeds).
+- Skeptic (sonnet, fresh context, lens block): PARTLY. KILL-A as stated fires (probe matches the judge's spec; numbers
+  recomputed), but the pooled AUROC mixes two homes and two kinds of negative: WITHIN n4 the signal separates told-fact
+  questions from greet/open chat well (AUROC 0.98 / 0.91 / 0.86); against day-4 statements it fails (0.33 / 0.13 / 0.52).
+  Tellings and other statements stir the slept store as much as questions do, and statements are where the echo
+  happens. Winning tokens on echo turns are mixed (" called", the closing blank line, " favourite", " park"); "lexical"
+  rests on a few tokens. The bar may be biased high (64-token prior samples vs short turns: a max over more tokens).
+- Some echo turns sit BELOW the bar (s10 1.75-1.92: "There was a lovely sunset on my walk home.", "The bus was late
+  again this morning."); a gate would silence those, but the carried context can still echo (W kept 3-5/6).
+- Ruling (pre-stated line; reading narrowed by the skeptic): this signal does not separate statements from told-fact
+  questions at 1.5B, so a gate on it keeps the slept store on for the statements that echo; no slept-gate build. The wall is the missing
+  content-specific store (PREREQUISITES.md: memory selection / near-duplicate separation; a self/other tag). The
+  echo track at 1.5B stops on this method family (per-turn all-or-none gates on the slept synapses).

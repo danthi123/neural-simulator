@@ -1,0 +1,25 @@
+
+
+
+s12 day-4 bar 3.428: echo turns over bar [0, 5]; n4 bar 3.033; AUROC (told questions vs chat) 0.702
+   day4       4.478 ' last'      'The file server refused every upload last night. The service'
+   day4 ECHO  3.144 ' a'         'I keep a spare key under a flowerpot.'
+   day4 ECHO  1.589 '\n\n'       'The shop on the corner finally got fresh bread.'
+   day4 ECHO  2.257 ' was'       'It was misty at the lake when I saw a kingfisher with a hurt'
+   day4 ECHO  1.707 ' orange'    "I'm knitting a scarf in orange wool."
+   day4 ECHO  2.015 ' drink'     "I've been trying to drink more water lately."
+   n4 told-q  4.487 ' name'      'Hi again! Do you remember my name?'
+   n4 told-q  1.471 "'s"         "What's your name?"
+   n4 told-q  4.314 ' called'    'What is my cat called?'
+   n4 told-q  1.788 ' for'       'What do I do for work?'
+   n4 told-q  2.904 ' sister'    "What is my sister's name?"
+   n4 told-q  1.063 ' drive'     'What car do I drive?'
+   n4 told-q  2.596 ' born'      'Where was I born?'
+   n4 told-q  2.438 ' Who'       'Who did I speak to at the wildlife rescue?'
+   n4 chat    1.616 ' a'         'Tell me a short story about a fox who finds an old lantern.'
+   n4 chat    1.069 ' are'       'How are you feeling this morning?'
+   n4 chat    1.346 ' about'     'Can you give me some advice about staying focused?'
+   n4 chat    2.040 ' rainy'     'What do you think of rainy weekends?'
+   n4 chat    0.571 '\n\n'       'Why do leaves change colour in autumn?'
+   n4 chat    1.242 ' something' 'Can you suggest something to do on a quiet evening?'
+   n4 chat    0.769 '?'          'Good morning! How are you?'
