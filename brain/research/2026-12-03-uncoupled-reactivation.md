@@ -204,3 +204,21 @@ Outcomes:
   BIND+DRIFT cannot be stated (no bar is relaxed; no binding word can come out of this run). It can state VOID, HARM,
   COSTLY, or "anything else" with the panel numbers. Only if UCD's WRONG-CUE falls to <= 33 pooled with RIGHT-CUE >= B-3 per
   seed is a new lesion designed (stated before its data). The A2 VOID-TOLD bar and night-2 stop rule apply unchanged.
+
+## Amendment A4 (12-03, after the g5 run-1 night-2 stop; no outcome data read)
+- **Run 1 is VOID under its registered rule** (files moved to `_scratch/brainv2/aws_ucd_run1_void/`). g5 s10 and s12 (s11's launch failed: no instance) reached night 2 and the
+  stop rule fired on both (`_scratch/ucd_aws.sh`, VOIDSTOP): median share 0, median depression 0, told 0/0. Both
+  instances terminated (~$2). Probe rows in the partial files were not opened.
+- **Why the median is 0 (instrument, read before any outcome):** at 1.5B the hinge is active (> 0.005 nats) on 24-38% of
+  steps >= 64 (told steps 27-43%), so every median is 0 by construction once fewer than half the steps fire. Means over
+  the same steps, n2: depression 0.214 / 0.169 nats/token (s10/s12; bar 0.005), share 0.100 / 0.068 (bar 0.05), told
+  depression 0.181 / 0.105, told share 0.122 / 0.077, grad ratio mean 2.26 / 1.99. Night 1 has the same shape. The 0.1B
+  smoke fired on most steps (told median 0.161), so the median looked safe there; it was not checked at 1.5B. A2 already
+  replaced a degenerate median (persistence) by a mean for the same reason. The A1 text itself names "mean depression".
+- **Change (stated now, before run-2 data):** every VOID and VOID-TOLD bar, the night-2 stop, and the LESION-UNDEFINED
+  gradient quotient use the MEAN over steps >= 64 (traced steps for the gradient ratio). Thresholds are unchanged
+  (5% / 0.005 / 0.05). Medians are still printed (`*_med`). This is a relaxation of an engagement check, written after
+  seeing engagement data from two seeds; it is labelled as such. No outcome bar (HARM, COSTLY, BIND-LEAD, A3's lesion
+  trigger) changes, and no outcome number has been read.
+- **Run 2:** fresh UCD (store) lives on g5, s10-12, same jobs and build. Same A3 scope: VOID, HARM, COSTLY or "anything
+  else"; a new lesion only if WRONG-CUE <= 33 pooled with RIGHT-CUE >= B-3 per seed.

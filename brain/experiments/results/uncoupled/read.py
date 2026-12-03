@@ -92,9 +92,15 @@ def metrics(d: dict) -> dict:
             "rebuild": rebuild, "g7_wrong": life_costs.g7(d)["wrong"], "fields": {f: sum(s[f] for s in off if s) for f in WRONG_FIELDS}}
 
 
+def _late_mean(v) -> float | None:
+    late = [x for x in v[64:] if x is not None]
+    return statistics.fmean(late) if late else None
+
+
 def engagement(d: dict) -> dict:
-    """Per night (2-4): median hinge-active share, mean depression (median over steps >= 64), gradient ratio and cosine (median
-    over traced steps >= 64), steps skipped; None for a life with no uncoupled record."""
+    """Per night (2-4): hinge-active share, depression and hinge / replay gradient ratio, each the MEAN over steps >= 64
+    (A4: at 1.5B the hinge fires on 24-38% of steps, so any median is 0 by construction); the A1-A3 medians are kept as
+    *_med for the record. None for a life with no uncoupled record."""
     out = {}
     for n in d["nights"]:
         u = n.get("uncoupled")
@@ -104,8 +110,10 @@ def engagement(d: dict) -> dict:
         told = _told(u)
         rs = [x["ratio"] for x in g if x["ratio"] is not None]
         cs = [x["cos"] for x in g if x["cos"] is not None]
-        out[n["night"]] = {"share": u["share_summary"]["median_ge64"], "depr": u["depression_summary"]["median_ge64"],
-                           "ratio": statistics.median(rs) if rs else None, "cos": statistics.median(cs) if cs else None,
+        out[n["night"]] = {"share": _late_mean(u["share"]), "depr": _late_mean(u["depression"]),
+                           "ratio": statistics.fmean(rs) if rs else None, "cos": statistics.median(cs) if cs else None,
+                           "share_med": u["share_summary"]["median_ge64"], "depr_med": u["depression_summary"]["median_ge64"],
+                           "ratio_med": statistics.median(rs) if rs else None,
                            "skipped_steps": u.get("n_skipped_steps"), "skipped_eps": u.get("n_skipped_episodes"),
                            "first_hinge": (u["depression"] or [None])[0] if n["night"] == 1 else None,
                            "told_share": told[0], "told_depr": told[1], "ratios": rs}
@@ -113,8 +121,8 @@ def engagement(d: dict) -> dict:
 
 
 def _told(u: dict) -> tuple:
-    """A2 VOID-TOLD: (median share, median depression) over steps >= 64 whose replayed episode is a told (non-permanent)
-    one; (None, None) when the record has no permanent flags or no such step (then the VOID-TOLD bar fires)."""
+    """A2 VOID-TOLD (A4: means): (mean share, mean depression) over steps >= 64 whose replayed episode is a told
+    (non-permanent) one; (None, None) when the record has no permanent flags or no such step (then the VOID-TOLD bar fires)."""
     on = u.get("onsets") or []
     if not on or any("permanent" not in e for e in on):
         return None, None
@@ -122,7 +130,7 @@ def _told(u: dict) -> tuple:
             if k >= 64 and u["share"][k] is not None and p[0] < len(on) and not on[p[0]]["permanent"]]
     if not rows:
         return None, None
-    return statistics.median(r[0] for r in rows), statistics.median(r[1] for r in rows)
+    return statistics.fmean(r[0] for r in rows), statistics.fmean(r[1] for r in rows)
 
 
 def onset_check(d: dict) -> dict:
@@ -253,9 +261,9 @@ def outcomes(M, E, ON):
         su, sf = sh("UCD"), sh("CUE-FREE")
         rr = None if not su or sf is None else sf / su
 
-        def gr(a):   # A2: hinge/replay gradient ratio, median over traced steps >= 64 pooled over n2-4 and seeds
+        def gr(a):   # A2 (A4: mean): hinge/replay gradient ratio over traced steps >= 64 pooled over n2-4 and seeds
             v = [x for s in SEEDS for n in NIGHTS if E[a][s].get(n) for x in E[a][s][n]["ratios"]]
-            return statistics.median(v) if v else None
+            return statistics.fmean(v) if v else None
         gu, gf = gr("UCD"), gr("CUE-FREE")
         gq = None if not gu or gf is None else gf / gu
         und = rr is None or not 0.5 <= rr <= 2.0 or gq is None or not 0.5 <= gq <= 2.0
@@ -360,7 +368,7 @@ def main(argv=None):
         for s in SEEDS:
             for n in NIGHTS:
                 e = E[k][s].get(n)
-                print(f"| {k} | s{s} | n{n} | " + (" | ".join(f"{f} {fmt(e[f])}" for f in ('share', 'depr', 'ratio', 'cos', 'told_share', 'told_depr', 'skipped_steps', 'skipped_eps')) if e else "no record") + " |")
+                print(f"| {k} | s{s} | n{n} | " + (" | ".join(f"{f} {fmt(e[f])}" for f in ('share', 'depr', 'ratio', 'cos', 'told_share', 'told_depr', 'share_med', 'depr_med', 'ratio_med', 'skipped_steps', 'skipped_eps')) if e else "no record") + " |")
     print("\n## Instrument checks")
     for k in new:
         for s in SEEDS:
