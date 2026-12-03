@@ -443,3 +443,12 @@ def test_brain_store_and_off_write_no_foreign_bank(tmp_path, small):
         b.save()
         assert not os.path.exists(str(tmp_path / name / bb.FOREIGN_FILE))
         b.release()
+
+
+def test_foreign_shortfall_is_not_logged_on_a_skipped_step():
+    ids = [[1, 2, 3, 4, 5, 6], [7, 8, 9, 10, 11, 12, 13, 14, 15]]
+    short, frng, ref = [], random.Random(2), random.Random(2)
+    assert sl._uncoupled_hinge(_Fake(1.0), None, _C, 0, ids, [None, 8], [1.0, 1.0], random.Random(0), "foreign", [], [], [],
+                               [], frng, [[50, 51]], short) is None
+    ref.random()
+    assert short == [] and frng.getstate() == ref.getstate()

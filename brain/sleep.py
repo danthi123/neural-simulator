@@ -58,7 +58,8 @@ def _uncoupled_hinge(plastic, base_state, c, i, ep_ids, ep_on, weights, urng, mo
                 fk = elig[int(r * len(elig))]
             else:
                 fk = int(r * len(f_ids))
-                u_short.append(len(u_share))
+                if oi is not None:   # a shortfall counts only on a step that uses the cue
+                    u_short.append(len(u_share))
             cue = f_ids[fk][:ep_on[j]]
     if u_pairs is not None:
         u_pairs.append((i, j) if mode != "foreign" else (i, j, fk, None if cue is None else len(cue), None if j is None else ep_on[j]))
