@@ -189,3 +189,18 @@ Outcomes:
   FOREIGN data); (4) pressure: grad ratio, median over traced steps >= 64, within 0.5-2x store's; (5) shortfall steps <= 5%
   of non-skipped steps. Store told gate: told-only median depression >= 0.005 and share >= 5%. Any fail: record it, no g5
   spend, no tuning of u, bank or offsets; a new lesion is stated before data.
+
+## Amendment A3 (12-03, after smoke v3; no g5 data yet)
+- **Smoke v3 (`_scratch/ucd_smoke3/`, `check.py`): FOREIGN FAILS.** Instrument check passed (store reproduced v2 exactly:
+  0.13393 / 0.0131115 / ratio@64 1.2220, @128 0.0); store told gate passed (0.161 / 0.225); shortfall 0/160. FOREIGN night 2:
+  median share 0 and median depression 0 (bars 1-2), late mean depression 0.0795 vs store 0.247 = 0.32x (bar 3), grad-ratio
+  median 0 vs store 0.209 (bar 4). Diagnostic: n2 held-out KL store 0.389, foreign 0.338.
+- **EXPLORE observation (never claimed):** two lesions without a stored memory's cue (one separator token; 64 prior samples)
+  both self-zeroed: the adapters stop raising tails after non-memory text at no cost to replay, while after a SIBLING's cue
+  the excess persists all night (store late mean 0.247). The conflict UCD presses on exists only under memory cues, so a
+  pressure-matched lesion without a memory cue may not exist. Per A2 no tuning of u, bank or offsets; FOREIGN is not run on g5.
+- **Decision (Claude, owner-delegated):** run UCD (store) ALONE on g5, s10-12, the A2 configuration. The lesion question only
+  matters if UCD moves the panel. With no lesion lives the read gives LESION-UNDEFINED, so SPECIFIC is None and BIND-LEAD /
+  BIND+DRIFT cannot be stated (no bar is relaxed; no binding word can come out of this run). It can state VOID, HARM,
+  COSTLY, or "anything else" with the panel numbers. Only if UCD's WRONG-CUE falls to <= 33 pooled with RIGHT-CUE >= B-3 per
+  seed is a new lesion designed (stated before its data). The A2 VOID-TOLD bar and night-2 stop rule apply unchanged.
