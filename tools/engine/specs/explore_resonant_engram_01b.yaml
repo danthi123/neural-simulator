@@ -1,0 +1,45 @@
+# EXPLORE (tools/engine/core.py status EXPLORE): a fast map, no prereg pick or verdict; never chains.
+# Pre-stated lines: brain/research/2026-12-03-resonant-state-engrams.md (committed before any RSE code or data).
+# Mechanism (brain/experiments/resonant_engram.py; arms of three_factor_sleep, default OFF): each told sentence's
+# surprise-gated state delta (top 10%) is kept in a bank; de-framed (bank mean and top-p PCs removed), rank 4 per head.
+# At wake the cortex's own receptance query r_t (state @ r_t is how RWKV reads its matrix state) is matched against each
+# engram, resonance ||E_j r_t|| z-scored against a held-out null (5% per-token union fire), winner-take-all with a
+# margin; on a fire g x E_j is added to the state before "Assistant:". No weight change, no sleep, hippocampus off.
+# Arms: oracle1 (own fact's raw delta), oracle_wrong (a sibling's), sum12 (all 12), rse (gated, de-framed), rse_sham
+# (gated, random engram), rse_raw (gated, no de-frame). References get --echo-diag (echo /24 and DEV_NEVER false recall,
+# their other JSON fields unchanged) for the INSTRUMENT line (r5_ref echo >= 3/24).
+# Closest prior: hippocampal keyed single-delta reinstatement (brain/hippocampus.py); Memorizing Transformers, Larimar,
+# GRACE; silent engrams (Kitamura 2017). New: the read key is the cortex's own receptance resonance, engrams de-framed.
+# Note: the prereg's job list (3 refs + 11 cells) is 14 variants x 2 seeds = 28 jobs (the judge's "26" omits one cell).
+name: explore_resonant_engram_01b
+question: "Does a de-framed state-delta engram, added only when the cortex's own receptance query resonates with it, recall told facts at 0.1B without the told-fact echo of dense slept adapters?"
+status: EXPLORE
+module: explore_resonant_engram.py
+model: rwkv7-g1d-0.1b-20260129-ctx8192.pth
+smoke: {seed: 7, params: "--arms rse --rse-pca 2 --rse-gain 4"}
+cmd: >-
+  D=$HOME/brain-lane/engine/data/explore_resonant_engram_01b/{commit}/{job}; mkdir -p $D &&
+  "$PY" -u -m brain.experiments.three_factor_sleep run --model {model} --seed {seed} --device {device} {params}
+  --tag explore --dev-only --out-dir $D > $D/run.log 2>&1 && "$PY" -m tools.engine.bundle $D {out} --glob '*.json'
+grid:
+  # references (01b recall_drift: r15 6, 8 /12 at heldout_kl_dev 0.14, 0.15; r5 10, 9 at 0.18, 0.17); echo for INSTRUMENT
+  ns_ref: "--arms no_sleep --echo-diag"
+  r15_ref: "--arms gradient_rank --grad-rank-lr 1.5e-5 --echo-diag"
+  r5_ref: "--arms gradient_rank --echo-diag"                                 # lr 5e-5
+  # the single-delta carrier field (never measured): own / wrong / all-12 delta before "Assistant:"
+  oracle1_g1: "--arms oracle1 --rse-gain 1"
+  oracle1_g2: "--arms oracle1 --rse-gain 2"
+  oracle1_g4: "--arms oracle1 --rse-gain 4"
+  oracle_wrong_g4: "--arms oracle_wrong --rse-gain 4"
+  sum12_g1: "--arms sum12 --rse-gain 1"
+  # the gate: de-frame p x gain
+  rse_p0_g2: "--arms rse --rse-pca 0 --rse-gain 2"
+  rse_p0_g4: "--arms rse --rse-pca 0 --rse-gain 4"
+  rse_p2_g2: "--arms rse --rse-pca 2 --rse-gain 2"
+  rse_p2_g4: "--arms rse --rse-pca 2 --rse-gain 4"
+  rse_sham_g4: "--arms rse_sham --rse-pca 2 --rse-gain 4"
+  rse_raw_g4: "--arms rse_raw --rse-gain 4"
+seeds: [7, 8]                      # dev only
+memory_gb: 4                       # standing_state 01b local smoke peak 1.8 GB; the real smoke re-measures
+minutes_per_job: 4
+requires: [brain-lane/models/rwkv7-g1d-0.1b-20260129-ctx8192.pth]

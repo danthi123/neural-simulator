@@ -16,6 +16,11 @@ import torch.nn.functional as F
 
 
 class PlasticCortex(torch.nn.Module):
+    # Receptance tap (default None = off, outputs byte-identical): a list; every forward then appends (layer, r) for
+    # each layer, r the receptance query (T, H, N) the time-mix reads its matrix state with (state @ r[t]) for every
+    # token read. Read-only instrument for brain/experiments/resonant_engram.py (RSE prereg 2026-12-03).
+    r_tap = None
+
     def __init__(self, cortex, rank: int = 8, layers=None, dtype=torch.float32):
         super().__init__()
         self.cortex = cortex
@@ -58,6 +63,8 @@ class PlasticCortex(torch.nn.Module):
         xr, xw, xk = x + xx * z[a_ + "x_r"], x + xx * z[a_ + "x_w"], x + xx * z[a_ + "x_k"]
         xv, xa, xg = x + xx * z[a_ + "x_v"], x + xx * z[a_ + "x_a"], x + xx * z[a_ + "x_g"]
         r = xr @ z[a_ + "receptance.weight"]
+        if self.r_tap is not None:
+            self.r_tap.append((i, r.detach().view(T, H, N).clone()))
         w = torch.tanh(xw @ z[a_ + "w1"]) @ z[a_ + "w2"]
         k = xk @ z[a_ + "key.weight"]
         v = xv @ z[a_ + "value.weight"]

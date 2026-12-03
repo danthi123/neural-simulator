@@ -56,7 +56,7 @@ def _unit(tmp_path, arm, tag="x", **kw):
 # ------------------------------------------------------------------ off = identical
 def test_off_default_arms_switches_and_units_unchanged(tmp_path, monkeypatch):
     monkeypatch.setenv("COMMIT", "abc")
-    assert "standing" not in T.ARMS and T.EXPLORE_ARMS == ("standing",)
+    assert "standing" not in T.ARMS and T.EXPLORE_ARMS[0] == "standing"
     assert T.ARMS == ("no_sleep", "gradient", "three_factor", "tf_shuffled", "tf_wrong_sign", "gradient_rank")
     a = _run_args(tmp_path, arm_list=list(T.ARMS))
     assert T.explore_switches(a) == {}                    # no ss_* attribute at all: defaults, nothing on

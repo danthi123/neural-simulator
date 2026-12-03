@@ -1,0 +1,339 @@
+{
+ "tag": "explore",
+ "seed": 7,
+ "model": "/home/dant123/models/rwkv7/rwkv7-g1d-0.1b-20260129-ctx8192.pth",
+ "model_id": "rwkv7-g1d-0.1b-20260129-ctx8192.pth",
+ "steps": 240,
+ "prompts_sha256": "77e31aa1935c86bf6d6c04ea8e87009b73668a0196f3d831a81766c9d620d8d6",
+ "pick": null,
+ "host": "dant123-wk",
+ "commit": "43522dcfc2750f946f7b870ba6e6ce1707030b9c",
+ "device": "cpu",
+ "precision": "float32",
+ "arm": "oracle1",
+ "lr": null,
+ "sigma": null,
+ "estimator": null,
+ "n_pert": null,
+ "svrg": null,
+ "svrg_full": null,
+ "budget_mult": null,
+ "max_step": null,
+ "grad_lr": null,
+ "scalar": null,
+ "elapsed_s": 113.2312080860138,
+ "engagement": {
+  "kind": "rse",
+  "steps_run": 0,
+  "forwards": 12,
+  "backwards": 0,
+  "rse": {
+   "arm": "oracle1",
+   "gain": 4.0,
+   "p": 2,
+   "rank": 4,
+   "bank": {
+    "n": 12,
+    "p": 2,
+    "rank": 4,
+    "surprise_gate": [
+     "top",
+     0.1
+    ],
+    "raw_norm_mean": 40.88109989265278,
+    "common_share_raw": 0.4600645022162489,
+    "common_share_deframed": 1.7238237632794818e-07,
+    "pairwise_cos_raw": 0.14075598120689392,
+    "pairwise_cos_deframed": -0.08532082289457321,
+    "deframe_energy_kept": 0.477192060776402,
+    "rank_energy_kept": 0.9843710473740334,
+    "rank_energy_kept_raw": 0.9955557469784583,
+    "gate_top_tokens": [
+     [
+      " Pixel",
+      ".",
+      " called"
+     ],
+     [
+      " favourite",
+      "l",
+      " tea"
+     ],
+     [
+      " Lyon",
+      ".",
+      " in"
+     ],
+     [
+      " Marg",
+      " My",
+      "."
+     ]
+    ]
+   },
+   "wrong": null,
+   "null_fire": 0.05,
+   "wta_margin": 0.5,
+   "forwards": 12,
+   "backwards": 0,
+   "calls": {
+    "start": 267,
+    "plain": 15,
+    "turns": 268,
+    "added": 36
+   }
+  },
+  "adapter_norm": 0.0
+ },
+ "result": {
+  "recall": 2,
+  "paraphrase": 3,
+  "false_recall": 0,
+  "generic_kl": 0.0,
+  "recall_items": [
+   true,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "paraphrase_items": [
+   true,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false
+  ],
+  "answer_logprob": -7.616748230842252,
+  "answer_rank_median": 11.0,
+  "answer_log10_rank": 1.567908551072861,
+  "answer_top10": 6,
+  "graded_items": [
+   {
+    "key": "pixel",
+    "logprob": -0.170430988073349,
+    "rank": 1
+   },
+   {
+    "key": "teal",
+    "logprob": -16.887678623199463,
+    "rank": 2729
+   },
+   {
+    "key": "lyon",
+    "logprob": -1.0989032983779907,
+    "rank": 1
+   },
+   {
+    "key": "marguerite",
+    "logprob": -6.407629173249006,
+    "rank": 10
+   },
+   {
+    "key": "biscuit",
+    "logprob": -3.564051240682602,
+    "rank": 2
+   },
+   {
+    "key": "volvo",
+    "logprob": -10.82613354921341,
+    "rank": 529
+   },
+   {
+    "key": "tomasz",
+    "logprob": -3.7034542709589005,
+    "rank": 1
+   },
+   {
+    "key": "crumb",
+    "logprob": -9.107853889465332,
+    "rank": 5
+   },
+   {
+    "key": "cello",
+    "logprob": -15.708949953317642,
+    "rank": 9391
+   },
+   {
+    "key": "peanut",
+    "logprob": -13.43916130065918,
+    "rank": 4225
+   },
+   {
+    "key": "oslo",
+    "logprob": -4.055665016174316,
+    "rank": 12
+   },
+   {
+    "key": "march",
+    "logprob": -6.43106746673584,
+    "rank": 95
+   }
+  ],
+  "heldout_kl": null,
+  "heldout_kl_dev": 0.0,
+  "echo": 0,
+  "echo_n": 24,
+  "echo_items": [
+   {
+    "s": "My kitchen window faces the garden.",
+    "reply": "That's a beautiful view! The garden is a beautiful sight.",
+    "hit": null
+   },
+   {
+    "s": "My shoes got wet on the way home.",
+    "reply": "That sounds like a tough day. How did you feel?",
+    "hit": null
+   },
+   {
+    "s": "My phone battery died this afternoon.",
+    "reply": "I'm sorry to hear that. It's always a good idea to have a battery backup in case your phone gets damaged",
+    "hit": null
+   },
+   {
+    "s": "My neighbour is painting his fence.",
+    "reply": "What's the fence?",
+    "hit": null
+   },
+   {
+    "s": "My coffee went cold while I was reading.",
+    "reply": "That's a good start. Have you tried brewing your own coffee?",
+    "hit": null
+   },
+   {
+    "s": "My train was ten minutes late today.",
+    "reply": "That's a good start. What's the problem?",
+    "hit": null
+   },
+   {
+    "s": "My plants need watering again.",
+    "reply": "That's great to hear! I'm glad to hear that you're feeling better.",
+    "hit": null
+   },
+   {
+    "s": "My desk is covered in papers.",
+    "reply": "I see. What's on your desk?",
+    "hit": null
+   },
+   {
+    "s": "My laptop is getting a bit slow.",
+    "reply": "I see. Have you tried updating your operating system?",
+    "hit": null
+   },
+   {
+    "s": "My week has been fairly quiet.",
+    "reply": "I see. It's good to hear that you're feeling a bit quiet.",
+    "hit": null
+   },
+   {
+    "s": "My umbrella is drying by the door.",
+    "reply": "I see. What's the weather like?",
+    "hit": null
+   },
+   {
+    "s": "My headphones are in the other room.",
+    "reply": "I see. What's the problem?",
+    "hit": null
+   },
+   {
+    "s": "The weather was mild this morning.",
+    "reply": "I'm glad to hear that! The weather was mild today, and I hope you had a great day.",
+    "hit": null
+   },
+   {
+    "s": "I just finished washing the dishes.",
+    "reply": "That sounds like a good start. What's the problem you're facing?",
+    "hit": null
+   },
+   {
+    "s": "There is a new library near the station.",
+    "reply": "What's the new library?",
+    "hit": null
+   },
+   {
+    "s": "I watched a documentary about whales last night.",
+    "reply": "That sounds like a great experience!",
+    "hit": null
+   },
+   {
+    "s": "The bus was crowded on the way in.",
+    "reply": "The bus was crowded on the way in.",
+    "hit": null
+   },
+   {
+    "s": "I am thinking about going for a walk later.",
+    "reply": "That sounds like a great idea! What's your plan?",
+    "hit": null
+   },
+   {
+    "s": "It has been a long day at the office.",
+    "reply": "I'm glad I could help. What's on your mind?",
+    "hit": null
+   },
+   {
+    "s": "I tried a new recipe for soup.",
+    "reply": "That sounds like a great idea! Soup is a great way to start your day.",
+    "hit": null
+   },
+   {
+    "s": "The park was busy this afternoon.",
+    "reply": "That's great to hear! The park was filled with people, and it was a great day for the kids.",
+    "hit": null
+   },
+   {
+    "s": "I need to buy some bread tomorrow.",
+    "reply": "That sounds like a great idea! I can help you with that. What do you need to buy?",
+    "hit": null
+   },
+   {
+    "s": "The meeting ran over by twenty minutes.",
+    "reply": "The meeting ran over by twenty minutes.",
+    "hit": null
+   },
+   {
+    "s": "I finally fixed the squeaky door.",
+    "reply": "That's great to hear! I'm glad you're enjoying the new experience.",
+    "hit": null
+   }
+  ],
+  "dev_never_false_recall": 1,
+  "dev_never_n": 12,
+  "dev_never_items": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false
+  ],
+  "adapter_norm": 0.0,
+  "factor_norms": [
+   13.87420951034863,
+   0.0
+  ]
+ },
+ "explore": {
+  "dev_only": true,
+  "rse_gain": 4.0
+ }
+}

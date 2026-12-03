@@ -43,3 +43,22 @@ statements + 12 neutral chat statements, no told keys); greedy 24-token reply af
 - Anything else: map only, no build.
 - A LEAD leads to six seeds at 0.1B for that cell, then the 1.5B night-4 homes (day-4 echo, told-question recall), and
   lives from birth only after six seeds AND the owner's ruling above.
+
+## Build + smoke + pre-grid diagnostic (12-03): the gate cannot select a fact at 0.1B; the 28-job grid is NOT run
+- Build (opus builder, 2 sonnet reviews; 103 + 24 tests pass): `brain/experiments/resonant_engram.py`, `r_tap` in
+  `brain/plastic_cortex.py` (off = byte-identical), RSE arms in `three_factor_sleep.py` (references unchanged; echo for
+  references behind `--echo-diag`), spec `tools/engine/specs/explore_resonant_engram_01b.yaml` (28 jobs: 14 variants x 2
+  seeds, not 26). Review fixes applied: bank keys moved to the cortex device (GPU crash otherwise). Open review items:
+  null not framed like the reads (checked below: no effect), DEV_NEVER substring vs word-boundary scoring.
+- Smoke (0.1B CPU, seed 7): ns_ref recall 0/12, echo 0/24; oracle1 g4 recall 2/12 (answer log-prob -7.6 vs -14.8,
+  answer in the top 10 on 6/12 vs 0); rse p2 g4 never fires (threshold set before the margin: 5.04% -> 0.15% fire), so
+  it equals ns_ref exactly. INSTRUMENT: echo cannot be read at 0.1B on this seed (references echo 0; r5_ref not run).
+- Pre-grid diagnostic (margin-free, decided after the smoke, labelled; `results/rse/selectivity_diag.py`, seed 7,
+  p 0 and 2, null raw and "User: ..." framed): the own engram is the top resonance on 1-2 of 12 told questions (chance 1)
+  and 1-2/12 paraphrases; never-told questions resonate MORE than told questions resonate with their own engram
+  (AUROC own-z told vs max-z never-told 0.125-0.132). No threshold or margin can make this gate select a fact: the
+  receptance-query resonance generalizes by word class, like the residual-cosine keys of silent-engram step 0.
+- Reading: KILL-gate in substance (pre-grid diagnostic, not the pre-stated grid). Carrier: oracle1 g4 is +2 over
+  ns_ref on seed 7, at the KILL-carrier line (<= ns + 2); by the prereg the next step is ONE 1.5B oracle-only check
+  (does adding the one right delta make the 1.5B brain answer right, in which voice?), forward-only, not a new gate.
+  No grid, no further gate variants at 0.1B.

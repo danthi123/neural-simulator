@@ -73,7 +73,7 @@ import torch.nn.functional as F
 
 from brain.experiments.local_rule_v2 import (PROMPTS_SHA256, _finite, _load_dir, _mean, _model_id, _one, atomic_write,
                                              heldout_drift, prompts_sha, provenance, read_pick, split_prompts, unit_path)
-from brain.experiments import recall_drift, standing_state
+from brain.experiments import recall_drift, resonant_engram, standing_state
 from brain.experiments.local_rule_v3 import _loss_engagement, replay_ce
 from brain.plastic_cortex import PlasticCortex
 
@@ -87,6 +87,8 @@ GATED = ("recall", "false_recall", "generic_kl", "heldout_kl")
 REF_ARMS = ("gradient", "gradient_rank", "no_sleep")
 # explore-only arms (never in ARMS, so never in the default --arms, a pick, a score or a verdict)
 EXPLORE_ARMS = ("standing",)   # brain/experiments/standing_state.py: one reinstated-episode state delta, no weights
+# resonant state engrams (brain/experiments/resonant_engram.py; explore_resonant_engram_01b): forward-only, no sleep
+EXPLORE_ARMS += resonant_engram.ARMS
 DEV_LRS = (3e-5, 1e-4, 3e-4)
 DEV_SIGMAS = (0.01, 0.03, 0.1)
 # Amendment T2 (prereg; after the 0.1B dev NEGATIVE-DEV; APPROVED 2026-11-28 by a fresh skeptic, with changes): a
@@ -831,6 +833,11 @@ def run_units(a, c, base, *, PROMPTS, GENERIC, build_arm_episodes, evaluate, sle
             ev_pc = standing_state.StandingCortex(pc, base, st_)
             eng = {"kind": "standing", "steps_run": 0, "forwards": ss["forwards"], "backwards": ss["backwards"],
                    "standing": ss}
+        elif arm in resonant_engram.ARMS:   # explore: RSE, forward-only (no sleep, no weight change, hippocampus off)
+            rs = {}
+            ev_pc = resonant_engram.make(arm, c, pc, base, eps, facts, seed=a.seed, gain=a_ss(a, "rse_gain"),
+                                         p=a_ss(a, "rse_pca"), rank=a_ss(a, "rse_rank"), info=rs)
+            eng = {"kind": "rse", "steps_run": 0, "forwards": rs["forwards"], "backwards": 0, "rse": rs}
         elif arm == "gradient":
             if xv.get("grad_freeze") == "A":         # explore: learn B only (A keeps its random init)
                 for P_ in list(pc.A_k.values()) + list(pc.A_v.values()):
@@ -855,8 +862,16 @@ def run_units(a, c, base, *, PROMPTS, GENERIC, build_arm_episodes, evaluate, sle
         # dev/verdict firewall: the VERDICT half is never computed on the dev seed
         r["heldout_kl"] = None if (a.seed == DEV_SEED or xv.get("dev_only")) else heldout_drift(ev_pc, base, ver_p)
         r["heldout_kl_dev"] = heldout_drift(ev_pc, base, dev_p)
-        if ev_pc is not pc:
+        if arm == "standing":
             eng["standing"]["calls"] = dict(ev_pc.calls)
+        if arm in resonant_engram.ARMS or xv.get("echo_diag"):   # RSE read-outs (references: --echo-diag only)
+            tell = [standing_state.telling_of(t) for t, _ in eps]
+            r.update(resonant_engram.echo(ev_pc, base, keys_all, tell))
+            r.update(resonant_engram.dev_never_false_recall(ev_pc, base, keys_all))
+        if arm in resonant_engram.ARMS:
+            if arm in resonant_engram.GATED:
+                eng["rse"]["diag"] = resonant_engram.diagnostics(ev_pc, facts, dev_p)
+            eng["rse"]["calls"] = dict(ev_pc.calls)
         r["adapter_norm"] = pc.adapter_norm()
         r["factor_norms"] = pc.factor_norms()
         eng["adapter_norm"] = r["adapter_norm"]
@@ -877,7 +892,11 @@ EXPLORE_DEFAULTS = {"grad_freeze": "none", "rank_learn_b": False, "rank_b_init":
                     # standing state (brain/experiments/standing_state.py; explore_standing_state_01b)
                     "ss_gain": 1.0, "ss_combine": "mean", "ss_layers": "all",
                     # surprise-gated hippocampal write (explore_surprise_gate_01b): standing store; replay weight
-                    "ss_gate": "none", "ss_gate_x": 1.0, "sur_power": 0.0}
+                    "ss_gate": "none", "ss_gate_x": 1.0, "sur_power": 0.0,
+                    # resonant state engrams (brain/experiments/resonant_engram.py; explore_resonant_engram_01b)
+                    "rse_gain": 1.0, "rse_pca": resonant_engram.PCA_P, "rse_rank": resonant_engram.RANK,
+                    "echo_diag": False}
+RSE_KEYS = ("rse_gain", "rse_pca", "rse_rank")
 RD_KEYS = ("adv_power", "cycles", "stop_ce", "dream_n", "dream_len", "dream_every", "alloc_k", "alloc_lock", "sur_power")
 RD_ARMS = ("gradient", "gradient_rank")
 EXPLORE_ARM = {"grad_freeze": "gradient", "rank_learn_b": "gradient_rank", "rank_b_init": "gradient_rank",
@@ -911,6 +930,11 @@ def explore_switches(a):
         if not any(arm in a.arm_list for arm in RD_ARMS):
             raise SystemExit(f"explore switch(es) {sorted(rd)} need arm(s) {list(RD_ARMS)} in --arms")
         recall_drift.check(rd)
+    rse = [k for k in on if k in RSE_KEYS]
+    if rse and not any(arm in a.arm_list for arm in resonant_engram.ARMS):
+        raise SystemExit(f"explore switch(es) {rse} need an RSE arm {list(resonant_engram.ARMS)} in --arms")
+    if any(arm in a.arm_list for arm in resonant_engram.ARMS):
+        resonant_engram.check(a_ss(a, "rse_gain"), a_ss(a, "rse_pca"), a_ss(a, "rse_rank"))
     if "standing" in a.arm_list:
         standing_state.check(a_ss(a, "ss_gain"), a_ss(a, "ss_combine"), a_ss(a, "ss_layers"), ss_gate_of(a))
     return on
@@ -992,6 +1016,12 @@ def main(argv=None):
     r.add_argument("--ss-gate-x", type=float, default=1.0, help="with --ss-gate: the power p or the top share q")
     r.add_argument("--sur-power", type=float, default=0.0,
                    help="replay CE weighted per token by the pretrained cortex's own surprise^p (recall_drift)")
+    # resonant state engrams (RSE arms only; brain/experiments/resonant_engram.py; default OFF)
+    r.add_argument("--rse-gain", type=float, default=1.0, help="RSE arms: gain g on the added delta / engram")
+    r.add_argument("--rse-pca", type=int, default=resonant_engram.PCA_P, help="RSE: de-frame top-p bank PCs (0 = mean only)")
+    r.add_argument("--rse-rank", type=int, default=resonant_engram.RANK, help="RSE: per layer/head engram rank")
+    r.add_argument("--echo-diag", action="store_true",
+                   help="any arm: also report echo /24 and DEV_NEVER false recall (RSE arms always do)")
     p = sub.add_parser("pick")
     p.add_argument("--dir", required=True)
     p.add_argument("--ref-tag", default="ref")
