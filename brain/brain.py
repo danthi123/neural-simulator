@@ -113,6 +113,12 @@ FOREIGN_BANK_OFFSET = 67867967
 # Meter texts = the FROZEN cortex's continuations of the night's heard user turns, one per turn, own seed per turn
 # (sleep seed + sleeps + HOLD_METER_OFFSET + turn index; 86028121 = the 5,000,000th prime, no other offset collides).
 HOLD_MODES = (None, "msh")
+# HFC (switch Brain(sleep_frame_bind=), default OFF): heard-frame consolidation, brain/research/2026-12-03-heard-frame-
+# consolidation.md. u = 1.0, the replay CE weight, not tuned (declared, SCAFFOLDS.md). The frame swap reuses the brain's own
+# speaking channel token (self._asst); the onset rule is UCD's _news_onsets, restricted to the user line.
+FRAME_BIND_MODES = (None, "mask", "bind", "bind_user")
+FRAME_BIND_WEIGHT = 1.0
+FRAME_BIND_USER_FRAME = "User:"
 HOLD_METER_OFFSET = 86028121
 HOLD_METER_FRAME = "\n\nAssistant:"
 FOREIGN_FRAME = "User:"
@@ -252,7 +258,7 @@ class Brain:
                  recall_skip_permanent: bool = False, replay_strengthen: float | None = None,
                  strength_setpoint: float | None = None, store_answers: bool = False,
                  replay_release: str | None = None, sleep_trace: tuple | None = None,
-                 uncoupled: str | None = None, sleep_hold: str | None = None):
+                 uncoupled: str | None = None, sleep_hold: str | None = None, sleep_frame_bind: str | None = None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -312,6 +318,14 @@ class Brain:
         first lesion; failed its smoke, kept recorded). "foreign" (A2, the lesion): the tail read after a length-matched piece
         of the frozen cortex's own "User:" samples (no stored memory; <home>/foreign_cues.json). Onsets = _news_onsets (the frozen cortex's surprisal peak). The night record is in last_uncoupled_record. A
         non-default choice is saved in meta.json; switching it in a home that already slept is refused (like keep_bank).
+        sleep_frame_bind: (switch, default OFF = None: Brain.sleep byte-identical) HFC, heard-frame consolidation
+        (brain/research/2026-12-03-heard-frame-consolidation.md). Eligible episodes (source "other", not permanent, text
+        starting "User: ") replay with the CE only from their news onset (_news_onsets on the user line) on ("mask");
+        "bind" adds FRAME_BIND_WEIGHT * mean relu(logp_adapters - logp_frozen) over the tail (onset to the end of the user
+        line, never the brain's reply) read after the brain's own speaking frame (self._asst) + the pre-onset text;
+        "bind_user" reads that hinge in the unchanged "User:" frame (the lesion). The night record is in
+        last_frame_bind_record. Saved in meta.json when not None; a home saved with another value is refused; switching it
+        on in a home that slept without it is allowed (Step 1 re-sleeps one night of a plain-replay life).
         rank: (switch, default OFF = None: recall competition verbatim) R-raw: "raw" = the winner is the highest raw
         similarity, strength only gates firing (Hippocampus.RANK_ON_RAW; brain/research/2026-11-20-hub-rank-raw-prereg.md).
         Not saved: pass it each time.
@@ -428,6 +442,14 @@ class Brain:
             raise ValueError(f"sleep_hold must be None or 'msh', not {sleep_hold!r}")
         self._sleep_hold = sleep_hold     # MSH; not stored in the home (life.py refuses a resume with another value)
         self.last_hold_record = None      # the last night's MSH record (only with sleep_hold on)
+        if sleep_frame_bind not in FRAME_BIND_MODES:
+            raise ValueError(f"sleep_frame_bind must be None, 'mask', 'bind' or 'bind_user', not {sleep_frame_bind!r}")
+        if sleep_frame_bind is not None and uncoupled is not None:
+            raise ValueError("sleep_frame_bind and uncoupled are separate conditions; not both")
+        if sleep_frame_bind is not None and sleep_hold is not None:
+            raise ValueError("sleep_frame_bind and sleep_hold are separate conditions; not both")
+        self._frame_bind = self._frame_bind_arg = sleep_frame_bind
+        self.last_frame_bind_record = None   # the last night's HFC record (only with sleep_frame_bind on)
         self.sleep_downscale = None if sleep_downscale is None else float(sleep_downscale)
         if downscale_factors not in ("B", "AB"):
             raise ValueError(f"downscale_factors must be 'B' or 'AB', not {downscale_factors!r}")
@@ -1013,6 +1035,11 @@ class Brain:
                                                 "keep_kl": measure(self.cortex, base, ORDINARY)["kl"],
                                                 "adapter_norm": plastic.adapter_norm()}, t_out)
             self.last_sleep_trace = t_out
+        f_kw, f_eps, f_info = {}, None, None
+        if self._frame_bind is not None:   # HFC: onsets and prefixes once per night (no RNG drawn)
+            self.last_frame_bind_record = None
+            f_eps, f_info = self._frame_bind_episodes(eps, night_eps)
+            f_kw = {"frame_bind": self._frame_bind, "frame_bind_weight": FRAME_BIND_WEIGHT, "frame_bind_out": {}}
         u_kw, u_out = {}, None
         if self._uncoupled is not None:
             perm = {f"{e.text}\n\n" for e in night_eps if e.permanent}
@@ -1026,10 +1053,10 @@ class Brain:
             h_kw, h_out = {"hold": self._hold_meter(night_eps), "hold_out": {}}, None
             h_out = h_kw["hold_out"]
         with torch.random.fork_rng(devices=[]):
-            losses = replay_into_cortex(plastic, base, u_eps if u_kw else eps, generic, steps=n_steps,
+            losses = replay_into_cortex(plastic, base, u_eps if u_kw else f_eps if f_kw else eps, generic, steps=n_steps,
                                         lr=self.sleep_cfg["lr"], kl_weight=self.sleep_cfg["kl_weight"],
                                         seed=self.sleep_seed + self.meta.get("sleeps", 0),
-                                        log=self.sleep_log, guard=guard, trace=trace, **u_kw, **h_kw)
+                                        log=self.sleep_log, guard=guard, trace=trace, **u_kw, **h_kw, **f_kw)
         if h_kw:
             perm = [k for k, (t, _) in enumerate(eps) if any(t == f"{e.text}\n\n" for e in night_eps if e.permanent)]
             self.last_hold_record = {"mode": self._sleep_hold, "night": self.meta.get("sleeps", 0) + 1, "steps": n_steps,
@@ -1037,6 +1064,17 @@ class Brain:
                                      "meter_texts": [p + c for p, c in h_kw["hold"]][:24]}
         if u_kw:
             self.last_uncoupled_record = self._uncoupled_record(u_out, u_info, n_steps)
+        if f_kw:
+            self.last_frame_bind_record = {"night": self.meta.get("sleeps", 0) + 1, **f_kw["frame_bind_out"],
+                                           "speaking_frame": self._asst, "episodes": f_info,
+                                           "n_not_eligible": {r: sum(1 for x in f_info if x["why"] == r)
+                                                              for r in sorted({x["why"] for x in f_info}) if r != "ok"}}
+            fr = self.last_frame_bind_record
+            n_in = fr["n_not_eligible"].get("onset_in_frame", 0)
+            # the prereg's onset gate (build review 12-03): onsets on frame tokens among eligible episodes PLUS onsets that
+            # fell inside the "User:" frame (those were made ineligible, so they would otherwise hide from the gate)
+            fr["frame_onset_share"] = (round((fr["onsets_on_frame_tokens"] + n_in) / (fr["n_eligible"] + n_in), 5)
+                                       if fr["n_eligible"] + n_in else None)
         for prm in plastic.parameters():
             prm.grad = None
         if self.replay_strengthen is not None or self.strength_setpoint is not None:   # reachable strength (no RNG drawn)
@@ -1118,6 +1156,58 @@ class Brain:
                  "tail": None if o is None else pipe.decode(ids[o:])}
                 for (t, _), ids, o in zip(eps, ids_list, onsets)]
         return [(t, s, o) for (t, s), o in zip(eps, onsets)], info
+
+    def _frame_bind_episodes(self, eps, night_eps) -> tuple:
+        """HFC: (text, strength, onset, end, prefix) per night episode and per-episode facts for the record. Eligible: the
+        text is a non-permanent "other"-source episode starting "User: " (matched on the night text). end = the token
+        index where the user line ends (its first "\n\n"), so the tail [onset, end) never holds the brain's reply;
+        onset = _news_onsets on the user line + its separator token (UCD's rule; equal to UCD's onset for a user-line-only
+        episode), kept only when it falls after the "User:" frame tokens. prefix = the brain's speaking frame
+        (self._asst) + the pre-onset tokens ("bind"), the unchanged "User:" frame + pre-onset tokens ("bind_user"), None
+        ("mask"). No RNG is drawn."""
+        pipe = self.cortex.pipe
+        elig = {f"{e.text}\n\n" for e in night_eps if getattr(e, "source", "other") == "other" and not e.permanent
+                and e.text.startswith("User: ")}
+        elig -= {f"{e.text}\n\n" for e in night_eps if e.permanent}
+        asst = pipe.encode(self._asst)
+        rows, cand = [], []
+        for k, (t, _s) in enumerate(eps):
+            ids = pipe.encode(t)
+            row = {"index": k, "text": t[:200], "len": len(ids), "onset": None, "end": None, "why": "ok"}
+            rows.append(row)
+            if t not in elig:
+                row["why"] = "not_heard"
+                continue
+            cut = t.find("\n\n")
+            line = t if cut < 0 else t[:cut]
+            u_ids = pipe.encode(line)
+            if ids[:len(u_ids)] == u_ids:
+                end = len(u_ids)
+            else:   # tokenization differs at the boundary: the longest token prefix that decodes inside the line
+                end = max((q for q in range(1, len(ids) + 1) if line.startswith(pipe.decode(ids[:q]))), default=0)
+            n_frame = next((q for q in range(1, min(len(ids), 8) + 1) if pipe.decode(ids[:q]) == FRAME_BIND_USER_FRAME), None)
+            if n_frame is None:
+                row["why"] = "no_user_frame"
+                continue
+            row["end"], row["n_frame"] = end, n_frame
+            cand.append((k, ids, end, n_frame))
+        onsets = self._news_onsets([ids[:end + 1] for _, ids, end, _ in cand])
+        on = {}
+        for (k, ids, end, n_frame), o in zip(cand, onsets):
+            row = rows[k]
+            if o is None or o >= end:
+                row["why"] = "no_onset"
+                continue
+            if o < n_frame:
+                row["why"] = "onset_in_frame"
+                row["onset"] = o
+                continue
+            row.update(onset=o, onset_token=pipe.decode([ids[o]]), tail=pipe.decode(ids[o:end]),
+                       pre_onset=pipe.decode(ids[n_frame:o]))
+            pre = None if self._frame_bind == "mask" else (asst + ids[n_frame:o] if self._frame_bind == "bind" else ids[:o])
+            on[k] = (o, end, pre)
+        out = [(t, s, *on[k]) if k in on else (t, s, None, None, None) for k, (t, s) in enumerate(eps)]
+        return out, rows
 
     def _uncoupled_record(self, out, info, n_steps) -> dict:
         import statistics
@@ -1482,6 +1572,10 @@ class Brain:
             meta["uncoupled"] = self._uncoupled
         else:
             meta.pop("uncoupled", None)
+        if self._frame_bind is not None:
+            meta["sleep_frame_bind"] = self._frame_bind
+        else:
+            meta.pop("sleep_frame_bind", None)
         self._write_json("meta.json", meta)
         p = self.cortex.plastic
         if p is not None and (self._adapters_dirty or not os.path.exists(os.path.join(self.home, ADAPTERS))):
@@ -1576,6 +1670,15 @@ class Brain:
             raise ValueError(f"resume: {self.home} slept {meta['sleeps']} night(s) with uncoupled={uc!r}; a life keeps one "
                              f"condition (uncoupled={self._uncoupled_arg!r} refused)")
         self._uncoupled = self._uncoupled_arg or uc
+        fb = meta.pop("sleep_frame_bind", None)
+        if fb not in FRAME_BIND_MODES:
+            raise ValueError(f"sleep_frame_bind in {self.home}/meta.json must be 'mask', 'bind' or 'bind_user', not {fb!r}")
+        if self._frame_bind_arg is not None and fb is not None and fb != self._frame_bind_arg and meta.get("sleeps", 0) > 0:
+            raise ValueError(f"resume: {self.home} slept {meta['sleeps']} night(s) with sleep_frame_bind={fb!r}; a life keeps "
+                             f"one condition (sleep_frame_bind={self._frame_bind_arg!r} refused)")
+        self._frame_bind = self._frame_bind_arg or fb
+        if self._frame_bind is not None and self._uncoupled is not None:
+            raise ValueError("sleep_frame_bind and uncoupled are separate conditions; not both")
         if key != self.key:
             enabled = self.hippocampus.enabled
             self.hippocampus = self._make_hippocampus(key)

@@ -1,0 +1,2 @@
+# HFC Step 1 (brain/research/2026-12-03-heard-frame-consolidation.md), seed 12: day-4 replay + night-4 re-sleep + n4 battery per arm on the regenerated B day-4 home
+hfc_s12 brain.experiments.frame_bind_probe --life ../work/hfc_s12/life.json --snap ../work/hfc_s12/snap_trunk --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --arms RSB,MASK,HFC,HUSER

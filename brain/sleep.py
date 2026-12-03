@@ -23,6 +23,11 @@ FOREIGN_PICK_OFFSET = 49979687   # A2 (12-03, before FOREIGN data): own RNG for 
 HOLD_EVERY = 4      # meter cadence (steps)
 HOLD_UNTIL = 64     # last meter step; no k* found by then = no hold that night
 HOLD_BAR = 0.9      # an episode is consolidated at k* when its greedy next token matches on >= 90% of its positions
+# HFC, heard-frame consolidation (brain/research/2026-12-03-heard-frame-consolidation.md; declared scaffolds in SCAFFOLDS.md)
+FRAME_BIND_MODES = ("mask", "bind", "bind_user")
+FRAME_TOKENS = (" My", " I", " my")   # an onset on one of these marks the onset rule as broken (prereg ENGAGEMENT line)
+FRAME_BIND_DIAG_EVERY = 32   # with no trace: the gradient diagnostic on the first positive-hinge step of each 32-step block
+FRAME_BIND_LATE = 64         # the prereg's "after step 64" engagement read
 
 
 def _ids(cortex, text):
@@ -110,6 +115,21 @@ def _grad_diag(params, replay, hinge_term):
     return {"ratio": nh / nr if nr > 0 else None, "cos": float(gr @ gh) / (nr * nh) if nr > 0 and nh > 0 else None}
 
 
+def _frame_hinge(plastic, base_state, prefix, tail):
+    """HFC hinge: mean over the tail tokens of relu(logp_adapters - logp_frozen), the tail read after `prefix` (token
+    ids). The frozen pass runs adapters off under no_grad and restores plastic.enabled even on an exception. No RNG."""
+    full, first = list(prefix) + list(tail), len(prefix)
+    was = plastic.enabled
+    try:
+        plastic.enabled = False
+        with torch.no_grad():
+            lp0 = _tail_logp(plastic, base_state, full, first)
+    finally:
+        plastic.enabled = was
+    ex = _tail_logp(plastic, base_state, full, first) - lp0
+    return F.relu(ex).mean(), ex.detach()
+
+
 def _meter(plastic, base_state, m_ids, m_from, m_ref):
     """MSH meter: mean over meter texts of KL(frozen || adapted) per predicted position (the keep term's convention),
     on the positions that predict each text's continuation. No grad, no RNG."""
@@ -130,7 +150,7 @@ def _kstar(reads):
 
 def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weight=1.0, seed=0, log=None, guard=(),
           guard_weight=None, trace=None, uncoupled=None, uncoupled_weight=1.0, uncoupled_out=None, uncoupled_foreign=None,
-          hold=None, hold_out=None):
+          hold=None, hold_out=None, frame_bind=None, frame_bind_weight=1.0, frame_bind_out=None):
     """episodes: list of (text, strength). generic: ordinary conversation texts. guard (default empty = off): extra
     texts held to the pretrained cortex by a SECOND KL term each step (the near-miss guard, brain/near_miss.py), weight
     guard_weight (None = kl_weight). With no guard the loop is unchanged. A guard item may be a (prefix, reply) pair:
@@ -163,6 +183,15 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
     the text on >= HOLD_BAR of its positions, and its log-softmax at k* is kept as its snapshot. From then on a consolidated
     episode's replay term is KL(snapshot || adapted) (same draw, same weight); others keep the replay CE. No RNG is drawn.
     hold_out (a dict) receives the meter reads, k*, the step the hold began, the consolidated indices and the held steps.
+    frame_bind (default None = off, the loop byte-identical: brain/research/2026-12-03-heard-frame-consolidation.md, HFC):
+    "mask", "bind" or "bind_user". Episodes are then (text, strength, onset, end, prefix) tuples; onset None (or a 2-tuple)
+    = not eligible (plain replay CE). For an eligible episode the replay CE covers only the positions >= onset (targets
+    ids[onset:]). "bind"/"bind_user" add frame_bind_weight * mean relu(logp_adapters - logp_frozen) over the tail
+    ids[onset:end] read after `prefix` (token ids: the brain's speaking frame + the pre-onset text for "bind", the unchanged
+    "User:" frame + pre-onset text for "bind_user"; built by Brain); frozen = adapters off under no_grad. No RNG is drawn.
+    frame_bind_out (a dict) receives the per-step hinge, the engagement shares, the hinge/replay gradient diagnostics
+    (trace steps when trace is on, else the first positive-hinge step of every FRAME_BIND_DIAG_EVERY block) and the onset
+    facts (token histogram, onsets on FRAME_TOKENS). Not combinable with uncoupled.
     Returns the per-step losses."""
     rng = random.Random(seed)
     torch.manual_seed(seed)
@@ -234,6 +263,27 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
         ep_on = [e[2] if len(e) > 2 else None for e in episodes]
         u_params = [p for p in plastic.parameters() if p.requires_grad]
         u_share, u_depr, u_top, u_grad, u_pairs, u_short = [], [], [], [], [], []
+    if frame_bind is not None:
+        if frame_bind not in FRAME_BIND_MODES:
+            raise ValueError(f"frame_bind must be None, 'mask', 'bind' or 'bind_user', not {frame_bind!r}")
+        if uncoupled is not None:
+            raise ValueError("frame_bind and uncoupled are separate conditions; not both in one night")
+        fb_ids = [_ids(c, e[0]) for e in episodes]
+        fb_on, fb_end, fb_pre = [], [], []
+        for e, eids in zip(episodes, fb_ids):
+            o = e[2] if len(e) > 2 else None
+            end = (e[3] if len(e) > 3 and e[3] is not None else len(eids)) if o is not None else None
+            pre = e[4] if len(e) > 4 else None
+            if o is not None:
+                if not 1 <= o < end <= len(eids):
+                    raise ValueError(f"frame_bind: bad tail [{o}, {end}) for an episode of {len(eids)} tokens")
+                if frame_bind != "mask" and not pre:
+                    raise ValueError("frame_bind: an eligible episode needs a hinge prefix in 'bind'/'bind_user'")
+            fb_on.append(o)
+            fb_end.append(end)
+            fb_pre.append(list(pre) if pre else None)
+        fb_params = [p for p in plastic.parameters() if p.requires_grad]
+        fb_hinge, fb_active, fb_masked, fb_grad, fb_blocks = [], [], [], [], set()
     losses = []
     for step in range(steps):
         if trace is not None and step in t_at:
@@ -271,6 +321,10 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
             replay = F.kl_div(F.log_softmax(logits[:-1].float(), -1), h_snap[i_ep].to(logits.device), log_target=True,
                               reduction="batchmean")
             h_held.append(step)
+        elif frame_bind is not None and fb_on[i_ep] is not None:   # HFC: learn only from the news onset on
+            o = fb_on[i_ep]
+            replay = F.cross_entropy(logits[o - 1:-1], torch.tensor(ids[o:], device=logits.device))
+            fb_masked.append(step)
         else:
             replay = F.cross_entropy(logits[:-1], torch.tensor(ids[1:], device=logits.device))
         j = rng.randrange(len(gen_ids))
@@ -294,6 +348,23 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
                 if trace is not None and step in t_at:
                     u_grad.append({"step": step, **_grad_diag(u_params, replay, uncoupled_weight * hinge)})
                 loss = loss + uncoupled_weight * hinge
+        if frame_bind is not None and frame_bind != "mask":
+            if fb_on[i_ep] is None:
+                fb_hinge.append(None)
+                fb_active.append(None)
+            else:
+                fhinge, fex = _frame_hinge(plastic, base_state, fb_pre[i_ep], fb_ids[i_ep][fb_on[i_ep]:fb_end[i_ep]])
+                hv = float(fhinge.detach())
+                fb_hinge.append(hv)
+                fb_active.append(round(float((fex > UNCOUPLED_ACTIVE_NATS).float().mean()), 5))
+                if trace is not None:
+                    diag = step in t_at
+                else:
+                    diag = hv > 0 and step // FRAME_BIND_DIAG_EVERY not in fb_blocks
+                if diag:
+                    fb_blocks.add(step // FRAME_BIND_DIAG_EVERY)
+                    fb_grad.append({"step": step, **_grad_diag(fb_params, replay, frame_bind_weight * fhinge)})
+                loss = loss + frame_bind_weight * fhinge
         opt.zero_grad()
         loss.backward()
         if trace is not None:
@@ -319,4 +390,45 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
         hold_out.update({"reads": [[k, round(v, 6)] for k, v in h_reads], "kstar": h_kstar, "hold_from": h_from,
                          "consolidated": sorted(h_cons), "match": h_match, "held_steps": len(h_held),
                          "held_share": len(h_held) / steps if steps else None, "n_meter": len(m_ids)})
+    if frame_bind is not None and frame_bind_out is not None:
+        frame_bind_out.update(_frame_bind_record(c, frame_bind, frame_bind_weight, steps, fb_ids, fb_on, fb_end, fb_pre,
+                                                 fb_hinge, fb_active, fb_masked, fb_grad))
     return losses
+
+
+def _frame_bind_record(c, mode, weight, steps, ids, on, end, pre, hinge, active, masked, grad) -> dict:
+    """HFC night record (read-only, no RNG)."""
+    import statistics
+    elig = [k for k, o in enumerate(on) if o is not None]
+    toks = [c.pipe.decode([ids[k][on[k]]]) for k in elig]
+    hist = {}
+    for t in toks:
+        hist[t] = hist.get(t, 0) + 1
+    n_frame = sum(t in FRAME_TOKENS for t in toks)
+    late = range(FRAME_BIND_LATE, steps)
+    hv = [h for h in hinge if h is not None]
+    hl = [hinge[k] for k in late if k < len(hinge) and hinge[k] is not None]
+    pos = lambda ks: sum(1 for k in ks if k < len(hinge) and hinge[k] is not None and hinge[k] > 0)
+    act = lambda ks: sum(1 for k in ks if k < len(active) and active[k] is not None and active[k] > 0)
+    cos = [g["cos"] for g in grad if g.get("cos") is not None]
+    rec = {"mode": mode, "weight": weight, "steps": steps, "n_episodes": len(on), "n_eligible": len(elig),
+           "masked_steps": len(masked), "masked_share": round(len(masked) / steps, 5) if steps else None,
+           "onset_hist": dict(sorted(hist.items(), key=lambda x: -x[1])), "onsets_on_frame_tokens": n_frame,
+           "onsets_on_frame_share": round(n_frame / len(elig), 5) if elig else None,
+           "eligible": [{"index": k, "onset": on[k], "end": end[k], "onset_token": t,
+                         "tail": c.pipe.decode(ids[k][on[k]:end[k]]),
+                         "prefix": None if pre[k] is None else c.pipe.decode(pre[k])} for k, t in zip(elig, toks)]}
+    if mode != "mask":
+        n_late = len(late)
+        rec.update({
+            "hinge": hinge, "hinge_steps": len(hv), "active_share_per_step": active,
+            # the prereg's ENGAGEMENT read: steps (all night steps, after step 64) whose hinge is > 0
+            "share_pos_all": round(pos(range(steps)) / steps, 5) if steps else None,
+            "share_pos_ge64": round(pos(late) / n_late, 5) if n_late else None,
+            "share_pos_ge64_of_hinge_steps": round(pos(late) / len(hl), 5) if hl else None,
+            # A1-style stricter read (a tail token active when its excess > UNCOUPLED_ACTIVE_NATS): reported, no bar
+            "share_active_ge64": round(act(late) / n_late, 5) if n_late else None,
+            "median_hinge": statistics.median(hv) if hv else None,
+            "median_hinge_ge64": statistics.median(hl) if hl else None,
+            "grad": grad, "median_cos": statistics.median(cos) if cos else None})
+    return rec
