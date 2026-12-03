@@ -1,0 +1,10 @@
+Sentence-level echo (post-hoc instrument fix; any told SENTENCE repeated), lived days 2/3/4
+s10 B     13/13 6/7 6/6
+s10 HFC   0/13 0/7 0/6
+s10 MASK  13/13 1/7 1/6
+s11 B     13/13 0/7 6/6
+s11 HFC   0/13 0/7 6/6
+s11 MASK  0/13 7/7 5/6
+s12 B     11/13 7/7 5/6
+s12 HFC   2/13 1/7 6/6
+s12 MASK  3/13 7/7 6/6

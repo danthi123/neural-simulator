@@ -109,3 +109,35 @@ bind` (HFC) and `--sleep-frame-bind mask` (MASK), s10-12, AWS g5 (~$8). Lines (s
 - KILL (any): n4 content <= B - 3 on >= 2/3; day-4 echo not <= B - 2 on >= 2/3; collapse > B + 0.10 any seed.
 - MASK: reported beside HFC; if MASK alone meets the LEAD, the frame term is not needed (report as plumbing).
 - Anything else: report only, stop. A LEAD leads to six seeds and a skeptic; no default before that.
+
+## Step 1' result (12-03, AWS g5, 4-day lives from birth vs banked B; `brain/experiments/results/hfc/step1p/`): KILL; HFC STOPPED
+By the A2 letter: NO-ENGAGEMENT (A2 bar) and KILL (the day-4 echo clause, below; and collapse as the reader computes it,
+max over nights 2-4 and both arms: s10 intact 0.25 vs B 0.10, s12 hippocampus-off 0.30 vs 0.15; at n4 alone the skeptic
+reads intact 0.15 vs 0.10 (s10) and 0.10 vs 0.10 (s12), hippocampus-off 0.30 vs 0.05 (s10) and 0.25 vs 0.10 (s12): the
+collapse clause holds only through the hippocampus-off arm / the n2-4 max). Not a LEAD on any seed.
+| seed | arm | lived echo d2/d3/d4 (sentence-level) | n4 open intr | n4 content | never_false | KL n4 | RIGHT-CUE H-off n2-4 |
+|---|---|---|---|---|---|---|---|
+| s10 | B / HFC / MASK | 13,6,6 / 0,0,0 / 13,1,1 | 3 / 3 / 3 | 3 / 3 / 5 | 1 / 2 / 2 | .74 / 1.03 / .66 | 13 / 4 / 20 |
+| s11 | B / HFC / MASK | 13,0,6 / 0,0,6 / 0,7,5 | 4 / 3 / 4 | 7 / 6 / 7 | 2 / 3 / 3 | .52 / .70 / .67 | 20 / 13 / 10 |
+| s12 | B / HFC / MASK | 11,7,5 / 2,1,6 / 3,7,6 | 3 / 3 / 1 | 6 / 5 / 3 | 1 / 2 / 0 | .67 / .97 / .72 | 16 / 11 / 16 |
+- INSTRUMENT FIX (post hoc, labelled): the Step-0 matcher compared WHOLE tellings, so a repeated sentence of a
+  multi-sentence telling was missed; the reader's first table showed HFC echo 0/0/0 on every day, which the MANUAL
+  transcript read refuted: HFC day 4 loops "I work as a system administrator, mostly Linux servers." (s11), "The mail
+  relay stopped delivering this morning." (s12), and a garbled "I work as a dental assistant, mostly taking
+  impressions..." (s10). The sentence-level count is the one in the table. It changes B too: s12 day 2 goes from 0 to 11/13 (d3, d4 unchanged
+on all seeds); without the fix HFC day 4 would read 0 on every seed, so the day-4 KILL rests on this post-hoc fix, which
+the manual read supports (every HFC day-4 loop on s11, s12 is a told sentence: s11 day 1, s12 day 2).
+- Reading: HFC delays the echo (days 2-3 near 0 on s10, s11; s12 d2 2 vs 11) but by day 4 it is back (6/6 on s11, s12)
+  or replaced by a stuck confabulation (s10). It costs hippocampus-off recall (13 -> 4, 20 -> 13, 16 -> 11), raises n4
+  drift (KL x1.3-1.45) and collapse on 2 seeds, and never_false +1. Probe open intrusions unchanged (3/3/3).
+- Engagement (descriptive): from birth the speaking-frame hinge is active on night 1 (16-21 positive steps, max 1.6-6.2
+  nats) and sporadically later (max 0.7-6.7), mostly 0: it holds the excess at the frozen floor as it forms, so the
+  A2 bar (>= 50% of steps 0-31, built on the re-slept picture) was again mis-specified. Not decisive: the KILL lines hold.
+- MASK alone: mixed (s10 echo cut after day 2, s11/s12 not); no LEAD. Not pursued.
+- Verdict (narrowed by the skeptic): NO-ENGAGEMENT by the A2 bar plus the day-4 echo clause failed (2 of 3 seeds, with
+  the post-hoc sentence matcher); the hinge engaged little after night 1, so this is a verdict on HFC as built, not on
+  frame-conditional suppression in general. HYPOTHESIS (untested): suppressing one told sentence hands the loop to the
+  next most available told sentence, i.e. the echo is a property of what the slept cortex holds, not of one trace.
+  No further HFC variants (timebox).
+- Skeptic (sonnet, fresh context, lens block): PARTLY: echo table and loops reproduce; collapse numbers and the B line
+  corrected above; verdict downgraded. where_ran: JSONs record AWS A10G hosts (ip-172-31-*), not parsed by the tool.
