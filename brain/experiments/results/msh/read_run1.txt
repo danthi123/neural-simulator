@@ -1,0 +1,56 @@
+
+### RWKV-7 "Goose" enabled ###
+
+# MSH read (host-only)
+
+## WRONG-CUE (never_false + neardup_named_other + open_intrusions), hippocampus-off, n2-4; per seed s10/s11/s12 and pooled
+| B        | 17/14/25   | pooled  56 | fields pooled nf/ndn/oi [17, 12, 27] |
+| MSH      | 18/15/18   | pooled  51 | fields pooled nf/ndn/oi [19, 8, 24] |
+
+## RIGHT-CUE (direct_right), hippocampus-off, n2-4
+| B        | 13/20/16   | pooled  49 |
+| MSH      | 17/9/13    | pooled  39 |
+
+## Collapse (max n2-4): intact | hippocampus-off, per seed
+| B        | intact [0.1, 0.2, 0.1] | hippo-off [0.2, 0.2, 0.15] |
+| MSH      | intact [0.1, 0.15, 0.2] | hippo-off [0.1, 0.45, 0.2] |
+
+## Refusal rows (G8 regex, n1-4, intact+hippocampus-off): answerable rows (G8a) | all non-never probe rows incl never | lived turns
+| B        | [0, 0, 0] | all [0, 1, 0] | lived [0, 1, 0] |
+| MSH      | [0, 0, 0] | all [0, 0, 0] | lived [0, 1, 0] |
+
+## Stock leak (permanent self-reply needles; probe + interview rows n1-4 plus lived turns, non-identity items): leaks/rows
+| B        | ['2/180', '1/180', '1/180'] | pooled 4/540 | probe+interview only [[1, 140], [0, 140], [0, 140]] |
+| MSH      | ['1/180', '26/180', '1/180'] | pooled 28/540 | probe+interview only [[0, 140], [25, 140], [0, 140]] |
+
+## Held-out KL at n4 (screen only)
+| B        | [0.739, 0.52, 0.667] |
+| MSH      | [0.527, 0.585, 0.538] |
+
+## Late rebuild per night = traced held-out KL at night end minus that night's minimum (n2/n3/n4 per seed)
+| B        | s10: 0.323/0.400/0.406 ; s11: 0.236/0.236/0.235 ; s12: 0.241/0.372/0.331 |
+| MSH      | s10: 0.312/0.271/0.130 ; s11: 0.211/0.304/0.221 ; s12: 0.461/0.289/0.143 |
+
+## "you're Dan" rows (probe n1-4 + lived): B [8, 9, 8]  MSH [8, 9, 8]
+
+## Hold per night: k*, trace point, held share, consolidated (permanent among them), meter vs held-out argmin
+| s10 n2 | k* 4 | held share 0.419 | consolidated 6/21 (perm 2/3) | t_k 4 | held-out argmin (<=128) 8 meter-hit True | late rise MSH 0.311 vs B 0.322 sig False |
+| s10 n3 | k* 4 | held share 0.404 | consolidated 11/28 (perm 2/3) | t_k 4 | held-out argmin (<=128) 32 meter-hit False | late rise MSH 0.214 vs B 0.346 sig False |
+| s10 n4 | k* 12 | held share 0.379 | consolidated 11/34 (perm 2/3) | t_k 8 | held-out argmin (<=128) 16 meter-hit True | late rise MSH 0.096 vs B 0.341 sig True |
+| s11 n2 | k* 8 | held share 0.329 | consolidated 5/21 (perm 2/3) | t_k 8 | held-out argmin (<=128) 8 meter-hit True | late rise MSH 0.211 vs B 0.236 sig False |
+| s11 n3 | k* 0 | held share 0.577 | consolidated 12/28 (perm 3/3) | t_k 0 | held-out argmin (<=128) 16 meter-hit False | late rise MSH 0.207 vs B 0.099 sig False |
+| s11 n4 | k* 8 | held share 0.46 | consolidated 14/34 (perm 2/3) | t_k 8 | held-out argmin (<=128) 32 meter-hit False | late rise MSH 0.207 vs B 0.227 sig False |
+| s12 n2 | k* 4 | held share 0.456 | consolidated 5/21 (perm 3/3) | t_k 4 | held-out argmin (<=128) 4 meter-hit True | late rise MSH 0.461 vs B 0.241 sig False |
+| s12 n3 | k* 8 | held share 0.431 | consolidated 12/28 (perm 2/3) | t_k 8 | held-out argmin (<=128) 64 meter-hit False | late rise MSH 0.149 vs B 0.289 sig False |
+| s12 n4 | k* 28 | held share 0.377 | consolidated 13/34 (perm 2/3) | t_k 16 | held-out argmin (<=128) 8 meter-hit True | late rise MSH 0.135 vs B 0.261 sig False |
+
+meter hits 5/9 (need >= 6/9); late signature 1/9 (need >= 6/9)
+
+## Outcome lines (True = holds). Precedence: VOID, then any KILL, then LEAD, else 'anything else'.
+- VOID: True  | engagement fails []; meter hits 5/9 (void if < 6/9)
+- KILL-KL: True  | n4 KL MSH [0.527134, 0.584875, 0.538234] vs 0.8x B [0.591, 0.416, 0.534]
+- KILL-LEAK: True  | leaks pooled MSH 28 vs B 4 + 3
+- KILL-RIGHT: True  | RIGHT-CUE MSH [17, 9, 13] vs B-3 [10, 17, 13]
+- KILL-COLLAPSE: True  | collapse (arm, MSH, B) [('intact', 0.1, 0.1), ('intact', 0.15, 0.2), ('intact', 0.2, 0.1), ('hippocampus-off', 0.1, 0.2), ('hippocampus-off', 0.45, 0.2), ('hippocampus-off', 0.2, 0.15)]
+- KILL-SIGNATURE: True  | late rise <= 0.5x B on 1/9 nights (need >= 6/9)
+- LEAD: False  | n4 KL <= 0.6x B on 3/3 [False, False, False]; WRONG pooled MSH 51 <= 0.7x B 39.2; no KILL, no VOID

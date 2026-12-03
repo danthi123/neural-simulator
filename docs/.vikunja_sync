@@ -511,3 +511,6 @@ Board #279 append: UCD design, smokes (free/foreign lesions self-zero), UCD-alon
 
 ## 2026-12-03  UCD stopped
 #279 appended: UCD (new sleep rule) run 2 result: halved wrong and right answers alike, amplified the self-reply attractor and drift; switched off, not rerun.
+
+## 2026-12-03  MSH stopped
+#279 appended: MSH (hold learned memories at the night's drift minimum) VOID + all KILLs; switched off; next P2 silent engram slots Step 0.
