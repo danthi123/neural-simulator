@@ -1,0 +1,2 @@
+# Echo lesion split (12-03): regenerate B day-4 homes (night_trace config exactly; homes pulled with AWS_BRAIN_PULL_WORK=1)
+homesB_s12 brain.eval.life --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --seed 12 --days 4 --split dev --full-probe-nights 4 --lang-guard --sleep-trace 0,1,2,4,8,16,32,64,128,240 --homes ../work/homesB_s12
