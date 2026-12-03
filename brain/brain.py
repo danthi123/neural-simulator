@@ -966,6 +966,7 @@ class Brain:
     def sleep(self, steps: int | None = None):
         """Replay every stored episode, in proportion to its current strength, into the slow synapses
         (brain/sleep.py: interleaved with ordinary text under the KL guard). Returns the per-step losses."""
+        self.last_hold_record = None   # MSH: never carry a previous night's record (review 12-03)
         if not self.hippocampus.episodes:
             return []
         plastic = self._plastic()

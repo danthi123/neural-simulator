@@ -116,7 +116,7 @@ def _meter(plastic, base_state, m_ids, m_from, m_ref):
     v = []
     for ids, k, ref in zip(m_ids, m_from, m_ref):
         lg = F.log_softmax(plastic(ids, base_state)[0][k:-1].float(), -1)
-        v.append(float(F.kl_div(lg, ref, log_target=True, reduction="batchmean")))
+        v.append(float(F.kl_div(lg, ref.to(lg.device), log_target=True, reduction="batchmean")))
     return sum(v) / len(v)
 
 
@@ -206,11 +206,17 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
         m_ids, m_from = [], []
         for pre, cont in hold:
             ids = _ids(c, pre + cont)
+            k = max(len(_ids(c, pre)) - 1, 0)
+            if len(ids) - 1 - k <= 0:   # no continuation position to read (review 12-03)
+                continue
             m_ids.append(ids)
-            m_from.append(max(len(_ids(c, pre)) - 1, 0))
+            m_from.append(k)
+        if not m_ids:
+            raise ValueError("hold: no meter text has a continuation position")
         plastic.enabled = False
         with torch.no_grad():
-            m_ref = [F.log_softmax(plastic(ids, base_state)[0][k:-1].float(), -1) for ids, k in zip(m_ids, m_from)]
+            # kept on the CPU (review 12-03: full-vocab rows per text would sit on the GPU all night)
+            m_ref = [F.log_softmax(plastic(ids, base_state)[0][k:-1].float(), -1).cpu() for ids, k in zip(m_ids, m_from)]
         plastic.enabled = True
         h_ep_ids = [_ids(c, e[0]) for e in episodes]
         h_reads, h_saved, h_snap, h_cons, h_kstar, h_from, h_held, h_match = [], {}, {}, set(), None, None, [], []
@@ -250,7 +256,7 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
                         h_match.append(round(hit, 4))
                         if hit >= HOLD_BAR:
                             h_cons.add(e)
-                            h_snap[e] = lp
+                            h_snap[e] = lp.cpu()
                     for p, s1 in zip(h_params, now_p):
                         p.copy_(s1)
                     h_saved.clear()
@@ -262,7 +268,8 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
         ids = _ids(c, text)
         logits, _ = plastic(ids, base_state)
         if hold is not None and i_ep in h_cons:   # MSH: a consolidated episode is held to its k* snapshot
-            replay = F.kl_div(F.log_softmax(logits[:-1].float(), -1), h_snap[i_ep], log_target=True, reduction="batchmean")
+            replay = F.kl_div(F.log_softmax(logits[:-1].float(), -1), h_snap[i_ep].to(logits.device), log_target=True,
+                              reduction="batchmean")
             h_held.append(step)
         else:
             replay = F.cross_entropy(logits[:-1], torch.tensor(ids[1:], device=logits.device))
