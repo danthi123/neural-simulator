@@ -37,7 +37,6 @@ Count: echo turns among the non-question turns (same matcher as Step 0).
   every known lever spent: close the echo track at 1.5B, move to 12-14 life scoping.
 - Anything else: report only, stop.
 - Also reported: FULL replies vs the banked lived day 4 (reproduction; 3090 vs A10G may differ), H and WC counts.
-</content>
 
 ## Homes (12-03, before the split ran)
 AWS g5 (A10G) regenerated B s10-12 with the night_trace config exactly: lived rows 42/42 and probe rows 196/196 equal to
