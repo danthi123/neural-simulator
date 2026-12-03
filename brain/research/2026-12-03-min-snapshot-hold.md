@@ -56,3 +56,12 @@ deterministic: UCD day-1 rows reproduced B exactly). Read: `brain/experiments/re
   "dose or schedule of learned episodes" line; next is the silent-engram-slot key check (no training). KILL-RIGHT -> the
   snapshot freezes learning too early; recorded, no retune.
 - Transcript read (MANUAL): n4 mornings and lived day 4, all three seeds, against B.
+
+## Stage 0 result (12-03, 0.1B CPU, seed 7, `_scratch/msh_smoke/`): PASS
+- n1: k* 0 (no adapters yet: the meter reads 0 at step 0), 0/8 consolidated, held share 0 (n1 is outside the bar).
+- n2: k* 24 (meter 0.321 -> 0.157), 7/21 consolidated (the 3 permanent among them), held share 0.444; held-out trace
+  argmin at 16 (0.117), k*'s trace point 16: hit.
+- n3: k* 12 (meter 0.548 -> 0.353), 9/28 consolidated (none permanent), held share 0.294; held-out argmin 16, k*'s trace
+  point 8: hit (one trace point).
+- The meter dip tracks the held-out dip at 0.1B. Build review (2x sonnet) before data: no high defects; the medium one
+  (full-vocab refs on the GPU) fixed in e77187987, numerics unchanged. Stage 1 launched as stated.
