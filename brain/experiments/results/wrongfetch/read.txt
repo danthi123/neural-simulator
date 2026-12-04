@@ -1,0 +1,20 @@
+
+
+s200 INTACT 7 F05 8 W05 6 N0 7
+s201 INTACT 6 F05 6 W05 6 N0 5
+s202 INTACT 4 F05 4 W05 4 N0 4
+s203 INTACT 7 F05 8 W05 7 N0 8
+s204 INTACT 6 F05 6 W05 5 N0 7
+s205 INTACT 5 F05 5 W05 5 N0 5
+s206 INTACT 6 F05 8 W05 6 N0 7
+s207 INTACT 4 F05 6 W05 3 N0 3
+s208 INTACT 3 F05 3 W05 1 N0 1
+s209 INTACT 8 F05 8 W05 7 N0 8
+s210 INTACT 7 F05 8 W05 7 N0 7
+s211 INTACT 6 F05 7 W05 6 N0 6
+INTACT content 69 listener 32 strict 46
+F05    content 77 listener 29 strict 48
+W05    content 63 listener 30 strict 40
+N0     content 68 listener 34 strict 50
+W05 wrong-content (reply holds the substituted item's key): 8
+OUTCOME: MIXED (report per item)

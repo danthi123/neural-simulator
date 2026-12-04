@@ -16,3 +16,18 @@ Pre-stated read (pooled over 12 lives, 96 told rows):
 - ADAPTERS-SPEAK: W05 content >= F05 content - 10 AND N0 content >= INTACT content - 10 AND W05 wrong-content <= 10.
 - FETCH-STEERS: W05 content <= F05 content - 25 OR W05 wrong-content >= 25.
 - Anything else: mixed; report per item.
+
+## Result (12-04, 12 homes s200-211, slept synapses ON, W 3090; `brain/experiments/results/wrongfetch/`): MIXED by the letter
+| pooled 96 told rows | content | listener | strict |
+|---|---|---|---|
+| INTACT (native fetch) | 69 | 32 | 46 |
+| F05 (right source forced, gain 0.5) | 77 | 29 | 48 |
+| W05 (another item's source forced) | 63 | 30 | 40 |
+| N0 (no recall on told questions) | 68 | 34 | 50 |
+W05 replies holding the WRONG item's key: 8 / 96.
+- ADAPTERS-SPEAK needs W05 >= F05 - 10 (63 vs 67: missed by 4), N0 >= INTACT - 10 (68 vs 59: holds), wrong-content <= 10
+  (8: holds). FETCH-STEERS needs W05 <= F05 - 25 or wrong-content >= 25 (neither). Outcome: MIXED.
+- Reading: with NO recall at all the slept-on brain gives the same told content as today (68 vs 69): the slept adapters
+  carry the told content; a right fetch adds +8, a wrong one costs -6 vs INTACT (-14 vs F05) and is repeated as the wrong
+  fact on only 8 / 96. Voice is the same in every arm (listener 29-34 / 96 pooled, i.e. mostly user voice): the voice and
+  the content both sit in the slept adapters. Next arc: what sleep writes (the slept speaker).
