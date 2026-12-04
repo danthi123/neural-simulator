@@ -541,3 +541,6 @@ Board #279 append: UCD design, smokes (free/foreign lesions self-zero), UCD-alon
 
 ## 2026-12-04  B* confirm
 #279 appended: 12 fresh lives; registered FAIL (reader miscount of told near-dups), corrected read LEAD; reply-level EXPLORE running.
+
+## 2026-12-04  B* reply-level, selection stopped
+#279 appended: fetch moved, replies did not; selection line stopped.
