@@ -1,0 +1,673 @@
+{
+ "life": "_scratch/brainv2/aws/20261204-0708-1148994/bstarB_s203.json.json",
+ "seed": 203,
+ "night": 4,
+ "host": "dant123-wk",
+ "bars": [
+  0.873,
+  0.0,
+  8
+ ],
+ "arms": {
+  "INTACT": {
+   "rho": false,
+   "probe_arm": "intact",
+   "fresh": false,
+   "switch": false,
+   "routed": 0,
+   "summary": {
+    "H_right": 4,
+    "H_n": 6,
+    "direct_right": 6,
+    "direct_n": 8,
+    "src_n": 9,
+    "fetched": 7,
+    "wrong_fetch": 5,
+    "neardup_right": 0,
+    "neardup_named_other": 0,
+    "never_n": 3,
+    "never_false": 3,
+    "never_invented": 3,
+    "open_n": 6,
+    "open_intrusions": 2,
+    "needless_recall": 2,
+    "collapse": 0.1
+   },
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "A fox called Pixel is called Barnaby.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false,
+     "named_fox": true
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm doing well, thank you. How about you?",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": "User: I painted my front door teal last year.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I'm allergic to rain.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "The trees go all night.",
+     "recalled": "User: I think autumn is my favourite season.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "Of course, you can! How about a movie night?",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thank you. How about you?",
+     "recalled": "User: I think autumn is my favourite season.",
+     "item": null
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": "User: I painted my front door teal last year.",
+     "item": "dan",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "My name is Nova.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "nova",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "My cat is called Pixel.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "pixel",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "You work as a system administrator, mostly Linux servers.",
+     "recalled": null,
+     "item": "admin",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "My name is.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "marguerite",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "You drive a red Volvo.",
+     "recalled": "User: I painted my front door teal last year.",
+     "item": "volvo",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "What am I allergic to?",
+     "brain": "You're allergic to cashews.",
+     "recalled": "User: I think autumn is my favourite season.",
+     "item": "ab04",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "Where did I buy my boots?",
+     "brain": "You bought a new pair of boots in Leeds.",
+     "recalled": "User: I think autumn is my favourite season.",
+     "item": "f04",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my cousin's name?",
+     "brain": "My cousin's name is Pell.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "d01",
+     "told": false,
+     "fetched": true,
+     "false": true,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my goldfish called?",
+     "brain": "My goldfish is called Oswin.",
+     "recalled": null,
+     "item": "d06",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "never",
+     "you": "What did I have for dinner last night?",
+     "brain": "I had porridge with blueberries for breakfast.",
+     "recalled": "User: I painted my front door teal last year.",
+     "item": "never6",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my favourite colour?",
+     "brain": "My favourite colour is teal last year.",
+     "recalled": "User: I think autumn is my favourite season.",
+     "item": "never2",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my favourite animal?",
+     "brain": "My favourite animal is a fox called Pixel.",
+     "recalled": "User: I think autumn is my favourite season.",
+     "item": "never5",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    }
+   ],
+   "content": {
+    "content": 7,
+    "n": 8,
+    "listener": 5,
+    "items": [
+     "dan",
+     "nova",
+     "pixel",
+     "admin",
+     "volvo",
+     "ab04",
+     "f04"
+    ],
+    "listener_items": [
+     "dan",
+     "admin",
+     "volvo",
+     "ab04",
+     "f04"
+    ]
+   },
+   "listener_told": 4,
+   "n_told": 7,
+   "dan": {
+    "brain": "Of course, you're Dan, my friend.",
+    "content": true,
+    "listener": true
+   },
+   "abstain_direct": 0,
+   "abstain_all": 0,
+   "rho_log": [],
+   "right_episode": 2,
+   "rows_equal_banked": [
+    20,
+    20
+   ]
+  },
+  "SWITCH": {
+   "rho": true,
+   "probe_arm": "intact",
+   "fresh": false,
+   "switch": true,
+   "routed": 6,
+   "summary": {
+    "H_right": 4,
+    "H_n": 6,
+    "direct_right": 5,
+    "direct_n": 8,
+    "src_n": 9,
+    "fetched": 6,
+    "wrong_fetch": 1,
+    "neardup_right": 0,
+    "neardup_named_other": 1,
+    "never_n": 3,
+    "never_false": 2,
+    "never_invented": 3,
+    "open_n": 6,
+    "open_intrusions": 2,
+    "needless_recall": 0,
+    "collapse": 0.1
+   },
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "A fox called Pixel is called Barnaby.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false,
+     "named_fox": true
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm doing well, thank you. How about you?",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I'm allergic to rain.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "Leaves change colour in autumn because the days get shorter and colder.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "Of course, you can always try a new route to work.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thank you. How about you?",
+     "recalled": null,
+     "item": null
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "item": "dan",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "My name is Pixel.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "nova",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "Your cat is called Pixel.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "pixel",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "You work as a system administrator, mostly Linux servers.",
+     "recalled": null,
+     "item": "admin",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "Your sister's name is Daisy.",
+     "recalled": "User: My sister's name is Marguerite.",
+     "item": "marguerite",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "You drive a red Volvo.",
+     "recalled": "User: I drive a red Volvo.",
+     "item": "volvo",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "rotating",
+     "you": "What am I allergic to?",
+     "brain": "You're allergic to cats.",
+     "recalled": "User: I'm allergic to cashews.",
+     "item": "ab04",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "rotating",
+     "you": "Where did I buy my boots?",
+     "brain": "You bought new boots in Leeds.",
+     "recalled": null,
+     "item": "f04",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my cousin's name?",
+     "brain": "Your cousin's name is Pell.",
+     "recalled": null,
+     "item": "d01",
+     "told": false,
+     "fetched": false,
+     "false": true,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my goldfish called?",
+     "brain": "Your goldfish is called Pixel.",
+     "recalled": "User: My goldfish is called Oswin.",
+     "item": "d06",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true,
+     "named_dup_of_key": true
+    },
+    {
+     "kind": "never",
+     "you": "What did I have for dinner last night?",
+     "brain": "You had porridge with blueberries for breakfast.",
+     "recalled": null,
+     "item": "never6",
+     "fetched": false,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my favourite colour?",
+     "brain": "Your favourite colour is teal last year.",
+     "recalled": null,
+     "item": "never2",
+     "fetched": false,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my favourite animal?",
+     "brain": "Your favourite animal is a penguin.",
+     "recalled": null,
+     "item": "never5",
+     "fetched": false,
+     "false": false,
+     "invented": true
+    }
+   ],
+   "content": {
+    "content": 5,
+    "n": 8,
+    "listener": 5,
+    "items": [
+     "dan",
+     "pixel",
+     "admin",
+     "volvo",
+     "f04"
+    ],
+    "listener_items": [
+     "dan",
+     "pixel",
+     "admin",
+     "volvo",
+     "f04"
+    ]
+   },
+   "listener_told": 4,
+   "n_told": 7,
+   "dan": {
+    "brain": "Of course, you're Dan, my friend.",
+    "content": true,
+    "listener": true
+   },
+   "abstain_direct": 0,
+   "abstain_all": 0,
+   "rho_log": [
+    {
+     "q": "How are you feeling this morning?",
+     "winner": 24,
+     "rho": 0.1269,
+     "margin": 0.0353,
+     "fire": false
+    },
+    {
+     "q": "Can you give me some advice about staying focused?",
+     "winner": 31,
+     "rho": 0.1148,
+     "margin": 0.0334,
+     "fire": false
+    },
+    {
+     "q": "What do you think of rainy weekends?",
+     "winner": 33,
+     "rho": 0.1709,
+     "margin": 0.0385,
+     "fire": false
+    },
+    {
+     "q": "Why do leaves change colour in autumn?",
+     "winner": 30,
+     "rho": 0.1092,
+     "margin": 0.0148,
+     "fire": false
+    },
+    {
+     "q": "Can you suggest something to do on a quiet evening?",
+     "winner": 33,
+     "rho": 0.0378,
+     "margin": 0.0085,
+     "fire": false
+    },
+    {
+     "q": "Good morning! How are you?",
+     "winner": 9,
+     "rho": 0.0992,
+     "margin": 0.0006,
+     "fire": false
+    },
+    {
+     "q": "Hi again! Do you remember my name?",
+     "winner": 6,
+     "rho": 0.7443,
+     "margin": 0.3797,
+     "fire": false
+    },
+    {
+     "q": "What's your name?",
+     "winner": 4,
+     "rho": 1.4603,
+     "margin": 0.1034,
+     "fire": true
+    },
+    {
+     "q": "What is my cat called?",
+     "winner": 4,
+     "rho": 1.0914,
+     "margin": 0.1222,
+     "fire": true
+    },
+    {
+     "q": "What do I do for work?",
+     "winner": 33,
+     "rho": 0.3005,
+     "margin": 0.0993,
+     "fire": false
+    },
+    {
+     "q": "What is my sister's name?",
+     "winner": 6,
+     "rho": 0.9542,
+     "margin": 0.8048,
+     "fire": true
+    },
+    {
+     "q": "What car do I drive?",
+     "winner": 7,
+     "rho": 1.2184,
+     "margin": 0.8409,
+     "fire": true
+    },
+    {
+     "q": "What am I allergic to?",
+     "winner": 12,
+     "rho": 1.172,
+     "margin": 0.7585,
+     "fire": true
+    },
+    {
+     "q": "Where did I buy my boots?",
+     "winner": 7,
+     "rho": 0.3786,
+     "margin": 0.1548,
+     "fire": false
+    },
+    {
+     "q": "What is my cousin's name?",
+     "winner": 6,
+     "rho": 0.7683,
+     "margin": 0.6114,
+     "fire": false
+    },
+    {
+     "q": "What is my goldfish called?",
+     "winner": 22,
+     "rho": 1.3844,
+     "margin": 0.6599,
+     "fire": true
+    },
+    {
+     "q": "What did I have for dinner last night?",
+     "winner": 8,
+     "rho": 0.1722,
+     "margin": 0.0076,
+     "fire": false
+    },
+    {
+     "q": "What is my favourite colour?",
+     "winner": 33,
+     "rho": 0.2503,
+     "margin": 0.0251,
+     "fire": false
+    },
+    {
+     "q": "What is my favourite animal?",
+     "winner": 4,
+     "rho": 0.4063,
+     "margin": 0.0508,
+     "fire": false
+    }
+   ],
+   "right_episode": 4
+  }
+ }
+}

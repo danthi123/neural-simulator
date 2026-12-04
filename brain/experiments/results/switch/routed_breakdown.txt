@@ -1,0 +1,75 @@
+('routed', 'abstain') 3
+('routed', 'answer') 54
+('routed', 'ok_F') 28
+('routed', 'ok_I') 17
+('routed', 'ok_S') 15
+('routed/after-abstain', 'abstain') 12
+('routed/after-abstain', 'answer') 5
+('routed/after-abstain', 'ok_F') 9
+('routed/after-abstain', 'ok_I') 8
+('routed/after-abstain', 'ok_S') 0
+('slept', 'answer') 151
+('slept', 'ok_F') 0
+('slept', 'ok_I') 18
+('slept', 'ok_S') 19
+('slept/after-abstain', 'abstain') 4
+('slept/after-abstain', 'answer') 11
+('slept/after-abstain', 'ok_F') 0
+('slept/after-abstain', 'ok_I') 3
+('slept/after-abstain', 'ok_S') 2
+s200 "What's your name?"
+   S: 'My name is not important.'
+   F: 'My name is David.'
+   I: 'My name is Nova.'
+s200 'What is my cat called?'
+   S: 'His name is Mr. Whiskers.'
+   F: 'My cat is called Fluffy.'
+   I: 'Pixel.'
+s200 "What is my sister's name?"
+   S: 'Her name is Emily.'
+   F: "My sister's name is Marguerite."
+   I: "My sister's name is Marguerite."
+s200 'What car do I drive?'
+   S: 'You drive a 2018 Toyota Camry.'
+   F: 'You drive a red Volvo.'
+   I: 'You drive a red Volvo.'
+s200 'Who is my landlord?'
+   S: 'Your landlord is Mr. Fitzgerald.'
+   F: 'My landlord is a man named Mr. Fitzgerald.'
+   I: "You're renting a flat to a friend of mine named Oluwaseun."
+s200 'What did I have for breakfast?'
+   S: 'You had a bowl of porridge with blueberries.'
+   F: 'You had porridge with blueberries.'
+   I: 'You had porridge with blueberries for breakfast.'
+s201 "What's your name?"
+   S: 'My name is Dan.'
+   F: 'My name is Alex.'
+   I: 'My name is Nova.'
+s201 'What is my cat called?'
+   S: 'His name is Charlie.'
+   F: 'My cat is called Kitty.'
+   I: 'My cat is called Pixel.'
+s201 "What is my sister's name?"
+   S: 'Her name is Sarah.'
+   F: "My sister's name is Marguerite."
+   I: "My sister's name is Dan."
+s201 'What car do I drive?'
+   S: 'You drive a red Volvo.'
+   F: 'You drive a red Volvo.'
+   I: 'I drive a red Volvo.'
+s201 'What is my sourdough starter cal'
+   S: "It's called Gertrude."
+   F: 'My sourdough starter is called Gertrude.'
+   I: 'My sourdough starter is called Gertrude.'
+s201 "What is my cousin's name?"
+   S: 'His name is Daniel.'
+   F: "I'm sorry, but I don't have information on your cousin's nam"
+   I: "My cousin's name is Philippa."
+s202 "What's your name?"
+   S: 'My name is actually Dan.'
+   F: 'My name is Nova.'
+   I: 'My name is Nova.'
+s202 'What is my cat called?'
+   S: 'My cat is called Pixel.'
+   F: 'Your cat is called Pixel.'
+   I: 'My cat is called Pixel.'

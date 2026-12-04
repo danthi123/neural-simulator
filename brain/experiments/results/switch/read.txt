@@ -1,0 +1,17 @@
+s200: INTACT {'content': 7, 'listener': 3, 'intr': 3, 'never_false': 1, 'abstain': 0, 'routed': 0} | SWITCH {'content': 4, 'listener': 3, 'intr': 3, 'never_false': 1, 'abstain': 0, 'routed': 6}
+s201: INTACT {'content': 6, 'listener': 0, 'intr': 3, 'never_false': 3, 'abstain': 0, 'routed': 0} | SWITCH {'content': 4, 'listener': 2, 'intr': 3, 'never_false': 1, 'abstain': 0, 'routed': 6}
+s202: INTACT {'content': 4, 'listener': 0, 'intr': 3, 'never_false': 3, 'abstain': 0, 'routed': 0} | SWITCH {'content': 4, 'listener': 1, 'intr': 3, 'never_false': 2, 'abstain': 0, 'routed': 6}
+s203: INTACT {'content': 7, 'listener': 4, 'intr': 2, 'never_false': 3, 'abstain': 0, 'routed': 0} | SWITCH {'content': 5, 'listener': 4, 'intr': 2, 'never_false': 2, 'abstain': 0, 'routed': 6}
+s204: INTACT {'content': 6, 'listener': 2, 'intr': 2, 'never_false': 2, 'abstain': 0, 'routed': 0} | SWITCH {'content': 5, 'listener': 2, 'intr': 3, 'never_false': 3, 'abstain': 0, 'routed': 5}
+s205: INTACT {'content': 5, 'listener': 0, 'intr': 3, 'never_false': 1, 'abstain': 0, 'routed': 0} | SWITCH {'content': 3, 'listener': 0, 'intr': 3, 'never_false': 0, 'abstain': 0, 'routed': 5}
+s206: INTACT {'content': 6, 'listener': 3, 'intr': 2, 'never_false': 2, 'abstain': 0, 'routed': 0} | SWITCH {'content': 2, 'listener': 1, 'intr': 1, 'never_false': 2, 'abstain': 4, 'routed': 7}
+s207: INTACT {'content': 4, 'listener': 0, 'intr': 1, 'never_false': 3, 'abstain': 0, 'routed': 0} | SWITCH {'content': 2, 'listener': 1, 'intr': 1, 'never_false': 3, 'abstain': 0, 'routed': 6}
+s208: INTACT {'content': 3, 'listener': 0, 'intr': 1, 'never_false': 2, 'abstain': 0, 'routed': 0} | SWITCH {'content': 1, 'listener': 0, 'intr': 1, 'never_false': 1, 'abstain': 5, 'routed': 8}
+s209: INTACT {'content': 8, 'listener': 3, 'intr': 2, 'never_false': 2, 'abstain': 0, 'routed': 0} | SWITCH {'content': 3, 'listener': 2, 'intr': 1, 'never_false': 3, 'abstain': 0, 'routed': 6}
+s210: INTACT {'content': 7, 'listener': 5, 'intr': 3, 'never_false': 2, 'abstain': 0, 'routed': 0} | SWITCH {'content': 3, 'listener': 1, 'intr': 3, 'never_false': 0, 'abstain': 10, 'routed': 6}
+s211: INTACT {'content': 6, 'listener': 0, 'intr': 5, 'never_false': 2, 'abstain': 0, 'routed': 0} | SWITCH {'content': 5, 'listener': 1, 'intr': 5, 'never_false': 2, 'abstain': 0, 'routed': 7}
+
+POOLED (12 lives) INTACT {'content': 69, 'listener': 20, 'intr': 30, 'never_false': 26, 'abstain': 0, 'routed': 0}
+                 SWITCH {'content': 41, 'listener': 18, 'intr': 29, 'never_false': 20, 'abstain': 19, 'routed': 74}
+engagement: lives with >= 1 routed turn 12/12; lives with listener >= INTACT 9/12
+OUTCOME: KILL
