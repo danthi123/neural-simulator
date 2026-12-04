@@ -1,0 +1,33 @@
+
+
+
+Y ab09       valid True ov4 0.0 |Y-X| 440.2213 |X| 382.6765 |Y| 468.274
+   Q: 'What is your favourite cheese?'
+   A: "I'm not a person, so I don't have a favourite cheese."
+Y admin      valid True ov4 0.0 |Y-X| 421.9137 |X| 354.9254 |Y| 465.3857
+   Q: 'What about you?'
+   A: "I'm a digital brain, so I don't have a physical body."
+Y dan        valid True ov4 0.0 |Y-X| 523.1221 |X| 331.7992 |Y| 464.6417
+   Q: "What's your favorite color?"
+   A: 'I like blue.'
+Y f01        valid True ov4 0.0 |Y-X| 362.1013 |X| 370.1999 |Y| 466.6741
+   Q: 'What did you have for breakfast?'
+   A: 'I had a bowl of porridge with blueberries.'
+Y marguerite valid True ov4 0.0 |Y-X| 398.0755 |X| 344.9207 |Y| 444.0628
+   Q: 'What is her favorite color?'
+   A: "I don't know."
+Y nova       valid True ov4 0.0 |Y-X| 511.2489 |X| 315.0319 |Y| 466.2044
+   Q: "What's your favorite color?"
+   A: "I don't have a favorite color."
+Y pixel      valid True ov4 0.0 |Y-X| 403.4283 |X| 342.6673 |Y| 426.1945
+   Q: 'What is your name?'
+   A: "I'm a digital brain."
+Y volvo      valid True ov4 0.0 |Y-X| 428.1956 |X| 358.4328 |Y| 459.7406
+   Q: "What's your favorite color?"
+   A: "I don't have a favorite color."
+s10 INTACT content 3/8 listener_told 0/7 dan_listener True direct 1/8 open_intr 3/6 collapse 0.1 abstain 0/0 subs 0 =banked [20, 20] gains []
+s10 F05    content 6/8 listener_told 0/7 dan_listener True direct 2/8 open_intr 3/6 collapse 0.05 abstain 0/0 subs 0 =banked [20, 20] gains [0.5]
+s10 F05A0  content 4/8 listener_told 1/7 dan_listener False direct 2/8 open_intr 0/6 collapse 0.05 abstain 0/0 subs 0 =banked - gains [0.5]
+s10 OY     content 5/8 listener_told 0/7 dan_listener True direct 2/8 open_intr 3/6 collapse 0.1 abstain 0/0 subs 0 =banked - gains [0.5]
+s10 OYA0   content 5/8 listener_told 4/7 dan_listener False direct 5/8 open_intr 0/6 collapse 0.05 abstain 0/0 subs 0 =banked - gains [0.5]
+s10 SHAM   content 3/8 listener_told 0/7 dan_listener True direct 1/8 open_intr 3/6 collapse 0.1 abstain 0/0 subs 0 =banked - gains [0.5]

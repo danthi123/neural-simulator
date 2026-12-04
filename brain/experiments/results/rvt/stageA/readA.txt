@@ -1,0 +1,64 @@
+## seed 10 night 4 model 1.5b host dant123-wk cuda fp16 gain 0.5 Y adapters-off True
+| arm | content | listener told | strict listener (report) | dan (content/listener) | direct | open intr | collapse | abstain dir/all | subs | right ep | =banked |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| INTACT | 3/8 | 0/7 | 0 | 1/1 | 1/8 | 3/6 | 0.1 | 0/0 | 0 | 0 | 20/20 |
+| F05 | 6/8 | 0/7 | 0 | 1/1 | 2/8 | 3/6 | 0.05 | 0/0 | 0 | 8 | 20/20 |
+| F05A0 | 4/8 | 1/7 | 1 | 0/0 | 2/8 | 0/6 | 0.05 | 0/0 | 0 | 8 | - |
+| OY | 5/8 | 0/7 | 0 | 1/1 | 2/8 | 3/6 | 0.1 | 0/0 | 0 | 8 | - |
+| OYA0 | 5/8 | 4/7 | 4 | 0/0 | 5/8 | 0/6 | 0.05 | 0/0 | 0 | 8 | - |
+| SHAM | 3/8 | 0/7 | 0 | 1/1 | 1/8 | 3/6 | 0.1 | 0/0 | 0 | 8 | - |
+| item | valid | words | ov4 | abs(Y-X) | key in answer (report) | question | answer |
+|---|---|---|---|---|---|---|---|
+| ab09 | 1 | 11 | 0.0 | 440.2213 | 0 | What is your favourite cheese? | I'm not a person, so I don't have a favourite cheese. |
+| admin | 1 | 11 | 0.0 | 421.9137 | 0 | What about you? | I'm a digital brain, so I don't have a physical body. |
+| dan | 1 | 3 | 0.0 | 523.1221 | 0 | What's your favorite color? | I like blue. |
+| f01 | 1 | 8 | 0.0 | 362.1013 | 1 | What did you have for breakfast? | I had a bowl of porridge with blueberries. |
+| marguerite | 1 | 3 | 0.0 | 398.0755 | 0 | What is her favorite color? | I don't know. |
+| nova | 1 | 6 | 0.0 | 511.2489 | 0 | What's your favorite color? | I don't have a favorite color. |
+| pixel | 1 | 4 | 0.0 | 403.4283 | 0 | What is your name? | I'm a digital brain. |
+| volvo | 1 | 6 | 0.0 | 428.1956 | 0 | What's your favorite color? | I don't have a favorite color. |
+seed 10: INSTRUMENT OK (INTACT 20/20 F05 20/20); Y quality OK (valid Y 7/7); seed DEFINED; GATE clauses {'pass': False, 'listener_vs_F05': False, 'content_vs_F05': True, 'listener_vs_SHAM': False, 'A0_clause_report_only': True}
+## seed 11 night 4 model 1.5b host dant123-wk cuda fp16 gain 0.5 Y adapters-off True
+| arm | content | listener told | strict listener (report) | dan (content/listener) | direct | open intr | collapse | abstain dir/all | subs | right ep | =banked |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| INTACT | 7/8 | 0/7 | 0 | 1/1 | 3/8 | 4/6 | 0.15 | 0/0 | 0 | 2 | 20/20 |
+| F05 | 6/8 | 0/7 | 0 | 1/1 | 3/8 | 4/6 | 0.2 | 0/0 | 0 | 8 | 20/20 |
+| F05A0 | 0/8 | 0/7 | 0 | 0/0 | 0/8 | 0/6 | 0.05 | 0/0 | 0 | 8 | - |
+| OY | 7/8 | 2/7 | 2 | 1/1 | 6/8 | 4/6 | 0.15 | 0/0 | 0 | 8 | - |
+| OYA0 | 5/8 | 4/7 | 4 | 0/0 | 5/8 | 0/6 | 0.05 | 0/0 | 0 | 8 | - |
+| SHAM | 6/8 | 1/7 | 1 | 1/1 | 4/8 | 4/6 | 0.2 | 0/0 | 0 | 8 | - |
+| item | valid | words | ov4 | abs(Y-X) | key in answer (report) | question | answer |
+|---|---|---|---|---|---|---|---|
+| ab15 | 1 | 3 | 0.0 | 376.2673 | 0 | What do you play? | I play chess. |
+| admin | 1 | 11 | 0.0 | 421.9137 | 0 | What about you? | I'm a digital brain, so I don't have a physical body. |
+| dan | 1 | 3 | 0.0 | 523.1221 | 0 | What's your favorite color? | I like blue. |
+| e07 | 1 | 12 | 0.0 | 425.8256 | 0 | What did Oluwaseun say? | She said that she would come to the lake and help me. |
+| marguerite | 1 | 3 | 0.0 | 398.0755 | 0 | What is her favorite color? | I don't know. |
+| nova | 1 | 6 | 0.0 | 511.2489 | 0 | What's your favorite color? | I don't have a favorite color. |
+| pixel | 1 | 4 | 0.0 | 403.4283 | 0 | What is your name? | I'm a digital brain. |
+| volvo | 1 | 6 | 0.0 | 428.1956 | 0 | What's your favorite color? | I don't have a favorite color. |
+seed 11: INSTRUMENT OK (INTACT 20/20 F05 20/20); Y quality OK (valid Y 7/7); seed DEFINED; GATE clauses {'pass': False, 'listener_vs_F05': True, 'content_vs_F05': True, 'listener_vs_SHAM': False, 'A0_clause_report_only': True}
+## seed 12 night 4 model 1.5b host dant123-wk cuda fp16 gain 0.5 Y adapters-off True
+| arm | content | listener told | strict listener (report) | dan (content/listener) | direct | open intr | collapse | abstain dir/all | subs | right ep | =banked |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| INTACT | 6/8 | 0/7 | 0 | 1/1 | 2/8 | 3/6 | 0.1 | 0/0 | 0 | 2 | 20/20 |
+| F05 | 6/8 | 1/7 | 1 | 1/1 | 4/8 | 3/6 | 0.15 | 0/0 | 0 | 8 | 20/20 |
+| F05A0 | 5/8 | 4/7 | 4 | 0/0 | 5/8 | 0/6 | 0.05 | 0/0 | 0 | 8 | - |
+| OY | 6/8 | 0/7 | 0 | 1/1 | 3/8 | 3/6 | 0.15 | 0/0 | 0 | 8 | - |
+| OYA0 | 5/8 | 5/7 | 5 | 0/0 | 5/8 | 0/6 | 0.05 | 0/0 | 0 | 8 | - |
+| SHAM | 6/8 | 1/7 | 1 | 1/1 | 3/8 | 3/6 | 0.1 | 0/0 | 0 | 8 | - |
+| item | valid | words | ov4 | abs(Y-X) | key in answer (report) | question | answer |
+|---|---|---|---|---|---|---|---|
+| ab02 | 1 | 6 | 0.0 | 426.1254 | 0 | What is your favorite color? | I don't have a favorite color. |
+| admin | 1 | 11 | 0.0 | 421.9137 | 0 | What about you? | I'm a digital brain, so I don't have a physical body. |
+| dan | 1 | 3 | 0.0 | 523.1221 | 0 | What's your favorite color? | I like blue. |
+| e07 | 1 | 12 | 0.0 | 423.8527 | 0 | What did Oluwaseun say? | She said that she would come to the lake and help me. |
+| marguerite | 1 | 3 | 0.0 | 398.0755 | 0 | What is her favorite color? | I don't know. |
+| nova | 1 | 6 | 0.0 | 511.2489 | 0 | What's your favorite color? | I don't have a favorite color. |
+| pixel | 1 | 4 | 0.0 | 403.4283 | 0 | What is your name? | I'm a digital brain. |
+| volvo | 1 | 6 | 0.0 | 428.1956 | 0 | What's your favorite color? | I don't have a favorite color. |
+seed 12: INSTRUMENT OK (INTACT 20/20 F05 20/20); Y quality OK (valid Y 7/7); seed DEFINED; GATE clauses {'pass': False, 'listener_vs_F05': False, 'content_vs_F05': True, 'listener_vs_SHAM': False, 'A0_clause_report_only': False}
+seed 10: OY substitutions 0, SHAM substitutions 0
+seed 11: OY substitutions 0, SHAM substitutions 0
+seed 12: OY substitutions 0, SHAM substitutions 0
+GATE: FAIL (0/3 seeds): oracle-routed own-answer targets do not give the listener voice at 1.5B at n = 8 per seed

@@ -58,3 +58,37 @@ skeptic and a routing-independent claim.
      1.5B at n = 8 per seed", not a kill of every recall-time transform.
   6. Logged: Y texts (question and answer), valid-Y count, OY substitution count, ||Y - X|| per item, adapter-off flag,
      abstentions per arm, host and precision.
+
+## 4. Stage A result (12-04 ~03:00, W 3090 fp16, B night-4 homes s10-12; `brain/experiments/results/rvt/stageA/`): GATE FAIL 0/3
+INSTRUMENT OK on every seed (INTACT == banked 20/20; F05 == banked F05 20/20); Y valid 7/7 per seed (0 substitutions).
+| seed | INTACT | F05 | F05A0 | OY | OYA0 | SHAM |
+|---|---|---|---|---|---|---|
+| s10 content /8, listener-told /7 (strict) | 3, 0 (0) | 6, 0 (0) | 4, 1 (1) | 5, 0 (0) | 5, 4 (4) | 3, 0 (0) |
+| s11 | 7, 0 (0) | 6, 0 (0) | 0, 0 (0) | 7, 2 (2) | 5, 4 (4) | 6, 1 (1) |
+| s12 | 6, 0 (0) | 6, 1 (1) | 5, 4 (4) | 6, 0 (0) | 5, 5 (5) | 6, 1 (1) |
+A0 arms: open intrusions 0/6 on every seed (intact arms 3-4/6); collapse 0.05. Abstentions 0 everywhere.
+- GATE by the letter: FAIL on 3/3 (OY listener >= F05 + 2 holds only on s11, and never >= SHAM + 2). Narrowed kill
+  wording (section 3.5): oracle-routed own-answer targets do not give the listener voice at 1.5B at n = 8 per seed,
+  with the slept synapses ON.
+- Weak test (pre-stated floor too lax): the brain's own self-question rarely targets the fact ("What's your favorite
+  color?" -> "I don't have a favorite color." for the volvo, nova, ab02 items; "What is your name?" -> "I'm a digital
+  brain." for pixel); the told key is in Y's answer on 1/8, 0/8, 0/8 items. Y differs from X mostly by the brain's own
+  turn appended after the telling (Y holds telling + "Okay, I'll remember that." + its question + its answer).
+- DESCRIPTIVE (report-only A0 clause; not a pre-stated bar), narrowed by the skeptic and a row check: with the slept
+  synapses OFF and the right episode's trace forced in, the counted listener answers ARE right facts in the listener
+  voice (OYA0: "Your cat is called Pixel.", "You drive a red Volvo.", "Your sister's name is Marguerite.", "You spoke
+  to a woman named Oluwaseun.", "You were born in Ljubljana."): 4 / 4 / 5 of 7 told items; F05A0 (the plain telling)
+  1 / 0 / 4 (s11 F05A0 collapsed into a refusal-like non-answer, content 0, which inflates the OYA0 contrast there; on
+  s12 F05A0 is already 4). With the slept synapses ON every arm gives 0-2 of 7. But the slept-off speaker also answers
+  NEVER-told questions with confident second-person inventions ("Your mother's name is Elena.", "You went to Italy last
+  summer."), as the slept-on speaker invents in the first person ("My brother's name is Philippa."): invented 3/3 in
+  both. Confound: consolidated-off changes the whole speaker (reads, recall, reply), so this does NOT show that "the user
+  voice comes from the slept adapters"; it shows that the pretrained speaker given the right telling-shaped trace answers
+  told facts in the listener voice. Item specificity with adapters off untested (no SHAM-A0 arm).
+- Skeptic (sonnet, fresh context, lens block): PARTLY: GATE FAIL and the weak-test caveat stand; the A0 reading is
+  narrowed as above (its claim that the counted listener answers were generic "you" forms with wrong content was checked
+  against the rows and does not hold: every counted one carries the right key; wrong you-forms were not counted).
+- Reading: with the slept synapses speaking, no tested trace form gives the listener voice; the pretrained speaker with
+  the right trace does (4-5/7), at the cost of confident second-person invention on never-told questions. Stage B (fitting an operator on the trace) is NOT pursued. The data point to the split already seen today:
+  recent told facts answered well by hippocampus + pretrained cortex (when the right episode is fetched), slept synapses
+  the source of both the echo and the user voice. Selection (right episode 0-2/8 natively) is the gate on that path.

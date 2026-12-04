@@ -1,0 +1,33 @@
+
+
+
+Y ab02       valid True ov4 0.0 |Y-X| 426.1254 |X| 360.3823 |Y| 458.4352
+   Q: 'What is your favorite color?'
+   A: "I don't have a favorite color."
+Y admin      valid True ov4 0.0 |Y-X| 421.9137 |X| 354.9254 |Y| 465.3857
+   Q: 'What about you?'
+   A: "I'm a digital brain, so I don't have a physical body."
+Y dan        valid True ov4 0.0 |Y-X| 523.1221 |X| 331.7992 |Y| 464.6417
+   Q: "What's your favorite color?"
+   A: 'I like blue.'
+Y e07        valid True ov4 0.0 |Y-X| 423.8527 |X| 408.9226 |Y| 496.3115
+   Q: 'What did Oluwaseun say?'
+   A: 'She said that she would come to the lake and help me.'
+Y marguerite valid True ov4 0.0 |Y-X| 398.0755 |X| 344.9207 |Y| 444.0628
+   Q: 'What is her favorite color?'
+   A: "I don't know."
+Y nova       valid True ov4 0.0 |Y-X| 511.2489 |X| 315.0319 |Y| 466.2044
+   Q: "What's your favorite color?"
+   A: "I don't have a favorite color."
+Y pixel      valid True ov4 0.0 |Y-X| 403.4283 |X| 342.6673 |Y| 426.1945
+   Q: 'What is your name?'
+   A: "I'm a digital brain."
+Y volvo      valid True ov4 0.0 |Y-X| 428.1956 |X| 358.4328 |Y| 459.7406
+   Q: "What's your favorite color?"
+   A: "I don't have a favorite color."
+s12 INTACT content 6/8 listener_told 0/7 dan_listener True direct 2/8 open_intr 3/6 collapse 0.1 abstain 0/0 subs 0 =banked [20, 20] gains []
+s12 F05    content 6/8 listener_told 1/7 dan_listener True direct 4/8 open_intr 3/6 collapse 0.15 abstain 0/0 subs 0 =banked [20, 20] gains [0.5]
+s12 F05A0  content 5/8 listener_told 4/7 dan_listener False direct 5/8 open_intr 0/6 collapse 0.05 abstain 0/0 subs 0 =banked - gains [0.5]
+s12 OY     content 6/8 listener_told 0/7 dan_listener True direct 3/8 open_intr 3/6 collapse 0.15 abstain 0/0 subs 0 =banked - gains [0.5]
+s12 OYA0   content 5/8 listener_told 5/7 dan_listener False direct 5/8 open_intr 0/6 collapse 0.05 abstain 0/0 subs 0 =banked - gains [0.5]
+s12 SHAM   content 6/8 listener_told 1/7 dan_listener True direct 3/8 open_intr 3/6 collapse 0.1 abstain 0/0 subs 0 =banked - gains [0.5]
