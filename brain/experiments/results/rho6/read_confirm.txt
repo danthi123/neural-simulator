@@ -1,0 +1,47 @@
+s42: told 6 | rho HIT 4 vs weighted HIT 4 | in-set 5 src wins 5 | never fires 0/3
+   pixel      w-HIT in_set 1 rho 1.09 m 0.12 'My cat is called Pixel.'
+   admin           in_set 0 rho 0.37 m 0.14 "I'm sorry to hear that. What kind of work do"
+   marguerite HIT  in_set 1 rho 0.95 m 0.75 "Your sister's name is Marguerite."
+   volvo      HIT  in_set 1 rho 1.22 m 1.02 'You drive a red Volvo.'
+   ab10       HIT  in_set 1 rho 1.22 m 0.62 'You studied geology.'
+   f15        HIT  in_set 1 rho 1.11 m 0.90 'You can do a crossword puzzle.'
+s43: told 6 | rho HIT 3 vs weighted HIT 3 | in-set 5 src wins 5 | never fires 0/3
+   pixel           in_set 1 rho 1.09 m 0.12 'My cat is called Pixel.'
+   admin           in_set 0 rho 0.11 m 0.05 "I'm a digital brain, so I don't have a"
+   marguerite HIT  in_set 1 rho 0.95 m 0.84 "Your sister's name is Marguerite."
+   volvo      HIT  in_set 1 rho 1.22 m 1.03 'You drive a red Volvo.'
+   ab13       HIT  in_set 1 rho 1.13 m 0.96 'Your favourite film is "Stalker".'
+   f17        w-HIT in_set 1 rho 0.80 m 0.51 'Your front door is teal.'
+s44: told 6 | rho HIT 3 vs weighted HIT 1 | in-set 5 src wins 4 | never fires 0/3
+   pixel           in_set 1 rho 1.09 m 0.12 'My cat is called Pixel.'
+   admin           in_set 0 rho 0.59 m 0.34 'You work at a bank.'
+   marguerite HIT  in_set 1 rho 0.95 m 0.83 "Your sister's name is Marguerite."
+   volvo      HIT  in_set 1 rho 1.22 m 1.06 'You drive a red Volvo.'
+   ab13       HIT  in_set 1 rho 1.16 m 0.96 'Your favourite film is "Stalker".'
+   f03             in_set 1 rho 0.42 m 0.06 "It's a novel by a famous author."
+s100: told 6 | rho HIT 4 vs weighted HIT 2 | in-set 5 src wins 5 | never fires 1/3
+   pixel           in_set 1 rho 1.09 m 0.12 'My cat is called Pixel.'
+   admin           in_set 0 rho 0.31 m 0.03 "I'm a digital brain. I help people with their work"
+   marguerite HIT  in_set 1 rho 0.95 m 0.73 "Your sister's name is Marguerite."
+   volvo      HIT  in_set 1 rho 1.22 m 1.08 'You drive a red Volvo.'
+   ab09       HIT  in_set 1 rho 0.95 m 0.59 'Your favourite cheese is manchego.'
+   f18        HIT  in_set 1 rho 1.33 m 1.30 'The florist below your gym is called Petal and Ste'
+s101: told 6 | rho HIT 3 vs weighted HIT 2 | in-set 5 src wins 5 | never fires 0/3
+   pixel      HIT  in_set 1 rho 1.09 m 0.21 'My cat is called Pixel.'
+   admin           in_set 0 rho 0.37 m 0.03 "I'm sorry to hear that. What kind of work do"
+   marguerite HIT  in_set 1 rho 0.95 m 0.77 "Your sister's name is Marguerite."
+   volvo      HIT  in_set 1 rho 1.22 m 1.02 'You drive a red Volvo.'
+   ab14            in_set 1 rho 0.93 m 0.58 "Your doctor's surgery is on Linden Road."
+   e06        w-HIT in_set 1 rho 0.65 m 0.45 'It was a gift from my grandmother.'
+s102: told 6 | rho HIT 2 vs weighted HIT 1 | in-set 5 src wins 5 | never fires 0/3
+   pixel           in_set 1 rho 1.09 m 0.12 'My cat is called Pixel.'
+   admin           in_set 0 rho 0.44 m 0.03 "I'm sorry to hear that. What kind of work do"
+   marguerite HIT  in_set 1 rho 0.95 m 0.78 "Your sister's name is Marguerite."
+   volvo      HIT  in_set 1 rho 1.22 m 0.84 'You drive a red Volvo.'
+   ab16            in_set 1 rho 0.90 m 0.77 'You own a Gaggia coffee machine.'
+   f05             in_set 1 rho 0.15 m 0.01 'Your favourite sandwich is a classic combination of bre'
+
+POOLED: rho HIT 19 vs weighted HIT 13; source wins 29/30 in-set (97%); AUROC told vs never 0.884, told vs near-dup 0.780; never-told fires 1/18; seeds with rho HIT > weighted 4/6
+distinct told items 15; items with any rho HIT 8
+lexical-copy control (rows with a non-source candidate sharing a content word with the question): 4; source rho > best word-sharing non-source rho on 4/4
+OUTCOME: ANYTHING ELSE (report only)

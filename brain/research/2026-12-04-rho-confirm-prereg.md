@@ -44,3 +44,37 @@ By the reply lines applied to these 3 dev seeds (for orientation only): RHO meet
 Reading (exploratory): with the slept synapses ON, rho raises right fetches and keeps content, but the listener voice
 moves little (0-2/7); the listener voice appears with the slept synapses OFF and fresh questions (4 / 2 / 2), where
 content falls on s11, s12. The registered read stays the six fresh lives.
+
+## Out-of-sample result (12-04, six fresh 4-day B lives s42-102, AWS g5 -> W 3090; `brain/experiments/results/rho6/`): ANYTHING ELSE
+Frozen bars (BAR 0.937, MARGIN 0.2). `read_confirm.txt`:
+| seed | rho HIT (bars) | weighted winner a source | in-set told rows | rho winner a source | never-told fires |
+|---|---|---|---|---|---|
+| s42 | 4 | 4 | 5 | 5 | 0/3 |
+| s43 | 3 | 3 | 5 | 5 | 0/3 |
+| s44 | 3 | 1 | 5 | 4 | 0/3 |
+| s100 | 4 | 2 | 5 | 5 | 1/3 |
+| s101 | 3 | 2 | 5 | 5 | 0/3 |
+| s102 | 2 | 1 | 5 | 5 | 0/3 |
+| pooled | 19 | 13 | 30 | 29 (97%) | 1/18 |
+AUROC told vs never-told 0.884, told vs near-dup 0.780; seeds with rho HIT > weighted 4/6; distinct told items 15
+(8 with a rho HIT); lexical-copy control 4/4 rows (source rho above the best word-sharing wrong candidate).
+- By the letter: ANYTHING ELSE. LEAD-CONFIRMED needs rho HIT >= 2 x 13 = 26 (19) and near-dup AUROC >= 0.80 (0.780);
+  FAIL lines not met (19 > 13 + 3; source wins 97%; never-told AUROC 0.884).
+- Reported (not a bar; the pre-stated primary compared rho WITH bars against the weighted winner WITHOUT bars, an uneven
+  pair that was stated before data and stands): like-for-like winner-is-a-source is rho 29 vs weighted 13 of 36 told
+  rows; 10 of rho's 29 source wins are blocked by the frozen bars (fitted on one dev seed). The ranking generalizes; the
+  firing bar does not.
+- Per the prereg, the reply-level step (LEAD-CONFIRMED only) does not run as a registered read. Next: a firing rule that is
+  not fitted on the test homes (e.g. a null from the brain's own non-told turns), tested on fresh lives; these six homes
+  are now spent for bar choice.
+- Skeptic (sonnet, fresh context, lens block): PARTLY; narrowed: (1) the fair comparison for rho's OWN value is the raw-S0
+  top-1 inside the same candidate set: raw-S0 top-1 is a source on 25 / 36 told rows, rho on 29 / 36 (+4); most of the
+  gap to the weighted winner (13 / 36) comes from dropping the strength weighting, not from rho. (2) Effective n: 15
+  distinct items; pixel, admin, marguerite, volvo recur in every life with identical rho (replicates); marguerite + volvo
+  give 12 of the 19 HITs; on the 24 rotating rows rho HIT 6 vs weighted 7 (-1) and rho source wins 11 vs 7. (3) The
+  lexical-copy control covers 4 / 36 rows: underpowered. (4) "The ranking generalizes; the firing bar does not" was too
+  strong and is withdrawn. Lives valid (4 nights, B config, dev split); hosts AWS ip-172-31-* (lives) and W (read).
+- Reading (narrowed): out of sample, most of the selection gain comes from ranking by raw similarity instead of the
+  strength-weighted score (25 vs 13 of 36); rho adds a few rows on top (+4) on mostly repeated items. The binding pieces
+  are the strength weighting and the firing rule, both of which killed raw ranking before (11-20, 12-04: firing still
+  goes through the weighted score). Not a confirmation of rho; no switch.
