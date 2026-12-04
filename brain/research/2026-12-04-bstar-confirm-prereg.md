@@ -59,3 +59,7 @@ rotating B* HIT >= today: 12/12.
   (never 4/36 at the bar). Registered verdict: FAIL (stands). Corrected-instrument verdict: LEAD-CONFIRMED (post-hoc).
 - Next (decided after the data, labelled): the reply-level probe on these 12 homes as EXPLORE (the formal gate was not
   passed by the letter), with B* as the fetch; a fresh-life confirm with the corrected reader if the reply level leads.
+- Reply-level EXPLORE (pre-stated before it runs): `rho_reply_probe.py` with B* (BAR 0.873, MARGIN 0) on the 12 night-4
+  homes, arms INTACT / RHO / RHOA0 / RHOA0F / A0; the reply lines of `2026-12-04-rho-confirm-prereg.md` scaled to >= 8 of
+  12 lives: REPLY-LEAD if RHO or RHOA0 listener-voice right on told items >= INTACT + 2 with content >= INTACT - 1, open
+  intrusions <= INTACT and never-told false answers <= INTACT; REPLY-KILL if every rho arm's content <= INTACT - 3 on >= 8.

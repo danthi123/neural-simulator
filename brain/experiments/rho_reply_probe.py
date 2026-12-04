@@ -16,7 +16,7 @@ import math
 import os
 import tempfile
 
-BAR, MARGIN, K = 0.937, 0.2, 8
+BAR, MARGIN, K = 0.873, 0.0, 8   # B* (2026-12-04-bstar-confirm-prereg.md): rho >= 0.873, no margin
 ARMS = {"INTACT": (False, "intact", False), "RHO": (True, "intact", False), "RHOA0": (True, "consolidated-off", False),
         "RHOA0F": (True, "consolidated-off", True), "A0": (False, "consolidated-off", False)}
 
