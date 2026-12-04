@@ -48,3 +48,21 @@ For each told (non-permanent, "User: " heard) episode of the night, with the ada
   - "instead": reported only.
 - A LEAD leads to six seeds (42/43/44/100/101/102) with a lesion (adapters off must change the reply), a skeptic, a weekly
   transcript; a default flip only if the six seeds and the transcript agree.
+
+## 4. Fresh skeptic (sonnet, 12-04): APPROVE-WITH-CHANGES (REJECT if changes 1-3 refused) — and a decision NOT to run now
+Required changes (recorded for whoever reopens this): (1) state that OWN-NIGHT supersedes the 11-27 section 3 filter and
+arms and abandons the lived-store test; add the overlap with CFR / lived_key (reply generated at night, KILLED) and qkey
+(own answers; sibling bleed): the new part is only the filter; give the lever-count rationale for the 12-03 runs;
+(2) add a SHAM arm (answers mismatched across episodes) and a no-filter arm (S1-S3 off), LEAD must beat both; (3) the bleed
+KILL was unreachable (3 never-told rows per life): add >= 24 never-told probes and a wrong-item-key rate, run on the B lives
+too; (4) engagement criterion, answer-rate clause, prerequisites paragraph (self/other tag MISSING: a fail is expected);
+(5) specify sampling temperature, the "telling tail", the replay format, the floor's unit; declare the "\n\n" turn rule and
+the SELFQ fallback; S3 selects listener voice that the LEAD then measures (circularity noted) and S1 is near-vacuous for a
+greedy answer; (6) Stage 0b on the same host / precision / night states as Stage 1.
+PROCEDURAL LAPSE (recorded): HFC (12-03, `2026-12-03-heard-frame-consolidation.md`) changed what sleep writes in order to
+make "whose fact" part of the slow trace and ran at 1.5B (Step 1, Step 1') without a perspective amendment; RVT Stage A ran
+under an amendment as report-only. By the spirit of the 11-27 stop line ("No perspective lever 7 at 1.5B"; reopen only after
+the self/other tag prerequisite is met by a new method class or at a different scale), HFC was a perspective lever.
+DECISION (Claude, owner-delegated 12-04): OWN-NIGHT is NOT built or run now; lever 6's slot is not spent on a third
+perspective attempt in two days. Reopen only with the changes above and an owner-visible note. The next step is a
+speaker-routing gate that stores nothing new (`2026-12-04-speaker-switch-prereg.md`).
