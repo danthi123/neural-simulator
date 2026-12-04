@@ -258,7 +258,8 @@ class Brain:
                  recall_skip_permanent: bool = False, replay_strengthen: float | None = None,
                  strength_setpoint: float | None = None, store_answers: bool = False,
                  replay_release: str | None = None, sleep_trace: tuple | None = None,
-                 uncoupled: str | None = None, sleep_hold: str | None = None, sleep_frame_bind: str | None = None):
+                 uncoupled: str | None = None, sleep_hold: str | None = None, sleep_frame_bind: str | None = None,
+                 recollection_boundary: str | None = None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -387,6 +388,14 @@ class Brain:
         copy (_is_copy against the heard turn and the brain's own replies since waking); every other reply is written
         at full gain, so the turn structure stays (a flat gain <= 0.25 lost it: results/2026-11-16-own-gain-probe.md).
         The copy is still said; it is not reinforced. Same declared scaffold as reply_monitor. Not saved.
+        recollection_boundary: (switch, default OFF = None: hear() is byte-identical) "plain" | "guard". On a heard
+        question, recall is B* (brain/recollection.py: rho-ranked raw-S0 top 8 on the pretrained cortex, fire iff rho >=
+        recollection.BAR_BY_SIZE; no row for this size = an error). No fire: no recall this turn. A fire opens a
+        boundary: the reply is spoken from the birth state with the episode reinstated, the slept synapses off and no
+        recent-reply history; the exchange is then read into the carried conversation state with the slept synapses
+        on. "guard": if today's strength-weighted winner is a permanent episode, the turn takes the native recall path
+        unchanged. Prereg brain/research/2026-12-04-recollection-boundary-confirm-prereg.md (EXPLORE LEAD, narrow,
+        2026-12-04-recollection-boundary-prereg.md). Not saved in the home: pass it each time.
         recall_skip_permanent: (switch, default OFF = False) a heard turn's recall never fetches a permanent episode (own
         name, friends' names): their indices go to recall's existing `exclude`, as the self-belief's do. Declared routing
         scaffold (SCAFFOLDS.md): stands in for a missing self/other tag in the store; under S_all the permanent self-name
@@ -514,6 +523,11 @@ class Brain:
         self.own_gain = None if own_gain is None else float(own_gain)
         self.own_gain_copies = bool(own_gain_copies)
         self.recall_skip_permanent = bool(recall_skip_permanent)
+        if recollection_boundary not in (None, "plain", "guard"):
+            raise ValueError(f"recollection_boundary: None, 'plain' or 'guard', not {recollection_boundary!r}")
+        self.recollection_boundary = recollection_boundary
+        self.recollection_bar = None
+        self.recollection_log = []   # one record per B* recall while the switch is on
         self.replay_strengthen = None if replay_strengthen is None else float(replay_strengthen)
         self.strength_setpoint = None if strength_setpoint is None else float(strength_setpoint)
         self.last_strength_record = None   # the last night's reachable-strength record (only with a switch on)
@@ -562,6 +576,13 @@ class Brain:
             self.raw_cortex = cortex or Cortex(model_path=resolve_model(cortex_model), device=device)
             self.cortex_model = getattr(self.raw_cortex, "model_name", None)   # None for a test mock
             self.cortex = LiveCortex(self.raw_cortex)
+            if self.recollection_boundary is not None:   # the B* bar is fitted per cortex size; no row = an error
+                from brain import recollection
+                size = model_size(self.cortex_model) if self.cortex_model else None
+                if size not in recollection.BAR_BY_SIZE:
+                    raise ValueError(f"recollection_boundary: no B* bar for cortex size {size!r} "
+                                     f"(brain.recollection.BAR_BY_SIZE)")
+                self.recollection_bar = recollection.BAR_BY_SIZE[size]
             if self.inquiry == "auto":   # the size-fitted bar, with the lesson lived at birth; no row = off
                 self.inquiry = self.INQUIRY_BAR_BY_SIZE.get(model_size(self.cortex_model) if self.cortex_model else None)
                 self.inquiry_birth = self.inquiry is not None
@@ -672,7 +693,7 @@ class Brain:
         """Process one user turn; returns (reply, info). Memory returns as cortical state, never as text."""
         text = text.strip()
         info = {"recalled": None, "similarity": None, "stored": False}
-        known = True
+        known, boundary, carried = True, False, None
         if self.abstain and not _is_telling(text):
             known, sig = self.knows(text)
             info.update(sig, known=known)
@@ -682,12 +703,19 @@ class Brain:
         if known:
             skip = tuple(i for i, e in enumerate(self.hippocampus.episodes) if e.permanent) \
                 if self.recall_skip_permanent else ()
-            ep, sim = self.hippocampus.recall(self.cortex, self.base, text, question=text.endswith("?"), exclude=skip)
+            if self.recollection_boundary is not None and text.endswith("?") and self.hippocampus.enabled \
+                    and self.hippocampus.episodes:
+                ep, sim, boundary = self._recollect(text, skip, info)
+            else:
+                ep, sim = self.hippocampus.recall(self.cortex, self.base, text, question=text.endswith("?"), exclude=skip)
         else:  # nothing familiar enough: no pattern completion, no reinstatement
             ep, sim = None, (info["fok"] if info.get("fok_source") == "hippocampus" else info.get("fam", 0.0))
         info["similarity"] = round(sim, 3)
         if gated:
             info["fetch"] = self.hippocampus.last_fetch
+        if boundary:   # recollection boundary: THIS reply is spoken in a new event built from the birth state
+            carried = (self.state, self._recent_replies)
+            self.state, self._recent_replies = [x.clone() for x in self.base], []
         # Recall is a transient reactivation for THIS reply; it does not accumulate in the ongoing state.
         active = self.state
         if ep is not None:
@@ -709,7 +737,7 @@ class Brain:
         # consolidated (they hold what was lived). What it then says is the cortex's own continuation; no reply text
         # exists in the host (a fixed "not known" line read before answering was tried on the fitting set and dropped).
         retrieval = self.cortex.consolidated_on
-        self.cortex.consolidated_on = retrieval and known
+        self.cortex.consolidated_on = retrieval and known and not boundary
         try:
             if self.arousal_gain is None:
                 logits, st = self.cortex.read(f"User: {text}\n\n{self._asst}", active)
@@ -733,8 +761,12 @@ class Brain:
                 info["withheld"] = withheld
         finally:
             self.cortex.consolidated_on = retrieval
-        self.state = self.commit_exchange(text, reply, self.state)
-        self._recent_replies.append(reply)
+        if boundary:   # back to the carried conversation: the exchange is read in with the slept synapses on
+            self.state = self.commit_exchange(text, reply, carried[0])
+            self._recent_replies = carried[1] + [reply]
+        else:
+            self.state = self.commit_exchange(text, reply, self.state)
+            self._recent_replies.append(reply)
         if self.hippocampus.enabled and _is_telling(text):
             lived = self.episode_format in ("lived", "lived_key") and reply.strip()
             self.hippocampus.store(self.cortex, self.base, f"{text}\n\nAssistant: {reply.strip()}" if lived else text,
@@ -749,6 +781,23 @@ class Brain:
         if self.arousal is not None:
             info["arousal"] = self.arousal.readout()
         return reply, info
+
+    def _recollect(self, text: str, skip, info: dict):
+        """recollection_boundary on a heard question: (episode or None, rho or native similarity, boundary?)."""
+        from brain import recollection
+        h = self.hippocampus
+        if self.recollection_boundary == "guard" and recollection.weighted_winner_permanent(h, self.cortex, self.base,
+                                                                                              text, skip):
+            ep, sim = h.recall(self.cortex, self.base, text, question=True, exclude=skip)
+            self.recollection_log.append({"q": text, "path": "native", "guard": True})
+            info["recollection"] = "native (permanent winner)"
+            return ep, sim, False
+        j, rho, fire = recollection.bstar(h, self.cortex, self.raw_cortex, self.base, text, self.recollection_bar, skip)
+        self.recollection_log.append({"q": text, "path": "bstar", "winner": j, "rho": round(rho, 4), "fire": fire})
+        info["recollection"] = {"rho": round(rho, 4), "fire": fire}
+        if fire:
+            info["boundary"] = True
+        return (h.episodes[j] if fire else None), rho, fire
 
     def _next_gain(self) -> float:
         """The gain of this heard turn: the harness's replayed one if set, else min(1 + SPAN * arousal, 2) (1.0 pinned)."""
