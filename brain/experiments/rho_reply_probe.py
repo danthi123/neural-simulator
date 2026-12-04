@@ -21,7 +21,10 @@ ARMS = {"INTACT": (False, "intact", False), "RHO": (True, "intact", False), "RHO
         "RHOA0F": (True, "consolidated-off", True), "A0": (False, "consolidated-off", False),
         # 12-04 speaker switch (2026-12-04-speaker-switch-prereg.md): B* recall; a turn where B* fires is spoken with the
         # slept synapses OFF (read, reply and the exchange committed to state); every other turn as today
-        "SWITCH": (True, "intact", "switch")}
+        "SWITCH": (True, "intact", "switch"),
+        # 12-04 recollection boundary (2026-12-04-recollection-boundary-prereg.md): a B* fire speaks THAT reply from the birth
+        # state + episode, slept off, no recent replies; the exchange is then read into the carried state, slept on
+        "BOUNDARY": (True, "intact", "boundary")}
 
 
 def main(argv=None):
@@ -54,13 +57,14 @@ def main(argv=None):
     try:
         for arm in a.arms.split(","):
             rho_on, parm, fresh = ARMS[arm]
-            switch = fresh == "switch"
+            boundary = fresh == "boundary"
+            switch = fresh in ("switch", "boundary")
             fresh = fresh is True
-            _switch = [switch, []]
+            _switch = [switch, []]; _bnd = [None, None]
             log = []
             Hippocampus.recall, Brain.hear = o_recall, o_hear
             if rho_on:
-                def recall(self, c_, base, cue, speaker="User", question=True, exclude=(), _log=log, _switch=_switch):
+                def recall(self, c_, base, cue, speaker="User", question=True, exclude=(), _log=log, _switch=_switch, _bnd=_bnd):
                     if not self.enabled or not self.episodes or not question:
                         return o_recall(self, c_, base, cue, speaker, question, exclude)
                     with torch.no_grad():
@@ -81,15 +85,28 @@ def main(argv=None):
                     if fire and _switch[0]:
                         _switch[1].append(c_)          # route this turn to the pretrained speaker
                         c_.consolidated_on = False
+                        if _bnd[0] is not None:        # recollection boundary: this reply is spoken in a new event
+                            b_ = _bnd[0]
+                            _bnd[1] = ([x.clone() for x in b_.state], list(b_._recent_replies))
+                            b_.state = [x.clone() for x in b_.base]
+                            b_._recent_replies = []
                     return (self.episodes[j], best) if fire else (None, best)
                 Hippocampus.recall = recall
             if switch:
-                def hear(self, text, *args, _sw=_switch, **kwargs):
+                def hear(self, text, *args, _sw=_switch, _b=_bnd, _on=boundary, **kwargs):
+                    _b[0], _b[1] = (self if _on else None), None
                     try:
-                        return o_hear(self, text, *args, **kwargs)
+                        out_ = o_hear(self, text, *args, **kwargs)
                     finally:
                         while _sw[1]:                   # the routed turn is over: the slept synapses speak again
                             _sw[1].pop().consolidated_on = True
+                    if _b[1] is not None:               # back to the carried conversation: the exchange read in, slept on
+                        st_, rr_ = _b[1]
+                        self.state = self.commit_exchange(text.strip(), out_[0], st_)
+                        self._recent_replies = rr_ + [out_[0]]
+                        _b[1] = None
+                    _b[0] = None
+                    return out_
                 Brain.hear = hear
             if fresh:
                 def hear(self, text, *args, **kwargs):
@@ -106,7 +123,7 @@ def main(argv=None):
             finally:
                 clock.set(None)
             rows = p["rows"]
-            rec = {"rho": rho_on, "probe_arm": parm, "fresh": fresh, "switch": switch, "routed": sum(f["fire"] for f in log) if switch else 0, "summary": p["summary"], "rows": rows,
+            rec = {"rho": rho_on, "probe_arm": parm, "fresh": fresh, "switch": switch, "boundary": boundary, "routed": sum(f["fire"] for f in log) if switch else 0, "summary": p["summary"], "rows": rows,
                    **score(rows, res["ledger"]), "rho_log": log,
                    "right_episode": sum(bool(r.get("right_episode")) for r in rows if r["kind"] in ("H", "rotating"))}
             if arm == "INTACT":
