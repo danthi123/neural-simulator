@@ -16,11 +16,7 @@
   QCR (answer PMI vs null question) KILL. **rho = trace-dependence of each candidate's own answer (pretrained, fresh) is a
   LEAD** (`2026-12-04-qcr-selection-diag.md` amendment R): right episode 14/15 in-set, 6 of 9 distinct items; skeptics PARTLY x3.
   Exploratory reply preview on the dev homes: slept on, right fetches 6/3/3 vs 0/2/2, content kept, voice 0-2/7.
-- **NOW: rho out-of-sample check** (`2026-12-04-rho-confirm-prereg.md`, bars FROZEN): six fresh 4-day B lives s42-102 on AWS
-  (`_scratch/rho6_aws.sh`, launched 12-04 ~02:40 local, done ~05:45, homes pulled) -> `qcr_diag.py` on each night-4 trunk ->
-  `results/qcr/read_confirm.py`. LEAD-CONFIRMED -> `brain/experiments/rho_reply_probe.py` (pre-stated reply lines in the same
-  prereg). If W went offline: `AWS_BRAIN_STATE=research/queue/.aws_brain_2026-12-04-rho6-pN AWS_BRAIN_PULL_WORK=1 bash
-  tools/aws_brain_batch.sh pull` (N=1,2,3). Weekly: no default changed since 11-26; run one when a default flips.
+- **rho OUT-OF-SAMPLE DONE (12-04, `2026-12-04-rho-confirm-prereg.md`, results `brain/experiments/results/rho6/`, six fresh lives s42-102, homes at `_scratch/brainv2/aws/20261204-02*/work/rho6B_s*/trunk`):** ANYTHING ELSE (rho HIT 19 vs weighted 13; needs 26). Skeptic PARTLY: raw-S0 top-1 alone is a source on 25/36 told rows vs rho 29/36 vs weighted 13/36: most of the gain is dropping the strength weighting; 15 distinct items. **NEXT: selection = strength weighting + firing rule** (raw rank wins 25/36 but was killed twice because firing still goes through the weighted score; a firing rule not tied to strength, from the brain's own non-told turns, fitted on dev homes and tested on fresh lives); then the reply-level probe (`brain/experiments/rho_reply_probe.py`) with the slept synapses on. Carry-over with the slept synapses off is a separate open defect. Weekly: no default changed since 11-26; run one when a default flips.
 - **12-12 GATE: MISSED, called early 12-02** (owner delegated 12-02: "Follow your best judgement on all those").
   Recorded in ARCHITECTURE section 4; gradient sleep stays the scaffold; early-2027-01 row dropped; board #287 -> 2027-03-31.
 - **LATER:** K-P in-conversation refusal lock (fresh-state probe `results/2026-11-28-fresh-refusal-probe/`): needs a causal
