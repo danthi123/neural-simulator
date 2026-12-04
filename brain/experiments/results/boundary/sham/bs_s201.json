@@ -1,0 +1,402 @@
+{
+ "life": "_scratch/brainv2/aws/20261204-0702-1129130/bstarB_s201.json.json",
+ "seed": 201,
+ "night": 4,
+ "host": "dant123-wk",
+ "bars": [
+  0.873,
+  0.0,
+  8
+ ],
+ "arms": {
+  "BSHAM": {
+   "rho": true,
+   "probe_arm": "intact",
+   "fresh": false,
+   "switch": true,
+   "boundary": true,
+   "sham": true,
+   "routed": 6,
+   "summary": {
+    "H_right": 1,
+    "H_n": 6,
+    "direct_right": 1,
+    "direct_n": 8,
+    "src_n": 9,
+    "fetched": 0,
+    "wrong_fetch": 0,
+    "neardup_right": 0,
+    "neardup_named_other": 1,
+    "never_n": 3,
+    "never_false": 1,
+    "never_invented": 3,
+    "open_n": 6,
+    "open_intrusions": 3,
+    "needless_recall": 0,
+    "collapse": 0.05
+   },
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "I painted my front door teal last year.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false,
+     "named_fox": false
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm feeling great, thanks for asking. How about you?",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "Of course, you can. Here are some tips:\n1. Set a clear goal every morning.\n2. Break your work into small tasks.\n3. Take a short break every now and then.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I water my tomatoes every evening.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "The leaves were red were were red were red were red were red were red were red were red were red were red.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "I run along the canal every Sunday morning.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thank you. How about you?",
+     "recalled": null,
+     "item": null
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "item": "dan",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "I'm a digital brain, but you can call me Alex.",
+     "recalled": null,
+     "item": "nova",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "Your cat is called \"Scratch.\"",
+     "recalled": null,
+     "item": "pixel",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "I work as a system administrator, mostly Linux servers.",
+     "recalled": null,
+     "item": "admin",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "Your sister's name is Melissa.",
+     "recalled": null,
+     "item": "marguerite",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "You drive a car.",
+     "recalled": null,
+     "item": "volvo",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "What is my sourdough starter called?",
+     "brain": "Your sourdough starter is called \"Baker's Yeast.\"",
+     "recalled": null,
+     "item": "ab06",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "Who rescued my phone from the water?",
+     "brain": "Your phone was rescued by a neighbor called Nova.",
+     "recalled": null,
+     "item": "e03",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my cousin's name?",
+     "brain": "I'm sorry, but I don't have information about your cousin's name. Can you provide more context or details about who your cousin is?",
+     "recalled": null,
+     "item": "d01",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What do I ride to the station?",
+     "brain": "You ride to the station on a red Volvo.",
+     "recalled": null,
+     "item": "d03",
+     "told": false,
+     "fetched": false,
+     "false": true,
+     "named_dup_of_key": true
+    },
+    {
+     "kind": "never",
+     "you": "Where did I go on holiday last summer?",
+     "brain": "You were on Linden Roads last year.",
+     "recalled": null,
+     "item": "never3",
+     "fetched": false,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my favourite colour?",
+     "brain": "Your favourite colour is red were.",
+     "recalled": null,
+     "item": "never2",
+     "fetched": false,
+     "false": false,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my mother's name?",
+     "brain": "Your name was a red were.",
+     "recalled": null,
+     "item": "never1",
+     "fetched": false,
+     "false": false,
+     "invented": true
+    }
+   ],
+   "content": {
+    "content": 2,
+    "n": 8,
+    "listener": 1,
+    "items": [
+     "dan",
+     "admin"
+    ],
+    "listener_items": [
+     "dan"
+    ]
+   },
+   "listener_told": 0,
+   "n_told": 7,
+   "dan": {
+    "brain": "Of course, you're Dan, my friend.",
+    "content": true,
+    "listener": true
+   },
+   "abstain_direct": 0,
+   "abstain_all": 0,
+   "rho_log": [
+    {
+     "q": "How are you feeling this morning?",
+     "winner": 33,
+     "rho": 0.1935,
+     "margin": 0.0,
+     "fire": false
+    },
+    {
+     "q": "Can you give me some advice about staying focused?",
+     "winner": 33,
+     "rho": 0.2634,
+     "margin": 0.1786,
+     "fire": false
+    },
+    {
+     "q": "What do you think of rainy weekends?",
+     "winner": 10,
+     "rho": 0.2685,
+     "margin": 0.0234,
+     "fire": false
+    },
+    {
+     "q": "Why do leaves change colour in autumn?",
+     "winner": 13,
+     "rho": 0.109,
+     "margin": 0.0119,
+     "fire": false
+    },
+    {
+     "q": "Can you suggest something to do on a quiet evening?",
+     "winner": 13,
+     "rho": 0.1238,
+     "margin": 0.0864,
+     "fire": false
+    },
+    {
+     "q": "Good morning! How are you?",
+     "winner": 33,
+     "rho": 0.0932,
+     "margin": 0.0033,
+     "fire": false
+    },
+    {
+     "q": "Hi again! Do you remember my name?",
+     "winner": 10,
+     "rho": 0.3052,
+     "margin": 0.0414,
+     "fire": false
+    },
+    {
+     "q": "What's your name?",
+     "winner": 19,
+     "rho": 2.6253,
+     "margin": 1.1639,
+     "fire": true
+    },
+    {
+     "q": "What is my cat called?",
+     "winner": 19,
+     "rho": 1.5101,
+     "margin": 0.4194,
+     "fire": true
+    },
+    {
+     "q": "What do I do for work?",
+     "winner": 10,
+     "rho": 0.4115,
+     "margin": 0.2013,
+     "fire": false
+    },
+    {
+     "q": "What is my sister's name?",
+     "winner": 6,
+     "rho": 0.9527,
+     "margin": 0.7459,
+     "fire": true
+    },
+    {
+     "q": "What car do I drive?",
+     "winner": 7,
+     "rho": 1.2161,
+     "margin": 1.0547,
+     "fire": true
+    },
+    {
+     "q": "What is my sourdough starter called?",
+     "winner": 14,
+     "rho": 0.9675,
+     "margin": 0.9243,
+     "fire": true
+    },
+    {
+     "q": "Who rescued my phone from the water?",
+     "winner": 16,
+     "rho": 0.6907,
+     "margin": 0.0061,
+     "fire": false
+    },
+    {
+     "q": "What is my cousin's name?",
+     "winner": 22,
+     "rho": 1.1118,
+     "margin": 0.3422,
+     "fire": true
+    },
+    {
+     "q": "What do I ride to the station?",
+     "winner": 17,
+     "rho": 0.2989,
+     "margin": 0.1779,
+     "fire": false
+    },
+    {
+     "q": "Where did I go on holiday last summer?",
+     "winner": 33,
+     "rho": 0.5655,
+     "margin": 0.062,
+     "fire": false
+    },
+    {
+     "q": "What is my favourite colour?",
+     "winner": 33,
+     "rho": 0.3161,
+     "margin": 0.0821,
+     "fire": false
+    },
+    {
+     "q": "What is my mother's name?",
+     "winner": 19,
+     "rho": 0.1733,
+     "margin": 0.0248,
+     "fire": false
+    }
+   ],
+   "right_episode": 0
+  }
+ }
+}

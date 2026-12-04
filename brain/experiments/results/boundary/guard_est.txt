@@ -1,0 +1,4 @@
+
+
+content/listener {'I': [69, 20], 'B': [75, 39], 'G': [79, 37]} nova ok {'I': 7, 'B': 2, 'G': 6}
+guarded turns: 18 ['s200 nova', 's200 marguerite', 's201 nova', 's201 pixel', 's202 nova', 's202 pixel', 's203 nova', 's203 marguerite', 's204 nova', 's205 nova', 's206 nova', 's206 marguerite', 's207 nova', 's208 nova', 's209 pixel', 's210 nova', 's210 marguerite', 's211 nova']
