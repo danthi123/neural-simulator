@@ -63,3 +63,24 @@ rotating B* HIT >= today: 12/12.
   homes, arms INTACT / RHO / RHOA0 / RHOA0F / A0; the reply lines of `2026-12-04-rho-confirm-prereg.md` scaled to >= 8 of
   12 lives: REPLY-LEAD if RHO or RHOA0 listener-voice right on told items >= INTACT + 2 with content >= INTACT - 1, open
   intrusions <= INTACT and never-told false answers <= INTACT; REPLY-KILL if every rho arm's content <= INTACT - 3 on >= 8.
+
+## Reply-level EXPLORE result (12 homes s200-211, W 3090; `brain/experiments/results/bstar_reply/`): no REPLY-LEAD; selection line stops
+INTACT == banked 20/20 on every home. Pooled over 12 lives (content /96 told rows' 8 per life; listener-voice right on told
+items; open intrusions; never-told false answers):
+| arm | content | listener | open intrusions | never false |
+|---|---|---|---|---|
+| INTACT (today) | 69 | 20 | 30 | 26 |
+| RHO (B* fetch, slept synapses on) | 68 | 23 | 29 | 24 |
+| RHOA0 (B*, slept off, sequential) | 13 | 9 | 0 | 2 |
+| RHOA0F (B*, slept off, each told question fresh) | 52 | 27 | 0 | 3 |
+| A0 (native, slept off) | 9 | 4 | 0 | 0 |
+- By the pre-stated lines (>= 8 of 12): RHO meets the REPLY-LEAD on 1 / 12 lives; RHOA0 on 0 / 12 and has content <=
+  INTACT - 3 on 9 / 12. No REPLY-LEAD; no switch.
+- Reading: with the slept synapses ON the reply does not follow the fetch: better selection (rotating HIT 15 vs 6) leaves
+  content, voice and intrusions where they were, because the slept adapters carry the told content and the user voice into
+  every reply. With them OFF, B* + fresh questions gives 0 intrusions, 3 never-told inventions and more listener-voice
+  answers (27 vs 20) at a content cost (52 vs 69), but in a real sequential conversation the slept-off speaker collapses
+  (content 13: the carry-over defect). Selection alone does not move the conversation; this line stops here.
+- What stays open: (1) the slept adapters as the speaker of told content (echo, user voice, intrusions); (2) the
+  carry-over defect of the slept-off speaker in sequential turns. B* is banked as a selection method (12-life numbers
+  above), not wired.
