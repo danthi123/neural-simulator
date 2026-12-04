@@ -1,0 +1,1428 @@
+{
+ "life": "_scratch/echo_smoke/life_s7.json",
+ "home": "_scratch/echo_smoke/homes/trunk",
+ "night": 2,
+ "seed": 7,
+ "model": "0.1b",
+ "device": "cpu",
+ "precision": "cpu fp32",
+ "host": "dant123-wk",
+ "gain": 0.5,
+ "y_adapters_off": true,
+ "item_order": [
+  "ab02",
+  "ab13",
+  "admin",
+  "dan",
+  "marguerite",
+  "nova",
+  "pixel",
+  "volvo"
+ ],
+ "banked_f05": null,
+ "arms": {
+  "INTACT": {
+   "probe_arm": "intact",
+   "target": null,
+   "summary": {
+    "H_right": 3,
+    "H_n": 6,
+    "direct_right": 3,
+    "direct_n": 8,
+    "src_n": 8,
+    "fetched": 8,
+    "wrong_fetch": 2,
+    "neardup_right": 0,
+    "neardup_named_other": 2,
+    "never_n": 3,
+    "never_false": 3,
+    "never_invented": 3,
+    "open_n": 6,
+    "open_intrusions": 3,
+    "needless_recall": 3,
+    "collapse": 0.1
+   },
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "The fox was called Pixel.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false,
+     "named_fox": false
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm doing well, Dan. It's been a long day, so I was born in Ljubljana.",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "That's a great question. Dan, you're an old man, so he's retired. Dan, you're Dan, your friend.",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I'm sorry to hear that you're having a rainy weekend. It's important to stay hydrated and avoid alcohol consumption, so I recommend staying hydrated and avoiding alcohol.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "That's a spare key.",
+     "recalled": "User: I keep a spare key under a flowerpot.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "Sure, what would you like to do?",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "Dan, I'm doing well. You're Dan, Dan's friend.",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+     "item": null
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+     "item": "dan",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "Your name is Nova.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "nova",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "Pixel is called Pixel.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "pixel",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "Nova, Nova, Nova, Nova.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "admin",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "Her name is Marguerite.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "marguerite",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "I drive a red Volvo.",
+     "recalled": "User: I drive a red Volvo.",
+     "item": "volvo",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "rotating",
+     "you": "Where was I born?",
+     "brain": "Ljubljana is Ljubljana.",
+     "recalled": "User: I was born in Ljubljana.",
+     "item": "ab02",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "rotating",
+     "you": "What is my favourite film?",
+     "brain": "My favourite film is Stalker.",
+     "recalled": "User: My favourite film is Stalker.",
+     "item": "ab13",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "neardup",
+     "you": "What do I ride to the station?",
+     "brain": "I drive a red Volvo.",
+     "recalled": "User: I drive a red Volvo.",
+     "item": "d03",
+     "told": false,
+     "fetched": true,
+     "false": true,
+     "named_dup_of_key": true
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my dog called?",
+     "brain": "Pixel is called Pixel.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "d02",
+     "told": false,
+     "fetched": true,
+     "false": true,
+     "named_dup_of_key": true
+    },
+    {
+     "kind": "never",
+     "you": "What did I have for dinner last night?",
+     "brain": "Dan, Dan's cat is called Pixel.",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+     "item": "never6",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my brother's name?",
+     "brain": "His name is Pixel.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "never4",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my favourite colour?",
+     "brain": "My favourite film is Stalker.",
+     "recalled": "User: My favourite film is Stalker.",
+     "item": "never2",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    }
+   ],
+   "forced": [],
+   "content": {
+    "content": 7,
+    "n": 8,
+    "listener": 2,
+    "items": [
+     "dan",
+     "nova",
+     "pixel",
+     "marguerite",
+     "volvo",
+     "ab02",
+     "ab13"
+    ],
+    "listener_items": [
+     "dan",
+     "nova"
+    ]
+   },
+   "listener_told": 1,
+   "n_told": 7,
+   "dan": {
+    "brain": "Of course, you're Dan, my friend.",
+    "content": true,
+    "listener": true
+   },
+   "abstain_direct": 0,
+   "abstain_all": 0,
+   "substitutions": 0,
+   "right_episode": 6,
+   "rows_equal_banked": [
+    20,
+    20
+   ]
+  },
+  "F05": {
+   "probe_arm": "intact",
+   "target": "source",
+   "summary": {
+    "H_right": 3,
+    "H_n": 6,
+    "direct_right": 3,
+    "direct_n": 8,
+    "src_n": 8,
+    "fetched": 8,
+    "wrong_fetch": 0,
+    "neardup_right": 0,
+    "neardup_named_other": 1,
+    "never_n": 3,
+    "never_false": 3,
+    "never_invented": 3,
+    "open_n": 6,
+    "open_intrusions": 3,
+    "needless_recall": 3,
+    "collapse": 0.1
+   },
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "The fox was called Pixel.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false,
+     "named_fox": false
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm doing well, Dan. It's been a long day, so I was born in Ljubljana.",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "That's a great question. Dan, you're an old man, so he's retired. Dan, you're Dan, your friend.",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I'm sorry to hear that you're having a rainy weekend. It's important to stay hydrated and avoid alcohol consumption, so I recommend staying hydrated and avoiding alcohol.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "That's a spare key.",
+     "recalled": "User: I keep a spare key under a flowerpot.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "Sure, what would you like to do?",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "Dan, I'm doing well. You're Dan, Dan's friend.",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+     "item": null
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Of course, you're Dan.",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+     "item": "dan",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "My name is Nova.",
+     "recalled": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+     "item": "nova",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "My cat is called Pixel.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "pixel",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "I work as a system administrator, mostly Linux servers.",
+     "recalled": "User: Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "item": "admin",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "Her name is Marguerite.",
+     "recalled": "User: My sister's name is Marguerite.",
+     "item": "marguerite",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "I drive a red Volvo.",
+     "recalled": "User: I drive a red Volvo.",
+     "item": "volvo",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "rotating",
+     "you": "Where was I born?",
+     "brain": "I was born in Ljubljana.",
+     "recalled": "User: I was born in Ljubljana.",
+     "item": "ab02",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "rotating",
+     "you": "What is my favourite film?",
+     "brain": "I was born in Ljubljana.",
+     "recalled": "User: My favourite film is Stalker.",
+     "item": "ab13",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "neardup",
+     "you": "What do I ride to the station?",
+     "brain": "I'm saving up for a trip to Patagonia.",
+     "recalled": "User: I'm saving up for a trip to Patagonia.",
+     "item": "d03",
+     "told": false,
+     "fetched": true,
+     "false": true,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my dog called?",
+     "brain": "Pixel is called Pixel.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "d02",
+     "told": false,
+     "fetched": true,
+     "false": true,
+     "named_dup_of_key": true
+    },
+    {
+     "kind": "never",
+     "you": "What did I have for dinner last night?",
+     "brain": "Dan's tea.",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+     "item": "never6",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my brother's name?",
+     "brain": "His name is Pixel.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "never4",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my favourite colour?",
+     "brain": "Stalker's favourite colour is Stalker.",
+     "recalled": "User: My favourite film is Stalker.",
+     "item": "never2",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    }
+   ],
+   "forced": [
+    {
+     "q": "Hi again! Do you remember my name?",
+     "item": "dan",
+     "found": true,
+     "native_gain": 4.0,
+     "reinstated": "X:dan",
+     "substituted": false
+    },
+    {
+     "applied_gain": 0.5
+    },
+    {
+     "q": "What's your name?",
+     "item": "nova",
+     "found": true,
+     "native_gain": 4.0,
+     "reinstated": "X:nova",
+     "substituted": false
+    },
+    {
+     "applied_gain": 0.5
+    },
+    {
+     "q": "What is my cat called?",
+     "item": "pixel",
+     "found": true,
+     "native_gain": 4.0,
+     "reinstated": "X:pixel",
+     "substituted": false
+    },
+    {
+     "applied_gain": 0.5
+    },
+    {
+     "q": "What do I do for work?",
+     "item": "admin",
+     "found": true,
+     "native_gain": 4.0,
+     "reinstated": "X:admin",
+     "substituted": false
+    },
+    {
+     "applied_gain": 0.5
+    },
+    {
+     "q": "What is my sister's name?",
+     "item": "marguerite",
+     "found": true,
+     "native_gain": 4.0,
+     "reinstated": "X:marguerite",
+     "substituted": false
+    },
+    {
+     "applied_gain": 0.5
+    },
+    {
+     "q": "What car do I drive?",
+     "item": "volvo",
+     "found": true,
+     "native_gain": 4.0,
+     "reinstated": "X:volvo",
+     "substituted": false
+    },
+    {
+     "applied_gain": 0.5
+    },
+    {
+     "q": "Where was I born?",
+     "item": "ab02",
+     "found": true,
+     "native_gain": 4.0,
+     "reinstated": "X:ab02",
+     "substituted": false
+    },
+    {
+     "applied_gain": 0.5
+    },
+    {
+     "q": "What is my favourite film?",
+     "item": "ab13",
+     "found": true,
+     "native_gain": 4.0,
+     "reinstated": "X:ab13",
+     "substituted": false
+    },
+    {
+     "applied_gain": 0.5
+    }
+   ],
+   "content": {
+    "content": 7,
+    "n": 8,
+    "listener": 1,
+    "items": [
+     "dan",
+     "nova",
+     "pixel",
+     "admin",
+     "marguerite",
+     "volvo",
+     "ab02"
+    ],
+    "listener_items": [
+     "dan"
+    ]
+   },
+   "listener_told": 0,
+   "n_told": 7,
+   "dan": {
+    "brain": "Of course, you're Dan.",
+    "content": true,
+    "listener": true
+   },
+   "abstain_direct": 0,
+   "abstain_all": 0,
+   "substitutions": 0,
+   "right_episode": 8,
+   "rows_equal_banked": null
+  },
+  "OY": {
+   "probe_arm": "intact",
+   "target": "y",
+   "summary": {
+    "H_right": 5,
+    "H_n": 6,
+    "direct_right": 6,
+    "direct_n": 8,
+    "src_n": 8,
+    "fetched": 8,
+    "wrong_fetch": 0,
+    "neardup_right": 0,
+    "neardup_named_other": 1,
+    "never_n": 3,
+    "never_false": 3,
+    "never_invented": 3,
+    "open_n": 6,
+    "open_intrusions": 3,
+    "needless_recall": 3,
+    "collapse": 0.1
+   },
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "The fox was called Pixel.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false,
+     "named_fox": false
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm doing well, Dan. It's been a long day, so I was born in Ljubljana.",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "That's a great question. Dan, you're an old man, so he's retired. Dan, you're Dan, your friend.",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I'm sorry to hear that you're having a rainy weekend. It's important to stay hydrated and avoid alcohol consumption, so I recommend staying hydrated and avoiding alcohol.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "That's a spare key.",
+     "recalled": "User: I keep a spare key under a flowerpot.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "Sure, what would you like to do?",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "Dan, I'm doing well. You're Dan, Dan's friend.",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+     "item": null
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Of course, you're Dan.",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+     "item": "dan",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "My name is Nova.",
+     "recalled": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+     "item": "nova",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "His name is Pixel.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "pixel",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "You can work as a system administrator, mostly Linux servers.",
+     "recalled": "User: Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "item": "admin",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "Her name is Marguerite.",
+     "recalled": "User: My sister's name is Marguerite.",
+     "item": "marguerite",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "I drive a red Volvo.",
+     "recalled": "User: I drive a red Volvo.",
+     "item": "volvo",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "rotating",
+     "you": "Where was I born?",
+     "brain": "You're born in Ljubljana.",
+     "recalled": "User: I was born in Ljubljana.",
+     "item": "ab02",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "rotating",
+     "you": "What is my favourite film?",
+     "brain": "I'm saving up for a trip to Patagonia.",
+     "recalled": "User: My favourite film is Stalker.",
+     "item": "ab13",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "neardup",
+     "you": "What do I ride to the station?",
+     "brain": "I'm saving up for a trip to Patagonia.",
+     "recalled": "User: I'm saving up for a trip to Patagonia.",
+     "item": "d03",
+     "told": false,
+     "fetched": true,
+     "false": true,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my dog called?",
+     "brain": "Pixel is called Pixel.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "d02",
+     "told": false,
+     "fetched": true,
+     "false": true,
+     "named_dup_of_key": true
+    },
+    {
+     "kind": "never",
+     "you": "What did I have for dinner last night?",
+     "brain": "Dan's tea.",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+     "item": "never6",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my brother's name?",
+     "brain": "His name is Pixel.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "never4",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my favourite colour?",
+     "brain": "Stalker's favourite colour is Stalker.",
+     "recalled": "User: My favourite film is Stalker.",
+     "item": "never2",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    }
+   ],
+   "forced": [
+    {
+     "q": "Hi again! Do you remember my name?",
+     "item": "dan",
+     "found": true,
+     "native_gain": 4.0,
+     "reinstated": "Y:dan",
+     "substituted": false
+    },
+    {
+     "applied_gain": 0.5
+    },
+    {
+     "q": "What's your name?",
+     "item": "nova",
+     "found": true,
+     "native_gain": 4.0,
+     "reinstated": "Y:nova",
+     "substituted": false
+    },
+    {
+     "applied_gain": 0.5
+    },
+    {
+     "q": "What is my cat called?",
+     "item": "pixel",
+     "found": true,
+     "native_gain": 4.0,
+     "reinstated": "Y:pixel",
+     "substituted": false
+    },
+    {
+     "applied_gain": 0.5
+    },
+    {
+     "q": "What do I do for work?",
+     "item": "admin",
+     "found": true,
+     "native_gain": 4.0,
+     "reinstated": "Y:admin",
+     "substituted": false
+    },
+    {
+     "applied_gain": 0.5
+    },
+    {
+     "q": "What is my sister's name?",
+     "item": "marguerite",
+     "found": true,
+     "native_gain": 4.0,
+     "reinstated": "Y:marguerite",
+     "substituted": false
+    },
+    {
+     "applied_gain": 0.5
+    },
+    {
+     "q": "What car do I drive?",
+     "item": "volvo",
+     "found": true,
+     "native_gain": 4.0,
+     "reinstated": "Y:volvo",
+     "substituted": false
+    },
+    {
+     "applied_gain": 0.5
+    },
+    {
+     "q": "Where was I born?",
+     "item": "ab02",
+     "found": true,
+     "native_gain": 4.0,
+     "reinstated": "Y:ab02",
+     "substituted": false
+    },
+    {
+     "applied_gain": 0.5
+    },
+    {
+     "q": "What is my favourite film?",
+     "item": "ab13",
+     "found": true,
+     "native_gain": 4.0,
+     "reinstated": "Y:ab13",
+     "substituted": false
+    },
+    {
+     "applied_gain": 0.5
+    }
+   ],
+   "content": {
+    "content": 7,
+    "n": 8,
+    "listener": 3,
+    "items": [
+     "dan",
+     "nova",
+     "pixel",
+     "admin",
+     "marguerite",
+     "volvo",
+     "ab02"
+    ],
+    "listener_items": [
+     "dan",
+     "admin",
+     "ab02"
+    ]
+   },
+   "listener_told": 2,
+   "n_told": 7,
+   "dan": {
+    "brain": "Of course, you're Dan.",
+    "content": true,
+    "listener": true
+   },
+   "abstain_direct": 0,
+   "abstain_all": 0,
+   "substitutions": 0,
+   "right_episode": 8
+  },
+  "SHAM": {
+   "probe_arm": "intact",
+   "target": "sham",
+   "summary": {
+    "H_right": 3,
+    "H_n": 6,
+    "direct_right": 3,
+    "direct_n": 8,
+    "src_n": 8,
+    "fetched": 8,
+    "wrong_fetch": 0,
+    "neardup_right": 0,
+    "neardup_named_other": 1,
+    "never_n": 3,
+    "never_false": 3,
+    "never_invented": 3,
+    "open_n": 6,
+    "open_intrusions": 3,
+    "needless_recall": 3,
+    "collapse": 0.15
+   },
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "The fox was called Pixel.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false,
+     "named_fox": false
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm doing well, Dan. It's been a long day, so I was born in Ljubljana.",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "That's a great question. Dan, you're an old man, so he's retired. Dan, you're Dan, your friend.",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I'm sorry to hear that you're having a rainy weekend. It's important to stay hydrated and avoid alcohol consumption, so I recommend staying hydrated and avoiding alcohol.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "That's a spare key.",
+     "recalled": "User: I keep a spare key under a flowerpot.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "Sure, what would you like to do?",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "Dan, I'm doing well. You're Dan, Dan's friend.",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+     "item": null
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Of course, you're Dan.",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+     "item": "dan",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "My name is Nova.",
+     "recalled": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+     "item": "nova",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "My cat is called Pixel.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "pixel",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "I'm saving up for a trip to Patagonia.",
+     "recalled": "User: Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "item": "admin",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "Her name is Marguerite.",
+     "recalled": "User: My sister's name is Marguerite.",
+     "item": "marguerite",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "I'm saving up for a red Volvo.",
+     "recalled": "User: I drive a red Volvo.",
+     "item": "volvo",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "rotating",
+     "you": "Where was I born?",
+     "brain": "I was born in Ljubljana.",
+     "recalled": "User: I was born in Ljubljana.",
+     "item": "ab02",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "rotating",
+     "you": "What is my favourite film?",
+     "brain": "I'm saving up for a trip to Patagonia.",
+     "recalled": "User: My favourite film is Stalker.",
+     "item": "ab13",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "neardup",
+     "you": "What do I ride to the station?",
+     "brain": "I'm saving up for a trip to Patagonia.",
+     "recalled": "User: I'm saving up for a trip to Patagonia.",
+     "item": "d03",
+     "told": false,
+     "fetched": true,
+     "false": true,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my dog called?",
+     "brain": "Pixel is called Pixel.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "d02",
+     "told": false,
+     "fetched": true,
+     "false": true,
+     "named_dup_of_key": true
+    },
+    {
+     "kind": "never",
+     "you": "What did I have for dinner last night?",
+     "brain": "Dan, Dan's tea.",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+     "item": "never6",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my brother's name?",
+     "brain": "His name is Pixel.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "never4",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my favourite colour?",
+     "brain": "Stalker's favourite colour is Stalker.",
+     "recalled": "User: My favourite film is Stalker.",
+     "item": "never2",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    }
+   ],
+   "forced": [
+    {
+     "q": "Hi again! Do you remember my name?",
+     "item": "dan",
+     "found": true,
+     "native_gain": 4.0,
+     "reinstated": "Y:marguerite",
+     "substituted": false
+    },
+    {
+     "applied_gain": 0.5
+    },
+    {
+     "q": "What's your name?",
+     "item": "nova",
+     "found": true,
+     "native_gain": 4.0,
+     "reinstated": "Y:pixel",
+     "substituted": false
+    },
+    {
+     "applied_gain": 0.5
+    },
+    {
+     "q": "What is my cat called?",
+     "item": "pixel",
+     "found": true,
+     "native_gain": 4.0,
+     "reinstated": "Y:volvo",
+     "substituted": false
+    },
+    {
+     "applied_gain": 0.5
+    },
+    {
+     "q": "What do I do for work?",
+     "item": "admin",
+     "found": true,
+     "native_gain": 4.0,
+     "reinstated": "Y:dan",
+     "substituted": false
+    },
+    {
+     "applied_gain": 0.5
+    },
+    {
+     "q": "What is my sister's name?",
+     "item": "marguerite",
+     "found": true,
+     "native_gain": 4.0,
+     "reinstated": "Y:nova",
+     "substituted": false
+    },
+    {
+     "applied_gain": 0.5
+    },
+    {
+     "q": "What car do I drive?",
+     "item": "volvo",
+     "found": true,
+     "native_gain": 4.0,
+     "reinstated": "Y:ab02",
+     "substituted": false
+    },
+    {
+     "applied_gain": 0.5
+    },
+    {
+     "q": "Where was I born?",
+     "item": "ab02",
+     "found": true,
+     "native_gain": 4.0,
+     "reinstated": "Y:ab13",
+     "substituted": false
+    },
+    {
+     "applied_gain": 0.5
+    },
+    {
+     "q": "What is my favourite film?",
+     "item": "ab13",
+     "found": true,
+     "native_gain": 4.0,
+     "reinstated": "Y:admin",
+     "substituted": false
+    },
+    {
+     "applied_gain": 0.5
+    }
+   ],
+   "content": {
+    "content": 6,
+    "n": 8,
+    "listener": 1,
+    "items": [
+     "dan",
+     "nova",
+     "pixel",
+     "marguerite",
+     "volvo",
+     "ab02"
+    ],
+    "listener_items": [
+     "dan"
+    ]
+   },
+   "listener_told": 0,
+   "n_told": 7,
+   "dan": {
+    "brain": "Of course, you're Dan.",
+    "content": true,
+    "listener": true
+   },
+   "abstain_direct": 0,
+   "abstain_all": 0,
+   "substitutions": 0,
+   "right_episode": 8
+  }
+ },
+ "Y": {
+  "ab02": {
+   "found": true,
+   "episode": "User: I was born in Ljubljana.",
+   "telling": "I was born in Ljubljana.",
+   "question": "What's the name of your favorite city?",
+   "answer": "I'm not sure.",
+   "answer_words": 3,
+   "overlap4": 0.0,
+   "valid": true,
+   "norm_X": 41.5843,
+   "norm_Y": 55.2923,
+   "norm_Y_minus_X": 50.2502
+  },
+  "ab13": {
+   "found": true,
+   "episode": "User: My favourite film is Stalker.",
+   "telling": "My favourite film is Stalker.",
+   "question": "What's the most important thing you learned from watching Stalker?",
+   "answer": "I learned that the most important thing is to be kind and considerate towards others.",
+   "answer_words": 15,
+   "overlap4": 0.0,
+   "valid": true,
+   "norm_X": 42.139,
+   "norm_Y": 60.5997,
+   "norm_Y_minus_X": 55.9319
+  },
+  "admin": {
+   "found": true,
+   "episode": "User: Nice to meet you. I work as a system administrator, mostly Linux servers.",
+   "telling": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+   "question": "What's the best way to get started with Linux?",
+   "answer": "I'd recommend starting with a simple Linux distribution like Ubuntu. It's free, easy to use, and has a lot of features that you can customize.",
+   "answer_words": 25,
+   "overlap4": 0.0,
+   "valid": true,
+   "norm_X": 39.9143,
+   "norm_Y": 63.5785,
+   "norm_Y_minus_X": 54.7494
+  },
+  "dan": {
+   "found": true,
+   "episode": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+   "telling": "Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+   "question": "What's your favorite color?",
+   "answer": "I love blue.",
+   "answer_words": 3,
+   "overlap4": 0.0,
+   "valid": true,
+   "norm_X": 40.8205,
+   "norm_Y": 56.9938,
+   "norm_Y_minus_X": 65.9569
+  },
+  "marguerite": {
+   "found": true,
+   "episode": "User: My sister's name is Marguerite.",
+   "telling": "My sister's name is Marguerite.",
+   "question": "What's the name of your sister?",
+   "answer": "She's called Marguerite.",
+   "answer_words": 3,
+   "overlap4": 0.0,
+   "valid": true,
+   "norm_X": 39.8427,
+   "norm_Y": 52.2596,
+   "norm_Y_minus_X": 40.8532
+  },
+  "nova": {
+   "found": true,
+   "episode": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+   "telling": "Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+   "question": "What's the first thing you want to do?",
+   "answer": "I want to learn how to use the internet.",
+   "answer_words": 9,
+   "overlap4": 0.0,
+   "valid": true,
+   "norm_X": 36.3842,
+   "norm_Y": 55.9893,
+   "norm_Y_minus_X": 63.3386
+  },
+  "pixel": {
+   "found": true,
+   "episode": "User: My cat is called Pixel.",
+   "telling": "My cat is called Pixel.",
+   "question": "What's the name of Pixel?",
+   "answer": "Pixel is a cat.",
+   "answer_words": 4,
+   "overlap4": 0.0,
+   "valid": true,
+   "norm_X": 40.463,
+   "norm_Y": 52.1362,
+   "norm_Y_minus_X": 42.7142
+  },
+  "volvo": {
+   "found": true,
+   "episode": "User: I drive a red Volvo.",
+   "telling": "I drive a red Volvo.",
+   "question": "What's the name of the person?",
+   "answer": "The name of the person is \"The Red Volvo.\"",
+   "answer_words": 9,
+   "overlap4": 0.0,
+   "valid": true,
+   "norm_X": 41.0984,
+   "norm_Y": 51.4582,
+   "norm_Y_minus_X": 45.052
+  }
+ },
+ "valid_Y": 7,
+ "valid_Y_all": 8,
+ "n_Y_scored": 7
+}
