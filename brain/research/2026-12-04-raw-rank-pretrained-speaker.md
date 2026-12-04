@@ -33,7 +33,13 @@ INSTRUMENT ok: INTACT == banked 20/20 and A0 == the banked consolidated-off rows
   is an upper bound; firing still needs the strength-weighted score over the bar and a raw margin), and without the
   right episode the pretrained speaker has no told content (A0 content 0-2). The listener voice of RVT Stage A appeared
   only with the right episode FORCED.
-- Reading: on these homes native selection is the binding prerequisite: with the slept synapses on, content comes in the
-  user's voice through the adapters whatever is fetched; with them off, content needs the right fetch, which native
-  selection (weighted or raw) delivers on 0-4 of 8. Memory selection (PREREQUISITES: near-duplicate separation, a
-  strength told episodes can reach, paraphrase-robust cue) is the next prerequisite to build, not another voice lever.
+- Skeptic (sonnet, fresh context, lens block): PARTLY. KILL numbers and engagement stand (RAW rows differ from INTACT;
+  instrument 20/20). The causal reading is REFUTED as written: on s10 RAWA0 fetched the right episode natively on 4
+  items (cat, car, cheese, breakfast) and still answered "I don't know" / "[insert name]" (content 0), while the forced
+  fetch at the same gain with the slept synapses off (RVT Stage A F05A0) answered 4/0/5 of 8. So native right fetches are
+  NOT sufficient here; how a natively fetched episode is used in the reply differs from the forced case (candidates, not
+  tested: conversation state carried across the battery's sequential questions, the fetch's own similarity value or
+  strength bump, which episodes the earlier questions fetched). Raw ranking still needs the weighted score over the bar
+  (told episodes at strength 0.45-0.5 fall under it: the diagnostic's GATE class); the right_ep counts include dan/nova.
+- Reading (narrowed): selection is necessary (forced fetch carries the fact), not shown sufficient; the native-vs-forced
+  difference is the next cheap diagnostic, before any selection build.
