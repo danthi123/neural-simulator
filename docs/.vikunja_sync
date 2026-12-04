@@ -538,3 +538,6 @@ Board #279 append: UCD design, smokes (free/foreign lesions self-zero), UCD-alon
 
 ## 2026-12-04  rho out-of-sample
 #279 appended: rho 29/36 vs raw rank 25/36 vs weighted 13/36; next = firing rule without strength weighting.
+
+## 2026-12-04  B* confirm
+#279 appended: 12 fresh lives; registered FAIL (reader miscount of told near-dups), corrected read LEAD; reply-level EXPLORE running.
