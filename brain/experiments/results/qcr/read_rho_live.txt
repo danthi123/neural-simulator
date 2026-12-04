@@ -1,0 +1,26 @@
+# QCR read (live cortex, signal rho); bars fitted on s10: KAPPA_BAR 0.17, KAPPA_MARGIN 0.1
+s10: {'HIT': 3, 'GATE': 1, 'R-LOSS': 1, 'KEY': 1} | weighted winner is a source (instrument: weighted HIT+GATE) 3
+   pixel      GATE   k 0.02 m 0.00 'My cat is called Pixel.'
+   admin      KEY    k 0.17 m 0.01 'You work as a a dentist.'
+   marguerite R-LOSS k 0.14 m 0.07 "My sister's name is Philippa."
+   volvo      HIT    k 0.20 m 0.17 'You drive a red Volo.'
+   ab09       HIT    k 0.31 m 0.18 'My favourite cheese is mancheo.'
+   f01        HIT    k 0.69 m 0.54 'You had porridgeo.'
+s11: {'HIT': 1, 'GATE': 2, 'R-LOSS': 2, 'KEY': 1} | weighted winner is a source (instrument: weighted HIT+GATE) 1
+   pixel      R-LOSS k 0.72 m 0.32 'In Portuguese, my name is in Portuguese.'
+   admin      KEY    k 0.09 m 0.04 'You run a bakery on the corner finally got fresh bread'
+   marguerite GATE   k 0.71 m 0.05 'Marguerite.'
+   volvo      GATE   k 0.06 m 0.01 'You drive a red Volvo.'
+   ab15       R-LOSS k 0.02 m 0.00 'I run along the canal every Sunday morning.'
+   e07        HIT    k 0.25 m 0.12 'I spoke to a woman named Oluwaseun.'
+s12: {'HIT': 3, 'GATE': 1, 'R-LOSS': 1, 'KEY': 1} | weighted winner is a source (instrument: weighted HIT+GATE) 1
+   pixel      HIT    k 0.24 m 0.23 'My cat is Pixel.'
+   admin      KEY    k 0.04 m 0.00 'You work as a system administrator, mostly Linux server'
+   marguerite HIT    k 0.50 m 0.48 "Marguerite's name is Marguerite."
+   volvo      GATE   k 0.06 m 0.04 'You drive a red Volvo.'
+   ab02       R-LOSS k 0.02 m 0.00 'You were born in Ljubljanjan.'
+   e07        HIT    k 0.95 m 0.85 'You spoke to a woman named Oluwaseun.'
+
+POOLED told rows: {'HIT': 7, 'GATE': 4, 'R-LOSS': 4, 'KEY': 3}; source wins kappa on 11/15 in-set rows; current weighted hits kept 4/5; s11+s12 HIT 4/12; permanent-episode winners on told rows 0; same-class wrong winners on name/pet rows 2/6; AUROC best kappa told vs non-told 0.722
+LEAD False | KILL False -> OUTCOME ANYTHING ELSE (report only)
+(note: 'permanent-episode winners' counts any permanent episode, the Nova line's proxy; the prereg's instrument check is read from the weighted-winner column: it should be HIT + GATE = 5 pooled)

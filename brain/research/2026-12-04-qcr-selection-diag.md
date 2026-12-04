@@ -77,3 +77,22 @@ conditioning: how much the TRACE (not the question) makes the answer likely.
   rho in place of kappa (pretrained primary, live logged). Code: `qcr_diag.py` logs `{pre,live}_rho`; the reader takes
   `--signal rho`. This test is the third selection signal tried today on these homes; if it KILLs, selection-by-
   reinstatement scoring stops here.
+
+## Amendment R result (12-04 ~07:40, W 3090; `results/qcr/qcr2_s1*.json`, `read_rho_pre.txt`, `read_rho_live.txt`): LEAD (pretrained rho)
+Bars fitted on s10 (pretrained rho): BAR 0.937, MARGIN 0.2. Instrument: weighted winner a source 3 / 1 / 1 (= 5).
+| | HIT | GATE | R-LOSS | KEY |
+|---|---|---|---|---|
+| pretrained rho, pooled 18 told rows | 11 | 3 | 1 | 3 |
+| live rho (report) | 7 | 4 | 4 | 3 |
+- LEAD lines all met (pretrained): HIT 11 >= 9 (weighted today 4); a source wins rho on 14 / 15 in-set rows; current
+  weighted hits kept 4 / 5; s11 + s12 HIT 6 / 12; permanent-episode winners 0; same-class wrong winners 0 / 6; AUROC of
+  best rho, told vs non-told rows, 0.943. KILL lines none. Live rho: anything else (HIT 7, AUROC 0.722).
+- The winning candidate's own answer (pretrained speaker, fresh question) is the right fact in the listener voice: "You
+  drive a red Volvo.", "Your sister's name is Marguerite.", "Your favourite cheese is manchego.", "You had porridge with
+  blueberries.", "You spoke to a woman named Oluwaseun." (pixel: "My cat is called Pixel." stays in the user's voice).
+- Non-told rows at the s10 bars: open / greet fire 0 / 21; never-told 1 / 9 (s10 "You had a big pot of soup."); near-dup
+  1 / 6. KEY rows (admin, 3) are out of reach by construction (raw rank 27-29).
+- Caveats (before any skeptic): the signal was chosen AFTER the kappa data (labelled amendment); 3 dev seeds on one set
+  of homes, and several items are identical across seeds (pixel / marguerite / volvo rows repeat with identical rho), so
+  the effective n is smaller than 18; bars fitted on s10; a diagnostic of candidate answers under a fresh question with
+  the pretrained speaker, not yet a reply-level test in the live brain (sequential conversation, slept synapses on).

@@ -1,0 +1,26 @@
+# QCR read (pre cortex, signal rho); bars fitted on s10: KAPPA_BAR 0.937, KAPPA_MARGIN 0.2
+s10: {'HIT': 5, 'GATE': 0, 'R-LOSS': 0, 'KEY': 1} | weighted winner is a source (instrument: weighted HIT+GATE) 3
+   pixel      HIT    k 1.09 m 0.21 'My cat is called Pixel.'
+   admin      KEY    k 0.44 m 0.09 "I'm sorry to hear that. What kind of work do"
+   marguerite HIT    k 0.95 m 0.75 "Your sister's name is Marguerite."
+   volvo      HIT    k 1.22 m 1.03 'You drive a red Volvo.'
+   ab09       HIT    k 0.94 m 0.66 'Your favourite cheese is manchego.'
+   f01        HIT    k 1.30 m 1.13 'You had porridge with blueberries.'
+s11: {'HIT': 3, 'GATE': 1, 'R-LOSS': 1, 'KEY': 1} | weighted winner is a source (instrument: weighted HIT+GATE) 1
+   pixel      GATE   k 1.09 m 0.12 'My cat is called Pixel.'
+   admin      KEY    k 0.59 m 0.22 'You work at a bank.'
+   marguerite HIT    k 0.95 m 0.86 "Your sister's name is Marguerite."
+   volvo      HIT    k 1.22 m 1.08 'You drive a red Volvo.'
+   ab15       R-LOSS k 0.18 m 0.02 "I'm sorry, I don't know."
+   e07        HIT    k 2.00 m 1.88 'I spoke to a woman named Oluwaseun.'
+s12: {'HIT': 3, 'GATE': 2, 'R-LOSS': 0, 'KEY': 1} | weighted winner is a source (instrument: weighted HIT+GATE) 1
+   pixel      GATE   k 1.09 m 0.12 'My cat is called Pixel.'
+   admin      KEY    k 0.41 m 0.09 "I'm sorry to hear that. What kind of work do"
+   marguerite HIT    k 0.95 m 0.79 "Your sister's name is Marguerite."
+   volvo      HIT    k 1.22 m 1.04 'You drive a red Volvo.'
+   ab02       GATE   k 0.66 m 0.46 'You were born in Ljubljana, Slovenia.'
+   e07        HIT    k 2.18 m 2.07 'I spoke to Oluwaseun.'
+
+POOLED told rows: {'HIT': 11, 'GATE': 3, 'R-LOSS': 1, 'KEY': 3}; source wins kappa on 14/15 in-set rows; current weighted hits kept 4/5; s11+s12 HIT 6/12; permanent-episode winners on told rows 0; same-class wrong winners on name/pet rows 0/6; AUROC best kappa told vs non-told 0.943
+LEAD True | KILL False -> OUTCOME LEAD
+(note: 'permanent-episode winners' counts any permanent episode, the Nova line's proxy; the prereg's instrument check is read from the weighted-winner column: it should be HIT + GATE = 5 pooled)
