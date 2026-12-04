@@ -1,0 +1,1 @@
+POOLED content / listener / abstentions: {'I': [69, 20, 0], 'V': [78, 35, 0], 'F': [52, 27, 0]}
