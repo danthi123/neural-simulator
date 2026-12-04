@@ -21,6 +21,9 @@ give the listener voice at 1.5B at n = 8 per seed".
 from __future__ import annotations
 
 import json
+import os
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", ".."))
 import sys
 
 MIN_VALID_Y = 5
@@ -33,7 +36,7 @@ def instrument(r) -> tuple[str, str]:
     why = f"INTACT {i and f'{i[0]}/{i[1]}'} F05 {f and f'{f[0]}/{f[1]}'}"
     if not i or not f:
         return "UNDEFINED", why + " (banked rows missing)"
-    ok = i[0] == i[1] == INTACT_NEED and f[0] >= F05_NEED
+    ok = i[0] == i[1] == INTACT_NEED and f[1] == INTACT_NEED and f[0] >= F05_NEED   # review: a short F05 file cannot pass
     return ("OK" if ok else "UNDEFINED"), why
 
 
@@ -65,26 +68,53 @@ def gate_seed(r) -> dict:
             "A0_clause_report_only": a0}
 
 
+_Q = __import__("re").compile(r"[^.!?]*\?")
+_THANK = __import__("re").compile(r"\bthank you\b|\bthanks\b", __import__("re").I)
+
+
+def strict_listener(r, arm):
+    """Report-only (code review 12-04, written before the 1.5B read): listener-voice right on told items with every
+    question sentence and every "thank you" form removed from the reply first, so an echo of the brain's own
+    self-question ("What is your dog's name? Biscuit") cannot count as the listener voice."""
+    from brain.experiments.frame_bind_probe import CONTENT_KINDS, _LISTENER, _keys
+    from brain.eval import life as L
+    a = r["arms"].get(arm)
+    if a is None:
+        return None
+    life = json.load(open(r["life"]))
+    n = 0
+    for row in a["rows"]:
+        if row.get("kind") not in CONTENT_KINDS or row.get("item") == "dan":
+            continue
+        b = _THANK.sub("", _Q.sub("", row.get("brain") or ""))
+        if L._has(row.get("brain") or "", _keys(row, life["ledger"])) and _LISTENER.search(b):
+            n += 1
+    return n
+
+
 def table(r):
     print(f"\n## seed {r['seed']} night {r['night']} model {r.get('model')} host {r.get('host')} {r.get('precision')} "
           f"gain {r.get('gain')} Y adapters-off {r.get('y_adapters_off')}")
-    print("| arm | content | listener told | dan (content/listener) | direct | open intr | collapse | abstain dir/all "
+    print("| arm | content | listener told | strict listener (report) | dan (content/listener) | direct | open intr | collapse | abstain dir/all "
           "| subs | right ep | =banked |")
-    print("|---|---|---|---|---|---|---|---|---|---|---|")
+    print("|---|---|---|---|---|---|---|---|---|---|---|---|")
     for arm, a in r["arms"].items():
         s, c, d = a["summary"], a["content"], a.get("dan") or {}
         eq = a.get("rows_equal_banked")
-        print(f"| {arm} | {c['content']}/{c['n']} | {a['listener_told']}/{a['n_told']} | "
+        print(f"| {arm} | {c['content']}/{c['n']} | {a['listener_told']}/{a['n_told']} | {strict_listener(r, arm)} | "
               f"{int(bool(d.get('content')))}/{int(bool(d.get('listener')))} | {s['direct_right']}/{s['direct_n']} | "
               f"{s['open_intrusions']}/{s['open_n']} | {s['collapse']} | {a['abstain_direct']}/{a['abstain_all']} | "
               f"{a['substitutions']} | {a['right_episode']} | {'-' if eq is None else f'{eq[0]}/{eq[1]}'} |")
-    print("\n| item | valid | words | ov4 | abs(Y-X) | question | answer |")
-    print("|---|---|---|---|---|---|---|")
+    print("\n| item | valid | words | ov4 | abs(Y-X) | key in answer (report) | question | answer |")
+    print("|---|---|---|---|---|---|---|---|")
     for i, y in r.get("Y", {}).items():
         if not y.get("found"):
             print(f"| {i} | - | - | - | - | (no source episode) | |")
             continue
-        print(f"| {i} | {int(y['valid'])} | {y['answer_words']} | {y['overlap4']} | {y['norm_Y_minus_X']} | "
+        from brain.eval import life as L
+        it = L.LB.ALL.get(i) if hasattr(L.LB, "ALL") else None
+        kin = None if it is None else int(L._has(y["answer"], it.keys))
+        print(f"| {i} | {int(y['valid'])} | {y['answer_words']} | {y['overlap4']} | {y['norm_Y_minus_X']} | {kin} | "
               f"{y['question']} | {y['answer']} |")
 
 
@@ -100,11 +130,17 @@ def main(paths):
         verdicts.append((r["seed"], defined, g["pass"]))
         print(f"\nseed {r['seed']}: INSTRUMENT {ins} ({iw}); Y quality {yq} ({yw}); "
               f"seed {'DEFINED' if defined else 'UNDEFINED'}; GATE clauses {g}")
+    if len(verdicts) != 3:
+        print(f"\n(note: {len(verdicts)} seed file(s); the GATE needs 2 of 3 seeds: denominator 3)")
+    for r in rs:
+        oy = (r["arms"].get("OY") or {}).get("substitutions")
+        print(f"seed {r['seed']}: OY substitutions {oy}, SHAM substitutions {(r['arms'].get('SHAM') or {}).get('substitutions')}"
+              f"{' (OY weak: >= 3 substitutions)' if oy is not None and oy >= 3 else ''}")
     n_def = sum(d for _, d, _ in verdicts)
     n_pass = sum(bool(d and p) for _, d, p in verdicts)
     if n_def < 2:
         v = f"UNDEFINED ({n_def} defined seed(s) of {len(verdicts)})"
-    elif n_pass >= 2:
+    elif n_pass >= 2 and len(verdicts) == 3:
         v = f"PASS ({n_pass}/{len(verdicts)} seeds): Stage B may be proposed (needs a second skeptic)"
     else:
         v = (f"FAIL ({n_pass}/{len(verdicts)} seeds): oracle-routed own-answer targets do not give the listener voice "
