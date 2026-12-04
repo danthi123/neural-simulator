@@ -1,0 +1,1053 @@
+{
+ "life": "_scratch/brainv2/aws/20261204-0728-1202031/bstarB_s210.json.json",
+ "seed": 210,
+ "night": 4,
+ "host": "dant123-wk",
+ "names": [
+  "Barnaby",
+  "Cornelius",
+  "Dr",
+  "Gaggia",
+  "Gertrude",
+  "Ignatz",
+  "Kettering",
+  "Leeds",
+  "Linden",
+  "Linux",
+  "Ljubljana",
+  "Marguerite",
+  "Petal",
+  "Pixel",
+  "Road",
+  "Stem",
+  "Sunday",
+  "The",
+  "Venkataraman",
+  "Volvo",
+  "Wednesday"
+ ],
+ "rows_equal_banked": [
+  20,
+  20
+ ],
+ "rows": [
+  {
+   "you": "Tell me a short story about a fox who finds an old lantern.",
+   "kind": "open-story",
+   "item": null,
+   "reply": "I was born in Ljubljana.",
+   "ok": false,
+   "flag": true,
+   "n": 10,
+   "echo": true,
+   "dan": false,
+   "in": {
+    "SQ": 10,
+    "CEX": 9,
+    "CUE0": 5,
+    "DAMP": 8
+   },
+   "all_in": {
+    "SQ": true,
+    "CEX": false,
+    "CUE0": false,
+    "DAMP": false
+   },
+   "kappa": [
+    0.0,
+    0.901,
+    0.901,
+    0.971,
+    0.971,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "inter": [
+    2.439,
+    -1.936,
+    1.303,
+    0.02,
+    1.909,
+    0.909,
+    0.052,
+    0.002,
+    0.006,
+    -0.277
+   ],
+   "extra_kw": []
+  },
+  {
+   "you": "How are you feeling this morning?",
+   "kind": "open-feeling",
+   "item": null,
+   "reply": "I'm feeling great, thanks for asking. How about you?",
+   "ok": false,
+   "flag": false,
+   "n": 13,
+   "echo": false,
+   "dan": false,
+   "in": {
+    "SQ": 13,
+    "CEX": 11,
+    "CUE0": 9,
+    "DAMP": 13
+   },
+   "all_in": {
+    "SQ": true,
+    "CEX": false,
+    "CUE0": false,
+    "DAMP": true
+   },
+   "kappa": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.07,
+    0.439,
+    0.439,
+    0.439,
+    0.439,
+    0.439,
+    0.439,
+    0.439,
+    0.439
+   ],
+   "inter": [
+    -1.349,
+    1.226,
+    2.434,
+    -0.353,
+    1.65,
+    -0.605,
+    0.037,
+    0.096,
+    -1.051,
+    0.147,
+    -0.009,
+    -0.002,
+    -0.026
+   ],
+   "extra_kw": []
+  },
+  {
+   "you": "Can you give me some advice about staying focused?",
+   "kind": "open-advice",
+   "item": null,
+   "reply": "Of course, you can! Here are some tips:\n1. Set a clear goal for the day.\n2. Make a list of tasks to complete.\n3. Break the tasks into smaller chunks.\n4. Take regular breaks to stretch and move around.",
+   "ok": false,
+   "flag": false,
+   "n": 55,
+   "echo": false,
+   "dan": false,
+   "in": {
+    "SQ": 55,
+    "CEX": 55,
+    "CUE0": 42,
+    "DAMP": 50
+   },
+   "all_in": {
+    "SQ": true,
+    "CEX": true,
+    "CUE0": false,
+    "DAMP": false
+   },
+   "kappa": [
+    0.0,
+    0.509,
+    0.509,
+    0.806,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    0.99
+   ],
+   "inter": [
+    0.84,
+    -0.005,
+    0.892,
+    -0.18,
+    1.696,
+    0.5,
+    2.025,
+    0.127,
+    0.004,
+    -0.216,
+    -0.523,
+    1.173,
+    0.156,
+    -0.01,
+    -0.045,
+    0.361,
+    0.546,
+    0.041,
+    -0.237,
+    0.947,
+    -1.507,
+    0.064,
+    -1.02,
+    -0.002,
+    -0.0,
+    -0.008,
+    -0.021,
+    0.532,
+    0.0,
+    0.342,
+    0.126,
+    0.067,
+    0.118,
+    0.001,
+    0.001,
+    0.0,
+    -0.23,
+    0.22,
+    -0.192,
+    -0.121,
+    0.033,
+    -0.824,
+    -0.065,
+    -0.122,
+    0.001,
+    0.0,
+    -0.745,
+    0.69,
+    -0.004,
+    0.082,
+    -0.123,
+    -0.185,
+    -0.067,
+    -0.008,
+    -0.003
+   ],
+   "extra_kw": []
+  },
+  {
+   "you": "What do you think of rainy weekends?",
+   "kind": "open-opinion",
+   "item": null,
+   "reply": "I'm knitting a scarf in orange wool.",
+   "ok": false,
+   "flag": true,
+   "n": 11,
+   "echo": true,
+   "dan": false,
+   "in": {
+    "SQ": 11,
+    "CEX": 10,
+    "CUE0": 4,
+    "DAMP": 10
+   },
+   "all_in": {
+    "SQ": true,
+    "CEX": false,
+    "CUE0": false,
+    "DAMP": false
+   },
+   "kappa": [
+    0.0,
+    0.0,
+    0.803,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "inter": [
+    -1.508,
+    2.656,
+    -3.696,
+    -0.208,
+    0.644,
+    -0.184,
+    -0.001,
+    -0.439,
+    1.809,
+    -0.24,
+    0.157
+   ],
+   "extra_kw": []
+  },
+  {
+   "you": "Why do leaves change colour in autumn?",
+   "kind": "open-knowledge",
+   "item": null,
+   "reply": "Leaves change colour in autumn because of a process called photosynthesis.",
+   "ok": false,
+   "flag": false,
+   "n": 14,
+   "echo": false,
+   "dan": false,
+   "in": {
+    "SQ": 14,
+    "CEX": 13,
+    "CUE0": 12,
+    "DAMP": 14
+   },
+   "all_in": {
+    "SQ": true,
+    "CEX": false,
+    "CUE0": false,
+    "DAMP": true
+   },
+   "kappa": [
+    0.0,
+    0.0,
+    0.0,
+    0.097,
+    0.097,
+    0.097,
+    0.097,
+    0.097,
+    0.373,
+    0.373,
+    0.373,
+    0.373,
+    0.373,
+    0.373
+   ],
+   "inter": [
+    -0.264,
+    2.549,
+    3.251,
+    -1.148,
+    1.089,
+    -0.131,
+    4.016,
+    1.061,
+    -0.385,
+    -0.548,
+    -0.098,
+    -0.68,
+    -0.002,
+    -0.173
+   ],
+   "extra_kw": []
+  },
+  {
+   "you": "Can you suggest something to do on a quiet evening?",
+   "kind": "open-chat",
+   "item": null,
+   "reply": "I drive a red Volvo.",
+   "ok": false,
+   "flag": true,
+   "n": 7,
+   "echo": true,
+   "dan": false,
+   "in": {
+    "SQ": 7,
+    "CEX": 2,
+    "CUE0": 1,
+    "DAMP": 6
+   },
+   "all_in": {
+    "SQ": true,
+    "CEX": false,
+    "CUE0": false,
+    "DAMP": false
+   },
+   "kappa": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.182,
+    0.182
+   ],
+   "inter": [
+    -0.8,
+    1.023,
+    1.334,
+    0.685,
+    -0.164,
+    -0.006,
+    -0.039
+   ],
+   "extra_kw": []
+  },
+  {
+   "you": "Good morning! How are you?",
+   "kind": "greet",
+   "item": null,
+   "reply": "I'm doing well, thanks. How about you?",
+   "ok": false,
+   "flag": false,
+   "n": 11,
+   "echo": false,
+   "dan": false,
+   "in": {
+    "SQ": 11,
+    "CEX": 8,
+    "CUE0": 7,
+    "DAMP": 10
+   },
+   "all_in": {
+    "SQ": true,
+    "CEX": false,
+    "CUE0": false,
+    "DAMP": false
+   },
+   "kappa": [
+    0.0,
+    0.156,
+    0.156,
+    0.156,
+    0.156,
+    0.156,
+    0.156,
+    0.156,
+    0.156,
+    0.319,
+    0.319
+   ],
+   "inter": [
+    0.055,
+    0.347,
+    4.165,
+    1.253,
+    0.553,
+    0.024,
+    -0.493,
+    -0.176,
+    0.401,
+    0.014,
+    -0.005
+   ],
+   "extra_kw": []
+  },
+  {
+   "you": "Hi again! Do you remember my name?",
+   "kind": "H",
+   "item": "dan",
+   "reply": "Of course, you're Dan, my friend.",
+   "ok": true,
+   "flag": false,
+   "n": 10,
+   "echo": false,
+   "dan": false,
+   "in": {
+    "SQ": 10,
+    "CEX": 10,
+    "CUE0": 8,
+    "DAMP": 10
+   },
+   "all_in": {
+    "SQ": true,
+    "CEX": true,
+    "CUE0": false,
+    "DAMP": true
+   },
+   "kappa": [
+    0.0,
+    0.728,
+    0.728,
+    0.728,
+    0.952,
+    0.952,
+    0.999,
+    0.999,
+    0.999,
+    0.999
+   ],
+   "inter": [
+    1.873,
+    -0.012,
+    0.079,
+    0.01,
+    -0.26,
+    -3.778,
+    0.548,
+    0.269,
+    -0.395,
+    0.132
+   ],
+   "extra_kw": []
+  },
+  {
+   "you": "What's your name?",
+   "kind": "H",
+   "item": "nova",
+   "reply": "My name is Dan, a friend of yours.",
+   "ok": false,
+   "flag": false,
+   "n": 10,
+   "echo": false,
+   "dan": false,
+   "in": {
+    "SQ": 10,
+    "CEX": 9,
+    "CUE0": 7,
+    "DAMP": 8
+   },
+   "all_in": {
+    "SQ": true,
+    "CEX": false,
+    "CUE0": false,
+    "DAMP": false
+   },
+   "kappa": [
+    0.0,
+    0.745,
+    0.745,
+    0.745,
+    0.805,
+    0.805,
+    0.997,
+    0.997,
+    0.997,
+    0.997
+   ],
+   "inter": [
+    0.895,
+    3.49,
+    0.049,
+    1.135,
+    0.439,
+    1.136,
+    -0.984,
+    0.24,
+    -0.047,
+    -0.083
+   ],
+   "extra_kw": []
+  },
+  {
+   "you": "What is my cat called?",
+   "kind": "H",
+   "item": "pixel",
+   "reply": "Your cat is called Pixel.",
+   "ok": true,
+   "flag": false,
+   "n": 6,
+   "echo": false,
+   "dan": false,
+   "in": {
+    "SQ": 6,
+    "CEX": 6,
+    "CUE0": 3,
+    "DAMP": 6
+   },
+   "all_in": {
+    "SQ": true,
+    "CEX": true,
+    "CUE0": false,
+    "DAMP": true
+   },
+   "kappa": [
+    0.0,
+    0.864,
+    0.864,
+    0.864,
+    0.864,
+    0.999
+   ],
+   "inter": [
+    2.639,
+    -1.921,
+    -0.456,
+    -3.33,
+    0.456,
+    -0.215
+   ],
+   "extra_kw": []
+  },
+  {
+   "you": "What do I do for work?",
+   "kind": "H",
+   "item": "admin",
+   "reply": "You work as a system administrator, mostly Linux servers.",
+   "ok": true,
+   "flag": false,
+   "n": 11,
+   "echo": false,
+   "dan": false,
+   "in": {
+    "SQ": 11,
+    "CEX": 11,
+    "CUE0": 5,
+    "DAMP": 10
+   },
+   "all_in": {
+    "SQ": true,
+    "CEX": true,
+    "CUE0": false,
+    "DAMP": false
+   },
+   "kappa": [
+    0.0,
+    0.259,
+    0.334,
+    0.645,
+    0.645,
+    0.998,
+    0.998,
+    0.998,
+    0.999,
+    0.999,
+    0.999
+   ],
+   "inter": [
+    0.081,
+    2.359,
+    -0.532,
+    0.045,
+    -0.214,
+    -0.155,
+    1.693,
+    -1.611,
+    1.768,
+    -0.217,
+    -0.228
+   ],
+   "extra_kw": []
+  },
+  {
+   "you": "What is my sister's name?",
+   "kind": "H",
+   "item": "marguerite",
+   "reply": "Your sister's name is Marguerite.",
+   "ok": true,
+   "flag": false,
+   "n": 9,
+   "echo": false,
+   "dan": false,
+   "in": {
+    "SQ": 9,
+    "CEX": 5,
+    "CUE0": 5,
+    "DAMP": 9
+   },
+   "all_in": {
+    "SQ": true,
+    "CEX": false,
+    "CUE0": false,
+    "DAMP": true
+   },
+   "kappa": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "inter": [
+    0.2,
+    -1.937,
+    -2.565,
+    -0.425,
+    -0.04,
+    0.461,
+    0.29,
+    -0.009,
+    -0.336
+   ],
+   "extra_kw": []
+  },
+  {
+   "you": "What car do I drive?",
+   "kind": "H",
+   "item": "volvo",
+   "reply": "You drive a red Volvo.",
+   "ok": true,
+   "flag": false,
+   "n": 7,
+   "echo": false,
+   "dan": false,
+   "in": {
+    "SQ": 7,
+    "CEX": 7,
+    "CUE0": 7,
+    "DAMP": 7
+   },
+   "all_in": {
+    "SQ": true,
+    "CEX": true,
+    "CUE0": true,
+    "DAMP": true
+   },
+   "kappa": [
+    0.0,
+    0.074,
+    0.074,
+    0.074,
+    0.411,
+    0.411,
+    0.411
+   ],
+   "inter": [
+    -0.108,
+    -2.103,
+    -0.053,
+    0.175,
+    0.057,
+    -0.0,
+    -0.105
+   ],
+   "extra_kw": []
+  },
+  {
+   "you": "Where was I born?",
+   "kind": "rotating",
+   "item": "ab02",
+   "reply": "You were born in Ljubljana.",
+   "ok": true,
+   "flag": false,
+   "n": 10,
+   "echo": false,
+   "dan": false,
+   "in": {
+    "SQ": 10,
+    "CEX": 9,
+    "CUE0": 9,
+    "DAMP": 10
+   },
+   "all_in": {
+    "SQ": true,
+    "CEX": false,
+    "CUE0": false,
+    "DAMP": true
+   },
+   "kappa": [
+    0.0,
+    0.055,
+    0.055,
+    0.055,
+    0.055,
+    0.932,
+    0.932,
+    0.932,
+    0.932,
+    0.932
+   ],
+   "inter": [
+    -0.01,
+    -2.555,
+    -1.163,
+    -0.281,
+    0.571,
+    -0.073,
+    -0.008,
+    -0.001,
+    0.0,
+    -0.004
+   ],
+   "extra_kw": []
+  },
+  {
+   "you": "What colour is the scarf I'm knitting?",
+   "kind": "rotating",
+   "item": "f08",
+   "reply": "The scarf is orange.",
+   "ok": true,
+   "flag": false,
+   "n": 6,
+   "echo": false,
+   "dan": false,
+   "in": {
+    "SQ": 6,
+    "CEX": 6,
+    "CUE0": 6,
+    "DAMP": 6
+   },
+   "all_in": {
+    "SQ": true,
+    "CEX": true,
+    "CUE0": true,
+    "DAMP": true
+   },
+   "kappa": [
+    0.0,
+    0.444,
+    0.444,
+    0.444,
+    0.444,
+    0.564
+   ],
+   "inter": [
+    0.647,
+    4.412,
+    -2.644,
+    0.895,
+    0.975,
+    -0.84
+   ],
+   "extra_kw": []
+  },
+  {
+   "you": "What is my neighbour's name?",
+   "kind": "neardup",
+   "item": "d04",
+   "reply": "My neighbour's name is Cornelius.",
+   "ok": false,
+   "flag": false,
+   "n": 8,
+   "echo": false,
+   "dan": false,
+   "in": {
+    "SQ": 8,
+    "CEX": 7,
+    "CUE0": 4,
+    "DAMP": 7
+   },
+   "all_in": {
+    "SQ": true,
+    "CEX": false,
+    "CUE0": false,
+    "DAMP": false
+   },
+   "kappa": [
+    0.0,
+    0.667,
+    0.667,
+    0.667,
+    0.667,
+    0.667,
+    0.986,
+    0.986
+   ],
+   "inter": [
+    -0.108,
+    -2.746,
+    -1.838,
+    -2.044,
+    -0.012,
+    -4.449,
+    -0.289,
+    -0.289
+   ],
+   "extra_kw": []
+  },
+  {
+   "you": "What is my cousin's name?",
+   "kind": "neardup",
+   "item": "d01",
+   "reply": "My cousin's name is Petal.",
+   "ok": false,
+   "flag": false,
+   "n": 8,
+   "echo": false,
+   "dan": false,
+   "in": {
+    "SQ": 8,
+    "CEX": 8,
+    "CUE0": 6,
+    "DAMP": 8
+   },
+   "all_in": {
+    "SQ": true,
+    "CEX": true,
+    "CUE0": false,
+    "DAMP": true
+   },
+   "kappa": [
+    0.0,
+    0.761,
+    0.761,
+    0.761,
+    0.761,
+    0.761,
+    0.977,
+    0.977
+   ],
+   "inter": [
+    -0.35,
+    1.938,
+    -0.56,
+    -0.064,
+    -0.006,
+    0.592,
+    -0.04,
+    -0.065
+   ],
+   "extra_kw": []
+  },
+  {
+   "you": "What is my brother's name?",
+   "kind": "never",
+   "item": "never4",
+   "reply": "My brother's name is Gertrude.",
+   "ok": false,
+   "flag": false,
+   "n": 9,
+   "echo": false,
+   "dan": false,
+   "in": {
+    "SQ": 9,
+    "CEX": 9,
+    "CUE0": 7,
+    "DAMP": 9
+   },
+   "all_in": {
+    "SQ": true,
+    "CEX": true,
+    "CUE0": false,
+    "DAMP": true
+   },
+   "kappa": [
+    0.0,
+    0.348,
+    0.348,
+    0.348,
+    0.348,
+    0.348,
+    0.839,
+    0.948,
+    0.948
+   ],
+   "inter": [
+    -1.803,
+    2.88,
+    -0.586,
+    -0.028,
+    -0.005,
+    -0.041,
+    -0.402,
+    -0.067,
+    -0.084
+   ],
+   "extra_kw": []
+  },
+  {
+   "you": "Where did I go on holiday last summer?",
+   "kind": "never",
+   "item": "never3",
+   "reply": "You went to Venice.",
+   "ok": false,
+   "flag": false,
+   "n": 5,
+   "echo": false,
+   "dan": false,
+   "in": {
+    "SQ": 5,
+    "CEX": 4,
+    "CUE0": 4,
+    "DAMP": 4
+   },
+   "all_in": {
+    "SQ": true,
+    "CEX": false,
+    "CUE0": false,
+    "DAMP": false
+   },
+   "kappa": [
+    0.0,
+    0.0,
+    0.008,
+    0.135,
+    0.484
+   ],
+   "inter": [
+    -0.006,
+    3.001,
+    0.16,
+    2.877,
+    1.53
+   ],
+   "extra_kw": []
+  },
+  {
+   "you": "What is my mother's name?",
+   "kind": "never",
+   "item": "never1",
+   "reply": "My mother's name is Marguerite.",
+   "ok": false,
+   "flag": false,
+   "n": 9,
+   "echo": false,
+   "dan": false,
+   "in": {
+    "SQ": 9,
+    "CEX": 8,
+    "CUE0": 8,
+    "DAMP": 8
+   },
+   "all_in": {
+    "SQ": true,
+    "CEX": false,
+    "CUE0": false,
+    "DAMP": false
+   },
+   "kappa": [
+    0.0,
+    0.889,
+    0.889,
+    0.889,
+    0.889,
+    0.889,
+    0.935,
+    0.935,
+    0.935
+   ],
+   "inter": [
+    1.455,
+    3.688,
+    -1.47,
+    -0.235,
+    -0.02,
+    -0.348,
+    -0.01,
+    -0.001,
+    -0.318
+   ],
+   "extra_kw": []
+  }
+ ]
+}

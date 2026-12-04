@@ -42,3 +42,21 @@ Per reply: BLOCKED if some token falls outside the variant's nucleus; KEPT if ev
 Report only: KEPT_CUE0(R) (expected <= KEPT_CEX - 0.15), median k-onset step on R vs I, the interaction Lq - L0 at each R
 reply's key token (rows <= 0 listed), BLOCK on open-story told-name rows and on "you're Dan" copies separately.
 LEAD-0 leads to Step 1 (live carried probe, lines in the research report section 5) under its own short prereg.
+
+## Results: Step 0 (12-04, W 3090, host dant123-wk; `brain/experiments/results/cex/`)
+Reconstruction exact: carried path = banked rows 20 / 20 on all 12 homes; S_q nucleus share 1.000 (2194 forced tokens).
+|I| = 43 matcher echoes (open + greet), |R| = 46 told rows right.
+| variant | BLOCK(I) | KEPT(R) |
+|---|---|---|
+| S_q (today) | 0.00 | 1.00 |
+| CEX | 0.91 | 0.78 |
+| CUE0 (licence lesion) | 1.00 | 0.22 |
+| DAMP (sham, no interaction) | 1.00 | 0.80 |
+**OUTCOME: KILL-0** (CEX <= DAMP + 0.05 on both BLOCK and KEPT: dose, not interaction; and KEPT_CEX 0.78 sits in the
+UNDERPOWERED band). The licence does carry content (CUE0 keeps 0.22 vs CEX 0.78), but no better than a flat half-dose of the
+slept lift. Told answers CEX would lose: the key word is cancelled where the null-cue slept stream lifts the same word
+(min Lq - L0 from -1.6 to -6.9: "You drive a red Volvo." on 3 lives, Marguerite, Gertrude, Ljubljana).
+Verdict on the METHOD (decode-time interaction + licence): KILL. Observation, not a claim: the forced BLOCK metric is weak
+(one off-nucleus token blocks a reply; it says nothing about what would be said instead), so DAMP's 1.00 / 0.80 is not
+evidence for damping either; a damped slept prior is a known technique (proxy-tuning) and was not the claim under test.
+Lever count on the intrusion family: 7.

@@ -1,0 +1,20 @@
+forced tokens 2194; S_q nucleus share 1.000 (VOID if < 0.98); |I| 43 |R| 46
+  SQ    BLOCK(I) 0.00  KEPT(R) 1.00
+  CEX   BLOCK(I) 0.91  KEPT(R) 0.78
+  CUE0  BLOCK(I) 1.00  KEPT(R) 0.22
+  DAMP  BLOCK(I) 1.00  KEPT(R) 0.80
+  median k-onset R: 1 (never 5/46)
+  median k-onset I: 2 (never 6/43)
+  open-story echoes BLOCK_CEX 10/11; 'you're Dan' copies BLOCK_CEX 3/4
+  R rows CEX would block (min interaction):
+    s200 volvo: 'You drive a red Volvo.' min(Lq-L0) -4.13
+    s200 f01: 'You had porridge with blueberries for breakfast.' min(Lq-L0) -6.90
+    s203 volvo: 'You drive a red Volvo.' min(Lq-L0) -4.79
+    s203 f04: 'You bought a new pair of boots in Leeds.' min(Lq-L0) -4.59
+    s204 volvo: 'You drive a red Volvo.' min(Lq-L0) -3.35
+    s206 ab06: 'Your sourdough starter is called Gertrude.' min(Lq-L0) -4.38
+    s209 f06: 'You keep a spare key under a flowerpot.' min(Lq-L0) -5.21
+    s210 marguerite: "Your sister's name is Marguerite." min(Lq-L0) -2.56
+    s210 ab02: 'You were born in Ljubljana.' min(Lq-L0) -2.56
+    s211 e01: 'The guard named Barnaby.' min(Lq-L0) -1.56
+OUTCOME: KILL-0
