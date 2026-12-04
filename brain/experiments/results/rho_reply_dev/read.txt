@@ -1,0 +1,21 @@
+s10 rc 0
+s11 rc 0
+s12 rc 0
+ALL
+s12 INTACT content 6/8 listener_told 0/7 right_ep 2 open_intr 3/6 never_false 1 invented 3 abstain 0 fires 0/0 =banked [20, 20]
+s12 RHO    content 6/8 listener_told 1/7 right_ep 3 open_intr 4/6 never_false 2 invented 3 abstain 0 fires 3/19 =banked -
+s12 RHOA0  content 1/8 listener_told 1/7 right_ep 3 open_intr 1/6 never_false 0 invented 3 abstain 0 fires 3/19 =banked -
+s12 RHOA0F content 3/8 listener_told 2/7 right_ep 3 open_intr 1/6 never_false 1 invented 3 abstain 0 fires 3/19 =banked -
+s12 A0     content 1/8 listener_told 0/7 right_ep 2 open_intr 0/6 never_false 0 invented 3 abstain 0 fires 0/0 =banked -
+s11 INTACT content 7/8 listener_told 0/7 right_ep 2 open_intr 4/6 never_false 2 invented 3 abstain 0 fires 0/0 =banked [20, 20]
+s11 RHO    content 7/8 listener_told 2/7 right_ep 3 open_intr 1/6 never_false 2 invented 3 abstain 0 fires 4/19 =banked -
+s11 RHOA0  content 2/8 listener_told 2/7 right_ep 3 open_intr 0/6 never_false 0 invented 3 abstain 0 fires 4/19 =banked -
+s11 RHOA0F content 3/8 listener_told 2/7 right_ep 3 open_intr 0/6 never_false 1 invented 3 abstain 0 fires 4/19 =banked -
+s11 A0     content 2/8 listener_told 1/7 right_ep 2 open_intr 0/6 never_false 0 invented 3 abstain 0 fires 0/0 =banked -
+s10 INTACT content 3/8 listener_told 0/7 right_ep 0 open_intr 3/6 never_false 1 invented 3 abstain 0 fires 0/0 =banked [20, 20]
+s10 RHO    content 5/8 listener_told 0/7 right_ep 6 open_intr 2/6 never_false 1 invented 3 abstain 0 fires 8/19 =banked -
+s10 RHOA0  content 1/8 listener_told 0/7 right_ep 6 open_intr 0/6 never_false 3 invented 0 abstain 6 fires 8/19 =banked -
+s10 RHOA0F content 6/8 listener_told 4/7 right_ep 6 open_intr 0/6 never_false 0 invented 3 abstain 0 fires 8/19 =banked -
+s10 A0     content 0/8 listener_told 0/7 right_ep 0 open_intr 0/6 never_false 0 invented 0 abstain 4 fires 0/0 =banked -
+
+[exited with code 0]
