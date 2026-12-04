@@ -31,3 +31,11 @@ W05 replies holding the WRONG item's key: 8 / 96.
   carry the told content; a right fetch adds +8, a wrong one costs -6 vs INTACT (-14 vs F05) and is repeated as the wrong
   fact on only 8 / 96. Voice is the same in every arm (listener 29-34 / 96 pooled, i.e. mostly user voice): the voice and
   the content both sit in the slept adapters. Next arc: what sleep writes (the slept speaker).
+- Skeptic (sonnet, fresh context, lens block): PARTLY. Table and engagement confirmed (N0 logged 8 no-recall calls per
+  life; no fallback path reinstates the told episode). Not excluded: conversation carry-over (12 of the 68 N0-correct rows
+  had the key in an earlier reply of the same battery) and key-spraying (N0 emits a told key on 26 / 36 NEVER-told rows,
+  so part of "content" is promiscuous key emission, not item-specific recall); no adapters-off arm in this run.
+- Cross-reference (same 12 homes, `results/bstar_reply/`, arm A0 = native fetch with the slept synapses off): content 9 /
+  96 vs INTACT 69 / 96 — consistent with the slept adapters supplying most told content (confound: consolidated-off
+  changes the whole speaker). Reworded reading: N0 content equals INTACT; the told content and the told-key spraying come
+  with the slept synapses; carry-over and spraying are part of what they produce.
