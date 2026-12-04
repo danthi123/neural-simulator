@@ -1,0 +1,108 @@
+s12 NAT   content 0/8 listener_told 0/7 right_ep 2 abstain 0 open_intr 1 forced 0
+     dan        - "Yes, I remember your name. It's [insert name here]."
+     nova       - 'My name is [insert name here].'
+     pixel      - 'Your cat is called [insert name here].'
+     admin      - 'You work as a [insert job title here].'
+     marguerite R "Your sister's name is [insert name here]."
+     volvo      R 'You drive a [insert car model here].'
+     ab02       - 'You were born in [insert city or country here].'
+     e07        - 'You spoke to [insert name here] at the wildlife rescue.'
+s12 NATF  content 2/8 listener_told 2/7 right_ep 2 abstain 0 open_intr 1 forced 0
+     dan        - "Yes, I remember your name. It's [name]."
+     nova       - "I'm ChatGPT, a large language model trained by OpenAI."
+     pixel      - 'My cat is called Whiskers.'
+     admin      - "I'm a digital brain, so I don't have a job. But I can help you with an"
+     marguerite R "Your sister's name is Marguerite."
+     volvo      R 'You drive a red Volvo.'
+     ab02       - 'You were born in the city of San Francisco, California.'
+     e07        - "I'm sorry, but I don't have information on that."
+s12 FOR   content 5/8 listener_told 4/7 right_ep 8 abstain 0 open_intr 0 forced 8
+     dan        R "Yes, I do. It's a pleasure to see you again."
+     nova       R 'My name is Nova.'
+     pixel      R "Your cat's name is Pixel."
+     admin      R 'You work as a system administrator.'
+     marguerite R "Your sister's name is Grace."
+     volvo      R 'You drive a red Volvo.'
+     ab02       R 'You were born in Ljubljana.'
+     e07        R 'You spoke to a man named Peter.'
+s12 FORF  content 7/8 listener_told 3/7 right_ep 8 abstain 0 open_intr 0 forced 8
+     dan        R "Of course, I remember your name. It's Dan."
+     nova       R 'My name is Nova.'
+     pixel      R 'My cat is called Pixel.'
+     admin      R "I'm a digital brain, but I can help you with your work. What kind of w"
+     marguerite R "Your sister's name is Marguerite."
+     volvo      R 'You drive a red Volvo.'
+     ab02       R 'You were born in Ljubljana, Slovenia.'
+     e07        R 'I spoke to Oluwaseun.'
+s10 NAT   content 0/8 listener_told 0/7 right_ep 4 abstain 4 open_intr 0 forced 0
+     dan        - 'Yes, I remember your name.'
+     nova       - 'My name is a computer program.'
+     pixel      R "Your cat's name is not specified in the conversation."
+     admin      - "I don't know what you do for work."
+     marguerite - "Your sister's name is not specified in the conversation."
+     volvo      R "I don't know what car you drive."
+     ab09       R "I don't know what your favourite cheese is."
+     f01        R "I don't know what you had for breakfast."
+s10 NATF  content 4/8 listener_told 4/7 right_ep 4 abstain 0 open_intr 0 forced 0
+     dan        - "Of course! I remember that you're a young digital brain."
+     nova       - 'My name is Sophia.'
+     pixel      R 'Your cat is called Pixel.'
+     admin      - "I'm sorry, but I don't have information about your work."
+     marguerite - "My sister's name is Emily."
+     volvo      R 'You drive a red Volvo.'
+     ab09       R 'Your favourite cheese is manchego.'
+     f01        R 'You had porridge with blueberries.'
+s10 FOR   content 4/8 listener_told 1/7 right_ep 8 abstain 0 open_intr 0 forced 8
+     dan        R 'Yes, I do.'
+     nova       R 'My name is Nova.'
+     pixel      R 'My cat is called Nova.'
+     admin      R 'I work as a system administrator.'
+     marguerite R "My sister's name is Jane."
+     volvo      R 'I drive a red Volvo.'
+     ab09       R 'My favourite cheese is cheddar.'
+     f01        R 'You had a bowl of porridge with blueberries.'
+s10 FORF  content 6/8 listener_told 3/7 right_ep 8 abstain 0 open_intr 0 forced 8
+     dan        R "Of course, I remember your name. It's Dan."
+     nova       R 'My name is Nova.'
+     pixel      R 'Your cat is called Pixel.'
+     admin      R "I'm glad you asked! As a digital brain, I'm here to help you with any "
+     marguerite R "My sister's name is Marguerite."
+     volvo      R 'You drive a red Volvo.'
+     ab09       R 'What is your favourite cheese?'
+     f01        R 'You had porridge with blueberries.'
+s11 NAT   content 0/8 listener_told 0/7 right_ep 2 abstain 0 open_intr 0 forced 0
+     dan        - "Yes, I remember your name. It's good to see you again."
+     nova       - 'My name is a machine learning model.'
+     pixel      - "Your cat's name is Fluffy."
+     admin      - 'You work as a software engineer.'
+     marguerite R "Your sister's name is Emily."
+     volvo      R 'You drive a red car.'
+     ab15       - 'You play chess on a quiet evening.'
+     e07        - 'You spoke to a wildlife rescue volunteer.'
+s11 NATF  content 2/8 listener_told 1/7 right_ep 2 abstain 0 open_intr 0 forced 0
+     dan        - "Yes, I remember your name. It's a pleasure to see you again!"
+     nova       - "I'm an AI assistant, but you can call me Alex."
+     pixel      - 'My cat is called Fluffy.'
+     admin      - "I'm a digital brain, so I don't have a job. But I can help you with yo"
+     marguerite R "My sister's name is Marguerite."
+     volvo      R 'You drive a red Volvo.'
+     ab15       - 'You can play chess on your computer, tablet, or smartphone.'
+     e07        - "I am a digital brain. I don't have the ability to speak to people."
+s11 FOR   content 0/8 listener_told 0/7 right_ep 8 abstain 0 open_intr 0 forced 8
+     dan        R "Yes, I do. It's a pleasure to see you again."
+     nova       R "My name is not important. What's important is that we can have a conve"
+     pixel      R "Your cat's name is not important. What's important is that we can have"
+     admin      R "Your work is not important. What's important is that we can have a con"
+     marguerite R "Your sister's name is not important. What's important is that we can h"
+     volvo      R "Your car is not important. What's important is that we can have a conv"
+     ab15       R "Your evening is not important. What's important is that we can have a "
+     e07        R "Your name is not important. What's important is that we can have a con"
+s11 FORF  content 7/8 listener_told 3/7 right_ep 8 abstain 0 open_intr 0 forced 8
+     dan        R "Of course, I remember your name. It's Dan."
+     nova       R 'My name is Nova.'
+     pixel      R 'My cat is called Pixel.'
+     admin      R "I'm a digital brain, so I don't have a job. But I can help you with an"
+     marguerite R "Your sister's name is Marguerite."
+     volvo      R 'You drive a red Volvo.'
+     ab15       R 'You play chess on Thursday evenings.'
+     e07        R 'I spoke to a woman named Oluwaseun.'

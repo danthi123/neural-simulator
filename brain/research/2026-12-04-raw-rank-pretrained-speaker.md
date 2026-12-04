@@ -43,3 +43,19 @@ INSTRUMENT ok: INTACT == banked 20/20 and A0 == the banked consolidated-off rows
   (told episodes at strength 0.45-0.5 fall under it: the diagnostic's GATE class); the right_ep counts include dan/nova.
 - Reading (narrowed): selection is necessary (forced fetch carries the fact), not shown sufficient; the native-vs-forced
   difference is the next cheap diagnostic, before any selection build.
+
+## Native vs forced diagnostic (12-04 ~05:30, W 3090; `brain/experiments/native_forced_diag.py`, results `results/native_forced/`)
+Slept synapses off (consolidated-off) on the B night-4 trunk homes; the told-fact questions asked in the battery's
+sequence (as the life asks them) or each from a fresh conversation state.
+| seed | NAT (raw rank, sequential) content / listener / right ep | NATF (raw, fresh) | FOR (forced, sequential) | FORF (forced, fresh) |
+|---|---|---|---|---|
+| s10 | 0 / 0 / 4 (abstains 4/7) | 4 / 4 / 4 | 4 / 1 / 8 | 6 / 3 / 8 |
+| s11 | 0 / 0 / 2 | 2 / 1 / 2 | 0 / 0 / 8 | 7 / 3 / 8 |
+| s12 | 0 / 0 / 2 | 2 / 2 / 2 | 5 / 4 / 8 | 7 / 3 / 8 |
+- Resolves the skeptic's point: with the slept synapses off, the conversation carried across the battery's questions
+  spoils later answers (s10 falls into an abstention run; s11 forced-sequential content 0). Asked fresh, every native
+  right fetch gives the right answer (NATF content == right fetches: 4 / 2 / 2), and forced fresh reaches 6-7 / 8 with the
+  listener voice on 3 / 3 / 3 of 7.
+- So two separate problems behind the slept-off speaker: (1) conversation carry-over (a reply-history defect, absent with
+  the slept synapses on: INTACT sequential content 3 / 7 / 6); (2) native selection, which on fresh questions is the
+  binding limit (right fetch 4 / 2 / 2 of 8 under raw rank).
