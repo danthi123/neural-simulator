@@ -20,3 +20,14 @@ The night-4 trunk homes are the test set; nothing is tuned on them.
   text shares >= 1 content word with the question; distinct-item counts; nova / dan rows; live rho.
 - A LEAD-CONFIRMED leads to the reply-level probe (native, sequential, slept synapses on and off, rho-selected fetch)
   on these six homes, then a `Brain(select="rho")` switch, default None, with its own prereg and skeptic.
+
+## Reply-level step (pre-stated now, 12-04 ~08:45, run only after LEAD-CONFIRMED; `brain/experiments/rho_reply_probe.py`)
+On the six night-4 trunk homes, the life's own n4 battery (`life.probe`) with the hippocampus's question recall replaced
+by rho selection (raw-S0 top 8, pretrained rho, frozen bars; no fire -> no recall; other recalls unchanged). Arms:
+INTACT (native), RHO (rho fetch, slept synapses on), RHOA0 (rho fetch, slept off), RHOA0F (rho fetch, slept off, each told
+question from a fresh conversation), A0 (native, slept off).
+- REPLY-LEAD (>= 4 of 6 seeds): RHO or RHOA0 listener-voice right on told items >= INTACT + 2, with content >= INTACT - 1,
+  open intrusions <= INTACT and never-told false answers <= INTACT. RHOA0F reported as the fresh-question bound.
+- REPLY-KILL: every rho arm's content <= INTACT - 3 on >= 4 of 6 seeds.
+- Anything else: report only. A REPLY-LEAD leads to a `Brain(select="rho")` switch (default None), its own prereg with a
+  lived-conversation read (whole transcripts) and a skeptic.
