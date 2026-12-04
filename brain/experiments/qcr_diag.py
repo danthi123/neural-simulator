@@ -104,7 +104,13 @@ def main(argv=None):
             w_order = torch.argsort(score, descending=True).tolist()
             cand = r_order[:K]
             src = [i for i, e in enumerate(h.episodes) if it is not None and L.episode_is_source(it, e.text)]
+            # logging only (B* confirm prereg 12-04): today's real competition over ALL episodes, decided without mutating
+            # (the same rule as Hippocampus._compete on the plain path: weighted winner, FAMILIARITY bar, MARGIN)
+            wb = w_order[0]
+            w_runner = float(score[w_order[1]]) if len(w_order) > 1 else -1.0
+            native_fires = not (float(score[wb]) < h.FAMILIARITY or float(score[wb]) - w_runner < h.MARGIN)
             row = {"q": q["text"], "kind": kind, "item": q.get("item"), "no_telling": bool(it is not None and it.telling is None),
+                   "native_winner": wb, "native_fires": native_fires,
                    "sources": src, "in_set": bool(set(src) & set(cand)), "weighted_winner": w_order[0],
                    "weighted_hit": bool(src) and w_order[0] in src,
                    "z": round(float((sims[r_order[0]] - sims.mean()) / sims.std().clamp_min(1e-8)), 3), "cands": []}
