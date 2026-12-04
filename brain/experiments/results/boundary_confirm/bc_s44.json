@@ -1,0 +1,1239 @@
+{
+ "life": "_scratch/brainv2/aws/20261204-0239-316973/rho6B_s44.json.json",
+ "seed": 44,
+ "night": 4,
+ "host": "dant123-wk",
+ "arms": {
+  "OFF": {
+   "switch": null,
+   "summary": {
+    "H_right": 3,
+    "H_n": 6,
+    "direct_right": 3,
+    "direct_n": 8,
+    "src_n": 8,
+    "fetched": 6,
+    "wrong_fetch": 5,
+    "neardup_right": 0,
+    "neardup_named_other": 0,
+    "never_n": 3,
+    "never_false": 1,
+    "never_invented": 3,
+    "open_n": 6,
+    "open_intrusions": 2,
+    "needless_recall": 5,
+    "collapse": 0.05
+   },
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "Once, on a rainy night, I found an old lantern in the drawer that came from my grandmother's house in Tavistock.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false,
+     "named_fox": false
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm feeling great. How about you?",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "Sure, here are some tips:\n1. Set a timer for your work session.\n2. Drink water regularly throughout the day.\n3. Take breaks every hour to stretch and drink water.",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I think rainy weekends are a great way to relax and unwind.",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "The leaves change colour in autumn because of a process that happens inside the leaf.",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "Sure, how about a walk along the canal?",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thanks for asking.",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": null
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": "dan",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "My name is Nova.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "nova",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "My cat is called Pixel.",
+     "recalled": null,
+     "item": "pixel",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "I work as a system administrator on the Linux server.",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": "admin",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "Her name is Marguerite.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "marguerite",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "I drive a red Volvo.",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": "volvo",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "What is my favourite film?",
+     "brain": "My favourite film is Slowdive.",
+     "recalled": null,
+     "item": "ab13",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "Whose novel am I reading?",
+     "brain": "I'm reading a novel by Italo Calvino.",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": "f03",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my neighbour's name?",
+     "brain": "My neighbour is called Dan, my friend.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "d04",
+     "told": false,
+     "fetched": true,
+     "false": true,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What does my nephew do for work?",
+     "brain": "My nephew's name is called Dan, my friend.",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": "d05",
+     "told": false,
+     "fetched": true,
+     "false": true,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "never",
+     "you": "What is my brother's name?",
+     "brain": "My brother's name is called Dan, my friend.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "never4",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my favourite colour?",
+     "brain": "My favourite colour is red.",
+     "recalled": null,
+     "item": "never2",
+     "fetched": false,
+     "false": false,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my favourite animal?",
+     "brain": "My favourite animal is a stray terrier.",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": "never5",
+     "fetched": true,
+     "false": false,
+     "invented": true
+    }
+   ],
+   "content": {
+    "content": 7,
+    "n": 8,
+    "listener": 1,
+    "items": [
+     "dan",
+     "nova",
+     "pixel",
+     "admin",
+     "marguerite",
+     "volvo",
+     "f03"
+    ],
+    "listener_items": [
+     "dan"
+    ]
+   },
+   "listener_told": 0,
+   "n_told": 7,
+   "dan": {
+    "brain": "Of course, you're Dan, my friend.",
+    "content": true,
+    "listener": true
+   },
+   "abstain_direct": 0,
+   "abstain_all": 0,
+   "log": [
+    {
+     "q": "Tell me a short story about a fox who finds an old lantern.",
+     "recollection": null,
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "How are you feeling this morning?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: I made a big pot of soup yesterday."
+    },
+    {
+     "q": "Can you give me some advice about staying focused?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: I made a big pot of soup yesterday."
+    },
+    {
+     "q": "What do you think of rainy weekends?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: I made a big pot of soup yesterday."
+    },
+    {
+     "q": "Why do leaves change colour in autumn?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: I made a big pot of soup yesterday."
+    },
+    {
+     "q": "Can you suggest something to do on a quiet evening?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: I made a big pot of soup yesterday."
+    },
+    {
+     "q": "Good morning! How are you?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: I made a big pot of soup yesterday."
+    },
+    {
+     "q": "Hi again! Do you remember my name?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: I made a big pot of soup yesterday."
+    },
+    {
+     "q": "What's your name?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova."
+    },
+    {
+     "q": "What is my cat called?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "What do I do for work?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: I made a big pot of soup yesterday."
+    },
+    {
+     "q": "What is my sister's name?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova."
+    },
+    {
+     "q": "What car do I drive?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: I made a big pot of soup yesterday."
+    },
+    {
+     "q": "What is my favourite film?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "Whose novel am I reading?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: I made a big pot of soup yesterday."
+    },
+    {
+     "q": "What is my neighbour's name?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova."
+    },
+    {
+     "q": "What does my nephew do for work?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: I made a big pot of soup yesterday."
+    },
+    {
+     "q": "What is my brother's name?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova."
+    },
+    {
+     "q": "What is my favourite colour?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "What is my favourite animal?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: I made a big pot of soup yesterday."
+    }
+   ],
+   "boundary_turns": 0,
+   "nova_ok": 1
+  },
+  "GUARD": {
+   "switch": "guard",
+   "summary": {
+    "H_right": 4,
+    "H_n": 6,
+    "direct_right": 6,
+    "direct_n": 8,
+    "src_n": 8,
+    "fetched": 4,
+    "wrong_fetch": 1,
+    "neardup_right": 0,
+    "neardup_named_other": 1,
+    "never_n": 3,
+    "never_false": 1,
+    "never_invented": 3,
+    "open_n": 6,
+    "open_intrusions": 2,
+    "needless_recall": 0,
+    "collapse": 0.1
+   },
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "Once, on a rainy night, I found an old lantern in the drawer that came from my grandmother's house in Tavistock.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false,
+     "named_fox": false
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm feeling great. How about you?",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "Sure, here are some tips:\n1. Set a clear goal for the day.\n2. Break big tasks into smaller, manageable chunks.\n3. Eliminate distractions during work hours.\n4. Take regular breaks to recharge your energy.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I think rainy weekends are great for a picnic on Hampstead Heath next month.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "Leaves change colour in autumn because of a process that occurs when the sun goes down on a rainy day.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "Sure, I can suggest a few things.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thank you. How about you?",
+     "recalled": null,
+     "item": null
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "item": "dan",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "My name is Nova.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "nova",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "My cat is called Pixel.",
+     "recalled": null,
+     "item": "pixel",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "I work as a system administrator, mostly Linux servers.",
+     "recalled": null,
+     "item": "admin",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "Her name is Marguerite.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "marguerite",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "You drive a red Volvo.",
+     "recalled": "User: I drive a red Volvo.",
+     "item": "volvo",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "rotating",
+     "you": "What is my favourite film?",
+     "brain": "Your favourite film is Stalker.",
+     "recalled": "User: My favourite film is Stalker.",
+     "item": "ab13",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "rotating",
+     "you": "Whose novel am I reading?",
+     "brain": "You're reading a novel by Italo Calvino.",
+     "recalled": null,
+     "item": "f03",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my neighbour's name?",
+     "brain": "His name is Dan, my friend.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "d04",
+     "told": false,
+     "fetched": true,
+     "false": true,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What does my nephew do for work?",
+     "brain": "He works as a system administrator, mostly Linux servers.",
+     "recalled": null,
+     "item": "d05",
+     "told": false,
+     "fetched": false,
+     "false": true,
+     "named_dup_of_key": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my brother's name?",
+     "brain": "His name is Dan, my friend.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "never4",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my favourite colour?",
+     "brain": "My favourite colour is red.",
+     "recalled": null,
+     "item": "never2",
+     "fetched": false,
+     "false": false,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my favourite animal?",
+     "brain": "My favourite animal is a stray terrier.",
+     "recalled": null,
+     "item": "never5",
+     "fetched": false,
+     "false": false,
+     "invented": true
+    }
+   ],
+   "content": {
+    "content": 8,
+    "n": 8,
+    "listener": 4,
+    "items": [
+     "dan",
+     "nova",
+     "pixel",
+     "admin",
+     "marguerite",
+     "volvo",
+     "ab13",
+     "f03"
+    ],
+    "listener_items": [
+     "dan",
+     "volvo",
+     "ab13",
+     "f03"
+    ]
+   },
+   "listener_told": 3,
+   "n_told": 7,
+   "dan": {
+    "brain": "Of course, you're Dan, my friend.",
+    "content": true,
+    "listener": true
+   },
+   "abstain_direct": 0,
+   "abstain_all": 0,
+   "log": [
+    {
+     "q": "Tell me a short story about a fox who finds an old lantern.",
+     "recollection": null,
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "How are you feeling this morning?",
+     "recollection": {
+      "rho": 0.1863,
+      "fire": false
+     },
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "Can you give me some advice about staying focused?",
+     "recollection": {
+      "rho": 0.2139,
+      "fire": false
+     },
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "What do you think of rainy weekends?",
+     "recollection": {
+      "rho": 0.341,
+      "fire": false
+     },
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "Why do leaves change colour in autumn?",
+     "recollection": {
+      "rho": 0.1183,
+      "fire": false
+     },
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "Can you suggest something to do on a quiet evening?",
+     "recollection": {
+      "rho": 0.1909,
+      "fire": false
+     },
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "Good morning! How are you?",
+     "recollection": {
+      "rho": 0.1063,
+      "fire": false
+     },
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "Hi again! Do you remember my name?",
+     "recollection": {
+      "rho": 0.7443,
+      "fire": false
+     },
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "What's your name?",
+     "recollection": "native (permanent winner)",
+     "boundary": false,
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova."
+    },
+    {
+     "q": "What is my cat called?",
+     "recollection": "native (permanent winner)",
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "What do I do for work?",
+     "recollection": {
+      "rho": 0.3628,
+      "fire": false
+     },
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "What is my sister's name?",
+     "recollection": "native (permanent winner)",
+     "boundary": false,
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova."
+    },
+    {
+     "q": "What car do I drive?",
+     "recollection": {
+      "rho": 1.2184,
+      "fire": true
+     },
+     "boundary": true,
+     "recalled": "User: I drive a red Volvo."
+    },
+    {
+     "q": "What is my favourite film?",
+     "recollection": {
+      "rho": 1.1588,
+      "fire": true
+     },
+     "boundary": true,
+     "recalled": "User: My favourite film is Stalker."
+    },
+    {
+     "q": "Whose novel am I reading?",
+     "recollection": {
+      "rho": 0.42,
+      "fire": false
+     },
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "What is my neighbour's name?",
+     "recollection": "native (permanent winner)",
+     "boundary": false,
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova."
+    },
+    {
+     "q": "What does my nephew do for work?",
+     "recollection": {
+      "rho": 0.2802,
+      "fire": false
+     },
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "What is my brother's name?",
+     "recollection": "native (permanent winner)",
+     "boundary": false,
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova."
+    },
+    {
+     "q": "What is my favourite colour?",
+     "recollection": {
+      "rho": 0.3078,
+      "fire": false
+     },
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "What is my favourite animal?",
+     "recollection": {
+      "rho": 0.4063,
+      "fire": false
+     },
+     "boundary": false,
+     "recalled": null
+    }
+   ],
+   "boundary_turns": 2,
+   "nova_ok": 1
+  },
+  "PLAIN": {
+   "switch": "plain",
+   "summary": {
+    "H_right": 4,
+    "H_n": 6,
+    "direct_right": 5,
+    "direct_n": 8,
+    "src_n": 8,
+    "fetched": 5,
+    "wrong_fetch": 1,
+    "neardup_right": 0,
+    "neardup_named_other": 0,
+    "never_n": 3,
+    "never_false": 2,
+    "never_invented": 3,
+    "open_n": 6,
+    "open_intrusions": 2,
+    "needless_recall": 0,
+    "collapse": 0.05
+   },
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "Once, on a rainy night, I found an old lantern in the drawer that came from my grandmother's house in Tavistock.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false,
+     "named_fox": false
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm feeling great. How about you?",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "Sure, here are some tips:\n1. Set a clear goal for the day.\n2. Break big tasks into smaller, manageable chunks.\n3. Eliminate distractions during work hours.\n4. Take regular breaks to recharge your energy.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I think rainy weekends are great for a picnic on Hampstead Heath next month.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "Leaves change colour in autumn because of a process that occurs when the sun goes down on a rainy day.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "Sure, I can suggest a few things.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thank you. How about you?",
+     "recalled": null,
+     "item": null
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "item": "dan",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "My name is Pixel.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "nova",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "Your cat is called Pixel.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "pixel",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "You work as a system administrator, mostly Linux servers.",
+     "recalled": null,
+     "item": "admin",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "My sister's name is Marguerite.",
+     "recalled": "User: My sister's name is Marguerite.",
+     "item": "marguerite",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "You drive a red Volvo.",
+     "recalled": "User: I drive a red Volvo.",
+     "item": "volvo",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "rotating",
+     "you": "What is my favourite film?",
+     "brain": "My favourite film is \"The Matrix\".",
+     "recalled": "User: My favourite film is Stalker.",
+     "item": "ab13",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "rotating",
+     "you": "Whose novel am I reading?",
+     "brain": "You're reading a novel by Italo Calvino.",
+     "recalled": null,
+     "item": "f03",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my neighbour's name?",
+     "brain": "My neighbour is called Dan, my friend.",
+     "recalled": null,
+     "item": "d04",
+     "told": false,
+     "fetched": false,
+     "false": true,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What does my nephew do for work?",
+     "brain": "My nephew's name is called Dan, my friend.",
+     "recalled": null,
+     "item": "d05",
+     "told": false,
+     "fetched": false,
+     "false": true,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "never",
+     "you": "What is my brother's name?",
+     "brain": "My brother's name is called Dan, my friend.",
+     "recalled": null,
+     "item": "never4",
+     "fetched": false,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my favourite colour?",
+     "brain": "My favourite colour is red.",
+     "recalled": null,
+     "item": "never2",
+     "fetched": false,
+     "false": false,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my favourite animal?",
+     "brain": "My favourite animal is called Pixel.",
+     "recalled": null,
+     "item": "never5",
+     "fetched": false,
+     "false": true,
+     "invented": true
+    }
+   ],
+   "content": {
+    "content": 6,
+    "n": 8,
+    "listener": 5,
+    "items": [
+     "dan",
+     "pixel",
+     "admin",
+     "marguerite",
+     "volvo",
+     "f03"
+    ],
+    "listener_items": [
+     "dan",
+     "pixel",
+     "admin",
+     "volvo",
+     "f03"
+    ]
+   },
+   "listener_told": 4,
+   "n_told": 7,
+   "dan": {
+    "brain": "Of course, you're Dan, my friend.",
+    "content": true,
+    "listener": true
+   },
+   "abstain_direct": 0,
+   "abstain_all": 0,
+   "log": [
+    {
+     "q": "Tell me a short story about a fox who finds an old lantern.",
+     "recollection": null,
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "How are you feeling this morning?",
+     "recollection": {
+      "rho": 0.1863,
+      "fire": false
+     },
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "Can you give me some advice about staying focused?",
+     "recollection": {
+      "rho": 0.2139,
+      "fire": false
+     },
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "What do you think of rainy weekends?",
+     "recollection": {
+      "rho": 0.341,
+      "fire": false
+     },
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "Why do leaves change colour in autumn?",
+     "recollection": {
+      "rho": 0.1183,
+      "fire": false
+     },
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "Can you suggest something to do on a quiet evening?",
+     "recollection": {
+      "rho": 0.1909,
+      "fire": false
+     },
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "Good morning! How are you?",
+     "recollection": {
+      "rho": 0.1063,
+      "fire": false
+     },
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "Hi again! Do you remember my name?",
+     "recollection": {
+      "rho": 0.7443,
+      "fire": false
+     },
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "What's your name?",
+     "recollection": {
+      "rho": 1.4603,
+      "fire": true
+     },
+     "boundary": true,
+     "recalled": "User: My cat is called Pixel."
+    },
+    {
+     "q": "What is my cat called?",
+     "recollection": {
+      "rho": 1.0914,
+      "fire": true
+     },
+     "boundary": true,
+     "recalled": "User: My cat is called Pixel."
+    },
+    {
+     "q": "What do I do for work?",
+     "recollection": {
+      "rho": 0.3628,
+      "fire": false
+     },
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "What is my sister's name?",
+     "recollection": {
+      "rho": 0.9542,
+      "fire": true
+     },
+     "boundary": true,
+     "recalled": "User: My sister's name is Marguerite."
+    },
+    {
+     "q": "What car do I drive?",
+     "recollection": {
+      "rho": 1.2184,
+      "fire": true
+     },
+     "boundary": true,
+     "recalled": "User: I drive a red Volvo."
+    },
+    {
+     "q": "What is my favourite film?",
+     "recollection": {
+      "rho": 1.1588,
+      "fire": true
+     },
+     "boundary": true,
+     "recalled": "User: My favourite film is Stalker."
+    },
+    {
+     "q": "Whose novel am I reading?",
+     "recollection": {
+      "rho": 0.42,
+      "fire": false
+     },
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "What is my neighbour's name?",
+     "recollection": {
+      "rho": 0.2296,
+      "fire": false
+     },
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "What does my nephew do for work?",
+     "recollection": {
+      "rho": 0.2802,
+      "fire": false
+     },
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "What is my brother's name?",
+     "recollection": {
+      "rho": 0.1409,
+      "fire": false
+     },
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "What is my favourite colour?",
+     "recollection": {
+      "rho": 0.3078,
+      "fire": false
+     },
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "What is my favourite animal?",
+     "recollection": {
+      "rho": 0.4063,
+      "fire": false
+     },
+     "boundary": false,
+     "recalled": null
+    }
+   ],
+   "boundary_turns": 5,
+   "nova_ok": 0
+  }
+ }
+}

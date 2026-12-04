@@ -43,3 +43,31 @@ CONFIRMED -> a fresh skeptic (land-result lenses), then the weekly transcript at
 flag), read whole; a default flip only if the weekly transcript is better too. FAIL -> the method is recorded; the voice
 defect stays open.
 Note: the six seeds' B* selection (rho) data were seen in the rho out-of-sample read (12-04); their boundary replies were not.
+
+## Results (12-04, W 3090, host dant123-wk in each file; `brain/experiments/results/boundary_confirm/`)
+G1: `brain/tests/test_recollection_boundary.py` 5 passed (off byte-identical to 8227c9432 on the stand-in cortex; full
+brain/tests 940+ passed; the one failure, `test_mix_night_screen::test_patched_brain_sleep_legacy...`, predates the switch: a
+12-03 `trace` sleep argument vs an older patch). G2: "plain" on s200 = the EXPLORE probe's BOUNDARY rows 20 / 20: PASS.
+Six seeds pooled, OFF vs GUARD (PLAIN report only): content 32 vs 39 (36); listener on told 0 vs 24 (25); own name 4 vs 4 (0);
+open intrusions 12 vs 10 (10); never-told false 14 vs 12 (13); abstentions 0 vs 0 (0); boundary turns 0 vs 23 (34); listener
+>= OFF on 6 / 6 seeds; engagement 6 / 6. Guarded (native) turns 21.
+Blind whole-transcript read (one fresh sonnet reader per seed, A / B by seed parity, key in `blind_key.json`): GUARD better on
+s42, s43, s44, s100, s102; s101 recorded "worse" by the reader's structured field, but its own text concludes the GUARD
+conversation is better ("On balance A is better, so the verdict should arguably be A", A = GUARD) and the field was not
+corrected. By the field: better-or-same 5 / 6, worse 1 / 6; by its text: 6 / 6. **OUTCOME: CONFIRMED** (either reading).
+Lesion (OFF = switch off, `lesion.py`): on the 23 boundary turns the reply changes on 22; right GUARD 20 vs OFF 5.
+Worst GUARD regressions quoted by the readers: "You drive a red-painted red-drive." (s43), "The new leaves on my tree are called
+the tea bag." (s101, an open turn changed downstream), "Your cousin's name is Anselm." (s43, never told).
+Caveats: the B* bar and the guard were chosen on other lives (s10-12, s200-211); one run per seed (deterministic path); the
+weekly transcript is the remaining gate before a default flip.
+Fresh skeptics (sonnet x2, land-result lenses, 12-04): code + gates SURVIVES; numbers + read SURVIVES (recount matches; OFF =
+banked rho6 probe rows 20 / 20 on all six seeds; packets carry no arm hint; key applied correctly). Caveats folded in:
+- The lesion is a whole-conversation arm, not a same-turn toggle: GUARD differs from OFF before its first boundary (a B* no-fire
+  means no recall) and 16 of 23 boundary turns fetch a different episode in OFF. Boundary-only evidence: the 7 matched-fetch
+  turns, all replies changed, right GUARD 6 vs OFF 2; the EXPLORE sham (content 24 vs 75) isolates the episode.
+- Listener is a surface form (a you/your answer that is right); OFF answers in fragments ("Marguerite.") or first person, so 0.
+  The substantive gains: content +7 (direct right 18 -> 35), wrong fetches 27 -> 4, needless recalls 27 -> 0. Listener carriers
+  are broad: volvo 6, marguerite 4, pixel 3, admin 2 and 9 other items. Inventions on never-told rows unchanged (18 vs 18).
+- Answer rate: 120 / 120 answered in every arm, 0 abstentions (the abstain gate is off in this config: uninformative on abstaining).
+- where_ran.py reads no host from these files (they record dant123-wk); the homes are AWS-built (rho6, bstar).
+- SCAFFOLDS.md had no entry: added 12-04 (bar, guard flag routing, host state swap).

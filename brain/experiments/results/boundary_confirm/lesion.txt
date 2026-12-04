@@ -1,0 +1,7 @@
+s100: boundary turns 5, guarded (native) turns 3
+s101: boundary turns 5, guarded (native) turns 1
+s102: boundary turns 3, guarded (native) turns 3
+s42: boundary turns 5, guarded (native) turns 4
+s43: boundary turns 3, guarded (native) turns 5
+s44: boundary turns 2, guarded (native) turns 5
+boundary turns 23: reply changed by the lesion (OFF) on 22; right GUARD 20 vs OFF 5

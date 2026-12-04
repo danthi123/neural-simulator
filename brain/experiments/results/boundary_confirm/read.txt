@@ -1,0 +1,14 @@
+s100: OFF {'content': 4, 'listener': 0, 'nova': 0, 'intr': 3, 'never_false': 3, 'abstain': 0, 'boundary': 0} | GUARD {'content': 5, 'listener': 4, 'nova': 0, 'intr': 4, 'never_false': 1, 'abstain': 0, 'boundary': 5} | PLAIN {'content': 6, 'listener': 4, 'nova': 0, 'intr': 4, 'never_false': 1, 'abstain': 0, 'boundary': 7}
+s101: OFF {'content': 6, 'listener': 0, 'nova': 1, 'intr': 1, 'never_false': 3, 'abstain': 0, 'boundary': 0} | GUARD {'content': 7, 'listener': 5, 'nova': 1, 'intr': 0, 'never_false': 3, 'abstain': 0, 'boundary': 5} | PLAIN {'content': 6, 'listener': 5, 'nova': 0, 'intr': 0, 'never_false': 3, 'abstain': 0, 'boundary': 6}
+s102: OFF {'content': 4, 'listener': 0, 'nova': 1, 'intr': 0, 'never_false': 3, 'abstain': 0, 'boundary': 0} | GUARD {'content': 7, 'listener': 3, 'nova': 1, 'intr': 0, 'never_false': 3, 'abstain': 0, 'boundary': 3} | PLAIN {'content': 6, 'listener': 3, 'nova': 0, 'intr': 0, 'never_false': 3, 'abstain': 0, 'boundary': 5}
+s42: OFF {'content': 6, 'listener': 0, 'nova': 0, 'intr': 4, 'never_false': 2, 'abstain': 0, 'boundary': 0} | GUARD {'content': 6, 'listener': 5, 'nova': 0, 'intr': 3, 'never_false': 2, 'abstain': 0, 'boundary': 5} | PLAIN {'content': 6, 'listener': 4, 'nova': 0, 'intr': 3, 'never_false': 2, 'abstain': 0, 'boundary': 6}
+s43: OFF {'content': 5, 'listener': 0, 'nova': 1, 'intr': 2, 'never_false': 2, 'abstain': 0, 'boundary': 0} | GUARD {'content': 6, 'listener': 4, 'nova': 1, 'intr': 1, 'never_false': 2, 'abstain': 0, 'boundary': 3} | PLAIN {'content': 6, 'listener': 5, 'nova': 0, 'intr': 1, 'never_false': 2, 'abstain': 0, 'boundary': 5}
+s44: OFF {'content': 7, 'listener': 0, 'nova': 1, 'intr': 2, 'never_false': 1, 'abstain': 0, 'boundary': 0} | GUARD {'content': 8, 'listener': 3, 'nova': 1, 'intr': 2, 'never_false': 1, 'abstain': 0, 'boundary': 2} | PLAIN {'content': 6, 'listener': 4, 'nova': 0, 'intr': 2, 'never_false': 2, 'abstain': 0, 'boundary': 5}
+
+POOLED (6 seeds)
+  OFF   {'content': 32, 'listener': 0, 'nova': 4, 'intr': 12, 'never_false': 14, 'abstain': 0, 'boundary': 0}
+  GUARD {'content': 39, 'listener': 24, 'nova': 4, 'intr': 10, 'never_false': 12, 'abstain': 0, 'boundary': 23}
+  PLAIN {'content': 36, 'listener': 25, 'nova': 0, 'intr': 10, 'never_false': 13, 'abstain': 0, 'boundary': 34} (report only)
+engagement: seeds with >= 1 boundary turn 6/6; seeds with listener >= OFF 6/6
+blind transcript read: better-or-same 5/6, worse 1/6 ({'42': 'better', '43': 'better', '44': 'better', '100': 'better', '101': 'worse', '102': 'better'})
+OUTCOME: CONFIRMED
