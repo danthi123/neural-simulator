@@ -1,4 +1,4 @@
-# RVT: recall-time voice transform. Perspective amendment + Stage A prereg (12-03 ~23:50, before any RVT code or data)
+# RVT: recall-time voice transform. Perspective amendment + Stage A prereg (12-03, before any RVT code or data)
 
 ## 1. Amendment to the perspective stop line (`2026-11-27-voice-store-amendment.md` section 5); needs a FRESH skeptic APPROVE
 - Status of the line: lever 6 (store-what-was-understood) never ran: UNDEFINED-by-floor on every seed (LISTENER-CORRECT
@@ -35,7 +35,7 @@ the item's Y at gain 0.5); OY-A0 (OY with consolidated-off).
   that the voice sits in the adapters and the cortex's question-answer prior; the next method is weights-side.
 - Timebox: Stage A by 12-04 midday.
 
-## 3. Fresh skeptic (sonnet, 12-04 ~00:10): APPROVE-WITH-CHANGES; changes applied here BEFORE any code or data
+## 3. Fresh skeptic (sonnet, 12-04): APPROVE-WITH-CHANGES; changes applied here BEFORE any code or data
 Decision: only Stage A may run; the "new method class" claim in section 1 is NOT approved; Stage B needs a second
 skeptic and a routing-independent claim.
 - Section 1 corrected: a read-time transform of the recalled trace HAS been tried: speaker_contrast (M2) applied a
@@ -59,7 +59,7 @@ skeptic and a routing-independent claim.
   6. Logged: Y texts (question and answer), valid-Y count, OY substitution count, ||Y - X|| per item, adapter-off flag,
      abstentions per arm, host and precision.
 
-## 4. Stage A result (12-04 ~03:00, W 3090 fp16, B night-4 homes s10-12; `brain/experiments/results/rvt/stageA/`): GATE FAIL 0/3
+## 4. Stage A result (12-04, W 3090 fp16, B night-4 homes s10-12; `brain/experiments/results/rvt/stageA/`): GATE FAIL 0/3
 INSTRUMENT OK on every seed (INTACT == banked 20/20; F05 == banked F05 20/20); Y valid 7/7 per seed (0 substitutions).
 | seed | INTACT | F05 | F05A0 | OY | OYA0 | SHAM |
 |---|---|---|---|---|---|---|

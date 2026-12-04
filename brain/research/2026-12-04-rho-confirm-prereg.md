@@ -1,4 +1,4 @@
-# rho selection: out-of-sample check on six fresh lives (prereg, 12-04 ~08:10, before any of these lives exist)
+# rho selection: out-of-sample check on six fresh lives (prereg, 12-04, before any of these lives exist)
 
 From `2026-12-04-qcr-selection-diag.md` (amendment R LEAD, skeptics PARTLY x3). Bars FROZEN from s10: BAR 0.937,
 MARGIN 0.2 (pretrained rho, K 8, native gain 0.5, A_TOKENS 12). Code frozen at the commit of this prereg
@@ -21,7 +21,7 @@ The night-4 trunk homes are the test set; nothing is tuned on them.
 - A LEAD-CONFIRMED leads to the reply-level probe (native, sequential, slept synapses on and off, rho-selected fetch)
   on these six homes, then a `Brain(select="rho")` switch, default None, with its own prereg and skeptic.
 
-## Reply-level step (pre-stated now, 12-04 ~08:45, run only after LEAD-CONFIRMED; `brain/experiments/rho_reply_probe.py`)
+## Reply-level step (pre-stated now, 12-04, run only after LEAD-CONFIRMED; `brain/experiments/rho_reply_probe.py`)
 On the six night-4 trunk homes, the life's own n4 battery (`life.probe`) with the hippocampus's question recall replaced
 by rho selection (raw-S0 top 8, pretrained rho, frozen bars; no fire -> no recall; other recalls unchanged). Arms:
 INTACT (native), RHO (rho fetch, slept synapses on), RHOA0 (rho fetch, slept off), RHOA0F (rho fetch, slept off, each told
@@ -32,7 +32,7 @@ question from a fresh conversation), A0 (native, slept off).
 - Anything else: report only. A REPLY-LEAD leads to a `Brain(select="rho")` switch (default None), its own prereg with a
   lived-conversation read (whole transcripts) and a skeptic.
 
-## Exploratory preview, NOT the registered read (12-04 ~09:40, the DEV homes s10-12 the signal was found on; W 3090)
+## Exploratory preview, NOT the registered read (12-04, the DEV homes s10-12 the signal was found on; W 3090)
 Reply probe on the B night-4 homes (`results/rho_reply_dev/`); INTACT == banked 20/20 every seed. rho fires on 8 / 4 / 3
 of 19 battery questions (s10 / s11 / s12).
 | seed | INTACT content / listener / right ep / open intr | RHO (slept on) | RHOA0 | RHOA0F (fresh) | A0 |

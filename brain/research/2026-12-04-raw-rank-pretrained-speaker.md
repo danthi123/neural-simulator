@@ -1,4 +1,4 @@
-# Raw-rank fetch + pretrained speaker, native (EXPLORE prereg, 12-04 ~04:20, written before any data)
+# Raw-rank fetch + pretrained speaker, native (EXPLORE prereg, 12-04, written before any data)
 
 Two findings tonight point at one combination nobody has run: (1) with the RIGHT episode forced and the slept synapses
 off, the pretrained speaker answers told facts in the listener voice on 4-5/7 (RVT Stage A, OYA0/F05A0); (2) on the same
@@ -21,7 +21,7 @@ never_false / never_invented, collapse, abstentions).
 - KILL: RAWA0 content <= INTACT - 3 on >= 2/3 seeds (selection too weak for the pretrained speaker to recall).
 - Anything else: report only.
 
-## Result (12-04 ~04:45, W 3090; `brain/experiments/results/rawrank/`): KILL
+## Result (12-04, W 3090; `brain/experiments/results/rawrank/`): KILL
 INSTRUMENT ok: INTACT == banked 20/20 and A0 == the banked consolidated-off rows 20/20 on every seed.
 | seed | INTACT content / listener / right ep | RAW | A0 | RAWA0 |
 |---|---|---|---|---|
@@ -44,7 +44,7 @@ INSTRUMENT ok: INTACT == banked 20/20 and A0 == the banked consolidated-off rows
 - Reading (narrowed): selection is necessary (forced fetch carries the fact), not shown sufficient; the native-vs-forced
   difference is the next cheap diagnostic, before any selection build.
 
-## Native vs forced diagnostic (12-04 ~05:30, W 3090; `brain/experiments/native_forced_diag.py`, results `results/native_forced/`)
+## Native vs forced diagnostic (12-04, W 3090; `brain/experiments/native_forced_diag.py`, results `results/native_forced/`)
 Slept synapses off (consolidated-off) on the B night-4 trunk homes; the told-fact questions asked in the battery's
 sequence (as the life asks them) or each from a fresh conversation state.
 | seed | NAT (raw rank, sequential) content / listener / right ep | NATF (raw, fresh) | FOR (forced, sequential) | FORF (forced, fresh) |

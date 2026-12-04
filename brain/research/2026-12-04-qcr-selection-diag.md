@@ -1,4 +1,4 @@
-# QCR: question-conditioned recollection for selection (EXPLORE prereg, 12-04 ~05:40, before any QCR code or data)
+# QCR: question-conditioned recollection for selection (EXPLORE prereg, 12-04, before any QCR code or data)
 
 Picked by the 12-04 selection design workflow (sonnet record check, 3 opus proposals, opus judge;
 `_scratch/selection_design_wf.md`). Read-only diagnostic first; no switch, no default.
@@ -45,7 +45,7 @@ Picked by the 12-04 selection design workflow (sonnet record check, 3 opus propo
 - A LEAD leads to the reply step (day 2): forced QCR-selected episode vs native vs oracle, fresh and sequential, slept on
   and off; then a `Brain(select="qcr")` switch (default None) and six seeds on fresh lives. Timebox 2 days.
 
-## Result (12-04 ~06:40, W 3090, B night-4 homes s10-12; `brain/experiments/results/qcr/`): KILL
+## Result (12-04, W 3090, B night-4 homes s10-12; `brain/experiments/results/qcr/`): KILL
 Instrument: the weighted-score winner is a source on 3 / 1 / 1 told rows = 5 pooled = the fetch diagnostic's HIT + GATE.
 Bars fitted on s10 (pretrained kappa): KAPPA_BAR 2.66, KAPPA_MARGIN 1.0.
 | | HIT | GATE | R-LOSS | KEY |
@@ -62,7 +62,7 @@ Bars fitted on s10 (pretrained kappa): KAPPA_BAR 2.66, KAPPA_MARGIN 1.0.
   trace supplied it.
 - Verdict on this method (PMI reranking of reinstated candidates); selection stays the binding limit on fresh questions.
 
-## Amendment R (12-04 ~06:55, AFTER the QCR data; a new pre-stated test, labelled post-hoc in origin): trace-dependence
+## Amendment R (12-04, AFTER the QCR data; a new pre-stated test, labelled post-hoc in origin): trace-dependence
 Row read of the KILL: reinstating the SOURCE makes the pretrained cortex give the right answer in the listener voice
 ("You drive a red Volvo.", "Your sister's name is Marguerite.", "Your favourite cheese is manchego.", "You had porridge
 with blueberries.") but with LOW kappa (0.4-1.6) against generic or invented winners ("You drive a car." 2.6): the
@@ -78,7 +78,7 @@ conditioning: how much the TRACE (not the question) makes the answer likely.
   `--signal rho`. This test is the third selection signal tried today on these homes; if it KILLs, selection-by-
   reinstatement scoring stops here.
 
-## Amendment R result (12-04 ~07:40, W 3090; `results/qcr/qcr2_s1*.json`, `read_rho_pre.txt`, `read_rho_live.txt`): LEAD (pretrained rho)
+## Amendment R result (12-04, W 3090; `results/qcr/qcr2_s1*.json`, `read_rho_pre.txt`, `read_rho_live.txt`): LEAD (pretrained rho)
 Bars fitted on s10 (pretrained rho): BAR 0.937, MARGIN 0.2. Instrument: weighted winner a source 3 / 1 / 1 (= 5).
 | | HIT | GATE | R-LOSS | KEY |
 |---|---|---|---|---|
