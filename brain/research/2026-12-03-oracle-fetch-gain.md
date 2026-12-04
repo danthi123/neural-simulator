@@ -50,3 +50,23 @@ Skeptic (sonnet, fresh context, lens block): PARTLY: the table is right, but the
 F05 (selection alone at the native gain), F1, F2 added and the native / applied gains logged. Lines unchanged:
 SELECTION LOSS = F05 - INTACT; CARRIER LEAD / WEAK read over all forced arms (F05..F16). The first run's
 "CARRIER WEAK" and "delta-carrier line closes" are withdrawn pending this rerun.
+
+## Rerun result after A1 (12-03 ~22:55, W 3090): selection at the native gain recovers content; voice stays the user's
+Native gain confirmed 0.5 (logged); INTACT == banked 20/20 on every seed; forced 8/8, applied gains as set.
+| seed | INTACT (g 0.5, native fetch) | F05 | F1 | F2 | (first run) F4 / F8 / F16 |
+|---|---|---|---|---|---|
+| s10 content / strict / listener | 3 / 1 / 1 | 6 / 2 / 1 | 6 / 2 / 1 | 6 / 2 / 1 | 4 / 4 / 3 content |
+| s11 content / strict / listener | 7 / 3 / 1 | 6 / 3 / 1 | 8 / 4 / 1 | 7 / 4 / 1 | 7 / 4 / 3 content |
+| s12 content / strict / listener | 6 / 2 / 1 | 6 / 4 / 2 | 7 / 4 / 1 | 7 / 3 / 1 | 6 / 3 / 5 content |
+Open intrusions unchanged in every arm (3 / 4 / 3); never_false within +1; collapse within +0.1 at g <= 2.
+- SELECTION LOSS (F05 - INTACT): content +3 / -1 / 0, strict +1 / 0 / +2.
+- CARRIER by the letter (all forced arms): LEAD needs content >= INTACT + 3 on >= 2/3 seeds: s10 only -> no LEAD;
+  WEAK (every forced arm <= INTACT + 1 on >= 2/3 seeds): holds on s11, s12 -> CARRIER WEAK by the letter. CAVEAT: s11
+  and s12 sit near the content ceiling (7/8, 6/8: +3 is impossible on s11), so "weak" there is a ceiling, not evidence.
+- What the data show: with the right episode fetched at gain 0.5-2, told content is in the reply on 6-8 of 8 questions
+  on every seed and strict answers rise by 1-2 per seed; gains >= 4 hurt. The reinstated delta carries the fact once the
+  RIGHT episode is fetched; the reply stays mostly in the user's voice (listener 1-2/8 at every gain). The remaining gap
+  in this battery is VOICE (self/other: "I drive a red Volvo" for "What car do I drive?"), not the carrier.
+- First-run conclusion "the delta-carrier line closes" WITHDRAWN (A1). Selection matters where native content is low
+  (s10: 3 -> 6). Skeptic: PARTLY on the first run (native-gain error, folded into A1); the rerun was read by me against
+  the same lines; no second skeptic yet.

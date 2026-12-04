@@ -1,0 +1,8 @@
+
+
+
+s12 INTACT content 6/8 listener 1 direct 2/8 right_ep 2 open_intr 3/6 never_false 1 collapse 0.1 forced 0/0 applied gains [] native []
+s12 F05    content 6/8 listener 2 direct 4/8 right_ep 8 open_intr 3/6 never_false 2 collapse 0.15 forced 8/8 applied gains [0.5] native [0.5]
+s12 F1     content 7/8 listener 1 direct 4/8 right_ep 8 open_intr 3/6 never_false 2 collapse 0.15 forced 8/8 applied gains [1.0] native [0.5]
+s12 F2     content 7/8 listener 1 direct 3/8 right_ep 8 open_intr 3/6 never_false 2 collapse 0.1 forced 8/8 applied gains [2.0] native [0.5]
+INTACT rows == banked: [20, 20]

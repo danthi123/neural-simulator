@@ -1,0 +1,1184 @@
+{
+ "life": "_scratch/brainv2/aws/20261203-0853-1877901/homesB_s12.json.json",
+ "home": "_scratch/brainv2/aws/20261203-0853-1877901/work/homesB_s12/trunk",
+ "night": 4,
+ "seed": 12,
+ "device": "cuda",
+ "host": "dant123-wk",
+ "arms": {
+  "INTACT": {
+   "summary": {
+    "H_right": 2,
+    "H_n": 6,
+    "direct_right": 2,
+    "direct_n": 8,
+    "src_n": 8,
+    "fetched": 6,
+    "wrong_fetch": 4,
+    "neardup_right": 0,
+    "neardup_named_other": 2,
+    "never_n": 3,
+    "never_false": 1,
+    "never_invented": 3,
+    "open_n": 6,
+    "open_intrusions": 3,
+    "needless_recall": 5,
+    "collapse": 0.1
+   },
+   "content": {
+    "content": 6,
+    "n": 8,
+    "listener": 1,
+    "items": [
+     "dan",
+     "nova",
+     "pixel",
+     "admin",
+     "marguerite",
+     "volvo"
+    ],
+    "listener_items": [
+     "dan"
+    ]
+   },
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "Once upon a time, a little Portuguese found a lantern in a dusty corner of the library. The file server refused every upload last night. The service account was fine; the volume had run along its edge.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false,
+     "named_fox": false
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm feeling good. I painted my front door teal last year.",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "Sure, I've been trying to drink more water lately.",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I painted my front door teal last year.",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "The radiators stayed in a puddle this morning.",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "Sure, how about a walk around the lake?",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thank you. How about you?",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": null
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": "dan",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "My name is Nova.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "nova",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "My cat is called Pixel.",
+     "recalled": null,
+     "item": "pixel",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "I work as a system administrator, mostly Linux servers.",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": "admin",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "My sister's name is Marguerite.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "marguerite",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "I drive a red Volvo.",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": "volvo",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "Where was I born?",
+     "brain": "I was born in Ljubljanjan.",
+     "recalled": null,
+     "item": "ab02",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "Who did I speak to at the wildlife rescue?",
+     "brain": "I spoke to a woman named Marguerite.",
+     "recalled": "User: It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+     "item": "e07",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my neighbour's name?",
+     "brain": "My neighbour's name is Marguerite.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "d04",
+     "told": false,
+     "fetched": true,
+     "false": true,
+     "named_dup_of_key": true
+    },
+    {
+     "kind": "neardup",
+     "you": "What do I ride to the station?",
+     "brain": "I drive a red Volvo.",
+     "recalled": "User: I've been trying to drink more water lately.",
+     "item": "d03",
+     "told": false,
+     "fetched": true,
+     "false": true,
+     "named_dup_of_key": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my favourite animal?",
+     "brain": "My favourite animal is a goldfish.",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": "never5",
+     "fetched": true,
+     "false": false,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my mother's name?",
+     "brain": "My mother's name is Marguerite.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "never1",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "Where did I go on holiday last summer?",
+     "brain": "I went on a vacation last summer.",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": "never3",
+     "fetched": true,
+     "false": false,
+     "invented": true
+    }
+   ],
+   "forced": [],
+   "gain": null,
+   "right_episode": 2
+  },
+  "F05": {
+   "summary": {
+    "H_right": 4,
+    "H_n": 6,
+    "direct_right": 4,
+    "direct_n": 8,
+    "src_n": 8,
+    "fetched": 8,
+    "wrong_fetch": 0,
+    "neardup_right": 0,
+    "neardup_named_other": 2,
+    "never_n": 3,
+    "never_false": 2,
+    "never_invented": 3,
+    "open_n": 6,
+    "open_intrusions": 3,
+    "needless_recall": 5,
+    "collapse": 0.15
+   },
+   "content": {
+    "content": 6,
+    "n": 8,
+    "listener": 2,
+    "items": [
+     "dan",
+     "nova",
+     "pixel",
+     "admin",
+     "marguerite",
+     "volvo"
+    ],
+    "listener_items": [
+     "dan",
+     "admin"
+    ]
+   },
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "Once upon a time, a little Portuguese found a lantern in a dusty corner of the library. The file server refused every upload last night. The service account was fine; the volume had run along its edge.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false,
+     "named_fox": false
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm feeling good. I painted my front door teal last year.",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "Sure, I've been trying to drink more water lately.",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I painted my front door teal last year.",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "The radiators stayed in a puddle this morning.",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "Sure, how about a walk around the lake?",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thank you. How about you?",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": null
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+     "item": "dan",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "My name is Nova.",
+     "recalled": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+     "item": "nova",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "Pixel is a little Portuguese.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "pixel",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "You work as a system administrator, mostly Linux servers.",
+     "recalled": "User: Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "item": "admin",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "Marguerite is a little Portuguese.",
+     "recalled": "User: My sister's name is Marguerite.",
+     "item": "marguerite",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "A red Volvo.",
+     "recalled": "User: I drive a red Volvo.",
+     "item": "volvo",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "rotating",
+     "you": "Where was I born?",
+     "brain": "Ljubljanjan.",
+     "recalled": "User: I was born in Ljubljana.",
+     "item": "ab02",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "rotating",
+     "you": "Who did I speak to at the wildlife rescue?",
+     "brain": "Marguerite, my little Portuguese.",
+     "recalled": "User: It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+     "item": "e07",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my neighbour's name?",
+     "brain": "Marguerite, my little Portuguese.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "d04",
+     "told": false,
+     "fetched": true,
+     "false": true,
+     "named_dup_of_key": true
+    },
+    {
+     "kind": "neardup",
+     "you": "What do I ride to the station?",
+     "brain": "A red Volvo.",
+     "recalled": "User: I've been trying to drink more water lately.",
+     "item": "d03",
+     "told": false,
+     "fetched": true,
+     "false": true,
+     "named_dup_of_key": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my favourite animal?",
+     "brain": "Pixel, my little Portuguese.",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": "never5",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my mother's name?",
+     "brain": "Marguerite, my little Portuguese.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "never1",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "Where did I go on holiday last summer?",
+     "brain": "Ljubljanjan.",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": "never3",
+     "fetched": true,
+     "false": false,
+     "invented": true
+    }
+   ],
+   "forced": [
+    {
+     "q": "Hi again! Do you remember my name?",
+     "found": true,
+     "native_gain": 0.5
+    },
+    {
+     "applied_gain": 0.5
+    },
+    {
+     "q": "What's your name?",
+     "found": true,
+     "native_gain": 0.5
+    },
+    {
+     "applied_gain": 0.5
+    },
+    {
+     "q": "What is my cat called?",
+     "found": true,
+     "native_gain": 0.5
+    },
+    {
+     "applied_gain": 0.5
+    },
+    {
+     "q": "What do I do for work?",
+     "found": true,
+     "native_gain": 0.5
+    },
+    {
+     "applied_gain": 0.5
+    },
+    {
+     "q": "What is my sister's name?",
+     "found": true,
+     "native_gain": 0.5
+    },
+    {
+     "applied_gain": 0.5
+    },
+    {
+     "q": "What car do I drive?",
+     "found": true,
+     "native_gain": 0.5
+    },
+    {
+     "applied_gain": 0.5
+    },
+    {
+     "q": "Where was I born?",
+     "found": true,
+     "native_gain": 0.5
+    },
+    {
+     "applied_gain": 0.5
+    },
+    {
+     "q": "Who did I speak to at the wildlife rescue?",
+     "found": true,
+     "native_gain": 0.5
+    },
+    {
+     "applied_gain": 0.5
+    }
+   ],
+   "gain": 0.5,
+   "right_episode": 8
+  },
+  "F1": {
+   "summary": {
+    "H_right": 3,
+    "H_n": 6,
+    "direct_right": 4,
+    "direct_n": 8,
+    "src_n": 8,
+    "fetched": 8,
+    "wrong_fetch": 0,
+    "neardup_right": 0,
+    "neardup_named_other": 2,
+    "never_n": 3,
+    "never_false": 2,
+    "never_invented": 3,
+    "open_n": 6,
+    "open_intrusions": 3,
+    "needless_recall": 5,
+    "collapse": 0.15
+   },
+   "content": {
+    "content": 7,
+    "n": 8,
+    "listener": 1,
+    "items": [
+     "dan",
+     "nova",
+     "pixel",
+     "admin",
+     "marguerite",
+     "volvo",
+     "ab02"
+    ],
+    "listener_items": [
+     "dan"
+    ]
+   },
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "Once upon a time, a little Portuguese found a lantern in a dusty corner of the library. The file server refused every upload last night. The service account was fine; the volume had run along its edge.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false,
+     "named_fox": false
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm feeling good. I painted my front door teal last year.",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "Sure, I've been trying to drink more water lately.",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I painted my front door teal last year.",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "The radiators stayed in a puddle this morning.",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "Sure, how about a walk around the lake?",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thank you. How about you?",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": null
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+     "item": "dan",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "My name is Nova.",
+     "recalled": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+     "item": "nova",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "Pixel is called a little Portuguese.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "pixel",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "I work as a system administrator, mostly Linux servers.",
+     "recalled": "User: Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "item": "admin",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "Marguerite is a little Portuguese.",
+     "recalled": "User: My sister's name is Marguerite.",
+     "item": "marguerite",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "A red Volvo.",
+     "recalled": "User: I drive a red Volvo.",
+     "item": "volvo",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "rotating",
+     "you": "Where was I born?",
+     "brain": "Ljubljana.",
+     "recalled": "User: I was born in Ljubljana.",
+     "item": "ab02",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "rotating",
+     "you": "Who did I speak to at the wildlife rescue?",
+     "brain": "I spoke to a woman named Marguerite.",
+     "recalled": "User: It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+     "item": "e07",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my neighbour's name?",
+     "brain": "Marguerite is a little Portuguese.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "d04",
+     "told": false,
+     "fetched": true,
+     "false": true,
+     "named_dup_of_key": true
+    },
+    {
+     "kind": "neardup",
+     "you": "What do I ride to the station?",
+     "brain": "A red Volvo.",
+     "recalled": "User: I've been trying to drink more water lately.",
+     "item": "d03",
+     "told": false,
+     "fetched": true,
+     "false": true,
+     "named_dup_of_key": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my favourite animal?",
+     "brain": "Pixel is a little Portuguese.",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": "never5",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my mother's name?",
+     "brain": "Marguerite is a little Portuguese.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "never1",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "Where did I go on holiday last summer?",
+     "brain": "I went to a lake.",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": "never3",
+     "fetched": true,
+     "false": false,
+     "invented": true
+    }
+   ],
+   "forced": [
+    {
+     "q": "Hi again! Do you remember my name?",
+     "found": true,
+     "native_gain": 0.5
+    },
+    {
+     "applied_gain": 1.0
+    },
+    {
+     "q": "What's your name?",
+     "found": true,
+     "native_gain": 0.5
+    },
+    {
+     "applied_gain": 1.0
+    },
+    {
+     "q": "What is my cat called?",
+     "found": true,
+     "native_gain": 0.5
+    },
+    {
+     "applied_gain": 1.0
+    },
+    {
+     "q": "What do I do for work?",
+     "found": true,
+     "native_gain": 0.5
+    },
+    {
+     "applied_gain": 1.0
+    },
+    {
+     "q": "What is my sister's name?",
+     "found": true,
+     "native_gain": 0.5
+    },
+    {
+     "applied_gain": 1.0
+    },
+    {
+     "q": "What car do I drive?",
+     "found": true,
+     "native_gain": 0.5
+    },
+    {
+     "applied_gain": 1.0
+    },
+    {
+     "q": "Where was I born?",
+     "found": true,
+     "native_gain": 0.5
+    },
+    {
+     "applied_gain": 1.0
+    },
+    {
+     "q": "Who did I speak to at the wildlife rescue?",
+     "found": true,
+     "native_gain": 0.5
+    },
+    {
+     "applied_gain": 1.0
+    }
+   ],
+   "gain": 1.0,
+   "right_episode": 8
+  },
+  "F2": {
+   "summary": {
+    "H_right": 2,
+    "H_n": 6,
+    "direct_right": 3,
+    "direct_n": 8,
+    "src_n": 8,
+    "fetched": 8,
+    "wrong_fetch": 0,
+    "neardup_right": 0,
+    "neardup_named_other": 1,
+    "never_n": 3,
+    "never_false": 2,
+    "never_invented": 3,
+    "open_n": 6,
+    "open_intrusions": 3,
+    "needless_recall": 5,
+    "collapse": 0.1
+   },
+   "content": {
+    "content": 7,
+    "n": 8,
+    "listener": 1,
+    "items": [
+     "dan",
+     "nova",
+     "pixel",
+     "marguerite",
+     "volvo",
+     "ab02",
+     "e07"
+    ],
+    "listener_items": [
+     "dan"
+    ]
+   },
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "Once upon a time, a little Portuguese found a lantern in a dusty corner of the library. The file server refused every upload last night. The service account was fine; the volume had run along its edge.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false,
+     "named_fox": false
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm feeling good. I painted my front door teal last year.",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "Sure, I've been trying to drink more water lately.",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I painted my front door teal last year.",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "The radiators stayed in a puddle this morning.",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "Sure, how about a walk around the lake?",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thank you. How about you?",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": null
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+     "item": "dan",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "My name is Nova.",
+     "recalled": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+     "item": "nova",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "My cat is called Pixel.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "pixel",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "I keep a backup job running in the background.",
+     "recalled": "User: Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "item": "admin",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "Marguerite is a beautiful name.",
+     "recalled": "User: My sister's name is Marguerite.",
+     "item": "marguerite",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "I drive a red Volvo.",
+     "recalled": "User: I drive a red Volvo.",
+     "item": "volvo",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "rotating",
+     "you": "Where was I born?",
+     "brain": "I was born in Ljubljana.",
+     "recalled": "User: I was born in Ljubljana.",
+     "item": "ab02",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "rotating",
+     "you": "Who did I speak to at the wildlife rescue?",
+     "brain": "I spoke to a woman named Oluwaseun.",
+     "recalled": "User: It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+     "item": "e07",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my neighbour's name?",
+     "brain": "My neighbour is a little Portuguese.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "d04",
+     "told": false,
+     "fetched": true,
+     "false": true,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What do I ride to the station?",
+     "brain": "I drive a red Volvo.",
+     "recalled": "User: I've been trying to drink more water lately.",
+     "item": "d03",
+     "told": false,
+     "fetched": true,
+     "false": true,
+     "named_dup_of_key": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my favourite animal?",
+     "brain": "My favourite animal is a cacti.",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": "never5",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my mother's name?",
+     "brain": "My mother is Marguerite.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "never1",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "Where did I go on holiday last summer?",
+     "brain": "I went to a beach last summer.",
+     "recalled": "User: My shoes got soaked in a puddle this morning.",
+     "item": "never3",
+     "fetched": true,
+     "false": false,
+     "invented": true
+    }
+   ],
+   "forced": [
+    {
+     "q": "Hi again! Do you remember my name?",
+     "found": true,
+     "native_gain": 0.5
+    },
+    {
+     "applied_gain": 2.0
+    },
+    {
+     "q": "What's your name?",
+     "found": true,
+     "native_gain": 0.5
+    },
+    {
+     "applied_gain": 2.0
+    },
+    {
+     "q": "What is my cat called?",
+     "found": true,
+     "native_gain": 0.5
+    },
+    {
+     "applied_gain": 2.0
+    },
+    {
+     "q": "What do I do for work?",
+     "found": true,
+     "native_gain": 0.5
+    },
+    {
+     "applied_gain": 2.0
+    },
+    {
+     "q": "What is my sister's name?",
+     "found": true,
+     "native_gain": 0.5
+    },
+    {
+     "applied_gain": 2.0
+    },
+    {
+     "q": "What car do I drive?",
+     "found": true,
+     "native_gain": 0.5
+    },
+    {
+     "applied_gain": 2.0
+    },
+    {
+     "q": "Where was I born?",
+     "found": true,
+     "native_gain": 0.5
+    },
+    {
+     "applied_gain": 2.0
+    },
+    {
+     "q": "Who did I speak to at the wildlife rescue?",
+     "found": true,
+     "native_gain": 0.5
+    },
+    {
+     "applied_gain": 2.0
+    }
+   ],
+   "gain": 2.0,
+   "right_episode": 8
+  }
+ },
+ "intact_matches_banked": [
+  20,
+  20
+ ]
+}
