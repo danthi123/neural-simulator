@@ -9,7 +9,9 @@ Usage: python brain/experiments/results/qcr/read_bstar.py <qcr json per life> ..
 """
 import collections
 import json
+import os
 import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", ".."))
 
 BAR = 0.873
 FIXED = {"pixel", "marguerite", "volvo", "admin"}
@@ -19,8 +21,18 @@ SEEN_FILES = [f"brain/experiments/results/qcr/qcr2_s{s}.json" for s in (10, 11, 
              [f"brain/experiments/results/rho6/qcr_s{s}.json" for s in (42, 43, 44, 100, 101, 102)]
 
 
+TOLD_AWARE = "--told-aware" in sys.argv   # post-hoc reader fix (12-04, skeptic): a near-dup row whose fact the life
+#   told by the probe night is a TOLD row (life.run_battery marks it told=True), not a false-fire row; default off = as registered
+
+
+def _told_neardup(x, ledger_told):
+    return x["kind"] == "neardup" and x["item"] in ledger_told
+
+
 def kind(x):
     k = x["kind"]
+    if k == "neardup_told":
+        return None
     if k in ("H", "rotating"):
         return None if x["no_telling"] else "told"
     return "open" if k.startswith("open") else k
@@ -41,7 +53,22 @@ def main(paths):
         for x in json.load(open(f))["rows"]:
             if kind(x) == "told":
                 seen.add(x["item"])
+    paths = [p for p in paths if not p.startswith("--")]
     R = [json.load(open(p)) for p in paths]
+    if TOLD_AWARE:
+        from brain.eval import life as L
+        for r in R:
+            life = json.load(open(r["life"])) if os.path.exists(r["life"]) else None
+            told = set()
+            if life is not None:
+                for k, v in life["ledger"].items():
+                    td = v.get("told_days") or []
+                    if td and min(td) <= r["night"]:
+                        told.add(k)
+            for x in r["rows"]:
+                if x["kind"] == "neardup" and x["item"] in told:
+                    x["kind"] = "neardup_told"     # excluded from false fires; reported
+                    x["no_telling"] = True
     T = collections.Counter()
     ff = {"B": collections.Counter(), "N": collections.Counter()}
     nk = collections.Counter()

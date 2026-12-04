@@ -27,3 +27,35 @@ SIX rows B* 8 HIT / 0 WRONG vs today 5 / 4. The idea of dropping the margin came
 - Anything else: report only. A failure is a verdict on this bar method, not on rho ranking.
 - LEAD-CONFIRMED leads to the reply-level probe (`rho_reply_probe.py`, the pre-stated reply lines scaled to >= 8 of 12
   lives) with B* as the fetch, then a `Brain(select="rho")` switch, default None, with its own prereg and skeptic.
+
+## Result (12-04, 12 fresh lives s200-211, AWS g5 -> W 3090; `brain/experiments/results/bstar12/`): FAIL by the letter (near-dup line)
+`read_bstar.txt`:
+| told rows | B* HIT / WRONG / SILENT | today HIT / WRONG / SILENT |
+|---|---|---|
+| rotating (primary, 24) | 15 / 0 / 9 | 6 / 11 / 7 |
+| rotating unseen in DEV / SIX (19) | 11 / 0 / 8 | 4 / 9 / 6 |
+| fixed (48, reported only) | 34 / 2 / 12 | 15 / 19 / 14 |
+False fires B* vs today: never 4/36 vs 28/36; near-dup 7/24 vs 19/24; open 0/72 vs 48/72; greet 0/12 vs 7/12. Lives with
+rotating B* HIT >= today: 12/12.
+- Every LEAD-CONFIRMED line holds except near-dup (<= 3/24 needed; 7). The FAIL line "near-dup false fires >= 5" fires:
+  OUTCOME FAIL by the letter. Stands.
+- Label audit (reported, not a bar; the firing-rule judge predicted the risk): 6 of the 7 near-dup fires fetch an episode
+  the user TOLD in that life and answer from it ("What is my cousin's name?" -> "Your cousin's name is Philippa.", goldfish
+  -> "Your goldfish is called Oswin.", "What do I ride to the station?" -> "You ride a blue Vespa.", neighbour Cornelius x2,
+  nephew baker); 1 is a genuine wrong fetch (s209 cousin -> "My piano teacher is called Mrs Okonkwo."). All 4 never-told
+  fires answer "What did I have for dinner last night?" from "I made a big pot of soup yesterday." ("You had a big pot of
+  soup."). If confirmed against the life ledgers, the battery's near-dup / never labels are wrong for these lives (the fact
+  is in the store by night 4), an instrument defect in the false-fire line, not a selection error.
+- Skeptic (sonnet, fresh context, lens block): PARTLY. Read reproduces. NEAR-DUP: the registered reader counted EVERY
+  near-dup row as a false-fire row, but `life.battery` marks a near-dup row told when its item's first telling is on or
+  before the probe night, and `life.run_battery` scores those as told; 6 of the 7 B* near-dup fires are items told on day
+  3, answered from that telling (the same fact, not a different entity); s209's cousin -> piano teacher is the one genuine
+  wrong fetch. NEVER: all 4 are "What did I have for dinner last night?" answered "You had a big pot of soup." in the 4 lives
+  that heard "I made a big pot of soup yesterday." (not in s203, which did not): a real over-inference, correctly counted
+  false; "wrong label" withdrawn for the never line. `native_fires` / `native_winner` are logged (today's real rule).
+- Reader defect fix, POST-HOC and labelled (`read_bstar.py --told-aware`, default off = as registered): near-dup rows
+  whose item was told by the probe night are removed from the false-fire rows (`read_bstar_told_aware.txt`): near-dup
+  false fires B* 1/18 vs today 15/18; every other number unchanged; the corrected read meets every LEAD-CONFIRMED line
+  (never 4/36 at the bar). Registered verdict: FAIL (stands). Corrected-instrument verdict: LEAD-CONFIRMED (post-hoc).
+- Next (decided after the data, labelled): the reply-level probe on these 12 homes as EXPLORE (the formal gate was not
+  passed by the letter), with B* as the fetch; a fresh-life confirm with the corrected reader if the reply level leads.

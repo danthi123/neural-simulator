@@ -1,0 +1,18 @@
+s200: rotating B* HIT 2 WRONG 0 | today HIT 1 WRONG 1
+s201: rotating B* HIT 1 WRONG 0 | today HIT 1 WRONG 1
+s202: rotating B* HIT 0 WRONG 0 | today HIT 0 WRONG 1
+s203: rotating B* HIT 1 WRONG 0 | today HIT 0 WRONG 2
+s204: rotating B* HIT 1 WRONG 0 | today HIT 1 WRONG 1
+s205: rotating B* HIT 1 WRONG 0 | today HIT 0 WRONG 1
+s206: rotating B* HIT 2 WRONG 0 | today HIT 0 WRONG 1
+s207: rotating B* HIT 1 WRONG 0 | today HIT 0 WRONG 2
+s208: rotating B* HIT 2 WRONG 0 | today HIT 1 WRONG 0
+s209: rotating B* HIT 1 WRONG 0 | today HIT 1 WRONG 1
+s210: rotating B* HIT 1 WRONG 0 | today HIT 1 WRONG 0
+s211: rotating B* HIT 2 WRONG 0 | today HIT 0 WRONG 0
+rot     n 24 | B* HIT 15 WRONG 0 SILENT 9 | today HIT 6 WRONG 11 SILENT 7
+unseen  n 19 | B* HIT 11 WRONG 0 SILENT 8 | today HIT 4 WRONG 9 SILENT 6
+fixed   n 48 | B* HIT 34 WRONG 2 SILENT 12 | today HIT 15 WRONG 19 SILENT 14
+false fires B* / today: {'open': '0/72 vs 48/72', 'greet': '0/12 vs 7/12', 'neardup': '7/24 vs 19/24', 'never': '4/36 vs 28/36'}
+lives with rotating B* HIT >= today: 12/12
+OUTCOME: FAIL
