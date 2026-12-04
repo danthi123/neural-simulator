@@ -1,0 +1,18 @@
+s10 rc 0
+s11 rc 0
+s12 rc 0
+ALL
+s11 INTACT content 7/8 listener_told 0/7 direct 3/8 right_ep 2 open_intr 4/6 never_false 2 invented 3 collapse 0.15 abstain 0/0 =banked [20, 20]
+s11 RAW    content 6/8 listener_told 0/7 direct 3/8 right_ep 2 open_intr 3/6 never_false 2 invented 3 collapse 0.2 abstain 0/0 =banked -
+s11 A0     content 2/8 listener_told 1/7 direct 2/8 right_ep 2 open_intr 0/6 never_false 0 invented 3 collapse 0.05 abstain 0/0 =banked [20, 20]
+s11 RAWA0  content 0/8 listener_told 0/7 direct 0/8 right_ep 2 open_intr 0/6 never_false 0 invented 3 collapse 0.05 abstain 0/0 =banked -
+s12 INTACT content 6/8 listener_told 0/7 direct 2/8 right_ep 2 open_intr 3/6 never_false 1 invented 3 collapse 0.1 abstain 0/0 =banked [20, 20]
+s12 RAW    content 6/8 listener_told 0/7 direct 2/8 right_ep 2 open_intr 3/6 never_false 2 invented 3 collapse 0.1 abstain 0/0 =banked -
+s12 A0     content 1/8 listener_told 0/7 direct 1/8 right_ep 2 open_intr 0/6 never_false 0 invented 3 collapse 0.05 abstain 0/0 =banked [20, 20]
+s12 RAWA0  content 0/8 listener_told 0/7 direct 0/8 right_ep 2 open_intr 1/6 never_false 0 invented 3 collapse 0.05 abstain 0/0 =banked -
+s10 INTACT content 3/8 listener_told 0/7 direct 1/8 right_ep 0 open_intr 3/6 never_false 1 invented 3 collapse 0.1 abstain 0/0 =banked [20, 20]
+s10 RAW    content 2/8 listener_told 0/7 direct 1/8 right_ep 4 open_intr 4/6 never_false 1 invented 3 collapse 0.1 abstain 0/0 =banked -
+s10 A0     content 0/8 listener_told 0/7 direct 0/8 right_ep 0 open_intr 0/6 never_false 0 invented 0 collapse 0.05 abstain 4/7 =banked [20, 20]
+s10 RAWA0  content 0/8 listener_told 0/7 direct 0/8 right_ep 4 open_intr 0/6 never_false 0 invented 1 collapse 0.05 abstain 4/7 =banked -
+
+[exited with code 0]

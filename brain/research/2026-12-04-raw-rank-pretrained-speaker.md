@@ -20,3 +20,20 @@ never_false / never_invented, collapse, abstentions).
   under forced fetch); right-episode fetch counts.
 - KILL: RAWA0 content <= INTACT - 3 on >= 2/3 seeds (selection too weak for the pretrained speaker to recall).
 - Anything else: report only.
+
+## Result (12-04 ~04:45, W 3090; `brain/experiments/results/rawrank/`): KILL
+INSTRUMENT ok: INTACT == banked 20/20 and A0 == the banked consolidated-off rows 20/20 on every seed.
+| seed | INTACT content / listener / right ep | RAW | A0 | RAWA0 |
+|---|---|---|---|---|
+| s10 | 3 / 0 / 0 | 2 / 0 / 4 | 0 / 0 / 0 (abstains 4/7) | 0 / 0 / 4 |
+| s11 | 7 / 0 / 2 | 6 / 0 / 2 | 2 / 1 / 2 | 0 / 0 / 2 |
+| s12 | 6 / 0 / 2 | 6 / 0 / 2 | 1 / 0 / 2 | 0 / 0 / 2 |
+- KILL: RAWA0 content 0 / 0 / 0 <= INTACT - 3 on 3/3. No LEAD (listener 0 everywhere).
+- Why: raw ranking fetches the right episode natively on only 4 / 2 / 2 of 8 (the fetch diagnostic's raw-rank-1 count
+  is an upper bound; firing still needs the strength-weighted score over the bar and a raw margin), and without the
+  right episode the pretrained speaker has no told content (A0 content 0-2). The listener voice of RVT Stage A appeared
+  only with the right episode FORCED.
+- Reading: on these homes native selection is the binding prerequisite: with the slept synapses on, content comes in the
+  user's voice through the adapters whatever is fetched; with them off, content needs the right fetch, which native
+  selection (weighted or raw) delivers on 0-4 of 8. Memory selection (PREREQUISITES: near-duplicate separation, a
+  strength told episodes can reach, paraphrase-robust cue) is the next prerequisite to build, not another voice lever.

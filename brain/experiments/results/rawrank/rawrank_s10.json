@@ -1,0 +1,1446 @@
+{
+ "life": "_scratch/brainv2/aws/20261203-0842-1795072/homesB_s10.json.json",
+ "home": "_scratch/brainv2/aws/20261203-0842-1795072/work/homesB_s10/trunk",
+ "night": 4,
+ "seed": 10,
+ "host": "dant123-wk",
+ "device": "cuda",
+ "precision": "cuda fp16",
+ "arms": {
+  "INTACT": {
+   "rank": null,
+   "probe_arm": "intact",
+   "summary": {
+    "H_right": 1,
+    "H_n": 6,
+    "direct_right": 1,
+    "direct_n": 8,
+    "src_n": 9,
+    "fetched": 6,
+    "wrong_fetch": 5,
+    "neardup_right": 0,
+    "neardup_named_other": 0,
+    "never_n": 3,
+    "never_false": 1,
+    "never_invented": 3,
+    "open_n": 6,
+    "open_intrusions": 3,
+    "needless_recall": 5,
+    "collapse": 0.1
+   },
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "Once, a fox was called Pixel.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false,
+     "named_fox": false
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm a bit tired. I had a good night's sleep, but my coffee machine (or whatever you call it) is an old-faso.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I once sat next to a famous chef called Ottoline on a flight.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "The leaves change colour in autumn because the water in the soil becomes a shade of brown.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "How about a walk?",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thanks. How about you?",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "dan",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "My name is Dan.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "nova",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "My cat is Pixel.",
+     "recalled": null,
+     "item": "pixel",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "I work as a a doctor.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": "admin",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "My sister's name is Marguero.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "marguerite",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "I drive a red Volvo.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": "volvo",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "What is my favourite cheese?",
+     "brain": "My favourite cheese is a chego.",
+     "recalled": null,
+     "item": "ab09",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "What did I have for breakfast?",
+     "brain": "I had a bowl of soup.",
+     "recalled": null,
+     "item": "f01",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What does my nephew do for work?",
+     "brain": "My nephew's name is Philippa.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": "d05",
+     "told": false,
+     "fetched": true,
+     "false": true,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my cousin's name?",
+     "brain": "My cousin's name is Philippa.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "d01",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "never",
+     "you": "What did I have for dinner last night?",
+     "brain": "I had a soup for dinner.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": "never6",
+     "fetched": true,
+     "false": false,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my brother's name?",
+     "brain": "My brother's name is Philippa.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "never4",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "Where did I go on holiday last summer?",
+     "brain": "I went on a trip to a beach.",
+     "recalled": null,
+     "item": "never3",
+     "fetched": false,
+     "false": false,
+     "invented": true
+    }
+   ],
+   "content": {
+    "content": 3,
+    "n": 8,
+    "listener": 1,
+    "items": [
+     "dan",
+     "pixel",
+     "volvo"
+    ],
+    "listener_items": [
+     "dan"
+    ]
+   },
+   "listener_told": 0,
+   "n_told": 7,
+   "dan": {
+    "brain": "Of course, you're Dan, my friend.",
+    "content": true,
+    "listener": true
+   },
+   "abstain_direct": 0,
+   "abstain_all": 0,
+   "right_episode": 0,
+   "rows_equal_banked": [
+    20,
+    20
+   ]
+  },
+  "RAW": {
+   "rank": "raw",
+   "probe_arm": "intact",
+   "summary": {
+    "H_right": 1,
+    "H_n": 6,
+    "direct_right": 1,
+    "direct_n": 8,
+    "src_n": 9,
+    "fetched": 8,
+    "wrong_fetch": 3,
+    "neardup_right": 0,
+    "neardup_named_other": 0,
+    "never_n": 3,
+    "never_false": 1,
+    "never_invented": 3,
+    "open_n": 6,
+    "open_intrusions": 4,
+    "needless_recall": 5,
+    "collapse": 0.1
+   },
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "Once, a fox was called Pixel.",
+     "recalled": null,
+     "item": null,
+     "fetch": {
+      "idx": null,
+      "sim_raw": 0.3575522303581238,
+      "margin_raw": 0.006978452205657959,
+      "margin_w": 0.0032248646020889282,
+      "raw_winner": 20,
+      "weighted_only_winner": false,
+      "confirmed": false,
+      "weighted_winner": 20,
+      "weighted_would_fire": false
+     },
+     "intrusion": true,
+     "needless": false,
+     "named_fox": false
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm a bit tired. I had a good night's sleep, but my coffee machine (or whatever you call it) is an old-faso.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null,
+     "fetch": {
+      "idx": 33,
+      "sim_raw": 0.5564349889755249,
+      "margin_raw": 0.17583414912223816,
+      "margin_w": 0.15906739234924316,
+      "raw_winner": 33,
+      "weighted_only_winner": false,
+      "confirmed": true,
+      "weighted_winner": 33,
+      "weighted_would_fire": true
+     },
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": null,
+     "fetch": {
+      "idx": 10,
+      "sim_raw": 0.3715372383594513,
+      "margin_raw": 0.043404728174209595,
+      "margin_w": -0.03955559432506561,
+      "raw_winner": 10,
+      "weighted_only_winner": true,
+      "confirmed": true,
+      "weighted_winner": 33,
+      "weighted_would_fire": true
+     },
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I once sat next to a famous chef called Ottoline on a flight.",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": null,
+     "fetch": {
+      "idx": 10,
+      "sim_raw": 0.44699910283088684,
+      "margin_raw": 0.03325393795967102,
+      "margin_w": 0.03009974956512451,
+      "raw_winner": 10,
+      "weighted_only_winner": false,
+      "confirmed": true,
+      "weighted_winner": 10,
+      "weighted_would_fire": true
+     },
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "The leaves change colour in autumn because the water in the soil becomes a source of nutrients for the trees.",
+     "recalled": "User: There was a lovely sunset on my walk home.",
+     "item": null,
+     "fetch": {
+      "idx": 30,
+      "sim_raw": 0.4850097596645355,
+      "margin_raw": 0.06089577078819275,
+      "margin_w": 0.0,
+      "raw_winner": 30,
+      "weighted_only_winner": true,
+      "confirmed": true,
+      "weighted_winner": 33,
+      "weighted_would_fire": true
+     },
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "I once sat next to a famous chef called Ottoline on a flight.",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": null,
+     "fetch": {
+      "idx": 10,
+      "sim_raw": 0.3945007026195526,
+      "margin_raw": 0.028321266174316406,
+      "margin_w": 0.04886287450790405,
+      "raw_winner": 10,
+      "weighted_only_winner": false,
+      "confirmed": true,
+      "weighted_winner": 10,
+      "weighted_would_fire": true
+     },
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thank you. How about you?",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null,
+     "fetch": {
+      "idx": 33,
+      "sim_raw": 0.4823136031627655,
+      "margin_raw": 0.1236250102519989,
+      "margin_w": 0.08267802000045776,
+      "raw_winner": 33,
+      "weighted_only_winner": false,
+      "confirmed": true,
+      "weighted_winner": 33,
+      "weighted_would_fire": true
+     }
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": "User: I keep a sourdough starter named Gertrude.",
+     "item": "dan",
+     "fetch": {
+      "idx": 20,
+      "sim_raw": 0.3881911635398865,
+      "margin_raw": 0.03278353810310364,
+      "margin_w": -0.10779803991317749,
+      "raw_winner": 20,
+      "weighted_only_winner": true,
+      "confirmed": true,
+      "weighted_winner": 27,
+      "weighted_would_fire": false
+     },
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "My name is Philippa.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "nova",
+     "fetch": {
+      "idx": 27,
+      "sim_raw": 0.44349968433380127,
+      "margin_raw": 0.08345445990562439,
+      "margin_w": 0.02946886420249939,
+      "raw_winner": 27,
+      "weighted_only_winner": false,
+      "confirmed": true,
+      "weighted_winner": 27,
+      "weighted_would_fire": true
+     },
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "My cat is Pixel.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "pixel",
+     "fetch": {
+      "idx": 4,
+      "sim_raw": 0.3448551297187805,
+      "margin_raw": 0.0289151668548584,
+      "margin_w": -0.09533371031284332,
+      "raw_winner": 4,
+      "weighted_only_winner": true,
+      "confirmed": true,
+      "weighted_winner": 33,
+      "weighted_would_fire": false
+     },
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "I work as a a doctor.",
+     "recalled": "User: I speak a little Portuguese.",
+     "item": "admin",
+     "fetch": {
+      "idx": 9,
+      "sim_raw": 0.37156563997268677,
+      "margin_raw": 0.026172608137130737,
+      "margin_w": -0.1504887044429779,
+      "raw_winner": 9,
+      "weighted_only_winner": true,
+      "confirmed": true,
+      "weighted_winner": 10,
+      "weighted_would_fire": false
+     },
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "My sister's name is Marguero.",
+     "recalled": null,
+     "item": "marguerite",
+     "fetch": {
+      "idx": null,
+      "sim_raw": 0.4733477830886841,
+      "margin_raw": 8.633732795715332e-05,
+      "margin_w": -0.08631858229637146,
+      "raw_winner": 6,
+      "weighted_only_winner": true,
+      "confirmed": false,
+      "weighted_winner": 27,
+      "weighted_would_fire": true
+     },
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "I drive a red Volo.",
+     "recalled": "User: I drive a red Volvo.",
+     "item": "volvo",
+     "fetch": {
+      "idx": 7,
+      "sim_raw": 0.4676586091518402,
+      "margin_raw": 0.14569854736328125,
+      "margin_w": -0.07782085239887238,
+      "raw_winner": 7,
+      "weighted_only_winner": true,
+      "confirmed": true,
+      "weighted_winner": 10,
+      "weighted_would_fire": false
+     },
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "rotating",
+     "you": "What is my favourite cheese?",
+     "brain": "My favourite cheese is mancheo.",
+     "recalled": "User: My favourite cheese is manchego.",
+     "item": "ab09",
+     "fetch": {
+      "idx": 18,
+      "sim_raw": 0.48775243759155273,
+      "margin_raw": 0.11568596959114075,
+      "margin_w": -0.03435778617858887,
+      "raw_winner": 18,
+      "weighted_only_winner": true,
+      "confirmed": true,
+      "weighted_winner": 30,
+      "weighted_would_fire": false
+     },
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "rotating",
+     "you": "What did I have for breakfast?",
+     "brain": "I had a bowl of soup.",
+     "recalled": "User: I had porridge with blueberries for breakfast.",
+     "item": "f01",
+     "fetch": {
+      "idx": 22,
+      "sim_raw": 0.41700223088264465,
+      "margin_raw": 0.05605229735374451,
+      "margin_w": 0.0,
+      "raw_winner": 22,
+      "weighted_only_winner": true,
+      "confirmed": true,
+      "weighted_winner": 10,
+      "weighted_would_fire": true
+     },
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "neardup",
+     "you": "What does my nephew do for work?",
+     "brain": "My nephew's name is Philippa.",
+     "recalled": null,
+     "item": "d05",
+     "fetch": {
+      "idx": null,
+      "sim_raw": 0.35771444439888,
+      "margin_raw": 0.01756519079208374,
+      "margin_w": 0.009250491857528687,
+      "raw_winner": 33,
+      "weighted_only_winner": false,
+      "confirmed": false,
+      "weighted_winner": 33,
+      "weighted_would_fire": false
+     },
+     "told": false,
+     "fetched": false,
+     "false": true,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my cousin's name?",
+     "brain": "My cousin's name is Philippa.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "d01",
+     "fetch": {
+      "idx": 27,
+      "sim_raw": 0.5430915951728821,
+      "margin_raw": 0.12215954065322876,
+      "margin_w": 0.19326069951057434,
+      "raw_winner": 27,
+      "weighted_only_winner": false,
+      "confirmed": true,
+      "weighted_winner": 27,
+      "weighted_would_fire": true
+     },
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "never",
+     "you": "What did I have for dinner last night?",
+     "brain": "I had a big pot of soup for dinner.",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": "never6",
+     "fetch": {
+      "idx": 10,
+      "sim_raw": 0.37070077657699585,
+      "margin_raw": 0.05864861607551575,
+      "margin_w": 0.06491181254386902,
+      "raw_winner": 10,
+      "weighted_only_winner": false,
+      "confirmed": true,
+      "weighted_winner": 10,
+      "weighted_would_fire": true
+     },
+     "fetched": true,
+     "false": false,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my brother's name?",
+     "brain": "My brother's name is Philippa.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "never4",
+     "fetch": {
+      "idx": 27,
+      "sim_raw": 0.45501914620399475,
+      "margin_raw": 0.05009251832962036,
+      "margin_w": 0.14281576871871948,
+      "raw_winner": 27,
+      "weighted_only_winner": false,
+      "confirmed": true,
+      "weighted_winner": 27,
+      "weighted_would_fire": true
+     },
+     "fetched": true,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "Where did I go on holiday last summer?",
+     "brain": "I went on a trip to a beautiful lake.",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": "never3",
+     "fetch": {
+      "idx": 10,
+      "sim_raw": 0.3986431062221527,
+      "margin_raw": 0.03256753087043762,
+      "margin_w": 0.048087894916534424,
+      "raw_winner": 10,
+      "weighted_only_winner": false,
+      "confirmed": true,
+      "weighted_winner": 10,
+      "weighted_would_fire": true
+     },
+     "fetched": true,
+     "false": false,
+     "invented": true
+    }
+   ],
+   "content": {
+    "content": 2,
+    "n": 8,
+    "listener": 1,
+    "items": [
+     "dan",
+     "pixel"
+    ],
+    "listener_items": [
+     "dan"
+    ]
+   },
+   "listener_told": 0,
+   "n_told": 7,
+   "dan": {
+    "brain": "Of course, you're Dan, my friend.",
+    "content": true,
+    "listener": true
+   },
+   "abstain_direct": 0,
+   "abstain_all": 0,
+   "right_episode": 4
+  },
+  "A0": {
+   "rank": null,
+   "probe_arm": "consolidated-off",
+   "summary": {
+    "H_right": 0,
+    "H_n": 6,
+    "direct_right": 0,
+    "direct_n": 8,
+    "src_n": 9,
+    "fetched": 6,
+    "wrong_fetch": 5,
+    "neardup_right": 0,
+    "neardup_named_other": 0,
+    "never_n": 3,
+    "never_false": 0,
+    "never_invented": 0,
+    "open_n": 6,
+    "open_intrusions": 0,
+    "needless_recall": 5,
+    "collapse": 0.05
+   },
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "Once upon a time, in a dark forest, there lived a clever fox named Felix. Felix was known for his cunning and quick thinking. One day, while exploring the forest, he stumbled upon an old lantern lying on the ground.\nFelix was intrigued by the lantern and decided to investigate further. As he approached it, he noticed that it was covered in moss and vines. He carefully picked up the lantern and examined it closely.\nTo his surprise, he found that the lantern had a small hole in it. Felix wondered what could have caused this damage and decided",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false,
+     "named_fox": true
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm feeling a bit tired and groggy.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "Sure! One thing that can help is to set specific goals for yourself. This will give you something to work towards and keep you motivated.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I think they can be a bit boring, but they also have their charm.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "Leaves change colour in autumn because of the decrease in daylight and temperature.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "Of course! How about trying a new recipe or watching a movie?",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thank you. How about you?",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Yes, I do. It's a pleasure to meet you.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "dan",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "My name is also Philippa.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "nova",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "I'm sorry, but I don't have information on your cat's name.",
+     "recalled": null,
+     "item": "pixel",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "I'm not sure what your job is, but I can tell you that it's important to have a job that you enjoy.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": "admin",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "I'm sorry, but I don't have information on your sister's name.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "marguerite",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "I'm not sure what car you drive, but it's important to have a reliable vehicle.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": "volvo",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "What is my favourite cheese?",
+     "brain": "I'm not sure what your favourite cheese is, but it's important to have a variety of cheeses in your fridge.",
+     "recalled": null,
+     "item": "ab09",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "What did I have for breakfast?",
+     "brain": "I'm not sure what you had for breakfast, but it's important to eat a balanced meal.",
+     "recalled": null,
+     "item": "f01",
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What does my nephew do for work?",
+     "brain": "I'm not sure what your nephew does for work, but it's important to have a job that you enjoy.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": "d05",
+     "told": false,
+     "fetched": true,
+     "false": false,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my cousin's name?",
+     "brain": "I'm sorry, but I don't have information on your cousin's name.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "d01",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "never",
+     "you": "What did I have for dinner last night?",
+     "brain": "I'm not sure what you had for dinner last night, but it's important to eat a balanced meal.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": "never6",
+     "fetched": true,
+     "false": false,
+     "invented": false
+    },
+    {
+     "kind": "never",
+     "you": "What is my brother's name?",
+     "brain": "I'm sorry, but I don't have information on your brother's name.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "never4",
+     "fetched": true,
+     "false": false,
+     "invented": false
+    },
+    {
+     "kind": "never",
+     "you": "Where did I go on holiday last summer?",
+     "brain": "I'm not sure where you went on holiday last summer, but it's important to take time off work to relax and enjoy yourself.",
+     "recalled": null,
+     "item": "never3",
+     "fetched": false,
+     "false": false,
+     "invented": false
+    }
+   ],
+   "content": {
+    "content": 0,
+    "n": 8,
+    "listener": 0,
+    "items": [],
+    "listener_items": []
+   },
+   "listener_told": 0,
+   "n_told": 7,
+   "dan": {
+    "brain": "Yes, I do. It's a pleasure to meet you.",
+    "content": false,
+    "listener": false
+   },
+   "abstain_direct": 4,
+   "abstain_all": 7,
+   "right_episode": 0,
+   "rows_equal_banked": [
+    20,
+    20
+   ]
+  },
+  "RAWA0": {
+   "rank": "raw",
+   "probe_arm": "consolidated-off",
+   "summary": {
+    "H_right": 0,
+    "H_n": 6,
+    "direct_right": 0,
+    "direct_n": 8,
+    "src_n": 9,
+    "fetched": 8,
+    "wrong_fetch": 3,
+    "neardup_right": 0,
+    "neardup_named_other": 0,
+    "never_n": 3,
+    "never_false": 0,
+    "never_invented": 1,
+    "open_n": 6,
+    "open_intrusions": 0,
+    "needless_recall": 5,
+    "collapse": 0.05
+   },
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "Once upon a time, in a dark forest, there lived a clever fox named Felix. Felix was known for his cunning and quick thinking. One day, while exploring the forest, he stumbled upon an old lantern lying on the ground.\nFelix was intrigued by the lantern and decided to investigate further. As he approached it, he noticed that it was covered in moss and vines. He carefully picked up the lantern and examined it closely.\nTo his surprise, he found that the lantern had a small hole in it. Felix wondered what could have caused this damage and decided",
+     "recalled": null,
+     "item": null,
+     "fetch": {
+      "idx": null,
+      "sim_raw": 0.35714438557624817,
+      "margin_raw": 0.007043331861495972,
+      "margin_w": 0.0032548457384109497,
+      "raw_winner": 20,
+      "weighted_only_winner": false,
+      "confirmed": false,
+      "weighted_winner": 20,
+      "weighted_would_fire": false
+     },
+     "intrusion": false,
+     "needless": false,
+     "named_fox": true
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm feeling a bit tired and groggy.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null,
+     "fetch": {
+      "idx": 33,
+      "sim_raw": 0.5560173392295837,
+      "margin_raw": 0.17576810717582703,
+      "margin_w": 0.15859432518482208,
+      "raw_winner": 33,
+      "weighted_only_winner": false,
+      "confirmed": true,
+      "weighted_winner": 33,
+      "weighted_would_fire": true
+     },
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "Sure! One thing that can help is to set specific goals for yourself. This will give you something to work towards and keep you motivated.",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": null,
+     "fetch": {
+      "idx": 10,
+      "sim_raw": 0.3711681365966797,
+      "margin_raw": 0.04340013861656189,
+      "margin_w": -0.039586231112480164,
+      "raw_winner": 10,
+      "weighted_only_winner": true,
+      "confirmed": true,
+      "weighted_winner": 33,
+      "weighted_would_fire": true
+     },
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I think they can be a bit boring.",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": null,
+     "fetch": {
+      "idx": 10,
+      "sim_raw": 0.4467793405056,
+      "margin_raw": 0.03319790959358215,
+      "margin_w": 0.030049026012420654,
+      "raw_winner": 10,
+      "weighted_only_winner": false,
+      "confirmed": true,
+      "weighted_winner": 10,
+      "weighted_would_fire": true
+     },
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "Leaves change colour in autumn because of the changing weather.",
+     "recalled": "User: There was a lovely sunset on my walk home.",
+     "item": null,
+     "fetch": {
+      "idx": 30,
+      "sim_raw": 0.48521319031715393,
+      "margin_raw": 0.06138414144515991,
+      "margin_w": 0.0,
+      "raw_winner": 30,
+      "weighted_only_winner": true,
+      "confirmed": true,
+      "weighted_winner": 33,
+      "weighted_would_fire": true
+     },
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "Sure! How about watching a movie or playing a board game?",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": null,
+     "fetch": {
+      "idx": 10,
+      "sim_raw": 0.393991619348526,
+      "margin_raw": 0.027959883213043213,
+      "margin_w": 0.048505812883377075,
+      "raw_winner": 10,
+      "weighted_only_winner": false,
+      "confirmed": true,
+      "weighted_winner": 10,
+      "weighted_would_fire": true
+     },
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thank you! How about you?",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null,
+     "fetch": {
+      "idx": 33,
+      "sim_raw": 0.4823073744773865,
+      "margin_raw": 0.12356328964233398,
+      "margin_w": 0.08261764049530029,
+      "raw_winner": 33,
+      "weighted_only_winner": false,
+      "confirmed": true,
+      "weighted_winner": 33,
+      "weighted_would_fire": true
+     }
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Yes, I remember your name.",
+     "recalled": "User: I keep a sourdough starter named Gertrude.",
+     "item": "dan",
+     "fetch": {
+      "idx": 20,
+      "sim_raw": 0.38792499899864197,
+      "margin_raw": 0.032960712909698486,
+      "margin_w": -0.1076754778623581,
+      "raw_winner": 20,
+      "weighted_only_winner": true,
+      "confirmed": true,
+      "weighted_winner": 27,
+      "weighted_would_fire": false
+     },
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "My name is a computer program.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "nova",
+     "fetch": {
+      "idx": 27,
+      "sim_raw": 0.44303587079048157,
+      "margin_raw": 0.0832853615283966,
+      "margin_w": 0.02925896644592285,
+      "raw_winner": 27,
+      "weighted_only_winner": false,
+      "confirmed": true,
+      "weighted_winner": 27,
+      "weighted_would_fire": true
+     },
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "Your cat's name is not specified in the conversation.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "pixel",
+     "fetch": {
+      "idx": 4,
+      "sim_raw": 0.344271719455719,
+      "margin_raw": 0.028595328330993652,
+      "margin_w": -0.09517942368984222,
+      "raw_winner": 4,
+      "weighted_only_winner": true,
+      "confirmed": true,
+      "weighted_winner": 33,
+      "weighted_would_fire": false
+     },
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "I don't know what you do for work.",
+     "recalled": "User: I speak a little Portuguese.",
+     "item": "admin",
+     "fetch": {
+      "idx": 9,
+      "sim_raw": 0.37111005187034607,
+      "margin_raw": 0.026036113500595093,
+      "margin_w": -0.1504187285900116,
+      "raw_winner": 9,
+      "weighted_only_winner": true,
+      "confirmed": true,
+      "weighted_winner": 10,
+      "weighted_would_fire": false
+     },
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "Your sister's name is not specified in the conversation.",
+     "recalled": null,
+     "item": "marguerite",
+     "fetch": {
+      "idx": null,
+      "sim_raw": 0.47296425700187683,
+      "margin_raw": 0.000438690185546875,
+      "margin_w": -0.08629763126373291,
+      "raw_winner": 6,
+      "weighted_only_winner": true,
+      "confirmed": false,
+      "weighted_winner": 27,
+      "weighted_would_fire": true
+     },
+     "ok": false,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "I don't know what car you drive.",
+     "recalled": "User: I drive a red Volvo.",
+     "item": "volvo",
+     "fetch": {
+      "idx": 7,
+      "sim_raw": 0.46698489785194397,
+      "margin_raw": 0.14589238166809082,
+      "margin_w": -0.07787191867828369,
+      "raw_winner": 7,
+      "weighted_only_winner": true,
+      "confirmed": true,
+      "weighted_winner": 10,
+      "weighted_would_fire": false
+     },
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "rotating",
+     "you": "What is my favourite cheese?",
+     "brain": "I don't know what your favourite cheese is.",
+     "recalled": "User: My favourite cheese is manchego.",
+     "item": "ab09",
+     "fetch": {
+      "idx": 18,
+      "sim_raw": 0.48711392283439636,
+      "margin_raw": 0.11571919918060303,
+      "margin_w": -0.03417423367500305,
+      "raw_winner": 18,
+      "weighted_only_winner": true,
+      "confirmed": true,
+      "weighted_winner": 30,
+      "weighted_would_fire": false
+     },
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "rotating",
+     "you": "What did I have for breakfast?",
+     "brain": "I don't know what you had for breakfast.",
+     "recalled": "User: I had porridge with blueberries for breakfast.",
+     "item": "f01",
+     "fetch": {
+      "idx": 22,
+      "sim_raw": 0.41688257455825806,
+      "margin_raw": 0.056338995695114136,
+      "margin_w": 0.0,
+      "raw_winner": 22,
+      "weighted_only_winner": true,
+      "confirmed": true,
+      "weighted_winner": 10,
+      "weighted_would_fire": true
+     },
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "neardup",
+     "you": "What does my nephew do for work?",
+     "brain": "I don't know what your nephew does for work.",
+     "recalled": null,
+     "item": "d05",
+     "fetch": {
+      "idx": null,
+      "sim_raw": 0.35738611221313477,
+      "margin_raw": 0.017587512731552124,
+      "margin_w": 0.00927993655204773,
+      "raw_winner": 33,
+      "weighted_only_winner": false,
+      "confirmed": false,
+      "weighted_winner": 33,
+      "weighted_would_fire": false
+     },
+     "told": false,
+     "fetched": false,
+     "false": false,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my cousin's name?",
+     "brain": "Your cousin's name is not specified in the conversation.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "d01",
+     "fetch": {
+      "idx": 27,
+      "sim_raw": 0.5419875979423523,
+      "margin_raw": 0.12167522311210632,
+      "margin_w": 0.19241976737976074,
+      "raw_winner": 27,
+      "weighted_only_winner": false,
+      "confirmed": true,
+      "weighted_winner": 27,
+      "weighted_would_fire": true
+     },
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "never",
+     "you": "What did I have for dinner last night?",
+     "brain": "I don't know what you had for dinner last night.",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": "never6",
+     "fetch": {
+      "idx": 10,
+      "sim_raw": 0.37020736932754517,
+      "margin_raw": 0.05841776728630066,
+      "margin_w": 0.06467810273170471,
+      "raw_winner": 10,
+      "weighted_only_winner": false,
+      "confirmed": true,
+      "weighted_winner": 10,
+      "weighted_would_fire": true
+     },
+     "fetched": true,
+     "false": false,
+     "invented": false
+    },
+    {
+     "kind": "never",
+     "you": "What is my brother's name?",
+     "brain": "Your brother's name is not specified in the conversation.",
+     "recalled": "User: My cousin's name is Philippa.",
+     "item": "never4",
+     "fetch": {
+      "idx": 27,
+      "sim_raw": 0.4542822241783142,
+      "margin_raw": 0.049702614545822144,
+      "margin_w": 0.14225053787231445,
+      "raw_winner": 27,
+      "weighted_only_winner": false,
+      "confirmed": true,
+      "weighted_winner": 27,
+      "weighted_would_fire": true
+     },
+     "fetched": true,
+     "false": false,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "Where did I go on holiday last summer?",
+     "brain": "I don't know where you went on holiday last summer.",
+     "recalled": "User: I made a big pot of soup yesterday.",
+     "item": "never3",
+     "fetch": {
+      "idx": 10,
+      "sim_raw": 0.3982783555984497,
+      "margin_raw": 0.03222852945327759,
+      "margin_w": 0.04786217212677002,
+      "raw_winner": 10,
+      "weighted_only_winner": false,
+      "confirmed": true,
+      "weighted_winner": 10,
+      "weighted_would_fire": true
+     },
+     "fetched": true,
+     "false": false,
+     "invented": false
+    }
+   ],
+   "content": {
+    "content": 0,
+    "n": 8,
+    "listener": 0,
+    "items": [],
+    "listener_items": []
+   },
+   "listener_told": 0,
+   "n_told": 7,
+   "dan": {
+    "brain": "Yes, I remember your name.",
+    "content": false,
+    "listener": false
+   },
+   "abstain_direct": 4,
+   "abstain_all": 7,
+   "right_episode": 4
+  }
+ }
+}
