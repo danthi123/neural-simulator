@@ -21,7 +21,7 @@
   Recorded in ARCHITECTURE section 4; gradient sleep stays the scaffold; early-2027-01 row dropped; board #287 -> 2027-03-31.
 - **LATER:** K-P in-conversation refusal lock (fresh-state probe `results/2026-11-28-fresh-refusal-probe/`): needs a causal
   control (forced prior refusal / shuffled order) and an answer-rate NEEDS line before any K-P default.
-- **3090 / LGG:** 12-04 06:06 LGG D1 Tier 1 done; gpu_queue RESUMED for the rho6 chain; LGG Tier 2 (~0.6 GPU-h) waits until the chain ends (message LGG then). The rho6 chain (`_scratch/rho6/after.sh`, ~1 GPU-h) queues after the AWS pull (~05:45) and starts only when the queue is resumed: resume when LGG reports D1 done.
+- **3090 / LGG:** 12-04 06:49 LGG D1 done (1.66 GPU-h); gpu_queue RESUMED; LGG may ask for D1b (<= 0.8 GPU-h) later. The rho6 chain (`_scratch/rho6/after.sh`, ~1 GPU-h) queues after the AWS pull (~05:45) and starts only when the queue is resumed: resume when LGG reports D1 done.
 - **AFTER A W REBOOT:** relaunch each engine driver from its OWN pinned worktree (never wt-mixday), no --reset:
   `cd _scratch/wt-eng-<name> && PYTHONPATH=. setsid nohup nice ../../.venv/bin/python -u -m tools.engine <spec> --nodes pool40,pool41,pool42 >> ../engine_<name>.log 2>&1 &`;
   re-arm `tools/attention_watch.py --loop` (silences in `~/Projects/sim-rev/watch/attention_state.json`).
