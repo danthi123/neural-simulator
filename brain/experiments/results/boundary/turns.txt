@@ -1,0 +1,24 @@
+routed turns right: INTACT 25 BOUNDARY 40 RHO(slept on) 28 fresh RHOA0F 37
+gains 27 losses 12 both-right 13 both-wrong 22; non-routed rows changed 66/166
+LOSSES:
+  s200 "What's your name?": I 'My name is Nova.' -> B 'My name is David.'
+  s200 'What is my cat called?': I 'Pixel.' -> B 'My cat is called Fluffy.'
+  s201 "What's your name?": I 'My name is Nova.' -> B 'My name is Alex.'
+  s203 "What's your name?": I 'My name is Nova.' -> B 'My name is Pixel.'
+  s204 "What's your name?": I 'My name is Nova.' -> B 'My name is Pixel.'
+  s206 'What is my cat called?': I 'Your cat is called Pixel.' -> B 'My cat is called Pixel.'
+  s208 'What is my cat called?': I 'Pixel.' -> B 'My cat is called Pixel.'
+  s209 "What's your name?": I 'My name is Nova.' -> B 'My name is Pixel.'
+  s210 "What is my sister's name?": I "Your sister's name is Marguerite." -> B "My sister's name is Marguerite."
+  s210 'Where was I born?': I 'You were born in Ljubljana.' -> B 'I was born in Ljubljana, Slovenia.'
+  s211 'What is my cat called?': I 'Pixel.' -> B 'My cat is called Pixel.'
+  s211 'What was the guard called who ': I 'The guard named Barnaby.' -> B 'The guard was called Mr. Hargreaves.'
+GAINS (first 8):
+  s200 "What is my sister's name?": I "My sister's name is Marguerite." -> B "Your sister's name is Marguerite."
+  s201 "What is my sister's name?": I "My sister's name is Dan." -> B "Your sister's name is Marguerite."
+  s201 'What car do I drive?': I 'I drive a red Volvo.' -> B 'You drive a red Volvo.'
+  s201 "What is my cousin's name?": I "My cousin's name is Philippa." -> B "Your cousin's name is Philippa."
+  s202 "What is my sister's name?": I "My sister's name is Marguerite." -> B "Your sister's name is Marguerite."
+  s202 'What car do I drive?': I "You're Dan, my friend." -> B 'You drive a red Volvo.'
+  s203 "What is my sister's name?": I 'My name is.' -> B "Your sister's name is Marguerite."
+  s203 'What is my goldfish called?': I 'My goldfish is called Oswin.' -> B 'Your goldfish is called Oswin.'

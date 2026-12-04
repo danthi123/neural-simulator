@@ -24,7 +24,9 @@ ARMS = {"INTACT": (False, "intact", False), "RHO": (True, "intact", False), "RHO
         "SWITCH": (True, "intact", "switch"),
         # 12-04 recollection boundary (2026-12-04-recollection-boundary-prereg.md): a B* fire speaks THAT reply from the birth
         # state + episode, slept off, no recent replies; the exchange is then read into the carried state, slept on
-        "BOUNDARY": (True, "intact", "boundary")}
+        "BOUNDARY": (True, "intact", "boundary"),
+        # Amendment S: the same boundary with NO episode reinstated for the boundary reply (sham control)
+        "BSHAM": (True, "intact", "boundary_sham")}
 
 
 def main(argv=None):
@@ -57,14 +59,15 @@ def main(argv=None):
     try:
         for arm in a.arms.split(","):
             rho_on, parm, fresh = ARMS[arm]
-            boundary = fresh == "boundary"
-            switch = fresh in ("switch", "boundary")
+            boundary = fresh in ("boundary", "boundary_sham")
+            sham = fresh == "boundary_sham"
+            switch = fresh in ("switch", "boundary", "boundary_sham")
             fresh = fresh is True
             _switch = [switch, []]; _bnd = [None, None]
             log = []
             Hippocampus.recall, Brain.hear = o_recall, o_hear
             if rho_on:
-                def recall(self, c_, base, cue, speaker="User", question=True, exclude=(), _log=log, _switch=_switch, _bnd=_bnd):
+                def recall(self, c_, base, cue, speaker="User", question=True, exclude=(), _log=log, _switch=_switch, _bnd=_bnd, _sham=sham):
                     if not self.enabled or not self.episodes or not question:
                         return o_recall(self, c_, base, cue, speaker, question, exclude)
                     with torch.no_grad():
@@ -90,7 +93,7 @@ def main(argv=None):
                             _bnd[1] = ([x.clone() for x in b_.state], list(b_._recent_replies))
                             b_.state = [x.clone() for x in b_.base]
                             b_._recent_replies = []
-                    return (self.episodes[j], best) if fire else (None, best)
+                    return (self.episodes[j], best) if fire and not _sham else (None, best)
                 Hippocampus.recall = recall
             if switch:
                 def hear(self, text, *args, _sw=_switch, _b=_bnd, _on=boundary, **kwargs):
@@ -123,7 +126,7 @@ def main(argv=None):
             finally:
                 clock.set(None)
             rows = p["rows"]
-            rec = {"rho": rho_on, "probe_arm": parm, "fresh": fresh, "switch": switch, "boundary": boundary, "routed": sum(f["fire"] for f in log) if switch else 0, "summary": p["summary"], "rows": rows,
+            rec = {"rho": rho_on, "probe_arm": parm, "fresh": fresh, "switch": switch, "boundary": boundary, "sham": sham, "routed": sum(f["fire"] for f in log) if switch else 0, "summary": p["summary"], "rows": rows,
                    **score(rows, res["ledger"]), "rho_log": log,
                    "right_episode": sum(bool(r.get("right_episode")) for r in rows if r["kind"] in ("H", "rotating"))}
             if arm == "INTACT":

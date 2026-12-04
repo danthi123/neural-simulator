@@ -34,3 +34,10 @@ downstream effects). Scores pooled over 12 lives, the same reader fields as the 
 A LEAD leads to: a `Brain(recollection_boundary=None)` switch (default None = byte-identical) with its own prereg; six
 fresh seeds (42/43/44/100/101/102) of lived conversation with a whole-transcript read (not only the battery); a lesion
 (boundary off must change the reply); a skeptic; then the weekly transcript and a default flip only if both agree.
+
+## Amendment S (12-04, after the BOUNDARY read, before any sham data): a sham boundary control
+Arm BSHAM: identical to BOUNDARY (same B* fire, same fresh state, slept off, same re-commit) but NO episode is reinstated
+for the boundary reply. If the episode carries the gain, BSHAM loses the told content on boundary turns: pre-stated
+reading: EPISODE-CARRIES if BSHAM content <= BOUNDARY - 8 pooled and routed-turn right answers (turns.py `ok`) BSHAM <=
+BOUNDARY / 2; SHAM-EXPLAINS if BSHAM content >= BOUNDARY - 3 (the gain would then be the fresh state + B* gating, not the
+recalled episode). Anything between: report.
