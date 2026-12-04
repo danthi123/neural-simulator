@@ -18,7 +18,10 @@ import tempfile
 
 BAR, MARGIN, K = 0.873, 0.0, 8   # B* (2026-12-04-bstar-confirm-prereg.md): rho >= 0.873, no margin
 ARMS = {"INTACT": (False, "intact", False), "RHO": (True, "intact", False), "RHOA0": (True, "consolidated-off", False),
-        "RHOA0F": (True, "consolidated-off", True), "A0": (False, "consolidated-off", False)}
+        "RHOA0F": (True, "consolidated-off", True), "A0": (False, "consolidated-off", False),
+        # 12-04 speaker switch (2026-12-04-speaker-switch-prereg.md): B* recall; a turn where B* fires is spoken with the
+        # slept synapses OFF (read, reply and the exchange committed to state); every other turn as today
+        "SWITCH": (True, "intact", "switch")}
 
 
 def main(argv=None):
@@ -51,10 +54,13 @@ def main(argv=None):
     try:
         for arm in a.arms.split(","):
             rho_on, parm, fresh = ARMS[arm]
+            switch = fresh == "switch"
+            fresh = fresh is True
+            _switch = [switch, []]
             log = []
             Hippocampus.recall, Brain.hear = o_recall, o_hear
             if rho_on:
-                def recall(self, c_, base, cue, speaker="User", question=True, exclude=(), _log=log):
+                def recall(self, c_, base, cue, speaker="User", question=True, exclude=(), _log=log, _switch=_switch):
                     if not self.enabled or not self.episodes or not question:
                         return o_recall(self, c_, base, cue, speaker, question, exclude)
                     with torch.no_grad():
@@ -72,8 +78,19 @@ def main(argv=None):
                     mg = best - (rs[1][0] if len(rs) > 1 else -1.0)
                     fire = best >= BAR and mg >= MARGIN
                     _log.append({"q": cue, "winner": j, "rho": round(best, 4), "margin": round(mg, 4), "fire": fire})
+                    if fire and _switch[0]:
+                        _switch[1].append(c_)          # route this turn to the pretrained speaker
+                        c_.consolidated_on = False
                     return (self.episodes[j], best) if fire else (None, best)
                 Hippocampus.recall = recall
+            if switch:
+                def hear(self, text, *args, _sw=_switch, **kwargs):
+                    try:
+                        return o_hear(self, text, *args, **kwargs)
+                    finally:
+                        while _sw[1]:                   # the routed turn is over: the slept synapses speak again
+                            _sw[1].pop().consolidated_on = True
+                Brain.hear = hear
             if fresh:
                 def hear(self, text, *args, **kwargs):
                     if text in questions:
@@ -89,7 +106,7 @@ def main(argv=None):
             finally:
                 clock.set(None)
             rows = p["rows"]
-            rec = {"rho": rho_on, "probe_arm": parm, "fresh": fresh, "summary": p["summary"], "rows": rows,
+            rec = {"rho": rho_on, "probe_arm": parm, "fresh": fresh, "switch": switch, "routed": sum(f["fire"] for f in log) if switch else 0, "summary": p["summary"], "rows": rows,
                    **score(rows, res["ledger"]), "rho_log": log,
                    "right_episode": sum(bool(r.get("right_episode")) for r in rows if r["kind"] in ("H", "rotating"))}
             if arm == "INTACT":
