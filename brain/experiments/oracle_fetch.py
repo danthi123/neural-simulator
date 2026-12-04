@@ -15,7 +15,10 @@ import json
 import os
 import tempfile
 
-ARMS = {"INTACT": None, "F05": 0.5, "F1": 1.0, "F2": 2.0, "F4": 4.0, "F8": 8.0, "F16": 16.0}
+ARMS = {"INTACT": None, "F05": 0.5, "F1": 1.0, "F2": 2.0, "F4": 4.0, "F8": 8.0, "F16": 16.0,
+        # 12-04 wrong-fetch test (brain/research/2026-12-04-wrong-fetch-test.md): W05 = another told item's source episode at
+        # the native gain (the next forced item in sorted order); N0 = no recall at all on the told questions
+        "W05": ("wrong", 0.5), "N0": ("none", 0.0)}
 
 
 def main(argv=None):
@@ -39,6 +42,7 @@ def main(argv=None):
     cortex = Cortex(model_path=resolve_model(a.model), device=a.device)
     qs = L.battery(res["seed"], night, res["ledger"])
     forced_q = {q["text"]: LB.ALL[q["item"]] for q in qs if q["kind"] in ("H", "rotating")}
+    order = sorted({it.id for it in forced_q.values()})
     banked = next(p for p in res["probes"] if p["night"] == night and p["arm"] == "intact" and p.get("line", "trunk") == "trunk")
     orig_recall, orig_reinstate = Hippocampus.recall, Hippocampus.reinstate
     out = {"life": a.life, "home": a.home, "night": night, "seed": res["seed"], "device": a.device,
@@ -46,13 +50,23 @@ def main(argv=None):
     try:
         for arm in a.arms.split(","):
             g = ARMS[arm]
+            mode = "right"
+            if isinstance(g, tuple):
+                mode, g = g
             forced_log = []
             if g is None:
                 Hippocampus.recall, Hippocampus.reinstate = orig_recall, orig_reinstate
             else:
-                def recall(self, cortex_, base, cue_text, speaker="User", question=True, exclude=(), _g=g, _log=forced_log):
+                def recall(self, cortex_, base, cue_text, speaker="User", question=True, exclude=(), _g=g, _log=forced_log,
+                           _mode=mode):
                     it = forced_q.get(cue_text)
                     if it is not None and self.enabled:
+                        if _mode == "none":
+                            _log.append({"q": cue_text, "found": True, "none": True})
+                            return None, 0.0
+                        if _mode == "wrong":
+                            j = order[(order.index(it.id) + 1) % len(order)]
+                            it = LB.ALL[j]
                         src = [e for e in self.episodes if L.episode_is_source(it, e.text)]
                         _log.append({"q": cue_text, "found": bool(src), "native_gain": float(self.GAIN)})
                         if src:
