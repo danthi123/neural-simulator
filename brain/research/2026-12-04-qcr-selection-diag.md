@@ -96,3 +96,14 @@ Bars fitted on s10 (pretrained rho): BAR 0.937, MARGIN 0.2. Instrument: weighted
   of homes, and several items are identical across seeds (pixel / marguerite / volvo rows repeat with identical rho), so
   the effective n is smaller than 18; bars fitted on s10; a diagnostic of candidate answers under a fresh question with
   the pretrained speaker, not yet a reply-level test in the live brain (sequential conversation, slept synapses on).
+- Adversarial verification (3 sonnet skeptics, lenses instrument / power / relevance, lens block): PARTLY x3; narrowed:
+  (1) effective n: 9 distinct told items (pixel, marguerite, volvo repeat on all seeds with identical rho; e07 twice):
+  6 of 9 distinct items HIT; source wins on 14/15 in-set rows (bars do not create the lead; they turn 3 wins into GATE
+  misses and keep 2 false fires: never-told 1/9, near-dup 1/6). (2) The operative separations are told vs never-told
+  AUROC 0.846 and told vs near-dup 0.843 (the 0.943 includes open / greet rows with no relevant episode). (3) Lexical copy
+  not ruled out: every source episode contains the answer tokens (pixel's answer is a verbatim copy in the user's voice);
+  no wrong-episode-with-shared-words control. (4) The nova rows (excluded, no telling): rho picks a wrong episode ("My name
+  is Oswin") on 2/3 where today's competition wins. (5) Scope: a fresh-question, pretrained-cortex candidate-selection
+  bound; live rho is weaker (HIT 7, AUROC 0.72); the native sequential slept-on reply level is untested.
+- Status: LEAD on selection, diagnostic scope, one set of homes. Next: an out-of-sample test with the bars FROZEN on new
+  homes (six seeds), then a reply-level probe.
