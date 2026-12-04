@@ -44,3 +44,20 @@ Picked by the 12-04 selection design workflow (sonnet record check, 3 opus propo
 - Anything else: report only.
 - A LEAD leads to the reply step (day 2): forced QCR-selected episode vs native vs oracle, fresh and sequential, slept on
   and off; then a `Brain(select="qcr")` switch (default None) and six seeds on fresh lives. Timebox 2 days.
+
+## Result (12-04 ~06:40, W 3090, B night-4 homes s10-12; `brain/experiments/results/qcr/`): KILL
+Instrument: the weighted-score winner is a source on 3 / 1 / 1 told rows = 5 pooled = the fetch diagnostic's HIT + GATE.
+Bars fitted on s10 (pretrained kappa): KAPPA_BAR 2.66, KAPPA_MARGIN 1.0.
+| | HIT | GATE | R-LOSS | KEY |
+|---|---|---|---|---|
+| pretrained kappa, pooled 18 told rows | 0 | 1 | 14 | 3 |
+| live (slept-on) kappa | 0 | 1 | 14 | 3 |
+- KILL lines met: HIT 0 (<= 5); a source wins kappa on 1 of 15 in-set rows (<= 6); current weighted hits kept 0/5;
+  pretrained AUROC told vs non-told 0.661 (live 0.465); same-class wrong winners on name / pet rows 3/6 (live 5/6);
+  a permanent episode wins 3 told rows (pretrained; 0 live).
+- Why (rows): kappa rewards the candidate whose reinstatement makes the cortex give a confident question-shaped answer,
+  true or not: "Your cat is called Nova." (permanent self episode), "Your sister's name is Sarah.", "You drive a car.",
+  "Your favourite cheese is cheddar."; the told episode's own answer is not more question-dependent than an invented one.
+  Answer PMI against a null question measures how well an answer fits the question's frame, not whether the reinstated
+  trace supplied it.
+- Verdict on this method (PMI reranking of reinstated candidates); selection stays the binding limit on fresh questions.

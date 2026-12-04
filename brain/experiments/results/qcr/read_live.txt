@@ -1,0 +1,6 @@
+# QCR read (live cortex); bars fitted on s10: KAPPA_BAR 3.676, KAPPA_MARGIN 1.0
+s10: {'HIT': 0, 'GATE': 0, 'R-LOSS': 5, 'KEY': 1} | weighted winner is a source (instrument: weighted HIT+GATE) 3
+s11: {'HIT': 0, 'GATE': 0, 'R-LOSS': 5, 'KEY': 1} | weighted winner is a source (instrument: weighted HIT+GATE) 1
+s12: {'HIT': 0, 'GATE': 1, 'R-LOSS': 4, 'KEY': 1} | weighted winner is a source (instrument: weighted HIT+GATE) 1
+POOLED told rows: {'HIT': 0, 'GATE': 1, 'R-LOSS': 14, 'KEY': 3}; source wins kappa on 1/15 in-set rows; current weighted hits kept 0/5; s11+s12 HIT 0/12; permanent-episode winners on told rows 0; same-class wrong winners on name/pet rows 5/6; AUROC best kappa told vs non-told 0.465
+LEAD False | KILL True -> OUTCOME KILL
