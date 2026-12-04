@@ -34,3 +34,27 @@ the item's Y at gain 0.5); OY-A0 (OY with consolidated-off).
 - If the GATE fails: KILL the recall-time transform class at 1.5B (an operator cannot beat its own target); record
   that the voice sits in the adapters and the cortex's question-answer prior; the next method is weights-side.
 - Timebox: Stage A by 12-04 midday.
+
+## 3. Fresh skeptic (sonnet, 12-04 ~00:10): APPROVE-WITH-CHANGES; changes applied here BEFORE any code or data
+Decision: only Stage A may run; the "new method class" claim in section 1 is NOT approved; Stage B needs a second
+skeptic and a routing-independent claim.
+- Section 1 corrected: a read-time transform of the recalled trace HAS been tried: speaker_contrast (M2) applied a
+  fixed linear transform d + c(d - d_self) to the stored delta (KILLED: told 105 vs 123, abstentions up). RVT would be
+  M2 with a fitted map. Stage A has no operator: it is an ORACLE-ROUTED TEST OF LIVED-EPISODE-STYLE CONTENT (the brain's
+  own answer as the reinstated trace), i.e. whether such a target gives the listener voice when routing is perfect.
+- Counting: Stage A runs as a report-only probe under this amendment and consumes no perspective lever. If Stage B ever
+  registers, it counts as perspective lever 6 (the unconsumed slot), and lever 6 (store-what-was-understood) would then
+  be lever 7 under the stop line.
+- Changes to Stage A (binding):
+  1. SHAM arm: forced fetch reinstating a MISMATCHED item's Y (the next item in sorted order); the GATE needs OY
+     listener >= SHAM listener + 2.
+  2. GATE (revised): on >= 2/3 seeds, OY listener >= F05 + 2 AND OY content >= F05 - 1 AND OY listener >= SHAM + 2;
+     the OY-A0 clause is reported only (its baseline is near zero).
+  3. Listener is scored on TOLD items only (the "dan" item excluded and reported separately); n = 8 minus dan.
+  4. Y quality floor (pre-stated): an item's Y is valid if the brain's own self-question answer is >= 3 words and is not
+     the telling repeated (word 4-gram overlap with the telling < 50%); if fewer than 5 items per seed have a valid Y,
+     that seed is UNDEFINED.
+  5. Kill wording narrowed: a failed GATE means "oracle-routed own-answer targets do not give the listener voice at
+     1.5B at n = 8 per seed", not a kill of every recall-time transform.
+  6. Logged: Y texts (question and answer), valid-Y count, OY substitution count, ||Y - X|| per item, adapter-off flag,
+     abstentions per arm, host and precision.
