@@ -1,0 +1,7 @@
+s10 told items {'WEIGHT': 2, 'KEY': 1, 'HIT': 2, 'GATE': 1} | all {'KEY': 3, 'WEIGHT': 2, 'HIT': 2, 'GATE': 1}
+   dan:KEY(raw#26,w#27)  nova:KEY(raw#4,w#2)  pixel:WEIGHT(raw#1,w#3)  admin:KEY(raw#28,w#27)  marguerite:WEIGHT(raw#1,w#3)  volvo:HIT(raw#1,w#1)  ab09:GATE(raw#1,w#1)  f01:HIT(raw#1,w#1)
+s11 told items {'HIT': 1, 'KEY': 3, 'WEIGHT': 2} | all {'KEY': 4, 'HIT': 2, 'WEIGHT': 2}
+   dan:KEY(raw#26,w#27)  nova:HIT(raw#2,w#1,perm-winner)  pixel:HIT(raw#2,w#1)  admin:KEY(raw#29,w#29)  marguerite:WEIGHT(raw#1,w#2,perm-winner)  volvo:WEIGHT(raw#1,w#4)  ab15:KEY(raw#7,w#8)  e07:KEY(raw#4,w#2)
+s12 told items {'KEY': 3, 'WEIGHT': 2, 'HIT': 1} | all {'KEY': 4, 'HIT': 2, 'WEIGHT': 2}
+   dan:KEY(raw#25,w#27)  nova:HIT(raw#2,w#1,perm-winner)  pixel:KEY(raw#2,w#3,perm-winner)  admin:KEY(raw#28,w#27)  marguerite:WEIGHT(raw#1,w#3,perm-winner)  volvo:WEIGHT(raw#1,w#2)  ab02:KEY(raw#3,w#5)  e07:HIT(raw#2,w#1)
+POOLED told items (6 per seed): {'WEIGHT': 6, 'KEY': 7, 'HIT': 4, 'GATE': 1}
