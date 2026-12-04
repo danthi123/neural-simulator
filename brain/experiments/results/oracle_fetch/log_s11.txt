@@ -1,0 +1,8 @@
+
+
+
+s11 INTACT content 7/8 listener 1 direct 3/8 right_ep 2 open_intr 4/6 never_false 2 collapse 0.15 forced 0/0
+s11 F4     content 7/8 listener 1 direct 5/8 right_ep 8 open_intr 4/6 never_false 3 collapse 0.3 forced 8/8
+s11 F8     content 4/8 listener 0 direct 0/8 right_ep 8 open_intr 4/6 never_false 3 collapse 0.25 forced 8/8
+s11 F16    content 3/8 listener 0 direct 2/8 right_ep 8 open_intr 4/6 never_false 0 collapse 0.45 forced 8/8
+INTACT rows == banked: [20, 20]

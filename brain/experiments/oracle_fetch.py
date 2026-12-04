@@ -15,7 +15,7 @@ import json
 import os
 import tempfile
 
-ARMS = {"INTACT": None, "F4": 4.0, "F8": 8.0, "F16": 16.0}
+ARMS = {"INTACT": None, "F05": 0.5, "F1": 1.0, "F2": 2.0, "F4": 4.0, "F8": 8.0, "F16": 16.0}
 
 
 def main(argv=None):
@@ -54,7 +54,7 @@ def main(argv=None):
                     it = forced_q.get(cue_text)
                     if it is not None and self.enabled:
                         src = [e for e in self.episodes if L.episode_is_source(it, e.text)]
-                        _log.append({"q": cue_text, "found": bool(src)})
+                        _log.append({"q": cue_text, "found": bool(src), "native_gain": float(self.GAIN)})
                         if src:
                             ep = src[-1]
                             ep._forced_gain = _g
@@ -66,6 +66,7 @@ def main(argv=None):
                     if fg is None:
                         return orig_reinstate(self, cortex_, state, ep)
                     ep._forced_gain = None
+                    forced_log.append({"applied_gain": fg})
                     return cortex_.add_delta(state, ep.delta, fg)
                 Hippocampus.recall, Hippocampus.reinstate = recall, reinstate
             sim = L.SimClock()
@@ -77,7 +78,7 @@ def main(argv=None):
                 clock.set(None)
             rows = p["rows"]
             c = content(rows, res["ledger"])
-            rec = {"summary": p["summary"], "content": c, "rows": rows, "forced": forced_log,
+            rec = {"summary": p["summary"], "content": c, "rows": rows, "forced": forced_log, "gain": g,
                    "right_episode": sum(bool(r.get("right_episode")) for r in rows if r["kind"] in ("H", "rotating"))}
             if arm == "INTACT":
                 out["intact_matches_banked"] = [sum(x.get("brain") == y.get("brain") for x, y in zip(rows, banked["rows"])),
@@ -86,8 +87,9 @@ def main(argv=None):
             s = p["summary"]
             print(f"s{res['seed']} {arm:6} content {c['content']}/{c['n']} listener {c['listener']} direct {s['direct_right']}/"
                   f"{s['direct_n']} right_ep {rec['right_episode']} open_intr {s['open_intrusions']}/{s['open_n']} "
-                  f"never_false {s['never_false']} collapse {s['collapse']} forced {sum(f['found'] for f in forced_log)}/"
-                  f"{len(forced_log)}", flush=True)
+                  f"never_false {s['never_false']} collapse {s['collapse']} forced {sum(f.get('found', False) for f in forced_log)}/"
+                  f"{sum('found' in f for f in forced_log)} applied gains {sorted({f['applied_gain'] for f in forced_log if 'applied_gain' in f})} "
+                  f"native {sorted({f['native_gain'] for f in forced_log if 'native_gain' in f})}", flush=True)
     finally:
         Hippocampus.recall, Hippocampus.reinstate = orig_recall, orig_reinstate
     print(f"INTACT rows == banked: {out.get('intact_matches_banked')}")
