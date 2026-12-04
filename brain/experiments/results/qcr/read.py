@@ -56,12 +56,19 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("files", nargs=3)
     ap.add_argument("--cortex", default="pre", choices=("pre", "live"))
+    ap.add_argument("--signal", default="kappa", choices=("kappa", "rho"), help="rho: amendment R (trace-dependence)")
     a = ap.parse_args(argv)
     cx = a.cortex
     R = [json.load(open(f)) for f in a.files]
+    if a.signal == "rho":   # amendment R: read the rho columns under the kappa-style names (same lines, same classes)
+        for r in R:
+            for x in r["rows"]:
+                for k_rho, k in (("best_rho", "best_kappa"), ("rho_margin", "margin"), ("rho_win_source", "win_source"),
+                                 ("rho_win_permanent", "win_permanent"), ("rho_win_answer", "win_answer")):
+                    x[f"{cx}_{k}"] = x[f"{cx}_{k_rho}"]
     assert [r["seed"] for r in R] == [10, 11, 12], "files must be s10, s11, s12 in order"
     bar, m = fit(R[0], cx)
-    print(f"# QCR read ({cx} cortex); bars fitted on s10: KAPPA_BAR {bar}, KAPPA_MARGIN {m}")
+    print(f"# QCR read ({cx} cortex, signal {a.signal}); bars fitted on s10: KAPPA_BAR {bar}, KAPPA_MARGIN {m}")
     tot = {"HIT": 0, "GATE": 0, "R-LOSS": 0, "KEY": 0}
     insrc = inset = keep = cur_hit = perm = same_class = 0
     s1112 = 0

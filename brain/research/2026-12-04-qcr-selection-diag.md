@@ -61,3 +61,19 @@ Bars fitted on s10 (pretrained kappa): KAPPA_BAR 2.66, KAPPA_MARGIN 1.0.
   Answer PMI against a null question measures how well an answer fits the question's frame, not whether the reinstated
   trace supplied it.
 - Verdict on this method (PMI reranking of reinstated candidates); selection stays the binding limit on fresh questions.
+
+## Amendment R (12-04 ~06:55, AFTER the QCR data; a new pre-stated test, labelled post-hoc in origin): trace-dependence
+Row read of the KILL: reinstating the SOURCE makes the pretrained cortex give the right answer in the listener voice
+("You drive a red Volvo.", "Your sister's name is Marguerite.", "Your favourite cheese is manchego.", "You had porridge
+with blueberries.") but with LOW kappa (0.4-1.6) against generic or invented winners ("You drive a car." 2.6): the
+source's answer is predicted by the trace whatever the question (high log p under the null question), while a wrong
+candidate's generic answer is what the question alone would elicit. The signal that separates them is the reverse
+conditioning: how much the TRACE (not the question) makes the answer likely.
+- rho(c) = [log p(a_c | c, q) - log p(a_c | no trace, q)] / |a_c|: the answer's per-token log-likelihood gain from the
+  reinstated trace over the bare birth base, under the same question (the recollection gain of Brain.recollection(),
+  used here to choose AMONG candidates; recollection() itself picks its episode through the weighted best() and was
+  tested only as a recall / no-recall gate, AUROC 0.44).
+- Same rows, candidates, gain, bars-fitted-on-s10 procedure, classes and LEAD / KILL lines as the QCR prereg above, with
+  rho in place of kappa (pretrained primary, live logged). Code: `qcr_diag.py` logs `{pre,live}_rho`; the reader takes
+  `--signal rho`. This test is the third selection signal tried today on these homes; if it KILLs, selection-by-
+  reinstatement scoring stops here.

@@ -23,6 +23,17 @@ A_TOKENS = 12
 NULL = "User: \n\nAssistant:"
 
 
+def lp_answer(cx, state, prompt, ids):
+    """Teacher-forced log p of the answer tokens after `prompt`, read from `state`."""
+    import torch.nn.functional as F
+    lg, st = cx.read(prompt, state)
+    lp = 0.0
+    for t in ids:
+        lp += float(F.log_softmax(lg.float(), -1)[t])
+        lg, st = cx.forward([t], st)
+    return lp
+
+
 def answer_and_kappa(cx, state, q, end_ids=None):
     """Greedy answer to q from `state` and its per-token PMI against the null question (same state)."""
     import torch
@@ -40,13 +51,13 @@ def answer_and_kappa(cx, state, q, end_ids=None):
             break
         lg, st = cx.forward([t], st)
     if not ids:
-        return "", 0.0, -math.inf
+        return "", 0.0, -math.inf, []
     lg, st = cx.read(NULL, state)
     lp_n = 0.0
     for t in ids:
         lp_n += float(F.log_softmax(lg.float(), -1)[t])
         lg, st = cx.forward([t], st)
-    return cx.pipe.decode(ids).strip(), (lp_q - lp_n) / len(ids), lp_q / len(ids)
+    return cx.pipe.decode(ids).strip(), (lp_q - lp_n) / len(ids), lp_q / len(ids), ids
 
 
 def main(argv=None):
@@ -104,10 +115,20 @@ def main(argv=None):
                 for name, cx in cxs.items():
                     st = cx.add_delta(b.base, e.delta, gain)
                     with torch.no_grad():
-                        ans, kap, lpq = answer_and_kappa(cx, st, q["text"])
+                        ans, kap, lpq, ids = answer_and_kappa(cx, st, q["text"])
+                        # amendment R: trace-dependence of the same answer (same question, no reinstated trace)
+                        rho = (lpq * len(ids) - lp_answer(cx, b.base, f"User: {q['text']}\n\nAssistant:", ids)) / len(ids) \
+                            if ids else -math.inf
                     c[f"{name}_answer"], c[f"{name}_kappa"], c[f"{name}_lpq"] = ans, round(kap, 4), round(lpq, 4)
+                    c[f"{name}_rho"] = round(rho, 4)
                 row["cands"].append(c)
             for name in cxs:
+                bestr = max(row["cands"], key=lambda c: c[f"{name}_rho"])
+                rs = sorted((c[f"{name}_rho"] for c in row["cands"]), reverse=True)
+                row[f"{name}_rho_winner"], row[f"{name}_rho_win_source"] = bestr["idx"], bestr["source"]
+                row[f"{name}_rho_win_permanent"], row[f"{name}_best_rho"] = bestr["permanent"], rs[0]
+                row[f"{name}_rho_margin"] = rs[0] - (rs[1] if len(rs) > 1 else -1.0)
+                row[f"{name}_rho_win_answer"] = bestr[f"{name}_answer"]
                 best = max(row["cands"], key=lambda c: c[f"{name}_kappa"])
                 ks = sorted((c[f"{name}_kappa"] for c in row["cands"]), reverse=True)
                 row[f"{name}_winner"] = best["idx"]
