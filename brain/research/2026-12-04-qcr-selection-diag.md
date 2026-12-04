@@ -1,0 +1,46 @@
+# QCR: question-conditioned recollection for selection (EXPLORE prereg, 12-04 ~05:40, before any QCR code or data)
+
+Picked by the 12-04 selection design workflow (sonnet record check, 3 opus proposals, opus judge;
+`_scratch/selection_design_wf.md`). Read-only diagnostic first; no switch, no default.
+
+## Record brief
+- On the B night-4 homes, forcing the right episode carries told content (6-8/8); asked fresh with the slept synapses off,
+  every native right fetch gives the right answer (`2026-12-04-raw-rank-pretrained-speaker.md`, native-vs-forced), so
+  selection is the binding limit on fresh questions. Fetch diagnostic (18 told questions): HIT 4, GATE 1, WEIGHT 6, KEY 7;
+  the right episode is in the raw top 8 on 15/18 (`results/fetch_diag/classified.txt`).
+- Routing arc (all KILLED): S_all slept bar, D+G, SC, skip-permanent, J-space key; rank raw (11-20, 12-04); M-use;
+  strength-weighted competition loses the told episode (median tanh(eff) 0.36). Never built: CSLS, whitening, sleep
+  strength homeostasis, contrastive key, inhibition of return; reachable strength drafted, never run.
+- Brain.recollection() exists but picks its episode through the strength-weighted best() and was used to decide
+  WHETHER to recall (AUROC 0.44); not as a selector among candidates.
+- Closest prior: query-likelihood reranking (UPR, Sachan et al. 2022), domain-conditional PMI scoring (Holtzman et al.
+  2021), generate-recognize; the CA1 comparator idea (Lisman and Grace 2005). Reranking is a known technique; new here:
+  the cortex chooses among reinstated STATE DELTAS by how much its own answer depends on the question versus a null
+  question, with strength left out of the choice. Moderate novelty.
+- Prerequisites: near-duplicate separation MISSING (same-class episodes may score high through the question); paraphrase
+  cue MISSING (the admin row ranks 27-29th raw: out of reach by construction).
+
+## Diagnostic (`brain/experiments/qcr_diag.py`, W 3090, copies of the B night-4 trunk homes s10-12; never calls recall)
+- Rows: the battery's H / rotating told questions (scored; dan and nova excluded as in the fetch diagnostic: no
+  telling), plus never-told, greet and open rows (for the told-vs-not AUROC).
+- Candidates: the raw-S0 top 8 by centred similarity (`Hippocampus.similarities`).
+- Per candidate c: reinstate c's delta at the NATIVE 1.5B gain 0.5 into the birth base (the judge wrote gain 4: corrected
+  here before data, oracle-fetch amendment A1), read "User: <q>\n\nAssistant:", greedy answer a (12 tokens, stop at a
+  blank line); kappa = [log p(a | c, q) - log p(a | c, null)] / |a| with null = "User: \n\nAssistant:" under the same c.
+  PRIMARY kappa on the PRETRAINED cortex (raw_cortex: the speaker that answered in the listener voice); the live
+  (slept-on) cortex kappa is logged as a second column. Also logged: the fetch diagnostic's z (raw-top margin) per row.
+- Classes (told rows): HIT = argmax-kappa candidate is a source episode and fires; R-LOSS = a source is in the top 8 but
+  loses on kappa; KEY = no source in the top 8; GATE = wins but below the bars. Bars: KAPPA_BAR and KAPPA_MARGIN fitted on
+  s10 only (maximize told HIT minus never-told fires), frozen, then read on s11 and s12.
+- The class rule must reproduce the current weighted-score classes 4 / 1 / 6 / 7 when kappa is replaced by the weighted
+  score (instrument).
+
+## Pre-stated lines (pooled 18 told rows unless stated)
+- LEAD (all): HIT >= 9 (now 4); argmax kappa is a source on >= 10 of the 15 in-set rows; >= 3 of the 4 current HITs kept;
+  s11 + s12 alone HIT >= 5/12 (now 2); the permanent Nova episode wins kappa on <= 1 told row; AUROC of best kappa,
+  told vs non-told rows, >= 0.75.
+- KILL (any): HIT <= 5; source wins <= 6/15 in-set; Nova wins >= 3 told rows; AUROC <= 0.60; a same-class wrong episode
+  wins >= 4 of the 6 name / pet rows.
+- Anything else: report only.
+- A LEAD leads to the reply step (day 2): forced QCR-selected episode vs native vs oracle, fresh and sequential, slept on
+  and off; then a `Brain(select="qcr")` switch (default None) and six seeds on fresh lives. Timebox 2 days.
