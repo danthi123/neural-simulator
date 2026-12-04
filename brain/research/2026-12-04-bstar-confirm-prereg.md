@@ -76,11 +76,17 @@ items; open intrusions; never-told false answers):
 | A0 (native, slept off) | 9 | 4 | 0 | 0 |
 - By the pre-stated lines (>= 8 of 12): RHO meets the REPLY-LEAD on 1 / 12 lives; RHOA0 on 0 / 12 and has content <=
   INTACT - 3 on 9 / 12. No REPLY-LEAD; no switch.
-- Reading: with the slept synapses ON the reply does not follow the fetch: better selection (rotating HIT 15 vs 6) leaves
-  content, voice and intrusions where they were, because the slept adapters carry the told content and the user voice into
-  every reply. With them OFF, B* + fresh questions gives 0 intrusions, 3 never-told inventions and more listener-voice
+- Reading (narrowed by the skeptic): with the slept synapses ON, B* engaged and moved the fetch (right episode 51 vs 20 of
+  96 told rows; 81 / 240 replies differ, e.g. "My sister's name is Marguerite." -> "Her name is Marguerite."), but the
+  right fetch did not raise reply correctness: pooled content, voice and intrusions stay within noise (+-3 on 96 rows).
+  WHY is not shown: "the slept adapters carry the content regardless of the fetch" is a hypothesis (no slept-on arm with a
+  deliberately wrong fetch was run). With them OFF, B* + fresh questions gives 0 intrusions, 3 never-told inventions and more listener-voice
   answers (27 vs 20) at a content cost (52 vs 69), but in a real sequential conversation the slept-off speaker collapses
   (content 13: the carry-over defect). Selection alone does not move the conversation; this line stops here.
 - What stays open: (1) the slept adapters as the speaker of told content (echo, user voice, intrusions); (2) the
   carry-over defect of the slept-off speaker in sequential turns. B* is banked as a selection method (12-life numbers
   above), not wired.
+- Skeptic (sonnet, fresh context, lens block): PARTLY: engagement confirmed (fetch changed 39 rows to right, 8 to wrong);
+  pooled numbers reproduce; the causal reading narrowed as above; "the line stops" is a decision, not a result. Decision
+  (Claude, owner-delegated, 12-04): selection work stops here; the binding problems are the slept speaker and the
+  slept-off speaker's carry-over.
