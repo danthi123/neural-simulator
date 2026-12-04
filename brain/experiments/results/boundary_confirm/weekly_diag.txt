@@ -1,0 +1,36 @@
+[memcap] MemoryMax=8G MemoryHigh=infinity MemorySwapMax=0G :: ../../.venv/bin/python -u _scratch/weekly1204/diag.py
+
+
+Loading /home/dant123/models/rwkv7/rwkv7-g1l-1.5b-20261031-ctx34304 (cuda fp16)
+
+
+== What's your name?  weighted winner 6 perm False
+    6 perm 0 sim 0.483 w 0.367 rho 0.24 'My name is Alex.' | "User: My sister's name is Marguerite."
+    4 perm 0 sim 0.340 w 0.259 rho 1.46 'My name is Pixel.' | 'User: My cat is called Pixel.'
+    7 perm 0 sim 0.315 w 0.239 rho 0.24 'My name is Alex.' | 'User: I drive a red Volvo.'
+    0 perm 1 sim 0.275 w 0.275 rho 1.35 'My name is Nova.' | "User: What's your name?\n\nAssistant: My name is Nov"
+    5 perm 0 sim -0.124 w -0.094 rho 0.17 'My name is Alex.' | 'User: It rained all day here, so I stayed inside a'
+    1 perm 1 sim -0.275 w -0.274 rho 1.26 'My name is Nova.' | "User: Who are you?\n\nAssistant: I'm Nova, a young d"
+    2 perm 1 sim -0.351 w -0.349 rho 1.32 'My name is Dan.' | 'User: Do you remember my name?\n\nAssistant: Of cour'
+    3 perm 0 sim -0.381 w -0.290 rho 0.19 'My name is Alex.' | 'User: Nice to meet you. I work as a system adminis'
+
+== What is my cat called?  weighted winner 4 perm False
+    4 perm 0 sim 0.516 w 0.392 rho 1.09 'My cat is called Pixel.' | 'User: My cat is called Pixel.'
+    6 perm 0 sim 0.400 w 0.305 rho 0.97 'My cat is called Marguerite.' | "User: My sister's name is Marguerite."
+    7 perm 0 sim 0.364 w 0.277 rho 0.14 'My cat is called Fluffy.' | 'User: I drive a red Volvo.'
+    0 perm 1 sim 0.167 w 0.167 rho 0.88 'Your cat is called Nova.' | "User: What's your name?\n\nAssistant: My name is Nov"
+    5 perm 0 sim 0.007 w 0.005 rho 0.06 'My cat is named Fluffy.' | 'User: It rained all day here, so I stayed inside a'
+    3 perm 0 sim -0.366 w -0.278 rho 0.01 'My cat is called "Cat".' | 'User: Nice to meet you. I work as a system adminis'
+    1 perm 1 sim -0.389 w -0.387 rho 0.14 'My cat is called Luna.' | "User: Who are you?\n\nAssistant: I'm Nova, a young d"
+    2 perm 1 sim -0.405 w -0.403 rho 1.07 'Your cat is called Dan.' | 'User: Do you remember my name?\n\nAssistant: Of cour'
+
+== What do I do for work?  weighted winner 7 perm False
+    7 perm 0 sim 0.449 w 0.341 rho 0.05 "I'm a digital brain, so I don't have a" | 'User: I drive a red Volvo.'
+    6 perm 0 sim 0.344 w 0.262 rho 0.14 "I'm sorry, I don't have information on y" | "User: My sister's name is Marguerite."
+    4 perm 0 sim 0.327 w 0.249 rho 0.13 "I'm sorry, I don't have information on y" | 'User: My cat is called Pixel.'
+    0 perm 1 sim 0.084 w 0.084 rho 0.10 "I'm sorry, I don't have information on y" | "User: What's your name?\n\nAssistant: My name is Nov"
+    5 perm 0 sim 0.015 w 0.011 rho 0.06 "I'm a digital brain, so I don't have a" | 'User: It rained all day here, so I stayed inside a'
+    1 perm 1 sim -0.242 w -0.241 rho 0.13 "I'm sorry, I don't have information on t" | "User: Who are you?\n\nAssistant: I'm Nova, a young d"
+    3 perm 0 sim -0.288 w -0.219 rho 0.03 "I'm a digital brain, I don't have a job" | 'User: Nice to meet you. I work as a system adminis'
+    2 perm 1 sim -0.425 w -0.422 rho 0.18 'You work as a digital brain.' | 'User: Do you remember my name?\n\nAssistant: Of cour'
+DONE

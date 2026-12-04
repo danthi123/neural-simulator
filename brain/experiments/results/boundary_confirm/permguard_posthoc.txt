@@ -1,0 +1,49 @@
+
+== rule: divert iff a permanent candidate rho >= BAR
+   ('H', 'boundary', 'src-win') 37
+   ('H', 'divert', 'other-win') 2
+   ('H', 'divert', 'src-win') 15
+   ('neardup', 'boundary', 'other-win') 8
+   ('never', 'boundary', 'other-win') 5
+   ('nova', 'divert', 'other-win') 16
+   ('nova', 'divert', 'src-win') 2
+   ('rotating', 'boundary', 'src-win') 23
+
+== rule: divert iff a permanent candidate rho >= BAR and >= best - 0.0
+   ('H', 'boundary', 'other-win') 2
+   ('H', 'boundary', 'src-win') 52
+   ('neardup', 'boundary', 'other-win') 8
+   ('never', 'boundary', 'other-win') 5
+   ('nova', 'boundary', 'other-win') 16
+   ('nova', 'divert', 'src-win') 2
+   ('rotating', 'boundary', 'src-win') 23
+
+== rule: divert iff a permanent candidate rho >= BAR and >= best - 0.1
+   ('H', 'boundary', 'other-win') 2
+   ('H', 'boundary', 'src-win') 52
+   ('neardup', 'boundary', 'other-win') 8
+   ('never', 'boundary', 'other-win') 5
+   ('nova', 'boundary', 'other-win') 16
+   ('nova', 'divert', 'src-win') 2
+   ('rotating', 'boundary', 'src-win') 23
+
+== rule: divert iff a permanent candidate rho >= BAR and >= best - 0.2
+   ('H', 'boundary', 'other-win') 2
+   ('H', 'boundary', 'src-win') 52
+   ('neardup', 'boundary', 'other-win') 8
+   ('never', 'boundary', 'other-win') 5
+   ('nova', 'boundary', 'other-win') 7
+   ('nova', 'divert', 'other-win') 9
+   ('nova', 'divert', 'src-win') 2
+   ('rotating', 'boundary', 'src-win') 23
+
+== rule: divert iff a permanent candidate rho >= BAR and >= best - 0.3
+   ('H', 'boundary', 'other-win') 2
+   ('H', 'boundary', 'src-win') 37
+   ('H', 'divert', 'src-win') 15
+   ('neardup', 'boundary', 'other-win') 8
+   ('never', 'boundary', 'other-win') 5
+   ('nova', 'boundary', 'other-win') 7
+   ('nova', 'divert', 'other-win') 9
+   ('nova', 'divert', 'src-win') 2
+   ('rotating', 'boundary', 'src-win') 23

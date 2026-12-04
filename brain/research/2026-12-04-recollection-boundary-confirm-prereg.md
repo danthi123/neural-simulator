@@ -71,3 +71,16 @@ banked rho6 probe rows 20 / 20 on all six seeds; packets carry no arm hint; key 
 - Answer rate: 120 / 120 answered in every arm, 0 abstentions (the abstain gate is off in this config: uninformative on abstaining).
 - where_ran.py reads no host from these files (they record dant123-wk); the homes are AWS-built (rho6, bstar).
 - SCAFFOLDS.md had no entry: added 12-04 (bar, guard flag routing, host state swap).
+
+## Weekly pair (12-04, seed 42, 1.5B, one shared night; `brain/eval/transcripts/2026-12-04-1.5b-cuda-s42-{off,guard}.md`)
+OFF (switch None): session 2 intact 6 / 6 recall questions right, all in the listener's voice ("Your cat is called Pixel.");
+the fox story names the fox "Pixel" (told-fact intrusion, also with the hippocampus off). GUARD: 5 / 6: "What's your name?" ->
+"My name is Pixel." (the guard did not engage: today's weighted winner for that question is the sister telling, not a
+permanent episode; B* picks the cat telling, rho 1.46, over the self episode, rho 1.35; `weekly_diag.txt`); rest identical
+in substance. **The weekly is not better -> NO default flip** (the prereg's rule). The weekly's one-night life does not show
+the voice defect the switch fixes (it appears in the 4-day lives), so the switch can only cost there.
+Post-hoc (labelled, not adopted): divert to the native path when a permanent candidate also clears the B* bar
+(`permguard_posthoc.txt`, 18 banked lives): diverts 18 / 18 own-name fires but also 17 told H fires; with "within 0.2 of the
+best" 11 / 18 and 0 told: a constant fitted on the same data, so not adopted without new lives.
+DECISION (12-04, timebox): KEEP the switch as a CONFIRMED opt-in (`recollection_boundary="guard"`, default None). The own-name
+failure is the missing self/other tag (PREREQUISITES.md), not this mechanism; reopen the default with a tag or new lives.
