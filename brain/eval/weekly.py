@@ -55,6 +55,9 @@ def _session(b: Brain, turns: list, lines: list):
         ok = mark_for(t, reply)
         mark = "" if ok is None else (" ✅" if ok else " ❌")
         rec = f" _(recalled: {info['recalled']})_" if info["recalled"] else ""
+        # per-turn route record, only when a routing switch acted (switches off: the line is unchanged)
+        route = {k: info[k] for k in ("owner_recall", "self_boundary", "boundary", "recollection", "selfmon") if k in info}
+        rec += f" _[route: {route}]_" if route else ""
         lines.append(f"- **you:** {t}\n  **brain:** {reply}{mark}{rec}")
     b.save()
 
