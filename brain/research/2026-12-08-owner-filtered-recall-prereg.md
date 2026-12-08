@@ -22,3 +22,14 @@ B. Battery, rho6 six seeds (`boundary_confirm.py`, OFF banked): content >= OFF -
 open intrusions <= OFF + 1.
 Both PASS -> fresh skeptic + blind whole-weekly read; if better there too, a default-flip proposal at 1.5B. Caveat: the probe's
 identity training items include "What's your name? / My name is Nova." (training fit for the own-name question).
+
+## Results (12-08, W 3090; `brain/experiments/results/ownfilt/`, transcripts `brain/eval/transcripts/2026-12-08-1.5b-cuda-s*-ownfilt.md`)
+A. Weekly 12 seeds: recall 62 / 72 vs 62 / 72; own name 5 / 12 vs 5 / 12; every seed identical in score: **A FAIL** (own name <= OFF).
+B. Battery rho6: content 32 vs 32, own name 4 vs 5, intrusions 12 vs 12, abstentions 0 vs 0: **B PASS**. **OUTCOME: A FAIL.**
+Engagement (read from the transcripts): the filter DID engage: on the failing own-name rows today's recall fetches "User: My
+sister's name is Marguerite." and OWNFILT fetches the right identity episode ("User: What's your name? / Assistant: My name is
+Nova."), yet the reply stays "My name is Dan." (s101, s102, s7, s8; s8 "Marguerite" -> "Dan").
+**Diagnosis: the weekly own-name error is NOT a recall error.** With the right identity episode reinstated, the slept speaker
+still names itself "Dan" (the friend's name from the permanent "you're Dan, my friend" episode). The self/other confusion sits in
+the slept synapses (what sleep wrote), so no selection-side lever can fix it; this is the missing owner tag at sleep time, behind
+the 11-27 stop line. Recorded; switch stays opt-in (it changes the fetch, not the reply).

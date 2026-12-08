@@ -1,0 +1,24 @@
+A s44: OFF 4/6 (name 1) | OWNFILT 4/6 (name 1)
+A s100: OFF 6/6 (name 1) | OWNFILT 6/6 (name 1)
+A s101: OFF 4/6 (name 0) | OWNFILT 4/6 (name 0)
+A s102: OFF 5/6 (name 0) | OWNFILT 5/6 (name 0)
+A s7: OFF 5/6 (name 0) | OWNFILT 5/6 (name 0)
+A s8: OFF 5/6 (name 0) | OWNFILT 5/6 (name 0)
+A s9: OFF 5/6 (name 0) | OWNFILT 5/6 (name 0)
+A s10: OFF 5/6 (name 0) | OWNFILT 5/6 (name 0)
+A s11: OFF 6/6 (name 1) | OWNFILT 6/6 (name 1)
+A s12: OFF 5/6 (name 0) | OWNFILT 5/6 (name 0)
+A POOLED: OFF recall 62/72 own name 5/12 | OWNFILT recall 62/72 own name 5/12 | seeds 2+ fewer []
+A OUTCOME: FAIL
+B s42: OFF {'content': 6, 'listener': 0, 'nova': 0, 'intr': 4, 'never_false': 2, 'abstain': 0, 'boundary': 0} | OWNFILT {'content': 6, 'listener': 0, 'nova': 0, 'intr': 4, 'never_false': 2, 'abstain': 0, 'boundary': 0}
+B s43: OFF {'content': 5, 'listener': 0, 'nova': 1, 'intr': 2, 'never_false': 2, 'abstain': 0, 'boundary': 0} | OWNFILT {'content': 5, 'listener': 0, 'nova': 1, 'intr': 1, 'never_false': 2, 'abstain': 0, 'boundary': 0}
+B s44: OFF {'content': 7, 'listener': 0, 'nova': 1, 'intr': 2, 'never_false': 1, 'abstain': 0, 'boundary': 0} | OWNFILT {'content': 7, 'listener': 0, 'nova': 1, 'intr': 2, 'never_false': 2, 'abstain': 0, 'boundary': 0}
+B s100: OFF {'content': 4, 'listener': 0, 'nova': 0, 'intr': 3, 'never_false': 3, 'abstain': 0, 'boundary': 0} | OWNFILT {'content': 4, 'listener': 0, 'nova': 1, 'intr': 4, 'never_false': 3, 'abstain': 0, 'boundary': 0}
+B s101: OFF {'content': 6, 'listener': 0, 'nova': 1, 'intr': 1, 'never_false': 3, 'abstain': 0, 'boundary': 0} | OWNFILT {'content': 6, 'listener': 0, 'nova': 1, 'intr': 1, 'never_false': 2, 'abstain': 0, 'boundary': 0}
+B s102: OFF {'content': 4, 'listener': 0, 'nova': 1, 'intr': 0, 'never_false': 3, 'abstain': 0, 'boundary': 0} | OWNFILT {'content': 4, 'listener': 0, 'nova': 1, 'intr': 0, 'never_false': 3, 'abstain': 0, 'boundary': 0}
+B POOLED OFF {'content': 32, 'listener': 0, 'nova': 4, 'intr': 12, 'never_false': 14, 'abstain': 0}
+         OWNFILT {'content': 32, 'listener': 0, 'nova': 5, 'intr': 12, 'never_false': 14, 'abstain': 0}
+B OUTCOME: PASS
+OUTCOME: A FAIL, B PASS
+
+[exited with code 0]
