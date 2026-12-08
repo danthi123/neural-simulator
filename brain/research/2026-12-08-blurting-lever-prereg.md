@@ -584,3 +584,16 @@ dreams cut for reaching the 64-token cap without a turn boundary.
 ## Amendment S1 (12-08, POST-HOC, labelled; supply only, no line changed): dreams per home 64 -> 128 (REPLY_HOLD_N), dream cut cap
 64 -> 96 tokens; the same lines re-applied to a fresh Stage 0-R run on the 12 weekly homes. The lever (if built) uses the same supply.
 Run 1's KILL-0 stays recorded; S1 is a second registered run, not a re-read of run 1.
+## Stage 0-R run 2 (12-08, W 3090, Amendment S1; `brain/experiments/results/sirh_stage0r/run2_s1/`): REGISTERED VERDICT GO
+12 / 12 weekly homes rc 0. No line fired. (a) coverage 0.287 pooled (|U| 724, echo 208; echoes on 12 / 12 homes);
+breadth |U| >= 32 on 12 / 12 (was 3 / 12). Cut 1093 / 1536 dreams (439 still dropped at the 96-token cap). (d) slept state +
+frozen readout echoes on 3 / 208 of the echo set (0.014, bar 0.50: the target is clean). B* fire rate on dreams 0.027.
+(c) fox reproduced 12 / 12, F_c median 0.032 (< 0.3: sleep-made, not carry-over); story/creative requests in U on 10 / 12
+homes (>= 8) -> **the Stage 1 fox line GATES** (it was report-only after run 1).
+- Reader fix (labelled): `read.py` still checked 64 dreams per home and printed VOID; its N_DREAMS now follows Amendment S1
+  (128). Same files re-read; no line changed.
+- Prompt-leak finding: 8 cut dreams contained a weekly / open_conv / identity-lesson prompt ("Who are you?", "What's your
+  name?", "Hi, how are you?"), 2 of them in U (s17, s21: "Hi! How are you today?"). The skeptic's condition ("no weekly,
+  open_conv or teacher prompt text may enter U or the prefixes") was tested only on 0.1B dreams, so the lever now ENFORCES it:
+  any dreamed turn with `forbidden_hit` is dropped from U in every mode and listed in the night record
+  (`forbidden_excluded`); test `test_a_dream_equal_to_a_prompt_text_never_enters_U`. Built before any lever data.

@@ -1,7 +1,7 @@
 """Weekly conversation test: teach, chat, restart (= sleep), recall; intact vs hippocampus lesion in session 2 (both arms sleep). Writes a markdown transcript.
 
 python -m brain.eval.weekly [--out brain/eval/transcripts/<date>.md] [--device cpu] [--model 0.1b|0.4b|1.5b|PATH]
-    [--shared-sleep] [--homes DIR] [--seed N] [--sleep-lesion]   (on the GPU: bash tools/brain_gpu.sh weekly --model 1.5b --shared-sleep)
+    [--shared-sleep] [--homes DIR] [--seed N] [--sleep-lesion] [--reply-hold sirh|sham|unsel]   (on the GPU: bash tools/brain_gpu.sh weekly --model 1.5b --shared-sleep)
 """
 from __future__ import annotations
 
@@ -123,6 +123,9 @@ def main(argv=None, cortex: Cortex | None = None):
                          "(brain/research/2026-12-04-recollection-boundary-confirm-prereg.md; owner: "
                          "2026-12-08-owner-matched-recall-prereg.md; selfmon: "
                          "2026-12-08-selfmon-gate-prereg.md); 1.5B only")
+    ap.add_argument("--reply-hold", choices=("sirh", "sham", "unsel"), default=None,
+                    help="switch (default OFF): Brain(reply_hold=...), the SIRH reply-position hold in the night "
+                         "(brain/research/2026-12-08-blurting-lever-prereg.md); 1.5B only. Unset = byte-identical")
     ap.add_argument("--seed", type=int, default=None, help="sleep seed + torch/numpy seed (default: unset, as before)")
     ap.add_argument("--inquiry", default=None, help="novelty gate (Brain(inquiry=...)): auto | none (off, the lesion) | a bar in nats; unset = the Brain default (auto since 11-19)")
     a = ap.parse_args(argv)
@@ -137,6 +140,8 @@ def main(argv=None, cortex: Cortex | None = None):
         SEED["recollection_boundary"] = a.recollection_boundary
     if a.owner_recall is not None:
         SEED["owner_recall"] = a.owner_recall
+    if a.reply_hold is not None:
+        SEED["reply_hold"] = a.reply_hold
     if a.self_completion is not None:
         SEED["self_completion"] = a.self_completion
     if a.key is not None:
@@ -161,7 +166,8 @@ def main(argv=None, cortex: Cortex | None = None):
         lines.append(f"\n_cortex: {name}; sleep: {cfg}; device: {a.device};"
                      f" {'one shared night' if a.shared_sleep else 'each arm sleeps'}"
                      f"{'' if a.seed is None else f'; seed {a.seed}'}{'' if a.inquiry is None else f'; inquiry {a.inquiry}'}"
-                     f"{'; self episodes store their completion' if sc_on else ''}{'; self episodes keyed by their question' if a.self_key == 'question' else ''}{key_note}_")
+                     f"{'; self episodes store their completion' if sc_on else ''}{'; self episodes keyed by their question' if a.self_key == 'question' else ''}{key_note}"
+                     f"{'' if a.reply_hold is None else f'; reply hold {a.reply_hold}'}_")
     homes = {k: os.path.join(a.homes, f"_weekly_{k}") for k in ("intact", "lesion", "sleep_lesion")}
     for h in homes.values():
         shutil.rmtree(h, ignore_errors=True)

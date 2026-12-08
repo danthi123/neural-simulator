@@ -21,7 +21,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
 sys.path.insert(0, ROOT)
 WEEKLY_SEEDS = list(range(13, 25))
-N_DREAMS = 64
+N_DREAMS = 128   # Amendment S1 (12-08): supply 64 -> 128; the count check follows the amended runner (sirh_stage0r.REPLY_HOLD_N)
 
 # Pre-stated lines, VERBATIM from the prereg (whitespace joined across its wrapped lines; test_sirh_stage0r checks each
 # string is in the file). SOURCES names where each sits.

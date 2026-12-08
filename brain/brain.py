@@ -21,6 +21,7 @@ from brain.cortex import END_OF_TEXT, Cortex, model_size, resolve_model
 from brain.hippocampus import Episode, Hippocampus
 from brain.hippocampus_keys import KeyedHippocampus
 from brain.plastic_cortex import PlasticCortex
+from brain.sleep import REPLY_HOLD_MODES, REPLY_HOLD_N, REPLY_HOLD_OFFSET, REPLY_HOLD_TOKENS
 from brain.sleep import sleep as replay_into_cortex
 
 # Scaffold (see SCAFFOLDS.md): a neutral "birth" context that sets the conversational register. Names and facts are
@@ -259,7 +260,8 @@ class Brain:
                  strength_setpoint: float | None = None, store_answers: bool = False,
                  replay_release: str | None = None, sleep_trace: tuple | None = None,
                  uncoupled: str | None = None, sleep_hold: str | None = None, sleep_frame_bind: str | None = None,
-                 recollection_boundary: str | None = None, owner_recall: str | None = None):
+                 recollection_boundary: str | None = None, owner_recall: str | None = None,
+                 reply_hold: str | None = None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -404,6 +406,18 @@ class Brain:
         "owner"; brain/research/2026-12-08-selfmon-gate-prereg.md).
         Prereg brain/research/2026-12-04-recollection-boundary-confirm-prereg.md (EXPLORE LEAD, narrow,
         2026-12-04-recollection-boundary-prereg.md). Not saved in the home: pass it each time.
+        reply_hold: (switch, default OFF = None: Brain.sleep byte-identical) SIRH, the self-interview reply hold
+        (brain/research/2026-12-08-blurting-lever-prereg.md sections 2 and 6, Amendment S1). Once per night, before the
+        replay RNG fork (_reply_hold_items, own forks, seed sleep_seed + sleeps + REPLY_HOLD_OFFSET): REPLY_HOLD_N dreams of
+        the FROZEN cortex after "User:" (_sample_prior, sleep.REPLY_HOLD_DREAM_TOKENS), cut at the first blank line; U = the dreamed
+        turns on which B* does not fire and the permanent weighted winner is False ("unsel": every cut dream); live recall
+        per q (use counters restored); prefixes none / told exchange / dream exchange (greedy night-start replies). Each
+        night step then holds the slept cortex's on-policy reply after one U turn to the frozen readout (brain/sleep.py).
+        "sirh" (reverse KL, slept sample), "unsel" (no selection), "sham" (forward KL along the frozen sample), "sham_onpol"
+        (forward KL along the slept sample; Stage 0b only). 1.5B only (B*'s bar; the private class flag
+        _reply_hold_select_all = all cut dreams in U is for 0.1B tests only). Saved in meta.json; switching it in a home that
+        already slept is refused (like keep_bank). Not with sleep_rehearse, near_miss, sleep_hold, uncoupled,
+        sleep_frame_bind, replay_release or replay_priority. The night record is in last_reply_hold_record.
         recall_skip_permanent: (switch, default OFF = False) a heard turn's recall never fetches a permanent episode (own
         name, friends' names): their indices go to recall's existing `exclude`, as the self-belief's do. Declared routing
         scaffold (SCAFFOLDS.md): stands in for a missing self/other tag in the store; under S_all the permanent self-name
@@ -467,6 +481,16 @@ class Brain:
             raise ValueError("sleep_frame_bind and sleep_hold are separate conditions; not both")
         self._frame_bind = self._frame_bind_arg = sleep_frame_bind
         self.last_frame_bind_record = None   # the last night's HFC record (only with sleep_frame_bind on)
+        if reply_hold is not None and reply_hold not in REPLY_HOLD_MODES:
+            raise ValueError(f"reply_hold must be None or one of {REPLY_HOLD_MODES}, not {reply_hold!r}")
+        if reply_hold is not None:
+            clash = {"sleep_rehearse": bool(sleep_rehearse), "near_miss": bool(near_miss), "sleep_hold": sleep_hold is not None,
+                     "uncoupled": uncoupled is not None, "sleep_frame_bind": sleep_frame_bind is not None,
+                     "replay_release": replay_release is not None, "replay_priority": replay_priority is not None}
+            if any(clash.values()):
+                raise ValueError(f"reply_hold is a separate condition: not with {[k for k, v in clash.items() if v]}")
+        self._reply_hold = self._reply_hold_arg = reply_hold
+        self.last_reply_hold_record = None   # the last night's SIRH record (only with reply_hold on)
         self.sleep_downscale = None if sleep_downscale is None else float(sleep_downscale)
         if downscale_factors not in ("B", "AB"):
             raise ValueError(f"downscale_factors must be 'B' or 'AB', not {downscale_factors!r}")
@@ -597,6 +621,8 @@ class Brain:
                 self.recollection_bar = recollection.BAR_BY_SIZE[size]
                 if self.recollection_boundary in ("owner", "selfmon"):   # no fitted owner probe for this cortex = an error
                     recollection.owner_check(self.raw_cortex)
+            if self._reply_hold is not None:
+                self._reply_hold_bar()   # B*'s bar is fitted per cortex size; no row = an error (unless the test flag)
             if self.owner_recall is not None:   # the owner probe must exist and match this cortex
                 from brain import recollection as _rec
                 _rec.owner_check(self.raw_cortex)
@@ -1127,6 +1153,7 @@ class Brain:
         """Replay every stored episode, in proportion to its current strength, into the slow synapses
         (brain/sleep.py: interleaved with ordinary text under the KL guard). Returns the per-step losses."""
         self.last_hold_record = None   # MSH: never carry a previous night's record (review 12-03)
+        self.last_reply_hold_record = None
         if not self.hippocampus.episodes:
             return []
         plastic = self._plastic()
@@ -1190,11 +1217,21 @@ class Brain:
         if self._sleep_hold is not None:   # MSH: meter texts sampled before the replay RNG fork (each forks its own)
             h_kw, h_out = {"hold": self._hold_meter(night_eps), "hold_out": {}}, None
             h_out = h_kw["hold_out"]
+        r_kw, r_rec = {}, None
+        if self._reply_hold is not None:   # SIRH: dreams, selection, recall, prefixes before the replay RNG fork (own forks)
+            rh, r_rec = self._reply_hold_items(night_eps)
+            r_kw = {"reply_hold": rh, "reply_hold_out": {}}
         with torch.random.fork_rng(devices=[]):
             losses = replay_into_cortex(plastic, base, u_eps if u_kw else f_eps if f_kw else eps, generic, steps=n_steps,
                                         lr=self.sleep_cfg["lr"], kl_weight=self.sleep_cfg["kl_weight"],
                                         seed=self.sleep_seed + self.meta.get("sleeps", 0),
-                                        log=self.sleep_log, guard=guard, trace=trace, **u_kw, **h_kw, **f_kw)
+                                        log=self.sleep_log, guard=guard, trace=trace, **u_kw, **h_kw, **f_kw, **r_kw)
+        if r_kw:
+            out = r_kw["reply_hold_out"]
+            self.last_reply_hold_record = {**r_rec, "steps_n": n_steps, **out,
+                                           # per-night engagement (fresh skeptic 12-08 change 2): |U| >= 32 and the hold
+                                           # non-zero in the last half of the night
+                                           "engaged": r_rec["U"] >= 32 and out.get("hold_nonzero_last_half", 0) > 0}
         if h_kw:
             perm = [k for k, (t, _) in enumerate(eps) if any(t == f"{e.text}\n\n" for e in night_eps if e.permanent)]
             self.last_hold_record = {"mode": self._sleep_hold, "night": self.meta.get("sleeps", 0) + 1, "steps": n_steps,
@@ -1260,6 +1297,90 @@ class Brain:
             texts, _ = self._sample_prior(frame, base_seed + k, 1)
             out.append((frame, texts[0][len(frame):]))
         return out
+
+    # SIRH test seam (0.1B tests only): every cut dream enters U, B* and the permanent-winner guard are not read (no bar
+    # exists below 1.5B). Never set in a run.
+    _reply_hold_select_all = False
+
+    def _reply_hold_bar(self):
+        """B*'s bar for this cortex size (recollection.BAR_BY_SIZE); None under the 0.1B test seam; no row = an error."""
+        if self._reply_hold_select_all:
+            return None
+        from brain import recollection
+        size = model_size(self.cortex_model) if self.cortex_model else None
+        if size not in recollection.BAR_BY_SIZE:
+            raise ValueError(f"reply_hold: no B* bar for cortex size {size!r} (brain.recollection.BAR_BY_SIZE)")
+        return recollection.BAR_BY_SIZE[size]
+
+    def _reply_hold_items(self, night_eps) -> tuple:
+        """SIRH, once per night at night start (prereg section 2 steps 1-4, Amendment S1): (the sleep() reply_hold dict,
+        the night record). Dreams and selection reuse brain/experiments/sirh_stage0r.py's code (the Stage 0-R probe):
+        dreams() = _sample_prior(KEEP_BANK_FRAME, s, REPLY_HOLD_N) at sleep.REPLY_HOLD_DREAM_TOKENS with its own np/torch fork,
+        cut_dream(); select() = B* (exclude=(), permanents included) and weighted_winner_permanent, read on the night-start
+        live cortex. Recall per U turn: the live hippocampus.recall with _speak_turn's skip. Prefix replies: greedy (T 0,
+        REPLY_HOLD_TOKENS) of the night-start live cortex from the birth state, in commit_exchange's format. Every
+        episode's uses / strength / last_used are put back. No RNG is drawn outside the forks (greedy, B*, recall)."""
+        from brain.experiments import sirh_stage0r as S0R   # dreams() cuts at S0R.DREAM_TOKENS (== REPLY_HOLD_DREAM_TOKENS, tested)
+        mode = self._reply_hold
+        bar = self._reply_hold_bar()
+        h = self.hippocampus
+        s = self.sleep_seed + self.meta.get("sleeps", 0) + REPLY_HOLD_OFFSET
+        snap = S0R.snapshot(h)
+        head, sep = ("Assistant: <think></think>", "") if self.fake_think else ("Assistant:", " ")
+        try:
+            rows = S0R.dreams(self, s, REPLY_HOLD_N)
+            # prereg (fresh skeptic 12-08): no weekly / open_conv / teacher prompt text may enter U or a prefix. Enforced
+            # here, for every mode (Stage 0-R run 2 found 2/724 U turns containing "Hi, how are you?" on 1.5B dreams).
+            fb = S0R.forbidden_prompts()
+            for r in rows:
+                if r["q"] is None:
+                    continue
+                if bar is None:
+                    r.update({"rho": None, "fire": False, "winner": None, "pwin": False, "in_U": True})
+                else:
+                    r.update(S0R.select(self, r["q"], bar, night_start_frozen=False))
+                r["in_set"] = True if mode == "unsel" else r["in_U"]
+                r["forbidden"] = S0R.forbidden_hit(r["q"], fb)
+                if r["forbidden"] is not None:
+                    r["in_set"] = False
+            U = [r for r in rows if r["q"] is not None and r["in_set"]]
+            skip = tuple(i for i, e in enumerate(h.episodes) if e.permanent) if self.recall_skip_permanent else ()
+            items, u_rec = [], []
+            for r in U:
+                ep, sim = h.recall(self.cortex, self.base, r["q"], question=r["q"].endswith("?"), exclude=skip)
+                S0R.restore(h, snap)
+                items.append((r["q"], None if ep is None else ep.delta))
+                u_rec.append({"dream": r["i"], "q": r["q"], "recalled": None if ep is None else ep.text,
+                              "sim": round(float(sim), 4), "rho": r.get("rho"), "fire": r["fire"], "pwin": r["pwin"],
+                              "selected": r["in_U"]})
+
+            def greedy(prompt):
+                lg, st = self.cortex.read(prompt, self.base)
+                return self.cortex.speak(lg, st, max_tokens=REPLY_HOLD_TOKENS, temperature=0)[0]
+
+            told_src = []
+            for e in night_eps:   # tonight's plain tellings (not permanent, not an exchange), once each
+                if not e.permanent and getattr(e, "source", "other") == "other" and e.text.startswith("User: ") \
+                        and "\n\n" not in e.text and e.text not in told_src:
+                    told_src.append(e.text)
+            nn = "\n\n"
+            told = [t + nn + head + sep + greedy(t + nn + self._asst) + nn for t in told_src]
+            dream = [(k, f"User: {q}" + nn + head + sep + greedy(f"User: {q}" + nn + self._asst) + nn)
+                     for k, (q, _) in enumerate(items)]
+        finally:
+            S0R.restore(h, snap)
+        cut = [r for r in rows if r["q"] is not None]
+        rec = {"mode": mode, "night": self.meta.get("sleeps", 0) + 1, "seed": s, "n_dreams": len(rows),
+               "dream_tokens": S0R.DREAM_TOKENS, "cut": len(cut),
+               "drop": {k: sum(r["drop"] == k for r in rows) for k in ("no_boundary_eot", "no_boundary_cap", "empty")},
+               "selection": "all cut dreams (0.1B test seam)" if bar is None else f"B* bar {bar} + permanent winner",
+               "bstar_fired": sum(bool(r["fire"]) for r in cut), "pwin": sum(bool(r["pwin"]) for r in cut),
+               "U": len(items), "U_selected": sum(bool(r["in_U"]) for r in cut), "U_items": u_rec,
+               "forbidden_excluded": [r["q"] for r in cut if r.get("forbidden") is not None],
+               "told_prefixes": told, "dream_prefixes": [t for _, t in dream],
+               "dreams": [r["dream"] for r in rows]}
+        rh = {"mode": mode, "seed": s, "gain": h.GAIN, "asst": self._asst, "items": items, "told": told, "dream": dream}
+        return rh, rec
 
     def _news_onsets(self, ids_list) -> list:
         """UCD: per episode the token index of its news onset = the argmax of the FROZEN cortex's surprisal (adapters off,
@@ -1714,6 +1835,10 @@ class Brain:
             meta["sleep_frame_bind"] = self._frame_bind
         else:
             meta.pop("sleep_frame_bind", None)
+        if self._reply_hold is not None:
+            meta["reply_hold"] = self._reply_hold
+        else:
+            meta.pop("reply_hold", None)
         self._write_json("meta.json", meta)
         p = self.cortex.plastic
         if p is not None and (self._adapters_dirty or not os.path.exists(os.path.join(self.home, ADAPTERS))):
@@ -1817,6 +1942,18 @@ class Brain:
         self._frame_bind = self._frame_bind_arg or fb
         if self._frame_bind is not None and self._uncoupled is not None:
             raise ValueError("sleep_frame_bind and uncoupled are separate conditions; not both")
+        rh = meta.pop("reply_hold", None)
+        if rh is not None and rh not in REPLY_HOLD_MODES:
+            raise ValueError(f"reply_hold in {self.home}/meta.json must be one of {REPLY_HOLD_MODES}, not {rh!r}")
+        if self._reply_hold_arg is not None and rh != self._reply_hold_arg and meta.get("sleeps", 0) > 0:
+            raise ValueError(f"resume: {self.home} slept {meta['sleeps']} night(s) with reply_hold={rh!r}; a life keeps one "
+                             f"condition (reply_hold={self._reply_hold_arg!r} refused)")
+        self._reply_hold = self._reply_hold_arg or rh
+        if self._reply_hold is not None and (self.sleep_rehearse or self.near_miss or self._sleep_hold is not None
+                                             or self._uncoupled is not None or self._frame_bind is not None
+                                             or self.replay_release is not None or self._replay_priority is not None):
+            raise ValueError("reply_hold is a separate condition: not with sleep_rehearse, near_miss, sleep_hold, "
+                             "uncoupled, sleep_frame_bind, replay_release or replay_priority")
         if key != self.key:
             enabled = self.hippocampus.enabled
             self.hippocampus = self._make_hippocampus(key)

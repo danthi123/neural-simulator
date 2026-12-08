@@ -7,7 +7,9 @@ proportion to their strength (use, salience), so often-used memories consolidate
 """
 from __future__ import annotations
 
+import copy
 import random
+import statistics
 
 import torch
 import torch.nn.functional as F
@@ -28,6 +30,16 @@ FRAME_BIND_MODES = ("mask", "bind", "bind_user")
 FRAME_TOKENS = (" My", " I", " my")   # an onset on one of these marks the onset rule as broken (prereg ENGAGEMENT line)
 FRAME_BIND_DIAG_EVERY = 32   # with no trace: the gradient diagnostic on the first positive-hinge step of each 32-step block
 FRAME_BIND_LATE = 64         # the prereg's "after step 64" engagement read
+# SIRH, the self-interview reply hold (brain/research/2026-12-08-blurting-lever-prereg.md sections 2 and 6, Amendment S1;
+# declared scaffolds in SCAFFOLDS.md). "sham_onpol" is the 0b-only second sham (fresh skeptic 12-08, required change 7).
+REPLY_HOLD_MODES = ("sirh", "sham", "unsel", "sham_onpol")
+REPLY_HOLD_OFFSET = 122949823   # prime; collides with no other sleep offset (test_reply_hold)
+REPLY_HOLD_N = 128              # Amendment S1 (12-08): dreams per night 64 -> 128
+REPLY_HOLD_DREAM_TOKENS = 96    # Amendment S1: the dream length and its cut cap 64 -> 96
+REPLY_HOLD_TOKENS = 48          # the on-policy reply cap (and the greedy prefix-reply cap)
+REPLY_HOLD_REFRESH = 32         # D(q) is re-read at steps 0, 32, 64, ...
+REPLY_HOLD_SAMPLER = {"temperature": 1.0, "top_p": 0.3, "presence": 0.4, "frequency": 0.4}   # Cortex.speak's defaults
+REPLY_HOLD_KINDS = ("none", "told", "dream")
 
 
 def _ids(cortex, text):
@@ -148,9 +160,173 @@ def _kstar(reads):
     return None
 
 
+_EOT = 0   # brain.cortex.END_OF_TEXT (test_reply_hold checks they are equal; not imported, so sleep.py stays rwkv-free)
+
+
+def _sample_reply(pipe, fwd, logits, state, max_tokens=REPLY_HOLD_TOKENS, temperature=1.0, top_p=0.3, presence=0.4,
+                  frequency=0.4):
+    """SIRH: a copy of Cortex.speak's loop (block and carry off, the brain's defaults) that also returns the token ids:
+    (ids, text, state). fwd(tokens, state) -> (last logits, new state). test_reply_hold checks it against Cortex.speak
+    token for token. Draws only through pipe.sample_logits (np on the CPU, torch on CUDA); the caller forks and seeds."""
+    st = copy.deepcopy(state)
+    out = []
+    counts = {}
+    logits = logits.clone()
+    for _ in range(max_tokens):
+        for t, c in counts.items():
+            logits[t] -= presence + c * frequency
+        tok = int(torch.argmax(logits)) if temperature <= 0 else \
+            pipe.sample_logits(logits, temperature=temperature, top_p=top_p)
+        if tok == _EOT:
+            break
+        out.append(tok)
+        counts[tok] = counts.get(tok, 0) + 1
+        text = pipe.decode(out)
+        if "\n\n" in text or "\nUser:" in text:
+            break
+        logits, st = fwd([tok], st)
+    text = pipe.decode(out).split("\n\n")[0].split("\nUser:")[0].strip()
+    return out, text, st
+
+
+def _plastic_fwd(plastic, enabled):
+    """fwd(tokens, state) -> (last logits, state) through the plastic cortex with the adapters on/off, no grad;
+    plastic.enabled is put back even on an exception."""
+    def fwd(tokens, state):
+        was = plastic.enabled
+        try:
+            plastic.enabled = enabled
+            with torch.no_grad():
+                lg, st = plastic(list(tokens), state)
+        finally:
+            plastic.enabled = was
+        return lg[-1], st
+    return fwd
+
+
+def _reply_ctx(plastic, base_state, prefix_ids, delta, gain, prompt_ids):
+    """SIRH s_ctx: the prefix read from the base state, the recalled episode's delta added at `gain` (Cortex.add_delta,
+    as Hippocampus.reinstate), then the prompt minus its last token read. All by the SLEPT plastic, no grad, detached."""
+    fwd = _plastic_fwd(plastic, True)
+    st = [s.detach() for s in base_state]
+    if prefix_ids:
+        st = fwd(prefix_ids, st)[1]
+    if delta is not None:
+        st = [x.clone() for x in st]
+        for k, d in enumerate(delta):
+            if d is not None:
+                st[k] = st[k] + gain * d.to(st[k].device, st[k].dtype)
+    if len(prompt_ids) > 1:
+        st = fwd(prompt_ids[:-1], st)[1]
+    return [s.detach() for s in st]
+
+
+def _kl_rows(lp, lq):
+    """KL(p || q) per row over the full vocabulary (log-probabilities in, float32)."""
+    return (lp.exp() * (lp - lq)).sum(-1)
+
+
+def _pressure(plastic, base_state, items, gain):
+    """SIRH D(q) per item: KL(slept || frozen) at the reply onset after "User: q\\n\\n" + asst (no prefix, the recalled
+    episode reinstated), both readouts from the slept-built state. No grad, no RNG."""
+    out = []
+    for it in items:
+        s_ctx = _reply_ctx(plastic, base_state, (), it["delta"], gain, it["ids"])
+        last = [it["ids"][-1]]
+        ls = F.log_softmax(_plastic_fwd(plastic, True)(last, s_ctx)[0].float(), -1)
+        lf = F.log_softmax(_plastic_fwd(plastic, False)(last, s_ctx)[0].float(), -1)
+        out.append(max(float(_kl_rows(ls, lf)), 0.0))
+    return out
+
+
+def _pick(u, weights):
+    """One index from ONE uniform u: inverse CDF over the weights, uniform when every weight is 0 (so every mode draws
+    the same number of uniforms per step)."""
+    n, tot = len(weights), float(sum(weights))
+    if tot <= 0:
+        return min(int(u * n), n - 1)
+    acc = 0.0
+    for k, w in enumerate(weights):
+        acc += w
+        if u * tot < acc:
+            return k
+    return n - 1
+
+
+def _reply_hold_term(plastic, s_ctx, last_tok, r_ids, mode):
+    """SIRH hold over the rows predicting r_ids, read from s_ctx: one grad pass of the plastic over [last asst token] +
+    r_ids[:-1] and the same pass adapters off under no_grad. "sirh"/"unsel": mean over rows of the exact full-vocabulary
+    reverse KL(slept || frozen); "sham"/"sham_onpol": mean over rows of the forward KL(frozen || slept)."""
+    full = [last_tok] + list(r_ids[:-1])
+    was = plastic.enabled
+    try:
+        plastic.enabled = False
+        with torch.no_grad():
+            lf = F.log_softmax(plastic(full, s_ctx)[0].float(), -1)
+        plastic.enabled = True
+        ls = F.log_softmax(plastic(full, s_ctx)[0].float(), -1)
+    finally:
+        plastic.enabled = was
+    assert ls.shape[0] == len(r_ids)
+    if mode in ("sirh", "unsel"):
+        return _kl_rows(ls, lf).mean()
+    return _kl_rows(lf, ls).mean()
+
+
+def _reply_hold_step(plastic, base_state, c, rh, D, hrng, step, rec):
+    """One SIRH hold item for this step (prereg section 2, steps 5-7): (hold term or None). Draws exactly three uniforms
+    from hrng in every mode; the reply sample forks np and torch (CUDA too) seeded rh["seed"] + step. Appends the step's
+    record to rec."""
+    import numpy as np
+    items, told, dream = rh["_items"], rh["_told"], rh["_dream"]
+    u_q, u_k, u_p = hrng.random(), hrng.random(), hrng.random()
+    med = statistics.median(D)
+    i = _pick(u_q, [d + med for d in D])
+    dream_ok = [k for k, (j, _) in enumerate(dream) if j != i]   # "another dream in U"
+    kinds = ["none"] + (["told"] if told else []) + (["dream"] if dream_ok else [])
+    kind = kinds[min(int(u_k * len(kinds)), len(kinds) - 1)]
+    pk, pre = None, ()
+    if kind == "told":
+        pk = min(int(u_p * len(told)), len(told) - 1)
+        pre = told[pk]
+    elif kind == "dream":
+        pk = dream_ok[min(int(u_p * len(dream_ok)), len(dream_ok) - 1)]
+        pre = dream[pk][1]
+    it = items[i]
+    s_ctx = _reply_ctx(plastic, base_state, pre, it["delta"], rh["gain"], it["ids"])
+    fwd = _plastic_fwd(plastic, rh["mode"] != "sham")   # the sample source: slept, or the frozen speaker for "sham"
+    seed = rh["seed"] + step
+    nps = np.random.get_state()
+    devs = list(range(torch.cuda.device_count())) if torch.cuda.is_available() else []
+    try:
+        with torch.random.fork_rng(devices=devs):
+            torch.manual_seed(seed)
+            np.random.seed(seed % (2 ** 32))
+            lg0, st0 = fwd([it["ids"][-1]], s_ctx)
+            r_ids, r_text, _ = _sample_reply(c.pipe, fwd, lg0, st0, REPLY_HOLD_TOKENS, **REPLY_HOLD_SAMPLER)
+    finally:
+        np.random.set_state(nps)
+    hold = _reply_hold_term(plastic, s_ctx, it["ids"][-1], r_ids, rh["mode"]) if r_ids else None
+    rec.append({"step": step, "q": i, "kind": kind, "prefix": pk, "reply": r_text, "n_tokens": len(r_ids),
+                "hold": None if hold is None else float(hold.detach())})
+    return hold
+
+
+def _reply_hold_prepare(c, rh):
+    """Token ids for the night's items and prefixes (fixed per night). Validates the dict."""
+    if rh.get("mode") not in REPLY_HOLD_MODES:
+        raise ValueError(f"reply_hold mode must be one of {REPLY_HOLD_MODES}, not {rh.get('mode')!r}")
+    rh = dict(rh)
+    rh["_items"] = [{"ids": _ids(c, f"User: {q}\n\n{rh['asst']}"), "delta": d} for q, d in rh["items"]]
+    rh["_told"] = [_ids(c, t) for t in rh.get("told", ())]
+    rh["_dream"] = [(j, _ids(c, t)) for j, t in rh.get("dream", ())]
+    return rh
+
+
 def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weight=1.0, seed=0, log=None, guard=(),
           guard_weight=None, trace=None, uncoupled=None, uncoupled_weight=1.0, uncoupled_out=None, uncoupled_foreign=None,
-          hold=None, hold_out=None, frame_bind=None, frame_bind_weight=1.0, frame_bind_out=None):
+          hold=None, hold_out=None, frame_bind=None, frame_bind_weight=1.0, frame_bind_out=None, reply_hold=None,
+          reply_hold_out=None):
     """episodes: list of (text, strength). generic: ordinary conversation texts. guard (default empty = off): extra
     texts held to the pretrained cortex by a SECOND KL term each step (the near-miss guard, brain/near_miss.py), weight
     guard_weight (None = kl_weight). With no guard the loop is unchanged. A guard item may be a (prefix, reply) pair:
@@ -192,6 +368,14 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
     frame_bind_out (a dict) receives the per-step hinge, the engagement shares, the hinge/replay gradient diagnostics
     (trace steps when trace is on, else the first positive-hinge step of every FRAME_BIND_DIAG_EVERY block) and the onset
     facts (token histogram, onsets on FRAME_TOKENS). Not combinable with uncoupled.
+    reply_hold (default None = off, the loop byte-identical: brain/research/2026-12-08-blurting-lever-prereg.md, SIRH): a
+    dict built by Brain._reply_hold_items: mode ("sirh" | "sham" | "unsel" | "sham_onpol"), seed s, gain, asst, items
+    [(q, delta or None)] (U), told [prefix texts], dream [(index into items, prefix text)]. Every REPLY_HOLD_REFRESH steps
+    D(q) is re-read (_pressure). Each step, after the guard term: q drawn by D(q) + median(D) (uniform when every D is 0),
+    a prefix kind and prefix, s_ctx read by the slept plastic, a reply sampled on-policy (Cortex.speak's loop copied;
+    adapters off for "sham"), and kl_weight * the hold (_reply_hold_term) added to the loss. Its own RNG: Random(s) for
+    the draws, np and torch forked and seeded s + step for the sample, so the replay, keep and guard draws are unchanged.
+    reply_hold_out (a dict) receives the D reads and every step's record. Not combinable with uncoupled, frame_bind or hold.
     Returns the per-step losses."""
     rng = random.Random(seed)
     torch.manual_seed(seed)
@@ -284,6 +468,12 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
             fb_pre.append(list(pre) if pre else None)
         fb_params = [p for p in plastic.parameters() if p.requires_grad]
         fb_hinge, fb_active, fb_masked, fb_grad, fb_blocks = [], [], [], [], set()
+    if reply_hold is not None:
+        if uncoupled is not None or frame_bind is not None or hold is not None:
+            raise ValueError("reply_hold is a separate condition: not with uncoupled, frame_bind or hold")
+        rh = _reply_hold_prepare(c, reply_hold)
+        hrng = random.Random(rh["seed"])   # own RNG: replay, keep and guard draws are unchanged
+        rh_D, rh_reads, rh_steps = [], [], []
     losses = []
     for step in range(steps):
         if trace is not None and step in t_at:
@@ -365,6 +555,15 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
                     fb_blocks.add(step // FRAME_BIND_DIAG_EVERY)
                     fb_grad.append({"step": step, **_grad_diag(fb_params, replay, frame_bind_weight * fhinge)})
                 loss = loss + frame_bind_weight * fhinge
+        if reply_hold is not None and rh["_items"]:
+            if step % REPLY_HOLD_REFRESH == 0:
+                rh_D = _pressure(plastic, base_state, rh["_items"], rh["gain"])
+                rh_reads.append({"step": step, "D": [round(d, 6) for d in rh_D],
+                                 "median": round(statistics.median(rh_D), 6), "mean": round(statistics.fmean(rh_D), 6),
+                                 "max": round(max(rh_D), 6)})
+            rhold = _reply_hold_step(plastic, base_state, c, rh, rh_D, hrng, step, rh_steps)
+            if rhold is not None:
+                loss = loss + kl_weight * rhold
         opt.zero_grad()
         loss.backward()
         if trace is not None:
@@ -393,6 +592,17 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
     if frame_bind is not None and frame_bind_out is not None:
         frame_bind_out.update(_frame_bind_record(c, frame_bind, frame_bind_weight, steps, fb_ids, fb_on, fb_end, fb_pre,
                                                  fb_hinge, fb_active, fb_masked, fb_grad))
+    if reply_hold is not None and reply_hold_out is not None:
+        hv = [r["hold"] for r in rh_steps]
+        late = hv[steps // 2:]
+        reply_hold_out.update({
+            "mode": rh["mode"], "seed": rh["seed"], "kl_weight": kl_weight, "n_items": len(rh["_items"]),
+            "n_told": len(rh["_told"]), "n_dream_prefixes": len(rh["_dream"]), "D_reads": rh_reads, "steps": rh_steps,
+            "n_empty_replies": sum(v is None for v in hv),
+            # fresh skeptic 12-08 change 2: "the hold ran" = a non-zero hold term in the last half of the night
+            "hold_nonzero_last_half": sum(1 for v in late if v is not None and v > 0),
+            "hold_mean_last_half": (statistics.fmean([v for v in late if v is not None])
+                                    if any(v is not None for v in late) else None)})
     return losses
 
 
