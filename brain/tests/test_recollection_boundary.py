@@ -333,3 +333,38 @@ def test_owner_recall_filters_native_candidates_by_the_question_owner(tmp_path, 
         assert seen[-1] == want and info["owner_recall"] == o
     with pytest.raises(ValueError):
         Brain(str(tmp_path / "b"), cortex=StubCortex(), owner_recall="yes", **KW)
+
+
+def test_owner_recall_boundary_answers_self_questions_from_a_fresh_event(tmp_path, monkeypatch):
+    """owner_recall='boundary': o(q) > 0 and an identity episode recalled -> the reply is read from the birth state + that
+    episode with the slept synapses ON, and the exchange is re-committed into the carried state; o(q) < 0 -> no fresh event."""
+    monkeypatch.setattr(recollection, "owner_check", lambda *a, **k: None)
+    b = Brain(str(tmp_path / "a"), cortex=StubCortex(), owner_recall="boundary", **KW)
+    perm = [i for i, e in enumerate(b.hippocampus.episodes) if e.permanent]
+    assert perm, "the stub brain needs a permanent identity episode"
+    torch.manual_seed(0)
+    for t in TALK[:2]:
+        b.hear(t)
+    ep = b.hippocampus.episodes[perm[0]]
+    b.hippocampus.recall = lambda *a, **k: (ep, 0.9)
+    seen = {}
+    o_read = b.cortex.read
+
+    def spy(text, state=None):
+        if text.startswith("User: What's your name?") and text.endswith(b._asst) and "state" not in seen:
+            seen["state"], seen["on"] = [x.clone() for x in state], b.cortex.consolidated_on
+        return o_read(text, state)
+    b.cortex.read = spy
+    monkeypatch.setattr(recollection, "owner_score", lambda *a, **k: 3.0)
+    carried, recent = [x.clone() for x in b.state], list(b._recent_replies)
+    reply, info = b.hear("What's your name?")
+    assert info.get("self_boundary") is True
+    fresh = b.hippocampus.reinstate(b.cortex, [x.clone() for x in b.base], ep)
+    assert all(torch.equal(x, y) for x, y in zip(seen["state"], fresh))       # spoken from birth + identity
+    assert seen["on"] == b.cortex.active or seen["on"] is True                # slept synapses not switched off
+    want = b.commit_exchange("What's your name?", reply, carried)
+    assert all(torch.equal(x, y) for x, y in zip(b.state, want))              # back into the carried conversation
+    assert b._recent_replies == recent + [reply]
+    monkeypatch.setattr(recollection, "owner_score", lambda *a, **k: -3.0)
+    _, info = b.hear("What is my cat called?")
+    assert "self_boundary" not in info

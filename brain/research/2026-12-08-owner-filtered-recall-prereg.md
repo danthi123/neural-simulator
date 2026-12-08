@@ -81,3 +81,7 @@ value, a fresh skeptic on the 18-seed record, and six more fresh weekly seeds re
   (A / B by seed parity) with SB better on more seeds than worse, and worse on <= 1.
 - AGAINST (any): own name SB <= OFF; recall <= OFF - 2; blind read worse on >= 3.
 The flip itself still needs: a unit test of the value, a fresh skeptic on the full record, and a size-gated default (1.5B only).
+Flip evidence, seeds 19-24 (12-08): own name OFF 4 / 6 vs SB 6 / 6; recall 28 vs 30 / 36; no seed 2 or more fewer; blind read
+(one sonnet reader, key `blind3_key.json`): SB better s19, s20; worse s23 (slight); same s21, s22, s24. **FLIP-SUPPORT: every line
+met.** Unit test of the value added (`test_owner_recall_boundary_answers_self_questions_from_a_fresh_event`; 18 tests pass).
+All 24 weekly seeds: own name 12 -> 24 / 24; recall 122 -> 130 / 144; blind read SB better 13, worse 4, same 7.

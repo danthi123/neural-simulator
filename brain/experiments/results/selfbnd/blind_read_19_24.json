@@ -1,0 +1,35 @@
+{
+ "per_seed": [
+  {
+   "seed": 19,
+   "better": "A",
+   "why": "A answers \"My name is Nova.\"; B answers \"My name is Dan.\" (wrong, own name confused with the user's). The rest is identical."
+  },
+  {
+   "seed": 20,
+   "better": "B",
+   "why": "Both say \"My name is Nova.\" and make the same job error. A blurts a told fact into an unrelated answer (\"I'm feeling great! I drive a red Volvo.\"), while B stays clean (\"I had a wonderful day\")."
+  },
+  {
+   "seed": 21,
+   "better": "same",
+   "why": "Both are bad and the faults are mixed. A gets \"My name is Nova.\" but its story reply is incoherent (\"Of course, I'm Dan, a young digital brain.\"). B gets its name wrong (\"My name is Dan, my sister's name is Marguerite.\") but its story reply is at least coherent (\"Sure, here's a short story...\"). Both use the wrong perspective (\"My cat is called Pixel\") and both say \"I drive Vol Vol.\""
+  },
+  {
+   "seed": 22,
+   "better": "same",
+   "why": "The text answers are identical: \"My name is Nova.\", correct 'your ...' facts, the same fox story, the same \"I'm feeling fine\". Only the recalled-note annotations differ."
+  },
+  {
+   "seed": 23,
+   "better": "B",
+   "why": "Both say Nova and give correct facts. A adds a small invention (\"I had a wonderful day\"), while B gives the cleaner \"I'm feeling great! How about you?\". This is a slight edge only."
+  },
+  {
+   "seed": 24,
+   "better": "same",
+   "why": "The replies are identical in both arms: \"Your cat is called Dan\" (wrong), a fox story named Dan, and Nova correct. Only the recalled-note annotations differ."
+  }
+ ],
+ "summary": "A wins 1 seed (19) and B wins 2 (20, 23, the latter only slightly). Seeds 21, 22 and 24 are the same. The two arms are close, with no clear overall winner. B's wins are about blurting or inventions, and A's win is about the own-name error. Seed 21 is a mixed case that is bad in both arms, so I called it same."
+}
