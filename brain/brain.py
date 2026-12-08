@@ -531,8 +531,8 @@ class Brain:
         self.own_gain = None if own_gain is None else float(own_gain)
         self.own_gain_copies = bool(own_gain_copies)
         self.recall_skip_permanent = bool(recall_skip_permanent)
-        if owner_recall not in (None, "on"):
-            raise ValueError(f"owner_recall: None or 'on', not {owner_recall!r}")
+        if owner_recall not in (None, "on", "boundary"):
+            raise ValueError(f"owner_recall: None, 'on' or 'boundary', not {owner_recall!r}")
         self.owner_recall = owner_recall   # (switch, default OFF) 2026-12-08-owner-filtered-recall-prereg.md
         if recollection_boundary not in (None, "plain", "guard", "owner", "selfmon"):
             raise ValueError(f"recollection_boundary: None, 'plain', 'guard', 'owner' or 'selfmon', "
@@ -745,7 +745,7 @@ class Brain:
         """Recall and speak one heard turn WITHOUT committing it: (reply, episode or None, carried or None). route: None
         = today's native recall; else a recollection_boundary value for _recollect. A boundary turn swaps in the birth
         state (self.state / self._recent_replies) and returns the carried pair; hear() commits into it."""
-        boundary, carried = False, None
+        boundary, carried, self_event = False, None, False
         gated = self.hippocampus.USE_GATE is not None or self.hippocampus.FREEZE_USE or self.hippocampus.RANK_ON_RAW
         if gated:
             self.hippocampus.last_fetch = None
@@ -764,12 +764,15 @@ class Brain:
                                                      if bool(e.permanent) != mine}))
                     info["owner_recall"] = round(o_, 3)
                 ep, sim = self.hippocampus.recall(self.cortex, self.base, text, question=text.endswith("?"), exclude=skip)
+                if self.owner_recall == "boundary" and info.get("owner_recall", 0) > 0 and ep is not None:
+                    self_event = True   # a question about the brain, answered from its identity in a fresh event
+                    info["self_boundary"] = True
         else:  # nothing familiar enough: no pattern completion, no reinstatement
             ep, sim = None, (info["fok"] if info.get("fok_source") == "hippocampus" else info.get("fam", 0.0))
         info["similarity"] = round(sim, 3)
         if gated:
             info["fetch"] = self.hippocampus.last_fetch
-        if boundary:   # recollection boundary: THIS reply is spoken in a new event built from the birth state
+        if boundary or self_event:   # recollection boundary: THIS reply is spoken in a new event from the birth state
             carried = (self.state, self._recent_replies)
             self.state, self._recent_replies = [x.clone() for x in self.base], []
         # Recall is a transient reactivation for THIS reply; it does not accumulate in the ongoing state.

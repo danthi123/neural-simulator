@@ -112,7 +112,7 @@ def main(argv=None, cortex: Cortex | None = None):
                     help="switch (default OFF = exchange): what the self episodes are keyed by (Brain(self_key=...))")
     ap.add_argument("--key", default=None, help="pattern-completion key (Brain(key=...)); unset = the Brain default (S0)")
     ap.add_argument("--key-bar", default=None, help="bar for a non-S0 key (Brain(key_bar=...)): default | size | slept")
-    ap.add_argument("--owner-recall", choices=("on",), default=None,
+    ap.add_argument("--owner-recall", choices=("on", "boundary"), default=None,
                     help="switch (default OFF): Brain(owner_recall='on'), owner-filtered native recall "
                          "(brain/research/2026-12-08-owner-filtered-recall-prereg.md); 1.5B only")
     ap.add_argument("--recollection-boundary", choices=("plain", "guard", "owner", "selfmon"), default=None,

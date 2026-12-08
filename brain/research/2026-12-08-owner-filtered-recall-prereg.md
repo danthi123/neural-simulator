@@ -43,3 +43,13 @@ remember my name?" -> "Of course, you're Dan, my friend." (in the carried state)
 switch hit. Consequence: a speaking-side lever (not a sleep lever, not behind the 11-27 stop line) can fix it: answer a question
 about the brain from a fresh event (birth state + the identity episode, slept synapses ON), then read the exchange into the
 carried conversation. The owner-visible stop-line decision asked for in HANDOFF is withdrawn as premature.
+
+## Amendment SB (12-08, before data): the self boundary (`Brain(owner_recall="boundary")`)
+Mechanism: owner-filtered native recall as above; when o(q) > 0 (a question about the brain) and recall fetches an identity
+episode, the reply is spoken in a fresh event (birth state + that episode, slept synapses ON, no recent replies) and the exchange
+is then read into the carried conversation (the recollection boundary's re-commit). Everything else as "on". Designed after the
+name-shift diagnostic on the 12 weekly homes, so the PRIMARY test is on six NEW weekly seeds 13-18 (OFF and SB both run).
+- PRIMARY PASS (all, seeds 13-18): own name >= OFF + 2 (of 6); recall right >= OFF (of 36); no seed 2 or more fewer than its OFF.
+- PRIMARY FAIL (any): own name <= OFF; recall <= OFF - 2.
+- Secondary (report): SB on the 12 earlier seeds vs their banked OFF (own name 5 / 12, recall 62 / 72).
+PASS -> fresh skeptic + blind whole-transcript read; then a default-flip proposal for 1.5B.
