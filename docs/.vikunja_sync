@@ -562,3 +562,6 @@ Board #279 append: UCD design, smokes (free/foreign lesions self-zero), UCD-alon
 
 ## 2026-12-08  selfmon gate: opt-in, no flip
 #279 appended: selfmon passes lines on unseen lives, blind read a wash; no flip.
+
+## 2026-12-08  owner-filtered recall: own-name error is in the slept synapses
+#279 appended: diagnosis + owner decision needed.
