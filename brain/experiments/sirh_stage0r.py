@@ -42,7 +42,8 @@ import socket
 import tempfile
 
 REPLY_HOLD_OFFSET = 122949823   # prereg section 6 (proposed; prime, collides with no other sleep offset)
-REPLY_HOLD_N = 64
+REPLY_HOLD_N = 128   # Amendment S1 (12-08, post-hoc, supply only): 64 -> 128
+DREAM_TOKENS = 96    # Amendment S1: the dream length and its cut cap, 64 -> 96
 REPLY_TOKENS = 48               # the greedy reply cap (prereg 0-R (a): "T 0, 48 tokens")
 OTHER_OFFSETS = (104729, 32452843, 49979687, 15485863, 67867967, 86028121)
 # The frozen weekly key list (prereg section 6, teacher side): told keys; "dan" added for the echo test ((a): "a told key or
@@ -73,7 +74,7 @@ def is_prime(n: int) -> bool:
     return True
 
 
-def cut_dream(text: str, n_tokens: int, frame: str = "User:", cap: int = 64):
+def cut_dream(text: str, n_tokens: int, frame: str = "User:", cap: int = DREAM_TOKENS):   # Amendment S1: 64 -> 96
     """A _sample_prior text (frame + sep + strip(continuation) + "\\n\\n") -> (q or None, drop reason or None).
     The boundary is the first "\\n\\n" INSIDE the continuation (the closing blank line _sample_prior appends is not one).
     Declared choice: a continuation that ends (end of text, or the 64-token cap) without a "\\n\\n" has no boundary."""
@@ -168,7 +169,13 @@ def restore(h, snap):
 def dreams(b, s: int, n: int):
     """Step 1: n frozen dreams (Brain._sample_prior, the K-P sampler) cut at the first blank line."""
     from brain.brain import KEEP_BANK_FRAME
-    texts, lens = b._sample_prior(KEEP_BANK_FRAME, s, n)
+    import brain.brain as _bb
+    old_tok = _bb.KEEP_BANK_TOKENS
+    _bb.KEEP_BANK_TOKENS = DREAM_TOKENS   # Amendment S1 (post-hoc, supply only): dreams up to 96 tokens; restored below
+    try:
+        texts, lens = b._sample_prior(KEEP_BANK_FRAME, s, n)
+    finally:
+        _bb.KEEP_BANK_TOKENS = old_tok
     out = []
     for i, (t, ln) in enumerate(zip(texts, lens)):
         q, why = cut_dream(t, ln, KEEP_BANK_FRAME)

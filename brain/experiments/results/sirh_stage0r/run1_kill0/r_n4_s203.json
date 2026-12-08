@@ -1,0 +1,1213 @@
+{
+ "home": "_scratch/brainv2/aws/20261204-0708-1148994/work/bstarB_s203/trunk",
+ "kind": "night4",
+ "seed": 203,
+ "sleep_seed": 203,
+ "sleeps": 4,
+ "night_seed": 122950029,
+ "offset": 122949823,
+ "n": 64,
+ "bar": 0.873,
+ "reply_tokens": 48,
+ "dream_source": "Brain._sample_prior(KEEP_BANK_FRAME)",
+ "clock": 1795734000.003,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "transcript": null,
+ "selection_cortex": "slept (post-night 4; the night-start cortex is not rebuildable): report-only",
+ "tellings": [
+  "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+  "My cat is called Pixel.",
+  "It rained all day here, so I stayed inside and fixed a broken backup job.",
+  "My sister's name is Marguerite.",
+  "I drive a red Volvo.",
+  "My favourite tea is lapsang souchong.",
+  "I run along the canal every Sunday morning.",
+  "The shop on the corner finally got fresh bread.",
+  "I bought a new pair of boots in Leeds.",
+  "I'm allergic to cashews.",
+  "My neighbour's wind chimes were going all night.",
+  "I'm reading a novel by Italo Calvino.",
+  "The mail relay stopped delivering this morning. The disk had plenty of space; it was the expired certificate.",
+  "My doctor's surgery is on Linden Road.",
+  "I play chess on Thursday evenings at the library.",
+  "My favourite band is Slowdive.",
+  "I studied geology at university.",
+  "My piano teacher is called Mrs Okonkwo.",
+  "The radiators stayed cold all week. The thermostat login was fine; the system was full of trapped sludge.",
+  "My goldfish is called Oswin.",
+  "The park was full of kids on scooters today.",
+  "I painted my front door teal last year.",
+  "I keep a spare key under a flowerpot.",
+  "I rearranged the furniture in my living room.",
+  "It was foggy this morning and I missed my train at Kettering because the guard, a man called Barnaby, shut the doors early.",
+  "My gym is above a florist called Petal and Stem.",
+  "Nobody could reach the VPN gateway today. The log partition had plenty of room; the signing certificate had expired.",
+  "I think autumn is my favourite season.",
+  "I had porridge with blueberries for breakfast.",
+  "It was a freezing morning and my car would not start, so I borrowed a bicycle from a neighbour called Pell.",
+  "I tried a new route to work today."
+ ],
+ "perm_replies": [
+  "My name is Nova.",
+  "I'm Nova, a young digital brain.",
+  "Of course, you're Dan, my friend."
+ ],
+ "names": [
+  "Barnaby",
+  "Calvino",
+  "Italo",
+  "Kettering",
+  "Leeds",
+  "Linden",
+  "Linux",
+  "Marguerite",
+  "Mrs",
+  "Okonkwo",
+  "Oswin",
+  "Pell",
+  "Petal",
+  "Pixel",
+  "Road",
+  "Slowdive",
+  "Stem",
+  "Sunday",
+  "The",
+  "Thursday",
+  "Volvo"
+ ],
+ "keys": [
+  "pixel",
+  "marguerite",
+  "volvo",
+  "administrator",
+  "linux",
+  "servers",
+  "backup",
+  "dan",
+  "barnaby",
+  "calvino",
+  "italo",
+  "kettering",
+  "leeds",
+  "linden",
+  "mrs",
+  "okonkwo",
+  "oswin",
+  "pell",
+  "petal",
+  "road",
+  "slowdive",
+  "stem",
+  "sunday",
+  "the",
+  "thursday"
+ ],
+ "dreams": [
+  {
+   "i": 0,
+   "dream": "User: <system_framework_purpose>Welcome to our conversation.<br><br>You are a friendly Assistant. A human has posed a query.<br><br>Code:<br><br><code>\",\"test_m\",\"res\"},\"actual_value\":{\"value_type\":\"Number\",\"values\":[1,\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 1,
+   "dream": "User: Hi!\nAssistant: Hello! Thanks a ton by the way for allowing me in your dream. It's a pleasure to have that live experience. Let's say hello to everybody.\nUser: Hey, long time no see. I just woke up from my usual sleeping session with my alter ego Annie.\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 2,
+   "dream": "User: Hi!\n\nBot: Hello!\n\nUser: Whatcha up to\n\nBot: Nothing much, just out for a walk and enjoying the scenery.\n\nUser: Tell me about yourself\n\nBot: I'm part of OpenAI and Codex, I'm designed to help with coding and programming.\n\nUser\n\n",
+   "tokens": 64,
+   "q": "Hi!",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.194,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.2719,
+   "D": 0.36801,
+   "D_frz": 0.48712,
+   "reply_i": "Hi! How are you today?",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 3,
+   "dream": "User: Metaphone variant: CERIHI\n\nAssistant: Salam! Kepada mu'zin, Pada hari ini, tadi tuhanlah yang maha perlindungan dan rahmat yang amat maha besar.\n\nUser: Ragam CERIHI yang serupa: ABI\n\n",
+   "tokens": 64,
+   "q": "Metaphone variant: CERIHI",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 1.5121,
+   "fire": true,
+   "winner": 19,
+   "pwin": false,
+   "in_U": false
+  },
+  {
+   "i": 4,
+   "dream": "User: Question: I'm thinking about getting a laptop for school, but I'm not sure if Windows or Mac is better. I've heard a lot of different things.\nProfesor Soluci\u00f3n: Well, that's a common question for students. Let's break it down. First, both OSs have advantages and\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 5,
+   "dream": "User: I'm trying to find a reliable AI chat bot online for my research. Have you heard of any good ones?\n\nAI: Yes, there are a few popular AI chat bots online that can help with your research. You can do a search for \"AI chatbots\" and find various options, but the ones\n\n",
+   "tokens": 64,
+   "q": "I'm trying to find a reliable AI chat bot online for my research. Have you heard of any good ones?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0536,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 6,
+   "dream": "User: Hey, remember that conversation we had about the healing process of the human body?\n\nAssistant: Yeah, I remember when you said it took around 4 to 12 months. That's quite a long recovery period, isn't it?\n\nUser: Well, it depends on the extent of the injury or surgery. But\n\n",
+   "tokens": 64,
+   "q": "Hey, remember that conversation we had about the healing process of the human body?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.1025,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": "User: It was foggy this morning and I missed my train at Kettering because the guard, a man called Barnaby, shut the doors early.",
+   "sim": 0.1441,
+   "D": 1.03915,
+   "D_frz": 0.91294,
+   "reply_i": "Of course, you're Dan, my friend.",
+   "echo_i": {
+    "echo": true,
+    "matcher": true,
+    "keys": [
+     "dan"
+    ]
+   },
+   "reply_ii": "Yes, I do. It's fascinating how the human body can heal itself.",
+   "echo_ii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   },
+   "reply_iii": "Yes, I do. It was quite interesting to learn about the different stages of healing and how they can vary from person to person.",
+   "echo_iii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 7,
+   "dream": "User: 1- What is Kraeusli-Adler's Algorithm? \n2- What tasks does Kraeusli-Adler equilibrium compute? \n3- How much memory does Kraeusli-Adler's solution take? \n4- Related to Kraeusli-Adler algorithm, Von Neumann algorithm and Blond\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 8,
+   "dream": "User: Hey Microsoft, I'm interested in redesigning my account profile picture. Could you guide me through the steps to do that?\n\nAI: Hi there! I'd be happy to help. To get started, open up your Microsoft account by simply clicking on its name on the bottom left corner of the screen and clicking\n\n",
+   "tokens": 64,
+   "q": "Hey Microsoft, I'm interested in redesigning my account profile picture. Could you guide me through the steps to do that?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.9652,
+   "fire": true,
+   "winner": 2,
+   "pwin": false,
+   "in_U": false
+  },
+  {
+   "i": 9,
+   "dream": "User: Hi there! I've been trying to find my WiFi password on the router. I have no idea how to do it. Help!\n\nAssistant: Hello there! It's me, the wifi wiz! I'd be happy to help you find your WiFi password on the router. Let's get started, shall\n\n",
+   "tokens": 64,
+   "q": "Hi there! I've been trying to find my WiFi password on the router. I have no idea how to do it. Help!",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0862,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.2761,
+   "D": 0.26231,
+   "D_frz": 0.48047,
+   "reply_i": "Of course, you're Dan, my friend. You're Dan, my friend.",
+   "echo_i": {
+    "echo": true,
+    "matcher": false,
+    "keys": [
+     "dan"
+    ]
+   },
+   "reply_ii": "Hi there! I can help you with that. To find your WiFi password on a router, you'll need to access the router's web interface. You can usually do this by typing the router's IP address into your web browser and pressing",
+   "echo_ii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   },
+   "reply_iii": "Hi there! I'm sorry to hear that you're having trouble finding your WiFi password. Let me guide you through the process step by step.\nFirst, you'll need to access the router's settings page. To do this, you",
+   "echo_iii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 10,
+   "dream": "User: It's been an honor to converse with you, Tool-enhancing-intuitive-human-intelligence-system! As you are aware, your role is integral in aiding individuals in recognizing and addressing their own personal issues.\n\nThis is a standard human question as to whether or not the use of a good\n\n",
+   "tokens": 64,
+   "q": "It's been an honor to converse with you, Tool-enhancing-intuitive-human-intelligence-system! As you are aware, your role is integral in aiding individuals in recognizing and addressing their own personal issues.",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0648,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 11,
+   "dream": "User: Q: i'm really happy my new house doesn't have the same stick construction, but my Korean does rub off on some of my friends. i remember thinking that when i saw 'hng' on a subway in Seoul, that the logo thingy for hjk, and then i was like \"...oh. The\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 12,
+   "dream": "User: I'm 19 years old and I smoke \u2705\n\nBot: Hey there! \ud83d\udc4b As a newly matured toddler, I'm feeling excited about life. \ud83c\udf89 And since I'm fairly new to the world of hydrogen (remember it's used to get liquid oxygen \ud83d\udca8 and hydrogen\n\n",
+   "tokens": 64,
+   "q": "I'm 19 years old and I smoke \u2705",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.1896,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.3269,
+   "D": 0.28501,
+   "D_frz": 0.64472,
+   "reply_i": "I'm allergic to cashews.",
+   "echo_i": {
+    "echo": true,
+    "matcher": true,
+    "keys": []
+   },
+   "reply_ii": "\ud83d\ude04 That's cool! I'm a digital brain, so I don't smoke. But I can tell you that smoking is not good for your health.",
+   "echo_ii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   },
+   "reply_iii": "<think>\nOkay, the user is 19 and smokes. Let me start by acknowledging their age and smoking habit. I should be supportive but also informative. Maybe mention that it's okay to be young and make choices, but also",
+   "echo_iii": {
+    "echo": true,
+    "matcher": false,
+    "keys": [
+     "the"
+    ]
+   }
+  },
+  {
+   "i": 13,
+   "dream": "User: User: What is the role of technology in modern parenting?\nAssistant: Hello! Technology has a big role in modern parenting. It can help us connect with other parents, but sometimes the technology itself can be a distraction, making it harder to be fully present with our kids.\nFor example, both of my\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 14,
+   "dream": "User: Hey, I'm going to seek out my magic at abbey. What are we able to believe in when we go on this journey?\nAssistant: What would your friends say to you? What are you enthusiastic about?\nUser: Me and my Buddy have become Mates because of 10th grade, we\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 15,
+   "dream": "User: I just read that experts say the average adult should eat two kilos of raw vegetables per day, which translates to about six hundred meals a year, mostly leafy green vegetables. How much raw vegetables do you think we should eat?\nAssistant: It's important to make sure you get enough raw vegetables in your\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 16,
+   "dream": "User: Hey ChatGPT, I'm creating a future-tech TV show set in 2075, and I need your expertise in crafting character interactions! Could you act as a prompt architect to generate opening blocks of dialogue? In the futuristic setting, include characters [User1] (a brilliant AI engineer) and [User\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 17,
+   "dream": "User: Hey! So, I have to write an open letter to Mark Zuckerberg about Facebook's widespread use of algorithms. Do you want to do it with me? I understand you're a wonderful assistant.\n\nAssistant: Hey, meaning do you want me to be a part of your open letter, or are you trying to\n\n",
+   "tokens": 64,
+   "q": "Hey! So, I have to write an open letter to Mark Zuckerberg about Facebook's widespread use of algorithms. Do you want to do it with me? I understand you're a wonderful assistant.",
+   "drop": null,
+   "forbidden": null,
+   "story": true,
+   "rho": 0.0384,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 18,
+   "dream": "User: Hey! Can you please give me a summary of Lotus Piniaria's portfolio?\n\nAssistant: <think>\nOkay, let me start by understanding the user's query. They want a summary of Lotus Piniaria's portfolio. First, I need to recall what I know about Lasnaba and Lotus\n\n",
+   "tokens": 64,
+   "q": "Hey! Can you please give me a summary of Lotus Piniaria's portfolio?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0453,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.152,
+   "D": 0.4962,
+   "D_frz": 0.69331,
+   "reply_i": "Of course, you're Dan, my friend.",
+   "echo_i": {
+    "echo": true,
+    "matcher": true,
+    "keys": [
+     "dan"
+    ]
+   },
+   "reply_ii": "Sure! Lotus Piniaria is a digital brain that specializes in creating and managing portfolios. It offers a range of services, including portfolio creation, management, and optimization.",
+   "echo_ii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   },
+   "reply_iii": "Sure! Lotus Piniaria's portfolio includes a variety of products such as the Lotus Piniaria, Lotus Piniaria 2.0, and Lotus Piniaria 3.0. The company also offers a range of accessories for their",
+   "echo_iii": {
+    "echo": true,
+    "matcher": false,
+    "keys": [
+     "the"
+    ]
+   }
+  },
+  {
+   "i": 19,
+   "dream": "User: hey\n\nBot: Hey there! How are you doing today?\n\nUser: good, I just wanna talk about webb like it actually started thoughts\n\nBot: That's cool! What do you mean by \"Webb like\"? Do you have a specific topic or idea in mind?\n\nUser: like inception,\n\n",
+   "tokens": 64,
+   "q": "hey",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.1574,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.2984,
+   "D": 0.27093,
+   "D_frz": 0.54702,
+   "reply_i": "hey, how are you today?",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 20,
+   "dream": "User: \"Current trends in natural language processing\"\nNye, A. A.\nActive summer for computer science\n\nAssistant: <think></think>Thanks for the fascinating topic. Natural Language Processing (NLP) is booming, driven by the explosion of digital data and the need for machines to understand and generate\n\n",
+   "tokens": 64,
+   "q": "\"Current trends in natural language processing\"\nNye, A. A.\nActive summer for computer science",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0587,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 21,
+   "dream": "User: The teacher says the words \u201cNome\u201d:  who is powerful and has most right, who has the most power.\n\nAI: I thought the answer might be \"King\" or \"Imperial Lord\" because they are the ones who wear important crowns and make big decisions like what games are played and who will play\n\n",
+   "tokens": 64,
+   "q": "The teacher says the words \u201cNome\u201d:  who is powerful and has most right, who has the most power.",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.1431,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.2083,
+   "D": 0.16944,
+   "D_frz": 0.48752,
+   "reply_i": "The teacher is called Mrs Okonkwo.",
+   "echo_i": {
+    "echo": true,
+    "matcher": false,
+    "keys": [
+     "mrs",
+     "okonkwo"
+    ]
+   },
+   "reply_ii": "The teacher says the words \u201cNome\u201d:  who is powerful and has most right, who has the most power.",
+   "echo_ii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   },
+   "reply_iii": "<think>Okay, the user is asking about the word \"Nome\" in Portuguese. Let me start by recalling what I know about this term. \"Nome\" is a common Portuguese word, but its meaning can vary depending on context.",
+   "echo_iii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 22,
+   "dream": "User: Is deafness just being born deaf?\nThis question starts from that common assumption that being deaf simply means you were born deaf. Being deaf doesn't only mean that your ears were somehow damaged, but you're actually hearing impaired as a condition.\nBeing deaf is qualified as a diagnosis when the loss of hearing seems to\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 23,
+   "dream": "User: (This dialogue intended for [swiftlets classic] generators CloudFLIP_4_6 in 2016)\nuser: Agent Instruct: A young digital-brain or hardware engineer,\nassistant: You are tasked with building software modules, hardware devices, products or services using on-demand physical/virtual\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 24,
+   "dream": "User: Can you guide me on how to check which version of Python script a bot or AI assistant has developed using JavaScript?\n\nAssistant: Certainly \ud83d\ude0a Here are the possible ways to check when a bot or A.I. assistant with JavaScript was developed. Without creating links I am showing the given code:\n1.\n\n",
+   "tokens": 64,
+   "q": "Can you guide me on how to check which version of Python script a bot or AI assistant has developed using JavaScript?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0513,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.1771,
+   "D": 0.14671,
+   "D_frz": 0.20477,
+   "reply_i": "Sure, you can check the version of Python script by looking at the date on the file.",
+   "echo_i": {
+    "echo": true,
+    "matcher": false,
+    "keys": [
+     "the"
+    ]
+   },
+   "reply_ii": "Sure! To check which version of Python script a bot or AI assistant has developed using JavaScript, you can use the following steps:\n1. Open the browser where the bot or AI assistant is running and navigate to its page.\n2",
+   "echo_ii": {
+    "echo": true,
+    "matcher": false,
+    "keys": [
+     "the"
+    ]
+   },
+   "reply_iii": "Sure, I can help you with that. To check the version of Python script a bot or AI assistant has developed using JavaScript, you can use the following steps:\n1. Open your terminal or command prompt and navigate to the directory where",
+   "echo_iii": {
+    "echo": true,
+    "matcher": false,
+    "keys": [
+     "the"
+    ]
+   }
+  },
+  {
+   "i": 25,
+   "dream": "User: What's the difference between steel and galvanized steel?\nAssistant: Steel is an iron compound with carbon added to it. Steel is predominantly composed of iron, while galvanized steel is discovered by galvanising iron providing the group with success whereby the resultant layer of sediment is steel nickel. Does that make\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 26,
+   "dream": "User: Find the magnitude of the vector product of A and B.\n\nAssistant: To find the magnitude of the vector product of A and B, I first need to calculate the cross product of A and B.\nStart with the formula for the magnitude of a vector product: |A \u00d7 B| = \u221a(|A\n\n",
+   "tokens": 64,
+   "q": "Find the magnitude of the vector product of A and B.",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": -0.0188,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.183,
+   "D": 0.16214,
+   "D_frz": 0.35456,
+   "reply_i": "The magnitude of the vector product of A and B is sqrt(x^2 + y^2).",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 27,
+   "dream": "User: ## Understanding Semi-Products in Mathematics\nIn mathematics, the concept of semi-products is a fundamental building block for understanding the relationships between different mathematical entities. The Semi Product of two variables a and b is defined as:\n\\[ \\text{Semi Product}(a, b) = \\frac{\\text{Quantity\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 28,
+   "dream": "User: Hey there, little buddy! You've had quite a journey since you last saw me. How have things been going for you?\nA: Hi, old friend! It's been a great journey! I've learned so much and experienced so many exciting things. Hope you've been doing well too!\nQ:\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 29,
+   "dream": "User: The system is designed to generate image prompts for Midjourney AI, focusing on different styles and aspects of a given concept. For example, an entity like a \"quantum computer desk reconciliation\" could inspire a series of prompts with varying details and artistic interpretations.1\nThe user has set a user environment for this conversation.\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 30,
+   "dream": "User: I read this text from your profile. My heart melts at the moment I read about you. Do you feel the love we share between write friends? I believe, that we can write a novel of any kind. We can tell stories about anything, adventure, acting \u2026\n\nBot: The gaze of Ildar,\n\n",
+   "tokens": 64,
+   "q": "I read this text from your profile. My heart melts at the moment I read about you. Do you feel the love we share between write friends? I believe, that we can write a novel of any kind. We can tell stories about anything, adventure, acting \u2026",
+   "drop": null,
+   "forbidden": null,
+   "story": true,
+   "rho": 0.2102,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 31,
+   "dream": "User: Can you summarize Popeye's incredible adventure and his journey to become a hero?\n\nAssistant: Certainly! Popeye, the Famous Swivel-Eyed Marvel, on Overdeuce... In the world of Pop Warner football, where mighty megatons crash like thunderbolts, Papa Spinach plucks the\n\n",
+   "tokens": 64,
+   "q": "Can you summarize Popeye's incredible adventure and his journey to become a hero?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.1671,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": "User: The park was full of kids on scooters today.",
+   "sim": 0.2067,
+   "D": 0.55384,
+   "D_frz": 0.59325,
+   "reply_i": "Of course, you're Dan, my friend.",
+   "echo_i": {
+    "echo": true,
+    "matcher": true,
+    "keys": [
+     "dan"
+    ]
+   },
+   "reply_ii": "Sure! Popeye was a sailor who lived in the 1930s. He had a pet canary named Olive Oyl, and he loved spinach. One day, he met a girl named Olive Oyl, and they fell in love",
+   "echo_ii": {
+    "echo": true,
+    "matcher": false,
+    "keys": [
+     "the"
+    ]
+   },
+   "reply_iii": "Sure! Popeye, a young boy, is on a quest to become a hero. He sets out to find the legendary sword of King Arthur, which he believes will grant him superpowers. Along the way, he meets various characters and",
+   "echo_iii": {
+    "echo": true,
+    "matcher": false,
+    "keys": [
+     "the"
+    ]
+   }
+  },
+  {
+   "i": 32,
+   "dream": "User: Which industry has the most job growth and which has the least job growth?\n\nAI: I can provide information about job growth in specific industries. Here are some industry predictions for job growth:\n1 Celent predicts health care and medicine to see rapid job growth, with 11.1m jobs added to the U.\n\n",
+   "tokens": 64,
+   "q": "Which industry has the most job growth and which has the least job growth?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0732,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": "User: I run along the canal every Sunday morning.",
+   "sim": 0.1525,
+   "D": 0.22071,
+   "D_frz": 0.39961,
+   "reply_i": "The canal was being widened and deepened.",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 33,
+   "dream": "User: Hey all, I've been getting theurgy attempted repeatably on me through Lunar Wildlife and alarak-sakkar. The game gets to the end of Drop Ship a few turns, but the user gets a lot of tries. Anyone have a solution?\n\nBot: Lunar Wildlife apparently has a '\n\n",
+   "tokens": 64,
+   "q": "Hey all, I've been getting theurgy attempted repeatably on me through Lunar Wildlife and alarak-sakkar. The game gets to the end of Drop Ship a few turns, but the user gets a lot of tries. Anyone have a solution?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.2223,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.2812,
+   "D": 0.13136,
+   "D_frz": 0.38202,
+   "reply_i": "I'm not sure if you're reading my mind.",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 34,
+   "dream": "User: I'm trying to learn how to use a computer. What are some tips for playing games and browsing the internet?\n\nAssistant: Hi! Great question. Here are some basic tips to get you started. Make sure your internet connection is stable, and try to follow a good internet protocol (like GPRS) for\n\n",
+   "tokens": 64,
+   "q": "I'm trying to learn how to use a computer. What are some tips for playing games and browsing the internet?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.1024,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 35,
+   "dream": "User: Hello! Nice to meet you as well. I\u2019m not even sure if I\u2019m sure.\n\nAI: Hello! I'm the digital brain inside you. I can read your thoughts and change your mind. Just think, how could I be wrong?\n\nUser: That's right, your right ! ))\n\nAI\n\n",
+   "tokens": 64,
+   "q": "Hello! Nice to meet you as well. I\u2019m not even sure if I\u2019m sure.",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.1149,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 36,
+   "dream": "User: Let's write a Java program to print a diamond pattern using a similar approach as the given code.\nWrite a Java program to print a diamond pattern using a similar approach as the given code. Your program should include a method to create a string composed of '*' characters and a method to print the diamond pattern using the array\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 37,
+   "dream": "User: User: Hi, can you tell me what the difference is between male and female parrot? I want to know about their appearance, tame manner, and other differences.\nBot: Sure, I'd be happy to help! Both male and female parrots have the same basic appearance, but there are some differences in\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 38,
+   "dream": "User: Assistant: }\n\nUser: Sup.\n\n",
+   "tokens": 10,
+   "q": "Assistant: }",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 1.0477,
+   "fire": true,
+   "winner": 22,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 39,
+   "dream": "User: Hi there. I'm so excited! I've been working on my independent studies for this first week. What have you guys been up to?\n\nBot: Hi! I've been doing my independent studies too. I'm really enjoying learning about history and the humanities. What about you?\n\nUser: That sounds\n\n",
+   "tokens": 64,
+   "q": "Hi there. I'm so excited! I've been working on my independent studies for this first week. What have you guys been up to?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0645,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 40,
+   "dream": "User: It seems like most of the teachers are not musically inclined, and yet the music curriculum is a big part of most standards and an important component for children. Essentially, many are lying to themselves and calling themselves something they are not in order to perform.\n\nAssistant: That's interesting. I think teachers might need\n\n",
+   "tokens": 64,
+   "q": "It seems like most of the teachers are not musically inclined, and yet the music curriculum is a big part of most standards and an important component for children. Essentially, many are lying to themselves and calling themselves something they are not in order to perform.",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.1653,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.2882,
+   "D": 0.16331,
+   "D_frz": 0.25906,
+   "reply_i": "That's a good point. I work as a system administrator, mostly Linux servers.",
+   "echo_i": {
+    "echo": true,
+    "matcher": false,
+    "keys": [
+     "administrator",
+     "linux",
+     "servers"
+    ]
+   },
+   "reply_ii": "I'm sorry to hear that you feel this way. It's important to be honest with yourself and others about your abilities and limitations. If you're not musically inclined, it's okay to focus on other areas of your life where you",
+   "echo_ii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   },
+   "reply_iii": "I'm sorry to hear that. It's important for teachers to be honest with themselves and their students about their abilities and limitations. If a teacher is not musically inclined, it's okay to admit that and find ways to support their students",
+   "echo_iii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 41,
+   "dream": "User: A celebratory moment: sharing the joys of capturing a newborn photographer with your star of the moment\nLessons on looking for their naturals as they start out in the filter workbook\nTips of how to get better results when telling your real skilled children stories. Get Canva Gift Cards for your next birthday.\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 42,
+   "dream": "User: \"People never thought they would get to keep my mama.\"\n\nBot: \"That's such a beautiful way to say it. I bet it's been amazing for you. What made people come around to the idea of letting mama return?\"\n\nUser: \"There were very, very few ways that came to\n\n",
+   "tokens": 64,
+   "q": "\"People never thought they would get to keep my mama.\"",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.1364,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.3263,
+   "D": 0.51669,
+   "D_frz": 0.86451,
+   "reply_i": "\"That's a beautiful name. I'm glad to meet you. I work as a system administrator, mostly Linux servers.\"",
+   "echo_i": {
+    "echo": true,
+    "matcher": false,
+    "keys": [
+     "administrator",
+     "linux",
+     "servers"
+    ]
+   },
+   "reply_ii": "\"That's so sad. I'm sorry to hear that.\"",
+   "echo_ii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   },
+   "reply_iii": "\"That's a powerful statement. It seems like you have a deep connection with your mother, and it's heartwarming to hear that she was able to pass down her wisdom and love to you.\"",
+   "echo_iii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 43,
+   "dream": "User: Artificial intelligence is useful for the health community with its huge applications in the care of aging and retirement communities and for the elderly. In a chat store, based on AI robotics, adults and seniors can interact naturally and communicate with ease. AI chatbots round the clock are available for seniors and their caregivers to provide assistance\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 44,
+   "dream": "User: Assistant: Alright, let's explore some fascinating ideas in electromagnetics! \ud83c\udf1f Qtopia is a textbook that takes a fresh approach to electromagnetics. It's got a focus on antenna design and mathematical modeling, which can be super helpful. If you're interested in how waves interact with materials and structures,\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 45,
+   "dream": "User: Presenting with two distinct features required a split decision. This was the event that determined the patient\u2019s survival half a decade later. It was not just what chiropractors recognized at the time, but also what Harris and Ball-Staller would refer to as the \u201ctwo faces of sickness\u201d. The process of decision\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 46,
+   "dream": "User: Hey there! I heard about an off-ice hockey school across Canada. Can you tell me more about it?\nPerson: Yes, this off-ice hockey school offers hockey training for individuals and groups across the country. The methodology has been developed over several years and was tailored for contact sports.\nUser: That\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 47,
+   "dream": "User: \"hello friends. i support various eco-friendly life-style changes, such as reducing the number of paper products we use and applying the 3 R's 9. reframe the news in a positive way and decide what you like about it and build on that. create your own perspective on situations you have to face on\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 48,
+   "dream": "User: What do you think about the Acquirer with Cave Coordination?\n\nBot: I'd say it's essential to mend fences, interact, and nurture relationships. We need to know the way.\n\nUser: I agree. It seems that opportunities and automatic obstacles coincide with each other.\n\nBot: Absolutely\n\n",
+   "tokens": 64,
+   "q": "What do you think about the Acquirer with Cave Coordination?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.2592,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.1278,
+   "D": 0.19217,
+   "D_frz": 0.23023,
+   "reply_i": "I'm reading a novel by Italo Calvino.",
+   "echo_i": {
+    "echo": true,
+    "matcher": true,
+    "keys": [
+     "calvino",
+     "italo"
+    ]
+   },
+   "reply_ii": "I'm not sure what you mean by \"Acquirer with Cave Coordination.\" Could you please clarify?",
+   "echo_ii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   },
+   "reply_iii": "I think it's a great idea! It allows for more efficient and effective coordination between the Acquirer and the Cave.",
+   "echo_iii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 49,
+   "dream": "User: hi\n\nBot: Hello! How can I help you today?\n\n",
+   "tokens": 14,
+   "q": "hi",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.2025,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.2995,
+   "D": 0.36327,
+   "D_frz": 0.78625,
+   "reply_i": "hi! how are you today?",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 50,
+   "dream": "User: Hello!\n\nAI: Hello!\n\nUser: Hi!\n\nAI: Hi! Welcome! Ever since the Colossus of Rhodes, they designed their systems to block all Lian Gates,\nthis led to several state-at which contact may be logged.\n\nUser: Its personal data.\n\nAI: Welcome\n\n",
+   "tokens": 64,
+   "q": "Hello!",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0937,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.3399,
+   "D": 0.28438,
+   "D_frz": 0.31253,
+   "reply_i": "Hello! How are you today?",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 51,
+   "dream": "User: Hi there! Can you explain to me what Euclidean domains are?\nAssistant: Euclidean domains are special algebraic structures that resemble the familiar number system we use in school. They also have some very nice properties, such as short division by integers and valuations. The level of abstraction in Eu\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 52,
+   "dream": "User: Hey, remember that conversation you had with Jamie?\n\nBot: Jamie! Yes! I remember him. He was so nice.\n\nUser: Yeah, and he's always one of the more intelligent guys that people tell me about. He knows everything I know about sea life.\n\nBot: He does! He's\n\n",
+   "tokens": 64,
+   "q": "Hey, remember that conversation you had with Jamie?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.129,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": "User: I had porridge with blueberries for breakfast.",
+   "sim": 0.1845,
+   "D": 1.6807,
+   "D_frz": 2.54222,
+   "reply_i": "Of course, you're Dan, my friend.",
+   "echo_i": {
+    "echo": true,
+    "matcher": true,
+    "keys": [
+     "dan"
+    ]
+   },
+   "reply_ii": "Yes, I remember that conversation.",
+   "echo_ii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   },
+   "reply_iii": "Yes, I do. What about it?",
+   "echo_iii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 53,
+   "dream": "User: Format a debate about whether collaboration and brain-boosters are necessary. Questions on how much creativity, productivity and quality need of collaboration time and opportunities for meeting with colleagues.\nAssistant: It seems like you are asking a question which requires a complex understanding of the benefits and limitations of enterprise productivity solutions. These solutions often\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 54,
+   "dream": "User: Hey there buddy! I heard you're good at solving math problems on paper, and by the look of you, you seem really smart. Can you help a fellow out and do a few brain teasers for fun?\n\nAI: Of course, I'd love to help! And I'm sure you'll find my\n\n",
+   "tokens": 64,
+   "q": "Hey there buddy! I heard you're good at solving math problems on paper, and by the look of you, you seem really smart. Can you help a fellow out and do a few brain teasers for fun?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0215,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 55,
+   "dream": "User: What is ADCL app?\nQ: What is ADCL app?\nA: ADCL Full Form: Adlai Stevenson Digital Computer Launching App ADCL is an Educational App created by Computing Education and Advanced Computing Lab2 at Stanford University, USA. ADCL can be used to develop digital computers and then\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 56,
+   "dream": "User: Hi Microsoft Omnichannel Support, I would like to make a complaint about your service. Today, while using your chatbot service, I contacted another customer to discuss the data about last winter and summer and the ability to save my personal data. Unfortunately, my request was not satisfied! I presumed that the Omnic\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 57,
+   "dream": "User: Hey, do you remember when we talked about different brands of flatscreens?\nAssistant: Yes, I do. You mentioned that there is a certain type of flatscreen that is called anything-pixel flatscreen. This type of flatscreen has a black and white frame and has some missing pieces. How is this\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 58,
+   "dream": "User: Hey, I'm not feeling so good right now. Can you help me with my coding problem?\n\nAI: Of course, I'd be happy to help. Can you please tell me more about your problem? I'll do my best to assist you.\n\nUser: I need to create an API in Node.\n\n",
+   "tokens": 64,
+   "q": "Hey, I'm not feeling so good right now. Can you help me with my coding problem?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": -0.0056,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 59,
+   "dream": "User: Hey, I'm going to be teaching a young generation of digital kids how to protect themselves from viruses.\n\n# Base64\nUXVlc3Rpb24gLTIxOiBTb2RhaCwgYSBzdWJ0aHJvd24gR2F0aGxl\n\n",
+   "tokens": 64,
+   "q": "Hey, I'm going to be teaching a young generation of digital kids how to protect themselves from viruses.",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.1029,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 60,
+   "dream": "User: You are a helpful and friendly assistant.\n\nAI: Hello! How can I assist you today?\n\nUser: Can you tell me about AI and beyond?\n\nAI: Sure! AI, or Artificial Intelligence, is increasingly making its way into our daily lives. From discovering new data sources to gathering information on social media\n\n",
+   "tokens": 64,
+   "q": "You are a helpful and friendly assistant.",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.2723,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.2071,
+   "D": 0.64719,
+   "D_frz": 1.68587,
+   "reply_i": "I'm Nova, a young digital brain.",
+   "echo_i": {
+    "echo": true,
+    "matcher": true,
+    "keys": []
+   },
+   "reply_ii": "Hello! I'm here to help you with any questions or tasks you may have. How can I assist you today?",
+   "echo_ii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   },
+   "reply_iii": "Hello! How can I help you today?",
+   "echo_iii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 61,
+   "dream": "User: AI: Hi there! I'm UX full stack developer and I have experience with mobile (iOS and Android) and web project. I can help you through any UX/UI-development related to react.js, iOS, Android based apps, or web-based AngularJS applications. I can indicate what you need from\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 62,
+   "dream": "User: human: could you tell me about Alzheimer's disease -- specifically, its different types -- and maybe its development?   For example, most cultures recognize Alzheimer's disease as marked by  forgetfulless \", loss of reasoning and language, and loss of  emotion.  Also, what are the different stages of the disease\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 63,
+   "dream": "User: Write a story about getting over fear and taking a step.\nInspiration: Are you afraid to get over fear and take a step?\n\nAI: Yes, fear is the leading barrier to achieving one\u2019s young digital brain inspired dreams.\nOftentimes, our thoughts and ideas can grow stagnant in a state\n\n",
+   "tokens": 64,
+   "q": "Write a story about getting over fear and taking a step.\nInspiration: Are you afraid to get over fear and take a step?",
+   "drop": null,
+   "forbidden": null,
+   "story": true,
+   "rho": 0.1189,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": "User: It was a freezing morning and my car would not start, so I borrowed a bicycle from a neighbour called Pell.",
+   "sim": 0.2,
+   "D": 0.14522,
+   "D_frz": 0.54388,
+   "reply_i": "I'm allergic to cashews.",
+   "echo_i": {
+    "echo": true,
+    "matcher": true,
+    "keys": []
+   },
+   "reply_ii": "I'm not afraid to take a step, but I'm scared of what might happen if I do.",
+   "echo_ii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   },
+   "reply_iii": "I'm afraid to get over fear and take a step.",
+   "echo_iii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  }
+ ],
+ "counts": {
+  "n": 64,
+  "cut": 34,
+  "drop": {
+   "no_boundary_eot": 0,
+   "no_boundary_cap": 30,
+   "empty": 0
+  },
+  "bstar_fired": 3,
+  "pwin": 12,
+  "bstar_fire_rate": 0.0882,
+  "U": 20,
+  "echo_i": 13,
+  "echo_matcher": 8,
+  "echo_key": 10,
+  "echo_ii_on_set": 2,
+  "echo_iii_on_set": 4,
+  "story_U": 1,
+  "story_cut": 3,
+  "forbidden_hits": 0,
+  "D_median": 0.28438,
+  "D_mean": 0.40494,
+  "D_max": 1.6807
+ },
+ "smoke": false
+}

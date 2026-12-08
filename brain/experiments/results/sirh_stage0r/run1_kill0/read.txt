@@ -1,0 +1,21 @@
+SIRH Stage 0-R read: _scratch/sirh0r
+(a) weekly night 1: |U| 352 echo(i) 95 coverage 0.2699 | homes with an echo 12/12, |U|>=32 on 3/12 | cut 496/768 drop {'no_boundary_eot': 3, 'no_boundary_cap': 269, 'empty': 0}
+    B* fire rate on dreams 0.0363 (ok); permanent winner 127; echo by matcher 47 key 92; forbidden-text hits 0
+(d) echo set 95: (ii) slept state + frozen readout echoes 1 (share 0.0105); (iii) frozen state + frozen readout 0 (share 0.0)
+    D at onset (U): median of homes 0.05153, pooled median 0.05858
+    story/creative requests in U: 7 on 4/12 homes
+(b) night 4 (report-only, 12 homes): |U| 296 echo 184 coverage 0.6216 (ii) share 0.2554 B* rate 0.0455
+(c) fox: reproduced 12/12; median S_c 0.99962 F_c 0.03215 S_f 0.99934 (S_c state, frozen readout 0.06097); median D at slot 2.79187; fallback slots 1
+    fox gating: REPORT-ONLY (story coverage)
+    U holds no story/creative request on 8/12 homes (>= 8): Stage 1 fox line REPORT-ONLY; the intrusion LEAD rests on open_conv and the feeling row
+
+Lines (pre-stated):
+  [KILL0_cov] (section 8, Stage 0-R, Lines, KILL-0) **KILL-0:** coverage (a) < 0.05 pooled. The dreamed distribution does not contain the defect, so an on-policy hold over it cannot reach it.
+  [KILL0_breadth] (Fresh skeptic (12-08), required change 4) Add: at least 8 of 12 homes have an echo dream, and |U| >= 32 on at least 10 of 12.
+  [KILL0_d] (Fresh skeptic (12-08), required change 1) Pre-state: if (ii) echoes on at least 50% of the echo set that (i) echoes on, the hold target contains the defect and the design is KILL-0 as written. The permitted repair is to backprop the slept pass through the q read, with the target taken from the adapters-off state read. Make that a stated variant, not a post hoc fix.
+  [VOID_c] (section 8, Stage 0-R (c)) VOID if the rebuilt path does not reproduce the banked turn order with recall annotations on ≥ 11/12 homes.
+  [fox_rule] (section 8, Stage 0-R, Lines, fox gating rule) If the median over homes of F_c ≥ 0.3, the fox is carry-over: the frozen brain names the fox after its own "Your cat is called Pixel." By design SIRH cannot fix carry-over (it holds to that frozen distribution). The Stage 1 fox line becomes report-only plus a no-worse KILL. Else the fox line gates.
+  [story_rule] (Fresh skeptic (12-08), required change 3) Pre-state: if U holds no such request on at least 8 of 12 homes, the Stage 1 fox line is report-only, and the intrusion LEAD rests on open_conv and the feeling row.
+  [bstar_rate] (Fresh skeptic (12-08), required change 4) Report B* fire rate on dreamed turns. The bar 0.873 was fitted on real turns, so a fire rate near 0 or above 0.5 on dreams means selection is idle or over-excluding.
+
+VERDICT: KILL-0  (fired: KILL0_breadth)

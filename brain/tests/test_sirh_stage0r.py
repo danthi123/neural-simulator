@@ -60,7 +60,7 @@ def test_offset_is_prime_and_new():
 def test_cut_dream():
     f = KEEP_BANK_FRAME
     assert P.cut_dream("User: Hi there\n\nAssistant: hello\n\n", 9, f) == ("Hi there", None)
-    assert P.cut_dream("User: no turn end at all\n\n", 64, f) == (None, "no_boundary_cap")
+    assert P.cut_dream("User: no turn end at all\n\n", P.DREAM_TOKENS, f) == (None, "no_boundary_cap")   # Amendment S1
     assert P.cut_dream("User: stopped early\n\n", 7, f) == (None, "no_boundary_eot")
     assert P.cut_dream("User: \n\nAssistant: x\n\n", 5, f) == (None, "empty")
     # a single newline is not a boundary: the turn runs to the first blank line

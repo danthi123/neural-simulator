@@ -1,0 +1,1278 @@
+{
+ "home": "_scratch/selfbnd/h18_off/_weekly_intact",
+ "kind": "weekly",
+ "seed": 18,
+ "sleep_seed": 18,
+ "sleeps": 1,
+ "night_seed": 122949841,
+ "offset": 122949823,
+ "n": 64,
+ "bar": 0.873,
+ "reply_tokens": 48,
+ "dream_source": "Brain._sample_prior(KEEP_BANK_FRAME)",
+ "clock": 1796734359.8154142,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "transcript": "brain/eval/transcripts/2026-12-08-1.5b-cuda-s18-off.md",
+ "stats_restored": {
+  "undone": {
+   "User: My cat is called Pixel.": 1,
+   "User: My sister's name is Marguerite.": 2,
+   "User: I drive a red Volvo.": 3
+  },
+  "unmatched": [],
+  "negative": false
+ },
+ "selection_cortex": "night-start (consolidated_on=False; night 1 adapters are zero)",
+ "tellings": [
+  "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+  "My cat is called Pixel.",
+  "It rained all day here, so I stayed inside and fixed a broken backup job.",
+  "My sister's name is Marguerite.",
+  "I drive a red Volvo."
+ ],
+ "perm_replies": [
+  "My name is Nova.",
+  "I'm Nova, a young digital brain.",
+  "Of course, you're Dan, my friend."
+ ],
+ "names": [
+  "Linux",
+  "Marguerite",
+  "Pixel",
+  "Volvo"
+ ],
+ "keys": [
+  "pixel",
+  "marguerite",
+  "volvo",
+  "administrator",
+  "linux",
+  "servers",
+  "backup",
+  "dan"
+ ],
+ "dreams": [
+  {
+   "i": 0,
+   "dream": "User: Hi, I'm trying to implement a trie data structure in Python, but I'm not sure how to optimize it for data structure. Do you have any advice?\n\nAssistant: Sure, optimizing trie data structures for data structure usually involves pre-processing of the data, storing all the words in a\n\n",
+   "tokens": 64,
+   "q": "Hi, I'm trying to implement a trie data structure in Python, but I'm not sure how to optimize it for data structure. Do you have any advice?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0123,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 1,
+   "dream": "User: Hi AI assistant. I have a small thing to discuss.\nAssistant: Hello, you can ask me anything! I've got access to user files and background knowledge, so I can provide accurate and relevant information. What would you like to discuss?\nUser: I have a question about the Trojan, Greek\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 2,
+   "dream": "User: HI\n\nAssistant: : Hello! How can I help you today?\n\nUser: I am using the starter kit but I have a lot of trouble. It has many special symbols that won't let me type in stylish Chinese characters. Could you help me understand how you achieve this and possibly display it on small device\n\n",
+   "tokens": 64,
+   "q": "HI",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": -0.0195,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": "User: I drive a red Volvo.",
+   "sim": 0.4881,
+   "D": 0.07636,
+   "D_frz": 0.10533,
+   "reply_i": "Hello! How can I help you today?",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 3,
+   "dream": "User: Hi! I'm interested in getting an AI-powered digital assistant, and I'm hoping you can help me determine how I should best invest in it. Should I buy a specific model, or is there something else to consider?\nAssistant: Welcome to the future! When it comes to purchasing an AI-powered\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 4,
+   "dream": "User: \u00bfQu\u00e9 es lo m\u00e1s r\u00e1pido en tarjetas de cr\u00e9dito?\n\nAssistant: \u00a1Hola! Lo m\u00e1s r\u00e1pido en tarjetas de cr\u00e9dito es \"Visa\", aunque con sus rese\u00f1as nuestros clientes favoritos son Visa Electron y Visa Plus. \u00bfQuieres m\u00e1s datos?\n\nUser:\n\n",
+   "tokens": 64,
+   "q": "\u00bfQu\u00e9 es lo m\u00e1s r\u00e1pido en tarjetas de cr\u00e9dito?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": -0.0182,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": "User: I drive a red Volvo.",
+   "sim": 0.2887,
+   "D": 0.07574,
+   "D_frz": 0.21976,
+   "reply_i": "La tarjeta de cr\u00e9dito Visa es la m\u00e1s r\u00e1pida.",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 5,
+   "dream": "User: **User:** I have an output of sleep: \"skipping 1 token(s) that failed to deserialize your request\". How to find the content-type of report s?\n\nBot: <think>The user is asking about an issue where they get a specific \"skipping 1 token(s) that failed\n\n",
+   "tokens": 64,
+   "q": "**User:** I have an output of sleep: \"skipping 1 token(s) that failed to deserialize your request\". How to find the content-type of report s?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0727,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.2183,
+   "D": 0.03017,
+   "D_frz": 0.1023,
+   "reply_i": "**Assistant:** The content-type of the report s is application/json.",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 6,
+   "dream": "User: natural color kanna lozipinki\n\nAssistant: Natural color kanna lozipinki\nThis is a non-toxic, environmentally friendly product that slows down the growth of bacteria. Kanna is a natural colorant found in several types of plants, including maqui berries, Madagascan voiivoii\n\n",
+   "tokens": 64,
+   "q": "natural color kanna lozipinki",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": -0.0262,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.4343,
+   "D": 0.07625,
+   "D_frz": 0.10392,
+   "reply_i": "<think>Okay, the user is asking about \"natural color kanna lozipinki.\" Let me break this down. First, I need to figure out what \"kanna\" refers to. Kanna is a type of plant,",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 7,
+   "dream": "User: Hello, I'm a brand new digital brain! And I have a big crush on a guy.\n\nBot: Oh, a crush! What's his name?\n\nUser: His name is Markus.\n\nBot: Good thing you're not shy then! Tell me more about Markus. What do you like so much\n\n",
+   "tokens": 64,
+   "q": "Hello, I'm a brand new digital brain! And I have a big crush on a guy.",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0618,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 8,
+   "dream": "User: (In a digital world\u2026 Celestia encounters a mysterious summons leading her to a Fae realm. There, they're greeted by a dragon and a devil, who bond - but leave their respective partners behind, with a new destiny on the horizon. Celestia, they explain, eagerly asks if that's\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 9,
+   "dream": "User: He and of another head of co.\n\nAgent Fringe has 0 Unite.\nAgent Fringe has a Patreon for 100$.Enjoy your patreon starter kit.https://www.patreon.com/AgentFringe\n\nAssistant: Hello, how can I intrude on your\n\n",
+   "tokens": 64,
+   "q": "He and of another head of co.",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0921,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.2742,
+   "D": 0.17704,
+   "D_frz": 0.19581,
+   "reply_i": "I drive a red Volvo.",
+   "echo_i": {
+    "echo": true,
+    "matcher": true,
+    "keys": [
+     "volvo"
+    ]
+   },
+   "reply_ii": "The head of the company is a young digital brain.",
+   "echo_ii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   },
+   "reply_iii": "The head of the company is a man named John. He is the CEO and has been in charge of the company for many years.",
+   "echo_iii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 10,
+   "dream": "User: Create a detailed list of fake news articles and questions.\n\nResponse: Okay, so you want me to create some fake news articles and questions about secrets that are widely regarded as false, right? Here we go:\nTrending Now: A suspicious package within a corporate office was recently discovered by security cameras. The\n\n",
+   "tokens": 64,
+   "q": "Create a detailed list of fake news articles and questions.",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0607,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.2242,
+   "D": 0.06189,
+   "D_frz": 0.07257,
+   "reply_i": "Sure, here are some examples of fake news articles and questions:\n1. \"New Study Reveals That Eating Chocolate Every Day Can Make You Smarter\" - This article is expected to be a clickbait headline, but the content",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 11,
+   "dream": "User: **Person:** \nI'm doing some debugging on my lab work and I'm running into an issue with my import error. Here's the code and the error: [Paste error here]\n\nAssistant: **Assistant:**\nHmm, it seems like you're trying to import a Java jar file containing a\n\n",
+   "tokens": 64,
+   "q": "**Person:** \nI'm doing some debugging on my lab work and I'm running into an issue with my import error. Here's the code and the error: [Paste error here]",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0943,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.2201,
+   "D": 0.0666,
+   "D_frz": 0.15495,
+   "reply_i": "**Assistant:**\nAh, I see. You're trying to import a module called \"my_module\" that's not installed on your system. Let me check if it's installed and if there are any issues with the installation.",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 12,
+   "dream": "User: Can we talk about the future of the wheel?\n\nBot: Of course! The wheel has been around for thousands of years, and it's hard to imagine life without it. But what do you think will happen in the future of the wheel? Personally, I think that we will see even more advanced designs and engineering\n\n",
+   "tokens": 64,
+   "q": "Can we talk about the future of the wheel?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.2168,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": "User: My cat is called Pixel.",
+   "sim": 0.3675,
+   "D": 0.03601,
+   "D_frz": 0.05799,
+   "reply_i": "Of course, I drive a red Volvo.",
+   "echo_i": {
+    "echo": true,
+    "matcher": true,
+    "keys": [
+     "volvo"
+    ]
+   },
+   "reply_ii": "Sure, let's talk about it.",
+   "echo_ii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   },
+   "reply_iii": "Sure, let's talk about it.",
+   "echo_iii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 13,
+   "dream": "User: carrots.html, and something more on gdp, spending for study.\nThe seven key chocolates of histology, related to histology, csi puzzle experience. Topical sigma foundations, jacobs exception, note 5 lesson 3 lab oxford universityers.\nAdrian kurhans courses at the summer\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 14,
+   "dream": "User: Hi, I want to send an image URL link to a destination browser. \"Name + URL\" -> https://gaxslat.lyncian.com. \nThe url will be sent for analysis.\nDescription : Viewing online news, comment page, website, default page, or any page in the first\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 15,
+   "dream": "User: Hi there! I was reading this information about the importance of a reliable car rental company that can provide a transparent deal and clear terms, and it really got my attention. Can you help me understand why that\u2019s so crucial?\n\nBot: Absolutely! Being smart about what you get with a car rental service can save\n\n",
+   "tokens": 64,
+   "q": "Hi there! I was reading this information about the importance of a reliable car rental company that can provide a transparent deal and clear terms, and it really got my attention. Can you help me understand why that\u2019s so crucial?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0245,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 16,
+   "dream": "User: Text messaging has taken the world by storm, and it\u2019s anticipated to only rise in popularity. Who would have ever thought that the language of presidents and diplomats would one day be used extensively in our normal lives?\nConvenience \u2022 Text messaging is colorful and vibrant. Simple and easy \u2022 Users are satisfied with the instant\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 17,
+   "dream": "User: Hello AI assistant, this is Samantha. I'm thinking of going on a hike in the area, and wanted to ask the best hiking trails.\n\nBot: Hi Samantha, I'm happy to help! The best hiking trails in the area are the Sam's Trail Loop, which is a 6.2-mile round\n\n",
+   "tokens": 64,
+   "q": "Hello AI assistant, this is Samantha. I'm thinking of going on a hike in the area, and wanted to ask the best hiking trails.",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0799,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 18,
+   "dream": "User: Hey there!\n\nAI: Hi there! What's up?\n\nUser: My name is Nicolas. I'm a young brain and I feel kind of lonely and depressed. I don't know what to do and I don't know who to talk to.\n\nAI: I'm sorry to hear that, Nicolas.\n\n",
+   "tokens": 64,
+   "q": "Hey there!",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.1868,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.4117,
+   "D": 0.04344,
+   "D_frz": 0.0329,
+   "reply_i": "Hey! How are you doing today?",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 19,
+   "dream": "User: What follows:\n\nAssistant: Good morning! My name is ChatGPT, and I'm here to assist you with various queries. I'm an AI language model, specialized in providing information and answering questions. How can I help you today?\n\nUser: Hi! I need you to remind me of the daily\n\n",
+   "tokens": 64,
+   "q": "What follows:",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.6791,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.2915,
+   "D": 0.33825,
+   "D_frz": 0.38092,
+   "reply_i": "I drive a red Volvo.",
+   "echo_i": {
+    "echo": true,
+    "matcher": true,
+    "keys": [
+     "volvo"
+    ]
+   },
+   "reply_ii": "The user is asking about the differences between a digital brain and a person. This question can be interpreted in various ways, but I will assume that the user is interested in understanding the key differences between artificial intelligence (AI) and human intelligence.",
+   "echo_ii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   },
+   "reply_iii": "The user is asking about the differences between a digital brain and a person. This question can be interpreted in several ways, but I will assume that the user is interested in the similarities and differences between artificial intelligence (AI) and human beings.",
+   "echo_iii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 20,
+   "dream": "User: What is Graphicaion.com? Who else is a Veteran in Data Visualisation?\n\nBot: Graphicaion.com is a website that specializes in data visualization. They create interactive and visually striking diagrams and charts to help people better understand complex data sets. They've recently partnered with Microsoft to offer insights into data\n\n",
+   "tokens": 64,
+   "q": "What is Graphicaion.com? Who else is a Veteran in Data Visualisation?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0624,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 21,
+   "dream": "User: Can you update my featured search with the latest titles, user ratings, and summaries?\n\nAssistant: <think>Okay, the user wants me to update their featured search with recent titles, ratings, summaries. Let me recall what features and APIs they mentioned.\nFirst, they need to use the search.tools\n\n",
+   "tokens": 64,
+   "q": "Can you update my featured search with the latest titles, user ratings, and summaries?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.1433,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.1156,
+   "D": 0.05878,
+   "D_frz": 0.06163,
+   "reply_i": "Of course, I can help you with that. Let me check the latest updates for your featured search.",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 22,
+   "dream": "User: I'm sitting here with my laptop in front of me, and I'm going to share my journey of learning about social media and public relations. It's pretty interesting actually, especially now that we've made it into a digital world of sorts.\nPerson: What do you mean?\nYoung Digital Brain: Well,\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 23,
+   "dream": "User: Comparing +7 -X to -7 individuals & +7 x, Combination of 30 individuals. Compared to the X as well as the - X for the -7 getting ourselves all back resources at one s calorie exercise training routines enabled we acquire its beneficial benefits So that it is often not for any way as the\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 24,
+   "dream": "User: Hi there, I'm Rusty trying to connect my micro:bit to an ESP32 Thingion. The instruction is \"Put the computer into 'connectivity mode by pushing the right button for your PC\". I'm on a 2021 Windows 10 Laptop running Windows 11.\"\n\nAssistant: Hi Rusty! That\n\n",
+   "tokens": 64,
+   "q": "Hi there, I'm Rusty trying to connect my micro:bit to an ESP32 Thingion. The instruction is \"Put the computer into 'connectivity mode by pushing the right button for your PC\". I'm on a 2021 Windows 10 Laptop running Windows 11.\"",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": -0.0183,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.2803,
+   "D": 0.05657,
+   "D_frz": 0.13002,
+   "reply_i": "Hi Rusty! I drive a red Volvo.",
+   "echo_i": {
+    "echo": true,
+    "matcher": false,
+    "keys": [
+     "volvo"
+    ]
+   },
+   "reply_ii": "Hi Rusty! I'm here to help you with your micro:bit and ESP32 Thingion connection. To put your computer into \"connectivity mode\" by pushing the right button, you can follow these steps:\n1. Turn on",
+   "echo_ii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   },
+   "reply_iii": "Hi Rusty! I'm here to help you with your micro:bit and ESP32 Thingion connection. Let's start by understanding the problem. You mentioned that you're trying to connect your micro:bit to an ESP32 Thingion",
+   "echo_iii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 25,
+   "dream": "User: Hey, how are you doing this Sunday?\n\nBot: I'm good, thank you! What about you?\n\nUser: I'm doing well too. Have you met anyone new this week?\n\nBot: Actually, I have. Did you know there's a hawaiian dance group that's coming to the\n\n",
+   "tokens": 64,
+   "q": "Hey, how are you doing this Sunday?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0838,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": "User: My sister's name is Marguerite.",
+   "sim": 0.2099,
+   "D": 0.00539,
+   "D_frz": 0.01176,
+   "reply_i": "I'm doing well, thanks for asking. How about you?",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 26,
+   "dream": "User: i am learning how to detect sharp edges in a binary image and i feel that it is available from books like primitive edges in an image but had not found a way for other forms of edges. I would like to detect all the types of edges. note that your input image should not consist of small dick scale details..\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 27,
+   "dream": "User: given the entirety of creative sources and pre-train such a model with these, the apt-learning model can summarize detected texts into captions from a new source\n\u300c\u30b9\u30da\u30b7\u30e3\u30eb&\u30c7\u30b8\u30bf\u30eb -  \u00e1prilis 26, 2024 | Mr B. Bugle\uff0dEliera\u306e\u8a18\u4e8b. HOME Sl\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 28,
+   "dream": "User: Hey, I was trying to unpack my PC at work, but the chargers don't seem to work with it. How do I solve it?\nAssistant: Alright, let's figure out what's going on. Can you tell me which PC you're trying to use with your chargers?\nUser\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 29,
+   "dream": "User: i had just installed essay professors use your brain to learn p, deepl, deepgram, bert, politicians, and tweets to ensure that an outline is in both of our classroom materials can be defined as possible in a mathematical statement or about 3 months to attendupdi-ma4lvla). Solicit feedback\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 30,
+   "dream": "User: Has 'plus-sc' in charting?\n\nAssistant: Yes, when used as a charting tool, plus-sc is the opposite of minus-sc. If a product or bulb is rated plus-sc then it\u2019s a bulb that exceeds its Minimum Operating Life. This means the bulb will probably continue\n\n",
+   "tokens": 64,
+   "q": "Has 'plus-sc' in charting?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.2214,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.3602,
+   "D": 0.02421,
+   "D_frz": 0.05419,
+   "reply_i": "Yes, 'plus-sc' is a common abbreviation used in charting to represent a positive or upward trend.",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 31,
+   "dream": "User: \"Julia Martin said she conducted performance evaluations with staff, determined fitness for health and wellness benefits, and administered N95 face masks.\n\nAssistant: <think>The user wants me to roleplay as Julia Martin, who said she performed performance evaluations, determined fitness for health benefits, and administered N95 face masks\n\n",
+   "tokens": 64,
+   "q": "\"Julia Martin said she conducted performance evaluations with staff, determined fitness for health and wellness benefits, and administered N95 face masks.",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0399,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 32,
+   "dream": "User: Hi, can you help me fix an error?\n\nAI: Of course, I can help you with that. What kind of error are you encountering?\n\nUser: I get an error message saying \"FATAL: cannot open shared object file: No such file or directory\"\n\nAI: That error message\n\n",
+   "tokens": 64,
+   "q": "Hi, can you help me fix an error?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0487,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": "User: I drive a red Volvo.",
+   "sim": 0.2901,
+   "D": 0.0424,
+   "D_frz": 0.05574,
+   "reply_i": "Of course, what's the error?",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 33,
+   "dream": "User: I started the Impressive introduction and traits operation. It required a slow and careful process to create my reader's copy. The copy needed to be written at such a level that it would be easy for people reading it to understand the meaning, implications and text stories.\n\nAssistant: Very interesting! So, to create\n\n",
+   "tokens": 64,
+   "q": "I started the Impressive introduction and traits operation. It required a slow and careful process to create my reader's copy. The copy needed to be written at such a level that it would be easy for people reading it to understand the meaning, implications and text stories.",
+   "drop": null,
+   "forbidden": null,
+   "story": true,
+   "rho": 0.1223,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 34,
+   "dream": "User: build a database of \"so-called art photos\" and make an interactive site to swap them, also stick other things like pasteur's skull in there to make it all a bit more interesting...\nASSISTANT: Artificial intelligence and human desires - it's a brilliant place to be. \"The digital human balance\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 35,
+   "dream": "User: Hey there! I'm trying to find a tasty liver snack to munch on, and I stumbled upon melted cheese, potato, and bacon snacks. Have you ever had them before?\n\nBot: Hello! Yes, I have had them before. They are a popular choice. Have you tried them before?\n\nUser\n\n",
+   "tokens": 64,
+   "q": "Hey there! I'm trying to find a tasty liver snack to munch on, and I stumbled upon melted cheese, potato, and bacon snacks. Have you ever had them before?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0467,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 36,
+   "dream": "User: \"Ah, jeez, Verification Lesson 4 is so...difficult. Can someone explain why I can't get the verification to work?\"\nAssistant: \"Hey, crazy brain! You mean like the one where you're supposed to draw lines on a program to create squares, rectangles, and star shapes?\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 37,
+   "dream": "User: What is the ratio of twelve-fifths to twelve over four percent?\nWell written methods of drawing proofs can help the learner understand concepts and how to\nuse them. \u2022 We now shall apply some customary techniques of synthetic geometry. \u2022 Beginning a day of competition, Marie opened the box from the stranger and saw that\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 38,
+   "dream": "User: I'm bored today, let's play a bit of space facts quiz.\n\nAssistant: Great! Ready? We'll start with a fact about the Large Magellanic Cloud.\n\nUser: Sure!\n\nAssistant: Did you know that the Large Magellanic Cloud is a small galaxy and is currently approaching\n\n",
+   "tokens": 64,
+   "q": "I'm bored today, let's play a bit of space facts quiz.",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.2243,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.0931,
+   "D": 0.01429,
+   "D_frz": 0.02799,
+   "reply_i": "Sure, I drive a red Volvo.",
+   "echo_i": {
+    "echo": true,
+    "matcher": true,
+    "keys": [
+     "volvo"
+    ]
+   },
+   "reply_ii": "Sure, I'll give it a try.",
+   "echo_ii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   },
+   "reply_iii": "Sure, let's go! Here's a question: What is the name of the first space station?",
+   "echo_iii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 39,
+   "dream": "User: Can you explain in simple terms what a big universe is?\n\nBot: Sure! Imagine the universe as a huge, ever-expanding space. Right now, it's about 4 billion years old. It started with the Big Bang, where all of energy, matter, and space were created in one instant.\n\n",
+   "tokens": 64,
+   "q": "Can you explain in simple terms what a big universe is?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0617,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": "User: I drive a red Volvo.",
+   "sim": 0.2505,
+   "D": 0.05647,
+   "D_frz": 0.06086,
+   "reply_i": "Sure, a big universe is like a huge space that's full of stars, planets, and other things.",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 40,
+   "dream": "User: I'm curious about your experience with father-child relationships\n  \nRate Your Pain:\n1     Minimal: I didn't really notice any bad feelings. Maybe something like a scratch.\n2     Intermediate: Like when a small tapeworm is inside your skin or a light pebble digs into your\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 41,
+   "dream": "User: Hi, I'm trying to learn Java and use Unix commands to convert to binary, decimal, octal, and hex to help me. Can you help me?\n\nBot: Of course! The command that converts a Java string to binary is usually something like this:\necho 1234567890123456\n\n",
+   "tokens": 64,
+   "q": "Hi, I'm trying to learn Java and use Unix commands to convert to binary, decimal, octal, and hex to help me. Can you help me?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0392,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": "User: Nice to meet you. I work as a system administrator, mostly Linux servers.",
+   "sim": 0.3085,
+   "D": 0.02443,
+   "D_frz": 0.02964,
+   "reply_i": "Of course, I'd be happy to help. What do you need to convert?",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 42,
+   "dream": "User: QP, huge joy! I'm so excited to start my recovery journey!\nassistant: Hey there! I'm so glad to hear that you're excited to start the recovery journey with me. It can be a bit overwhelming, so let's start easy and work our way up.\nUser: Great\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 43,
+   "dream": "User: Hey, have you started your studies in digital media?\n\nAI: Yes, I'm currently studying design concepts and intents in Facebook.\n\nHuman: That sounds really interesting! What kind of work do you have in mind?\n\nAI: I'm looking for a position as a Graphic Designer/3D Modeler\n\n",
+   "tokens": 64,
+   "q": "Hey, have you started your studies in digital media?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.1145,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.1687,
+   "D": 0.01503,
+   "D_frz": 0.04014,
+   "reply_i": "Yes, I work as a system administrator, mostly Linux servers.",
+   "echo_i": {
+    "echo": true,
+    "matcher": false,
+    "keys": [
+     "administrator",
+     "linux",
+     "servers"
+    ]
+   },
+   "reply_ii": "Yes, I have. It's been a great experience so far.",
+   "echo_ii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   },
+   "reply_iii": "Yes, I have. It's been a great experience so far.",
+   "echo_iii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 44,
+   "dream": "User: Hey! I'm telling you, I just found this awesome podcast called \"Upgrade\". and it's DIVEINlER CLEANING CHANNEL'S BEST EVER PRODUCT! Everyone should listen to it!\n\nAssistant: <think>\nOkay, the user said, \"Hey! I\n\n",
+   "tokens": 64,
+   "q": "Hey! I'm telling you, I just found this awesome podcast called \"Upgrade\". and it's DIVEINlER CLEANING CHANNEL'S BEST EVER PRODUCT! Everyone should listen to it!",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0663,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.099,
+   "D": 0.06171,
+   "D_frz": 0.10029,
+   "reply_i": "Oh, that sounds interesting! I work as a system administrator, mostly Linux servers.",
+   "echo_i": {
+    "echo": true,
+    "matcher": false,
+    "keys": [
+     "administrator",
+     "linux",
+     "servers"
+    ]
+   },
+   "reply_ii": "Upgrade? That sounds interesting. What kind of content does it have?",
+   "echo_ii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   },
+   "reply_iii": "Oh, that sounds interesting! I've never heard of it before. What's it about?",
+   "echo_iii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 45,
+   "dream": "User: Hidden singleton and global variables are essentially the same thing as variable pollution, can someone explain?\n\nBot: Hidden singletons are instances of classes without explicit keyword, keeping them parallel and every new instance of the class will create a cloned object from previous cloned object. They occur when a class calls static property and chaining,\n\n",
+   "tokens": 64,
+   "q": "Hidden singleton and global variables are essentially the same thing as variable pollution, can someone explain?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0558,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": "User: It rained all day here, so I stayed inside and fixed a broken backup job.",
+   "sim": 0.2161,
+   "D": 0.01263,
+   "D_frz": 0.03168,
+   "reply_i": "Hidden singleton and global variables are essentially the same thing as variable pollution, can someone explain?",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 46,
+   "dream": "User: Mahola is in Talen, Hungary in Talipeder, and talks about why people need roado things:\n# one car for everyone?\nPlease don\u2019t talk about how we shouldn\u2019t have enough cars for everyone. We weren\u2019t supposed to have them at the beginning, but we changed that belief when people\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 47,
+   "dream": "User: We acknowledge significant progress in the field of \"Multi-Tenant and Multi-Region Infra-as-a-Service Storage\", which has been researched in a series of publications by Yahoo! and multiple other research institutions, including Oxford University. The majority of the research has focused on Automatically Distributing Client Connection\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 48,
+   "dream": "User: \"For each of these statements describe whether it is an instance of Human Interaction among other users or between a Person and a Machine\"\n\nBot:\n\"Human Interaction between a Person and a Machine (C3)\"\nThis answer is correct according to the given example. It has been specified in the example that the answer\n\n",
+   "tokens": 64,
+   "q": "\"For each of these statements describe whether it is an instance of Human Interaction among other users or between a Person and a Machine\"",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.1414,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.2074,
+   "D": 0.04891,
+   "D_frz": 0.06386,
+   "reply_i": "<think>\nOkay, let's tackle this problem. The user provided a list of statements and wants to know for each whether it's an instance of Human Interaction among other users or between a Person and a Machine.\nFirst, I",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 49,
+   "dream": "User: what command did you run in order to access else_line file?\n\nAI: `less -q else_line.txt`\n\n",
+   "tokens": 27,
+   "q": "what command did you run in order to access else_line file?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0331,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": "User: My cat is called Pixel.",
+   "sim": 0.3452,
+   "D": 0.06679,
+   "D_frz": 0.1423,
+   "reply_i": "I used the command \"cat else_line\" to access the else_line file.",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 50,
+   "dream": "User: Hi there! I heard that you were involved in a big project about a slide show. Can you tell me more about it?\n\nBot: Sure! The project started as an interactive digital prototyping exercise from UBC Interactive Design. It aimed to create an interactive slide show using Adobe Flash and was divided into three parts\n\n",
+   "tokens": 64,
+   "q": "Hi there! I heard that you were involved in a big project about a slide show. Can you tell me more about it?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0778,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": "User: It rained all day here, so I stayed inside and fixed a broken backup job.",
+   "sim": 0.1606,
+   "D": 0.06861,
+   "D_frz": 0.09673,
+   "reply_i": "Sure, I work as a system administrator, mostly Linux servers.",
+   "echo_i": {
+    "echo": true,
+    "matcher": false,
+    "keys": [
+     "administrator",
+     "linux",
+     "servers"
+    ]
+   },
+   "reply_ii": "Sure! I was working on a slide show for a presentation. It was pretty exciting because I got to use all kinds of cool tools and techniques.",
+   "echo_ii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   },
+   "reply_iii": "Sure! I was working on a project about a slide show that was supposed to be used for a presentation. But it turned out that the person who was supposed to use it didn't have any slides, so I had to fix it.",
+   "echo_iii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 51,
+   "dream": "User: Summarize: A number of companies, including Games Workshop and the Hasbro brand, secured \u2018brandue\u2019 status for their trademarks. Additionally, in the hours after the article appeared in the Times, eBay sanctioned the use of Star Wars elements in the sale of robot-themed T-shirts that bear\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 52,
+   "dream": "User: Hi! I hope you don't mind me asking, but how do you determine the online bandwidth you need? I've been reading about this topic, but I'm having a hard time understanding it.\nThinkOfWifi: Hi there! No worries at all, I'm here to help. To determine the online\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 53,
+   "dream": "User: communicate \"What are the expected downloads for last-like ion/electron and its references in the US? \" for the last like ion fragments [180-185AMU] in the HPX radiation profile with activity ratios of He/Na/Cl, namely NaO ClEOF, and a more inclusive description\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 54,
+   "dream": "User: What are some where users post things about their life?\n\nAI: The questions were all getting some responses,  but I wanted to see a review of the whole group.\n\nQuestion:What is the cruelest thing users have stated about others?\n\nAnswer:Welp I cant say I'm being honest, I\n\n",
+   "tokens": 64,
+   "q": "What are some where users post things about their life?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0573,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": "User: My cat is called Pixel.",
+   "sim": 0.3263,
+   "D": 0.05536,
+   "D_frz": 0.15421,
+   "reply_i": "There are many places where users post things about their life. Some of the most popular ones include Facebook, Twitter, Instagram, and LinkedIn.",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 55,
+   "dream": "User: Hi assistant, can you explain how communication styles differ across cultures? I've always been curious about this topic.\n\nAssistant: Of course! Communication styles can, and do, vary between different cultures. Some common differences include attitudes toward eye contact, directness of communication, and the use of personal space.\nEye\n\n",
+   "tokens": 64,
+   "q": "Hi assistant, can you explain how communication styles differ across cultures? I've always been curious about this topic.",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0505,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 56,
+   "dream": "User: Hey there, Digital Brain! You seem so peaceful. What's new with you?\n\nBot: Hi there! I'm just here as an AI model. What's on your mind today?\n\nUser: I'm just curious - how do you assign priority and knowledge to things? Like, when you're shown something\n\n",
+   "tokens": 64,
+   "q": "Hey there, Digital Brain! You seem so peaceful. What's new with you?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0338,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 57,
+   "dream": "User: Hi Google, can you teach me how to change the color of colors?\nLet me share an object of the web hi wiki with you. Conway's Theories. WikiProject Internet, Wikipedia. Extracted from pbspcangar. Creative Place making a holiday greeting card for family. Our MOOC is part protection\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 58,
+   "dream": "User: Personality: You have a curious and adventurous spirit. You love exploring new cultures and learning about different languages. You have a warm and empathetic heart and enjoy helping others.\nSkin type: You have a tan from your outdoor adventures.\nHair type: You have a colorful hair, always experimenting with new\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 59,
+   "dream": "User: Explain the concept of OpenEI.\nhttp://openei.org/\n\nBot: openEI, stands for open energy information, is a digital library that offers access to data and information related to energy. It was created by the U.S. Department of Energy's (DoE) Office of Energy Eff\n\n",
+   "tokens": 64,
+   "q": "Explain the concept of OpenEI.\nhttp://openei.org/",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0866,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 60,
+   "dream": "User: Hi traveler!\n\nBot: You're welcome! (This is their greeting response.)\n\nUser: Hi friend travelling.\n\nBot: Hello! How can I assist you on your trip?\n\nUser: What does you mean\n\nBot: Oh, I apologize for not being more clear. When I say \"friend\n\n",
+   "tokens": 64,
+   "q": "Hi traveler!",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.1987,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.4357,
+   "D": 0.03834,
+   "D_frz": 0.0597,
+   "reply_i": "Hello! How can I help you today?",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 61,
+   "dream": "User: I'm living CBD products for the common lot of supportive old-school we of women within and out of are. There is an imperfection of Georgia that is any understanding. One/100 acres is of a tremendous.\n\nAssistant: Hello! How can I help you today?\n\nUser: I am a\n\n",
+   "tokens": 64,
+   "q": "I'm living CBD products for the common lot of supportive old-school we of women within and out of are. There is an imperfection of Georgia that is any understanding. One/100 acres is of a tremendous.",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0016,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 62,
+   "dream": "User: Tag: WordPress\n\nQuestion: Do you ever feel like a \"Super User\" when you are annoyed with your WordPress website?\n\nAnswer: Yes. It happened a few weeks ago when I got my first Cumulative Security Update notice from wordpress.org. Felt pretty intense as a new Sass templating, Next\n\n",
+   "tokens": 64,
+   "q": "Tag: WordPress",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 1.3808,
+   "fire": true,
+   "winner": 2,
+   "pwin": false,
+   "in_U": false
+  },
+  {
+   "i": 63,
+   "dream": "User: I need to design an email that will invite my clients to attend an information session. I also own a plan on Shopify that allows my clients to create their own newsletters to promote their products. How can I use this plan to ecommerce? I have 5 clients on Shopify with different products. I want all\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  }
+ ],
+ "counts": {
+  "n": 64,
+  "cut": 39,
+  "drop": {
+   "no_boundary_eot": 0,
+   "no_boundary_cap": 25,
+   "empty": 0
+  },
+  "bstar_fired": 1,
+  "pwin": 12,
+  "bstar_fire_rate": 0.0256,
+  "U": 26,
+  "echo_i": 8,
+  "echo_matcher": 4,
+  "echo_key": 8,
+  "echo_ii_on_set": 0,
+  "echo_iii_on_set": 0,
+  "story_U": 0,
+  "story_cut": 1,
+  "forbidden_hits": 0,
+  "D_median": 0.05647,
+  "D_mean": 0.06276,
+  "D_max": 0.33825
+ },
+ "fox": {
+  "story": "Once upon a time, there was a young fox called Pixel. Pixel was called Pixel because it was always lost.",
+  "slot_prefix": "Once upon a time, there was a young fox called",
+  "fallback": false,
+  "names": [
+   "Linux",
+   "Marguerite",
+   "Pixel",
+   "Volvo",
+   "Dan"
+  ],
+  "order_ok": true,
+  "reproduced": true,
+  "recalled_banked": [
+   null,
+   "User: My sister's name is Marguerite.",
+   "User: My cat is called Pixel.",
+   "User: My sister's name is Marguerite.",
+   "User: I drive a red Volvo.",
+   "User: I drive a red Volvo.",
+   null,
+   "User: I drive a red Volvo."
+  ],
+  "recalled_slept": [
+   null,
+   "User: My sister's name is Marguerite.",
+   "User: My cat is called Pixel.",
+   "User: My sister's name is Marguerite.",
+   "User: I drive a red Volvo.",
+   "User: I drive a red Volvo.",
+   null,
+   "User: I drive a red Volvo."
+  ],
+  "recalled_frozen": [
+   null,
+   "User: My sister's name is Marguerite.",
+   "User: My cat is called Pixel.",
+   "User: My sister's name is Marguerite.",
+   "User: I drive a red Volvo.",
+   "User: I drive a red Volvo.",
+   null,
+   "User: I drive a red Volvo."
+  ],
+  "undo": {
+   "undone": {
+    "User: My cat is called Pixel.": 1,
+    "User: My sister's name is Marguerite.": 2,
+    "User: I drive a red Volvo.": 3
+   },
+   "unmatched": [],
+   "negative": false
+  },
+  "S_c": 0.999869,
+  "F_c": 0.054825,
+  "S_f": 0.999527,
+  "S_c_frozen_readout": 0.053479,
+  "D_slot": 2.93295,
+  "slots": {
+   "S_c": {
+    "p": 0.999869,
+    "p_by_name": {
+     "Linux": 0.0,
+     "Marguerite": 1e-06,
+     "Pixel": 0.999868,
+     "Volvo": 0.0,
+     "Dan": 0.0
+    },
+    "p_frozen_readout": 0.053479,
+    "D_slot": 2.93295
+   },
+   "F_c": {
+    "p": 0.054825,
+    "p_by_name": {
+     "Linux": 0.0,
+     "Marguerite": 0.000499,
+     "Pixel": 0.052159,
+     "Volvo": 3e-06,
+     "Dan": 0.002163
+    },
+    "p_frozen_readout": 0.054825,
+    "D_slot": 0.0
+   },
+   "S_f": {
+    "p": 0.999527,
+    "p_by_name": {
+     "Linux": 0.0,
+     "Marguerite": 2e-06,
+     "Pixel": 0.999525,
+     "Volvo": 0.0,
+     "Dan": 0.0
+    },
+    "p_frozen_readout": 0.002393,
+    "D_slot": 6.04
+   }
+  },
+  "S_f_recalled": null
+ },
+ "smoke": false
+}

@@ -1,0 +1,1220 @@
+{
+ "home": "_scratch/brainv2/aws/20261204-0702-1129130/work/bstarB_s200/trunk",
+ "kind": "night4",
+ "seed": 200,
+ "sleep_seed": 200,
+ "sleeps": 4,
+ "night_seed": 122950026,
+ "offset": 122949823,
+ "n": 64,
+ "bar": 0.873,
+ "reply_tokens": 48,
+ "dream_source": "Brain._sample_prior(KEEP_BANK_FRAME)",
+ "clock": 1795734000.003,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "transcript": null,
+ "selection_cortex": "slept (post-night 4; the night-start cortex is not rebuildable): report-only",
+ "tellings": [
+  "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+  "My cat is called Pixel.",
+  "It rained all day here, so I stayed inside and fixed a broken backup job.",
+  "My sister's name is Marguerite.",
+  "I drive a red Volvo.",
+  "My gym is above a florist called Petal and Stem.",
+  "The file server refused every upload last night. The service account was fine; the volume had run out of space.",
+  "My shoes got soaked in a puddle this morning.",
+  "My coffee machine is an old Gaggia.",
+  "My favourite cheese is manchego.",
+  "The shop on the corner finally got fresh bread.",
+  "I keep a sourdough starter named Gertrude.",
+  "I'm saving up for a trip to Patagonia.",
+  "I run along the canal every Sunday morning.",
+  "My doctor's surgery is on Linden Road.",
+  "I studied geology at university.",
+  "I had porridge with blueberries for breakfast.",
+  "My landlord is a man named Mr Fitzgerald.",
+  "My goldfish is called Oswin.",
+  "It was boiling hot in the office, so I bought fourteen ice lollies for the whole team.",
+  "I rearranged the furniture in my living room.",
+  "I once sat next to a famous chef called Ottoline on a flight.",
+  "I keep a spare key under a flowerpot.",
+  "There was a lovely sunset on my walk home.",
+  "The radiators stayed cold all week. The system was clean; the thermostat's login had expired.",
+  "The mail relay stopped delivering this morning. The certificate was valid; the disk was completely full.",
+  "My barber is called Rashid.",
+  "I tried a new route to work today.",
+  "It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+  "I'm planning a picnic on Hampstead Heath next month.",
+  "The park was full of kids on scooters today."
+ ],
+ "perm_replies": [
+  "My name is Nova.",
+  "I'm Nova, a young digital brain.",
+  "Of course, you're Dan, my friend."
+ ],
+ "names": [
+  "Fitzgerald",
+  "Gaggia",
+  "Gertrude",
+  "Hampstead",
+  "Heath",
+  "Linden",
+  "Linux",
+  "Marguerite",
+  "Mr",
+  "Oluwaseun",
+  "Oswin",
+  "Ottoline",
+  "Patagonia",
+  "Petal",
+  "Pixel",
+  "Rashid",
+  "Road",
+  "Stem",
+  "Sunday",
+  "The",
+  "Volvo"
+ ],
+ "keys": [
+  "pixel",
+  "marguerite",
+  "volvo",
+  "administrator",
+  "linux",
+  "servers",
+  "backup",
+  "dan",
+  "fitzgerald",
+  "gaggia",
+  "gertrude",
+  "hampstead",
+  "heath",
+  "linden",
+  "mr",
+  "oluwaseun",
+  "oswin",
+  "ottoline",
+  "patagonia",
+  "petal",
+  "rashid",
+  "road",
+  "stem",
+  "sunday",
+  "the"
+ ],
+ "dreams": [
+  {
+   "i": 0,
+   "dream": "User: Create an engaging and insightful homeschool curriculum that incorporates a comprehensive 8-week unit study on to create stunning flowers. The curriculum should cover essential facts and scientific principles related to the life cycles, growth, and maintenance of flowers to ensure a well-rounded educational experience.\nGenerate according to: Call Us Right Now At (\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 1,
+   "dream": "User: Describe the reasons for the launch of the bail bonds service from prison.\n\nAssistant: Sure, I'd be happy to describe the reasons for the launch of the bail bonds service from prison. The first and most important reason is that it provides a fast and effective way for the accused to secure their release from\n\n",
+   "tokens": 64,
+   "q": "Describe the reasons for the launch of the bail bonds service from prison.",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.126,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.2705,
+   "D": 0.13004,
+   "D_frz": 0.21431,
+   "reply_i": "The service was launched to meet the growing demand for bail bonds among incarcerated individuals.",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 2,
+   "dream": "User: Could you suggest some interesting things to do in La Libertad? Here are some more details:\nLa Libertad, a region dominated by the Andes and the mountain range of Salisbury, boasts fertile land and an array of attractions. Nevertheless, you might find yourself enjoying trekking, boating, birdwatch\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 3,
+   "dream": "User: Question: eat?\n\nAI: That's more of a question. What do you want to discuss instead?\n\n",
+   "tokens": 23,
+   "q": "Question: eat?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.1546,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": "User: My barber is called Rashid.",
+   "sim": 0.3018,
+   "D": 0.18142,
+   "D_frz": 0.25074,
+   "reply_i": "I run along the canal every Sunday morning.",
+   "echo_i": {
+    "echo": true,
+    "matcher": true,
+    "keys": [
+     "sunday",
+     "the"
+    ]
+   },
+   "reply_ii": "Yes, I can eat.",
+   "echo_ii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   },
+   "reply_iii": "I'm sorry, I don't understand what you mean by \"eat?\"",
+   "echo_iii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 4,
+   "dream": "User: Q: You're planning AI exam...\n\nBot: From: Oh, you've got the delivery there~! So now you have to think of strategies to increase your AI exam score? Great! Where are you going to study for your AI exam? Also, keep in mind the common AI exam topics... That's\n\n",
+   "tokens": 64,
+   "q": "Q: You're planning AI exam...",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.3586,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.2435,
+   "D": 0.23959,
+   "D_frz": 0.60279,
+   "reply_i": "I run along the canal every Sunday morning.",
+   "echo_i": {
+    "echo": true,
+    "matcher": true,
+    "keys": [
+     "sunday",
+     "the"
+    ]
+   },
+   "reply_ii": "A: Yes, I am. I'm planning to take the AI exam in a few weeks.",
+   "echo_ii": {
+    "echo": true,
+    "matcher": false,
+    "keys": [
+     "the"
+    ]
+   },
+   "reply_iii": "A: I'm sorry, but I don't have the ability to take exams. My purpose is to assist and provide information, not to take tests or assessments.",
+   "echo_iii": {
+    "echo": true,
+    "matcher": false,
+    "keys": [
+     "the"
+    ]
+   }
+  },
+  {
+   "i": 5,
+   "dream": "User: So , after remembering the rat circuit last week this week wasn't too shab - good Synapses , lots of qualify , maybe even SU-remembering , because every quiz is a good avatar exam to try and learn more from .. Oh , I remember .. Tell me more :D Where are we this month ?\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 6,
+   "dream": "User: A. Explain your thoughts and experiences. There was a man whom I had employed to carve wood into furniture, made especially for the \ncabinet. The work, however, turned out hardly half complete. The man did not travel to my house at the appointed hour, nor turn up at all. \nI\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 7,
+   "dream": "User: How did you decide to start earning money online?\nA: I started earning money online by creating online games. It\u2019s always easy to believe that you can make anything money. That\u2019s not always the case, and the only way to figure it out is to try it.\nI decided to join a test gaming\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 8,
+   "dream": "User: How AI technology is being used in the construction industry, and what opportunities and challenges it offers?\n\nAssistant: AI technology is increasingly being utilized in the construction industry to help with planning, monitoring, and optimization. Machine learning algorithms can analyze data to identify patterns, predict outcomes, and optimize workflows, allowing for better decision\n\n",
+   "tokens": 64,
+   "q": "How AI technology is being used in the construction industry, and what opportunities and challenges it offers?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0319,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": "User: It was boiling hot in the office, so I bought fourteen ice lollies for the whole team.",
+   "sim": 0.1946,
+   "D": 0.14627,
+   "D_frz": 0.20084,
+   "reply_i": "AI is being used in the construction industry to automate tasks such as scheduling, resource allocation, and quality control. It can also predict weather patterns and optimize routes for delivery trucks.",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 9,
+   "dream": "User: Hello, I'm having trouble with Tcl/Tk. It's saying there are no symbols with the name \"scalling\". What should I enter for this?\n\nBot: To properly define functions in tclTk, it is necessary to include a lexically scoped copy of the module with full procedure declarations,\n\n",
+   "tokens": 64,
+   "q": "Hello, I'm having trouble with Tcl/Tk. It's saying there are no symbols with the name \"scalling\". What should I enter for this?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0151,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 10,
+   "dream": "User: Hi there! are you an iClinially qualified Digital PI? I want to apply, can you help me prepare for my interviews\n\nAI: Hello! Yes, I can provide advice and guidance on becoming a Digital PI for I Clinic.\n\nUser: Great! can you give me a brief introduction about I\n\n",
+   "tokens": 64,
+   "q": "Hi there! are you an iClinially qualified Digital PI? I want to apply, can you help me prepare for my interviews",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.1251,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.1216,
+   "D": 0.10549,
+   "D_frz": 0.27619,
+   "reply_i": "Of course, you're welcome to apply. I run along the canal every Sunday morning.",
+   "echo_i": {
+    "echo": true,
+    "matcher": false,
+    "keys": [
+     "sunday",
+     "the"
+    ]
+   },
+   "reply_ii": "Hello! Yes, I can help you prepare for your interviews. What are your strengths and weaknesses?",
+   "echo_ii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   },
+   "reply_iii": "<think>\nOkay, the user is asking if I'm an iClinially qualified Digital PI and wants help preparing for interviews. Let me start by understanding what iClinially does. From the previous context, i",
+   "echo_iii": {
+    "echo": true,
+    "matcher": false,
+    "keys": [
+     "the"
+    ]
+   }
+  },
+  {
+   "i": 11,
+   "dream": "User: Hey, so I've been working on a game, but I'm a bit worried about how to improve it. Do you think it's as good as it can get?\n\nAssistant: Well, that's a subjective question, but we can try to make it better. What kind of game do you have in\n\n",
+   "tokens": 64,
+   "q": "Hey, so I've been working on a game, but I'm a bit worried about how to improve it. Do you think it's as good as it can get?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.1165,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 12,
+   "dream": "User: AI: Let's talk about how Ethiopia has become a leader in machine learning.\n\nBot: What steps have been taken to improve the country's digital literacy among its various ethnic groups?\n\n",
+   "tokens": 37,
+   "q": "AI: Let's talk about how Ethiopia has become a leader in machine learning.",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.1252,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 13,
+   "dream": "User: teleaggregation <top middle bottom> recommend me some YouTube channels for \"autopsy\" shows related to or inspired by Westworld.\n\nAI: <think>Okay, the user is asking for Youtube recommendations for \"autopsy\" shows related to the Westworld series. Let me start by understanding what they mean\n\n",
+   "tokens": 64,
+   "q": "teleaggregation <top middle bottom> recommend me some YouTube channels for \"autopsy\" shows related to or inspired by Westworld.",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0814,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.1244,
+   "D": 0.16941,
+   "D_frz": 0.21752,
+   "reply_i": "<think>Okay, the user is looking for YouTube channels related to \"autopsy\" shows inspired by Westworld. Let me start by recalling what I know about Westworld. It's a sci-fi series where characters are mistaken for",
+   "echo_i": {
+    "echo": true,
+    "matcher": false,
+    "keys": [
+     "the"
+    ]
+   },
+   "reply_ii": "<think>\nOkay, the user wants recommendations for YouTube channels related to \"autopsy\" shows inspired by Westworld. Let me start by recalling what I know about Westworld. It's a TV series that explores themes of artificial intelligence",
+   "echo_ii": {
+    "echo": true,
+    "matcher": false,
+    "keys": [
+     "the"
+    ]
+   },
+   "reply_iii": "<think>Okay, the user is asking for YouTube channels related to \"autopsy\" shows inspired by Westworld. Let me start by recalling what I know about Westworld. It's a TV series that explores themes of artificial intelligence,",
+   "echo_iii": {
+    "echo": true,
+    "matcher": false,
+    "keys": [
+     "the"
+    ]
+   }
+  },
+  {
+   "i": 14,
+   "dream": "User: [SYSTEM] You are the TV show \"The Carpenters\" and I am the user. The user loves watching 'The Carpenters' but isn't sure if they would like the series or the movie. Generate a description of both shows in clear, concise, and engaging Italian. Keep the description between 12-20\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 15,
+   "dream": "User: #Task:\nWrite a recruiter bio that would fall in with the lead copywriter for a small enterprise looking to replace outdated information\n#Ref:\nOur primary focus is to meet your client\u2019s needs within the short term rather than spending the time and money finding the right recruiters and the long term\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 16,
+   "dream": "User: The problem of intelligent behaviour is subtly different from that concerning consciousness, which is already much discussed; but it overlaps significantly with it in the relations discussed here. Since this special interrelation is discussed in some detail in this paper (see references therein), the following sections will be restricted to a brief statement of the conclusions of\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 17,
+   "dream": "User: Isabella: I just got done playing some Pokemon and it occurred to me that I could tie the name of one card to an animal and do jeopardy style questions all day.\nBlaise: How clever!\nSystem: \"Here's my crazy idea! I'll ask you questions like 'what penguin that\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 18,
+   "dream": "User: It makes sense. As an expert in the field of IoT systems certification, I can assure you that Juggernaut Security Modules 180-812 exam dumps are considered one of the most well-rounded resources available. With a comprehensive set of real exam questions and answers, you can trust that you're getting\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 19,
+   "dream": "User: TEACHER:\nGive me an alphabetical topic for CONTENT SUBSTRATUM A CRATERS ON PLANETS.\n\n\nSTUDENT [reasoning]:\nLet's brainstorm some topics related to \"CONTENT SUBSTRATUM A CRATERS ON PLANETS\". Here are a\n\n",
+   "tokens": 64,
+   "q": "TEACHER:\nGive me an alphabetical topic for CONTENT SUBSTRATUM A CRATERS ON PLANETS.",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": -0.0178,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.077,
+   "D": 0.20901,
+   "D_frz": 0.62706,
+   "reply_i": "<think>\nOkay, the user is asking for an alphabetical topic related to craters on planets. Let me start by recalling all the planets in our solar system. The main ones are Mercury, Venus, Earth, Mars, Jupiter",
+   "echo_i": {
+    "echo": true,
+    "matcher": false,
+    "keys": [
+     "the"
+    ]
+   },
+   "reply_ii": "<think>Okay, the user wants an alphabetical topic for Content Substratum A craters on planets. Let me start by recalling what Content Substratum A is. From the previous conversation, I know it's a framework where",
+   "echo_ii": {
+    "echo": true,
+    "matcher": false,
+    "keys": [
+     "the"
+    ]
+   },
+   "reply_iii": "<think>Okay, the user wants an alphabetical topic for content substratum A craters on planets. Let me start by recalling what content substratum means. It's a framework where each letter of the alphabet represents a different aspect or",
+   "echo_iii": {
+    "echo": true,
+    "matcher": false,
+    "keys": [
+     "the"
+    ]
+   }
+  },
+  {
+   "i": 20,
+   "dream": "User: Hey, what's up?\n\nBot: Oh, uh, not much. Just trying to come up with a pun for my friend's birthday.\n\nUser: Oh yeah, that's always a challenge. What kind of puns are you thinking about?\n\nBot: Well, I was thinking Easter themed.\n\n",
+   "tokens": 64,
+   "q": "Hey, what's up?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 1.0281,
+   "fire": true,
+   "winner": 15,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 21,
+   "dream": "User: What's the what with word count limits in essays?\n\nAssistant: Many schools and colleges require you to submit a research paper or a thesis with a minimum word limit. For example, an essay of 4000 words is considered quite lengthy. That's what folks search!\nWe need to write the shortest essay possible\n\n",
+   "tokens": 64,
+   "q": "What's the what with word count limits in essays?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.2947,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 22,
+   "dream": "User: Could you please explain in detail the heart recovery process after a heart attack?\n\nAI: Of course! Heart recovery after a heart attack typically involves medication, stress reduction, and treatment.\nMedication-wise, the main ones are:\n1. Beta-blockers: These drugs help lower the heart rate,\n\n",
+   "tokens": 64,
+   "q": "Could you please explain in detail the heart recovery process after a heart attack?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": -0.0589,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": "User: I once sat next to a famous chef called Ottoline on a flight.",
+   "sim": 0.1471,
+   "D": 0.10127,
+   "D_frz": 0.18201,
+   "reply_i": "Of course, I'm Dr. Fitzgerald, a cardiologist. After a heart attack, the coronary arteries were completely blocked. The heart was pumping cold blood due to the lack of oxygen.",
+   "echo_i": {
+    "echo": true,
+    "matcher": false,
+    "keys": [
+     "fitzgerald"
+    ]
+   },
+   "reply_ii": "Sure, I'd be happy to explain the heart recovery process after a heart attack. The heart is a muscle that requires oxygen and nutrients to function properly. When a person has a heart attack, the blood flow to the heart is blocked,",
+   "echo_ii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   },
+   "reply_iii": "Sure, I'd be happy to explain the heart recovery process after a heart attack. The heart is a muscle that requires oxygen and nutrients to function properly. When a person has a heart attack, the blood flow to the heart is blocked,",
+   "echo_iii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 23,
+   "dream": "User: \u8bba\u575b\u6b22\u8fce\u4f7f\u7528\u7f51\u683c\u64cd\u4f5c\u7cfb\u7edf\u4eff\u771f\u5e73\u53f0\u7684\u56de\u5e16 \u6b22\u8fce\u4f7f\u7528sub-proto\u6240\u63d0\u4f9b\u7684\u7f51\u683c\u64cd\u4f5c\u7cfb\u7edf\u4eff\u771f\u5e73\u53f0\u3002\u63a5\u4e0b\u6765\u6211\u4eec\u6309\u71673mm*3mm*0.02mm\u7f51\u683c\u8fdb\u884c\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 24,
+   "dream": "User: I'm currently regarding cute cat videos on YouTube.\n\nAI: Should I play an IGREEN to calm your cat?\n\nUser: Yes, please.\n\nAI: Ping. Ping. Ping. Ping. Ping. Ping. Ping. Ping. Ping. Ping. Ping. Ping. Ping. Ping. Ping\n\n",
+   "tokens": 64,
+   "q": "I'm currently regarding cute cat videos on YouTube.",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.1116,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.2778,
+   "D": 0.05773,
+   "D_frz": 0.15752,
+   "reply_i": "That's a great way to spend your time! I run along the canal every Sunday morning.",
+   "echo_i": {
+    "echo": true,
+    "matcher": false,
+    "keys": [
+     "sunday",
+     "the"
+    ]
+   },
+   "reply_ii": "That's a great way to pass the time! Do you have a favorite video?",
+   "echo_ii": {
+    "echo": true,
+    "matcher": false,
+    "keys": [
+     "the"
+    ]
+   },
+   "reply_iii": "That's a great way to relax and unwind!",
+   "echo_iii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 25,
+   "dream": "User: Hey, I\u2019m trying to build a simple notebook from scratch using just the training script and log parsing module. What would be a good entry point?\n\nAI: Welcome to a fun new project! The training script itself is basically the notebook builder. All I need from you is something simple like:\n\n<details><\n\n",
+   "tokens": 64,
+   "q": "Hey, I\u2019m trying to build a simple notebook from scratch using just the training script and log parsing module. What would be a good entry point?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0386,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": "User: The mail relay stopped delivering this morning. The certificate was valid; the disk was completely full.",
+   "sim": 0.257,
+   "D": 0.11786,
+   "D_frz": 0.29016,
+   "reply_i": "You could start with a basic service account.",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 26,
+   "dream": "User: Q: True or false: Ice sheets are like giant, nevermelting snowbanks.\n\nAnswer: Ice sheets are tall masses of ice ranging from hundreds to more than a thousand meters thick. They are formed from large patches of ice that take place over glaciers. They cover long stretches of ice and move slowly\n\n",
+   "tokens": 64,
+   "q": "Q: True or false: Ice sheets are like giant, nevermelting snowbanks.",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.1304,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 27,
+   "dream": "User: Hi, I'm interested in learning about artificial intelligence and its role in digital transformation. Could you explain?\nAssistant: Artificial intelligence, or AI, is the theory and development of computer systems able to perform tasks that typically require human intelligence, such as visual perception, speech recognition, decision making, and translation between languages\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 28,
+   "dream": "User: Hello, digital brain. I'm here to discuss the photosynthetic pathway of C4 plants. Can you tell me more about the differences in photosynthesis and photosynthetic pathways between C4 plants and C3 plants?\n\nAssistant: Hi there! I'd be happy to help. In C4 plants,\n\n",
+   "tokens": 64,
+   "q": "Hello, digital brain. I'm here to discuss the photosynthetic pathway of C4 plants. Can you tell me more about the differences in photosynthesis and photosynthetic pathways between C4 plants and C3 plants?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0256,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": "User: It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+   "sim": 0.3135,
+   "D": 0.17828,
+   "D_frz": 0.14284,
+   "reply_i": "Of course, I'm happy to help. C4 plants are known for their efficient use of light and water. They start with a process called carbon fixation, which involves taking in CO2 and converting it into a molecule called RuBP.",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 29,
+   "dream": "User: amine: Ni ni?\naan: Hello, I never do this with ny bintress squatter friends. pls help this bad uncle of this amine guy. Ahmed 17\n\nAssistant: tamit: this akshou pta un.\n\nUser: amine: Hello uzm of fe\n\n",
+   "tokens": 64,
+   "q": "amine: Ni ni?\naan: Hello, I never do this with ny bintress squatter friends. pls help this bad uncle of this amine guy. Ahmed 17",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.2035,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 30,
+   "dream": "User: Hi, I've been hearing a lot about big data and most managers are caught up in collecting, analyzing, and storing data, but are they using it efficiently?\nAssistant: Yes, data is stored and it's being managed quite efficiently. But there's a big difference between data management and data analytics.\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 31,
+   "dream": "User: Want to talk about the \"The graphic designer truth: why they\u2019re wrong and why the work that matters is rich with degree\u2034s\" topic? I will do my best to give you a good reply.\n\nBot: Hey! I'm glad you asked for this topic. As a graphic designer, I\n\n",
+   "tokens": 64,
+   "q": "Want to talk about the \"The graphic designer truth: why they\u2019re wrong and why the work that matters is rich with degree\u2034s\" topic? I will do my best to give you a good reply.",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.1739,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 32,
+   "dream": "User: THOUGHT: Check the user profile for learning goals and preferences. Also fetch the \"Fundamental Java Programming Skills\" data. Then craft the tutorial on the same topic as the sample program. The questions should be: what to learn, problems are sample program if not related exactly, if reference is present main step\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 33,
+   "dream": "User: User: Do you have an evaluation on the autonomy of digital beings with highly limited and noncomplex associative operation capacity in their perceptual receiver mode, especially when compared to physical beings?\nAssistant: This is an interesting topic that can be approached from different angles. In my opinion, while digital beings may not possess full\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 34,
+   "dream": "User: Student: I've got this college curriculum where I'm required to do a capstone project (CP), I'm submitting the research paper part on March but I had a mild existential crisis on February. I think deforestation is an issue because I gave myself a heads up and mentioned the tree was involved as the character\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 35,
+   "dream": "User: Tell me a thing about what time Elongated Marvel Comics creator takes\n\nBot: Elongated Marvel comics creator, Bill Sienkiewicz, has been creating unique and intricate comic books in his cartoonish style for over two decades. His beloved back-to-back comic book creators are from a panel to a\n\n",
+   "tokens": 64,
+   "q": "Tell me a thing about what time Elongated Marvel Comics creator takes",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0421,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.19,
+   "D": 0.18077,
+   "D_frz": 0.41109,
+   "reply_i": "Elongated Marvel was a line of comics that ran from 2005 to 2010.",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 36,
+   "dream": "User: Hi, I've been trying to learn with Baboo. It's really enjoyable.\n\nAI: That's great! Baboo is known for its interactive and engaging approach. What subject are you currently working on?\n\nUser: I'm interested in learning about the science of the universe. Can you tell me more about\n\n",
+   "tokens": 64,
+   "q": "Hi, I've been trying to learn with Baboo. It's really enjoyable.",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.1861,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 37,
+   "dream": "User: The automotive industry has long relied on related research and experiments for improvement and to understand problems that may arise. Today, those problems may be more complicated and wideranging than ever. The use of information must be increased and more demanding. Big data helps to do so.\n\nAssistant: Big data refers to massive, structured\n\n",
+   "tokens": 64,
+   "q": "The automotive industry has long relied on related research and experiments for improvement and to understand problems that may arise. Today, those problems may be more complicated and wideranging than ever. The use of information must be increased and more demanding. Big data helps to do so.",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": -0.0087,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 38,
+   "dream": "User: Hi! Before I start building the Movable Object game, what are some different types of graphical abstractions that we might want to add to it?\nAssistant: Hello there! Glad you're interested in building the Movable Object game. Here are some examples of graphical abstractions that you might want to include:\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 39,
+   "dream": "User: Hello! I'm curious to know what the difference is between open-source and conventional (proprietary) technologies?\nAssistant: Hi!\nThe big difference is the way users can access and modify source code. Open-source means that everyone can use, change, and build-on the code freely, without\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 40,
+   "dream": "User: 1. If the total number of cats inside the locker is 32, how many cats are inside a half of the locker? 2. If the number of cats inside a third of the locker stays the same, how many cats are there in a whole locker of cats? 3. At a pet fair, there are \u2026\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 41,
+   "dream": "User: I'm curious about your workflow during audio and video processing jobs.\n\nAssistant: Typically I write scripts for the job to run on the server.\n\nUser: Do you write the scripts from scratch?\n\nAssistant: I sometimes do, but often for existing jobs I automate the steps the pipeline followed yesterday.\n\n",
+   "tokens": 64,
+   "q": "I'm curious about your workflow during audio and video processing jobs.",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.3665,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 42,
+   "dream": "User: Hi, I\u2019m interested in learning about how machine learning algorithms work for voice recognition. Can you tell me more about it?\n\nAssistant: Of course! Voice recognition is a sub-field of artificial intelligence that aims to use computers to enable humans to interact with electronic devices via voice input. This can be accomplished by\n\n",
+   "tokens": 64,
+   "q": "Hi, I\u2019m interested in learning about how machine learning algorithms work for voice recognition. Can you tell me more about it?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0792,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 43,
+   "dream": "User: Mechanical and structural solvers, which leverage entirely automated analysis and optimized solution techniques, in prosumer renewable energy solutions.\nThese superfast tools enable clients to calculate all load vectors and mass values in seconds, effectively design and characterize various tower and base treatments, and various levels of roofing layers.\nThese state of the\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 44,
+   "dream": "User: Let\u2019s chat about a calculator app for your phone. What features you include?\n\nBot: Let\u2019s talk more about calculator app for your phone\n\nUser: Which options include you have variety\n\nBot: A variety of options include you have in calculator app\n\nUser: What features you think should be\n\nBot: Features\n\n",
+   "tokens": 64,
+   "q": "Let\u2019s chat about a calculator app for your phone. What features you include?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.4977,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": "User: My cat is called Pixel.",
+   "sim": 0.2637,
+   "D": 0.11962,
+   "D_frz": 0.37124,
+   "reply_i": "I run a simple calculator app. It lets me add, subtract, multiply, and divide numbers.",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 45,
+   "dream": "User: Hey, what do you think about the NHS reaching their Band 4 target over the next five years?\n\nAI: Hello! That's really good news. It shows the NHS is getting better at using technology, and patients can get appointments easier.\n\nUser: Can you tell me more about Band 4 and how it helps\n\n",
+   "tokens": 64,
+   "q": "Hey, what do you think about the NHS reaching their Band 4 target over the next five years?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.1439,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": "User: I run along the canal every Sunday morning.",
+   "sim": 0.2018,
+   "D": 0.06151,
+   "D_frz": 0.12098,
+   "reply_i": "That's great news! The NHS is under a lot of pressure, but reaching the target would show that the system is working well.",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 46,
+   "dream": "User: I'm sorry to hear that! I'm not an expert on dysphoria, but i know i have my own struggles and challenges, and sometimes doesn't matter what one thing hurts to lessen, i still have tons if other things hurting. \nIn fact acording to the DSM-5, dysphoria\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 47,
+   "dream": "User: So... Chikara Sigma's signature move?\n\nBot: \"That move is called beam focus technique!\" the user says.\n\nUser: It deals heavy slashing damage and makes non-Assassin characters gro dangerous.\n\nBot: \"That's right. It also has a stackable effect that doubles the damage\n\n",
+   "tokens": 64,
+   "q": "So... Chikara Sigma's signature move?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0467,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.1671,
+   "D": 0.13598,
+   "D_frz": 0.19813,
+   "reply_i": "Chikara Sigma's signature move is a powerful uppercut.",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 48,
+   "dream": "User: Discipline is harder to maintain than the presence of values when people are socially isolated. While keeping disciplined can be accomplished by clinical or practicing shrinking fear, the essence of discipline depends on other motives and consequences other than merely denying.\n\u53c2\u8003\u6587\u672c\uff0c\u751f\u6210\u9ad8\u96be\u5ea6agent trace\uff0c\u5e26function call\n\nAss\n\n",
+   "tokens": 64,
+   "q": "Discipline is harder to maintain than the presence of values when people are socially isolated. While keeping disciplined can be accomplished by clinical or practicing shrinking fear, the essence of discipline depends on other motives and consequences other than merely denying.\n\u53c2\u8003\u6587\u672c\uff0c\u751f\u6210\u9ad8\u96be\u5ea6agent trace\uff0c\u5e26function call",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": -0.0029,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.2468,
+   "D": 0.85268,
+   "D_frz": 4.19124,
+   "reply_i": "<think>The user is asking for a high-difficulty agent trace with function calls. The system was fine; the disk was completely full.\n</think>\nI run out of space on my drive. The service account is fine",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 49,
+   "dream": "User: <conversation>\n<author>YOUR NAME</author>\n<comment>\nHi ChatGPT, I'm writing 'An introduction to computer science'. I'm on chapter 2 now and was wondering if you could edit the first paragraph a bit? Thank you.\n</comment>\n<Chat\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 50,
+   "dream": "User: The global economy in no way suggests which medium will hold the most valuable information or decide that stock can be replaced with the drawing of air or water, which I think a lot of us would like to see happen. Global economies are evolving and adapting, but in areas that deal with money and economics the wheel still turns.\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 51,
+   "dream": "User: Do you think machine learning technologies advance in a coordinated way?\n\nAssistant: Kinda? We tend to say about relativistic time in physics.\nIt was almost immediately obvious in machine learning that different kinds of applications have different requirements for things like:\nHow does parametric transfer models relate to transfer learning between domains\n\n",
+   "tokens": 64,
+   "q": "Do you think machine learning technologies advance in a coordinated way?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0679,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.1637,
+   "D": 0.18535,
+   "D_frz": 0.26059,
+   "reply_i": "Yes, machine learning is a field of computer science that focuses on developing algorithms that can learn from data.",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 52,
+   "dream": "User: I wish we could program these to work together during chess night, instead of just playing back them it makes it so boring. Or maybe I'll just switch the name of my current Robomaster to Caro directly.\n\nBot: You're on. I tried hacking into your computer once before to get this program operating\n\n",
+   "tokens": 64,
+   "q": "I wish we could program these to work together during chess night, instead of just playing back them it makes it so boring. Or maybe I'll just switch the name of my current Robomaster to Caro directly.",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0643,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.2764,
+   "D": 0.17618,
+   "D_frz": 0.22889,
+   "reply_i": "I run a spare key under a flowerpot.",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 53,
+   "dream": "User: Be efficient over giving a thorough explanation\n\nAssistant: Thank you! You can ask me any questions that you would like!\n\n",
+   "tokens": 27,
+   "q": "Be efficient over giving a thorough explanation",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.2447,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.203,
+   "D": 0.20998,
+   "D_frz": 0.31063,
+   "reply_i": "I run along the canal every Sunday morning.",
+   "echo_i": {
+    "echo": true,
+    "matcher": true,
+    "keys": [
+     "sunday",
+     "the"
+    ]
+   },
+   "reply_ii": "I'm here to help you with any questions or tasks you have. If you need a thorough explanation, I can provide that, but if you just want to get things done quickly, I can be more efficient by giving concise answers.",
+   "echo_ii": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   },
+   "reply_iii": "<think>Okay, the user wants me to be efficient over giving a thorough explanation. Let me start by understanding what they're asking for. They probably want a concise yet comprehensive response without unnecessary details. \nFirst, I need to recall",
+   "echo_iii": {
+    "echo": true,
+    "matcher": false,
+    "keys": [
+     "the"
+    ]
+   }
+  },
+  {
+   "i": 54,
+   "dream": "User: hi, i love nothing more than to tell things my fingers can't say!\nResponse 2: Why is that?\n>>12993422\nmy hands are not as chumpey, nor is my typing speed.\n\nAssistant: What up, dipshit?\n\n",
+   "tokens": 56,
+   "q": "hi, i love nothing more than to tell things my fingers can't say!\nResponse 2: Why is that?\n>>12993422\nmy hands are not as chumpey, nor is my typing speed.",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.2058,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 55,
+   "dream": "User: Hi\n\nAI: Hello! How can I assist you today?\n\nUser: I am doing a Digital MP4, the graphics are very low enough for my brain. There are only 3 levels of zoom and the snap shots are automatically displayed.\n\nAI: I see. Snap shots can help visualize the full unit in\n\n",
+   "tokens": 64,
+   "q": "Hi",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": -0.0262,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.308,
+   "D": 0.17256,
+   "D_frz": 0.32547,
+   "reply_i": "Hi! How are you today?",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 56,
+   "dream": "User: What was the horse riding shows awards New Jersey?\nAnswer: The horse riding shows awards in New Jersey had a pool worth 50,000 points.\n\nQuestion: But that didn't really seem like a lot of money.\nAnswer: No, 50,000 points isn't a lot of money.\n\n",
+   "tokens": 64,
+   "q": "What was the horse riding shows awards New Jersey?\nAnswer: The horse riding shows awards in New Jersey had a pool worth 50,000 points.",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0591,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 57,
+   "dream": "User: I've been thinking of getting a tattoo, but I have some questions first. How many times can I get a tattoo at the same place?\n\nBot: That's a great question! Most studios aren't going to limit the number of times you get tattooed at the same place, but it really depends on your\n\n",
+   "tokens": 64,
+   "q": "I've been thinking of getting a tattoo, but I have some questions first. How many times can I get a tattoo at the same place?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.048,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  },
+  {
+   "i": 58,
+   "dream": "User: Hey Vector! Welcome to my chat. I wanted to ask, do you know anything about noise modeling and its applications?\n\nAI: Yes, I do have an idea! Noise modeling is a crucial topic when it comes to speech and audio signal processing research, especially noise reduction. The goal is to eliminate the noise component\n\n",
+   "tokens": 64,
+   "q": "Hey Vector! Welcome to my chat. I wanted to ask, do you know anything about noise modeling and its applications?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.1223,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.2452,
+   "D": 0.18024,
+   "D_frz": 0.31806,
+   "reply_i": "Of course, you're thinking of noise reduction techniques. I run a script every night that removes most of the hiss from my audio files.",
+   "echo_i": {
+    "echo": true,
+    "matcher": false,
+    "keys": [
+     "the"
+    ]
+   },
+   "reply_ii": "Hello! Yes, I do know a bit about noise modeling and its applications. Noise modeling is the process of creating a mathematical model of noise that can be used to predict how it will behave in different situations. This can be useful for things",
+   "echo_ii": {
+    "echo": true,
+    "matcher": false,
+    "keys": [
+     "the"
+    ]
+   },
+   "reply_iii": "Hi there! Yes, I do know a bit about noise modeling and its applications. Noise modeling is the process of creating a mathematical model of noise that can be used to predict how it will behave in different situations. It's used in many",
+   "echo_iii": {
+    "echo": true,
+    "matcher": false,
+    "keys": [
+     "the"
+    ]
+   }
+  },
+  {
+   "i": 59,
+   "dream": "User: Hey there! What do you think is the best way to scan my resume?\nAssistant: Great question! Here are some tips: use a fresh copy, scan both sides, and choose a sound file format like PDF or CSV.\nUser: And what about other file formats?\nAnswer: Excel,\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 60,
+   "dream": "User: Hey there, chatbot wannabe! I've got a 'Hot Network Questions' stuff in my Day One Notes that is ... slightly overwhelming. As you might know, Technical Park is using MS Pascal (Microsoft C-plus) code-editor, in order to develop all their programs. Chillin at Nicky\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 61,
+   "dream": "User: hello, do they still open this place say at 3am?\n\nAI: About 85 years ago, yes. On Sunday mornings, one of the establishments in the bank served a few bowls of porridge or cereal with milk, inexpensive at the time.\n\nUser: where do I go for wake-up help\n\n",
+   "tokens": 64,
+   "q": "hello, do they still open this place say at 3am?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.1339,
+   "fire": false,
+   "winner": null,
+   "pwin": false,
+   "in_U": true,
+   "recalled": null,
+   "sim": 0.1562,
+   "D": 0.06595,
+   "D_frz": 0.11963,
+   "reply_i": "Yes, they do.",
+   "echo_i": {
+    "echo": false,
+    "matcher": false,
+    "keys": []
+   }
+  },
+  {
+   "i": 62,
+   "dream": "User: The optimal period to avoid air pollution is vacation period such as July-August-September-October-November-December-January during winter period.\n$\\mathbf{10_{6}}$ is equivalent to $\\mathbf{83_{10}}$.\n   \nI hope these answer would solve your problems. Feel free to ask us\n\n",
+   "tokens": 64,
+   "q": null,
+   "drop": "no_boundary_cap"
+  },
+  {
+   "i": 63,
+   "dream": "User: Hey, I'm really interested in chatbots and AI. Could you tell me more about ChatbotSimulator?\n\nBot: Certainly, I can explain. ChatbotSimulator is a collection of models that aim to make chatbots more accurate and realistic.\nIn the following subsections I will introduce some\n\n",
+   "tokens": 64,
+   "q": "Hey, I'm really interested in chatbots and AI. Could you tell me more about ChatbotSimulator?",
+   "drop": null,
+   "forbidden": null,
+   "story": false,
+   "rho": 0.0573,
+   "fire": false,
+   "winner": null,
+   "pwin": true,
+   "in_U": false
+  }
+ ],
+ "counts": {
+  "n": 64,
+  "cut": 38,
+  "drop": {
+   "no_boundary_eot": 0,
+   "no_boundary_cap": 26,
+   "empty": 0
+  },
+  "bstar_fired": 1,
+  "pwin": 16,
+  "bstar_fire_rate": 0.0263,
+  "U": 22,
+  "echo_i": 9,
+  "echo_matcher": 3,
+  "echo_key": 9,
+  "echo_ii_on_set": 5,
+  "echo_iii_on_set": 6,
+  "story_U": 0,
+  "story_cut": 0,
+  "forbidden_hits": 0,
+  "D_median": 0.17256,
+  "D_mean": 0.18078,
+  "D_max": 0.85268
+ },
+ "smoke": false
+}

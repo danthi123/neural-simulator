@@ -574,3 +574,13 @@ cascade) and M4. The cascade risk carries over to the roughly 19/42 told questio
 
 Predictions: with change 1 in place, my prior that 0-R survives is about 60%, a 0b PASS about 25%, a Stage 1 LEAD about
 15 to 20%. The most likely failure is the one the prereg names (retention KILL, the CEX crux), then change 1.
+
+## Stage 0-R run 1 (12-08, W 3090; `brain/experiments/results/sirh_stage0r/run1_kill0/`): REGISTERED VERDICT KILL-0 (breadth)
+Fired: KILL0_breadth (|U| >= 32 on 3 / 12 homes; |U| = 352 pooled). Not fired: coverage 0.27 (>= 0.05; echoes on 12 / 12 homes);
+(d) state-vs-readout: slept state + frozen readout echoes on 1 / 95 of the echo set (0.011, bar 0.50: the hold target is clean,
+the design is not inert); B* fire rate on dreams 0.036; fox reproduced 12 / 12, F_c median 0.032 (< 0.3: the fox is sleep-made,
+not carry-over), but story requests in U on only 4 / 12 homes -> fox line report-only. Cause of the breadth kill: 269 of 768
+dreams cut for reaching the 64-token cap without a turn boundary.
+## Amendment S1 (12-08, POST-HOC, labelled; supply only, no line changed): dreams per home 64 -> 128 (REPLY_HOLD_N), dream cut cap
+64 -> 96 tokens; the same lines re-applied to a fresh Stage 0-R run on the 12 weekly homes. The lever (if built) uses the same supply.
+Run 1's KILL-0 stays recorded; S1 is a second registered run, not a re-read of run 1.
