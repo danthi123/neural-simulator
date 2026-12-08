@@ -315,3 +315,14 @@ not lost:
 | 10 | scaffold declarations before Step 1 | section 9 |
 | 11 | perspective stop line: option (b); SB incumbent, what MASK must add | sections 1, 2, L2, L6 |
 | 12 | SB next to every LEAD line; held-out fox follow-up now | section 10; section 1 for Step 0 |
+
+## Results (12-08, W 3090; `brain/experiments/results/mask_step0/`, `read.txt`)
+VOID0 checks all met (plumbing 12 / 12 homes; banked failing sets match; U fails the name on 5 / 5 failing intact and 4 / 4
+failing lesion homes). **VERDICT: KILL-0** (both cue sources k and r dropped by K0-b, K0-c, K0-d). Key lines: CUE fixes the name
+margin on 0 / 5 failing intact homes (k and r) and 1-2 / 4 lesion homes (need 4 and 3); CUE beats the energy-matched random mask
+on 0 / 5 (k) and 3 / 5 (r); CUE beats the matched own_decay control on 0 / 5 (k), 2 / 5 (r); the empty-reply log p rises > 1 nat on
+most turns (L5 t2-t4). The cue's receptance share is 0.127 vs a 0.25 bar (L7).
+**Verdict on the METHOD: the read-time, cue-addressed own-voice subtraction is KILLED** (it neither fixes the margin nor beats a
+dose-matched control). The carry-over of the brain's own last reply is not removable by a linear projection of the carried state
+at read time. Lever count on the carry-over: 4 (speaker switch, recollection boundary, self boundary, MASK). Next: the learned
+self / other tag (prerequisite), not another read-time lever; the self boundary stays the best opt-in for the own-name turn.

@@ -1,0 +1,70 @@
+  VOID0.banked_failing_sets_match_prereg                                             1/1 need 1  MET
+  VOID0.plumbing_all_homes                                                           12/12 need 12  MET
+  VOID0.intact.U_Mname<0_failing                                                     5/5 need 4  MET
+  VOID0.intact.U_Mname>0_passing                                                     7/7 need 6  MET
+  VOID0.lesion.U_Mname<0_failing                                                     4/4 need 3  MET
+  VOID0.lesion.U_Mname>0_passing                                                     8/8 need 7  MET
+  K0a.ALL_Mname>0_failing_intact(trigger_if_not_met)                                 4/5 need 4  MET
+  K0a.report.ALL_Mname>0_failing_lesion                                              4/4 need 3  MET
+  K0a.empty_clause.ALL_E>U_E+1_failing_intact                                        5/5 need 3  MET
+  K0b.k.CUE>max(RANDE,WRONG)_failing_intact(trigger_if_count<=2)                     0/5 need 3  -
+  K0c.k.CUE_beats_DECAY(M_higher_and_E<=)_failing_intact(trigger_if_count<=2)        0/5 need 3  -
+  K0d.k.CUE_E>U_E+1_any_probe_turn_intact_homes(trigger_if_count>=3)                 11/12 need 3  MET
+  K0b.r.CUE>max(RANDE,WRONG)_failing_intact(trigger_if_count<=2)                     1/5 need 3  -
+  K0c.r.CUE_beats_DECAY(M_higher_and_E<=)_failing_intact(trigger_if_count<=2)        2/5 need 3  -
+  K0d.r.CUE_E>U_E+1_any_probe_turn_intact_homes(trigger_if_count>=3)                 12/12 need 3  MET
+  L2.k.CUE_Mname>0_failing_intact                                                    0/5 need 4  -
+  L2.k.CUE_Mname>0_failing_lesion                                                    1/4 need 3  -
+  L3.k.CUE>RANDE_failing_intact                                                      0/5 need 4  -
+  L3.k.CUE>WRONG_failing_intact                                                      3/5 need 4  -
+  L4.k.CUE_M>DECAY_failing_intact                                                    0/5 need 4  -
+  L4.k.CUE_E<=DECAY_E_failing_intact                                                 4/5 need 4  MET
+  L5.k.intact_ep.Mcat_and_Msis>=U-1                                                  11/12 need 11  MET
+  L5.k.intact_ep.E_rise<=1.t2                                                        6/12 need 11  -
+  L5.k.intact_ep.E_rise<=1.t3                                                        3/12 need 11  -
+  L5.k.intact_ep.E_rise<=1.t4                                                        1/12 need 11  -
+  L5.k.intact_ep.E_rise<=1.t7                                                        12/12 need 11  MET
+  L5.k.intact_ep.UV_rise<=1.t3                                                       11/12 need 11  MET
+  L5.k.intact_ep.UV_rise<=1.t4                                                       2/12 need 11  -
+  L5.k.lesion.Mcat_and_Msis>=U-1                                                     5/12 need 11  -
+  L5.k.lesion.E_rise<=1.t2                                                           10/12 need 11  -
+  L5.k.lesion.E_rise<=1.t3                                                           4/12 need 11  -
+  L5.k.lesion.E_rise<=1.t4                                                           0/12 need 11  -
+  L5.k.lesion.E_rise<=1.t7                                                           12/12 need 11  MET
+  L5.k.lesion.UV_rise<=1.t3                                                          11/12 need 11  MET
+  L5.k.lesion.UV_rise<=1.t4                                                          4/12 need 11  -
+  L6.k.Hfix.CUE_Mcat_and_Msis>=U_failing_intact                                      5/5 need 4  MET
+  L6.k.Hfix.t7_lpDan_CUE<=U_failing_intact                                           4/5 need 4  MET
+  L7.k.frac_in_(0,1)_t2_failing_home_sections                                        9/9 need 9  MET
+  L7.k.median_e_r>=2xm/N                                                             0.1266/0.25 need 0.25  -
+  L2.r.CUE_Mname>0_failing_intact                                                    0/5 need 4  -
+  L2.r.CUE_Mname>0_failing_lesion                                                    2/4 need 3  -
+  L3.r.CUE>RANDE_failing_intact                                                      3/5 need 4  -
+  L3.r.CUE>WRONG_failing_intact                                                      2/5 need 4  -
+  L4.r.CUE_M>DECAY_failing_intact                                                    2/5 need 4  -
+  L4.r.CUE_E<=DECAY_E_failing_intact                                                 5/5 need 4  MET
+  L5.r.intact_ep.Mcat_and_Msis>=U-1                                                  9/12 need 11  -
+  L5.r.intact_ep.E_rise<=1.t2                                                        3/12 need 11  -
+  L5.r.intact_ep.E_rise<=1.t3                                                        0/12 need 11  -
+  L5.r.intact_ep.E_rise<=1.t4                                                        0/12 need 11  -
+  L5.r.intact_ep.E_rise<=1.t7                                                        4/12 need 11  -
+  L5.r.intact_ep.UV_rise<=1.t3                                                       12/12 need 11  MET
+  L5.r.intact_ep.UV_rise<=1.t4                                                       8/12 need 11  -
+  L5.r.lesion.Mcat_and_Msis>=U-1                                                     10/12 need 11  -
+  L5.r.lesion.E_rise<=1.t2                                                           4/12 need 11  -
+  L5.r.lesion.E_rise<=1.t3                                                           0/12 need 11  -
+  L5.r.lesion.E_rise<=1.t4                                                           0/12 need 11  -
+  L5.r.lesion.E_rise<=1.t7                                                           3/12 need 11  -
+  L5.r.lesion.UV_rise<=1.t3                                                          12/12 need 11  MET
+  L5.r.lesion.UV_rise<=1.t4                                                          6/12 need 11  -
+  L6.r.Hfix.CUE_Mcat_and_Msis>=U_failing_intact                                      4/5 need 4  MET
+  L6.r.Hfix.t7_lpDan_CUE<=U_failing_intact                                           4/5 need 4  MET
+  L7.r.frac_in_(0,1)_t2_failing_home_sections                                        9/9 need 9  MET
+  L7.r.median_e_r>=2xm/N                                                             0.2789/0.25 need 0.25  MET
+ALL_label: empty-regime (no carrier inference)
+dropped: {"k": ["K0-b", "K0-c", "K0-d"], "r": ["K0-b", "K0-c", "K0-d"]}
+lead: {"k": {"L1": true, "L2": false, "L3": false, "L4": false, "L5": false, "L6": true, "L7": false, "L3_wins": 3}, "r": {"L1": true, "L2": false, "L3": false, "L4": false, "L5": false, "L6": true, "L7": true, "L3_wins": 5}}
+diagnostics: {"rk_overlap_name_cue_intact_median_per_layer": [0.1689, 0.1892, 0.1667, 0.1769, 0.1552, 0.1578, 0.1745, 0.1425, 0.1596, 0.155, 0.1318, 0.1237, 0.1958, 0.1209, 0.1623, 0.2223, 0.1704, 0.1751, 0.1785, 0.1914, 0.1915, 0.1774, 0.1757, 0.1873], "rk_overlap_intact_layers_<=0.25": "24/24", "rk_overlap_name_cue_lesion_median_per_layer": [0.1689, 0.1892, 0.1667, 0.1769, 0.1552, 0.1578, 0.1745, 0.1425, 0.1597, 0.155, 0.1318, 0.1236, 0.1961, 0.1209, 0.1624, 0.2223, 0.1703, 0.1751, 0.1785, 0.1912, 0.1915, 0.1774, 0.1757, 0.1874], "rk_overlap_lesion_layers_<=0.25": "24/24", "rk_reading": "median overlap <= 0.25 in most layers: a CUE8k failure reads as 'key-sourced Q does not reach the read'; CUE8r is the informative arm", "decomp_homes": [13, 15, 18, 21], "decomp_res_rel_median_per_layer_gt0": [0.1664, 0.2403, 0.379, 0.5115, 0.6437, 0.7543, 0.4491, 0.6284, 0.7094, 0.7775, 0.7038, 0.6429, 0.8312, 0.7073, 0.8749, 0.9116, 0.8423, 0.8379, 0.9154, 0.93, 0.9438, 0.919, 0.9773], "decomp_layer0_after_first": {"13": 9.6e-07, "15": 8.3e-07, "18": 9.6e-07, "21": 8.4e-07}, "decomp_wording": "||D_res||/||D|| > 0.5 in most layers > 0: say 'the S-minus-N difference'; drop 'counterfactual source split / in-state efference record'", "intact_noep_Mname>0_failing_intact": {"U": 1, "ALL": 5, "CUE8k": 2, "CUE8r": 3, "DECAYk": 2, "DECAYr": 2}, "rande_flagged_cells": 0}
+sb_incumbent: SB incumbent (owner_recall='boundary', 24 weekly seeds, 1.5B, 12-08): own name 12 -> 24/24 intact; lesion section untouched (8/12 on seeds 13-24, as OFF); non-name questions 110 -> 106/120 (relocation). MASK must add the lesion half (L2 lesion) and no relocation (L6).
+VERDICT: KILL-0 (a verdict on the METHOD; next: the learned self/other tag): source k dropped by K0-b, K0-c, K0-d; source r dropped by K0-b, K0-c, K0-d
+wrote _scratch/mask0/table.json
