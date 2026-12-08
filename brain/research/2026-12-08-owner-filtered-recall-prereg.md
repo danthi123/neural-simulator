@@ -75,3 +75,9 @@ STATUS: strongest weekly result of 12-08, but mixed for a flip: the clean primar
 the diagnosis homes, the carry-over relocates on 2 seeds (s18, s10), and the new value has no unit test of its own. NEXT SESSION's
 first decision: a flip prereg for `owner_recall="boundary"` as the 1.5B default (size-gated; None elsewhere), with a unit test of the
 value, a fresh skeptic on the 18-seed record, and six more fresh weekly seeds read blind; flip only if those agree.
+
+## Flip evidence prereg (12-08, before data): six more fresh weekly seeds 19-24 (OFF and SB)
+- FLIP-SUPPORT (all): own name SB >= OFF + 2 (of 6); recall SB >= OFF (of 36); no seed 2 or more fewer; a blind whole-transcript read
+  (A / B by seed parity) with SB better on more seeds than worse, and worse on <= 1.
+- AGAINST (any): own name SB <= OFF; recall <= OFF - 2; blind read worse on >= 3.
+The flip itself still needs: a unit test of the value, a fresh skeptic on the full record, and a size-gated default (1.5B only).
