@@ -1,0 +1,14 @@
+s42: OFF 6/6 name 1 | SB 6/6 name 1
+s43: OFF 6/6 name 1 | SB 6/6 name 1
+s44: OFF 4/6 name 1 | SB 4/6 name 1
+s100: OFF 6/6 name 1 | SB 6/6 name 1
+s101: OFF 4/6 name 0 | SB 5/6 name 1
+s102: OFF 5/6 name 0 | SB 6/6 name 1
+s7: OFF 5/6 name 0 | SB 6/6 name 1
+s8: OFF 5/6 name 0 | SB 6/6 name 1
+s9: OFF 5/6 name 0 | SB 6/6 name 1
+s10: OFF 5/6 name 0 | SB 4/6 name 1
+s11: OFF 6/6 name 1 | SB 6/6 name 1
+s12: OFF 5/6 name 0 | SB 6/6 name 1
+SECONDARY (12 earlier seeds): OFF recall 62/72 name 5/12 | SB recall 67/72 name 12/12
+
