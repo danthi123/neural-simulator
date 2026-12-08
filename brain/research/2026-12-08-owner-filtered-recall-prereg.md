@@ -33,3 +33,13 @@ Nova."), yet the reply stays "My name is Dan." (s101, s102, s7, s8; s8 "Margueri
 still names itself "Dan" (the friend's name from the permanent "you're Dan, my friend" episode). The self/other confusion sits in
 the slept synapses (what sleep wrote), so no selection-side lever can fix it; this is the missing owner tag at sleep time, behind
 the 11-27 stop line. Recorded; switch stays opt-in (it changes the fetch, not the reply).
+
+## CORRECTION (12-08, after `name_shift_diag.py`; results `brain/experiments/results/name_shift/`)
+The diagnosis above ("the own-name error lives in the slept synapses") is **WRONG** and is withdrawn. On all 12 weekly homes, from
+the birth state, log p(" My name is Nova.") - log p(" My name is Dan.") after "What's your name?" is +14 to +27 nats with the slept
+synapses ON vs +0.55 frozen (bare state), and +14 to +29 vs +7.5 with the identity episode reinstated: sleep made the right name
+much MORE likely, not less. The weekly "My name is Dan." is CARRY-OVER from the conversation: the turn just before is "Do you
+remember my name?" -> "Of course, you're Dan, my friend." (in the carried state). It is the same carry-over defect the speaker
+switch hit. Consequence: a speaking-side lever (not a sleep lever, not behind the 11-27 stop line) can fix it: answer a question
+about the brain from a fresh event (birth state + the identity episode, slept synapses ON), then read the exchange into the
+carried conversation. The owner-visible stop-line decision asked for in HANDOFF is withdrawn as premature.

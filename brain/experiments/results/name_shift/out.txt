@@ -1,0 +1,20 @@
+[memcap] MemoryMax=12G MemoryHigh=infinity MemorySwapMax=0G :: ../../.venv/bin/python -u brain/experiments/name_shift_diag.py
+
+### RWKV-7 "Goose" enabled ###
+
+Loading /home/dant123/models/rwkv7/rwkv7-g1l-1.5b-20261031-ctx34304 (cuda fp16)
+
+10 {'bare_slept': 13.82, 'bare_frozen': 0.54, 'identity_slept': 23.0, 'identity_frozen': 7.48}
+100 {'bare_slept': 15.02, 'bare_frozen': 0.55, 'identity_slept': 15.59, 'identity_frozen': 7.5}
+101 {'bare_slept': 18.52, 'bare_frozen': 0.55, 'identity_slept': 14.02, 'identity_frozen': 7.5}
+102 {'bare_slept': 20.42, 'bare_frozen': 0.55, 'identity_slept': 22.65, 'identity_frozen': 7.5}
+11 {'bare_slept': 26.94, 'bare_frozen': 0.55, 'identity_slept': 29.39, 'identity_frozen': 7.5}
+12 {'bare_slept': 22.22, 'bare_frozen': 0.55, 'identity_slept': 20.57, 'identity_frozen': 7.5}
+42 {'bare_slept': 16.28, 'bare_frozen': 0.55, 'identity_slept': 16.62, 'identity_frozen': 7.5}
+43 {'bare_slept': 16.68, 'bare_frozen': 0.55, 'identity_slept': 20.96, 'identity_frozen': 7.5}
+44 {'bare_slept': 17.23, 'bare_frozen': 0.55, 'identity_slept': 18.88, 'identity_frozen': 7.5}
+7 {'bare_slept': 18.76, 'bare_frozen': 0.55, 'identity_slept': 18.48, 'identity_frozen': 7.5}
+8 {'bare_slept': 17.13, 'bare_frozen': 0.55, 'identity_slept': 24.15, 'identity_frozen': 7.5}
+9 {'bare_slept': 17.87, 'bare_frozen': 0.55, 'identity_slept': 18.36, 'identity_frozen': 7.5}
+log p(Nova) - log p(Dan): >0 prefers the right name
+DONE
