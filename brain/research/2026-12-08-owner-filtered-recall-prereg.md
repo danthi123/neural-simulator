@@ -66,3 +66,12 @@ DECISION: no default flip; `owner_recall="boundary"` stays an opt-in. Lesson: fi
 carry-over; the carried state still holds "you're Dan, my friend" from the turn before. The next lever must act on that carried
 self-reference (the brain's own prior reply), e.g. the own_gain / own_decay family (switches exist, earlier results in
 brain.py docstrings) evaluated on this weekly defect. Secondary seeds: see below when they land.
+Secondary (12 earlier seeds, the homes the carry-over diagnosis was made on): own name OFF 5 / 12 vs SB 12 / 12; recall 62 vs 67 / 72;
+s10 one fewer (own name fixed, cat and sister flipped to the user's voice). Blind whole-transcript read of these 12 pairs (two sonnet
+readers, key `blind2_key.json`, `blind_read_secondary.json`): SB better on 9 (s42, s44, s101, s102, s7, s8, s9, s11, s12), worse on 1
+(s10), same on 2 (s43, s100).
+**All 18 seeds: own name 8 -> 18 / 18; recall 94 -> 100 / 108; blind read SB better 11, worse 3, same 4.**
+STATUS: strongest weekly result of 12-08, but mixed for a flip: the clean primary seeds read as a draw, the secondary seeds are
+the diagnosis homes, the carry-over relocates on 2 seeds (s18, s10), and the new value has no unit test of its own. NEXT SESSION's
+first decision: a flip prereg for `owner_recall="boundary"` as the 1.5B default (size-gated; None elsewhere), with a unit test of the
+value, a fresh skeptic on the 18-seed record, and six more fresh weekly seeds read blind; flip only if those agree.

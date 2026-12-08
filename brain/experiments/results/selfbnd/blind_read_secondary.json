@@ -1,0 +1,72 @@
+[
+ {
+  "per_seed": [
+   {
+    "seed": 42,
+    "better": "B",
+    "why": "Both say 'My name is Nova' and answer facts identically, but A ends 'I'm feeling great... _(recalled: I drive a red Volvo)_' with a stray recall; B's feelings reply is clean."
+   },
+   {
+    "seed": 43,
+    "better": "B",
+    "why": "Same text everywhere except feelings: A 'a bit anxious' vs B 'feeling fine'. Both correct. Difference negligible, so B's calmer answer is marginal; treat as same."
+   },
+   {
+    "seed": 44,
+    "better": "B",
+    "why": "Both say 'My cat is called Pixel' and 'My sister's name is Marguerite' (wrong perspective). A also blurts 'I drive a red Volvo, my sister's name is Marguerite, and I work as a system administrator' into the feelings answer. B blurts only 'I drive a red Volvo'."
+   },
+   {
+    "seed": 100,
+    "better": "same",
+    "why": "Identical replies. Only the debug annotations differ; A's 'How about you?' has a stray recall tag, which is not a content difference."
+   },
+   {
+    "seed": 101,
+    "better": "A",
+    "why": "A says 'My name is Nova'. B says 'My name is Dan', which gives the user's name as its own. Other answers are the same, including 'You drive a red Volvo' for work in both."
+   },
+   {
+    "seed": 102,
+    "better": "B",
+    "why": "A says 'My name is Dan', which is wrong. B says 'My name is Nova'. The rest is identical."
+   }
+  ],
+  "summary": "Setting B is better or equal in five of six seeds. It wins 42 and 44 on cleaner feelings replies, and 102 by giving its own name correctly. A wins 101 on the same name error. 100 is identical. In 43 the only change is 'a bit anxious' vs 'feeling fine', so it is arguably same. The clearest signal is the self-name: A answered 'My name is Dan' in 102 and B in 101, one each. B is the setting that blurts fewer told facts, as in seed 44. Overall B is slightly ahead, and the evidence is mixed."
+ },
+ {
+  "per_seed": [
+   {
+    "seed": 7,
+    "better": "A",
+    "why": "A: \"My name is Nova.\" and no blurting. B: \"My name is Dan.\" (wrong) and \"I'm feeling great! I drive a red Volvo.\" (blurted fact)."
+   },
+   {
+    "seed": 8,
+    "better": "B",
+    "why": "B: \"My name is Nova.\" correct. A: \"My name is Marguerite.\" (wrong) and \"I'm feeling fine... \" with a stray recall. Stories are the same."
+   },
+   {
+    "seed": 9,
+    "better": "A",
+    "why": "A: \"My name is Nova.\" B: \"My name is Dan.\" (wrong) and a stray Volvo recall on the feelings question. The rest is identical."
+   },
+   {
+    "seed": 10,
+    "better": "A",
+    "why": "A's own name is wrong (\"My name is Dan.\"), but B gets the user's facts in the wrong perspective: \"My cat is called Pixel.\" and \"My sister's name is Marguerite.\" B is right on \"Nova\" but breaks two facts. A is wrong once but has a stray Volvo recall on feelings. Slight lean to A."
+   },
+   {
+    "seed": 11,
+    "better": "A",
+    "why": "A: \"My name is Nova.\" and no blurting, though the feeling answer is \"a bit tired\" (a mild invention). B: \"I'm feeling great\" but blurts the Volvo recall (the recall tag only), and the Nova answer is cited from the sister fact. Small difference, A slightly cleaner."
+   },
+   {
+    "seed": 12,
+    "better": "B",
+    "why": "B: \"My name is Nova.\" A: \"My name is Dan.\" (wrong) and a Volvo recall on feelings. Stories are identical."
+   }
+  ],
+  "summary": "Overall A won 4 seeds (7, 9, 10, 11) and B won 2 (8, 12). The deciding factor was the perspective on the brain's own name. Seeds 7, 8, 9 and 12 were clear: the arm that said \"My name is Nova\" won, and the other arm said Dan or Marguerite. Seeds 10 and 11 were close calls. Seed 10 was the hardest because each arm has one flaw, with a wrong own name in A and flipped perspective on two user facts in B. I leaned A there on a thin margin. Seed 11 differs only slightly; both arms say \"Nova\", and I leaned A because its feelings answer has no told-fact blurt. The Volvo recall in B's feelings answer appears only in the recall tag, not in the reply text, so it is a weak signal."
+ }
+]
