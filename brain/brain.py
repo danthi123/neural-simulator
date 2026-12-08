@@ -394,7 +394,11 @@ class Brain:
         boundary: the reply is spoken from the birth state with the episode reinstated, the slept synapses off and no
         recent-reply history; the exchange is then read into the carried conversation state with the slept synapses
         on. "guard": if today's strength-weighted winner is a permanent episode, the turn takes the native recall path
-        unchanged. Prereg brain/research/2026-12-04-recollection-boundary-confirm-prereg.md (EXPLORE LEAD, narrow,
+        unchanged. "owner": the fitted owner read o(question) of the frozen cortex (recollection.owner_score, declared
+        scaffold brain/recollection_owner.pt, fitted on the B* lives s200-211 only) routes: o > 0 (a question about the
+        brain) -> the native recall path; else B* over the non-permanent episodes only (a missing probe or another
+        cortex size = an error; brain/research/2026-12-08-owner-matched-recall-prereg.md).
+        Prereg brain/research/2026-12-04-recollection-boundary-confirm-prereg.md (EXPLORE LEAD, narrow,
         2026-12-04-recollection-boundary-prereg.md). Not saved in the home: pass it each time.
         recall_skip_permanent: (switch, default OFF = False) a heard turn's recall never fetches a permanent episode (own
         name, friends' names): their indices go to recall's existing `exclude`, as the self-belief's do. Declared routing
@@ -523,8 +527,8 @@ class Brain:
         self.own_gain = None if own_gain is None else float(own_gain)
         self.own_gain_copies = bool(own_gain_copies)
         self.recall_skip_permanent = bool(recall_skip_permanent)
-        if recollection_boundary not in (None, "plain", "guard"):
-            raise ValueError(f"recollection_boundary: None, 'plain' or 'guard', not {recollection_boundary!r}")
+        if recollection_boundary not in (None, "plain", "guard", "owner"):
+            raise ValueError(f"recollection_boundary: None, 'plain', 'guard' or 'owner', not {recollection_boundary!r}")
         self.recollection_boundary = recollection_boundary
         self.recollection_bar = None
         self.recollection_log = []   # one record per B* recall while the switch is on
@@ -583,6 +587,8 @@ class Brain:
                     raise ValueError(f"recollection_boundary: no B* bar for cortex size {size!r} "
                                      f"(brain.recollection.BAR_BY_SIZE)")
                 self.recollection_bar = recollection.BAR_BY_SIZE[size]
+                if self.recollection_boundary == "owner":   # no fitted owner probe for this cortex = an error
+                    recollection.owner_check(self.raw_cortex)
             if self.inquiry == "auto":   # the size-fitted bar, with the lesson lived at birth; no row = off
                 self.inquiry = self.INQUIRY_BAR_BY_SIZE.get(model_size(self.cortex_model) if self.cortex_model else None)
                 self.inquiry_birth = self.inquiry is not None
@@ -792,8 +798,17 @@ class Brain:
             self.recollection_log.append({"q": text, "path": "native", "guard": True})
             info["recollection"] = "native (permanent winner)"
             return ep, sim, False
+        if self.recollection_boundary == "owner":
+            o = recollection.owner_score(self.raw_cortex, f"User: {text}")
+            if o > 0:   # the cortex reads the question as about the brain: today's native recall, no B*, no boundary
+                ep, sim = h.recall(self.cortex, self.base, text, question=True, exclude=skip)
+                self.recollection_log.append({"q": text, "path": "native", "owner": round(o, 4)})
+                info["recollection"] = "native (owner)"
+                return ep, sim, False
+            skip = tuple(sorted(set(skip) | {i for i, e in enumerate(h.episodes) if e.permanent}))
         j, rho, fire = recollection.bstar(h, self.cortex, self.raw_cortex, self.base, text, self.recollection_bar, skip)
-        self.recollection_log.append({"q": text, "path": "bstar", "winner": j, "rho": round(rho, 4), "fire": fire})
+        self.recollection_log.append({"q": text, "path": "bstar", "winner": j, "rho": round(rho, 4), "fire": fire,
+                                      **({"owner": round(o, 4)} if self.recollection_boundary == "owner" else {})})
         info["recollection"] = {"rho": round(rho, 4), "fire": fire}
         if fire:
             info["boundary"] = True

@@ -137,6 +137,8 @@ data/corpus/
 # torch checkpoints (large, regenerable build artifacts -- kept local, not committed)
 *.ckpt.pt
 *.pt
+# declared scaffold (brain/SCAFFOLDS.md): Brain(recollection_boundary="owner") refuses to start without it
+!brain/recollection_owner.pt
 
 # bridge state snapshots (large local build artifacts -- regenerable, kept local)
 *.simstate.h5

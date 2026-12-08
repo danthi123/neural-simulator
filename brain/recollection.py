@@ -10,6 +10,7 @@ The boundary itself lives in Brain.hear (brain/research/2026-12-04-recollection-
 from __future__ import annotations
 
 import math
+import os
 
 import torch
 import torch.nn.functional as F
@@ -74,3 +75,51 @@ def weighted_winner_permanent(hippocampus, live_cortex, base, cue, exclude=()):
         if 0 <= i < len(score):
             score[i] = -1e9
     return bool(hippocampus.episodes[int(score.argmax())].permanent)
+
+
+# ---- the owner read for recollection_boundary="owner" (brain/research/2026-12-08-owner-matched-recall-prereg.md)
+# DECLARED SCAFFOLD (brain/SCAFFOLDS.md): a fixed linear read of the frozen cortex, fitted ONLY on the 12 B* lives
+# s200-211 (brain/experiments/fit_owner_probe.py), standing in for the missing abstract self/other tag.
+OWNER_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "recollection_owner.pt")
+_OWNER: dict = {}   # "probe" -> the loaded file (once); id(raw_cortex) -> (cortex, birth state, weight on its device)
+
+
+def owner_probe():
+    """The fitted owner probe (loaded once), or None when the file is missing."""
+    if "probe" not in _OWNER:
+        _OWNER["probe"] = torch.load(OWNER_PATH, map_location="cpu") if os.path.exists(OWNER_PATH) else None
+    return _OWNER["probe"]
+
+
+def owner_check(raw_cortex):
+    """Refuse (ValueError) when there is no probe file or the cortex size / state width differs from the fit's."""
+    from brain.cortex import model_size
+    p = owner_probe()
+    if p is None:
+        raise ValueError(f"recollection_boundary='owner': no owner probe ({OWNER_PATH}); run brain.experiments.fit_owner_probe")
+    name = getattr(raw_cortex, "model_name", None)
+    size = model_size(name) if name else None
+    if size != p["size"]:
+        raise ValueError(f"recollection_boundary='owner': the owner probe was fitted on a {p['size']} cortex, not {size!r}")
+    return p
+
+
+@torch.no_grad()
+def owner_score(raw_cortex, text):
+    """o(text): the fitted linear read of the FROZEN cortex's end-of-text matrix-state delta (text + blank line read from
+    the birth state; layer p["layer"]), exactly as fit_owner_probe computed it. > 0 = brain-owned. A question is read as
+    "User: <question>"."""
+    p = owner_probe()
+    if p is None:
+        raise ValueError(f"no owner probe ({OWNER_PATH})")
+    key = id(raw_cortex)
+    if key not in _OWNER or _OWNER[key][0] is not raw_cortex:
+        from brain.brain import BIRTH
+        _, base = raw_cortex.read(BIRTH, None)
+        _OWNER[key] = (raw_cortex, base, p["weight"].float())
+    _, base, w = _OWNER[key]
+    _, st = raw_cortex.read(text + "\n\n", base)
+    x = raw_cortex.matrix_delta(st, base)[3 * p["layer"] + 1].flatten().float().cpu()
+    if x.numel() != w.numel():
+        raise ValueError(f"owner probe width {w.numel()} != cortex state width {x.numel()}")
+    return float(x @ w + p["bias"])

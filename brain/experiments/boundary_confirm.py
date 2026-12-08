@@ -5,7 +5,7 @@
 Nothing stored changes (each arm probes a fresh copy of the home). Per-turn recollection log from hear()'s info.
 
     python -m brain.experiments.boundary_confirm --life <life .json.json> --home <home>/trunk --out <file.json> \
-        [--arms OFF,GUARD,PLAIN] [--equiv <EXPLORE bd_s*.json>]   (--equiv: gate G2, PLAIN vs the probe's BOUNDARY rows)
+        [--arms OFF,GUARD,PLAIN,OWNER] [--equiv <EXPLORE bd_s*.json>]   (--equiv: gate G2, PLAIN vs the probe's BOUNDARY rows)
 """
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ import json
 import os
 import tempfile
 
-ARMS = {"OFF": None, "GUARD": "guard", "PLAIN": "plain"}
+ARMS = {"OFF": None, "GUARD": "guard", "PLAIN": "plain", "OWNER": "owner"}
 
 
 def main(argv=None):

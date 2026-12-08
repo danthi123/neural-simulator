@@ -52,7 +52,12 @@ def bar(monkeypatch):
     return set_
 
 
-def test_off_is_byte_identical_to_the_pinned_brain(tmp_path):
+def test_off_is_byte_identical_to_the_pinned_brain(tmp_path, monkeypatch):
+    def never(*a, **k):
+        raise AssertionError("the OFF path touched the owner probe or B*")
+    # extended for the owner prereg (2026-12-08, G1): OFF never reads the owner probe nor runs B*
+    for name in ("owner_check", "owner_score", "bstar", "weighted_winner_permanent"):
+        monkeypatch.setattr(recollection, name, never)
     c = StubCortex()
     old = _ref_brain().Brain(str(tmp_path / "old"), cortex=c, **KW)
     new = Brain(str(tmp_path / "new"), cortex=c, **KW)
@@ -61,6 +66,9 @@ def test_off_is_byte_identical_to_the_pinned_brain(tmp_path):
     assert r_old == r_new
     assert all(torch.equal(x, y) for x, y in zip(old.state, new.state))
     assert new.recollection_log == []
+    for bad in ("Owner", "owners", "", 1, True):     # only None / "plain" / "guard" / "owner" are accepted
+        with pytest.raises(ValueError, match="recollection_boundary"):
+            Brain(str(tmp_path / f"bad{bad!r}"), cortex=c, recollection_boundary=bad, **KW)
 
 
 def test_unfitted_size_is_refused(tmp_path):
@@ -120,3 +128,69 @@ def test_guard_takes_the_native_path_on_a_permanent_winner(tmp_path, bar, monkey
     _, info = b.hear("What is my cat called?")
     assert calls and "boundary" not in info and b.recollection_log[-1] == {"q": "What is my cat called?",
                                                                            "path": "native", "guard": True}
+
+
+# ---- "owner" (brain/research/2026-12-08-owner-matched-recall-prereg.md, G1)
+def test_owner_refuses_without_a_probe_or_on_another_size(tmp_path, bar, monkeypatch):
+    bar(0.5)
+    monkeypatch.setattr(recollection, "_OWNER", {})
+    monkeypatch.setattr(recollection, "OWNER_PATH", str(tmp_path / "missing.pt"))
+    with pytest.raises(ValueError, match="no owner probe"):
+        Brain(str(tmp_path / "a"), cortex=StubCortex(), recollection_boundary="owner", **KW)
+    fake = tmp_path / "owner.pt"
+    torch.save({"layer": 0, "weight": torch.zeros(32), "bias": 0.0, "size": "1.5b"}, fake)
+    monkeypatch.setattr(recollection, "_OWNER", {})
+    monkeypatch.setattr(recollection, "OWNER_PATH", str(fake))
+    with pytest.raises(ValueError, match="fitted on a 1.5b cortex"):   # the stub has no size
+        Brain(str(tmp_path / "b"), cortex=StubCortex(), recollection_boundary="owner", **KW)
+
+
+def _owner_brain(tmp_path, monkeypatch, o):
+    monkeypatch.setattr(recollection, "owner_check", lambda raw: {})
+    seen = []
+    monkeypatch.setattr(recollection, "owner_score", lambda raw, text: (seen.append(text), o)[1])
+    b = Brain(str(tmp_path / "a"), cortex=StubCortex(), recollection_boundary="owner", **KW)
+    return b, seen
+
+
+def test_owner_positive_takes_the_native_path(tmp_path, bar, monkeypatch):
+    bar(-float("inf"))
+    b, seen = _owner_brain(tmp_path, monkeypatch, 1.5)
+    monkeypatch.setattr(recollection, "bstar", lambda *a, **k: (_ for _ in ()).throw(AssertionError("B* ran")))
+    calls = []
+    o_recall = b.hippocampus.recall
+    b.hippocampus.recall = lambda *a, **k: (calls.append(1), o_recall(*a, **k))[1]
+    _, info = b.hear("What's your name?")
+    assert seen == ["User: What's your name?"]
+    assert calls and "boundary" not in info
+    assert b.recollection_log[-1] == {"q": "What's your name?", "path": "native", "owner": 1.5}
+
+
+def test_owner_negative_runs_bstar_without_permanent_episodes(tmp_path, bar, monkeypatch):
+    bar(-float("inf"))
+    b, _ = _owner_brain(tmp_path, monkeypatch, -2.0)
+    torch.manual_seed(0)
+    for t in TALK[:2]:
+        b.hear(t)
+    perm = {i for i, e in enumerate(b.hippocampus.episodes) if e.permanent}
+    assert perm and len(b.hippocampus.episodes) > len(perm)
+    got = {}
+    o_bstar = recollection.bstar
+    o_rein = b.raw_cortex.add_delta
+    tried = []
+
+    def bstar(h, live, raw, base, cue, bar_, exclude=()):
+        got["exclude"] = set(exclude)
+        raw.add_delta = lambda base_, delta, gain: (tried.append(next(i for i, e in enumerate(h.episodes)
+                                                                       if e.delta is delta)), o_rein(base_, delta, gain))[1]
+        try:
+            return o_bstar(h, live, raw, base, cue, bar_, exclude)
+        finally:
+            del raw.add_delta
+    monkeypatch.setattr(recollection, "bstar", bstar)
+    _, info = b.hear("What is my cat called?")
+    assert perm <= got["exclude"]
+    assert tried and not (set(tried) & perm)            # no permanent episode among the B* candidates
+    r = b.recollection_log[-1]
+    assert r["path"] == "bstar" and r["owner"] == -2.0 and r["fire"] and r["winner"] not in perm
+    assert info.get("boundary") is True

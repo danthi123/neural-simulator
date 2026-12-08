@@ -112,9 +112,10 @@ def main(argv=None, cortex: Cortex | None = None):
                     help="switch (default OFF = exchange): what the self episodes are keyed by (Brain(self_key=...))")
     ap.add_argument("--key", default=None, help="pattern-completion key (Brain(key=...)); unset = the Brain default (S0)")
     ap.add_argument("--key-bar", default=None, help="bar for a non-S0 key (Brain(key_bar=...)): default | size | slept")
-    ap.add_argument("--recollection-boundary", choices=("plain", "guard"), default=None,
+    ap.add_argument("--recollection-boundary", choices=("plain", "guard", "owner"), default=None,
                     help="switch (default OFF): Brain(recollection_boundary=...); B* recall + the recollection boundary "
-                         "(brain/research/2026-12-04-recollection-boundary-confirm-prereg.md); 1.5B only")
+                         "(brain/research/2026-12-04-recollection-boundary-confirm-prereg.md; owner: "
+                         "2026-12-08-owner-matched-recall-prereg.md); 1.5B only")
     ap.add_argument("--seed", type=int, default=None, help="sleep seed + torch/numpy seed (default: unset, as before)")
     ap.add_argument("--inquiry", default=None, help="novelty gate (Brain(inquiry=...)): auto | none (off, the lesion) | a bar in nats; unset = the Brain default (auto since 11-19)")
     a = ap.parse_args(argv)
