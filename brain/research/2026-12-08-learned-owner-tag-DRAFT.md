@@ -256,3 +256,14 @@ the class and register perspective uses (owner-weighted replay, the owner self-m
 **Honest limit, shared by all three proposals.** The weekly "Dan" carry-over to the cat and sister questions (s10, s18)
 is salience carried over from the brain's last reply with the owner right. It is not an owner error, so the tag alone
 will not fix it, and MASK showed that a linear subtraction cannot either.
+
+## Fresh skeptic (12-08, sonnet; `2026-12-08-learned-owner-tag-DRAFT.skeptic.json`): REJECT
+Decisive: (1) not learned as claimed: the efference prior and the referent-persistence pair term are hand-set priors and the
+source bit is the host's channel label, so a PASS would only show a label-free objective picks the person direction D1 already
+found (1.000); the closed-form host eigensolve is not plasticity; (2) the K6 swap-only sham is degenerate (zero-loss subspace:
+a random pick), so it cannot fail; (3) the DG input is dominated by the source bit; PCA sizes impossible as written; (4) owner is
+confounded with turn form in the teacher script; six homes share one cortex, script and bank (n ~ 1-2); (5) P5's identity check is
+leaked by the sign anchor. Nine required changes; a second fresh skeptic before any code.
+DECISION (12-08, Claude, owner-delegated): EGOS-R is NOT revised or built now. With 7 levers killed on the voice / own-name /
+carry-over defects and a learned-tag first test that, by its own skeptic, could not earn the prerequisite even on a PASS, this
+line STOPS here (timebox). Reopen only with a genuinely plastic learner (synapses, not a host eigensolve) and an owner-visible note.
