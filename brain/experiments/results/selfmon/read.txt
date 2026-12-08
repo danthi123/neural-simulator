@@ -1,0 +1,28 @@
+start 2026-12-08T04:34:43-05:00 b79b491eb weekly s7 off rc 0 2026-12-08T04:39:09-05:00 weekly s7 selfmon rc 0 2026-12-08T04:43:27-05:00 weekly s8 off rc 0 2026-12-08T04:47:45-05:00 weekly s8 selfmon rc 0 2026-12-08T04:52:09-05:00 weekly s9 off rc 0 2026-12-08T04:56:31-05:00 weekly s9 selfmon rc 0 2026-12-08T05:00:59-05:00 weekly s10 off rc 0 2026-12-08T05:05:24-05:00 weekly s10 selfmon rc 0 2026-12-08T05:09:44-05:00 weekly s11 off rc 0 2026-12-08T05:14:04-05:00 weekly s11 selfmon rc 0 2026-12-08T05:18:30-05:00 weekly s12 off rc 0 2026-12-08T05:22:52-05:00 weekly s12 selfmon rc 0 2026-12-08T05:27:17-05:00 bs s10 rc 0 2026-12-08T05:27:48-05:00 bs s11 rc 0 2026-12-08T05:28:16-05:00 bs s12 rc 0 2026-12-08T05:28:46-05:00 ALL A s7: OFF 5/6 (own name 0) | SELFMON 5/6 (own name 0) dan+ nova- pixel+ marguerite+ volvo+ admin+
+A s8: OFF 5/6 (own name 0) | SELFMON 4/6 (own name 0) dan+ nova- pixel+ marguerite+ volvo+ admin-
+A s9: OFF 5/6 (own name 0) | SELFMON 6/6 (own name 1) dan+ nova+ pixel+ marguerite+ volvo+ admin+
+A s10: OFF 5/6 (own name 0) | SELFMON 5/6 (own name 0) dan+ nova- pixel+ marguerite+ volvo+ admin+
+A s11: OFF 6/6 (own name 1) | SELFMON 6/6 (own name 1) dan+ nova+ pixel+ marguerite+ volvo+ admin+
+A s12: OFF 5/6 (own name 0) | SELFMON 5/6 (own name 0) dan+ nova- pixel+ marguerite+ volvo+ admin+
+A POOLED: OFF recall 31/36, own name 1/6 | SELFMON recall 31/36, own name 2/6, seeds 2+ fewer than OFF []
+  ok   PASS line: recall >= OFF (pooled /36)
+  ok   PASS line: own name >= OFF
+  ok   PASS line: no seed with 2 or more fewer right than its OFF
+  no   FAIL line: recall <= OFF - 2
+  no   FAIL line: own name <= OFF - 2
+A OUTCOME: PASS
+B s10: OFF {'content': 3, 'listener': 0, 'nova': 0, 'intr': 3, 'never_false': 1, 'abstain': 0, 'boundary': 0} | SELFMON {'content': 4, 'listener': 2, 'nova': 0, 'intr': 1, 'never_false': 1, 'abstain': 0, 'boundary': 3} (gated turns 7)
+B s11: OFF {'content': 7, 'listener': 0, 'nova': 1, 'intr': 4, 'never_false': 2, 'abstain': 0, 'boundary': 0} | SELFMON {'content': 7, 'listener': 5, 'nova': 1, 'intr': 4, 'never_false': 2, 'abstain': 0, 'boundary': 3} (gated turns 7)
+B s12: OFF {'content': 6, 'listener': 0, 'nova': 1, 'intr': 3, 'never_false': 1, 'abstain': 0, 'boundary': 0} | SELFMON {'content': 7, 'listener': 3, 'nova': 1, 'intr': 2, 'never_false': 2, 'abstain': 0, 'boundary': 3} (gated turns 7)
+B POOLED (3 lives, gated turns 21)
+  OFF     {'content': 16, 'listener': 0, 'nova': 2, 'intr': 10, 'never_false': 4, 'abstain': 0, 'boundary': 0}
+  SELFMON {'content': 18, 'listener': 10, 'nova': 2, 'intr': 7, 'never_false': 5, 'abstain': 0, 'boundary': 9}
+  ok   content >= OFF
+  ok   listener >= OFF + 2
+  ok   own name >= OFF
+  ok   abstentions <= OFF + 1
+B OUTCOME: PASS
+OUTCOME: A PASS, B PASS -> A and B PASS -> a fresh skeptic (land-result lenses), the whole weekly transcripts read, then a default-flip proposal at 1.5B
+caveats (disclose with the result): the gate was designed post hoc on seeds 42-102 (owner_recall/selfmon_posthoc.py); this confirm is on lives it has not seen, but the bars were set after that splice | own name is partly a training fit of the owner probe (its identity items include 'What's your name? / My name is Nova.') | fp16 cuda o jitter ~0.03: turns with |o| < 0.05 (o_q or o_draft) can route differently between runs; see the recollection log / info['selfmon'] | battery n = 3 lives (s10-12, the B* bar's fitting lives; the owner probe never saw them)
+
+[exited with code 0]

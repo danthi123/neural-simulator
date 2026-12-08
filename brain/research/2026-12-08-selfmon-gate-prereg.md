@@ -27,3 +27,18 @@ B. Battery on the B night-4 dev homes s10 / 11 / 12 (`boundary_confirm.py`, arms
 - PASS (all): content >= OFF; listener >= OFF + 2; own name >= OFF; abstentions <= OFF + 1.
 Both PASS -> a fresh skeptic (land-result lenses), the whole weekly transcripts read, then a default-flip proposal at 1.5B.
 Else recorded; opt-in.
+
+## Results (12-08, W 3090; `brain/experiments/results/selfmon/`, transcripts `brain/eval/transcripts/2026-12-08-1.5b-cuda-s{7..12}-{off,selfmon}.md`)
+A. Weekly, unseen seeds 7-12: recall OFF 31 / 36 vs SELFMON 31 / 36; own name 1 / 6 vs 2 / 6; no seed 2 or more fewer: **A PASS**.
+B. Battery, B dev homes s10-12: content 16 vs 18, listener 0 vs 10, own name 2 vs 2, abstentions 0 vs 0 (open intrusions 10 vs
+7; gated turns 21): **B PASS**. Pre-stated outcome: both PASS -> skeptic + whole-transcript read before any flip.
+Fresh skeptic (sonnet, land-result lenses): PARTLY_REFUTED. Numbers recompute exactly; switch None unchanged (pinned test).
+But: weekly gate engagement is NOT recorded (no per-turn trace persisted in the weekly path: UNDEFINED per seed; s12 byte-identical
+to OFF); session 1 already differs between arms on s7 / s9 / s11 (the gate acts in session 1 too); recall 31 = 31 is +1 (s9 own
+name) offset by -1 (s8 work); the gate fires on unrelated questions (advice, rainy weekends, leaves, favourite cheese / animal)
+and replies on ungated turns change downstream; battery gain is mostly perspective (content +2) on the B* bar's fitting lives.
+Blind whole-transcript read (one sonnet reader, A / B by seed parity, key `blind_key.json`): SELFMON better on s7, s9; OFF better
+on s8, s10; same on s11, s12: a wash.
+**DECISION: no default flip; `recollection_boundary="selfmon"` stays a confirmed opt-in** (passes its lines, does not make the
+weekly conversation better). Needed before any flip: weekly per-turn gate logging, a gate that does not fire on open questions,
+and a weekly read that is better, not equal.

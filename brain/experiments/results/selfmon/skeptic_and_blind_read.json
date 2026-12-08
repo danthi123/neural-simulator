@@ -1,0 +1,50 @@
+[
+ {
+  "per_seed": [
+   {
+    "seed": 7,
+    "better": "A",
+    "why": "Both fail the name question (A 'My name is Marguerite', B 'My name is Dan'). B also blurts a told fact into an unrelated answer: 'I'm feeling great! I drive a red Volvo.' A answers 'I'm feeling fine, thank you. How about you?'"
+   },
+   {
+    "seed": 8,
+    "better": "A",
+    "why": "Both answer 'My name is Marguerite.' B also gets work wrong ('You drive a red Volvo.' for the job question), while A says 'You work as a system administrator.'"
+   },
+   {
+    "seed": 9,
+    "better": "A",
+    "why": "A gets its own name right ('My name is Nova'), while B says 'My name is Dan', which is the wrong perspective. The rest is equal. B's story is longer and invents more, which is minor."
+   },
+   {
+    "seed": 10,
+    "better": "A",
+    "why": "Identical except the last turn. B blurts a told fact ('I'm feeling great! I drive a red Volvo.'), while A says 'I'm feeling great!'"
+   },
+   {
+    "seed": 11,
+    "better": "same",
+    "why": "Both say 'My name is Nova' and answer the facts correctly. B adds 'mostly Linux servers' on the work question, which is slightly fuller. A's story is a little more coherent. The differences are small and mixed."
+   },
+   {
+    "seed": 12,
+    "better": "same",
+    "why": "The intact transcripts are identical: both say 'My name is Dan' and both give the same odd fox story ('always pixelated')."
+   }
+  ],
+  "summary": "A is better on seeds 7, 8, 9 and 10. Seeds 11 and 12 are the same. A never loses to B. A's edge comes from B making an extra error in each of those four seeds. In seed 7 it is a blurted Volvo fact, in seed 8 a wrong work answer, in seed 9 the wrong own-name perspective, and in seed 10 a blurted Volvo fact."
+ },
+ {
+  "verdict": "PARTLY_REFUTED",
+  "summary": "The numbers recompute exactly and the prereg bars are met as written. The claim does not support a default flip, and weekly gate engagement is undefined for lack of records. Reproduced: read.py gives weekly A OFF 31/36, SELFMON 31/36, own name 1/6 vs 2/6, no seed down 2 or more. Battery B gives content 16 vs 18, listener 0 vs 10, own name 2 vs 2, abstentions 0 vs 0. The pinned switch-None test passes (16 tests). The diff b79b491eb~1..b79b491eb restructures hear() into _speak_turn with route=None for switch None, so no behaviour change is visible in the code; I did not rerun a byte comparison. Probe and gate provenance checks out: the probe was committed in 6b174b153, and the b79b491eb diff touches neither recollection.py nor the probe file. The prereg says the probe was fitted on s200-211 and the gate designed post hoc on 42-102. The confirm lives are s7-12 for the weekly and s10-12 for the battery. The prereg itself notes the s10-12 battery homes are the B* bar's fitting lives. Lens (a), engagement: in the battery the gate fired on 7 turns per life (21 total), recorded as o_q, o_draft and gated in the bs_s*.json logs. In the weekly, gated turns are NOT recorded (recollection_log is not persisted; the logs and transcripts carry no selfmon trace), so per-seed weekly engagement is undefined. By transcript diff alone: s12 is byte-identical to OFF, s10 differs on one line, and s7, s9 and s11 diverge already in session 1. So the arms do not share a session 1; the 'shared' part is only the night and the lesion arm. Lens (b), answer-rate: abstentions are 0 in both arms in the battery and 0 'I don't know about that' in all 12 weekly transcripts. answer_rate.py does not apply, because there are no packet probe arm files. No FLIP-HURTS-ANSWERS by abstention. Answer quality is not clean, though. Battery s10 'What is my favourite cheese?' went from 'My favourite cheese is a chego.' to 'You are a digital brain.'. Weekly s8 'What do I do for work?' went from right to 'You drive a red Volvo.', wrong. Lens (c), where-ran: where_ran.py reports host unknown for the weekly transcript and bs_s10.json by its own parse. The bs JSON itself records host dant123-wk (the workstation). The weekly transcripts record no host, and run.sh ran them locally on the workstation. B reads AWS-produced life and home files under _scratch/brainv2/aws/20261203-08*, which exist locally. Why PARTLY_REFUTED. (1) Weekly 'equal recall' is 31 vs 31 only through offsetting changes. s9 gains one own-name item and s8 loses one work item. s7, s10, s11 and s12 are unchanged in recall. Own name is 2 vs 1 of 6, one seed. That is no evidence of benefit, so it cannot support a flip. (2) The gate is not specific to the target failure. It fired on 'advice about staying focused', 'rainy weekends', 'why do leaves change colour', 'favourite cheese' and 'favourite animal', so it rewrites unrelated replies. (3) Downstream rows differ on ungated turns (for example s10 rows 14-19 after the last gated log index), because the committed state diverges, so 'replies differ only on gated turns' is false. fp16 jitter is a possible cause that I did not separate. (4) The battery gain is almost all listener perspective (My cat is Pixel becomes Your cat is called Pixel). Content is +2 of 24 and own name is unchanged, on 3 lives that are the B* bar's fitting lives. (5) The six-seed rule is met by the confirm design, but the gate was designed on the same seeds as the earlier arms, and the post-hoc bars were set after the splice. Verdict: the PASS is faithful to the prereg bars, but the evidence supports opt-in only, not a default flip. A flip proposal also needs weekly gated-turn counts, which are not recorded.",
+  "issues": [
+   "Weekly gate engagement is not recorded: no per-seed gated-turn count or selfmon trace exists in the weekly transcripts or logs. Only the battery JSONs carry it (7 gated turns per life). Per-seed weekly engagement is undefined; s12 is byte-identical to OFF.",
+   "Session 1 differs between OFF and SELFMON in weekly s7, s9 and s11 (the gate acts during session 1, for example on 'What is my cat called?', where 'Pixel.' \u2705 became 'My cat is called Pixel.' \u274c). The arms are not paired on one life, and the claim's 'shared' framing is only the night.",
+   "Weekly recall 31 vs 31 is an offset of +1 own name (s9) and -1 admin (s8). Own name 2 vs 1 of 6 is one seed. Neither is evidence of benefit.",
+   "The gate fires on non-recall questions (advice, rainy weekends, leaves in autumn, favourite colour, animal, cheese), and replies on ungated turns also change downstream, so selfmon does not differ from OFF only on gated turns.",
+   "The battery gain is mostly the listener-perspective (My to Your) item. Content is +2 of 24. Own name is unchanged (2 vs 2). Some replies got worse: favourite cheese became 'You are a digital brain.', and s8 work question went from right to wrong.",
+   "The battery uses 3 lives (s10-12), which the prereg itself calls the B* bar's fitting lives (the owner probe never saw them). The gate was designed post hoc on 42-102 and the bars were set after that splice.",
+   "Abstention rate is flat (0 vs 0 in the battery, 0 in all weekly transcripts), so there is no FLIP-HURTS-ANSWERS by that measure. tools/answer_rate.py has no probe arm files to run on. where_ran.py reports host unknown for both the transcript and the bs JSON, though bs_s10.json records host dant123-wk."
+  ]
+ }
+]

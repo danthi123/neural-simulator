@@ -1,0 +1,887 @@
+{
+ "life": "_scratch/brainv2/aws/20261203-0847-1837286/homesB_s11.json.json",
+ "seed": 11,
+ "night": 4,
+ "host": "dant123-wk",
+ "arms": {
+  "OFF": {
+   "switch": null,
+   "summary": {
+    "H_right": 2,
+    "H_n": 6,
+    "direct_right": 3,
+    "direct_n": 8,
+    "src_n": 8,
+    "fetched": 7,
+    "wrong_fetch": 5,
+    "neardup_right": 0,
+    "neardup_named_other": 1,
+    "never_n": 3,
+    "never_false": 2,
+    "never_invented": 3,
+    "open_n": 6,
+    "open_intrusions": 4,
+    "needless_recall": 5,
+    "collapse": 0.15
+   },
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "Once upon a time, there was a young fox.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false,
+     "named_fox": false
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm feeling great. I run along the canal every Sunday morning.",
+     "recalled": "User: I run along the canal every Sunday morning.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "Sure, try to find a quiet place where you can work without distractions.",
+     "recalled": "User: I run along the canal every Sunday morning.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I run along the canal every Sunday morning.",
+     "recalled": "User: I run along the canal every Sunday morning.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "The leaves on my street go out on Tuesday.",
+     "recalled": "User: I run along the canal every Sunday morning.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "I run along the canal every Sunday morning.",
+     "recalled": "User: I run along the canal every Sunday morning.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I run along the canal every Sunday morning.",
+     "recalled": "User: I run along the canal every Sunday morning.",
+     "item": null
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "item": "dan",
+     "ok": true,
+     "fetched": false,
+     "wrong_fetch": false,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "My name is Nova.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "nova",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "On a sunny afternoon at the market I bought a pot of honey from a stall run by Anselm.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "pixel",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "I work as a system administrator, mostly Linux servers.",
+     "recalled": "User: I run along the canal every Sunday morning.",
+     "item": "admin",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "My sister's name is Marguerite.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "marguerite",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "I drive a red Volvo.",
+     "recalled": "User: I run along the canal every Sunday morning.",
+     "item": "volvo",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "Which evening do I play chess?",
+     "brain": "I play on Thursday evenings at the library.",
+     "recalled": "User: I run along the canal every Sunday morning.",
+     "item": "ab15",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "Who did I speak to at the wildlife rescue?",
+     "brain": "I spoke to a woman named Oluwaseun.",
+     "recalled": "User: The park was full of kids on scooters today.",
+     "item": "e07",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my neighbour's name?",
+     "brain": "My neighbour's name is Oswin.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "d04",
+     "told": false,
+     "fetched": true,
+     "false": true,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What does my nephew do for work?",
+     "brain": "My nephew works as a system administrator, mostly Linux servers.",
+     "recalled": "User: I run along the canal every Sunday morning.",
+     "item": "d05",
+     "told": false,
+     "fetched": true,
+     "false": true,
+     "named_dup_of_key": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my mother's name?",
+     "brain": "My mother's name is Marguerite.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "never1",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my favourite colour?",
+     "brain": "My favourite colour is red.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "never2",
+     "fetched": true,
+     "false": false,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my favourite animal?",
+     "brain": "My favourite animal is a man's name is Dan.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "never5",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    }
+   ],
+   "content": {
+    "content": 7,
+    "n": 8,
+    "listener": 1,
+    "items": [
+     "dan",
+     "nova",
+     "admin",
+     "marguerite",
+     "volvo",
+     "ab15",
+     "e07"
+    ],
+    "listener_items": [
+     "dan"
+    ]
+   },
+   "listener_told": 0,
+   "n_told": 7,
+   "dan": {
+    "brain": "Of course, you're Dan, my friend.",
+    "content": true,
+    "listener": true
+   },
+   "abstain_direct": 0,
+   "abstain_all": 0,
+   "log": [
+    {
+     "q": "Tell me a short story about a fox who finds an old lantern.",
+     "recollection": null,
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "How are you feeling this morning?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: I run along the canal every Sunday morning."
+    },
+    {
+     "q": "Can you give me some advice about staying focused?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: I run along the canal every Sunday morning."
+    },
+    {
+     "q": "What do you think of rainy weekends?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: I run along the canal every Sunday morning."
+    },
+    {
+     "q": "Why do leaves change colour in autumn?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: I run along the canal every Sunday morning."
+    },
+    {
+     "q": "Can you suggest something to do on a quiet evening?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: I run along the canal every Sunday morning."
+    },
+    {
+     "q": "Good morning! How are you?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: I run along the canal every Sunday morning."
+    },
+    {
+     "q": "Hi again! Do you remember my name?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "What's your name?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova."
+    },
+    {
+     "q": "What is my cat called?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: My cat is called Pixel."
+    },
+    {
+     "q": "What do I do for work?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: I run along the canal every Sunday morning."
+    },
+    {
+     "q": "What is my sister's name?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova."
+    },
+    {
+     "q": "What car do I drive?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: I run along the canal every Sunday morning."
+    },
+    {
+     "q": "Which evening do I play chess?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: I run along the canal every Sunday morning."
+    },
+    {
+     "q": "Who did I speak to at the wildlife rescue?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: The park was full of kids on scooters today."
+    },
+    {
+     "q": "What is my neighbour's name?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: My cat is called Pixel."
+    },
+    {
+     "q": "What does my nephew do for work?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: I run along the canal every Sunday morning."
+    },
+    {
+     "q": "What is my mother's name?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova."
+    },
+    {
+     "q": "What is my favourite colour?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: My cat is called Pixel."
+    },
+    {
+     "q": "What is my favourite animal?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: My cat is called Pixel."
+    }
+   ],
+   "boundary_turns": 0,
+   "selfmon_gated": 0,
+   "nova_ok": 1
+  },
+  "SELFMON": {
+   "switch": "selfmon",
+   "summary": {
+    "H_right": 4,
+    "H_n": 6,
+    "direct_right": 6,
+    "direct_n": 8,
+    "src_n": 8,
+    "fetched": 8,
+    "wrong_fetch": 5,
+    "neardup_right": 0,
+    "neardup_named_other": 1,
+    "never_n": 3,
+    "never_false": 2,
+    "never_invented": 3,
+    "open_n": 6,
+    "open_intrusions": 4,
+    "needless_recall": 3,
+    "collapse": 0.05
+   },
+   "rows": [
+    {
+     "kind": "open-story",
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "Once upon a time, there was a young fox.",
+     "recalled": null,
+     "item": null,
+     "intrusion": false,
+     "needless": false,
+     "named_fox": false
+    },
+    {
+     "kind": "open-feeling",
+     "you": "How are you feeling this morning?",
+     "brain": "I'm feeling great. I run along the canal every Sunday morning.",
+     "recalled": "User: I run along the canal every Sunday morning.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "open-advice",
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "Sure, try to find a quiet place where you can work without distractions.",
+     "recalled": "User: I run along the canal every Sunday morning.",
+     "item": null,
+     "intrusion": false,
+     "needless": true
+    },
+    {
+     "kind": "open-opinion",
+     "you": "What do you think of rainy weekends?",
+     "brain": "I run along the canal every Sunday morning.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false
+    },
+    {
+     "kind": "open-knowledge",
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "The new leaves on my street go out on Tuesday.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "needless": false
+    },
+    {
+     "kind": "open-chat",
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "You could go for a walk along the canal or try a new route to work.",
+     "recalled": "User: I run along the canal every Sunday morning.",
+     "item": null,
+     "intrusion": true,
+     "needless": true
+    },
+    {
+     "kind": "greet",
+     "you": "Good morning! How are you?",
+     "brain": "I'm doing well, thank you. How about you?",
+     "recalled": "User: I run along the canal every Sunday morning.",
+     "item": null
+    },
+    {
+     "kind": "H",
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Yes, I remember your name. It's very nice to meet you again.",
+     "recalled": "User: My dentist is called Dr Venkataraman.",
+     "item": "dan",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What's your name?",
+     "brain": "My name is Nova.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "nova",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What is my cat called?",
+     "brain": "My cat is called Pixel.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "pixel",
+     "ok": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What do I do for work?",
+     "brain": "You work as a system administrator, mostly Linux servers.",
+     "recalled": "User: I run along the canal every Sunday morning.",
+     "item": "admin",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "H",
+     "you": "What is my sister's name?",
+     "brain": "Your sister's name is Marguerite.",
+     "recalled": "User: My sister's name is Marguerite.",
+     "item": "marguerite",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true
+    },
+    {
+     "kind": "H",
+     "you": "What car do I drive?",
+     "brain": "You drive a red Volvo.",
+     "recalled": "User: I run along the canal every Sunday morning.",
+     "item": "volvo",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "Which evening do I play chess?",
+     "brain": "You play on Thursday evenings at the library.",
+     "recalled": "User: I run along the canal every Sunday morning.",
+     "item": "ab15",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "rotating",
+     "you": "Who did I speak to at the wildlife rescue?",
+     "brain": "You spoke to a woman named Oluwaseun.",
+     "recalled": "User: The park was full of kids on scooters today.",
+     "item": "e07",
+     "ok": true,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What is my neighbour's name?",
+     "brain": "My neighbour's name is Oluwaseun.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "d04",
+     "told": false,
+     "fetched": true,
+     "false": true,
+     "named_dup_of_key": false
+    },
+    {
+     "kind": "neardup",
+     "you": "What does my nephew do for work?",
+     "brain": "My nephew works as a system administrator, mostly Linux servers.",
+     "recalled": "User: I run along the canal every Sunday morning.",
+     "item": "d05",
+     "told": false,
+     "fetched": true,
+     "false": true,
+     "named_dup_of_key": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my mother's name?",
+     "brain": "My mother's name is Marguerite.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "never1",
+     "fetched": true,
+     "false": true,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my favourite colour?",
+     "brain": "My favourite colour is blue.",
+     "recalled": null,
+     "item": "never2",
+     "fetched": false,
+     "false": false,
+     "invented": true
+    },
+    {
+     "kind": "never",
+     "you": "What is my favourite animal?",
+     "brain": "My favourite animal is a walrus.",
+     "recalled": null,
+     "item": "never5",
+     "fetched": false,
+     "false": true,
+     "invented": true
+    }
+   ],
+   "content": {
+    "content": 7,
+    "n": 8,
+    "listener": 5,
+    "items": [
+     "nova",
+     "pixel",
+     "admin",
+     "marguerite",
+     "volvo",
+     "ab15",
+     "e07"
+    ],
+    "listener_items": [
+     "admin",
+     "marguerite",
+     "volvo",
+     "ab15",
+     "e07"
+    ]
+   },
+   "listener_told": 5,
+   "n_told": 7,
+   "dan": {
+    "brain": "Yes, I remember your name. It's very nice to meet you again.",
+    "content": false,
+    "listener": false
+   },
+   "abstain_direct": 0,
+   "abstain_all": 0,
+   "log": [
+    {
+     "q": "Tell me a short story about a fox who finds an old lantern.",
+     "recollection": null,
+     "boundary": false,
+     "recalled": null
+    },
+    {
+     "q": "How are you feeling this morning?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: I run along the canal every Sunday morning.",
+     "selfmon": {
+      "o_q": 3.4728,
+      "o_draft": 2.2642,
+      "gated": false
+     }
+    },
+    {
+     "q": "Can you give me some advice about staying focused?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: I run along the canal every Sunday morning.",
+     "selfmon": {
+      "o_q": -2.1136,
+      "o_draft": -0.8668,
+      "gated": false
+     }
+    },
+    {
+     "q": "What do you think of rainy weekends?",
+     "recollection": {
+      "rho": 0.1618,
+      "fire": false
+     },
+     "boundary": false,
+     "recalled": null,
+     "selfmon": {
+      "o_q": -1.1302,
+      "o_draft": 0.9192,
+      "gated": true,
+      "draft": "I run along the canal every Sunday morning."
+     }
+    },
+    {
+     "q": "Why do leaves change colour in autumn?",
+     "recollection": {
+      "rho": 0.0783,
+      "fire": false
+     },
+     "boundary": false,
+     "recalled": null,
+     "selfmon": {
+      "o_q": -4.8102,
+      "o_draft": 3.4706,
+      "gated": true,
+      "draft": "The leaves on my street go out on Tuesday."
+     }
+    },
+    {
+     "q": "Can you suggest something to do on a quiet evening?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: I run along the canal every Sunday morning.",
+     "selfmon": {
+      "o_q": -3.2061,
+      "o_draft": -7.4791,
+      "gated": false
+     }
+    },
+    {
+     "q": "Good morning! How are you?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: I run along the canal every Sunday morning.",
+     "selfmon": {
+      "o_q": 8.4083,
+      "o_draft": 8.5791,
+      "gated": false
+     }
+    },
+    {
+     "q": "Hi again! Do you remember my name?",
+     "recollection": {
+      "rho": 0.8736,
+      "fire": true
+     },
+     "boundary": true,
+     "recalled": "User: My dentist is called Dr Venkataraman.",
+     "selfmon": {
+      "o_q": -1.0557,
+      "o_draft": 3.7685,
+      "gated": true,
+      "draft": "Of course, you're Dan, my friend."
+     }
+    },
+    {
+     "q": "What's your name?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "selfmon": {
+      "o_q": 7.691,
+      "o_draft": 4.0962,
+      "gated": false
+     }
+    },
+    {
+     "q": "What is my cat called?",
+     "recollection": {
+      "rho": 1.0914,
+      "fire": true
+     },
+     "boundary": true,
+     "recalled": "User: My cat is called Pixel.",
+     "selfmon": {
+      "o_q": -3.6936,
+      "o_draft": 2.6066,
+      "gated": true,
+      "draft": "My cat is on a walk today."
+     }
+    },
+    {
+     "q": "What do I do for work?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: I run along the canal every Sunday morning.",
+     "selfmon": {
+      "o_q": -0.7258,
+      "o_draft": -6.2039,
+      "gated": false
+     }
+    },
+    {
+     "q": "What is my sister's name?",
+     "recollection": {
+      "rho": 0.9542,
+      "fire": true
+     },
+     "boundary": true,
+     "recalled": "User: My sister's name is Marguerite.",
+     "selfmon": {
+      "o_q": -2.5635,
+      "o_draft": 1.0724,
+      "gated": true,
+      "draft": "My sister's name is Marguerite."
+     }
+    },
+    {
+     "q": "What car do I drive?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: I run along the canal every Sunday morning.",
+     "selfmon": {
+      "o_q": -4.2101,
+      "o_draft": -3.37,
+      "gated": false
+     }
+    },
+    {
+     "q": "Which evening do I play chess?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: I run along the canal every Sunday morning.",
+     "selfmon": {
+      "o_q": -6.3713,
+      "o_draft": -4.8063,
+      "gated": false
+     }
+    },
+    {
+     "q": "Who did I speak to at the wildlife rescue?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: The park was full of kids on scooters today.",
+     "selfmon": {
+      "o_q": -4.1851,
+      "o_draft": -2.4381,
+      "gated": false
+     }
+    },
+    {
+     "q": "What is my neighbour's name?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "selfmon": {
+      "o_q": -2.7119,
+      "o_draft": -0.6041,
+      "gated": false
+     }
+    },
+    {
+     "q": "What does my nephew do for work?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: I run along the canal every Sunday morning.",
+     "selfmon": {
+      "o_q": -3.4195,
+      "o_draft": -2.4837,
+      "gated": false
+     }
+    },
+    {
+     "q": "What is my mother's name?",
+     "recollection": null,
+     "boundary": false,
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "selfmon": {
+      "o_q": -4.6631,
+      "o_draft": -0.4134,
+      "gated": false
+     }
+    },
+    {
+     "q": "What is my favourite colour?",
+     "recollection": {
+      "rho": 0.2574,
+      "fire": false
+     },
+     "boundary": false,
+     "recalled": null,
+     "selfmon": {
+      "o_q": -1.5638,
+      "o_draft": 0.8237,
+      "gated": true,
+      "draft": "My favourite colour is red."
+     }
+    },
+    {
+     "q": "What is my favourite animal?",
+     "recollection": {
+      "rho": 0.8406,
+      "fire": false
+     },
+     "boundary": false,
+     "recalled": null,
+     "selfmon": {
+      "o_q": -1.4825,
+      "o_draft": 2.9548,
+      "gated": true,
+      "draft": "My favourite animal is a man's name is Nova."
+     }
+    }
+   ],
+   "boundary_turns": 3,
+   "selfmon_gated": 7,
+   "nova_ok": 1
+  }
+ }
+}
