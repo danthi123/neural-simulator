@@ -1,0 +1,9 @@
+[memcap] MemoryMax=12G MemoryHigh=infinity MemorySwapMax=0G :: ../../.venv/bin/python -u brain/experiments/results/owner_recall/selfmon_posthoc.py
+
+### RWKV-7 "Goose" enabled ###
+
+Loading /home/dant123/models/rwkv7/rwkv7-g1l-1.5b-20261031-ctx34304 (cuda fp16)
+
+BATTERY [content, listener, own name]  {'OFF': [32, 0, 4], 'OWNER': [41, 23, 4], 'GATE': [39, 13, 4]} gated turns 61
+WEEKLY recall /36 {'OFF': 31, 'OWNER': 28, 'GATE': 32} own name /6 {'OFF': 4, 'OWNER': 4, 'GATE': 4} gated turns 8
+DONE
