@@ -431,3 +431,17 @@ one day; put Wave B on the next UTC day if the day already holds other spend.
    is in the banked numbers.
 5. Is P_WRONG = 0.5 the only new constant? Name any other.
 6. The novelty check (section 3).
+
+## Fresh skeptics on this DRAFT (12-08, sonnet x2; full text `2026-12-08-intrusion-sleep-lever-DRAFT.skeptics.json`)
+- Rules / perspective: **REJECT** (12 required changes). Decisive: (1) perspective-adjacent by the HFC test (it changes what
+  sleep writes to change how told facts are expressed; the self/other tag is MISSING; it would take the lever-6 slot OWN-NIGHT
+  holds) -> needs a written amendment, an owner-visible note and a fresh APPROVE; (2) the hold covers the told tokens in user-side
+  dream contexts, but the intrusion sits at the assistant reply position after an open question, which no loss term sees: mass
+  can relocate there (the UCD / HFC route); permanents stay unbound ("you're Dan" untouched); (3) engagement meter circular,
+  SHAM shares the hold, bars are fractions of B on the same seeds, content bar exceeds the fetch bound, and the banked RHOA0F
+  boundary already meets most LEAD bars.
+- Literature: APPROVE_WITH_CHANGES (pieces known: context distillation, MixSD, RAFT / PA-RAG, routed editing GRACE / MELO;
+  the sleep-time positive-vs-hold split by the brain's own trace not found; shallow search).
+DECISION (12-08, Claude): IBC is NOT built as drafted. Both open conversational defects (user voice / own name, told-fact
+intrusions) now trace to the MISSING self/other tag; the 11-27 stop line reopens perspective levers only once that tag is met by
+a new method class. Next arc: the self/other tag prerequisite itself (owner-visible note in HANDOFF).
