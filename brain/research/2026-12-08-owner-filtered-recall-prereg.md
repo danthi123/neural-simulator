@@ -85,3 +85,14 @@ Flip evidence, seeds 19-24 (12-08): own name OFF 4 / 6 vs SB 6 / 6; recall 28 vs
 (one sonnet reader, key `blind3_key.json`): SB better s19, s20; worse s23 (slight); same s21, s22, s24. **FLIP-SUPPORT: every line
 met.** Unit test of the value added (`test_owner_recall_boundary_answers_self_questions_from_a_fresh_event`; 18 tests pass).
 All 24 weekly seeds: own name 12 -> 24 / 24; recall 122 -> 130 / 144; blind read SB better 13, worse 4, same 7.
+
+## Flip skeptics (12-08, sonnet x2; `results/selfbnd/flip_skeptics.json`): evidence PARTLY_REFUTED, code / blast radius REFUTED -> NO FLIP
+CORRECTED CLAIM: the gain is the own-name turn only. The five non-name questions FALL: all 24 seeds 110 -> 106 / 120 (clean seeds
+13-24: 53 -> 51 / 60): the "Dan" carry-over relocates to later turns (s10, s18; s21's story became "Of course, I'm Dan, a young
+digital brain."). Clean-seed blind read (13-24): better 4, worse 3, same 5; the pooled 13 / 4 / 7 is carried by the design homes,
+and the readers could see host recall annotations (leaky). Blocking for a default: (1) no held-out self question (the probe's
+identity items include the weekly's own-name Q/A; "Who are you?" is a training item); (2) no 1.5B size gate (an ungated default
+would raise at other sizes); (3) no SCAFFOLDS row for owner_recall (probe as selector, o > 0 threshold, permanent-flag owner rule,
+the fresh-event speak); (4) engagement not logged per turn; (5) hosts not recorded in the files.
+DECISION: `owner_recall="boundary"` stays an opt-in. The real defect is the carried self-reference of the brain's previous reply
+("you're Dan, my friend"); fixing one turn relocates it.
