@@ -194,3 +194,122 @@ def test_owner_negative_runs_bstar_without_permanent_episodes(tmp_path, bar, mon
     r = b.recollection_log[-1]
     assert r["path"] == "bstar" and r["owner"] == -2.0 and r["fire"] and r["winner"] not in perm
     assert info.get("boundary") is True
+
+
+# ---- "selfmon" (brain/research/2026-12-08-selfmon-gate-prereg.md, G1)
+QS = [t for t in TALK if t.endswith("?")]
+
+
+def _selfmon_brain(tmp_path, monkeypatch, o_q, o_d, name="a", **kw):
+    """A selfmon Brain whose owner read gives o_q for "User: q" and o_d for "User: q\\n\\nAssistant: draft"."""
+    monkeypatch.setattr(recollection, "owner_check", lambda raw: {})
+    seen = []
+
+    def score(raw, text):
+        seen.append(text)
+        return o_d if "\n\nAssistant: " in text else o_q
+    monkeypatch.setattr(recollection, "owner_score", score)
+    return Brain(str(tmp_path / name), cortex=StubCortex(), recollection_boundary="selfmon", **KW, **kw), seen
+
+
+def _uses(b):
+    return [(e.uses, e.strength, e.last_used) for e in b.hippocampus.episodes]
+
+
+def test_selfmon_refuses_without_a_probe(tmp_path, bar, monkeypatch):
+    bar(0.5)
+    monkeypatch.setattr(recollection, "_OWNER", {})
+    monkeypatch.setattr(recollection, "OWNER_PATH", str(tmp_path / "missing.pt"))
+    with pytest.raises(ValueError, match="no owner probe"):
+        Brain(str(tmp_path / "a"), cortex=StubCortex(), recollection_boundary="selfmon", **KW)
+
+
+@pytest.mark.parametrize("o_q,o_d", [(-1.0, -1.0), (1.0, 1.0), (1.0, -1.0), (0.0, 1.0)])
+def test_selfmon_no_gate_is_the_off_brain(tmp_path, bar, monkeypatch, o_q, o_d):
+    bar(-float("inf"))   # B* would fire on everything: any leak into the owner path would show
+    monkeypatch.setattr(recollection, "bstar", lambda *a, **k: (_ for _ in ()).throw(AssertionError("B* ran")))
+    sm, seen = _selfmon_brain(tmp_path, monkeypatch, o_q, o_d, store_answers=True, reply_monitor=2)
+    off = Brain(str(tmp_path / "off"), cortex=StubCortex(), store_answers=True, reply_monitor=2, **KW)
+    r_sm, r_off = _talk(sm), _talk(off)
+    assert [r for r, _ in r_sm] == [r for r, _ in r_off]
+    for (_, i_sm), (_, i_off) in zip(r_sm, r_off):
+        got = dict(i_sm)
+        sel = got.pop("selfmon", None)
+        assert got == i_off
+        assert sel is None or sel["gated"] is False
+    assert all(torch.equal(x, y) for x, y in zip(sm.state, off.state))
+    assert sm._recent_replies == off._recent_replies
+    assert sm.monitor_log == off.monitor_log
+    assert [u[:2] for u in _uses(sm)] == [u[:2] for u in _uses(off)]   # uses, strength (last_used is the wall clock)
+    assert [e.text for e in sm.hippocampus.episodes] == [e.text for e in off.hippocampus.episodes]
+    replies = {t: r for t, (r, _) in zip(TALK, r_sm)}
+    assert sm.recollection_log == [{"q": q, "path": "selfmon", "o_q": o_q, "o_draft": o_d, "gated": False,
+                                    "draft": replies[q]} for q in QS]
+    assert seen == [x for q in QS for x in (f"User: {q}", f"User: {q}\n\nAssistant: {replies[q]}")]
+
+
+def _pre(b):
+    torch.manual_seed(0)
+    for t in TALK[:2]:
+        b.hear(t)
+    return [x.clone() for x in b.state], list(b._recent_replies), _uses(b), len(b.hippocampus.episodes), \
+        len(b.monitor_log)
+
+
+@pytest.mark.parametrize("fire", [True, False])
+def test_selfmon_gate_runs_the_owner_path_and_never_commits_the_draft(tmp_path, bar, monkeypatch, fire):
+    bar(-float("inf") if fire else float("inf"))
+    b, _ = _selfmon_brain(tmp_path, monkeypatch, -1.0, 2.0, store_answers=True, reply_monitor=2)
+    state0, recent0, uses0, n_ep, n_mon = _pre(b)
+    commits, o_commit = [], b.commit_exchange
+    b.commit_exchange = lambda text, reply, state: (commits.append((text, reply)), o_commit(text, reply, state))[1]
+    q = "What is my cat called?"
+    reply, info = b.hear(q)
+    b.commit_exchange = o_commit
+    sel, own = b.recollection_log[-2], b.recollection_log[-1]
+    assert sel["q"] == q and sel["path"] == "selfmon" and sel["gated"] is True
+    assert sel["o_q"] == -1.0 and sel["o_draft"] == 2.0 and isinstance(sel["draft"], str)
+    assert own["path"] == "bstar" and own["owner"] == -1.0 and own["fire"] is fire   # the owner path, o(q) reused
+    assert info["selfmon"] == {"o_q": -1.0, "o_draft": 2.0, "gated": True, "draft": sel["draft"]}
+    assert commits == [(q, reply)]                       # one commit, of the final reply only
+    want = o_commit(q, reply, state0)                    # boundary: re-committed into the carried pre-turn state
+    assert all(torch.equal(x, y) for x, y in zip(b.state, want))
+    assert b._recent_replies == recent0 + [reply]
+    assert len(b.monitor_log) == n_mon + 1               # the withheld draft's monitor record is gone
+    assert bool(info.get("boundary")) is fire
+    assert (info["recalled"] is not None) is fire        # no fire: no recall this turn
+    assert b.cortex.consolidated_on is True
+    eps = b.hippocampus.episodes
+    if fire:   # the stored answer (store_answers) carries the final reply, never the draft
+        assert len(eps) == n_ep + 1 and eps[-1].text.endswith(f"{q}\n\nAssistant: {reply.strip()}")
+    else:
+        assert len(eps) == n_ep
+    assert _uses(b)[:n_ep] == uses0                      # the draft's native-recall use boost was put back
+
+
+def test_selfmon_gate_reply_is_the_owner_brain_reply_from_the_same_state(tmp_path, bar, monkeypatch):
+    """The gated turn is the "owner" path from the pre-turn state: same reply as an owner Brain given the same state
+    and RNG at the moment of the re-speak."""
+    bar(-float("inf"))
+    b, _ = _selfmon_brain(tmp_path, monkeypatch, -1.0, 2.0, name="sm")
+    _pre(b)
+    ow = Brain(str(tmp_path / "ow"), cortex=StubCortex(), recollection_boundary="owner", **KW)
+    torch.manual_seed(0)
+    for t in TALK[:2]:
+        ow.hear(t)
+    assert all(torch.equal(x, y) for x, y in zip(b.state, ow.state))
+    q = "What is my cat called?"
+    o_speak = Brain._speak_turn
+    rng = {}
+
+    def spy(self, text, info, known, route, o=None):
+        if route == "owner":
+            rng["state"] = torch.get_rng_state()
+        return o_speak(self, text, info, known, route, o)
+    monkeypatch.setattr(Brain, "_speak_turn", spy)
+    reply, _ = b.hear(q)
+    torch.set_rng_state(rng["state"])
+    want, _ = ow.hear(q)
+    assert reply == want
+    assert all(torch.equal(x, y) for x, y in zip(b.state, ow.state))
+    assert b._recent_replies == ow._recent_replies

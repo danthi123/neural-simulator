@@ -397,7 +397,11 @@ class Brain:
         unchanged. "owner": the fitted owner read o(question) of the frozen cortex (recollection.owner_score, declared
         scaffold brain/recollection_owner.pt, fitted on the B* lives s200-211 only) routes: o > 0 (a question about the
         brain) -> the native recall path; else B* over the non-permanent episodes only (a missing probe or another
-        cortex size = an error; brain/research/2026-12-08-owner-matched-recall-prereg.md).
+        cortex size = an error; brain/research/2026-12-08-owner-matched-recall-prereg.md). "selfmon": the draft is
+        spoken as with the switch off (native recall, slept on) and not committed; if o("User: q") < 0 and
+        o("User: q\n\nAssistant: draft") > 0 the draft is withheld and the "owner" path speaks the turn from the same
+        pre-turn state; else the draft is the reply. Only the final reply is committed or stored (same probe refusal as
+        "owner"; brain/research/2026-12-08-selfmon-gate-prereg.md).
         Prereg brain/research/2026-12-04-recollection-boundary-confirm-prereg.md (EXPLORE LEAD, narrow,
         2026-12-04-recollection-boundary-prereg.md). Not saved in the home: pass it each time.
         recall_skip_permanent: (switch, default OFF = False) a heard turn's recall never fetches a permanent episode (own
@@ -527,8 +531,9 @@ class Brain:
         self.own_gain = None if own_gain is None else float(own_gain)
         self.own_gain_copies = bool(own_gain_copies)
         self.recall_skip_permanent = bool(recall_skip_permanent)
-        if recollection_boundary not in (None, "plain", "guard", "owner"):
-            raise ValueError(f"recollection_boundary: None, 'plain', 'guard' or 'owner', not {recollection_boundary!r}")
+        if recollection_boundary not in (None, "plain", "guard", "owner", "selfmon"):
+            raise ValueError(f"recollection_boundary: None, 'plain', 'guard', 'owner' or 'selfmon', "
+                             f"not {recollection_boundary!r}")
         self.recollection_boundary = recollection_boundary
         self.recollection_bar = None
         self.recollection_log = []   # one record per B* recall while the switch is on
@@ -587,7 +592,7 @@ class Brain:
                     raise ValueError(f"recollection_boundary: no B* bar for cortex size {size!r} "
                                      f"(brain.recollection.BAR_BY_SIZE)")
                 self.recollection_bar = recollection.BAR_BY_SIZE[size]
-                if self.recollection_boundary == "owner":   # no fitted owner probe for this cortex = an error
+                if self.recollection_boundary in ("owner", "selfmon"):   # no fitted owner probe for this cortex = an error
                     recollection.owner_check(self.raw_cortex)
             if self.inquiry == "auto":   # the size-fitted bar, with the lesson lived at birth; no row = off
                 self.inquiry = self.INQUIRY_BAR_BY_SIZE.get(model_size(self.cortex_model) if self.cortex_model else None)
@@ -699,19 +704,50 @@ class Brain:
         """Process one user turn; returns (reply, info). Memory returns as cortical state, never as text."""
         text = text.strip()
         info = {"recalled": None, "similarity": None, "stored": False}
-        known, boundary, carried = True, False, None
+        known = True
         if self.abstain and not _is_telling(text):
             known, sig = self.knows(text)
             info.update(sig, known=known)
+        routed = known and self.recollection_boundary is not None and text.endswith("?") and self.hippocampus.enabled \
+            and bool(self.hippocampus.episodes)
+        if routed and self.recollection_boundary == "selfmon":
+            reply, info, ep, carried = self._selfmon_turn(text, info)
+        else:
+            reply, ep, carried = self._speak_turn(text, info, known, self.recollection_boundary if routed else None)
+        if carried is not None:   # back to the carried conversation: the exchange is read in with the slept synapses on
+            self.state = self.commit_exchange(text, reply, carried[0])
+            self._recent_replies = carried[1] + [reply]
+        else:
+            self.state = self.commit_exchange(text, reply, self.state)
+            self._recent_replies.append(reply)
+        if self.hippocampus.enabled and _is_telling(text):
+            lived = self.episode_format in ("lived", "lived_key") and reply.strip()
+            self.hippocampus.store(self.cortex, self.base, f"{text}\n\nAssistant: {reply.strip()}" if lived else text,
+                                   speaker="User", key_text=text if lived and self.episode_format == "lived_key" else None,
+                                   contrast=self.speaker_contrast)
+            info["stored"] = True
+        elif self.store_answers and self.hippocampus.enabled and ep is not None and not ep.permanent \
+                and reply.strip() and not _is_copy(reply, [ep.text, text]):
+            self.hippocampus.store(self.cortex, self.base, f"{text}\n\nAssistant: {reply.strip()}", speaker="User")
+            info["stored"] = "answer"
+        self.meta["turns"] += 1
+        if self.arousal is not None:
+            info["arousal"] = self.arousal.readout()
+        return reply, info
+
+    def _speak_turn(self, text: str, info: dict, known: bool, route, o=None):
+        """Recall and speak one heard turn WITHOUT committing it: (reply, episode or None, carried or None). route: None
+        = today's native recall; else a recollection_boundary value for _recollect. A boundary turn swaps in the birth
+        state (self.state / self._recent_replies) and returns the carried pair; hear() commits into it."""
+        boundary, carried = False, None
         gated = self.hippocampus.USE_GATE is not None or self.hippocampus.FREEZE_USE or self.hippocampus.RANK_ON_RAW
         if gated:
             self.hippocampus.last_fetch = None
         if known:
             skip = tuple(i for i, e in enumerate(self.hippocampus.episodes) if e.permanent) \
                 if self.recall_skip_permanent else ()
-            if self.recollection_boundary is not None and text.endswith("?") and self.hippocampus.enabled \
-                    and self.hippocampus.episodes:
-                ep, sim, boundary = self._recollect(text, skip, info)
+            if route is not None:
+                ep, sim, boundary = self._recollect(text, skip, info, mode=route, o=o)
             else:
                 ep, sim = self.hippocampus.recall(self.cortex, self.base, text, question=text.endswith("?"), exclude=skip)
         else:  # nothing familiar enough: no pattern completion, no reinstatement
@@ -767,39 +803,60 @@ class Brain:
                 info["withheld"] = withheld
         finally:
             self.cortex.consolidated_on = retrieval
-        if boundary:   # back to the carried conversation: the exchange is read in with the slept synapses on
-            self.state = self.commit_exchange(text, reply, carried[0])
-            self._recent_replies = carried[1] + [reply]
-        else:
-            self.state = self.commit_exchange(text, reply, self.state)
-            self._recent_replies.append(reply)
-        if self.hippocampus.enabled and _is_telling(text):
-            lived = self.episode_format in ("lived", "lived_key") and reply.strip()
-            self.hippocampus.store(self.cortex, self.base, f"{text}\n\nAssistant: {reply.strip()}" if lived else text,
-                                   speaker="User", key_text=text if lived and self.episode_format == "lived_key" else None,
-                                   contrast=self.speaker_contrast)
-            info["stored"] = True
-        elif self.store_answers and self.hippocampus.enabled and ep is not None and not ep.permanent \
-                and reply.strip() and not _is_copy(reply, [ep.text, text]):
-            self.hippocampus.store(self.cortex, self.base, f"{text}\n\nAssistant: {reply.strip()}", speaker="User")
-            info["stored"] = "answer"
-        self.meta["turns"] += 1
-        if self.arousal is not None:
-            info["arousal"] = self.arousal.readout()
-        return reply, info
+        return reply, ep, carried
 
-    def _recollect(self, text: str, skip, info: dict):
-        """recollection_boundary on a heard question: (episode or None, rho or native similarity, boundary?)."""
+    def _selfmon_turn(self, text: str, info0: dict):
+        """recollection_boundary="selfmon" on a heard question (brain/research/2026-12-08-selfmon-gate-prereg.md): the
+        draft is spoken exactly as with the switch off (native recall, slept synapses on), not committed. The owner read
+        of the frozen cortex then reads the question and the question + draft: o(q) < 0 (about the user) and o(q + draft)
+        > 0 (the draft claims the fact as the brain's own) -> the draft is withheld and the turn is spoken by the "owner"
+        path from the same pre-turn state (the draft's recall use boost, reply-monitor record, arousal and carry counts
+        are put back). Returns (reply, info, episode or None, carried or None) for hear() to commit once."""
+        import copy
+        from brain import recollection
+        eps = self.hippocampus.episodes
+        pre = {"use": [(e.uses, e.strength, e.last_used) for e in eps], "monitor": len(self.monitor_log),
+               "occ": copy.deepcopy(self._occ) if self.carry_penalty else None,
+               "arousal": None if self.arousal_gain is None else
+               (copy.deepcopy(self.arousal), copy.copy(self.arousal_gains), self._turn_gain)}
+        info = dict(info0)
+        draft, ep, carried = self._speak_turn(text, info, True, None)
+        o_q = recollection.owner_score(self.raw_cortex, f"User: {text}")
+        o_d = recollection.owner_score(self.raw_cortex, f"User: {text}\n\nAssistant: {draft}")
+        gated = o_q < 0 and o_d > 0
+        rec = {"q": text, "path": "selfmon", "o_q": round(o_q, 4), "o_draft": round(o_d, 4), "gated": gated,
+               "draft": draft}
+        self.recollection_log.append(rec)
+        if not gated:
+            info["selfmon"] = {k: rec[k] for k in ("o_q", "o_draft", "gated")}
+            return draft, info, ep, carried
+        for e, (u, s, t) in zip(eps, pre["use"]):   # the withheld draft's recall leaves no trace
+            e.uses, e.strength, e.last_used = u, s, t
+        del self.monitor_log[pre["monitor"]:]
+        if pre["occ"] is not None:
+            self._occ.clear()
+            self._occ.update(pre["occ"])
+        if pre["arousal"] is not None:
+            self.arousal, self.arousal_gains, self._turn_gain = pre["arousal"]
+        info = dict(info0)
+        reply, ep, carried = self._speak_turn(text, info, True, "owner", o=o_q)
+        info["selfmon"] = {k: rec[k] for k in ("o_q", "o_draft", "gated")} | {"draft": draft}
+        return reply, info, ep, carried
+
+    def _recollect(self, text: str, skip, info: dict, mode=None, o=None):
+        """recollection_boundary on a heard question: (episode or None, rho or native similarity, boundary?).
+        mode: the route (default the switch's value); o: the owner read of the question if already read."""
         from brain import recollection
         h = self.hippocampus
-        if self.recollection_boundary == "guard" and recollection.weighted_winner_permanent(h, self.cortex, self.base,
-                                                                                              text, skip):
+        mode = mode or self.recollection_boundary
+        if mode == "guard" and recollection.weighted_winner_permanent(h, self.cortex, self.base, text, skip):
             ep, sim = h.recall(self.cortex, self.base, text, question=True, exclude=skip)
             self.recollection_log.append({"q": text, "path": "native", "guard": True})
             info["recollection"] = "native (permanent winner)"
             return ep, sim, False
-        if self.recollection_boundary == "owner":
-            o = recollection.owner_score(self.raw_cortex, f"User: {text}")
+        if mode == "owner":
+            if o is None:
+                o = recollection.owner_score(self.raw_cortex, f"User: {text}")
             if o > 0:   # the cortex reads the question as about the brain: today's native recall, no B*, no boundary
                 ep, sim = h.recall(self.cortex, self.base, text, question=True, exclude=skip)
                 self.recollection_log.append({"q": text, "path": "native", "owner": round(o, 4)})
@@ -808,7 +865,7 @@ class Brain:
             skip = tuple(sorted(set(skip) | {i for i, e in enumerate(h.episodes) if e.permanent}))
         j, rho, fire = recollection.bstar(h, self.cortex, self.raw_cortex, self.base, text, self.recollection_bar, skip)
         self.recollection_log.append({"q": text, "path": "bstar", "winner": j, "rho": round(rho, 4), "fire": fire,
-                                      **({"owner": round(o, 4)} if self.recollection_boundary == "owner" else {})})
+                                      **({"owner": round(o, 4)} if mode == "owner" else {})})
         info["recollection"] = {"rho": round(rho, 4), "fire": fire}
         if fire:
             info["boundary"] = True

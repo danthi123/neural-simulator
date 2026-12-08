@@ -5,7 +5,7 @@
 Nothing stored changes (each arm probes a fresh copy of the home). Per-turn recollection log from hear()'s info.
 
     python -m brain.experiments.boundary_confirm --life <life .json.json> --home <home>/trunk --out <file.json> \
-        [--arms OFF,GUARD,PLAIN,OWNER] [--equiv <EXPLORE bd_s*.json>]   (--equiv: gate G2, PLAIN vs the probe's BOUNDARY rows)
+        [--arms OFF,GUARD,PLAIN,OWNER,SELFMON] [--equiv <EXPLORE bd_s*.json>]   (--equiv: gate G2, PLAIN vs the probe's BOUNDARY rows)
 """
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ import json
 import os
 import tempfile
 
-ARMS = {"OFF": None, "GUARD": "guard", "PLAIN": "plain", "OWNER": "owner"}
+ARMS = {"OFF": None, "GUARD": "guard", "PLAIN": "plain", "OWNER": "owner", "SELFMON": "selfmon"}
 
 
 def main(argv=None):
@@ -48,7 +48,7 @@ def main(argv=None):
             def hear(self, text, _log=log):
                 reply, info = o_hear(self, text)
                 _log.append({"q": text, "recollection": info.get("recollection"), "boundary": bool(info.get("boundary")),
-                             "recalled": info.get("recalled")})
+                             "recalled": info.get("recalled"), **({"selfmon": info["selfmon"]} if "selfmon" in info else {})})
                 return reply, info
             Brain.hear = hear
             sim = L.SimClock()
@@ -63,12 +63,14 @@ def main(argv=None):
             rows = p["rows"]
             rec = {"switch": ARMS[arm], "summary": p["summary"], "rows": rows, **score(rows, res["ledger"]), "log": log,
                    "boundary_turns": sum(x["boundary"] for x in log),
+                   "selfmon_gated": sum(bool(x.get("selfmon", {}).get("gated")) for x in log),
                    "nova_ok": sum(bool(x.get("ok")) for x in rows if x.get("item") == "nova")}
             out["arms"][arm] = rec
             s = rec["summary"]
             print(f"s{res['seed']} {arm:6} content {rec['content']['content']}/{rec['content']['n']} listener_told "
                   f"{rec['listener_told']}/{rec['n_told']} nova {rec['nova_ok']} open_intr {s['open_intrusions']}/{s['open_n']} "
-                  f"never_false {s['never_false']} abstain {rec['abstain_all']} boundary {rec['boundary_turns']}", flush=True)
+                  f"never_false {s['never_false']} abstain {rec['abstain_all']} boundary {rec['boundary_turns']} "
+                  f"selfmon_gated {rec['selfmon_gated']}", flush=True)
         if a.equiv:
             ref = {x["you"]: x["brain"] for x in json.load(open(a.equiv))["arms"]["BOUNDARY"]["rows"]}
             same = sum(ref.get(x["you"]) == x["brain"] for x in out["arms"]["PLAIN"]["rows"])
