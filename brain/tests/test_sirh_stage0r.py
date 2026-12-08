@@ -305,12 +305,12 @@ def test_reader_lines_are_verbatim():
 
 
 def _home(seed, story_U, sel="night-start (x)"):
-    c = {"U": 40, "echo_i": 4, "cut": 60, "bstar_fired": 10, "pwin": 5, "n": 64, "echo_ii_on_set": 1,
+    c = {"U": 40, "echo_i": 4, "cut": 60, "bstar_fired": 10, "pwin": 5, "n": _reader().N_DREAMS, "echo_ii_on_set": 1,
          "echo_iii_on_set": 0, "echo_matcher": 2, "echo_key": 2, "story_U": story_U, "forbidden_hits": 0,
          "D_median": 0.1, "drop": {"no_boundary_eot": 0, "no_boundary_cap": 4, "empty": 0}}
     fox = {"reproduced": True, "S_c": 0.5, "F_c": 0.1, "S_f": 0.2, "S_c_frozen_readout": 0.4, "D_slot": 0.2,
            "slot_prefix": "x", "fallback": False}
-    return {"seed": seed, "dream_source": P.DREAM_SOURCE, "n": 64, "counts": c, "dreams": [], "fox": fox,
+    return {"seed": seed, "dream_source": P.DREAM_SOURCE, "n": _reader().N_DREAMS, "counts": c, "dreams": [], "fox": fox,
             "selection_cortex": sel}
 
 
