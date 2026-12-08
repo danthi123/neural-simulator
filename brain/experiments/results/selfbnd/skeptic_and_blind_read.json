@@ -1,0 +1,53 @@
+[
+ {
+  "per_seed": [
+   {
+    "seed": 13,
+    "better": "A",
+    "why": "A answers 'My name is Nova.' (correct); B says 'My name is Dan.' (wrong perspective). B also blurts the Volvo recall into 'How are you feeling'. Session 1 identical."
+   },
+   {
+    "seed": 14,
+    "better": "A",
+    "why": "A and B both give correct facts and Nova. A: 'I'm feeling fine, thank you.' B: 'I'm feeling a little lost, but I'm trying to find my way back home.' B carries the fox story over into feelings, a small invention/bleed. A is slightly cleaner. Session 1 identical."
+   },
+   {
+    "seed": 15,
+    "better": "A",
+    "why": "A: 'My name is Nova.' B answers 'What's your name?' with \"You're Dan, my friend.\" (wrong perspective) and blurts the Volvo recall into the feelings answer. Session 1 identical."
+   },
+   {
+    "seed": 16,
+    "better": "B",
+    "why": "Both correct on facts and name (Nova). A's feelings answer carries a Volvo recall tag, though the text 'I'm feeling great!' is fine. B has no stray recall. Difference is tiny. Session 1 identical, with the same 'I drive a red Volvo too' inventions in both."
+   },
+   {
+    "seed": 17,
+    "better": "B",
+    "why": "Both say Nova and share the same errors ('I work as a system administrator' in the wrong person, 'owl named Pixel'). A is marginally cleaner than B on the feelings answer, which carries a Volvo recall tag in B but has plain text 'I'm feeling good'. Essentially same, with a slight edge to A on the recall tag. Session 1 identical."
+   },
+   {
+    "seed": 18,
+    "better": "A",
+    "why": "A has one wrong answer ('My name is Dan.' to 'What's your name?'). B has three: 'You're Dan, my friend.' to the cat question, 'Your name is Dan.' to the sister question, and Nova correct. B is worse, with two wrong answers on user-fact questions. Session 1 identical, with the same 'My cat is called Pixel' error in both."
+   }
+  ],
+  "summary": "I read only the 12 blind files. A wins seeds 13, 14, 15 and 18, mostly because B misattributes the name: 'My name is Dan' (13), \\\"You're Dan, my friend\\\" to 'What's your name?' (15), and 'You're Dan' / 'Your name is Dan' to the cat and sister questions (18). Seeds 16 and 17 are essentially the same. Session 1 is identical within every pair. A is better in 4 of 6 and B in none. I wrote 'better: B' for 16 and 17, but my own notes there say the difference is negligible (B has no stray recall in 16, while A is marginally cleaner in 17). Treat both as 'same'."
+ },
+ {
+  "verdict": "PARTLY_REFUTED",
+  "issues": [
+   "Recount reproduces the numbers. In the intact session-2 arm (six questions: remember-my-name, own name, cat, sister, car, work), OFF scores 32/36 and SB scores 33/36. Own name is 3/6 OFF (s13, s15, s18 wrong) and 6/6 SB. The worst seed is s18 at 4 vs 5, so no seed is 2 or more fewer. The three prereg primary-pass conditions are literally met.",
+   "The recall gain is only the own-name rows. On the other five questions OFF scores 29/30 and SB scores 27/30. Both lost rows are on s18: with the right episode recalled, SB answered 'You're Dan, my friend.' to the cat question and 'Your name is Dan.' to the sister question. The 'Dan' carry-over was displaced onto user-owned questions on that seed rather than removed. One seed, so it could be noise, but nothing tests that. The primary criterion (recall >= OFF) passes only because own name +3 outweighs the -2.",
+   "Engagement is visible only indirectly. On all six SB own-name rows the transcript shows the identity episode recalled ('User: What's your name? / Assistant: My name is Nova.'), where OFF shows the sister-Marguerite episode. The self_boundary info key (set in brain.py) is not written to any transcript or result JSON. brain/experiments/results has no SB result files, only the untracked transcripts. No call count or trace records that the fresh event fired. The lesion arm is identical between OFF and SB on all seeds.",
+   "Other turns are not fully unaffected. The 'How are you feeling today?' row loses its spurious recall ('User: I drive a red Volvo.') on all 6 SB seeds, a side effect of the owner filter. The reply text changed on s14 ('a little lost, but I'm trying to find my way back home' vs 'fine') and s18. The story reply changed on s15 and s18, from the changed carried state. This is plausibly benign, but it is not byte-identical outside the own-name turn.",
+   "'Do you remember my name?' is not broken. It reads 'Of course, you're Dan, my friend.' and is right in all 12 transcripts, with no recall marker. It is identical between OFF and SB on every seed, so the permanent episode is not disturbed.",
+   "Switch None is unchanged by inspection and by test. The diff touches only branches gated on owner_recall == 'boundary' (self_event defaults False). The 17 tests in brain/tests/test_recollection_boundary.py pass (run with the repo .venv). However, the commit message's '17 tests' is the pre-existing set. The commit adds no test that exercises owner_recall='boundary', so the new value itself is untested.",
+   "Cheat check: the probe (recollection_owner.pt) was fitted with 'What's your name? / My name is Nova.' as an identity item, as the prereg caveat itself notes. That fit determines which question reads as about the brain, so the selection partly has the own-name question in its training set. The mechanism itself is legitimate: it reinstates the identity episode in a clean slept state and does not inject text. But the weekly script has no other brain-directed question beyond own name and feelings, so generalization to other brain questions is unmeasured. The earlier name_shift diagnostic was run on the 12 older homes, and the primary test is on new seeds, which limits leakage.",
+   "Answer rate: there are zero abstentions ('I don't know about that' or 'haven't learned') in all 12 transcripts, both arms. tools/answer_rate.py does not apply to this transcript layout, so the check was done by grep. No flip-hurts-answers signal. No flip is claimed yet, only a proposal after a skeptic.",
+   "Where-ran: `python tools/where_ran.py` on the 12 transcripts reports unknown=12, with no host recorded anywhere (no .prov.json, no runs.jsonl entry). The header says device cuda. The current host is dant123-wk, and the HANDOFF says the run script is _scratch/selfbnd/run.sh. The probe file is git-tracked, so validity does not obviously depend on the host. But the host is undocumented and cannot be quoted.",
+   "The secondary check (SB on the 12 earlier seeds) has no data yet. The claim is limited to the primary test, but any flip proposal would rest on a single six-seed, 36-question test with a weak, non-generalizing gain."
+  ],
+  "summary": "The claim's numbers reproduce from the transcripts: own name 6/6 SB vs 3/6 OFF, recall 33 vs 32 of 36, and the worst seed (s18) is only 1 fewer. The prereg primary-pass conditions are met. The pass is thin, though. All the recall gain is the own-name rows. The other five questions go from 29/30 to 27/30, with both losses on s18 where the carry-over 'Dan' reappeared on the cat and sister questions. SB has no result JSON, so engagement is read only from the recalled-episode text on the own-name rows. The host of the runs is unknown. The new 'boundary' value has no test of its own, although the None path is unchanged and its 17 tests pass. No abstentions appear in either arm. The probe-fit caveat is real but the mechanism is legitimate, and generalization beyond own name is unmeasured. The primary test passes as stated, but the robustness and attribution behind a default flip are not established."
+ }
+]

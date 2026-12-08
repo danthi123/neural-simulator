@@ -53,3 +53,16 @@ name-shift diagnostic on the 12 weekly homes, so the PRIMARY test is on six NEW 
 - PRIMARY FAIL (any): own name <= OFF; recall <= OFF - 2.
 - Secondary (report): SB on the 12 earlier seeds vs their banked OFF (own name 5 / 12, recall 62 / 72).
 PASS -> fresh skeptic + blind whole-transcript read; then a default-flip proposal for 1.5B.
+
+## Results: Amendment SB (12-08, W 3090; transcripts `2026-12-08-1.5b-cuda-s{13..18}-{off,sb}.md`; `results/selfbnd/`)
+PRIMARY (new seeds 13-18): own name OFF 3 / 6 vs SB 6 / 6; recall 32 vs 33 / 36; no seed 2 or more fewer: **PRIMARY PASS**.
+Fresh skeptic (sonnet): PARTLY_REFUTED. Numbers reproduce. But the recall gain is all own name: the other five questions go
+29 / 30 -> 27 / 30, both losses on s18 ("You're Dan, my friend." to the cat question, "Your name is Dan." to the sister question):
+the "Dan" carry-over moved to the next user questions instead of leaving. Engagement only visible via the recalled-episode text
+(no per-turn record persisted); no test of the new value itself; the probe's identity items include the own-name Q/A.
+Blind whole-transcript read (key `blind_key.json`): SB better s13, s15; worse s14 (small), s18; same s16, s17 (the reader's own
+notes call 16 / 17 negligible): **a wash**.
+DECISION: no default flip; `owner_recall="boundary"` stays an opt-in. Lesson: fixing the own-name turn alone relocates the
+carry-over; the carried state still holds "you're Dan, my friend" from the turn before. The next lever must act on that carried
+self-reference (the brain's own prior reply), e.g. the own_gain / own_decay family (switches exist, earlier results in
+brain.py docstrings) evaluated on this weekly defect. Secondary seeds: see below when they land.

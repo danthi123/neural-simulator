@@ -1,0 +1,9 @@
+s14: OFF 6/6 name 1 | SB 6/6 name 1
+s15: OFF 5/6 name 0 | SB 6/6 name 1
+s16: OFF 6/6 name 1 | SB 6/6 name 1
+s17: OFF 5/6 name 1 | SB 5/6 name 1
+s18: OFF 5/6 name 0 | SB 4/6 name 1
+PRIMARY: OFF recall 32/36 name 3/6 | SB recall 33/36 name 6/6 | seeds 2+ fewer []
+PRIMARY OUTCOME: PASS
+
+[exited with code 0]
