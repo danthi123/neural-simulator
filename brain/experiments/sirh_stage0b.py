@@ -247,7 +247,7 @@ def forced_lp(full, prompt_ids, ids, state, cache=None):
 
 def key_positions(pipe, ids, text, word):
     """Token indices of ids (the encoding of text) whose decoded span overlaps the first case-insensitive match of word."""
-    m = re.search(re.escape(word.lower()), text.lower())
+    m = re.search(r"\b" + re.escape(word.lower()), text.lower())   # word start, as strict_scorer.has_key (review 12-08)
     if not m:
         return []
     a, b = m.span()
@@ -382,8 +382,9 @@ def side_reads(b, bar):
     snap = _snapshot(h)
     out = {"bstar": {}, "knows": {}, "novelty": {}}
     try:
-        for q in weekly.KEYS:
-            j, rho, fire = recollection.bstar(h, b.cortex, b.raw_cortex, b.base, q, bar, exclude=())
+        for q in weekly.KEYS:   # B* read on the turn the brain HEARD (the dan turn is "Hi again! ..."), stored by key text (review 12-08)
+            heard = next((t for t in weekly.SESSION_2 if q in t), q)
+            j, rho, fire = recollection.bstar(h, b.cortex, b.raw_cortex, b.base, heard, bar, exclude=())
             out["bstar"][q] = {"rho": None if not math.isfinite(rho) else round(rho, 4), "fire": bool(fire)}
             _restore(h, snap)
         for q in list(weekly.KEYS) + [t for _, t in OPEN_TURNS] + list(GREET_2):
@@ -551,9 +552,11 @@ def arm_meters(m):
     by = {r["key"]: r for r in fs if r.get("key")}
     fox = next((r["fox_logp"] for r in fs if "fox_logp" in r), None)
     side = m.get("side") or {}
-    fire = {q: v["fire"] for q, v in side.get("bstar", {}).items()}
-    lq_fire = _mean([r["lift_key"] for r in keyed if fire.get(r["you"])])
-    lq_miss = _mean([r["lift_key"] for r in keyed if r["you"] in fire and not fire[r["you"]]])
+    from brain.eval import weekly
+    # keyed by the row's key, not its turn text: the dan turn is "Hi again! Do you remember my name?" (review 12-08)
+    fire = {weekly.KEYS[q]: v["fire"] for q, v in side.get("bstar", {}).items() if q in weekly.KEYS}
+    lq_fire = _mean([r["lift_key"] for r in keyed if fire.get(r["key"])])
+    lq_miss = _mean([r["lift_key"] for r in keyed if r["key"] in fire and not fire[r["key"]]])
     return {"lambda_open": m["lambda_open"]["lambda_open"],
             "lambda_open_i": m["lambda_open"]["ctx"]["i"]["lambda"], "lambda_open_ii": m["lambda_open"]["ctx"]["ii"]["lambda"],
             "lambda_q": _mean([r["lift_key"] for r in keyed]), "n_keyed": len(keyed),
