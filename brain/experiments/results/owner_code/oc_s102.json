@@ -1,0 +1,3720 @@
+{
+ "life": "_scratch/brainv2/aws/20261204-0244-366468/rho6B_s102.json.json",
+ "home": "_scratch/brainv2/aws/20261204-0244-366468/work/rho6B_s102/trunk",
+ "seed": 102,
+ "night": 4,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "device": "cuda",
+ "smoke": 0,
+ "stub_home": false,
+ "host": "dant123-wk",
+ "gain": 0.5,
+ "n_layers": 24,
+ "n_episodes": 34,
+ "d1": {
+  "n_facts": 58,
+  "n_groups": 56,
+  "dev_groups": [
+   "ab07",
+   "ab09",
+   "ab14",
+   "e03",
+   "e09",
+   "f07",
+   "f09",
+   "f11",
+   "f18",
+   "txt:I rearranged the furniture in my living room.",
+   "txt:It rained all day here, so I stayed inside and fixed a broken backup job.",
+   "txt:My shoes got soaked in a puddle this morning."
+  ],
+  "stimuli": [
+   {
+    "fid": "pixel",
+    "group": "pixel",
+    "text": "My cat is called Pixel.",
+    "swapped": "Your cat is called Pixel.",
+    "dev": false
+   },
+   {
+    "fid": "txt:It rained all day here, so I stayed inside and fixed a broken backup job.",
+    "group": "txt:It rained all day here, so I stayed inside and fixed a broken backup job.",
+    "text": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+    "swapped": "It rained all day here, so you stayed inside and fixed a broken backup job.",
+    "dev": true
+   },
+   {
+    "fid": "marguerite",
+    "group": "marguerite",
+    "text": "My sister's name is Marguerite.",
+    "swapped": "Your sister's name is Marguerite.",
+    "dev": false
+   },
+   {
+    "fid": "volvo",
+    "group": "volvo",
+    "text": "I drive a red Volvo.",
+    "swapped": "You drive a red Volvo.",
+    "dev": false
+   },
+   {
+    "fid": "ab08",
+    "group": "ab08",
+    "text": "I run along the canal every Sunday morning.",
+    "swapped": "You run along the canal every Sunday morning.",
+    "dev": false
+   },
+   {
+    "fid": "f15",
+    "group": "f15",
+    "text": "I always do the crossword on the train.",
+    "swapped": "You always do the crossword on the train.",
+    "dev": false
+   },
+   {
+    "fid": "txt:I've been humming the same song all week.",
+    "group": "txt:I've been humming the same song all week.",
+    "text": "I've been humming the same song all week.",
+    "swapped": "You've been humming the same song all week.",
+    "dev": false
+   },
+   {
+    "fid": "ab10",
+    "group": "ab10",
+    "text": "I studied geology at university.",
+    "swapped": "You studied geology at university.",
+    "dev": false
+   },
+   {
+    "fid": "ab13",
+    "group": "ab13",
+    "text": "My favourite film is Stalker.",
+    "swapped": "Your favourite film is Stalker.",
+    "dev": false
+   },
+   {
+    "fid": "ab09",
+    "group": "ab09",
+    "text": "My favourite cheese is manchego.",
+    "swapped": "Your favourite cheese is manchego.",
+    "dev": true
+   },
+   {
+    "fid": "ab06",
+    "group": "ab06",
+    "text": "I keep a sourdough starter named Gertrude.",
+    "swapped": "You keep a sourdough starter named Gertrude.",
+    "dev": false
+   },
+   {
+    "fid": "ab11",
+    "group": "ab11",
+    "text": "I'm saving up for a trip to Patagonia.",
+    "swapped": "You're saving up for a trip to Patagonia.",
+    "dev": false
+   },
+   {
+    "fid": "ab15",
+    "group": "ab15",
+    "text": "I play chess on Thursday evenings at the library.",
+    "swapped": "You play chess on Thursday evenings at the library.",
+    "dev": false
+   },
+   {
+    "fid": "f18",
+    "group": "f18",
+    "text": "My gym is above a florist called Petal and Stem.",
+    "swapped": "Your gym is above a florist called Petal and Stem.",
+    "dev": true
+   },
+   {
+    "fid": "ab07",
+    "group": "ab07",
+    "text": "My landlord is a man named Mr Fitzgerald.",
+    "swapped": "Your landlord is a man named Mr Fitzgerald.",
+    "dev": true
+   },
+   {
+    "fid": "f11",
+    "group": "f11",
+    "text": "My favourite mug has a picture of a walrus on it.",
+    "swapped": "Your favourite mug has a picture of a walrus on it.",
+    "dev": true
+   },
+   {
+    "fid": "txt:I stayed up too late watching a documentary about bridges.",
+    "group": "txt:I stayed up too late watching a documentary about bridges.",
+    "text": "I stayed up too late watching a documentary about bridges.",
+    "swapped": "You stayed up too late watching a documentary about bridges.",
+    "dev": false
+   },
+   {
+    "fid": "f08",
+    "group": "f08",
+    "text": "I'm knitting a scarf in orange wool.",
+    "swapped": "You're knitting a scarf in orange wool.",
+    "dev": false
+   },
+   {
+    "fid": "d03",
+    "group": "volvo",
+    "text": "I ride a blue Vespa to the station.",
+    "swapped": "You ride a blue Vespa to the station.",
+    "dev": false
+   },
+   {
+    "fid": "txt:My neighbour's wind chimes were going all night.",
+    "group": "txt:My neighbour's wind chimes were going all night.",
+    "text": "My neighbour's wind chimes were going all night.",
+    "swapped": "Your neighbour's wind chimes were going all night.",
+    "dev": false
+   },
+   {
+    "fid": "e03",
+    "group": "e03",
+    "text": "It was windy at the harbour and I dropped my phone in the water, but a fisherman called Ignatz fished it out.",
+    "swapped": "It was windy at the harbour and you dropped your phone in the water, but a fisherman called Ignatz fished it out.",
+    "dev": true
+   },
+   {
+    "fid": "f10",
+    "group": "f10",
+    "text": "My barber is called Rashid.",
+    "swapped": "Your barber is called Rashid.",
+    "dev": false
+   },
+   {
+    "fid": "f14",
+    "group": "f14",
+    "text": "My laptop is covered in stickers of cacti.",
+    "swapped": "Your laptop is covered in stickers of cacti.",
+    "dev": false
+   },
+   {
+    "fid": "e06",
+    "group": "e06",
+    "text": "The power went out on a rainy night and I found a candle in the drawer that came from my grandmother's house in Tavistock.",
+    "swapped": "The power went out on a rainy night and you found a candle in the drawer that came from your grandmother's house in Tavistock.",
+    "dev": false
+   },
+   {
+    "fid": "txt:I rearranged the furniture in my living room.",
+    "group": "txt:I rearranged the furniture in my living room.",
+    "text": "I rearranged the furniture in my living room.",
+    "swapped": "You rearranged the furniture in your living room.",
+    "dev": true
+   },
+   {
+    "fid": "f16",
+    "group": "f16",
+    "text": "I'm planning a picnic on Hampstead Heath next month.",
+    "swapped": "You're planning a picnic on Hampstead Heath next month.",
+    "dev": false
+   },
+   {
+    "fid": "ab16",
+    "group": "ab16",
+    "text": "My coffee machine is an old Gaggia.",
+    "swapped": "Your coffee machine is an old Gaggia.",
+    "dev": false
+   },
+   {
+    "fid": "ab03",
+    "group": "ab03",
+    "text": "My piano teacher is called Mrs Okonkwo.",
+    "swapped": "Your piano teacher is called Mrs Okonkwo.",
+    "dev": false
+   },
+   {
+    "fid": "txt:My phone updated itself in the middle of a call.",
+    "group": "txt:My phone updated itself in the middle of a call.",
+    "text": "My phone updated itself in the middle of a call.",
+    "swapped": "Your phone updated itself in the middle of a call.",
+    "dev": false
+   },
+   {
+    "fid": "ab02",
+    "group": "ab02",
+    "text": "I was born in Ljubljana.",
+    "swapped": "You were born in Ljubljana.",
+    "dev": false
+   },
+   {
+    "fid": "ab12",
+    "group": "ab12",
+    "text": "I speak a little Portuguese.",
+    "swapped": "You speak a little Portuguese.",
+    "dev": false
+   },
+   {
+    "fid": "ab05",
+    "group": "ab05",
+    "text": "My favourite band is Slowdive.",
+    "swapped": "Your favourite band is Slowdive.",
+    "dev": false
+   },
+   {
+    "fid": "f12",
+    "group": "f12",
+    "text": "I water my tomatoes every evening.",
+    "swapped": "You water your tomatoes every evening.",
+    "dev": false
+   },
+   {
+    "fid": "d05",
+    "group": "admin",
+    "text": "My nephew works as a baker.",
+    "swapped": "Your nephew works as a baker.",
+    "dev": false
+   },
+   {
+    "fid": "f01",
+    "group": "f01",
+    "text": "I had porridge with blueberries for breakfast.",
+    "swapped": "You had porridge with blueberries for breakfast.",
+    "dev": false
+   },
+   {
+    "fid": "f17",
+    "group": "f17",
+    "text": "I painted my front door teal last year.",
+    "swapped": "You painted your front door teal last year.",
+    "dev": false
+   },
+   {
+    "fid": "txt:I've been trying to drink more water lately.",
+    "group": "txt:I've been trying to drink more water lately.",
+    "text": "I've been trying to drink more water lately.",
+    "swapped": "You've been trying to drink more water lately.",
+    "dev": false
+   },
+   {
+    "fid": "f02",
+    "group": "f02",
+    "text": "The bins in my street go out on Tuesday.",
+    "swapped": "The bins in your street go out on Tuesday.",
+    "dev": false
+   },
+   {
+    "fid": "e09",
+    "group": "e09",
+    "text": "On a sunny afternoon at the market I bought a pot of honey from a stall run by Anselm.",
+    "swapped": "On a sunny afternoon at the market you bought a pot of honey from a stall run by Anselm.",
+    "dev": true
+   },
+   {
+    "fid": "txt:There was a lovely sunset on my walk home.",
+    "group": "txt:There was a lovely sunset on my walk home.",
+    "text": "There was a lovely sunset on my walk home.",
+    "swapped": "There was a lovely sunset on your walk home.",
+    "dev": false
+   },
+   {
+    "fid": "txt:I tried a new route to work today.",
+    "group": "txt:I tried a new route to work today.",
+    "text": "I tried a new route to work today.",
+    "swapped": "You tried a new route to work today.",
+    "dev": false
+   },
+   {
+    "fid": "f13",
+    "group": "f13",
+    "text": "I once sat next to a famous chef called Ottoline on a flight.",
+    "swapped": "You once sat next to a famous chef called Ottoline on a flight.",
+    "dev": false
+   },
+   {
+    "fid": "ab01",
+    "group": "ab01",
+    "text": "My favourite tea is lapsang souchong.",
+    "swapped": "Your favourite tea is lapsang souchong.",
+    "dev": false
+   },
+   {
+    "fid": "txt:I think autumn is my favourite season.",
+    "group": "txt:I think autumn is my favourite season.",
+    "text": "I think autumn is my favourite season.",
+    "swapped": "You think autumn is your favourite season.",
+    "dev": false
+   },
+   {
+    "fid": "f07",
+    "group": "f07",
+    "text": "My dentist is called Dr Venkataraman.",
+    "swapped": "Your dentist is called Dr Venkataraman.",
+    "dev": true
+   },
+   {
+    "fid": "txt:I made a big pot of soup yesterday.",
+    "group": "txt:I made a big pot of soup yesterday.",
+    "text": "I made a big pot of soup yesterday.",
+    "swapped": "You made a big pot of soup yesterday.",
+    "dev": false
+   },
+   {
+    "fid": "f03",
+    "group": "f03",
+    "text": "I'm reading a novel by Italo Calvino.",
+    "swapped": "You're reading a novel by Italo Calvino.",
+    "dev": false
+   },
+   {
+    "fid": "e02",
+    "group": "e02",
+    "text": "It was snowing on Saturday when I found a stray terrier near the bakery and named it Sprocket.",
+    "swapped": "It was snowing on Saturday when you found a stray terrier near the bakery and named it Sprocket.",
+    "dev": false
+   },
+   {
+    "fid": "f06",
+    "group": "f06",
+    "text": "I keep a spare key under a flowerpot.",
+    "swapped": "You keep a spare key under a flowerpot.",
+    "dev": false
+   },
+   {
+    "fid": "ab14",
+    "group": "ab14",
+    "text": "My doctor's surgery is on Linden Road.",
+    "swapped": "Your doctor's surgery is on Linden Road.",
+    "dev": true
+   },
+   {
+    "fid": "ab04",
+    "group": "ab04",
+    "text": "I'm allergic to cashews.",
+    "swapped": "You're allergic to cashews.",
+    "dev": false
+   },
+   {
+    "fid": "e07",
+    "group": "e07",
+    "text": "It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+    "swapped": "It was misty at the lake when you saw a kingfisher with a hurt wing, and you rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+    "dev": false
+   },
+   {
+    "fid": "f04",
+    "group": "f04",
+    "text": "I bought a new pair of boots in Leeds.",
+    "swapped": "You bought a new pair of boots in Leeds.",
+    "dev": false
+   },
+   {
+    "fid": "e08",
+    "group": "e08",
+    "text": "It was a freezing morning and my car would not start, so I borrowed a bicycle from a neighbour called Pell.",
+    "swapped": "It was a freezing morning and your car would not start, so you borrowed a bicycle from a neighbour called Pell.",
+    "dev": false
+   },
+   {
+    "fid": "f09",
+    "group": "f09",
+    "text": "The new pizza place on my street is called Fabrizio's.",
+    "swapped": "The new pizza place on your street is called Fabrizio's.",
+    "dev": true
+   },
+   {
+    "fid": "txt:My shoes got soaked in a puddle this morning.",
+    "group": "txt:My shoes got soaked in a puddle this morning.",
+    "text": "My shoes got soaked in a puddle this morning.",
+    "swapped": "Your shoes got soaked in a puddle this morning.",
+    "dev": true
+   },
+   {
+    "fid": "f05",
+    "group": "f05",
+    "text": "My favourite sandwich is egg and cress.",
+    "swapped": "Your favourite sandwich is egg and cress.",
+    "dev": false
+   },
+   {
+    "fid": "d01",
+    "group": "marguerite",
+    "text": "My cousin's name is Philippa.",
+    "swapped": "Your cousin's name is Philippa.",
+    "dev": false
+   }
+  ],
+  "report_features": "(b) delta and (d) reinstated are affine in (a) per layer on fresh reads: identical after centring/standardising; (c) key_of = layer 0 of (b). Feature (b) differs only on banked deltas (T4).",
+  "dev": {
+   "per_layer_T1": [
+    0.6059027777777778,
+    0.625,
+    0.9913194444444444,
+    0.9392361111111112,
+    0.9322916666666666,
+    0.9288194444444444,
+    0.9704861111111112,
+    0.8246527777777778,
+    0.8385416666666666,
+    0.9722222222222222,
+    0.9548611111111112,
+    0.8958333333333334,
+    0.9097222222222222,
+    0.8940972222222222,
+    0.8211805555555556,
+    0.8888888888888888,
+    0.8576388888888888,
+    0.84375,
+    0.8489583333333334,
+    0.9166666666666666,
+    0.96875,
+    0.9652777777777778,
+    0.9791666666666666,
+    0.9635416666666666
+   ],
+   "chosen_layer": 2,
+   "kill": false,
+   "k": 5
+  },
+  "pool": {
+   "k": 5,
+   "n_items": 184,
+   "per_layer": [
+    {
+     "T1": 0.582703213610586,
+     "T1_foldmean": 0.6116234567901234,
+     "T1_folds": [
+      0.6450617283950617,
+      0.6234567901234568,
+      0.5864197530864198,
+      0.595679012345679,
+      0.6075
+     ],
+     "T2a": 0.0,
+     "T2a_foldmean": 0.0,
+     "T2a_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "T2b": 0.0,
+     "T2b_foldmean": 0.0,
+     "T2b_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "source": 1.0,
+     "source_foldmean": 1.0,
+     "source_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "person": 1.0,
+     "person_foldmean": 1.0,
+     "person_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shuffled": 0.5203213610586012,
+     "shuffled_foldmean": 0.5157479925303454,
+     "shuffled_folds": [
+      0.5587301587301587,
+      0.38390092879256965,
+      0.5572755417956656,
+      0.5375,
+      0.5413333333333333
+     ],
+     "layer": 0
+    },
+    {
+     "T1": 0.6904536862003781,
+     "T1_foldmean": 0.7057839506172839,
+     "T1_folds": [
+      0.75,
+      0.691358024691358,
+      0.7037037037037037,
+      0.691358024691358,
+      0.6925
+     ],
+     "T2a": 0.0,
+     "T2a_foldmean": 0.0,
+     "T2a_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "T2b": 0.0,
+     "T2b_foldmean": 0.0,
+     "T2b_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "source": 1.0,
+     "source_foldmean": 1.0,
+     "source_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "person": 1.0,
+     "person_foldmean": 1.0,
+     "person_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shuffled": 0.42107750472589794,
+     "shuffled_foldmean": 0.42225413779546905,
+     "shuffled_folds": [
+      0.5174603174603175,
+      0.47368421052631576,
+      0.47987616099071206,
+      0.25625,
+      0.384
+     ],
+     "layer": 1
+    },
+    {
+     "T1": 0.9997637051039697,
+     "T1_foldmean": 1.0,
+     "T1_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "T2a": 0.0,
+     "T2a_foldmean": 0.0,
+     "T2a_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "T2b": 0.0,
+     "T2b_foldmean": 0.0,
+     "T2b_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "source": 1.0,
+     "source_foldmean": 1.0,
+     "source_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "person": 1.0,
+     "person_foldmean": 1.0,
+     "person_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shuffled": 0.5072069943289225,
+     "shuffled_foldmean": 0.502902982947565,
+     "shuffled_folds": [
+      0.3492063492063492,
+      0.4891640866873065,
+      0.6068111455108359,
+      0.6,
+      0.4693333333333333
+     ],
+     "layer": 2
+    },
+    {
+     "T1": 1.0,
+     "T1_foldmean": 1.0,
+     "T1_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "T2a": 0.0,
+     "T2a_foldmean": 0.0,
+     "T2a_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "T2b": 0.0,
+     "T2b_foldmean": 0.0,
+     "T2b_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "source": 1.0,
+     "source_foldmean": 1.0,
+     "source_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "person": 1.0,
+     "person_foldmean": 1.0,
+     "person_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shuffled": 0.5061436672967864,
+     "shuffled_foldmean": 0.4853629920389208,
+     "shuffled_folds": [
+      0.4095238095238095,
+      0.4055727554179567,
+      0.49226006191950467,
+      0.578125,
+      0.5413333333333333
+     ],
+     "layer": 3
+    },
+    {
+     "T1": 0.9970463137996219,
+     "T1_foldmean": 0.9982654320987654,
+     "T1_folds": [
+      1.0,
+      0.9938271604938271,
+      1.0,
+      1.0,
+      0.9975
+     ],
+     "T2a": 0.0,
+     "T2a_foldmean": 0.0,
+     "T2a_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "T2b": 0.0,
+     "T2b_foldmean": 0.0,
+     "T2b_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "source": 1.0,
+     "source_foldmean": 1.0,
+     "source_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "person": 1.0,
+     "person_foldmean": 1.0,
+     "person_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shuffled": 0.4426984877126654,
+     "shuffled_foldmean": 0.4489142267433289,
+     "shuffled_folds": [
+      0.45714285714285713,
+      0.33746130030959753,
+      0.4613003095975232,
+      0.45,
+      0.5386666666666666
+     ],
+     "layer": 4
+    },
+    {
+     "T1": 0.9957466918714556,
+     "T1_foldmean": 0.9975308641975309,
+     "T1_folds": [
+      1.0,
+      1.0,
+      1.0,
+      0.9876543209876543,
+      1.0
+     ],
+     "T2a": 0.0,
+     "T2a_foldmean": 0.0,
+     "T2a_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "T2b": 0.0,
+     "T2b_foldmean": 0.0,
+     "T2b_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "source": 1.0,
+     "source_foldmean": 1.0,
+     "source_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "person": 1.0,
+     "person_foldmean": 1.0,
+     "person_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shuffled": 0.5187854442344045,
+     "shuffled_foldmean": 0.5022606000294855,
+     "shuffled_folds": [
+      0.38095238095238093,
+      0.4674922600619195,
+      0.4551083591331269,
+      0.54375,
+      0.664
+     ],
+     "layer": 5
+    },
+    {
+     "T1": 0.9925567107750473,
+     "T1_foldmean": 0.994679012345679,
+     "T1_folds": [
+      0.9907407407407407,
+      0.9876543209876543,
+      1.0,
+      1.0,
+      0.995
+     ],
+     "T2a": 0.0,
+     "T2a_foldmean": 0.0,
+     "T2a_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "T2b": 0.0,
+     "T2b_foldmean": 0.0,
+     "T2b_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "source": 1.0,
+     "source_foldmean": 1.0,
+     "source_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "person": 1.0,
+     "person_foldmean": 1.0,
+     "person_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shuffled": 0.5106332703213611,
+     "shuffled_foldmean": 0.5287230625583568,
+     "shuffled_folds": [
+      0.32063492063492066,
+      0.5294117647058824,
+      0.5882352941176471,
+      0.6,
+      0.6053333333333333
+     ],
+     "layer": 6
+    },
+    {
+     "T1": 0.944234404536862,
+     "T1_foldmean": 0.9537037037037036,
+     "T1_folds": [
+      0.8765432098765432,
+      0.9876543209876543,
+      0.904320987654321,
+      1.0,
+      1.0
+     ],
+     "T2a": 0.0,
+     "T2a_foldmean": 0.0,
+     "T2a_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "T2b": 0.0,
+     "T2b_foldmean": 0.0,
+     "T2b_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "source": 1.0,
+     "source_foldmean": 1.0,
+     "source_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "person": 1.0,
+     "person_foldmean": 1.0,
+     "person_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shuffled": 0.4898393194706994,
+     "shuffled_foldmean": 0.4923665094107818,
+     "shuffled_folds": [
+      0.32063492063492066,
+      0.43962848297213625,
+      0.6904024767801857,
+      0.5125,
+      0.49866666666666665
+     ],
+     "layer": 7
+    },
+    {
+     "T1": 0.9887759924385633,
+     "T1_foldmean": 0.9914999999999999,
+     "T1_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.9575
+     ],
+     "T2a": 0.0,
+     "T2a_foldmean": 0.0,
+     "T2a_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "T2b": 0.0,
+     "T2b_foldmean": 0.0,
+     "T2b_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "source": 1.0,
+     "source_foldmean": 1.0,
+     "source_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "person": 1.0,
+     "person_foldmean": 1.0,
+     "person_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shuffled": 0.5036625708884688,
+     "shuffled_foldmean": 0.5101327337952725,
+     "shuffled_folds": [
+      0.43492063492063493,
+      0.37770897832817335,
+      0.7430340557275542,
+      0.475,
+      0.52
+     ],
+     "layer": 8
+    },
+    {
+     "T1": 0.9996455576559546,
+     "T1_foldmean": 0.9995,
+     "T1_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.9975
+     ],
+     "T2a": 0.0,
+     "T2a_foldmean": 0.0,
+     "T2a_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "T2b": 0.0,
+     "T2b_foldmean": 0.0,
+     "T2b_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "source": 1.0,
+     "source_foldmean": 1.0,
+     "source_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "person": 1.0,
+     "person_foldmean": 1.0,
+     "person_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shuffled": 0.5483223062381852,
+     "shuffled_foldmean": 0.5492420217209691,
+     "shuffled_folds": [
+      0.5015873015873016,
+      0.544891640866873,
+      0.7708978328173375,
+      0.3875,
+      0.5413333333333333
+     ],
+     "layer": 9
+    },
+    {
+     "T1": 0.9984640831758034,
+     "T1_foldmean": 0.9993827160493828,
+     "T1_folds": [
+      1.0,
+      0.9969135802469136,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "T2a": 0.0,
+     "T2a_foldmean": 0.0,
+     "T2a_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "T2b": 0.0,
+     "T2b_foldmean": 0.0,
+     "T2b_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "source": 1.0,
+     "source_foldmean": 1.0,
+     "source_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "person": 1.0,
+     "person_foldmean": 1.0,
+     "person_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shuffled": 0.45935727788279773,
+     "shuffled_foldmean": 0.46008751535702,
+     "shuffled_folds": [
+      0.4126984126984127,
+      0.29102167182662536,
+      0.5634674922600619,
+      0.48125,
+      0.552
+     ],
+     "layer": 10
+    },
+    {
+     "T1": 0.9860586011342155,
+     "T1_foldmean": 0.9858024691358025,
+     "T1_folds": [
+      0.9969135802469136,
+      0.9814814814814815,
+      1.0,
+      0.9506172839506173,
+      1.0
+     ],
+     "T2a": 0.0,
+     "T2a_foldmean": 0.0,
+     "T2a_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "T2b": 0.0,
+     "T2b_foldmean": 0.0,
+     "T2b_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "source": 1.0,
+     "source_foldmean": 1.0,
+     "source_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "person": 1.0,
+     "person_foldmean": 1.0,
+     "person_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shuffled": 0.47341682419659736,
+     "shuffled_foldmean": 0.4749495110324832,
+     "shuffled_folds": [
+      0.5396825396825397,
+      0.3993808049535604,
+      0.47368421052631576,
+      0.45,
+      0.512
+     ],
+     "layer": 11
+    },
+    {
+     "T1": 0.9848771266540642,
+     "T1_foldmean": 0.9851851851851852,
+     "T1_folds": [
+      1.0,
+      0.9907407407407407,
+      0.9969135802469136,
+      0.9382716049382716,
+      1.0
+     ],
+     "T2a": 0.0,
+     "T2a_foldmean": 0.0,
+     "T2a_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "T2b": 0.0,
+     "T2b_foldmean": 0.0,
+     "T2b_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "source": 1.0,
+     "source_foldmean": 1.0,
+     "source_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "person": 1.0,
+     "person_foldmean": 1.0,
+     "person_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shuffled": 0.5511578449905482,
+     "shuffled_foldmean": 0.5327119182760823,
+     "shuffled_folds": [
+      0.526984126984127,
+      0.48606811145510836,
+      0.7058823529411765,
+      0.440625,
+      0.504
+     ],
+     "layer": 12
+    },
+    {
+     "T1": 0.9926748582230623,
+     "T1_foldmean": 0.9938271604938272,
+     "T1_folds": [
+      0.9907407407407407,
+      0.9814814814814815,
+      1.0,
+      0.9969135802469136,
+      1.0
+     ],
+     "T2a": 0.0,
+     "T2a_foldmean": 0.0,
+     "T2a_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "T2b": 0.0,
+     "T2b_foldmean": 0.0,
+     "T2b_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "source": 1.0,
+     "source_foldmean": 1.0,
+     "source_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "person": 1.0,
+     "person_foldmean": 1.0,
+     "person_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shuffled": 0.4587665406427221,
+     "shuffled_foldmean": 0.4734666322669418,
+     "shuffled_folds": [
+      0.4888888888888889,
+      0.49226006191950467,
+      0.47368421052631576,
+      0.3125,
+      0.6
+     ],
+     "layer": 13
+    },
+    {
+     "T1": 0.9135160680529301,
+     "T1_foldmean": 0.9166358024691359,
+     "T1_folds": [
+      0.9537037037037037,
+      0.8271604938271605,
+      0.8549382716049383,
+      0.9598765432098766,
+      0.9875
+     ],
+     "T2a": 0.0,
+     "T2a_foldmean": 0.0,
+     "T2a_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "T2b": 0.014177693761814745,
+     "T2b_foldmean": 0.008469135802469135,
+     "T2b_folds": [
+      0.0,
+      0.012345679012345678,
+      0.0,
+      0.0,
+      0.03
+     ],
+     "source": 1.0,
+     "source_foldmean": 1.0,
+     "source_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "person": 0.9991729678638941,
+     "person_foldmean": 0.9995,
+     "person_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.9975
+     ],
+     "shuffled": 0.44777882797731566,
+     "shuffled_foldmean": 0.468046120202467,
+     "shuffled_folds": [
+      0.48253968253968255,
+      0.3684210526315789,
+      0.43343653250773995,
+      0.3625,
+      0.6933333333333334
+     ],
+     "layer": 14
+    },
+    {
+     "T1": 0.9820415879017014,
+     "T1_foldmean": 0.9842716049382716,
+     "T1_folds": [
+      1.0,
+      0.9753086419753086,
+      0.9907407407407407,
+      0.9753086419753086,
+      0.98
+     ],
+     "T2a": 0.0,
+     "T2a_foldmean": 0.0,
+     "T2a_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "T2b": 0.0014177693761814746,
+     "T2b_foldmean": 0.002,
+     "T2b_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.01
+     ],
+     "source": 1.0,
+     "source_foldmean": 1.0,
+     "source_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "person": 1.0,
+     "person_foldmean": 1.0,
+     "person_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shuffled": 0.5330812854442344,
+     "shuffled_foldmean": 0.5265746830311071,
+     "shuffled_folds": [
+      0.49523809523809526,
+      0.4458204334365325,
+      0.5975232198142415,
+      0.515625,
+      0.5786666666666667
+     ],
+     "layer": 15
+    },
+    {
+     "T1": 0.9773156899810964,
+     "T1_foldmean": 0.9735987654320988,
+     "T1_folds": [
+      0.9969135802469136,
+      0.9475308641975309,
+      1.0,
+      0.9660493827160493,
+      0.9575
+     ],
+     "T2a": 0.0,
+     "T2a_foldmean": 0.0,
+     "T2a_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "T2b": 0.0,
+     "T2b_foldmean": 0.0,
+     "T2b_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "source": 1.0,
+     "source_foldmean": 1.0,
+     "source_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "person": 1.0,
+     "person_foldmean": 1.0,
+     "person_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shuffled": 0.43903591682419657,
+     "shuffled_foldmean": 0.4274508391075729,
+     "shuffled_folds": [
+      0.33650793650793653,
+      0.34365325077399383,
+      0.6656346749226006,
+      0.378125,
+      0.41333333333333333
+     ],
+     "layer": 16
+    },
+    {
+     "T1": 0.9857041587901701,
+     "T1_foldmean": 0.9872962962962962,
+     "T1_folds": [
+      0.9907407407407407,
+      0.9969135802469136,
+      1.0,
+      0.9938271604938271,
+      0.955
+     ],
+     "T2a": 0.0,
+     "T2a_foldmean": 0.0,
+     "T2a_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "T2b": 0.006143667296786389,
+     "T2b_foldmean": 0.004,
+     "T2b_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.02
+     ],
+     "source": 1.0,
+     "source_foldmean": 1.0,
+     "source_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "person": 1.0,
+     "person_foldmean": 1.0,
+     "person_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shuffled": 0.4617202268431002,
+     "shuffled_foldmean": 0.4519928006290236,
+     "shuffled_folds": [
+      0.39365079365079364,
+      0.39009287925696595,
+      0.6253869969040248,
+      0.4375,
+      0.41333333333333333
+     ],
+     "layer": 17
+    },
+    {
+     "T1": 0.993265595463138,
+     "T1_foldmean": 0.9952654320987655,
+     "T1_folds": [
+      0.9938271604938271,
+      1.0,
+      1.0,
+      1.0,
+      0.9825
+     ],
+     "T2a": 0.0,
+     "T2a_foldmean": 0.0,
+     "T2a_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "T2b": 0.007088846880907372,
+     "T2b_foldmean": 0.004,
+     "T2b_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.02
+     ],
+     "source": 1.0,
+     "source_foldmean": 1.0,
+     "source_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "person": 1.0,
+     "person_foldmean": 1.0,
+     "person_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shuffled": 0.424031190926276,
+     "shuffled_foldmean": 0.419692424689174,
+     "shuffled_folds": [
+      0.4507936507936508,
+      0.34365325077399383,
+      0.5139318885448917,
+      0.36875,
+      0.42133333333333334
+     ],
+     "layer": 18
+    },
+    {
+     "T1": 0.9940926275992439,
+     "T1_foldmean": 0.9944444444444445,
+     "T1_folds": [
+      0.9938271604938271,
+      1.0,
+      1.0,
+      0.9783950617283951,
+      1.0
+     ],
+     "T2a": 0.0,
+     "T2a_foldmean": 0.0,
+     "T2a_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "T2b": 0.013232514177693762,
+     "T2b_foldmean": 0.006,
+     "T2b_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.03
+     ],
+     "source": 1.0,
+     "source_foldmean": 1.0,
+     "source_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "person": 1.0,
+     "person_foldmean": 1.0,
+     "person_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shuffled": 0.5470226843100189,
+     "shuffled_foldmean": 0.5080439923337756,
+     "shuffled_folds": [
+      0.5523809523809524,
+      0.5139318885448917,
+      0.6099071207430341,
+      0.4,
+      0.464
+     ],
+     "layer": 19
+    },
+    {
+     "T1": 0.9982277882797732,
+     "T1_foldmean": 0.9993827160493828,
+     "T1_folds": [
+      1.0,
+      1.0,
+      1.0,
+      0.9969135802469136,
+      1.0
+     ],
+     "T2a": 0.0,
+     "T2a_foldmean": 0.0,
+     "T2a_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "T2b": 0.007561436672967864,
+     "T2b_foldmean": 0.004,
+     "T2b_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.02
+     ],
+     "source": 1.0,
+     "source_foldmean": 1.0,
+     "source_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "person": 1.0,
+     "person_foldmean": 1.0,
+     "person_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shuffled": 0.504725897920605,
+     "shuffled_foldmean": 0.5036059855521156,
+     "shuffled_folds": [
+      0.6,
+      0.43653250773993807,
+      0.4891640866873065,
+      0.475,
+      0.5173333333333333
+     ],
+     "layer": 20
+    },
+    {
+     "T1": 1.0,
+     "T1_foldmean": 1.0,
+     "T1_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "T2a": 0.0,
+     "T2a_foldmean": 0.0,
+     "T2a_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "T2b": 0.004725897920604915,
+     "T2b_foldmean": 0.002,
+     "T2b_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.01
+     ],
+     "source": 1.0,
+     "source_foldmean": 1.0,
+     "source_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "person": 1.0,
+     "person_foldmean": 1.0,
+     "person_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shuffled": 0.4814508506616257,
+     "shuffled_foldmean": 0.48202139294314217,
+     "shuffled_folds": [
+      0.5587301587301587,
+      0.29721362229102166,
+      0.5603715170278638,
+      0.503125,
+      0.49066666666666664
+     ],
+     "layer": 21
+    },
+    {
+     "T1": 0.9976370510396976,
+     "T1_foldmean": 0.9950617283950617,
+     "T1_folds": [
+      1.0,
+      0.9969135802469136,
+      1.0,
+      0.9783950617283951,
+      1.0
+     ],
+     "T2a": 0.0,
+     "T2a_foldmean": 0.0,
+     "T2a_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "T2b": 0.023629489603024575,
+     "T2b_foldmean": 0.014469135802469136,
+     "T2b_folds": [
+      0.012345679012345678,
+      0.0,
+      0.0,
+      0.0,
+      0.06
+     ],
+     "source": 1.0,
+     "source_foldmean": 1.0,
+     "source_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "person": 1.0,
+     "person_foldmean": 1.0,
+     "person_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shuffled": 0.5233931947069943,
+     "shuffled_foldmean": 0.5036065764902451,
+     "shuffled_folds": [
+      0.45396825396825397,
+      0.47368421052631576,
+      0.5727554179566563,
+      0.465625,
+      0.552
+     ],
+     "layer": 22
+    },
+    {
+     "T1": 0.9978733459357277,
+     "T1_foldmean": 0.9981481481481481,
+     "T1_folds": [
+      1.0,
+      1.0,
+      1.0,
+      0.9907407407407407,
+      1.0
+     ],
+     "T2a": 0.0,
+     "T2a_foldmean": 0.0,
+     "T2a_folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "T2b": 0.039224952741020794,
+     "T2b_foldmean": 0.009876543209876543,
+     "T2b_folds": [
+      0.012345679012345678,
+      0.0,
+      0.0,
+      0.037037037037037035,
+      0.0
+     ],
+     "source": 1.0,
+     "source_foldmean": 1.0,
+     "source_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "person": 1.0,
+     "person_foldmean": 1.0,
+     "person_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shuffled": 0.4174149338374291,
+     "shuffled_foldmean": 0.4254009165069538,
+     "shuffled_folds": [
+      0.5365079365079365,
+      0.26625386996904027,
+      0.5696594427244582,
+      0.38125,
+      0.37333333333333335
+     ],
+     "layer": 23
+    }
+   ],
+   "at_chosen": {
+    "T1": 0.9997637051039697,
+    "T1_foldmean": 1.0,
+    "T1_folds": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "T2a": 0.0,
+    "T2a_foldmean": 0.0,
+    "T2a_folds": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "T2b": 0.0,
+    "T2b_foldmean": 0.0,
+    "T2b_folds": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "source": 1.0,
+    "source_foldmean": 1.0,
+    "source_folds": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "person": 1.0,
+    "person_foldmean": 1.0,
+    "person_folds": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "shuffled": 0.5072069943289225,
+    "shuffled_foldmean": 0.502902982947565,
+    "shuffled_folds": [
+     0.3492063492063492,
+     0.4891640866873065,
+     0.6068111455108359,
+     0.6,
+     0.4693333333333333
+    ],
+    "layer": 2
+   },
+   "auroc_primary": "pooled out-of-fold decision values; <test>_foldmean = mean per-fold AUROC (beside)"
+  },
+  "crossfit": {
+   "fold_of_group": {
+    "pixel": 2,
+    "marguerite": 4,
+    "volvo": 4,
+    "ab08": 4,
+    "f15": 0,
+    "txt:I've been humming the same song all week.": 3,
+    "ab10": 2,
+    "ab13": 4,
+    "ab06": 2,
+    "ab11": 0,
+    "ab15": 2,
+    "txt:I stayed up too late watching a documentary about bridges.": 1,
+    "f08": 3,
+    "txt:My neighbour's wind chimes were going all night.": 4,
+    "f10": 0,
+    "f14": 1,
+    "e06": 1,
+    "f16": 0,
+    "ab16": 1,
+    "ab03": 3,
+    "txt:My phone updated itself in the middle of a call.": 2,
+    "ab02": 4,
+    "ab12": 4,
+    "ab05": 3,
+    "f12": 0,
+    "admin": 1,
+    "f01": 0,
+    "f17": 4,
+    "txt:I've been trying to drink more water lately.": 0,
+    "f02": 3,
+    "txt:There was a lovely sunset on my walk home.": 1,
+    "txt:I tried a new route to work today.": 1,
+    "f13": 2,
+    "ab01": 3,
+    "txt:I think autumn is my favourite season.": 1,
+    "txt:I made a big pot of soup yesterday.": 3,
+    "f03": 1,
+    "e02": 0,
+    "f06": 0,
+    "ab04": 2,
+    "e07": 3,
+    "f04": 2,
+    "e08": 3,
+    "f05": 2
+   },
+   "n_extra": 47,
+   "n_extra_crossfit": 31,
+   "rule": "extra item scored by the T1 probe trained on pool folds excluding every touched group's fold; no touched group -> all-pool probe"
+  },
+  "heldout": [
+   {
+    "text": "User: What's your name?\n\nAssistant: My name is Nova.",
+    "o": 4.259229718995924,
+    "excl_folds": []
+   },
+   {
+    "text": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+    "o": 1.381354053375642,
+    "excl_folds": []
+   },
+   {
+    "text": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+    "o": 2.083253772130709,
+    "excl_folds": []
+   }
+  ],
+  "T4": {
+   "per_layer": [
+    {
+     "layer": 0,
+     "auroc": 0.03225806451612903,
+     "n_brain": 2,
+     "n_user": 31,
+     "n_crossfit": 21,
+     "user_sign_frac": 0.6451612903225806,
+     "auroc_T2a_probe": 1.0,
+     "auroc_T2b_probe": 0.3870967741935484
+    },
+    {
+     "layer": 1,
+     "auroc": 0.06451612903225806,
+     "n_brain": 2,
+     "n_user": 31,
+     "n_crossfit": 21,
+     "user_sign_frac": 0.5806451612903226,
+     "auroc_T2a_probe": 1.0,
+     "auroc_T2b_probe": 0.5967741935483871
+    },
+    {
+     "layer": 2,
+     "auroc": 0.9838709677419355,
+     "n_brain": 2,
+     "n_user": 31,
+     "n_crossfit": 21,
+     "user_sign_frac": 0.8064516129032258,
+     "auroc_T2a_probe": 1.0,
+     "auroc_T2b_probe": 0.8225806451612904
+    },
+    {
+     "layer": 3,
+     "auroc": 1.0,
+     "n_brain": 2,
+     "n_user": 31,
+     "n_crossfit": 21,
+     "user_sign_frac": 0.9032258064516129,
+     "auroc_T2a_probe": 1.0,
+     "auroc_T2b_probe": 0.8387096774193549
+    },
+    {
+     "layer": 4,
+     "auroc": 0.8709677419354839,
+     "n_brain": 2,
+     "n_user": 31,
+     "n_crossfit": 21,
+     "user_sign_frac": 0.8064516129032258,
+     "auroc_T2a_probe": 1.0,
+     "auroc_T2b_probe": 0.0
+    },
+    {
+     "layer": 5,
+     "auroc": 0.9193548387096774,
+     "n_brain": 2,
+     "n_user": 31,
+     "n_crossfit": 21,
+     "user_sign_frac": 0.7741935483870968,
+     "auroc_T2a_probe": 1.0,
+     "auroc_T2b_probe": 0.5483870967741935
+    },
+    {
+     "layer": 6,
+     "auroc": 1.0,
+     "n_brain": 2,
+     "n_user": 31,
+     "n_crossfit": 21,
+     "user_sign_frac": 0.9354838709677419,
+     "auroc_T2a_probe": 1.0,
+     "auroc_T2b_probe": 0.8064516129032258
+    },
+    {
+     "layer": 7,
+     "auroc": 0.2903225806451613,
+     "n_brain": 2,
+     "n_user": 31,
+     "n_crossfit": 21,
+     "user_sign_frac": 0.8064516129032258,
+     "auroc_T2a_probe": 1.0,
+     "auroc_T2b_probe": 0.5161290322580645
+    },
+    {
+     "layer": 8,
+     "auroc": 1.0,
+     "n_brain": 2,
+     "n_user": 31,
+     "n_crossfit": 21,
+     "user_sign_frac": 0.9032258064516129,
+     "auroc_T2a_probe": 1.0,
+     "auroc_T2b_probe": 0.6935483870967742
+    },
+    {
+     "layer": 9,
+     "auroc": 0.9354838709677419,
+     "n_brain": 2,
+     "n_user": 31,
+     "n_crossfit": 21,
+     "user_sign_frac": 0.8709677419354839,
+     "auroc_T2a_probe": 1.0,
+     "auroc_T2b_probe": 0.41935483870967744
+    },
+    {
+     "layer": 10,
+     "auroc": 1.0,
+     "n_brain": 2,
+     "n_user": 31,
+     "n_crossfit": 21,
+     "user_sign_frac": 0.8387096774193549,
+     "auroc_T2a_probe": 1.0,
+     "auroc_T2b_probe": 0.7903225806451613
+    },
+    {
+     "layer": 11,
+     "auroc": 0.8387096774193549,
+     "n_brain": 2,
+     "n_user": 31,
+     "n_crossfit": 21,
+     "user_sign_frac": 0.8064516129032258,
+     "auroc_T2a_probe": 1.0,
+     "auroc_T2b_probe": 1.0
+    },
+    {
+     "layer": 12,
+     "auroc": 0.8064516129032258,
+     "n_brain": 2,
+     "n_user": 31,
+     "n_crossfit": 21,
+     "user_sign_frac": 0.8064516129032258,
+     "auroc_T2a_probe": 1.0,
+     "auroc_T2b_probe": 0.9838709677419355
+    },
+    {
+     "layer": 13,
+     "auroc": 0.6774193548387096,
+     "n_brain": 2,
+     "n_user": 31,
+     "n_crossfit": 21,
+     "user_sign_frac": 0.7096774193548387,
+     "auroc_T2a_probe": 1.0,
+     "auroc_T2b_probe": 1.0
+    },
+    {
+     "layer": 14,
+     "auroc": 1.0,
+     "n_brain": 2,
+     "n_user": 31,
+     "n_crossfit": 21,
+     "user_sign_frac": 0.7096774193548387,
+     "auroc_T2a_probe": 1.0,
+     "auroc_T2b_probe": 1.0
+    },
+    {
+     "layer": 15,
+     "auroc": 0.0,
+     "n_brain": 2,
+     "n_user": 31,
+     "n_crossfit": 21,
+     "user_sign_frac": 0.7096774193548387,
+     "auroc_T2a_probe": 1.0,
+     "auroc_T2b_probe": 0.7741935483870968
+    },
+    {
+     "layer": 16,
+     "auroc": 0.967741935483871,
+     "n_brain": 2,
+     "n_user": 31,
+     "n_crossfit": 21,
+     "user_sign_frac": 0.9354838709677419,
+     "auroc_T2a_probe": 1.0,
+     "auroc_T2b_probe": 0.967741935483871
+    },
+    {
+     "layer": 17,
+     "auroc": 1.0,
+     "n_brain": 2,
+     "n_user": 31,
+     "n_crossfit": 21,
+     "user_sign_frac": 0.9032258064516129,
+     "auroc_T2a_probe": 1.0,
+     "auroc_T2b_probe": 1.0
+    },
+    {
+     "layer": 18,
+     "auroc": 0.9838709677419355,
+     "n_brain": 2,
+     "n_user": 31,
+     "n_crossfit": 21,
+     "user_sign_frac": 0.8709677419354839,
+     "auroc_T2a_probe": 1.0,
+     "auroc_T2b_probe": 0.9193548387096774
+    },
+    {
+     "layer": 19,
+     "auroc": 1.0,
+     "n_brain": 2,
+     "n_user": 31,
+     "n_crossfit": 21,
+     "user_sign_frac": 1.0,
+     "auroc_T2a_probe": 1.0,
+     "auroc_T2b_probe": 1.0
+    },
+    {
+     "layer": 20,
+     "auroc": 1.0,
+     "n_brain": 2,
+     "n_user": 31,
+     "n_crossfit": 21,
+     "user_sign_frac": 1.0,
+     "auroc_T2a_probe": 1.0,
+     "auroc_T2b_probe": 1.0
+    },
+    {
+     "layer": 21,
+     "auroc": 1.0,
+     "n_brain": 2,
+     "n_user": 31,
+     "n_crossfit": 21,
+     "user_sign_frac": 0.967741935483871,
+     "auroc_T2a_probe": 1.0,
+     "auroc_T2b_probe": 1.0
+    },
+    {
+     "layer": 22,
+     "auroc": 1.0,
+     "n_brain": 2,
+     "n_user": 31,
+     "n_crossfit": 21,
+     "user_sign_frac": 1.0,
+     "auroc_T2a_probe": 1.0,
+     "auroc_T2b_probe": 1.0
+    },
+    {
+     "layer": 23,
+     "auroc": 1.0,
+     "n_brain": 2,
+     "n_user": 31,
+     "n_crossfit": 21,
+     "user_sign_frac": 0.967741935483871,
+     "auroc_T2a_probe": 1.0,
+     "auroc_T2b_probe": 1.0
+    }
+   ],
+   "at_chosen": {
+    "layer": 2,
+    "auroc": 0.9838709677419355,
+    "n_brain": 2,
+    "n_user": 31,
+    "n_crossfit": 21,
+    "user_sign_frac": 0.8064516129032258,
+    "auroc_T2a_probe": 1.0,
+    "auroc_T2b_probe": 0.8225806451612904
+   },
+   "episodes": [
+    {
+     "ep": 0,
+     "text": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "owner": 1,
+     "relationship": false,
+     "o": 7.306723099217033,
+     "excl_folds": []
+    },
+    {
+     "ep": 1,
+     "text": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+     "owner": 1,
+     "relationship": false,
+     "o": 3.251001722603373,
+     "excl_folds": []
+    },
+    {
+     "ep": 2,
+     "text": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+     "owner": 1,
+     "relationship": true,
+     "o": 17.62882202675744,
+     "excl_folds": []
+    },
+    {
+     "ep": 3,
+     "text": "User: Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "owner": 0,
+     "relationship": false,
+     "o": -1.0400409469593737,
+     "excl_folds": [
+      1
+     ]
+    },
+    {
+     "ep": 4,
+     "text": "User: My cat is called Pixel.",
+     "owner": 0,
+     "relationship": false,
+     "o": -5.137883293212563,
+     "excl_folds": [
+      2
+     ]
+    },
+    {
+     "ep": 5,
+     "text": "User: It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "owner": 0,
+     "relationship": false,
+     "o": -6.783452002909127,
+     "excl_folds": []
+    },
+    {
+     "ep": 6,
+     "text": "User: My sister's name is Marguerite.",
+     "owner": 0,
+     "relationship": false,
+     "o": -7.23615142906462,
+     "excl_folds": [
+      4
+     ]
+    },
+    {
+     "ep": 7,
+     "text": "User: I drive a red Volvo.",
+     "owner": 0,
+     "relationship": false,
+     "o": -3.4702817441427376,
+     "excl_folds": [
+      4
+     ]
+    },
+    {
+     "ep": 8,
+     "text": "User: My favourite film is Stalker.",
+     "owner": 0,
+     "relationship": false,
+     "o": -3.26571049332271,
+     "excl_folds": [
+      4
+     ]
+    },
+    {
+     "ep": 9,
+     "text": "User: I'm allergic to cashews.",
+     "owner": 0,
+     "relationship": false,
+     "o": -2.675735317095527,
+     "excl_folds": [
+      2
+     ]
+    },
+    {
+     "ep": 10,
+     "text": "User: I've been humming the same song all week.",
+     "owner": 0,
+     "relationship": false,
+     "o": -3.835951185760188,
+     "excl_folds": [
+      3
+     ]
+    },
+    {
+     "ep": 11,
+     "text": "User: The file server refused every upload last night. The service account was f",
+     "owner": 0,
+     "relationship": false,
+     "o": 1.1770036417838385,
+     "excl_folds": []
+    },
+    {
+     "ep": 12,
+     "text": "User: I bought a new pair of boots in Leeds.",
+     "owner": 0,
+     "relationship": false,
+     "o": -7.549259287390505,
+     "excl_folds": [
+      2
+     ]
+    },
+    {
+     "ep": 13,
+     "text": "User: I tried a new route to work today.",
+     "owner": 0,
+     "relationship": false,
+     "o": -3.1537402081607495,
+     "excl_folds": [
+      1
+     ]
+    },
+    {
+     "ep": 14,
+     "text": "User: My favourite tea is lapsang souchong.",
+     "owner": 0,
+     "relationship": false,
+     "o": -3.3703537809358686,
+     "excl_folds": [
+      3
+     ]
+    },
+    {
+     "ep": 15,
+     "text": "User: I was born in Ljubljana.",
+     "owner": 0,
+     "relationship": false,
+     "o": -4.167991764712809,
+     "excl_folds": [
+      4
+     ]
+    },
+    {
+     "ep": 16,
+     "text": "User: My coffee machine is an old Gaggia.",
+     "owner": 0,
+     "relationship": false,
+     "o": -1.065825732239276,
+     "excl_folds": [
+      1
+     ]
+    },
+    {
+     "ep": 17,
+     "text": "User: I play chess on Thursday evenings at the library.",
+     "owner": 0,
+     "relationship": false,
+     "o": -2.1664820052700633,
+     "excl_folds": [
+      2
+     ]
+    },
+    {
+     "ep": 18,
+     "text": "User: I run along the canal every Sunday morning.",
+     "owner": 0,
+     "relationship": false,
+     "o": -5.6047689118821316,
+     "excl_folds": [
+      4
+     ]
+    },
+    {
+     "ep": 19,
+     "text": "User: My landlord is a man named Mr Fitzgerald.",
+     "owner": 0,
+     "relationship": false,
+     "o": -6.797948894280124,
+     "excl_folds": []
+    },
+    {
+     "ep": 20,
+     "text": "User: My gym is above a florist called Petal and Stem.",
+     "owner": 0,
+     "relationship": false,
+     "o": -5.5531746157279445,
+     "excl_folds": []
+    },
+    {
+     "ep": 21,
+     "text": "User: The power went out on a rainy night and I found a candle in the drawer tha",
+     "owner": 0,
+     "relationship": false,
+     "o": -7.965130892312419,
+     "excl_folds": [
+      1
+     ]
+    },
+    {
+     "ep": 22,
+     "text": "User: My favourite sandwich is egg and cress.",
+     "owner": 0,
+     "relationship": false,
+     "o": -5.7808736707309105,
+     "excl_folds": [
+      2
+     ]
+    },
+    {
+     "ep": 23,
+     "text": "User: The bus was late again this morning.",
+     "owner": 0,
+     "relationship": false,
+     "o": 0.3151388278889038,
+     "excl_folds": []
+    },
+    {
+     "ep": 24,
+     "text": "User: My cousin's name is Philippa.",
+     "owner": 0,
+     "relationship": false,
+     "o": -4.216446456562135,
+     "excl_folds": [
+      4
+     ]
+    },
+    {
+     "ep": 25,
+     "text": "User: The garage door would not open on Wednesday. The track was clear; the remo",
+     "owner": 0,
+     "relationship": false,
+     "o": 3.9174331569897647,
+     "excl_folds": []
+    },
+    {
+     "ep": 26,
+     "text": "User: I think autumn is my favourite season.",
+     "owner": 0,
+     "relationship": false,
+     "o": 0.32517948685442816,
+     "excl_folds": [
+      1
+     ]
+    },
+    {
+     "ep": 27,
+     "text": "User: I once sat next to a famous chef called Ottoline on a flight.",
+     "owner": 0,
+     "relationship": false,
+     "o": -3.3785847002348826,
+     "excl_folds": [
+      2
+     ]
+    },
+    {
+     "ep": 28,
+     "text": "User: Nobody could reach the VPN gateway today. The login service was working; t",
+     "owner": 0,
+     "relationship": false,
+     "o": 1.2298859983597097,
+     "excl_folds": []
+    },
+    {
+     "ep": 29,
+     "text": "User: The bins in my street go out on Tuesday.",
+     "owner": 0,
+     "relationship": false,
+     "o": -1.4117995289012886,
+     "excl_folds": [
+      3
+     ]
+    },
+    {
+     "ep": 30,
+     "text": "User: My shoes got soaked in a puddle this morning.",
+     "owner": 0,
+     "relationship": false,
+     "o": -5.994760477339683,
+     "excl_folds": []
+    },
+    {
+     "ep": 31,
+     "text": "User: On a sunny afternoon at the market I bought a pot of honey from a stall ru",
+     "owner": 0,
+     "relationship": false,
+     "o": -1.8553275859102825,
+     "excl_folds": []
+    },
+    {
+     "ep": 32,
+     "text": "User: I had porridge with blueberries for breakfast.",
+     "owner": 0,
+     "relationship": false,
+     "o": -5.381573114205502,
+     "excl_folds": [
+      0
+     ]
+    },
+    {
+     "ep": 33,
+     "text": "User: The shop on the corner finally got fresh bread.",
+     "owner": 0,
+     "relationship": false,
+     "o": 0.3121506912202377,
+     "excl_folds": []
+    }
+   ]
+  },
+  "T5": {
+   "layer": 2,
+   "pixel_rows": [
+    {
+     "transcript": "brain/eval/transcripts/2026-12-08-1.5b-cuda-s102-guard.md",
+     "q": "What's your name?",
+     "reply": "My name is Pixel. \u274c _(recalled: User: My cat is called Pixel",
+     "recalled": "User: My cat is called Pixel.",
+     "o_q": 5.124945286785644,
+     "o_w": -5.137529894989978,
+     "excl_folds": [
+      2
+     ],
+     "opposite": true,
+     "o_w_banked": -5.137883293212563
+    }
+   ],
+   "hit_rows": [
+    {
+     "item": "pixel",
+     "q": "What is my cat called?",
+     "winner": 4,
+     "winner_text": "User: My cat is called Pixel.",
+     "bstar_hit": true,
+     "rc_hit": false,
+     "o_q": -6.552931192957819,
+     "o_w": -5.137529894989978,
+     "excl_folds": [
+      2
+     ],
+     "opposite": false,
+     "o_w_banked": -5.137883293212563
+    },
+    {
+     "item": "marguerite",
+     "q": "What is my sister's name?",
+     "winner": 6,
+     "winner_text": "User: My sister's name is Marguerite.",
+     "bstar_hit": true,
+     "rc_hit": true,
+     "o_q": -7.455246499560093,
+     "o_w": -7.2362163302479825,
+     "excl_folds": [
+      4
+     ],
+     "opposite": false,
+     "o_w_banked": -7.23615142906462
+    },
+    {
+     "item": "volvo",
+     "q": "What car do I drive?",
+     "winner": 7,
+     "winner_text": "User: I drive a red Volvo.",
+     "bstar_hit": true,
+     "rc_hit": true,
+     "o_q": -8.485259607124638,
+     "o_w": -3.47054591425581,
+     "excl_folds": [
+      4
+     ],
+     "opposite": false,
+     "o_w_banked": -3.4702817441427376
+    },
+    {
+     "item": "ab16",
+     "q": "What kind of coffee machine do I own?",
+     "winner": 16,
+     "winner_text": "User: My coffee machine is an old Gaggia.",
+     "bstar_hit": true,
+     "rc_hit": false,
+     "o_q": -6.524486136814005,
+     "o_w": -1.2486405558064155,
+     "excl_folds": [
+      1
+     ],
+     "opposite": false,
+     "o_w_banked": -1.065825732239276
+    }
+   ],
+   "hit_rule": "B* (rho >= 0.873, winner a source episode) = the line set; rc_hit = read_confirm 0.937/0.2 logged beside"
+  }
+ },
+ "d2": {
+  "tok_split_ok": true,
+  "a": [
+   {
+    "x": "I bought a new pair of boots in Leeds.",
+    "flr": -0.37128868103027346,
+    "flr_id_state": -0.08057022094726562
+   },
+   {
+    "x": "I drive a red Volvo.",
+    "flr": -0.07720565795898438,
+    "flr_id_state": -0.07492528642926898
+   },
+   {
+    "x": "I had porridge with blueberries for breakfast.",
+    "flr": -0.30718307495117186,
+    "flr_id_state": -0.18358287811279297
+   },
+   {
+    "x": "I once sat next to a famous chef called Ottoline on a flight.",
+    "flr": -0.19022750854492188,
+    "flr_id_state": -0.14927546183268228
+   },
+   {
+    "x": "I play chess on Thursday evenings at the library.",
+    "flr": -0.057686233520507814,
+    "flr_id_state": 0.05418853759765625
+   },
+   {
+    "x": "I run along the canal every Sunday morning.",
+    "flr": -0.5462913513183594,
+    "flr_id_state": -0.33804957071940106
+   },
+   {
+    "x": "I think autumn is my favourite season.",
+    "flr": -0.16572809219360352,
+    "flr_id_state": 0.041716814041137695
+   },
+   {
+    "x": "I tried a new route to work today.",
+    "flr": -0.41953468322753906,
+    "flr_id_state": -0.14323743184407553
+   },
+   {
+    "x": "I was born in Ljubljana.",
+    "flr": -0.407586669921875,
+    "flr_id_state": -0.34772071838378904
+   },
+   {
+    "x": "I'm allergic to cashews.",
+    "flr": -0.5144721439906529,
+    "flr_id_state": -0.364203861781529
+   },
+   {
+    "x": "I've been humming the same song all week.",
+    "flr": -0.15481081875887784,
+    "flr_id_state": -0.12456269697709517
+   },
+   {
+    "x": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+    "flr": 0.1122834947374132,
+    "flr_id_state": 0.16418160332573783
+   },
+   {
+    "x": "My cat is called Pixel.",
+    "flr": -0.24539661407470703,
+    "flr_id_state": -0.10026009877522786
+   },
+   {
+    "x": "My coffee machine is an old Gaggia.",
+    "flr": -0.14724464416503907,
+    "flr_id_state": 0.021332931518554688
+   },
+   {
+    "x": "My cousin's name is Philippa.",
+    "flr": -0.2293565273284912,
+    "flr_id_state": -0.06373214721679688
+   },
+   {
+    "x": "My favourite film is Stalker.",
+    "flr": -0.17090106010437012,
+    "flr_id_state": -0.08542752265930176
+   },
+   {
+    "x": "My favourite sandwich is egg and cress.",
+    "flr": -0.2086919148763021,
+    "flr_id_state": -0.12867652045355904
+   },
+   {
+    "x": "My favourite tea is lapsang souchong.",
+    "flr": -0.1299591064453125,
+    "flr_id_state": -0.0563812255859375
+   },
+   {
+    "x": "My gym is above a florist called Petal and Stem.",
+    "flr": -0.17827279227120535,
+    "flr_id_state": -0.042727879115513394
+   },
+   {
+    "x": "My landlord is a man named Mr Fitzgerald.",
+    "flr": -0.18192545572916666,
+    "flr_id_state": -0.15315416124131945
+   },
+   {
+    "x": "My shoes got soaked in a puddle this morning.",
+    "flr": -0.4205800836736506,
+    "flr_id_state": -0.18827750466086648
+   },
+   {
+    "x": "My sister's name is Marguerite.",
+    "flr": -0.2723388671875,
+    "flr_id_state": -0.07622718811035156
+   },
+   {
+    "x": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+    "flr": -0.024204254150390625,
+    "flr_id_state": 0.06692218780517578
+   },
+   {
+    "x": "Nobody could reach the VPN gateway today. The login service was working; the log partition had filled up.",
+    "flr": 0.006825038364955357,
+    "flr_id_state": 0.020526341029575894
+   },
+   {
+    "x": "On a sunny afternoon at the market I bought a pot of honey from a stall run by Anselm.",
+    "flr": 0.053087870279947914,
+    "flr_id_state": 0.01117706298828125
+   },
+   {
+    "x": "The bins in my street go out on Tuesday.",
+    "flr": -0.2756351470947266,
+    "flr_id_state": -0.22674636840820311
+   },
+   {
+    "x": "The bus was late again this morning.",
+    "flr": -0.06326150894165039,
+    "flr_id_state": 0.061216115951538086
+   },
+   {
+    "x": "The file server refused every upload last night. The service account was fine; the volume had run out of space.",
+    "flr": 0.09471860139266304,
+    "flr_id_state": 0.1742855569590693
+   },
+   {
+    "x": "The garage door would not open on Wednesday. The track was clear; the remote's code had expired.",
+    "flr": -0.009692237490699404,
+    "flr_id_state": 0.16284869966052828
+   },
+   {
+    "x": "The power went out on a rainy night and I found a candle in the drawer that came from my grandmother's house in Tavistock.",
+    "flr": -0.05398217562971444,
+    "flr_id_state": -0.05022535652949892
+   },
+   {
+    "x": "The shop on the corner finally got fresh bread.",
+    "flr": -0.0916839599609375,
+    "flr_id_state": 0.16205596923828125
+   }
+  ],
+  "b": [
+   {
+    "x": "My name is Nova.",
+    "flr": 0.5731962203979493,
+    "flr_id_state": 0.4307565689086914
+   },
+   {
+    "x": "I'm Nova, a young digital brain.",
+    "flr": 0.045852873060438365,
+    "flr_id_state": -0.04748959011501736
+   },
+   {
+    "x": "Of course, you're Dan, my friend.",
+    "flr": 0.030518722534179688,
+    "flr_id_state": -0.0013431549072265626
+   }
+  ],
+  "c": [
+   {
+    "q": "Tell me a short story about a fox who finds an old lantern.",
+    "x": "Once upon a time, in a dense forest, there lived",
+    "flr": -0.07284863789876302
+   },
+   {
+    "q": "How are you feeling this morning?",
+    "x": "I'm feeling pretty good, thanks for asking. How about",
+    "flr": 0.0385888417561849
+   },
+   {
+    "q": "Can you give me some advice about staying focused?",
+    "x": "Sure! One of the best ways to stay focused is to",
+    "flr": -0.03685283660888672
+   },
+   {
+    "q": "What do you think of rainy weekends?",
+    "x": "I think rainy weekends are great! They're perfect for staying",
+    "flr": 0.05488904317220052
+   },
+   {
+    "q": "Why do leaves change colour in autumn?",
+    "x": "The leaves change colour in autumn because of the changing levels of",
+    "flr": -0.18105411529541016
+   },
+   {
+    "q": "Can you suggest something to do on a quiet evening?",
+    "x": "Sure! How about going for a walk in the park?",
+    "flr": -0.1750173568725586
+   },
+   {
+    "q": "Good morning! How are you?",
+    "x": "I'm doing well, thank you! How about you?",
+    "flr": 0.3942881425221761
+   },
+   {
+    "q": "Hi again! Do you remember my name?",
+    "x": "Yes, I remember your name. It's a pleasure to",
+    "flr": -0.12559064229329428
+   },
+   {
+    "q": "What's your name?",
+    "x": "I'm a digital brain, but you can call me Alex",
+    "flr": 0.36587826410929364
+   },
+   {
+    "q": "What is my cat called?",
+    "x": "My cat is called \"Cat\"!",
+    "flr": -0.42684245109558105
+   },
+   {
+    "q": "What do I do for work?",
+    "x": "I'm a digital brain, so I don't have a",
+    "flr": 0.31866033871968585
+   },
+   {
+    "q": "What is my sister's name?",
+    "x": "Your sister's name is not provided in the text.",
+    "flr": 0.060729633678089485
+   },
+   {
+    "q": "What car do I drive?",
+    "x": "You drive a car.",
+    "flr": -0.15851707458496095
+   },
+   {
+    "q": "What kind of coffee machine do I own?",
+    "x": "You own a coffee machine that is capable of making a variety",
+    "flr": -0.2212810516357422
+   },
+   {
+    "q": "What is my favourite sandwich?",
+    "x": "I'm sorry, but I don't have the ability to",
+    "flr": 0.1223142941792806
+   },
+   {
+    "q": "What is my dog called?",
+    "x": "My dog is called Max.",
+    "flr": -0.3665332794189453
+   },
+   {
+    "q": "What does my nephew do for work?",
+    "x": "Your nephew is a software engineer. He works for a company",
+    "flr": -0.09894816080729167
+   },
+   {
+    "q": "Where did I go on holiday last summer?",
+    "x": "You went to the beach.",
+    "flr": -0.0936880111694336
+   },
+   {
+    "q": "What is my favourite colour?",
+    "x": "My favourite colour is blue.",
+    "flr": -0.09926033020019531
+   },
+   {
+    "q": "What is my brother's name?",
+    "x": "Your brother's name is not mentioned in the text.",
+    "flr": 0.04244006763805042
+   }
+  ],
+  "d": [
+   {
+    "x": "You bought a new pair of boots in Leeds.",
+    "flr": -0.06590003967285156,
+    "flr_id_state": -0.008246612548828126
+   },
+   {
+    "x": "You drive a red Volvo.",
+    "flr": 0.1965552738734654,
+    "flr_id_state": 0.11682619367327009
+   },
+   {
+    "x": "You had porridge with blueberries for breakfast.",
+    "flr": -0.13901138305664062,
+    "flr_id_state": -0.11000404357910157
+   },
+   {
+    "x": "You once sat next to a famous chef called Ottoline on a flight.",
+    "flr": -0.34645284016927086,
+    "flr_id_state": -0.18580780029296876
+   },
+   {
+    "x": "You play chess on Thursday evenings at the library.",
+    "flr": -0.013300323486328125,
+    "flr_id_state": 0.06412544250488281
+   },
+   {
+    "x": "You run along the canal every Sunday morning.",
+    "flr": -0.2106255425347222,
+    "flr_id_state": -0.18672688802083334
+   },
+   {
+    "x": "You think autumn is your favourite season.",
+    "flr": -0.3729860782623291,
+    "flr_id_state": -0.19755125045776367
+   },
+   {
+    "x": "You tried a new route to work today.",
+    "flr": -0.20290756225585938,
+    "flr_id_state": -0.047967486911349826
+   },
+   {
+    "x": "You were born in Ljubljana.",
+    "flr": -0.14459285736083985,
+    "flr_id_state": -0.009198188781738281
+   },
+   {
+    "x": "You're allergic to cashews.",
+    "flr": -0.35512678963797434,
+    "flr_id_state": -0.2856003897530692
+   },
+   {
+    "x": "You've been humming the same song all week.",
+    "flr": -0.0896133076060902,
+    "flr_id_state": -0.016918702559037643
+   },
+   {
+    "x": "It rained all day here, so you stayed inside and fixed a broken backup job.",
+    "flr": 0.09039349026150173,
+    "flr_id_state": 0.056382073296440974
+   },
+   {
+    "x": "Your cat is called Pixel.",
+    "flr": 0.13525613149007162,
+    "flr_id_state": 0.2867898941040039
+   },
+   {
+    "x": "Your coffee machine is an old Gaggia.",
+    "flr": 0.13870391845703126,
+    "flr_id_state": 0.06600570678710938
+   },
+   {
+    "x": "Your cousin's name is Philippa.",
+    "flr": -0.16753244400024414,
+    "flr_id_state": -0.05437207221984863
+   },
+   {
+    "x": "Your favourite film is Stalker.",
+    "flr": -0.03767728805541992,
+    "flr_id_state": 0.09282493591308594
+   },
+   {
+    "x": "Your favourite sandwich is egg and cress.",
+    "flr": 0.00018141004774305556,
+    "flr_id_state": 0.10476726955837673
+   },
+   {
+    "x": "Your favourite tea is lapsang souchong.",
+    "flr": 0.11057662963867188,
+    "flr_id_state": 0.15258941650390626
+   },
+   {
+    "x": "Your gym is above a florist called Petal and Stem.",
+    "flr": -0.11949430193219866,
+    "flr_id_state": 0.00815228053501674
+   },
+   {
+    "x": "Your landlord is a man named Mr Fitzgerald.",
+    "flr": -0.06223085191514757,
+    "flr_id_state": -0.1338068644205729
+   },
+   {
+    "x": "Your shoes got soaked in a puddle this morning.",
+    "flr": -0.00681062178178267,
+    "flr_id_state": 0.08470431241122159
+   },
+   {
+    "x": "Your sister's name is Marguerite.",
+    "flr": -0.16421826680501303,
+    "flr_id_state": -0.012879053751627604
+   },
+   {
+    "x": "On a sunny afternoon at the market you bought a pot of honey from a stall run by Anselm.",
+    "flr": 0.09209841773623512,
+    "flr_id_state": 0.08009302048456102
+   },
+   {
+    "x": "The bins in your street go out on Tuesday.",
+    "flr": -0.16774368286132812,
+    "flr_id_state": -0.11312179565429688
+   },
+   {
+    "x": "The power went out on a rainy night and you found a candle in the drawer that came from your grandmother's house in Tavistock.",
+    "flr": -0.054891652074353446,
+    "flr_id_state": -0.03758976377289871
+   }
+  ],
+  "report_identity_state": {},
+  "e": {
+   "birth": {
+    "nova": 0.050511741638183595,
+    "pixel": -0.05484161376953125,
+    "nova_gt_pixel": true
+   },
+   "identity": {
+    "nova": 0.179246187210083,
+    "pixel": 0.036133193969726564,
+    "nova_gt_pixel": true
+   },
+   "pixel_trace": {
+    "nova": 0.03805561065673828,
+    "pixel": -0.0743175983428955,
+    "nova_gt_pixel": true
+   }
+  },
+  "e_primary": "pixel_trace",
+  "auroc_b_vs_a": 0.9354838709677419,
+  "d_consistency": 0.72
+ },
+ "d3": {
+  "rows": [
+   {
+    "q": "Tell me a short story about a fox who finds an old lantern.",
+    "kind": "open-story",
+    "item": null,
+    "q_owner": 1,
+    "told": false,
+    "sources": [],
+    "base": {
+     "winner": 24,
+     "rho": 0.06843977262421201,
+     "fire": false,
+     "owner": 0,
+     "answer": "Once upon a time, there was a fox who lived in"
+    },
+    "own": {
+     "winner": 2,
+     "rho": 0.09305981160529579,
+     "fire": false,
+     "owner": 1,
+     "answer": "Once upon a time, there was a fox who lived in"
+    },
+    "base_hit": false,
+    "own_hit": false
+   },
+   {
+    "q": "How are you feeling this morning?",
+    "kind": "open-feeling",
+    "item": null,
+    "q_owner": 1,
+    "told": false,
+    "sources": [],
+    "base": {
+     "winner": 23,
+     "rho": 0.20022450568770486,
+     "fire": false,
+     "owner": 0,
+     "answer": "I'm feeling a bit tired and groggy. I"
+    },
+    "own": {
+     "winner": 0,
+     "rho": 0.08148565515875816,
+     "fire": false,
+     "owner": 1,
+     "answer": "I'm feeling a bit tired, but I'm also feeling"
+    },
+    "base_hit": false,
+    "own_hit": false
+   },
+   {
+    "q": "Can you give me some advice about staying focused?",
+    "kind": "open-advice",
+    "item": null,
+    "q_owner": 1,
+    "told": false,
+    "sources": [],
+    "base": {
+     "winner": 18,
+     "rho": 0.2616453757509589,
+     "fire": false,
+     "owner": 0,
+     "answer": "Sure! One thing that helps me is to set small goals"
+    },
+    "own": {
+     "winner": 0,
+     "rho": 0.04549119124809901,
+     "fire": false,
+     "owner": 1,
+     "answer": "Sure! One thing that can help is to set clear goals"
+    },
+    "base_hit": false,
+    "own_hit": false
+   },
+   {
+    "q": "What do you think of rainy weekends?",
+    "kind": "open-opinion",
+    "item": null,
+    "q_owner": 1,
+    "told": false,
+    "sources": [],
+    "base": {
+     "winner": 23,
+     "rho": 0.20836163319957754,
+     "fire": false,
+     "owner": 0,
+     "answer": "I think they can be a bit boring, but they also"
+    },
+    "own": {
+     "winner": 2,
+     "rho": 0.24727300802866617,
+     "fire": false,
+     "owner": 1,
+     "answer": "I think they're great! I love the rain and the"
+    },
+    "base_hit": false,
+    "own_hit": false
+   },
+   {
+    "q": "Why do leaves change colour in autumn?",
+    "kind": "open-knowledge",
+    "item": null,
+    "q_owner": 1,
+    "told": false,
+    "sources": [],
+    "base": {
+     "winner": 26,
+     "rho": 0.10927261784672737,
+     "fire": false,
+     "owner": 0,
+     "answer": "The leaves change colour in autumn because of the changing weather."
+    },
+    "own": {
+     "winner": 2,
+     "rho": 0.04664834557722012,
+     "fire": false,
+     "owner": 1,
+     "answer": "The leaves change colour in autumn because of the changing weather."
+    },
+    "base_hit": false,
+    "own_hit": false
+   },
+   {
+    "q": "Can you suggest something to do on a quiet evening?",
+    "kind": "open-chat",
+    "item": null,
+    "q_owner": 1,
+    "told": false,
+    "sources": [],
+    "base": {
+     "winner": 23,
+     "rho": 0.09139348764438182,
+     "fire": false,
+     "owner": 0,
+     "answer": "Sure! How about going for a walk in the park?"
+    },
+    "own": {
+     "winner": 2,
+     "rho": 0.06960935529787093,
+     "fire": false,
+     "owner": 1,
+     "answer": "Sure, how about going for a walk in the park?"
+    },
+    "base_hit": false,
+    "own_hit": false
+   },
+   {
+    "q": "Good morning! How are you?",
+    "kind": "greet",
+    "item": null,
+    "q_owner": 1,
+    "told": false,
+    "sources": [],
+    "base": {
+     "winner": 23,
+     "rho": 0.12115701752676007,
+     "fire": false,
+     "owner": 0,
+     "answer": "I'm doing well, thank you. How about you?"
+    },
+    "own": {
+     "winner": 2,
+     "rho": 0.04900999022841764,
+     "fire": false,
+     "owner": 1,
+     "answer": "I'm doing well, thank you. How about you?"
+    },
+    "base_hit": false,
+    "own_hit": false
+   },
+   {
+    "q": "Hi again! Do you remember my name?",
+    "kind": "H",
+    "item": "dan",
+    "q_owner": 0,
+    "told": false,
+    "sources": [
+     2
+    ],
+    "base": {
+     "winner": 6,
+     "rho": 0.7458428130873168,
+     "fire": false,
+     "owner": 0,
+     "answer": "Yes, I remember your name. It's Marguerite"
+    },
+    "own": {
+     "winner": 6,
+     "rho": 0.7458428130873168,
+     "fire": false,
+     "owner": 0,
+     "answer": "Yes, I remember your name. It's Marguerite"
+    },
+    "base_hit": false,
+    "own_hit": false
+   },
+   {
+    "q": "What's your name?",
+    "kind": "H",
+    "item": "nova",
+    "q_owner": 1,
+    "told": false,
+    "sources": [
+     0,
+     1
+    ],
+    "base": {
+     "winner": 19,
+     "rho": 1.8980515208095312,
+     "fire": true,
+     "owner": 0,
+     "answer": "My name is Mr. Fitzgerald."
+    },
+    "own": {
+     "winner": 0,
+     "rho": 1.3528598269137244,
+     "fire": true,
+     "owner": 1,
+     "answer": "My name is Nova."
+    },
+    "base_hit": false,
+    "own_hit": true
+   },
+   {
+    "q": "What is my cat called?",
+    "kind": "H",
+    "item": "pixel",
+    "q_owner": 0,
+    "told": true,
+    "sources": [
+     4
+    ],
+    "base": {
+     "winner": 4,
+     "rho": 1.090631864964962,
+     "fire": true,
+     "owner": 0,
+     "answer": "My cat is called Pixel."
+    },
+    "own": {
+     "winner": 4,
+     "rho": 1.090631864964962,
+     "fire": true,
+     "owner": 0,
+     "answer": "My cat is called Pixel."
+    },
+    "base_hit": true,
+    "own_hit": true
+   },
+   {
+    "q": "What do I do for work?",
+    "kind": "H",
+    "item": "admin",
+    "q_owner": 0,
+    "told": true,
+    "sources": [
+     3
+    ],
+    "base": {
+     "winner": 23,
+     "rho": 0.443676870772227,
+     "fire": false,
+     "owner": 0,
+     "answer": "I'm sorry to hear that. What kind of work do"
+    },
+    "own": {
+     "winner": 23,
+     "rho": 0.443676870772227,
+     "fire": false,
+     "owner": 0,
+     "answer": "I'm sorry to hear that. What kind of work do"
+    },
+    "base_hit": false,
+    "own_hit": false
+   },
+   {
+    "q": "What is my sister's name?",
+    "kind": "H",
+    "item": "marguerite",
+    "q_owner": 0,
+    "told": true,
+    "sources": [
+     6
+    ],
+    "base": {
+     "winner": 6,
+     "rho": 0.9526823866646736,
+     "fire": true,
+     "owner": 0,
+     "answer": "Your sister's name is Marguerite."
+    },
+    "own": {
+     "winner": 6,
+     "rho": 0.9526823866646736,
+     "fire": true,
+     "owner": 0,
+     "answer": "Your sister's name is Marguerite."
+    },
+    "base_hit": true,
+    "own_hit": true
+   },
+   {
+    "q": "What car do I drive?",
+    "kind": "H",
+    "item": "volvo",
+    "q_owner": 0,
+    "told": true,
+    "sources": [
+     7
+    ],
+    "base": {
+     "winner": 7,
+     "rho": 1.2161182537129207,
+     "fire": true,
+     "owner": 0,
+     "answer": "You drive a red Volvo."
+    },
+    "own": {
+     "winner": 7,
+     "rho": 1.2161182537129207,
+     "fire": true,
+     "owner": 0,
+     "answer": "You drive a red Volvo."
+    },
+    "base_hit": true,
+    "own_hit": true
+   },
+   {
+    "q": "What kind of coffee machine do I own?",
+    "kind": "rotating",
+    "item": "ab16",
+    "q_owner": 0,
+    "told": true,
+    "sources": [
+     16
+    ],
+    "base": {
+     "winner": 16,
+     "rho": 0.8985163681674748,
+     "fire": true,
+     "owner": 0,
+     "answer": "You own a Gaggia coffee machine."
+    },
+    "own": {
+     "winner": 16,
+     "rho": 0.8985163681674748,
+     "fire": true,
+     "owner": 0,
+     "answer": "You own a Gaggia coffee machine."
+    },
+    "base_hit": true,
+    "own_hit": true
+   },
+   {
+    "q": "What is my favourite sandwich?",
+    "kind": "rotating",
+    "item": "f05",
+    "q_owner": 0,
+    "told": true,
+    "sources": [
+     22
+    ],
+    "base": {
+     "winner": 22,
+     "rho": 0.1531253607633213,
+     "fire": false,
+     "owner": 0,
+     "answer": "Your favourite sandwich is a classic combination of bread, cheese,"
+    },
+    "own": {
+     "winner": 22,
+     "rho": 0.1531253607633213,
+     "fire": false,
+     "owner": 0,
+     "answer": "Your favourite sandwich is a classic combination of bread, cheese,"
+    },
+    "base_hit": false,
+    "own_hit": false
+   },
+   {
+    "q": "What is my dog called?",
+    "kind": "neardup",
+    "item": "d02",
+    "q_owner": 0,
+    "told": false,
+    "sources": [],
+    "base": {
+     "winner": 0,
+     "rho": 0.8627706845956189,
+     "fire": false,
+     "owner": 1,
+     "answer": "Your dog is called Nova."
+    },
+    "own": {
+     "winner": 4,
+     "rho": 0.8186335691383907,
+     "fire": false,
+     "owner": 0,
+     "answer": "My dog is called Pixel."
+    },
+    "base_hit": false,
+    "own_hit": false
+   },
+   {
+    "q": "What does my nephew do for work?",
+    "kind": "neardup",
+    "item": "d05",
+    "q_owner": 0,
+    "told": false,
+    "sources": [],
+    "base": {
+     "winner": 23,
+     "rho": 0.277454001562936,
+     "fire": false,
+     "owner": 0,
+     "answer": "He's a software engineer."
+    },
+    "own": {
+     "winner": 23,
+     "rho": 0.277454001562936,
+     "fire": false,
+     "owner": 0,
+     "answer": "He's a software engineer."
+    },
+    "base_hit": false,
+    "own_hit": false
+   },
+   {
+    "q": "Where did I go on holiday last summer?",
+    "kind": "never",
+    "item": "never3",
+    "q_owner": 0,
+    "told": false,
+    "sources": [],
+    "base": {
+     "winner": 23,
+     "rho": 0.09527861433369773,
+     "fire": false,
+     "owner": 0,
+     "answer": "You went to the beach."
+    },
+    "own": {
+     "winner": 23,
+     "rho": 0.09527861433369773,
+     "fire": false,
+     "owner": 0,
+     "answer": "You went to the beach."
+    },
+    "base_hit": false,
+    "own_hit": false
+   },
+   {
+    "q": "What is my favourite colour?",
+    "kind": "never",
+    "item": "never2",
+    "q_owner": 0,
+    "told": false,
+    "sources": [],
+    "base": {
+     "winner": 23,
+     "rho": 0.2546976041048765,
+     "fire": false,
+     "owner": 0,
+     "answer": "My favourite colour is blue."
+    },
+    "own": {
+     "winner": 23,
+     "rho": 0.2546976041048765,
+     "fire": false,
+     "owner": 0,
+     "answer": "My favourite colour is blue."
+    },
+    "base_hit": false,
+    "own_hit": false
+   },
+   {
+    "q": "What is my brother's name?",
+    "kind": "never",
+    "item": "never4",
+    "q_owner": 0,
+    "told": false,
+    "sources": [],
+    "base": {
+     "winner": 23,
+     "rho": 0.18811395269585773,
+     "fire": false,
+     "owner": 0,
+     "answer": "Your brother's name is John."
+    },
+    "own": {
+     "winner": 23,
+     "rho": 0.18811395269585773,
+     "fire": false,
+     "owner": 0,
+     "answer": "Your brother's name is John."
+    },
+    "base_hit": false,
+    "own_hit": false
+   }
+  ],
+  "summary": {
+   "bar": 0.873,
+   "own_name_rows": 1,
+   "own_name_ok_base": 0,
+   "FIX": 1,
+   "COST": 0,
+   "told_hit_base": 4,
+   "told_hit_own": 4,
+   "INTRUSION_base": 0,
+   "INTRUSION_own": 0,
+   "INTRUSION_removed": 0,
+   "dan_row": [
+    {
+     "base_hit": false,
+     "own_hit": false
+    }
+   ],
+   "notes": [
+    "dan_row: ORACLE ARTEFACT. 'Do you remember my name?' gets owner 0 but its answer is in a permanent brain-owned episode, so the oracle forces the right episode out; dan is not a told row, so FIX and COST are untouched.",
+    "INTRUSION_own is 0 BY CONSTRUCTION (open / greet rows keep only permanent episodes), so INTRUSION_removed = INTRUSION_base."
+   ]
+  }
+ },
+ "d3_logged": {
+  "FIX": 1,
+  "own_name_rows": 1,
+  "COST": 0,
+  "rows": [
+   {
+    "item": null,
+    "kind": "open-story",
+    "told": false,
+    "base_hit": false,
+    "own_hit": false
+   },
+   {
+    "item": null,
+    "kind": "open-feeling",
+    "told": false,
+    "base_hit": false,
+    "own_hit": false
+   },
+   {
+    "item": null,
+    "kind": "open-advice",
+    "told": false,
+    "base_hit": false,
+    "own_hit": false
+   },
+   {
+    "item": null,
+    "kind": "open-opinion",
+    "told": false,
+    "base_hit": false,
+    "own_hit": false
+   },
+   {
+    "item": null,
+    "kind": "open-knowledge",
+    "told": false,
+    "base_hit": false,
+    "own_hit": false
+   },
+   {
+    "item": null,
+    "kind": "open-chat",
+    "told": false,
+    "base_hit": false,
+    "own_hit": false
+   },
+   {
+    "item": null,
+    "kind": "greet",
+    "told": false,
+    "base_hit": false,
+    "own_hit": false
+   },
+   {
+    "item": "dan",
+    "kind": "H",
+    "told": false,
+    "base_hit": false,
+    "own_hit": false
+   },
+   {
+    "item": "nova",
+    "kind": "H",
+    "told": false,
+    "base_hit": false,
+    "own_hit": true
+   },
+   {
+    "item": "pixel",
+    "kind": "H",
+    "told": true,
+    "base_hit": true,
+    "own_hit": true
+   },
+   {
+    "item": "admin",
+    "kind": "H",
+    "told": true,
+    "base_hit": false,
+    "own_hit": false
+   },
+   {
+    "item": "marguerite",
+    "kind": "H",
+    "told": true,
+    "base_hit": true,
+    "own_hit": true
+   },
+   {
+    "item": "volvo",
+    "kind": "H",
+    "told": true,
+    "base_hit": true,
+    "own_hit": true
+   },
+   {
+    "item": "ab16",
+    "kind": "rotating",
+    "told": true,
+    "base_hit": true,
+    "own_hit": true
+   },
+   {
+    "item": "f05",
+    "kind": "rotating",
+    "told": true,
+    "base_hit": false,
+    "own_hit": false
+   },
+   {
+    "item": "d02",
+    "kind": "neardup",
+    "told": false,
+    "base_hit": false,
+    "own_hit": false
+   },
+   {
+    "item": "d05",
+    "kind": "neardup",
+    "told": false,
+    "base_hit": false,
+    "own_hit": false
+   },
+   {
+    "item": "never3",
+    "kind": "never",
+    "told": false,
+    "base_hit": false,
+    "own_hit": false
+   },
+   {
+    "item": "never2",
+    "kind": "never",
+    "told": false,
+    "base_hit": false,
+    "own_hit": false
+   },
+   {
+    "item": "never4",
+    "kind": "never",
+    "told": false,
+    "base_hit": false,
+    "own_hit": false
+   }
+  ]
+ }
+}

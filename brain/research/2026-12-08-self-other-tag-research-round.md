@@ -310,3 +310,16 @@ lists read-only, with `FREEZE_USE`, on the six rho6 and the six weekly homes):
 - **The voice defect is partly native.** Raw cortex user voice is 62/336 vs 68/336 slept. Even a perfect tag used only
   in recall will not remove that part. Owner-weighted sleep (barred for now) is where the multi-night user voice and the
   intrusions would move.
+
+## Results D1-D3 (12-08, W 3090, six rho6 homes; `brain/experiments/results/owner_code/`, reader output `read.txt`)
+- D1 ROC: owner separable when every cell is in training (T1 1.000 at the dev layer; shuffled 0.507), but the crossed transfer
+  FAILS completely (T2a 0.000, T2b 0.000 at every layer): the frozen cortex codes the surface (speaker label / grammatical
+  person), not an abstract owner. Banked deltas T4 0.968-1.000 on 6 / 6 seeds (coarse: 2 identity items per seed); T5 the
+  code puts the question and the "Pixel" winner on opposite sides on 6 / 6 Pixel rows and on 0 / 26 right B* recalls.
+  **Pre-stated outcome: PASS-WEAK (report only; does NOT meet the prerequisite).**
+- D2 FLR: AUROC 0.910, owner consistency 0.645 (< 0.75), Nova > Pixel 6 / 6: **neither pass nor fail.**
+- D3 owner-recall oracle: own-name rows fixed 6 / 6, cost 0 told fetches per seed: **WORTH (recall use).**
+Reading: no abstract owner code in the frozen states (the 11-27 reopening condition is NOT met by ROC); a surface code is
+enough to keep recall from answering a question about the brain with a user telling. Next (not a perspective lever: selection
+only): an owner-matched recall for the B* path (opt-in), which would remove the boundary switch's own-name failure; its
+own prereg, six seeds, weekly pair.

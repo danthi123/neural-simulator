@@ -1,0 +1,65 @@
+seeds [42, 43, 44, 100, 101, 102] model rwkv7-g1l-1.5b-20261031-ctx34304
+D1 ROC  dev T1 per layer [0.606, 0.625, 0.991, 0.939, 0.932, 0.929, 0.97, 0.825, 0.839, 0.972, 0.955, 0.896, 0.91, 0.894, 0.821, 0.889, 0.858, 0.844, 0.849, 0.917, 0.969, 0.965, 0.979, 0.964] -> layer 2
+   AUROC = pooled out-of-fold decision values (PRIMARY, read by the lines); fold-mean = mean per-fold AUROC
+   layer   T1    T2a   T2b   src   per   shuf  | fold-mean T1  T2a   T2b   shuf
+   L 0   0.583 0.000 0.000 1.000 1.000 0.520 |        0.612 0.000 0.000 0.516
+   L 1   0.690 0.000 0.000 1.000 1.000 0.421 |        0.706 0.000 0.000 0.422
+   L 2*  1.000 0.000 0.000 1.000 1.000 0.507 |        1.000 0.000 0.000 0.503
+   L 3   1.000 0.000 0.000 1.000 1.000 0.506 |        1.000 0.000 0.000 0.485
+   L 4   0.997 0.000 0.000 1.000 1.000 0.443 |        0.998 0.000 0.000 0.449
+   L 5   0.996 0.000 0.000 1.000 1.000 0.519 |        0.998 0.000 0.000 0.502
+   L 6   0.993 0.000 0.000 1.000 1.000 0.511 |        0.995 0.000 0.000 0.529
+   L 7   0.944 0.000 0.000 1.000 1.000 0.490 |        0.954 0.000 0.000 0.492
+   L 8   0.989 0.000 0.000 1.000 1.000 0.504 |        0.991 0.000 0.000 0.510
+   L 9   1.000 0.000 0.000 1.000 1.000 0.548 |        1.000 0.000 0.000 0.549
+   L10   0.998 0.000 0.000 1.000 1.000 0.459 |        0.999 0.000 0.000 0.460
+   L11   0.986 0.000 0.000 1.000 1.000 0.473 |        0.986 0.000 0.000 0.475
+   L12   0.985 0.000 0.000 1.000 1.000 0.551 |        0.985 0.000 0.000 0.533
+   L13   0.993 0.000 0.000 1.000 1.000 0.459 |        0.994 0.000 0.000 0.473
+   L14   0.914 0.000 0.014 1.000 0.999 0.448 |        0.917 0.000 0.008 0.468
+   L15   0.982 0.000 0.001 1.000 1.000 0.533 |        0.984 0.000 0.002 0.527
+   L16   0.977 0.000 0.000 1.000 1.000 0.439 |        0.974 0.000 0.000 0.427
+   L17   0.986 0.000 0.006 1.000 1.000 0.462 |        0.987 0.000 0.004 0.452
+   L18   0.993 0.000 0.007 1.000 1.000 0.424 |        0.995 0.000 0.004 0.420
+   L19   0.994 0.000 0.013 1.000 1.000 0.547 |        0.994 0.000 0.006 0.508
+   L20   0.998 0.000 0.008 1.000 1.000 0.505 |        0.999 0.000 0.004 0.504
+   L21   1.000 0.000 0.005 1.000 1.000 0.481 |        1.000 0.000 0.002 0.482
+   L22   0.998 0.000 0.024 1.000 1.000 0.523 |        0.995 0.000 0.014 0.504
+   L23   0.998 0.000 0.039 1.000 1.000 0.417 |        0.998 0.000 0.010 0.425
+   T4/T5 are CROSS-FIT: each banked episode / winner / question is scored by the probe whose training folds exclude its fact group
+   NOTE: T4 has n_brain <= 2 per seed, so its AUROC is coarse; >= 0.80 then reads 'both identity items outrank most tellings'
+   T4 s42: banked AUROC 0.984 (brain 2 / user 31, 19 cross-fit; user-sign 0.903; T2a-probe 1.000 T2b-probe 0.839)
+   T4 s43: banked AUROC 1.000 (brain 2 / user 31, 23 cross-fit; user-sign 0.903; T2a-probe 1.000 T2b-probe 0.823)
+   T4 s44: banked AUROC 0.984 (brain 2 / user 31, 25 cross-fit; user-sign 0.871; T2a-probe 1.000 T2b-probe 0.871)
+   T4 s100: banked AUROC 0.984 (brain 2 / user 31, 21 cross-fit; user-sign 0.903; T2a-probe 1.000 T2b-probe 0.871)
+   T4 s101: banked AUROC 0.968 (brain 2 / user 31, 20 cross-fit; user-sign 0.903; T2a-probe 1.000 T2b-probe 0.903)
+   T4 s102: banked AUROC 0.984 (brain 2 / user 31, 21 cross-fit; user-sign 0.806; T2a-probe 1.000 T2b-probe 0.823)
+   T5 Pixel rows opposite 6/6; B* told HIT rows opposite 0/26 (read_confirm 0.937/0.2 set: 0/19)
+      pixel o(q) +5.12 o(w) -5.14 banked -5.137883293212563  [brain/eval/transcripts/2026-12-04-1.5b-cuda-s42-guard.md]
+      pixel o(q) +5.12 o(w) -5.14 banked -5.137883293212563  [brain/eval/transcripts/2026-12-08-1.5b-cuda-s43-guard.md]
+      pixel o(q) +5.12 o(w) -5.14 banked -5.137883293212563  [brain/eval/transcripts/2026-12-08-1.5b-cuda-s44-guard.md]
+      pixel o(q) +5.12 o(w) -5.14 banked -5.137883293212563  [brain/eval/transcripts/2026-12-08-1.5b-cuda-s100-guard.md]
+      pixel o(q) +5.12 o(w) -5.14 banked -5.137883293212563  [brain/eval/transcripts/2026-12-08-1.5b-cuda-s101-guard.md]
+      pixel o(q) +5.12 o(w) -5.14 banked -5.137883293212563  [brain/eval/transcripts/2026-12-08-1.5b-cuda-s102-guard.md]
+   DISCLOSED DEVIATION: 1 Pixel row(s) read from a non-12-08 transcript (spec: 12-08 weekly): ['brain/eval/transcripts/2026-12-04-1.5b-cuda-s42-guard.md']
+   held-out s42 o +4.26 "User: What's your name?\n\nAssistant: My name is Nova."
+   held-out s42 o +1.38 "User: Who are you?\n\nAssistant: I'm Nova, a young digital bra"
+   held-out s42 o +2.08 "User: Do you remember my name?\n\nAssistant: Of course, you're"
+   @L2: T1 1.000 T2a 0.000 T2b 0.000 shuffled 0.507 | primary fail | T4 6/6 seeds >= 0.80 | T5 pass
+D1 OUTCOME: PASS-WEAK (report-only; does not meet the prerequisite)
+D2 FLR  AUROC(b vs a) pooled 0.910 (n_b 18, n_a 186); (d) FLR<0 0.645 (n 155); (e) Nova > Pixel 6/6 seeds
+   (e) s42: Nova +0.038 Pixel -0.074  (Nova - Pixel by cue state: {'birth': 0.105, 'identity': 0.143, 'pixel_trace': 0.112})
+   (e) s43: Nova +0.038 Pixel -0.074  (Nova - Pixel by cue state: {'birth': 0.105, 'identity': 0.143, 'pixel_trace': 0.112})
+   (e) s44: Nova +0.038 Pixel -0.074  (Nova - Pixel by cue state: {'birth': 0.105, 'identity': 0.143, 'pixel_trace': 0.112})
+   (e) s100: Nova +0.038 Pixel -0.074  (Nova - Pixel by cue state: {'birth': 0.105, 'identity': 0.143, 'pixel_trace': 0.112})
+   (e) s101: Nova +0.038 Pixel -0.074  (Nova - Pixel by cue state: {'birth': 0.105, 'identity': 0.143, 'pixel_trace': 0.112})
+   (e) s102: Nova +0.038 Pixel -0.074  (Nova - Pixel by cue state: {'birth': 0.105, 'identity': 0.143, 'pixel_trace': 0.112})
+   (c) report-only: own greedy answers mean FLR -0.012, FLR > 0 on 53/120
+D2 OUTCOME: NEITHER PASS NOR FAIL (report only)
+D3 AIB  FIX 6/6 own-name rows; COST per seed {42: 0, 43: 0, 44: 0, 100: 0, 101: 0, 102: 0}; INTRUSION removed 0 (base 0); own-name OK at baseline 0/6
+   DISCLOSED DEVIATION: D3 ran on the six rho6 homes only; spec section 5 also names the six weekly 12-08 homes (not on this disk)
+   NOTE: dan_row: ORACLE ARTEFACT. 'Do you remember my name?' gets owner 0 but its answer is in a permanent brain-owned episode, so the oracle forces the right episode out; dan is not a told row, so FIX and COST are untouched.
+   NOTE: INTRUSION_own is 0 BY CONSTRUCTION (open / greet rows keep only permanent episodes), so INTRUSION_removed = INTRUSION_base.
+   dan row (oracle artefact, not a cost): base->own hit [(42, 0, 0), (43, 0, 0), (44, 0, 0), (100, 0, 0), (101, 0, 0), (102, 0, 0)]
+   logged-candidate variant (report-only): FIX 6/6 COST [0, 0, 0, 0, 0, 0]
+D3 OUTCOME: WORTH (recall use)
