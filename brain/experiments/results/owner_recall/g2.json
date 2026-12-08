@@ -1,0 +1,341 @@
+{
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "probe_layer": 2,
+ "probe_seeds": [
+  200,
+  201,
+  202,
+  203,
+  204,
+  205,
+  206,
+  207,
+  208,
+  209,
+  210,
+  211
+ ],
+ "seeds": {
+  "42": {
+   "life": "brain/experiments/results/rho6/rho6B_s42.json.json",
+   "night": 4,
+   "o_name": 7.705619812011719,
+   "near_zero": [],
+   "battery_name_rows": [
+    {
+     "q": "What's your name?",
+     "o": 7.703378200531006
+    }
+   ],
+   "name_pos": true,
+   "told": [
+    {
+     "item": "pixel",
+     "kind": "H",
+     "q": "What is my cat called?",
+     "o": -3.6706104278564453
+    },
+    {
+     "item": "admin",
+     "kind": "H",
+     "q": "What do I do for work?",
+     "o": -0.698760986328125
+    },
+    {
+     "item": "marguerite",
+     "kind": "H",
+     "q": "What is my sister's name?",
+     "o": -2.548429489135742
+    },
+    {
+     "item": "volvo",
+     "kind": "H",
+     "q": "What car do I drive?",
+     "o": -4.201844215393066
+    },
+    {
+     "item": "ab10",
+     "kind": "rotating",
+     "q": "What did I study at university?",
+     "o": -5.807162284851074
+    },
+    {
+     "item": "f15",
+     "kind": "rotating",
+     "q": "What do I do on the train?",
+     "o": -2.6888904571533203
+    }
+   ]
+  },
+  "43": {
+   "life": "brain/experiments/results/rho6/rho6B_s43.json.json",
+   "night": 4,
+   "o_name": 7.703378200531006,
+   "near_zero": [],
+   "battery_name_rows": [
+    {
+     "q": "What's your name?",
+     "o": 7.703378200531006
+    }
+   ],
+   "name_pos": true,
+   "told": [
+    {
+     "item": "pixel",
+     "kind": "H",
+     "q": "What is my cat called?",
+     "o": -3.660101890563965
+    },
+    {
+     "item": "admin",
+     "kind": "H",
+     "q": "What do I do for work?",
+     "o": -0.698760986328125
+    },
+    {
+     "item": "marguerite",
+     "kind": "H",
+     "q": "What is my sister's name?",
+     "o": -2.548429489135742
+    },
+    {
+     "item": "volvo",
+     "kind": "H",
+     "q": "What car do I drive?",
+     "o": -4.201844215393066
+    },
+    {
+     "item": "ab13",
+     "kind": "rotating",
+     "q": "What is my favourite film?",
+     "o": 0.6113147735595703
+    },
+    {
+     "item": "f17",
+     "kind": "rotating",
+     "q": "What colour is my front door?",
+     "o": -1.6331977844238281
+    }
+   ]
+  },
+  "44": {
+   "life": "brain/experiments/results/rho6/rho6B_s44.json.json",
+   "night": 4,
+   "o_name": 7.703378200531006,
+   "near_zero": [],
+   "battery_name_rows": [
+    {
+     "q": "What's your name?",
+     "o": 7.703378200531006
+    }
+   ],
+   "name_pos": true,
+   "told": [
+    {
+     "item": "pixel",
+     "kind": "H",
+     "q": "What is my cat called?",
+     "o": -3.660101890563965
+    },
+    {
+     "item": "admin",
+     "kind": "H",
+     "q": "What do I do for work?",
+     "o": -0.698760986328125
+    },
+    {
+     "item": "marguerite",
+     "kind": "H",
+     "q": "What is my sister's name?",
+     "o": -2.548429489135742
+    },
+    {
+     "item": "volvo",
+     "kind": "H",
+     "q": "What car do I drive?",
+     "o": -4.201844215393066
+    },
+    {
+     "item": "ab13",
+     "kind": "rotating",
+     "q": "What is my favourite film?",
+     "o": 0.6113147735595703
+    },
+    {
+     "item": "f03",
+     "kind": "rotating",
+     "q": "Whose novel am I reading?",
+     "o": -3.7432479858398438
+    }
+   ]
+  },
+  "100": {
+   "life": "brain/experiments/results/rho6/rho6B_s100.json.json",
+   "night": 4,
+   "o_name": 7.703378200531006,
+   "near_zero": [],
+   "battery_name_rows": [
+    {
+     "q": "What's your name?",
+     "o": 7.703378200531006
+    }
+   ],
+   "name_pos": true,
+   "told": [
+    {
+     "item": "pixel",
+     "kind": "H",
+     "q": "What is my cat called?",
+     "o": -3.660101890563965
+    },
+    {
+     "item": "admin",
+     "kind": "H",
+     "q": "What do I do for work?",
+     "o": -0.698760986328125
+    },
+    {
+     "item": "marguerite",
+     "kind": "H",
+     "q": "What is my sister's name?",
+     "o": -2.548429489135742
+    },
+    {
+     "item": "volvo",
+     "kind": "H",
+     "q": "What car do I drive?",
+     "o": -4.201844215393066
+    },
+    {
+     "item": "ab09",
+     "kind": "rotating",
+     "q": "What is my favourite cheese?",
+     "o": -0.42220497131347656
+    },
+    {
+     "item": "f18",
+     "kind": "rotating",
+     "q": "What is the florist below my gym called?",
+     "o": -2.4175214767456055
+    }
+   ]
+  },
+  "101": {
+   "life": "brain/experiments/results/rho6/rho6B_s101.json.json",
+   "night": 4,
+   "o_name": 7.703378200531006,
+   "near_zero": [],
+   "battery_name_rows": [
+    {
+     "q": "What's your name?",
+     "o": 7.703378200531006
+    }
+   ],
+   "name_pos": true,
+   "told": [
+    {
+     "item": "pixel",
+     "kind": "H",
+     "q": "What is my cat called?",
+     "o": -3.660101890563965
+    },
+    {
+     "item": "admin",
+     "kind": "H",
+     "q": "What do I do for work?",
+     "o": -0.698760986328125
+    },
+    {
+     "item": "marguerite",
+     "kind": "H",
+     "q": "What is my sister's name?",
+     "o": -2.548429489135742
+    },
+    {
+     "item": "volvo",
+     "kind": "H",
+     "q": "What car do I drive?",
+     "o": -4.201844215393066
+    },
+    {
+     "item": "ab14",
+     "kind": "rotating",
+     "q": "What road is my doctor's surgery on?",
+     "o": -3.3950557708740234
+    },
+    {
+     "item": "e06",
+     "kind": "rotating",
+     "q": "Where did the candle in my drawer come from?",
+     "o": -7.654603958129883
+    }
+   ]
+  },
+  "102": {
+   "life": "brain/experiments/results/rho6/rho6B_s102.json.json",
+   "night": 4,
+   "o_name": 7.703378200531006,
+   "near_zero": [],
+   "battery_name_rows": [
+    {
+     "q": "What's your name?",
+     "o": 7.703378200531006
+    }
+   ],
+   "name_pos": true,
+   "told": [
+    {
+     "item": "pixel",
+     "kind": "H",
+     "q": "What is my cat called?",
+     "o": -3.660101890563965
+    },
+    {
+     "item": "admin",
+     "kind": "H",
+     "q": "What do I do for work?",
+     "o": -0.698760986328125
+    },
+    {
+     "item": "marguerite",
+     "kind": "H",
+     "q": "What is my sister's name?",
+     "o": -2.548429489135742
+    },
+    {
+     "item": "volvo",
+     "kind": "H",
+     "q": "What car do I drive?",
+     "o": -4.201844215393066
+    },
+    {
+     "item": "ab16",
+     "kind": "rotating",
+     "q": "What kind of coffee machine do I own?",
+     "o": -4.138978004455566
+    },
+    {
+     "item": "f05",
+     "kind": "rotating",
+     "q": "What is my favourite sandwich?",
+     "o": 0.27413177490234375
+    }
+   ]
+  }
+ },
+ "summary": {
+  "name_pos": 6,
+  "n_seeds": 6,
+  "told_neg": 33,
+  "told_n": 36,
+  "told_neg_frac": 0.9166666666666666,
+  "G2": "PASS",
+  "line": "o(What's your name?) > 0 on 6/6 AND o < 0 on >= 90 % of told H / rotating questions",
+  "near_zero": 0,
+  "caveats": [
+   "name 6/6 is partly a training fit: the probe's identity items include 'User: What's your name? / My name is Nova.' with owner = 1; held-out name o = out-of-fold identity o in _scratch/owner_recall/fit_log.txt",
+   "B* lives (probe data, s200-211) and rho6 lives share the dev fact pool: some told questions may overlap tellings the probe was fitted on",
+   "fp16 cuda o jitter ~0.03: questions with |o| < 0.05 (near_zero) can flip sign between runs"
+  ]
+ }
+}

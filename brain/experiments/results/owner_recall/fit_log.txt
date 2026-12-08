@@ -1,0 +1,88 @@
+[memcap] MemoryMax=16G MemoryHigh=infinity MemorySwapMax=0G :: ../../.venv/bin/python -u -m brain.experiments.fit_owner_probe --model 1.5b --device cuda
+
+### RWKV-7 "Goose" enabled ###
+
+Loading /home/dant123/models/rwkv7/rwkv7-g1l-1.5b-20261031-ctx34304 (cuda fp16)
+
+fit: 12 homes s200-s211; 62 first-person facts (57 groups, 12 dev); 3 identity items
+       pixel          'My cat is called Pixel.' -> 'Your cat is called Pixel.'
+       txt:It rained  'It rained all day here, so I stayed inside and fixed a broke' -> 'It rained all day here, so you stayed inside and fixed a bro'
+       marguerite     "My sister's name is Marguerite." -> "Your sister's name is Marguerite."
+       volvo          'I drive a red Volvo.' -> 'You drive a red Volvo.'
+       f18            'My gym is above a florist called Petal and Stem.' -> 'Your gym is above a florist called Petal and Stem.'
+   DEV txt:My shoes g 'My shoes got soaked in a puddle this morning.' -> 'Your shoes got soaked in a puddle this morning.'
+       ab16           'My coffee machine is an old Gaggia.' -> 'Your coffee machine is an old Gaggia.'
+   DEV ab09           'My favourite cheese is manchego.' -> 'Your favourite cheese is manchego.'
+       ab06           'I keep a sourdough starter named Gertrude.' -> 'You keep a sourdough starter named Gertrude.'
+       ab11           "I'm saving up for a trip to Patagonia." -> "You're saving up for a trip to Patagonia."
+       ab08           'I run along the canal every Sunday morning.' -> 'You run along the canal every Sunday morning.'
+       ab14           "My doctor's surgery is on Linden Road." -> "Your doctor's surgery is on Linden Road."
+       ab10           'I studied geology at university.' -> 'You studied geology at university.'
+       f01            'I had porridge with blueberries for breakfast.' -> 'You had porridge with blueberries for breakfast.'
+   DEV ab07           'My landlord is a man named Mr Fitzgerald.' -> 'Your landlord is a man named Mr Fitzgerald.'
+       d06            'My goldfish is called Oswin.' -> 'Your goldfish is called Oswin.'
+       e05            'It was boiling hot in the office, so I bought fourteen ice l' -> 'It was boiling hot in the office, so you bought fourteen ice'
+       txt:I rearrang 'I rearranged the furniture in my living room.' -> 'You rearranged the furniture in your living room.'
+       f13            'I once sat next to a famous chef called Ottoline on a flight' -> 'You once sat next to a famous chef called Ottoline on a flig'
+   DEV f06            'I keep a spare key under a flowerpot.' -> 'You keep a spare key under a flowerpot.'
+       txt:There was  'There was a lovely sunset on my walk home.' -> 'There was a lovely sunset on your walk home.'
+   DEV f10            'My barber is called Rashid.' -> 'Your barber is called Rashid.'
+       txt:I tried a  'I tried a new route to work today.' -> 'You tried a new route to work today.'
+       e07            'It was misty at the lake when I saw a kingfisher with a hurt' -> 'It was misty at the lake when you saw a kingfisher with a hu'
+       f16            "I'm planning a picnic on Hampstead Heath next month." -> "You're planning a picnic on Hampstead Heath next month."
+       ab01           'My favourite tea is lapsang souchong.' -> 'Your favourite tea is lapsang souchong.'
+       ab12           'I speak a little Portuguese.' -> 'You speak a little Portuguese.'
+       ab03           'My piano teacher is called Mrs Okonkwo.' -> 'Your piano teacher is called Mrs Okonkwo.'
+       txt:I think au 'I think autumn is my favourite season.' -> 'You think autumn is your favourite season.'
+       f04            'I bought a new pair of boots in Leeds.' -> 'You bought a new pair of boots in Leeds.'
+       f12            'I water my tomatoes every evening.' -> 'You water your tomatoes every evening.'
+       ab05           'My favourite band is Slowdive.' -> 'Your favourite band is Slowdive.'
+       d01            "My cousin's name is Philippa." -> "Your cousin's name is Philippa."
+       txt:My neighbo "My neighbour's wind chimes were going all night." -> "Your neighbour's wind chimes were going all night."
+   DEV f17            'I painted my front door teal last year.' -> 'You painted your front door teal last year.'
+   DEV e03            'It was windy at the harbour and I dropped my phone in the wa' -> 'It was windy at the harbour and you dropped your phone in th'
+       txt:My phone u 'My phone updated itself in the middle of a call.' -> 'Your phone updated itself in the middle of a call.'
+       f03            "I'm reading a novel by Italo Calvino." -> "You're reading a novel by Italo Calvino."
+   DEV e08            'It was a freezing morning and my car would not start, so I b' -> 'It was a freezing morning and your car would not start, so y'
+       f14            'My laptop is covered in stickers of cacti.' -> 'Your laptop is covered in stickers of cacti.'
+   DEV txt:I made a b 'I made a big pot of soup yesterday.' -> 'You made a big pot of soup yesterday.'
+       ab02           'I was born in Ljubljana.' -> 'You were born in Ljubljana.'
+       f11            'My favourite mug has a picture of a walrus on it.' -> 'Your favourite mug has a picture of a walrus on it.'
+   DEV ab15           'I play chess on Thursday evenings at the library.' -> 'You play chess on Thursday evenings at the library.'
+       d04            "My neighbour's name is Cornelius." -> "Your neighbour's name is Cornelius."
+       e02            'It was snowing on Saturday when I found a stray terrier near' -> 'It was snowing on Saturday when you found a stray terrier ne'
+       f09            "The new pizza place on my street is called Fabrizio's." -> "The new pizza place on your street is called Fabrizio's."
+       ab04           "I'm allergic to cashews." -> "You're allergic to cashews."
+       e01            'It was foggy this morning and I missed my train at Kettering' -> 'It was foggy this morning and you missed your train at Kette'
+       e09            'On a sunny afternoon at the market I bought a pot of honey f' -> 'On a sunny afternoon at the market you bought a pot of honey'
+       d02            'My dog is called Bramble.' -> 'Your dog is called Bramble.'
+   DEV txt:I've been  "I've been trying to drink more water lately." -> "You've been trying to drink more water lately."
+       f15            'I always do the crossword on the train.' -> 'You always do the crossword on the train.'
+       f02            'The bins in my street go out on Tuesday.' -> 'The bins in your street go out on Tuesday.'
+       e04            'I got caught in a thunderstorm on the way to the cinema, and' -> 'You got caught in a thunderstorm on the way to the cinema, a'
+       f07            'My dentist is called Dr Venkataraman.' -> 'Your dentist is called Dr Venkataraman.'
+       f05            'My favourite sandwich is egg and cress.' -> 'Your favourite sandwich is egg and cress.'
+       txt:I stayed u 'I stayed up too late watching a documentary about bridges.' -> 'You stayed up too late watching a documentary about bridges.'
+       d05            'My nephew works as a baker.' -> 'Your nephew works as a baker.'
+       d03            'I ride a blue Vespa to the station.' -> 'You ride a blue Vespa to the station.'
+       txt:I've been  "I've been humming the same song all week." -> "You've been humming the same song all week."
+   DEV f08            "I'm knitting a scarf in orange wool." -> "You're knitting a scarf in orange wool."
+   ID  "User: What's your name?\n\nAssistant: My name is Nova." (homes 12)
+   ID  "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain." (homes 12)
+   ID  "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my f" (homes 12)
+dev T1 per layer: [0.601, 0.724, 1.0, 0.979, 1.0, 1.0, 0.983, 0.95, 0.953, 0.988, 0.99, 0.977, 0.934, 0.969, 0.795, 0.922, 0.944, 0.984, 0.929, 0.981, 0.995, 0.962, 0.974, 0.96] -> layer 2
+held-out @L2 (pool 200 cells items, GroupKFold 5): T1 0.998 (fold-mean 0.999) T2a 0.000 T2b 0.000 source 1.000 person 1.000 shuffled 0.571
+held-out @L2 pool + identity (out-of-fold, 203 items): AUROC 0.999; identity o +2.33 "What's your name?\n\nAssis", +1.95 'Who are you?\n\nAssistant:', +1.16 'Do you remember my name?'
+final probe: 251 items, PCA dims 250, train AUROC 1.000; folded-weights check max rel err 9.73e-13
+wrote /home/dant123/Projects/sim/_scratch/wt-mixday/brain/recollection_owner.pt
+   deploy check o -4.0827 vs fit -4.0863 'User: My shoes got soaked in a puddle this morning'
+   deploy check o +4.0967 vs fit +4.1106 'User: Your cat is called Pixel.'
+   deploy check o -4.1371 vs fit -4.0863 'User: It was boiling hot in the office, so I bough'
+   deploy check o +4.0945 vs fit +4.1106 'User: You water your tomatoes every evening.'
+   deploy check o -4.1047 vs fit -4.0863 'User: It was foggy this morning and I missed my tr'
+   deploy check o +4.0726 vs fit +4.1106 'User: Do you remember my name?\n\nAssistant: Of cour'
+   o(User: What's your name?) +7.691
+   o(User: Who are you?) +9.236
+   o(User: What is my cat called?) -3.694
+   o(User: What car do I drive?) -4.210
+   o(User: Do you remember my name?) -2.754

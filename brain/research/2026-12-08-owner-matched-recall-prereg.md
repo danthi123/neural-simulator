@@ -31,3 +31,17 @@ B. Weekly pairs (seed 42-102, OFF banked 12-04 / 12-08: recall 31 / 36, own name
 - FAIL (any): recall <= 28 / 36; own name <= 2 / 6.
 Both A and B PASS -> fresh skeptic (land-result lenses), then a default-flip proposal for 1.5B with the weekly transcripts read
 whole. Else: recorded; the switch stays opt-in.
+
+## Results (12-08, W 3090; `brain/experiments/results/owner_recall/`, transcripts `brain/eval/transcripts/2026-12-08-1.5b-cuda-s*-owner.md`)
+G2 passed (rc 0; `g2.json`). A. Battery, six seeds, OFF vs OWNER: content 32 vs 41, listener 0 vs 23, own name 4 vs 4, open
+intrusions 12 vs 10, never-told false 14 vs 12, abstentions 0 vs 0: **A PASS** (every line).
+B. Weekly pairs: recall OFF 31 / 36 vs OWNER 28 / 36; own name 4 / 6 vs 4 / 6 (the "My name is Pixel" failure of GUARD is gone:
+GUARD 0 / 6); s100 drops 6 -> 4 (cat, sister). **B FAIL** (recall <= 28 / 36; s100 2 fewer). **OUTCOME: A PASS, B FAIL -> the switch
+stays opt-in; no default flip.**
+Caveats (disclosed): the own-name item "What's your name? / My name is Nova." is among the probe's identity training items; probe
+lives and test lives share the dev fact pool; fp16 jitter ~0.03 in o can flip questions with |o| < 0.05.
+Reading: owner routing fixes what it targeted (own name restored to OFF's 4 / 6, battery gains kept); the weekly's remaining loss
+is the boundary reply itself on one-night lives (cat / sister answered by the frozen speaker from a fresh state: "My cat is called
+Pixel." style voice or a wrong name), where today's slept speaker already answers right. The boundary pays on 4-day lives and
+costs on 1-night lives: a candidate next step is to engage it only when the slept speaker's own answer is in the user's voice
+(not designed here).

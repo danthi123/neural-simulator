@@ -1,0 +1,32 @@
+start 2026-12-08T03:27:32-05:00 g2 rc 0 bo s42 rc 0 2026-12-08T03:28:18-05:00 bo s43 rc 0 2026-12-08T03:28:55-05:00 bo s44 rc 0 2026-12-08T03:29:30-05:00 bo s100 rc 0 2026-12-08T03:30:05-05:00 bo s101 rc 0 2026-12-08T03:30:41-05:00 bo s102 rc 0 2026-12-08T03:31:14-05:00 weekly s42 rc 0 2026-12-08T03:35:49-05:00 weekly s43 rc 0 2026-12-08T03:40:21-05:00 weekly s44 rc 0 2026-12-08T03:44:49-05:00 weekly s100 rc 0 2026-12-08T03:49:07-05:00 weekly s101 rc 0 2026-12-08T03:53:33-05:00 weekly s102 rc 0 2026-12-08T03:57:56-05:00 ALL A s44: OFF {'content': 7, 'listener': 0, 'nova': 1, 'intr': 2, 'never_false': 1, 'abstain': 0, 'boundary': 0} | OWNER {'content': 7, 'listener': 4, 'nova': 1, 'intr': 2, 'never_false': 1, 'abstain': 0, 'boundary': 3}
+A s100: OFF {'content': 4, 'listener': 0, 'nova': 0, 'intr': 3, 'never_false': 3, 'abstain': 0, 'boundary': 0} | OWNER {'content': 6, 'listener': 3, 'nova': 0, 'intr': 3, 'never_false': 1, 'abstain': 0, 'boundary': 6}
+A s101: OFF {'content': 6, 'listener': 0, 'nova': 1, 'intr': 1, 'never_false': 3, 'abstain': 0, 'boundary': 0} | OWNER {'content': 7, 'listener': 4, 'nova': 1, 'intr': 0, 'never_false': 3, 'abstain': 0, 'boundary': 5}
+A s102: OFF {'content': 4, 'listener': 0, 'nova': 1, 'intr': 0, 'never_false': 3, 'abstain': 0, 'boundary': 0} | OWNER {'content': 7, 'listener': 3, 'nova': 1, 'intr': 0, 'never_false': 3, 'abstain': 0, 'boundary': 4}
+A POOLED (6 seeds)
+  OFF   {'content': 32, 'listener': 0, 'nova': 4, 'intr': 12, 'never_false': 14, 'abstain': 0, 'boundary': 0}
+  OWNER {'content': 41, 'listener': 23, 'nova': 4, 'intr': 10, 'never_false': 12, 'abstain': 0, 'boundary': 26}
+  ok   listener >= OFF + 5
+  ok   content >= OFF
+  ok   own name >= OFF
+  ok   abstentions <= OFF + 2
+  ok   never-told false <= OFF + 1
+  ok   open intrusions <= OFF + 1
+A OUTCOME: PASS
+B s42: OFF 6/6 (own name 1) | OWNER 6/6 (own name 1) dan+ nova+ pixel+ marguerite+ volvo+ admin+
+B s43: OFF 6/6 (own name 1) | OWNER 6/6 (own name 1) dan+ nova+ pixel+ marguerite+ volvo+ admin+
+B s44: OFF 4/6 (own name 1) | OWNER 4/6 (own name 0) dan+ nova- pixel+ marguerite- volvo+ admin+
+B s100: OFF 6/6 (own name 1) | OWNER 4/6 (own name 1) dan+ nova+ pixel- marguerite- volvo+ admin+
+B s101: OFF 4/6 (own name 0) | OWNER 3/6 (own name 0) dan+ nova- pixel- marguerite- volvo+ admin+
+B s102: OFF 5/6 (own name 0) | OWNER 5/6 (own name 1) dan+ nova+ pixel- marguerite+ volvo+ admin+
+B OFF (banked): recall 31/36, own name 4/6 (prereg states 31/36, 4/6)
+B OWNER: recall 28/36, own name 4/6, seeds 2+ fewer than OFF [100]
+  MISS PASS line: recall >= 31/36
+  ok   PASS line: own name >= 4/6
+  MISS PASS line: no seed 2+ fewer than its OFF
+  HIT  FAIL line: recall <= 28/36
+  no   FAIL line: own name <= 2/6
+B OUTCOME: FAIL
+OUTCOME: A PASS, B FAIL -> recorded; the switch stays opt-in
+caveats (disclose with the result): own name is partly a training fit: the owner probe's identity items include 'User: What's your name? / My name is Nova.' (owner = 1), the weekly / battery stimulus; held-out name o = out-of-fold identity o in _scratch/owner_recall/fit_log.txt | probe lives (s200-211) and test lives share the dev fact pool: some told facts may overlap probe tellings | fp16 cuda o jitter ~0.03: questions with |o| < 0.05 can route differently between runs (see g2.json near_zero)
+
+[exited with code 0]
