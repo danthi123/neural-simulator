@@ -259,7 +259,7 @@ class Brain:
                  strength_setpoint: float | None = None, store_answers: bool = False,
                  replay_release: str | None = None, sleep_trace: tuple | None = None,
                  uncoupled: str | None = None, sleep_hold: str | None = None, sleep_frame_bind: str | None = None,
-                 recollection_boundary: str | None = None):
+                 recollection_boundary: str | None = None, owner_recall: str | None = None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -531,6 +531,9 @@ class Brain:
         self.own_gain = None if own_gain is None else float(own_gain)
         self.own_gain_copies = bool(own_gain_copies)
         self.recall_skip_permanent = bool(recall_skip_permanent)
+        if owner_recall not in (None, "on"):
+            raise ValueError(f"owner_recall: None or 'on', not {owner_recall!r}")
+        self.owner_recall = owner_recall   # (switch, default OFF) 2026-12-08-owner-filtered-recall-prereg.md
         if recollection_boundary not in (None, "plain", "guard", "owner", "selfmon"):
             raise ValueError(f"recollection_boundary: None, 'plain', 'guard', 'owner' or 'selfmon', "
                              f"not {recollection_boundary!r}")
@@ -594,6 +597,9 @@ class Brain:
                 self.recollection_bar = recollection.BAR_BY_SIZE[size]
                 if self.recollection_boundary in ("owner", "selfmon"):   # no fitted owner probe for this cortex = an error
                     recollection.owner_check(self.raw_cortex)
+            if self.owner_recall is not None:   # the owner probe must exist and match this cortex
+                from brain import recollection as _rec
+                _rec.owner_check(self.raw_cortex)
             if self.inquiry == "auto":   # the size-fitted bar, with the lesson lived at birth; no row = off
                 self.inquiry = self.INQUIRY_BAR_BY_SIZE.get(model_size(self.cortex_model) if self.cortex_model else None)
                 self.inquiry_birth = self.inquiry is not None
@@ -749,6 +755,14 @@ class Brain:
             if route is not None:
                 ep, sim, boundary = self._recollect(text, skip, info, mode=route, o=o)
             else:
+                if self.owner_recall is not None and text.endswith("?") and self.hippocampus.enabled \
+                        and self.hippocampus.episodes:   # owner-filtered native recall (selection only)
+                    from brain import recollection as _rec
+                    o_ = float(_rec.owner_score(self.raw_cortex, f"User: {text}"))
+                    mine = o_ > 0   # a question about the brain: only its taught identity may answer
+                    skip = tuple(sorted(set(skip) | {i for i, e in enumerate(self.hippocampus.episodes)
+                                                     if bool(e.permanent) != mine}))
+                    info["owner_recall"] = round(o_, 3)
                 ep, sim = self.hippocampus.recall(self.cortex, self.base, text, question=text.endswith("?"), exclude=skip)
         else:  # nothing familiar enough: no pattern completion, no reinstatement
             ep, sim = None, (info["fok"] if info.get("fok_source") == "hippocampus" else info.get("fam", 0.0))

@@ -14,7 +14,7 @@ import json
 import os
 import tempfile
 
-ARMS = {"OFF": None, "GUARD": "guard", "PLAIN": "plain", "OWNER": "owner", "SELFMON": "selfmon"}
+ARMS = {"OFF": None, "GUARD": "guard", "PLAIN": "plain", "OWNER": "owner", "SELFMON": "selfmon", "OWNFILT": None}
 
 
 def main(argv=None):
@@ -56,6 +56,8 @@ def main(argv=None):
             work = tempfile.mkdtemp(prefix=f"bconf_{arm}_", dir=os.path.dirname(os.path.abspath(a.home)))
             try:
                 kw = {**kw0, **({"recollection_boundary": ARMS[arm]} if ARMS[arm] else {})}
+                if arm == "OWNFILT":   # 2026-12-08-owner-filtered-recall-prereg.md
+                    kw = {**kw0, "owner_recall": "on"}
                 p = L.probe(a.home, cortex, night, ("intact",), qs, res["ledger"], sim, res["seed"], kw, work)[0]
             finally:
                 Brain.hear = o_hear

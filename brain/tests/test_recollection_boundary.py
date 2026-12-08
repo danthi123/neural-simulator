@@ -313,3 +313,23 @@ def test_selfmon_gate_reply_is_the_owner_brain_reply_from_the_same_state(tmp_pat
     assert reply == want
     assert all(torch.equal(x, y) for x, y in zip(b.state, ow.state))
     assert b._recent_replies == ow._recent_replies
+
+
+def test_owner_recall_filters_native_candidates_by_the_question_owner(tmp_path, monkeypatch):
+    """owner_recall='on': o(q) > 0 -> only permanent episodes may be recalled; o(q) < 0 -> only non-permanent ones."""
+    monkeypatch.setattr(recollection, "owner_check", lambda *a, **k: None)
+    b = Brain(str(tmp_path / "a"), cortex=StubCortex(), owner_recall="on", **KW)
+    torch.manual_seed(0)
+    for t in TALK[:2]:
+        b.hear(t)
+    seen = []
+    o_recall = b.hippocampus.recall
+    b.hippocampus.recall = lambda *a, **k: (seen.append(set(k.get("exclude", ()))), o_recall(*a, **k))[1]
+    perm = {i for i, e in enumerate(b.hippocampus.episodes) if e.permanent}
+    allx = set(range(len(b.hippocampus.episodes)))
+    for o, want in ((2.0, allx - perm), (-2.0, perm)):
+        monkeypatch.setattr(recollection, "owner_score", lambda *a, _o=o, **k: _o)
+        _, info = b.hear("What is my cat called?")
+        assert seen[-1] == want and info["owner_recall"] == o
+    with pytest.raises(ValueError):
+        Brain(str(tmp_path / "b"), cortex=StubCortex(), owner_recall="yes", **KW)

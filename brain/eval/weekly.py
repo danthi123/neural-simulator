@@ -112,6 +112,9 @@ def main(argv=None, cortex: Cortex | None = None):
                     help="switch (default OFF = exchange): what the self episodes are keyed by (Brain(self_key=...))")
     ap.add_argument("--key", default=None, help="pattern-completion key (Brain(key=...)); unset = the Brain default (S0)")
     ap.add_argument("--key-bar", default=None, help="bar for a non-S0 key (Brain(key_bar=...)): default | size | slept")
+    ap.add_argument("--owner-recall", choices=("on",), default=None,
+                    help="switch (default OFF): Brain(owner_recall='on'), owner-filtered native recall "
+                         "(brain/research/2026-12-08-owner-filtered-recall-prereg.md); 1.5B only")
     ap.add_argument("--recollection-boundary", choices=("plain", "guard", "owner", "selfmon"), default=None,
                     help="switch (default OFF): Brain(recollection_boundary=...); B* recall + the recollection boundary "
                          "(brain/research/2026-12-04-recollection-boundary-confirm-prereg.md; owner: "
@@ -129,6 +132,8 @@ def main(argv=None, cortex: Cortex | None = None):
         torch.manual_seed(a.seed)
     if a.recollection_boundary is not None:
         SEED["recollection_boundary"] = a.recollection_boundary
+    if a.owner_recall is not None:
+        SEED["owner_recall"] = a.owner_recall
     if a.self_completion is not None:
         SEED["self_completion"] = a.self_completion
     if a.key is not None:
