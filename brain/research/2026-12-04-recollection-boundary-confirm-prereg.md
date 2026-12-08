@@ -84,3 +84,11 @@ Post-hoc (labelled, not adopted): divert to the native path when a permanent can
 best" 11 / 18 and 0 told: a constant fitted on the same data, so not adopted without new lives.
 DECISION (12-04, timebox): KEEP the switch as a CONFIRMED opt-in (`recollection_boundary="guard"`, default None). The own-name
 failure is the missing self/other tag (PREREQUISITES.md), not this mechanism; reopen the default with a tag or new lives.
+
+## Weekly six seeds (12-08; seeds 42 [12-04] + 43 / 44 / 100 / 101 / 102; `brain/eval/transcripts/2026-12-08-1.5b-cuda-s*-{off,guard}.md`)
+Session 2 intact, recall questions right (6 per seed), OFF vs GUARD: s42 6 vs 5, s43 6 vs 5, s44 4 vs 4, s100 6 vs 3,
+s101 4 vs 5, s102 5 vs 4; pooled 31 / 36 vs 26 / 36. Own name: OFF 4 / 6, GUARD 0 / 6 ("My name is Pixel." on every seed:
+B* fetches the cat telling for "What's your name?" in these one-night lives; the guard never engages). GUARD gains: s44 cat
+voice, s101 work. Told-fact intrusion (the fox named "Pixel") in 5 / 6 OFF and 6 / 6 GUARD stories.
+**Six-seed weekly: worse with the switch -> no default flip (confirmed).** The switch stays a confirmed opt-in for long
+lives; any default needs a self/other tag (own name) first.
