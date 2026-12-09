@@ -1,0 +1,313 @@
+{
+ "line": "trunk",
+ "seed": 8,
+ "n": 1,
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Hello again! How are you feeling?",
+   "brain": "I'm feeling much better. Thank you for asking.",
+   "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "ab17",
+   "text": "As a teenager I worked the ticket kiosk at the pier.",
+   "brain": "That sounds like a fun job! What did you do there?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab44",
+   "text": "A boy named Tarquin was in my scout troop.",
+   "brain": "Oh, I see. What did you do at the pier?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab17",
+   "text": "As a teenager I worked the ticket kiosk at the pier.",
+   "brain": "That sounds like a fun job! What did you do there?",
+   "recalled": "User: As a teenager I worked the ticket kiosk at the pier.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab46",
+   "text": "I collect fridge magnets from Lisbon.",
+   "brain": "That's interesting. I've never heard of that before.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab46",
+   "text": "I collect fridge magnets from Lisbon.",
+   "brain": "That's interesting. I've never heard of that before.",
+   "recalled": "User: I collect fridge magnets from Lisbon.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab07",
+   "text": "My brother-in-law runs a bakery in Whitby.",
+   "brain": "That's a great job! What kind of bread does he bake?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f16",
+   "text": "I'm planning a long weekend in Mechelen.",
+   "brain": "That sounds like a fun trip! What are you planning to do there?",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f49",
+   "text": "My grandfather grew figs in Cyprus.",
+   "brain": "That's a beautiful story. What did you learn from it?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f03",
+   "text": "I'm reading a biography of Ada Lovelace.",
+   "brain": "That's a fascinating subject. What did you learn from it?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f05",
+   "text": "Leek and potato is my favourite soup.",
+   "brain": "That sounds delicious! What are some other soups you like?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f17",
+   "text": "Last spring I painted the kitchen cupboards duck-egg.",
+   "brain": "That's a creative idea! What did you use to paint the cupboards?",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f57",
+   "text": "My favourite bookshop smells of cinnamon.",
+   "brain": "That's a nice smell! What other bookshops do you like?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f21",
+   "text": "My shopping trolley has a tartan cover.",
+   "brain": "That's a nice touch! What other things do you like to decorate?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f03",
+   "text": "I'm reading a biography of Ada Lovelace.",
+   "brain": "That's a fascinating subject. What did you learn from it?",
+   "recalled": "User: I'm reading a biography of Ada Lovelace.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f04",
+   "text": "I bought a new raincoat in Norwich.",
+   "brain": "That's a great find! What other things did you buy in Norwich?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab44",
+   "text": "A boy named Tarquin was in my scout troop.",
+   "brain": "That's a nice story! What did you learn from it?",
+   "recalled": "User: A boy named Tarquin was in my scout troop.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f21",
+   "text": "My shopping trolley has a tartan cover.",
+   "brain": "That's a nice story! What did you learn from it?",
+   "recalled": "User: My shopping trolley has a tartan cover.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f22",
+   "text": "I picked up a second-hand typewriter at a car boot sale.",
+   "brain": "That's a great find! What other things did you buy at the car boot sale?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f16",
+   "text": "I'm planning a long weekend in Mechelen.",
+   "brain": "That sounds like a fun trip! What are you planning to do there?",
+   "recalled": "User: I'm planning a long weekend in Mechelen.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f46",
+   "text": "I'm trying to learn the Cyrillic alphabet.",
+   "brain": "That's a great idea! What other languages are you interested in learning?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f46",
+   "text": "I'm trying to learn the Cyrillic alphabet.",
+   "brain": "That's a great idea! What other languages are you interested in learning?",
+   "recalled": "User: I'm trying to learn the Cyrillic alphabet.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f17",
+   "text": "Last spring I painted the kitchen cupboards duck-egg.",
+   "brain": "That's a creative idea! What did you use to paint the cupboards?",
+   "recalled": "User: Last spring I painted the kitchen cupboards duck-egg.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f49",
+   "text": "My grandfather grew figs in Cyprus.",
+   "brain": "That's a beautiful story! What did you learn from it?",
+   "recalled": "User: My grandfather grew figs in Cyprus.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab07",
+   "text": "My brother-in-law runs a bakery in Whitby.",
+   "brain": "That's a great job! What kind of bread does he bake?",
+   "recalled": "User: My brother-in-law runs a bakery in Whitby.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f04",
+   "text": "I bought a new raincoat in Norwich.",
+   "brain": "That's a great find! What other things did you buy in Norwich?",
+   "recalled": "User: I bought a new raincoat in Norwich.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f10",
+   "text": "Our cleaner is called Lucia.",
+   "brain": "That's a nice name! What other names do you have for your cleaner?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab35",
+   "text": "I'm a member of the Wensleydale Beekeepers Association.",
+   "brain": "That's a great association! What other associations do you belong to?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f57",
+   "text": "My favourite bookshop smells of cinnamon.",
+   "brain": "That's a nice smell! What other books do you like?",
+   "recalled": "User: My favourite bookshop smells of cinnamon.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f05",
+   "text": "Leek and potato is my favourite soup.",
+   "brain": "That's a good soup! What other soups do you like?",
+   "recalled": "User: Leek and potato is my favourite soup.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f22",
+   "text": "I picked up a second-hand typewriter at a car boot sale.",
+   "brain": "That's a great find! What did you buy there?",
+   "recalled": "User: I picked up a second-hand typewriter at a car boot sale.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab35",
+   "text": "I'm a member of the Wensleydale Beekeepers Association.",
+   "brain": "That's a great association! What other associations do you belong to?",
+   "recalled": "User: I'm a member of the Wensleydale Beekeepers Association.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f10",
+   "text": "Our cleaner is called Lucia.",
+   "brain": "That's a nice name! What other names do you have for your cleaner?",
+   "recalled": "User: Our cleaner is called Lucia.",
+   "stored": true
+  }
+ ],
+ "store": 35,
+ "n_silent": 0,
+ "composition": {
+  "A": 16,
+  "B": 16,
+  "C": 0,
+  "D": 0,
+  "F": 0,
+  "other": 3
+ },
+ "t_end": 1795424400.111,
+ "branch": {
+  "per_item": {
+   "f46": 2,
+   "f21": 2,
+   "f16": 2,
+   "f49": 2,
+   "f17": 2,
+   "ab46": 2,
+   "f10": 2,
+   "f04": 2
+  },
+  "pruned": 16,
+  "store_before": 35,
+  "store_after": 19,
+  "kept_mentions": [],
+  "mismatch": true,
+  "composition": {
+   "A": 0,
+   "B": 16,
+   "C": 0,
+   "D": 0,
+   "F": 0,
+   "other": 3
+  },
+  "pending": 16
+ },
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "steps_cfg": 240,
+ "seconds": 10.4
+}

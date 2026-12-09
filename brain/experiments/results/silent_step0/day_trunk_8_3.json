@@ -1,0 +1,159 @@
+{
+ "line": "trunk",
+ "seed": 8,
+ "n": 3,
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Morning! Ready for another day?",
+   "brain": "Morning! I'm always ready for a new day.",
+   "recalled": "User: Our cleaner is called Lucia.",
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "f32",
+   "text": "My favourite shop in town sells nothing but buttons.",
+   "brain": "That sounds like a great place to start the day.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab28",
+   "text": "Our postman is a chap called Desmond.",
+   "brain": "That's a nice name.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab40",
+   "text": "My oldest friend is called Fenella.",
+   "brain": "That's a lovely name.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab26",
+   "text": "I'm learning to play the ukulele.",
+   "brain": "That's a great instrument.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab03",
+   "text": "My accountant is called Mr Bellingham.",
+   "brain": "That's a very formal name.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f59",
+   "text": "A ceilidh is on my calendar for next month.",
+   "brain": "A ceilidh is a traditional Scottish dance.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab28",
+   "text": "Our postman is a chap called Desmond.",
+   "brain": "That's a very formal name.",
+   "recalled": "User: Our postman is a chap called Desmond.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f32",
+   "text": "My favourite shop in town sells nothing but buttons.",
+   "brain": "That sounds like a great place to start the day.",
+   "recalled": "User: My favourite shop in town sells nothing but buttons.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab01",
+   "text": "I support Hartlepool United.",
+   "brain": "That's a great team.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab01",
+   "text": "I support Hartlepool United.",
+   "brain": "That's a great team.",
+   "recalled": "User: I support Hartlepool United.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f37",
+   "text": "My uncle gave me a brass sextant for my birthday.",
+   "brain": "That's a very interesting gift.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f59",
+   "text": "A ceilidh is on my calendar for next month.",
+   "brain": "A ceilidh is a traditional Scottish dance.",
+   "recalled": "User: A ceilidh is on my calendar for next month.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab26",
+   "text": "I'm learning to play the ukulele.",
+   "brain": "That's a great instrument.",
+   "recalled": "User: I'm learning to play the ukulele.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f37",
+   "text": "My uncle gave me a brass sextant for my birthday.",
+   "brain": "That's a very interesting gift.",
+   "recalled": "User: My uncle gave me a brass sextant for my birthday.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab03",
+   "text": "My accountant is called Mr Bellingham.",
+   "brain": "That's a very formal name.",
+   "recalled": "User: My accountant is called Mr Bellingham.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab40",
+   "text": "My oldest friend is called Fenella.",
+   "brain": "That's a nice name.",
+   "recalled": "User: My oldest friend is called Fenella.",
+   "stored": true
+  }
+ ],
+ "store": 67,
+ "n_silent": 16,
+ "composition": {
+  "A": 16,
+  "B": 16,
+  "C": 0,
+  "D": 0,
+  "F": 32,
+  "other": 3
+ },
+ "t_end": 1795597200.051,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "steps_cfg": 240,
+ "seconds": 6.3
+}

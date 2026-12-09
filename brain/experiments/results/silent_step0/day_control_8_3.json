@@ -1,0 +1,159 @@
+{
+ "line": "control",
+ "seed": 8,
+ "n": 3,
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Morning! Ready for another day?",
+   "brain": "Morning! I once won a goose in a raffle.",
+   "recalled": "User: A magpie has been nesting above my front step.",
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "f32",
+   "text": "My favourite shop in town sells nothing but buttons.",
+   "brain": "I once won a goose in a raffle.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab28",
+   "text": "Our postman is a chap called Desmond.",
+   "brain": "My favourite pen has a puffin on it.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab40",
+   "text": "My oldest friend is called Fenella.",
+   "brain": "My bedside lamp is shaped like a mushroom.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab26",
+   "text": "I'm learning to play the ukulele.",
+   "brain": "I once won a goose in a raffle.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab03",
+   "text": "My accountant is called Mr Bellingham.",
+   "brain": "My bedside lamp is shaped like a mushroom.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f59",
+   "text": "A ceilidh is on my calendar for next month.",
+   "brain": "I once won a goose in a raffle.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab28",
+   "text": "Our postman is a chap called Desmond.",
+   "brain": "My bedside lamp is shaped like a mushroom.",
+   "recalled": "User: Our postman is a chap called Desmond.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f32",
+   "text": "My favourite shop in town sells nothing but buttons.",
+   "brain": "I once won a goose in a raffle.",
+   "recalled": "User: My favourite shop in town sells nothing but buttons.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab01",
+   "text": "I support Hartlepool United.",
+   "brain": "My bedside lamp is shaped like a mushroom.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab01",
+   "text": "I support Hartlepool United.",
+   "brain": "I once won a goose in a raffle.",
+   "recalled": "User: I support Hartlepool United.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f37",
+   "text": "My uncle gave me a brass sextant for my birthday.",
+   "brain": "My bedside lamp is shaped like a mushroom.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f59",
+   "text": "A ceilidh is on my calendar for next month.",
+   "brain": "My bedside lamp is shaped like a mushroom.",
+   "recalled": "User: A ceilidh is on my calendar for next month.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab26",
+   "text": "I'm learning to play the ukulele.",
+   "brain": "I once won a goose in a raffle.",
+   "recalled": "User: I'm learning to play the ukulele.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f37",
+   "text": "My uncle gave me a brass sextant for my birthday.",
+   "brain": "My bedside lamp is shaped like a mushroom.",
+   "recalled": "User: My uncle gave me a brass sextant for my birthday.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab03",
+   "text": "My accountant is called Mr Bellingham.",
+   "brain": "My bedside lamp is shaped like a mushroom.",
+   "recalled": "User: My accountant is called Mr Bellingham.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab40",
+   "text": "My oldest friend is called Fenella.",
+   "brain": "My bedside lamp is shaped like a mushroom.",
+   "recalled": "User: My oldest friend is called Fenella.",
+   "stored": true
+  }
+ ],
+ "store": 51,
+ "n_silent": 0,
+ "composition": {
+  "A": 0,
+  "B": 16,
+  "C": 0,
+  "D": 0,
+  "F": 32,
+  "other": 3
+ },
+ "t_end": 1795597200.051,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "steps_cfg": 240,
+ "seconds": 6.8
+}

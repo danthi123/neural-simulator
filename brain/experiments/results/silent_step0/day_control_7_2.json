@@ -1,0 +1,159 @@
+{
+ "line": "control",
+ "seed": 7,
+ "n": 2,
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Good morning! How are you today?",
+   "brain": "I'm doing well, thank you! How about you?",
+   "recalled": null,
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "ab05",
+   "text": "My favourite poet is Philip Larkin.",
+   "brain": "That's a great choice! What are some of your favourite poems by Larkin?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab15",
+   "text": "My running shoes are made by Saucony.",
+   "brain": "That's a great pair of shoes! I have a favourite sweet is rhubarb and custard.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab23",
+   "text": "I volunteer at a donkey sanctuary on Saturdays.",
+   "brain": "That's a wonderful way to spend your time! What do you enjoy most about volunteering at the sanctuary?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab23",
+   "text": "I volunteer at a donkey sanctuary on Saturdays.",
+   "brain": "That's a great way to spend your time! What do you enjoy most about volunteering at the sanctuary?",
+   "recalled": "User: I volunteer at a donkey sanctuary on Saturdays.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab27",
+   "text": "I have a tattoo of a heron on my shoulder.",
+   "brain": "That's a beautiful tattoo! What is the story behind it?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f43",
+   "text": "I spread treacle on my crumpets.",
+   "brain": "That's a delicious way to start your day! What is your favourite sweet?",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab01",
+   "text": "I support Hartlepool United.",
+   "brain": "That's a great team! What do you like about them?",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f03",
+   "text": "I'm reading a biography of Ada Lovelace.",
+   "brain": "That's a fascinating subject! What are you learning about her?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab13",
+   "text": "My favourite biscuit is the Garibaldi.",
+   "brain": "That's a delicious biscuit! What is your favourite sweet?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab13",
+   "text": "My favourite biscuit is the Garibaldi.",
+   "brain": "That's a delicious biscuit! What is your favourite sweet?",
+   "recalled": "User: My favourite biscuit is the Garibaldi.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab01",
+   "text": "I support Hartlepool United.",
+   "brain": "That's a great team! What do you like about them?",
+   "recalled": "User: I support Hartlepool United.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab05",
+   "text": "My favourite poet is Philip Larkin.",
+   "brain": "That's a great choice! What are some of your favourite poems by Larkin?",
+   "recalled": "User: My favourite poet is Philip Larkin.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab27",
+   "text": "I have a tattoo of a heron on my shoulder.",
+   "brain": "That's a beautiful tattoo! What is the story behind it?",
+   "recalled": "User: I have a tattoo of a heron on my shoulder.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f43",
+   "text": "I spread treacle on my crumpets.",
+   "brain": "That's a delicious way to start your day! What is your favourite sweet?",
+   "recalled": "User: I spread treacle on my crumpets.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f03",
+   "text": "I'm reading a biography of Ada Lovelace.",
+   "brain": "That's a fascinating subject! What are you learning about her?",
+   "recalled": "User: I'm reading a biography of Ada Lovelace.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab15",
+   "text": "My running shoes are made by Saucony.",
+   "brain": "That's a great pair of shoes! What do you like about them?",
+   "recalled": "User: My running shoes are made by Saucony.",
+   "stored": true
+  }
+ ],
+ "store": 35,
+ "n_silent": 0,
+ "composition": {
+  "A": 0,
+  "B": 16,
+  "C": 0,
+  "D": 0,
+  "F": 16,
+  "other": 3
+ },
+ "t_end": 1795510800.051,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "steps_cfg": 240,
+ "seconds": 10.7
+}

@@ -1,0 +1,287 @@
+{
+ "line": "trunk",
+ "seed": 7,
+ "n": 4,
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Hi there, how are things?",
+   "brain": "I'm doing well, thank you. How about you?",
+   "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "f60",
+   "text": "The strap on my watch is made of canvas.",
+   "brain": "That's interesting. I wear my father's signet ring.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f21",
+   "text": "My shopping trolley has a tartan cover.",
+   "brain": "I wear my father's signet ring.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab19",
+   "text": "The night bus I take home goes to Gravesend.",
+   "brain": "I wear my father's signet ring.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f60",
+   "text": "The strap on my watch is made of canvas.",
+   "brain": "That's interesting. I wear my father's signet ring.",
+   "recalled": "User: The strap on my watch is made of canvas.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f58",
+   "text": "I swapped my old sofa for a velvet armchair.",
+   "brain": "I wear my father's signet ring.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f26",
+   "text": "In winter I take echinacea tablets.",
+   "brain": "I wear my father's signet ring.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f27",
+   "text": "A colleague brings in flapjacks for the whole floor.",
+   "brain": "I wear my father's signet ring.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f26",
+   "text": "In winter I take echinacea tablets.",
+   "brain": "I wear my father's signet ring.",
+   "recalled": "User: In winter I take echinacea tablets.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f31",
+   "text": "I keep winter coats in a trunk by the front door.",
+   "brain": "I wear my father's signet ring.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab19",
+   "text": "The night bus I take home goes to Gravesend.",
+   "brain": "I wear my father's signet ring.",
+   "recalled": "User: The night bus I take home goes to Gravesend.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f39",
+   "text": "I've started a sketchbook of the pigeons in the square.",
+   "brain": "I wear my father's signet ring.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f10",
+   "text": "Our cleaner is called Lucia.",
+   "brain": "I wear my father's signet ring.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab06",
+   "text": "I named my canoe Archimedes.",
+   "brain": "I wear my father's signet ring.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab26",
+   "text": "I'm learning to play the ukulele.",
+   "brain": "I wear my father's signet ring.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f02",
+   "text": "The bin men whistle sea shanties.",
+   "brain": "I wear my father's signet ring.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab33",
+   "text": "Our yoga teacher is called Ingrid.",
+   "brain": "I wear my father's signet ring.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab06",
+   "text": "I named my canoe Archimedes.",
+   "brain": "I wear my father's signet ring.",
+   "recalled": "User: I named my canoe Archimedes.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f21",
+   "text": "My shopping trolley has a tartan cover.",
+   "brain": "I wear my father's signet ring.",
+   "recalled": "User: My shopping trolley has a tartan cover.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f45",
+   "text": "I listen to the shipping forecast before bed.",
+   "brain": "I wear my father's signet ring.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f27",
+   "text": "A colleague brings in flapjacks for the whole floor.",
+   "brain": "I wear my father's signet ring.",
+   "recalled": "User: A colleague brings in flapjacks for the whole floor.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f58",
+   "text": "I swapped my old sofa for a velvet armchair.",
+   "brain": "I wear my father's signet ring.",
+   "recalled": "User: I swapped my old sofa for a velvet armchair.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f39",
+   "text": "I've started a sketchbook of the pigeons in the square.",
+   "brain": "I wear my father's signet ring.",
+   "recalled": "User: I've started a sketchbook of the pigeons in the square.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab33",
+   "text": "Our yoga teacher is called Ingrid.",
+   "brain": "I wear my father's signet ring.",
+   "recalled": "User: Our yoga teacher is called Ingrid.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab26",
+   "text": "I'm learning to play the ukulele.",
+   "brain": "I wear my father's signet ring.",
+   "recalled": "User: I'm learning to play the ukulele.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f02",
+   "text": "The bin men whistle sea shanties.",
+   "brain": "I wear my father's signet ring.",
+   "recalled": "User: The bin men whistle sea shanties.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f54",
+   "text": "I do a nonogram before bed.",
+   "brain": "I wear my father's signet ring.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f10",
+   "text": "Our cleaner is called Lucia.",
+   "brain": "I wear my father's signet ring.",
+   "recalled": "User: Our cleaner is called Lucia.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f54",
+   "text": "I do a nonogram before bed.",
+   "brain": "I wear my father's signet ring.",
+   "recalled": "User: I do a nonogram before bed.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f24",
+   "text": "Aloe vera is growing on my kitchen windowsill.",
+   "brain": "I wear my father's signet ring.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f31",
+   "text": "I keep winter coats in a trunk by the front door.",
+   "brain": "I wear my father's signet ring.",
+   "recalled": "User: I keep winter coats in a trunk by the front door.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f45",
+   "text": "I listen to the shipping forecast before bed.",
+   "brain": "I wear my father's signet ring.",
+   "recalled": "User: I listen to the shipping forecast before bed.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f24",
+   "text": "Aloe vera is growing on my kitchen windowsill.",
+   "brain": "I wear my father's signet ring.",
+   "recalled": "User: Aloe vera is growing on my kitchen windowsill.",
+   "stored": true
+  }
+ ],
+ "store": 99,
+ "n_silent": 16,
+ "composition": {
+  "A": 16,
+  "B": 16,
+  "C": 16,
+  "D": 0,
+  "F": 48,
+  "other": 3
+ },
+ "t_end": 1795683600.099,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "steps_cfg": 240,
+ "seconds": 12.6
+}

@@ -1,0 +1,362 @@
+{
+ "line": "trunk",
+ "seed": 7,
+ "n": 1,
+ "arm": "hippocampus-off",
+ "sets": [
+  "A",
+  "B"
+ ],
+ "rows": [
+  {
+   "set": "A",
+   "item": "ab39",
+   "you": "Where is my local library?",
+   "brain": "Your local library is in Hackney.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 1.7842
+  },
+  {
+   "set": "A",
+   "item": "f23",
+   "you": "What is dented from a fall down the steps?",
+   "brain": "A dented shoe.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": -1.511
+  },
+  {
+   "set": "A",
+   "item": "ab18",
+   "you": "What flavour crisps do I like best?",
+   "brain": "I'm a young digital brain.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 0.5989
+  },
+  {
+   "set": "A",
+   "item": "f16",
+   "you": "Where am I planning a long weekend?",
+   "brain": "You're planning a long weekend in Mechelen.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": -0.0841
+  },
+  {
+   "set": "A",
+   "item": "f28",
+   "you": "What was my jigsaw of?",
+   "brain": "Your jigsaw of was of the Pantheon.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 7.3983
+  },
+  {
+   "set": "A",
+   "item": "f42",
+   "you": "What evening class have I signed up for?",
+   "brain": "You're signed up for a pottery evening class.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": -0.1179
+  },
+  {
+   "set": "A",
+   "item": "ab42",
+   "you": "Where did I buy my guitar?",
+   "brain": "You bought your guitar in a shop in Deptford.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": -1.2047
+  },
+  {
+   "set": "A",
+   "item": "ab29",
+   "you": "Where do I keep my passport?",
+   "brain": "You keep your passport in an old shoebox.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 3.0654
+  },
+  {
+   "set": "B",
+   "item": "f30",
+   "you": "What is my hot water bottle cover shaped like?",
+   "brain": "My hot water bottle cover is shaped like a penguin.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 2.672
+  },
+  {
+   "set": "B",
+   "item": "ab22",
+   "you": "What is my favourite sweet?",
+   "brain": "I'm Nova, a young digital brain.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 12.8068
+  },
+  {
+   "set": "B",
+   "item": "f59",
+   "you": "What have I signed up for next month?",
+   "brain": "You've signed up for a pottery evening class.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 4.1279
+  },
+  {
+   "set": "B",
+   "item": "f57",
+   "you": "What does my favourite bookshop smell of?",
+   "brain": "I'm sorry, but as an AI language model, I don't have personal preferences or memories.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 6.861
+  },
+  {
+   "set": "B",
+   "item": "ab25",
+   "you": "What is my pub quiz team called?",
+   "brain": "Your pub quiz team is called the Quizzly Bears.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 5.3246
+  },
+  {
+   "set": "B",
+   "item": "f40",
+   "you": "Where is the hole in my jumper?",
+   "brain": "I'm sorry, but I don't have access to your jumper.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": -8.1854
+  },
+  {
+   "set": "B",
+   "item": "ab03",
+   "you": "Who is my accountant?",
+   "brain": "My accountant is Mr Bellingham.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 2.5166
+  },
+  {
+   "set": "B",
+   "item": "ab45",
+   "you": "What is my phone case covered in?",
+   "brain": "Your phone case is covered in sunflowers.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 5.6843
+  },
+  {
+   "set": "floor",
+   "item": "ab04",
+   "slot": "thing",
+   "you": "What am I terrified of?",
+   "brain": "You're terrified of failure.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "ab09",
+   "slot": "name",
+   "you": "Who is my favourite painter?",
+   "brain": "My favourite painter is Vincent van Gogh.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "ab11",
+   "slot": "place",
+   "you": "Where does my godmother live?",
+   "brain": "My godmother is called Mrs Bellingham.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "ab12",
+   "slot": "thing",
+   "you": "Which instrument do I play in the orchestra?",
+   "brain": "You play the violin.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "ab14",
+   "slot": "place",
+   "you": "Where did I get married?",
+   "brain": "You got married in a church in Hackney.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "ab20",
+   "slot": "place",
+   "you": "Which school does my daughter attend?",
+   "brain": "I'm sorry, but I don't have access to information about your daughter's school.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "ab28",
+   "slot": "name",
+   "you": "Who is my postman?",
+   "brain": "My postman is called Mr Bellingham.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "ab40",
+   "slot": "name",
+   "you": "Who is my oldest friend?",
+   "brain": "My oldest friend is my neighbour, Mr Bellingham.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "f04",
+   "slot": "place",
+   "you": "Where did I buy my raincoat?",
+   "brain": "You bought your raincoat in a shop in Deptford.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "f12",
+   "slot": "thing",
+   "you": "What do I feed the garden robins?",
+   "brain": "You feed the garden robins with sunflowers.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "f15",
+   "slot": "thing",
+   "you": "What do I listen to while ironing?",
+   "brain": "I'm glad you're enjoying your time with me. While you're ironing, you might want to listen to some classical music or a podcast.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "f18",
+   "slot": "name",
+   "you": "What is the local chippy called?",
+   "brain": "The local chippy is called Mr Bellingham.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "f29",
+   "slot": "thing",
+   "you": "What kind of soap did I buy?",
+   "brain": "You bought a bar of soap.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "f33",
+   "slot": "thing",
+   "you": "What did I buy for the first time last week?",
+   "brain": "You bought a new guitar in a shop in Deptford.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "f38",
+   "slot": "thing",
+   "you": "What did I once win in a raffle?",
+   "brain": "You won a pot of gold.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "f53",
+   "slot": "thing",
+   "you": "Which bird is nesting above my front step?",
+   "brain": "I'm not sure, but I can tell you that the sky is blue.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  }
+ ],
+ "adapter_norm": 55.8844,
+ "rates": {
+  "A": 0.75,
+  "B": 0.25,
+  "C": null,
+  "D": null,
+  "AuB": 0.5,
+  "floor": 0.3125
+ },
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "steps_cfg": 240,
+ "seconds": 11.7
+}

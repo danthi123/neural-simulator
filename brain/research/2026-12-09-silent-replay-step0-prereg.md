@@ -122,3 +122,19 @@ Only if GO: six seeds, then rerun the life labelled "given scaffold forgetting",
    A episode before night 5; a read lacks an item of its sets.
 10. **Report only (no line):** mean span log-odds per set (`life.option_lp`, 3 same-slot foils, hippocampus off),
     adapter norm per night, A on the control at night 1, B and C at night 5, all replies in full.
+
+## Result (12-09, W 3090, 1.5B, seeds 7 and 8, all steps rc 0; `brain/experiments/results/silent_step0/`): REGISTERED VERDICT KILL (savings)
+| seed | n1 A / B / floor | n4 A / B / C / floor | n5 A trunk / control, D trunk | savings |
+|---|---|---|---|---|
+| 7 | 0.750 / 0.250 / 0.312 | 0.000 / 0.500 / 0.375 / 0.250 | 0.500 / 0.500, 0.500 | +0.000 |
+| 8 | 0.625 / 0.500 / 0.312 | 0.000 / 0.500 / 0.625 / 0.375 | 0.250 / 0.250, 0.375 | +0.000 |
+Fired: savings ≤ 0 on both seeds. Not fired: the encoding wall, the night confound. Every forgetting line of GO passes on
+both seeds (B − A ≥ 2/8, A ≤ floor + 0.10, C ≥ B(n1) − 0.10); GO_relearn fails on both.
+- What it shows: taking A out of replay makes the 1.5B brain forget A completely within three nights (0.75 / 0.625 -> 0)
+  while B (still replayed) holds and a fresh set C told on night 4 is learned as well as B was on night 1. That is
+  age-specific forgetting with no night confound, the P0 condition the 15-night life never met (by scaffold, not yet by a
+  capacity rule). But nothing of A is left that speeds relearning: one re-telling + one night recalls A exactly as well
+  as on a brain that never saw A (savings 0 / 0), and no better than new facts D.
+- Report-only log-odds disagree in sign across seeds (A relearned trunk vs control: s7 0.83 vs 1.33, s8 0.71 vs 0.21).
+- Verdict on the METHOD: silent replay forgets by overwriting (interference erases the low-rank trace), not by loss of
+  access; the capacity rule is not built. Savings needs a residual that survives the overwrite. The capability stays open.

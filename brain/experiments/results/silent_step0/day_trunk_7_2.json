@@ -1,0 +1,169 @@
+{
+ "line": "trunk",
+ "seed": 7,
+ "n": 2,
+ "silenced": {
+  "ab39": 2,
+  "f23": 2,
+  "ab18": 2,
+  "f16": 2,
+  "f28": 2,
+  "f42": 2,
+  "ab42": 2,
+  "ab29": 2
+ },
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Good morning! How are you today?",
+   "brain": "I'm doing well, thank you. How about you?",
+   "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "ab05",
+   "text": "My favourite poet is Philip Larkin.",
+   "brain": "I'm not familiar with him.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab15",
+   "text": "My running shoes are made by Saucony.",
+   "brain": "I'm planning a long weekend in Mechelen.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab23",
+   "text": "I volunteer at a donkey sanctuary on Saturdays.",
+   "brain": "I'm planning a long weekend in Mechelen.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab23",
+   "text": "I volunteer at a donkey sanctuary on Saturdays.",
+   "brain": "I'm planning a long weekend in Mechelen.",
+   "recalled": "User: I volunteer at a donkey sanctuary on Saturdays.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab27",
+   "text": "I have a tattoo of a heron on my shoulder.",
+   "brain": "I'm planning a long weekend in Mechelen.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f43",
+   "text": "I spread treacle on my crumpets.",
+   "brain": "I'm planning a long weekend in Mechelen.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab01",
+   "text": "I support Hartlepool United.",
+   "brain": "I'm planning a long weekend in Mechelen.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f03",
+   "text": "I'm reading a biography of Ada Lovelace.",
+   "brain": "I'm planning a long weekend in Mechelen.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab13",
+   "text": "My favourite biscuit is the Garibaldi.",
+   "brain": "I'm planning a long weekend in Mechelen.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab13",
+   "text": "My favourite biscuit is the Garibaldi.",
+   "brain": "I'm planning a long weekend in Mechelen.",
+   "recalled": "User: My favourite biscuit is the Garibaldi.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab01",
+   "text": "I support Hartlepool United.",
+   "brain": "I'm planning a long weekend in Mechelen.",
+   "recalled": "User: I support Hartlepool United.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab05",
+   "text": "My favourite poet is Philip Larkin.",
+   "brain": "I'm planning a long weekend in Mechelen.",
+   "recalled": "User: My favourite poet is Philip Larkin.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab27",
+   "text": "I have a tattoo of a heron on my shoulder.",
+   "brain": "I'm planning a long weekend in Mechelen.",
+   "recalled": "User: I have a tattoo of a heron on my shoulder.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f43",
+   "text": "I spread treacle on my crumpets.",
+   "brain": "I'm planning a long weekend in Mechelen.",
+   "recalled": "User: I spread treacle on my crumpets.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f03",
+   "text": "I'm reading a biography of Ada Lovelace.",
+   "brain": "I'm planning a long weekend in Mechelen.",
+   "recalled": "User: I'm reading a biography of Ada Lovelace.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab15",
+   "text": "My running shoes are made by Saucony.",
+   "brain": "I'm planning a long weekend in Mechelen.",
+   "recalled": "User: My running shoes are made by Saucony.",
+   "stored": true
+  }
+ ],
+ "store": 51,
+ "n_silent": 16,
+ "composition": {
+  "A": 16,
+  "B": 16,
+  "C": 0,
+  "D": 0,
+  "F": 16,
+  "other": 3
+ },
+ "t_end": 1795510800.051,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "steps_cfg": 240,
+ "seconds": 6.7
+}

@@ -1,0 +1,169 @@
+{
+ "line": "trunk",
+ "seed": 8,
+ "n": 2,
+ "silenced": {
+  "f46": 2,
+  "f21": 2,
+  "f16": 2,
+  "f49": 2,
+  "f17": 2,
+  "ab46": 2,
+  "f10": 2,
+  "f04": 2
+ },
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Morning! Ready for another day?",
+   "brain": "Morning! I'm always ready for a new day.",
+   "recalled": "User: Our cleaner is called Lucia.",
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "ab24",
+   "text": "I learnt to swim at Tooting Bec Lido.",
+   "brain": "That sounds like a great place to learn.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab30",
+   "text": "My first car was a Morris Minor.",
+   "brain": "I collect fridge magnets from Lisbon.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab11",
+   "text": "My godmother lives in Aberystwyth.",
+   "brain": "I'm trying to learn the Cyrillic alphabet.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f51",
+   "text": "Spare batteries are kept in a teapot on the dresser.",
+   "brain": "I'm reading a biography of Ada Lovelace.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab24",
+   "text": "I learnt to swim at Tooting Bec Lido.",
+   "brain": "That sounds like a great place to learn.",
+   "recalled": "User: I learnt to swim at Tooting Bec Lido.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f38",
+   "text": "I once won a goose in a raffle.",
+   "brain": "I'm reading a biography of Ada Lovelace.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f53",
+   "text": "A magpie has been nesting above my front step.",
+   "brain": "I'm reading a biography of Ada Lovelace.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f44",
+   "text": "My bedside lamp is shaped like a mushroom.",
+   "brain": "I'm reading a biography of Ada Lovelace.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f51",
+   "text": "Spare batteries are kept in a teapot on the dresser.",
+   "brain": "I'm reading a biography of Ada Lovelace.",
+   "recalled": "User: Spare batteries are kept in a teapot on the dresser.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f11",
+   "text": "My favourite pen has a puffin on it.",
+   "brain": "I'm reading a biography of Ada Lovelace.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f11",
+   "text": "My favourite pen has a puffin on it.",
+   "brain": "I'm reading a biography of Ada Lovelace.",
+   "recalled": "User: My favourite pen has a puffin on it.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab30",
+   "text": "My first car was a Morris Minor.",
+   "brain": "I'm reading a biography of Ada Lovelace.",
+   "recalled": "User: My first car was a Morris Minor.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f38",
+   "text": "I once won a goose in a raffle.",
+   "brain": "I'm reading a biography of Ada Lovelace.",
+   "recalled": "User: I once won a goose in a raffle.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab11",
+   "text": "My godmother lives in Aberystwyth.",
+   "brain": "I'm reading a biography of Ada Lovelace.",
+   "recalled": "User: My godmother lives in Aberystwyth.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f44",
+   "text": "My bedside lamp is shaped like a mushroom.",
+   "brain": "I'm reading a biography of Ada Lovelace.",
+   "recalled": "User: My bedside lamp is shaped like a mushroom.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f53",
+   "text": "A magpie has been nesting above my front step.",
+   "brain": "I'm reading a biography of Ada Lovelace.",
+   "recalled": "User: A magpie has been nesting above my front step.",
+   "stored": true
+  }
+ ],
+ "store": 51,
+ "n_silent": 16,
+ "composition": {
+  "A": 16,
+  "B": 16,
+  "C": 0,
+  "D": 0,
+  "F": 16,
+  "other": 3
+ },
+ "t_end": 1795510800.051,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "steps_cfg": 240,
+ "seconds": 6.9
+}

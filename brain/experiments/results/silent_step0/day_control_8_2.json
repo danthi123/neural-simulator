@@ -1,0 +1,159 @@
+{
+ "line": "control",
+ "seed": 8,
+ "n": 2,
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Morning! Ready for another day?",
+   "brain": "Morning! I'm ready for a day of learning and growth.",
+   "recalled": "User: Leek and potato is my favourite soup.",
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "ab24",
+   "text": "I learnt to swim at Tooting Bec Lido.",
+   "brain": "That's awesome! I picked up a second-hand typewriter at a car boot sale.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab30",
+   "text": "My first car was a Morris Minor.",
+   "brain": "That's a classic. I picked up a second-hand typewriter at a car boot sale.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab11",
+   "text": "My godmother lives in Aberystwyth.",
+   "brain": "That's a beautiful place. I picked up a second-hand typewriter at a car boot sale.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f51",
+   "text": "Spare batteries are kept in a teapot on the dresser.",
+   "brain": "That's a clever way to store them. I picked up a second-hand typewriter at a car boot sale.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab24",
+   "text": "I learnt to swim at Tooting Bec Lido.",
+   "brain": "That's awesome! I picked up a second-hand typewriter at a car boot sale.",
+   "recalled": "User: I learnt to swim at Tooting Bec Lido.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f38",
+   "text": "I once won a goose in a raffle.",
+   "brain": "That's a funny story. I picked up a second-hand typewriter at a car boot sale.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f53",
+   "text": "A magpie has been nesting above my front step.",
+   "brain": "That's a bit of a nuisance. I picked up a second-hand typewriter at a car boot sale.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f44",
+   "text": "My bedside lamp is shaped like a mushroom.",
+   "brain": "That's a unique lamp. I picked up a second-hand typewriter at a car boot sale.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f51",
+   "text": "Spare batteries are kept in a teapot on the dresser.",
+   "brain": "That's a clever way to store them. I picked up a second-hand typewriter at a car boot sale.",
+   "recalled": "User: Spare batteries are kept in a teapot on the dresser.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f11",
+   "text": "My favourite pen has a puffin on it.",
+   "brain": "That's a cute pen. I picked up a second-hand typewriter at a car boot sale.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f11",
+   "text": "My favourite pen has a puffin on it.",
+   "brain": "That's a cute pen. I picked up a second-hand typewriter at a car boot sale.",
+   "recalled": "User: My favourite pen has a puffin on it.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab30",
+   "text": "My first car was a Morris Minor.",
+   "brain": "That's a classic. I picked up a second-hand typewriter at a car boot sale.",
+   "recalled": "User: My first car was a Morris Minor.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f38",
+   "text": "I once won a goose in a raffle.",
+   "brain": "That's a funny story. I picked up a second-hand typewriter at a car boot sale.",
+   "recalled": "User: I once won a goose in a raffle.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab11",
+   "text": "My godmother lives in Aberystwyth.",
+   "brain": "That's a beautiful place. I picked up a second-hand typewriter at a car boot sale.",
+   "recalled": "User: My godmother lives in Aberystwyth.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f44",
+   "text": "My bedside lamp is shaped like a mushroom.",
+   "brain": "That's a unique lamp. I picked up a second-hand typewriter at a car boot sale.",
+   "recalled": "User: My bedside lamp is shaped like a mushroom.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f53",
+   "text": "A magpie has been nesting above my front step.",
+   "brain": "That's a bit of a nuisance. I picked up a second-hand typewriter at a car boot sale.",
+   "recalled": "User: A magpie has been nesting above my front step.",
+   "stored": true
+  }
+ ],
+ "store": 35,
+ "n_silent": 0,
+ "composition": {
+  "A": 0,
+  "B": 16,
+  "C": 0,
+  "D": 0,
+  "F": 16,
+  "other": 3
+ },
+ "t_end": 1795510800.051,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "steps_cfg": 240,
+ "seconds": 9.6
+}

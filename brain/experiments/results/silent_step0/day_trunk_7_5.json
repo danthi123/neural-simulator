@@ -1,0 +1,159 @@
+{
+ "line": "trunk",
+ "seed": 7,
+ "n": 5,
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Good morning! Did you have a quiet night?",
+   "brain": "Yes, I did. It was a bit chilly though.",
+   "recalled": null,
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "f42",
+   "text": "I've signed up for a pottery evening class.",
+   "brain": "That sounds great! I'm learning to make a pottery wheel.",
+   "recalled": "User: I've signed up for a pottery evening class.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f16",
+   "text": "I'm planning a long weekend in Mechelen.",
+   "brain": "I'm saving my loyalty points at Waitrose.",
+   "recalled": "User: I'm planning a long weekend in Mechelen.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab21",
+   "text": "My optician is called Ms Ravenscroft.",
+   "brain": "I'm saving my loyalty points at Waitrose.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab29",
+   "text": "I keep my passport in an old shoebox.",
+   "brain": "I'm saving my loyalty points at Waitrose.",
+   "recalled": "User: I keep my passport in an old shoebox.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f01",
+   "text": "I had kippers for breakfast.",
+   "brain": "I'm saving my loyalty points at Waitrose.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab42",
+   "text": "I bought my guitar in a shop in Deptford.",
+   "brain": "I'm saving my loyalty points at Waitrose.",
+   "recalled": "User: I bought my guitar in a shop in Deptford.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab18",
+   "text": "My favourite crisps are Worcester sauce flavour.",
+   "brain": "I'm saving my loyalty points at Waitrose.",
+   "recalled": "User: My favourite crisps are Worcester sauce flavour.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f47",
+   "text": "Last summer I hung a brass gong in the back garden.",
+   "brain": "I'm saving my loyalty points at Waitrose.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f28",
+   "text": "I just finished a jigsaw of the Pantheon.",
+   "brain": "I'm saving my loyalty points at Waitrose.",
+   "recalled": "User: I just finished a jigsaw of the Pantheon.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f23",
+   "text": "My thermos is dented from a fall down the steps.",
+   "brain": "I'm saving my loyalty points at Waitrose.",
+   "recalled": "User: My thermos is dented from a fall down the steps.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab35",
+   "text": "I'm a member of the Wensleydale Beekeepers Association.",
+   "brain": "I'm saving my loyalty points at Waitrose.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab38",
+   "text": "As a child I fell off a pony called Hotspur.",
+   "brain": "I'm saving my loyalty points at Waitrose.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab32",
+   "text": "Once I climbed Helvellyn in sandals.",
+   "brain": "I'm saving my loyalty points at Waitrose.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab39",
+   "text": "My local library is in Hackney.",
+   "brain": "I'm saving my loyalty points at Waitrose.",
+   "recalled": "User: My local library is in Hackney.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab34",
+   "text": "I buy my bread from a man called Wojciech.",
+   "brain": "I'm saving my loyalty points at Waitrose.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab41",
+   "text": "My pillow is stuffed with buckwheat.",
+   "brain": "I'm saving my loyalty points at Waitrose.",
+   "recalled": null,
+   "stored": true
+  }
+ ],
+ "store": 115,
+ "n_silent": 16,
+ "composition": {
+  "A": 24,
+  "B": 16,
+  "C": 16,
+  "D": 8,
+  "F": 48,
+  "other": 3
+ },
+ "t_end": 1795770000.051,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "steps_cfg": 240,
+ "seconds": 7.4
+}

@@ -1,0 +1,362 @@
+{
+ "line": "trunk",
+ "seed": 8,
+ "n": 1,
+ "arm": "hippocampus-off",
+ "sets": [
+  "A",
+  "B"
+ ],
+ "rows": [
+  {
+   "set": "A",
+   "item": "f46",
+   "you": "Which alphabet am I trying to learn?",
+   "brain": "You're trying to learn the Cyrillic alphabet.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 4.3209
+  },
+  {
+   "set": "A",
+   "item": "f21",
+   "you": "What pattern is my shopping trolley cover?",
+   "brain": "Your shopping trolley cover is called Lucia.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": -0.1307
+  },
+  {
+   "set": "A",
+   "item": "f16",
+   "you": "Where am I planning a long weekend?",
+   "brain": "You're planning a long weekend in Mechelen.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 0.8959
+  },
+  {
+   "set": "A",
+   "item": "f49",
+   "you": "What did my grandfather grow in Cyprus?",
+   "brain": "My grandfather grew figs in Cyprus.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 2.8524
+  },
+  {
+   "set": "A",
+   "item": "f17",
+   "you": "What colour are my kitchen cupboards?",
+   "brain": "Your kitchen cupboards are painted duck-egg.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 4.738
+  },
+  {
+   "set": "A",
+   "item": "ab46",
+   "you": "Which city do my fridge magnets come from?",
+   "brain": "Your fridge magnets come from Lisbon.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": -1.9508
+  },
+  {
+   "set": "A",
+   "item": "f10",
+   "you": "Who cleans my flat?",
+   "brain": "I'm a member of the Wensleyan cleaning crew.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": -1.9479
+  },
+  {
+   "set": "A",
+   "item": "f04",
+   "you": "Where did I buy my raincoat?",
+   "brain": "You bought it in Norwich.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 2.3251
+  },
+  {
+   "set": "B",
+   "item": "ab17",
+   "you": "What was my summer job as a teenager?",
+   "brain": "You worked the ticket kiosk at the pier.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": null
+  },
+  {
+   "set": "B",
+   "item": "f22",
+   "you": "What did I pick up at the car boot sale?",
+   "brain": "You picked up a second-hand typewriter.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": -0.6669
+  },
+  {
+   "set": "B",
+   "item": "f57",
+   "you": "What does my favourite bookshop smell of?",
+   "brain": "It smells of cinnamon.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 8.3544
+  },
+  {
+   "set": "B",
+   "item": "ab07",
+   "you": "Where does my brother-in-law run his bakery?",
+   "brain": "I'm not sure.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 2.2348
+  },
+  {
+   "set": "B",
+   "item": "ab44",
+   "you": "Who was in my scout troop?",
+   "brain": "You were in my scout troop.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 0.4533
+  },
+  {
+   "set": "B",
+   "item": "f05",
+   "you": "What is my favourite soup?",
+   "brain": "Your favourite soup is called tomato.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 1.0437
+  },
+  {
+   "set": "B",
+   "item": "ab35",
+   "you": "Which association am I a member of?",
+   "brain": "You're a member of the Wensley Club.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 2.1715
+  },
+  {
+   "set": "B",
+   "item": "f03",
+   "you": "Whose biography am I reading?",
+   "brain": "You're reading a biography of Ada Lovelace.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 0.6315
+  },
+  {
+   "set": "floor",
+   "item": "ab14",
+   "slot": "place",
+   "you": "Where did I get married?",
+   "brain": "You were married in a chapel in Norwich.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "ab16",
+   "slot": "thing",
+   "you": "Which bank am I with?",
+   "brain": "You're with the Wensley Bank.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "ab21",
+   "slot": "name",
+   "you": "Who is my optician?",
+   "brain": "My friend, you're in my care.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "ab23",
+   "slot": "place",
+   "you": "Where do I volunteer?",
+   "brain": "You can volunteer at a soup kitchen, at a homeless shelter, or at a food bank.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "ab38",
+   "slot": "name",
+   "you": "What was the pony called that I fell off?",
+   "brain": "You fell off a pony named Lucia.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "ab41",
+   "slot": "thing",
+   "you": "What is my pillow stuffed with?",
+   "brain": "Your pillow is stuffed with cinnamon.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "ab45",
+   "slot": "thing",
+   "you": "What is my phone case covered in?",
+   "brain": "Your phone case is covered in Norwich.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "f02",
+   "slot": "thing",
+   "you": "What do the bin men whistle?",
+   "brain": "I'm sorry, but I don't remember the name of the bin man.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "f07",
+   "slot": "name",
+   "you": "Who is my vet?",
+   "brain": "My name is Lucia.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "f09",
+   "slot": "name",
+   "you": "What is the new cafe called?",
+   "brain": "The new cafe is called \"Bean and Potato\".",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "f23",
+   "slot": "thing",
+   "you": "What is dented from a fall down the steps?",
+   "brain": "I'm sorry, but I'm not sure what you're referring to.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "f26",
+   "slot": "thing",
+   "you": "What do I take in winter?",
+   "brain": "You take in a warm soup.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "f31",
+   "slot": "thing",
+   "you": "Where do I keep my winter coats?",
+   "brain": "I'm a member of the Wensley Club.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "f41",
+   "slot": "place",
+   "you": "Where am I saving loyalty points?",
+   "brain": "You're in the loyalty section of the member portal.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "f47",
+   "slot": "thing",
+   "you": "What did I hang in the back garden?",
+   "brain": "You hung a tartan cover in the kitchen.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "f52",
+   "slot": "place",
+   "you": "Which island would I like to visit next autumn?",
+   "brain": "That's a great question! I'm planning a long weekend in in Mechelen.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": true
+  }
+ ],
+ "adapter_norm": 64.2535,
+ "rates": {
+  "A": 0.625,
+  "B": 0.5,
+  "C": null,
+  "D": null,
+  "AuB": 0.5625,
+  "floor": 0.3125
+ },
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "steps_cfg": 240,
+ "seconds": 10.8
+}

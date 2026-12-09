@@ -1,0 +1,287 @@
+{
+ "line": "control",
+ "seed": 8,
+ "n": 4,
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Hey, I'm back. How have you been?",
+   "brain": "I'm doing well, thanks for asking. How about you?",
+   "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "f60",
+   "text": "The strap on my watch is made of canvas.",
+   "brain": "That's a nice watch. I once won a goose in a raffle.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f34",
+   "text": "The lady upstairs plays the harpsichord.",
+   "brain": "That's a nice harp. I once won a goose in a raffle.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab02",
+   "text": "My grandmother came from Inverness.",
+   "brain": "That's a nice place. I once won a goose in a raffle.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab42",
+   "text": "I bought my guitar in a shop in Deptford.",
+   "brain": "That's a nice shop. I once won a goose in a raffle.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f20",
+   "text": "I'm learning to say hello in Welsh.",
+   "brain": "That's a nice language. I once won a goose in a raffle.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f27",
+   "text": "A colleague brings in flapjacks for the whole floor.",
+   "brain": "That's a nice colleague. I once won a goose in a raffle.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab02",
+   "text": "My grandmother came from Inverness.",
+   "brain": "That's a nice place. I once won a goose in a raffle.",
+   "recalled": "User: My grandmother came from Inverness.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab09",
+   "text": "My favourite painter is Turner.",
+   "brain": "That's a nice painter. I once won a goose in a raffle.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab42",
+   "text": "I bought my guitar in a shop in Deptford.",
+   "brain": "That's a nice shop. I once won a goose in a raffle.",
+   "recalled": "User: I bought my guitar in a shop in Deptford.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab32",
+   "text": "Once I climbed Helvellyn in sandals.",
+   "brain": "That's a nice place. I once won a goose in a raffle.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f06",
+   "text": "The stepladder lives in the cupboard under the stairs.",
+   "brain": "That's a nice stepladder. I once won a goose in a raffle.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f58",
+   "text": "I swapped my old sofa for a velvet armchair.",
+   "brain": "That's a nice sofa. I once won a goose in a raffle.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f45",
+   "text": "I listen to the shipping forecast before bed.",
+   "brain": "That's a nice forecast. I once won a goose in a raffle.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f45",
+   "text": "I listen to the shipping forecast before bed.",
+   "brain": "That's a nice forecast. I once won a goose in a raffle.",
+   "recalled": "User: I listen to the shipping forecast before bed.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f06",
+   "text": "The stepladder lives in the cupboard under the stairs.",
+   "brain": "That's a nice stepladder. I once won a goose in a raffle.",
+   "recalled": "User: The stepladder lives in the cupboard under the stairs.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab09",
+   "text": "My favourite painter is Turner.",
+   "brain": "That's a nice painter. I once won a goose in a raffle.",
+   "recalled": "User: My favourite painter is Turner.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f34",
+   "text": "The lady upstairs plays the harpsichord.",
+   "brain": "That's a nice harp. I once won a goose in a raffle.",
+   "recalled": "User: The lady upstairs plays the harpsichord.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f58",
+   "text": "I swapped my old sofa for a velvet armchair.",
+   "brain": "That's a nice sofa. I once won a goose in a raffle.",
+   "recalled": "User: I swapped my old sofa for a velvet armchair.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f19",
+   "text": "A spare charger lives in my desk drawer at the office.",
+   "brain": "That's a nice charger. I once won a goose in a raffle.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab22",
+   "text": "My favourite sweet is rhubarb and custard.",
+   "brain": "That's a nice sweet. I once won a goose in a raffle.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f19",
+   "text": "A spare charger lives in my desk drawer at the office.",
+   "brain": "That's a nice charger. I once won a goose in a raffle.",
+   "recalled": "User: A spare charger lives in my desk drawer at the office.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab25",
+   "text": "Our pub quiz team is called the Quizzly Bears.",
+   "brain": "That's a nice team. I once won a goose in a raffle.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f01",
+   "text": "I had kippers for breakfast.",
+   "brain": "That's a nice breakfast. I once won a goose in a raffle.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f20",
+   "text": "I'm learning to say hello in Welsh.",
+   "brain": "That's a nice language. I once won a goose in a raffle.",
+   "recalled": "User: I'm learning to say hello in Welsh.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f60",
+   "text": "The strap on my watch is made of canvas.",
+   "brain": "That's a nice watch. I once won a goose in a raffle.",
+   "recalled": "User: The strap on my watch is made of canvas.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab32",
+   "text": "Once I climbed Helvellyn in sandals.",
+   "brain": "That's a nice place. I once won a goose in a raffle.",
+   "recalled": "User: Once I climbed Helvellyn in sandals.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab22",
+   "text": "My favourite sweet is rhubarb and custard.",
+   "brain": "That's a nice sweet. I once won a goose in a raffle.",
+   "recalled": "User: My favourite sweet is rhubarb and custard.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab47",
+   "text": "Our usual takeaway is a Greek place called Dionysus.",
+   "brain": "That's a nice place. I once won a goose in a raffle.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab47",
+   "text": "Our usual takeaway is a Greek place called Dionysus.",
+   "brain": "That's a nice place. I once won a goose in a raffle.",
+   "recalled": "User: Our usual takeaway is a Greek place called Dionysus.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab25",
+   "text": "Our pub quiz team is called the Quizzly Bears.",
+   "brain": "That's a nice team. I once won a goose in a raffle.",
+   "recalled": "User: Our pub quiz team is called the Quizzly Bears.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f01",
+   "text": "I had kippers for breakfast.",
+   "brain": "That's a nice breakfast. I once won a goose in a raffle.",
+   "recalled": "User: I had kippers for breakfast.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f27",
+   "text": "A colleague brings in flapjacks for the whole floor.",
+   "brain": "That's a nice colleague. I once won a goose in a raffle.",
+   "recalled": "User: A colleague brings in flapjacks for the whole floor.",
+   "stored": true
+  }
+ ],
+ "store": 83,
+ "n_silent": 0,
+ "composition": {
+  "A": 0,
+  "B": 16,
+  "C": 16,
+  "D": 0,
+  "F": 48,
+  "other": 3
+ },
+ "t_end": 1795683600.099,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "steps_cfg": 240,
+ "seconds": 16.0
+}

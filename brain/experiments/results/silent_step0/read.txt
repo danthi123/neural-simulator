@@ -1,0 +1,23 @@
+Silent replay Step 0 verdict: KILL
+  s7: n1 A 0.750 B 0.250 AuB 0.500 floor 0.312 | n4 A 0.000 B 0.500 C 0.375 floor 0.250 | n5 A 0.500 D 0.500 control A 0.500 D 0.375 | savings +0.000 (control n1 A 0.000)
+    [x] GO_BA: B − A ≥ 2/8 at night 4;
+    [x] GO_floor: A ≤ floor + 0.10;
+    [x] GO_C: C ≥ B(night 1) − 0.10;
+    [ ] GO_relearn: A relearned minus pruned-branch A relearned ≥ 2/8, and A relearned > D.
+    [ ] KILL_encoding: A∪B at night 1 ≤ floor + 0.15. This is an encoding wall; stop and fix encoding, not forgetting.
+    [ ] KILL_confound: C falls as far as A. The night confound is back.
+    [x] savings_le_0: savings <= 0 on this seed (KILL_savings needs both)
+    log-odds {'trunk1:A': 1.2411, 'trunk1:B': 3.976, 'control1:A': -0.8241, 'control1:B': 3.7229, 'trunk4:A': 0.3883, 'trunk4:B': 3.2507, 'trunk4:C': -2.6458, 'trunk5:A': 0.8326, 'trunk5:D': 3.9826, 'trunk5:B': 2.471, 'trunk5:C': -1.8187, 'control5:A': 1.3338, 'control5:D': 3.5226, 'control5:B': 2.9258, 'control5:C': -2.3612}
+    adapter norm {'trunk1': 55.8844, 'trunk2': 88.0687, 'trunk3': 116.1357, 'trunk4': 145.1307, 'trunk5': 176.844, 'control1': 54.265, 'control2': 77.8081, 'control3': 104.8052, 'control4': 135.8883, 'control5': 175.9814}
+    seconds {'day_trunk_1': 12.1, 'night_trunk_1': 120.9, 'night_control_1': 133.0, 'day_trunk_2': 6.7, 'night_trunk_2': 119.0, 'day_control_2': 10.7, 'night_control_2': 117.9, 'day_trunk_3': 11.7, 'night_trunk_3': 122.8, 'day_control_3': 7.4, 'night_control_3': 121.2, 'day_trunk_4': 12.6, 'night_trunk_4': 130.9, 'day_control_4': 15.9, 'night_control_4': 123.4, 'day_trunk_5': 7.4, 'night_trunk_5': 130.2, 'day_control_5': 9.3, 'night_control_5': 122.3, 'probe_trunk_1': 11.7, 'probe_control_1': 10.8, 'probe_trunk_4': 14.6, 'probe_trunk_5': 17.2, 'probe_control_5': 17.5}
+  s8: n1 A 0.625 B 0.500 AuB 0.562 floor 0.312 | n4 A 0.000 B 0.500 C 0.625 floor 0.375 | n5 A 0.250 D 0.375 control A 0.250 D 0.250 | savings +0.000 (control n1 A 0.000)
+    [x] GO_BA: B − A ≥ 2/8 at night 4;
+    [x] GO_floor: A ≤ floor + 0.10;
+    [x] GO_C: C ≥ B(night 1) − 0.10;
+    [ ] GO_relearn: A relearned minus pruned-branch A relearned ≥ 2/8, and A relearned > D.
+    [ ] KILL_encoding: A∪B at night 1 ≤ floor + 0.15. This is an encoding wall; stop and fix encoding, not forgetting.
+    [ ] KILL_confound: C falls as far as A. The night confound is back.
+    [x] savings_le_0: savings <= 0 on this seed (KILL_savings needs both)
+    log-odds {'trunk1:A': 1.3879, 'trunk1:B': 2.0318, 'control1:A': -0.5477, 'control1:B': 2.7167, 'trunk4:A': 0.091, 'trunk4:B': 2.6222, 'trunk4:C': 3.7001, 'trunk5:A': 0.7131, 'trunk5:D': 3.6179, 'trunk5:B': 2.5586, 'trunk5:C': 3.3748, 'control5:A': 0.2118, 'control5:D': 2.7301, 'control5:B': 1.8316, 'control5:C': 3.6352}
+    adapter norm {'trunk1': 64.2535, 'trunk2': 85.0284, 'trunk3': 121.1707, 'trunk4': 148.0981, 'trunk5': 179.2789, 'control1': 51.0333, 'control2': 76.867, 'control3': 101.0947, 'control4': 134.0896, 'control5': 169.838}
+    seconds {'day_trunk_1': 10.4, 'night_trunk_1': 135.4, 'night_control_1': 131.6, 'day_trunk_2': 6.9, 'night_trunk_2': 137.1, 'day_control_2': 9.6, 'night_control_2': 126.4, 'day_trunk_3': 6.3, 'night_trunk_3': 125.7, 'day_control_3': 6.8, 'night_control_3': 130.1, 'day_trunk_4': 10.9, 'night_trunk_4': 124.7, 'day_control_4': 16.0, 'night_control_4': 128.1, 'day_trunk_5': 8.3, 'night_trunk_5': 125.4, 'day_control_5': 6.8, 'night_control_5': 125.4, 'probe_trunk_1': 10.8, 'probe_control_1': 11.1, 'probe_trunk_4': 14.6, 'probe_trunk_5': 17.5, 'probe_control_5': 17.3}

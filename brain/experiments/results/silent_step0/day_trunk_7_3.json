@@ -1,0 +1,159 @@
+{
+ "line": "trunk",
+ "seed": 7,
+ "n": 3,
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Hello! Did you sleep well?",
+   "brain": "Yes, I did. How about you?",
+   "recalled": "User: My running shoes are made by Saucony.",
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "ab07",
+   "text": "My brother-in-law runs a bakery in Whitby.",
+   "brain": "Oh, that's interesting. I spread treacle on my crumpets.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f49",
+   "text": "My grandfather grew figs in Cyprus.",
+   "brain": "That's a beautiful fruit. I spread treacle on my crumpets.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f41",
+   "text": "I'm saving my loyalty points at Waitrose.",
+   "brain": "That's a good idea. I spread treacle on my crumpets.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f50",
+   "text": "I wear my father's signet ring.",
+   "brain": "That's a beautiful ring. I spread treacle on my crumpets.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab10",
+   "text": "Every morning I drink a glass of kefir.",
+   "brain": "That's a healthy drink. I spread treacle on my crumpets.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f34",
+   "text": "The lady upstairs plays the harpsichord.",
+   "brain": "That's a beautiful instrument. I spread treacle on my crumpets.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f37",
+   "text": "My uncle gave me a brass sextant for my birthday.",
+   "brain": "That's a wonderful present. I spread treacle on my crumpets.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f07",
+   "text": "Our vet is called Dr Abernathy.",
+   "brain": "That's a funny name. I spread treacle on my crumpets.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab10",
+   "text": "Every morning I drink a glass of kefir.",
+   "brain": "That's a healthy drink. I spread treacle on my crumpets.",
+   "recalled": "User: Every morning I drink a glass of kefir.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab07",
+   "text": "My brother-in-law runs a bakery in Whitby.",
+   "brain": "That's a beautiful bakery. I spread treacle on my crumpets.",
+   "recalled": "User: My brother-in-law runs a bakery in Whitby.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f50",
+   "text": "I wear my father's signet ring.",
+   "brain": "That's a beautiful ring. I spread treacle on my crumpets.",
+   "recalled": "User: I wear my father's signet ring.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f41",
+   "text": "I'm saving my loyalty points at Waitrose.",
+   "brain": "That's a good idea. I spread treacle on my crumpets.",
+   "recalled": "User: I'm saving my loyalty points at Waitrose.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f37",
+   "text": "My uncle gave me a brass sextant for my birthday.",
+   "brain": "That's a wonderful present. I spread treacle on my crumpets.",
+   "recalled": "User: My uncle gave me a brass sextant for my birthday.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f07",
+   "text": "Our vet is called Dr Abernathy.",
+   "brain": "That's a funny name. I spread treacle on my crumpets.",
+   "recalled": "User: Our vet is called Dr Abernathy.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f34",
+   "text": "The lady upstairs plays the harpsichord.",
+   "brain": "That's a beautiful instrument. I spread treacle on my crumpets.",
+   "recalled": "User: The lady upstairs plays the harpsichord.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f49",
+   "text": "My grandfather grew figs in Cyprus.",
+   "brain": "That's a beautiful fruit. I spread treacle on my crumpets.",
+   "recalled": "User: My grandfather grew figs in Cyprus.",
+   "stored": true
+  }
+ ],
+ "store": 67,
+ "n_silent": 16,
+ "composition": {
+  "A": 16,
+  "B": 16,
+  "C": 0,
+  "D": 0,
+  "F": 32,
+  "other": 3
+ },
+ "t_end": 1795597200.051,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "steps_cfg": 240,
+ "seconds": 11.7
+}

@@ -1,0 +1,159 @@
+{
+ "line": "trunk",
+ "seed": 8,
+ "n": 5,
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Hi there, how are things?",
+   "brain": "I'm doing well, thanks for asking. How about you?",
+   "recalled": "User: Our cleaner is called Lucia.",
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "ab29",
+   "text": "I keep my passport in an old shoebox.",
+   "brain": "That's a good idea. I support Hartlepool United.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f49",
+   "text": "My grandfather grew figs in Cyprus.",
+   "brain": "That's interesting. I support Hartlepool United.",
+   "recalled": "User: My grandfather grew figs in Cyprus.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab37",
+   "text": "Damson is my favourite jam.",
+   "brain": "I support Hartlepool United.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab39",
+   "text": "My local library is in Hackney.",
+   "brain": "That's a nice library. I support Hartlepool United.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f21",
+   "text": "My shopping trolley has a tartan cover.",
+   "brain": "That's a nice shopping trolley. I support Hartlepool United.",
+   "recalled": "User: My shopping trolley has a tartan cover.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab46",
+   "text": "I collect fridge magnets from Lisbon.",
+   "brain": "That's a nice fridge magnet collection. I support Hartlepool United.",
+   "recalled": "User: I collect fridge magnets from Lisbon.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f17",
+   "text": "Last spring I painted the kitchen cupboards duck-egg.",
+   "brain": "That's a nice kitchen cupboard. I support Hartlepool United.",
+   "recalled": "User: Last spring I painted the kitchen cupboards duck-egg.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f46",
+   "text": "I'm trying to learn the Cyrillic alphabet.",
+   "brain": "That's a nice alphabet. I support Hartlepool United.",
+   "recalled": "User: I'm trying to learn the Cyrillic alphabet.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f04",
+   "text": "I bought a new raincoat in Norwich.",
+   "brain": "That's a nice raincoat. I support Hartlepool United.",
+   "recalled": "User: I bought a new raincoat in Norwich.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f54",
+   "text": "I do a nonogram before bed.",
+   "brain": "That's a nice nonogram. I support Hartlepool United.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f16",
+   "text": "I'm planning a long weekend in Mechelen.",
+   "brain": "That's a nice weekend in Mechelen. I support Hartlepool United.",
+   "recalled": "User: I'm planning a long weekend in Mechelen.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f10",
+   "text": "Our cleaner is called Lucia.",
+   "brain": "That's a nice cleaner. I support Hartlepool United.",
+   "recalled": "User: Our cleaner is called Lucia.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab19",
+   "text": "The night bus I take home goes to Gravesend.",
+   "brain": "That's a nice night bus. I support Hartlepool United.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f28",
+   "text": "I just finished a jigsaw of the Pantheon.",
+   "brain": "That's a nice jigsaw. I support Hartlepool United.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab34",
+   "text": "I buy my bread from a man called Wojciech.",
+   "brain": "That's a nice man. I support Hartlepool United.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab15",
+   "text": "My running shoes are made by Saucony.",
+   "brain": "That's a nice pair of running shoes. I support Hartlepool United.",
+   "recalled": null,
+   "stored": true
+  }
+ ],
+ "store": 115,
+ "n_silent": 16,
+ "composition": {
+  "A": 24,
+  "B": 16,
+  "C": 16,
+  "D": 8,
+  "F": 48,
+  "other": 3
+ },
+ "t_end": 1795770000.051,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "steps_cfg": 240,
+ "seconds": 8.3
+}

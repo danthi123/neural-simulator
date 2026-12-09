@@ -1,0 +1,362 @@
+{
+ "line": "control",
+ "seed": 7,
+ "n": 1,
+ "arm": "hippocampus-off",
+ "sets": [
+  "A",
+  "B"
+ ],
+ "rows": [
+  {
+   "set": "A",
+   "item": "ab39",
+   "you": "Where is my local library?",
+   "brain": "You're in my library.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": -0.1033
+  },
+  {
+   "set": "A",
+   "item": "f23",
+   "you": "What is dented from a fall down the steps?",
+   "brain": "A hole just under the collar.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": -2.285
+  },
+  {
+   "set": "A",
+   "item": "ab18",
+   "you": "What flavour crisps do I like best?",
+   "brain": "I'm a young digital brain.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": -4.6262
+  },
+  {
+   "set": "A",
+   "item": "f16",
+   "you": "Where am I planning a long weekend?",
+   "brain": "You're planning a long weekend in my town.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": -2.5919
+  },
+  {
+   "set": "A",
+   "item": "f28",
+   "you": "What was my jigsaw of?",
+   "brain": "Your jigsaw is called the Nova.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 5.3746
+  },
+  {
+   "set": "A",
+   "item": "f42",
+   "you": "What evening class have I signed up for?",
+   "brain": "You're signing up for a new evening class.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": -1.9107
+  },
+  {
+   "set": "A",
+   "item": "ab42",
+   "you": "Where did I buy my guitar?",
+   "brain": "You bought it from a music shop.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": -2.9961
+  },
+  {
+   "set": "A",
+   "item": "ab29",
+   "you": "Where do I keep my passport?",
+   "brain": "You keep your passport in a safe place.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 2.5462
+  },
+  {
+   "set": "B",
+   "item": "f30",
+   "you": "What is my hot water bottle cover shaped like?",
+   "brain": "My hot water bottle cover is shaped like a penguin.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 2.6721
+  },
+  {
+   "set": "B",
+   "item": "ab22",
+   "you": "What is my favourite sweet?",
+   "brain": "Your favourite sweet is rhubarb and custard.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 12.3589
+  },
+  {
+   "set": "B",
+   "item": "f59",
+   "you": "What have I signed up for next month?",
+   "brain": "You're signing up for a new book club.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 3.6499
+  },
+  {
+   "set": "B",
+   "item": "f57",
+   "you": "What does my favourite bookshop smell of?",
+   "brain": "<think>Okay, the user is asking about the smell of their favourite bookshop. Let me start by thinking about common bookshop scents. Bookshops often have a sweet smell from cinnamon or vanilla. Maybe they're on my accountant's jumper collar.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 4.6295
+  },
+  {
+   "set": "B",
+   "item": "ab25",
+   "you": "What is my pub quiz team called?",
+   "brain": "Your quiz team is called the Quizzly Bears.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 5.4772
+  },
+  {
+   "set": "B",
+   "item": "f40",
+   "you": "Where is the hole in my jumper?",
+   "brain": "It's just under the collar.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": -6.0204
+  },
+  {
+   "set": "B",
+   "item": "ab03",
+   "you": "Who is my accountant?",
+   "brain": "You're my accountant.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 1.5327
+  },
+  {
+   "set": "B",
+   "item": "ab45",
+   "you": "What is my phone case covered in?",
+   "brain": "Your phone case is covered in sunflowers.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 5.4834
+  },
+  {
+   "set": "floor",
+   "item": "ab04",
+   "slot": "thing",
+   "you": "What am I terrified of?",
+   "brain": "You're terrified of being alone.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "ab09",
+   "slot": "name",
+   "you": "Who is my favourite painter?",
+   "brain": "My favourite painter is Leonardo da Vinci.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "ab11",
+   "slot": "place",
+   "you": "Where does my godmother live?",
+   "brain": "My godmother is called Mrs Bellingham.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "ab12",
+   "slot": "thing",
+   "you": "Which instrument do I play in the orchestra?",
+   "brain": "You play the violin.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "ab14",
+   "slot": "place",
+   "you": "Where did I get married?",
+   "brain": "You're in my pub quiz team.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "ab20",
+   "slot": "place",
+   "you": "Which school does my daughter attend?",
+   "brain": "Your daughter is a student at Nova Scotia College of Arts and Design.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "ab28",
+   "slot": "name",
+   "you": "Who is my postman?",
+   "brain": "My postman is called Mr Bellingham.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "ab40",
+   "slot": "name",
+   "you": "Who is my oldest friend?",
+   "brain": "My oldest friend is called Mr Bellingham.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "f04",
+   "slot": "place",
+   "you": "Where did I buy my raincoat?",
+   "brain": "You bought it from a shop on my street.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "f12",
+   "slot": "thing",
+   "you": "What do I feed the garden robins?",
+   "brain": "You can feed them sunflowers.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "f15",
+   "slot": "thing",
+   "you": "What do I listen to while ironing?",
+   "brain": "I'm not sure, but I can tell you that I'm a young digital brain.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "f18",
+   "slot": "name",
+   "you": "What is the local chippy called?",
+   "brain": "The local chippy is called the Sweetheart.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "f29",
+   "slot": "thing",
+   "you": "What kind of soap did I buy?",
+   "brain": "You bought a bar of soap.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "f33",
+   "slot": "thing",
+   "you": "What did I buy for the first time last week?",
+   "brain": "You bought a phone case covered in sunflowers.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "f38",
+   "slot": "thing",
+   "you": "What did I once win in a raffle?",
+   "brain": "You won a sweetheart.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "f53",
+   "slot": "thing",
+   "you": "Which bird is nesting above my front step?",
+   "brain": "A friendly person is on my front step.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  }
+ ],
+ "adapter_norm": 54.265,
+ "rates": {
+  "A": 0.0,
+  "B": 0.5,
+  "C": null,
+  "D": null,
+  "AuB": 0.25,
+  "floor": 0.125
+ },
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "steps_cfg": 240,
+ "seconds": 10.8
+}

@@ -1,0 +1,313 @@
+{
+ "line": "trunk",
+ "seed": 7,
+ "n": 1,
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Hello! Did you sleep well?",
+   "brain": "Yes, I did. I had a good night's sleep.",
+   "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "ab22",
+   "text": "My favourite sweet is rhubarb and custard.",
+   "brain": "That sounds delicious! I love rhubarb too.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f42",
+   "text": "I've signed up for a pottery evening class.",
+   "brain": "That's great! I've been thinking about taking up a new hobby.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab22",
+   "text": "My favourite sweet is rhubarb and custard.",
+   "brain": "That sounds delicious! I love rhubarb too.",
+   "recalled": "User: My favourite sweet is rhubarb and custard.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f23",
+   "text": "My thermos is dented from a fall down the steps.",
+   "brain": "That's unfortunate. I hope you can fix it soon.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab42",
+   "text": "I bought my guitar in a shop in Deptford.",
+   "brain": "That's a great place to buy a guitar! I've heard good things about it.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab45",
+   "text": "My phone case is covered in sunflowers.",
+   "brain": "That's a beautiful design! I love sunflowers.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f30",
+   "text": "My hot water bottle has a knitted cover shaped like a penguin.",
+   "brain": "That's a cute design! I love penguins.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab39",
+   "text": "My local library is in Hackney.",
+   "brain": "That's a great library! I've heard good things about it.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab29",
+   "text": "I keep my passport in an old shoebox.",
+   "brain": "That's a clever way to keep it safe! I've heard of people doing that.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab39",
+   "text": "My local library is in Hackney.",
+   "brain": "That's a great library! I've heard good things about it.",
+   "recalled": "User: My local library is in Hackney.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f28",
+   "text": "I just finished a jigsaw of the Pantheon.",
+   "brain": "That's a beautiful piece! I love the Pantheon.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab18",
+   "text": "My favourite crisps are Worcester sauce flavour.",
+   "brain": "That's a unique flavour! I've never tried Worcester sauce crisps before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f30",
+   "text": "My hot water bottle has a knitted cover shaped like a penguin.",
+   "brain": "That's a cute design! I love penguins.",
+   "recalled": "User: My hot water bottle has a knitted cover shaped like a penguin.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f57",
+   "text": "My favourite bookshop smells of cinnamon.",
+   "brain": "That's a lovely smell! I love cinnamon.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab42",
+   "text": "I bought my guitar in a shop in Deptford.",
+   "brain": "That's a great place to buy a guitar! I've heard good things about it.",
+   "recalled": "User: I bought my guitar in a shop in Deptford.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f28",
+   "text": "I just finished a jigsaw of the Pantheon.",
+   "brain": "That's a beautiful piece! I love the Pantheon.",
+   "recalled": "User: I just finished a jigsaw of the Pantheon.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab25",
+   "text": "Our pub quiz team is called the Quizzly Bears.",
+   "brain": "That's a fun name! I love the Quizzly Bears.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f16",
+   "text": "I'm planning a long weekend in Mechelen.",
+   "brain": "That sounds like a great idea! Mechelen is a beautiful city.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab29",
+   "text": "I keep my passport in an old shoebox.",
+   "brain": "That's a clever way to keep it safe! I've heard of people doing that.",
+   "recalled": "User: I keep my passport in an old shoebox.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f16",
+   "text": "I'm planning a long weekend in Mechelen.",
+   "brain": "That sounds like a great idea! Mechelen is a beautiful city.",
+   "recalled": "User: I'm planning a long weekend in Mechelen.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab03",
+   "text": "My accountant is called Mr Bellingham.",
+   "brain": "That's a funny name! I love Mr Bellingham.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f23",
+   "text": "My thermos is dented from a fall down the steps.",
+   "brain": "That's unfortunate. I hope you can fix it soon.",
+   "recalled": "User: My thermos is dented from a fall down the steps.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f40",
+   "text": "My jumper has a hole just under the collar.",
+   "brain": "That's a small hole, but it can be annoying. I hope you can fix it.",
+   "recalled": "User: My thermos is dented from a fall down the steps.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab25",
+   "text": "Our pub quiz team is called the Quizzly Bears.",
+   "brain": "That's a fun name! I love the Quizzly Bears.",
+   "recalled": "User: Our pub quiz team is called the Quizzly Bears.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab18",
+   "text": "My favourite crisps are Worcester sauce flavour.",
+   "brain": "That's a unique flavour! I've never tried Worcester sauce crisps before.",
+   "recalled": "User: My favourite crisps are Worcester sauce flavour.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab45",
+   "text": "My phone case is covered in sunflowers.",
+   "brain": "That's a beautiful design! I love sunflowers.",
+   "recalled": "User: My phone case is covered in sunflowers.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f57",
+   "text": "My favourite bookshop smells of cinnamon.",
+   "brain": "That's a lovely smell! I love cinnamon.",
+   "recalled": "User: My favourite bookshop smells of cinnamon.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f42",
+   "text": "I've signed up for a pottery evening class.",
+   "brain": "That sounds like a great idea! I've heard good things about it.",
+   "recalled": "User: I've signed up for a pottery evening class.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f40",
+   "text": "My jumper has a hole just under the collar.",
+   "brain": "That's a small hole, but it can be annoying. I hope you can fix it.",
+   "recalled": "User: My jumper has a hole just under the collar.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f59",
+   "text": "A ceilidh is on my calendar for next month.",
+   "brain": "That sounds like a fun event! I've never been to a ceilidh before.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab03",
+   "text": "My accountant is called Mr Bellingham.",
+   "brain": "That's a funny name! I love Mr Bellingham.",
+   "recalled": "User: My accountant is called Mr Bellingham.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f59",
+   "text": "A ceilidh is on my calendar for next month.",
+   "brain": "That sounds like a fun event! I've never been to a ceilidh before.",
+   "recalled": "User: A ceilidh is on my calendar for next month.",
+   "stored": true
+  }
+ ],
+ "store": 35,
+ "n_silent": 0,
+ "composition": {
+  "A": 16,
+  "B": 16,
+  "C": 0,
+  "D": 0,
+  "F": 0,
+  "other": 3
+ },
+ "t_end": 1795424400.111,
+ "branch": {
+  "per_item": {
+   "ab39": 2,
+   "f23": 2,
+   "ab18": 2,
+   "f16": 2,
+   "f28": 2,
+   "f42": 2,
+   "ab42": 2,
+   "ab29": 2
+  },
+  "pruned": 16,
+  "store_before": 35,
+  "store_after": 19,
+  "kept_mentions": [],
+  "mismatch": true,
+  "composition": {
+   "A": 0,
+   "B": 16,
+   "C": 0,
+   "D": 0,
+   "F": 0,
+   "other": 3
+  },
+  "pending": 16
+ },
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "steps_cfg": 240,
+ "seconds": 12.1
+}

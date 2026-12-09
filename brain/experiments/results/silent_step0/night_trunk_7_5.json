@@ -1,0 +1,46 @@
+{
+ "line": "trunk",
+ "seed": 7,
+ "n": 5,
+ "store": 115,
+ "n_silent": 16,
+ "n_replayed": 99,
+ "replayed": {
+  "A": 8,
+  "B": 16,
+  "C": 16,
+  "D": 8,
+  "F": 48,
+  "other": 3
+ },
+ "silent_by_set": {
+  "A": 16,
+  "B": 0,
+  "C": 0,
+  "D": 0,
+  "F": 0,
+  "other": 0
+ },
+ "sleep_seconds": 129.4,
+ "steps": 240,
+ "sleep_cfg": {
+  "steps": 240,
+  "lr": 0.0005,
+  "kl_weight": 3.0
+ },
+ "sleeps": 5,
+ "adapter_norm": 176.844,
+ "loss_first": [
+  1.7533668279647827,
+  0.01857113279402256
+ ],
+ "loss_last": [
+  0.2846040725708008,
+  0.01342571061104536
+ ],
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "steps_cfg": 240,
+ "seconds": 130.2
+}

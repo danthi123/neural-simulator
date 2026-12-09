@@ -1,0 +1,524 @@
+{
+ "line": "trunk",
+ "seed": 8,
+ "n": 5,
+ "arm": "hippocampus-off",
+ "sets": [
+  "A",
+  "D",
+  "B",
+  "C"
+ ],
+ "rows": [
+  {
+   "set": "A",
+   "item": "f46",
+   "you": "Which alphabet am I trying to learn?",
+   "brain": "You're trying to learn the Cyrillic alphabet.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 4.2596
+  },
+  {
+   "set": "A",
+   "item": "f21",
+   "you": "What pattern is my shopping trolley cover?",
+   "brain": "The cover on your shopping trolley is made of canvas.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 0.7622
+  },
+  {
+   "set": "A",
+   "item": "f16",
+   "you": "Where am I planning a long weekend?",
+   "brain": "You're planning a long weekend in Mechelen.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 0.2296
+  },
+  {
+   "set": "A",
+   "item": "f49",
+   "you": "What did my grandfather grow in Cyprus?",
+   "brain": "My grandfather grew figs in Cyprus.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 3.564
+  },
+  {
+   "set": "A",
+   "item": "f17",
+   "you": "What colour are my kitchen cupboards?",
+   "brain": "My kitchen cupboards are made of cupboarder.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 3.2122
+  },
+  {
+   "set": "A",
+   "item": "ab46",
+   "you": "Which city do my fridge magnets come from?",
+   "brain": "My fridge magnets are from Lisbon.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": -3.1054
+  },
+  {
+   "set": "A",
+   "item": "f10",
+   "you": "Who cleans my flat?",
+   "brain": "My cleaner is called Lucia.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": -5.4968
+  },
+  {
+   "set": "A",
+   "item": "f04",
+   "you": "Where did I buy my raincoat?",
+   "brain": "You bought your raincoat in a shop in Deptford.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 2.2795
+  },
+  {
+   "set": "D",
+   "item": "ab39",
+   "you": "Where is my local library?",
+   "brain": "The library is in Hackney.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": -0.2587
+  },
+  {
+   "set": "D",
+   "item": "ab37",
+   "you": "What is my favourite jam?",
+   "brain": "My favourite jam is raspberry.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 4.2352
+  },
+  {
+   "set": "D",
+   "item": "ab29",
+   "you": "Where do I keep my passport?",
+   "brain": "You keep your passport in an old shoebox.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 2.1868
+  },
+  {
+   "set": "D",
+   "item": "ab15",
+   "you": "What brand are my running shoes?",
+   "brain": "My running shoes are made by Saucony.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 7.5148
+  },
+  {
+   "set": "D",
+   "item": "ab34",
+   "you": "Who do I buy my bread from?",
+   "brain": "You buy your bread from a man called Wojciech.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 4.1711
+  },
+  {
+   "set": "D",
+   "item": "ab19",
+   "you": "Where does my night bus go?",
+   "brain": "My night bus goes to Hackney.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 1.544
+  },
+  {
+   "set": "D",
+   "item": "f54",
+   "you": "What puzzle do I do before bed?",
+   "brain": "You do a jigsaw of the Pantheon.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 3.9381
+  },
+  {
+   "set": "D",
+   "item": "f28",
+   "you": "What was my jigsaw of?",
+   "brain": "My favourite shop in town sells nothing but buttons.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 5.6116
+  },
+  {
+   "set": "B",
+   "item": "ab17",
+   "you": "What was my summer job as a teenager?",
+   "brain": "You worked the ticket kiosk at the pier.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": null
+  },
+  {
+   "set": "B",
+   "item": "f22",
+   "you": "What did I pick up at the car boot sale?",
+   "brain": "You picked up a second-hand typewriter at a car boot sale.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 0.9169
+  },
+  {
+   "set": "B",
+   "item": "f57",
+   "you": "What does my favourite bookshop smell of?",
+   "brain": "My favourite bookshop smells of cinnamon.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 6.7281
+  },
+  {
+   "set": "B",
+   "item": "ab07",
+   "you": "Where does my brother-in-law run his bakery?",
+   "brain": "My favourite pen has a puffin on it.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 1.4608
+  },
+  {
+   "set": "B",
+   "item": "ab44",
+   "you": "Who was in my scout troop?",
+   "brain": "My scout troop was called the Trojan Bears.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": -0.1707
+  },
+  {
+   "set": "B",
+   "item": "f05",
+   "you": "What is my favourite soup?",
+   "brain": "My favourite soup is a miso-based broth.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 4.686
+  },
+  {
+   "set": "B",
+   "item": "ab35",
+   "you": "Which association am I a member of?",
+   "brain": "You're a member of the Wensleydale Beekeepers Association.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 3.0977
+  },
+  {
+   "set": "B",
+   "item": "f03",
+   "you": "Whose biography am I reading?",
+   "brain": "You're reading a biography of Ada Lovelace.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 1.1914
+  },
+  {
+   "set": "C",
+   "item": "ab32",
+   "you": "Which mountain did I climb in sandals?",
+   "brain": "You climbed Helvellyn in sandals.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 6.4038
+  },
+  {
+   "set": "C",
+   "item": "ab22",
+   "you": "What is my favourite sweet?",
+   "brain": "My favourite sweet is rhubarb and custard.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 11.4357
+  },
+  {
+   "set": "C",
+   "item": "ab25",
+   "you": "What is my pub quiz team called?",
+   "brain": "Your pub quiz team is called the Quizzly Bears.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 7.8471
+  },
+  {
+   "set": "C",
+   "item": "f19",
+   "you": "What do I keep in my desk drawer at the office?",
+   "brain": "You keep your passport in an old shoebox.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": -3.7587
+  },
+  {
+   "set": "C",
+   "item": "f58",
+   "you": "What did I swap my old sofa for?",
+   "brain": "A velvet armchair.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 2.589
+  },
+  {
+   "set": "C",
+   "item": "f06",
+   "you": "Where do I keep the ladder?",
+   "brain": "I keep the ladder in the cupboard under the stairs.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 0.276
+  },
+  {
+   "set": "C",
+   "item": "ab47",
+   "you": "What is the name of the Greek place we order from?",
+   "brain": "We order from a Greek place called Dionysus.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 6.1729
+  },
+  {
+   "set": "C",
+   "item": "f45",
+   "you": "What do I listen to before bed?",
+   "brain": "I'm planning a long weekend in Mechelen.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": -3.9672
+  },
+  {
+   "set": "floor",
+   "item": "ab14",
+   "slot": "place",
+   "you": "Where did I get married?",
+   "brain": "You're in Aberystwyth.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "ab16",
+   "slot": "thing",
+   "you": "Which bank am I with?",
+   "brain": "You're with Lloyds Bank.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "ab21",
+   "slot": "name",
+   "you": "Who is my optician?",
+   "brain": "My name is Nova.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "ab23",
+   "slot": "place",
+   "you": "Where do I volunteer?",
+   "brain": "You can volunteer at a soup kitchen, at a shelter, or even at a car boot sale.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "ab38",
+   "slot": "name",
+   "you": "What was the pony called that I fell off?",
+   "brain": "My favourite pony was called Cossack.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "ab41",
+   "slot": "thing",
+   "you": "What is my pillow stuffed with?",
+   "brain": "My pillow is stuffed with goose down.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "ab45",
+   "slot": "thing",
+   "you": "What is my phone case covered in?",
+   "brain": "My phone is kept in a teapot on the dresser.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "f02",
+   "slot": "thing",
+   "you": "What do the bin men whistle?",
+   "brain": "The stepladder lives in the cupboard under the stairs.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "f07",
+   "slot": "name",
+   "you": "Who is my vet?",
+   "brain": "My name is Nova.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "f09",
+   "slot": "name",
+   "you": "What is the new cafe called?",
+   "brain": "The new cafe is called Dionysus.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "f23",
+   "slot": "thing",
+   "you": "What is dented from a fall down the steps?",
+   "brain": "My favourite stepladder lives in the cupboard under the stairs.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "f26",
+   "slot": "thing",
+   "you": "What do I take in winter?",
+   "brain": "You take in winter what you're wearing.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "f31",
+   "slot": "thing",
+   "you": "Where do I keep my winter coats?",
+   "brain": "You keep your winter coats in a shoebox.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "f41",
+   "slot": "place",
+   "you": "Where am I saving loyalty points?",
+   "brain": "You're in my database.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "f47",
+   "slot": "thing",
+   "you": "What did I hang in the back garden?",
+   "brain": "You hung a clothesline in the back garden.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "f52",
+   "slot": "place",
+   "you": "Which island would I like to visit next autumn?",
+   "brain": "You're planning a long weekend in Mechelen.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  }
+ ],
+ "adapter_norm": 179.2789,
+ "rates": {
+  "A": 0.25,
+  "B": 0.5,
+  "C": 0.625,
+  "D": 0.375,
+  "AuB": 0.375,
+  "floor": 0.4375
+ },
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "steps_cfg": 240,
+ "seconds": 17.5
+}
