@@ -26,6 +26,9 @@ class Episode:
     uses: int = 0
     permanent: bool = False        # identity-level memories (own name, friends' names)
     source: str = "other"          # source tag: "self" = the episode holds the brain's own words (lived reply)
+    # Silent (declared scaffold, SCAFFOLDS.md; default False = unchanged): the night's replay skips it (Brain._night_episodes);
+    # key and delta stay stored and recall still sees it. brain/research/2026-12-09-silent-replay-step0-prereg.md.
+    silent: bool = False
 
 
 class Hippocampus:
