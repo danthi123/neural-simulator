@@ -126,6 +126,12 @@ FOREIGN_FRAME = "User:"
 FOREIGN_FILE = "foreign_cues.json"
 UNCOUPLED_ONSET_MIN = 2   # news onset: positions >= 2, the last token excluded
 MONITOR_OVERLAP = 0.75   # declared scaffold (reply_monitor): share of a draft's words found in one earlier text
+# Night-allocated synapse blocks (switch Brain(synapse_blocks="night"), default OFF; brain/SCAFFOLDS.md rows "night-allocated
+# synapse blocks" and "gain refill"; prereg brain/research/2026-12-09-silent-synapse-refill-step0-prereg.md). GAIN_LR: the
+# released gains' Adam lr, a host constant set once and never tuned. BLOCK_CAP: no block recycling, a 6th block raises.
+SYNAPSE_BLOCK_MODES = (None, "night")
+GAIN_LR = 1e-2
+BLOCK_CAP = 5
 
 
 def _sample_full(logits, temperature: float = 1.0) -> int:
@@ -179,6 +185,9 @@ class LiveCortex:
         p = self.plastic
         self._changed = p is not None and any(bool(b.detach().abs().sum() > 0) for d in (p.B_k, p.B_v)
                                                for b in d.values())
+        if p is not None and not self._changed and len(getattr(p, "blocks", ())):   # synapse blocks: a live block with a gain above 0
+            self._changed = any(not blk.held and any(bool((g.detach() > 0).any()) for g in blk.gains())
+                                for blk in p.blocks)
 
     @property
     def active(self) -> bool:
@@ -261,7 +270,7 @@ class Brain:
                  replay_release: str | None = None, sleep_trace: tuple | None = None,
                  uncoupled: str | None = None, sleep_hold: str | None = None, sleep_frame_bind: str | None = None,
                  recollection_boundary: str | None = None, owner_recall: str | None = None,
-                 reply_hold: str | None = None):
+                 reply_hold: str | None = None, synapse_blocks: str | None = None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -418,6 +427,17 @@ class Brain:
         _reply_hold_select_all = all cut dreams in U is for 0.1B tests only). Saved in meta.json; switching it in a home that
         already slept is refused (like keep_bank). Not with sleep_rehearse, near_miss, sleep_hold, uncoupled,
         sleep_frame_bind, replay_release or replay_priority. The night record is in last_reply_hold_record.
+        synapse_blocks: (switch, default OFF = None: Brain.sleep, the forward, the optimizer and cortex_adapters.pt
+        byte-identical) "night" = night-allocated synapse blocks (declared scaffold, brain/SCAFFOLDS.md; prereg
+        brain/research/2026-12-09-silent-synapse-refill-step0-prereg.md). At the end of every night the trainable factors
+        (A_k, B_k, A_v, B_v, every layer) are frozen into a FrozenBlock (plastic_cortex.py) with per-unit gains fixed at
+        1, and the trainable adapters restart from fresh factors (A from a torch.Generator seeded sleep_seed + sleeps after
+        the night, B = 0; no global RNG draw), so the waking output is unchanged. A released block's gains train on the
+        night's own loss at GAIN_LR (sleep.py, second Adam group, clamp [0, 1]); Brain itself never holds or releases a
+        block (that is the Step-0 runner's stand-in). BLOCK_CAP blocks at most (a night that would make one more raises
+        before replay). Saved in meta.json; a home that slept without it refuses it. Not with sleep_downscale (its budget
+        and PlasticCortex.adapter_norm read only the trainable adapters, never a block). sleep_trace's adapter_norm is
+        then the night's fresh adapters only.
         recall_skip_permanent: (switch, default OFF = False) a heard turn's recall never fetches a permanent episode (own
         name, friends' names): their indices go to recall's existing `exclude`, as the self-belief's do. Declared routing
         scaffold (SCAFFOLDS.md): stands in for a missing self/other tag in the store; under S_all the permanent self-name
@@ -498,6 +518,12 @@ class Brain:
         if downscale_when not in ("before", "end"):
             raise ValueError(f"downscale_when must be 'before' or 'end', not {downscale_when!r}")
         self.downscale_when = downscale_when
+        if synapse_blocks not in SYNAPSE_BLOCK_MODES:
+            raise ValueError(f"synapse_blocks must be None or 'night', not {synapse_blocks!r}")
+        self.synapse_blocks = self._synapse_blocks_arg = synapse_blocks
+        if synapse_blocks is not None and self.sleep_downscale is not None:
+            raise ValueError("synapse_blocks and sleep_downscale are separate conditions: the budget reads only the "
+                             "trainable adapters, so frozen blocks would escape it")
         self.key_bar = key_bar
         self.gain_mode = gain
         if episode not in ("tell", "lived", "lived_key"):
@@ -1157,6 +1183,9 @@ class Brain:
         if not self.hippocampus.episodes:
             return []
         plastic = self._plastic()
+        if self.synapse_blocks is not None and len(plastic.blocks) >= BLOCK_CAP:
+            raise RuntimeError(f"synapse_blocks: {len(plastic.blocks)} blocks = BLOCK_CAP; no block recycling (prereg "
+                               f"prerequisite (d) missing)")
         if self.sleep_downscale is not None and self.downscale_when == "before":   # M-scale: the cut before replay (no RNG)
             self._night_budget(plastic)
         now = clock.now()
@@ -1225,7 +1254,8 @@ class Brain:
             losses = replay_into_cortex(plastic, base, u_eps if u_kw else f_eps if f_kw else eps, generic, steps=n_steps,
                                         lr=self.sleep_cfg["lr"], kl_weight=self.sleep_cfg["kl_weight"],
                                         seed=self.sleep_seed + self.meta.get("sleeps", 0),
-                                        log=self.sleep_log, guard=guard, trace=trace, **u_kw, **h_kw, **f_kw, **r_kw)
+                                        log=self.sleep_log, guard=guard, trace=trace, **u_kw, **h_kw, **f_kw, **r_kw,
+                                        **({"gain_lr": GAIN_LR} if self.synapse_blocks is not None else {}))
         if r_kw:
             out = r_kw["reply_hold_out"]
             self.last_reply_hold_record = {**r_rec, "steps_n": n_steps, **out,
@@ -1274,6 +1304,9 @@ class Brain:
             self._night_budget(plastic)
         self.meta["sleeps"] = self.meta.get("sleeps", 0) + 1
         self.meta["last_sleep"] = clock.now()
+        if self.synapse_blocks == "night":   # the night's synapses become structure; fresh factors from their own generator
+            gen = torch.Generator().manual_seed(self.sleep_seed + self.meta["sleeps"])
+            plastic.freeze_block(gen, cap=BLOCK_CAP, label=f"night{self.meta['sleeps']}")
         self._adapters_dirty = True
         self.cortex.refresh()
         return losses
@@ -1843,12 +1876,19 @@ class Brain:
             meta["reply_hold"] = self._reply_hold
         else:
             meta.pop("reply_hold", None)
+        if self.synapse_blocks is not None:
+            meta["synapse_blocks"] = self.synapse_blocks
+        else:
+            meta.pop("synapse_blocks", None)
         self._write_json("meta.json", meta)
         p = self.cortex.plastic
         if p is not None and (self._adapters_dirty or not os.path.exists(os.path.join(self.home, ADAPTERS))):
             tmp = os.path.join(self.home, ADAPTERS + ".tmp")
-            torch.save({"rank": self.adapter_rank, "layers": p.layers,
-                        "adapters": {k: v.detach().cpu() for k, v in p.state_dict().items()}}, tmp)
+            blob = {"rank": self.adapter_rank, "layers": p.layers,
+                    "adapters": {k: v.detach().cpu() for k, v in p.state_dict().items()}}
+            if len(getattr(p, "blocks", ())):   # synapse blocks: their states (held / trainable / label) beside the state_dict
+                blob["blocks"] = p.blocks_state()
+            torch.save(blob, tmp)
             os.replace(tmp, os.path.join(self.home, ADAPTERS))
             self._adapters_dirty = False
 
@@ -1955,6 +1995,16 @@ class Brain:
             raise ValueError(f"resume: {self.home} slept {meta['sleeps']} night(s) with reply_hold={rh!r}; a life keeps one "
                              f"condition (reply_hold={self._reply_hold_arg!r} refused)")
         self._reply_hold = self._reply_hold_arg or rh
+        sb = meta.pop("synapse_blocks", None)
+        if sb not in SYNAPSE_BLOCK_MODES:
+            raise ValueError(f"synapse_blocks in {self.home}/meta.json must be 'night', not {sb!r}")
+        if self._synapse_blocks_arg is not None and sb is None and meta.get("sleeps", 0) > 0:
+            raise ValueError(f"resume: {self.home} slept {meta['sleeps']} night(s) without synapse_blocks; a life keeps one "
+                             f"condition (synapse_blocks={self._synapse_blocks_arg!r} refused)")
+        self.synapse_blocks = self._synapse_blocks_arg or sb
+        if self.synapse_blocks is not None and self.sleep_downscale is not None:
+            raise ValueError(f"{self.home} holds synapse blocks: not with sleep_downscale (the budget reads only the "
+                             f"trainable adapters)")
         if self._reply_hold is not None and (self.sleep_rehearse or self.near_miss or self._sleep_hold is not None
                                              or self._uncoupled is not None or self._frame_bind is not None
                                              or self.replay_release is not None or self._replay_priority is not None):
@@ -1996,6 +2046,10 @@ class Brain:
             self.adapter_rank = blob["rank"]
             p = self._plastic()
             dev = p.z["emb.weight"].device
+            if "blocks" in blob:   # synapse blocks: rebuild the empty blocks, then the state_dict fills them
+                if self.synapse_blocks is None:
+                    raise ValueError(f"{self.home} holds synapse blocks; open it with synapse_blocks='night'")
+                p.load_blocks_state(blob["blocks"])
             p.load_state_dict({k: v.to(dev) for k, v in blob["adapters"].items()})
             self.cortex.refresh()
         return True

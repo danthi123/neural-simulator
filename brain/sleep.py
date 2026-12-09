@@ -326,7 +326,7 @@ def _reply_hold_prepare(c, rh):
 def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weight=1.0, seed=0, log=None, guard=(),
           guard_weight=None, trace=None, uncoupled=None, uncoupled_weight=1.0, uncoupled_out=None, uncoupled_foreign=None,
           hold=None, hold_out=None, frame_bind=None, frame_bind_weight=1.0, frame_bind_out=None, reply_hold=None,
-          reply_hold_out=None):
+          reply_hold_out=None, gain_lr=None):
     """episodes: list of (text, strength). generic: ordinary conversation texts. guard (default empty = off): extra
     texts held to the pretrained cortex by a SECOND KL term each step (the near-miss guard, brain/near_miss.py), weight
     guard_weight (None = kl_weight). With no guard the loop is unchanged. A guard item may be a (prefix, reply) pair:
@@ -339,6 +339,8 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
     trace (default None = off, the loop unchanged): (at, fn, out). Before the update of every step k in `at`, and once
     after the last step (k = steps), out["points"] gets {"step": k, **fn()}; fn must be read-only and draw no RNG.
     out["upd"] gets the L2 norm of every step's parameter change (a measurement only: brain/research/2026-12-02-night-trace.md).
+    If out already holds a "draws" list, every step's replay draw pair (episode index, keep index) is appended to it
+    (the SSR-2x2 observed draw record; nothing drawn or updated).
     uncoupled (default None = off, the loop byte-identical: brain/research/2026-12-03-uncoupled-reactivation.md): "store" or
     "free". Episodes are then (text, strength, onset) triples (onset = the token index of the telling's news onset, or None;
     a 2-tuple = no onset). Each step adds one uncoupled reactivation of the replayed episode i: a hinge
@@ -376,11 +378,24 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
     adapters off for "sham"), and kl_weight * the hold (_reply_hold_term) added to the loss. Its own RNG: Random(s) for
     the draws, np and torch forked and seeded s + step for the sample, so the replay, keep and guard draws are unchanged.
     reply_hold_out (a dict) receives the D reads and every step's record. Not combinable with uncoupled, frame_bind or hold.
+    gain_lr (Brain(synapse_blocks="night"), brain/SCAFFOLDS.md "gain refill"): with no trainable block gain (always when
+    the switch is off) the optimizer is the single-group Adam, unchanged. With trainable gains (a released FrozenBlock)
+    Adam has two groups, the adapters at lr and the gains at gain_lr (required then), and every gain is clamped to [0, 1]
+    under no_grad after every step. No RNG is drawn.
     Returns the per-step losses."""
     rng = random.Random(seed)
     torch.manual_seed(seed)
     c = plastic.cortex
-    opt = torch.optim.Adam([p for p in plastic.parameters() if p.requires_grad], lr=lr)
+    blocks = getattr(plastic, "blocks", None)
+    gains = [g for b in blocks for g in b.gains() if g.requires_grad] if blocks is not None and len(blocks) else []
+    if not gains:
+        opt = torch.optim.Adam([p for p in plastic.parameters() if p.requires_grad], lr=lr)
+    else:   # synapse blocks with a released block: adapters at lr, gains at gain_lr, clamp after every step
+        if gain_lr is None:
+            raise ValueError("trainable block gains need gain_lr (Brain passes GAIN_LR)")
+        gid = {id(g) for g in gains}
+        opt = torch.optim.Adam([{"params": [p for p in plastic.parameters() if p.requires_grad and id(p) not in gid],
+                                 "lr": lr}, {"params": gains, "lr": gain_lr}], lr=lr)
     weights = [max(e[1], 1e-3) for e in episodes]
     gen_ids = [_ids(c, g if isinstance(g, str) else g[0]) for g in generic]
     gen_pos = [None if isinstance(g, str) else list(g[1]) for g in generic]
@@ -411,6 +426,7 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
         t_out.setdefault("points", [])
         t_out.setdefault("upd", [])
         t_params = [p for p in plastic.parameters() if p.requires_grad]
+        t_draws = t_out.get("draws") if isinstance(t_out.get("draws"), list) else None   # opt-in: a "draws" list in out
     grng = random.Random(seed + 7919)
     if hold is not None:
         if not hold:
@@ -518,6 +534,8 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
         else:
             replay = F.cross_entropy(logits[:-1], torch.tensor(ids[1:], device=logits.device))
         j = rng.randrange(len(gen_ids))
+        if trace is not None and t_draws is not None:   # the actual draw pair (a measurement: no RNG, no update)
+            t_draws.append((i_ep, j))
         g_logits, _ = plastic(gen_ids[j], base_state)
         if gen_pos[j] is None:
             keep = F.kl_div(F.log_softmax(g_logits, -1), ref[j], log_target=True, reduction="batchmean")
@@ -569,6 +587,10 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
         if trace is not None:
             t_before = [q.detach().clone() for q in t_params]
         opt.step()
+        if gains:
+            with torch.no_grad():
+                for g in gains:
+                    g.clamp_(0.0, 1.0)
         if trace is not None:
             with torch.no_grad():
                 t_out["upd"].append(float(sum(((q - b0).float() ** 2).sum() for q, b0 in zip(t_params, t_before)) ** 0.5))

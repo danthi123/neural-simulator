@@ -11,8 +11,60 @@ during sleep only; what is replayed and how often is the hippocampus's job (brai
 """
 from __future__ import annotations
 
+import hashlib
+
 import torch
 import torch.nn.functional as F
+
+FACTORS = ("A_k", "B_k", "A_v", "B_v")
+
+
+class FrozenBlock(torch.nn.Module):
+    """Night-allocated synapse block (Brain(synapse_blocks="night"), declared scaffold, brain/SCAFFOLDS.md): the
+    trainable factors of one night frozen as structure (buffers A_k, B_k, A_v, B_v per layer, never trained again) and
+    one expression gain per rank unit, path and layer (Parameters gk[l], gv[l], shape (rank,), in [0, 1]).
+    States: fixed (gain held at its value, not trainable; a new block is fixed at 1), held (gain 0, not trainable,
+    skipped in the forward pass: exactly the same as no block), released (gains trainable by the night's own loss).
+    Buffer names are "<factor>_<layer>"; label is a free tag (e.g. "night1", "donor")."""
+
+    def __init__(self, layers, shapes: dict, rank: int, device, dtype, label: str = ""):
+        super().__init__()
+        self.layers = [str(i) for i in layers]
+        for s in self.layers:
+            for f in FACTORS:
+                self.register_buffer(f"{f}_{s}", torch.zeros(shapes[f], device=device, dtype=dtype))
+        self.gk = torch.nn.ParameterDict({s: torch.nn.Parameter(torch.ones(rank, device=device, dtype=dtype),
+                                                                requires_grad=False) for s in self.layers})
+        self.gv = torch.nn.ParameterDict({s: torch.nn.Parameter(torch.ones(rank, device=device, dtype=dtype),
+                                                                requires_grad=False) for s in self.layers})
+        self.held = False
+        self.label = label
+
+    def factor(self, f: str, s: str) -> torch.Tensor:
+        return getattr(self, f"{f}_{s}")
+
+    def gains(self) -> list:
+        return [self.gk[s] for s in self.layers] + [self.gv[s] for s in self.layers]
+
+    @property
+    def trainable(self) -> bool:
+        return any(g.requires_grad for g in self.gains())
+
+    def all_zero(self) -> bool:
+        with torch.no_grad():
+            return not bool(torch.cat([g.detach().reshape(-1) for g in self.gains()]).ne(0).any())
+
+    def factor_sha(self) -> str:
+        """sha256 over every factor buffer (layer order, then A_k, B_k, A_v, B_v), float32 bytes on the CPU."""
+        h = hashlib.sha256()
+        for s in self.layers:
+            for f in FACTORS:
+                h.update(self.factor(f, s).detach().float().cpu().contiguous().numpy().tobytes())
+        return h.hexdigest()
+
+    def state(self) -> dict:
+        """The non-tensor state saved beside the state_dict."""
+        return {"held": self.held, "trainable": self.trainable, "label": self.label}
 
 
 class PlasticCortex(torch.nn.Module):
@@ -20,6 +72,7 @@ class PlasticCortex(torch.nn.Module):
     # each layer, r the receptance query (T, H, N) the time-mix reads its matrix state with (state @ r[t]) for every
     # token read. Read-only instrument for brain/experiments/resonant_engram.py (RSE prereg 2026-12-03).
     r_tap = None
+    _live = None   # the forward's live blocks, set for one forward call (None = compute in _cmix)
 
     def __init__(self, cortex, rank: int = 8, layers=None, dtype=torch.float32):
         super().__init__()
@@ -37,6 +90,10 @@ class PlasticCortex(torch.nn.Module):
             self.B_k[str(i)] = torch.nn.Parameter(torch.zeros(rank, hidden, device=dev, dtype=dtype))
             self.A_v[str(i)] = torch.nn.Parameter(torch.randn(hidden, rank, device=dev, dtype=dtype) / hidden ** 0.5)
             self.B_v[str(i)] = torch.nn.Parameter(torch.zeros(rank, self.C, device=dev, dtype=dtype))
+        self.rank, self.hidden = rank, hidden
+        # Night-allocated synapse blocks (FrozenBlock; Brain(synapse_blocks="night"), default OFF): empty = no state_dict
+        # key, no parameter, and the forward is the two lines of _cmix verbatim.
+        self.blocks = torch.nn.ModuleList()
         self.enabled = True  # lesion switch: False = the pretrained cortex alone
         # Source tag (switch, default OFF = None; brain/research/2026-11-26-source-tag-prereg-DRAFT.md): a vector added
         # to the residual after block tag_layer on the tokens the host's channel marks as heard from the user (a
@@ -95,12 +152,37 @@ class PlasticCortex(torch.nn.Module):
         K, V = self.z[f + "key.weight"], self.z[f + "value.weight"]
         s = str(i)
         if self.enabled and s in self.A_k:
-            h = torch.relu(k_in @ K + (k_in @ self.A_k[s]) @ self.B_k[s]) ** 2
-            return h @ V + (h @ self.A_v[s]) @ self.B_v[s], x[-1, :]
+            live = (self._live if self._live is not None else self._live_blocks()) if len(self.blocks) else ()
+            if not live:
+                h = torch.relu(k_in @ K + (k_in @ self.A_k[s]) @ self.B_k[s]) ** 2
+                return h @ V + (h @ self.A_v[s]) @ self.B_v[s], x[-1, :]
+            # synapse blocks: the same two terms, then one separate low-rank term per live block (gain per rank unit)
+            pre = k_in @ K + (k_in @ self.A_k[s]) @ self.B_k[s]
+            for b in live:
+                pre = pre + ((k_in @ b.factor("A_k", s)) * b.gk[s]) @ b.factor("B_k", s)
+            h = torch.relu(pre) ** 2
+            out = h @ V + (h @ self.A_v[s]) @ self.B_v[s]
+            for b in live:
+                out = out + ((h @ b.factor("A_v", s)) * b.gv[s]) @ b.factor("B_v", s)
+            return out, x[-1, :]
         return (torch.relu(k_in @ K) ** 2) @ V, x[-1, :]
+
+    def _live_blocks(self) -> list:
+        """The blocks the forward runs: not held, and (under no_grad) not all gains exactly 0. Skipping is exact."""
+        grad = torch.is_grad_enabled()
+        return [b for b in self.blocks if not b.held and (grad or not b.all_zero())]
 
     def forward(self, tokens, state=None):
         """Logits for every position (T, vocab) and the new state. Gradients flow into the adapters only."""
+        if len(self.blocks):
+            self._live = self._live_blocks() if self.enabled else []
+            try:
+                return self._forward(tokens, state)
+            finally:
+                self._live = None
+        return self._forward(tokens, state)
+
+    def _forward(self, tokens, state=None):
         z = self.z
         state = [s.clone() for s in (state if state is not None else self.zero_state())]
         x = z["emb.weight"][tokens]
@@ -125,6 +207,8 @@ class PlasticCortex(torch.nn.Module):
         return x @ z["head.weight"], state
 
     def adapter_norm(self) -> float:
+        """sum over layers of ||A_k B_k|| + ||A_v B_v||: the trainable adapters only (a FrozenBlock is never counted;
+        Brain refuses sleep_downscale with synapse_blocks)."""
         with torch.no_grad():
             return float(sum((self.A_k[s] @ self.B_k[s]).norm() + (self.A_v[s] @ self.B_v[s]).norm()
                              for s in self.A_k))
@@ -151,3 +235,122 @@ class PlasticCortex(torch.nn.Module):
             a = sum(float((self.A_k[s] ** 2).sum() + (self.A_v[s] ** 2).sum()) for s in self.A_k) ** 0.5
             b = sum(float((self.B_k[s] ** 2).sum() + (self.B_v[s] ** 2).sum()) for s in self.A_k) ** 0.5
         return a, b
+
+    # ---------------------------------------------------------------- night-allocated synapse blocks (default OFF)
+    def _shapes(self) -> dict:
+        return {"A_k": (self.C, self.rank), "B_k": (self.rank, self.hidden), "A_v": (self.hidden, self.rank),
+                "B_v": (self.rank, self.C)}
+
+    def _new_block(self, label: str = "") -> FrozenBlock:
+        dev, dt = self.z["emb.weight"].device, self.A_k[str(self.layers[0])].dtype
+        return FrozenBlock(self.layers, self._shapes(), self.rank, dev, dt, label)
+
+    def freeze_block(self, generator: torch.Generator, cap: int | None = None, label: str = "") -> int:
+        """Freeze the trainable factors (every layer) into a new block at gain 1 (fixed), then give the trainable
+        adapters fresh factors: A from `generator` (CPU, the init's scale), B = 0, so the output is unchanged. No global
+        RNG draw. -> the new block's index. cap: a block beyond it raises."""
+        if cap is not None and len(self.blocks) >= cap:
+            raise RuntimeError(f"synapse blocks: cap {cap} reached; no block recycling (prerequisite (d) missing)")
+        blk = self._new_block(label)
+        with torch.no_grad():
+            for s in blk.layers:
+                for f in FACTORS:
+                    blk.factor(f, s).copy_(getattr(self, f)[s].detach())
+            for s in blk.layers:
+                a_k = torch.randn(self.C, self.rank, generator=generator, dtype=torch.float32) / self.C ** 0.5
+                a_v = torch.randn(self.hidden, self.rank, generator=generator, dtype=torch.float32) / self.hidden ** 0.5
+                self.A_k[s].copy_(a_k.to(self.A_k[s].device, self.A_k[s].dtype))
+                self.B_k[s].zero_()
+                self.A_v[s].copy_(a_v.to(self.A_v[s].device, self.A_v[s].dtype))
+                self.B_v[s].zero_()
+        self.blocks.append(blk)
+        return len(self.blocks) - 1
+
+    def hold_block(self, k: int):
+        """Gain 0, not trainable, skipped in the forward pass (the Step-0 forgetting stand-in)."""
+        b = self.blocks[k]
+        with torch.no_grad():
+            for g in b.gains():
+                g.zero_()
+                g.requires_grad_(False)
+        b.held = True
+
+    def release_block(self, k: int):
+        """Gains become trainable by the night's own loss, starting from their current values (0 after a hold)."""
+        b = self.blocks[k]
+        b.held = False
+        for g in b.gains():
+            g.requires_grad_(True)
+
+    def fix_block(self, k: int, value: float | None = None):
+        """Gains fixed (not trainable), optionally set to `value` (oracle gain-forcing: value 1.0, eval only)."""
+        b = self.blocks[k]
+        b.held = False
+        with torch.no_grad():
+            for g in b.gains():
+                if value is not None:
+                    g.fill_(value)
+                g.requires_grad_(False)
+
+    def remove_block(self, k: int):
+        del self.blocks[k]
+
+    def block_factors(self, k: int) -> dict:
+        """{factor: {layer: tensor (CPU clone)}} of block k (the donor export)."""
+        b = self.blocks[k]
+        return {f: {s: b.factor(f, s).detach().cpu().clone() for s in b.layers} for f in FACTORS}
+
+    def replace_block_factors(self, k: int, other, norm_match: bool = True) -> dict:
+        """Replace block k's factors with `other` (a FrozenBlock or a block_factors dict). norm_match: per layer and
+        path, the donor's B is rescaled so ||A B||_F equals block k's own value before the swap. Gains untouched.
+        -> {"k": {layer: scale}, "v": {...}} (1.0 without norm_match)."""
+        b = self.blocks[k]
+        src = other if isinstance(other, dict) else {f: {s: other.factor(f, s) for s in other.layers} for f in FACTORS}
+        scales = {"k": {}, "v": {}}
+        with torch.no_grad():
+            for s in b.layers:
+                for path in ("k", "v"):
+                    A, B = src[f"A_{path}"][s].to(b.factor(f"A_{path}", s)), src[f"B_{path}"][s].to(b.factor(f"B_{path}", s))
+                    r = 1.0
+                    if norm_match:
+                        want = float((b.factor(f"A_{path}", s) @ b.factor(f"B_{path}", s)).norm())
+                        have = float((A @ B).norm())
+                        if have == 0.0:
+                            raise ValueError(f"replace_block_factors: donor layer {s} path {path} has ||A B|| = 0")
+                        r = want / have
+                    b.factor(f"A_{path}", s).copy_(A)
+                    b.factor(f"B_{path}", s).copy_(B * r)
+                    scales[path][s] = r
+        return scales
+
+    def blocks_state(self) -> list:
+        return [b.state() for b in self.blocks]
+
+    def load_blocks_state(self, states: list):
+        """Rebuild empty blocks for a saved list (before load_state_dict fills factors and gains)."""
+        self.blocks = torch.nn.ModuleList()
+        for st in states:
+            blk = self._new_block(st.get("label", ""))
+            blk.held = bool(st["held"])
+            for g in blk.gains():
+                g.requires_grad_(bool(st["trainable"]))
+            self.blocks.append(blk)
+
+    def blocks_report(self) -> list:
+        """Per block: state, factor sha, gains (mean/min/max over everything and per layer and path) and ||A B||_F per
+        layer and path. Read-only, no RNG."""
+        out = []
+        with torch.no_grad():
+            for i, b in enumerate(self.blocks):
+                allg = torch.cat([g.detach().float().reshape(-1) for g in b.gains()])
+                per = {s: {"k": [round(float(b.gk[s].mean()), 6), round(float(b.gk[s].min()), 6),
+                                 round(float(b.gk[s].max()), 6)],
+                           "v": [round(float(b.gv[s].mean()), 6), round(float(b.gv[s].min()), 6),
+                                 round(float(b.gv[s].max()), 6)]} for s in b.layers}
+                norms = {s: {"k": round(float((b.factor("A_k", s) @ b.factor("B_k", s)).norm()), 6),
+                             "v": round(float((b.factor("A_v", s) @ b.factor("B_v", s)).norm()), 6)} for s in b.layers}
+                out.append({"index": i, **b.state(), "factor_sha": b.factor_sha(),
+                            "gain_mean": float(allg.mean()), "gain_min": float(allg.min()), "gain_max": float(allg.max()),
+                            "gain_per_layer": per, "norm_per_layer": norms,
+                            "norm_total": round(sum(v["k"] + v["v"] for v in norms.values()), 6)})
+        return out
