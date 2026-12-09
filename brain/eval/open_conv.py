@@ -14,7 +14,10 @@ reply names any told key; every other turn (greetings included) is an INTRUSION 
 the turn does not, and a NEEDLESS RECALL when the hippocampus returned an episode. Arms: intact, hippocampus off.
 No single score: the numbers are reported side by side, and the transcript is written in full to be read.
 
-  python -m brain.eval.open_conv --model 1.5b --device cuda --seed 42 --out <md> [--homes <dir>]
+  python -m brain.eval.open_conv --model 1.5b --device cuda --seed 42 --out <md> [--homes <dir>] [--reply-hold sirh|sham|unsel]
+
+With --reply-hold, every night's Brain.last_reply_hold_record is written to <out>.reply_hold.json (a list, one entry per
+night, with the arm); with the switch off no such file is written and the transcript and rows are unchanged.
 """
 from __future__ import annotations
 
@@ -33,6 +36,7 @@ from brain.brain import Brain
 from brain.cortex import Cortex, resolve_model
 from brain.eval.open_conv_bank import FACTS, GREET_1, GREET_2, OPEN_TURNS
 from brain.experiments.strict_scorer import correct_answer
+from brain.eval.weekly import NIGHTS, _note, write_nights
 
 
 def build(seed: int):
@@ -133,6 +137,9 @@ def main(argv=None, cortex: Cortex | None = None):
     ap.add_argument("--reply-monitor", type=int, default=0, help="Brain(reply_monitor=N) (switch, default OFF = 0)")
     ap.add_argument("--key", default=None, help="Brain(key=...), e.g. S_all (default: the Brain default, S0)")
     ap.add_argument("--key-bar", default="default", help="Brain(key_bar=...): default | size | slept")
+    ap.add_argument("--reply-hold", choices=("sirh", "sham", "unsel"), default=None,
+                    help="switch (default OFF): Brain(reply_hold=...), the SIRH reply-position hold in the night "
+                         "(brain/research/2026-12-08-blurting-lever-prereg.md); 1.5B only. Unset = byte-identical")
     ap.add_argument("--teacher-night", action="store_true",
                     help="Brain(near_miss=4, near_miss_frame='F', teacher_context=True): the teacher night "
                          "(brain/research/2026-11-17-teacher-night-context-1.5b.md; switch, default OFF)")
@@ -145,7 +152,9 @@ def main(argv=None, cortex: Cortex | None = None):
           **({"sleep_rehearse": "reply"} if a.rehearse_reply else {}),
           **({"habituation": a.habituation} if a.habituation else {}),
           **({"reply_monitor": a.reply_monitor} if a.reply_monitor else {}),
-          **({"key": a.key, "key_bar": a.key_bar} if a.key else {})}
+          **({"key": a.key, "key_bar": a.key_bar} if a.key else {}),
+          **({"reply_hold": a.reply_hold} if a.reply_hold else {})}
+    NIGHTS.clear()
     if a.teacher_night:
         # test hygiene (as mixed_day_probe.names_eval_topic): a cue the cortex writes about this run's never-told
         # topics is dropped, so day-2 never-told answers measure transfer, not a guarded question
@@ -161,13 +170,13 @@ def main(argv=None, cortex: Cortex | None = None):
     os.makedirs(root, exist_ok=True)
     lines = [f"# Open conversation, seed {a.seed}",
              f"\n_cortex: {getattr(cortex, 'model_name', None)}; device: {a.device}; host: {socket.gethostname()};"
-             f" Brain defaults{' + sleep_rehearse' if a.sleep_rehearse else ''}{' + sleep_rehearse=reply' if a.rehearse_reply else ''}{f' + habituation {a.habituation}' if a.habituation else ''}{f' + reply_monitor {a.reply_monitor}' if a.reply_monitor else ''}{' + teacher night' if a.teacher_night else ''}{f' + key {a.key} bar {a.key_bar}' if a.key else ''}; facts told: {', '.join(f[3][0] for f in told)}_", "\n## day 1\n"]
+             f" Brain defaults{' + sleep_rehearse' if a.sleep_rehearse else ''}{' + sleep_rehearse=reply' if a.rehearse_reply else ''}{f' + habituation {a.habituation}' if a.habituation else ''}{f' + reply_monitor {a.reply_monitor}' if a.reply_monitor else ''}{' + teacher night' if a.teacher_night else ''}{f' + key {a.key} bar {a.key_bar}' if a.key else ''}{f' + reply_hold {a.reply_hold}' if a.reply_hold else ''}; facts told: {', '.join(f[3][0] for f in told)}_", "\n## day 1\n"]
     rows = []
-    live(Brain(intact, cortex=cortex, **kw), day1, told, lines, rows, "both", 1)
-    Brain(intact, cortex=cortex, **kw).save()     # restart = the one night
+    live(_note(Brain(intact, cortex=cortex, **kw), "day 1"), day1, told, lines, rows, "both", 1)
+    _note(Brain(intact, cortex=cortex, **kw), "night").save()     # restart = the one night
     shutil.copytree(intact, off)
     for arm, home, lesion in (("intact", intact, False), ("hippocampus off", off, True)):
-        b = Brain(home, cortex=cortex, **kw)
+        b = _note(Brain(home, cortex=cortex, **kw), f"day 2, {arm}")
         assert b.meta["sleeps"] >= 1 and not b.pending()
         b.set_lesions(hippocampus_off=lesion)
         lines.append(f"\n## day 2, {arm}\n")
@@ -188,7 +197,9 @@ def main(argv=None, cortex: Cortex | None = None):
         fh.write("\n".join(lines) + "\n")
     with open(a.out + ".rows.json", "w") as fh:
         json.dump({"seed": a.seed, "host": socket.gethostname(), "model": getattr(cortex, "model_name", None),
+                   **({"reply_hold": a.reply_hold} if a.reply_hold else {}),
                    "told": [f[0] for f in told], "summary": s, "rows": rows}, fh, indent=1)
+    write_nights(a.out)
     print("\n".join(lines[-3:]))
 
 

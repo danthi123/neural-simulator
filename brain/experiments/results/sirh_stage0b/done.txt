@@ -1,0 +1,26 @@
+session1.json rc 0
+night_OFF-310.json rc 0
+night_OFF-311.json rc 0
+night_OFF-312.json rc 0
+night_SIRH-310.json rc 0
+night_SIRH-311.json rc 0
+night_SHAM-310.json rc 0
+night_UNSEL-310.json rc 0
+night_SHAM_ONPOL-310.json rc 0
+s2_OFF-310.json rc 0
+s2_OFF-311.json rc 0
+s2_OFF-312.json rc 0
+s2_SIRH-310.json rc 0
+s2_SIRH-311.json rc 0
+s2_SHAM-310.json rc 0
+s2_UNSEL-310.json rc 0
+s2_SHAM_ONPOL-310.json rc 0
+m_OFF-310.json rc 0
+m_OFF-311.json rc 0
+m_OFF-312.json rc 0
+m_SIRH-310.json rc 0
+m_SIRH-311.json rc 0
+m_SHAM-310.json rc 0
+m_UNSEL-310.json rc 0
+m_SHAM_ONPOL-310.json rc 0
+ALL failed=0

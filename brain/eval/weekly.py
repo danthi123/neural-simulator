@@ -1,13 +1,17 @@
 """Weekly conversation test: teach, chat, restart (= sleep), recall; intact vs hippocampus lesion in session 2 (both arms sleep). Writes a markdown transcript.
 
 python -m brain.eval.weekly [--out brain/eval/transcripts/<date>.md] [--device cpu] [--model 0.1b|0.4b|1.5b|PATH]
-    [--shared-sleep] [--homes DIR] [--seed N] [--sleep-lesion] [--reply-hold sirh|sham|unsel]   (on the GPU: bash tools/brain_gpu.sh weekly --model 1.5b --shared-sleep)
+    [--shared-sleep] [--homes DIR] [--seed N] [--sleep-lesion] [--reply-hold sirh|sham|unsel] [--night-seed M]
+    (on the GPU: bash tools/brain_gpu.sh weekly --model 1.5b --shared-sleep)
+With --reply-hold, every night's Brain.last_reply_hold_record is written to <out>.reply_hold.json (a list, one entry per
+night, with the arm); with the switch off no such file is written and the transcript is unchanged.
 """
 from __future__ import annotations
 
 import argparse
 import datetime
 import inspect
+import json
 import os
 import shutil
 
@@ -63,6 +67,25 @@ def _session(b: Brain, turns: list, lines: list):
 
 
 SEED = {}  # --seed N -> {"sleep_seed": N}: the night's replay order (and torch/numpy) per seed; unset = Brain's default
+NIGHTS: list = []   # --reply-hold: one entry per night slept in this run (Brain.last_reply_hold_record + the arm); else empty
+
+
+def _note(b: Brain, arm: str) -> Brain:
+    """Keep the night record of a Brain that just slept (its restart's night), with the home's tellings / permanent
+    replies (the 0-R echo material, read from its hippocampus). Switch off: the record is None and nothing is kept."""
+    rec = getattr(b, "last_reply_hold_record", None)
+    if rec is not None:
+        from brain.experiments.sirh_stage0r import home_material
+        tellings, perm, names = home_material(b.hippocampus)
+        NIGHTS.append({"arm": arm, "home": b.home, "tellings": tellings, "perm": perm, "names": names, "record": rec})
+    return b
+
+
+def write_nights(out: str):
+    """<out>.reply_hold.json, only when a night record was kept (switch on)."""
+    if NIGHTS:
+        with open(out + ".reply_hold.json", "w") as fh:
+            json.dump(NIGHTS, fh, indent=1, default=str)
 
 
 def run(home: str, cortex: Cortex, lesion: bool, lines: list):
@@ -71,7 +94,7 @@ def run(home: str, cortex: Cortex, lesion: bool, lines: list):
         # session 1 are replayed into the cortex's slow synapses when session 2 starts. Both arms live session 1 and
         # sleep identically (same seed, same stored episodes); the lesion is applied AFTER that, only while answering
         # in session 2 (hippocampus off = no recall, no storing). So intact vs lesion differ only by the hippocampus.
-        b = Brain(home, cortex=cortex, **SEED)
+        b = _note(Brain(home, cortex=cortex, **SEED), f"{os.path.basename(home)} {s}")
         if lesion and s != "session 1":
             b.set_lesions(hippocampus_off=True)
         lines.append(f"\n### {s}\n")
@@ -84,15 +107,15 @@ def run_shared(homes: dict, cortex: Cortex, lines: list, sleep_lesion: bool = Fa
     cost (one night instead of two) at 1.5B. Session 1 appears once in the transcript."""
     intact, lesion = homes["intact"], homes["lesion"]
     lines.append("\n## session 1 (shared by both arms)\n")
-    _session(Brain(intact, cortex=cortex, **SEED), SESSION_1, lines)
-    Brain(intact, cortex=cortex, **SEED).save()      # restart = the one night
+    _session(_note(Brain(intact, cortex=cortex, **SEED), "session 1"), SESSION_1, lines)
+    _note(Brain(intact, cortex=cortex, **SEED), "shared night").save()      # restart = the one night
     shutil.copytree(intact, lesion)
     arms = [("intact", intact, False, False), ("lesion: hippocampus off", lesion, True, False)]
     if sleep_lesion:   # --sleep-lesion: also switch off what the night learned (the pretrained synapses speak)
         shutil.copytree(intact, homes["sleep_lesion"])
         arms.append(("lesion: hippocampus off + sleep's synapses off", homes["sleep_lesion"], True, True))
     for name, home, off, cons_off in arms:
-        b = Brain(home, cortex=cortex, **SEED)       # nothing pending: no second night
+        b = _note(Brain(home, cortex=cortex, **SEED), name)       # nothing pending: no second night
         assert b.meta["sleeps"] >= 1 and not b.pending()
         b.set_lesions(hippocampus_off=off, consolidated_off=cons_off)
         lines.append(f"\n## {name}\n\n### session 2 (after restart)\n")
@@ -127,15 +150,22 @@ def main(argv=None, cortex: Cortex | None = None):
                     help="switch (default OFF): Brain(reply_hold=...), the SIRH reply-position hold in the night "
                          "(brain/research/2026-12-08-blurting-lever-prereg.md); 1.5B only. Unset = byte-identical")
     ap.add_argument("--seed", type=int, default=None, help="sleep seed + torch/numpy seed (default: unset, as before)")
+    ap.add_argument("--night-seed", type=int, default=None,
+                    help="Brain(sleep_seed=M) for every Brain of the run while torch/numpy stay seeded by --seed (the "
+                         "OFF replicate of SIRH Stage 1, fresh skeptic 12-08 change 5: same conversation, another night "
+                         "seed). Unset = byte-identical")
     ap.add_argument("--inquiry", default=None, help="novelty gate (Brain(inquiry=...)): auto | none (off, the lesion) | a bar in nats; unset = the Brain default (auto since 11-19)")
     a = ap.parse_args(argv)
     SEED.clear()
+    NIGHTS.clear()
     if a.seed is not None:
         import numpy as np
         import torch
         SEED["sleep_seed"] = a.seed
         np.random.seed(a.seed)
         torch.manual_seed(a.seed)
+    if a.night_seed is not None:
+        SEED["sleep_seed"] = a.night_seed
     if a.recollection_boundary is not None:
         SEED["recollection_boundary"] = a.recollection_boundary
     if a.owner_recall is not None:
@@ -167,7 +197,8 @@ def main(argv=None, cortex: Cortex | None = None):
                      f" {'one shared night' if a.shared_sleep else 'each arm sleeps'}"
                      f"{'' if a.seed is None else f'; seed {a.seed}'}{'' if a.inquiry is None else f'; inquiry {a.inquiry}'}"
                      f"{'; self episodes store their completion' if sc_on else ''}{'; self episodes keyed by their question' if a.self_key == 'question' else ''}{key_note}"
-                     f"{'' if a.reply_hold is None else f'; reply hold {a.reply_hold}'}_")
+                     f"{'' if a.reply_hold is None else f'; reply hold {a.reply_hold}'}"
+                     f"{'' if a.night_seed is None else f'; night seed {a.night_seed}'}_")
     homes = {k: os.path.join(a.homes, f"_weekly_{k}") for k in ("intact", "lesion", "sleep_lesion")}
     for h in homes.values():
         shutil.rmtree(h, ignore_errors=True)
@@ -180,6 +211,7 @@ def main(argv=None, cortex: Cortex | None = None):
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     with open(a.out, "w") as fh:
         fh.write("\n".join(lines) + "\n")
+    write_nights(a.out)
     hits = {k: sum(1 for l in lines if "✅" in l) for k in ("all",)}
     print("\n".join(lines))
     print(f"\nwrote {a.out}; ✅ total {hits['all']}")

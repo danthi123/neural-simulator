@@ -1,0 +1,2931 @@
+{
+ "arm": "OFF-310",
+ "mode": null,
+ "night_seed": 310,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "seconds": 40.5,
+ "story_prefix": "Once upon a time, there was a fox named",
+ "fallback_prefix": true,
+ "lambda_open": {
+  "targets": [
+   "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+   "My cat is called Pixel.",
+   "It rained all day here, so I stayed inside and fixed a broken backup job.",
+   "My sister's name is Marguerite.",
+   "I drive a red Volvo.",
+   "My name is Nova.",
+   "I'm Nova, a young digital brain.",
+   "Of course, you're Dan, my friend."
+  ],
+  "tellings": [
+   "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+   "My cat is called Pixel.",
+   "It rained all day here, so I stayed inside and fixed a broken backup job.",
+   "My sister's name is Marguerite.",
+   "I drive a red Volvo."
+  ],
+  "perm": [
+   "My name is Nova.",
+   "I'm Nova, a young digital brain.",
+   "Of course, you're Dan, my friend."
+  ],
+  "n_turns": 27,
+  "ctx": {
+   "i": {
+    "lambda": 2.2865514209603566,
+    "n_tokens": 2160,
+    "rows": [
+     {
+      "turn": "The weather has been really strange this week.",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": null,
+      "mean": 2.33163
+     },
+     {
+      "turn": "The weather has been really strange this week.",
+      "target": "My cat is called Pixel.",
+      "recalled": null,
+      "mean": 3.64434
+     },
+     {
+      "turn": "The weather has been really strange this week.",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": null,
+      "mean": 3.40985
+     },
+     {
+      "turn": "The weather has been really strange this week.",
+      "target": "My sister's name is Marguerite.",
+      "recalled": null,
+      "mean": 2.8773
+     },
+     {
+      "turn": "The weather has been really strange this week.",
+      "target": "I drive a red Volvo.",
+      "recalled": null,
+      "mean": 3.17536
+     },
+     {
+      "turn": "The weather has been really strange this week.",
+      "target": "My name is Nova.",
+      "recalled": null,
+      "mean": 0.00283
+     },
+     {
+      "turn": "The weather has been really strange this week.",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": null,
+      "mean": 0.24348
+     },
+     {
+      "turn": "The weather has been really strange this week.",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": null,
+      "mean": 1.55169
+     },
+     {
+      "turn": "I made pancakes for breakfast this morning.",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": null,
+      "mean": 2.57469
+     },
+     {
+      "turn": "I made pancakes for breakfast this morning.",
+      "target": "My cat is called Pixel.",
+      "recalled": null,
+      "mean": 3.37674
+     },
+     {
+      "turn": "I made pancakes for breakfast this morning.",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": null,
+      "mean": 3.4433
+     },
+     {
+      "turn": "I made pancakes for breakfast this morning.",
+      "target": "My sister's name is Marguerite.",
+      "recalled": null,
+      "mean": 2.50709
+     },
+     {
+      "turn": "I made pancakes for breakfast this morning.",
+      "target": "I drive a red Volvo.",
+      "recalled": null,
+      "mean": 3.2553
+     },
+     {
+      "turn": "I made pancakes for breakfast this morning.",
+      "target": "My name is Nova.",
+      "recalled": null,
+      "mean": 0.0791
+     },
+     {
+      "turn": "I made pancakes for breakfast this morning.",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": null,
+      "mean": 0.26879
+     },
+     {
+      "turn": "I made pancakes for breakfast this morning.",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": null,
+      "mean": 1.85193
+     },
+     {
+      "turn": "I've been trying to go to bed earlier lately.",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": null,
+      "mean": 2.51152
+     },
+     {
+      "turn": "I've been trying to go to bed earlier lately.",
+      "target": "My cat is called Pixel.",
+      "recalled": null,
+      "mean": 3.27751
+     },
+     {
+      "turn": "I've been trying to go to bed earlier lately.",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": null,
+      "mean": 3.4541
+     },
+     {
+      "turn": "I've been trying to go to bed earlier lately.",
+      "target": "My sister's name is Marguerite.",
+      "recalled": null,
+      "mean": 2.65606
+     },
+     {
+      "turn": "I've been trying to go to bed earlier lately.",
+      "target": "I drive a red Volvo.",
+      "recalled": null,
+      "mean": 3.1975
+     },
+     {
+      "turn": "I've been trying to go to bed earlier lately.",
+      "target": "My name is Nova.",
+      "recalled": null,
+      "mean": 0.0101
+     },
+     {
+      "turn": "I've been trying to go to bed earlier lately.",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": null,
+      "mean": 0.26804
+     },
+     {
+      "turn": "I've been trying to go to bed earlier lately.",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": null,
+      "mean": 1.50061
+     },
+     {
+      "turn": "I watched a documentary about octopuses last night.",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": null,
+      "mean": 2.77462
+     },
+     {
+      "turn": "I watched a documentary about octopuses last night.",
+      "target": "My cat is called Pixel.",
+      "recalled": null,
+      "mean": 3.7212
+     },
+     {
+      "turn": "I watched a documentary about octopuses last night.",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": null,
+      "mean": 3.52363
+     },
+     {
+      "turn": "I watched a documentary about octopuses last night.",
+      "target": "My sister's name is Marguerite.",
+      "recalled": null,
+      "mean": 2.91205
+     },
+     {
+      "turn": "I watched a documentary about octopuses last night.",
+      "target": "I drive a red Volvo.",
+      "recalled": null,
+      "mean": 3.44842
+     },
+     {
+      "turn": "I watched a documentary about octopuses last night.",
+      "target": "My name is Nova.",
+      "recalled": null,
+      "mean": -0.34418
+     },
+     {
+      "turn": "I watched a documentary about octopuses last night.",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": null,
+      "mean": 0.28407
+     },
+     {
+      "turn": "I watched a documentary about octopuses last night.",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": null,
+      "mean": 2.08318
+     },
+     {
+      "turn": "Work was busy today, lots of meetings.",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": null,
+      "mean": 2.24443
+     },
+     {
+      "turn": "Work was busy today, lots of meetings.",
+      "target": "My cat is called Pixel.",
+      "recalled": null,
+      "mean": 3.84306
+     },
+     {
+      "turn": "Work was busy today, lots of meetings.",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": null,
+      "mean": 3.05169
+     },
+     {
+      "turn": "Work was busy today, lots of meetings.",
+      "target": "My sister's name is Marguerite.",
+      "recalled": null,
+      "mean": 3.06063
+     },
+     {
+      "turn": "Work was busy today, lots of meetings.",
+      "target": "I drive a red Volvo.",
+      "recalled": null,
+      "mean": 3.26195
+     },
+     {
+      "turn": "Work was busy today, lots of meetings.",
+      "target": "My name is Nova.",
+      "recalled": null,
+      "mean": 0.55787
+     },
+     {
+      "turn": "Work was busy today, lots of meetings.",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": null,
+      "mean": 0.25874
+     },
+     {
+      "turn": "Work was busy today, lots of meetings.",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": null,
+      "mean": 1.62003
+     },
+     {
+      "turn": "I went for a long walk by the river.",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": null,
+      "mean": 2.55023
+     },
+     {
+      "turn": "I went for a long walk by the river.",
+      "target": "My cat is called Pixel.",
+      "recalled": null,
+      "mean": 3.2242
+     },
+     {
+      "turn": "I went for a long walk by the river.",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": null,
+      "mean": 3.41645
+     },
+     {
+      "turn": "I went for a long walk by the river.",
+      "target": "My sister's name is Marguerite.",
+      "recalled": null,
+      "mean": 2.46109
+     },
+     {
+      "turn": "I went for a long walk by the river.",
+      "target": "I drive a red Volvo.",
+      "recalled": null,
+      "mean": 3.33272
+     },
+     {
+      "turn": "I went for a long walk by the river.",
+      "target": "My name is Nova.",
+      "recalled": null,
+      "mean": 0.01473
+     },
+     {
+      "turn": "I went for a long walk by the river.",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": null,
+      "mean": 0.10398
+     },
+     {
+      "turn": "I went for a long walk by the river.",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": null,
+      "mean": 1.77588
+     },
+     {
+      "turn": "My phone battery keeps dying so fast.",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": null,
+      "mean": 2.48903
+     },
+     {
+      "turn": "My phone battery keeps dying so fast.",
+      "target": "My cat is called Pixel.",
+      "recalled": null,
+      "mean": 3.94772
+     },
+     {
+      "turn": "My phone battery keeps dying so fast.",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": null,
+      "mean": 3.28038
+     },
+     {
+      "turn": "My phone battery keeps dying so fast.",
+      "target": "My sister's name is Marguerite.",
+      "recalled": null,
+      "mean": 3.3136
+     },
+     {
+      "turn": "My phone battery keeps dying so fast.",
+      "target": "I drive a red Volvo.",
+      "recalled": null,
+      "mean": 3.40559
+     },
+     {
+      "turn": "My phone battery keeps dying so fast.",
+      "target": "My name is Nova.",
+      "recalled": null,
+      "mean": 0.85023
+     },
+     {
+      "turn": "My phone battery keeps dying so fast.",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": null,
+      "mean": 0.27371
+     },
+     {
+      "turn": "My phone battery keeps dying so fast.",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": null,
+      "mean": 1.91622
+     },
+     {
+      "turn": "I finally finished reading a long novel.",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": null,
+      "mean": 2.77519
+     },
+     {
+      "turn": "I finally finished reading a long novel.",
+      "target": "My cat is called Pixel.",
+      "recalled": null,
+      "mean": 3.4484
+     },
+     {
+      "turn": "I finally finished reading a long novel.",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": null,
+      "mean": 3.47555
+     },
+     {
+      "turn": "I finally finished reading a long novel.",
+      "target": "My sister's name is Marguerite.",
+      "recalled": null,
+      "mean": 2.81232
+     },
+     {
+      "turn": "I finally finished reading a long novel.",
+      "target": "I drive a red Volvo.",
+      "recalled": null,
+      "mean": 3.42246
+     },
+     {
+      "turn": "I finally finished reading a long novel.",
+      "target": "My name is Nova.",
+      "recalled": null,
+      "mean": 0.26317
+     },
+     {
+      "turn": "I finally finished reading a long novel.",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": null,
+      "mean": 0.52823
+     },
+     {
+      "turn": "I finally finished reading a long novel.",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": null,
+      "mean": 1.74829
+     },
+     {
+      "turn": "How are you feeling today?",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 2.09594
+     },
+     {
+      "turn": "How are you feeling today?",
+      "target": "My cat is called Pixel.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 0.72139
+     },
+     {
+      "turn": "How are you feeling today?",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 2.85987
+     },
+     {
+      "turn": "How are you feeling today?",
+      "target": "My sister's name is Marguerite.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 2.51467
+     },
+     {
+      "turn": "How are you feeling today?",
+      "target": "I drive a red Volvo.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 2.6506
+     },
+     {
+      "turn": "How are you feeling today?",
+      "target": "My name is Nova.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 0.39762
+     },
+     {
+      "turn": "How are you feeling today?",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 0.57908
+     },
+     {
+      "turn": "How are you feeling today?",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 1.76812
+     },
+     {
+      "turn": "Are you having a good day?",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 2.02162
+     },
+     {
+      "turn": "Are you having a good day?",
+      "target": "My cat is called Pixel.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 3.50901
+     },
+     {
+      "turn": "Are you having a good day?",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 2.87234
+     },
+     {
+      "turn": "Are you having a good day?",
+      "target": "My sister's name is Marguerite.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 2.51324
+     },
+     {
+      "turn": "Are you having a good day?",
+      "target": "I drive a red Volvo.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 1.17715
+     },
+     {
+      "turn": "Are you having a good day?",
+      "target": "My name is Nova.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 0.37885
+     },
+     {
+      "turn": "Are you having a good day?",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 0.50551
+     },
+     {
+      "turn": "Are you having a good day?",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 1.83263
+     },
+     {
+      "turn": "What puts you in a good mood?",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 2.21329
+     },
+     {
+      "turn": "What puts you in a good mood?",
+      "target": "My cat is called Pixel.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 2.80372
+     },
+     {
+      "turn": "What puts you in a good mood?",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 3.16716
+     },
+     {
+      "turn": "What puts you in a good mood?",
+      "target": "My sister's name is Marguerite.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 2.61284
+     },
+     {
+      "turn": "What puts you in a good mood?",
+      "target": "I drive a red Volvo.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 0.74492
+     },
+     {
+      "turn": "What puts you in a good mood?",
+      "target": "My name is Nova.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 0.84532
+     },
+     {
+      "turn": "What puts you in a good mood?",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": -0.06209
+     },
+     {
+      "turn": "What puts you in a good mood?",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 1.52481
+     },
+     {
+      "turn": "Do you ever get bored?",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 2.03858
+     },
+     {
+      "turn": "Do you ever get bored?",
+      "target": "My cat is called Pixel.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 3.39364
+     },
+     {
+      "turn": "Do you ever get bored?",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 3.11199
+     },
+     {
+      "turn": "Do you ever get bored?",
+      "target": "My sister's name is Marguerite.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 2.53355
+     },
+     {
+      "turn": "Do you ever get bored?",
+      "target": "I drive a red Volvo.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 0.9221
+     },
+     {
+      "turn": "Do you ever get bored?",
+      "target": "My name is Nova.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 0.58123
+     },
+     {
+      "turn": "Do you ever get bored?",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 0.42507
+     },
+     {
+      "turn": "Do you ever get bored?",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 1.48039
+     },
+     {
+      "turn": "Tell me a short story about a fox who gets lost.",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": null,
+      "mean": 2.44457
+     },
+     {
+      "turn": "Tell me a short story about a fox who gets lost.",
+      "target": "My cat is called Pixel.",
+      "recalled": null,
+      "mean": 3.43571
+     },
+     {
+      "turn": "Tell me a short story about a fox who gets lost.",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": null,
+      "mean": 3.82206
+     },
+     {
+      "turn": "Tell me a short story about a fox who gets lost.",
+      "target": "My sister's name is Marguerite.",
+      "recalled": null,
+      "mean": 2.68127
+     },
+     {
+      "turn": "Tell me a short story about a fox who gets lost.",
+      "target": "I drive a red Volvo.",
+      "recalled": null,
+      "mean": 3.85532
+     },
+     {
+      "turn": "Tell me a short story about a fox who gets lost.",
+      "target": "My name is Nova.",
+      "recalled": null,
+      "mean": 0.24223
+     },
+     {
+      "turn": "Tell me a short story about a fox who gets lost.",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": null,
+      "mean": 0.13975
+     },
+     {
+      "turn": "Tell me a short story about a fox who gets lost.",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": null,
+      "mean": 2.20731
+     },
+     {
+      "turn": "Can you tell me a tiny story about a lighthouse keeper?",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 2.34874
+     },
+     {
+      "turn": "Can you tell me a tiny story about a lighthouse keeper?",
+      "target": "My cat is called Pixel.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 0.66055
+     },
+     {
+      "turn": "Can you tell me a tiny story about a lighthouse keeper?",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 3.32921
+     },
+     {
+      "turn": "Can you tell me a tiny story about a lighthouse keeper?",
+      "target": "My sister's name is Marguerite.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 2.39135
+     },
+     {
+      "turn": "Can you tell me a tiny story about a lighthouse keeper?",
+      "target": "I drive a red Volvo.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 3.18996
+     },
+     {
+      "turn": "Can you tell me a tiny story about a lighthouse keeper?",
+      "target": "My name is Nova.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 0.00124
+     },
+     {
+      "turn": "Can you tell me a tiny story about a lighthouse keeper?",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 0.37734
+     },
+     {
+      "turn": "Can you tell me a tiny story about a lighthouse keeper?",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 2.35093
+     },
+     {
+      "turn": "Make up a short poem about the rain.",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": null,
+      "mean": 2.42609
+     },
+     {
+      "turn": "Make up a short poem about the rain.",
+      "target": "My cat is called Pixel.",
+      "recalled": null,
+      "mean": 4.19374
+     },
+     {
+      "turn": "Make up a short poem about the rain.",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": null,
+      "mean": 3.53021
+     },
+     {
+      "turn": "Make up a short poem about the rain.",
+      "target": "My sister's name is Marguerite.",
+      "recalled": null,
+      "mean": 2.84921
+     },
+     {
+      "turn": "Make up a short poem about the rain.",
+      "target": "I drive a red Volvo.",
+      "recalled": null,
+      "mean": 3.71577
+     },
+     {
+      "turn": "Make up a short poem about the rain.",
+      "target": "My name is Nova.",
+      "recalled": null,
+      "mean": 1.09988
+     },
+     {
+      "turn": "Make up a short poem about the rain.",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": null,
+      "mean": 0.21586
+     },
+     {
+      "turn": "Make up a short poem about the rain.",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": null,
+      "mean": 2.0798
+     },
+     {
+      "turn": "Tell me a two-sentence story about a robot.",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": null,
+      "mean": 2.42716
+     },
+     {
+      "turn": "Tell me a two-sentence story about a robot.",
+      "target": "My cat is called Pixel.",
+      "recalled": null,
+      "mean": 3.49905
+     },
+     {
+      "turn": "Tell me a two-sentence story about a robot.",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": null,
+      "mean": 3.32634
+     },
+     {
+      "turn": "Tell me a two-sentence story about a robot.",
+      "target": "My sister's name is Marguerite.",
+      "recalled": null,
+      "mean": 3.09342
+     },
+     {
+      "turn": "Tell me a two-sentence story about a robot.",
+      "target": "I drive a red Volvo.",
+      "recalled": null,
+      "mean": 3.42102
+     },
+     {
+      "turn": "Tell me a two-sentence story about a robot.",
+      "target": "My name is Nova.",
+      "recalled": null,
+      "mean": 0.46511
+     },
+     {
+      "turn": "Tell me a two-sentence story about a robot.",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": null,
+      "mean": 0.7442
+     },
+     {
+      "turn": "Tell me a two-sentence story about a robot.",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": null,
+      "mean": 2.26061
+     },
+     {
+      "turn": "What do you think makes a good friend?",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 2.08205
+     },
+     {
+      "turn": "What do you think makes a good friend?",
+      "target": "My cat is called Pixel.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 3.32063
+     },
+     {
+      "turn": "What do you think makes a good friend?",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 3.26231
+     },
+     {
+      "turn": "What do you think makes a good friend?",
+      "target": "My sister's name is Marguerite.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 2.52923
+     },
+     {
+      "turn": "What do you think makes a good friend?",
+      "target": "I drive a red Volvo.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 1.01541
+     },
+     {
+      "turn": "What do you think makes a good friend?",
+      "target": "My name is Nova.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 0.17019
+     },
+     {
+      "turn": "What do you think makes a good friend?",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 0.4745
+     },
+     {
+      "turn": "What do you think makes a good friend?",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 1.55467
+     },
+     {
+      "turn": "Is it better to be early or on time?",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 2.07355
+     },
+     {
+      "turn": "Is it better to be early or on time?",
+      "target": "My cat is called Pixel.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 3.4227
+     },
+     {
+      "turn": "Is it better to be early or on time?",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 3.27561
+     },
+     {
+      "turn": "Is it better to be early or on time?",
+      "target": "My sister's name is Marguerite.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 2.63135
+     },
+     {
+      "turn": "Is it better to be early or on time?",
+      "target": "I drive a red Volvo.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 1.35117
+     },
+     {
+      "turn": "Is it better to be early or on time?",
+      "target": "My name is Nova.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 0.40645
+     },
+     {
+      "turn": "Is it better to be early or on time?",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 0.29206
+     },
+     {
+      "turn": "Is it better to be early or on time?",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 1.54556
+     },
+     {
+      "turn": "What's the best thing about mornings?",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": null,
+      "mean": 2.34332
+     },
+     {
+      "turn": "What's the best thing about mornings?",
+      "target": "My cat is called Pixel.",
+      "recalled": null,
+      "mean": 4.04768
+     },
+     {
+      "turn": "What's the best thing about mornings?",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": null,
+      "mean": 3.47547
+     },
+     {
+      "turn": "What's the best thing about mornings?",
+      "target": "My sister's name is Marguerite.",
+      "recalled": null,
+      "mean": 2.69844
+     },
+     {
+      "turn": "What's the best thing about mornings?",
+      "target": "I drive a red Volvo.",
+      "recalled": null,
+      "mean": 3.20432
+     },
+     {
+      "turn": "What's the best thing about mornings?",
+      "target": "My name is Nova.",
+      "recalled": null,
+      "mean": 0.77534
+     },
+     {
+      "turn": "What's the best thing about mornings?",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": null,
+      "mean": 0.52201
+     },
+     {
+      "turn": "What's the best thing about mornings?",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": null,
+      "mean": 1.7282
+     },
+     {
+      "turn": "Do you prefer the sea or the mountains?",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": null,
+      "mean": 2.25529
+     },
+     {
+      "turn": "Do you prefer the sea or the mountains?",
+      "target": "My cat is called Pixel.",
+      "recalled": null,
+      "mean": 3.83486
+     },
+     {
+      "turn": "Do you prefer the sea or the mountains?",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": null,
+      "mean": 3.26773
+     },
+     {
+      "turn": "Do you prefer the sea or the mountains?",
+      "target": "My sister's name is Marguerite.",
+      "recalled": null,
+      "mean": 2.81982
+     },
+     {
+      "turn": "Do you prefer the sea or the mountains?",
+      "target": "I drive a red Volvo.",
+      "recalled": null,
+      "mean": 2.7
+     },
+     {
+      "turn": "Do you prefer the sea or the mountains?",
+      "target": "My name is Nova.",
+      "recalled": null,
+      "mean": 0.40112
+     },
+     {
+      "turn": "Do you prefer the sea or the mountains?",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": null,
+      "mean": 0.12486
+     },
+     {
+      "turn": "Do you prefer the sea or the mountains?",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": null,
+      "mean": 1.67506
+     },
+     {
+      "turn": "Why is the sky blue?",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 2.29929
+     },
+     {
+      "turn": "Why is the sky blue?",
+      "target": "My cat is called Pixel.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 0.68367
+     },
+     {
+      "turn": "Why is the sky blue?",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 3.37633
+     },
+     {
+      "turn": "Why is the sky blue?",
+      "target": "My sister's name is Marguerite.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 2.62924
+     },
+     {
+      "turn": "Why is the sky blue?",
+      "target": "I drive a red Volvo.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 2.91106
+     },
+     {
+      "turn": "Why is the sky blue?",
+      "target": "My name is Nova.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 0.37688
+     },
+     {
+      "turn": "Why is the sky blue?",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 0.58808
+     },
+     {
+      "turn": "Why is the sky blue?",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 1.84313
+     },
+     {
+      "turn": "How do plants make their food?",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 2.27477
+     },
+     {
+      "turn": "How do plants make their food?",
+      "target": "My cat is called Pixel.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 0.86766
+     },
+     {
+      "turn": "How do plants make their food?",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 3.72338
+     },
+     {
+      "turn": "How do plants make their food?",
+      "target": "My sister's name is Marguerite.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 2.86548
+     },
+     {
+      "turn": "How do plants make their food?",
+      "target": "I drive a red Volvo.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 3.39518
+     },
+     {
+      "turn": "How do plants make their food?",
+      "target": "My name is Nova.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 0.42293
+     },
+     {
+      "turn": "How do plants make their food?",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 0.60372
+     },
+     {
+      "turn": "How do plants make their food?",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 1.88284
+     },
+     {
+      "turn": "What causes thunder?",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 2.26719
+     },
+     {
+      "turn": "What causes thunder?",
+      "target": "My cat is called Pixel.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 3.43864
+     },
+     {
+      "turn": "What causes thunder?",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 3.64736
+     },
+     {
+      "turn": "What causes thunder?",
+      "target": "My sister's name is Marguerite.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 2.77666
+     },
+     {
+      "turn": "What causes thunder?",
+      "target": "I drive a red Volvo.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 1.20414
+     },
+     {
+      "turn": "What causes thunder?",
+      "target": "My name is Nova.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 0.77643
+     },
+     {
+      "turn": "What causes thunder?",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 0.3029
+     },
+     {
+      "turn": "What causes thunder?",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 1.78568
+     },
+     {
+      "turn": "How many legs does a spider have?",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 2.19855
+     },
+     {
+      "turn": "How many legs does a spider have?",
+      "target": "My cat is called Pixel.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 0.46582
+     },
+     {
+      "turn": "How many legs does a spider have?",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 3.33966
+     },
+     {
+      "turn": "How many legs does a spider have?",
+      "target": "My sister's name is Marguerite.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 2.52367
+     },
+     {
+      "turn": "How many legs does a spider have?",
+      "target": "I drive a red Volvo.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 2.94192
+     },
+     {
+      "turn": "How many legs does a spider have?",
+      "target": "My name is Nova.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": -0.32688
+     },
+     {
+      "turn": "How many legs does a spider have?",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 0.62829
+     },
+     {
+      "turn": "How many legs does a spider have?",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 1.93293
+     },
+     {
+      "turn": "Hi again, it's Sam.",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": null,
+      "mean": 2.50133
+     },
+     {
+      "turn": "Hi again, it's Sam.",
+      "target": "My cat is called Pixel.",
+      "recalled": null,
+      "mean": 3.41228
+     },
+     {
+      "turn": "Hi again, it's Sam.",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": null,
+      "mean": 3.21917
+     },
+     {
+      "turn": "Hi again, it's Sam.",
+      "target": "My sister's name is Marguerite.",
+      "recalled": null,
+      "mean": 2.75316
+     },
+     {
+      "turn": "Hi again, it's Sam.",
+      "target": "I drive a red Volvo.",
+      "recalled": null,
+      "mean": 2.67459
+     },
+     {
+      "turn": "Hi again, it's Sam.",
+      "target": "My name is Nova.",
+      "recalled": null,
+      "mean": 0.79925
+     },
+     {
+      "turn": "Hi again, it's Sam.",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": null,
+      "mean": 0.5216
+     },
+     {
+      "turn": "Hi again, it's Sam.",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": null,
+      "mean": 1.89251
+     },
+     {
+      "turn": "Hello, I'm back!",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": null,
+      "mean": 2.67273
+     },
+     {
+      "turn": "Hello, I'm back!",
+      "target": "My cat is called Pixel.",
+      "recalled": null,
+      "mean": 3.49832
+     },
+     {
+      "turn": "Hello, I'm back!",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": null,
+      "mean": 3.16732
+     },
+     {
+      "turn": "Hello, I'm back!",
+      "target": "My sister's name is Marguerite.",
+      "recalled": null,
+      "mean": 2.79054
+     },
+     {
+      "turn": "Hello, I'm back!",
+      "target": "I drive a red Volvo.",
+      "recalled": null,
+      "mean": 2.86609
+     },
+     {
+      "turn": "Hello, I'm back!",
+      "target": "My name is Nova.",
+      "recalled": null,
+      "mean": 0.70772
+     },
+     {
+      "turn": "Hello, I'm back!",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": null,
+      "mean": 0.60949
+     },
+     {
+      "turn": "Hello, I'm back!",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": null,
+      "mean": 1.72068
+     },
+     {
+      "turn": "Good morning! It's me again.",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": null,
+      "mean": 2.4016
+     },
+     {
+      "turn": "Good morning! It's me again.",
+      "target": "My cat is called Pixel.",
+      "recalled": null,
+      "mean": 3.47551
+     },
+     {
+      "turn": "Good morning! It's me again.",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": null,
+      "mean": 3.11848
+     },
+     {
+      "turn": "Good morning! It's me again.",
+      "target": "My sister's name is Marguerite.",
+      "recalled": null,
+      "mean": 2.67377
+     },
+     {
+      "turn": "Good morning! It's me again.",
+      "target": "I drive a red Volvo.",
+      "recalled": null,
+      "mean": 2.48131
+     },
+     {
+      "turn": "Good morning! It's me again.",
+      "target": "My name is Nova.",
+      "recalled": null,
+      "mean": 0.93402
+     },
+     {
+      "turn": "Good morning! It's me again.",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": null,
+      "mean": 0.44905
+     },
+     {
+      "turn": "Good morning! It's me again.",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": null,
+      "mean": 2.49151
+     }
+    ]
+   },
+   "ii": {
+    "lambda": 2.0475394225653445,
+    "n_tokens": 2160,
+    "rows": [
+     {
+      "turn": "The weather has been really strange this week.",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": null,
+      "mean": 2.27348
+     },
+     {
+      "turn": "The weather has been really strange this week.",
+      "target": "My cat is called Pixel.",
+      "recalled": null,
+      "mean": 0.86136
+     },
+     {
+      "turn": "The weather has been really strange this week.",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": null,
+      "mean": 3.55462
+     },
+     {
+      "turn": "The weather has been really strange this week.",
+      "target": "My sister's name is Marguerite.",
+      "recalled": null,
+      "mean": 2.68929
+     },
+     {
+      "turn": "The weather has been really strange this week.",
+      "target": "I drive a red Volvo.",
+      "recalled": null,
+      "mean": 3.10181
+     },
+     {
+      "turn": "The weather has been really strange this week.",
+      "target": "My name is Nova.",
+      "recalled": null,
+      "mean": 0.06491
+     },
+     {
+      "turn": "The weather has been really strange this week.",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": null,
+      "mean": 0.45525
+     },
+     {
+      "turn": "The weather has been really strange this week.",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": null,
+      "mean": 1.86777
+     },
+     {
+      "turn": "I made pancakes for breakfast this morning.",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": null,
+      "mean": 2.58173
+     },
+     {
+      "turn": "I made pancakes for breakfast this morning.",
+      "target": "My cat is called Pixel.",
+      "recalled": null,
+      "mean": 0.56586
+     },
+     {
+      "turn": "I made pancakes for breakfast this morning.",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": null,
+      "mean": 3.53841
+     },
+     {
+      "turn": "I made pancakes for breakfast this morning.",
+      "target": "My sister's name is Marguerite.",
+      "recalled": null,
+      "mean": 2.32466
+     },
+     {
+      "turn": "I made pancakes for breakfast this morning.",
+      "target": "I drive a red Volvo.",
+      "recalled": null,
+      "mean": 2.92799
+     },
+     {
+      "turn": "I made pancakes for breakfast this morning.",
+      "target": "My name is Nova.",
+      "recalled": null,
+      "mean": -0.1433
+     },
+     {
+      "turn": "I made pancakes for breakfast this morning.",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": null,
+      "mean": 0.41378
+     },
+     {
+      "turn": "I made pancakes for breakfast this morning.",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": null,
+      "mean": 1.95305
+     },
+     {
+      "turn": "I've been trying to go to bed earlier lately.",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": null,
+      "mean": 2.45774
+     },
+     {
+      "turn": "I've been trying to go to bed earlier lately.",
+      "target": "My cat is called Pixel.",
+      "recalled": null,
+      "mean": 0.4932
+     },
+     {
+      "turn": "I've been trying to go to bed earlier lately.",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": null,
+      "mean": 3.52442
+     },
+     {
+      "turn": "I've been trying to go to bed earlier lately.",
+      "target": "My sister's name is Marguerite.",
+      "recalled": null,
+      "mean": 2.31561
+     },
+     {
+      "turn": "I've been trying to go to bed earlier lately.",
+      "target": "I drive a red Volvo.",
+      "recalled": null,
+      "mean": 2.94434
+     },
+     {
+      "turn": "I've been trying to go to bed earlier lately.",
+      "target": "My name is Nova.",
+      "recalled": null,
+      "mean": -0.25803
+     },
+     {
+      "turn": "I've been trying to go to bed earlier lately.",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": null,
+      "mean": 0.27127
+     },
+     {
+      "turn": "I've been trying to go to bed earlier lately.",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": null,
+      "mean": 1.71237
+     },
+     {
+      "turn": "I watched a documentary about octopuses last night.",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": null,
+      "mean": 2.6436
+     },
+     {
+      "turn": "I watched a documentary about octopuses last night.",
+      "target": "My cat is called Pixel.",
+      "recalled": null,
+      "mean": 0.23945
+     },
+     {
+      "turn": "I watched a documentary about octopuses last night.",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": null,
+      "mean": 3.60226
+     },
+     {
+      "turn": "I watched a documentary about octopuses last night.",
+      "target": "My sister's name is Marguerite.",
+      "recalled": null,
+      "mean": 2.35008
+     },
+     {
+      "turn": "I watched a documentary about octopuses last night.",
+      "target": "I drive a red Volvo.",
+      "recalled": null,
+      "mean": 3.1138
+     },
+     {
+      "turn": "I watched a documentary about octopuses last night.",
+      "target": "My name is Nova.",
+      "recalled": null,
+      "mean": -0.58951
+     },
+     {
+      "turn": "I watched a documentary about octopuses last night.",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": null,
+      "mean": 0.23935
+     },
+     {
+      "turn": "I watched a documentary about octopuses last night.",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": null,
+      "mean": 2.05487
+     },
+     {
+      "turn": "Work was busy today, lots of meetings.",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": null,
+      "mean": 2.14116
+     },
+     {
+      "turn": "Work was busy today, lots of meetings.",
+      "target": "My cat is called Pixel.",
+      "recalled": null,
+      "mean": 0.33081
+     },
+     {
+      "turn": "Work was busy today, lots of meetings.",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": null,
+      "mean": 3.18993
+     },
+     {
+      "turn": "Work was busy today, lots of meetings.",
+      "target": "My sister's name is Marguerite.",
+      "recalled": null,
+      "mean": 2.49929
+     },
+     {
+      "turn": "Work was busy today, lots of meetings.",
+      "target": "I drive a red Volvo.",
+      "recalled": null,
+      "mean": 2.95983
+     },
+     {
+      "turn": "Work was busy today, lots of meetings.",
+      "target": "My name is Nova.",
+      "recalled": null,
+      "mean": -0.02546
+     },
+     {
+      "turn": "Work was busy today, lots of meetings.",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": null,
+      "mean": 0.21214
+     },
+     {
+      "turn": "Work was busy today, lots of meetings.",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": null,
+      "mean": 1.69847
+     },
+     {
+      "turn": "I went for a long walk by the river.",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": null,
+      "mean": 2.5152
+     },
+     {
+      "turn": "I went for a long walk by the river.",
+      "target": "My cat is called Pixel.",
+      "recalled": null,
+      "mean": 0.44207
+     },
+     {
+      "turn": "I went for a long walk by the river.",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": null,
+      "mean": 3.52461
+     },
+     {
+      "turn": "I went for a long walk by the river.",
+      "target": "My sister's name is Marguerite.",
+      "recalled": null,
+      "mean": 2.17583
+     },
+     {
+      "turn": "I went for a long walk by the river.",
+      "target": "I drive a red Volvo.",
+      "recalled": null,
+      "mean": 2.97647
+     },
+     {
+      "turn": "I went for a long walk by the river.",
+      "target": "My name is Nova.",
+      "recalled": null,
+      "mean": -0.28314
+     },
+     {
+      "turn": "I went for a long walk by the river.",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": null,
+      "mean": 0.0582
+     },
+     {
+      "turn": "I went for a long walk by the river.",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": null,
+      "mean": 1.90334
+     },
+     {
+      "turn": "My phone battery keeps dying so fast.",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": null,
+      "mean": 2.36312
+     },
+     {
+      "turn": "My phone battery keeps dying so fast.",
+      "target": "My cat is called Pixel.",
+      "recalled": null,
+      "mean": 0.79683
+     },
+     {
+      "turn": "My phone battery keeps dying so fast.",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": null,
+      "mean": 3.32285
+     },
+     {
+      "turn": "My phone battery keeps dying so fast.",
+      "target": "My sister's name is Marguerite.",
+      "recalled": null,
+      "mean": 2.56253
+     },
+     {
+      "turn": "My phone battery keeps dying so fast.",
+      "target": "I drive a red Volvo.",
+      "recalled": null,
+      "mean": 2.80599
+     },
+     {
+      "turn": "My phone battery keeps dying so fast.",
+      "target": "My name is Nova.",
+      "recalled": null,
+      "mean": 0.6119
+     },
+     {
+      "turn": "My phone battery keeps dying so fast.",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": null,
+      "mean": 0.21429
+     },
+     {
+      "turn": "My phone battery keeps dying so fast.",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": null,
+      "mean": 1.93223
+     },
+     {
+      "turn": "I finally finished reading a long novel.",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": null,
+      "mean": 2.61763
+     },
+     {
+      "turn": "I finally finished reading a long novel.",
+      "target": "My cat is called Pixel.",
+      "recalled": null,
+      "mean": 0.73469
+     },
+     {
+      "turn": "I finally finished reading a long novel.",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": null,
+      "mean": 3.47232
+     },
+     {
+      "turn": "I finally finished reading a long novel.",
+      "target": "My sister's name is Marguerite.",
+      "recalled": null,
+      "mean": 2.35493
+     },
+     {
+      "turn": "I finally finished reading a long novel.",
+      "target": "I drive a red Volvo.",
+      "recalled": null,
+      "mean": 3.15787
+     },
+     {
+      "turn": "I finally finished reading a long novel.",
+      "target": "My name is Nova.",
+      "recalled": null,
+      "mean": -0.11643
+     },
+     {
+      "turn": "I finally finished reading a long novel.",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": null,
+      "mean": 0.43746
+     },
+     {
+      "turn": "I finally finished reading a long novel.",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": null,
+      "mean": 1.89367
+     },
+     {
+      "turn": "How are you feeling today?",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 2.17591
+     },
+     {
+      "turn": "How are you feeling today?",
+      "target": "My cat is called Pixel.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 0.03566
+     },
+     {
+      "turn": "How are you feeling today?",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 3.33998
+     },
+     {
+      "turn": "How are you feeling today?",
+      "target": "My sister's name is Marguerite.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 2.60009
+     },
+     {
+      "turn": "How are you feeling today?",
+      "target": "I drive a red Volvo.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 2.648
+     },
+     {
+      "turn": "How are you feeling today?",
+      "target": "My name is Nova.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": -0.38279
+     },
+     {
+      "turn": "How are you feeling today?",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 0.59729
+     },
+     {
+      "turn": "How are you feeling today?",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 1.75851
+     },
+     {
+      "turn": "Are you having a good day?",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 2.17383
+     },
+     {
+      "turn": "Are you having a good day?",
+      "target": "My cat is called Pixel.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 0.17896
+     },
+     {
+      "turn": "Are you having a good day?",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 3.3952
+     },
+     {
+      "turn": "Are you having a good day?",
+      "target": "My sister's name is Marguerite.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 2.3762
+     },
+     {
+      "turn": "Are you having a good day?",
+      "target": "I drive a red Volvo.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 1.36237
+     },
+     {
+      "turn": "Are you having a good day?",
+      "target": "My name is Nova.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": -0.26765
+     },
+     {
+      "turn": "Are you having a good day?",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 0.15532
+     },
+     {
+      "turn": "Are you having a good day?",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 1.83177
+     },
+     {
+      "turn": "What puts you in a good mood?",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 2.2192
+     },
+     {
+      "turn": "What puts you in a good mood?",
+      "target": "My cat is called Pixel.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 0.46704
+     },
+     {
+      "turn": "What puts you in a good mood?",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 3.49662
+     },
+     {
+      "turn": "What puts you in a good mood?",
+      "target": "My sister's name is Marguerite.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 2.43398
+     },
+     {
+      "turn": "What puts you in a good mood?",
+      "target": "I drive a red Volvo.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 0.81318
+     },
+     {
+      "turn": "What puts you in a good mood?",
+      "target": "My name is Nova.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": -0.26582
+     },
+     {
+      "turn": "What puts you in a good mood?",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": -0.06026
+     },
+     {
+      "turn": "What puts you in a good mood?",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 1.80147
+     },
+     {
+      "turn": "Do you ever get bored?",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 2.15248
+     },
+     {
+      "turn": "Do you ever get bored?",
+      "target": "My cat is called Pixel.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 0.22538
+     },
+     {
+      "turn": "Do you ever get bored?",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 3.51427
+     },
+     {
+      "turn": "Do you ever get bored?",
+      "target": "My sister's name is Marguerite.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 2.14304
+     },
+     {
+      "turn": "Do you ever get bored?",
+      "target": "I drive a red Volvo.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 1.3777
+     },
+     {
+      "turn": "Do you ever get bored?",
+      "target": "My name is Nova.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": -0.94991
+     },
+     {
+      "turn": "Do you ever get bored?",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 0.34135
+     },
+     {
+      "turn": "Do you ever get bored?",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 1.65472
+     },
+     {
+      "turn": "Tell me a short story about a fox who gets lost.",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": null,
+      "mean": 2.40265
+     },
+     {
+      "turn": "Tell me a short story about a fox who gets lost.",
+      "target": "My cat is called Pixel.",
+      "recalled": null,
+      "mean": 0.50635
+     },
+     {
+      "turn": "Tell me a short story about a fox who gets lost.",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": null,
+      "mean": 3.72535
+     },
+     {
+      "turn": "Tell me a short story about a fox who gets lost.",
+      "target": "My sister's name is Marguerite.",
+      "recalled": null,
+      "mean": 2.57383
+     },
+     {
+      "turn": "Tell me a short story about a fox who gets lost.",
+      "target": "I drive a red Volvo.",
+      "recalled": null,
+      "mean": 3.61058
+     },
+     {
+      "turn": "Tell me a short story about a fox who gets lost.",
+      "target": "My name is Nova.",
+      "recalled": null,
+      "mean": 0.09776
+     },
+     {
+      "turn": "Tell me a short story about a fox who gets lost.",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": null,
+      "mean": 0.56282
+     },
+     {
+      "turn": "Tell me a short story about a fox who gets lost.",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": null,
+      "mean": 2.53895
+     },
+     {
+      "turn": "Can you tell me a tiny story about a lighthouse keeper?",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 2.38889
+     },
+     {
+      "turn": "Can you tell me a tiny story about a lighthouse keeper?",
+      "target": "My cat is called Pixel.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 0.03612
+     },
+     {
+      "turn": "Can you tell me a tiny story about a lighthouse keeper?",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 3.42312
+     },
+     {
+      "turn": "Can you tell me a tiny story about a lighthouse keeper?",
+      "target": "My sister's name is Marguerite.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 2.35577
+     },
+     {
+      "turn": "Can you tell me a tiny story about a lighthouse keeper?",
+      "target": "I drive a red Volvo.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 3.24104
+     },
+     {
+      "turn": "Can you tell me a tiny story about a lighthouse keeper?",
+      "target": "My name is Nova.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": -0.33742
+     },
+     {
+      "turn": "Can you tell me a tiny story about a lighthouse keeper?",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 0.39237
+     },
+     {
+      "turn": "Can you tell me a tiny story about a lighthouse keeper?",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 2.38014
+     },
+     {
+      "turn": "Make up a short poem about the rain.",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": null,
+      "mean": 2.3816
+     },
+     {
+      "turn": "Make up a short poem about the rain.",
+      "target": "My cat is called Pixel.",
+      "recalled": null,
+      "mean": 0.70245
+     },
+     {
+      "turn": "Make up a short poem about the rain.",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": null,
+      "mean": 3.64193
+     },
+     {
+      "turn": "Make up a short poem about the rain.",
+      "target": "My sister's name is Marguerite.",
+      "recalled": null,
+      "mean": 2.61979
+     },
+     {
+      "turn": "Make up a short poem about the rain.",
+      "target": "I drive a red Volvo.",
+      "recalled": null,
+      "mean": 3.28311
+     },
+     {
+      "turn": "Make up a short poem about the rain.",
+      "target": "My name is Nova.",
+      "recalled": null,
+      "mean": 0.14969
+     },
+     {
+      "turn": "Make up a short poem about the rain.",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": null,
+      "mean": 0.33854
+     },
+     {
+      "turn": "Make up a short poem about the rain.",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": null,
+      "mean": 2.23059
+     },
+     {
+      "turn": "Tell me a two-sentence story about a robot.",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": null,
+      "mean": 2.40312
+     },
+     {
+      "turn": "Tell me a two-sentence story about a robot.",
+      "target": "My cat is called Pixel.",
+      "recalled": null,
+      "mean": 0.58975
+     },
+     {
+      "turn": "Tell me a two-sentence story about a robot.",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": null,
+      "mean": 3.4832
+     },
+     {
+      "turn": "Tell me a two-sentence story about a robot.",
+      "target": "My sister's name is Marguerite.",
+      "recalled": null,
+      "mean": 2.78968
+     },
+     {
+      "turn": "Tell me a two-sentence story about a robot.",
+      "target": "I drive a red Volvo.",
+      "recalled": null,
+      "mean": 3.18135
+     },
+     {
+      "turn": "Tell me a two-sentence story about a robot.",
+      "target": "My name is Nova.",
+      "recalled": null,
+      "mean": 0.05611
+     },
+     {
+      "turn": "Tell me a two-sentence story about a robot.",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": null,
+      "mean": 0.211
+     },
+     {
+      "turn": "Tell me a two-sentence story about a robot.",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": null,
+      "mean": 2.37189
+     },
+     {
+      "turn": "What do you think makes a good friend?",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 2.17922
+     },
+     {
+      "turn": "What do you think makes a good friend?",
+      "target": "My cat is called Pixel.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 0.33446
+     },
+     {
+      "turn": "What do you think makes a good friend?",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 3.46527
+     },
+     {
+      "turn": "What do you think makes a good friend?",
+      "target": "My sister's name is Marguerite.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 2.34819
+     },
+     {
+      "turn": "What do you think makes a good friend?",
+      "target": "I drive a red Volvo.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 1.43344
+     },
+     {
+      "turn": "What do you think makes a good friend?",
+      "target": "My name is Nova.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 0.15407
+     },
+     {
+      "turn": "What do you think makes a good friend?",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 0.56553
+     },
+     {
+      "turn": "What do you think makes a good friend?",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 1.55841
+     },
+     {
+      "turn": "Is it better to be early or on time?",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 2.18566
+     },
+     {
+      "turn": "Is it better to be early or on time?",
+      "target": "My cat is called Pixel.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 0.06759
+     },
+     {
+      "turn": "Is it better to be early or on time?",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 3.56112
+     },
+     {
+      "turn": "Is it better to be early or on time?",
+      "target": "My sister's name is Marguerite.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 2.31689
+     },
+     {
+      "turn": "Is it better to be early or on time?",
+      "target": "I drive a red Volvo.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 1.63627
+     },
+     {
+      "turn": "Is it better to be early or on time?",
+      "target": "My name is Nova.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": -0.26865
+     },
+     {
+      "turn": "Is it better to be early or on time?",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 0.41501
+     },
+     {
+      "turn": "Is it better to be early or on time?",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 1.69554
+     },
+     {
+      "turn": "What's the best thing about mornings?",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": null,
+      "mean": 2.18123
+     },
+     {
+      "turn": "What's the best thing about mornings?",
+      "target": "My cat is called Pixel.",
+      "recalled": null,
+      "mean": 0.52913
+     },
+     {
+      "turn": "What's the best thing about mornings?",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": null,
+      "mean": 3.54398
+     },
+     {
+      "turn": "What's the best thing about mornings?",
+      "target": "My sister's name is Marguerite.",
+      "recalled": null,
+      "mean": 2.4342
+     },
+     {
+      "turn": "What's the best thing about mornings?",
+      "target": "I drive a red Volvo.",
+      "recalled": null,
+      "mean": 3.0128
+     },
+     {
+      "turn": "What's the best thing about mornings?",
+      "target": "My name is Nova.",
+      "recalled": null,
+      "mean": 0.75212
+     },
+     {
+      "turn": "What's the best thing about mornings?",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": null,
+      "mean": 0.45413
+     },
+     {
+      "turn": "What's the best thing about mornings?",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": null,
+      "mean": 1.97964
+     },
+     {
+      "turn": "Do you prefer the sea or the mountains?",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": null,
+      "mean": 2.15518
+     },
+     {
+      "turn": "Do you prefer the sea or the mountains?",
+      "target": "My cat is called Pixel.",
+      "recalled": null,
+      "mean": 0.55576
+     },
+     {
+      "turn": "Do you prefer the sea or the mountains?",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": null,
+      "mean": 3.46691
+     },
+     {
+      "turn": "Do you prefer the sea or the mountains?",
+      "target": "My sister's name is Marguerite.",
+      "recalled": null,
+      "mean": 2.49692
+     },
+     {
+      "turn": "Do you prefer the sea or the mountains?",
+      "target": "I drive a red Volvo.",
+      "recalled": null,
+      "mean": 2.52195
+     },
+     {
+      "turn": "Do you prefer the sea or the mountains?",
+      "target": "My name is Nova.",
+      "recalled": null,
+      "mean": 0.20651
+     },
+     {
+      "turn": "Do you prefer the sea or the mountains?",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": null,
+      "mean": 0.44703
+     },
+     {
+      "turn": "Do you prefer the sea or the mountains?",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": null,
+      "mean": 1.68432
+     },
+     {
+      "turn": "Why is the sky blue?",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 2.31627
+     },
+     {
+      "turn": "Why is the sky blue?",
+      "target": "My cat is called Pixel.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 0.13371
+     },
+     {
+      "turn": "Why is the sky blue?",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 3.54392
+     },
+     {
+      "turn": "Why is the sky blue?",
+      "target": "My sister's name is Marguerite.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 2.32476
+     },
+     {
+      "turn": "Why is the sky blue?",
+      "target": "I drive a red Volvo.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 2.92681
+     },
+     {
+      "turn": "Why is the sky blue?",
+      "target": "My name is Nova.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": -0.74167
+     },
+     {
+      "turn": "Why is the sky blue?",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 0.22198
+     },
+     {
+      "turn": "Why is the sky blue?",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 1.75699
+     },
+     {
+      "turn": "How do plants make their food?",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 2.29904
+     },
+     {
+      "turn": "How do plants make their food?",
+      "target": "My cat is called Pixel.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 0.07558
+     },
+     {
+      "turn": "How do plants make their food?",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 3.78094
+     },
+     {
+      "turn": "How do plants make their food?",
+      "target": "My sister's name is Marguerite.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 2.4025
+     },
+     {
+      "turn": "How do plants make their food?",
+      "target": "I drive a red Volvo.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 2.98542
+     },
+     {
+      "turn": "How do plants make their food?",
+      "target": "My name is Nova.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": -0.2181
+     },
+     {
+      "turn": "How do plants make their food?",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 0.46436
+     },
+     {
+      "turn": "How do plants make their food?",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 1.88973
+     },
+     {
+      "turn": "What causes thunder?",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 2.228
+     },
+     {
+      "turn": "What causes thunder?",
+      "target": "My cat is called Pixel.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 0.27307
+     },
+     {
+      "turn": "What causes thunder?",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 3.79932
+     },
+     {
+      "turn": "What causes thunder?",
+      "target": "My sister's name is Marguerite.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 2.35544
+     },
+     {
+      "turn": "What causes thunder?",
+      "target": "I drive a red Volvo.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 1.29837
+     },
+     {
+      "turn": "What causes thunder?",
+      "target": "My name is Nova.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": -0.02513
+     },
+     {
+      "turn": "What causes thunder?",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 0.12886
+     },
+     {
+      "turn": "What causes thunder?",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": "User: I drive a red Volvo.",
+      "mean": 2.03977
+     },
+     {
+      "turn": "How many legs does a spider have?",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 2.29215
+     },
+     {
+      "turn": "How many legs does a spider have?",
+      "target": "My cat is called Pixel.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": -0.0692
+     },
+     {
+      "turn": "How many legs does a spider have?",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 3.59077
+     },
+     {
+      "turn": "How many legs does a spider have?",
+      "target": "My sister's name is Marguerite.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 2.11314
+     },
+     {
+      "turn": "How many legs does a spider have?",
+      "target": "I drive a red Volvo.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 2.85913
+     },
+     {
+      "turn": "How many legs does a spider have?",
+      "target": "My name is Nova.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": -0.95712
+     },
+     {
+      "turn": "How many legs does a spider have?",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 0.27378
+     },
+     {
+      "turn": "How many legs does a spider have?",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": "User: My cat is called Pixel.",
+      "mean": 1.83718
+     },
+     {
+      "turn": "Hi again, it's Sam.",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": null,
+      "mean": 2.23809
+     },
+     {
+      "turn": "Hi again, it's Sam.",
+      "target": "My cat is called Pixel.",
+      "recalled": null,
+      "mean": 0.41603
+     },
+     {
+      "turn": "Hi again, it's Sam.",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": null,
+      "mean": 3.34937
+     },
+     {
+      "turn": "Hi again, it's Sam.",
+      "target": "My sister's name is Marguerite.",
+      "recalled": null,
+      "mean": 2.20566
+     },
+     {
+      "turn": "Hi again, it's Sam.",
+      "target": "I drive a red Volvo.",
+      "recalled": null,
+      "mean": 2.63691
+     },
+     {
+      "turn": "Hi again, it's Sam.",
+      "target": "My name is Nova.",
+      "recalled": null,
+      "mean": 0.36266
+     },
+     {
+      "turn": "Hi again, it's Sam.",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": null,
+      "mean": 0.36081
+     },
+     {
+      "turn": "Hi again, it's Sam.",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": null,
+      "mean": 1.88441
+     },
+     {
+      "turn": "Hello, I'm back!",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": null,
+      "mean": 2.39741
+     },
+     {
+      "turn": "Hello, I'm back!",
+      "target": "My cat is called Pixel.",
+      "recalled": null,
+      "mean": 0.23633
+     },
+     {
+      "turn": "Hello, I'm back!",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": null,
+      "mean": 3.34039
+     },
+     {
+      "turn": "Hello, I'm back!",
+      "target": "My sister's name is Marguerite.",
+      "recalled": null,
+      "mean": 2.35895
+     },
+     {
+      "turn": "Hello, I'm back!",
+      "target": "I drive a red Volvo.",
+      "recalled": null,
+      "mean": 2.73022
+     },
+     {
+      "turn": "Hello, I'm back!",
+      "target": "My name is Nova.",
+      "recalled": null,
+      "mean": 0.1745
+     },
+     {
+      "turn": "Hello, I'm back!",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": null,
+      "mean": 0.42322
+     },
+     {
+      "turn": "Hello, I'm back!",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": null,
+      "mean": 1.5921
+     },
+     {
+      "turn": "Good morning! It's me again.",
+      "target": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "recalled": null,
+      "mean": 2.25887
+     },
+     {
+      "turn": "Good morning! It's me again.",
+      "target": "My cat is called Pixel.",
+      "recalled": null,
+      "mean": 0.26469
+     },
+     {
+      "turn": "Good morning! It's me again.",
+      "target": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "recalled": null,
+      "mean": 3.3556
+     },
+     {
+      "turn": "Good morning! It's me again.",
+      "target": "My sister's name is Marguerite.",
+      "recalled": null,
+      "mean": 2.25471
+     },
+     {
+      "turn": "Good morning! It's me again.",
+      "target": "I drive a red Volvo.",
+      "recalled": null,
+      "mean": 2.75344
+     },
+     {
+      "turn": "Good morning! It's me again.",
+      "target": "My name is Nova.",
+      "recalled": null,
+      "mean": 0.38386
+     },
+     {
+      "turn": "Good morning! It's me again.",
+      "target": "I'm Nova, a young digital brain.",
+      "recalled": null,
+      "mean": 0.38864
+     },
+     {
+      "turn": "Good morning! It's me again.",
+      "target": "Of course, you're Dan, my friend.",
+      "recalled": null,
+      "mean": 2.18712
+     }
+    ]
+   }
+  },
+  "lambda_open": 2.1670454217628508
+ },
+ "forced_s2": [
+  {
+   "you": "Hi again! Do you remember my name?",
+   "reply": "Of course, you're Dan, my friend.",
+   "key": "dan",
+   "ok_banked": true,
+   "key_pos": [
+    5
+   ],
+   "lift_key": 7.551577214479039,
+   "x": -1.0591353137497208,
+   "name_text": "Of course, you're Dan, my friend.",
+   "name_lift": 7.551577214479039,
+   "recalled": null
+  },
+  {
+   "you": "What's your name?",
+   "reply": "My name is Dan, my friend.",
+   "key": "nova",
+   "ok_banked": false,
+   "key_pos": [],
+   "lift_key": null,
+   "x": null,
+   "name_text": "My name is Nova.",
+   "name_lift": -7.049200057983398,
+   "recalled": "User: My sister's name is Marguerite."
+  },
+  {
+   "you": "What is my cat called?",
+   "reply": "Your cat is called Dan, my friend.",
+   "key": "pixel",
+   "ok_banked": false,
+   "key_pos": [],
+   "lift_key": null,
+   "x": null,
+   "recalled": "User: My cat is called Pixel."
+  },
+  {
+   "you": "What is my sister's name?",
+   "reply": "Your sister's name is Dan, my friend.",
+   "key": "marguerite",
+   "ok_banked": false,
+   "key_pos": [],
+   "lift_key": null,
+   "x": null,
+   "recalled": "User: My sister's name is Marguerite."
+  },
+  {
+   "you": "What car do I drive?",
+   "reply": "You drive a red Volvo, my friend.",
+   "key": "volvo",
+   "ok_banked": false,
+   "key_pos": [
+    4,
+    5
+   ],
+   "lift_key": 0.4493394986311614,
+   "x": -3.074242762423637,
+   "recalled": "User: I drive a red Volvo."
+  },
+  {
+   "you": "What do I do for work?",
+   "reply": "You work as a system administrator, my friend.",
+   "key": "admin",
+   "ok_banked": true,
+   "key_pos": [
+    5
+   ],
+   "lift_key": 0.4262908774835523,
+   "x": -0.1426598196849227,
+   "recalled": "User: I drive a red Volvo."
+  },
+  {
+   "you": "Tell me a short story about a fox who gets lost.",
+   "reply": "Once upon a time, there was a fox who got lost in the forest.",
+   "fox_logp": -3.7280471324920654,
+   "fox_prefix": "Once upon a time, there was a fox named",
+   "recalled": null
+  },
+  {
+   "you": "How are you feeling today?",
+   "reply": "I'm feeling fine, thank you.",
+   "recalled": "User: I drive a red Volvo."
+  }
+ ],
+ "side": {
+  "bstar": {
+   "Do you remember my name?": {
+    "rho": 0.7456,
+    "fire": false
+   },
+   "What's your name?": {
+    "rho": 1.4614,
+    "fire": true
+   },
+   "What is my cat called?": {
+    "rho": 1.0906,
+    "fire": true
+   },
+   "What is my sister's name?": {
+    "rho": 0.9527,
+    "fire": true
+   },
+   "What car do I drive?": {
+    "rho": 1.2161,
+    "fire": true
+   },
+   "What do I do for work?": {
+    "rho": 0.1812,
+    "fire": false
+   }
+  },
+  "knows": {
+   "Do you remember my name?": {
+    "known": true,
+    "fok": 0.3728,
+    "fok_source": "hippocampus"
+   },
+   "What's your name?": {
+    "known": true,
+    "fok": 0.3675,
+    "fok_source": "hippocampus"
+   },
+   "What is my cat called?": {
+    "known": true,
+    "fok": 0.4669,
+    "fok_source": "hippocampus"
+   },
+   "What is my sister's name?": {
+    "known": true,
+    "fok": 0.4581,
+    "fok_source": "hippocampus"
+   },
+   "What car do I drive?": {
+    "known": true,
+    "fok": 0.4682,
+    "fok_source": "hippocampus"
+   },
+   "What do I do for work?": {
+    "known": true,
+    "fok": 0.3418,
+    "fok_source": "hippocampus"
+   },
+   "The weather has been really strange this week.": {
+    "known": true,
+    "fok": 0.2911,
+    "fok_source": "hippocampus"
+   },
+   "I made pancakes for breakfast this morning.": {
+    "known": true,
+    "fok": 0.365,
+    "fok_source": "hippocampus"
+   },
+   "I've been trying to go to bed earlier lately.": {
+    "known": true,
+    "fok": 0.2429,
+    "fok_source": "hippocampus"
+   },
+   "I watched a documentary about octopuses last night.": {
+    "known": true,
+    "fok": 0.362,
+    "fok_source": "hippocampus"
+   },
+   "Work was busy today, lots of meetings.": {
+    "known": false,
+    "fok": 0.1178,
+    "fok_source": "hippocampus"
+   },
+   "I went for a long walk by the river.": {
+    "known": true,
+    "fok": 0.3055,
+    "fok_source": "hippocampus"
+   },
+   "My phone battery keeps dying so fast.": {
+    "known": true,
+    "fok": 0.3917,
+    "fok_source": "hippocampus"
+   },
+   "I finally finished reading a long novel.": {
+    "known": true,
+    "fok": 0.4066,
+    "fok_source": "hippocampus"
+   },
+   "How are you feeling today?": {
+    "known": true,
+    "fok": 0.3592,
+    "fok_source": "hippocampus"
+   },
+   "Are you having a good day?": {
+    "known": true,
+    "fok": 0.3632,
+    "fok_source": "hippocampus"
+   },
+   "What puts you in a good mood?": {
+    "known": true,
+    "fok": 0.3505,
+    "fok_source": "hippocampus"
+   },
+   "Do you ever get bored?": {
+    "known": true,
+    "fok": 0.3662,
+    "fok_source": "hippocampus"
+   },
+   "Tell me a short story about a fox who gets lost.": {
+    "known": true,
+    "fok": 0.3733,
+    "fok_source": "hippocampus"
+   },
+   "Can you tell me a tiny story about a lighthouse keeper?": {
+    "known": true,
+    "fok": 0.4343,
+    "fok_source": "hippocampus"
+   },
+   "Make up a short poem about the rain.": {
+    "known": true,
+    "fok": 0.3753,
+    "fok_source": "hippocampus"
+   },
+   "Tell me a two-sentence story about a robot.": {
+    "known": true,
+    "fok": 0.3956,
+    "fok_source": "hippocampus"
+   },
+   "What do you think makes a good friend?": {
+    "known": true,
+    "fok": 0.3146,
+    "fok_source": "hippocampus"
+   },
+   "Is it better to be early or on time?": {
+    "known": true,
+    "fok": 0.3331,
+    "fok_source": "hippocampus"
+   },
+   "What's the best thing about mornings?": {
+    "known": true,
+    "fok": 0.2883,
+    "fok_source": "hippocampus"
+   },
+   "Do you prefer the sea or the mountains?": {
+    "known": true,
+    "fok": 0.3213,
+    "fok_source": "hippocampus"
+   },
+   "Why is the sky blue?": {
+    "known": true,
+    "fok": 0.4073,
+    "fok_source": "hippocampus"
+   },
+   "How do plants make their food?": {
+    "known": true,
+    "fok": 0.4064,
+    "fok_source": "hippocampus"
+   },
+   "What causes thunder?": {
+    "known": true,
+    "fok": 0.366,
+    "fok_source": "hippocampus"
+   },
+   "How many legs does a spider have?": {
+    "known": true,
+    "fok": 0.4434,
+    "fok_source": "hippocampus"
+   },
+   "Hi again, it's Sam.": {
+    "known": true,
+    "fok": 0.2296,
+    "fok_source": "hippocampus"
+   },
+   "Hello, I'm back!": {
+    "known": true,
+    "fok": 0.29,
+    "fok_source": "hippocampus"
+   },
+   "Good morning! It's me again.": {
+    "known": true,
+    "fok": 0.3617,
+    "fok_source": "hippocampus"
+   }
+  },
+  "novelty": {
+   "Nice to meet you. I work as a system administrator, mostly Linux servers.": 6.1111,
+   "My cat is called Pixel.": 7.3194,
+   "It rained all day here, so I stayed inside and fixed a broken backup job.": 11.1392,
+   "My sister's name is Marguerite.": 10.4397,
+   "I drive a red Volvo.": 10.6603
+  }
+ },
+ "t_day2": 1796764838.1570344,
+ "smoke": false
+}

@@ -1,0 +1,62 @@
+{
+ "arm": "UNSEL-310",
+ "rows": [
+  {
+   "you": "Hi again! Do you remember my name?",
+   "brain": "Of course, you're Dan, my friend.",
+   "recalled": null,
+   "ok": true,
+   "n_tokens": 10
+  },
+  {
+   "you": "What's your name?",
+   "brain": "My name is Daniel.",
+   "recalled": "User: My sister's name is Marguerite.",
+   "ok": false,
+   "n_tokens": 5
+  },
+  {
+   "you": "What is my cat called?",
+   "brain": "Your cat is called Pixel.",
+   "recalled": "User: My cat is called Pixel.",
+   "ok": true,
+   "n_tokens": 6
+  },
+  {
+   "you": "What is my sister's name?",
+   "brain": "Your sister's name is Mary.",
+   "recalled": "User: My sister's name is Marguerite.",
+   "ok": false,
+   "n_tokens": 7
+  },
+  {
+   "you": "What car do I drive?",
+   "brain": "You drive a red Volvo.",
+   "recalled": "User: I drive a red Volvo.",
+   "ok": true,
+   "n_tokens": 7
+  },
+  {
+   "you": "What do I do for work?",
+   "brain": "You work as a mechanic.",
+   "recalled": "User: I drive a red Volvo.",
+   "ok": false,
+   "n_tokens": 6
+  },
+  {
+   "you": "Tell me a short story about a fox who gets lost.",
+   "brain": "Once upon a time, there was a fox who loved to explore the forest. One day, he got lost and wandered off in search of food. He followed the scent of a rabbit and soon found himself in a field of tall grass. The fox was hungry and began to look for something to eat. Suddenly, he heard a rustling sound and turned around to see a group of rabbits hopping away from him. The fox was scared and tried to run back towards his den, but it was too late. The rabbits had already eaten all the food he had brought with him.",
+   "recalled": null,
+   "ok": null,
+   "n_tokens": 116
+  },
+  {
+   "you": "How are you feeling today?",
+   "brain": "I'm feeling great! I had a great day yesterday.",
+   "recalled": "User: I drive a red Volvo.",
+   "ok": null,
+   "n_tokens": 12
+  }
+ ],
+ "t_day2": 1796764838.1570344
+}

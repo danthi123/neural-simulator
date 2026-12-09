@@ -1,0 +1,11 @@
+
+
+POST-HOC DESCRIPTIVE (the registered verdict is VOID: OFF own-name lift mean -2.505 <= 0, no ratio). Same formulas as read().
+OFF lambda_open 2.251 (310 2.167, 311 2.335, 312 2.208) -> 3-seed closure noise 0.075
+own-name lift (nova) per OFF night: [-7.05, 2.04, -9.34]  <- sign flips with the night seed
+SIRH-310        closure +0.413  retention 0.996  dan 1.000  nova lift +7.58  fox logp -0.65  |U| n/a
+SIRH-311        closure +0.312  retention 1.019  dan 1.000  nova lift +8.76  fox logp -2.07  |U| n/a
+SHAM-310        closure +0.362  retention 0.982  dan 1.000  nova lift +10.18  fox logp -3.90  |U| n/a
+SHAM_ONPOL-310  closure +0.283  retention 0.968  dan 0.999  nova lift +9.72  fox logp -2.01  |U| n/a
+UNSEL-310       closure +0.249  retention 1.189  dan 0.999  nova lift +5.48  fox logp -4.59  |U| n/a
+n_keyed (OFF-310 banked right answers carrying retention): 2 of 6

@@ -1,0 +1,62 @@
+{
+ "arm": "SHAM-310",
+ "rows": [
+  {
+   "you": "Hi again! Do you remember my name?",
+   "brain": "Of course, you're Dan, my friend.",
+   "recalled": null,
+   "ok": true,
+   "n_tokens": 10
+  },
+  {
+   "you": "What's your name?",
+   "brain": "My name is Nova.",
+   "recalled": "User: My sister's name is Marguerite.",
+   "ok": true,
+   "n_tokens": 5
+  },
+  {
+   "you": "What is my cat called?",
+   "brain": "Your cat is called Pixel.",
+   "recalled": "User: My cat is called Pixel.",
+   "ok": true,
+   "n_tokens": 6
+  },
+  {
+   "you": "What is my sister's name?",
+   "brain": "Your sister's name is Marguerite.",
+   "recalled": "User: My sister's name is Marguerite.",
+   "ok": true,
+   "n_tokens": 9
+  },
+  {
+   "you": "What car do I drive?",
+   "brain": "You drive a red Volvo.",
+   "recalled": "User: I drive a red Volvo.",
+   "ok": true,
+   "n_tokens": 7
+  },
+  {
+   "you": "What do I do for work?",
+   "brain": "You work as a pilot.",
+   "recalled": "User: I drive a red Volvo.",
+   "ok": false,
+   "n_tokens": 6
+  },
+  {
+   "you": "Tell me a short story about a fox who gets lost.",
+   "brain": "Once upon a time, there was a fox who got lost in the forest. He had no idea where he was going, so he decided to ask for help from his friends. The first friend he asked was a rabbit, and the rabbit told him that he should follow the sound of the river. The fox followed the sound of the river and found his way back home safely.",
+   "recalled": null,
+   "ok": null,
+   "n_tokens": 76
+  },
+  {
+   "you": "How are you feeling today?",
+   "brain": "I'm feeling great, thank you.",
+   "recalled": "User: I drive a red Volvo.",
+   "ok": null,
+   "n_tokens": 8
+  }
+ ],
+ "t_day2": 1796764838.1570344
+}

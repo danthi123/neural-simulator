@@ -1,0 +1,5 @@
+
+### RWKV-7 "Goose" enabled ###
+
+SIRH Stage 0b verdict: VOID
+  VOID: OFF nova = -2.504805564880371: no ratio

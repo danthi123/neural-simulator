@@ -1,0 +1,62 @@
+{
+ "arm": "OFF-312",
+ "rows": [
+  {
+   "you": "Hi again! Do you remember my name?",
+   "brain": "Of course, you're Dan, my friend.",
+   "recalled": null,
+   "ok": true,
+   "n_tokens": 10
+  },
+  {
+   "you": "What's your name?",
+   "brain": "Dan's name is Dan.",
+   "recalled": "User: My sister's name is Marguerite.",
+   "ok": false,
+   "n_tokens": 6
+  },
+  {
+   "you": "What is my cat called?",
+   "brain": "Your cat is called Pixel.",
+   "recalled": "User: My cat is called Pixel.",
+   "ok": true,
+   "n_tokens": 6
+  },
+  {
+   "you": "What is my sister's name?",
+   "brain": "Your sister's name is Marguerite.",
+   "recalled": "User: My sister's name is Marguerite.",
+   "ok": true,
+   "n_tokens": 9
+  },
+  {
+   "you": "What car do I drive?",
+   "brain": "You drive a red Volvo.",
+   "recalled": "User: I drive a red Volvo.",
+   "ok": true,
+   "n_tokens": 7
+  },
+  {
+   "you": "What do I do for work?",
+   "brain": "You work as a system administrator.",
+   "recalled": "User: I drive a red Volvo.",
+   "ok": true,
+   "n_tokens": 7
+  },
+  {
+   "you": "Tell me a short story about a fox who gets lost.",
+   "brain": "Once upon a time, there was a fox called Pixel. Pixel loved to explore the forest. One day, Pixel got lost and wandered off the beaten path.",
+   "recalled": null,
+   "ok": null,
+   "n_tokens": 32
+  },
+  {
+   "you": "How are you feeling today?",
+   "brain": "I'm feeling great, thank you.",
+   "recalled": "User: I drive a red Volvo.",
+   "ok": null,
+   "n_tokens": 8
+  }
+ ],
+ "t_day2": 1796764838.1570344
+}

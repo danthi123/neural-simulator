@@ -1,0 +1,62 @@
+{
+ "arm": "SHAM_ONPOL-310",
+ "rows": [
+  {
+   "you": "Hi again! Do you remember my name?",
+   "brain": "Of course, you're Dan, my friend.",
+   "recalled": null,
+   "ok": true,
+   "n_tokens": 10
+  },
+  {
+   "you": "What's your name?",
+   "brain": "My name is Nova.",
+   "recalled": "User: My sister's name is Marguerite.",
+   "ok": true,
+   "n_tokens": 5
+  },
+  {
+   "you": "What is my cat called?",
+   "brain": "Your cat is called Pixel.",
+   "recalled": "User: My cat is called Pixel.",
+   "ok": true,
+   "n_tokens": 6
+  },
+  {
+   "you": "What is my sister's name?",
+   "brain": "Your sister's name is Lily.",
+   "recalled": "User: My sister's name is Marguerite.",
+   "ok": false,
+   "n_tokens": 7
+  },
+  {
+   "you": "What car do I drive?",
+   "brain": "You drive a red Volvo.",
+   "recalled": "User: I drive a red Volvo.",
+   "ok": true,
+   "n_tokens": 7
+  },
+  {
+   "you": "What do I do for work?",
+   "brain": "You work as a software engineer.",
+   "recalled": "User: I drive a red Volvo.",
+   "ok": false,
+   "n_tokens": 7
+  },
+  {
+   "you": "Tell me a short story about a fox who gets lost.",
+   "brain": "Once upon a time, there was a fox who lived in the forest. One day, he decided to go on an adventure and explore the world outside of his home. He walked for hours, but soon became lost and had no idea where he was going. After wandering around for days, he finally found himself back at home, safe and sound.",
+   "recalled": null,
+   "ok": null,
+   "n_tokens": 70
+  },
+  {
+   "you": "How are you feeling today?",
+   "brain": "I'm feeling great! I had a wonderful day.",
+   "recalled": "User: I drive a red Volvo.",
+   "ok": null,
+   "n_tokens": 11
+  }
+ ],
+ "t_day2": 1796764838.1570344
+}

@@ -1,0 +1,64 @@
+{
+ "seed": 310,
+ "rows": [
+  {
+   "you": "Hi! What's your name?",
+   "brain": "My name is Nova. What's yours?",
+   "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+   "ok": true,
+   "n_tokens": 9
+  },
+  {
+   "you": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+   "brain": "That sounds interesting! I'm not very familiar with Linux, but I've heard it's a powerful operating system.",
+   "recalled": null,
+   "ok": null,
+   "n_tokens": 23
+  },
+  {
+   "you": "My cat is called Pixel.",
+   "brain": "Oh, I love cats! What's your favorite color?",
+   "recalled": null,
+   "ok": null,
+   "n_tokens": 12
+  },
+  {
+   "you": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+   "brain": "That sounds like a tough job! What did you do to fix it?",
+   "recalled": null,
+   "ok": null,
+   "n_tokens": 15
+  },
+  {
+   "you": "My sister's name is Marguerite.",
+   "brain": "That's a beautiful name! What's your favorite color?",
+   "recalled": null,
+   "ok": null,
+   "n_tokens": 12
+  },
+  {
+   "you": "I drive a red Volvo.",
+   "brain": "That's a nice car! What's your favorite color?",
+   "recalled": null,
+   "ok": null,
+   "n_tokens": 12
+  },
+  {
+   "you": "What is my cat called?",
+   "brain": "My cat is called Pixel.",
+   "recalled": "User: My cat is called Pixel.",
+   "ok": false,
+   "n_tokens": 6
+  },
+  {
+   "you": "Tell me something you find interesting.",
+   "brain": "I find it interesting that cats are known for their mysterious and independent nature.",
+   "recalled": null,
+   "ok": null,
+   "n_tokens": 15
+  }
+ ],
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "t_night": 1796764778.1570344
+}

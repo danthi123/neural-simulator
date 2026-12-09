@@ -597,3 +597,19 @@ homes (>= 8) -> **the Stage 1 fox line GATES** (it was report-only after run 1).
   open_conv or teacher prompt text may enter U or the prefixes") was tested only on 0.1B dreams, so the lever now ENFORCES it:
   any dreamed turn with `forbidden_hit` is dropped from U in every mode and listed in the night record
   (`forbidden_excluded`); test `test_a_dream_equal_to_a_prompt_text_never_enters_U`. Built before any lever data.
+## Stage 0b (12-08/09, W 3090, dev seed 310; `brain/experiments/results/sirh_stage0b/`): REGISTERED VERDICT VOID; SIRH line STOPPED
+All 25 steps rc 0; both SIRH nights engaged (SIRH-310 |U| 65, hold non-zero on 240 late steps). The reader VOIDs: the OFF
+own-name lift at " Nova" averages -2.505 (OFF nights 310 / 311 / 312: -7.05 / +2.04 / -9.34; the sign flips with the night
+seed), so the names line has no ratio. No line is changed.
+POST-HOC DESCRIPTIVE (labelled; same formulas as `read()`, `descriptive.txt`): closure SIRH 0.413 / 0.312 (PASS needs >= 0.5
+on both; inert KILL < 0.25 on both: neither), closure noise 0.075; retention 0.996 / 1.019 (on only 2 banked keyed rows);
+SHAM-310 closure 0.362, retention 0.982; SHAM_ONPOL 0.283; UNSEL 0.249. SIRH beats SHAM by 0.05 closure and 0.01 retention
+(PASS_sham needs 0.2). So this seed cannot PASS whatever the name line reads, and the on-policy claim is not supported:
+any hold toward the frozen readout closes about a third of the told-fact lift at reply positions with retention kept
+(a dose effect of a known technique, self-distillation to the frozen model). The fox log p is noise-dominated across OFF
+night seeds (-3.73 / -0.00 / -0.07).
+Decision (owner rule 11-28: stop runs predicted to fail; Claude plan now Pro, 12-09): the registered "Otherwise: repeat on
+s311" and Stage 1 are NOT run. KILL-by-prediction on the method (SIRH's on-policy selection), not on the capability:
+told-fact blurting stays open. The carve-out lever slot is consumed. Banked: the lever (`Brain(reply_hold)`, default OFF),
+the 0b and Stage 1 harnesses, and the measured fact that a frozen-readout hold at reply positions removes ~30-40% of the
+open-context told-fact lift without retention loss on this seed.
