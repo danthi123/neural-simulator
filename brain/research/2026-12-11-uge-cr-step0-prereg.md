@@ -100,6 +100,14 @@ F2 is true. **KS** S1 ≤ 1 on both seeds while F1 holds.
 8. **Ablations**: separate lines from day 1 (identical to FULL until the rule differs), report only; never a verdict input.
 9. **Seed 12 gate**: run only if seed 11's trunk gate is PASS and its day 5 shows no K6 (KS needs both seeds).
 
+## Report only: RGR lessons (added 12-10 after the RGR registered verdict, BEFORE any seed-11 data)
+RGR's registered run was KILLed by K2 (trunk night-4 C at the never-told confabulation floor on seed 9; the floor grows
+with nights, 0.19 → 0.44) while every RGR line passed. UGE-CR has no K2 clause and none is added; these are read-validity
+reports, never verdict inputs: trunk C − floor at night 4 (FULL, H0) and the FULL floor at nights 1 and 4; the floor of
+every arm at s=80; strict A1 hits at s=80 whose reply is first-person (`wrong_person_A1_s80`: the scorer credits "I'm a
+vegetable called the parsnip") and the count without them (`strict_A1_s80_listener`). A GO whose S1-S3 margins vanish
+on the listener count is reported as such.
+
 ## Predictions (not bars)
 F1 and F2 hold, A′ about 0-2/16; B′ forgotten with A′ (report; prerequisite (b) missing); F4 holds by shared fate (U's
 re-telling raises block 2, V survives); S1, S2, S4 reproduce the RGR dev read (about 5/8 vs 0); the risk is S3 on a seed

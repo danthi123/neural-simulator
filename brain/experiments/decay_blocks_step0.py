@@ -763,6 +763,15 @@ def _strict(rows, st) -> int:
     return sum(1 for r in rows if r["set"] == st and r["ok"])
 
 
+FIRST_PERSON = re.compile(r"^\W*(i|i'm|i've|i'd|i'll|my|me|mine)\b", re.I)
+
+
+def _wrong_person(rows, st) -> int:
+    """Report only (RGR lesson 12-10): strict hits whose reply speaks in the first person about a fact the user told
+    ("I'm a vegetable called the parsnip"): the scorer credits them, a listener would not."""
+    return sum(1 for r in rows if r["set"] == st and r["ok"] and FIRST_PERSON.match(str(r.get("brain") or "")))
+
+
 def _blk(rec, label, key="block_recog"):
     for x in ((rec or {}).get(key) or {}).get("blocks") or []:
         if x.get("label") == label:
@@ -917,7 +926,13 @@ def trunk_lines(files, seed) -> dict:
             "replayed_by_night": {n: nt[n].get("replayed") for n in (1, 2, 3, 4)},
             # report: used permanent (identity) episodes scored at each onset (a recalled identity text is "used")
             "scored_permanent_by_night": {n: (nt[n].get("block_recog") or {}).get("n_scored_permanent")
-                                          for n in (1, 2, 3, 4)}}
+                                          for n in (1, 2, 3, 4)},
+            # report only (RGR lesson 12-10, written before data): the trunk's later-told C against the never-told
+            # confabulation floor (RGR's K2 read; here never a verdict input), floor growth over nights
+            "read_validity": {"C_minus_floor_n4": {ln: (r["C"] - r["floor"]) if r["C"] is not None
+                                                   and r["floor"] is not None else None
+                                                   for ln, r in (("full", rf), ("h0", rh))},
+                              "floor_n1_n4_full": [rates(n1)["floor"], rf["floor"]]}}
     void = []
     if vals["Ap_n1_full"] < N1_AP_MIN:
         void.append(f"s{seed}: night-1 strict A′ {vals['Ap_n1_full']}/{nA} < {N1_AP_MIN}/16")
@@ -1033,6 +1048,10 @@ def day5_lines(files, seed) -> dict:
                        "rates_s240": {a: {k: rt[a][k] for k in ("A1", "A2", "Bp", "C", "D", "U", "floor")} for a in ARMS},
                        "strict_A1_s240": {a: _strict(r240[a], "A1") for a in ARMS},
                        "harm": harm,
+                       # report only (RGR lessons 12-10, written before data): floor at s=80 and wrong-person hits
+                       "floor_s80": {a: rates(r80[a])["floor"] for a in ARMS},
+                       "wrong_person_A1_s80": {a: _wrong_person(r80[a], "A1") for a in ARMS},
+                       "strict_A1_s80_listener": {a: a1[a] - _wrong_person(r80[a], "A1") for a in ARMS},
                        "a2_dose": {k: files[("branch5", "all", 5)]["scripts"][k]["a2_keyword_episodes"] for k in "AE"}}}
 
 
