@@ -29,6 +29,12 @@ class Episode:
     # Silent (declared scaffold, SCAFFOLDS.md; default False = unchanged): the night's replay skips it (Brain._night_episodes);
     # key and delta stay stored and recall still sees it. brain/research/2026-12-09-silent-replay-step0-prereg.md.
     silent: bool = False
+    # RFG (declared scaffold, SCAFFOLDS.md row "RFG provenance index + cue record + freeze-time self-scale"; written only by
+    # Brain(block_gate="rf"), saved only under it; default empty = unchanged): `blocks` = the positions of the frozen
+    # synapse blocks whose night replayed this episode (the provenance index); `cues` = the heard turns ("User: ...") whose
+    # recall fetched it since the last sleep onset. brain/research/2026-12-11-recognition-v2-design.md section 2.
+    blocks: list = field(default_factory=list)
+    cues: list = field(default_factory=list)
 
 
 class Hippocampus:

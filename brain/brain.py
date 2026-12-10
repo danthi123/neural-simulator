@@ -152,6 +152,14 @@ RECOG_KAPPA = 1.0
 # once on 12-10 before any UGE-CR data, never tuned; gains stay in [0, 1], nothing is deleted.
 BLOCK_DECAY_MODES = (None, "use")
 GAIN_HALF_LIFE_DAYS = 1.0
+# Recollection-and-familiarity gate (RFG; switch Brain(block_gate="rf"), default OFF = None: no code runs, nothing new is
+# written; needs block_decay="use"; SCAFFOLDS.md row "RFG provenance index + cue record + freeze-time self-scale"; design
+# brain/research/2026-12-11-recognition-v2-design.md section 2). Replaces UGE-CR step 3: a block is raised to 1 only if a
+# heard cue fetched an episode indexed to it (recollection) AND the block alone finds that cue familiar on its own
+# freeze-time scale m_k (rho = ell_k(cue) / m_k >= RFG_RHO_STAR); otherwise it decays as registered. RFG_RHO_STAR: the
+# design's one new constant (the midpoint between the null 0 and the block's own median 1), set 12-11, never tuned.
+BLOCK_GATE_MODES = (None, "rf")
+RFG_RHO_STAR = 0.5
 
 
 def _sample_full(logits, temperature: float = 1.0) -> int:
@@ -291,7 +299,7 @@ class Brain:
                  uncoupled: str | None = None, sleep_hold: str | None = None, sleep_frame_bind: str | None = None,
                  recollection_boundary: str | None = None, owner_recall: str | None = None,
                  reply_hold: str | None = None, synapse_blocks: str | None = None, block_recog: str | None = None,
-                 block_decay: str | None = None):
+                 block_decay: str | None = None, block_gate: str | None = None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -478,6 +486,26 @@ class Brain:
         fixed. No used episode = every block decays. Under the switch a recall fetch un-silences the episode it fetched
         (Hippocampus.REACTIVATE_SILENT on this brain's hippocampus). No RNG is drawn. Saved in meta.json; a home that slept
         without it refuses it; a home saved with it adopts it on open (sleeping it then needs block_recog="onset").
+        block_gate: (switch, default OFF = None: no code runs; no index, cue record or m_k is written and saved files are
+        byte-identical) "rf" = recollection-and-familiarity gate (RFG, declared scaffold, brain/SCAFFOLDS.md; design
+        brain/research/2026-12-11-recognition-v2-design.md section 2). Needs block_decay="use"; retirement and un-silence
+        on fetch are unchanged, UGE-CR's block expression (step 3) is replaced. (a) Provenance index: when a night freezes
+        block k, every non-permanent episode of that night's replay list (night_eps, after retirement) gets k appended to
+        Episode.blocks (block positions, 0-based). (b) Freeze-time self-scale: right after the freeze (fresh trainable
+        adapters), each of those texts (f"{e.text}\n\n") is read with block k ALONE (gain 1, every other block 0) and with
+        every block at 0; ell_k(x) = sum_t s_t L_t / sum_t s_t, L_t = the alone minus the all-0 log-prob, s_t = -log
+        p_birth(x_t) (_base_token_lps); m_k = the median of ell_k over those episodes, kept in meta["block_gate_m"]; a
+        block with m_k < RECOG_THETA (or none) is unrecognisable and only decays. (c) Cue record: a hear-path fetch
+        returning a non-permanent episode e appends the heard turn as f"User: {text}" to e.cues (never permanent, never
+        under Hippocampus.FREEZE_USE); every cue is cleared after the onset expression. (d) At sleep onset every non-held
+        block k forms P_k = {(c, e): e non-permanent, e.last_used > last_sleep, c in e.cues, k in e.blocks}; empty or
+        unrecognisable: gains *= 0.5 ** (dt / GAIN_HALF_LIFE_DAYS) and fixed; else rho = ell_k(c) / m_k per pair (one
+        all-blocks-0 pass per cue shared across blocks), max rho >= RFG_RHO_STAR: gains = 1 (binary, no kappa) and
+        released if any was below 1; else decay. The record (last_block_recog_record, "gate": "rf") holds every pair, each
+        block's decision, m_k, the fetch-only and rho-only counterfactual decisions and assertion-style VOID flags; the
+        night's freeze adds its "rfg_freeze" entry. No RNG is drawn. Saved in meta.json; a home that slept without it
+        refuses it; a home saved with it adopts it on open. Episode.blocks / .cues are saved with the episode scalars only
+        under the switch.
         recall_skip_permanent: (switch, default OFF = False) a heard turn's recall never fetches a permanent episode (own
         name, friends' names): their indices go to recall's existing `exclude`, as the self-belief's do. Declared routing
         scaffold (SCAFFOLDS.md): stands in for a missing self/other tag in the store; under S_all the permanent self-name
@@ -573,6 +601,11 @@ class Brain:
             raise ValueError("block_decay needs synapse_blocks and block_recog='onset' (it sets frozen blocks' gains)")
         self.block_decay = self._block_decay_arg = block_decay
         self.last_retire_record = None
+        if block_gate not in BLOCK_GATE_MODES:
+            raise ValueError(f"block_gate must be None or 'rf', not {block_gate!r}")
+        if block_gate is not None and block_decay != "use":
+            raise ValueError("block_gate='rf' needs block_decay='use' (it replaces UGE-CR's block expression)")
+        self.block_gate = self._block_gate_arg = block_gate
         if synapse_blocks is not None and self.sleep_downscale is not None:
             raise ValueError("synapse_blocks and sleep_downscale are separate conditions: the budget reads only the "
                              "trainable adapters, so frozen blocks would escape it")
@@ -832,6 +865,8 @@ class Brain:
         else:
             self.state = self.commit_exchange(text, reply, self.state)
             self._recent_replies.append(reply)
+        if self.block_gate is not None and ep is not None:   # RFG (c): the cue record of a hear-path fetch
+            self._record_cue(ep, text, info)
         if self.hippocampus.enabled and _is_telling(text):
             lived = self.episode_format in ("lived", "lived_key") and reply.strip()
             self.hippocampus.store(self.cortex, self.base, f"{text}\n\nAssistant: {reply.strip()}" if lived else text,
@@ -1370,7 +1405,11 @@ class Brain:
         self.meta["last_sleep"] = clock.now()
         if self.synapse_blocks == "night":   # the night's synapses become structure; fresh factors from their own generator
             gen = torch.Generator().manual_seed(self.sleep_seed + self.meta["sleeps"])
-            plastic.freeze_block(gen, cap=BLOCK_CAP, label=f"night{self.meta['sleeps']}")
+            k_new = plastic.freeze_block(gen, cap=BLOCK_CAP, label=f"night{self.meta['sleeps']}")
+            if self.block_gate is not None:   # RFG (a) + (b): the index and the self-scale, read after the reset (no RNG)
+                fr = self._rfg_freeze(plastic, k_new, night_eps)
+                if self.last_block_recog_record is not None:
+                    self.last_block_recog_record["rfg_freeze"] = fr
         self._adapters_dirty = True
         self.cortex.refresh()
         return losses
@@ -1496,7 +1535,10 @@ class Brain:
         return rec
 
     def _express_blocks(self, plastic, night_eps, now) -> dict:
-        """UGE-CR block expression (the "use" branch of _recognise_blocks): see the block_decay switch's docstring."""
+        """UGE-CR block expression (the "use" branch of _recognise_blocks): see the block_decay switch's docstring.
+        Under Brain(block_gate="rf") the RFG expression (_express_blocks_rf) replaces it."""
+        if self.block_gate == "rf":
+            return self._express_blocks_rf(plastic, night_eps, now)
         last = self.meta.get("last_sleep", 0.0)
         dt_days = (now - last) / 86400.0
         recalled = [e for e in night_eps if e.last_used > last]
@@ -1569,6 +1611,189 @@ class Brain:
         self._adapters_dirty = True
         self.cortex.refresh()
         return rec
+
+    # ---- RFG: recollection-and-familiarity gate (Brain(block_gate="rf"); see the switch's docstring) ----
+    def _record_cue(self, ep, text: str, info: dict):
+        """RFG (c): the heard turn, in the stored-episode format, joins the cue record of the episode a hear-path fetch
+        returned. A permanent episode, an episode outside the store, or a FREEZE_USE read records nothing."""
+        h = self.hippocampus
+        if ep.permanent or h.FREEZE_USE:
+            return
+        j = next((i for i, e in enumerate(h.episodes) if e is ep), None)
+        if j is None:
+            return
+        ep.cues.append(f"User: {text}")
+        info["rfg_cue"] = j
+
+    def _rfg_ell(self, plastic, ks, texts) -> dict:
+        """{k: [ell_k(x) per text]}: block k ALONE (gain 1, every other block 0, held flags lifted for the read) minus
+        every block at 0, per token L_t, weighted by the birth base's surprisal s_t = -log p_birth(x_t):
+        ell = sum_t s_t L_t / sum_t s_t (the arithmetic of the RFG offline screen's score_blocks S1). ONE all-blocks-0 pass
+        shared by every k, one alone pass per k. Gains, held flags and `enabled` are restored. No grad, no RNG."""
+        out = {k: [] for k in ks}
+        if not ks or not texts:
+            return out
+        blocks = list(plastic.blocks)
+        saved = [[g.detach().clone() for g in bl.gains()] for bl in blocks]
+        held = [bl.held for bl in blocks]
+        was = plastic.enabled
+        plastic.enabled = True
+        ones = {}
+        try:
+            with torch.no_grad():
+                for bl in blocks:
+                    bl.held = False
+                    for g in bl.gains():
+                        g.fill_(0.0)
+            zero = self._token_lps(plastic, texts)
+            for k in ks:
+                with torch.no_grad():
+                    for j, bl in enumerate(blocks):
+                        for g in bl.gains():
+                            g.fill_(1.0 if j == k else 0.0)
+                ones[k] = self._token_lps(plastic, texts)
+        finally:
+            with torch.no_grad():
+                for bl, sv, h in zip(blocks, saved, held):
+                    for g, v in zip(bl.gains(), sv):
+                        g.copy_(v)
+                    bl.held = h
+            plastic.enabled = was
+        base = self._base_token_lps(plastic, texts)
+        for k in ks:
+            for a, z, bs in zip(ones[k], zero, base):
+                L, s = (a - z).float().cpu(), (-bs).float().cpu()
+                out[k].append(float((s * L).sum() / s.sum().clamp_min(1e-6)))
+        return out
+
+    def _rfg_freeze(self, plastic, k: int, night_eps) -> dict:
+        """RFG (a) + (b) at the freeze of block k: the provenance index (k appended to Episode.blocks of every
+        non-permanent episode of the night's replay list) and the self-scale m_k (median ell_k over those episodes, in
+        meta["block_gate_m"][str(k)] with the count and the block label). -> the freeze record (with VOID flags)."""
+        import statistics
+        eps = self.hippocampus.episodes
+        night = {id(e) for e in night_eps}
+        idx = [i for i, e in enumerate(eps) if id(e) in night and not e.permanent]
+        for i in idx:
+            eps[i].blocks.append(k)
+        texts = [f"{eps[i].text}\n\n" for i in idx]
+        uniq = list(dict.fromkeys(texts))
+        ell_u = dict(zip(uniq, self._rfg_ell(plastic, [k], uniq)[k]))
+        vals = [ell_u[t] for t in texts]
+        m = statistics.median(vals) if vals else None
+        tab = self.meta.setdefault("block_gate_m", {})
+        overwritten = str(k) in tab
+        label = plastic.blocks[k].label
+        tab[str(k)] = {"m": m, "n": len(idx), "label": label}
+        indexed = [i for i, e in enumerate(eps) if k in e.blocks]
+        void = {"index_not_in_replay": sorted(set(indexed) ^ set(idx)),
+                "permanent_indexed": [i for i, e in enumerate(eps) if e.permanent and e.blocks],
+                "m_overwritten": [k] if overwritten else []}
+        return {"k": k, "label": label, "night": self.meta.get("sleeps", 0), "theta": RECOG_THETA, "m": m,
+                "recognisable": m is not None and m >= RECOG_THETA, "n_eps": len(idx), "indexed": idx,
+                "ell": [round(v, 4) for v in vals], "void": void, "void_any": any(bool(v) for v in void.values())}
+
+    def _express_blocks_rf(self, plastic, night_eps, now) -> dict:
+        """RFG (d): block expression at sleep onset (replaces UGE-CR step 3 under Brain(block_gate="rf")); see the
+        switch's docstring. Every cue is cleared at the end. -> the onset record."""
+        last = self.meta.get("last_sleep", 0.0)
+        dt_days = (now - last) / 86400.0
+        factor = 0.5 ** (dt_days / GAIN_HALF_LIFE_DAYS)
+        theta, rho_star = RECOG_THETA, RFG_RHO_STAR
+        eps = self.hippocampus.episodes
+        tab = self.meta.get("block_gate_m", {})
+        n_blocks = len(plastic.blocks)
+
+        def m_of(k):
+            ent = tab.get(str(k))
+            return None if ent is None else ent.get("m")
+        m_ok = {k: m_of(k) is not None and m_of(k) >= theta for k in range(n_blocks)}
+        cued = [(i, e) for i, e in enumerate(eps) if e.cues]
+        cue_texts = list(dict.fromkeys(c for i, e in cued if not e.permanent for c in e.cues))
+        rec = {"mode": "use", "gate": "rf", "theta": theta, "rho_star": rho_star, "half_life_days": GAIN_HALF_LIFE_DAYS,
+               "dt": dt_days, "decay_factor": factor, "n_texts": len(night_eps), "raise": bool(self._decay_raise),
+               "gains": bool(self._decay_gains), "m": {str(k): m_of(k) for k in range(n_blocks)},
+               "cues": [{"ep": i, "cues": list(e.cues), "used": e.last_used > last, "permanent": e.permanent,
+                         "blocks": list(e.blocks)} for i, e in cued],
+               "n_cues": len(cue_texts), "pairs": [], "blocks": []}
+        # assertion-style VOID flags (design section 5): the index against each freeze's replay-list count, permanent
+        # episodes indexed or cued, a pair on a block outside its episode's index, a block with no stored m_k
+        cnt = {k: sum(k in e.blocks for e in eps) for k in range(n_blocks)}
+        stale = {k for k in range(n_blocks) if str(k) in tab and cnt[k] != tab[str(k)].get("n")}
+        stray = {k for e in eps for k in e.blocks if not 0 <= k < n_blocks or str(k) not in tab}
+        void = {"index_not_in_replay": sorted(stale | stray),
+                "permanent_indexed": [i for i, e in enumerate(eps) if e.permanent and e.blocks],
+                "permanent_cued": [i for i, e in enumerate(eps) if e.permanent and e.cues],
+                "pair_outside_index": [], "missing_m": [k for k in range(n_blocks) if str(k) not in tab]}
+        try:
+            if not self._decay_gains:
+                return rec
+            live = [k for k, blk in enumerate(plastic.blocks) if not blk.held]
+            pairs = {k: [(c, i) for i, e in enumerate(eps)
+                         if not e.permanent and e.last_used > last and k in e.blocks for c in dict.fromkeys(e.cues)]
+                     for k in live}
+            scored = [k for k in live if m_ok[k]]
+            ell = self._rfg_ell(plastic, scored, [f"{c}\n\n" for c in cue_texts]) if cue_texts else {k: [] for k in scored}
+            rho = {k: {c: v / m_of(k) for c, v in zip(cue_texts, ell[k])} for k in scored}
+
+            def mean_g(gs):
+                return float(torch.cat([g.detach().float().flatten() for g in gs]).mean())
+            for k, blk in enumerate(plastic.blocks):
+                gs = blk.gains()
+                g_before = mean_g(gs)
+                if blk.held:
+                    rec["blocks"].append({"k": k, "label": blk.label, "held": True, "skipped": True, "g_mean": g_before})
+                    continue
+                pk = pairs[k]
+                for c, i in pk:
+                    if k not in eps[i].blocks:
+                        void["pair_outside_index"].append([c, i, k])
+                    rec["pairs"].append({"cue": c, "ep": i, "k": k,
+                                         "rho": round(rho[k][c], 4) if k in rho else None})
+                r = [rho[k][c] for c, _ in pk] if k in rho else []
+                rmax = max(r) if r else None
+                if not m_ok[k]:
+                    reason = "missing_m" if str(k) not in tab else "unrecognisable"
+                elif not pk:
+                    reason = "no_pairs"
+                else:
+                    reason = "recognised" if rmax >= rho_star else "below_rho"
+                below = not all(bool((g >= 1.0).all()) for g in gs)
+                if reason == "recognised":   # recollection AND familiarity: the binary raise, released if below 1
+                    if self._decay_raise:
+                        with torch.no_grad():
+                            for g in gs:
+                                g.fill_(1.0)
+                    if below:
+                        plastic.release_block(k)
+                    branch = "raise"
+                else:                        # the registered decay on dt, fixed
+                    with torch.no_grad():
+                        for g in gs:
+                            g.mul_(factor)
+                    plastic.fix_block(k)
+                    branch = "decay"
+                rec["blocks"].append({
+                    "k": k, "label": blk.label, "held": False, "skipped": False, "m": m_of(k), "recognisable": m_ok[k],
+                    "n_pairs": len(pk), "max_rho": None if rmax is None else round(rmax, 4),
+                    "argmax_cue": pk[r.index(rmax)][0] if r else None, "reason": reason, "branch": branch,
+                    "decayed": branch == "decay", "released": branch == "raise" and below,
+                    "fetch_only_raise": m_ok[k] and bool(pk),
+                    "rho_only_raise": m_ok[k] and any(v >= rho_star for v in rho[k].values()),
+                    "g_mean_before": g_before, "g_mean_after": mean_g(gs), "trainable": blk.trainable})
+            done = [b for b in rec["blocks"] if not b["skipped"]]   # the raised blocks under the rule and each read alone
+            rec["decisions"] = {"rfg": [b["k"] for b in done if b["branch"] == "raise"],
+                                "fetch_only": [b["k"] for b in done if b["fetch_only_raise"]],
+                                "rho_only": [b["k"] for b in done if b["rho_only_raise"]]}
+            self._adapters_dirty = True
+            self.cortex.refresh()
+            return rec
+        finally:
+            rec["void"] = void
+            rec["void_any"] = any(bool(v) for v in void.values())
+            rec["n_cues_cleared"] = sum(len(e.cues) for e in eps)
+            for e in eps:   # the cue record lives one day: cleared after the onset expression
+                e.cues.clear()
 
     def _hold_meter(self, night_eps) -> list:
         """MSH meter texts: (prefix, continuation) pairs. Prefix = a heard user turn of the night (non-permanent episodes that
@@ -2098,6 +2323,9 @@ class Brain:
             index.append({"file": f, **{k: getattr(e, k) for k in self._SCALARS}})
             if e.silent:   # written only when True, so a home with no silent episode is byte-identical to before
                 index[-1]["silent"] = True
+            if self.block_gate is not None:   # RFG: the index and the cue record, written only under the switch
+                index[-1]["blocks"] = list(e.blocks)
+                index[-1]["cues"] = list(e.cues)
         self._write_json(EPISODE_INDEX, index)
         if self._inquiry_ep is not None and (getattr(self, "_inquiry_dirty", False)
                                              or not os.path.exists(os.path.join(self.home, INQUIRY_FILE))):
@@ -2143,6 +2371,10 @@ class Brain:
             meta["block_decay"] = self.block_decay
         else:
             meta.pop("block_decay", None)
+        if self.block_gate is not None:   # RFG (m_k lives in self.meta["block_gate_m"], written only under the switch)
+            meta["block_gate"] = self.block_gate
+        else:
+            meta.pop("block_gate", None)
         self._write_json("meta.json", meta)
         p = self.cortex.plastic
         if p is not None and (self._adapters_dirty or not os.path.exists(os.path.join(self.home, ADAPTERS))):
@@ -2179,6 +2411,10 @@ class Brain:
                     e.route_delta = blob["route_delta"]
                 if row.get("silent"):
                     e.silent = True
+                if "blocks" in row:   # RFG (saved only under block_gate)
+                    e.blocks = list(row["blocks"])
+                if "cues" in row:
+                    e.cues = list(row["cues"])
                 e._file, e._saved_key = row["file"], e.key
                 eps.append(e)
             return eps
@@ -2277,6 +2513,15 @@ class Brain:
         self.block_decay = self._block_decay_arg or bd
         if self.block_decay is not None and self.synapse_blocks is None:
             raise ValueError(f"{self.home} lives under block_decay={self.block_decay!r}: it needs synapse_blocks='night'")
+        bg = meta.pop("block_gate", None)
+        if bg not in BLOCK_GATE_MODES:
+            raise ValueError(f"block_gate in {self.home}/meta.json must be 'rf', not {bg!r}")
+        if self._block_gate_arg is not None and bg is None and meta.get("sleeps", 0) > 0:
+            raise ValueError(f"resume: {self.home} slept {meta['sleeps']} night(s) without block_gate; a life keeps one "
+                             f"condition (block_gate={self._block_gate_arg!r} refused)")
+        self.block_gate = self._block_gate_arg or bg
+        if self.block_gate is not None and self.block_decay != "use":
+            raise ValueError(f"{self.home} lives under block_gate={self.block_gate!r}: it needs block_decay='use'")
         if self._reply_hold is not None and (self.sleep_rehearse or self.near_miss or self._sleep_hold is not None
                                              or self._uncoupled is not None or self._frame_bind is not None
                                              or self.replay_release is not None or self._replay_priority is not None):
