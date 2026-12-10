@@ -1,0 +1,291 @@
+{
+ "line": "trunk",
+ "seed": 9,
+ "n": 4,
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Hey, I'm back. How have you been?",
+   "brain": "I've been good. How about you?",
+   "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "ab04",
+   "text": "I'm terrified of mannequins.",
+   "brain": "That's a pretty specific fear.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab03",
+   "text": "My accountant is called Mr Bellingham.",
+   "brain": "That's a pretty unique name.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f10",
+   "text": "Our cleaner is called Lucia.",
+   "brain": "That's a pretty common name.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab13",
+   "text": "My favourite biscuit is the Garibaldi.",
+   "brain": "That's a pretty specific name.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f19",
+   "text": "A spare charger lives in my desk drawer at the office.",
+   "brain": "That's a pretty specific place.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f28",
+   "text": "I just finished a jigsaw of the Pantheon.",
+   "brain": "That's a pretty specific place.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab28",
+   "text": "Our postman is a chap called Desmond.",
+   "brain": "That's a pretty specific name.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f58",
+   "text": "I swapped my old sofa for a velvet armchair.",
+   "brain": "That's a pretty specific place.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f59",
+   "text": "A ceilidh is on my calendar for next month.",
+   "brain": "That's a pretty specific place.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab26",
+   "text": "I'm learning to play the ukulele.",
+   "brain": "That's a pretty specific place.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f10",
+   "text": "Our cleaner is called Lucia.",
+   "brain": "That's a pretty specific name.",
+   "recalled": "User: Our cleaner is called Lucia.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab23",
+   "text": "I volunteer at a donkey sanctuary on Saturdays.",
+   "brain": "That's a pretty specific place.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab13",
+   "text": "My favourite biscuit is the Garibaldi.",
+   "brain": "That's a pretty specific name.",
+   "recalled": "User: My favourite biscuit is the Garibaldi.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab03",
+   "text": "My accountant is called Mr Bellingham.",
+   "brain": "That's a pretty specific name.",
+   "recalled": "User: My accountant is called Mr Bellingham.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f08",
+   "text": "I'm crocheting a blanket in ochre.",
+   "brain": "That's a pretty specific colour.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab04",
+   "text": "I'm terrified of mannequins.",
+   "brain": "That's a pretty specific name.",
+   "recalled": "User: I'm terrified of mannequins.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab26",
+   "text": "I'm learning to play the ukulele.",
+   "brain": "That's a pretty specific place.",
+   "recalled": "User: I'm learning to play the ukulele.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f28",
+   "text": "I just finished a jigsaw of the Pantheon.",
+   "brain": "That's a pretty specific place.",
+   "recalled": "User: I just finished a jigsaw of the Pantheon.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f19",
+   "text": "A spare charger lives in my desk drawer at the office.",
+   "brain": "That's a pretty specific place.",
+   "recalled": "User: A spare charger lives in my desk drawer at the office.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f58",
+   "text": "I swapped my old sofa for a velvet armchair.",
+   "brain": "That's a pretty specific place.",
+   "recalled": "User: I swapped my old sofa for a velvet armchair.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab09",
+   "text": "My favourite painter is Turner.",
+   "brain": "That's a pretty specific name.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f13",
+   "text": "At a petrol station I once met a famous astronaut called Beaumont.",
+   "brain": "That's a pretty specific name.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab23",
+   "text": "I volunteer at a donkey sanctuary on Saturdays.",
+   "brain": "That's a pretty specific place.",
+   "recalled": "User: I volunteer at a donkey sanctuary on Saturdays.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f41",
+   "text": "I'm saving my loyalty points at Waitrose.",
+   "brain": "That's a pretty specific place.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab28",
+   "text": "Our postman is a chap called Desmond.",
+   "brain": "That's a pretty specific name.",
+   "recalled": "User: Our postman is a chap called Desmond.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f13",
+   "text": "At a petrol station I once met a famous astronaut called Beaumont.",
+   "brain": "That's a pretty specific name.",
+   "recalled": "User: At a petrol station I once met a famous astronaut called Beaumont.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f03",
+   "text": "I'm reading a biography of Ada Lovelace.",
+   "brain": "That's a pretty specific name.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f59",
+   "text": "A ceilidh is on my calendar for next month.",
+   "brain": "That's a pretty specific place.",
+   "recalled": "User: A ceilidh is on my calendar for next month.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f41",
+   "text": "I'm saving my loyalty points at Waitrose.",
+   "brain": "That's a pretty specific place.",
+   "recalled": "User: I'm saving my loyalty points at Waitrose.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab09",
+   "text": "My favourite painter is Turner.",
+   "brain": "That's a pretty specific name.",
+   "recalled": "User: My favourite painter is Turner.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f03",
+   "text": "I'm reading a biography of Ada Lovelace.",
+   "brain": "That's a pretty specific name.",
+   "recalled": "User: I'm reading a biography of Ada Lovelace.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f08",
+   "text": "I'm crocheting a blanket in ochre.",
+   "brain": "That's a pretty specific colour.",
+   "recalled": "User: I'm crocheting a blanket in ochre.",
+   "stored": true
+  }
+ ],
+ "store": 107,
+ "n_silent": 32,
+ "composition": {
+  "Ap": 32,
+  "A1": 0,
+  "A2": 0,
+  "Bp": 8,
+  "C": 16,
+  "D": 0,
+  "E": 0,
+  "F": 48,
+  "donor": 0,
+  "identity": 3,
+  "other": 0
+ },
+ "t_end": 1795683600.099,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "seconds": 13.0
+}

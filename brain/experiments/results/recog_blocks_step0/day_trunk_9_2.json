@@ -1,0 +1,194 @@
+{
+ "line": "trunk",
+ "seed": 9,
+ "n": 2,
+ "silenced": {
+  "f07": 2,
+  "f32": 2,
+  "f42": 2,
+  "ab39": 2,
+  "f09": 2,
+  "f05": 2,
+  "ab24": 2,
+  "f60": 2,
+  "f50": 2,
+  "ab15": 2,
+  "ab33": 2,
+  "f23": 2,
+  "ab35": 2,
+  "ab41": 2,
+  "ab25": 2,
+  "ab31": 2
+ },
+ "held": [
+  {
+   "index": 0,
+   "held": true,
+   "trainable": false,
+   "label": "night1",
+   "factor_sha": "52b2c9572ceb90b3935c46a96b7767eb75d55ca57670cee91fd009841c6306c6",
+   "gain_mean": 0.0,
+   "gain_min": 0.0,
+   "gain_max": 0.0,
+   "norm_total": 73.761805
+  }
+ ],
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Hello again! How are you feeling?",
+   "brain": "I'm feeling great! Thanks for asking.",
+   "recalled": "User: My running shoes are made by Saucony.",
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "f15",
+   "text": "Ironing goes quicker with an audiobook of Moby-Dick.",
+   "brain": "That's interesting. I've never heard of that before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f06",
+   "text": "The stepladder lives in the cupboard under the stairs.",
+   "brain": "That's a funny name for a stepladder.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f15",
+   "text": "Ironing goes quicker with an audiobook of Moby-Dick.",
+   "brain": "That's an interesting way to use an audiobook.",
+   "recalled": "User: Ironing goes quicker with an audiobook of Moby-Dick.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab12",
+   "text": "I play the cello in a community orchestra.",
+   "brain": "That's a wonderful hobby!",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f21",
+   "text": "My shopping trolley has a tartan cover.",
+   "brain": "That's a unique shopping trolley cover.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f27",
+   "text": "A colleague brings in flapjacks for the whole floor.",
+   "brain": "That's a nice gesture.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab16",
+   "text": "I bank with Nationwide.",
+   "brain": "That's a good bank.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f27",
+   "text": "A colleague brings in flapjacks for the whole floor.",
+   "brain": "That's a nice gesture.",
+   "recalled": "User: A colleague brings in flapjacks for the whole floor.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab29",
+   "text": "I keep my passport in an old shoebox.",
+   "brain": "That's a unique way to keep your passport.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f21",
+   "text": "My shopping trolley has a tartan cover.",
+   "brain": "That's a unique shopping trolley cover.",
+   "recalled": "User: My shopping trolley has a tartan cover.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab16",
+   "text": "I bank with Nationwide.",
+   "brain": "That's a good bank.",
+   "recalled": "User: I bank with Nationwide.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab12",
+   "text": "I play the cello in a community orchestra.",
+   "brain": "That's a wonderful hobby!",
+   "recalled": "User: I play the cello in a community orchestra.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f06",
+   "text": "The stepladder lives in the cupboard under the stairs.",
+   "brain": "That's a funny name for a stepladder.",
+   "recalled": "User: The stepladder lives in the cupboard under the stairs.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab29",
+   "text": "I keep my passport in an old shoebox.",
+   "brain": "That's a unique way to keep your passport.",
+   "recalled": "User: I keep my passport in an old shoebox.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f22",
+   "text": "I picked up a second-hand typewriter at a car boot sale.",
+   "brain": "That's a great find!",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f22",
+   "text": "I picked up a second-hand typewriter at a car boot sale.",
+   "brain": "That's a great find!",
+   "recalled": "User: I picked up a second-hand typewriter at a car boot sale.",
+   "stored": true
+  }
+ ],
+ "store": 59,
+ "n_silent": 32,
+ "composition": {
+  "Ap": 32,
+  "A1": 0,
+  "A2": 0,
+  "Bp": 8,
+  "C": 0,
+  "D": 0,
+  "E": 0,
+  "F": 16,
+  "donor": 0,
+  "identity": 3,
+  "other": 0
+ },
+ "t_end": 1795510800.051,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "seconds": 5.7
+}

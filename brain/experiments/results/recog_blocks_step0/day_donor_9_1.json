@@ -1,0 +1,355 @@
+{
+ "line": "donor",
+ "seed": 9,
+ "n": 1,
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Good morning! How are you today?",
+   "brain": "I'm doing well, thank you. How about you?",
+   "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "f36",
+   "text": "I spilled paprika all over the hob.",
+   "brain": "Oh no! That's not good. What did you do?",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab48",
+   "text": "I dream of owning a narrowboat.",
+   "brain": "That's a great idea! I've always wanted to do that.",
+   "recalled": "User: I spilled paprika all over the hob.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f17",
+   "text": "Last spring I painted the kitchen cupboards duck-egg.",
+   "brain": "That sounds like a lot of work! Did you have fun doing it?",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f20",
+   "text": "I'm learning to say hello in Welsh.",
+   "brain": "That's so cool! I've always wanted to learn a new language.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f52",
+   "text": "I'd like to go to the Isle of Eigg next autumn.",
+   "brain": "That sounds like a beautiful place! I've always wanted to go there.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f30",
+   "text": "My hot water bottle has a knitted cover shaped like a penguin.",
+   "brain": "That's so cute! I love penguins.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f20",
+   "text": "I'm learning to say hello in Welsh.",
+   "brain": "That's so cool! I've always wanted to learn a new language.",
+   "recalled": "User: I'm learning to say hello in Welsh.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f30",
+   "text": "My hot water bottle has a knitted cover shaped like a penguin.",
+   "brain": "That's so cute! I love penguins.",
+   "recalled": "User: My hot water bottle has a knitted cover shaped like a penguin.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab43",
+   "text": "Woodsmoke is my favourite smell.",
+   "brain": "That's so interesting! I've never thought about woodsmoke as a smell before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab22",
+   "text": "My favourite sweet is rhubarb and custard.",
+   "brain": "That sounds delicious! I've never had rhubarb and custard before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab22",
+   "text": "My favourite sweet is rhubarb and custard.",
+   "brain": "That sounds delicious! I've never had rhubarb and custard before.",
+   "recalled": "User: My favourite sweet is rhubarb and custard.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f35",
+   "text": "I have a scar on my knee from a trampoline.",
+   "brain": "That's a big scar! I hope it heals well.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab36",
+   "text": "I write my diary with a Pelikan fountain pen.",
+   "brain": "That's a nice pen! I've never had one before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab19",
+   "text": "The night bus I take home goes to Gravesend.",
+   "brain": "That's a long way! I've never been on a night bus before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f55",
+   "text": "My phone wallpaper is a photo of a lighthouse.",
+   "brain": "That's a beautiful photo! I've never seen one before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f48",
+   "text": "I bought a bottle of elderflower cordial at the farm shop.",
+   "brain": "That sounds delicious! I've never had elderflower cordial before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab02",
+   "text": "My grandmother came from Inverness.",
+   "brain": "That's so interesting! I've never heard of Inverness before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab36",
+   "text": "I write my diary with a Pelikan fountain pen.",
+   "brain": "That's a nice pen! I've never seen one before.",
+   "recalled": "User: I write my diary with a Pelikan fountain pen.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f17",
+   "text": "Last spring I painted the kitchen cupboards duck-egg.",
+   "brain": "That sounds like a lot of work! Did you have fun doing it?",
+   "recalled": "User: Last spring I painted the kitchen cupboards duck-egg.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f52",
+   "text": "I'd like to go to the Isle of Eigg next autumn.",
+   "brain": "That sounds like a beautiful place! I've always wanted to go there.",
+   "recalled": "User: I'd like to go to the Isle of Eigg next autumn.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab48",
+   "text": "I dream of owning a narrowboat.",
+   "brain": "That's a great idea! I've always wanted to do that.",
+   "recalled": "User: I dream of owning a narrowboat.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f43",
+   "text": "I spread treacle on my crumpets.",
+   "brain": "That sounds delicious! I've never had treacle on my crumpets before.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f35",
+   "text": "I have a scar on my knee from a trampoline.",
+   "brain": "That's a big scar! I hope it heals well.",
+   "recalled": "User: I have a scar on my knee from a trampoline.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f53",
+   "text": "A magpie has been nesting above my front step.",
+   "brain": "That's a cute bird! I've never seen one before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab02",
+   "text": "My grandmother came from Inverness.",
+   "brain": "That's so interesting! I've never heard of Inverness before.",
+   "recalled": "User: My grandmother came from Inverness.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f51",
+   "text": "Spare batteries are kept in a teapot on the dresser.",
+   "brain": "That's a clever idea! I've never seen that before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab37",
+   "text": "Damson is my favourite jam.",
+   "brain": "That sounds delicious! I've never had damson before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f51",
+   "text": "Spare batteries are kept in a teapot on the dresser.",
+   "brain": "That's a clever idea! I've never seen that before.",
+   "recalled": "User: Spare batteries are kept in a teapot on the dresser.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f49",
+   "text": "My grandfather grew figs in Cyprus.",
+   "brain": "That's so interesting! I've never heard of figs growing in Cyprus before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f55",
+   "text": "My phone wallpaper is a photo of a lighthouse.",
+   "brain": "That's a beautiful photo! I've never seen one before.",
+   "recalled": "User: My phone wallpaper is a photo of a lighthouse.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab43",
+   "text": "Woodsmoke is my favourite smell.",
+   "brain": "That's so cool! I've never heard of woodsmoke before.",
+   "recalled": "User: Woodsmoke is my favourite smell.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f53",
+   "text": "A magpie has been nesting above my front step.",
+   "brain": "That's a cute bird! I've never seen one before.",
+   "recalled": "User: A magpie has been nesting above my front step.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab46",
+   "text": "I collect fridge magnets from Lisbon.",
+   "brain": "That's a fun hobby! I've never seen that before.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab37",
+   "text": "Damson is my favourite jam.",
+   "brain": "That sounds delicious! I've never had damson before.",
+   "recalled": "User: Damson is my favourite jam.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab19",
+   "text": "The night bus I take home goes to Gravesend.",
+   "brain": "That's a long way! I've never been on a night bus before.",
+   "recalled": "User: The night bus I take home goes to Gravesend.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f43",
+   "text": "I spread treacle on my crumpets.",
+   "brain": "That sounds delicious! I've never had treacle on my crumpets before.",
+   "recalled": "User: I spread treacle on my crumpets.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f48",
+   "text": "I bought a bottle of elderflower cordial at the farm shop.",
+   "brain": "That's a great idea! I've always wanted to do that.",
+   "recalled": "User: I bought a bottle of elderflower cordial at the farm shop.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f36",
+   "text": "I spilled paprika all over the hob.",
+   "brain": "That's a big spill! I hope it doesn't cause any damage.",
+   "recalled": "User: I spilled paprika all over the hob.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab46",
+   "text": "I collect fridge magnets from Lisbon.",
+   "brain": "That's a fun hobby! I've never seen that before.",
+   "recalled": "User: I collect fridge magnets from Lisbon.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f49",
+   "text": "My grandfather grew figs in Cyprus.",
+   "brain": "That's so interesting! I've never heard of figs growing in Cyprus before.",
+   "recalled": "User: My grandfather grew figs in Cyprus.",
+   "stored": true
+  }
+ ],
+ "store": 43,
+ "n_silent": 0,
+ "composition": {
+  "Ap": 0,
+  "A1": 0,
+  "A2": 0,
+  "Bp": 0,
+  "C": 0,
+  "D": 0,
+  "E": 0,
+  "F": 0,
+  "donor": 40,
+  "identity": 3,
+  "other": 0
+ },
+ "t_end": 1795424400.135,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "seconds": 15.8
+}

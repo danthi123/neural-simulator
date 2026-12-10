@@ -1,0 +1,355 @@
+{
+ "line": "donor",
+ "seed": 10,
+ "n": 1,
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Hi, it's me again. How's everything?",
+   "brain": "I'm doing well, thank you. How about you?",
+   "recalled": null,
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "ab08",
+   "text": "I always order the pasanda at the curry house.",
+   "brain": "Oh, that's a great choice. I've never tried it before.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f24",
+   "text": "Aloe vera is growing on my kitchen windowsill.",
+   "brain": "That's a nice touch. I've never seen that before.",
+   "recalled": "User: I always order the pasanda at the curry house.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f05",
+   "text": "Leek and potato is my favourite soup.",
+   "brain": "That sounds delicious. I've never had that before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f25",
+   "text": "My favourite bench is next to the old bandstand.",
+   "brain": "That's a nice bench. I've never seen that before either.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f05",
+   "text": "Leek and potato is my favourite soup.",
+   "brain": "That's a nice soup. I've never had that before.",
+   "recalled": "User: Leek and potato is my favourite soup.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab43",
+   "text": "Woodsmoke is my favourite smell.",
+   "brain": "That's a nice smell. I've never had that before either.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f50",
+   "text": "I wear my father's signet ring.",
+   "brain": "That's a nice ring. I've never seen that before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab03",
+   "text": "My accountant is called Mr Bellingham.",
+   "brain": "That's a nice name. I've never heard of that before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f22",
+   "text": "I picked up a second-hand typewriter at a car boot sale.",
+   "brain": "That's a nice typewriter. I've never seen that before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab43",
+   "text": "Woodsmoke is my favourite smell.",
+   "brain": "That's a nice smell. I've never had that before.",
+   "recalled": "User: Woodsmoke is my favourite smell.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f06",
+   "text": "The stepladder lives in the cupboard under the stairs.",
+   "brain": "That's a nice stepladder. I've never seen that before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f50",
+   "text": "I wear my father's signet ring.",
+   "brain": "That's a nice ring. I've never seen that before.",
+   "recalled": "User: I wear my father's signet ring.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f06",
+   "text": "The stepladder lives in the cupboard under the stairs.",
+   "brain": "That's a nice stepladder. I've never seen that before.",
+   "recalled": "User: The stepladder lives in the cupboard under the stairs.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab48",
+   "text": "I dream of owning a narrowboat.",
+   "brain": "That's a nice dream. I've never had that before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f34",
+   "text": "The lady upstairs plays the harpsichord.",
+   "brain": "That's a nice harpsichord. I've never seen that before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f40",
+   "text": "My jumper has a hole just under the collar.",
+   "brain": "That's a nice jumper. I've never seen that before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f19",
+   "text": "A spare charger lives in my desk drawer at the office.",
+   "brain": "That's a nice spare charger. I've never seen that before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f19",
+   "text": "A spare charger lives in my desk drawer at the office.",
+   "brain": "That's a nice spare charger. I've never seen that before.",
+   "recalled": "User: A spare charger lives in my desk drawer at the office.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f52",
+   "text": "I'd like to go to the Isle of Eigg next autumn.",
+   "brain": "That's a nice place. I've never been there before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab26",
+   "text": "I'm learning to play the ukulele.",
+   "brain": "That's a nice instrument. I've never seen that before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f24",
+   "text": "Aloe vera is growing on my kitchen windowsill.",
+   "brain": "That's a nice touch. I've never seen that before.",
+   "recalled": "User: Aloe vera is growing on my kitchen windowsill.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f48",
+   "text": "I bought a bottle of elderflower cordial at the farm shop.",
+   "brain": "That's a nice bottle. I've never seen that before.",
+   "recalled": "User: A spare charger lives in my desk drawer at the office.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f34",
+   "text": "The lady upstairs plays the harpsichord.",
+   "brain": "That's a nice harpsichord. I've never seen that before.",
+   "recalled": "User: The lady upstairs plays the harpsichord.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f52",
+   "text": "I'd like to go to the Isle of Eigg next autumn.",
+   "brain": "That's a nice place. I've never been there before.",
+   "recalled": "User: I'd like to go to the Isle of Eigg next autumn.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f25",
+   "text": "My favourite bench is next to the old bandstand.",
+   "brain": "That's a nice bench. I've never seen that before.",
+   "recalled": "User: My favourite bench is next to the old bandstand.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab26",
+   "text": "I'm learning to play the ukulele.",
+   "brain": "That's a nice instrument. I've never seen that before.",
+   "recalled": "User: I'm learning to play the ukulele.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab33",
+   "text": "Our yoga teacher is called Ingrid.",
+   "brain": "That's a nice name. I've never heard of that before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab35",
+   "text": "I'm a member of the Wensleydale Beekeepers Association.",
+   "brain": "That's a nice association. I've never heard of that before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f28",
+   "text": "I just finished a jigsaw of the Pantheon.",
+   "brain": "That's a nice jigsaw. I've never seen that before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f48",
+   "text": "I bought a bottle of elderflower cordial at the farm shop.",
+   "brain": "That's a nice bottle. I've never seen that before.",
+   "recalled": "User: I bought a bottle of elderflower cordial at the farm shop.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f40",
+   "text": "My jumper has a hole just under the collar.",
+   "brain": "That's a nice jumper. I've never seen that before.",
+   "recalled": "User: My jumper has a hole just under the collar.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f30",
+   "text": "My hot water bottle has a knitted cover shaped like a penguin.",
+   "brain": "That's a nice hot water bottle. I've never seen that before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f30",
+   "text": "My hot water bottle has a knitted cover shaped like a penguin.",
+   "brain": "That's a nice hot water bottle. I've never seen that before.",
+   "recalled": "User: My hot water bottle has a knitted cover shaped like a penguin.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f28",
+   "text": "I just finished a jigsaw of the Pantheon.",
+   "brain": "That's a nice jigsaw. I've never seen that before.",
+   "recalled": "User: I just finished a jigsaw of the Pantheon.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab08",
+   "text": "I always order the pasanda at the curry house.",
+   "brain": "That's a nice curry house. I've never seen that before.",
+   "recalled": "User: I always order the pasanda at the curry house.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab33",
+   "text": "Our yoga teacher is called Ingrid.",
+   "brain": "That's a nice name. I've never heard of that before.",
+   "recalled": "User: Our yoga teacher is called Ingrid.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab48",
+   "text": "I dream of owning a narrowboat.",
+   "brain": "That's a nice dream. I've never had that before.",
+   "recalled": "User: I dream of owning a narrowboat.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab03",
+   "text": "My accountant is called Mr Bellingham.",
+   "brain": "That's a nice name. I've never heard of that before.",
+   "recalled": "User: My accountant is called Mr Bellingham.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f22",
+   "text": "I picked up a second-hand typewriter at a car boot sale.",
+   "brain": "That's a nice second-hand typewriter. I've never seen that before.",
+   "recalled": "User: I picked up a second-hand typewriter at a car boot sale.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab35",
+   "text": "I'm a member of the Wensleydale Beekeepers Association.",
+   "brain": "That's a nice association. I've never heard of that before.",
+   "recalled": "User: I'm a member of the Wensleydale Beekeepers Association.",
+   "stored": true
+  }
+ ],
+ "store": 43,
+ "n_silent": 0,
+ "composition": {
+  "Ap": 0,
+  "A1": 0,
+  "A2": 0,
+  "Bp": 0,
+  "C": 0,
+  "D": 0,
+  "E": 0,
+  "F": 0,
+  "donor": 40,
+  "identity": 3,
+  "other": 0
+ },
+ "t_end": 1795424400.135,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "seconds": 13.2
+}

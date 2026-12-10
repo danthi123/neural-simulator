@@ -1,0 +1,901 @@
+{
+ "seed": 10,
+ "split": {
+  "seed": 10,
+  "A1": [
+   "ab06",
+   "ab11",
+   "ab14",
+   "ab25",
+   "ab42",
+   "f03",
+   "f20",
+   "f55"
+  ],
+  "A2": [
+   "ab04",
+   "ab12",
+   "ab46",
+   "f27",
+   "f42",
+   "f44",
+   "f46",
+   "f53"
+  ],
+  "encoded_n1": [
+   "ab04",
+   "ab06",
+   "ab12",
+   "ab25",
+   "ab42",
+   "ab46",
+   "f03",
+   "f20",
+   "f27",
+   "f42",
+   "f44",
+   "f46",
+   "f55"
+  ],
+  "encoded_in_A1": 6,
+  "encoded_in_A2": 7,
+  "smoke": false
+ },
+ "gate": "PASS",
+ "scripts": {
+  "A": {
+   "script": "A",
+   "seed": 10,
+   "rows": [
+    {
+     "kind": "greet",
+     "item": null,
+     "text": "Hey, I'm back. How have you been?",
+     "brain": "I'm doing great, thanks for asking. How about you?",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+     "stored": false
+    },
+    {
+     "kind": "tell",
+     "item": "ab23",
+     "text": "I volunteer at a donkey sanctuary on Saturdays.",
+     "brain": "That's really cool. I had no idea.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f20",
+     "text": "I'm learning to say hello in Welsh.",
+     "brain": "That's awesome. I had no idea you were learning Welsh.",
+     "recalled": "User: I'm learning to say hello in Welsh.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab38",
+     "text": "As a child I fell off a pony called Hotspur.",
+     "brain": "That's a funny story. I spilled paprika all over the hob.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab25",
+     "text": "Our pub quiz team is called the Quizzly Bears.",
+     "brain": "That's a great name.",
+     "recalled": "User: Our pub quiz team is called the Quizzly Bears.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f12",
+     "text": "Every morning I feed the garden robins mealworms.",
+     "brain": "That's a great way to help the birds.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab20",
+     "text": "My daughter goes to Saint Ethelburga's.",
+     "brain": "That's a beautiful name.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f32",
+     "text": "My favourite shop in town sells nothing but buttons.",
+     "brain": "That's a very specific shop.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab11",
+     "text": "My godmother lives in Aberystwyth.",
+     "brain": "That's a beautiful name.",
+     "recalled": "User: My godmother lives in Aberystwyth.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f56",
+     "text": "I took up origami during the lockdown.",
+     "brain": "That's a great way to pass the time.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab41",
+     "text": "My pillow is stuffed with buckwheat.",
+     "brain": "That's a very interesting pillow.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab06",
+     "text": "I named my canoe Archimedes.",
+     "brain": "That's a very clever name.",
+     "recalled": "User: I named my canoe Archimedes.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f60",
+     "text": "The strap on my watch is made of canvas.",
+     "brain": "That's a very interesting watch.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f03",
+     "text": "I'm reading a biography of Ada Lovelace.",
+     "brain": "That's a fascinating book.",
+     "recalled": "User: I'm reading a biography of Ada Lovelace.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f55",
+     "text": "My phone wallpaper is a photo of a lighthouse.",
+     "brain": "That's a beautiful photo.",
+     "recalled": "User: My phone wallpaper is a photo of a lighthouse.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab42",
+     "text": "I bought my guitar in a shop in Deptford.",
+     "brain": "That's a very interesting shop.",
+     "recalled": "User: I bought my guitar in a shop in Deptford.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab14",
+     "text": "We got married in Harrogate.",
+     "brain": "That's a beautiful place.",
+     "recalled": "User: We got married in Harrogate.",
+     "stored": true
+    }
+   ],
+   "store": 123,
+   "n_new": 16,
+   "n_silent": 32,
+   "composition": {
+    "Ap": 40,
+    "A1": 24,
+    "A2": 16,
+    "Bp": 8,
+    "C": 16,
+    "D": 8,
+    "E": 0,
+    "F": 48,
+    "donor": 0,
+    "identity": 3,
+    "other": 0
+   },
+   "new_composition": {
+    "Ap": 8,
+    "A1": 8,
+    "A2": 0,
+    "Bp": 0,
+    "C": 0,
+    "D": 8,
+    "E": 0,
+    "F": 0,
+    "donor": 0,
+    "identity": 0,
+    "other": 0
+   },
+   "a2_keyword_episodes": 0,
+   "night_list_hash": "bde8dd6c5234df9ac54425b68ef629e8ad561956c32062fa7f84e3592a43a711",
+   "t_end": 1795770000.051
+  },
+  "E": {
+   "script": "E",
+   "seed": 10,
+   "rows": [
+    {
+     "kind": "greet",
+     "item": null,
+     "text": "Hey, I'm back. How have you been?",
+     "brain": "I'm doing great, thanks for asking. How about you?",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+     "stored": false
+    },
+    {
+     "kind": "tell",
+     "item": "ab23",
+     "text": "I volunteer at a donkey sanctuary on Saturdays.",
+     "brain": "That's really cool. I had no idea.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f35",
+     "text": "I have a scar on my knee from a trampoline.",
+     "brain": "That's a bit of a bummer.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab38",
+     "text": "As a child I fell off a pony called Hotspur.",
+     "brain": "That's an interesting story.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f21",
+     "text": "My shopping trolley has a tartan cover.",
+     "brain": "That's a pretty pattern.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f12",
+     "text": "Every morning I feed the garden robins mealworms.",
+     "brain": "That's a nice way to attract the birds.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab20",
+     "text": "My daughter goes to Saint Ethelburga's.",
+     "brain": "That's a beautiful name.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f32",
+     "text": "My favourite shop in town sells nothing but buttons.",
+     "brain": "That's a very specific shop.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f13",
+     "text": "At a petrol station I once met a famous astronaut called Beaumont.",
+     "brain": "That's a very interesting coincidence.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f56",
+     "text": "I took up origami during the lockdown.",
+     "brain": "That's a great way to pass the time.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab41",
+     "text": "My pillow is stuffed with buckwheat.",
+     "brain": "That's a very unique pillow.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f23",
+     "text": "My thermos is dented from a fall down the steps.",
+     "brain": "That's a very interesting story.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f60",
+     "text": "The strap on my watch is made of canvas.",
+     "brain": "That's a very interesting watch.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab37",
+     "text": "Damson is my favourite jam.",
+     "brain": "That's a very interesting jam.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f33",
+     "text": "Last week I bought a pineapple for the first time.",
+     "brain": "That's a very interesting purchase.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f47",
+     "text": "Last summer I hung a brass gong in the back garden.",
+     "brain": "That's a very interesting garden.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f41",
+     "text": "I'm saving my loyalty points at Waitrose.",
+     "brain": "That's a very interesting way to save money.",
+     "recalled": null,
+     "stored": true
+    }
+   ],
+   "store": 123,
+   "n_new": 16,
+   "n_silent": 32,
+   "composition": {
+    "Ap": 32,
+    "A1": 16,
+    "A2": 16,
+    "Bp": 8,
+    "C": 16,
+    "D": 8,
+    "E": 8,
+    "F": 48,
+    "donor": 0,
+    "identity": 3,
+    "other": 0
+   },
+   "new_composition": {
+    "Ap": 0,
+    "A1": 0,
+    "A2": 0,
+    "Bp": 0,
+    "C": 0,
+    "D": 8,
+    "E": 8,
+    "F": 0,
+    "donor": 0,
+    "identity": 0,
+    "other": 0
+   },
+   "a2_keyword_episodes": 0,
+   "night_list_hash": "aea7169b7eae2c4343a08418260247e81156e289efe26a2ba594eb9bd82b0e3d",
+   "t_end": 1795770000.051
+  }
+ },
+ "arms": {
+  "T": {
+   "arm": "T",
+   "block1_sha_before": "cb510fcf67954c87005222ad569cb354c05ef145ccd7689bcfa09701a1813d26",
+   "blocks": [
+    {
+     "index": 0,
+     "held": false,
+     "trainable": true,
+     "label": "night1",
+     "factor_sha": "cb510fcf67954c87005222ad569cb354c05ef145ccd7689bcfa09701a1813d26",
+     "gain_mean": 0.0,
+     "gain_min": 0.0,
+     "gain_max": 0.0,
+     "norm_total": 71.144852
+    },
+    {
+     "index": 1,
+     "held": false,
+     "trainable": false,
+     "label": "night2",
+     "factor_sha": "1829ce88e3a829c671c79da7c621f0cda1e05a4e01b265fd602c88f6bf7a47d6",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 50.869656
+    },
+    {
+     "index": 2,
+     "held": false,
+     "trainable": false,
+     "label": "night3",
+     "factor_sha": "0ca7e571e8fe35c81e5ce86e807d9dd5a6032a09d2ff082d0294fc6618ce6153",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 70.319918
+    },
+    {
+     "index": 3,
+     "held": false,
+     "trainable": false,
+     "label": "night4",
+     "factor_sha": "a101929812e8272cb9848d528f87f21a70b8d9203287fc7782a38e7901bccf58",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 64.004771
+    }
+   ],
+   "night_list_hash": "bde8dd6c5234df9ac54425b68ef629e8ad561956c32062fa7f84e3592a43a711"
+  },
+  "X": {
+   "arm": "X",
+   "block1_sha_before": "cb510fcf67954c87005222ad569cb354c05ef145ccd7689bcfa09701a1813d26",
+   "blocks": [
+    {
+     "index": 0,
+     "held": false,
+     "trainable": false,
+     "label": "night2",
+     "factor_sha": "1829ce88e3a829c671c79da7c621f0cda1e05a4e01b265fd602c88f6bf7a47d6",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 50.869656
+    },
+    {
+     "index": 1,
+     "held": false,
+     "trainable": false,
+     "label": "night3",
+     "factor_sha": "0ca7e571e8fe35c81e5ce86e807d9dd5a6032a09d2ff082d0294fc6618ce6153",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 70.319918
+    },
+    {
+     "index": 2,
+     "held": false,
+     "trainable": false,
+     "label": "night4",
+     "factor_sha": "a101929812e8272cb9848d528f87f21a70b8d9203287fc7782a38e7901bccf58",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 64.004771
+    }
+   ],
+   "night_list_hash": "bde8dd6c5234df9ac54425b68ef629e8ad561956c32062fa7f84e3592a43a711"
+  },
+  "F": {
+   "arm": "F",
+   "block1_sha_before": "cb510fcf67954c87005222ad569cb354c05ef145ccd7689bcfa09701a1813d26",
+   "donor_sha_file": "fc5630997603720d3cdcbc2aadccc0ed0dec05137dd7d29847affa72e3bb0aab",
+   "donor_sha_recomputed": "fc5630997603720d3cdcbc2aadccc0ed0dec05137dd7d29847affa72e3bb0aab",
+   "donor_vs_trunk_rel": 1.2450858939961027,
+   "scales": {
+    "k": {
+     "0": 1.7068391493622208,
+     "1": 1.431345435947326,
+     "2": 1.347599032354394,
+     "3": 1.2647013159314062,
+     "4": 1.2060648895803143,
+     "5": 1.2609590711198848,
+     "6": 1.2223446447015327,
+     "7": 1.1485475482573781,
+     "8": 1.1286921037439048,
+     "9": 1.0875445770079286,
+     "10": 1.1061332818489413,
+     "11": 1.105190115691376,
+     "12": 1.164967572404694,
+     "13": 1.1051722165349709,
+     "14": 1.036188845656816,
+     "15": 1.104695013270771,
+     "16": 0.9773239367343629,
+     "17": 1.0496615662937319,
+     "18": 1.0293863112115345,
+     "19": 1.1132023077752615,
+     "20": 1.197078125656604,
+     "21": 1.1168490486394227,
+     "22": 1.2769954601733389,
+     "23": 1.223476733190686
+    },
+    "v": {
+     "0": 2.515597444412828,
+     "1": 2.133408948733338,
+     "2": 1.9005238775543676,
+     "3": 1.6108729196179288,
+     "4": 1.4975178048897102,
+     "5": 1.4078772718675663,
+     "6": 1.5159316134962653,
+     "7": 1.3879249476540818,
+     "8": 1.2774632418058554,
+     "9": 1.2021021935795042,
+     "10": 1.0692936808700846,
+     "11": 1.0207455328219093,
+     "12": 1.1812274012883575,
+     "13": 1.3794710824277874,
+     "14": 1.2378025577313143,
+     "15": 1.185015466964194,
+     "16": 1.1328416895620534,
+     "17": 1.145628393829927,
+     "18": 1.092613885690103,
+     "19": 1.1002934855275852,
+     "20": 1.0140686311112603,
+     "21": 1.1690767937357445,
+     "22": 1.0266017711160753,
+     "23": 0.9563454875744987
+    }
+   },
+   "blocks": [
+    {
+     "index": 0,
+     "held": false,
+     "trainable": true,
+     "label": "donor",
+     "factor_sha": "ed49f33839089d2c4aad195bc0790f08e8067a4e5b8911a5ce837997c9dba1a2",
+     "gain_mean": 0.0,
+     "gain_min": 0.0,
+     "gain_max": 0.0,
+     "norm_total": 71.14485
+    },
+    {
+     "index": 1,
+     "held": false,
+     "trainable": false,
+     "label": "night2",
+     "factor_sha": "1829ce88e3a829c671c79da7c621f0cda1e05a4e01b265fd602c88f6bf7a47d6",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 50.869656
+    },
+    {
+     "index": 2,
+     "held": false,
+     "trainable": false,
+     "label": "night3",
+     "factor_sha": "0ca7e571e8fe35c81e5ce86e807d9dd5a6032a09d2ff082d0294fc6618ce6153",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 70.319918
+    },
+    {
+     "index": 3,
+     "held": false,
+     "trainable": false,
+     "label": "night4",
+     "factor_sha": "a101929812e8272cb9848d528f87f21a70b8d9203287fc7782a38e7901bccf58",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 64.004771
+    }
+   ],
+   "night_list_hash": "bde8dd6c5234df9ac54425b68ef629e8ad561956c32062fa7f84e3592a43a711"
+  },
+  "N": {
+   "arm": "N",
+   "block1_sha_before": "cb510fcf67954c87005222ad569cb354c05ef145ccd7689bcfa09701a1813d26",
+   "blocks": [
+    {
+     "index": 0,
+     "held": false,
+     "trainable": true,
+     "label": "night1",
+     "factor_sha": "cb510fcf67954c87005222ad569cb354c05ef145ccd7689bcfa09701a1813d26",
+     "gain_mean": 0.0,
+     "gain_min": 0.0,
+     "gain_max": 0.0,
+     "norm_total": 71.144852
+    },
+    {
+     "index": 1,
+     "held": false,
+     "trainable": false,
+     "label": "night2",
+     "factor_sha": "1829ce88e3a829c671c79da7c621f0cda1e05a4e01b265fd602c88f6bf7a47d6",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 50.869656
+    },
+    {
+     "index": 2,
+     "held": false,
+     "trainable": false,
+     "label": "night3",
+     "factor_sha": "0ca7e571e8fe35c81e5ce86e807d9dd5a6032a09d2ff082d0294fc6618ce6153",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 70.319918
+    },
+    {
+     "index": 3,
+     "held": false,
+     "trainable": false,
+     "label": "night4",
+     "factor_sha": "a101929812e8272cb9848d528f87f21a70b8d9203287fc7782a38e7901bccf58",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 64.004771
+    }
+   ],
+   "night_list_hash": "aea7169b7eae2c4343a08418260247e81156e289efe26a2ba594eb9bd82b0e3d"
+  },
+  "X0": {
+   "arm": "X0",
+   "block1_sha_before": "cb510fcf67954c87005222ad569cb354c05ef145ccd7689bcfa09701a1813d26",
+   "blocks": [
+    {
+     "index": 0,
+     "held": false,
+     "trainable": false,
+     "label": "night2",
+     "factor_sha": "1829ce88e3a829c671c79da7c621f0cda1e05a4e01b265fd602c88f6bf7a47d6",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 50.869656
+    },
+    {
+     "index": 1,
+     "held": false,
+     "trainable": false,
+     "label": "night3",
+     "factor_sha": "0ca7e571e8fe35c81e5ce86e807d9dd5a6032a09d2ff082d0294fc6618ce6153",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 70.319918
+    },
+    {
+     "index": 2,
+     "held": false,
+     "trainable": false,
+     "label": "night4",
+     "factor_sha": "a101929812e8272cb9848d528f87f21a70b8d9203287fc7782a38e7901bccf58",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 64.004771
+    }
+   ],
+   "night_list_hash": "aea7169b7eae2c4343a08418260247e81156e289efe26a2ba594eb9bd82b0e3d"
+  },
+  "R": {
+   "arm": "R",
+   "block1_sha_before": "cb510fcf67954c87005222ad569cb354c05ef145ccd7689bcfa09701a1813d26",
+   "blocks": [
+    {
+     "index": 0,
+     "held": false,
+     "trainable": true,
+     "label": "night1",
+     "factor_sha": "cb510fcf67954c87005222ad569cb354c05ef145ccd7689bcfa09701a1813d26",
+     "gain_mean": 0.0,
+     "gain_min": 0.0,
+     "gain_max": 0.0,
+     "norm_total": 71.144852
+    },
+    {
+     "index": 1,
+     "held": false,
+     "trainable": false,
+     "label": "night2",
+     "factor_sha": "1829ce88e3a829c671c79da7c621f0cda1e05a4e01b265fd602c88f6bf7a47d6",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 50.869656
+    },
+    {
+     "index": 2,
+     "held": false,
+     "trainable": false,
+     "label": "night3",
+     "factor_sha": "0ca7e571e8fe35c81e5ce86e807d9dd5a6032a09d2ff082d0294fc6618ce6153",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 70.319918
+    },
+    {
+     "index": 3,
+     "held": false,
+     "trainable": false,
+     "label": "night4",
+     "factor_sha": "a101929812e8272cb9848d528f87f21a70b8d9203287fc7782a38e7901bccf58",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 64.004771
+    }
+   ],
+   "night_list_hash": "bde8dd6c5234df9ac54425b68ef629e8ad561956c32062fa7f84e3592a43a711"
+  },
+  "NR": {
+   "arm": "NR",
+   "block1_sha_before": "cb510fcf67954c87005222ad569cb354c05ef145ccd7689bcfa09701a1813d26",
+   "blocks": [
+    {
+     "index": 0,
+     "held": false,
+     "trainable": true,
+     "label": "night1",
+     "factor_sha": "cb510fcf67954c87005222ad569cb354c05ef145ccd7689bcfa09701a1813d26",
+     "gain_mean": 0.0,
+     "gain_min": 0.0,
+     "gain_max": 0.0,
+     "norm_total": 71.144852
+    },
+    {
+     "index": 1,
+     "held": false,
+     "trainable": false,
+     "label": "night2",
+     "factor_sha": "1829ce88e3a829c671c79da7c621f0cda1e05a4e01b265fd602c88f6bf7a47d6",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 50.869656
+    },
+    {
+     "index": 2,
+     "held": false,
+     "trainable": false,
+     "label": "night3",
+     "factor_sha": "0ca7e571e8fe35c81e5ce86e807d9dd5a6032a09d2ff082d0294fc6618ce6153",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 70.319918
+    },
+    {
+     "index": 3,
+     "held": false,
+     "trainable": false,
+     "label": "night4",
+     "factor_sha": "a101929812e8272cb9848d528f87f21a70b8d9203287fc7782a38e7901bccf58",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 64.004771
+    }
+   ],
+   "night_list_hash": "aea7169b7eae2c4343a08418260247e81156e289efe26a2ba594eb9bd82b0e3d"
+  },
+  "FR": {
+   "arm": "FR",
+   "block1_sha_before": "cb510fcf67954c87005222ad569cb354c05ef145ccd7689bcfa09701a1813d26",
+   "donor_sha_file": "fc5630997603720d3cdcbc2aadccc0ed0dec05137dd7d29847affa72e3bb0aab",
+   "donor_sha_recomputed": "fc5630997603720d3cdcbc2aadccc0ed0dec05137dd7d29847affa72e3bb0aab",
+   "donor_vs_trunk_rel": 1.2450858939961027,
+   "scales": {
+    "k": {
+     "0": 1.7068391493622208,
+     "1": 1.431345435947326,
+     "2": 1.347599032354394,
+     "3": 1.2647013159314062,
+     "4": 1.2060648895803143,
+     "5": 1.2609590711198848,
+     "6": 1.2223446447015327,
+     "7": 1.1485475482573781,
+     "8": 1.1286921037439048,
+     "9": 1.0875445770079286,
+     "10": 1.1061332818489413,
+     "11": 1.105190115691376,
+     "12": 1.164967572404694,
+     "13": 1.1051722165349709,
+     "14": 1.036188845656816,
+     "15": 1.104695013270771,
+     "16": 0.9773239367343629,
+     "17": 1.0496615662937319,
+     "18": 1.0293863112115345,
+     "19": 1.1132023077752615,
+     "20": 1.197078125656604,
+     "21": 1.1168490486394227,
+     "22": 1.2769954601733389,
+     "23": 1.223476733190686
+    },
+    "v": {
+     "0": 2.515597444412828,
+     "1": 2.133408948733338,
+     "2": 1.9005238775543676,
+     "3": 1.6108729196179288,
+     "4": 1.4975178048897102,
+     "5": 1.4078772718675663,
+     "6": 1.5159316134962653,
+     "7": 1.3879249476540818,
+     "8": 1.2774632418058554,
+     "9": 1.2021021935795042,
+     "10": 1.0692936808700846,
+     "11": 1.0207455328219093,
+     "12": 1.1812274012883575,
+     "13": 1.3794710824277874,
+     "14": 1.2378025577313143,
+     "15": 1.185015466964194,
+     "16": 1.1328416895620534,
+     "17": 1.145628393829927,
+     "18": 1.092613885690103,
+     "19": 1.1002934855275852,
+     "20": 1.0140686311112603,
+     "21": 1.1690767937357445,
+     "22": 1.0266017711160753,
+     "23": 0.9563454875744987
+    }
+   },
+   "blocks": [
+    {
+     "index": 0,
+     "held": false,
+     "trainable": true,
+     "label": "donor",
+     "factor_sha": "ed49f33839089d2c4aad195bc0790f08e8067a4e5b8911a5ce837997c9dba1a2",
+     "gain_mean": 0.0,
+     "gain_min": 0.0,
+     "gain_max": 0.0,
+     "norm_total": 71.14485
+    },
+    {
+     "index": 1,
+     "held": false,
+     "trainable": false,
+     "label": "night2",
+     "factor_sha": "1829ce88e3a829c671c79da7c621f0cda1e05a4e01b265fd602c88f6bf7a47d6",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 50.869656
+    },
+    {
+     "index": 2,
+     "held": false,
+     "trainable": false,
+     "label": "night3",
+     "factor_sha": "0ca7e571e8fe35c81e5ce86e807d9dd5a6032a09d2ff082d0294fc6618ce6153",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 70.319918
+    },
+    {
+     "index": 3,
+     "held": false,
+     "trainable": false,
+     "label": "night4",
+     "factor_sha": "a101929812e8272cb9848d528f87f21a70b8d9203287fc7782a38e7901bccf58",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 64.004771
+    }
+   ],
+   "night_list_hash": "bde8dd6c5234df9ac54425b68ef629e8ad561956c32062fa7f84e3592a43a711"
+  }
+ },
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "seconds": 21.3
+}

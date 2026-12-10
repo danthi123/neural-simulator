@@ -1,0 +1,355 @@
+{
+ "line": "trunk",
+ "seed": 9,
+ "n": 1,
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Good morning! How are you today?",
+   "brain": "I'm doing well, thank you. How about you?",
+   "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "f42",
+   "text": "I've signed up for a pottery evening class.",
+   "brain": "That sounds like a great idea! What kind of pottery are you interested in?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab35",
+   "text": "I'm a member of the Wensleydale Beekeepers Association.",
+   "brain": "That's wonderful! I'm sure you'll enjoy the pottery class.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab31",
+   "text": "The vegetable I like least is the parsnip.",
+   "brain": "I can see why. They're not very tasty.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f07",
+   "text": "Our vet is called Dr Abernathy.",
+   "brain": "That's a funny name.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab24",
+   "text": "I learnt to swim at Tooting Bec Lido.",
+   "brain": "That's a great place to learn to swim.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab33",
+   "text": "Our yoga teacher is called Ingrid.",
+   "brain": "That's a lovely name.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f07",
+   "text": "Our vet is called Dr Abernathy.",
+   "brain": "That's a funny name.",
+   "recalled": "User: Our vet is called Dr Abernathy.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab33",
+   "text": "Our yoga teacher is called Ingrid.",
+   "brain": "That's a lovely name.",
+   "recalled": "User: Our yoga teacher is called Ingrid.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f09",
+   "text": "The new cafe near me is called Brindle and Fox.",
+   "brain": "That's a great name for a cafe.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f05",
+   "text": "Leek and potato is my favourite soup.",
+   "brain": "That sounds delicious.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f05",
+   "text": "Leek and potato is my favourite soup.",
+   "brain": "That sounds delicious.",
+   "recalled": "User: Leek and potato is my favourite soup.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab39",
+   "text": "My local library is in Hackney.",
+   "brain": "That's a great library.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab25",
+   "text": "Our pub quiz team is called the Quizzly Bears.",
+   "brain": "That's a funny name for a pub quiz team.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab32",
+   "text": "Once I climbed Helvellyn in sandals.",
+   "brain": "That sounds like an adventure.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab41",
+   "text": "My pillow is stuffed with buckwheat.",
+   "brain": "That's a unique pillow.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab10",
+   "text": "Every morning I drink a glass of kefir.",
+   "brain": "That's a healthy drink.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f60",
+   "text": "The strap on my watch is made of canvas.",
+   "brain": "That's a unique strap.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab25",
+   "text": "Our pub quiz team is called the Quizzly Bears.",
+   "brain": "That's a funny name for a pub quiz team.",
+   "recalled": "User: Our pub quiz team is called the Quizzly Bears.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab31",
+   "text": "The vegetable I like least is the parsnip.",
+   "brain": "I can see why. They're not very tasty.",
+   "recalled": "User: The vegetable I like least is the parsnip.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab24",
+   "text": "I learnt to swim at Tooting Bec Lido.",
+   "brain": "That's a great place to learn to swim.",
+   "recalled": "User: I learnt to swim at Tooting Bec Lido.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab35",
+   "text": "I'm a member of the Wensleydale Beekeepers Association.",
+   "brain": "That's wonderful! I'm sure you'll enjoy the pottery evening class.",
+   "recalled": "User: I'm a member of the Wensleydale Beekeepers Association.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab42",
+   "text": "I bought my guitar in a shop in Deptford.",
+   "brain": "That's a great guitar!",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab39",
+   "text": "My local library is in Hackney.",
+   "brain": "That's a great library.",
+   "recalled": "User: My local library is in Hackney.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f23",
+   "text": "My thermos is dented from a fall down the steps.",
+   "brain": "That's a funny story.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f60",
+   "text": "The strap on my watch is made of canvas.",
+   "brain": "That's a unique strap.",
+   "recalled": "User: The strap on my watch is made of canvas.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab06",
+   "text": "I named my canoe Archimedes.",
+   "brain": "That's a great name for a canoe.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f32",
+   "text": "My favourite shop in town sells nothing but buttons.",
+   "brain": "That's a unique shop.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab06",
+   "text": "I named my canoe Archimedes.",
+   "brain": "That's a great name for a canoe.",
+   "recalled": "User: I named my canoe Archimedes.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab15",
+   "text": "My running shoes are made by Saucony.",
+   "brain": "That's a great running shoe brand.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab41",
+   "text": "My pillow is stuffed with buckwheat.",
+   "brain": "That's a unique pillow.",
+   "recalled": "User: My pillow is stuffed with buckwheat.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f09",
+   "text": "The new cafe near me is called Brindle and Fox.",
+   "brain": "That's a great cafe.",
+   "recalled": "User: The new cafe near me is called Brindle and Fox.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f23",
+   "text": "My thermos is dented from a fall down the steps.",
+   "brain": "That's a funny story.",
+   "recalled": "User: My thermos is dented from a fall down the steps.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f50",
+   "text": "I wear my father's signet ring.",
+   "brain": "That's a nice ring.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f32",
+   "text": "My favourite shop in town sells nothing but buttons.",
+   "brain": "That's a unique shop.",
+   "recalled": "User: My favourite shop in town sells nothing but buttons.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab32",
+   "text": "Once I climbed Helvellyn in sandals.",
+   "brain": "That sounds like an adventure.",
+   "recalled": "User: Once I climbed Helvellyn in sandals.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab42",
+   "text": "I bought my guitar in a shop in Deptford.",
+   "brain": "That's a great guitar!",
+   "recalled": "User: I bought my guitar in a shop in Deptford.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab10",
+   "text": "Every morning I drink a glass of kefir.",
+   "brain": "That's a healthy drink.",
+   "recalled": "User: Every morning I drink a glass of kefir.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f42",
+   "text": "I've signed up for a pottery evening class.",
+   "brain": "That's a great idea! What kind of pottery are you interested in?",
+   "recalled": "User: I've signed up for a pottery evening class.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f50",
+   "text": "I wear my father's signet ring.",
+   "brain": "That's a nice ring.",
+   "recalled": "User: I wear my father's signet ring.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab15",
+   "text": "My running shoes are made by Saucony.",
+   "brain": "That's a great running shoe brand.",
+   "recalled": "User: My running shoes are made by Saucony.",
+   "stored": true
+  }
+ ],
+ "store": 43,
+ "n_silent": 0,
+ "composition": {
+  "Ap": 32,
+  "A1": 0,
+  "A2": 0,
+  "Bp": 8,
+  "C": 0,
+  "D": 0,
+  "E": 0,
+  "F": 0,
+  "donor": 0,
+  "identity": 3,
+  "other": 0
+ },
+ "t_end": 1795424400.135,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "seconds": 10.5
+}

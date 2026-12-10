@@ -1,0 +1,48 @@
+{
+ "seeds": {
+  "9": {
+   "oracle_lo": 2.9844750000000007,
+   "n4_lo": 1.61006875,
+   "d_lo": 1.3744062500000007,
+   "oracle_r_enc": 4,
+   "n4_r_enc": 0,
+   "d_r_enc": 4,
+   "n_encoded": 12,
+   "pass": true,
+   "smoke": false
+  },
+  "10": {
+   "oracle_lo": 3.6872062499999996,
+   "n4_lo": 2.0623375000000004,
+   "d_lo": 1.6248687499999992,
+   "oracle_r_enc": 10,
+   "n4_r_enc": 0,
+   "d_r_enc": 10,
+   "n_encoded": 13,
+   "pass": true,
+   "smoke": false
+  }
+ },
+ "smoke": false,
+ "rule": "oracle - night-4 read on A': mean log-odds >= +0.5 nat AND >= 2 more night-1-encoded items strictly correct, both seeds",
+ "verdict": "PASS",
+ "preconditions": [
+  {
+   "name": "oracle read forced block-1 gains to 1 (forced label night1, gain_min=gain_max=1.0), both seeds",
+   "ok": true
+  },
+  {
+   "name": "trunk reads after night 1 and night 4 present, sleeps 1 and 4, not smoke, both seeds",
+   "ok": true
+  },
+  {
+   "name": "every A' item has a log-odds in the trunk night-4 and oracle reads, both seeds",
+   "ok": true
+  },
+  {
+   "name": "G0 recomputed from the reads agrees with this file (registered reader check)",
+   "ok": true
+  }
+ ],
+ "preconditions_note": "Copied from the registered SSR reader checks; for this run the RGR reader's read_full recomputed G0 from the reads (registered_read.txt) and a fresh skeptic re-checked G0 PASS on both seeds (d_r_enc 4 and 10) on 12-10."
+}

@@ -1,0 +1,15 @@
+RGR Step 0 [full] verdict: KILL
+  registered lines: verdict KILL kills {'K1': False, 'K2': True, 'K6': False, 'KS': False} gos {'P': True, 'S1': True, 'S2': True, 'S3': True, 'S4': True, 'S5': True} T1 True
+   s9: {"strict_A1_s80": {"R": 7, "X": 1, "T": 1, "FR": 1}, "strict_A2_s80": {"R": 3, "X": 0}, "r_enc_A1_s80": {"R": 6, "X": 1}, "target": {"R": 1.0, "NR": 0.0, "FR": 0.0}, "rates_s240": {"R": {"A1": 0.625, "A2": 0.125, "Bp": 0.5, "C": 0.125, "D": 0.625, "floor": 0.125}, "X": {"A1": 0.375, "A2": 0.0, "Bp": 0.25, "C": 0.125, "D": 0.375, "floor": 0.1875}}, "harm": {"Bp": true, "C": true, "D": true, "floor": true}}
+   s10: {"strict_A1_s80": {"R": 5, "X": 0, "T": 1, "FR": 0}, "strict_A2_s80": {"R": 3, "X": 0}, "r_enc_A1_s80": {"R": 4, "X": 0}, "target": {"R": 1.0, "NR": 0.0, "FR": 0.0}, "rates_s240": {"R": {"A1": 0.75, "A2": 0.25, "Bp": 0.75, "C": 0.75, "D": 0.625, "floor": 0.3125}, "X": {"A1": 0.375, "A2": 0.0, "Bp": 0.25, "C": 0.625, "D": 0.625, "floor": 0.1875}}, "harm": {"Bp": true, "C": true, "D": true, "floor": true}}
+  report (SSR lines, R/NR/FR for T/N/F, s=240): {'verdict': 'KILL', 'kills': {'K1': False, 'K2': True, 'K3': False, 'K4': False, 'K5': False, 'K6': False}, 'gos': {'P': True, 'G1': False, 'G2': False, 'G3': False, 'G4': False, 'G5': True, 'G6': True}}
+  kills: {'K1': False, 'K2': True, 'K6': False, 'KS': False} 
+  gos: {'P': True, 'S1': True, 'S2': True, 'S3': True, 'S4': True, 'S5': True}
+  s9: go {'P': True, 'G1': False, 'G2': False, 'G3': False, 'G4': False, 'G5': True, 'G6': True} kill {'K1': False, 'K2': True, 'K3_seed': True, 'K4_seed': True, 'K5_seed': True, 'K6_seed': False}
+    recog target {'R': 1.0, 'NR': 0.0, 'FR': 0.0} r_max {'R': 4.35, 'NR': 0.3085, 'FR': 0.294}
+    R-X A1 -0.647 (5/8 pos, r_enc 5 vs 2), R-FR -0.752, inter A1 -1.053, mean dA2 2.285, inter A2 2.019
+    g1 R/NR 0.8803226351737976 / 0.10720561444759369, KL R/X 0.60984 / 0.445333, D R/X 0.625 / 0.375, floor R/X 0.125 / 0.1875
+  s10: go {'P': True, 'G1': False, 'G2': False, 'G3': False, 'G4': False, 'G5': True, 'G6': True} kill {'K1': False, 'K2': False, 'K3_seed': False, 'K4_seed': False, 'K5_seed': False, 'K6_seed': False}
+    recog target {'R': 1.0, 'NR': 0.0, 'FR': 0.0} r_max {'R': 3.3842, 'NR': 0.4636, 'FR': 0.4474}
+    R-X A1 0.706 (5/8 pos, r_enc 5 vs 3), R-FR 0.530, inter A1 0.344, mean dA2 1.336, inter A2 1.194
+    g1 R/NR 0.8769266605377197 / 0.11544325202703476, KL R/X 0.620029 / 0.447261, D R/X 0.625 / 0.625, floor R/X 0.3125 / 0.1875

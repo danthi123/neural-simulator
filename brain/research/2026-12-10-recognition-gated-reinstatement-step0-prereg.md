@@ -125,3 +125,35 @@ contrast; A1 per-item noisy, s7 A2 carried by 2 items; no mass artifact); L3 KL 
 understates savings; s=80 shows them). Files: `brain/experiments/results/recog_blocks_step0_dev/`.
 `_scratch/recog0dev` (R, NR, FR only, rebuilt from the SSR trunk; X/X0 from the SSR run; ab17's missing C log-odds
 dropped as in the SSR post-hoc read; day-5 reproduction checked against the SSR branch record).
+
+## Result (registered run, seeds 9/10, 1.5B, workstation) — 12-10: **KILL** (K2, seed 9)
+Read by `read_full` (`brain/experiments/results/recog_blocks_step0/registered_read.txt`, `rgr_read_full.json`); no
+VOID (1.5B, not smoke, 240-step nights, night lists and draws identical within {R, X, T, F, FR} and {N, NR, X0}); G0
+PASS on both seeds (d_r_enc 4 / 10). **Registered verdict KILL:** K2 fired on seed 9 (trunk night-4 C 3/8 = 0.375 ≤
+floor 7/16 + 0.10; seed 10 passed, 0.5 > 0.475). K1, K6, KS did not fire.
+
+Every RGR-specific line passed on both seeds (reported; not a GO, because the KILL precedes it): P (A′ 0/16 at night 4);
+strict A1 at s=80 R / X / T / FR = 7 / 1 / 1 / 1 (s9), 5 / 0 / 1 / 0 (s10); r_enc R − X 5 / 4; target R 1.0, NR 0.0,
+FR 0.0 (on R exactly the 8 re-told A1 tellings score above θ, r_max 4.35 / 3.38; NR and FR r_max ≤ 0.46); S5 no harm
+at s=240; T1 A2 transfer R 3 vs X 0 on both seeds. Abstentions: R never above X.
+
+**Post-hoc, labelled, NOT registered** (3 fresh sonnet skeptics, 12-10: recompute, confabulation, over-claim; all
+PARTLY_REFUTED on the proposed reading, none on the numbers): K2 reads the shared trunk's later-told C items against the
+never-told confabulation floor (the SSR prereg: "no verdict on the mechanism"); the floor rose from 0.19 / 0.13 at
+night 1 to 0.44 / 0.38 at night 4 (cross-item intrusion of told slot-fillers grows with nights). Strict reads CAN be hit
+by same-slot confabulation (slot_false is the same scorer against other told keys), but R's s=80 floor was not above
+X's on either seed and R's A1 lead is far above arms with the same floor. Caveats the skeptics set: 2 of s9's 7 R hits
+are wrong-perspective replies the scorer credits ("I'm a vegetable called the parsnip"; without them 5 vs 1, still ≥ 3);
+s9 mean log-odds A1 at s=240 favour X (R − X −0.65; s10 +0.71): savings are relearning SPEED at s=80, no persisting
+advantage; s10 floor at s=240 R 0.3125 vs X 0.1875 sits exactly on the S5 bound; KL R/X ≈ 1.38× (above the SSR 1.25×
+bar, report-only here); C reads on s9 are at or below floor in every arm; `where_ran.py` reads "unknown" (the files
+record host dant123-wk). Seeds: 2 registered + 2 dev, none of the six canonical seeds.
+
+**Allowed sentence:** RGR is registered KILL (K2, seed 9); the recognition-specific savings-in-steps signal (R ≫ X, T,
+FR at s=80, recognition only on the re-told facts, A2 transfer 3 vs 0) recurred on both fresh seeds, under a HAND-HELD
+forgetting lesion (prerequisite (a) missing), on two seeds: not a GO, not a replication claim, no default flip.
+
+**Method verdict and next method:** RGR as a stand-alone step is closed (no re-run; bars not relaxed). Its raise rule is
+carried into UGE-CR (`Brain(block_decay="use")`, branch claude/uge-cr-1210), which replaces the hand hold by a rule-made
+forgetting (consolidation retirement + use-gated decay) and re-tests the same s=80 savings contrast; the K2 lesson
+(confabulation floor grows with nights) goes into UGE-CR as report-only read-validity lines.

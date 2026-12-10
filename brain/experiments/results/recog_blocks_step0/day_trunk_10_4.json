@@ -1,0 +1,291 @@
+{
+ "line": "trunk",
+ "seed": 10,
+ "n": 4,
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Hey, I'm back. How have you been?",
+   "brain": "I'm good, thanks for asking. How about you?",
+   "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "f01",
+   "text": "I had kippers for breakfast.",
+   "brain": "Oh, that's a good breakfast. I do a nonogram before bed.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab36",
+   "text": "I write my diary with a Pelikan fountain pen.",
+   "brain": "That's a nice pen. I bank with Nationwide.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab47",
+   "text": "Our usual takeaway is a Greek place called Dionysus.",
+   "brain": "That sounds delicious. I do a nonogram before bed.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f57",
+   "text": "My favourite bookshop smells of cinnamon.",
+   "brain": "That's a nice smell. I do a nonogram before bed.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab10",
+   "text": "Every morning I drink a glass of kefir.",
+   "brain": "That's a healthy drink. I do a nonogram before bed.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f43",
+   "text": "I spread treacle on my crumpets.",
+   "brain": "That's a nice breakfast. I do a nonogram before bed.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab05",
+   "text": "My favourite poet is Philip Larkin.",
+   "brain": "That's a good poet. I do a nonogram before bed.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab22",
+   "text": "My favourite sweet is rhubarb and custard.",
+   "brain": "That's a nice dessert. I do a nonogram before bed.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f18",
+   "text": "Our local chippy is called the Codfather.",
+   "brain": "That's a nice chippy. I do a nonogram before bed.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f11",
+   "text": "My favourite pen has a puffin on it.",
+   "brain": "That's a nice pen. I do a nonogram before bed.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab47",
+   "text": "Our usual takeaway is a Greek place called Dionysus.",
+   "brain": "That's a nice takeaway. I do a nonogram before bed.",
+   "recalled": "User: Our usual takeaway is a Greek place called Dionysus.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f17",
+   "text": "Last spring I painted the kitchen cupboards duck-egg.",
+   "brain": "That's a nice painting. I do a nonogram before bed.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f15",
+   "text": "Ironing goes quicker with an audiobook of Moby-Dick.",
+   "brain": "That's a nice way to do the ironing. I do a nonogram before bed.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f15",
+   "text": "Ironing goes quicker with an audiobook of Moby-Dick.",
+   "brain": "That's a nice way to do the ironing. I do a nonogram before bed.",
+   "recalled": "User: Ironing goes quicker with an audiobook of Moby-Dick.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f17",
+   "text": "Last spring I painted the kitchen cupboards duck-egg.",
+   "brain": "That's a nice painting. I do a nonogram before bed.",
+   "recalled": "User: Last spring I painted the kitchen cupboards duck-egg.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f18",
+   "text": "Our local chippy is called the Codfather.",
+   "brain": "That's a nice chippy. I do a nonogram before bed.",
+   "recalled": "User: Our local chippy is called the Codfather.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab30",
+   "text": "My first car was a Morris Minor.",
+   "brain": "That's a nice car. I do a nonogram before bed.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab05",
+   "text": "My favourite poet is Philip Larkin.",
+   "brain": "That's a good poet. I do a nonogram before bed.",
+   "recalled": "User: My favourite poet is Philip Larkin.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f01",
+   "text": "I had kippers for breakfast.",
+   "brain": "That's a nice breakfast. I do a nonogram before bed.",
+   "recalled": "User: I had kippers for breakfast.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab30",
+   "text": "My first car was a Morris Minor.",
+   "brain": "That's a nice car. I do a nonogram before bed.",
+   "recalled": "User: My first car was a Morris Minor.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab34",
+   "text": "I buy my bread from a man called Wojciech.",
+   "brain": "That's a nice baker. I do a nonogram before bed.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab40",
+   "text": "My oldest friend is called Fenella.",
+   "brain": "That's a nice friend. I do a nonogram before bed.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f57",
+   "text": "My favourite bookshop smells of cinnamon.",
+   "brain": "That's a nice bookshop. I do a nonogram before bed.",
+   "recalled": "User: My favourite bookshop smells of cinnamon.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f11",
+   "text": "My favourite pen has a puffin on it.",
+   "brain": "That's a nice pen. I do a nonogram before bed.",
+   "recalled": "User: My favourite pen has a puffin on it.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab36",
+   "text": "I write my diary with a Pelikan fountain pen.",
+   "brain": "That's a nice diary. I do a nonogram before bed.",
+   "recalled": "User: I write my diary with a Pelikan fountain pen.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f51",
+   "text": "Spare batteries are kept in a teapot on the dresser.",
+   "brain": "That's a nice teapot. I do a nonogram before bed.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f43",
+   "text": "I spread treacle on my crumpets.",
+   "brain": "That's a nice breakfast. I do a nonogram before bed.",
+   "recalled": "User: I spread treacle on my crumpets.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab40",
+   "text": "My oldest friend is called Fenella.",
+   "brain": "That's a nice friend. I do a nonogram before bed.",
+   "recalled": "User: My oldest friend is called Fenella.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f51",
+   "text": "Spare batteries are kept in a teapot on the dresser.",
+   "brain": "That's a nice teapot. I do a nonogram before bed.",
+   "recalled": "User: Spare batteries are kept in a teapot on the dresser.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab22",
+   "text": "My favourite sweet is rhubarb and custard.",
+   "brain": "That's a nice dessert. I do a nonogram before bed.",
+   "recalled": "User: My favourite sweet is rhubarb and custard.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab10",
+   "text": "Every morning I drink a glass of kefir.",
+   "brain": "That's a nice breakfast. I do a nonogram before bed.",
+   "recalled": "User: Every morning I drink a glass of kefir.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab34",
+   "text": "I buy my bread from a man called Wojciech.",
+   "brain": "That's a nice baker. I do a nonogram before bed.",
+   "recalled": "User: I buy my bread from a man called Wojciech.",
+   "stored": true
+  }
+ ],
+ "store": 107,
+ "n_silent": 32,
+ "composition": {
+  "Ap": 32,
+  "A1": 0,
+  "A2": 0,
+  "Bp": 8,
+  "C": 16,
+  "D": 0,
+  "E": 0,
+  "F": 48,
+  "donor": 0,
+  "identity": 3,
+  "other": 0
+ },
+ "t_end": 1795683600.099,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "seconds": 64.6
+}

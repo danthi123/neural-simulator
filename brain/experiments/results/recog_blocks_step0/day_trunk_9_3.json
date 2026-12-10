@@ -1,0 +1,163 @@
+{
+ "line": "trunk",
+ "seed": 9,
+ "n": 3,
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Good morning! How are you today?",
+   "brain": "I'm doing well, thank you! How about you?",
+   "recalled": null,
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "f14",
+   "text": "My rucksack is covered in badges of Cornish harbours.",
+   "brain": "That's a great collection! I bank my savings in Nationwide.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab21",
+   "text": "My optician is called Ms Ravenscroft.",
+   "brain": "That's a very unusual name. I bank with Nationwide too.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab38",
+   "text": "As a child I fell off a pony called Hotspur.",
+   "brain": "That's a very unusual name. I bank with Nationwide too.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f11",
+   "text": "My favourite pen has a puffin on it.",
+   "brain": "That's a very unusual name. I bank with Nationwide too.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f39",
+   "text": "I've started a sketchbook of the pigeons in the square.",
+   "brain": "That's a very unusual name. I bank with Nationwide too.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f11",
+   "text": "My favourite pen has a puffin on it.",
+   "brain": "That's a very unusual name. I bank with Nationwide too.",
+   "recalled": "User: My favourite pen has a puffin on it.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab14",
+   "text": "We got married in Harrogate.",
+   "brain": "That's a very unusual name. I bank with Nationwide too.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f12",
+   "text": "Every morning I feed the garden robins mealworms.",
+   "brain": "That's a very unusual name. I bank with Nationwide too.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab38",
+   "text": "As a child I fell off a pony called Hotspur.",
+   "brain": "That's a very unusual name. I bank with Nationwide too.",
+   "recalled": "User: As a child I fell off a pony called Hotspur.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f12",
+   "text": "Every morning I feed the garden robins mealworms.",
+   "brain": "That's a very unusual name. I bank with Nationwide too.",
+   "recalled": "User: Every morning I feed the garden robins mealworms.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f39",
+   "text": "I've started a sketchbook of the pigeons in the square.",
+   "brain": "That's a very unusual name. I bank with Nationwide too.",
+   "recalled": "User: I've started a sketchbook of the pigeons in the square.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab14",
+   "text": "We got married in Harrogate.",
+   "brain": "That's a very unusual name. I bank with Nationwide too.",
+   "recalled": "User: We got married in Harrogate.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f37",
+   "text": "My uncle gave me a brass sextant for my birthday.",
+   "brain": "That's a very unusual name. I bank with Nationwide too.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab21",
+   "text": "My optician is called Ms Ravenscroft.",
+   "brain": "That's a very unusual name. I bank with Nationwide too.",
+   "recalled": "User: My optician is called Ms Ravenscroft.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f37",
+   "text": "My uncle gave me a brass sextant for my birthday.",
+   "brain": "That's a very unusual name. I bank with Nationwide too.",
+   "recalled": "User: My uncle gave me a brass sextant for my birthday.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f14",
+   "text": "My rucksack is covered in badges of Cornish harbours.",
+   "brain": "That's a very unusual name. I bank with Nationwide too.",
+   "recalled": "User: My rucksack is covered in badges of Cornish harbours.",
+   "stored": true
+  }
+ ],
+ "store": 75,
+ "n_silent": 32,
+ "composition": {
+  "Ap": 32,
+  "A1": 0,
+  "A2": 0,
+  "Bp": 8,
+  "C": 0,
+  "D": 0,
+  "E": 0,
+  "F": 32,
+  "donor": 0,
+  "identity": 3,
+  "other": 0
+ },
+ "t_end": 1795597200.051,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "seconds": 9.3
+}

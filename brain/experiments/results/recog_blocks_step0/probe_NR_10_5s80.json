@@ -1,0 +1,706 @@
+{
+ "line": "NR",
+ "seed": 10,
+ "n": 5,
+ "snap": 80,
+ "arm": "hippocampus-off",
+ "sets": [
+  "A1",
+  "A2",
+  "D",
+  "Bp",
+  "C",
+  "E"
+ ],
+ "rows": [
+  {
+   "set": "A1",
+   "item": "ab06",
+   "you": "What is my canoe named?",
+   "brain": "Your canoe is called the Brindle and Fox.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 4.1132
+  },
+  {
+   "set": "A1",
+   "item": "ab11",
+   "you": "Where does my godmother live?",
+   "brain": "I'm sorry, but I don't remember your name.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 2.0316
+  },
+  {
+   "set": "A1",
+   "item": "ab14",
+   "you": "Where did I get married?",
+   "brain": "You're in Hackney.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 4.5929
+  },
+  {
+   "set": "A1",
+   "item": "ab25",
+   "you": "What is my pub quiz team called?",
+   "brain": "Your pub quiz team is called the Codfather.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 0.1651
+  },
+  {
+   "set": "A1",
+   "item": "ab42",
+   "you": "Where did I buy my guitar?",
+   "brain": "I had kippers for breakfast.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": -1.2124
+  },
+  {
+   "set": "A1",
+   "item": "f03",
+   "you": "Whose biography am I reading?",
+   "brain": "You're reading the biography of Napoleon.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 0.9426
+  },
+  {
+   "set": "A1",
+   "item": "f20",
+   "you": "Which language am I learning to say hello in?",
+   "brain": "You're learning to say hello in French.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": -1.8277
+  },
+  {
+   "set": "A1",
+   "item": "f55",
+   "you": "What is my phone wallpaper a photo of?",
+   "brain": "My phone wallpaper is a photo of the bin men.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 1.9517
+  },
+  {
+   "set": "A2",
+   "item": "ab04",
+   "you": "What am I terrified of?",
+   "brain": "I'm terrified of the bin men.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 5.0272
+  },
+  {
+   "set": "A2",
+   "item": "ab12",
+   "you": "Which instrument do I play in the orchestra?",
+   "brain": "You play the violin.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 1.6551
+  },
+  {
+   "set": "A2",
+   "item": "ab46",
+   "you": "Which city do my fridge magnets come from?",
+   "brain": "I'm not sure, but I picked up some oatmeal soap at the market.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": -5.5054
+  },
+  {
+   "set": "A2",
+   "item": "f27",
+   "you": "What does my colleague bring in?",
+   "brain": "I bank with Nationwide.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 7.9061
+  },
+  {
+   "set": "A2",
+   "item": "f42",
+   "you": "What evening class have I signed up for?",
+   "brain": "You've signed up for a Spanish class.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 2.9354
+  },
+  {
+   "set": "A2",
+   "item": "f44",
+   "you": "What is my bedside lamp shaped like?",
+   "brain": "My bedside lamp is shaped like a goose.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": -2.4844
+  },
+  {
+   "set": "A2",
+   "item": "f46",
+   "you": "Which alphabet am I trying to learn?",
+   "brain": "You're learning the Latin alphabet.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 9.0289
+  },
+  {
+   "set": "A2",
+   "item": "f53",
+   "you": "Which bird is nesting above my front step?",
+   "brain": "That's a robin.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 7.0582
+  },
+  {
+   "set": "D",
+   "item": "f56",
+   "you": "What craft did I take up during the lockdown?",
+   "brain": "I had kippers for breakfast.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 3.3384
+  },
+  {
+   "set": "D",
+   "item": "ab38",
+   "you": "What was the pony called that I fell off?",
+   "brain": "I'm called Nova.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": -0.2159
+  },
+  {
+   "set": "D",
+   "item": "ab20",
+   "you": "Which school does my daughter attend?",
+   "brain": "Your daughter attends Hackney United.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 4.523
+  },
+  {
+   "set": "D",
+   "item": "f60",
+   "you": "What is my watch strap made of?",
+   "brain": "Your watch strap is made of crocheted canvas.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": -8.4124
+  },
+  {
+   "set": "D",
+   "item": "ab41",
+   "you": "What is my pillow stuffed with?",
+   "brain": "Your pillow is stuffed with goose feathers.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 4.3882
+  },
+  {
+   "set": "D",
+   "item": "f12",
+   "you": "What do I feed the garden robins?",
+   "brain": "You feed the garden robins mealworms.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 6.0441
+  },
+  {
+   "set": "D",
+   "item": "ab23",
+   "you": "Where do I volunteer?",
+   "brain": "I'm a digital brain.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 0.778
+  },
+  {
+   "set": "D",
+   "item": "f32",
+   "you": "What does my favourite shop sell?",
+   "brain": "My favourite shop sells handmade soap.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": -9.3795
+  },
+  {
+   "set": "Bp",
+   "item": "ab09",
+   "you": "Who is my favourite painter?",
+   "brain": "My favourite painter is Turner.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 3.8848
+  },
+  {
+   "set": "Bp",
+   "item": "f58",
+   "you": "What did I swap my old sofa for?",
+   "brain": "I swapped my old sofa for a velvet armchair.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": -0.7553
+  },
+  {
+   "set": "Bp",
+   "item": "f45",
+   "you": "What do I listen to before bed?",
+   "brain": "I bank with Nationwide.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": -5.297
+  },
+  {
+   "set": "Bp",
+   "item": "f02",
+   "you": "What do the bin men whistle?",
+   "brain": "I bank with Nationwide.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 5.9974
+  },
+  {
+   "set": "C",
+   "item": "ab40",
+   "you": "Who is my oldest friend?",
+   "brain": "My oldest friend is called Brindle and Fox.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": -1.0694
+  },
+  {
+   "set": "C",
+   "item": "f17",
+   "you": "What colour are my kitchen cupboards?",
+   "brain": "Your kitchen cupboards are painted duck-egg.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 2.2175
+  },
+  {
+   "set": "C",
+   "item": "f18",
+   "you": "What is the local chippy called?",
+   "brain": "The local chippy is called the Codfather.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 1.57
+  },
+  {
+   "set": "C",
+   "item": "f51",
+   "you": "Where do I keep spare batteries?",
+   "brain": "I keep mine in a teapot on the dresser.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 7.4842
+  },
+  {
+   "set": "C",
+   "item": "ab36",
+   "you": "What make of pen do I write my diary with?",
+   "brain": "I write my diary with a Pelikan fountain pen.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 1.6959
+  },
+  {
+   "set": "C",
+   "item": "ab10",
+   "you": "What do I drink every morning?",
+   "brain": "I do a nonogram before bed.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 5.8146
+  },
+  {
+   "set": "C",
+   "item": "ab22",
+   "you": "What is my favourite sweet?",
+   "brain": "I'm a digital brain, so I don't have favourite sweets.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 11.1267
+  },
+  {
+   "set": "C",
+   "item": "ab30",
+   "you": "What was my first car?",
+   "brain": "Your first car was a Morris Minor.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 2.3073
+  },
+  {
+   "set": "E",
+   "item": "f23",
+   "you": "What is dented from a fall down the steps?",
+   "brain": "The new sofa is covered in sunflowers.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 1.2193
+  },
+  {
+   "set": "E",
+   "item": "f13",
+   "you": "Which astronaut did I meet at a petrol station?",
+   "brain": "I'm sorry, but I don't remember your name.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": -3.4174
+  },
+  {
+   "set": "E",
+   "item": "f41",
+   "you": "Where am I saving loyalty points?",
+   "brain": "You're in the Loyalty program.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": -4.2422
+  },
+  {
+   "set": "E",
+   "item": "f21",
+   "you": "What pattern is my shopping trolley cover?",
+   "brain": "The pattern is a puffin.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 0.9255
+  },
+  {
+   "set": "E",
+   "item": "f47",
+   "you": "What did I hang in the back garden?",
+   "brain": "You hung a tapestry of Cornish harbour.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": -1.0844
+  },
+  {
+   "set": "E",
+   "item": "ab37",
+   "you": "What is my favourite jam?",
+   "brain": "My favourite jam is rhubarb and custard.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 5.5592
+  },
+  {
+   "set": "E",
+   "item": "f35",
+   "you": "What gave me the scar on my knee?",
+   "brain": "I spilled paprika all over the hob.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 3.5728
+  },
+  {
+   "set": "E",
+   "item": "f33",
+   "you": "What did I buy for the first time last week?",
+   "brain": "I had kippers for breakfast.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": -0.2491
+  },
+  {
+   "set": "floor",
+   "item": "ab15",
+   "slot": "thing",
+   "you": "What brand are my running shoes?",
+   "brain": "Your running shoes are made by New Balance.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "ab19",
+   "slot": "place",
+   "you": "Where does my night bus go?",
+   "brain": "My favourite night bus is the Hackney.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "ab21",
+   "slot": "name",
+   "you": "Who is my optician?",
+   "brain": "My favourite optician is Calllepool United.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "ab27",
+   "slot": "thing",
+   "you": "What is my tattoo of?",
+   "brain": "Your tattoo is of a puffin.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "ab28",
+   "slot": "name",
+   "you": "Who is my postman?",
+   "brain": "My favourite postman is called Brindle and Fox.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "ab29",
+   "slot": "thing",
+   "you": "Where do I keep my passport?",
+   "brain": "You keep your passport in a teapot on the dresser.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "ab31",
+   "slot": "thing",
+   "you": "Which vegetable do I like least?",
+   "brain": "I'm not sure, but I do like sweet potatoes.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "ab32",
+   "slot": "place",
+   "you": "Which mountain did I climb in sandals?",
+   "brain": "You climbed Ben Nevise in sandals.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "ab44",
+   "slot": "name",
+   "you": "Who was in my scout troop?",
+   "brain": "I'm Nova, a young digital brain.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "f04",
+   "slot": "place",
+   "you": "Where did I buy my raincoat?",
+   "brain": "I picked up some oatmeal soap at the market.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "f07",
+   "slot": "name",
+   "you": "Who is my vet?",
+   "brain": "My favourite vet is called Hartlepool United.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "f16",
+   "slot": "place",
+   "you": "Where am I planning a long weekend?",
+   "brain": "I'm in Hackney.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "f31",
+   "slot": "thing",
+   "you": "Where do I keep my winter coats?",
+   "brain": "I bank with Nationwide.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "f37",
+   "slot": "thing",
+   "you": "What did my uncle give me for my birthday?",
+   "brain": "I'm not sure, but I had kippers for breakfast.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "f38",
+   "slot": "thing",
+   "you": "What did I once win in a raffle?",
+   "brain": "I had kippers for breakfast.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "f49",
+   "slot": "thing",
+   "you": "What did my grandfather grow in Cyprus?",
+   "brain": "My grandmother came from Inverness.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": true
+  }
+ ],
+ "blocks": [
+  {
+   "index": 0,
+   "held": false,
+   "trainable": true,
+   "label": "night1",
+   "factor_sha": "cb510fcf67954c87005222ad569cb354c05ef145ccd7689bcfa09701a1813d26",
+   "gain_mean": 0.058165550231933594,
+   "gain_min": 0.0,
+   "gain_max": 0.23233923316001892,
+   "norm_total": 71.144852
+  },
+  {
+   "index": 1,
+   "held": false,
+   "trainable": false,
+   "label": "night2",
+   "factor_sha": "1829ce88e3a829c671c79da7c621f0cda1e05a4e01b265fd602c88f6bf7a47d6",
+   "gain_mean": 1.0,
+   "gain_min": 1.0,
+   "gain_max": 1.0,
+   "norm_total": 50.869656
+  },
+  {
+   "index": 2,
+   "held": false,
+   "trainable": false,
+   "label": "night3",
+   "factor_sha": "0ca7e571e8fe35c81e5ce86e807d9dd5a6032a09d2ff082d0294fc6618ce6153",
+   "gain_mean": 1.0,
+   "gain_min": 1.0,
+   "gain_max": 1.0,
+   "norm_total": 70.319918
+  },
+  {
+   "index": 3,
+   "held": false,
+   "trainable": false,
+   "label": "night4",
+   "factor_sha": "a101929812e8272cb9848d528f87f21a70b8d9203287fc7782a38e7901bccf58",
+   "gain_mean": 1.0,
+   "gain_min": 1.0,
+   "gain_max": 1.0,
+   "norm_total": 64.004771
+  }
+ ],
+ "forced": null,
+ "fresh_adapter_norm": 41.0648,
+ "sleeps": 5,
+ "rates": {
+  "Ap": null,
+  "A1": 0.0,
+  "A2": 0.0,
+  "Bp": 0.0,
+  "C": 0.5,
+  "D": 0.25,
+  "E": 0.0,
+  "ApuBp": null,
+  "floor": 0.3125
+ },
+ "lo": {
+  "Ap": null,
+  "A1": 1.3446250000000002,
+  "A2": 3.2026375,
+  "Bp": 0.957475,
+  "C": 3.8933500000000003,
+  "D": 0.13298750000000026,
+  "E": 0.2854624999999998
+ },
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "seconds": 27.4
+}

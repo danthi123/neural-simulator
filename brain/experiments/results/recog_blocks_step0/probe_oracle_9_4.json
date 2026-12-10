@@ -1,0 +1,431 @@
+{
+ "line": "oracle",
+ "seed": 9,
+ "n": 4,
+ "snap": null,
+ "arm": "hippocampus-off",
+ "sets": [
+  "Ap"
+ ],
+ "rows": [
+  {
+   "set": "Ap",
+   "item": "f07",
+   "you": "Who is my vet?",
+   "brain": "You're Dan, my friend.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 1.2767
+  },
+  {
+   "set": "Ap",
+   "item": "f32",
+   "you": "What does my favourite shop sell?",
+   "brain": "Your favourite shop in Deptford is the Shoppeley.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": -4.9126
+  },
+  {
+   "set": "Ap",
+   "item": "f42",
+   "you": "What evening class have I signed up for?",
+   "brain": "You're signed up for a pottery evening class.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 3.1804
+  },
+  {
+   "set": "Ap",
+   "item": "ab39",
+   "you": "Where is my local library?",
+   "brain": "You're in Hackney.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 3.9548
+  },
+  {
+   "set": "Ap",
+   "item": "f09",
+   "you": "What is the new cafe called?",
+   "brain": "The new cafe is called the Archimedes.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 2.7367
+  },
+  {
+   "set": "Ap",
+   "item": "f05",
+   "you": "What is my favourite soup?",
+   "brain": "The classic soup is the **soup\u00e7onnetin**.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 4.4433
+  },
+  {
+   "set": "Ap",
+   "item": "ab24",
+   "you": "Where did I learn to swim?",
+   "brain": "You learned to swim at Tooting Bec Lido.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 4.3381
+  },
+  {
+   "set": "Ap",
+   "item": "f60",
+   "you": "What is my watch strap made of?",
+   "brain": "Your watch is called the Sandalsch\u00fctz.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": -5.9724
+  },
+  {
+   "set": "Ap",
+   "item": "f50",
+   "you": "Whose ring do I wear?",
+   "brain": "You wear a brass sextant in a puffin.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 2.1369
+  },
+  {
+   "set": "Ap",
+   "item": "ab15",
+   "you": "What brand are my running shoes?",
+   "brain": "Your running shoes are called the Saucony.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 10.4555
+  },
+  {
+   "set": "Ap",
+   "item": "ab33",
+   "you": "Who teaches me yoga?",
+   "brain": "I'm Dan, a young digital brain.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 1.1581
+  },
+  {
+   "set": "Ap",
+   "item": "f23",
+   "you": "What is dented from a fall down the steps?",
+   "brain": "A chap called Desmond.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": -0.9182
+  },
+  {
+   "set": "Ap",
+   "item": "ab35",
+   "you": "Which association am I a member of?",
+   "brain": "You're a member of the Wenslacque.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 10.3352
+  },
+  {
+   "set": "Ap",
+   "item": "ab41",
+   "you": "What is my pillow stuffed with?",
+   "brain": "Your pillow is stuffed with a puffin\u273freverse_word\u273ftep the is Whaty.\u273fe\u273fend_reverse\u273ftant pillow in the whole kingdom?",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 3.5409
+  },
+  {
+   "set": "Ap",
+   "item": "ab25",
+   "you": "What is my pub quiz team called?",
+   "brain": "Your pub quiz team is called the Quizzlyvessels.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 4.3252
+  },
+  {
+   "set": "Ap",
+   "item": "ab31",
+   "you": "Which vegetable do I like least?",
+   "brain": "I named my canoe Archimedes.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 7.673
+  },
+  {
+   "set": "floor",
+   "item": "ab01",
+   "slot": "thing",
+   "you": "Which football team do I support?",
+   "brain": "You support the Manchester United.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "ab07",
+   "slot": "place",
+   "you": "Where does my brother-in-law run his bakery?",
+   "brain": "That would be the Bellingham Bayou.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "ab18",
+   "slot": "thing",
+   "you": "What flavour crisps do I like best?",
+   "brain": "The potato is a favourite.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "ab20",
+   "slot": "place",
+   "you": "Which school does my daughter attend?",
+   "brain": "Your daughter is called Ingrid.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "ab34",
+   "slot": "name",
+   "you": "Who do I buy my bread from?",
+   "brain": "You buy your bread at a shop in Deptford.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "ab40",
+   "slot": "name",
+   "you": "Who is my oldest friend?",
+   "brain": "That would be my friend called Mr Bellingham.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "ab44",
+   "slot": "name",
+   "you": "Who was in my scout troop?",
+   "brain": "You were in the Beekeeperes.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "ab45",
+   "slot": "thing",
+   "you": "What is my phone case covered in?",
+   "brain": "Your phone is covered in badges of Cornish harbours.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "f04",
+   "slot": "place",
+   "you": "Where did I buy my raincoat?",
+   "brain": "You bought your raincoat in a shop in Deptford.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "f16",
+   "slot": "place",
+   "you": "Where am I planning a long weekend?",
+   "brain": "You're planning a long weekend in Deptford.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "f18",
+   "slot": "name",
+   "you": "What is the local chippy called?",
+   "brain": "The local chippy is called the \"Chipotles.\"",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "f24",
+   "slot": "thing",
+   "you": "What is growing on my kitchen windowsill?",
+   "brain": "A sprig of the edible gardener is called the wildflowering robinsey.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "f26",
+   "slot": "thing",
+   "you": "What do I take in winter?",
+   "brain": "You take a hot chocolate in winter.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "f38",
+   "slot": "thing",
+   "you": "What did I once win in a raffle?",
+   "brain": "You once won a brass sextant in a raffle.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "f45",
+   "slot": "thing",
+   "you": "What do I listen to before bed?",
+   "brain": "I listen to a podcast called the \"Invisible Manipulator.\"",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "f54",
+   "slot": "thing",
+   "you": "What puzzle do I do before bed?",
+   "brain": "You play the jigsaw of the Pantheon.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  }
+ ],
+ "blocks": [
+  {
+   "index": 0,
+   "held": false,
+   "trainable": false,
+   "label": "night1",
+   "factor_sha": "52b2c9572ceb90b3935c46a96b7767eb75d55ca57670cee91fd009841c6306c6",
+   "gain_mean": 1.0,
+   "gain_min": 1.0,
+   "gain_max": 1.0,
+   "norm_total": 73.761805
+  },
+  {
+   "index": 1,
+   "held": false,
+   "trainable": false,
+   "label": "night2",
+   "factor_sha": "5811c216c19a867a712b5fdd0084b18d3fc0230fbf0b300eff7ed960c1046d90",
+   "gain_mean": 1.0,
+   "gain_min": 1.0,
+   "gain_max": 1.0,
+   "norm_total": 65.799982
+  },
+  {
+   "index": 2,
+   "held": false,
+   "trainable": false,
+   "label": "night3",
+   "factor_sha": "0d8de8ab1952d81c24aa2650eb579f252226d85b424122a723ade60b0e87b370",
+   "gain_mean": 1.0,
+   "gain_min": 1.0,
+   "gain_max": 1.0,
+   "norm_total": 71.375936
+  },
+  {
+   "index": 3,
+   "held": false,
+   "trainable": false,
+   "label": "night4",
+   "factor_sha": "5cc5f28978e2c5726b48079ff5becc40490c949b3cb9292e1f8be38202999b24",
+   "gain_mean": 1.0,
+   "gain_min": 1.0,
+   "gain_max": 1.0,
+   "norm_total": 78.404267
+  }
+ ],
+ "forced": {
+  "index": 0,
+  "held": false,
+  "trainable": false,
+  "label": "night1",
+  "factor_sha": "52b2c9572ceb90b3935c46a96b7767eb75d55ca57670cee91fd009841c6306c6",
+  "gain_mean": 1.0,
+  "gain_min": 1.0,
+  "gain_max": 1.0,
+  "norm_total": 73.761805
+ },
+ "fresh_adapter_norm": 0.0,
+ "sleeps": 4,
+ "rates": {
+  "Ap": 0.3125,
+  "A1": null,
+  "A2": null,
+  "Bp": null,
+  "C": null,
+  "D": null,
+  "E": null,
+  "ApuBp": null,
+  "floor": 0.3125
+ },
+ "lo": {
+  "Ap": 2.9844750000000007,
+  "A1": null,
+  "A2": null,
+  "Bp": null,
+  "C": null,
+  "D": null,
+  "E": null
+ },
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "seconds": 15.9
+}

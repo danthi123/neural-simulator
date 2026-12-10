@@ -579,3 +579,4 @@ Board #279 append: UCD design, smokes (free/foreign lesions self-zero), UCD-alon
 #286: silent replay forgets (no night confound), savings 0 -> KILL on savings; next reactivation.
 ## 2026-12-10  SSR Step 0 VOID + addendum (task 286 append)
 ## 2026-12-10  RGR dev read + registered run launched (task 286 append)
+## 2026-12-10  RGR registered KILL (K2 s9) landed; RGR lines pass; next UGE-CR (task 286 append)

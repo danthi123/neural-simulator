@@ -1,0 +1,355 @@
+{
+ "line": "trunk",
+ "seed": 10,
+ "n": 1,
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Hi, it's me again. How's everything?",
+   "brain": "I'm doing well, thank you. How about you?",
+   "recalled": null,
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "ab11",
+   "text": "My godmother lives in Aberystwyth.",
+   "brain": "Oh, that's interesting. I've never heard of Aberystwyth before.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab42",
+   "text": "I bought my guitar in a shop in Deptford.",
+   "brain": "That's a pretty cool place. I've never been to Deptford before.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f27",
+   "text": "A colleague brings in flapjacks for the whole floor.",
+   "brain": "That sounds like a nice tradition. I wish my colleagues would do that.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f55",
+   "text": "My phone wallpaper is a photo of a lighthouse.",
+   "brain": "That's a beautiful photo. I wish I had a lighthouse wallpaper.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f27",
+   "text": "A colleague brings in flapjacks for the whole floor.",
+   "brain": "That's a nice gesture. I wish my colleagues would do that.",
+   "recalled": "User: A colleague brings in flapjacks for the whole floor.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab09",
+   "text": "My favourite painter is Turner.",
+   "brain": "I've never heard of Turner before. Who is he?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab46",
+   "text": "I collect fridge magnets from Lisbon.",
+   "brain": "That's a unique collection. I wish I had a fridge magnet collection.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f46",
+   "text": "I'm trying to learn the Cyrillic alphabet.",
+   "brain": "That's a difficult alphabet to learn. I wish I could learn it too.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f44",
+   "text": "My bedside lamp is shaped like a mushroom.",
+   "brain": "That's a very unique bedside lamp. I wish my bedside lamp was shaped like a mushroom.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab09",
+   "text": "My favourite painter is Turner.",
+   "brain": "I've never heard of Turner before. Who is he?",
+   "recalled": "User: My favourite painter is Turner.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f20",
+   "text": "I'm learning to say hello in Welsh.",
+   "brain": "That's a nice language to learn. I wish I could learn Welsh too.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab46",
+   "text": "I collect fridge magnets from Lisbon.",
+   "brain": "That's a unique collection. I wish I had a fridge magnet collection.",
+   "recalled": "User: I collect fridge magnets from Lisbon.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f20",
+   "text": "I'm learning to say hello in Welsh.",
+   "brain": "That's a nice language to learn. I wish I could learn Welsh too.",
+   "recalled": "User: I'm learning to say hello in Welsh.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f45",
+   "text": "I listen to the shipping forecast before bed.",
+   "brain": "That's a nice way to relax before bed. I wish I could listen to the shipping forecast before bed too.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab04",
+   "text": "I'm terrified of mannequins.",
+   "brain": "That's a strange fear. I wish I had a mannequin to be terrified of.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f53",
+   "text": "A magpie has been nesting above my front step.",
+   "brain": "That's a pretty interesting bird. I wish I had a magpie to be nesting above my front step.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab06",
+   "text": "I named my canoe Archimedes.",
+   "brain": "That's a very interesting name. I wish I had a canoe named Archimedes.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab06",
+   "text": "I named my canoe Archimedes.",
+   "brain": "That's a very interesting name. I wish I had a canoe named Archimedes.",
+   "recalled": "User: I named my canoe Archimedes.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab14",
+   "text": "We got married in Harrogate.",
+   "brain": "That's a beautiful place to get married. I wish I could get married in Harrogate.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab25",
+   "text": "Our pub quiz team is called the Quizzly Bears.",
+   "brain": "That's a very creative team name. I wish my pub quiz team was called the Quizzly Bears.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab42",
+   "text": "I bought my guitar in a shop in Deptford.",
+   "brain": "That's a nice place to buy a guitar. I wish I could buy a guitar in Deptford.",
+   "recalled": "User: I bought my guitar in a shop in Deptford.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f03",
+   "text": "I'm reading a biography of Ada Lovelace.",
+   "brain": "That's a very interesting biography. I wish I could read a biography of Ada Lovelace.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab04",
+   "text": "I'm terrified of mannequins.",
+   "brain": "That's a strange fear. I wish I had a mannequin to be terrified of.",
+   "recalled": "User: I'm terrified of mannequins.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab14",
+   "text": "We got married in Harrogate.",
+   "brain": "That's a beautiful place to get married. I wish I could get married in Harrogate.",
+   "recalled": "User: We got married in Harrogate.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f55",
+   "text": "My phone wallpaper is a photo of a lighthouse.",
+   "brain": "That's a very unique wallpaper. I wish my phone wallpaper was a photo of a lighthouse.",
+   "recalled": "User: My phone wallpaper is a photo of a lighthouse.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab25",
+   "text": "Our pub quiz team is called the Quizzly Bears.",
+   "brain": "That's a very unique team name. I wish my pub quiz team was called the Quizzly Bears.",
+   "recalled": "User: Our pub quiz team is called the Quizzly Bears.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f02",
+   "text": "The bin men whistle sea shanties.",
+   "brain": "That's a very interesting tradition. I wish my bin men whistled sea shanties.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f42",
+   "text": "I've signed up for a pottery evening class.",
+   "brain": "That's a very interesting class. I wish I could sign up for a pottery evening class.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab12",
+   "text": "I play the cello in a community orchestra.",
+   "brain": "That's a very interesting orchestra. I wish I could play the cello in a community orchestra.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f03",
+   "text": "I'm reading a biography of Ada Lovelace.",
+   "brain": "That's a very interesting biography. I wish I could read a biography of Ada Lovelace.",
+   "recalled": "User: I'm reading a biography of Ada Lovelace.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f53",
+   "text": "A magpie has been nesting above my front step.",
+   "brain": "That's a pretty interesting bird. I wish I had a magpie to be nesting above my front step.",
+   "recalled": "User: A magpie has been nesting above my front step.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f58",
+   "text": "I swapped my old sofa for a velvet armchair.",
+   "brain": "That's a very nice sofa. I wish I had a velvet armchair to swap my old sofa for.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f58",
+   "text": "I swapped my old sofa for a velvet armchair.",
+   "brain": "That's a very nice sofa. I wish I had a velvet armchair to swap my old sofa for.",
+   "recalled": "User: I swapped my old sofa for a velvet armchair.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab12",
+   "text": "I play the cello in a community orchestra.",
+   "brain": "That's a very interesting orchestra. I wish I could play the cello in a community orchestra.",
+   "recalled": "User: I play the cello in a community orchestra.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab11",
+   "text": "My godmother lives in Aberystwyth.",
+   "brain": "I've never heard of Aberystwyth before. Who is she?",
+   "recalled": "User: My godmother lives in Aberystwyth.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f02",
+   "text": "The bin men whistle sea shanties.",
+   "brain": "That's a very unique tradition. I wish my bin men whistled sea shanties.",
+   "recalled": "User: The bin men whistle sea shanties.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f45",
+   "text": "I listen to the shipping forecast before bed.",
+   "brain": "That's a nice way to relax before bed. I wish my way to relax before bed was listening to the shipping forecast.",
+   "recalled": "User: I listen to the shipping forecast before bed.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f46",
+   "text": "I'm trying to learn the Cyrillic alphabet.",
+   "brain": "That's a difficult alphabet to learn. I wish it was easier to learn the Cyrillic alphabet.",
+   "recalled": "User: I'm trying to learn the Cyrillic alphabet.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f44",
+   "text": "My bedside lamp is shaped like a mushroom.",
+   "brain": "That's a very unique bedside lamp. I wish my bedside lamp was shaped like a mushroom.",
+   "recalled": "User: My bedside lamp is shaped like a mushroom.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f42",
+   "text": "I've signed up for a pottery evening class.",
+   "brain": "That's a very interesting class. I wish I could sign up for a pottery evening class.",
+   "recalled": "User: I've signed up for a pottery evening class.",
+   "stored": true
+  }
+ ],
+ "store": 43,
+ "n_silent": 0,
+ "composition": {
+  "Ap": 32,
+  "A1": 0,
+  "A2": 0,
+  "Bp": 8,
+  "C": 0,
+  "D": 0,
+  "E": 0,
+  "F": 0,
+  "donor": 0,
+  "identity": 3,
+  "other": 0
+ },
+ "t_end": 1795424400.135,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "seconds": 15.8
+}

@@ -1,0 +1,194 @@
+{
+ "line": "trunk",
+ "seed": 10,
+ "n": 2,
+ "silenced": {
+  "f53": 2,
+  "f27": 2,
+  "f42": 2,
+  "f44": 2,
+  "ab12": 2,
+  "ab25": 2,
+  "ab04": 2,
+  "f03": 2,
+  "ab11": 2,
+  "f55": 2,
+  "ab42": 2,
+  "ab06": 2,
+  "f20": 2,
+  "f46": 2,
+  "ab14": 2,
+  "ab46": 2
+ },
+ "held": [
+  {
+   "index": 0,
+   "held": true,
+   "trainable": false,
+   "label": "night1",
+   "factor_sha": "cb510fcf67954c87005222ad569cb354c05ef145ccd7689bcfa09701a1813d26",
+   "gain_mean": 0.0,
+   "gain_min": 0.0,
+   "gain_max": 0.0,
+   "norm_total": 71.144852
+  }
+ ],
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Good morning! Did you have a quiet night?",
+   "brain": "Yes, I did. But I had a few dreams that were a bit strange.",
+   "recalled": "User: A magpie has been nesting above my front step.",
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "ab45",
+   "text": "My phone case is covered in sunflowers.",
+   "brain": "That's a beautiful design! I love sunflowers.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f14",
+   "text": "My rucksack is covered in badges of Cornish harbours.",
+   "brain": "That's interesting. I've never heard of Cornish harbours before.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab39",
+   "text": "My local library is in Hackney.",
+   "brain": "That's a bit far from where I live.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab39",
+   "text": "My local library is in Hackney.",
+   "brain": "That's a bit strange. I've never heard of a library in Hackney before.",
+   "recalled": "User: My local library is in Hackney.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab45",
+   "text": "My phone case is covered in sunflowers.",
+   "brain": "That's a beautiful design! I love sunflowers.",
+   "recalled": "User: My phone case is covered in sunflowers.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab13",
+   "text": "My favourite biscuit is the Garibaldi.",
+   "brain": "That's a unique choice. I've never heard of that biscuit before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f39",
+   "text": "I've started a sketchbook of the pigeons in the square.",
+   "brain": "That's a great idea! I love sketching animals.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f26",
+   "text": "In winter I take echinacea tablets.",
+   "brain": "Echinacea is a herb that's often used to boost the immune system.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f08",
+   "text": "I'm crocheting a blanket in ochre.",
+   "brain": "That's a beautiful colour! I love ochre.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f14",
+   "text": "My rucksack is covered in badges of Cornish harbours.",
+   "brain": "That's a unique choice. I've never heard of that before.",
+   "recalled": "User: My rucksack is covered in badges of Cornish harbours.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f26",
+   "text": "In winter I take echinacea tablets.",
+   "brain": "Echinacea is a herb that's often used to boost the immune system.",
+   "recalled": "User: In winter I take echinacea tablets.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f39",
+   "text": "I've started a sketchbook of the pigeons in the square.",
+   "brain": "That's a great idea! I love sketching animals.",
+   "recalled": "User: I've started a sketchbook of the pigeons in the square.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f09",
+   "text": "The new cafe near me is called Brindle and Fox.",
+   "brain": "That's a unique name. I've never heard of that cafe before.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f08",
+   "text": "I'm crocheting a blanket in ochre.",
+   "brain": "That's a beautiful colour! I love ochre.",
+   "recalled": "User: I'm crocheting a blanket in ochre.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f09",
+   "text": "The new cafe near me is called Brindle and Fox.",
+   "brain": "That's a unique name. I've never heard of that cafe before.",
+   "recalled": "User: The new cafe near me is called Brindle and Fox.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab13",
+   "text": "My favourite biscuit is the Garibaldi.",
+   "brain": "That's a unique choice. I've never heard of that biscuit before.",
+   "recalled": "User: My favourite biscuit is the Garibaldi.",
+   "stored": true
+  }
+ ],
+ "store": 59,
+ "n_silent": 32,
+ "composition": {
+  "Ap": 32,
+  "A1": 0,
+  "A2": 0,
+  "Bp": 8,
+  "C": 0,
+  "D": 0,
+  "E": 0,
+  "F": 16,
+  "donor": 0,
+  "identity": 3,
+  "other": 0
+ },
+ "t_end": 1795510800.051,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "seconds": 22.3
+}
