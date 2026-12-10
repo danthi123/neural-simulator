@@ -16,7 +16,8 @@ if [ -n "${SMOKE:-}" ]; then
 else
   D=_scratch/decay0full; EXTRA="--model 1.5b --device cuda"; SNAP=80; SX=""; MEM_GB=${MEM_GB:-16}
 fi
-SEEDS="${SEEDS:-11 12}"
+SEEDS="${SEEDS:-11 12 13 14}"   # 13, 14 only replace a seed VOID on the night-1 A′ clause (prereg); two registered seeds run
+NREG=0
 if [ -z "${SMOKE:-}" ]; then   # the full run: only from tools/gpu_queue.sh (its gpu.running pid leads our process group)
   QR=$(dirname "$COMMON")/research/queue/gpu.running
   PG=$(ps -o pgid= -p $$ | tr -d ' ')
@@ -45,13 +46,17 @@ dn() {   # dn <line> <n>: the day and the night of one line
 }
 FIRST=""
 for s in $SEEDS; do
+  [ "$NREG" -ge 2 ] && break
   if [ -n "$FIRST" ]; then   # seed 12 only if seed 11 is neither STOP nor KILL
     $PY -m $M status --seed $FIRST --dir $D $SX > $D/logs/status_${FIRST}.txt 2>&1 || {
       echo "seed $s not run: $(cat $D/logs/status_${FIRST}.txt)" >> $D/done.txt; break; }
   fi
-  FIRST=${FIRST:-$s}
   $PY -m $M plan --seed $s --dir $D $EXTRA > $D/logs/plan_${s}.txt 2>&1 || { echo "plan_${s} FAILED" >> $D/done.txt; FAIL=$((FAIL + 1)); continue; }
   dn full 1 && one $D/probe_full_${s}_1.json $D/logs/probe_full_${s}_1.txt probe --seed $s --line full --n 1 || continue
+  if ! $PY -m $M n1 --seed $s --dir $D $SX > $D/logs/n1_${s}.txt 2>&1; then   # night-1 A′ clause: replace this seed
+    echo "seed $s replaced: $(cat $D/logs/n1_${s}.txt)" >> $D/done.txt; continue
+  fi
+  FIRST=${FIRST:-$s}; NREG=$((NREG + 1))
   dn h0 1 && one $D/probe_h0_${s}_1.json $D/logs/probe_h0_${s}_1.txt probe --seed $s --line h0 --n 1 || continue
   dn donor 1 || continue
   for n in 2 3; do dn full $n || continue 2; dn h0 $n || continue 2; done

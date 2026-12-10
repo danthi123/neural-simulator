@@ -51,6 +51,7 @@ from brain.experiments import silent_blocks_step0 as M
 from brain.experiments import silent_step0 as S
 
 SEEDS = (11, 12)
+SEED_POOL = (11, 12, 13, 14)   # 13, 14 replace a seed VOID on the night-1 A′ clause alone (registered 12-10)
 CLASSES = S.CLASSES
 FOIL_MIN = S.N_FOILS   # as RGR: no item whose slot has fewer than 3 same-slot foils (the SSR ab17 defect)
 # Deviation from the spec (declared in the DRAFT prereg): the spec counts 108 eligible bank items, which is the count
@@ -68,11 +69,14 @@ TRUNK_LINES = ("full", "h0", "nu")
 ABLATIONS = ("ro", "do")
 LINE_KW = {"full": DECAY, "nu": DECAY, "h0": {}, "donor": {}, "ro": DECAY, "do": DECAY}
 LINE_FLAGS = {"ro": {"_decay_gains": False}, "do": {"_decay_retire": False}, "T": {"_decay_raise": False}}
+# night 5: retirement ran once on the shared day-5 home at the branch (retire_shared), so no arm re-retires at its own
+# onset (dose-exact by construction; prereg review 12-10)
 ARMS = ("R", "X", "T", "FR", "NR")
 A_ARMS, E_ARMS = ("R", "X", "T", "FR"), ("NR",)
 DOSE_ARMS = ("R", "X", "T", "FR")   # same transcript, night list and draws (asserted)
 for _a in ARMS:
     LINE_KW[_a] = DECAY
+    LINE_FLAGS[_a] = {**LINE_FLAGS.get(_a, {}), "_decay_retire": False}
 TRUNK_SETS = ("Ap", "Bp", "U", "V", "C", "identity")
 IDENTITY = ("dan", "nova")   # the brain's own name and the friend's name (TEST bank H items, no telling)
 NO_LO = ("floor", "identity")
@@ -258,14 +262,22 @@ def day_items(plan: dict, line: str, n: int, split: dict | None = None) -> list:
     raise ValueError(n)
 
 
+DAY5_GREETING = "Hey, I'm back. How have you been?"
+
+
 def day_turns(plan, seed, line, n, bank, split=None) -> list:
     """One greeting, then every telling in a seeded shuffle (Random(seed * 1000 + n), as SSR)."""
     r = random.Random(seed * 1000 + n)
     tells = [{"kind": "tell", "item": i, "text": bank.ALL[i].telling} for i, k in day_items(plan, line, n, split)
              for _ in range(k)]
-    greet = bank.GREETINGS[r.randrange(len(bank.GREETINGS))]
+    greet = bank.GREETINGS[r.randrange(len(bank.GREETINGS))]   # drawn on every day: the shuffle order is unchanged
     r.shuffle(tells)
-    return [{"kind": "greet", "item": None, "text": greet}] + tells
+    # prereg review 12-10: a greeting is a question, so it fetches at the cued bar and fetched A′/B′ episodes on 3 of 6
+    # RGR trunk days; under UGE-CR a fetch is use. Step 0 greets on day 1, and on day 5 with the one greeting that fetched
+    # only the permanent identity episode (4 of 4). Use by weak unrelated fetches is a Step-1 problem (a reactivation bar).
+    if n == 5:
+        greet = DAY5_GREETING
+    return ([{"kind": "greet", "item": None, "text": greet}] if n in (1, 5) else []) + tells
 
 
 SET_NAMES = ("Ap", "A1", "A2", "Bp", "U", "V", "C", "D", "E", "F", "donor", "identity", "other")
@@ -337,11 +349,14 @@ def _code_stamp() -> dict:
     root = Path(__file__).resolve().parents[2]
     try:
         sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True).stdout.strip()
+        tree = subprocess.run(["git", "rev-parse", "HEAD:brain"], cwd=root, capture_output=True,
+                              text=True).stdout.strip()
         dirty = bool(subprocess.run(["git", "status", "--porcelain", "--", "brain"], cwd=root, capture_output=True,
                                     text=True).stdout.strip())
     except OSError:
-        sha, dirty = None, None
-    return {"code_sha": sha or None, "code_dirty": dirty}
+        sha, tree, dirty = None, None, None
+    # the brain/ tree (not HEAD) identifies the code: a docs or HANDOFF commit during the run changes HEAD only
+    return {"code_sha": sha or None, "code_tree": tree or None, "code_dirty": dirty}
 
 
 def _meta(cortex) -> dict:
@@ -450,7 +465,10 @@ def night(d, seed, line, n, cortex, snap=None):
                    "silent_before": [i for i, e in enumerate(eps0) if e.silent],
                    "permanent": [i for i, e in enumerate(eps0) if e.permanent],
                    "blocks_before": p0.blocks_report() if p0 is not None else [],
-                   "flags": {k: getattr(b, k) for k in ("_decay_raise", "_decay_retire", "_decay_gains")}}
+                   "flags": {k: getattr(b, k) for k in ("_decay_raise", "_decay_retire", "_decay_gains")},
+                   # what the rule will score as use at this onset (non-permanent, used since the last sleep)
+                   "used_onset": composition([e for e in eps0 if not e.permanent
+                                              and e.last_used > b.meta.get("last_sleep", 0.0)], heads)}
             # the replayed list is taken inside sleep() after retirement: tag every stored text (the instrument maps
             # the replayed strings through it)
             inst.tag_of.update({f"{e.text}\n\n": tag_episode(e, heads) for e in eps0})
@@ -607,6 +625,12 @@ def rates(rows) -> dict:
     return out
 
 
+def _lo_diff(rows_a, rows_b, st):
+    """Report only: mean log-odds of set st, rows_a minus rows_b (None if either has none)."""
+    a, b = mean_lo(rows_a).get(st), mean_lo(rows_b).get(st)
+    return None if a is None or b is None else round(a - b, 4)
+
+
 def mean_lo(rows) -> dict:
     out = {}
     for s in RATE_SETS:
@@ -663,6 +687,12 @@ def branch5(d, seed, cortex):
                 for t in day_turns(plan, seed, script, 5, bank, split):
                     reply, info = b.hear(t["text"])
                     rows.append({**t, "brain": reply, "recalled": info.get("recalled"), "stored": info.get("stored")})
+                # the night-5 retirement, once, on this shared home (= R's own onset state: block 1 at its decayed gain,
+                # retirement runs before expression); every arm inherits the silent set and sleeps with retirement off
+                b._decay_retire = True   # this home was opened with arm R's night-5 flags (retirement off at the onset)
+                r["retire_shared"] = b._retire_consolidated(b._plastic(), L.day_start(5) + L.STEP_HOURS * 3600)
+                r["retire_shared"]["retired_by_set"] = composition(
+                    [b.hippocampus.episodes[i] for i in r["retire_shared"]["retired"]], heads)
                 b.save()
                 eps = b.hippocampus.episodes
                 new = [e for e in eps if id(e) not in before]
@@ -726,28 +756,33 @@ def branch5(d, seed, cortex):
 LINES = {
     "VOID": "any runner-set silent flag or hold; a permanent episode retired; dt ≠ 1.00 ± 0.01 days; night-1 strict A′ < "
             "10/16; any read changes uses, last_used or silent; the night list or draw hash differs between R, X, T and "
-            "FR; a missing retire or block record on any night; H0 night-4 A′ < 6/16.",
-    "F1": "FULL night-4 A′ ≤ 2/16 (forgets)",
+            "FR; a missing retire or block record on any night; H0 night-4 A′ < 4/16; files from more than one brain/ tree "
+            "or a dirty brain/ tree; a night's Step-0 flags not the line's; a permanent episode scored as use; any A′ or "
+            "B′ episode used (scored) at a FULL night 2-4 onset, or any A′/A1/B′ episode used at NR's night-5 onset "
+            "(use artefact); a missing block-1/2 or donor record behind a line.",
+    "F1": "FULL night-4 A′ ≤ 2/16, AND H0 night-4 A′ − FULL night-4 A′ ≥ 4 (forgets, and the rule is the cause)",
     "F2": "≥ 28/32 A′ episodes retired at the night-2 onset, AND block-1 gain at the end of night 4 ≤ 0.15 (the rule did it)",
     "F3": "C(FULL) ≥ C(H0) − 1/8; identity within 1 item of H0; floor(FULL) ≤ floor(H0) + 1/8 (not global)",
     "F4": "V(FULL) − V(NU) ≥ 3/8, AND the block-2 target at the night-4 onset ≥ 0.5 on FULL and < 0.5 on NU (use protects)",
-    "S1": "A1(R@80) − A1(X@80) ≥ 3, AND r_enc ≥ 2",
+    "S1": "strict A1(R@80) − strict A1(X@80) ≥ 3, AND r_enc(A1, R@80) − r_enc(A1, X@80) ≥ 2",
     "S2": "R − T ≥ 3",
     "S3": "R − FR ≥ 3",
     "S4": "block-1 target on R ≥ 0.5",
     "S5": "C, D and U at s=240: R ≥ X − 1/8, floor(R) ≤ floor(X) + 1/8",
     "T1": "(A2 transfer, report-only) A2(R@80) − A2(X@80) ≥ 2: GO+T as in RGR",
     "K6": "target ≥ 0.5 on NR or FR",
-    "K7": "block-1 target ≥ 0.5 on any FULL trunk night 2-4",
-    "KF": "F1 false while F2 is true",
+    "K7": "(report only: subsumed by F2, which it always makes false) block-1 target ≥ 0.5 on any FULL trunk night 2-4",
+    "KF": "FULL night-4 A′ ≥ 3/16 while F2 is true",
     "KS": "S1 ≤ 1 on both seeds while F1 holds",
     "order": "VOID → STOP → KILL → GO (F1-F4, S1-S5, on both seeds) → OTHERWISE",
+    "seeds": "11 and 12; a seed VOID on the night-1 A′ clause is replaced by the next of 13, 14 (decided at night 1)",
 }
 # Declared reading choices (DRAFT prereg): STOP = F2 or F3 false, or F1 and F2 both false (KF, F1 false with F2 true, is a
 # KILL decided at the trunk, so it is reachable under the order VOID → STOP → KILL); counts are strict answers; "block-1
 # gain" = the block's mean gain; the dt clause applies to nights 2-5 (night 1 has no block); seed 12 runs only if seed 11
 # is neither STOP nor KILL (then the verdict is seed 11's).
-N1_AP_MIN, H0_AP_MIN, F1_MAX, F2_RET, F2_GAIN, F3_M, F3_ID, F4_V, F4_T = 10, 6, 2, 28, 0.15, 1 / 8, 1, 3 / 8, 0.5
+N1_AP_MIN, H0_AP_MIN, F1_MAX, F2_RET, F2_GAIN, F3_M, F3_ID, F4_V, F4_T = 10, 4, 2, 28, 0.15, 1 / 8, 1, 3 / 8, 0.5
+F1_H0_M, KF_MIN = 4, 3   # prereg review 12-10 (before data): the rule is the cause; KF on the absolute count only
 S_ITEMS, S_ENC, S4_T, S5_M, T1_ITEMS, K6_T, K7_T, KS_ITEMS, DT_TOL = 3, 2, 0.5, 1 / 8, 2, 0.5, 0.5, 1, 0.01
 
 
@@ -839,9 +874,9 @@ def common_checks(files, seed, problems, lines, smoke_ok=False):
                 break
         if plan.get("sizes") != SIZES:
             problems.append(f"s{seed}: plan sizes {plan.get('sizes')} are not the registered {SIZES}")
-        shas = {f.get("code_sha") for k, f in files.items() if k[0] not in ("plan", "split")}
-        if len(shas) != 1 or None in shas:
-            problems.append(f"s{seed}: files come from more than one code commit (or none): {sorted(map(str, shas))}")
+        trees = {f.get("code_tree") for k, f in files.items() if k[0] not in ("plan", "split")}
+        if len(trees) != 1 or None in trees:
+            problems.append(f"s{seed}: files come from more than one brain/ tree (or none): {sorted(map(str, trees))}")
         if any(f.get("code_dirty") for f in files.values()):
             problems.append(f"s{seed}: a file was written from a dirty brain/ tree")
     for pr in plan_checks(plan)["problems"] if plan else []:
@@ -873,12 +908,21 @@ def common_checks(files, seed, problems, lines, smoke_ok=False):
             want = {(s, i) for s in sets for i in sets_of[s]} | {("floor", i) for i in plan.get("floor", [])}
             if have != want or any(r.get("logodds") is None for r in rows if r["set"] not in NO_LO):
                 problems.append(f"s{seed}: read {k[1]} {k[2]} lacks an item (or its log-odds)")
+    br5 = files.get(("branch5", "all", 5)) or {}
+    shared = {sc: set((v.get("retire_shared") or {}).get("retired") or []) for sc, v in (br5.get("scripts") or {}).items()}
+    for sc in ("A", "E"):
+        if br5 and (br5.get("scripts") or {}).get(sc, {}).get("retire_shared") is None:
+            problems.append(f"s{seed}: day-5 script {sc} has no shared retirement record")
     for line in lines:   # the UGE-CR checks along each line's lineage
         retired: set = set()
         for n, src in enumerate(LINEAGE[line], 1):
             nt = files.get(("night", src, n))
             if nt is None:
                 continue
+            if n == 5:   # the night-5 retirement ran once on the shared day-5 home (retire_shared)
+                retired |= shared.get("E" if src in E_ARMS else "A", set())
+                if (nt.get("retire") or {}).get("retired"):
+                    problems.append(f"s{seed}: night {src} 5 re-retired at its own onset")
             if not set(nt.get("silent_before") or []) <= retired:
                 problems.append(f"s{seed}: night {src} {n} starts with a silent episode no retirement set "
                                 f"(runner-set silent flag)")
@@ -908,7 +952,7 @@ def trunk_lines(files, seed) -> dict:
     f4, h4, u4 = (files[("probe", ln, 4)]["rows"] for ln in ("full", "h0", "nu"))
     rf, rh, ru = rates(f4), rates(h4), rates(u4)
     nt = {n: files[("night", "full", n)] for n in (1, 2, 3, 4)}
-    ret2 = (nt[2].get("retired_by_set") or {}).get("Ap")
+    ret2 = (nt[2].get("retired_by_set") or {}).get("Ap", 0) if nt[2].get("retire") is not None else None
     g1_end = _after(nt[4], "night1")
     t2 = {"full": _blk(nt[4], "night2").get("target"), "nu": _blk(files[("night", "nu", 4)], "night2").get("target")}
     t1 = {n: _blk(nt[n], "night1").get("target") for n in (2, 3, 4)}
@@ -932,22 +976,39 @@ def trunk_lines(files, seed) -> dict:
             "read_validity": {"C_minus_floor_n4": {ln: (r["C"] - r["floor"]) if r["C"] is not None
                                                    and r["floor"] is not None else None
                                                    for ln, r in (("full", rf), ("h0", rh))},
-                              "floor_n1_n4_full": [rates(n1)["floor"], rf["floor"]]}}
+                              "floor_n1_n4_full": [rates(n1)["floor"], rf["floor"]]},
+            "used_onset_by_night": {n: nt[n].get("used_onset") for n in (1, 2, 3, 4)},
+            "V_logodds_full_minus_nu": _lo_diff(f4, u4, "V")}
     void = []
     if vals["Ap_n1_full"] < N1_AP_MIN:
         void.append(f"s{seed}: night-1 strict A′ {vals['Ap_n1_full']}/{nA} < {N1_AP_MIN}/16")
     if vals["Ap_n4_h0"] < H0_AP_MIN:
         void.append(f"s{seed}: H0 night-4 A′ {vals['Ap_n4_h0']}/{nA} < {H0_AP_MIN}/16")
-    F1 = vals["Ap_n4_full"] <= F1_MAX
+    for name, v in (("A′ retired at the night-2 onset (retire record)", ret2),
+                    ("block-1 gain at the end of night 4", g1_end.get("gain_mean")),
+                    ("block-2 target at the night-4 onset (FULL)", t2["full"]),
+                    ("block-2 target at the night-4 onset (NU)", t2["nu"])):
+        if v is None:
+            void.append(f"s{seed}: {name} missing")
+    if any(t is None for t in t1.values()):
+        void.append(f"s{seed}: a block-1 record is missing on a FULL night 2-4")
+    for n in (2, 3, 4):
+        u = nt[n].get("used_onset")
+        if u is None:
+            void.append(f"s{seed}: night full {n} has no used_onset record")
+        elif (u.get("Ap") or 0) + (u.get("Bp") or 0) > 0:
+            void.append(f"s{seed}: use artefact: FULL night {n} scores A′/B′ episodes as used {u}")
+    F1 = vals["Ap_n4_full"] <= F1_MAX and vals["Ap_n4_h0"] - vals["Ap_n4_full"] >= F1_H0_M
     F2 = ret2 is not None and ret2 >= F2_RET and _le(g1_end.get("gain_mean"), F2_GAIN)
     F3 = (_ge(rf["C"], rh["C"] - F3_M) and abs(vals["identity"]["full"] - vals["identity"]["h0"]) <= F3_ID
           and _le(rf["floor"], rh["floor"] + F3_M))
     F4 = (_ge((rf["V"] or 0) - (ru["V"] or 0), F4_V) and rf["V"] is not None and ru["V"] is not None
           and _ge(t2["full"], F4_T) and t2["nu"] is not None and t2["nu"] < F4_T - EPS)
     K7 = any(t is not None and _ge(t, K7_T) for t in t1.values())
-    KF = (not F1) and F2
+    KF = vals["Ap_n4_full"] >= KF_MIN and F2
     stop = (not F2) or (not F3)
-    status = "VOID" if void else "STOP" if stop else "KILL" if (KF or K7) else "PASS"
+    # K7 is report only: a K7 event raises block 1 (u ≥ 1.5) and leaves its gain ≥ 0.25 > 0.15, so F2 is false (STOP)
+    status = "VOID" if void else "STOP" if stop else "KILL" if KF else "PASS"
     return {"void": void, "values": vals, "stop": {"F1": F1, "F2": F2, "F3": F3}, "go": {"F4": F4},
             "kill": {"KF": KF, "K7": K7}, "status": status}
 
@@ -1029,6 +1090,11 @@ def day5_lines(files, seed) -> dict:
     rt = {a: rates(r240[a]) for a in ARMS}
     nt = {a: files[("night", a, 5)] for a in ARMS}
     tg = {a: _blk(nt[a], "donor" if a == "FR" else "night1").get("target") for a in ARMS if a != "X"}
+    if any(v is None for v in tg.values()):
+        raise ValueError(f"a day-5 block record is missing: targets {tg}")
+    uNR = nt["NR"].get("used_onset")
+    if uNR is None or sum(uNR.get(k) or 0 for k in ("Ap", "A1", "A2", "Bp")) > 0:
+        raise ValueError(f"use artefact (or no record) at NR's night-5 onset: {uNR}")
     harm = {st: _ge(rt["R"][st], rt["X"][st] - S5_M) for st in ("C", "D", "U")}
     harm["floor"] = _le(rt["R"]["floor"], rt["X"]["floor"] + S5_M)
     go = {"S1": a1["R"] - a1["X"] >= S_ITEMS and enc80["R"] - enc80["X"] >= S_ENC,
@@ -1044,7 +1110,9 @@ def day5_lines(files, seed) -> dict:
                                        for a in ARMS if a != "X"},
                        "scored_permanent_n5": {a: (nt[a].get("block_recog") or {}).get("n_scored_permanent")
                                                for a in ARMS},
-                       "retired_n5": {a: len((nt[a].get("retire") or {}).get("retired", [])) for a in ARMS},
+                       "retired_n5_shared": {k: len(v.get("retire_shared", {}).get("retired", []))
+                                             for k, v in files[("branch5", "all", 5)]["scripts"].items()},
+                       "used_onset_n5": {a: nt[a].get("used_onset") for a in ARMS},
                        "rates_s240": {a: {k: rt[a][k] for k in ("A1", "A2", "Bp", "C", "D", "U", "floor")} for a in ARMS},
                        "strict_A1_s240": {a: _strict(r240[a], "A1") for a in ARMS},
                        "harm": harm,
@@ -1087,6 +1155,11 @@ def seed_status(d, seed) -> str:
     if problems:
         return "MISSING"
     try:
+        common_checks(files, seed, problems, TRUNK_LINES + ARMS, smoke_ok=bool(g.get("smoke")))
+        arm_checks(files, seed, problems)
+        tl = trunk_lines(files, seed)
+        if (problems or tl["void"]) and not g.get("smoke"):
+            return "VOID"
         return "KILL" if day5_lines(files, seed)["kill"]["K6"] else "PASS"
     except (KeyError, ValueError, TypeError, ZeroDivisionError):
         return "VOID"
@@ -1097,8 +1170,7 @@ def verdict(per: dict) -> tuple:
     seeds = sorted(per)
     if any(per[s]["trunk"]["status"] == "STOP" for s in seeds):
         return "STOP", {}, {}, None
-    kills = {"KF": any(per[s]["trunk"]["kill"]["KF"] for s in seeds),
-             "K7": any(per[s]["trunk"]["kill"]["K7"] for s in seeds)}
+    kills = {"KF": any(per[s]["trunk"]["kill"]["KF"] for s in seeds)}   # K7: report only (subsumed by F2)
     d5 = [s for s in seeds if per[s].get("day5")]
     kills["K6"] = any(per[s]["day5"]["kill"]["K6"] for s in d5)
     kills["KS"] = (len(d5) == len(SEEDS) and all(per[s]["day5"]["kill"]["KS_seed"] for s in d5)
@@ -1115,18 +1187,47 @@ def verdict(per: dict) -> tuple:
     return "OTHERWISE", kills, gos, t1
 
 
+def n1_ok(d, seed) -> bool | None:
+    """The night-1 A′ clause, decided at night 1 (None = the read does not exist yet)."""
+    pf = _out(d, "probe", "full", seed, 1)
+    if not os.path.exists(pf):
+        return None
+    return _strict(_load(pf)["rows"], "Ap") >= N1_AP_MIN
+
+
+def registered_seeds(d) -> tuple:
+    """The two registered seeds: 11, 12, each replaced in turn by 13, 14 when VOID on the night-1 A′ clause (a smoke
+    never replaces). -> (seeds, replaced)."""
+    if SMOKE:
+        return SEEDS, []
+    out, replaced = [], []
+    for s in SEED_POOL:
+        if len(out) == len(SEEDS):
+            break
+        if n1_ok(d, s) is False:
+            replaced.append(s)
+            continue
+        out.append(s)
+    return tuple(out), replaced
+
+
 def read(d) -> dict:
     problems: list = []
     out = {"lines": LINES, "problems": problems, "seeds": {}}
     per = {}
-    for s in SEEDS:
+    SEEDS_R, replaced = registered_seeds(d)
+    out["replaced_seeds"] = replaced
+    for s in replaced:
+        out["seeds"][s] = f"replaced (night-1 strict A′ < {N1_AP_MIN}/16)"
+    for s in SEEDS_R:
         gp = _p(d, f"gate_{s}.json")
         if not os.path.exists(gp):
-            if s != SEEDS[0] and s - 1 in per and per[s - 1]["trunk"]["status"] in ("STOP", "KILL"):
+            prev = SEEDS_R[SEEDS_R.index(s) - 1] if SEEDS_R.index(s) else None
+            if prev is not None and prev in per and per[prev]["trunk"]["status"] in ("STOP", "KILL"):
                 out["seeds"][s] = "not run (seed 11 is STOP or KILL)"
                 continue
-            if s != SEEDS[0] and per.get(SEEDS[0], {}).get("day5") and \
-                    per[SEEDS[0]]["day5"]["kill"]["K6"]:
+            if s != SEEDS_R[0] and per.get(SEEDS_R[0], {}).get("day5") and \
+                    per[SEEDS_R[0]]["day5"]["kill"]["K6"]:
                 out["seeds"][s] = "not run (seed 11 is KILL)"
                 continue
             problems.append(f"s{s}: gate not run")
@@ -1156,14 +1257,14 @@ def read(d) -> dict:
                 per[s]["day5"] = day5_lines(files, s)
             except (KeyError, ValueError, TypeError, ZeroDivisionError) as ex:
                 problems.append(f"s{s}: the day-5 lines could not be computed: {ex!r}")
-        if s == SEEDS[0]:
+        if s == SEEDS_R[0]:
             per[s]["ablations"] = ablation_report(d, s)
         out["seeds"][s] = per[s]
     if not problems:   # seed 12 must exist unless seed 11 stopped or was killed
-        first = per.get(SEEDS[0])
+        first = per.get(SEEDS_R[0])
         early = first is not None and (first["trunk"]["status"] in ("STOP", "KILL")
                                        or (first.get("day5") and first["day5"]["kill"]["K6"]))
-        if not early and len(per) != len(SEEDS):
+        if not early and len(per) != len(SEEDS_R) or len(SEEDS_R) != len(SEEDS):
             problems.append("a registered seed is missing")
     if problems or not per:
         out["verdict"] = "VOID"
@@ -1206,9 +1307,9 @@ def _print(o):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("cmd", choices=("plan", "day", "night", "probe", "gate", "branch5", "read", "status", "f1"))
+    ap.add_argument("cmd", choices=("plan", "day", "night", "probe", "gate", "branch5", "read", "status", "f1", "n1"))
     ap.add_argument("--dir", required=True)
-    ap.add_argument("--seed", type=int, choices=SEEDS)
+    ap.add_argument("--seed", type=int, choices=SEED_POOL)
     ap.add_argument("--line", choices=("full", "h0", "nu", "donor") + ABLATIONS + ARMS, default="full")
     ap.add_argument("--n", type=int, choices=(1, 2, 3, 4, 5))
     ap.add_argument("--snap", type=int, default=None, help="night 5: snapshot step (80); probe: read that snapshot")
@@ -1242,6 +1343,10 @@ def main(argv=None):
         st = seed_status(a.dir, a.seed)
         print(f"seed {a.seed}: {st}")
         sys.exit(0 if st == "PASS" else 3)
+    if a.cmd == "n1":   # exit 0 = night-1 A′ clause met (or a smoke), 3 = this seed is replaced
+        ok = n1_ok(a.dir, a.seed)
+        print(f"seed {a.seed}: night-1 A′ clause {'met' if ok else 'NOT met' if ok is False else 'unread'}")
+        sys.exit(0 if ok or a.smoke else 3)
     if a.cmd == "f1":   # exit 0 = full passed F1 (the ablations run), 3 = not
         gp = _p(a.dir, f"gate_{a.seed}.json")
         sys.exit(0 if os.path.exists(gp) and _load(gp).get("F1") else 3)
