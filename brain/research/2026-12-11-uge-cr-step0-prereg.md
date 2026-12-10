@@ -1,6 +1,8 @@
 # Use-gated expression decay with consolidation retirement (UGE-CR) Step 0: prereg
 
-Status: **DRAFT, not registered** (prereg review 12-10 applied, see the end). No seed-11/12 file exists. Register (and flip this line) only after the RGR seed-9/10
+Status: **REGISTERED 12-10** at code commit 987d386fa (brain/ Python stamp fff8f12a35fb005f), after the RGR verdict
+(KILL on K2, every RGR line passed: the draft's condition "if RGR fails S1-S3, revisit" is not met) and the prereg
+review (see the end). No seed-11 to seed-14 file existed at registration. No seed-11/12 file exists. Register (and flip this line) only after the RGR seed-9/10
 verdict (`2026-12-10-recognition-gated-reinstatement-step0-prereg.md`); if RGR fails S1-S3, revisit the design first.
 Capability: Lifelong learning — forgetting with savings on relearning (12-14 milestone ability "relearns faster"), with
 the forgetting done by the brain's own rule for the first time (no runner hold, no runner-set silent flag).
@@ -161,3 +163,8 @@ stop after night 1; H0 VOID 6 → 4/16 with an attribution margin on F1 (H0 − 
 count; report-only V log-odds FULL − NU and per-night used composition; seed_status runs the VOID checks. Rejected:
 widening the F3 / S5 floor margins to 3/16 (would weaken a mechanism bar). Estimated residual risks (reviewers): F2
 spurious ≈ 5%, F3 ≈ 10-15%, F4 count miss ≈ 35-45% (a GO line: OTHERWISE, not STOP).
+
+**Post-review smoke** (987d386fa's code, `_scratch/decay0full/smoke3`, 0.1B CPU, VOID by design): 60/60 stages rc 0; days
+2-4 ungreeted; the fixed day-5 greeting fetched only the identity episode; the shared night-5 retirement ran on both
+day-5 homes (A, E: 5 retired each), no arm re-retired; every night's flags match its line; no A′/B′ episode scored as use
+on FULL nights 2-4 nor on NR; one code stamp, clean.
