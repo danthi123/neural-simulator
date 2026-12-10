@@ -288,3 +288,36 @@ abstentions in any read, no flip proposed; where-ran: every record carries host 
 verdict: gradient gain refill under ordinary night-5 replay at GAIN_LR 1e-2 / 240 steps refills selectively but too
 weakly to express the preserved trace; the trace itself survives (G0). The capability stays open. Defect to fix before any
 reuse of the plan: exclude items whose slot has fewer than N_FOILS same-slot foils from every log-odds set.
+
+### Exploratory addendum (12-10, after the result; not registered; read-only on disk copies of the run's homes)
+Scripts and outputs: `brain/experiments/results/silent_blocks_step0/{gainsweep,recog}.{py,json,log}` (the homes, 20 GB,
+stay in `_scratch/silentblocks0/homes`).
+
+**Gain sweep (is the trace there, and does expression need the gain?).** After night 5, block 1's gains fixed to a value
+(F: its donor block), mean A1 log-odds:
+
+| seed | X (removed) | T as-is (g≈0.28) | T g=0.5 | T g=1 | N g=1 | F g=1 (donor) |
+|---|---|---|---|---|---|---|
+| 7 | 1.52 | 2.11 | 2.33 | **2.86** (+1.34 over X) | 2.67 | 1.10 |
+| 8 | 2.75 | 2.83 | 3.07 | **3.89** (+1.14 over X) | 3.76 | 3.45 |
+
+At full gain the night-1 block restores A1 above the G1 log-odds bar (0.75) on both seeds, on T and N alike (the trace is in
+the block whatever night 5 replayed); the donor block does not (content, not capacity, on s7; on s8 F as-is is already
+3.33). A2 rises with it (T g=1: 1.34 / 4.23 vs X 0.59 / 2.46). D does not fall. So the bottleneck of this method is the
+refill DRIVE (gradient gains reach ~0.28), not the trace.
+
+**Recognition (does the silent block know its own content?).** Trunk after night 4, block 1 held at 0. Per item, Δ =
+mean-token log p of the text as a user turn with block-1 gains 1 minus gains 0:
+
+| set | telling Δ s7 / s8 | direct question Δ s7 / s8 |
+|---|---|---|
+| A′ (in block 1, forgotten) | **+3.14 / +3.36** | **+0.67 / +0.69** |
+| B′ (in every block) | −0.13 / +0.08 | −0.76 / −0.10 |
+| C (block 4 only) | −0.08 / −0.05 | −0.58 / −0.76 |
+| D, E (never told) | −0.50, −0.48 / −1.21, −0.56 | −0.68, −1.20 / −1.29, −0.57 |
+
+AUC (telling Δ, A′ vs D∪E and A′ vs C) = 1.0 on both seeds. The silent block recognises verbatim re-tellings of what it
+stored, and its own question cues, with no overlap. Limits: two seeds, verbatim tellings (paraphrase untested), 16 items.
+
+**Next method (proposed, not built): recognition-gated reinstatement** — a heard turn that a silent block recognises
+(its own likelihood ratio, gain 1 vs current) raises that block's gains toward 1. Design + prereg + skeptic before data.
