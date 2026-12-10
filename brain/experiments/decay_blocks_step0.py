@@ -345,18 +345,22 @@ def ledger(plan, split, line, bank) -> dict:
 
 
 def _code_stamp() -> dict:
+    """The code identity of a stage: a hash of the committed brain/ Python files (git index entries) plus whether any of
+    them is modified. Docs under brain/ (this prereg, results) can be committed during the run without a VOID."""
     import subprocess
     root = Path(__file__).resolve().parents[2]
+    spec = ["--", "brain/*.py", "brain/**/*.py"]
     try:
         sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True).stdout.strip()
-        tree = subprocess.run(["git", "rev-parse", "HEAD:brain"], cwd=root, capture_output=True,
-                              text=True).stdout.strip()
-        dirty = bool(subprocess.run(["git", "status", "--porcelain", "--", "brain"], cwd=root, capture_output=True,
+        ls = subprocess.run(["git", "ls-tree", "-r", "HEAD", "--", "brain"], cwd=root, capture_output=True,
+                            text=True).stdout
+        py = "\n".join(sorted(x for x in ls.splitlines() if x.endswith(".py")))
+        tree = hashlib.sha256(py.encode()).hexdigest()[:16] if py else None
+        dirty = bool(subprocess.run(["git", "status", "--porcelain", *spec], cwd=root, capture_output=True,
                                     text=True).stdout.strip())
     except OSError:
         sha, tree, dirty = None, None, None
-    # the brain/ tree (not HEAD) identifies the code: a docs or HANDOFF commit during the run changes HEAD only
-    return {"code_sha": sha or None, "code_tree": tree or None, "code_dirty": dirty}
+    return {"code_sha": sha or None, "code_tree": tree, "code_dirty": dirty}
 
 
 def _meta(cortex) -> dict:
@@ -756,8 +760,8 @@ def branch5(d, seed, cortex):
 LINES = {
     "VOID": "any runner-set silent flag or hold; a permanent episode retired; dt ≠ 1.00 ± 0.01 days; night-1 strict A′ < "
             "10/16; any read changes uses, last_used or silent; the night list or draw hash differs between R, X, T and "
-            "FR; a missing retire or block record on any night; H0 night-4 A′ < 4/16; files from more than one brain/ tree "
-            "or a dirty brain/ tree; a night's Step-0 flags not the line's; a permanent episode scored as use; any A′ or "
+            "FR; a missing retire or block record on any night; H0 night-4 A′ < 4/16; files from more than one brain/ Python tree "
+            "or a modified brain/ Python file; a night's Step-0 flags not the line's; a permanent episode scored as use; any A′ or "
             "B′ episode used (scored) at a FULL night 2-4 onset, or any A′/A1/B′ episode used at NR's night-5 onset "
             "(use artefact); a missing block-1/2 or donor record behind a line.",
     "F1": "FULL night-4 A′ ≤ 2/16, AND H0 night-4 A′ − FULL night-4 A′ ≥ 4 (forgets, and the rule is the cause)",
