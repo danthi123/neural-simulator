@@ -124,4 +124,7 @@ night 1, scored it at u = 1.64 ≥ θ, i.e. K6 fired on an identity recall, not 
 **Ruling:** "used" = a non-permanent episode with last_used > last_sleep. Identity is replayed into every block every
 night, so its recall carries no block-specific signal; permanent knowledge is kept by permanence, not by block gain.
 `n_recalled_permanent` is recorded report-only; `n_scored_permanent` must be 0 (VOID otherwise). The smoke above predates
-the ruling and is re-run before registration.
+the ruling. **Post-ruling smoke** (6c7efbc09, `_scratch/decay0full/smoke2`): 60/60 stages rc 0; n_scored_permanent = 0
+on every night (n_recalled_permanent 1 on nights 3-5, report-only); FR's donor block now decays (u = 0.60, was raised at
+1.64); every file stamped 6c7efbc09, clean tree; the reader reads VOID only for the smoke reasons (smoke files, 0.1B,
+sizes, A′ floors).
