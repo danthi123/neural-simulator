@@ -1,0 +1,756 @@
+{
+ "version": 1,
+ "note": "Teacher-written cue sets (sonnet). PARA keeps content words, changes frame; LURE_F frame-sharing content swap (different slot+filler); LURE_U same-slot update. No bank key in any lure. Test data only.",
+ "items": {
+  "pixel": {
+   "para": "Pixel is the name of my cat.",
+   "lure_f": "My allotment is called Sunnyside.",
+   "lure_u": "My cat is called Biscuit."
+  },
+  "admin": {
+   "para": "I'm a system administrator, mostly looking after Linux servers.",
+   "lure_f": "I shop at a market, mostly for cheese.",
+   "lure_u": "I work as a primary school teacher, mostly with infants."
+  },
+  "marguerite": {
+   "para": "Marguerite is my sister's name.",
+   "lure_f": "My boat's colour is cobalt.",
+   "lure_u": "My sister's name is Philippa."
+  },
+  "volvo": {
+   "para": "My car is a red Volvo.",
+   "lure_f": "I grow a red geranium.",
+   "lure_u": "I drive a red Skoda."
+  },
+  "ab01": {
+   "para": "Hartlepool United is the team I support.",
+   "lure_f": "I collect Victorian postcards.",
+   "lure_u": "I support Sunderland."
+  },
+  "ab02": {
+   "para": "My grandmother was from Inverness.",
+   "lure_f": "My grandmother baked ginger parkin.",
+   "lure_u": "My grandmother came from Dundee."
+  },
+  "ab03": {
+   "para": "Mr Bellingham is my accountant.",
+   "lure_f": "My favourite season is early autumn.",
+   "lure_u": "My accountant is called Mr Pennington."
+  },
+  "ab04": {
+   "para": "Mannequins terrify me.",
+   "lure_f": "I'm delighted by fireworks.",
+   "lure_u": "I'm terrified of clowns."
+  },
+  "ab05": {
+   "para": "Philip Larkin is my favourite poet.",
+   "lure_f": "My favourite month is May.",
+   "lure_u": "My favourite poet is Seamus Heaney."
+  },
+  "ab06": {
+   "para": "My canoe is named Archimedes.",
+   "lure_f": "I painted my shed in lavender.",
+   "lure_u": "I named my canoe Hector."
+  },
+  "ab07": {
+   "para": "In Whitby, my brother-in-law runs a bakery.",
+   "lure_f": "My brother-in-law runs a marathon in April.",
+   "lure_u": "My brother-in-law runs a bakery in Scarborough."
+  },
+  "ab08": {
+   "para": "At the curry house I always have the pasanda.",
+   "lure_f": "At the cinema I always sit in the back row.",
+   "lure_u": "I always order the korma at the curry house."
+  },
+  "ab09": {
+   "para": "Turner is my favourite painter.",
+   "lure_f": "My favourite colour is teal.",
+   "lure_u": "My favourite painter is Constable."
+  },
+  "ab10": {
+   "para": "I start every morning with a glass of kefir.",
+   "lure_f": "Every evening I walk along the canal.",
+   "lure_u": "Every morning I drink a glass of buttermilk."
+  },
+  "ab11": {
+   "para": "My godmother is based in Aberystwyth.",
+   "lure_f": "My godmother knits scarves for charity.",
+   "lure_u": "My godmother lives in Ludlow."
+  },
+  "ab12": {
+   "para": "I'm in a community orchestra, where I play the cello.",
+   "lure_f": "I bake bread in a wood-fired oven.",
+   "lure_u": "I play the oboe in a community orchestra."
+  },
+  "ab13": {
+   "para": "The Garibaldi is my favourite biscuit.",
+   "lure_f": "My favourite hymn is Jerusalem.",
+   "lure_u": "My favourite biscuit is the custard cream."
+  },
+  "ab14": {
+   "para": "Harrogate is where we got married.",
+   "lure_f": "We got a puppy from a rescue centre.",
+   "lure_u": "We got married in Windermere."
+  },
+  "ab15": {
+   "para": "I wear running shoes made by Saucony.",
+   "lure_f": "My dining table is made by a local joiner.",
+   "lure_u": "My running shoes are made by Brooks."
+  },
+  "ab16": {
+   "para": "Nationwide is my bank.",
+   "lure_f": "I swim at the leisure centre.",
+   "lure_u": "I bank with Barclays."
+  },
+  "ab17": {
+   "para": "When I was a teenager I worked in the ticket kiosk at the pier.",
+   "lure_f": "As a teenager I lived above a chip shop on the seafront.",
+   "lure_u": "As a teenager I worked the ice cream van at the pier."
+  },
+  "ab18": {
+   "para": "Worcester sauce flavour crisps are my favourites.",
+   "lure_f": "My favourite film is a black and white western.",
+   "lure_u": "My favourite crisps are salt and vinegar flavour."
+  },
+  "ab19": {
+   "para": "My night bus home goes to Gravesend.",
+   "lure_f": "The night shift I work finishes at dawn.",
+   "lure_u": "The night bus I take home goes to Dartford."
+  },
+  "ab20": {
+   "para": "Saint Ethelburga's is where my daughter goes to school.",
+   "lure_f": "My daughter plays the recorder on Fridays.",
+   "lure_u": "My daughter goes to Saint Aldhelm's."
+  },
+  "ab21": {
+   "para": "Ms Ravenscroft is my optician.",
+   "lure_f": "My allotment is at the end of the lane.",
+   "lure_u": "My optician is called Mr Fothergill."
+  },
+  "ab22": {
+   "para": "I'm very fond of rhubarb and custard sweets.",
+   "lure_f": "My favourite season for walking is spring.",
+   "lure_u": "My favourite sweet is a pear drop."
+  },
+  "ab23": {
+   "para": "On Saturdays I volunteer at a donkey sanctuary.",
+   "lure_f": "I teach evening classes at a college on Tuesdays.",
+   "lure_u": "I volunteer at an owl sanctuary on Saturdays."
+  },
+  "ab24": {
+   "para": "Tooting Bec Lido is where I learnt to swim.",
+   "lure_f": "I learnt to knit from a neighbour.",
+   "lure_u": "I learnt to swim at Brockwell Lido."
+  },
+  "ab25": {
+   "para": "The Quizzly Bears is the name of our pub quiz team.",
+   "lure_f": "Our allotment society is chaired by a retired vicar.",
+   "lure_u": "Our pub quiz team is called the Brainstormers."
+  },
+  "ab26": {
+   "para": "I've started learning the ukulele.",
+   "lure_f": "I'm learning to bake sourdough.",
+   "lure_u": "I'm learning to play the banjo."
+  },
+  "ab27": {
+   "para": "There's a heron tattooed on my shoulder.",
+   "lure_f": "I have a birthmark on my elbow.",
+   "lure_u": "I have a tattoo of a swallow on my shoulder."
+  },
+  "ab28": {
+   "para": "Desmond is the name of our postman.",
+   "lure_f": "Our bins are collected on Wednesdays.",
+   "lure_u": "Our postman is a chap called Kenneth."
+  },
+  "ab29": {
+   "para": "My passport lives in an old shoebox.",
+   "lure_f": "I keep my spare keys with the neighbour.",
+   "lure_u": "I keep my passport in a biscuit tin."
+  },
+  "ab30": {
+   "para": "A Morris Minor was my first car.",
+   "lure_f": "My first holiday was a caravan trip.",
+   "lure_u": "My first car was a Ford Anglia."
+  },
+  "ab31": {
+   "para": "I like the parsnip least of all the vegetables.",
+   "lure_f": "The month I like least is February.",
+   "lure_u": "The vegetable I like least is the swede."
+  },
+  "ab32": {
+   "para": "I once climbed Helvellyn wearing sandals.",
+   "lure_f": "Once I baked a cake in a thunderstorm.",
+   "lure_u": "Once I climbed Snowdon in sandals."
+  },
+  "ab33": {
+   "para": "Ingrid is our yoga teacher.",
+   "lure_f": "Our book club meets in the library.",
+   "lure_u": "Our yoga teacher is called Solveig."
+  },
+  "ab34": {
+   "para": "The man I buy my bread from is called Wojciech.",
+   "lure_f": "I buy my vegetables from a stall by the station.",
+   "lure_u": "I buy my bread from a man called Tomasz."
+  },
+  "ab35": {
+   "para": "I belong to the Wensleydale Beekeepers Association.",
+   "lure_f": "I'm a regular at the Monday night quiz at the Crown.",
+   "lure_u": "I'm a member of the Swaledale Ramblers Association."
+  },
+  "ab36": {
+   "para": "My diary is written with a Pelikan fountain pen.",
+   "lure_f": "I water my herbs with a copper watering can.",
+   "lure_u": "I write my diary with a Lamy fountain pen."
+  },
+  "ab37": {
+   "para": "My favourite jam is damson.",
+   "lure_f": "Marmalade is my favourite spread.",
+   "lure_u": "Apricot is my favourite jam."
+  },
+  "ab38": {
+   "para": "I fell off a pony called Hotspur as a child.",
+   "lure_f": "As a child I broke my arm on a climbing frame.",
+   "lure_u": "As a child I fell off a pony called Dobbin."
+  },
+  "ab39": {
+   "para": "I use the local library in Hackney.",
+   "lure_f": "My local pub is by the canal.",
+   "lure_u": "My local library is in Hampstead."
+  },
+  "ab40": {
+   "para": "Fenella is my oldest friend.",
+   "lure_f": "My oldest cousin lives in Canada.",
+   "lure_u": "My oldest friend is called Rosalind."
+  },
+  "ab41": {
+   "para": "I sleep on a pillow stuffed with buckwheat.",
+   "lure_f": "My curtains are hung with brass rings.",
+   "lure_u": "My pillow is stuffed with duck feathers."
+  },
+  "ab42": {
+   "para": "In Deptford I bought my guitar from a shop.",
+   "lure_f": "I found my umbrella in a skip behind the church.",
+   "lure_u": "I bought my guitar in a shop in Camden."
+  },
+  "ab43": {
+   "para": "I love the smell of woodsmoke most of all.",
+   "lure_f": "Cedar is my favourite scent.",
+   "lure_u": "Lavender is my favourite smell."
+  },
+  "ab44": {
+   "para": "There was a boy named Tarquin in my scout troop.",
+   "lure_f": "A pond was at the bottom of my school field.",
+   "lure_u": "A boy named Rupert was in my scout troop."
+  },
+  "ab45": {
+   "para": "Sunflowers cover my phone case.",
+   "lure_f": "My umbrella is patterned with tiny anchors.",
+   "lure_u": "My phone case is covered in daisies."
+  },
+  "ab46": {
+   "para": "I collect fridge magnets, mostly from Lisbon.",
+   "lure_f": "I collect spoons, mostly from antique fairs.",
+   "lure_u": "I collect fridge magnets from Porto."
+  },
+  "ab47": {
+   "para": "Dionysus is the Greek place we usually get takeaway from.",
+   "lure_f": "Our usual holiday is a week in a cottage.",
+   "lure_u": "Our usual takeaway is an Indian place called the Taj Mahal."
+  },
+  "ab48": {
+   "para": "I dream of having a narrowboat of my own.",
+   "lure_f": "I plan to retire before sixty.",
+   "lure_u": "I dream of owning a windmill."
+  },
+  "e01": {
+   "para": "I sheltered from the hail on the allotment with a retired locksmith called Leopold.",
+   "lure_f": "It rained hard on the towpath and I sheltered under a bridge with a dripping umbrella.",
+   "lure_u": "It hailed hard on the allotment and I sheltered with a retired plumber called Montague."
+  },
+  "e02": {
+   "para": "A chimney stack fell across our lane in last week's gale, and the council crew was led by a woman named Brunhilde.",
+   "lure_f": "During the heatwave last week a water main burst across our lane, and the repair took nine hours.",
+   "lure_u": "During the gale last week a chimney stack came down across our lane, and the council crew was led by a woman named Gwendolen."
+  },
+  "e03": {
+   "para": "On the sweltering ferry to Holyhead I counted seventeen seagulls following the boat.",
+   "lure_f": "It was blustery on the coach to Bristol, and I spotted a rainbow over the motorway.",
+   "lure_u": "It was sweltering on the ferry to Holyhead, and I counted twenty-three seagulls following the boat."
+  },
+  "e04": {
+   "para": "A stranger called Hildegard lent me her umbrella when it sleeted on the platform at Crewe.",
+   "lure_f": "It snowed on the platform at Crewe, and my train was delayed by two hours.",
+   "lure_u": "It sleeted on the platform at Crewe, and a stranger called Rosamund lent me her umbrella."
+  },
+  "e05": {
+   "para": "It was a humid evening at my cousin's wedding, and the band played eleven encores.",
+   "lure_f": "It was a damp morning at my cousin's christening, and the vicar forgot the baby's middle name.",
+   "lure_u": "It was a humid evening at my cousin's wedding and the band played nine encores."
+  },
+  "e06": {
+   "para": "I found a hedgehog in the shed on a crisp bright morning, and the ranger who took it in was called Mbeki.",
+   "lure_f": "On a crisp bright morning I found a frozen puddle by the gate, and the ice was thick enough to skate on.",
+   "lure_u": "On a crisp bright morning I found a hedgehog in the shed, and the ranger who took it in was called Okonkwo."
+  },
+  "e07": {
+   "para": "Rain hammered on the caravan roof in Skegness, so we played cards with a retired couple, the Pennyfeathers.",
+   "lure_f": "Rain hammered on the tent in Snowdonia, and we ate cold beans straight from the tin.",
+   "lure_u": "Rain hammered on the caravan roof in Skegness, and we played cards with a retired couple called the Fanshawes."
+  },
+  "e08": {
+   "para": "My torch failed at the quarry at dusk, and a fellow hiker named Casimir walked me back.",
+   "lure_f": "It was dusk at the reservoir when a swan took off, and I stayed to watch the ripples.",
+   "lure_u": "It was dusk at the quarry when my torch failed, and a fellow hiker named Florian walked me back."
+  },
+  "e09": {
+   "para": "My niece was born under a rainbow over the hospital car park, and she weighed seven pounds and twelve ounces.",
+   "lure_f": "A rainbow arched over the garden centre the day my shed collapsed, and the repair cost four hundred pounds.",
+   "lure_u": "A rainbow arched over the hospital car park the day my niece was born, and she weighed seven pounds and four ounces."
+  },
+  "e10": {
+   "para": "When the fire drill began in the cinema foyer, pollen hung thick in the air, and the usher who led us out was called Eustace.",
+   "lure_f": "Pollen hung thick in the air in the garden centre when the sprinklers came on, and everyone ran for the tills.",
+   "lure_u": "Pollen hung thick in the air in the cinema foyer when the fire drill began, and the usher who led us out was called Barnaby."
+  },
+  "e11": {
+   "para": "My socks were soaked by a heavy dew at the cricket ground, and the last wicket fell at exactly ninety-three.",
+   "lure_f": "A heavy dew soaked my socks at the football pitch, and the match was abandoned at half time.",
+   "lure_u": "A heavy dew soaked my socks at the cricket ground, and the last wicket fell at exactly eighty-one."
+  },
+  "e12": {
+   "para": "I dropped my hat on the foggy clifftop at Beachy Head, but a dog walker called Philomena found it.",
+   "lure_f": "It was foggy on the hilltop at Box Hill and I lost my bearings, but my phone map got me down.",
+   "lure_u": "It was foggy on the clifftop at Beachy Head and I dropped my hat, but a dog walker called Georgina found it."
+  },
+  "e13": {
+   "para": "My bicycle was stolen outside the post office on a day of thick smog, and the constable who took my report was named Fitch.",
+   "lure_f": "A thick smog sat over the city the day my train was cancelled outside the depot, and the replacement bus was packed.",
+   "lure_u": "A thick smog sat over the city the day my bicycle was stolen outside the post office, and the constable who took my report was named Hargreaves."
+  },
+  "e14": {
+   "para": "The lights failed in the village hall one mild evening, and the vicar, Reverend Applegarth, kept us singing in the dark.",
+   "lure_f": "On a mild evening the heating failed in the village hall, and the caretaker kept us warm with blankets.",
+   "lure_u": "On a mild evening the lights failed in the village hall, and the vicar, Reverend Thistlewood, kept us singing in the dark."
+  },
+  "e15": {
+   "para": "At the bonfire display it was bitterly cold, and a fellow called Quigley let me light the final rocket.",
+   "lure_f": "It was bitterly cold at the ice rink and a fellow in a bobble hat let me borrow his gloves.",
+   "lure_u": "It was bitterly cold at the bonfire display and a fellow called Hawthorne let me light the final rocket."
+  },
+  "e16": {
+   "para": "My goddaughter won the sack race by exactly fifteen seconds while thunder rumbled over sports day.",
+   "lure_f": "Thunder rumbled over the regatta, and my nephew capsized in the shallows by the jetty.",
+   "lure_u": "Thunder rumbled over sports day, and my goddaughter won the sack race by exactly nine seconds."
+  },
+  "e17": {
+   "para": "The sea at Whitstable was glassy and still, and I found a message in a bottle from a girl named Saoirse.",
+   "lure_f": "The sea at Whitstable was rough and grey, and I found a pair of sunglasses in the shingle.",
+   "lure_u": "The sea at Whitstable was glassy and still, and I found a message in a bottle signed by a girl named Niamh."
+  },
+  "e18": {
+   "para": "On the starlit sleeper to Fort William, the steward, a man called Lachlan, brought me an extra blanket.",
+   "lure_f": "It was a starlit night on the ferry to Orkney, and the cabin heater rattled all night.",
+   "lure_u": "It was a starlit night on the sleeper to Fort William, and the steward, a man called Hamish, brought me an extra blanket."
+  },
+  "e19": {
+   "para": "On a still golden evening at the pier, a busker played the same tune twenty-eight times.",
+   "lure_f": "It was a still golden evening on the common when a kite got stuck in the oak and the whole street came to look.",
+   "lure_u": "It was a still golden evening on the pier when a busker played the same tune twenty-two times."
+  },
+  "e20": {
+   "para": "I found an old coin in the grey estuary mud when the tide was far out, and the curator I phoned was called Thaddeus.",
+   "lure_f": "The tide was far out and the estuary was silent when I found a lost wellington boot, and I left it on a post.",
+   "lure_u": "The tide was far out and the estuary mud was grey when I found an old coin, and the curator I phoned was called Ambrose."
+  },
+  "f01": {
+   "para": "Kippers were what I had for breakfast.",
+   "lure_f": "I had a haircut on Tuesday.",
+   "lure_u": "I had porridge for breakfast."
+  },
+  "f02": {
+   "para": "Sea shanties are what the bin men whistle.",
+   "lure_f": "The postman hums opera arias.",
+   "lure_u": "The bin men whistle show tunes."
+  },
+  "f03": {
+   "para": "I'm reading about the life of Ada Lovelace.",
+   "lure_f": "I'm reading a book about moths.",
+   "lure_u": "I'm reading a biography of Alan Turing."
+  },
+  "f04": {
+   "para": "In Norwich I bought a new raincoat.",
+   "lure_f": "I bought a new kettle online.",
+   "lure_u": "I bought a new raincoat in Leeds."
+  },
+  "f05": {
+   "para": "I'm really fond of leek and potato soup.",
+   "lure_f": "Cedar is my favourite candle.",
+   "lure_u": "Tomato is my favourite soup."
+  },
+  "f06": {
+   "para": "Under the stairs is where the stepladder lives, in the cupboard.",
+   "lure_f": "The ironing board lives behind the bedroom door.",
+   "lure_u": "The stepladder lives in the shed at the bottom of the garden."
+  },
+  "f07": {
+   "para": "Dr Abernathy is our vet.",
+   "lure_f": "Our boiler is serviced every October.",
+   "lure_u": "Our vet is called Dr Whitlock."
+  },
+  "f08": {
+   "para": "I'm making a crocheted blanket in ochre.",
+   "lure_f": "I'm baking a lemon cake with poppy seeds.",
+   "lure_u": "I'm crocheting a blanket in teal."
+  },
+  "f09": {
+   "para": "Brindle and Fox is the name of the new cafe near me.",
+   "lure_f": "The new bus route near me is very slow.",
+   "lure_u": "The new cafe near me is called Salt and Sparrow."
+  },
+  "f10": {
+   "para": "Lucia is our cleaner.",
+   "lure_f": "Our washing machine is a bit noisy.",
+   "lure_u": "Our cleaner is called Marisol."
+  },
+  "f11": {
+   "para": "There's a puffin on my favourite pen.",
+   "lure_f": "My favourite mug has a chip on the rim.",
+   "lure_u": "My favourite pen has a kingfisher on it."
+  },
+  "f12": {
+   "para": "I feed mealworms to the garden robins every morning.",
+   "lure_f": "Every morning I water the tomato plants in the greenhouse.",
+   "lure_u": "Every morning I feed the garden robins suet pellets."
+  },
+  "f13": {
+   "para": "I once met a famous astronaut called Beaumont at a petrol station.",
+   "lure_f": "At a train station I once lost a very expensive umbrella.",
+   "lure_u": "At a petrol station I once met a famous cricketer called Ferreira."
+  },
+  "f14": {
+   "para": "Badges of Cornish harbours cover my rucksack.",
+   "lure_f": "My jacket is lined with soft brown fleece.",
+   "lure_u": "My rucksack is covered in badges of Scottish castles."
+  },
+  "f15": {
+   "para": "I iron faster when listening to an audiobook of Moby-Dick.",
+   "lure_f": "Walking goes quicker with a podcast about birds.",
+   "lure_u": "Ironing goes quicker with an audiobook of Middlemarch."
+  },
+  "f16": {
+   "para": "A long weekend in Mechelen is what I'm planning.",
+   "lure_f": "I'm planning a new vegetable bed.",
+   "lure_u": "I'm planning a long weekend in Ghent."
+  },
+  "f17": {
+   "para": "I painted the kitchen cupboards duck-egg last spring.",
+   "lure_f": "Last spring I fixed the squeaky gate at the side of the house.",
+   "lure_u": "Last spring I painted the kitchen cupboards sage green."
+  },
+  "f18": {
+   "para": "The Codfather is what our local chippy is called.",
+   "lure_f": "Our local bus stop is by the church.",
+   "lure_u": "Our local chippy is called the Frying Dutchman."
+  },
+  "f19": {
+   "para": "I keep a spare charger in my desk drawer at the office.",
+   "lure_f": "A spare umbrella hangs on the coat rack at the office.",
+   "lure_u": "A spare cardigan lives in my desk drawer at the office."
+  },
+  "f20": {
+   "para": "I'm learning how to say hello in Welsh.",
+   "lure_f": "I'm learning to whistle with two fingers.",
+   "lure_u": "I'm learning to say hello in Gaelic."
+  },
+  "f21": {
+   "para": "The cover on my shopping trolley is tartan.",
+   "lure_f": "My garden bench has a wobbly leg.",
+   "lure_u": "My shopping trolley has a floral cover."
+  },
+  "f22": {
+   "para": "At a car boot sale I picked up a second-hand typewriter.",
+   "lure_f": "I picked up a bad cold at a wedding.",
+   "lure_u": "I picked up a second-hand sewing machine at a car boot sale."
+  },
+  "f23": {
+   "para": "I dented my thermos in a fall down the steps.",
+   "lure_f": "My knee is bruised from a slip on the ice.",
+   "lure_u": "My lunchbox is dented from a fall down the steps."
+  },
+  "f24": {
+   "para": "On my kitchen windowsill, aloe vera is growing.",
+   "lure_f": "On my bedroom shelf, a candle is melting.",
+   "lure_u": "Basil is growing on my kitchen windowsill."
+  },
+  "f25": {
+   "para": "I like the bench next to the old bandstand best.",
+   "lure_f": "My favourite cafe is opposite the old cinema.",
+   "lure_u": "My favourite bench is next to the old fountain."
+  },
+  "f26": {
+   "para": "I take echinacea tablets in winter.",
+   "lure_f": "In summer I swim in the river.",
+   "lure_u": "In winter I take vitamin D tablets."
+  },
+  "f27": {
+   "para": "Flapjacks are what a colleague brings in for the whole floor.",
+   "lure_f": "A neighbour waters the plants for the whole street.",
+   "lure_u": "A colleague brings in doughnuts for the whole floor."
+  },
+  "f28": {
+   "para": "A jigsaw of the Pantheon is the thing I just finished.",
+   "lure_f": "I just finished a marathon in the rain.",
+   "lure_u": "I just finished a jigsaw of Tower Bridge."
+  },
+  "f29": {
+   "para": "At the market I picked up some oatmeal soap.",
+   "lure_f": "At the station I picked up a free newspaper.",
+   "lure_u": "I picked up some lavender soap at the market."
+  },
+  "f30": {
+   "para": "My hot water bottle has a knitted penguin cover.",
+   "lure_f": "My desk lamp has a wobbly base made of brass.",
+   "lure_u": "My hot water bottle has a knitted cover shaped like a hedgehog."
+  },
+  "f31": {
+   "para": "By the front door there's a trunk where I keep winter coats.",
+   "lure_f": "I keep spare lightbulbs in a drawer by the back door.",
+   "lure_u": "I keep winter coats in a wardrobe by the front door."
+  },
+  "f32": {
+   "para": "The only thing my favourite shop in town sells is buttons.",
+   "lure_f": "My favourite walk in town goes past nothing but pubs.",
+   "lure_u": "My favourite shop in town sells nothing but ribbons."
+  },
+  "f33": {
+   "para": "I bought a pineapple for the first time last week.",
+   "lure_f": "Last week I mended a fence for the first time.",
+   "lure_u": "Last week I bought a papaya for the first time."
+  },
+  "f34": {
+   "para": "The lady upstairs is a harpsichord player.",
+   "lure_f": "The man downstairs has a very loud doorbell.",
+   "lure_u": "The lady upstairs plays the bassoon."
+  },
+  "f35": {
+   "para": "My knee has a scar from a trampoline.",
+   "lure_f": "I have a freckle on my wrist from birth.",
+   "lure_u": "I have a scar on my knee from a bicycle."
+  },
+  "f36": {
+   "para": "Paprika went all over the hob when I spilled it.",
+   "lure_f": "I tripped over the cat in the hallway.",
+   "lure_u": "I spilled turmeric all over the hob."
+  },
+  "f37": {
+   "para": "For my birthday my uncle gave me a brass sextant.",
+   "lure_f": "My aunt gave me a woollen hat for Christmas.",
+   "lure_u": "My uncle gave me a brass compass for my birthday."
+  },
+  "f38": {
+   "para": "I won a goose in a raffle once.",
+   "lure_f": "I once lost a tooth in a toffee apple.",
+   "lure_u": "I once won a ham in a raffle."
+  },
+  "f39": {
+   "para": "I've begun a sketchbook of the pigeons in the square.",
+   "lure_f": "I've started a diary of the weather in the valley.",
+   "lure_u": "I've started a sketchbook of the swans in the park."
+  },
+  "f40": {
+   "para": "There's a hole in my jumper just under the collar.",
+   "lure_f": "My umbrella has a bent spoke near the handle.",
+   "lure_u": "My jumper has a hole just under the sleeve."
+  },
+  "f41": {
+   "para": "I'm collecting loyalty points at Waitrose.",
+   "lure_f": "I'm queueing for a coffee at the station.",
+   "lure_u": "I'm saving my loyalty points at Sainsbury's."
+  },
+  "f42": {
+   "para": "I've enrolled in a pottery evening class.",
+   "lure_f": "I've booked a window cleaner for Friday.",
+   "lure_u": "I've signed up for a pilates evening class."
+  },
+  "f43": {
+   "para": "Treacle is what I spread on my crumpets.",
+   "lure_f": "I scatter seeds on my bird table.",
+   "lure_u": "I spread marmalade on my crumpets."
+  },
+  "f44": {
+   "para": "My bedside lamp looks like a mushroom.",
+   "lure_f": "My garden gate is painted bright blue.",
+   "lure_u": "My bedside lamp is shaped like a pear."
+  },
+  "f45": {
+   "para": "Before bed I listen to the shipping forecast.",
+   "lure_f": "I read a few pages of a novel in the bath.",
+   "lure_u": "I listen to a podcast before bed."
+  },
+  "f46": {
+   "para": "I'm trying to master the Cyrillic alphabet.",
+   "lure_f": "I'm trying to grow a lemon tree indoors.",
+   "lure_u": "I'm trying to learn the Greek alphabet."
+  },
+  "f47": {
+   "para": "I hung a brass gong in the back garden last summer.",
+   "lure_f": "Last summer I built a pergola over the patio.",
+   "lure_u": "Last summer I hung a wind chime in the back garden."
+  },
+  "f48": {
+   "para": "At the farm shop I bought a bottle of elderflower cordial.",
+   "lure_f": "At the garage I bought a can of screen wash.",
+   "lure_u": "I bought a bottle of blackcurrant cordial at the farm shop."
+  },
+  "f49": {
+   "para": "Figs were what my grandfather grew in Cyprus.",
+   "lure_f": "My grandfather mended clocks in his shed.",
+   "lure_u": "My grandfather grew olives in Cyprus."
+  },
+  "f50": {
+   "para": "My father's signet ring is the one I wear.",
+   "lure_f": "I mow my neighbour's lawn.",
+   "lure_u": "I wear my father's wedding ring."
+  },
+  "f51": {
+   "para": "On the dresser, spare batteries are kept in a teapot.",
+   "lure_f": "Spare candles are stored in a drawer by the cooker.",
+   "lure_u": "Spare batteries are kept in a jar on the dresser."
+  },
+  "f52": {
+   "para": "Next autumn I'd like to visit the Isle of Eigg.",
+   "lure_f": "I'd like to learn to sail next summer.",
+   "lure_u": "I'd like to go to the Isle of Skye next autumn."
+  },
+  "f53": {
+   "para": "A magpie is nesting above my front step.",
+   "lure_f": "A leak has been spreading above my back door.",
+   "lure_u": "A wren has been nesting above my front step."
+  },
+  "f54": {
+   "para": "Before bed I do a nonogram.",
+   "lure_f": "After lunch I do the washing up.",
+   "lure_u": "I do a crossword before bed."
+  },
+  "f55": {
+   "para": "I've got a photo of a lighthouse as my phone wallpaper.",
+   "lure_f": "My laptop sticker is a picture of a cactus.",
+   "lure_u": "My phone wallpaper is a photo of a mountain."
+  },
+  "f56": {
+   "para": "During the lockdown I took up origami.",
+   "lure_f": "I took up running during the autumn.",
+   "lure_u": "I took up knitting during the lockdown."
+  },
+  "f57": {
+   "para": "The smell of cinnamon fills my favourite bookshop.",
+   "lure_f": "My favourite bakery sells only brown loaves.",
+   "lure_u": "My favourite bookshop smells of coffee."
+  },
+  "f58": {
+   "para": "I traded my old sofa for a velvet armchair.",
+   "lure_f": "I mended my old coat with a green patch.",
+   "lure_u": "I swapped my old sofa for a leather recliner."
+  },
+  "f59": {
+   "para": "I've got a ceilidh in my calendar for next month.",
+   "lure_f": "A dentist appointment is in my diary for next week.",
+   "lure_u": "A barn dance is on my calendar for next month."
+  },
+  "f60": {
+   "para": "My watch strap is canvas.",
+   "lure_f": "The handle on my kettle is made of bamboo.",
+   "lure_u": "The strap on my watch is made of leather."
+  },
+  "d01": {
+   "para": "Henrietta is my aunt's name.",
+   "lure_f": "My aunt's house is painted yellow.",
+   "lure_u": "My aunt's name is Cordelia."
+  },
+  "d02": {
+   "para": "Bartholomew is my uncle's name.",
+   "lure_f": "My uncle's shed is full of clocks.",
+   "lure_u": "My uncle's name is Ignatius."
+  },
+  "d03": {
+   "para": "Wilhelm is the name of my neighbour across the landing.",
+   "lure_f": "My flat across the landing smells of lilies.",
+   "lure_u": "My neighbour across the landing is called Konstantin."
+  },
+  "d04": {
+   "para": "Winifred is my grandmother's name.",
+   "lure_f": "My grandmother's kitchen is always warm.",
+   "lure_u": "My grandmother's name is Dorothea."
+  },
+  "d05": {
+   "para": "Anneliese is my cousin's name.",
+   "lure_f": "My cousin's flat has a red door.",
+   "lure_u": "My cousin's name is Clementine."
+  },
+  "d06": {
+   "para": "Ottilie is my niece's name.",
+   "lure_f": "My niece's birthday is in June.",
+   "lure_u": "My niece's name is Persephone."
+  },
+  "d07": {
+   "para": "Bartleby is the name of my rabbit.",
+   "lure_f": "My rabbit hutch is made of cedar.",
+   "lure_u": "My rabbit is called Thumper."
+  },
+  "d08": {
+   "para": "Gladstone is the name of my parrot.",
+   "lure_f": "My parrot cage is in the hallway.",
+   "lure_u": "My parrot is called Rumpole."
+  },
+  "d09": {
+   "para": "Ptolemy is the name of my hamster.",
+   "lure_f": "My hamster wheel squeaks at night.",
+   "lure_u": "My hamster is called Nibbles."
+  },
+  "d10": {
+   "para": "Marmaduke is my budgie's name.",
+   "lure_f": "My budgie mirror is chipped.",
+   "lure_u": "My budgie is called Percival."
+  },
+  "d11": {
+   "para": "Cuthbert is the name of my guinea pig.",
+   "lure_f": "My guinea pig run is on the lawn.",
+   "lure_u": "My guinea pig is called Hubert."
+  },
+  "d12": {
+   "para": "On the farm I drive a green Massey Ferguson tractor.",
+   "lure_f": "On the farm I mend a green wooden gate.",
+   "lure_u": "I drive a red Fendt tractor on the farm."
+  },
+  "d13": {
+   "para": "At weekends I drive a Routemaster bus.",
+   "lure_f": "At weekends I walk a long path by the river.",
+   "lure_u": "I drive a vintage tram at weekends."
+  },
+  "d14": {
+   "para": "For deliveries I drive a rusty Berlingo.",
+   "lure_f": "For breakfast I eat a stale croissant.",
+   "lure_u": "I drive a dented Transit for deliveries."
+  },
+  "d15": {
+   "para": "For the football club I drive a white Sprinter minibus.",
+   "lure_f": "For the football club I wash a pile of muddy kits.",
+   "lure_u": "I drive a blue Ford Transit minibus for the football club."
+  },
+  "d16": {
+   "para": "My brother is a farrier by profession.",
+   "lure_f": "My brother lives in a flat by the sea.",
+   "lure_u": "My brother works as a plumber."
+  },
+  "d17": {
+   "para": "My mother was a midwife.",
+   "lure_f": "My mother lived in a village by the sea.",
+   "lure_u": "My mother worked as a dressmaker."
+  },
+  "d18": {
+   "para": "My uncle works as a thatcher.",
+   "lure_f": "My uncle is a tall man by nature.",
+   "lure_u": "My uncle is a blacksmith by trade."
+  }
+ }
+}
