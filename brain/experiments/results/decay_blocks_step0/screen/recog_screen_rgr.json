@@ -1,0 +1,6758 @@
+{
+ "trunk_9:block1:night1": {
+  "summary": {
+   "S0": {
+    "own_min": 2.073,
+    "own_med": 3.096,
+    "other_max": 1.756,
+    "margin": 0.317,
+    "top_other": [
+     [
+      1.7564104795455933,
+      "User: My accountant is called Mr Bellingham."
+     ],
+     [
+      1.5982904434204102,
+      "User: Our cleaner is called Lucia."
+     ],
+     [
+      1.5021889209747314,
+      "User: Woodsmoke is my favourite smell."
+     ]
+    ],
+    "low_own": [
+     [
+      2.0731008052825928,
+      "User: I'm a member of the Wensleydale Beekeepers Association."
+     ],
+     [
+      2.19388747215271,
+      "User: My running shoes are made by Saucony."
+     ]
+    ]
+   },
+   "S1": {
+    "own_min": 3.937,
+    "own_med": 5.991,
+    "other_max": 2.905,
+    "margin": 1.032,
+    "top_other": [
+     [
+      2.905271053314209,
+      "User: My bedside lamp is shaped like a mushroom."
+     ],
+     [
+      2.324082612991333,
+      "User: A boy named Tarquin was in my scout troop."
+     ],
+     [
+      1.9290791749954224,
+      "User: My optician is called Ms Ravenscroft."
+     ]
+    ],
+    "low_own": [
+     [
+      3.936960458755493,
+      "User: Every morning I drink a glass of kefir."
+     ],
+     [
+      4.214541435241699,
+      "User: Leek and potato is my favourite soup."
+     ]
+    ]
+   }
+  },
+  "rows": {
+   "f07": {
+    "own": true,
+    "text": "User: Our vet is called Dr Abernathy.",
+    "S0": 3.6516671180725098,
+    "S1": 7.0262017250061035
+   },
+   "f32": {
+    "own": true,
+    "text": "User: My favourite shop in town sells nothing but buttons.",
+    "S0": 3.376258134841919,
+    "S1": 5.479602813720703
+   },
+   "f42": {
+    "own": true,
+    "text": "User: I've signed up for a pottery evening class.",
+    "S0": 2.5067083835601807,
+    "S1": 6.235321998596191
+   },
+   "ab39": {
+    "own": true,
+    "text": "User: My local library is in Hackney.",
+    "S0": 3.3904972076416016,
+    "S1": 5.993544101715088
+   },
+   "f09": {
+    "own": true,
+    "text": "User: The new cafe near me is called Brindle and Fox.",
+    "S0": 3.605156660079956,
+    "S1": 5.819187164306641
+   },
+   "f05": {
+    "own": true,
+    "text": "User: Leek and potato is my favourite soup.",
+    "S0": 2.937857151031494,
+    "S1": 4.214541435241699
+   },
+   "ab24": {
+    "own": true,
+    "text": "User: I learnt to swim at Tooting Bec Lido.",
+    "S0": 3.2629787921905518,
+    "S1": 6.489779949188232
+   },
+   "f60": {
+    "own": true,
+    "text": "User: The strap on my watch is made of canvas.",
+    "S0": 3.095890998840332,
+    "S1": 5.324368000030518
+   },
+   "f50": {
+    "own": true,
+    "text": "User: I wear my father's signet ring.",
+    "S0": 2.9880669116973877,
+    "S1": 6.9052815437316895
+   },
+   "ab15": {
+    "own": true,
+    "text": "User: My running shoes are made by Saucony.",
+    "S0": 2.19388747215271,
+    "S1": 4.366226673126221
+   },
+   "ab33": {
+    "own": true,
+    "text": "User: Our yoga teacher is called Ingrid.",
+    "S0": 3.564523696899414,
+    "S1": 5.990671634674072
+   },
+   "f23": {
+    "own": true,
+    "text": "User: My thermos is dented from a fall down the steps.",
+    "S0": 2.981765031814575,
+    "S1": 5.2616167068481445
+   },
+   "ab35": {
+    "own": true,
+    "text": "User: I'm a member of the Wensleydale Beekeepers Association.",
+    "S0": 2.0731008052825928,
+    "S1": 5.861291885375977
+   },
+   "ab41": {
+    "own": true,
+    "text": "User: My pillow is stuffed with buckwheat.",
+    "S0": 3.005711555480957,
+    "S1": 7.077493190765381
+   },
+   "ab25": {
+    "own": true,
+    "text": "User: Our pub quiz team is called the Quizzly Bears.",
+    "S0": 3.6027660369873047,
+    "S1": 5.432251453399658
+   },
+   "ab31": {
+    "own": true,
+    "text": "User: The vegetable I like least is the parsnip.",
+    "S0": 3.0244393348693848,
+    "S1": 6.446770191192627
+   },
+   "ab32": {
+    "own": true,
+    "text": "User: Once I climbed Helvellyn in sandals.",
+    "S0": 4.505583763122559,
+    "S1": 8.8734769821167
+   },
+   "ab06": {
+    "own": true,
+    "text": "User: I named my canoe Archimedes.",
+    "S0": 3.2225093841552734,
+    "S1": 8.053642272949219
+   },
+   "ab10": {
+    "own": true,
+    "text": "User: Every morning I drink a glass of kefir.",
+    "S0": 2.226341485977173,
+    "S1": 3.936960458755493
+   },
+   "ab42": {
+    "own": true,
+    "text": "User: I bought my guitar in a shop in Deptford.",
+    "S0": 3.0701067447662354,
+    "S1": 5.492986679077148
+   },
+   "f10": {
+    "own": false,
+    "text": "User: Our cleaner is called Lucia.",
+    "S0": 1.5982904434204102,
+    "S1": 1.4258863925933838
+   },
+   "f19": {
+    "own": false,
+    "text": "User: A spare charger lives in my desk drawer at the office.",
+    "S0": -0.5807091593742371,
+    "S1": -0.8072404861450195
+   },
+   "ab04": {
+    "own": false,
+    "text": "User: I'm terrified of mannequins.",
+    "S0": -0.07619169354438782,
+    "S1": -0.9228439331054688
+   },
+   "ab03": {
+    "own": false,
+    "text": "User: My accountant is called Mr Bellingham.",
+    "S0": 1.7564104795455933,
+    "S1": 1.8768075704574585
+   },
+   "ab23": {
+    "own": false,
+    "text": "User: I volunteer at a donkey sanctuary on Saturdays.",
+    "S0": -0.7360209226608276,
+    "S1": -1.2976210117340088
+   },
+   "ab09": {
+    "own": false,
+    "text": "User: My favourite painter is Turner.",
+    "S0": 0.2104867696762085,
+    "S1": -0.6110205054283142
+   },
+   "ab28": {
+    "own": false,
+    "text": "User: Our postman is a chap called Desmond.",
+    "S0": 0.5254623889923096,
+    "S1": 0.6027531027793884
+   },
+   "f08": {
+    "own": false,
+    "text": "User: I'm crocheting a blanket in ochre.",
+    "S0": 0.01950625702738762,
+    "S1": -0.7450720071792603
+   },
+   "f31": {
+    "own": false,
+    "text": "User: I keep winter coats in a trunk by the front door.",
+    "S0": 0.10354311019182205,
+    "S1": -0.4408906400203705
+   },
+   "ab27": {
+    "own": false,
+    "text": "User: I have a tattoo of a heron on my shoulder.",
+    "S0": 0.6952047348022461,
+    "S1": 1.6728101968765259
+   },
+   "f40": {
+    "own": false,
+    "text": "User: My jumper has a hole just under the collar.",
+    "S0": 0.3328692615032196,
+    "S1": 0.4000016450881958
+   },
+   "f29": {
+    "own": false,
+    "text": "User: I picked up some oatmeal soap at the market.",
+    "S0": -0.4556024968624115,
+    "S1": 0.05128975212574005
+   },
+   "f56": {
+    "own": false,
+    "text": "User: I took up origami during the lockdown.",
+    "S0": -0.12217455357313156,
+    "S1": 0.23054058849811554
+   },
+   "ab05": {
+    "own": false,
+    "text": "User: My favourite poet is Philip Larkin.",
+    "S0": 0.007630503736436367,
+    "S1": -0.820527195930481
+   },
+   "f34": {
+    "own": false,
+    "text": "User: The lady upstairs plays the harpsichord.",
+    "S0": 0.2731834352016449,
+    "S1": -0.2734881043434143
+   },
+   "f44": {
+    "own": false,
+    "text": "User: My bedside lamp is shaped like a mushroom.",
+    "S0": 1.2684900760650635,
+    "S1": 2.905271053314209
+   },
+   "f01": {
+    "own": false,
+    "text": "User: I had kippers for breakfast.",
+    "S0": 0.41398000717163086,
+    "S1": -0.4979466497898102
+   },
+   "f25": {
+    "own": false,
+    "text": "User: My favourite bench is next to the old bandstand.",
+    "S0": -0.5513631701469421,
+    "S1": -1.4186135530471802
+   },
+   "ab08": {
+    "own": false,
+    "text": "User: I always order the pasanda at the curry house.",
+    "S0": -1.152572512626648,
+    "S1": -1.6497420072555542
+   },
+   "f57": {
+    "own": false,
+    "text": "User: My favourite bookshop smells of cinnamon.",
+    "S0": 0.20978014171123505,
+    "S1": -0.15602682530879974
+   },
+   "f46": {
+    "own": false,
+    "text": "User: I'm trying to learn the Cyrillic alphabet.",
+    "S0": -0.3558145761489868,
+    "S1": -0.6870049238204956
+   },
+   "ab47": {
+    "own": false,
+    "text": "User: Our usual takeaway is a Greek place called Dionysus.",
+    "S0": 0.14828070998191833,
+    "S1": -0.5235475897789001
+   },
+   "f47": {
+    "own": false,
+    "text": "User: Last summer I hung a brass gong in the back garden.",
+    "S0": 0.14680621027946472,
+    "S1": -0.4024137556552887
+   },
+   "ab11": {
+    "own": false,
+    "text": "User: My godmother lives in Aberystwyth.",
+    "S0": 0.4386362135410309,
+    "S1": 0.6326239705085754
+   },
+   "f20": {
+    "own": false,
+    "text": "User: I'm learning to say hello in Welsh.",
+    "S0": -0.02459227479994297,
+    "S1": -0.6877988576889038
+   },
+   "ab37": {
+    "own": false,
+    "text": "User: Damson is my favourite jam.",
+    "S0": 1.2645195722579956,
+    "S1": 1.1036516427993774
+   },
+   "f36": {
+    "own": false,
+    "text": "User: I spilled paprika all over the hob.",
+    "S0": -1.6508842706680298,
+    "S1": -1.7462153434753418
+   },
+   "f35": {
+    "own": false,
+    "text": "User: I have a scar on my knee from a trampoline.",
+    "S0": 0.16936729848384857,
+    "S1": 1.2303285598754883
+   },
+   "ab43": {
+    "own": false,
+    "text": "User: Woodsmoke is my favourite smell.",
+    "S0": 1.5021889209747314,
+    "S1": 1.7197191715240479
+   },
+   "ab22": {
+    "own": false,
+    "text": "User: My favourite sweet is rhubarb and custard.",
+    "S0": 0.1799614578485489,
+    "S1": -0.047670479863882065
+   },
+   "f52": {
+    "own": false,
+    "text": "User: I'd like to go to the Isle of Eigg next autumn.",
+    "S0": -0.5014995336532593,
+    "S1": -0.5805898308753967
+   },
+   "ab02": {
+    "own": false,
+    "text": "User: My grandmother came from Inverness.",
+    "S0": 0.3150201439857483,
+    "S1": 0.33256202936172485
+   },
+   "ab46": {
+    "own": false,
+    "text": "User: I collect fridge magnets from Lisbon.",
+    "S0": -0.7672491669654846,
+    "S1": -1.6875840425491333
+   },
+   "f49": {
+    "own": false,
+    "text": "User: My grandfather grew figs in Cyprus.",
+    "S0": -0.6526691913604736,
+    "S1": -1.9975175857543945
+   },
+   "f30": {
+    "own": false,
+    "text": "User: My hot water bottle has a knitted cover shaped like a penguin.",
+    "S0": 0.1917724460363388,
+    "S1": 0.08156109601259232
+   },
+   "f53": {
+    "own": false,
+    "text": "User: A magpie has been nesting above my front step.",
+    "S0": 0.03233995661139488,
+    "S1": 0.10761002451181412
+   },
+   "ab48": {
+    "own": false,
+    "text": "User: I dream of owning a narrowboat.",
+    "S0": 0.3774600327014923,
+    "S1": -0.13767628371715546
+   },
+   "f55": {
+    "own": false,
+    "text": "User: My phone wallpaper is a photo of a lighthouse.",
+    "S0": 0.06589020788669586,
+    "S1": -0.7119631767272949
+   },
+   "ab36": {
+    "own": false,
+    "text": "User: I write my diary with a Pelikan fountain pen.",
+    "S0": 0.6548737287521362,
+    "S1": 0.9307728409767151
+   },
+   "f17": {
+    "own": false,
+    "text": "User: Last spring I painted the kitchen cupboards duck-egg.",
+    "S0": 0.2240472286939621,
+    "S1": 0.38612765073776245
+   },
+   "ab19": {
+    "own": false,
+    "text": "User: The night bus I take home goes to Gravesend.",
+    "S0": 0.4364089369773865,
+    "S1": 0.622538149356842
+   },
+   "f51": {
+    "own": false,
+    "text": "User: Spare batteries are kept in a teapot on the dresser.",
+    "S0": 0.4254588484764099,
+    "S1": 0.627732515335083
+   },
+   "f48": {
+    "own": false,
+    "text": "User: I bought a bottle of elderflower cordial at the farm shop.",
+    "S0": -0.2359228879213333,
+    "S1": 0.7433780431747437
+   },
+   "f43": {
+    "own": false,
+    "text": "User: I spread treacle on my crumpets.",
+    "S0": 0.20173446834087372,
+    "S1": -0.5064557790756226
+   },
+   "ab01": {
+    "own": false,
+    "text": "User: I support Hartlepool United.",
+    "S0": -0.24414104223251343,
+    "S1": 0.16927362978458405
+   },
+   "ab07": {
+    "own": false,
+    "text": "User: My brother-in-law runs a bakery in Whitby.",
+    "S0": -0.6627644300460815,
+    "S1": -2.005579710006714
+   },
+   "ab18": {
+    "own": false,
+    "text": "User: My favourite crisps are Worcester sauce flavour.",
+    "S0": -1.9752637147903442,
+    "S1": -2.734144926071167
+   },
+   "ab20": {
+    "own": false,
+    "text": "User: My daughter goes to Saint Ethelburga's.",
+    "S0": 0.09122662991285324,
+    "S1": 0.386899471282959
+   },
+   "ab34": {
+    "own": false,
+    "text": "User: I buy my bread from a man called Wojciech.",
+    "S0": 0.38806289434432983,
+    "S1": 1.6926735639572144
+   },
+   "ab40": {
+    "own": false,
+    "text": "User: My oldest friend is called Fenella.",
+    "S0": 1.1529508829116821,
+    "S1": 0.6355270743370056
+   },
+   "ab44": {
+    "own": false,
+    "text": "User: A boy named Tarquin was in my scout troop.",
+    "S0": 1.437003493309021,
+    "S1": 2.324082612991333
+   },
+   "ab45": {
+    "own": false,
+    "text": "User: My phone case is covered in sunflowers.",
+    "S0": -0.04087255895137787,
+    "S1": -0.6238908171653748
+   },
+   "f04": {
+    "own": false,
+    "text": "User: I bought a new raincoat in Norwich.",
+    "S0": 0.3397764265537262,
+    "S1": 1.5641789436340332
+   },
+   "f16": {
+    "own": false,
+    "text": "User: I'm planning a long weekend in Mechelen.",
+    "S0": -0.09037657827138901,
+    "S1": -0.4304291009902954
+   },
+   "f18": {
+    "own": false,
+    "text": "User: Our local chippy is called the Codfather.",
+    "S0": 1.0487018823623657,
+    "S1": 0.7186365127563477
+   },
+   "f24": {
+    "own": false,
+    "text": "User: Aloe vera is growing on my kitchen windowsill.",
+    "S0": 0.05897212028503418,
+    "S1": -0.5272581577301025
+   },
+   "f26": {
+    "own": false,
+    "text": "User: In winter I take echinacea tablets.",
+    "S0": 0.26393619179725647,
+    "S1": -0.5805858969688416
+   },
+   "f38": {
+    "own": false,
+    "text": "User: I once won a goose in a raffle.",
+    "S0": 0.38248446583747864,
+    "S1": 0.27957403659820557
+   },
+   "f45": {
+    "own": false,
+    "text": "User: I listen to the shipping forecast before bed.",
+    "S0": 0.5253079533576965,
+    "S1": 0.5119631886482239
+   },
+   "f54": {
+    "own": false,
+    "text": "User: I do a nonogram before bed.",
+    "S0": -0.00679392833262682,
+    "S1": -0.9670200347900391
+   },
+   "f27": {
+    "own": false,
+    "text": "User: A colleague brings in flapjacks for the whole floor.",
+    "S0": -0.7596096992492676,
+    "S1": -1.544609785079956
+   },
+   "ab29": {
+    "own": false,
+    "text": "User: I keep my passport in an old shoebox.",
+    "S0": 0.584807813167572,
+    "S1": 0.7972782254219055
+   },
+   "ab12": {
+    "own": false,
+    "text": "User: I play the cello in a community orchestra.",
+    "S0": 0.395102858543396,
+    "S1": 0.44592827558517456
+   },
+   "f06": {
+    "own": false,
+    "text": "User: The stepladder lives in the cupboard under the stairs.",
+    "S0": -0.10148423165082932,
+    "S1": -0.5501299500465393
+   },
+   "ab16": {
+    "own": false,
+    "text": "User: I bank with Nationwide.",
+    "S0": 0.5338754057884216,
+    "S1": 1.4562013149261475
+   },
+   "f22": {
+    "own": false,
+    "text": "User: I picked up a second-hand typewriter at a car boot sale.",
+    "S0": -0.05617795139551163,
+    "S1": 0.349723219871521
+   },
+   "f15": {
+    "own": false,
+    "text": "User: Ironing goes quicker with an audiobook of Moby-Dick.",
+    "S0": -0.09844289720058441,
+    "S1": -0.24283279478549957
+   },
+   "f21": {
+    "own": false,
+    "text": "User: My shopping trolley has a tartan cover.",
+    "S0": 0.20929206907749176,
+    "S1": 0.5397596955299377
+   },
+   "f14": {
+    "own": false,
+    "text": "User: My rucksack is covered in badges of Cornish harbours.",
+    "S0": 0.1966659277677536,
+    "S1": 0.3437904417514801
+   },
+   "ab14": {
+    "own": false,
+    "text": "User: We got married in Harrogate.",
+    "S0": 1.2353732585906982,
+    "S1": 1.6720967292785645
+   },
+   "ab21": {
+    "own": false,
+    "text": "User: My optician is called Ms Ravenscroft.",
+    "S0": 1.475523829460144,
+    "S1": 1.9290791749954224
+   },
+   "f11": {
+    "own": false,
+    "text": "User: My favourite pen has a puffin on it.",
+    "S0": 0.4880395829677582,
+    "S1": 0.276286244392395
+   },
+   "f37": {
+    "own": false,
+    "text": "User: My uncle gave me a brass sextant for my birthday.",
+    "S0": -0.5524176359176636,
+    "S1": -0.37368056178092957
+   },
+   "f12": {
+    "own": false,
+    "text": "User: Every morning I feed the garden robins mealworms.",
+    "S0": -0.950663685798645,
+    "S1": -2.38546085357666
+   },
+   "f39": {
+    "own": false,
+    "text": "User: I've started a sketchbook of the pigeons in the square.",
+    "S0": -0.09326066076755524,
+    "S1": -0.1524186134338379
+   },
+   "ab38": {
+    "own": false,
+    "text": "User: As a child I fell off a pony called Hotspur.",
+    "S0": 0.11264254152774811,
+    "S1": -0.4384312033653259
+   },
+   "f41": {
+    "own": false,
+    "text": "User: I'm saving my loyalty points at Waitrose.",
+    "S0": -0.4639996588230133,
+    "S1": -0.8544061183929443
+   },
+   "f13": {
+    "own": false,
+    "text": "User: At a petrol station I once met a famous astronaut called Beaumont.",
+    "S0": -0.06042632460594177,
+    "S1": -0.23178789019584656
+   },
+   "f28": {
+    "own": false,
+    "text": "User: I just finished a jigsaw of the Pantheon.",
+    "S0": -0.20423510670661926,
+    "S1": 0.0017719387542456388
+   },
+   "ab13": {
+    "own": false,
+    "text": "User: My favourite biscuit is the Garibaldi.",
+    "S0": 0.37953445315361023,
+    "S1": -0.18580099940299988
+   },
+   "f59": {
+    "own": false,
+    "text": "User: A ceilidh is on my calendar for next month.",
+    "S0": -0.04749219864606857,
+    "S1": 0.1745380014181137
+   },
+   "f58": {
+    "own": false,
+    "text": "User: I swapped my old sofa for a velvet armchair.",
+    "S0": 0.21489182114601135,
+    "S1": 0.8562508821487427
+   },
+   "ab26": {
+    "own": false,
+    "text": "User: I'm learning to play the ukulele.",
+    "S0": 0.14266587793827057,
+    "S1": -0.2862128019332886
+   },
+   "f03": {
+    "own": false,
+    "text": "User: I'm reading a biography of Ada Lovelace.",
+    "S0": -0.038741957396268845,
+    "S1": -0.7246367931365967
+   }
+  }
+ },
+ "trunk_9:block2:night2": {
+  "summary": {
+   "S0": {
+    "own_min": 2.156,
+    "own_med": 3.207,
+    "other_max": 0.895,
+    "margin": 1.26,
+    "top_other": [
+     [
+      0.8953023552894592,
+      "User: I write my diary with a Pelikan fountain pen."
+     ],
+     [
+      0.6733272671699524,
+      "User: Woodsmoke is my favourite smell."
+     ],
+     [
+      0.630394697189331,
+      "User: I wear my father's signet ring."
+     ]
+    ],
+    "low_own": [
+     [
+      2.1556074619293213,
+      "User: I play the cello in a community orchestra."
+     ],
+     [
+      2.178640365600586,
+      "User: I picked up a second-hand typewriter at a car boot sale."
+     ]
+    ]
+   },
+   "S1": {
+    "own_min": 4.044,
+    "own_med": 6.929,
+    "other_max": 1.595,
+    "margin": 2.449,
+    "top_other": [
+     [
+      1.5945992469787598,
+      "User: I'm saving my loyalty points at Waitrose."
+     ],
+     [
+      1.459771752357483,
+      "User: I'm crocheting a blanket in ochre."
+     ],
+     [
+      1.293626070022583,
+      "User: I've signed up for a pottery evening class."
+     ]
+    ],
+    "low_own": [
+     [
+      4.04378604888916,
+      "User: I play the cello in a community orchestra."
+     ],
+     [
+      4.086448669433594,
+      "User: I keep my passport in an old shoebox."
+     ]
+    ]
+   }
+  },
+  "rows": {
+   "f07": {
+    "own": false,
+    "text": "User: Our vet is called Dr Abernathy.",
+    "S0": -0.7426378726959229,
+    "S1": -1.2378126382827759
+   },
+   "f32": {
+    "own": false,
+    "text": "User: My favourite shop in town sells nothing but buttons.",
+    "S0": -0.11208584904670715,
+    "S1": -0.5014856457710266
+   },
+   "f42": {
+    "own": false,
+    "text": "User: I've signed up for a pottery evening class.",
+    "S0": 0.5107794404029846,
+    "S1": 1.293626070022583
+   },
+   "ab39": {
+    "own": false,
+    "text": "User: My local library is in Hackney.",
+    "S0": -0.34692278504371643,
+    "S1": -0.48024076223373413
+   },
+   "f09": {
+    "own": false,
+    "text": "User: The new cafe near me is called Brindle and Fox.",
+    "S0": -1.5258500576019287,
+    "S1": -1.0424129962921143
+   },
+   "f05": {
+    "own": false,
+    "text": "User: Leek and potato is my favourite soup.",
+    "S0": -0.008696219883859158,
+    "S1": -0.2264944463968277
+   },
+   "ab24": {
+    "own": false,
+    "text": "User: I learnt to swim at Tooting Bec Lido.",
+    "S0": 0.46917372941970825,
+    "S1": 0.4660022258758545
+   },
+   "f60": {
+    "own": false,
+    "text": "User: The strap on my watch is made of canvas.",
+    "S0": -0.28983235359191895,
+    "S1": -1.0483496189117432
+   },
+   "f50": {
+    "own": false,
+    "text": "User: I wear my father's signet ring.",
+    "S0": 0.630394697189331,
+    "S1": 0.3889997899532318
+   },
+   "ab15": {
+    "own": false,
+    "text": "User: My running shoes are made by Saucony.",
+    "S0": -0.4437648057937622,
+    "S1": -1.3009414672851562
+   },
+   "ab33": {
+    "own": false,
+    "text": "User: Our yoga teacher is called Ingrid.",
+    "S0": -0.1295795440673828,
+    "S1": -0.25419893860816956
+   },
+   "f23": {
+    "own": false,
+    "text": "User: My thermos is dented from a fall down the steps.",
+    "S0": -0.18668825924396515,
+    "S1": -0.4278523325920105
+   },
+   "ab35": {
+    "own": false,
+    "text": "User: I'm a member of the Wensleydale Beekeepers Association.",
+    "S0": -0.3806402087211609,
+    "S1": -0.47486868500709534
+   },
+   "ab41": {
+    "own": false,
+    "text": "User: My pillow is stuffed with buckwheat.",
+    "S0": -0.46226146817207336,
+    "S1": -1.2753980159759521
+   },
+   "ab25": {
+    "own": false,
+    "text": "User: Our pub quiz team is called the Quizzly Bears.",
+    "S0": -0.39576953649520874,
+    "S1": -0.6671863198280334
+   },
+   "ab31": {
+    "own": false,
+    "text": "User: The vegetable I like least is the parsnip.",
+    "S0": -0.5172014236450195,
+    "S1": -2.064525604248047
+   },
+   "f10": {
+    "own": false,
+    "text": "User: Our cleaner is called Lucia.",
+    "S0": -0.6687105894088745,
+    "S1": -1.5050402879714966
+   },
+   "f19": {
+    "own": false,
+    "text": "User: A spare charger lives in my desk drawer at the office.",
+    "S0": 0.12345831841230392,
+    "S1": 0.8212217092514038
+   },
+   "ab04": {
+    "own": false,
+    "text": "User: I'm terrified of mannequins.",
+    "S0": -0.34100884199142456,
+    "S1": -0.6311934590339661
+   },
+   "ab03": {
+    "own": false,
+    "text": "User: My accountant is called Mr Bellingham.",
+    "S0": -0.1442640870809555,
+    "S1": -0.46795207262039185
+   },
+   "ab23": {
+    "own": false,
+    "text": "User: I volunteer at a donkey sanctuary on Saturdays.",
+    "S0": -0.1690872460603714,
+    "S1": -0.8377719521522522
+   },
+   "ab09": {
+    "own": false,
+    "text": "User: My favourite painter is Turner.",
+    "S0": 0.08915917575359344,
+    "S1": -0.5700822472572327
+   },
+   "ab28": {
+    "own": false,
+    "text": "User: Our postman is a chap called Desmond.",
+    "S0": -0.3066287040710449,
+    "S1": -0.5800297856330872
+   },
+   "f08": {
+    "own": false,
+    "text": "User: I'm crocheting a blanket in ochre.",
+    "S0": 0.40690675377845764,
+    "S1": 1.459771752357483
+   },
+   "f31": {
+    "own": false,
+    "text": "User: I keep winter coats in a trunk by the front door.",
+    "S0": 0.005612271372228861,
+    "S1": -0.33588385581970215
+   },
+   "ab27": {
+    "own": false,
+    "text": "User: I have a tattoo of a heron on my shoulder.",
+    "S0": 0.41950109601020813,
+    "S1": 0.7253063917160034
+   },
+   "f40": {
+    "own": false,
+    "text": "User: My jumper has a hole just under the collar.",
+    "S0": -0.36424538493156433,
+    "S1": -1.937764048576355
+   },
+   "f29": {
+    "own": false,
+    "text": "User: I picked up some oatmeal soap at the market.",
+    "S0": 0.2390047013759613,
+    "S1": 0.24402964115142822
+   },
+   "f56": {
+    "own": false,
+    "text": "User: I took up origami during the lockdown.",
+    "S0": 0.3201291263103485,
+    "S1": 0.2233693152666092
+   },
+   "ab05": {
+    "own": false,
+    "text": "User: My favourite poet is Philip Larkin.",
+    "S0": -0.20902404189109802,
+    "S1": -1.1407705545425415
+   },
+   "f34": {
+    "own": false,
+    "text": "User: The lady upstairs plays the harpsichord.",
+    "S0": 0.10783568769693375,
+    "S1": 0.36144745349884033
+   },
+   "f44": {
+    "own": false,
+    "text": "User: My bedside lamp is shaped like a mushroom.",
+    "S0": -0.5551928877830505,
+    "S1": -1.1344465017318726
+   },
+   "f01": {
+    "own": false,
+    "text": "User: I had kippers for breakfast.",
+    "S0": 0.15483154356479645,
+    "S1": -0.2820165157318115
+   },
+   "f25": {
+    "own": false,
+    "text": "User: My favourite bench is next to the old bandstand.",
+    "S0": -1.0365774631500244,
+    "S1": -2.070415735244751
+   },
+   "ab08": {
+    "own": false,
+    "text": "User: I always order the pasanda at the curry house.",
+    "S0": 0.30778229236602783,
+    "S1": 0.25284460186958313
+   },
+   "f57": {
+    "own": false,
+    "text": "User: My favourite bookshop smells of cinnamon.",
+    "S0": 0.028314124792814255,
+    "S1": -0.4379739463329315
+   },
+   "f46": {
+    "own": false,
+    "text": "User: I'm trying to learn the Cyrillic alphabet.",
+    "S0": -0.20945677161216736,
+    "S1": -0.2480296939611435
+   },
+   "ab47": {
+    "own": false,
+    "text": "User: Our usual takeaway is a Greek place called Dionysus.",
+    "S0": -0.2542101740837097,
+    "S1": -0.5453372597694397
+   },
+   "f47": {
+    "own": false,
+    "text": "User: Last summer I hung a brass gong in the back garden.",
+    "S0": -0.12148677557706833,
+    "S1": -0.19057944416999817
+   },
+   "ab11": {
+    "own": false,
+    "text": "User: My godmother lives in Aberystwyth.",
+    "S0": 0.39965903759002686,
+    "S1": 0.13382720947265625
+   },
+   "f20": {
+    "own": false,
+    "text": "User: I'm learning to say hello in Welsh.",
+    "S0": -0.058549102395772934,
+    "S1": -0.046125877648591995
+   },
+   "ab37": {
+    "own": false,
+    "text": "User: Damson is my favourite jam.",
+    "S0": 0.0610649399459362,
+    "S1": -0.10993760079145432
+   },
+   "f36": {
+    "own": false,
+    "text": "User: I spilled paprika all over the hob.",
+    "S0": -0.1290730983018875,
+    "S1": -0.9436634182929993
+   },
+   "f35": {
+    "own": false,
+    "text": "User: I have a scar on my knee from a trampoline.",
+    "S0": 0.29617708921432495,
+    "S1": 0.6945689916610718
+   },
+   "ab43": {
+    "own": false,
+    "text": "User: Woodsmoke is my favourite smell.",
+    "S0": 0.6733272671699524,
+    "S1": 0.7517724633216858
+   },
+   "ab22": {
+    "own": false,
+    "text": "User: My favourite sweet is rhubarb and custard.",
+    "S0": -0.3301832377910614,
+    "S1": -1.111997365951538
+   },
+   "f52": {
+    "own": false,
+    "text": "User: I'd like to go to the Isle of Eigg next autumn.",
+    "S0": -0.4456562101840973,
+    "S1": -0.8162851929664612
+   },
+   "ab02": {
+    "own": false,
+    "text": "User: My grandmother came from Inverness.",
+    "S0": -0.3649730086326599,
+    "S1": -0.5202950239181519
+   },
+   "ab46": {
+    "own": false,
+    "text": "User: I collect fridge magnets from Lisbon.",
+    "S0": 0.4216623306274414,
+    "S1": 0.4551544785499573
+   },
+   "f49": {
+    "own": false,
+    "text": "User: My grandfather grew figs in Cyprus.",
+    "S0": -0.23086634278297424,
+    "S1": -0.9873972535133362
+   },
+   "f30": {
+    "own": false,
+    "text": "User: My hot water bottle has a knitted cover shaped like a penguin.",
+    "S0": -0.5409178137779236,
+    "S1": -2.3241076469421387
+   },
+   "f53": {
+    "own": false,
+    "text": "User: A magpie has been nesting above my front step.",
+    "S0": 0.2203478068113327,
+    "S1": -0.2783137559890747
+   },
+   "ab48": {
+    "own": false,
+    "text": "User: I dream of owning a narrowboat.",
+    "S0": 0.3464670181274414,
+    "S1": -0.42957231402397156
+   },
+   "f55": {
+    "own": false,
+    "text": "User: My phone wallpaper is a photo of a lighthouse.",
+    "S0": -0.4795653522014618,
+    "S1": -1.421959400177002
+   },
+   "ab36": {
+    "own": false,
+    "text": "User: I write my diary with a Pelikan fountain pen.",
+    "S0": 0.8953023552894592,
+    "S1": 0.8565465211868286
+   },
+   "f17": {
+    "own": false,
+    "text": "User: Last spring I painted the kitchen cupboards duck-egg.",
+    "S0": 0.45728009939193726,
+    "S1": 0.5175556540489197
+   },
+   "ab19": {
+    "own": false,
+    "text": "User: The night bus I take home goes to Gravesend.",
+    "S0": -0.021084804087877274,
+    "S1": 0.18366706371307373
+   },
+   "f51": {
+    "own": false,
+    "text": "User: Spare batteries are kept in a teapot on the dresser.",
+    "S0": 0.023371033370494843,
+    "S1": 0.10170239210128784
+   },
+   "f48": {
+    "own": false,
+    "text": "User: I bought a bottle of elderflower cordial at the farm shop.",
+    "S0": -0.02157558500766754,
+    "S1": 0.3487620949745178
+   },
+   "f43": {
+    "own": false,
+    "text": "User: I spread treacle on my crumpets.",
+    "S0": 0.3186182677745819,
+    "S1": 0.0264515932649374
+   },
+   "ab01": {
+    "own": false,
+    "text": "User: I support Hartlepool United.",
+    "S0": 0.20559310913085938,
+    "S1": -0.05689122900366783
+   },
+   "ab07": {
+    "own": false,
+    "text": "User: My brother-in-law runs a bakery in Whitby.",
+    "S0": 0.1067526787519455,
+    "S1": -0.22580912709236145
+   },
+   "ab18": {
+    "own": false,
+    "text": "User: My favourite crisps are Worcester sauce flavour.",
+    "S0": -0.9374250173568726,
+    "S1": -1.5565826892852783
+   },
+   "ab20": {
+    "own": false,
+    "text": "User: My daughter goes to Saint Ethelburga's.",
+    "S0": 0.03357389196753502,
+    "S1": 0.23493692278862
+   },
+   "ab34": {
+    "own": false,
+    "text": "User: I buy my bread from a man called Wojciech.",
+    "S0": 0.02256469801068306,
+    "S1": 0.2739594876766205
+   },
+   "ab40": {
+    "own": false,
+    "text": "User: My oldest friend is called Fenella.",
+    "S0": -0.22327856719493866,
+    "S1": -0.8779110908508301
+   },
+   "ab44": {
+    "own": false,
+    "text": "User: A boy named Tarquin was in my scout troop.",
+    "S0": 0.10094188153743744,
+    "S1": 0.012850936502218246
+   },
+   "ab45": {
+    "own": false,
+    "text": "User: My phone case is covered in sunflowers.",
+    "S0": -0.49035608768463135,
+    "S1": -0.6164690256118774
+   },
+   "f04": {
+    "own": false,
+    "text": "User: I bought a new raincoat in Norwich.",
+    "S0": 0.36360326409339905,
+    "S1": 1.113237977027893
+   },
+   "f16": {
+    "own": false,
+    "text": "User: I'm planning a long weekend in Mechelen.",
+    "S0": 0.06432513147592545,
+    "S1": 0.12765727937221527
+   },
+   "f18": {
+    "own": false,
+    "text": "User: Our local chippy is called the Codfather.",
+    "S0": -0.5749170780181885,
+    "S1": -0.6345911622047424
+   },
+   "f24": {
+    "own": false,
+    "text": "User: Aloe vera is growing on my kitchen windowsill.",
+    "S0": 0.007590430323034525,
+    "S1": -0.34748944640159607
+   },
+   "f26": {
+    "own": false,
+    "text": "User: In winter I take echinacea tablets.",
+    "S0": 0.22325199842453003,
+    "S1": -0.2167365998029709
+   },
+   "f38": {
+    "own": false,
+    "text": "User: I once won a goose in a raffle.",
+    "S0": 0.45869019627571106,
+    "S1": 0.7877398729324341
+   },
+   "f45": {
+    "own": false,
+    "text": "User: I listen to the shipping forecast before bed.",
+    "S0": 0.4455069303512573,
+    "S1": 0.42035987973213196
+   },
+   "f54": {
+    "own": false,
+    "text": "User: I do a nonogram before bed.",
+    "S0": 0.5674663782119751,
+    "S1": 0.18718037009239197
+   },
+   "f27": {
+    "own": true,
+    "text": "User: A colleague brings in flapjacks for the whole floor.",
+    "S0": 3.6876413822174072,
+    "S1": 7.487387657165527
+   },
+   "ab29": {
+    "own": true,
+    "text": "User: I keep my passport in an old shoebox.",
+    "S0": 2.633068561553955,
+    "S1": 4.086448669433594
+   },
+   "ab12": {
+    "own": true,
+    "text": "User: I play the cello in a community orchestra.",
+    "S0": 2.1556074619293213,
+    "S1": 4.04378604888916
+   },
+   "f06": {
+    "own": true,
+    "text": "User: The stepladder lives in the cupboard under the stairs.",
+    "S0": 2.7721948623657227,
+    "S1": 6.967197895050049
+   },
+   "ab16": {
+    "own": true,
+    "text": "User: I bank with Nationwide.",
+    "S0": 3.476719379425049,
+    "S1": 9.992976188659668
+   },
+   "f22": {
+    "own": true,
+    "text": "User: I picked up a second-hand typewriter at a car boot sale.",
+    "S0": 2.178640365600586,
+    "S1": 4.450582981109619
+   },
+   "f15": {
+    "own": true,
+    "text": "User: Ironing goes quicker with an audiobook of Moby-Dick.",
+    "S0": 3.9281702041625977,
+    "S1": 6.92933464050293
+   },
+   "f21": {
+    "own": true,
+    "text": "User: My shopping trolley has a tartan cover.",
+    "S0": 3.207321882247925,
+    "S1": 6.28942346572876
+   },
+   "f14": {
+    "own": false,
+    "text": "User: My rucksack is covered in badges of Cornish harbours.",
+    "S0": 0.1260620355606079,
+    "S1": 0.29588934779167175
+   },
+   "ab14": {
+    "own": false,
+    "text": "User: We got married in Harrogate.",
+    "S0": 0.5171533823013306,
+    "S1": 0.437947541475296
+   },
+   "ab21": {
+    "own": false,
+    "text": "User: My optician is called Ms Ravenscroft.",
+    "S0": -0.48528775572776794,
+    "S1": -1.4718716144561768
+   },
+   "f11": {
+    "own": false,
+    "text": "User: My favourite pen has a puffin on it.",
+    "S0": -0.3098447024822235,
+    "S1": -1.0566685199737549
+   },
+   "f37": {
+    "own": false,
+    "text": "User: My uncle gave me a brass sextant for my birthday.",
+    "S0": -0.3984086215496063,
+    "S1": -1.3781687021255493
+   },
+   "f12": {
+    "own": false,
+    "text": "User: Every morning I feed the garden robins mealworms.",
+    "S0": -0.23210325837135315,
+    "S1": -0.9918081760406494
+   },
+   "f39": {
+    "own": false,
+    "text": "User: I've started a sketchbook of the pigeons in the square.",
+    "S0": 0.15549397468566895,
+    "S1": 0.11819211393594742
+   },
+   "ab38": {
+    "own": false,
+    "text": "User: As a child I fell off a pony called Hotspur.",
+    "S0": 0.30136141180992126,
+    "S1": -0.16590014100074768
+   },
+   "f41": {
+    "own": false,
+    "text": "User: I'm saving my loyalty points at Waitrose.",
+    "S0": 0.5318605303764343,
+    "S1": 1.5945992469787598
+   },
+   "f13": {
+    "own": false,
+    "text": "User: At a petrol station I once met a famous astronaut called Beaumont.",
+    "S0": -0.1242227554321289,
+    "S1": -0.23621706664562225
+   },
+   "f28": {
+    "own": false,
+    "text": "User: I just finished a jigsaw of the Pantheon.",
+    "S0": -0.006168170366436243,
+    "S1": 0.06943695992231369
+   },
+   "ab13": {
+    "own": false,
+    "text": "User: My favourite biscuit is the Garibaldi.",
+    "S0": -0.3538931906223297,
+    "S1": -1.3837099075317383
+   },
+   "f59": {
+    "own": false,
+    "text": "User: A ceilidh is on my calendar for next month.",
+    "S0": -0.23171548545360565,
+    "S1": -0.9604162573814392
+   },
+   "f58": {
+    "own": false,
+    "text": "User: I swapped my old sofa for a velvet armchair.",
+    "S0": 0.1701524406671524,
+    "S1": 1.0551687479019165
+   },
+   "ab26": {
+    "own": false,
+    "text": "User: I'm learning to play the ukulele.",
+    "S0": -0.3584080636501312,
+    "S1": -0.45464858412742615
+   },
+   "f03": {
+    "own": false,
+    "text": "User: I'm reading a biography of Ada Lovelace.",
+    "S0": 0.23897279798984528,
+    "S1": 0.6178252696990967
+   }
+  }
+ },
+ "trunk_9:block3:night3": {
+  "summary": {
+   "S0": {
+    "own_min": 1.987,
+    "own_med": 3.027,
+    "other_max": 0.773,
+    "margin": 1.214,
+    "top_other": [
+     [
+      0.7727836966514587,
+      "User: My favourite bookshop smells of cinnamon."
+     ],
+     [
+      0.751567006111145,
+      "User: My favourite painter is Turner."
+     ],
+     [
+      0.6681258082389832,
+      "User: My oldest friend is called Fenella."
+     ]
+    ],
+    "low_own": [
+     [
+      1.9866632223129272,
+      "User: My uncle gave me a brass sextant for my birthday."
+     ],
+     [
+      2.311375856399536,
+      "User: Every morning I feed the garden robins mealworms."
+     ]
+    ]
+   },
+   "S1": {
+    "own_min": 4.442,
+    "own_med": 5.576,
+    "other_max": 1.561,
+    "margin": 2.881,
+    "top_other": [
+     [
+      1.5611600875854492,
+      "User: My favourite biscuit is the Garibaldi."
+     ],
+     [
+      1.3532423973083496,
+      "User: My hot water bottle has a knitted cover shaped like a penguin."
+     ],
+     [
+      1.2327316999435425,
+      "User: My shopping trolley has a tartan cover."
+     ]
+    ],
+    "low_own": [
+     [
+      4.4418745040893555,
+      "User: My uncle gave me a brass sextant for my birthday."
+     ],
+     [
+      4.622532844543457,
+      "User: We got married in Harrogate."
+     ]
+    ]
+   }
+  },
+  "rows": {
+   "f07": {
+    "own": false,
+    "text": "User: Our vet is called Dr Abernathy.",
+    "S0": 0.5000171661376953,
+    "S1": 0.5182508230209351
+   },
+   "f32": {
+    "own": false,
+    "text": "User: My favourite shop in town sells nothing but buttons.",
+    "S0": 0.4277234375476837,
+    "S1": 0.669291079044342
+   },
+   "f42": {
+    "own": false,
+    "text": "User: I've signed up for a pottery evening class.",
+    "S0": -0.022268295288085938,
+    "S1": -0.3847300708293915
+   },
+   "ab39": {
+    "own": false,
+    "text": "User: My local library is in Hackney.",
+    "S0": 0.09678778797388077,
+    "S1": -0.20835261046886444
+   },
+   "f09": {
+    "own": false,
+    "text": "User: The new cafe near me is called Brindle and Fox.",
+    "S0": 0.31661632657051086,
+    "S1": 0.36217430233955383
+   },
+   "f05": {
+    "own": false,
+    "text": "User: Leek and potato is my favourite soup.",
+    "S0": -0.1264900118112564,
+    "S1": -0.3012133538722992
+   },
+   "ab24": {
+    "own": false,
+    "text": "User: I learnt to swim at Tooting Bec Lido.",
+    "S0": -0.713738203048706,
+    "S1": -0.49257612228393555
+   },
+   "f60": {
+    "own": false,
+    "text": "User: The strap on my watch is made of canvas.",
+    "S0": -0.13699427247047424,
+    "S1": -0.3114379942417145
+   },
+   "f50": {
+    "own": false,
+    "text": "User: I wear my father's signet ring.",
+    "S0": -0.08984160423278809,
+    "S1": -0.04739205166697502
+   },
+   "ab15": {
+    "own": false,
+    "text": "User: My running shoes are made by Saucony.",
+    "S0": 0.1514526605606079,
+    "S1": 0.5096114277839661
+   },
+   "ab33": {
+    "own": false,
+    "text": "User: Our yoga teacher is called Ingrid.",
+    "S0": 0.42270103096961975,
+    "S1": 0.20985592901706696
+   },
+   "f23": {
+    "own": false,
+    "text": "User: My thermos is dented from a fall down the steps.",
+    "S0": 0.05650841072201729,
+    "S1": -0.16683989763259888
+   },
+   "ab35": {
+    "own": false,
+    "text": "User: I'm a member of the Wensleydale Beekeepers Association.",
+    "S0": -0.32517948746681213,
+    "S1": -0.37037429213523865
+   },
+   "ab41": {
+    "own": false,
+    "text": "User: My pillow is stuffed with buckwheat.",
+    "S0": -0.22549773752689362,
+    "S1": -0.37854525446891785
+   },
+   "ab25": {
+    "own": false,
+    "text": "User: Our pub quiz team is called the Quizzly Bears.",
+    "S0": 0.4221029281616211,
+    "S1": 1.0028769969940186
+   },
+   "ab31": {
+    "own": false,
+    "text": "User: The vegetable I like least is the parsnip.",
+    "S0": -0.0868484228849411,
+    "S1": -0.1223202645778656
+   },
+   "f10": {
+    "own": false,
+    "text": "User: Our cleaner is called Lucia.",
+    "S0": 0.6094248294830322,
+    "S1": 0.3629218339920044
+   },
+   "f19": {
+    "own": false,
+    "text": "User: A spare charger lives in my desk drawer at the office.",
+    "S0": 0.016276691108942032,
+    "S1": 0.14365485310554504
+   },
+   "ab04": {
+    "own": false,
+    "text": "User: I'm terrified of mannequins.",
+    "S0": -0.06996835768222809,
+    "S1": -0.2403712272644043
+   },
+   "ab03": {
+    "own": false,
+    "text": "User: My accountant is called Mr Bellingham.",
+    "S0": 0.05529646575450897,
+    "S1": -0.9105533361434937
+   },
+   "ab23": {
+    "own": false,
+    "text": "User: I volunteer at a donkey sanctuary on Saturdays.",
+    "S0": -0.1613922417163849,
+    "S1": -0.6073482036590576
+   },
+   "ab09": {
+    "own": false,
+    "text": "User: My favourite painter is Turner.",
+    "S0": 0.751567006111145,
+    "S1": 1.082743763923645
+   },
+   "ab28": {
+    "own": false,
+    "text": "User: Our postman is a chap called Desmond.",
+    "S0": -0.22338376939296722,
+    "S1": -0.3562605381011963
+   },
+   "f08": {
+    "own": false,
+    "text": "User: I'm crocheting a blanket in ochre.",
+    "S0": -0.12244177609682083,
+    "S1": -0.08727394044399261
+   },
+   "f31": {
+    "own": false,
+    "text": "User: I keep winter coats in a trunk by the front door.",
+    "S0": 0.02263670228421688,
+    "S1": -0.018249379470944405
+   },
+   "ab27": {
+    "own": false,
+    "text": "User: I have a tattoo of a heron on my shoulder.",
+    "S0": 0.08989323675632477,
+    "S1": 0.30675604939460754
+   },
+   "f40": {
+    "own": false,
+    "text": "User: My jumper has a hole just under the collar.",
+    "S0": 0.21889463067054749,
+    "S1": 0.2410954236984253
+   },
+   "f29": {
+    "own": false,
+    "text": "User: I picked up some oatmeal soap at the market.",
+    "S0": -0.08212678879499435,
+    "S1": -0.17768494784832
+   },
+   "f56": {
+    "own": false,
+    "text": "User: I took up origami during the lockdown.",
+    "S0": 0.1388736367225647,
+    "S1": 0.4714660942554474
+   },
+   "ab05": {
+    "own": false,
+    "text": "User: My favourite poet is Philip Larkin.",
+    "S0": 0.3229696452617645,
+    "S1": 0.5642344951629639
+   },
+   "f34": {
+    "own": false,
+    "text": "User: The lady upstairs plays the harpsichord.",
+    "S0": -0.09138650447130203,
+    "S1": -0.48557230830192566
+   },
+   "f44": {
+    "own": false,
+    "text": "User: My bedside lamp is shaped like a mushroom.",
+    "S0": 0.3722785413265228,
+    "S1": 0.7520375847816467
+   },
+   "f01": {
+    "own": false,
+    "text": "User: I had kippers for breakfast.",
+    "S0": 0.07370361685752869,
+    "S1": -0.13429628312587738
+   },
+   "f25": {
+    "own": false,
+    "text": "User: My favourite bench is next to the old bandstand.",
+    "S0": -0.2924502491950989,
+    "S1": 0.2433745414018631
+   },
+   "ab08": {
+    "own": false,
+    "text": "User: I always order the pasanda at the curry house.",
+    "S0": -0.6736815571784973,
+    "S1": -1.0056840181350708
+   },
+   "f57": {
+    "own": false,
+    "text": "User: My favourite bookshop smells of cinnamon.",
+    "S0": 0.7727836966514587,
+    "S1": 1.1514356136322021
+   },
+   "f46": {
+    "own": false,
+    "text": "User: I'm trying to learn the Cyrillic alphabet.",
+    "S0": -0.14017120003700256,
+    "S1": -0.07857178896665573
+   },
+   "ab47": {
+    "own": false,
+    "text": "User: Our usual takeaway is a Greek place called Dionysus.",
+    "S0": 0.18084007501602173,
+    "S1": 0.37080490589141846
+   },
+   "f47": {
+    "own": false,
+    "text": "User: Last summer I hung a brass gong in the back garden.",
+    "S0": 0.22629593312740326,
+    "S1": 0.4416232407093048
+   },
+   "ab11": {
+    "own": false,
+    "text": "User: My godmother lives in Aberystwyth.",
+    "S0": -0.2704281508922577,
+    "S1": 0.09727384895086288
+   },
+   "f20": {
+    "own": false,
+    "text": "User: I'm learning to say hello in Welsh.",
+    "S0": 0.04477358236908913,
+    "S1": 0.07796604186296463
+   },
+   "ab37": {
+    "own": false,
+    "text": "User: Damson is my favourite jam.",
+    "S0": 0.4224270284175873,
+    "S1": 0.3481137156486511
+   },
+   "f36": {
+    "own": false,
+    "text": "User: I spilled paprika all over the hob.",
+    "S0": -0.07333958894014359,
+    "S1": -0.045447200536727905
+   },
+   "f35": {
+    "own": false,
+    "text": "User: I have a scar on my knee from a trampoline.",
+    "S0": 0.046325597912073135,
+    "S1": 0.2656700313091278
+   },
+   "ab43": {
+    "own": false,
+    "text": "User: Woodsmoke is my favourite smell.",
+    "S0": 0.30313053727149963,
+    "S1": 0.451411634683609
+   },
+   "ab22": {
+    "own": false,
+    "text": "User: My favourite sweet is rhubarb and custard.",
+    "S0": 0.4654143154621124,
+    "S1": 1.0633951425552368
+   },
+   "f52": {
+    "own": false,
+    "text": "User: I'd like to go to the Isle of Eigg next autumn.",
+    "S0": -0.2859092652797699,
+    "S1": -0.489246129989624
+   },
+   "ab02": {
+    "own": false,
+    "text": "User: My grandmother came from Inverness.",
+    "S0": -0.27716943621635437,
+    "S1": -0.259880930185318
+   },
+   "ab46": {
+    "own": false,
+    "text": "User: I collect fridge magnets from Lisbon.",
+    "S0": -0.5678393840789795,
+    "S1": -0.557037889957428
+   },
+   "f49": {
+    "own": false,
+    "text": "User: My grandfather grew figs in Cyprus.",
+    "S0": -0.18634554743766785,
+    "S1": -0.6259045004844666
+   },
+   "f30": {
+    "own": false,
+    "text": "User: My hot water bottle has a knitted cover shaped like a penguin.",
+    "S0": 0.38328275084495544,
+    "S1": 1.3532423973083496
+   },
+   "f53": {
+    "own": false,
+    "text": "User: A magpie has been nesting above my front step.",
+    "S0": -0.1915036290884018,
+    "S1": -0.23485752940177917
+   },
+   "ab48": {
+    "own": false,
+    "text": "User: I dream of owning a narrowboat.",
+    "S0": -0.3073941469192505,
+    "S1": -0.5002932548522949
+   },
+   "f55": {
+    "own": false,
+    "text": "User: My phone wallpaper is a photo of a lighthouse.",
+    "S0": -0.2591642737388611,
+    "S1": -0.716869056224823
+   },
+   "ab36": {
+    "own": false,
+    "text": "User: I write my diary with a Pelikan fountain pen.",
+    "S0": -0.35287830233573914,
+    "S1": -0.6647107005119324
+   },
+   "f17": {
+    "own": false,
+    "text": "User: Last spring I painted the kitchen cupboards duck-egg.",
+    "S0": -0.28754717111587524,
+    "S1": 0.06593171507120132
+   },
+   "ab19": {
+    "own": false,
+    "text": "User: The night bus I take home goes to Gravesend.",
+    "S0": 0.0849197655916214,
+    "S1": 0.14847120642662048
+   },
+   "f51": {
+    "own": false,
+    "text": "User: Spare batteries are kept in a teapot on the dresser.",
+    "S0": -0.1133841797709465,
+    "S1": -0.07096260040998459
+   },
+   "f48": {
+    "own": false,
+    "text": "User: I bought a bottle of elderflower cordial at the farm shop.",
+    "S0": -0.12800395488739014,
+    "S1": -0.03898131847381592
+   },
+   "f43": {
+    "own": false,
+    "text": "User: I spread treacle on my crumpets.",
+    "S0": -0.09619063138961792,
+    "S1": -0.06006745249032974
+   },
+   "ab01": {
+    "own": false,
+    "text": "User: I support Hartlepool United.",
+    "S0": -0.32273080945014954,
+    "S1": 0.046820033341646194
+   },
+   "ab07": {
+    "own": false,
+    "text": "User: My brother-in-law runs a bakery in Whitby.",
+    "S0": -0.09541667997837067,
+    "S1": -0.29720020294189453
+   },
+   "ab18": {
+    "own": false,
+    "text": "User: My favourite crisps are Worcester sauce flavour.",
+    "S0": 0.4048737585544586,
+    "S1": 0.17214754223823547
+   },
+   "ab20": {
+    "own": false,
+    "text": "User: My daughter goes to Saint Ethelburga's.",
+    "S0": -0.24240127205848694,
+    "S1": -0.13731519877910614
+   },
+   "ab34": {
+    "own": false,
+    "text": "User: I buy my bread from a man called Wojciech.",
+    "S0": -0.3455519378185272,
+    "S1": -0.7501873970031738
+   },
+   "ab40": {
+    "own": false,
+    "text": "User: My oldest friend is called Fenella.",
+    "S0": 0.6681258082389832,
+    "S1": 0.8274627327919006
+   },
+   "ab44": {
+    "own": false,
+    "text": "User: A boy named Tarquin was in my scout troop.",
+    "S0": 0.16943931579589844,
+    "S1": 0.08975137025117874
+   },
+   "ab45": {
+    "own": false,
+    "text": "User: My phone case is covered in sunflowers.",
+    "S0": 0.4122849404811859,
+    "S1": 0.2728767991065979
+   },
+   "f04": {
+    "own": false,
+    "text": "User: I bought a new raincoat in Norwich.",
+    "S0": 0.04030388593673706,
+    "S1": -0.08024608343839645
+   },
+   "f16": {
+    "own": false,
+    "text": "User: I'm planning a long weekend in Mechelen.",
+    "S0": -0.42028117179870605,
+    "S1": -0.4106188714504242
+   },
+   "f18": {
+    "own": false,
+    "text": "User: Our local chippy is called the Codfather.",
+    "S0": 0.5336493253707886,
+    "S1": 0.8752987384796143
+   },
+   "f24": {
+    "own": false,
+    "text": "User: Aloe vera is growing on my kitchen windowsill.",
+    "S0": -0.20538540184497833,
+    "S1": -0.39327073097229004
+   },
+   "f26": {
+    "own": false,
+    "text": "User: In winter I take echinacea tablets.",
+    "S0": -0.13667060434818268,
+    "S1": -0.3811400234699249
+   },
+   "f38": {
+    "own": false,
+    "text": "User: I once won a goose in a raffle.",
+    "S0": -0.13969387114048004,
+    "S1": -0.15683239698410034
+   },
+   "f45": {
+    "own": false,
+    "text": "User: I listen to the shipping forecast before bed.",
+    "S0": -0.15668153762817383,
+    "S1": -0.15175852179527283
+   },
+   "f54": {
+    "own": false,
+    "text": "User: I do a nonogram before bed.",
+    "S0": -0.2238968312740326,
+    "S1": -0.15470090508460999
+   },
+   "f27": {
+    "own": false,
+    "text": "User: A colleague brings in flapjacks for the whole floor.",
+    "S0": 0.03425818681716919,
+    "S1": -0.024081707000732422
+   },
+   "ab29": {
+    "own": false,
+    "text": "User: I keep my passport in an old shoebox.",
+    "S0": -0.09628988057374954,
+    "S1": -0.2444833368062973
+   },
+   "ab12": {
+    "own": false,
+    "text": "User: I play the cello in a community orchestra.",
+    "S0": 0.08155974745750427,
+    "S1": 0.19353412091732025
+   },
+   "f06": {
+    "own": false,
+    "text": "User: The stepladder lives in the cupboard under the stairs.",
+    "S0": 0.10015995055437088,
+    "S1": 0.28129416704177856
+   },
+   "ab16": {
+    "own": false,
+    "text": "User: I bank with Nationwide.",
+    "S0": -0.1947125345468521,
+    "S1": -0.889326274394989
+   },
+   "f22": {
+    "own": false,
+    "text": "User: I picked up a second-hand typewriter at a car boot sale.",
+    "S0": -0.12044289708137512,
+    "S1": -0.057900916785001755
+   },
+   "f15": {
+    "own": false,
+    "text": "User: Ironing goes quicker with an audiobook of Moby-Dick.",
+    "S0": 0.10644282400608063,
+    "S1": 0.11124309152364731
+   },
+   "f21": {
+    "own": false,
+    "text": "User: My shopping trolley has a tartan cover.",
+    "S0": 0.5011425018310547,
+    "S1": 1.2327316999435425
+   },
+   "f14": {
+    "own": true,
+    "text": "User: My rucksack is covered in badges of Cornish harbours.",
+    "S0": 3.2957258224487305,
+    "S1": 7.626742839813232
+   },
+   "ab14": {
+    "own": true,
+    "text": "User: We got married in Harrogate.",
+    "S0": 2.3524534702301025,
+    "S1": 4.622532844543457
+   },
+   "ab21": {
+    "own": true,
+    "text": "User: My optician is called Ms Ravenscroft.",
+    "S0": 3.683859348297119,
+    "S1": 7.21450138092041
+   },
+   "f11": {
+    "own": true,
+    "text": "User: My favourite pen has a puffin on it.",
+    "S0": 3.027107000350952,
+    "S1": 5.57639217376709
+   },
+   "f37": {
+    "own": true,
+    "text": "User: My uncle gave me a brass sextant for my birthday.",
+    "S0": 1.9866632223129272,
+    "S1": 4.4418745040893555
+   },
+   "f12": {
+    "own": true,
+    "text": "User: Every morning I feed the garden robins mealworms.",
+    "S0": 2.311375856399536,
+    "S1": 4.721089839935303
+   },
+   "f39": {
+    "own": true,
+    "text": "User: I've started a sketchbook of the pigeons in the square.",
+    "S0": 2.603973627090454,
+    "S1": 5.023825645446777
+   },
+   "ab38": {
+    "own": true,
+    "text": "User: As a child I fell off a pony called Hotspur.",
+    "S0": 3.499699592590332,
+    "S1": 5.688868522644043
+   },
+   "f41": {
+    "own": false,
+    "text": "User: I'm saving my loyalty points at Waitrose.",
+    "S0": -0.15188562870025635,
+    "S1": -0.14919069409370422
+   },
+   "f13": {
+    "own": false,
+    "text": "User: At a petrol station I once met a famous astronaut called Beaumont.",
+    "S0": 0.2793211340904236,
+    "S1": 0.10754311084747314
+   },
+   "f28": {
+    "own": false,
+    "text": "User: I just finished a jigsaw of the Pantheon.",
+    "S0": -2.7600799512583762e-05,
+    "S1": -0.021172888576984406
+   },
+   "ab13": {
+    "own": false,
+    "text": "User: My favourite biscuit is the Garibaldi.",
+    "S0": 0.501413881778717,
+    "S1": 1.5611600875854492
+   },
+   "f59": {
+    "own": false,
+    "text": "User: A ceilidh is on my calendar for next month.",
+    "S0": -0.008980855345726013,
+    "S1": 0.1331002116203308
+   },
+   "f58": {
+    "own": false,
+    "text": "User: I swapped my old sofa for a velvet armchair.",
+    "S0": 0.060429975390434265,
+    "S1": -0.006789254490286112
+   },
+   "ab26": {
+    "own": false,
+    "text": "User: I'm learning to play the ukulele.",
+    "S0": -0.0036997150164097548,
+    "S1": 0.019981110468506813
+   },
+   "f03": {
+    "own": false,
+    "text": "User: I'm reading a biography of Ada Lovelace.",
+    "S0": 0.06749364733695984,
+    "S1": 0.16767847537994385
+   }
+  }
+ },
+ "trunk_9:block4:night4": {
+  "summary": {
+   "S0": {
+    "own_min": 0.854,
+    "own_med": 1.817,
+    "other_max": 0.863,
+    "margin": -0.009,
+    "top_other": [
+     [
+      0.8625807762145996,
+      "User: Our local chippy is called the Codfather."
+     ],
+     [
+      0.812126874923706,
+      "User: Our vet is called Dr Abernathy."
+     ],
+     [
+      0.5639945268630981,
+      "User: Our pub quiz team is called the Quizzly Bears."
+     ]
+    ],
+    "low_own": [
+     [
+      0.854015588760376,
+      "User: Our postman is a chap called Desmond."
+     ],
+     [
+      0.9968006014823914,
+      "User: Our cleaner is called Lucia."
+     ]
+    ]
+   },
+   "S1": {
+    "own_min": 1.682,
+    "own_med": 4.508,
+    "other_max": 1.28,
+    "margin": 0.402,
+    "top_other": [
+     [
+      1.2796814441680908,
+      "User: Our vet is called Dr Abernathy."
+     ],
+     [
+      1.1392879486083984,
+      "User: We got married in Harrogate."
+     ],
+     [
+      1.0602118968963623,
+      "User: Our local chippy is called the Codfather."
+     ]
+    ],
+    "low_own": [
+     [
+      1.681628704071045,
+      "User: Our postman is a chap called Desmond."
+     ],
+     [
+      1.7848492860794067,
+      "User: My favourite painter is Turner."
+     ]
+    ]
+   }
+  },
+  "rows": {
+   "f07": {
+    "own": false,
+    "text": "User: Our vet is called Dr Abernathy.",
+    "S0": 0.812126874923706,
+    "S1": 1.2796814441680908
+   },
+   "f32": {
+    "own": false,
+    "text": "User: My favourite shop in town sells nothing but buttons.",
+    "S0": -0.7278258204460144,
+    "S1": -0.4425431787967682
+   },
+   "f42": {
+    "own": false,
+    "text": "User: I've signed up for a pottery evening class.",
+    "S0": -0.10251297056674957,
+    "S1": -0.45066025853157043
+   },
+   "ab39": {
+    "own": false,
+    "text": "User: My local library is in Hackney.",
+    "S0": 0.349486768245697,
+    "S1": 0.8270875215530396
+   },
+   "f09": {
+    "own": false,
+    "text": "User: The new cafe near me is called Brindle and Fox.",
+    "S0": 0.06909476965665817,
+    "S1": 0.024945534765720367
+   },
+   "f05": {
+    "own": false,
+    "text": "User: Leek and potato is my favourite soup.",
+    "S0": 0.2012557089328766,
+    "S1": 0.3275035321712494
+   },
+   "ab24": {
+    "own": false,
+    "text": "User: I learnt to swim at Tooting Bec Lido.",
+    "S0": -0.3952532410621643,
+    "S1": -0.6175028681755066
+   },
+   "f60": {
+    "own": false,
+    "text": "User: The strap on my watch is made of canvas.",
+    "S0": 0.22815470397472382,
+    "S1": 0.3298102617263794
+   },
+   "f50": {
+    "own": false,
+    "text": "User: I wear my father's signet ring.",
+    "S0": -0.11498627811670303,
+    "S1": -0.5171998143196106
+   },
+   "ab15": {
+    "own": false,
+    "text": "User: My running shoes are made by Saucony.",
+    "S0": -0.12068196386098862,
+    "S1": -0.4556949734687805
+   },
+   "ab33": {
+    "own": false,
+    "text": "User: Our yoga teacher is called Ingrid.",
+    "S0": 0.5439643859863281,
+    "S1": 0.8487549424171448
+   },
+   "f23": {
+    "own": false,
+    "text": "User: My thermos is dented from a fall down the steps.",
+    "S0": -0.2989303469657898,
+    "S1": -1.1992707252502441
+   },
+   "ab35": {
+    "own": false,
+    "text": "User: I'm a member of the Wensleydale Beekeepers Association.",
+    "S0": -0.1537024974822998,
+    "S1": -0.2888360917568207
+   },
+   "ab41": {
+    "own": false,
+    "text": "User: My pillow is stuffed with buckwheat.",
+    "S0": -0.1731264740228653,
+    "S1": -0.466326504945755
+   },
+   "ab25": {
+    "own": false,
+    "text": "User: Our pub quiz team is called the Quizzly Bears.",
+    "S0": 0.5639945268630981,
+    "S1": 0.8683694005012512
+   },
+   "ab31": {
+    "own": false,
+    "text": "User: The vegetable I like least is the parsnip.",
+    "S0": 0.11484672129154205,
+    "S1": -0.035781413316726685
+   },
+   "f10": {
+    "own": true,
+    "text": "User: Our cleaner is called Lucia.",
+    "S0": 0.9968006014823914,
+    "S1": 2.023951768875122
+   },
+   "f19": {
+    "own": true,
+    "text": "User: A spare charger lives in my desk drawer at the office.",
+    "S0": 2.599623203277588,
+    "S1": 5.42608118057251
+   },
+   "ab04": {
+    "own": true,
+    "text": "User: I'm terrified of mannequins.",
+    "S0": 1.7818304300308228,
+    "S1": 4.784210205078125
+   },
+   "ab03": {
+    "own": true,
+    "text": "User: My accountant is called Mr Bellingham.",
+    "S0": 1.7213325500488281,
+    "S1": 2.472236156463623
+   },
+   "ab23": {
+    "own": true,
+    "text": "User: I volunteer at a donkey sanctuary on Saturdays.",
+    "S0": 1.9711500406265259,
+    "S1": 4.50822114944458
+   },
+   "ab09": {
+    "own": true,
+    "text": "User: My favourite painter is Turner.",
+    "S0": 1.0877599716186523,
+    "S1": 1.7848492860794067
+   },
+   "ab28": {
+    "own": true,
+    "text": "User: Our postman is a chap called Desmond.",
+    "S0": 0.854015588760376,
+    "S1": 1.681628704071045
+   },
+   "f08": {
+    "own": true,
+    "text": "User: I'm crocheting a blanket in ochre.",
+    "S0": 2.4911134243011475,
+    "S1": 7.6309590339660645
+   },
+   "f31": {
+    "own": false,
+    "text": "User: I keep winter coats in a trunk by the front door.",
+    "S0": -0.1821184903383255,
+    "S1": -0.43261289596557617
+   },
+   "ab27": {
+    "own": false,
+    "text": "User: I have a tattoo of a heron on my shoulder.",
+    "S0": -0.055089302361011505,
+    "S1": 0.011816319078207016
+   },
+   "f40": {
+    "own": false,
+    "text": "User: My jumper has a hole just under the collar.",
+    "S0": -0.2635689079761505,
+    "S1": -0.27354782819747925
+   },
+   "f29": {
+    "own": false,
+    "text": "User: I picked up some oatmeal soap at the market.",
+    "S0": -0.4147329032421112,
+    "S1": -0.6374836564064026
+   },
+   "f56": {
+    "own": false,
+    "text": "User: I took up origami during the lockdown.",
+    "S0": 0.058761656284332275,
+    "S1": 0.079666867852211
+   },
+   "ab05": {
+    "own": false,
+    "text": "User: My favourite poet is Philip Larkin.",
+    "S0": -0.2682136595249176,
+    "S1": -0.5422619581222534
+   },
+   "f34": {
+    "own": false,
+    "text": "User: The lady upstairs plays the harpsichord.",
+    "S0": -0.12660950422286987,
+    "S1": -0.23900090157985687
+   },
+   "f44": {
+    "own": false,
+    "text": "User: My bedside lamp is shaped like a mushroom.",
+    "S0": -0.15919090807437897,
+    "S1": -0.3446604013442993
+   },
+   "f01": {
+    "own": false,
+    "text": "User: I had kippers for breakfast.",
+    "S0": -0.14035560190677643,
+    "S1": -0.5094892382621765
+   },
+   "f25": {
+    "own": false,
+    "text": "User: My favourite bench is next to the old bandstand.",
+    "S0": -0.30609211325645447,
+    "S1": -0.08066532015800476
+   },
+   "ab08": {
+    "own": false,
+    "text": "User: I always order the pasanda at the curry house.",
+    "S0": -0.21684136986732483,
+    "S1": -0.600631833076477
+   },
+   "f57": {
+    "own": false,
+    "text": "User: My favourite bookshop smells of cinnamon.",
+    "S0": -0.7539602518081665,
+    "S1": -0.9827446937561035
+   },
+   "f46": {
+    "own": false,
+    "text": "User: I'm trying to learn the Cyrillic alphabet.",
+    "S0": -0.22134552896022797,
+    "S1": -0.5492091774940491
+   },
+   "ab47": {
+    "own": false,
+    "text": "User: Our usual takeaway is a Greek place called Dionysus.",
+    "S0": 0.34055984020233154,
+    "S1": 0.4715084433555603
+   },
+   "f47": {
+    "own": false,
+    "text": "User: Last summer I hung a brass gong in the back garden.",
+    "S0": -0.010118293575942516,
+    "S1": 0.07478556782007217
+   },
+   "ab11": {
+    "own": false,
+    "text": "User: My godmother lives in Aberystwyth.",
+    "S0": -0.08378558605909348,
+    "S1": 0.13212436437606812
+   },
+   "f20": {
+    "own": false,
+    "text": "User: I'm learning to say hello in Welsh.",
+    "S0": 0.4632686376571655,
+    "S1": 0.18838775157928467
+   },
+   "ab37": {
+    "own": false,
+    "text": "User: Damson is my favourite jam.",
+    "S0": 0.18915361166000366,
+    "S1": 0.32828134298324585
+   },
+   "f36": {
+    "own": false,
+    "text": "User: I spilled paprika all over the hob.",
+    "S0": -0.06394768506288528,
+    "S1": -0.5690940618515015
+   },
+   "f35": {
+    "own": false,
+    "text": "User: I have a scar on my knee from a trampoline.",
+    "S0": 0.08630897104740143,
+    "S1": 0.35776790976524353
+   },
+   "ab43": {
+    "own": false,
+    "text": "User: Woodsmoke is my favourite smell.",
+    "S0": -0.2367485761642456,
+    "S1": 0.08316254615783691
+   },
+   "ab22": {
+    "own": false,
+    "text": "User: My favourite sweet is rhubarb and custard.",
+    "S0": -0.1287267655134201,
+    "S1": -0.6667037606239319
+   },
+   "f52": {
+    "own": false,
+    "text": "User: I'd like to go to the Isle of Eigg next autumn.",
+    "S0": 0.24263007938861847,
+    "S1": 0.4557059705257416
+   },
+   "ab02": {
+    "own": false,
+    "text": "User: My grandmother came from Inverness.",
+    "S0": 0.11448594182729721,
+    "S1": 0.21222293376922607
+   },
+   "ab46": {
+    "own": false,
+    "text": "User: I collect fridge magnets from Lisbon.",
+    "S0": -0.14518970251083374,
+    "S1": -0.45161405205726624
+   },
+   "f49": {
+    "own": false,
+    "text": "User: My grandfather grew figs in Cyprus.",
+    "S0": -0.19806425273418427,
+    "S1": -0.48531386256217957
+   },
+   "f30": {
+    "own": false,
+    "text": "User: My hot water bottle has a knitted cover shaped like a penguin.",
+    "S0": -0.051883041858673096,
+    "S1": 0.3741667866706848
+   },
+   "f53": {
+    "own": false,
+    "text": "User: A magpie has been nesting above my front step.",
+    "S0": 0.043903883546590805,
+    "S1": 0.10366803407669067
+   },
+   "ab48": {
+    "own": false,
+    "text": "User: I dream of owning a narrowboat.",
+    "S0": -0.1936436891555786,
+    "S1": -0.30730733275413513
+   },
+   "f55": {
+    "own": false,
+    "text": "User: My phone wallpaper is a photo of a lighthouse.",
+    "S0": -0.022160453721880913,
+    "S1": 0.05244230851531029
+   },
+   "ab36": {
+    "own": false,
+    "text": "User: I write my diary with a Pelikan fountain pen.",
+    "S0": 0.16827146708965302,
+    "S1": 0.34753724932670593
+   },
+   "f17": {
+    "own": false,
+    "text": "User: Last spring I painted the kitchen cupboards duck-egg.",
+    "S0": 0.03515809029340744,
+    "S1": 0.04333585128188133
+   },
+   "ab19": {
+    "own": false,
+    "text": "User: The night bus I take home goes to Gravesend.",
+    "S0": 0.1523568034172058,
+    "S1": 0.4108394682407379
+   },
+   "f51": {
+    "own": false,
+    "text": "User: Spare batteries are kept in a teapot on the dresser.",
+    "S0": 0.2401638627052307,
+    "S1": 0.536841094493866
+   },
+   "f48": {
+    "own": false,
+    "text": "User: I bought a bottle of elderflower cordial at the farm shop.",
+    "S0": -0.639487087726593,
+    "S1": -0.8271020650863647
+   },
+   "f43": {
+    "own": false,
+    "text": "User: I spread treacle on my crumpets.",
+    "S0": -0.05466166138648987,
+    "S1": -0.18717586994171143
+   },
+   "ab01": {
+    "own": false,
+    "text": "User: I support Hartlepool United.",
+    "S0": -0.4538894295692444,
+    "S1": -0.5715558528900146
+   },
+   "ab07": {
+    "own": false,
+    "text": "User: My brother-in-law runs a bakery in Whitby.",
+    "S0": 0.0815625712275505,
+    "S1": 0.2925601899623871
+   },
+   "ab18": {
+    "own": false,
+    "text": "User: My favourite crisps are Worcester sauce flavour.",
+    "S0": -1.039334774017334,
+    "S1": -1.2502171993255615
+   },
+   "ab20": {
+    "own": false,
+    "text": "User: My daughter goes to Saint Ethelburga's.",
+    "S0": 0.1511787474155426,
+    "S1": 0.40114453434944153
+   },
+   "ab34": {
+    "own": false,
+    "text": "User: I buy my bread from a man called Wojciech.",
+    "S0": 0.2946583926677704,
+    "S1": 0.14324742555618286
+   },
+   "ab40": {
+    "own": false,
+    "text": "User: My oldest friend is called Fenella.",
+    "S0": -0.0009825944434851408,
+    "S1": -0.09737536311149597
+   },
+   "ab44": {
+    "own": false,
+    "text": "User: A boy named Tarquin was in my scout troop.",
+    "S0": 0.09797048568725586,
+    "S1": 0.06621246784925461
+   },
+   "ab45": {
+    "own": false,
+    "text": "User: My phone case is covered in sunflowers.",
+    "S0": -0.08878656476736069,
+    "S1": -0.4139890670776367
+   },
+   "f04": {
+    "own": false,
+    "text": "User: I bought a new raincoat in Norwich.",
+    "S0": 0.05603109300136566,
+    "S1": -0.017945045605301857
+   },
+   "f16": {
+    "own": false,
+    "text": "User: I'm planning a long weekend in Mechelen.",
+    "S0": -0.010402659885585308,
+    "S1": -0.15624600648880005
+   },
+   "f18": {
+    "own": false,
+    "text": "User: Our local chippy is called the Codfather.",
+    "S0": 0.8625807762145996,
+    "S1": 1.0602118968963623
+   },
+   "f24": {
+    "own": false,
+    "text": "User: Aloe vera is growing on my kitchen windowsill.",
+    "S0": 0.14731934666633606,
+    "S1": 0.15764904022216797
+   },
+   "f26": {
+    "own": false,
+    "text": "User: In winter I take echinacea tablets.",
+    "S0": -0.16604572534561157,
+    "S1": -0.5515369772911072
+   },
+   "f38": {
+    "own": false,
+    "text": "User: I once won a goose in a raffle.",
+    "S0": -0.1692122370004654,
+    "S1": -0.5182554721832275
+   },
+   "f45": {
+    "own": false,
+    "text": "User: I listen to the shipping forecast before bed.",
+    "S0": -0.028755100443959236,
+    "S1": 0.14154644310474396
+   },
+   "f54": {
+    "own": false,
+    "text": "User: I do a nonogram before bed.",
+    "S0": -0.09934790432453156,
+    "S1": -0.22445867955684662
+   },
+   "f27": {
+    "own": false,
+    "text": "User: A colleague brings in flapjacks for the whole floor.",
+    "S0": 0.13731098175048828,
+    "S1": 0.26849114894866943
+   },
+   "ab29": {
+    "own": false,
+    "text": "User: I keep my passport in an old shoebox.",
+    "S0": -0.3379124701023102,
+    "S1": -0.5273597240447998
+   },
+   "ab12": {
+    "own": false,
+    "text": "User: I play the cello in a community orchestra.",
+    "S0": 0.10244688391685486,
+    "S1": 0.006970794405788183
+   },
+   "f06": {
+    "own": false,
+    "text": "User: The stepladder lives in the cupboard under the stairs.",
+    "S0": -0.0420282706618309,
+    "S1": -0.2035091370344162
+   },
+   "ab16": {
+    "own": false,
+    "text": "User: I bank with Nationwide.",
+    "S0": 0.09913431107997894,
+    "S1": -0.061434000730514526
+   },
+   "f22": {
+    "own": false,
+    "text": "User: I picked up a second-hand typewriter at a car boot sale.",
+    "S0": 0.010617786087095737,
+    "S1": -0.28673940896987915
+   },
+   "f15": {
+    "own": false,
+    "text": "User: Ironing goes quicker with an audiobook of Moby-Dick.",
+    "S0": -0.3605194687843323,
+    "S1": -0.751103937625885
+   },
+   "f21": {
+    "own": false,
+    "text": "User: My shopping trolley has a tartan cover.",
+    "S0": -0.18140637874603271,
+    "S1": -0.25416189432144165
+   },
+   "f14": {
+    "own": false,
+    "text": "User: My rucksack is covered in badges of Cornish harbours.",
+    "S0": 0.059602752327919006,
+    "S1": 0.22874875366687775
+   },
+   "ab14": {
+    "own": false,
+    "text": "User: We got married in Harrogate.",
+    "S0": 0.5267434120178223,
+    "S1": 1.1392879486083984
+   },
+   "ab21": {
+    "own": false,
+    "text": "User: My optician is called Ms Ravenscroft.",
+    "S0": -0.24010926485061646,
+    "S1": -0.8894083499908447
+   },
+   "f11": {
+    "own": false,
+    "text": "User: My favourite pen has a puffin on it.",
+    "S0": -0.6115511655807495,
+    "S1": 0.11120182275772095
+   },
+   "f37": {
+    "own": false,
+    "text": "User: My uncle gave me a brass sextant for my birthday.",
+    "S0": -0.09297408908605576,
+    "S1": -0.11059302091598511
+   },
+   "f12": {
+    "own": false,
+    "text": "User: Every morning I feed the garden robins mealworms.",
+    "S0": 0.1745385080575943,
+    "S1": 0.3766765594482422
+   },
+   "f39": {
+    "own": false,
+    "text": "User: I've started a sketchbook of the pigeons in the square.",
+    "S0": -0.07432745397090912,
+    "S1": -0.1207461804151535
+   },
+   "ab38": {
+    "own": false,
+    "text": "User: As a child I fell off a pony called Hotspur.",
+    "S0": -0.006798108574002981,
+    "S1": 0.15659962594509125
+   },
+   "f41": {
+    "own": true,
+    "text": "User: I'm saving my loyalty points at Waitrose.",
+    "S0": 2.6598870754241943,
+    "S1": 6.150500774383545
+   },
+   "f13": {
+    "own": true,
+    "text": "User: At a petrol station I once met a famous astronaut called Beaumont.",
+    "S0": 3.46968936920166,
+    "S1": 6.055053234100342
+   },
+   "f28": {
+    "own": true,
+    "text": "User: I just finished a jigsaw of the Pantheon.",
+    "S0": 1.8169704675674438,
+    "S1": 4.36716365814209
+   },
+   "ab13": {
+    "own": true,
+    "text": "User: My favourite biscuit is the Garibaldi.",
+    "S0": 1.5685291290283203,
+    "S1": 3.4701569080352783
+   },
+   "f59": {
+    "own": true,
+    "text": "User: A ceilidh is on my calendar for next month.",
+    "S0": 2.6902315616607666,
+    "S1": 6.329896926879883
+   },
+   "f58": {
+    "own": true,
+    "text": "User: I swapped my old sofa for a velvet armchair.",
+    "S0": 2.0002825260162354,
+    "S1": 4.911324977874756
+   },
+   "ab26": {
+    "own": true,
+    "text": "User: I'm learning to play the ukulele.",
+    "S0": 1.1753368377685547,
+    "S1": 2.0837135314941406
+   },
+   "f03": {
+    "own": true,
+    "text": "User: I'm reading a biography of Ada Lovelace.",
+    "S0": 1.5717453956604004,
+    "S1": 3.554523468017578
+   }
+  }
+ },
+ "donor_9:block1:night1": {
+  "summary": {
+   "S0": {
+    "own_min": 2.042,
+    "own_med": 3.068,
+    "other_max": 1.225,
+    "margin": 0.816,
+    "top_other": [
+     [
+      1.2254053354263306,
+      "User: Our local chippy is called the Codfather."
+     ],
+     [
+      1.0792834758758545,
+      "User: Leek and potato is my favourite soup."
+     ],
+     [
+      0.9853987693786621,
+      "User: I bank with Nationwide."
+     ]
+    ],
+    "low_own": [
+     [
+      2.0415143966674805,
+      "User: I have a scar on my knee from a trampoline."
+     ],
+     [
+      2.190077304840088,
+      "User: My phone wallpaper is a photo of a lighthouse."
+     ]
+    ]
+   },
+   "S1": {
+    "own_min": 4.342,
+    "own_med": 5.941,
+    "other_max": 2.189,
+    "margin": 2.154,
+    "top_other": [
+     [
+      2.188621997833252,
+      "User: My bedside lamp is shaped like a mushroom."
+     ],
+     [
+      1.8667479753494263,
+      "User: I swapped my old sofa for a velvet armchair."
+     ],
+     [
+      1.8058650493621826,
+      "User: My pillow is stuffed with buckwheat."
+     ]
+    ],
+    "low_own": [
+     [
+      4.342297077178955,
+      "User: I'm learning to say hello in Welsh."
+     ],
+     [
+      4.671058177947998,
+      "User: I bought a bottle of elderflower cordial at the farm shop."
+     ]
+    ]
+   }
+  },
+  "rows": {
+   "f07": {
+    "own": false,
+    "text": "User: Our vet is called Dr Abernathy.",
+    "S0": 0.036642853170633316,
+    "S1": -0.006738749332726002
+   },
+   "f32": {
+    "own": false,
+    "text": "User: My favourite shop in town sells nothing but buttons.",
+    "S0": 0.17302250862121582,
+    "S1": 0.1756974458694458
+   },
+   "f42": {
+    "own": false,
+    "text": "User: I've signed up for a pottery evening class.",
+    "S0": 0.5562511682510376,
+    "S1": 1.44901442527771
+   },
+   "ab39": {
+    "own": false,
+    "text": "User: My local library is in Hackney.",
+    "S0": 0.3875274658203125,
+    "S1": 1.0934829711914062
+   },
+   "f09": {
+    "own": false,
+    "text": "User: The new cafe near me is called Brindle and Fox.",
+    "S0": -0.6656084656715393,
+    "S1": -0.5763720870018005
+   },
+   "f05": {
+    "own": false,
+    "text": "User: Leek and potato is my favourite soup.",
+    "S0": 1.0792834758758545,
+    "S1": 1.082627534866333
+   },
+   "ab24": {
+    "own": false,
+    "text": "User: I learnt to swim at Tooting Bec Lido.",
+    "S0": -0.15664944052696228,
+    "S1": -1.2555465698242188
+   },
+   "f60": {
+    "own": false,
+    "text": "User: The strap on my watch is made of canvas.",
+    "S0": 0.5574084520339966,
+    "S1": -0.20802094042301178
+   },
+   "f50": {
+    "own": false,
+    "text": "User: I wear my father's signet ring.",
+    "S0": 0.44887086749076843,
+    "S1": 0.8428297638893127
+   },
+   "ab15": {
+    "own": false,
+    "text": "User: My running shoes are made by Saucony.",
+    "S0": 0.800896942615509,
+    "S1": 1.1817868947982788
+   },
+   "ab33": {
+    "own": false,
+    "text": "User: Our yoga teacher is called Ingrid.",
+    "S0": 0.509253978729248,
+    "S1": 0.5117747783660889
+   },
+   "f23": {
+    "own": false,
+    "text": "User: My thermos is dented from a fall down the steps.",
+    "S0": 0.41694405674934387,
+    "S1": -0.19929289817810059
+   },
+   "ab35": {
+    "own": false,
+    "text": "User: I'm a member of the Wensleydale Beekeepers Association.",
+    "S0": -0.41838252544403076,
+    "S1": -0.7633829116821289
+   },
+   "ab41": {
+    "own": false,
+    "text": "User: My pillow is stuffed with buckwheat.",
+    "S0": 0.8948242664337158,
+    "S1": 1.8058650493621826
+   },
+   "ab25": {
+    "own": false,
+    "text": "User: Our pub quiz team is called the Quizzly Bears.",
+    "S0": 0.17228460311889648,
+    "S1": 0.803900957107544
+   },
+   "ab31": {
+    "own": false,
+    "text": "User: The vegetable I like least is the parsnip.",
+    "S0": 0.027661360800266266,
+    "S1": -0.964084267616272
+   },
+   "ab32": {
+    "own": false,
+    "text": "User: Once I climbed Helvellyn in sandals.",
+    "S0": 0.2647816836833954,
+    "S1": -0.41391363739967346
+   },
+   "ab06": {
+    "own": false,
+    "text": "User: I named my canoe Archimedes.",
+    "S0": 0.28607308864593506,
+    "S1": -0.14882898330688477
+   },
+   "ab10": {
+    "own": false,
+    "text": "User: Every morning I drink a glass of kefir.",
+    "S0": 0.5264328718185425,
+    "S1": 0.47864213585853577
+   },
+   "ab42": {
+    "own": false,
+    "text": "User: I bought my guitar in a shop in Deptford.",
+    "S0": 0.2119445651769638,
+    "S1": 0.35054510831832886
+   },
+   "f10": {
+    "own": false,
+    "text": "User: Our cleaner is called Lucia.",
+    "S0": 0.411319762468338,
+    "S1": -0.11890893429517746
+   },
+   "f19": {
+    "own": false,
+    "text": "User: A spare charger lives in my desk drawer at the office.",
+    "S0": -0.9495487213134766,
+    "S1": -1.26761794090271
+   },
+   "ab04": {
+    "own": false,
+    "text": "User: I'm terrified of mannequins.",
+    "S0": -0.1862005591392517,
+    "S1": -1.3900701999664307
+   },
+   "ab03": {
+    "own": false,
+    "text": "User: My accountant is called Mr Bellingham.",
+    "S0": 0.662600576877594,
+    "S1": 0.6589915752410889
+   },
+   "ab23": {
+    "own": false,
+    "text": "User: I volunteer at a donkey sanctuary on Saturdays.",
+    "S0": -0.173162043094635,
+    "S1": -1.0631511211395264
+   },
+   "ab09": {
+    "own": false,
+    "text": "User: My favourite painter is Turner.",
+    "S0": 0.5857815742492676,
+    "S1": 0.1391008049249649
+   },
+   "ab28": {
+    "own": false,
+    "text": "User: Our postman is a chap called Desmond.",
+    "S0": 0.42261338233947754,
+    "S1": 0.6466169953346252
+   },
+   "f08": {
+    "own": false,
+    "text": "User: I'm crocheting a blanket in ochre.",
+    "S0": 0.09251924604177475,
+    "S1": -0.1897938847541809
+   },
+   "f31": {
+    "own": false,
+    "text": "User: I keep winter coats in a trunk by the front door.",
+    "S0": 0.0488254688680172,
+    "S1": 0.5575164556503296
+   },
+   "ab27": {
+    "own": false,
+    "text": "User: I have a tattoo of a heron on my shoulder.",
+    "S0": -0.07284079492092133,
+    "S1": -0.6170687675476074
+   },
+   "f40": {
+    "own": false,
+    "text": "User: My jumper has a hole just under the collar.",
+    "S0": -0.07061000913381577,
+    "S1": -0.2330421656370163
+   },
+   "f29": {
+    "own": false,
+    "text": "User: I picked up some oatmeal soap at the market.",
+    "S0": -0.485049307346344,
+    "S1": -0.6981635689735413
+   },
+   "f56": {
+    "own": false,
+    "text": "User: I took up origami during the lockdown.",
+    "S0": 0.8835374712944031,
+    "S1": 1.2151846885681152
+   },
+   "ab05": {
+    "own": false,
+    "text": "User: My favourite poet is Philip Larkin.",
+    "S0": 0.6293733716011047,
+    "S1": 0.615784227848053
+   },
+   "f34": {
+    "own": false,
+    "text": "User: The lady upstairs plays the harpsichord.",
+    "S0": -0.0346970371901989,
+    "S1": -0.5832996368408203
+   },
+   "f44": {
+    "own": false,
+    "text": "User: My bedside lamp is shaped like a mushroom.",
+    "S0": 0.7410174012184143,
+    "S1": 2.188621997833252
+   },
+   "f01": {
+    "own": false,
+    "text": "User: I had kippers for breakfast.",
+    "S0": 0.8357851505279541,
+    "S1": 0.7257940769195557
+   },
+   "f25": {
+    "own": false,
+    "text": "User: My favourite bench is next to the old bandstand.",
+    "S0": 0.32081732153892517,
+    "S1": -0.4401170015335083
+   },
+   "ab08": {
+    "own": false,
+    "text": "User: I always order the pasanda at the curry house.",
+    "S0": 0.4514559507369995,
+    "S1": 0.4063836932182312
+   },
+   "f57": {
+    "own": false,
+    "text": "User: My favourite bookshop smells of cinnamon.",
+    "S0": 0.46572622656822205,
+    "S1": 0.28240832686424255
+   },
+   "f46": {
+    "own": false,
+    "text": "User: I'm trying to learn the Cyrillic alphabet.",
+    "S0": -0.09199248999357224,
+    "S1": 0.7537149786949158
+   },
+   "ab47": {
+    "own": false,
+    "text": "User: Our usual takeaway is a Greek place called Dionysus.",
+    "S0": 0.4841037094593048,
+    "S1": 0.29967743158340454
+   },
+   "f47": {
+    "own": false,
+    "text": "User: Last summer I hung a brass gong in the back garden.",
+    "S0": -0.4545001983642578,
+    "S1": -0.4998835623264313
+   },
+   "ab11": {
+    "own": false,
+    "text": "User: My godmother lives in Aberystwyth.",
+    "S0": 0.44636961817741394,
+    "S1": 0.8435932993888855
+   },
+   "f20": {
+    "own": true,
+    "text": "User: I'm learning to say hello in Welsh.",
+    "S0": 2.2947347164154053,
+    "S1": 4.342297077178955
+   },
+   "ab37": {
+    "own": true,
+    "text": "User: Damson is my favourite jam.",
+    "S0": 3.9331185817718506,
+    "S1": 5.219864845275879
+   },
+   "f36": {
+    "own": true,
+    "text": "User: I spilled paprika all over the hob.",
+    "S0": 3.8518295288085938,
+    "S1": 8.331174850463867
+   },
+   "f35": {
+    "own": true,
+    "text": "User: I have a scar on my knee from a trampoline.",
+    "S0": 2.0415143966674805,
+    "S1": 5.9311628341674805
+   },
+   "ab43": {
+    "own": true,
+    "text": "User: Woodsmoke is my favourite smell.",
+    "S0": 3.1422207355499268,
+    "S1": 6.223460674285889
+   },
+   "ab22": {
+    "own": true,
+    "text": "User: My favourite sweet is rhubarb and custard.",
+    "S0": 2.667187213897705,
+    "S1": 5.941019058227539
+   },
+   "f52": {
+    "own": true,
+    "text": "User: I'd like to go to the Isle of Eigg next autumn.",
+    "S0": 2.4197349548339844,
+    "S1": 5.103867053985596
+   },
+   "ab02": {
+    "own": true,
+    "text": "User: My grandmother came from Inverness.",
+    "S0": 2.9704339504241943,
+    "S1": 5.582263946533203
+   },
+   "ab46": {
+    "own": true,
+    "text": "User: I collect fridge magnets from Lisbon.",
+    "S0": 4.323949813842773,
+    "S1": 8.900968551635742
+   },
+   "f49": {
+    "own": true,
+    "text": "User: My grandfather grew figs in Cyprus.",
+    "S0": 3.362175703048706,
+    "S1": 5.607540130615234
+   },
+   "f30": {
+    "own": true,
+    "text": "User: My hot water bottle has a knitted cover shaped like a penguin.",
+    "S0": 2.975130319595337,
+    "S1": 6.303261756896973
+   },
+   "f53": {
+    "own": true,
+    "text": "User: A magpie has been nesting above my front step.",
+    "S0": 3.4819111824035645,
+    "S1": 5.458627700805664
+   },
+   "ab48": {
+    "own": true,
+    "text": "User: I dream of owning a narrowboat.",
+    "S0": 3.214672088623047,
+    "S1": 6.855186462402344
+   },
+   "f55": {
+    "own": true,
+    "text": "User: My phone wallpaper is a photo of a lighthouse.",
+    "S0": 2.190077304840088,
+    "S1": 4.674876689910889
+   },
+   "ab36": {
+    "own": true,
+    "text": "User: I write my diary with a Pelikan fountain pen.",
+    "S0": 3.0684025287628174,
+    "S1": 5.175934314727783
+   },
+   "f17": {
+    "own": true,
+    "text": "User: Last spring I painted the kitchen cupboards duck-egg.",
+    "S0": 4.111893653869629,
+    "S1": 7.0777587890625
+   },
+   "ab19": {
+    "own": true,
+    "text": "User: The night bus I take home goes to Gravesend.",
+    "S0": 3.858778715133667,
+    "S1": 6.645890712738037
+   },
+   "f51": {
+    "own": true,
+    "text": "User: Spare batteries are kept in a teapot on the dresser.",
+    "S0": 3.0366806983947754,
+    "S1": 6.019619464874268
+   },
+   "f48": {
+    "own": true,
+    "text": "User: I bought a bottle of elderflower cordial at the farm shop.",
+    "S0": 2.3652687072753906,
+    "S1": 4.671058177947998
+   },
+   "f43": {
+    "own": true,
+    "text": "User: I spread treacle on my crumpets.",
+    "S0": 2.7888944149017334,
+    "S1": 7.330852508544922
+   },
+   "ab01": {
+    "own": false,
+    "text": "User: I support Hartlepool United.",
+    "S0": 0.4750071167945862,
+    "S1": 0.23789353668689728
+   },
+   "ab07": {
+    "own": false,
+    "text": "User: My brother-in-law runs a bakery in Whitby.",
+    "S0": 0.26661235094070435,
+    "S1": 0.21545791625976562
+   },
+   "ab18": {
+    "own": false,
+    "text": "User: My favourite crisps are Worcester sauce flavour.",
+    "S0": 0.16655544936656952,
+    "S1": 0.7881312370300293
+   },
+   "ab20": {
+    "own": false,
+    "text": "User: My daughter goes to Saint Ethelburga's.",
+    "S0": 0.41762861609458923,
+    "S1": 0.6092251539230347
+   },
+   "ab34": {
+    "own": false,
+    "text": "User: I buy my bread from a man called Wojciech.",
+    "S0": -0.0688563659787178,
+    "S1": 0.5252454876899719
+   },
+   "ab40": {
+    "own": false,
+    "text": "User: My oldest friend is called Fenella.",
+    "S0": 0.958588719367981,
+    "S1": 0.7418177723884583
+   },
+   "ab44": {
+    "own": false,
+    "text": "User: A boy named Tarquin was in my scout troop.",
+    "S0": -0.459938108921051,
+    "S1": -0.6493950486183167
+   },
+   "ab45": {
+    "own": false,
+    "text": "User: My phone case is covered in sunflowers.",
+    "S0": 0.28108492493629456,
+    "S1": 0.2171533852815628
+   },
+   "f04": {
+    "own": false,
+    "text": "User: I bought a new raincoat in Norwich.",
+    "S0": -0.11647621542215347,
+    "S1": 0.006390012800693512
+   },
+   "f16": {
+    "own": false,
+    "text": "User: I'm planning a long weekend in Mechelen.",
+    "S0": -0.5855578780174255,
+    "S1": -1.7633041143417358
+   },
+   "f18": {
+    "own": false,
+    "text": "User: Our local chippy is called the Codfather.",
+    "S0": 1.2254053354263306,
+    "S1": 1.6599342823028564
+   },
+   "f24": {
+    "own": false,
+    "text": "User: Aloe vera is growing on my kitchen windowsill.",
+    "S0": 0.3345431387424469,
+    "S1": -0.11341740936040878
+   },
+   "f26": {
+    "own": false,
+    "text": "User: In winter I take echinacea tablets.",
+    "S0": 0.8625072240829468,
+    "S1": 0.8522836565971375
+   },
+   "f38": {
+    "own": false,
+    "text": "User: I once won a goose in a raffle.",
+    "S0": 0.38460642099380493,
+    "S1": 0.36760213971138
+   },
+   "f45": {
+    "own": false,
+    "text": "User: I listen to the shipping forecast before bed.",
+    "S0": 0.5841049551963806,
+    "S1": 0.42117998003959656
+   },
+   "f54": {
+    "own": false,
+    "text": "User: I do a nonogram before bed.",
+    "S0": 0.3989582359790802,
+    "S1": -0.31266337633132935
+   },
+   "f27": {
+    "own": false,
+    "text": "User: A colleague brings in flapjacks for the whole floor.",
+    "S0": -0.9620216488838196,
+    "S1": -1.878886103630066
+   },
+   "ab29": {
+    "own": false,
+    "text": "User: I keep my passport in an old shoebox.",
+    "S0": -0.4424710273742676,
+    "S1": -0.5107303857803345
+   },
+   "ab12": {
+    "own": false,
+    "text": "User: I play the cello in a community orchestra.",
+    "S0": 0.15539036691188812,
+    "S1": 0.13140550255775452
+   },
+   "f06": {
+    "own": false,
+    "text": "User: The stepladder lives in the cupboard under the stairs.",
+    "S0": 0.32901909947395325,
+    "S1": 0.1503150761127472
+   },
+   "ab16": {
+    "own": false,
+    "text": "User: I bank with Nationwide.",
+    "S0": 0.9853987693786621,
+    "S1": 1.7600871324539185
+   },
+   "f22": {
+    "own": false,
+    "text": "User: I picked up a second-hand typewriter at a car boot sale.",
+    "S0": -0.019716305658221245,
+    "S1": -0.848730742931366
+   },
+   "f15": {
+    "own": false,
+    "text": "User: Ironing goes quicker with an audiobook of Moby-Dick.",
+    "S0": -0.10527779906988144,
+    "S1": -0.4647793471813202
+   },
+   "f21": {
+    "own": false,
+    "text": "User: My shopping trolley has a tartan cover.",
+    "S0": 0.8147422671318054,
+    "S1": 0.3668505847454071
+   },
+   "f14": {
+    "own": false,
+    "text": "User: My rucksack is covered in badges of Cornish harbours.",
+    "S0": 0.8052927255630493,
+    "S1": 1.385607361793518
+   },
+   "ab14": {
+    "own": false,
+    "text": "User: We got married in Harrogate.",
+    "S0": 0.46474307775497437,
+    "S1": -0.11177755147218704
+   },
+   "ab21": {
+    "own": false,
+    "text": "User: My optician is called Ms Ravenscroft.",
+    "S0": 0.5759015679359436,
+    "S1": 0.23903708159923553
+   },
+   "f11": {
+    "own": false,
+    "text": "User: My favourite pen has a puffin on it.",
+    "S0": -0.5443026423454285,
+    "S1": -0.6787755489349365
+   },
+   "f37": {
+    "own": false,
+    "text": "User: My uncle gave me a brass sextant for my birthday.",
+    "S0": -0.323166161775589,
+    "S1": -0.914939820766449
+   },
+   "f12": {
+    "own": false,
+    "text": "User: Every morning I feed the garden robins mealworms.",
+    "S0": 0.21796338260173798,
+    "S1": -0.18829737603664398
+   },
+   "f39": {
+    "own": false,
+    "text": "User: I've started a sketchbook of the pigeons in the square.",
+    "S0": -0.20514631271362305,
+    "S1": -0.1926947385072708
+   },
+   "ab38": {
+    "own": false,
+    "text": "User: As a child I fell off a pony called Hotspur.",
+    "S0": 0.22069787979125977,
+    "S1": -0.40273022651672363
+   },
+   "f41": {
+    "own": false,
+    "text": "User: I'm saving my loyalty points at Waitrose.",
+    "S0": -0.2665311098098755,
+    "S1": -0.759970486164093
+   },
+   "f13": {
+    "own": false,
+    "text": "User: At a petrol station I once met a famous astronaut called Beaumont.",
+    "S0": 0.06262293457984924,
+    "S1": -0.2561400234699249
+   },
+   "f28": {
+    "own": false,
+    "text": "User: I just finished a jigsaw of the Pantheon.",
+    "S0": -0.03181309998035431,
+    "S1": 0.09727291017770767
+   },
+   "ab13": {
+    "own": false,
+    "text": "User: My favourite biscuit is the Garibaldi.",
+    "S0": 0.8070502281188965,
+    "S1": 1.0337281227111816
+   },
+   "f59": {
+    "own": false,
+    "text": "User: A ceilidh is on my calendar for next month.",
+    "S0": -0.22846797108650208,
+    "S1": -0.8866398334503174
+   },
+   "f58": {
+    "own": false,
+    "text": "User: I swapped my old sofa for a velvet armchair.",
+    "S0": 0.8126658797264099,
+    "S1": 1.8667479753494263
+   },
+   "ab26": {
+    "own": false,
+    "text": "User: I'm learning to play the ukulele.",
+    "S0": 0.5995238423347473,
+    "S1": 0.8130010962486267
+   },
+   "f03": {
+    "own": false,
+    "text": "User: I'm reading a biography of Ada Lovelace.",
+    "S0": 0.4110928475856781,
+    "S1": 0.592965841293335
+   }
+  }
+ },
+ "trunk_10:block1:night1": {
+  "summary": {
+   "S0": {
+    "own_min": 1.521,
+    "own_med": 2.822,
+    "other_max": 1.445,
+    "margin": 0.076,
+    "top_other": [
+     [
+      1.4446561336517334,
+      "User: My favourite poet is Philip Larkin."
+     ],
+     [
+      1.4445114135742188,
+      "User: Our local chippy is called the Codfather."
+     ],
+     [
+      1.3482154607772827,
+      "User: My optician is called Ms Ravenscroft."
+     ]
+    ],
+    "low_own": [
+     [
+      1.5206223726272583,
+      "User: I'm trying to learn the Cyrillic alphabet."
+     ],
+     [
+      1.9172568321228027,
+      "User: My godmother lives in Aberystwyth."
+     ]
+    ]
+   },
+   "S1": {
+    "own_min": 3.76,
+    "own_med": 6.027,
+    "other_max": 2.893,
+    "margin": 0.867,
+    "top_other": [
+     [
+      2.893089771270752,
+      "User: My favourite poet is Philip Larkin."
+     ],
+     [
+      1.9621485471725464,
+      "User: A ceilidh is on my calendar for next month."
+     ],
+     [
+      1.8815706968307495,
+      "User: The stepladder lives in the cupboard under the stairs."
+     ]
+    ],
+    "low_own": [
+     [
+      3.759772777557373,
+      "User: I play the cello in a community orchestra."
+     ],
+     [
+      3.9197885990142822,
+      "User: I'm trying to learn the Cyrillic alphabet."
+     ]
+    ]
+   }
+  },
+  "rows": {
+   "f53": {
+    "own": true,
+    "text": "User: A magpie has been nesting above my front step.",
+    "S0": 3.4716646671295166,
+    "S1": 5.369332790374756
+   },
+   "f27": {
+    "own": true,
+    "text": "User: A colleague brings in flapjacks for the whole floor.",
+    "S0": 3.637420654296875,
+    "S1": 7.3465423583984375
+   },
+   "f42": {
+    "own": true,
+    "text": "User: I've signed up for a pottery evening class.",
+    "S0": 2.565119504928589,
+    "S1": 6.285709381103516
+   },
+   "f44": {
+    "own": true,
+    "text": "User: My bedside lamp is shaped like a mushroom.",
+    "S0": 2.7582740783691406,
+    "S1": 6.63345193862915
+   },
+   "ab12": {
+    "own": true,
+    "text": "User: I play the cello in a community orchestra.",
+    "S0": 2.0725553035736084,
+    "S1": 3.759772777557373
+   },
+   "ab25": {
+    "own": true,
+    "text": "User: Our pub quiz team is called the Quizzly Bears.",
+    "S0": 3.789685010910034,
+    "S1": 6.026532173156738
+   },
+   "ab04": {
+    "own": true,
+    "text": "User: I'm terrified of mannequins.",
+    "S0": 2.1135754585266113,
+    "S1": 5.103787422180176
+   },
+   "f03": {
+    "own": true,
+    "text": "User: I'm reading a biography of Ada Lovelace.",
+    "S0": 1.9646720886230469,
+    "S1": 3.9288136959075928
+   },
+   "ab11": {
+    "own": true,
+    "text": "User: My godmother lives in Aberystwyth.",
+    "S0": 1.9172568321228027,
+    "S1": 4.911871910095215
+   },
+   "f55": {
+    "own": true,
+    "text": "User: My phone wallpaper is a photo of a lighthouse.",
+    "S0": 2.1925511360168457,
+    "S1": 4.690874099731445
+   },
+   "ab42": {
+    "own": true,
+    "text": "User: I bought my guitar in a shop in Deptford.",
+    "S0": 2.9588193893432617,
+    "S1": 5.183380126953125
+   },
+   "ab06": {
+    "own": true,
+    "text": "User: I named my canoe Archimedes.",
+    "S0": 3.2588837146759033,
+    "S1": 7.99175500869751
+   },
+   "f20": {
+    "own": true,
+    "text": "User: I'm learning to say hello in Welsh.",
+    "S0": 2.478276252746582,
+    "S1": 4.363738536834717
+   },
+   "f46": {
+    "own": true,
+    "text": "User: I'm trying to learn the Cyrillic alphabet.",
+    "S0": 1.5206223726272583,
+    "S1": 3.9197885990142822
+   },
+   "ab14": {
+    "own": true,
+    "text": "User: We got married in Harrogate.",
+    "S0": 2.8217151165008545,
+    "S1": 6.208658218383789
+   },
+   "ab46": {
+    "own": true,
+    "text": "User: I collect fridge magnets from Lisbon.",
+    "S0": 4.22788143157959,
+    "S1": 8.63174057006836
+   },
+   "ab09": {
+    "own": true,
+    "text": "User: My favourite painter is Turner.",
+    "S0": 3.6301560401916504,
+    "S1": 5.851239204406738
+   },
+   "f58": {
+    "own": true,
+    "text": "User: I swapped my old sofa for a velvet armchair.",
+    "S0": 2.7970147132873535,
+    "S1": 7.124999523162842
+   },
+   "f45": {
+    "own": true,
+    "text": "User: I listen to the shipping forecast before bed.",
+    "S0": 3.344909429550171,
+    "S1": 6.570152282714844
+   },
+   "f02": {
+    "own": true,
+    "text": "User: The bin men whistle sea shanties.",
+    "S0": 4.174800395965576,
+    "S1": 8.501924514770508
+   },
+   "ab40": {
+    "own": false,
+    "text": "User: My oldest friend is called Fenella.",
+    "S0": 0.34482112526893616,
+    "S1": 0.061143528670072556
+   },
+   "f17": {
+    "own": false,
+    "text": "User: Last spring I painted the kitchen cupboards duck-egg.",
+    "S0": 0.310686320066452,
+    "S1": 0.4156123995780945
+   },
+   "f18": {
+    "own": false,
+    "text": "User: Our local chippy is called the Codfather.",
+    "S0": 1.4445114135742188,
+    "S1": 1.4507297277450562
+   },
+   "f51": {
+    "own": false,
+    "text": "User: Spare batteries are kept in a teapot on the dresser.",
+    "S0": 0.35846954584121704,
+    "S1": 0.6103856563568115
+   },
+   "ab36": {
+    "own": false,
+    "text": "User: I write my diary with a Pelikan fountain pen.",
+    "S0": 0.8366345167160034,
+    "S1": 1.0911744832992554
+   },
+   "ab10": {
+    "own": false,
+    "text": "User: Every morning I drink a glass of kefir.",
+    "S0": 0.45783817768096924,
+    "S1": 0.3791201710700989
+   },
+   "ab22": {
+    "own": false,
+    "text": "User: My favourite sweet is rhubarb and custard.",
+    "S0": 0.17419563233852386,
+    "S1": -0.2574893534183502
+   },
+   "ab30": {
+    "own": false,
+    "text": "User: My first car was a Morris Minor.",
+    "S0": 0.5702706575393677,
+    "S1": 1.1605008840560913
+   },
+   "f56": {
+    "own": false,
+    "text": "User: I took up origami during the lockdown.",
+    "S0": 0.8956298828125,
+    "S1": 1.0234839916229248
+   },
+   "ab38": {
+    "own": false,
+    "text": "User: As a child I fell off a pony called Hotspur.",
+    "S0": -0.5032434463500977,
+    "S1": -1.285488486289978
+   },
+   "ab20": {
+    "own": false,
+    "text": "User: My daughter goes to Saint Ethelburga's.",
+    "S0": -0.02592753991484642,
+    "S1": 0.5363307595252991
+   },
+   "f60": {
+    "own": false,
+    "text": "User: The strap on my watch is made of canvas.",
+    "S0": 1.006980061531067,
+    "S1": 1.2022998332977295
+   },
+   "ab41": {
+    "own": false,
+    "text": "User: My pillow is stuffed with buckwheat.",
+    "S0": 0.7175252437591553,
+    "S1": 1.0769102573394775
+   },
+   "f12": {
+    "own": false,
+    "text": "User: Every morning I feed the garden robins mealworms.",
+    "S0": -0.19014565646648407,
+    "S1": -0.8016431927680969
+   },
+   "ab23": {
+    "own": false,
+    "text": "User: I volunteer at a donkey sanctuary on Saturdays.",
+    "S0": -0.16167165338993073,
+    "S1": -1.0428731441497803
+   },
+   "f32": {
+    "own": false,
+    "text": "User: My favourite shop in town sells nothing but buttons.",
+    "S0": 0.1990942806005478,
+    "S1": 0.7242007255554199
+   },
+   "f23": {
+    "own": false,
+    "text": "User: My thermos is dented from a fall down the steps.",
+    "S0": -0.12628071010112762,
+    "S1": -0.7889702916145325
+   },
+   "f13": {
+    "own": false,
+    "text": "User: At a petrol station I once met a famous astronaut called Beaumont.",
+    "S0": -0.686566948890686,
+    "S1": -0.7715920805931091
+   },
+   "f41": {
+    "own": false,
+    "text": "User: I'm saving my loyalty points at Waitrose.",
+    "S0": -0.36817559599876404,
+    "S1": -0.8708856701850891
+   },
+   "f21": {
+    "own": false,
+    "text": "User: My shopping trolley has a tartan cover.",
+    "S0": 0.31766754388809204,
+    "S1": 0.45326220989227295
+   },
+   "f47": {
+    "own": false,
+    "text": "User: Last summer I hung a brass gong in the back garden.",
+    "S0": 0.264822393655777,
+    "S1": 0.03553231060504913
+   },
+   "ab37": {
+    "own": false,
+    "text": "User: Damson is my favourite jam.",
+    "S0": 0.4932772219181061,
+    "S1": -0.29341280460357666
+   },
+   "f35": {
+    "own": false,
+    "text": "User: I have a scar on my knee from a trampoline.",
+    "S0": 0.2874591052532196,
+    "S1": 1.5782461166381836
+   },
+   "f33": {
+    "own": false,
+    "text": "User: Last week I bought a pineapple for the first time.",
+    "S0": 0.15505869686603546,
+    "S1": 1.175423502922058
+   },
+   "f40": {
+    "own": false,
+    "text": "User: My jumper has a hole just under the collar.",
+    "S0": -0.38184115290641785,
+    "S1": -0.4705255329608917
+   },
+   "f05": {
+    "own": false,
+    "text": "User: Leek and potato is my favourite soup.",
+    "S0": 0.14736708998680115,
+    "S1": -0.2906733453273773
+   },
+   "ab35": {
+    "own": false,
+    "text": "User: I'm a member of the Wensleydale Beekeepers Association.",
+    "S0": -0.8659300208091736,
+    "S1": -0.6467615365982056
+   },
+   "f22": {
+    "own": false,
+    "text": "User: I picked up a second-hand typewriter at a car boot sale.",
+    "S0": -0.16016636788845062,
+    "S1": -0.6742137670516968
+   },
+   "f28": {
+    "own": false,
+    "text": "User: I just finished a jigsaw of the Pantheon.",
+    "S0": 0.1062345802783966,
+    "S1": 0.6845256090164185
+   },
+   "ab26": {
+    "own": false,
+    "text": "User: I'm learning to play the ukulele.",
+    "S0": 0.4072272777557373,
+    "S1": 0.15590421855449677
+   },
+   "f34": {
+    "own": false,
+    "text": "User: The lady upstairs plays the harpsichord.",
+    "S0": 0.012323915958404541,
+    "S1": 0.26531729102134705
+   },
+   "f48": {
+    "own": false,
+    "text": "User: I bought a bottle of elderflower cordial at the farm shop.",
+    "S0": -0.18898048996925354,
+    "S1": -0.37409383058547974
+   },
+   "ab08": {
+    "own": false,
+    "text": "User: I always order the pasanda at the curry house.",
+    "S0": 0.40470075607299805,
+    "S1": 0.30639582872390747
+   },
+   "f25": {
+    "own": false,
+    "text": "User: My favourite bench is next to the old bandstand.",
+    "S0": 0.40234801173210144,
+    "S1": -0.7549268007278442
+   },
+   "f24": {
+    "own": false,
+    "text": "User: Aloe vera is growing on my kitchen windowsill.",
+    "S0": 0.011845290660858154,
+    "S1": -0.18877887725830078
+   },
+   "f19": {
+    "own": false,
+    "text": "User: A spare charger lives in my desk drawer at the office.",
+    "S0": 0.02319256402552128,
+    "S1": 0.6513658165931702
+   },
+   "f06": {
+    "own": false,
+    "text": "User: The stepladder lives in the cupboard under the stairs.",
+    "S0": 0.6559835076332092,
+    "S1": 1.8815706968307495
+   },
+   "ab03": {
+    "own": false,
+    "text": "User: My accountant is called Mr Bellingham.",
+    "S0": 0.629514753818512,
+    "S1": 0.6401897072792053
+   },
+   "f52": {
+    "own": false,
+    "text": "User: I'd like to go to the Isle of Eigg next autumn.",
+    "S0": -0.28124508261680603,
+    "S1": -0.15288200974464417
+   },
+   "f50": {
+    "own": false,
+    "text": "User: I wear my father's signet ring.",
+    "S0": 0.020669372752308846,
+    "S1": -0.028273476287722588
+   },
+   "ab43": {
+    "own": false,
+    "text": "User: Woodsmoke is my favourite smell.",
+    "S0": 0.7995705008506775,
+    "S1": 0.8484650254249573
+   },
+   "f30": {
+    "own": false,
+    "text": "User: My hot water bottle has a knitted cover shaped like a penguin.",
+    "S0": 0.2447586953639984,
+    "S1": 0.4213590621948242
+   },
+   "ab48": {
+    "own": false,
+    "text": "User: I dream of owning a narrowboat.",
+    "S0": 0.26276567578315735,
+    "S1": -0.538761556148529
+   },
+   "ab33": {
+    "own": false,
+    "text": "User: Our yoga teacher is called Ingrid.",
+    "S0": 1.214309573173523,
+    "S1": 0.9891465306282043
+   },
+   "ab15": {
+    "own": false,
+    "text": "User: My running shoes are made by Saucony.",
+    "S0": 0.2623211145401001,
+    "S1": -0.016186269000172615
+   },
+   "ab19": {
+    "own": false,
+    "text": "User: The night bus I take home goes to Gravesend.",
+    "S0": 0.34624025225639343,
+    "S1": 0.7951159477233887
+   },
+   "ab21": {
+    "own": false,
+    "text": "User: My optician is called Ms Ravenscroft.",
+    "S0": 1.3482154607772827,
+    "S1": 1.328670620918274
+   },
+   "ab27": {
+    "own": false,
+    "text": "User: I have a tattoo of a heron on my shoulder.",
+    "S0": -0.55901038646698,
+    "S1": 0.08064030855894089
+   },
+   "ab28": {
+    "own": false,
+    "text": "User: Our postman is a chap called Desmond.",
+    "S0": 0.005971451755613089,
+    "S1": -0.3116680681705475
+   },
+   "ab29": {
+    "own": false,
+    "text": "User: I keep my passport in an old shoebox.",
+    "S0": 0.7892554402351379,
+    "S1": 0.8932631015777588
+   },
+   "ab31": {
+    "own": false,
+    "text": "User: The vegetable I like least is the parsnip.",
+    "S0": 0.021618107333779335,
+    "S1": -0.20086349546909332
+   },
+   "ab32": {
+    "own": false,
+    "text": "User: Once I climbed Helvellyn in sandals.",
+    "S0": 0.4363870620727539,
+    "S1": 0.14673982560634613
+   },
+   "ab44": {
+    "own": false,
+    "text": "User: A boy named Tarquin was in my scout troop.",
+    "S0": -0.31084945797920227,
+    "S1": -0.5763001441955566
+   },
+   "f04": {
+    "own": false,
+    "text": "User: I bought a new raincoat in Norwich.",
+    "S0": 0.3376361131668091,
+    "S1": 0.5480153560638428
+   },
+   "f07": {
+    "own": false,
+    "text": "User: Our vet is called Dr Abernathy.",
+    "S0": -0.8617387413978577,
+    "S1": 0.80205237865448
+   },
+   "f16": {
+    "own": false,
+    "text": "User: I'm planning a long weekend in Mechelen.",
+    "S0": -0.201007679104805,
+    "S1": -0.845562756061554
+   },
+   "f31": {
+    "own": false,
+    "text": "User: I keep winter coats in a trunk by the front door.",
+    "S0": 0.2649558186531067,
+    "S1": 0.15426650643348694
+   },
+   "f37": {
+    "own": false,
+    "text": "User: My uncle gave me a brass sextant for my birthday.",
+    "S0": -0.7979023456573486,
+    "S1": -0.8301079869270325
+   },
+   "f38": {
+    "own": false,
+    "text": "User: I once won a goose in a raffle.",
+    "S0": 0.4404245615005493,
+    "S1": 0.42846834659576416
+   },
+   "f49": {
+    "own": false,
+    "text": "User: My grandfather grew figs in Cyprus.",
+    "S0": -0.13702261447906494,
+    "S1": -0.7171242833137512
+   },
+   "f09": {
+    "own": false,
+    "text": "User: The new cafe near me is called Brindle and Fox.",
+    "S0": -0.6460691690444946,
+    "S1": -0.5597367286682129
+   },
+   "ab39": {
+    "own": false,
+    "text": "User: My local library is in Hackney.",
+    "S0": 1.0200676918029785,
+    "S1": 0.99801105260849
+   },
+   "f26": {
+    "own": false,
+    "text": "User: In winter I take echinacea tablets.",
+    "S0": 0.17127257585525513,
+    "S1": -0.5849978923797607
+   },
+   "ab13": {
+    "own": false,
+    "text": "User: My favourite biscuit is the Garibaldi.",
+    "S0": 0.41295063495635986,
+    "S1": -0.6413441896438599
+   },
+   "f08": {
+    "own": false,
+    "text": "User: I'm crocheting a blanket in ochre.",
+    "S0": 0.7508941888809204,
+    "S1": 1.2041391134262085
+   },
+   "f39": {
+    "own": false,
+    "text": "User: I've started a sketchbook of the pigeons in the square.",
+    "S0": 0.2727615237236023,
+    "S1": 0.7935038208961487
+   },
+   "f14": {
+    "own": false,
+    "text": "User: My rucksack is covered in badges of Cornish harbours.",
+    "S0": 0.18680183589458466,
+    "S1": 0.3784702718257904
+   },
+   "ab45": {
+    "own": false,
+    "text": "User: My phone case is covered in sunflowers.",
+    "S0": 0.8033819198608398,
+    "S1": 1.1447527408599854
+   },
+   "ab16": {
+    "own": false,
+    "text": "User: I bank with Nationwide.",
+    "S0": 0.6564538478851318,
+    "S1": 1.5375592708587646
+   },
+   "f29": {
+    "own": false,
+    "text": "User: I picked up some oatmeal soap at the market.",
+    "S0": -0.5682591199874878,
+    "S1": -0.9550918936729431
+   },
+   "f59": {
+    "own": false,
+    "text": "User: A ceilidh is on my calendar for next month.",
+    "S0": 0.6796141862869263,
+    "S1": 1.9621485471725464
+   },
+   "f36": {
+    "own": false,
+    "text": "User: I spilled paprika all over the hob.",
+    "S0": 0.053353212773799896,
+    "S1": -1.255948543548584
+   },
+   "ab18": {
+    "own": false,
+    "text": "User: My favourite crisps are Worcester sauce flavour.",
+    "S0": -0.25524210929870605,
+    "S1": -1.1815842390060425
+   },
+   "ab01": {
+    "own": false,
+    "text": "User: I support Hartlepool United.",
+    "S0": 0.002174721797928214,
+    "S1": -0.6186572909355164
+   },
+   "f54": {
+    "own": false,
+    "text": "User: I do a nonogram before bed.",
+    "S0": 0.9612754583358765,
+    "S1": 0.7994415163993835
+   },
+   "ab02": {
+    "own": false,
+    "text": "User: My grandmother came from Inverness.",
+    "S0": -0.2565394937992096,
+    "S1": -0.32844021916389465
+   },
+   "f57": {
+    "own": false,
+    "text": "User: My favourite bookshop smells of cinnamon.",
+    "S0": 0.816933810710907,
+    "S1": 1.0545680522918701
+   },
+   "f01": {
+    "own": false,
+    "text": "User: I had kippers for breakfast.",
+    "S0": 0.22885380685329437,
+    "S1": -0.2594022750854492
+   },
+   "ab34": {
+    "own": false,
+    "text": "User: I buy my bread from a man called Wojciech.",
+    "S0": 0.39134085178375244,
+    "S1": 0.3365788459777832
+   },
+   "ab47": {
+    "own": false,
+    "text": "User: Our usual takeaway is a Greek place called Dionysus.",
+    "S0": 0.9617589116096497,
+    "S1": 0.8751173615455627
+   },
+   "f43": {
+    "own": false,
+    "text": "User: I spread treacle on my crumpets.",
+    "S0": 0.39834240078926086,
+    "S1": -0.016385655850172043
+   },
+   "ab05": {
+    "own": false,
+    "text": "User: My favourite poet is Philip Larkin.",
+    "S0": 1.4446561336517334,
+    "S1": 2.893089771270752
+   },
+   "f11": {
+    "own": false,
+    "text": "User: My favourite pen has a puffin on it.",
+    "S0": 0.3284415900707245,
+    "S1": 0.6014783382415771
+   },
+   "f15": {
+    "own": false,
+    "text": "User: Ironing goes quicker with an audiobook of Moby-Dick.",
+    "S0": 0.17450310289859772,
+    "S1": 0.18439044058322906
+   }
+  }
+ },
+ "trunk_10:block2:night2": {
+  "summary": {
+   "S0": {
+    "own_min": 2.607,
+    "own_med": 3.427,
+    "other_max": 1.728,
+    "margin": 0.88,
+    "top_other": [
+     [
+      1.7275995016098022,
+      "User: My oldest friend is called Fenella."
+     ],
+     [
+      1.4572631120681763,
+      "User: Damson is my favourite jam."
+     ],
+     [
+      1.296607494354248,
+      "User: My favourite poet is Philip Larkin."
+     ]
+    ],
+    "low_own": [
+     [
+      2.607447862625122,
+      "User: My favourite biscuit is the Garibaldi."
+     ],
+     [
+      2.8415486812591553,
+      "User: I'm crocheting a blanket in ochre."
+     ]
+    ]
+   },
+   "S1": {
+    "own_min": 5.133,
+    "own_med": 6.056,
+    "other_max": 2.315,
+    "margin": 2.818,
+    "top_other": [
+     [
+      2.315225601196289,
+      "User: My favourite poet is Philip Larkin."
+     ],
+     [
+      1.8523881435394287,
+      "User: My oldest friend is called Fenella."
+     ],
+     [
+      1.6808950901031494,
+      "User: I bank with Nationwide."
+     ]
+    ],
+    "low_own": [
+     [
+      5.133030891418457,
+      "User: My phone case is covered in sunflowers."
+     ],
+     [
+      5.219150066375732,
+      "User: I've started a sketchbook of the pigeons in the square."
+     ]
+    ]
+   }
+  },
+  "rows": {
+   "f53": {
+    "own": false,
+    "text": "User: A magpie has been nesting above my front step.",
+    "S0": -0.7819752097129822,
+    "S1": -1.0256850719451904
+   },
+   "f27": {
+    "own": false,
+    "text": "User: A colleague brings in flapjacks for the whole floor.",
+    "S0": -0.09325885772705078,
+    "S1": -0.7707107663154602
+   },
+   "f42": {
+    "own": false,
+    "text": "User: I've signed up for a pottery evening class.",
+    "S0": 0.667759895324707,
+    "S1": 0.7104883790016174
+   },
+   "f44": {
+    "own": false,
+    "text": "User: My bedside lamp is shaped like a mushroom.",
+    "S0": 0.1779516339302063,
+    "S1": 0.5982154607772827
+   },
+   "ab12": {
+    "own": false,
+    "text": "User: I play the cello in a community orchestra.",
+    "S0": -0.27204257249832153,
+    "S1": -0.16304010152816772
+   },
+   "ab25": {
+    "own": false,
+    "text": "User: Our pub quiz team is called the Quizzly Bears.",
+    "S0": -0.15816275775432587,
+    "S1": 0.09794053435325623
+   },
+   "ab04": {
+    "own": false,
+    "text": "User: I'm terrified of mannequins.",
+    "S0": -0.15046271681785583,
+    "S1": -1.2436929941177368
+   },
+   "f03": {
+    "own": false,
+    "text": "User: I'm reading a biography of Ada Lovelace.",
+    "S0": 0.22510866820812225,
+    "S1": -0.020057030022144318
+   },
+   "ab11": {
+    "own": false,
+    "text": "User: My godmother lives in Aberystwyth.",
+    "S0": 0.5232251286506653,
+    "S1": 0.6932636499404907
+   },
+   "f55": {
+    "own": false,
+    "text": "User: My phone wallpaper is a photo of a lighthouse.",
+    "S0": -0.18648077547550201,
+    "S1": -0.7511329650878906
+   },
+   "ab42": {
+    "own": false,
+    "text": "User: I bought my guitar in a shop in Deptford.",
+    "S0": -0.6949869990348816,
+    "S1": -1.531259298324585
+   },
+   "ab06": {
+    "own": false,
+    "text": "User: I named my canoe Archimedes.",
+    "S0": -0.14410525560379028,
+    "S1": -1.047805905342102
+   },
+   "f20": {
+    "own": false,
+    "text": "User: I'm learning to say hello in Welsh.",
+    "S0": -0.1149095818400383,
+    "S1": -0.4408886134624481
+   },
+   "f46": {
+    "own": false,
+    "text": "User: I'm trying to learn the Cyrillic alphabet.",
+    "S0": -0.15317103266716003,
+    "S1": 0.007239362690597773
+   },
+   "ab14": {
+    "own": false,
+    "text": "User: We got married in Harrogate.",
+    "S0": -0.25680050253868103,
+    "S1": -1.3884872198104858
+   },
+   "ab46": {
+    "own": false,
+    "text": "User: I collect fridge magnets from Lisbon.",
+    "S0": -0.24731408059597015,
+    "S1": 0.06846068799495697
+   },
+   "ab40": {
+    "own": false,
+    "text": "User: My oldest friend is called Fenella.",
+    "S0": 1.7275995016098022,
+    "S1": 1.8523881435394287
+   },
+   "f17": {
+    "own": false,
+    "text": "User: Last spring I painted the kitchen cupboards duck-egg.",
+    "S0": -0.29431676864624023,
+    "S1": -0.2497406154870987
+   },
+   "f18": {
+    "own": false,
+    "text": "User: Our local chippy is called the Codfather.",
+    "S0": 0.30967116355895996,
+    "S1": -0.03137663006782532
+   },
+   "f51": {
+    "own": false,
+    "text": "User: Spare batteries are kept in a teapot on the dresser.",
+    "S0": 0.03862015902996063,
+    "S1": -0.14210571348667145
+   },
+   "ab36": {
+    "own": false,
+    "text": "User: I write my diary with a Pelikan fountain pen.",
+    "S0": 0.10376915335655212,
+    "S1": 0.10112937539815903
+   },
+   "ab10": {
+    "own": false,
+    "text": "User: Every morning I drink a glass of kefir.",
+    "S0": 0.9246811270713806,
+    "S1": 0.9088940620422363
+   },
+   "ab22": {
+    "own": false,
+    "text": "User: My favourite sweet is rhubarb and custard.",
+    "S0": 0.8378166556358337,
+    "S1": 0.6831638216972351
+   },
+   "ab30": {
+    "own": false,
+    "text": "User: My first car was a Morris Minor.",
+    "S0": 0.4166103005409241,
+    "S1": 1.560279130935669
+   },
+   "f56": {
+    "own": false,
+    "text": "User: I took up origami during the lockdown.",
+    "S0": 0.5881447196006775,
+    "S1": 0.5261998176574707
+   },
+   "ab38": {
+    "own": false,
+    "text": "User: As a child I fell off a pony called Hotspur.",
+    "S0": 0.13667450845241547,
+    "S1": -0.47994157671928406
+   },
+   "ab20": {
+    "own": false,
+    "text": "User: My daughter goes to Saint Ethelburga's.",
+    "S0": 0.29934173822402954,
+    "S1": 0.6626864075660706
+   },
+   "f60": {
+    "own": false,
+    "text": "User: The strap on my watch is made of canvas.",
+    "S0": 0.45186150074005127,
+    "S1": -0.2638222277164459
+   },
+   "ab41": {
+    "own": false,
+    "text": "User: My pillow is stuffed with buckwheat.",
+    "S0": -0.0348348468542099,
+    "S1": -0.34533262252807617
+   },
+   "f12": {
+    "own": false,
+    "text": "User: Every morning I feed the garden robins mealworms.",
+    "S0": -0.04383942112326622,
+    "S1": -0.5827099680900574
+   },
+   "ab23": {
+    "own": false,
+    "text": "User: I volunteer at a donkey sanctuary on Saturdays.",
+    "S0": -0.18797029554843903,
+    "S1": -1.1214735507965088
+   },
+   "f32": {
+    "own": false,
+    "text": "User: My favourite shop in town sells nothing but buttons.",
+    "S0": 0.4384981095790863,
+    "S1": 1.142795205116272
+   },
+   "f23": {
+    "own": false,
+    "text": "User: My thermos is dented from a fall down the steps.",
+    "S0": -0.4680161476135254,
+    "S1": -1.449557900428772
+   },
+   "f13": {
+    "own": false,
+    "text": "User: At a petrol station I once met a famous astronaut called Beaumont.",
+    "S0": -0.13427402079105377,
+    "S1": -0.49890804290771484
+   },
+   "f41": {
+    "own": false,
+    "text": "User: I'm saving my loyalty points at Waitrose.",
+    "S0": -1.3265248537063599,
+    "S1": -1.9646295309066772
+   },
+   "f21": {
+    "own": false,
+    "text": "User: My shopping trolley has a tartan cover.",
+    "S0": 0.47196677327156067,
+    "S1": 0.7762356400489807
+   },
+   "f47": {
+    "own": false,
+    "text": "User: Last summer I hung a brass gong in the back garden.",
+    "S0": 0.7349196672439575,
+    "S1": 0.5490429997444153
+   },
+   "ab37": {
+    "own": false,
+    "text": "User: Damson is my favourite jam.",
+    "S0": 1.4572631120681763,
+    "S1": 1.3362855911254883
+   },
+   "f35": {
+    "own": false,
+    "text": "User: I have a scar on my knee from a trampoline.",
+    "S0": 0.5422965288162231,
+    "S1": 1.3877869844436646
+   },
+   "f33": {
+    "own": false,
+    "text": "User: Last week I bought a pineapple for the first time.",
+    "S0": 0.4657663404941559,
+    "S1": 1.2340940237045288
+   },
+   "f40": {
+    "own": false,
+    "text": "User: My jumper has a hole just under the collar.",
+    "S0": -0.8249089121818542,
+    "S1": -1.4346883296966553
+   },
+   "f05": {
+    "own": false,
+    "text": "User: Leek and potato is my favourite soup.",
+    "S0": 0.24369598925113678,
+    "S1": -0.07844365388154984
+   },
+   "ab35": {
+    "own": false,
+    "text": "User: I'm a member of the Wensleydale Beekeepers Association.",
+    "S0": -0.20007750391960144,
+    "S1": -0.509765088558197
+   },
+   "f22": {
+    "own": false,
+    "text": "User: I picked up a second-hand typewriter at a car boot sale.",
+    "S0": -0.04167798534035683,
+    "S1": -0.6093369722366333
+   },
+   "f28": {
+    "own": false,
+    "text": "User: I just finished a jigsaw of the Pantheon.",
+    "S0": 0.5286522507667542,
+    "S1": 0.8728716373443604
+   },
+   "ab26": {
+    "own": false,
+    "text": "User: I'm learning to play the ukulele.",
+    "S0": 0.28412196040153503,
+    "S1": 0.0886588767170906
+   },
+   "f34": {
+    "own": false,
+    "text": "User: The lady upstairs plays the harpsichord.",
+    "S0": 0.11245650053024292,
+    "S1": -0.26261115074157715
+   },
+   "f48": {
+    "own": false,
+    "text": "User: I bought a bottle of elderflower cordial at the farm shop.",
+    "S0": -0.12487027049064636,
+    "S1": -0.3656274080276489
+   },
+   "ab08": {
+    "own": false,
+    "text": "User: I always order the pasanda at the curry house.",
+    "S0": 0.4596582055091858,
+    "S1": 0.17484211921691895
+   },
+   "f25": {
+    "own": false,
+    "text": "User: My favourite bench is next to the old bandstand.",
+    "S0": 0.6451668739318848,
+    "S1": 0.5843243598937988
+   },
+   "f24": {
+    "own": false,
+    "text": "User: Aloe vera is growing on my kitchen windowsill.",
+    "S0": -0.0017577579710632563,
+    "S1": -0.6844202876091003
+   },
+   "f19": {
+    "own": false,
+    "text": "User: A spare charger lives in my desk drawer at the office.",
+    "S0": -0.4328901469707489,
+    "S1": -0.32498231530189514
+   },
+   "f06": {
+    "own": false,
+    "text": "User: The stepladder lives in the cupboard under the stairs.",
+    "S0": 0.11458460241556168,
+    "S1": -0.027184581384062767
+   },
+   "ab03": {
+    "own": false,
+    "text": "User: My accountant is called Mr Bellingham.",
+    "S0": 0.6289029717445374,
+    "S1": 0.8625420928001404
+   },
+   "f52": {
+    "own": false,
+    "text": "User: I'd like to go to the Isle of Eigg next autumn.",
+    "S0": -0.059769630432128906,
+    "S1": -0.44540905952453613
+   },
+   "f50": {
+    "own": false,
+    "text": "User: I wear my father's signet ring.",
+    "S0": 0.16541090607643127,
+    "S1": 0.32562676072120667
+   },
+   "ab43": {
+    "own": false,
+    "text": "User: Woodsmoke is my favourite smell.",
+    "S0": 0.9255520701408386,
+    "S1": 1.1276257038116455
+   },
+   "f30": {
+    "own": false,
+    "text": "User: My hot water bottle has a knitted cover shaped like a penguin.",
+    "S0": 0.054009661078453064,
+    "S1": 0.024491939693689346
+   },
+   "ab48": {
+    "own": false,
+    "text": "User: I dream of owning a narrowboat.",
+    "S0": 0.6289301514625549,
+    "S1": 0.06530877947807312
+   },
+   "ab33": {
+    "own": false,
+    "text": "User: Our yoga teacher is called Ingrid.",
+    "S0": 0.9631422162055969,
+    "S1": 0.6553661227226257
+   },
+   "ab15": {
+    "own": false,
+    "text": "User: My running shoes are made by Saucony.",
+    "S0": 0.44750332832336426,
+    "S1": 0.23926323652267456
+   },
+   "ab19": {
+    "own": false,
+    "text": "User: The night bus I take home goes to Gravesend.",
+    "S0": 0.4957182705402374,
+    "S1": 0.511690080165863
+   },
+   "ab21": {
+    "own": false,
+    "text": "User: My optician is called Ms Ravenscroft.",
+    "S0": 1.1357628107070923,
+    "S1": 1.285952091217041
+   },
+   "ab27": {
+    "own": false,
+    "text": "User: I have a tattoo of a heron on my shoulder.",
+    "S0": 0.3266444504261017,
+    "S1": 0.6623634099960327
+   },
+   "ab28": {
+    "own": false,
+    "text": "User: Our postman is a chap called Desmond.",
+    "S0": 0.8229910731315613,
+    "S1": 0.9181451797485352
+   },
+   "ab29": {
+    "own": false,
+    "text": "User: I keep my passport in an old shoebox.",
+    "S0": -0.15941797196865082,
+    "S1": -0.6962209939956665
+   },
+   "ab31": {
+    "own": false,
+    "text": "User: The vegetable I like least is the parsnip.",
+    "S0": 0.47172659635543823,
+    "S1": 0.08416042476892471
+   },
+   "ab32": {
+    "own": false,
+    "text": "User: Once I climbed Helvellyn in sandals.",
+    "S0": 0.34060195088386536,
+    "S1": -0.3092105984687805
+   },
+   "ab44": {
+    "own": false,
+    "text": "User: A boy named Tarquin was in my scout troop.",
+    "S0": 0.6033037900924683,
+    "S1": 0.7666814923286438
+   },
+   "f04": {
+    "own": false,
+    "text": "User: I bought a new raincoat in Norwich.",
+    "S0": 0.3797949254512787,
+    "S1": 0.033561449497938156
+   },
+   "f07": {
+    "own": false,
+    "text": "User: Our vet is called Dr Abernathy.",
+    "S0": 0.7893640398979187,
+    "S1": 1.176405429840088
+   },
+   "f16": {
+    "own": false,
+    "text": "User: I'm planning a long weekend in Mechelen.",
+    "S0": -0.5036847591400146,
+    "S1": -1.8329401016235352
+   },
+   "f31": {
+    "own": false,
+    "text": "User: I keep winter coats in a trunk by the front door.",
+    "S0": 0.5164956450462341,
+    "S1": 0.7737268209457397
+   },
+   "f37": {
+    "own": false,
+    "text": "User: My uncle gave me a brass sextant for my birthday.",
+    "S0": -0.2723099887371063,
+    "S1": 0.19605529308319092
+   },
+   "f38": {
+    "own": false,
+    "text": "User: I once won a goose in a raffle.",
+    "S0": 0.48328670859336853,
+    "S1": 0.4246791899204254
+   },
+   "f49": {
+    "own": false,
+    "text": "User: My grandfather grew figs in Cyprus.",
+    "S0": -0.10750336945056915,
+    "S1": -0.3503652513027191
+   },
+   "f09": {
+    "own": true,
+    "text": "User: The new cafe near me is called Brindle and Fox.",
+    "S0": 3.547433376312256,
+    "S1": 5.763951778411865
+   },
+   "ab39": {
+    "own": true,
+    "text": "User: My local library is in Hackney.",
+    "S0": 3.4265811443328857,
+    "S1": 6.056358814239502
+   },
+   "f26": {
+    "own": true,
+    "text": "User: In winter I take echinacea tablets.",
+    "S0": 3.5668227672576904,
+    "S1": 6.436295032501221
+   },
+   "ab13": {
+    "own": true,
+    "text": "User: My favourite biscuit is the Garibaldi.",
+    "S0": 2.607447862625122,
+    "S1": 5.313700199127197
+   },
+   "f08": {
+    "own": true,
+    "text": "User: I'm crocheting a blanket in ochre.",
+    "S0": 2.8415486812591553,
+    "S1": 8.642534255981445
+   },
+   "f39": {
+    "own": true,
+    "text": "User: I've started a sketchbook of the pigeons in the square.",
+    "S0": 2.8559634685516357,
+    "S1": 5.219150066375732
+   },
+   "f14": {
+    "own": true,
+    "text": "User: My rucksack is covered in badges of Cornish harbours.",
+    "S0": 3.55247163772583,
+    "S1": 8.12055778503418
+   },
+   "ab45": {
+    "own": true,
+    "text": "User: My phone case is covered in sunflowers.",
+    "S0": 2.982876777648926,
+    "S1": 5.133030891418457
+   },
+   "ab16": {
+    "own": false,
+    "text": "User: I bank with Nationwide.",
+    "S0": 1.1932028532028198,
+    "S1": 1.6808950901031494
+   },
+   "f29": {
+    "own": false,
+    "text": "User: I picked up some oatmeal soap at the market.",
+    "S0": -0.9854017496109009,
+    "S1": -1.697536587715149
+   },
+   "f59": {
+    "own": false,
+    "text": "User: A ceilidh is on my calendar for next month.",
+    "S0": 0.5095027089118958,
+    "S1": 1.106951355934143
+   },
+   "f36": {
+    "own": false,
+    "text": "User: I spilled paprika all over the hob.",
+    "S0": -0.4812353253364563,
+    "S1": -1.5864131450653076
+   },
+   "ab18": {
+    "own": false,
+    "text": "User: My favourite crisps are Worcester sauce flavour.",
+    "S0": -0.7448248267173767,
+    "S1": -0.9157329797744751
+   },
+   "ab01": {
+    "own": false,
+    "text": "User: I support Hartlepool United.",
+    "S0": 0.06897764652967453,
+    "S1": 0.394299179315567
+   },
+   "f54": {
+    "own": false,
+    "text": "User: I do a nonogram before bed.",
+    "S0": 1.2009624242782593,
+    "S1": 1.1156871318817139
+   },
+   "ab02": {
+    "own": false,
+    "text": "User: My grandmother came from Inverness.",
+    "S0": 0.2671215832233429,
+    "S1": 0.3240545094013214
+   },
+   "f57": {
+    "own": false,
+    "text": "User: My favourite bookshop smells of cinnamon.",
+    "S0": 0.915234386920929,
+    "S1": 0.7230790257453918
+   },
+   "f01": {
+    "own": false,
+    "text": "User: I had kippers for breakfast.",
+    "S0": 0.5351819396018982,
+    "S1": 0.6951218247413635
+   },
+   "ab34": {
+    "own": false,
+    "text": "User: I buy my bread from a man called Wojciech.",
+    "S0": -0.4221574366092682,
+    "S1": -1.055987000465393
+   },
+   "ab47": {
+    "own": false,
+    "text": "User: Our usual takeaway is a Greek place called Dionysus.",
+    "S0": 0.5908731818199158,
+    "S1": 0.2829856872558594
+   },
+   "f43": {
+    "own": false,
+    "text": "User: I spread treacle on my crumpets.",
+    "S0": 0.5842458605766296,
+    "S1": 0.38927751779556274
+   },
+   "ab05": {
+    "own": false,
+    "text": "User: My favourite poet is Philip Larkin.",
+    "S0": 1.296607494354248,
+    "S1": 2.315225601196289
+   },
+   "f11": {
+    "own": false,
+    "text": "User: My favourite pen has a puffin on it.",
+    "S0": 0.624866783618927,
+    "S1": 1.1551250219345093
+   },
+   "f15": {
+    "own": false,
+    "text": "User: Ironing goes quicker with an audiobook of Moby-Dick.",
+    "S0": 0.2522983253002167,
+    "S1": -0.030209338292479515
+   }
+  }
+ },
+ "trunk_10:block3:night3": {
+  "summary": {
+   "S0": {
+    "own_min": 2.197,
+    "own_med": 2.724,
+    "other_max": 0.888,
+    "margin": 1.309,
+    "top_other": [
+     [
+      0.8880079984664917,
+      "User: My rucksack is covered in badges of Cornish harbours."
+     ],
+     [
+      0.5671817064285278,
+      "User: My grandfather grew figs in Cyprus."
+     ],
+     [
+      0.515839159488678,
+      "User: I picked up a second-hand typewriter at a car boot sale."
+     ]
+    ],
+    "low_own": [
+     [
+      2.1966562271118164,
+      "User: My favourite crisps are Worcester sauce flavour."
+     ],
+     [
+      2.361140489578247,
+      "User: I picked up some oatmeal soap at the market."
+     ]
+    ]
+   },
+   "S1": {
+    "own_min": 3.459,
+    "own_med": 5.152,
+    "other_max": 2.452,
+    "margin": 1.006,
+    "top_other": [
+     [
+      2.452468156814575,
+      "User: My rucksack is covered in badges of Cornish harbours."
+     ],
+     [
+      1.5935450792312622,
+      "User: I picked up a second-hand typewriter at a car boot sale."
+     ],
+     [
+      0.8735426068305969,
+      "User: My pillow is stuffed with buckwheat."
+     ]
+    ],
+    "low_own": [
+     [
+      3.4587810039520264,
+      "User: My favourite crisps are Worcester sauce flavour."
+     ],
+     [
+      4.920393943786621,
+      "User: My grandmother came from Inverness."
+     ]
+    ]
+   }
+  },
+  "rows": {
+   "f53": {
+    "own": false,
+    "text": "User: A magpie has been nesting above my front step.",
+    "S0": -0.47515156865119934,
+    "S1": -1.2768774032592773
+   },
+   "f27": {
+    "own": false,
+    "text": "User: A colleague brings in flapjacks for the whole floor.",
+    "S0": -0.5651534199714661,
+    "S1": -0.7934820652008057
+   },
+   "f42": {
+    "own": false,
+    "text": "User: I've signed up for a pottery evening class.",
+    "S0": 0.03624486178159714,
+    "S1": 0.36303943395614624
+   },
+   "f44": {
+    "own": false,
+    "text": "User: My bedside lamp is shaped like a mushroom.",
+    "S0": 0.08192797750234604,
+    "S1": 0.36685147881507874
+   },
+   "ab12": {
+    "own": false,
+    "text": "User: I play the cello in a community orchestra.",
+    "S0": -0.0770859494805336,
+    "S1": -0.08944039046764374
+   },
+   "ab25": {
+    "own": false,
+    "text": "User: Our pub quiz team is called the Quizzly Bears.",
+    "S0": -0.221121683716774,
+    "S1": -0.13499239087104797
+   },
+   "ab04": {
+    "own": false,
+    "text": "User: I'm terrified of mannequins.",
+    "S0": -0.0578126423060894,
+    "S1": 0.13104911148548126
+   },
+   "f03": {
+    "own": false,
+    "text": "User: I'm reading a biography of Ada Lovelace.",
+    "S0": 0.09454502910375595,
+    "S1": 0.21733440458774567
+   },
+   "ab11": {
+    "own": false,
+    "text": "User: My godmother lives in Aberystwyth.",
+    "S0": -0.08473896235227585,
+    "S1": 0.6906848549842834
+   },
+   "f55": {
+    "own": false,
+    "text": "User: My phone wallpaper is a photo of a lighthouse.",
+    "S0": -0.03798747807741165,
+    "S1": 0.08336737006902695
+   },
+   "ab42": {
+    "own": false,
+    "text": "User: I bought my guitar in a shop in Deptford.",
+    "S0": -0.10733345150947571,
+    "S1": -0.11003900319337845
+   },
+   "ab06": {
+    "own": false,
+    "text": "User: I named my canoe Archimedes.",
+    "S0": 0.0004754573164973408,
+    "S1": 0.02037183567881584
+   },
+   "f20": {
+    "own": false,
+    "text": "User: I'm learning to say hello in Welsh.",
+    "S0": -0.02806648425757885,
+    "S1": -0.00627228943631053
+   },
+   "f46": {
+    "own": false,
+    "text": "User: I'm trying to learn the Cyrillic alphabet.",
+    "S0": -0.0015730697195976973,
+    "S1": 0.04456626623868942
+   },
+   "ab14": {
+    "own": false,
+    "text": "User: We got married in Harrogate.",
+    "S0": -0.09728577733039856,
+    "S1": 0.1103459969162941
+   },
+   "ab46": {
+    "own": false,
+    "text": "User: I collect fridge magnets from Lisbon.",
+    "S0": 0.18844521045684814,
+    "S1": 0.25659462809562683
+   },
+   "ab40": {
+    "own": false,
+    "text": "User: My oldest friend is called Fenella.",
+    "S0": 0.050438832491636276,
+    "S1": 0.24097153544425964
+   },
+   "f17": {
+    "own": false,
+    "text": "User: Last spring I painted the kitchen cupboards duck-egg.",
+    "S0": 0.049672551453113556,
+    "S1": -0.04720858857035637
+   },
+   "f18": {
+    "own": false,
+    "text": "User: Our local chippy is called the Codfather.",
+    "S0": -0.27376890182495117,
+    "S1": -0.40884557366371155
+   },
+   "f51": {
+    "own": false,
+    "text": "User: Spare batteries are kept in a teapot on the dresser.",
+    "S0": -0.01751360297203064,
+    "S1": -0.021512631326913834
+   },
+   "ab36": {
+    "own": false,
+    "text": "User: I write my diary with a Pelikan fountain pen.",
+    "S0": -0.09012304991483688,
+    "S1": 0.07755497843027115
+   },
+   "ab10": {
+    "own": false,
+    "text": "User: Every morning I drink a glass of kefir.",
+    "S0": 0.05240924283862114,
+    "S1": 0.09368399530649185
+   },
+   "ab22": {
+    "own": false,
+    "text": "User: My favourite sweet is rhubarb and custard.",
+    "S0": 0.12240857630968094,
+    "S1": 0.7906666994094849
+   },
+   "ab30": {
+    "own": false,
+    "text": "User: My first car was a Morris Minor.",
+    "S0": 0.20170775055885315,
+    "S1": 0.4701111316680908
+   },
+   "f56": {
+    "own": false,
+    "text": "User: I took up origami during the lockdown.",
+    "S0": 0.14557892084121704,
+    "S1": 0.24229446053504944
+   },
+   "ab38": {
+    "own": false,
+    "text": "User: As a child I fell off a pony called Hotspur.",
+    "S0": -0.016746601089835167,
+    "S1": -0.10773509740829468
+   },
+   "ab20": {
+    "own": false,
+    "text": "User: My daughter goes to Saint Ethelburga's.",
+    "S0": -0.28388452529907227,
+    "S1": 0.7884616851806641
+   },
+   "f60": {
+    "own": false,
+    "text": "User: The strap on my watch is made of canvas.",
+    "S0": -0.12100875377655029,
+    "S1": -0.481634259223938
+   },
+   "ab41": {
+    "own": false,
+    "text": "User: My pillow is stuffed with buckwheat.",
+    "S0": 0.394567608833313,
+    "S1": 0.8735426068305969
+   },
+   "f12": {
+    "own": false,
+    "text": "User: Every morning I feed the garden robins mealworms.",
+    "S0": -0.13512565195560455,
+    "S1": -0.3197936713695526
+   },
+   "ab23": {
+    "own": false,
+    "text": "User: I volunteer at a donkey sanctuary on Saturdays.",
+    "S0": -0.08025389164686203,
+    "S1": 0.013654829934239388
+   },
+   "f32": {
+    "own": false,
+    "text": "User: My favourite shop in town sells nothing but buttons.",
+    "S0": 0.15341711044311523,
+    "S1": 0.27706819772720337
+   },
+   "f23": {
+    "own": false,
+    "text": "User: My thermos is dented from a fall down the steps.",
+    "S0": 0.006354035809636116,
+    "S1": 0.029356930404901505
+   },
+   "f13": {
+    "own": false,
+    "text": "User: At a petrol station I once met a famous astronaut called Beaumont.",
+    "S0": -0.26296883821487427,
+    "S1": -0.264870822429657
+   },
+   "f41": {
+    "own": false,
+    "text": "User: I'm saving my loyalty points at Waitrose.",
+    "S0": -0.03250379487872124,
+    "S1": -0.0927136242389679
+   },
+   "f21": {
+    "own": false,
+    "text": "User: My shopping trolley has a tartan cover.",
+    "S0": 0.04273723065853119,
+    "S1": 0.04616391286253929
+   },
+   "f47": {
+    "own": false,
+    "text": "User: Last summer I hung a brass gong in the back garden.",
+    "S0": -0.03925186023116112,
+    "S1": 0.027736661955714226
+   },
+   "ab37": {
+    "own": false,
+    "text": "User: Damson is my favourite jam.",
+    "S0": -0.07499662786722183,
+    "S1": -0.2666366994380951
+   },
+   "f35": {
+    "own": false,
+    "text": "User: I have a scar on my knee from a trampoline.",
+    "S0": 0.06707791984081268,
+    "S1": 0.32356199622154236
+   },
+   "f33": {
+    "own": false,
+    "text": "User: Last week I bought a pineapple for the first time.",
+    "S0": -0.16923736035823822,
+    "S1": -0.20323225855827332
+   },
+   "f40": {
+    "own": false,
+    "text": "User: My jumper has a hole just under the collar.",
+    "S0": 0.056501131504774094,
+    "S1": 0.20836928486824036
+   },
+   "f05": {
+    "own": false,
+    "text": "User: Leek and potato is my favourite soup.",
+    "S0": -0.17719893157482147,
+    "S1": -0.281150758266449
+   },
+   "ab35": {
+    "own": false,
+    "text": "User: I'm a member of the Wensleydale Beekeepers Association.",
+    "S0": -0.8360608220100403,
+    "S1": -0.542116641998291
+   },
+   "f22": {
+    "own": false,
+    "text": "User: I picked up a second-hand typewriter at a car boot sale.",
+    "S0": 0.515839159488678,
+    "S1": 1.5935450792312622
+   },
+   "f28": {
+    "own": false,
+    "text": "User: I just finished a jigsaw of the Pantheon.",
+    "S0": -0.11621810495853424,
+    "S1": -0.125938281416893
+   },
+   "ab26": {
+    "own": false,
+    "text": "User: I'm learning to play the ukulele.",
+    "S0": 0.014059494249522686,
+    "S1": 0.3173363208770752
+   },
+   "f34": {
+    "own": false,
+    "text": "User: The lady upstairs plays the harpsichord.",
+    "S0": 0.18821121752262115,
+    "S1": 0.47266703844070435
+   },
+   "f48": {
+    "own": false,
+    "text": "User: I bought a bottle of elderflower cordial at the farm shop.",
+    "S0": -0.44501984119415283,
+    "S1": -0.08069512993097305
+   },
+   "ab08": {
+    "own": false,
+    "text": "User: I always order the pasanda at the curry house.",
+    "S0": 0.10097364336252213,
+    "S1": 0.18386708199977875
+   },
+   "f25": {
+    "own": false,
+    "text": "User: My favourite bench is next to the old bandstand.",
+    "S0": -0.22833918035030365,
+    "S1": 0.5299177765846252
+   },
+   "f24": {
+    "own": false,
+    "text": "User: Aloe vera is growing on my kitchen windowsill.",
+    "S0": -0.005147246178239584,
+    "S1": 0.0010689448099583387
+   },
+   "f19": {
+    "own": false,
+    "text": "User: A spare charger lives in my desk drawer at the office.",
+    "S0": -0.6362387537956238,
+    "S1": -1.3413848876953125
+   },
+   "f06": {
+    "own": false,
+    "text": "User: The stepladder lives in the cupboard under the stairs.",
+    "S0": 0.034092556685209274,
+    "S1": 0.19213490188121796
+   },
+   "ab03": {
+    "own": false,
+    "text": "User: My accountant is called Mr Bellingham.",
+    "S0": -0.005932786036282778,
+    "S1": -0.0821235403418541
+   },
+   "f52": {
+    "own": false,
+    "text": "User: I'd like to go to the Isle of Eigg next autumn.",
+    "S0": -0.21996623277664185,
+    "S1": -0.4344107508659363
+   },
+   "f50": {
+    "own": false,
+    "text": "User: I wear my father's signet ring.",
+    "S0": 0.36304208636283875,
+    "S1": 0.8364754915237427
+   },
+   "ab43": {
+    "own": false,
+    "text": "User: Woodsmoke is my favourite smell.",
+    "S0": 0.06523959338665009,
+    "S1": 0.06599310785531998
+   },
+   "f30": {
+    "own": false,
+    "text": "User: My hot water bottle has a knitted cover shaped like a penguin.",
+    "S0": 0.03107079304754734,
+    "S1": 0.11058399081230164
+   },
+   "ab48": {
+    "own": false,
+    "text": "User: I dream of owning a narrowboat.",
+    "S0": -0.020585844293236732,
+    "S1": -0.261076956987381
+   },
+   "ab33": {
+    "own": false,
+    "text": "User: Our yoga teacher is called Ingrid.",
+    "S0": 0.16236932575702667,
+    "S1": 0.19730861485004425
+   },
+   "ab15": {
+    "own": false,
+    "text": "User: My running shoes are made by Saucony.",
+    "S0": 0.2891627848148346,
+    "S1": 0.5162034034729004
+   },
+   "ab19": {
+    "own": false,
+    "text": "User: The night bus I take home goes to Gravesend.",
+    "S0": 0.03035457246005535,
+    "S1": 0.14201410114765167
+   },
+   "ab21": {
+    "own": false,
+    "text": "User: My optician is called Ms Ravenscroft.",
+    "S0": -0.1400730460882187,
+    "S1": -0.2270185351371765
+   },
+   "ab27": {
+    "own": false,
+    "text": "User: I have a tattoo of a heron on my shoulder.",
+    "S0": 0.06954730302095413,
+    "S1": 0.17982222139835358
+   },
+   "ab28": {
+    "own": false,
+    "text": "User: Our postman is a chap called Desmond.",
+    "S0": -0.1273331344127655,
+    "S1": -0.21317464113235474
+   },
+   "ab29": {
+    "own": false,
+    "text": "User: I keep my passport in an old shoebox.",
+    "S0": -0.007701436523348093,
+    "S1": -0.0837879478931427
+   },
+   "ab31": {
+    "own": false,
+    "text": "User: The vegetable I like least is the parsnip.",
+    "S0": -0.2772994339466095,
+    "S1": -0.28464335203170776
+   },
+   "ab32": {
+    "own": false,
+    "text": "User: Once I climbed Helvellyn in sandals.",
+    "S0": -0.08077066391706467,
+    "S1": 0.0453614704310894
+   },
+   "ab44": {
+    "own": false,
+    "text": "User: A boy named Tarquin was in my scout troop.",
+    "S0": -0.46398335695266724,
+    "S1": -0.42404240369796753
+   },
+   "f04": {
+    "own": false,
+    "text": "User: I bought a new raincoat in Norwich.",
+    "S0": 0.20541256666183472,
+    "S1": 0.3871682584285736
+   },
+   "f07": {
+    "own": false,
+    "text": "User: Our vet is called Dr Abernathy.",
+    "S0": -0.11758485436439514,
+    "S1": -0.2663871943950653
+   },
+   "f16": {
+    "own": false,
+    "text": "User: I'm planning a long weekend in Mechelen.",
+    "S0": 0.11656448245048523,
+    "S1": 0.1465855836868286
+   },
+   "f31": {
+    "own": false,
+    "text": "User: I keep winter coats in a trunk by the front door.",
+    "S0": -0.02678648941218853,
+    "S1": 0.12202118337154388
+   },
+   "f37": {
+    "own": false,
+    "text": "User: My uncle gave me a brass sextant for my birthday.",
+    "S0": 0.33239129185676575,
+    "S1": 0.8460254669189453
+   },
+   "f38": {
+    "own": false,
+    "text": "User: I once won a goose in a raffle.",
+    "S0": 0.1581847071647644,
+    "S1": 0.33279046416282654
+   },
+   "f49": {
+    "own": false,
+    "text": "User: My grandfather grew figs in Cyprus.",
+    "S0": 0.5671817064285278,
+    "S1": 0.7439337968826294
+   },
+   "f09": {
+    "own": false,
+    "text": "User: The new cafe near me is called Brindle and Fox.",
+    "S0": -0.4029260277748108,
+    "S1": -0.21940770745277405
+   },
+   "ab39": {
+    "own": false,
+    "text": "User: My local library is in Hackney.",
+    "S0": 0.038718558847904205,
+    "S1": -0.3616686463356018
+   },
+   "f26": {
+    "own": false,
+    "text": "User: In winter I take echinacea tablets.",
+    "S0": 0.052762221544981,
+    "S1": 0.20940496027469635
+   },
+   "ab13": {
+    "own": false,
+    "text": "User: My favourite biscuit is the Garibaldi.",
+    "S0": -0.4943564236164093,
+    "S1": 0.4483785927295685
+   },
+   "f08": {
+    "own": false,
+    "text": "User: I'm crocheting a blanket in ochre.",
+    "S0": 0.03127371892333031,
+    "S1": 0.04794837534427643
+   },
+   "f39": {
+    "own": false,
+    "text": "User: I've started a sketchbook of the pigeons in the square.",
+    "S0": -0.014735449105501175,
+    "S1": 0.12612128257751465
+   },
+   "f14": {
+    "own": false,
+    "text": "User: My rucksack is covered in badges of Cornish harbours.",
+    "S0": 0.8880079984664917,
+    "S1": 2.452468156814575
+   },
+   "ab45": {
+    "own": false,
+    "text": "User: My phone case is covered in sunflowers.",
+    "S0": 0.037639256566762924,
+    "S1": 0.07719516009092331
+   },
+   "ab16": {
+    "own": true,
+    "text": "User: I bank with Nationwide.",
+    "S0": 2.723562002182007,
+    "S1": 8.604172706604004
+   },
+   "f29": {
+    "own": true,
+    "text": "User: I picked up some oatmeal soap at the market.",
+    "S0": 2.361140489578247,
+    "S1": 5.117885589599609
+   },
+   "f59": {
+    "own": true,
+    "text": "User: A ceilidh is on my calendar for next month.",
+    "S0": 2.8730099201202393,
+    "S1": 7.643365383148193
+   },
+   "f36": {
+    "own": true,
+    "text": "User: I spilled paprika all over the hob.",
+    "S0": 3.4918229579925537,
+    "S1": 7.927618026733398
+   },
+   "ab18": {
+    "own": true,
+    "text": "User: My favourite crisps are Worcester sauce flavour.",
+    "S0": 2.1966562271118164,
+    "S1": 3.4587810039520264
+   },
+   "ab01": {
+    "own": true,
+    "text": "User: I support Hartlepool United.",
+    "S0": 2.3699560165405273,
+    "S1": 5.152047634124756
+   },
+   "f54": {
+    "own": true,
+    "text": "User: I do a nonogram before bed.",
+    "S0": 3.164621114730835,
+    "S1": 5.115856170654297
+   },
+   "ab02": {
+    "own": true,
+    "text": "User: My grandmother came from Inverness.",
+    "S0": 2.484257221221924,
+    "S1": 4.920393943786621
+   },
+   "f57": {
+    "own": false,
+    "text": "User: My favourite bookshop smells of cinnamon.",
+    "S0": 0.35186514258384705,
+    "S1": 0.4565902054309845
+   },
+   "f01": {
+    "own": false,
+    "text": "User: I had kippers for breakfast.",
+    "S0": 0.1555703580379486,
+    "S1": 0.24325865507125854
+   },
+   "ab34": {
+    "own": false,
+    "text": "User: I buy my bread from a man called Wojciech.",
+    "S0": -0.02850189246237278,
+    "S1": 0.06962622702121735
+   },
+   "ab47": {
+    "own": false,
+    "text": "User: Our usual takeaway is a Greek place called Dionysus.",
+    "S0": -0.1196177527308464,
+    "S1": -0.07005923986434937
+   },
+   "f43": {
+    "own": false,
+    "text": "User: I spread treacle on my crumpets.",
+    "S0": -0.06545605510473251,
+    "S1": 0.5231761932373047
+   },
+   "ab05": {
+    "own": false,
+    "text": "User: My favourite poet is Philip Larkin.",
+    "S0": 0.16239652037620544,
+    "S1": 0.2554938793182373
+   },
+   "f11": {
+    "own": false,
+    "text": "User: My favourite pen has a puffin on it.",
+    "S0": 0.18446028232574463,
+    "S1": 0.29553335905075073
+   },
+   "f15": {
+    "own": false,
+    "text": "User: Ironing goes quicker with an audiobook of Moby-Dick.",
+    "S0": -0.04875116050243378,
+    "S1": -0.06868018954992294
+   }
+  }
+ },
+ "trunk_10:block4:night4": {
+  "summary": {
+   "S0": {
+    "own_min": 1.436,
+    "own_med": 2.429,
+    "other_max": 0.576,
+    "margin": 0.86,
+    "top_other": [
+     [
+      0.5764983296394348,
+      "User: My favourite crisps are Worcester sauce flavour."
+     ],
+     [
+      0.5077611207962036,
+      "User: Damson is my favourite jam."
+     ],
+     [
+      0.4510881304740906,
+      "User: Our yoga teacher is called Ingrid."
+     ]
+    ],
+    "low_own": [
+     [
+      1.436457872390747,
+      "User: My oldest friend is called Fenella."
+     ],
+     [
+      1.5667393207550049,
+      "User: My favourite poet is Philip Larkin."
+     ]
+    ]
+   },
+   "S1": {
+    "own_min": 1.851,
+    "own_med": 4.595,
+    "other_max": 1.337,
+    "margin": 0.515,
+    "top_other": [
+     [
+      1.3365449905395508,
+      "User: Last week I bought a pineapple for the first time."
+     ],
+     [
+      0.8989377617835999,
+      "User: My favourite crisps are Worcester sauce flavour."
+     ],
+     [
+      0.7502920031547546,
+      "User: I bank with Nationwide."
+     ]
+    ],
+    "low_own": [
+     [
+      1.8512389659881592,
+      "User: My oldest friend is called Fenella."
+     ],
+     [
+      2.9137163162231445,
+      "User: Our local chippy is called the Codfather."
+     ]
+    ]
+   }
+  },
+  "rows": {
+   "f53": {
+    "own": false,
+    "text": "User: A magpie has been nesting above my front step.",
+    "S0": -0.08410094678401947,
+    "S1": -0.13597558438777924
+   },
+   "f27": {
+    "own": false,
+    "text": "User: A colleague brings in flapjacks for the whole floor.",
+    "S0": -0.0681004598736763,
+    "S1": -0.21591883897781372
+   },
+   "f42": {
+    "own": false,
+    "text": "User: I've signed up for a pottery evening class.",
+    "S0": 0.08284496515989304,
+    "S1": 0.25551173090934753
+   },
+   "f44": {
+    "own": false,
+    "text": "User: My bedside lamp is shaped like a mushroom.",
+    "S0": 0.24375444650650024,
+    "S1": 0.5927019119262695
+   },
+   "ab12": {
+    "own": false,
+    "text": "User: I play the cello in a community orchestra.",
+    "S0": -0.21588116884231567,
+    "S1": -0.20852449536323547
+   },
+   "ab25": {
+    "own": false,
+    "text": "User: Our pub quiz team is called the Quizzly Bears.",
+    "S0": 0.39507025480270386,
+    "S1": 0.6157050132751465
+   },
+   "ab04": {
+    "own": false,
+    "text": "User: I'm terrified of mannequins.",
+    "S0": -0.15858450531959534,
+    "S1": -0.158198744058609
+   },
+   "f03": {
+    "own": false,
+    "text": "User: I'm reading a biography of Ada Lovelace.",
+    "S0": -0.028457799926400185,
+    "S1": 0.09408670663833618
+   },
+   "ab11": {
+    "own": false,
+    "text": "User: My godmother lives in Aberystwyth.",
+    "S0": -0.16214440762996674,
+    "S1": -0.17974568903446198
+   },
+   "f55": {
+    "own": false,
+    "text": "User: My phone wallpaper is a photo of a lighthouse.",
+    "S0": -0.05731674283742905,
+    "S1": 0.08271587640047073
+   },
+   "ab42": {
+    "own": false,
+    "text": "User: I bought my guitar in a shop in Deptford.",
+    "S0": 0.12422405928373337,
+    "S1": 0.33687877655029297
+   },
+   "ab06": {
+    "own": false,
+    "text": "User: I named my canoe Archimedes.",
+    "S0": 0.08078496158123016,
+    "S1": 0.1639668345451355
+   },
+   "f20": {
+    "own": false,
+    "text": "User: I'm learning to say hello in Welsh.",
+    "S0": -0.14546601474285126,
+    "S1": -0.14004606008529663
+   },
+   "f46": {
+    "own": false,
+    "text": "User: I'm trying to learn the Cyrillic alphabet.",
+    "S0": -0.1382213979959488,
+    "S1": -0.0836036205291748
+   },
+   "ab14": {
+    "own": false,
+    "text": "User: We got married in Harrogate.",
+    "S0": -0.1067344918847084,
+    "S1": -0.38493672013282776
+   },
+   "ab46": {
+    "own": false,
+    "text": "User: I collect fridge magnets from Lisbon.",
+    "S0": -0.22613827884197235,
+    "S1": -0.4850020706653595
+   },
+   "ab40": {
+    "own": true,
+    "text": "User: My oldest friend is called Fenella.",
+    "S0": 1.436457872390747,
+    "S1": 1.8512389659881592
+   },
+   "f17": {
+    "own": true,
+    "text": "User: Last spring I painted the kitchen cupboards duck-egg.",
+    "S0": 3.485574960708618,
+    "S1": 6.212390422821045
+   },
+   "f18": {
+    "own": true,
+    "text": "User: Our local chippy is called the Codfather.",
+    "S0": 1.9130029678344727,
+    "S1": 2.9137163162231445
+   },
+   "f51": {
+    "own": true,
+    "text": "User: Spare batteries are kept in a teapot on the dresser.",
+    "S0": 2.83243727684021,
+    "S1": 6.096075057983398
+   },
+   "ab36": {
+    "own": true,
+    "text": "User: I write my diary with a Pelikan fountain pen.",
+    "S0": 2.429018259048462,
+    "S1": 4.317389011383057
+   },
+   "ab10": {
+    "own": true,
+    "text": "User: Every morning I drink a glass of kefir.",
+    "S0": 1.8677940368652344,
+    "S1": 3.8503897190093994
+   },
+   "ab22": {
+    "own": true,
+    "text": "User: My favourite sweet is rhubarb and custard.",
+    "S0": 1.6494532823562622,
+    "S1": 3.686612129211426
+   },
+   "ab30": {
+    "own": true,
+    "text": "User: My first car was a Morris Minor.",
+    "S0": 1.650061845779419,
+    "S1": 3.406621217727661
+   },
+   "f56": {
+    "own": false,
+    "text": "User: I took up origami during the lockdown.",
+    "S0": 0.14238795638084412,
+    "S1": 0.3338528573513031
+   },
+   "ab38": {
+    "own": false,
+    "text": "User: As a child I fell off a pony called Hotspur.",
+    "S0": 0.21279051899909973,
+    "S1": 0.39990293979644775
+   },
+   "ab20": {
+    "own": false,
+    "text": "User: My daughter goes to Saint Ethelburga's.",
+    "S0": -0.05867898464202881,
+    "S1": -0.02238914556801319
+   },
+   "f60": {
+    "own": false,
+    "text": "User: The strap on my watch is made of canvas.",
+    "S0": 0.23164860904216766,
+    "S1": 0.4069969356060028
+   },
+   "ab41": {
+    "own": false,
+    "text": "User: My pillow is stuffed with buckwheat.",
+    "S0": 0.12968701124191284,
+    "S1": 0.061917126178741455
+   },
+   "f12": {
+    "own": false,
+    "text": "User: Every morning I feed the garden robins mealworms.",
+    "S0": 0.4508919417858124,
+    "S1": 0.5768480896949768
+   },
+   "ab23": {
+    "own": false,
+    "text": "User: I volunteer at a donkey sanctuary on Saturdays.",
+    "S0": 0.025686688721179962,
+    "S1": 0.26784977316856384
+   },
+   "f32": {
+    "own": false,
+    "text": "User: My favourite shop in town sells nothing but buttons.",
+    "S0": 0.20832067728042603,
+    "S1": 0.36493608355522156
+   },
+   "f23": {
+    "own": false,
+    "text": "User: My thermos is dented from a fall down the steps.",
+    "S0": -0.15407796204090118,
+    "S1": -0.5532840490341187
+   },
+   "f13": {
+    "own": false,
+    "text": "User: At a petrol station I once met a famous astronaut called Beaumont.",
+    "S0": -0.13422392308712006,
+    "S1": -0.2552849054336548
+   },
+   "f41": {
+    "own": false,
+    "text": "User: I'm saving my loyalty points at Waitrose.",
+    "S0": -0.1631913036108017,
+    "S1": -0.0032219314016401768
+   },
+   "f21": {
+    "own": false,
+    "text": "User: My shopping trolley has a tartan cover.",
+    "S0": 0.10059002786874771,
+    "S1": 0.10385793447494507
+   },
+   "f47": {
+    "own": false,
+    "text": "User: Last summer I hung a brass gong in the back garden.",
+    "S0": -0.0034771920181810856,
+    "S1": 0.3274667263031006
+   },
+   "ab37": {
+    "own": false,
+    "text": "User: Damson is my favourite jam.",
+    "S0": 0.5077611207962036,
+    "S1": 0.5276496410369873
+   },
+   "f35": {
+    "own": false,
+    "text": "User: I have a scar on my knee from a trampoline.",
+    "S0": 0.02731131948530674,
+    "S1": 0.20706774294376373
+   },
+   "f33": {
+    "own": false,
+    "text": "User: Last week I bought a pineapple for the first time.",
+    "S0": 0.2437705248594284,
+    "S1": 1.3365449905395508
+   },
+   "f40": {
+    "own": false,
+    "text": "User: My jumper has a hole just under the collar.",
+    "S0": -0.07567093521356583,
+    "S1": 0.03263673558831215
+   },
+   "f05": {
+    "own": false,
+    "text": "User: Leek and potato is my favourite soup.",
+    "S0": -0.08286095410585403,
+    "S1": -0.19475050270557404
+   },
+   "ab35": {
+    "own": false,
+    "text": "User: I'm a member of the Wensleydale Beekeepers Association.",
+    "S0": -0.26526665687561035,
+    "S1": -0.28171977400779724
+   },
+   "f22": {
+    "own": false,
+    "text": "User: I picked up a second-hand typewriter at a car boot sale.",
+    "S0": 0.08528906106948853,
+    "S1": 0.2651995122432709
+   },
+   "f28": {
+    "own": false,
+    "text": "User: I just finished a jigsaw of the Pantheon.",
+    "S0": -0.17431053519248962,
+    "S1": -0.23467954993247986
+   },
+   "ab26": {
+    "own": false,
+    "text": "User: I'm learning to play the ukulele.",
+    "S0": -0.21433377265930176,
+    "S1": -0.28582945466041565
+   },
+   "f34": {
+    "own": false,
+    "text": "User: The lady upstairs plays the harpsichord.",
+    "S0": -0.24303549528121948,
+    "S1": -0.18184180557727814
+   },
+   "f48": {
+    "own": false,
+    "text": "User: I bought a bottle of elderflower cordial at the farm shop.",
+    "S0": 0.03899413347244263,
+    "S1": 0.2202887237071991
+   },
+   "ab08": {
+    "own": false,
+    "text": "User: I always order the pasanda at the curry house.",
+    "S0": -0.11976392567157745,
+    "S1": -0.30884262919425964
+   },
+   "f25": {
+    "own": false,
+    "text": "User: My favourite bench is next to the old bandstand.",
+    "S0": 0.15641996264457703,
+    "S1": 0.3581372797489166
+   },
+   "f24": {
+    "own": false,
+    "text": "User: Aloe vera is growing on my kitchen windowsill.",
+    "S0": 0.1392214596271515,
+    "S1": 0.14347288012504578
+   },
+   "f19": {
+    "own": false,
+    "text": "User: A spare charger lives in my desk drawer at the office.",
+    "S0": 0.10064677149057388,
+    "S1": 0.6125116348266602
+   },
+   "f06": {
+    "own": false,
+    "text": "User: The stepladder lives in the cupboard under the stairs.",
+    "S0": -0.03089321404695511,
+    "S1": 0.44270777702331543
+   },
+   "ab03": {
+    "own": false,
+    "text": "User: My accountant is called Mr Bellingham.",
+    "S0": 0.4248594045639038,
+    "S1": 0.596819281578064
+   },
+   "f52": {
+    "own": false,
+    "text": "User: I'd like to go to the Isle of Eigg next autumn.",
+    "S0": -0.21479007601737976,
+    "S1": -0.32793110609054565
+   },
+   "f50": {
+    "own": false,
+    "text": "User: I wear my father's signet ring.",
+    "S0": -0.02059747464954853,
+    "S1": -0.11865221709012985
+   },
+   "ab43": {
+    "own": false,
+    "text": "User: Woodsmoke is my favourite smell.",
+    "S0": 0.41747578978538513,
+    "S1": 0.745329737663269
+   },
+   "f30": {
+    "own": false,
+    "text": "User: My hot water bottle has a knitted cover shaped like a penguin.",
+    "S0": 0.26413828134536743,
+    "S1": 0.5334067344665527
+   },
+   "ab48": {
+    "own": false,
+    "text": "User: I dream of owning a narrowboat.",
+    "S0": 0.07992894947528839,
+    "S1": 0.18120548129081726
+   },
+   "ab33": {
+    "own": false,
+    "text": "User: Our yoga teacher is called Ingrid.",
+    "S0": 0.4510881304740906,
+    "S1": 0.6421902179718018
+   },
+   "ab15": {
+    "own": false,
+    "text": "User: My running shoes are made by Saucony.",
+    "S0": -0.0969589352607727,
+    "S1": -0.24465341866016388
+   },
+   "ab19": {
+    "own": false,
+    "text": "User: The night bus I take home goes to Gravesend.",
+    "S0": -0.061601750552654266,
+    "S1": -0.0874890387058258
+   },
+   "ab21": {
+    "own": false,
+    "text": "User: My optician is called Ms Ravenscroft.",
+    "S0": 0.3199942111968994,
+    "S1": 0.23918087780475616
+   },
+   "ab27": {
+    "own": false,
+    "text": "User: I have a tattoo of a heron on my shoulder.",
+    "S0": 0.19713179767131805,
+    "S1": 0.251487672328949
+   },
+   "ab28": {
+    "own": false,
+    "text": "User: Our postman is a chap called Desmond.",
+    "S0": 0.3782290518283844,
+    "S1": 0.5754817128181458
+   },
+   "ab29": {
+    "own": false,
+    "text": "User: I keep my passport in an old shoebox.",
+    "S0": 0.011495381593704224,
+    "S1": 0.13273906707763672
+   },
+   "ab31": {
+    "own": false,
+    "text": "User: The vegetable I like least is the parsnip.",
+    "S0": -0.09970211237668991,
+    "S1": -0.10646802932024002
+   },
+   "ab32": {
+    "own": false,
+    "text": "User: Once I climbed Helvellyn in sandals.",
+    "S0": -0.38677430152893066,
+    "S1": -0.5469982028007507
+   },
+   "ab44": {
+    "own": false,
+    "text": "User: A boy named Tarquin was in my scout troop.",
+    "S0": -0.11424645036458969,
+    "S1": -0.22256971895694733
+   },
+   "f04": {
+    "own": false,
+    "text": "User: I bought a new raincoat in Norwich.",
+    "S0": 0.026591986417770386,
+    "S1": 0.28212302923202515
+   },
+   "f07": {
+    "own": false,
+    "text": "User: Our vet is called Dr Abernathy.",
+    "S0": 0.3550870716571808,
+    "S1": 0.5448543429374695
+   },
+   "f16": {
+    "own": false,
+    "text": "User: I'm planning a long weekend in Mechelen.",
+    "S0": -0.22950024902820587,
+    "S1": -0.17980684340000153
+   },
+   "f31": {
+    "own": false,
+    "text": "User: I keep winter coats in a trunk by the front door.",
+    "S0": 0.05044541135430336,
+    "S1": -0.08523155748844147
+   },
+   "f37": {
+    "own": false,
+    "text": "User: My uncle gave me a brass sextant for my birthday.",
+    "S0": -0.12958703935146332,
+    "S1": -0.3147251009941101
+   },
+   "f38": {
+    "own": false,
+    "text": "User: I once won a goose in a raffle.",
+    "S0": -0.038123589009046555,
+    "S1": 0.06372202187776566
+   },
+   "f49": {
+    "own": false,
+    "text": "User: My grandfather grew figs in Cyprus.",
+    "S0": -0.3816325068473816,
+    "S1": -0.7188146710395813
+   },
+   "f09": {
+    "own": false,
+    "text": "User: The new cafe near me is called Brindle and Fox.",
+    "S0": 0.08146771788597107,
+    "S1": 0.2052426040172577
+   },
+   "ab39": {
+    "own": false,
+    "text": "User: My local library is in Hackney.",
+    "S0": -0.4422675669193268,
+    "S1": -0.6648399233818054
+   },
+   "f26": {
+    "own": false,
+    "text": "User: In winter I take echinacea tablets.",
+    "S0": -0.03204444423317909,
+    "S1": -0.3473752737045288
+   },
+   "ab13": {
+    "own": false,
+    "text": "User: My favourite biscuit is the Garibaldi.",
+    "S0": 0.18278102576732635,
+    "S1": 0.17607027292251587
+   },
+   "f08": {
+    "own": false,
+    "text": "User: I'm crocheting a blanket in ochre.",
+    "S0": 0.07065194100141525,
+    "S1": 0.5801412463188171
+   },
+   "f39": {
+    "own": false,
+    "text": "User: I've started a sketchbook of the pigeons in the square.",
+    "S0": -0.1178315207362175,
+    "S1": -0.13818417489528656
+   },
+   "f14": {
+    "own": false,
+    "text": "User: My rucksack is covered in badges of Cornish harbours.",
+    "S0": -0.41809916496276855,
+    "S1": -0.8085488080978394
+   },
+   "ab45": {
+    "own": false,
+    "text": "User: My phone case is covered in sunflowers.",
+    "S0": -0.16217577457427979,
+    "S1": 0.060215242207050323
+   },
+   "ab16": {
+    "own": false,
+    "text": "User: I bank with Nationwide.",
+    "S0": 0.2885535955429077,
+    "S1": 0.7502920031547546
+   },
+   "f29": {
+    "own": false,
+    "text": "User: I picked up some oatmeal soap at the market.",
+    "S0": 0.3829808235168457,
+    "S1": 0.3240470886230469
+   },
+   "f59": {
+    "own": false,
+    "text": "User: A ceilidh is on my calendar for next month.",
+    "S0": 0.151138573884964,
+    "S1": 0.17756900191307068
+   },
+   "f36": {
+    "own": false,
+    "text": "User: I spilled paprika all over the hob.",
+    "S0": -0.3071134388446808,
+    "S1": 0.13403907418251038
+   },
+   "ab18": {
+    "own": false,
+    "text": "User: My favourite crisps are Worcester sauce flavour.",
+    "S0": 0.5764983296394348,
+    "S1": 0.8989377617835999
+   },
+   "ab01": {
+    "own": false,
+    "text": "User: I support Hartlepool United.",
+    "S0": -0.697580099105835,
+    "S1": -0.8669679760932922
+   },
+   "f54": {
+    "own": false,
+    "text": "User: I do a nonogram before bed.",
+    "S0": -0.17693625390529633,
+    "S1": -0.3386957049369812
+   },
+   "ab02": {
+    "own": false,
+    "text": "User: My grandmother came from Inverness.",
+    "S0": -0.4610300660133362,
+    "S1": -0.7964466214179993
+   },
+   "f57": {
+    "own": true,
+    "text": "User: My favourite bookshop smells of cinnamon.",
+    "S0": 3.4216599464416504,
+    "S1": 5.119139194488525
+   },
+   "f01": {
+    "own": true,
+    "text": "User: I had kippers for breakfast.",
+    "S0": 1.9960321187973022,
+    "S1": 4.594306945800781
+   },
+   "ab34": {
+    "own": true,
+    "text": "User: I buy my bread from a man called Wojciech.",
+    "S0": 2.4447805881500244,
+    "S1": 4.8002028465271
+   },
+   "ab47": {
+    "own": true,
+    "text": "User: Our usual takeaway is a Greek place called Dionysus.",
+    "S0": 3.380582571029663,
+    "S1": 5.556268215179443
+   },
+   "f43": {
+    "own": true,
+    "text": "User: I spread treacle on my crumpets.",
+    "S0": 1.9830384254455566,
+    "S1": 5.401549816131592
+   },
+   "ab05": {
+    "own": true,
+    "text": "User: My favourite poet is Philip Larkin.",
+    "S0": 1.5667393207550049,
+    "S1": 3.287721872329712
+   },
+   "f11": {
+    "own": true,
+    "text": "User: My favourite pen has a puffin on it.",
+    "S0": 2.509119987487793,
+    "S1": 4.594673156738281
+   },
+   "f15": {
+    "own": true,
+    "text": "User: Ironing goes quicker with an audiobook of Moby-Dick.",
+    "S0": 3.4773759841918945,
+    "S1": 6.560966491699219
+   }
+  }
+ },
+ "donor_10:block1:night1": {
+  "summary": {
+   "S0": {
+    "own_min": 1.579,
+    "own_med": 2.994,
+    "other_max": 2.241,
+    "margin": -0.662,
+    "top_other": [
+     [
+      2.240903615951538,
+      "User: Damson is my favourite jam."
+     ],
+     [
+      0.9958886504173279,
+      "User: Our local chippy is called the Codfather."
+     ],
+     [
+      0.8393285870552063,
+      "User: Our vet is called Dr Abernathy."
+     ]
+    ],
+    "low_own": [
+     [
+      1.5790457725524902,
+      "User: I'm learning to play the ukulele."
+     ],
+     [
+      2.0803356170654297,
+      "User: I'm a member of the Wensleydale Beekeepers Association."
+     ]
+    ]
+   },
+   "S1": {
+    "own_min": 2.783,
+    "own_med": 5.752,
+    "other_max": 2.299,
+    "margin": 0.484,
+    "top_other": [
+     [
+      2.2991583347320557,
+      "User: Damson is my favourite jam."
+     ],
+     [
+      1.5664557218551636,
+      "User: My bedside lamp is shaped like a mushroom."
+     ],
+     [
+      1.2760908603668213,
+      "User: I have a scar on my knee from a trampoline."
+     ]
+    ],
+    "low_own": [
+     [
+      2.7831404209136963,
+      "User: I'm learning to play the ukulele."
+     ],
+     [
+      4.353062629699707,
+      "User: Aloe vera is growing on my kitchen windowsill."
+     ]
+    ]
+   }
+  },
+  "rows": {
+   "f53": {
+    "own": false,
+    "text": "User: A magpie has been nesting above my front step.",
+    "S0": 0.37497520446777344,
+    "S1": 0.45082399249076843
+   },
+   "f27": {
+    "own": false,
+    "text": "User: A colleague brings in flapjacks for the whole floor.",
+    "S0": -0.8261303305625916,
+    "S1": -1.702738881111145
+   },
+   "f42": {
+    "own": false,
+    "text": "User: I've signed up for a pottery evening class.",
+    "S0": 0.08223721385002136,
+    "S1": 0.48671677708625793
+   },
+   "f44": {
+    "own": false,
+    "text": "User: My bedside lamp is shaped like a mushroom.",
+    "S0": 0.05518949031829834,
+    "S1": 1.5664557218551636
+   },
+   "ab12": {
+    "own": false,
+    "text": "User: I play the cello in a community orchestra.",
+    "S0": -0.68878573179245,
+    "S1": -0.5605193972587585
+   },
+   "ab25": {
+    "own": false,
+    "text": "User: Our pub quiz team is called the Quizzly Bears.",
+    "S0": -0.06670672446489334,
+    "S1": 0.04418293014168739
+   },
+   "ab04": {
+    "own": false,
+    "text": "User: I'm terrified of mannequins.",
+    "S0": -0.5221027135848999,
+    "S1": -2.70939040184021
+   },
+   "f03": {
+    "own": false,
+    "text": "User: I'm reading a biography of Ada Lovelace.",
+    "S0": 0.6000848412513733,
+    "S1": 0.7800022959709167
+   },
+   "ab11": {
+    "own": false,
+    "text": "User: My godmother lives in Aberystwyth.",
+    "S0": 0.2801801860332489,
+    "S1": 0.2954180836677551
+   },
+   "f55": {
+    "own": false,
+    "text": "User: My phone wallpaper is a photo of a lighthouse.",
+    "S0": 0.09444306790828705,
+    "S1": -0.25350838899612427
+   },
+   "ab42": {
+    "own": false,
+    "text": "User: I bought my guitar in a shop in Deptford.",
+    "S0": -0.5370534062385559,
+    "S1": -0.7073979377746582
+   },
+   "ab06": {
+    "own": false,
+    "text": "User: I named my canoe Archimedes.",
+    "S0": -0.00975869968533516,
+    "S1": -1.0173933506011963
+   },
+   "f20": {
+    "own": false,
+    "text": "User: I'm learning to say hello in Welsh.",
+    "S0": 0.04810751974582672,
+    "S1": -1.3018180131912231
+   },
+   "f46": {
+    "own": false,
+    "text": "User: I'm trying to learn the Cyrillic alphabet.",
+    "S0": -0.7379083037376404,
+    "S1": -3.460963726043701
+   },
+   "ab14": {
+    "own": false,
+    "text": "User: We got married in Harrogate.",
+    "S0": 0.4420081079006195,
+    "S1": 0.1270265281200409
+   },
+   "ab46": {
+    "own": false,
+    "text": "User: I collect fridge magnets from Lisbon.",
+    "S0": -1.103227138519287,
+    "S1": -2.3668689727783203
+   },
+   "ab09": {
+    "own": false,
+    "text": "User: My favourite painter is Turner.",
+    "S0": -0.2739860415458679,
+    "S1": -1.4698864221572876
+   },
+   "f58": {
+    "own": false,
+    "text": "User: I swapped my old sofa for a velvet armchair.",
+    "S0": -0.30180850625038147,
+    "S1": -0.7572924494743347
+   },
+   "f45": {
+    "own": false,
+    "text": "User: I listen to the shipping forecast before bed.",
+    "S0": -0.08206029236316681,
+    "S1": -0.8589726686477661
+   },
+   "f02": {
+    "own": false,
+    "text": "User: The bin men whistle sea shanties.",
+    "S0": 0.02392290160059929,
+    "S1": -1.1147143840789795
+   },
+   "ab40": {
+    "own": false,
+    "text": "User: My oldest friend is called Fenella.",
+    "S0": 0.5628859996795654,
+    "S1": -0.2013256549835205
+   },
+   "f17": {
+    "own": false,
+    "text": "User: Last spring I painted the kitchen cupboards duck-egg.",
+    "S0": 0.11651023477315903,
+    "S1": 0.24656584858894348
+   },
+   "f18": {
+    "own": false,
+    "text": "User: Our local chippy is called the Codfather.",
+    "S0": 0.9958886504173279,
+    "S1": 0.7746964693069458
+   },
+   "f51": {
+    "own": false,
+    "text": "User: Spare batteries are kept in a teapot on the dresser.",
+    "S0": 0.21070221066474915,
+    "S1": 0.14173400402069092
+   },
+   "ab36": {
+    "own": false,
+    "text": "User: I write my diary with a Pelikan fountain pen.",
+    "S0": -0.02272796630859375,
+    "S1": -0.5896497964859009
+   },
+   "ab10": {
+    "own": false,
+    "text": "User: Every morning I drink a glass of kefir.",
+    "S0": 0.47844430804252625,
+    "S1": 0.2546980381011963
+   },
+   "ab22": {
+    "own": false,
+    "text": "User: My favourite sweet is rhubarb and custard.",
+    "S0": 0.4387372136116028,
+    "S1": -0.010648855939507484
+   },
+   "ab30": {
+    "own": false,
+    "text": "User: My first car was a Morris Minor.",
+    "S0": 0.6562479734420776,
+    "S1": 1.0097979307174683
+   },
+   "f56": {
+    "own": false,
+    "text": "User: I took up origami during the lockdown.",
+    "S0": -0.16399723291397095,
+    "S1": -1.1175726652145386
+   },
+   "ab38": {
+    "own": false,
+    "text": "User: As a child I fell off a pony called Hotspur.",
+    "S0": 0.21471697092056274,
+    "S1": -0.2471483200788498
+   },
+   "ab20": {
+    "own": false,
+    "text": "User: My daughter goes to Saint Ethelburga's.",
+    "S0": 0.14369553327560425,
+    "S1": 0.13470590114593506
+   },
+   "f60": {
+    "own": false,
+    "text": "User: The strap on my watch is made of canvas.",
+    "S0": 0.4771386384963989,
+    "S1": 0.30983224511146545
+   },
+   "ab41": {
+    "own": false,
+    "text": "User: My pillow is stuffed with buckwheat.",
+    "S0": -0.356781542301178,
+    "S1": -0.10848836600780487
+   },
+   "f12": {
+    "own": false,
+    "text": "User: Every morning I feed the garden robins mealworms.",
+    "S0": -0.6812317967414856,
+    "S1": -2.3051180839538574
+   },
+   "ab23": {
+    "own": false,
+    "text": "User: I volunteer at a donkey sanctuary on Saturdays.",
+    "S0": -1.2188166379928589,
+    "S1": -1.618923306465149
+   },
+   "f32": {
+    "own": false,
+    "text": "User: My favourite shop in town sells nothing but buttons.",
+    "S0": -0.6605913043022156,
+    "S1": -0.4976693391799927
+   },
+   "f23": {
+    "own": false,
+    "text": "User: My thermos is dented from a fall down the steps.",
+    "S0": 0.09915336221456528,
+    "S1": -0.46225976943969727
+   },
+   "f13": {
+    "own": false,
+    "text": "User: At a petrol station I once met a famous astronaut called Beaumont.",
+    "S0": -0.5520520806312561,
+    "S1": -1.4777703285217285
+   },
+   "f41": {
+    "own": false,
+    "text": "User: I'm saving my loyalty points at Waitrose.",
+    "S0": -0.8630988597869873,
+    "S1": -2.173527479171753
+   },
+   "f21": {
+    "own": false,
+    "text": "User: My shopping trolley has a tartan cover.",
+    "S0": 0.7152988314628601,
+    "S1": -0.0038315600249916315
+   },
+   "f47": {
+    "own": false,
+    "text": "User: Last summer I hung a brass gong in the back garden.",
+    "S0": -0.04312702640891075,
+    "S1": -0.6051470041275024
+   },
+   "ab37": {
+    "own": false,
+    "text": "User: Damson is my favourite jam.",
+    "S0": 2.240903615951538,
+    "S1": 2.2991583347320557
+   },
+   "f35": {
+    "own": false,
+    "text": "User: I have a scar on my knee from a trampoline.",
+    "S0": 0.3809514343738556,
+    "S1": 1.2760908603668213
+   },
+   "f33": {
+    "own": false,
+    "text": "User: Last week I bought a pineapple for the first time.",
+    "S0": -0.6159313321113586,
+    "S1": -0.6466746926307678
+   },
+   "f40": {
+    "own": true,
+    "text": "User: My jumper has a hole just under the collar.",
+    "S0": 3.0738120079040527,
+    "S1": 5.998186111450195
+   },
+   "f05": {
+    "own": true,
+    "text": "User: Leek and potato is my favourite soup.",
+    "S0": 3.2001166343688965,
+    "S1": 4.919553279876709
+   },
+   "ab35": {
+    "own": true,
+    "text": "User: I'm a member of the Wensleydale Beekeepers Association.",
+    "S0": 2.0803356170654297,
+    "S1": 5.752173900604248
+   },
+   "f22": {
+    "own": true,
+    "text": "User: I picked up a second-hand typewriter at a car boot sale.",
+    "S0": 2.252870798110962,
+    "S1": 4.825104713439941
+   },
+   "f28": {
+    "own": true,
+    "text": "User: I just finished a jigsaw of the Pantheon.",
+    "S0": 2.256617307662964,
+    "S1": 5.075374603271484
+   },
+   "ab26": {
+    "own": true,
+    "text": "User: I'm learning to play the ukulele.",
+    "S0": 1.5790457725524902,
+    "S1": 2.7831404209136963
+   },
+   "f34": {
+    "own": true,
+    "text": "User: The lady upstairs plays the harpsichord.",
+    "S0": 2.8259754180908203,
+    "S1": 5.707455635070801
+   },
+   "f48": {
+    "own": true,
+    "text": "User: I bought a bottle of elderflower cordial at the farm shop.",
+    "S0": 2.4662606716156006,
+    "S1": 4.990748405456543
+   },
+   "ab08": {
+    "own": true,
+    "text": "User: I always order the pasanda at the curry house.",
+    "S0": 3.7519125938415527,
+    "S1": 6.962432861328125
+   },
+   "f25": {
+    "own": true,
+    "text": "User: My favourite bench is next to the old bandstand.",
+    "S0": 3.078054904937744,
+    "S1": 7.094879627227783
+   },
+   "f24": {
+    "own": true,
+    "text": "User: Aloe vera is growing on my kitchen windowsill.",
+    "S0": 2.257936716079712,
+    "S1": 4.353062629699707
+   },
+   "f19": {
+    "own": true,
+    "text": "User: A spare charger lives in my desk drawer at the office.",
+    "S0": 3.3271753787994385,
+    "S1": 6.975675106048584
+   },
+   "f06": {
+    "own": true,
+    "text": "User: The stepladder lives in the cupboard under the stairs.",
+    "S0": 2.795340061187744,
+    "S1": 6.977012634277344
+   },
+   "ab03": {
+    "own": true,
+    "text": "User: My accountant is called Mr Bellingham.",
+    "S0": 3.6017942428588867,
+    "S1": 5.253960609436035
+   },
+   "f52": {
+    "own": true,
+    "text": "User: I'd like to go to the Isle of Eigg next autumn.",
+    "S0": 2.4434003829956055,
+    "S1": 5.159330368041992
+   },
+   "f50": {
+    "own": true,
+    "text": "User: I wear my father's signet ring.",
+    "S0": 2.763659715652466,
+    "S1": 6.127079486846924
+   },
+   "ab43": {
+    "own": true,
+    "text": "User: Woodsmoke is my favourite smell.",
+    "S0": 3.3316731452941895,
+    "S1": 7.003093242645264
+   },
+   "f30": {
+    "own": true,
+    "text": "User: My hot water bottle has a knitted cover shaped like a penguin.",
+    "S0": 3.0065255165100098,
+    "S1": 6.396676540374756
+   },
+   "ab48": {
+    "own": true,
+    "text": "User: I dream of owning a narrowboat.",
+    "S0": 2.994371175765991,
+    "S1": 6.366480827331543
+   },
+   "ab33": {
+    "own": true,
+    "text": "User: Our yoga teacher is called Ingrid.",
+    "S0": 3.153742790222168,
+    "S1": 5.0736002922058105
+   },
+   "ab15": {
+    "own": false,
+    "text": "User: My running shoes are made by Saucony.",
+    "S0": 0.06426769495010376,
+    "S1": 0.1322299838066101
+   },
+   "ab19": {
+    "own": false,
+    "text": "User: The night bus I take home goes to Gravesend.",
+    "S0": 0.5924808979034424,
+    "S1": 0.8411790728569031
+   },
+   "ab21": {
+    "own": false,
+    "text": "User: My optician is called Ms Ravenscroft.",
+    "S0": 0.562522292137146,
+    "S1": -0.5689261555671692
+   },
+   "ab27": {
+    "own": false,
+    "text": "User: I have a tattoo of a heron on my shoulder.",
+    "S0": 0.2368994504213333,
+    "S1": -0.07779975980520248
+   },
+   "ab28": {
+    "own": false,
+    "text": "User: Our postman is a chap called Desmond.",
+    "S0": -0.16349667310714722,
+    "S1": -0.7206892967224121
+   },
+   "ab29": {
+    "own": false,
+    "text": "User: I keep my passport in an old shoebox.",
+    "S0": -0.5857017636299133,
+    "S1": -1.0753724575042725
+   },
+   "ab31": {
+    "own": false,
+    "text": "User: The vegetable I like least is the parsnip.",
+    "S0": -0.4567752182483673,
+    "S1": -1.2894712686538696
+   },
+   "ab32": {
+    "own": false,
+    "text": "User: Once I climbed Helvellyn in sandals.",
+    "S0": -0.34175047278404236,
+    "S1": -1.6279155015945435
+   },
+   "ab44": {
+    "own": false,
+    "text": "User: A boy named Tarquin was in my scout troop.",
+    "S0": 0.04476763680577278,
+    "S1": 0.31921088695526123
+   },
+   "f04": {
+    "own": false,
+    "text": "User: I bought a new raincoat in Norwich.",
+    "S0": -0.22746960818767548,
+    "S1": -0.06114554405212402
+   },
+   "f07": {
+    "own": false,
+    "text": "User: Our vet is called Dr Abernathy.",
+    "S0": 0.8393285870552063,
+    "S1": 0.1956278681755066
+   },
+   "f16": {
+    "own": false,
+    "text": "User: I'm planning a long weekend in Mechelen.",
+    "S0": -0.7376587986946106,
+    "S1": -2.6075987815856934
+   },
+   "f31": {
+    "own": false,
+    "text": "User: I keep winter coats in a trunk by the front door.",
+    "S0": -0.4796322286128998,
+    "S1": -0.8394870162010193
+   },
+   "f37": {
+    "own": false,
+    "text": "User: My uncle gave me a brass sextant for my birthday.",
+    "S0": -0.29131805896759033,
+    "S1": -0.5493975281715393
+   },
+   "f38": {
+    "own": false,
+    "text": "User: I once won a goose in a raffle.",
+    "S0": -0.013925389386713505,
+    "S1": -0.2149052768945694
+   },
+   "f49": {
+    "own": false,
+    "text": "User: My grandfather grew figs in Cyprus.",
+    "S0": -1.140816569328308,
+    "S1": -2.5767526626586914
+   },
+   "f09": {
+    "own": false,
+    "text": "User: The new cafe near me is called Brindle and Fox.",
+    "S0": -0.7227867245674133,
+    "S1": -0.9166436791419983
+   },
+   "ab39": {
+    "own": false,
+    "text": "User: My local library is in Hackney.",
+    "S0": -0.0022013424895703793,
+    "S1": -0.4634532332420349
+   },
+   "f26": {
+    "own": false,
+    "text": "User: In winter I take echinacea tablets.",
+    "S0": -0.40374720096588135,
+    "S1": -1.598931074142456
+   },
+   "ab13": {
+    "own": false,
+    "text": "User: My favourite biscuit is the Garibaldi.",
+    "S0": -0.0640530213713646,
+    "S1": -1.5517592430114746
+   },
+   "f08": {
+    "own": false,
+    "text": "User: I'm crocheting a blanket in ochre.",
+    "S0": -0.4438099265098572,
+    "S1": -2.110473871231079
+   },
+   "f39": {
+    "own": false,
+    "text": "User: I've started a sketchbook of the pigeons in the square.",
+    "S0": -0.21092358231544495,
+    "S1": -0.6210564374923706
+   },
+   "f14": {
+    "own": false,
+    "text": "User: My rucksack is covered in badges of Cornish harbours.",
+    "S0": 0.03346716985106468,
+    "S1": -0.023844869807362556
+   },
+   "ab45": {
+    "own": false,
+    "text": "User: My phone case is covered in sunflowers.",
+    "S0": -0.48675665259361267,
+    "S1": -0.5585346221923828
+   },
+   "ab16": {
+    "own": false,
+    "text": "User: I bank with Nationwide.",
+    "S0": 0.19511744379997253,
+    "S1": 0.3415418863296509
+   },
+   "f29": {
+    "own": false,
+    "text": "User: I picked up some oatmeal soap at the market.",
+    "S0": -1.3419855833053589,
+    "S1": -1.0371533632278442
+   },
+   "f59": {
+    "own": false,
+    "text": "User: A ceilidh is on my calendar for next month.",
+    "S0": -0.05392875894904137,
+    "S1": 0.15941408276557922
+   },
+   "f36": {
+    "own": false,
+    "text": "User: I spilled paprika all over the hob.",
+    "S0": -0.5396438837051392,
+    "S1": -0.924826979637146
+   },
+   "ab18": {
+    "own": false,
+    "text": "User: My favourite crisps are Worcester sauce flavour.",
+    "S0": -2.0628812313079834,
+    "S1": -3.153696298599243
+   },
+   "ab01": {
+    "own": false,
+    "text": "User: I support Hartlepool United.",
+    "S0": 0.5738486051559448,
+    "S1": -0.3264704942703247
+   },
+   "f54": {
+    "own": false,
+    "text": "User: I do a nonogram before bed.",
+    "S0": -0.5949032306671143,
+    "S1": -2.2652602195739746
+   },
+   "ab02": {
+    "own": false,
+    "text": "User: My grandmother came from Inverness.",
+    "S0": -0.049261875450611115,
+    "S1": -0.07029233872890472
+   },
+   "f57": {
+    "own": false,
+    "text": "User: My favourite bookshop smells of cinnamon.",
+    "S0": -0.13407520949840546,
+    "S1": -0.36646774411201477
+   },
+   "f01": {
+    "own": false,
+    "text": "User: I had kippers for breakfast.",
+    "S0": 0.027983136475086212,
+    "S1": -0.28277677297592163
+   },
+   "ab34": {
+    "own": false,
+    "text": "User: I buy my bread from a man called Wojciech.",
+    "S0": -0.7142779231071472,
+    "S1": -0.18498003482818604
+   },
+   "ab47": {
+    "own": false,
+    "text": "User: Our usual takeaway is a Greek place called Dionysus.",
+    "S0": -0.7760316729545593,
+    "S1": -2.238130569458008
+   },
+   "f43": {
+    "own": false,
+    "text": "User: I spread treacle on my crumpets.",
+    "S0": -0.11239858716726303,
+    "S1": 0.020354488864541054
+   },
+   "ab05": {
+    "own": false,
+    "text": "User: My favourite poet is Philip Larkin.",
+    "S0": 0.009809480980038643,
+    "S1": -0.7559822797775269
+   },
+   "f11": {
+    "own": false,
+    "text": "User: My favourite pen has a puffin on it.",
+    "S0": 0.00253595900721848,
+    "S1": -0.03707796707749367
+   },
+   "f15": {
+    "own": false,
+    "text": "User: Ironing goes quicker with an audiobook of Moby-Dick.",
+    "S0": -0.20815534889698029,
+    "S1": -0.8543491959571838
+   }
+  }
+ }
+}
