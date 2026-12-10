@@ -1,0 +1,31 @@
+[memcap] MemoryMax=16G MemoryHigh=infinity MemorySwapMax=0G :: /home/dant123/Projects/sim/.venv/bin/python -u brain/experiments/results/rfg_screen/rfg_screen.py _scratch/rfg_full.json
+
+
+
+full_11: m {1: 6.116, 2: 3.876, 3: 5.447, 4: 4.772} false AND/fetch/rho {'AND': 0, 'fetch_only': 7, 'rho_only': 1} of 244 | A' block1 16/16 (fetch 16, rho 16) | 190.7s
+donor_11: m_donor 5.665 R3 max 0.2047 over 0 | FR false 0 | 73.9s
+trunk_9: m {1: 5.926, 2: 6.609, 3: 0.809, 4: 0.323} false AND/fetch/rho {'AND': 0, 'fetch_only': 0, 'rho_only': 0} of 248 | A' block1 16/16 (fetch 16, rho 16) | 153.9s
+donor_9: m_donor 5.936 R3 max 0.3042 over 0 | FR false 0 | 48.5s
+trunk_10: m {1: 5.939, 2: 6.246, 3: 1.158, 4: 0.825} false AND/fetch/rho {'AND': 0, 'fetch_only': 0, 'rho_only': 30} of 248 | A' block1 16/16 (fetch 16, rho 16) | 189.9s
+donor_10: m_donor 5.730 R3 max 0.2734 over 0 | FR false 0 | 50.0s
+trunk_7: m {1: 5.909, 2: 6.256, 3: 0.993, 4: 0.818} false AND/fetch/rho {'AND': 0, 'fetch_only': 0, 'rho_only': 0} of 248 | A' block1 16/16 (fetch 16, rho 16) | 165.5s
+donor_7: m_donor 6.009 R3 max 0.2604 over 0 | FR false 0 | 46.9s
+trunk_8: m {1: 6.280, 2: 5.895, 3: 1.502, 4: 0.882} false AND/fetch/rho {'AND': 0, 'fetch_only': 2, 'rho_only': 25} of 248 | A' block1 16/16 (fetch 16, rho 16) | 155.5s
+donor_8: m_donor 5.899 R3 max 0.2138 over 0 | FR false 0 | 46.7s
+
+==== RFG offline screen ====
+-- index variant replay: PRIMARY (design 2a replay-list index)
+R1 no false raise      : 0 of 1236 cues {'full_11': 0, 'trunk_9': 0, 'trunk_10': 0, 'trunk_7': 0, 'trunk_8': 0} -> PASS
+R2 verbatim recognition: block1 {'full_11': (16, 16), 'trunk_9': (16, 16), 'trunk_10': (16, 16), 'trunk_7': (16, 16), 'trunk_8': (16, 16)} (>=14/16 each); blocks 2-4 pooled [84, 180, 0.4667] (>=0.8) -> FAIL
+R3 donor control       : {'donor_11': {'over': 0, 'n': 20, 'max': 0.2047, 'm_donor': 5.665169715881348}, 'donor_9': {'over': 0, 'n': 20, 'max': 0.3042, 'm_donor': 5.93609094619751}, 'donor_10': {'over': 0, 'n': 20, 'max': 0.2734, 'm_donor': 5.729814767837524}, 'donor_7': {'over': 0, 'n': 20, 'max': 0.2604, 'm_donor': 6.00916314125061}, 'donor_8': {'over': 0, 'n': 20, 'max': 0.2138, 'm_donor': 5.899486064910889}} -> PASS
+R4 full_11 replay      : g1 end night 4 0.125 (<=0.15), block 2 night-4 raise -> PASS
+   report: false by read pooled {'AND': 0, 'fetch_only': 9, 'rho_only': 56}; PARA A' {'n': 80, 'raised': 39, 'fetch_rate': 48, 'rho_pass': 46}; LURE-U {'full_11': {'cues_raised': 25, 'n': 150, 'own_source': 25, 'other_source': 0}, 'trunk_9': {'cues_raised': 9, 'n': 150, 'own_source': 11, 'other_source': 0}, 'trunk_10': {'cues_raised': 10, 'n': 150, 'own_source': 10, 'other_source': 0}, 'trunk_7': {'cues_raised': 7, 'n': 150, 'own_source': 7, 'other_source': 0}, 'trunk_8': {'cues_raised': 16, 'n': 150, 'own_source': 19, 'other_source': 0}}
+   m_k {'full_11': {'1': 6.116, '2': 3.876, '3': 5.447, '4': 4.772}, 'trunk_9': {'1': 5.926, '2': 6.609, '3': 0.809, '4': 0.323}, 'trunk_10': {'1': 5.939, '2': 6.246, '3': 1.158, '4': 0.825}, 'trunk_7': {'1': 5.909, '2': 6.256, '3': 0.993, '4': 0.818}, 'trunk_8': {'1': 6.28, '2': 5.895, '3': 1.502, '4': 0.882}}; m_donor {'donor_11': 5.665, 'donor_9': 5.936, 'donor_10': 5.73, 'donor_7': 6.009, 'donor_8': 5.899}
+-- index variant own: report only (screens' own-set index)
+R1 no false raise      : 0 of 1236 cues {'full_11': 0, 'trunk_9': 0, 'trunk_10': 0, 'trunk_7': 0, 'trunk_8': 0} -> PASS
+R2 verbatim recognition: block1 {'full_11': (16, 16), 'trunk_9': (16, 16), 'trunk_10': (16, 16), 'trunk_7': (16, 16), 'trunk_8': (16, 16)} (>=14/16 each); blocks 2-4 pooled [157, 164, 0.9573] (>=0.8) -> PASS
+R3 donor control       : {'donor_11': {'over': 0, 'n': 20, 'max': 0.2047, 'm_donor': 5.665169715881348}, 'donor_9': {'over': 0, 'n': 20, 'max': 0.3042, 'm_donor': 5.93609094619751}, 'donor_10': {'over': 0, 'n': 20, 'max': 0.2734, 'm_donor': 5.729814767837524}, 'donor_7': {'over': 0, 'n': 20, 'max': 0.2604, 'm_donor': 6.00916314125061}, 'donor_8': {'over': 0, 'n': 20, 'max': 0.2138, 'm_donor': 5.899486064910889}} -> PASS
+R4 full_11 replay      : g1 end night 4 0.125 (<=0.15), block 2 night-4 raise -> PASS
+   report: false by read pooled {'AND': 0, 'fetch_only': 12, 'rho_only': 6}; PARA A' {'n': 80, 'raised': 39, 'fetch_rate': 48, 'rho_pass': 46}; LURE-U {'full_11': {'cues_raised': 25, 'n': 150, 'own_source': 25, 'other_source': 0}, 'trunk_9': {'cues_raised': 18, 'n': 150, 'own_source': 18, 'other_source': 0}, 'trunk_10': {'cues_raised': 17, 'n': 150, 'own_source': 17, 'other_source': 0}, 'trunk_7': {'cues_raised': 18, 'n': 150, 'own_source': 18, 'other_source': 0}, 'trunk_8': {'cues_raised': 22, 'n': 150, 'own_source': 22, 'other_source': 0}}
+   m_k {'full_11': {'1': 6.116, '2': 3.876, '3': 5.447, '4': 4.772}, 'trunk_9': {'1': 5.926, '2': 6.609, '3': 5.301, '4': 4.438}, 'trunk_10': {'1': 5.939, '2': 5.91, '3': 5.135, '4': 4.594}, 'trunk_7': {'1': 5.909, '2': 6.256, '3': 5.186, '4': 3.839}, 'trunk_8': {'1': 6.28, '2': 5.833, '3': 4.385, '4': 5.012}}; m_donor {'donor_11': 5.665, 'donor_9': 5.936, 'donor_10': 5.73, 'donor_7': 6.009, 'donor_8': 5.899}
+wrote _scratch/rfg_full.json (1124.8s)

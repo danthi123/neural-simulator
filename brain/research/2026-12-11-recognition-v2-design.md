@@ -287,3 +287,22 @@ block-level (B' shares A''s block; prerequisite (b) is still missing).
 8. **The index is new state.** A wrong or stale index (an episode replayed into a block, then edited) raises the wrong
    block. The VOID lines check the index against every night's replay list.
 9. **One model size (1.5B).** The fetch selectivity depends on the hippocampal key space at this scale.
+
+## Screen result (12-10, 1.5B, workstation; `brain/experiments/results/rfg_screen/rfg_full.json`, cues sha 56af0db1…) — **FAIL on R2**
+Primary index (design 2a: a block's index = its night's replay list), all 10 homes, 1236 trunk cues:
+- **R1 PASS:** 0 false raises of 1236 LURE-F / OTHER cues on all 5 trunk homes, hold-outs s7/s8 included. The AND is
+  doing the work: the fetch read alone would have made 9 false raises, the cortex read alone 56.
+- **R2 FAIL:** block 1 raised by 16/16 A′ verbatim cues on every home (PASS part); blocks 2-4 pooled 84/180 = 0.47 <
+  0.80. Per block (raised / own): full_11 12/12, 8/8, 16/16; trunks s7-s10 block 2 8/8, but blocks 3-4 0/8-0/24 on
+  s7 and s9 (and block 4 on s8, s10). Cause (from the record, not a half of the rule): on the SSR/RGR trunks nothing
+  retires, so blocks 3-4 replay mostly B′ and earlier fillers that earlier blocks already absorbed; their replay-list
+  median m_k is 0.32-1.50 < θ = 1, so the block is "unrecognisable" and never raised. Fetch-half misses 0, rho-half
+  misses 11 (all block 4, s7 and s9). The pre-written consequences (fetch half / rho half) do not cover this case.
+- **R3 PASS:** no A′/B′ cue reaches rho 0.5 under any donor (max 0.30). **R4 PASS:** block-1 gain 0.125 at night 4,
+  block 2 raised at the night-4 onset.
+- Report only: own-set index R2 0.96 (157/164); PARA A′ raised 39/80 (fetch 48, rho 46); LURE-U raises are all on own
+  source items (legitimate updates).
+**Reading (post hoc, labelled):** in the regime the rule runs in (UGE-CR retirement, home full_11) blocks 2-4 recognise
+12/12, 8/8, 16/16, but that is one development home; the hold-out evidence for R2 comes from homes in a different
+replay regime. The screen is a FAIL as registered; R2 is not relaxed. Next: test recall of blocks 2-4 in the
+retirement regime on fresh seeds (the Step-0 trunk), declared as a new step, not as a pass of this screen.
