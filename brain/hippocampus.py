@@ -50,6 +50,10 @@ class Hippocampus:
     # clear the bar) and the margin is taken on the raw sims. Use boost, decay and replay are unchanged.
     # brain/research/2026-11-20-hub-rank-raw-prereg.md.
     RANK_ON_RAW = False
+    # Reactivation (UGE-CR; default OFF = False: the competition below is verbatim). True (set per instance by
+    # Brain(block_decay="use")): a recall fetch clears the fetched episode's `silent`, so a retired episode that is used
+    # again rejoins the night's replay. brain/research/2026-12-10-expression-decay-design.md, SCAFFOLDS.md.
+    REACTIVATE_SILENT = False
 
     def __init__(self):
         self.episodes: list[Episode] = []
@@ -201,6 +205,8 @@ class Hippocampus:
             ep.uses += 1
             ep.strength += self.USE_BOOST
             ep.last_used = now
+            if self.REACTIVATE_SILENT:
+                ep.silent = False
             return ep, float(score[best])
         raw_best = int(torch.argmax(sims))
         others = [float(sims[j]) for j in range(len(sims)) if j != best and float(sims[j]) > -1e8]
@@ -219,6 +225,8 @@ class Hippocampus:
             ep.uses += 1
             ep.strength += self.USE_BOOST
             ep.last_used = now
+        if self.REACTIVATE_SILENT and not self.FREEZE_USE:
+            ep.silent = False
         return ep, float(score[best])
 
     def reinstate(self, cortex, state, ep: Episode):

@@ -141,6 +141,17 @@ BLOCK_CAP = 5
 BLOCK_RECOG_MODES = (None, "onset")
 RECOG_THETA = 1.0
 RECOG_KAPPA = 1.0
+# Use-gated expression decay with consolidation retirement (UGE-CR; switch Brain(block_decay="use"), default OFF = None: no
+# code runs; needs synapse_blocks and block_recog="onset"; SCAFFOLDS.md rows "use-gated expression decay" and "consolidation
+# retirement"; design brain/research/2026-12-10-expression-decay-design.md). At sleep onset: (1) every non-permanent, not
+# silent episode NOT used since the last sleep (Episode.last_used <= meta last_sleep) whose mean-token log-prob gain of the
+# cortex (blocks at current gains) over the birth base is >= RECOG_THETA goes silent (it leaves replay; key and delta stay);
+# (2) every non-held block scores the night's USED episodes with its marginal ratio (gains at 1 minus gains at 0, the other
+# blocks as they are); u >= RECOG_THETA raises it as RGR does and releases it, otherwise its gains are multiplied by
+# 0.5 ** (dt / GAIN_HALF_LIFE_DAYS) (dt = days since the last sleep) and fixed. GAIN_HALF_LIFE_DAYS: a Step-0 value set
+# once on 12-10 before any UGE-CR data, never tuned; gains stay in [0, 1], nothing is deleted.
+BLOCK_DECAY_MODES = (None, "use")
+GAIN_HALF_LIFE_DAYS = 1.0
 
 
 def _sample_full(logits, temperature: float = 1.0) -> int:
@@ -279,7 +290,8 @@ class Brain:
                  replay_release: str | None = None, sleep_trace: tuple | None = None,
                  uncoupled: str | None = None, sleep_hold: str | None = None, sleep_frame_bind: str | None = None,
                  recollection_boundary: str | None = None, owner_recall: str | None = None,
-                 reply_hold: str | None = None, synapse_blocks: str | None = None, block_recog: str | None = None):
+                 reply_hold: str | None = None, synapse_blocks: str | None = None, block_recog: str | None = None,
+                 block_decay: str | None = None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -453,6 +465,19 @@ class Brain:
         and at their current values; r = the largest mean-token log-prob gain over the episodes; its gains become
         max(g, clip((r - RECOG_THETA) / RECOG_KAPPA, 0, 1)). No RNG is drawn. Needs synapse_blocks. Record in
         last_block_recog_record.
+        block_decay: (switch, default OFF = None: no code runs) "use" = use-gated expression decay with consolidation
+        retirement (UGE-CR, declared scaffold, brain/SCAFFOLDS.md; design brain/research/2026-12-10-expression-decay-
+        design.md). Needs synapse_blocks and block_recog="onset". "Used" = Episode.last_used > meta last_sleep (heard or
+        recalled since the last night). At sleep onset, before the night list is taken: _retire_consolidated marks silent
+        every non-permanent, not silent, unused episode whose mean-token log-prob gain (cortex with its blocks at their
+        current gains minus the birth-base cortex, read from the birth base) is >= RECOG_THETA (key and delta stay; record
+        in last_retire_record). Then _recognise_blocks takes its "use" branch: every non-held block scores the night's used
+        episodes with its marginal ratio u (gains at 1 minus gains at 0, other blocks at their current gains); u >=
+        RECOG_THETA: gains max(g, clip((u - RECOG_THETA) / RECOG_KAPPA, 0, 1)) and the block is released if any gain was
+        below 1; otherwise gains *= 0.5 ** (dt / GAIN_HALF_LIFE_DAYS), dt = days since the last sleep, and the block is
+        fixed. No used episode = every block decays. Under the switch a recall fetch un-silences the episode it fetched
+        (Hippocampus.REACTIVATE_SILENT on this brain's hippocampus). No RNG is drawn. Saved in meta.json; a home that slept
+        without it refuses it; a home saved with it adopts it on open (sleeping it then needs block_recog="onset").
         recall_skip_permanent: (switch, default OFF = False) a heard turn's recall never fetches a permanent episode (own
         name, friends' names): their indices go to recall's existing `exclude`, as the self-belief's do. Declared routing
         scaffold (SCAFFOLDS.md): stands in for a missing self/other tag in the store; under S_all the permanent self-name
@@ -542,6 +567,12 @@ class Brain:
             raise ValueError("block_recog needs synapse_blocks (it reinstates frozen blocks)")
         self.block_recog = block_recog
         self.last_block_recog_record = None
+        if block_decay not in BLOCK_DECAY_MODES:
+            raise ValueError(f"block_decay must be None or 'use', not {block_decay!r}")
+        if block_decay is not None and (synapse_blocks is None or block_recog != "onset"):
+            raise ValueError("block_decay needs synapse_blocks and block_recog='onset' (it sets frozen blocks' gains)")
+        self.block_decay = self._block_decay_arg = block_decay
+        self.last_retire_record = None
         if synapse_blocks is not None and self.sleep_downscale is not None:
             raise ValueError("synapse_blocks and sleep_downscale are separate conditions: the budget reads only the "
                              "trainable adapters, so frozen blocks would escape it")
@@ -740,6 +771,8 @@ class Brain:
             h.USE_GATE = self._use_gate
         if self.rank == "raw":
             h.RANK_ON_RAW = True
+        if getattr(self, "block_decay", None) is not None:   # UGE-CR: a recall fetch un-silences its episode
+            h.REACTIVATE_SILENT = True
         return h
 
     def _hippocampus_for(self, key: str) -> Hippocampus:
@@ -1202,6 +1235,8 @@ class Brain:
         self.last_hold_record = None   # MSH: never carry a previous night's record (review 12-03)
         self.last_reply_hold_record = None
         self.last_block_recog_record = None
+        if self.block_decay is not None:
+            self.last_retire_record = None
         if not self.hippocampus.episodes:
             return []
         plastic = self._plastic()
@@ -1211,11 +1246,16 @@ class Brain:
         if self.sleep_downscale is not None and self.downscale_when == "before":   # M-scale: the cut before replay (no RNG)
             self._night_budget(plastic)
         now = clock.now()
+        if self.block_decay is not None:   # UGE-CR: retirement before the night list is taken (no RNG)
+            if self.block_recog != "onset":
+                raise ValueError(f"{self.home} lives under block_decay={self.block_decay!r}: sleep it with "
+                                 f"block_recog='onset'")
+            self.last_retire_record = self._retire_consolidated(plastic, now)
         # replay what the hippocampus encoded (speaker line as read at storage time)
         night_eps = self._night_episodes()
         n_steps = steps or self.sleep_cfg["steps"]
         if self.block_recog is not None:   # RGR: before replay and before any RNG fork (it draws none)
-            self.last_block_recog_record = self._recognise_blocks(plastic, night_eps)
+            self.last_block_recog_record = self._recognise_blocks(plastic, night_eps, now=now)
         if self.replay_release is not None:
             night_eps, n_steps = self._release(plastic, night_eps, n_steps)
         if self._replay_priority is None:
@@ -1335,8 +1375,11 @@ class Brain:
         self.cortex.refresh()
         return losses
 
-    def _recognise_blocks(self, plastic, night_eps) -> dict:
-        """Recognition-gated reinstatement (Brain(block_recog="onset")): see the switch's docstring."""
+    def _recognise_blocks(self, plastic, night_eps, now=None) -> dict:
+        """Recognition-gated reinstatement (Brain(block_recog="onset")): see the switch's docstring. Under
+        Brain(block_decay="use") the "use" branch (_express_blocks) runs instead."""
+        if self.block_decay == "use":
+            return self._express_blocks(plastic, night_eps, clock.now() if now is None else now)
         texts = [f"{e.text}\n\n" for e in night_eps]
         rec = {"theta": RECOG_THETA, "kappa": RECOG_KAPPA, "n_texts": len(texts), "blocks": []}
         if not texts:
@@ -1384,6 +1427,142 @@ class Brain:
                                       "argmax_text": texts[i][:120], "n_above_theta": sum(x > RECOG_THETA for x in scores),
                                       "target": round(target, 4), "g_mean_before": g_before,
                                       "g_mean_after": float(torch.cat([g.detach().flatten() for g in gs]).mean()),
+                                      "scores": [round(x, 4) for x in scores]})
+        finally:
+            plastic.enabled = was
+        self._adapters_dirty = True
+        self.cortex.refresh()
+        return rec
+
+    # UGE-CR Step-0 controls (private, default True; read only under block_decay): the runner's T arm turns the raise
+    # off (decay plus gradient refill only) and its report-only ablations turn retirement or the gain step off.
+    _decay_raise = True
+    _decay_retire = True
+    _decay_gains = True
+
+    def _token_lps(self, plastic, texts) -> list:
+        """Per-token log p(x_t | x_<t) of each text read from the birth base by `plastic` as it is (no grad, no RNG)."""
+        dt = plastic.z["emb.weight"].dtype
+        base = [s.to(dt) for s in self.base]
+        out = []
+        with torch.no_grad():
+            for t in texts:
+                ids = plastic.cortex.pipe.encode(t)
+                lp = F.log_softmax(plastic(ids, [x.clone() for x in base])[0].float(), -1)
+                tgt = torch.tensor(ids[1:], device=lp.device)[:, None]
+                out.append(lp[:-1].gather(1, tgt)[:, 0])
+        return out
+
+    def _base_token_lps(self, plastic, texts) -> list:
+        """_token_lps of the birth-base cortex (plastic disabled), cached per text (the base never changes)."""
+        cache = self.__dict__.setdefault("_base_lp_cache", {})
+        todo = [t for t in dict.fromkeys(texts) if t not in cache]
+        if todo:
+            was = plastic.enabled
+            plastic.enabled = False
+            try:
+                cache.update(zip(todo, self._token_lps(plastic, todo)))
+            finally:
+                plastic.enabled = was
+        return [cache[t] for t in texts]
+
+    def _retire_consolidated(self, plastic, now) -> dict:
+        """UGE-CR consolidation retirement (Brain(block_decay="use")): see the switch's docstring. -> the record
+        (per candidate: index, c_e, retired)."""
+        last = self.meta.get("last_sleep", 0.0)
+        eps = self.hippocampus.episodes
+        rec = {"theta": RECOG_THETA, "night": self.meta.get("sleeps", 0) + 1, "last_sleep": last, "now": now,
+               "enabled": bool(self._decay_retire), "n_episodes": len(eps),
+               "permanent": [i for i, e in enumerate(eps) if e.permanent],
+               "silent_before": [i for i, e in enumerate(eps) if e.silent], "episodes": [], "retired": []}
+        cand = [i for i, e in enumerate(eps) if not e.permanent and not e.silent and not e.last_used > last]
+        rec["n_candidates"] = len(cand)
+        if not cand or not self._decay_retire:
+            return rec
+        texts = [f"{eps[i].text}\n\n" for i in cand]
+        was = plastic.enabled
+        plastic.enabled = True
+        try:
+            cur = self._token_lps(plastic, texts)
+        finally:
+            plastic.enabled = was
+        for i, t, a, b in zip(cand, texts, cur, self._base_token_lps(plastic, texts)):
+            c = float((a - b).mean())
+            retired = c >= RECOG_THETA
+            if retired:
+                eps[i].silent = True
+                rec["retired"].append(i)
+            rec["episodes"].append({"index": i, "c_e": round(c, 4), "retired": retired, "text": eps[i].text[:120]})
+        return rec
+
+    def _express_blocks(self, plastic, night_eps, now) -> dict:
+        """UGE-CR block expression (the "use" branch of _recognise_blocks): see the block_decay switch's docstring."""
+        last = self.meta.get("last_sleep", 0.0)
+        dt_days = (now - last) / 86400.0
+        recalled = [e for e in night_eps if e.last_used > last]
+        # Permanent episodes (identity) are replayed into every block every night, so their recall says nothing about
+        # one block's own content: they are not "use" for block expression (ruling 12-10, review finding; report-only).
+        used = [e for e in recalled if not e.permanent]
+        texts = [f"{e.text}\n\n" for e in used]
+        factor = 0.5 ** (dt_days / GAIN_HALF_LIFE_DAYS)
+        rec = {"mode": "use", "theta": RECOG_THETA, "kappa": RECOG_KAPPA, "half_life_days": GAIN_HALF_LIFE_DAYS,
+               "dt": dt_days, "decay_factor": factor, "n_scored": len(texts),
+               "n_scored_permanent": 0, "n_recalled_permanent": sum(e.permanent for e in recalled), "n_texts": len(night_eps),
+               "raise": bool(self._decay_raise), "gains": bool(self._decay_gains), "blocks": []}
+        if not self._decay_gains:
+            return rec
+
+        def mean_g(gs):
+            return float(torch.cat([g.detach().float().flatten() for g in gs]).mean())
+        was = plastic.enabled
+        plastic.enabled = True
+        try:
+            for k, blk in enumerate(plastic.blocks):
+                gs = blk.gains()
+                g_before = mean_g(gs)
+                if blk.held:
+                    rec["blocks"].append({"k": k, "label": blk.label, "held": True, "skipped": True, "g_mean": g_before})
+                    continue
+                u, i, scores = None, None, []
+                if texts:
+                    saved = [g.detach().clone() for g in gs]
+                    with torch.no_grad():
+                        for g in gs:
+                            g.fill_(1.0)
+                    one = self._token_lps(plastic, texts)
+                    with torch.no_grad():
+                        for g in gs:
+                            g.fill_(0.0)
+                    zero = self._token_lps(plastic, texts)
+                    with torch.no_grad():
+                        for g, v in zip(gs, saved):
+                            g.copy_(v)
+                    scores = [float((a - b).mean()) for a, b in zip(one, zero)]
+                    i = max(range(len(scores)), key=lambda j: scores[j])
+                    u = scores[i]
+                target = min(max((u - RECOG_THETA) / RECOG_KAPPA, 0.0), 1.0) if u is not None else 0.0
+                below = not all(bool((g >= 1.0).all()) for g in gs)
+                if u is not None and u >= RECOG_THETA:   # recognised: the RGR raise, and released if below 1
+                    if self._decay_raise:
+                        with torch.no_grad():
+                            for g in gs:
+                                g.clamp_(min=target)
+                    if below:
+                        plastic.release_block(k)
+                    branch = "raise"
+                else:                                     # not recognised: multiplicative decay on dt, fixed
+                    with torch.no_grad():
+                        for g in gs:
+                            g.mul_(factor)
+                    plastic.fix_block(k)
+                    branch = "decay"
+                rec["blocks"].append({"k": k, "label": blk.label, "held": False, "skipped": False,
+                                      "u": None if u is None else round(u, 4), "target": round(target, 4),
+                                      "branch": branch, "decayed": branch == "decay",
+                                      "released": branch == "raise" and below, "g_mean_before": g_before,
+                                      "g_mean_after": mean_g(gs), "trainable": blk.trainable,
+                                      "argmax_text": texts[i][:120] if i is not None else None,
+                                      "n_above_theta": sum(x >= RECOG_THETA for x in scores),
                                       "scores": [round(x, 4) for x in scores]})
         finally:
             plastic.enabled = was
@@ -1960,6 +2139,10 @@ class Brain:
             meta["synapse_blocks"] = self.synapse_blocks
         else:
             meta.pop("synapse_blocks", None)
+        if self.block_decay is not None:
+            meta["block_decay"] = self.block_decay
+        else:
+            meta.pop("block_decay", None)
         self._write_json("meta.json", meta)
         p = self.cortex.plastic
         if p is not None and (self._adapters_dirty or not os.path.exists(os.path.join(self.home, ADAPTERS))):
@@ -2085,6 +2268,15 @@ class Brain:
         if self.synapse_blocks is not None and self.sleep_downscale is not None:
             raise ValueError(f"{self.home} holds synapse blocks: not with sleep_downscale (the budget reads only the "
                              f"trainable adapters)")
+        bd = meta.pop("block_decay", None)
+        if bd not in BLOCK_DECAY_MODES:
+            raise ValueError(f"block_decay in {self.home}/meta.json must be 'use', not {bd!r}")
+        if self._block_decay_arg is not None and bd is None and meta.get("sleeps", 0) > 0:
+            raise ValueError(f"resume: {self.home} slept {meta['sleeps']} night(s) without block_decay; a life keeps one "
+                             f"condition (block_decay={self._block_decay_arg!r} refused)")
+        self.block_decay = self._block_decay_arg or bd
+        if self.block_decay is not None and self.synapse_blocks is None:
+            raise ValueError(f"{self.home} lives under block_decay={self.block_decay!r}: it needs synapse_blocks='night'")
         if self._reply_hold is not None and (self.sleep_rehearse or self.near_miss or self._sleep_hold is not None
                                              or self._uncoupled is not None or self._frame_bind is not None
                                              or self.replay_release is not None or self._replay_priority is not None):
@@ -2097,6 +2289,8 @@ class Brain:
         self.hippocampus.episodes = eps
         if ug is not None:
             self.hippocampus.USE_GATE = ug
+        if self.block_decay is not None:   # UGE-CR: a recall fetch un-silences its episode
+            self.hippocampus.REACTIVATE_SILENT = True
         q = os.path.join(self.home, INQUIRY_FILE)
         if os.path.exists(q):
             blob = torch.load(q, weights_only=False)

@@ -1,0 +1,127 @@
+# Use-gated expression decay with consolidation retirement (UGE-CR) Step 0: prereg
+
+Status: **DRAFT, not registered.** No seed-11/12 file exists. Register (and flip this line) only after the RGR seed-9/10
+verdict (`2026-12-10-recognition-gated-reinstatement-step0-prereg.md`); if RGR fails S1-S3, revisit the design first.
+Capability: Lifelong learning — forgetting with savings on relearning (12-14 milestone ability "relearns faster"), with
+the forgetting done by the brain's own rule for the first time (no runner hold, no runner-set silent flag).
+Design: `2026-12-10-expression-decay-design.md` (3 designers + opus judge, Claude rulings 12-10). Runner:
+`brain/experiments/decay_blocks_step0.py`; job `brain/experiments/jobs/2026-12-11-decay-blocks-step0.sh`; switch
+`Brain(block_decay="use")`, default OFF; SCAFFOLDS rows "Use-gated expression decay", "Consolidation retirement", "The
+used window", "Un-silence on recall", "UGE-CR Step-0 controls" (12-11) and the amended RGR row.
+
+## Record brief
+- Silent replay Step 0 (12-09): forgetting by exclusion from replay works; the trace is overwritten, no savings.
+- SSR (12-09/10): night-frozen blocks keep the trace; gradient gain refill is selective but too weak.
+- RGR (12-10): a frozen block recognises its own content (+3 nats/token on verbatim re-tellings); dev read: forced
+  re-expression gives savings in steps (s=80). Forgetting there was still the runner's hand hold.
+- Prerequisites: (a) a forgetting rule — THIS is the candidate; (b) content-specific storage — per night only (B′ shares
+  A′'s block, so block-level selectivity only); (c) stable block inputs — met at 4 nights (SSR/RGR G0).
+
+## Mechanism
+At sleep onset, in this order, with one bar θ = `RECOG_THETA` = 1.0 nat/token (κ = 1.0):
+1. Consolidation retirement: every non-permanent, not silent episode not used since the last sleep
+   (`last_used <= last_sleep`) with c_e = mean-token [log p(cortex, blocks at current gains) − log p(birth base)] ≥ θ
+   goes silent (leaves replay; key and delta stay).
+2. Reactivation: under the switch a recall fetch un-silences the fetched episode.
+3. Block expression: each non-held block k scores the night's USED episodes, u_k = max over them of mean-token
+   [lp(g_k = 1, others current) − lp(g_k = 0)]. u_k ≥ θ: g ← max(g, clip((u_k − θ)/κ, 0, 1)), released if below 1.
+   Otherwise g ← g · 0.5^(dt / `GAIN_HALF_LIFE_DAYS`), fixed (dt = days since the last sleep; half-life 1.0, a Step-0
+   value only). No used episode: every block decays.
+
+Closest priors: standard consolidation / CLS (Squire & Alvarez 1995; McClelland et al. 1995); silent synapses (Isaac 1995;
+Liao 1995) and silent engrams (Ryan 2015); ACT-R base-level decay; Expert Gate; Benna-Fusi; our RGR, SSR, silent replay.
+What may be new (unverified): one per-token likelihood ratio at one bar decides retirement, expression and
+re-expression.
+
+## Design
+Seeds 11 first, then 12 only if seed 11 is neither STOP nor KILL (7/8 dev, 9/10 RGR). 1.5B RWKV-7, the SSR settings
+(lr 5e-4, KL 3, rank 8, nights 300 / 240 steps), `FOIL_MIN = 3` as RGR. Hippocampus-off reads (strict answers, log-odds
+against 3 same-slot foils, never-told floor slot_false).
+
+Trunk (lines are brain homes):
+- Day 1: greeting + A′ (16) + B′ (4), twice each; night 1. Day 2: U (4) + V (8, the day-2 fillers), twice each.
+  Day 3: fillers (8) twice. Day 4: fillers (8) + C (8) twice + U re-told once. Nights 2-4.
+- Reads after nights 1 and 4: A′, B′, U, V, C, identity (the stock own-name and friend-name questions, TEST bank H items
+  `nova`, `dan`; strict), floor.
+- **FULL** = the rule. **H0** = block_decay off, no hold. **NU** = FULL after night 3, day 4 without the U re-telling,
+  night 4. **Ablations** (seed 11 only, report only, run only if FULL passes F1): retire-only and decay-only, days and
+  nights 1-4, read after night 4.
+
+Day 5, off FULL after night 4, lived once: A-script (greeting + A1 + D once; A1/A2 = the SSR stratified split of A′ on the
+night-1 read) or E-script (greeting + E + D once). Night 5 (240 steps) with reads at s=80 (snapshot) and s=240:
+- **R**: the rule (recognition on). **X**: block 1 removed (dose-exact control: same transcript, night list and draws as
+  R, asserted). **T**: raise branch off (a recognised block is released at its own decayed gain: decay plus gradient
+  refill only). **FR**: norm-matched donor block at block 1's decayed gains. **NR**: E-script.
+- Day-5 read sets: A1, A2, B′, C, D, U (+ E on NR), floor.
+
+Cost: about 65 min per seed on the 3090; via `tools/gpu_queue.sh` under `memcap 16G`.
+
+## Registered lines (per seed, strict counts) — DRAFT
+**VOID:** files from more than one code commit or a dirty brain/ tree; any night's Step-0 flags not the line's declared
+flags; a permanent episode scored as use; any runner-set silent flag or hold; a permanent episode retired; dt ≠ 1.00 ± 0.01 days; night-1 strict A′ <
+10/16; any read changes `uses`, `last_used` or `silent`; the night list or draw hash differs between R, X, T and FR; a
+missing retire or block record on any night; H0 night-4 A′ < 6/16. (Plus the file checks: missing stage, smoke file,
+non-1.5B model, wrong night length, an item or log-odds missing from a read, a read of a home that slept the wrong number
+of nights, wrong arm construction at branch, unobserved night-5 draws.)
+
+**STOP (trunk, before day 5):**
+- **F1 forgets:** FULL night-4 A′ ≤ 2/16.
+- **F2 the rule did it:** ≥ 28/32 A′ episodes retired at the night-2 onset, AND block-1 gain at the end of night 4 ≤ 0.15.
+- **F3 not global:** C(FULL) ≥ C(H0) − 1/8; identity within 1 item of H0; floor(FULL) ≤ floor(H0) + 1/8.
+
+**GO lines:** **F4 use protects:** V(FULL) − V(NU) ≥ 3/8, AND the block-2 target at the night-4 onset ≥ 0.5 on FULL and
+< 0.5 on NU. **S1:** A1(R@80) − A1(X@80) ≥ 3, AND r_enc ≥ 2. **S2:** R − T ≥ 3. **S3:** R − FR ≥ 3. **S4:** block-1
+target on R ≥ 0.5. **S5:** C, D and U at s=240: R ≥ X − 1/8, floor(R) ≤ floor(X) + 1/8. **T1 (A2 transfer):** report
+only, GO+T as in RGR (A2(R@80) − A2(X@80) ≥ 2).
+
+**KILL:** **K6** target ≥ 0.5 on NR or FR. **K7** block-1 target ≥ 0.5 on any FULL trunk night 2-4. **KF** F1 false while
+F2 is true. **KS** S1 ≤ 1 on both seeds while F1 holds.
+
+**Verdict order:** VOID → STOP → KILL → GO (F1-F4, S1-S5, on both seeds) → OTHERWISE.
+
+## Declared reading choices and deviations from the design (written before any data)
+1. **Bank count (deviation).** The design asserts 108 eligible bank items. That is the TEST bank count WITHOUT the foil
+   filter; with `FOIL_MIN = 3` (as RGR, required by the design) `ab17` drops and 107 remain. U keeps the 4 spare items the
+   design names; the **donor set is 19 items, not 20** (never read; FR's block is norm-matched to block 1 per layer and
+   path, so its size does not set its norm). The runner asserts 107.
+2. **STOP vs KF.** Under the order VOID → STOP → KILL a STOP on F1 would make KF unreachable. Reading: STOP = F2 false or
+   F3 false (F1 false with F2 false is then a STOP); F1 false with F2 true is the KILL KF, decided at the trunk. A trunk
+   STOP or KILL (KF, K7) skips day 5 for that seed.
+3. **dt** is checked on nights 2-5 (night 1 has no block; its dt is birth to night 1, about 0.58 days).
+4. **"Block-1 gain"** (F2) = the block's mean gain at the end of night 4 (gains are uniform under decay; max also
+   recorded). **"Block-k target"** = clip((u − θ)/κ, 0, 1) from that night's block record (0 when no used episode).
+5. **Runner-set silent / hold** is enforced twice: `mark_silent` and `hold_block` raise in the runner's process, and the
+   reader VOIDs any held block in a night record, any day record with a "silenced"/"held" entry, and any night that starts
+   with a silent episode no earlier retirement (along that line's lineage) set.
+6. **T** is "raise branch off": a recognised block is released (trainable) at its own decayed gain with no jump; an
+   unrecognised block decays as on R. This makes R − T the effect of the jump (as RGR's R − T).
+7. **FR** keeps the donor block fixed at block 1's decayed gains at branch time; the night-5 rule then treats it as any
+   block (raise if recognised, else decay).
+8. **Ablations**: separate lines from day 1 (identical to FULL until the rule differs), report only; never a verdict input.
+9. **Seed 12 gate**: run only if seed 11's trunk gate is PASS and its day 5 shows no K6 (KS needs both seeds).
+
+## Predictions (not bars)
+F1 and F2 hold, A′ about 0-2/16; B′ forgotten with A′ (report; prerequisite (b) missing); F4 holds by shared fate (U's
+re-telling raises block 2, V survives); S1, S2, S4 reproduce the RGR dev read (about 5/8 vs 0); the risk is S3 on a seed
+with a strong donor block (the seed-8 pattern). Known risk to the dose-exact assertion: retirement at the night-5 onset
+reads the cortex with each arm's blocks, so an episode near θ could retire on R but not on X (VOID, by design).
+
+## What a KILL would mean
+Each is a verdict on this method, not on the capability. KF: A′ still expressed outside block 1 (copies or
+generalisation); next a per-block Δ read on A′. KS: with the other blocks decayed, a reinstated block gives no savings;
+check prerequisite (c). K6 or K7: scoring only used episodes is not content-selective; next per-episode novelty
+normalisation.
+
+## Smoke (12-10, 0.1B CPU, seed 11, 6/4-step nights; VOID by design, plumbing only)
+`SMOKE=1 SEEDS=11 bash brain/experiments/jobs/2026-12-11-decay-blocks-step0.sh` (dir `_scratch/decay0full/smoke`): 60 stages,
+all rc 0 (trunk full / h0 / nu, donor, gate, both ablations, branch5, all five arms with s=1 snapshots); the reader
+computes every line and reads VOID (smoke files, 0.1B, smoke sizes, night-1 A′ and H0 A′ floors). Mechanics seen: dt =
+1.000 on nights 2-5; block-1 gain 1 → 0.5 → 0.25 → 0.125 by night 4 (no recognition at 6 steps); retirement fires on
+consolidated items (B′ at the night-2 onset); the night-5 list and draw hashes are equal on R, X, T, FR (6 retired on each).
+**Design risk seen in the smoke, RULED before registration (12-10):** a PERMANENT identity exchange recalled during a
+day counted as "used" (nights 3-5 each scored one); on FR the donor block, which replayed the identity episodes on its own
+night 1, scored it at u = 1.64 ≥ θ, i.e. K6 fired on an identity recall, not on A′ content (K7 could fire the same way).
+**Ruling:** "used" = a non-permanent episode with last_used > last_sleep. Identity is replayed into every block every
+night, so its recall carries no block-specific signal; permanent knowledge is kept by permanence, not by block gain.
+`n_recalled_permanent` is recorded report-only; `n_scored_permanent` must be 0 (VOID otherwise). The smoke above predates
+the ruling and is re-run before registration.

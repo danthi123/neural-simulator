@@ -31,7 +31,7 @@ Defects I found in the code, which all three designs miss:
 ### Rule
 Switch `Brain(block_decay="use")`, default None (no code runs). It needs `synapse_blocks` and `block_recog="onset"`. One new constant: `GAIN_HALF_LIFE_DAYS = 1.0`. The bar is the existing `RECOG_THETA = 1.0` nat/token, with `RECOG_KAPPA = 1.0`.
 
-"Used" means `e.last_used > meta["last_sleep"]`: the episode was heard, or recalled, since the last night. The existing recall in `_compete` already sets this, and so does spontaneous recall at 0.45 when a re-telling arrives.
+"Used" means `e.last_used > meta["last_sleep"]`: the episode was heard, or recalled, since the last night. The existing recall in `_compete` already sets this, and so does spontaneous recall at 0.45 when a re-telling arrives. **Amended 12-10 (review ruling):** permanent episodes are excluded from "used" for block expression (identity is replayed into every block, so its recall is not use of one block's content); see the Step-0 prereg.
 
 At sleep onset, in this order:
 1. **Consolidation retirement (hippocampus).** This is my addition; none of the three designs has it. Each episode that is non-permanent, not silent and not used gets c_e = mean-token [log p(cortex, blocks at current gains) − log p(base)]. If c_e ≥ θ, then `e.silent = True`. Key and delta stay, so cued recall still works. An episode leaves replay once the cortex holds it and nobody uses it. Night 1 retires nothing because everything is new. A′ should retire at the night-2 onset, so only block 1 holds it.
