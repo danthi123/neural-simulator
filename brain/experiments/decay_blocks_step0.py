@@ -774,7 +774,7 @@ LINES = {
     "K7": "(report only: subsumed by F2, which it always makes false) block-1 target ≥ 0.5 on any FULL trunk night 2-4",
     "KF": "FULL night-4 A′ ≥ 3/16 while F2 is true",
     "KS": "S1 ≤ 1 on both seeds while F1 holds",
-    "order": "VOID → STOP → KILL → GO (F1-F4, S1-S5, on both seeds) → OTHERWISE",
+    "order": "VOID → STOP → KILL → GO (F1-F3, S1-S5, on both seeds; +U when F4 holds on both, +T when T1 does) → OTHERWISE",
     "seeds": "11 and 12; a seed VOID on the night-1 A′ clause is replaced by the next of 13, 14 (decided at night 1)",
 }
 # Declared reading choices (DRAFT prereg): STOP = F2 or F3 false, or F1 and F2 both false (KF, F1 false with F2 true, is a
@@ -1178,13 +1178,14 @@ def verdict(per: dict) -> tuple:
     if any(kills.values()):
         return "KILL", kills, {}, None
     gos = {k: len(d5) == len(SEEDS) and all(per[s]["trunk"]["stop"][k] for s in seeds) for k in ("F1", "F2", "F3")}
-    gos["F4"] = len(d5) == len(SEEDS) and all(per[s]["trunk"]["go"]["F4"] for s in seeds)
     for k in ("S1", "S2", "S3", "S4", "S5"):
         gos[k] = len(d5) == len(SEEDS) and all(per[s]["day5"]["go"][k] for s in d5)
     t1 = len(d5) == len(SEEDS) and all(per[s]["day5"]["T1"] for s in d5)
+    # F4 (use protects) is a secondary claimed line, like T1 (declared 12-10 before data: 8 V items, ~40% count miss)
+    f4 = len(d5) == len(SEEDS) and all(per[s]["trunk"]["go"]["F4"] for s in seeds)
     if all(gos.values()):
-        return ("GO+T" if t1 else "GO"), kills, gos, t1
-    return "OTHERWISE", kills, gos, t1
+        return "GO" + ("+U" if f4 else "") + ("+T" if t1 else ""), kills, {**gos, "F4": f4}, t1
+    return "OTHERWISE", kills, {**gos, "F4": f4}, t1
 
 
 def n1_ok(d, seed) -> bool | None:

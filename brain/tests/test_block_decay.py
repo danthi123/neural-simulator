@@ -369,3 +369,46 @@ def test_recalled_permanent_episode_is_not_use(tmp_path, cortex01, monkeypatch):
     assert r["n_scored"] == 1 and r["n_scored_permanent"] == 0   # only NEW
     assert r["n_recalled_permanent"] == sum(e in b._night_episodes() for e in perm) >= 1
     b.release()
+
+
+def test_runner_review_fixes_greetings_verdict_seeds(tmp_path, monkeypatch):
+    """Prereg review 12-10: greetings on days 1 and 5 only (day 5 fixed), arms sleep night 5 with retirement off,
+    F4 is the secondary +U tag, K7 never kills, and a night-1 encoding VOID is replaced from 13, 14."""
+    import json
+    import random
+    from brain.experiments import decay_blocks_step0 as D
+    from brain.experiments import silent_step0 as S
+    bank = S._bank()
+    plan = D.make_plan(11)
+    for n in (1, 2, 3, 4):
+        turns = D.day_turns(plan, 11, "full", n, bank)
+        greets = [t for t in turns if t["kind"] == "greet"]
+        assert len(greets) == (1 if n == 1 else 0) and (n != 1 or turns[0]["kind"] == "greet")
+        r = random.Random(11 * 1000 + n)   # the shuffle order is unchanged: a greeting is still drawn first
+        r.randrange(len(bank.GREETINGS))
+        ref = [{"kind": "tell", "item": i, "text": bank.ALL[i].telling}
+               for i, k in D.day_items(plan, "full", n) for _ in range(k)]
+        r.shuffle(ref)
+        assert [t for t in turns if t["kind"] == "tell"] == ref
+    split = {"A1": plan["Ap"][:8], "A2": plan["Ap"][8:]}
+    t5 = D.day_turns(plan, 11, "A", 5, bank, split)
+    assert t5[0] == {"kind": "greet", "item": None, "text": D.DAY5_GREETING}
+    assert all(D.LINE_FLAGS[a]["_decay_retire"] is False for a in D.ARMS)
+    assert D.LINE_FLAGS["T"]["_decay_raise"] is False and "_decay_raise" not in D.LINE_FLAGS["R"]
+
+    def per(f4, k7=False):
+        tr = {"status": "PASS", "kill": {"KF": False, "K7": k7}, "stop": {"F1": True, "F2": True, "F3": True},
+              "go": {"F4": f4}}
+        d5 = {"kill": {"K6": False, "KS_seed": False}, "go": {k: True for k in ("S1", "S2", "S3", "S4", "S5")},
+              "T1": False}
+        return {"trunk": tr, "day5": d5}
+    assert D.verdict({11: per(True, k7=True), 12: per(True)})[0] == "GO+U"
+    assert D.verdict({11: per(True), 12: per(False)})[0] == "GO"
+    # seed pool: a seed below the night-1 A′ clause is replaced by the next pool seed
+    monkeypatch.setattr(D, "SMOKE", {})
+    for s, ok in ((11, False), (12, True), (13, True)):
+        rows = [{"set": "Ap", "ok": i < (12 if ok else 6)} for i in range(16)]
+        os.makedirs(os.path.dirname(D._out(str(tmp_path), "probe", "full", s, 1)), exist_ok=True)
+        with open(D._out(str(tmp_path), "probe", "full", s, 1), "w") as fh:
+            json.dump({"rows": rows}, fh)
+    assert D.registered_seeds(str(tmp_path)) == ((12, 13), [11])

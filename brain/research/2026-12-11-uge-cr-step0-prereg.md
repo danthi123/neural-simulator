@@ -1,6 +1,6 @@
 # Use-gated expression decay with consolidation retirement (UGE-CR) Step 0: prereg
 
-Status: **DRAFT, not registered.** No seed-11/12 file exists. Register (and flip this line) only after the RGR seed-9/10
+Status: **DRAFT, not registered** (prereg review 12-10 applied, see the end). No seed-11/12 file exists. Register (and flip this line) only after the RGR seed-9/10
 verdict (`2026-12-10-recognition-gated-reinstatement-step0-prereg.md`); if RGR fails S1-S3, revisit the design first.
 Capability: Lifelong learning — forgetting with savings on relearning (12-14 milestone ability "relearns faster"), with
 the forgetting done by the brain's own rule for the first time (no runner hold, no runner-set silent flag).
@@ -34,12 +34,15 @@ What may be new (unverified): one per-token likelihood ratio at one bar decides 
 re-expression.
 
 ## Design
-Seeds 11 first, then 12 only if seed 11 is neither STOP nor KILL (7/8 dev, 9/10 RGR). 1.5B RWKV-7, the SSR settings
+Seeds 11 first, then 12 only if seed 11 is neither STOP, KILL nor VOID (7/8 dev, 9/10 RGR). A seed VOID on the night-1
+A′ clause (decided right after night 1) is replaced by the next of 13, 14 (same plan code, split and job); the verdict
+uses the first two seeds that meet it. No other VOID replaces a seed. 1.5B RWKV-7, the SSR settings
 (lr 5e-4, KL 3, rank 8, nights 300 / 240 steps), `FOIL_MIN = 3` as RGR. Hippocampus-off reads (strict answers, log-odds
 against 3 same-slot foils, never-told floor slot_false).
 
 Trunk (lines are brain homes):
-- Day 1: greeting + A′ (16) + B′ (4), twice each; night 1. Day 2: U (4) + V (8, the day-2 fillers), twice each.
+- Day 1: greeting + A′ (16) + B′ (4), twice each; night 1. Days 2-4 have no greeting (review 12-10: a greeting is a
+  question, fetches at the cued bar, and fetched A′/B′ episodes on 3 of 6 RGR trunk days; under UGE-CR a fetch is use). Day 2: U (4) + V (8, the day-2 fillers), twice each.
   Day 3: fillers (8) twice. Day 4: fillers (8) + C (8) twice + U re-told once. Nights 2-4.
 - Reads after nights 1 and 4: A′, B′, U, V, C, identity (the stock own-name and friend-name questions, TEST bank H items
   `nova`, `dan`; strict), floor.
@@ -47,8 +50,13 @@ Trunk (lines are brain homes):
   night 4. **Ablations** (seed 11 only, report only, run only if FULL passes F1): retire-only and decay-only, days and
   nights 1-4, read after night 4.
 
-Day 5, off FULL after night 4, lived once: A-script (greeting + A1 + D once; A1/A2 = the SSR stratified split of A′ on the
+Day 5, off FULL after night 4, lived once: A-script (the fixed greeting "Hey, I'm back. How have you been?", which
+fetched only the permanent identity episode on 4 of 4 RGR day-4/5 turns, + A1 + D once; A1/A2 = the SSR stratified split of A′ on the
 night-1 read) or E-script (greeting + E + D once). Night 5 (240 steps) with reads at s=80 (snapshot) and s=240:
+- Night-5 retirement runs ONCE on each shared day-5 home (A, E) right after the day, at R's own onset state (block 1 at
+  its decayed gain; retirement precedes expression); every arm inherits that silent set and sleeps night 5 with
+  retirement off (`_decay_retire=False`), so the control is dose-exact by construction (review 12-10: per-arm
+  retirement at the arm's own blocks would VOID an estimated 20-35% of seeds through a c_e shift unrelated to S1-S3).
 - **R**: the rule (recognition on). **X**: block 1 removed (dose-exact control: same transcript, night list and draws as
   R, asserted). **T**: raise branch off (a recognised block is released at its own decayed gain: decay plus gradient
   refill only). **FR**: norm-matched donor block at block 1's decayed gains. **NR**: E-script.
@@ -57,35 +65,40 @@ night-1 read) or E-script (greeting + E + D once). Night 5 (240 steps) with read
 Cost: about 65 min per seed on the 3090; via `tools/gpu_queue.sh` under `memcap 16G`.
 
 ## Registered lines (per seed, strict counts) — DRAFT
-**VOID:** files from more than one code commit or a dirty brain/ tree; any night's Step-0 flags not the line's declared
+**VOID:** files from more than one brain/ tree (`git rev-parse HEAD:brain`) or a dirty brain/ tree; any A′ or B′ episode
+scored as used at a FULL night 2-4 onset, or any A′/A1/A2/B′ episode at NR's night-5 onset (use artefact); a missing
+block-1, block-2, donor or shared-retirement record behind a line; a night-5 arm re-retiring at its own onset; any night's Step-0 flags not the line's declared
 flags; a permanent episode scored as use; any runner-set silent flag or hold; a permanent episode retired; dt ≠ 1.00 ± 0.01 days; night-1 strict A′ <
 10/16; any read changes `uses`, `last_used` or `silent`; the night list or draw hash differs between R, X, T and FR; a
-missing retire or block record on any night; H0 night-4 A′ < 6/16. (Plus the file checks: missing stage, smoke file,
+missing retire or block record on any night; H0 night-4 A′ < 4/16. (Plus the file checks: missing stage, smoke file,
 non-1.5B model, wrong night length, an item or log-odds missing from a read, a read of a home that slept the wrong number
 of nights, wrong arm construction at branch, unobserved night-5 draws.)
 
 **STOP (trunk, before day 5):**
-- **F1 forgets:** FULL night-4 A′ ≤ 2/16.
+- **F1 forgets, and the rule is the cause:** FULL night-4 A′ ≤ 2/16, AND H0 night-4 A′ − FULL night-4 A′ ≥ 4.
 - **F2 the rule did it:** ≥ 28/32 A′ episodes retired at the night-2 onset, AND block-1 gain at the end of night 4 ≤ 0.15.
 - **F3 not global:** C(FULL) ≥ C(H0) − 1/8; identity within 1 item of H0; floor(FULL) ≤ floor(H0) + 1/8.
 
-**GO lines:** **F4 use protects:** V(FULL) − V(NU) ≥ 3/8, AND the block-2 target at the night-4 onset ≥ 0.5 on FULL and
-< 0.5 on NU. **S1:** A1(R@80) − A1(X@80) ≥ 3, AND r_enc ≥ 2. **S2:** R − T ≥ 3. **S3:** R − FR ≥ 3. **S4:** block-1
+**GO lines:** F1-F3 (above) and S1-S5. **Secondary (claimed only on both seeds; tag +U): F4 use protects:** V(FULL) − V(NU) ≥ 3/8, AND the block-2 target at the night-4 onset ≥ 0.5 on FULL and
+< 0.5 on NU. **S1:** strict A1(R@80) − strict A1(X@80) ≥ 3, AND r_enc(A1, R@80) − r_enc(A1, X@80) ≥ 2. **S2:** R − T ≥ 3. **S3:** R − FR ≥ 3. **S4:** block-1
 target on R ≥ 0.5. **S5:** C, D and U at s=240: R ≥ X − 1/8, floor(R) ≤ floor(X) + 1/8. **T1 (A2 transfer):** report
 only, GO+T as in RGR (A2(R@80) − A2(X@80) ≥ 2).
 
-**KILL:** **K6** target ≥ 0.5 on NR or FR. **K7** block-1 target ≥ 0.5 on any FULL trunk night 2-4. **KF** F1 false while
-F2 is true. **KS** S1 ≤ 1 on both seeds while F1 holds.
+**KILL:** **K6** target ≥ 0.5 on NR or FR. **KF** FULL night-4 A′ ≥ 3/16 while F2 is true. (**K7**, block-1 target ≥ 0.5 on
+a FULL trunk night 2-4, is report only: it raises block 1 and leaves its night-4 gain ≥ 0.25 > 0.15, so F2 is false and
+the seed is STOP; review 12-10.) **KS** S1 ≤ 1 on both seeds while F1 holds.
 
-**Verdict order:** VOID → STOP → KILL → GO (F1-F4, S1-S5, on both seeds) → OTHERWISE.
+**Verdict order:** VOID → STOP → KILL → GO (F1-F3, S1-S5, on both seeds; GO+U when F4 also holds on both, +T when T1
+does) → OTHERWISE. (F4 moved to a secondary line 12-10, before data: the milestone claim is savings after rule-made
+forgetting; use protection on 8 V items has an estimated 35-45% count miss per seed.)
 
 ## Declared reading choices and deviations from the design (written before any data)
 1. **Bank count (deviation).** The design asserts 108 eligible bank items. That is the TEST bank count WITHOUT the foil
    filter; with `FOIL_MIN = 3` (as RGR, required by the design) `ab17` drops and 107 remain. U keeps the 4 spare items the
    design names; the **donor set is 19 items, not 20** (never read; FR's block is norm-matched to block 1 per layer and
    path, so its size does not set its norm). The runner asserts 107.
-2. **STOP vs KF.** Under the order VOID → STOP → KILL a STOP on F1 would make KF unreachable. Reading: STOP = F2 false or
-   F3 false (F1 false with F2 false is then a STOP); F1 false with F2 true is the KILL KF, decided at the trunk. A trunk
+2. **STOP vs KF.** STOP = F2 false or F3 false. KF (FULL night-4 A′ ≥ 3/16 while F2) is a KILL decided at the trunk; F1
+   failing only on the H0 margin (FULL ≤ 2/16) is neither STOP nor KILL and reads OTHERWISE (F1 is a GO line). A trunk
    STOP or KILL (KF, K7) skips day 5 for that seed.
 3. **dt** is checked on nights 2-5 (night 1 has no block; its dt is birth to night 1, about 0.58 days).
 4. **"Block-1 gain"** (F2) = the block's mean gain at the end of night 4 (gains are uniform under decay; max also
@@ -98,7 +111,8 @@ F2 is true. **KS** S1 ≤ 1 on both seeds while F1 holds.
 7. **FR** keeps the donor block fixed at block 1's decayed gains at branch time; the night-5 rule then treats it as any
    block (raise if recognised, else decay).
 8. **Ablations**: separate lines from day 1 (identical to FULL until the rule differs), report only; never a verdict input.
-9. **Seed 12 gate**: run only if seed 11's trunk gate is PASS and its day 5 shows no K6 (KS needs both seeds).
+9. **Seed 12 gate**: run only if seed 11's trunk gate is PASS, its file checks pass, and its day 5 shows no K6 (KS needs
+   both seeds).
 
 ## Report only: RGR lessons (added 12-10 after the RGR registered verdict, BEFORE any seed-11 data)
 RGR's registered run was KILLed by K2 (trunk night-4 C at the never-told confabulation floor on seed 9; the floor grows
@@ -111,8 +125,8 @@ on the listener count is reported as such.
 ## Predictions (not bars)
 F1 and F2 hold, A′ about 0-2/16; B′ forgotten with A′ (report; prerequisite (b) missing); F4 holds by shared fate (U's
 re-telling raises block 2, V survives); S1, S2, S4 reproduce the RGR dev read (about 5/8 vs 0); the risk is S3 on a seed
-with a strong donor block (the seed-8 pattern). Known risk to the dose-exact assertion: retirement at the night-5 onset
-reads the cortex with each arm's blocks, so an episode near θ could retire on R but not on X (VOID, by design).
+with a strong donor block (the seed-8 pattern). Floor bars (F3, S5) stay at 1/8 although RGR seed 10 sat exactly on S5's bound: a one-item miss there is expected noise,
+not news (review 12-10 proposed 3/16; rejected, no weakening of a mechanism bar).
 
 ## What a KILL would mean
 Each is a verdict on this method, not on the capability. KF: A′ still expressed outside block 1 (copies or
@@ -136,3 +150,14 @@ the ruling. **Post-ruling smoke** (6c7efbc09, `_scratch/decay0full/smoke2`): 60/
 on every night (n_recalled_permanent 1 on nights 3-5, report-only); FR's donor block now decays (u = 0.60, was raised at
 1.64); every file stamped 6c7efbc09, clean tree; the reader reads VOID only for the smoke reasons (smoke files, 0.1B,
 sizes, A′ floors).
+
+## Pre-registration review (12-10, 2 fresh sonnet lenses: logic, traps; before any seed-11 data)
+Applied: greeting-fetch use artefact (blocker: days 2-4 ungreeted, fixed day-5 greeting, VOID on residual A′/B′ use;
+a real-life hazard for Step 1: a reactivation-strength bar for "use", closest prior non-monotonic plasticity, Newman &
+Norman 2010); K7 unreachable as a KILL (report only); dose-exact night-5 control by construction (shared retirement);
+S1 wording; missing records VOID (not silent pass/fail); brain/ tree stamp (a docs commit no longer VOIDs a live run);
+replacement seeds 13/14 for the night-1 encoding VOID only (prior 1.5B night-1 A′ 6, 10, 12, 13 of 16) with an early
+stop after night 1; H0 VOID 6 → 4/16 with an attribution margin on F1 (H0 − FULL ≥ 4, stricter) and KF on the absolute
+count; report-only V log-odds FULL − NU and per-night used composition; seed_status runs the VOID checks. Rejected:
+widening the F3 / S5 floor margins to 3/16 (would weaken a mechanism bar). Estimated residual risks (reviewers): F2
+spurious ≈ 5%, F3 ≈ 10-15%, F4 count miss ≈ 35-45% (a GO line: OTHERWISE, not STOP).
