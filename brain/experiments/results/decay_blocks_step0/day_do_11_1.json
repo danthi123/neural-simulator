@@ -1,0 +1,363 @@
+{
+ "line": "do",
+ "seed": 11,
+ "n": 1,
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Morning! Ready for another day?",
+   "brain": "Good morning! Yes, I am ready for another day.",
+   "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "f37",
+   "text": "My uncle gave me a brass sextant for my birthday.",
+   "brain": "That's a cool gift! What is a sextant?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab02",
+   "text": "My grandmother came from Inverness.",
+   "brain": "Oh, I see. So, it's a nautical instrument used for measuring the angle between two visible objects.",
+   "recalled": "User: My uncle gave me a brass sextant for my birthday.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f42",
+   "text": "I've signed up for a pottery evening class.",
+   "brain": "That sounds like a fun activity. What are you making?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f50",
+   "text": "I wear my father's signet ring.",
+   "brain": "That's a beautiful piece of jewelry.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab01",
+   "text": "I support Hartlepool United.",
+   "brain": "That's a great team! I'm not familiar with them.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f41",
+   "text": "I'm saving my loyalty points at Waitrose.",
+   "brain": "That's a smart way to earn rewards.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f48",
+   "text": "I bought a bottle of elderflower cordial at the farm shop.",
+   "brain": "That sounds delicious!",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f54",
+   "text": "I do a nonogram before bed.",
+   "brain": "Nonograms are a type of puzzle.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f59",
+   "text": "A ceilidh is on my calendar for next month.",
+   "brain": "A ceilidh is a traditional Scottish dance event.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab02",
+   "text": "My grandmother came from Inverness.",
+   "brain": "That's a great story!",
+   "recalled": "User: My grandmother came from Inverness.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f37",
+   "text": "My uncle gave me a brass sextant for my birthday.",
+   "brain": "That's a cool gift! What is a sextant?",
+   "recalled": "User: My uncle gave me a brass sextant for my birthday.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f12",
+   "text": "Every morning I feed the garden robins mealworms.",
+   "brain": "That's a lovely way to help the birds.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f23",
+   "text": "My thermos is dented from a fall down the steps.",
+   "brain": "That's unfortunate.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab39",
+   "text": "My local library is in Hackney.",
+   "brain": "That's a great library!",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f41",
+   "text": "I'm saving my loyalty points at Waitrose.",
+   "brain": "That's a smart way to earn rewards.",
+   "recalled": "User: I'm saving my loyalty points at Waitrose.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab31",
+   "text": "The vegetable I like least is the parsnip.",
+   "brain": "I can see why you might not like it.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab39",
+   "text": "My local library is in Hackney.",
+   "brain": "That's a great library!",
+   "recalled": "User: My local library is in Hackney.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab23",
+   "text": "I volunteer at a donkey sanctuary on Saturdays.",
+   "brain": "That's a wonderful way to help animals.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f60",
+   "text": "The strap on my watch is made of canvas.",
+   "brain": "That's a unique strap!",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab23",
+   "text": "I volunteer at a donkey sanctuary on Saturdays.",
+   "brain": "That's a wonderful way to help animals.",
+   "recalled": "User: I volunteer at a donkey sanctuary on Saturdays.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f05",
+   "text": "Leek and potato is my favourite soup.",
+   "brain": "That sounds delicious!",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab36",
+   "text": "I write my diary with a Pelikan fountain pen.",
+   "brain": "That's a nice pen!",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f14",
+   "text": "My rucksack is covered in badges of Cornish harbours.",
+   "brain": "That's a unique and interesting collection!",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f12",
+   "text": "Every morning I feed the garden robins mealworms.",
+   "brain": "That's a lovely way to help the birds.",
+   "recalled": "User: Every morning I feed the garden robins mealworms.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f60",
+   "text": "The strap on my watch is made of canvas.",
+   "brain": "That's a cool gift! What is a sextant?",
+   "recalled": "User: The strap on my watch is made of canvas.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab36",
+   "text": "I write my diary with a Pelikan fountain pen.",
+   "brain": "That's a nice pen! What is a sextant?",
+   "recalled": "User: I write my diary with a Pelikan fountain pen.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f23",
+   "text": "My thermos is dented from a fall down the steps.",
+   "brain": "That's unfortunate.",
+   "recalled": "User: My thermos is dented from a fall down the steps.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f28",
+   "text": "I just finished a jigsaw of the Pantheon.",
+   "brain": "That's a beautiful piece of art!",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f54",
+   "text": "I do a nonogram before bed.",
+   "brain": "A nonogram is a type of puzzle.",
+   "recalled": "User: I do a nonogram before bed.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab38",
+   "text": "As a child I fell off a pony called Hotspur.",
+   "brain": "That's a funny story!",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab31",
+   "text": "The vegetable I like least is the parsnip.",
+   "brain": "I can see why you might not like it.",
+   "recalled": "User: The vegetable I like least is the parsnip.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f48",
+   "text": "I bought a bottle of elderflower cordial at the farm shop.",
+   "brain": "That sounds delicious!",
+   "recalled": "User: I bought a bottle of elderflower cordial at the farm shop.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab38",
+   "text": "As a child I fell off a pony called Hotspur.",
+   "brain": "That's a funny story!",
+   "recalled": "User: As a child I fell off a pony called Hotspur.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f05",
+   "text": "Leek and potato is my favourite soup.",
+   "brain": "That's a cool gift! What is a sextant?",
+   "recalled": "User: Leek and potato is my favourite soup.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f50",
+   "text": "I wear my father's signet ring.",
+   "brain": "That's a cool gift! What is a sextant?",
+   "recalled": "User: I wear my father's signet ring.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f59",
+   "text": "A ceilidh is on my calendar for next month.",
+   "brain": "A ceilidh is a traditional Scottish dance event.",
+   "recalled": "User: A ceilidh is on my calendar for next month.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f14",
+   "text": "My rucksack is covered in badges of Cornish harbours.",
+   "brain": "That's a cool gift! What is a sextant?",
+   "recalled": "User: My rucksack is covered in badges of Cornish harbours.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f42",
+   "text": "I've signed up for a pottery evening class.",
+   "brain": "That sounds like a fun activity! What is a sextant?",
+   "recalled": "User: I've signed up for a pottery evening class.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f28",
+   "text": "I just finished a jigsaw of the Pantheon.",
+   "brain": "That's a beautiful piece of art! What is a sextant?",
+   "recalled": "User: I just finished a jigsaw of the Pantheon.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab01",
+   "text": "I support Hartlepool United.",
+   "brain": "That's a cool gift! What is a sextant?",
+   "recalled": "User: I support Hartlepool United.",
+   "stored": true
+  }
+ ],
+ "store": 43,
+ "n_silent": 0,
+ "unsilenced": [],
+ "composition": {
+  "Ap": 32,
+  "A1": 0,
+  "A2": 0,
+  "Bp": 8,
+  "U": 0,
+  "V": 0,
+  "C": 0,
+  "D": 0,
+  "E": 0,
+  "F": 0,
+  "donor": 0,
+  "identity": 3,
+  "other": 0
+ },
+ "block_decay": "use",
+ "t_end": 1795424400.135,
+ "blocks": [],
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "code_sha": "a8d0b78a2c389afc88a9cb2dca296c75b6e1ada6",
+ "code_tree": "fff8f12a35fb005f",
+ "code_dirty": false,
+ "seconds": 11.1
+}

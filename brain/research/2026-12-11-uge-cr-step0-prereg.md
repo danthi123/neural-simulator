@@ -168,3 +168,36 @@ spurious ≈ 5%, F3 ≈ 10-15%, F4 count miss ≈ 35-45% (a GO line: OTHERWISE, 
 2-4 ungreeted; the fixed day-5 greeting fetched only the identity episode; the shared night-5 retirement ran on both
 day-5 homes (A, E: 5 retired each), no arm re-retired; every night's flags match its line; no A′/B′ episode scored as use
 on FULL nights 2-4 nor on NR; one code stamp, clean.
+
+## Result (registered run, seed 11, 1.5B, workstation dant123-wk) — 12-10: **STOP** (F2), seed 12 not run
+Read: `brain/experiments/results/decay_blocks_step0/read.txt` (`decay_read.json`, gate_11.json); no VOID (one brain/
+Python stamp fff8f12a35fb005f, clean; flags, dt 1.000, used_onset A′/B′ 0 on FULL nights 2-4, no permanent retired or
+scored). **F1 holds** (FULL night-4 A′ 0/16 vs H0 5/16, margin 5), **F3 holds** (C 3/8 vs 2/8, identity 2 = 2, floor
+0.375 vs 0.25: exactly on the bound), **F2 fails**: 32/32 A′ episodes retired at the night-2 onset, but block-1 gain
+at the end of night 4 is 0.556 (> 0.15). STOP skips day 5; the savings lines S1-S5 were not reached.
+
+Cause, as recorded (2 fresh sonnet skeptics, 12-10: recompute, diagnosis; both PARTLY_REFUTED my first wording): at
+the night-2 onset block 1 (A′, B′) scored the NEW day-2 U telling "Damson is my favourite jam." at u = 2.07 ≥ θ (the
+other 22 used tellings ≤ 0.72), so block 1, still at gain 1, took the raise branch and did not decay (a no-op on the
+gain, not a raise); night 3 decayed it to 0.5; night 4 scored Damson again at 1.38 (target 0.38) and released block 1,
+which ended night 4 at 0.556 (max 0.929). K7 (report only) fired. Damson was never in block 1; it shares the frame "X is
+my favourite Y." with A′ item f05 ("Leek and potato is my favourite soup."). "The score matches the frame, not the
+content" is a hypothesis consistent with the data (no frame/content control was run). Ablations (report only): the
+forgetting is retirement's (retire-only A′ 2/16, decay-only 5/16 = H0); decay adds the rest. Abstentions 0 in every
+read; `where_ran.py` reads "unknown" (the files record host dant123-wk).
+
+**Verdict on the method:** use-gated expression with the RGR mean-token likelihood-ratio score at θ = 1 is not
+content-selective when a block is scored at the night-2 onset; consolidation retirement works as designed (32/32 at
+the first onset, the forgetting is its). The capability stays open.
+
+### Exploratory addendum (12-10, after the verdict; not registered)
+`results/decay_blocks_step0/screen/` (`recog_screen.py`, 3 homes: UGE s11 FULL after night 4, RGR trunks s9/s10):
+block 1 scored on its own tellings (A′, B′) vs every telling never in it, with the other blocks at gain 0 ("alone" =
+the night-2 onset, block 1 is frozen after night 1) or at their saved gains ("current"). Mean-token (the rule): alone
+margins own-min − other-max −0.01 / +0.32 / +0.08, with other-max 2.07 / 1.76 / 1.45 (θ = 1 sits far below; the top
+others are "… is my favourite …" / "My X is called …" tellings). Base-surprisal-weighted lift (Σ s_t L_t / Σ s_t,
+s_t = −log p_birth): alone margins +1.03 / +1.03 / +0.87 (own-min 3.91 / 3.93 / 3.76, other-max 2.89 / 2.91 / 2.89).
+But no fixed bar fits both contexts (UGE s11 surprisal-weighted: alone needs (2.89, 3.91), current (2.50, 2.71)): the
+score's scale depends on what the other blocks express. RGR "current" reads are confounded (B′ was replayed into
+blocks 2-4). **Next method (not built):** a context-normalised, surprise-weighted recognition score (e.g. relative to
+the block's own score distribution over the night's texts), screened offline on these homes before any build.

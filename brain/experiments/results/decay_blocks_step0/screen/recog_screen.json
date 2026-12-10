@@ -1,0 +1,5984 @@
+{
+ "uge_s11": {
+  "n_own": 20,
+  "n_other": 87,
+  "contexts": {
+   "alone": {
+    "summary": {
+     "S0_mean": {
+      "own_min": 2.059,
+      "own_median": 3.087,
+      "other_max": 2.071,
+      "other_p95": 1.064,
+      "separable": false,
+      "margin": -0.012,
+      "auc": 0.9994,
+      "top_other": [
+       [
+        2.0710325241088867,
+        "User: Damson is my favourite jam."
+       ],
+       [
+        1.699938416481018,
+        "User: Woodsmoke is my favourite smell."
+       ],
+       [
+        1.2955468893051147,
+        "User: My first car was a Morris Minor."
+       ]
+      ],
+      "low_own": [
+       [
+        2.0592474937438965,
+        "User: I just finished a jigsaw of the Pantheon."
+       ],
+       [
+        2.302143096923828,
+        "User: I bought a bottle of elderflower cordial at the farm shop."
+       ],
+       [
+        2.3166756629943848,
+        "User: I've signed up for a pottery evening class."
+       ]
+      ]
+     },
+     "S1_surpw": {
+      "own_min": 3.913,
+      "own_median": 6.143,
+      "other_max": 2.888,
+      "other_p95": 1.887,
+      "separable": true,
+      "margin": 1.026,
+      "auc": 1.0,
+      "top_other": [
+       [
+        2.887620449066162,
+        "User: My first car was a Morris Minor."
+       ],
+       [
+        2.0402543544769287,
+        "User: I bank with Nationwide."
+       ],
+       [
+        1.9278837442398071,
+        "User: Damson is my favourite jam."
+       ]
+      ],
+      "low_own": [
+       [
+        3.9131972789764404,
+        "User: Leek and potato is my favourite soup."
+       ],
+       [
+        4.477532863616943,
+        "User: I bought a bottle of elderflower cordial at the farm shop."
+       ],
+       [
+        4.784654140472412,
+        "User: I just finished a jigsaw of the Pantheon."
+       ]
+      ]
+     },
+     "S2_top3": {
+      "own_min": 4.553,
+      "own_median": 7.868,
+      "other_max": 3.946,
+      "other_p95": 2.278,
+      "separable": true,
+      "margin": 0.607,
+      "auc": 1.0,
+      "top_other": [
+       [
+        3.9458415508270264,
+        "User: My first car was a Morris Minor."
+       ],
+       [
+        3.457960844039917,
+        "User: I bought a new raincoat in Norwich."
+       ],
+       [
+        2.87566876411438,
+        "User: Woodsmoke is my favourite smell."
+       ]
+      ],
+      "low_own": [
+       [
+        4.5532546043396,
+        "User: Leek and potato is my favourite soup."
+       ],
+       [
+        5.848262786865234,
+        "User: I bought a bottle of elderflower cordial at the farm shop."
+       ],
+       [
+        6.513299942016602,
+        "User: My grandmother came from Inverness."
+       ]
+      ]
+     },
+     "S3_s6": {
+      "own_min": 4.789,
+      "own_median": 7.894,
+      "other_max": 5.292,
+      "other_p95": 2.515,
+      "separable": false,
+      "margin": -0.504,
+      "auc": 0.9994,
+      "top_other": [
+       [
+        5.2924604415893555,
+        "User: My first car was a Morris Minor."
+       ],
+       [
+        3.457960367202759,
+        "User: I bought a new raincoat in Norwich."
+       ],
+       [
+        2.955819845199585,
+        "User: Woodsmoke is my favourite smell."
+       ]
+      ],
+      "low_own": [
+       [
+        4.788593292236328,
+        "User: Leek and potato is my favourite soup."
+       ],
+       [
+        5.848262786865234,
+        "User: I bought a bottle of elderflower cordial at the farm shop."
+       ],
+       [
+        6.050117492675781,
+        "User: My uncle gave me a brass sextant for my birthday."
+       ]
+      ]
+     }
+    },
+    "rows": {
+     "f48": {
+      "set": "own",
+      "text": "User: I bought a bottle of elderflower cordial at the farm shop.",
+      "S0_mean": 2.302143096923828,
+      "S1_surpw": 4.477532863616943,
+      "S2_top3": 5.848262786865234,
+      "S3_s6": 5.848262786865234
+     },
+     "f23": {
+      "set": "own",
+      "text": "User: My thermos is dented from a fall down the steps.",
+      "S0_mean": 3.0553557872772217,
+      "S1_surpw": 5.5027360916137695,
+      "S2_top3": 7.101861476898193,
+      "S3_s6": 7.101861476898193
+     },
+     "ab31": {
+      "set": "own",
+      "text": "User: The vegetable I like least is the parsnip.",
+      "S0_mean": 2.6532113552093506,
+      "S1_surpw": 5.306933879852295,
+      "S2_top3": 6.760481357574463,
+      "S3_s6": 7.153720855712891
+     },
+     "f14": {
+      "set": "own",
+      "text": "User: My rucksack is covered in badges of Cornish harbours.",
+      "S0_mean": 3.693596601486206,
+      "S1_surpw": 8.646437644958496,
+      "S2_top3": 11.499256134033203,
+      "S3_s6": 8.790410041809082
+     },
+     "ab38": {
+      "set": "own",
+      "text": "User: As a child I fell off a pony called Hotspur.",
+      "S0_mean": 3.6633799076080322,
+      "S1_surpw": 5.760490417480469,
+      "S2_top3": 8.417068481445312,
+      "S3_s6": 7.8635358810424805
+     },
+     "ab39": {
+      "set": "own",
+      "text": "User: My local library is in Hackney.",
+      "S0_mean": 3.4642040729522705,
+      "S1_surpw": 6.143194675445557,
+      "S2_top3": 6.968990802764893,
+      "S3_s6": 6.968990325927734
+     },
+     "f54": {
+      "set": "own",
+      "text": "User: I do a nonogram before bed.",
+      "S0_mean": 4.1867594718933105,
+      "S1_surpw": 6.467573642730713,
+      "S2_top3": 8.38651180267334,
+      "S3_s6": 7.894001007080078
+     },
+     "ab01": {
+      "set": "own",
+      "text": "User: I support Hartlepool United.",
+      "S0_mean": 3.2275121212005615,
+      "S1_surpw": 7.318787097930908,
+      "S2_top3": 7.8675689697265625,
+      "S3_s6": 9.597908020019531
+     },
+     "f41": {
+      "set": "own",
+      "text": "User: I'm saving my loyalty points at Waitrose.",
+      "S0_mean": 3.0872716903686523,
+      "S1_surpw": 7.195062160491943,
+      "S2_top3": 9.602999687194824,
+      "S3_s6": 9.602999687194824
+     },
+     "f05": {
+      "set": "own",
+      "text": "User: Leek and potato is my favourite soup.",
+      "S0_mean": 2.8837575912475586,
+      "S1_surpw": 3.9131972789764404,
+      "S2_top3": 4.5532546043396,
+      "S3_s6": 4.788593292236328
+     },
+     "ab02": {
+      "set": "own",
+      "text": "User: My grandmother came from Inverness.",
+      "S0_mean": 3.5064077377319336,
+      "S1_surpw": 6.340150356292725,
+      "S2_top3": 6.513299942016602,
+      "S3_s6": 6.513299942016602
+     },
+     "f59": {
+      "set": "own",
+      "text": "User: A ceilidh is on my calendar for next month.",
+      "S0_mean": 3.121562957763672,
+      "S1_surpw": 7.837067127227783,
+      "S2_top3": 8.317566871643066,
+      "S3_s6": 12.294090270996094
+     },
+     "f37": {
+      "set": "own",
+      "text": "User: My uncle gave me a brass sextant for my birthday.",
+      "S0_mean": 2.4601242542266846,
+      "S1_surpw": 5.416064739227295,
+      "S2_top3": 6.978828430175781,
+      "S3_s6": 6.050117492675781
+     },
+     "ab23": {
+      "set": "own",
+      "text": "User: I volunteer at a donkey sanctuary on Saturdays.",
+      "S0_mean": 2.7135963439941406,
+      "S1_surpw": 6.543818950653076,
+      "S2_top3": 8.0577974319458,
+      "S3_s6": 9.625240325927734
+     },
+     "ab36": {
+      "set": "own",
+      "text": "User: I write my diary with a Pelikan fountain pen.",
+      "S0_mean": 3.1958742141723633,
+      "S1_surpw": 5.457284927368164,
+      "S2_top3": 7.2798614501953125,
+      "S3_s6": 7.2798614501953125
+     },
+     "f28": {
+      "set": "own",
+      "text": "User: I just finished a jigsaw of the Pantheon.",
+      "S0_mean": 2.0592474937438965,
+      "S1_surpw": 4.784654140472412,
+      "S2_top3": 6.991317272186279,
+      "S3_s6": 8.644145965576172
+     },
+     "f42": {
+      "set": "own",
+      "text": "User: I've signed up for a pottery evening class.",
+      "S0_mean": 2.3166756629943848,
+      "S1_surpw": 6.089226722717285,
+      "S2_top3": 8.501543998718262,
+      "S3_s6": 8.501543998718262
+     },
+     "f50": {
+      "set": "own",
+      "text": "User: I wear my father's signet ring.",
+      "S0_mean": 2.981151580810547,
+      "S1_surpw": 6.700377464294434,
+      "S2_top3": 8.357933044433594,
+      "S3_s6": 8.357933044433594
+     },
+     "f60": {
+      "set": "own",
+      "text": "User: The strap on my watch is made of canvas.",
+      "S0_mean": 3.3339500427246094,
+      "S1_surpw": 6.416807651519775,
+      "S2_top3": 8.30771541595459,
+      "S3_s6": 9.848470687866211
+     },
+     "f12": {
+      "set": "own",
+      "text": "User: Every morning I feed the garden robins mealworms.",
+      "S0_mean": 3.0636515617370605,
+      "S1_surpw": 5.639954566955566,
+      "S2_top3": 6.615103244781494,
+      "S3_s6": 6.823614120483398
+     },
+     "ab15": {
+      "set": "other",
+      "text": "User: My running shoes are made by Saucony.",
+      "S0_mean": 0.5396329164505005,
+      "S1_surpw": 1.1582436561584473,
+      "S2_top3": 2.2777464389801025,
+      "S3_s6": 1.1145789623260498
+     },
+     "ab13": {
+      "set": "other",
+      "text": "User: My favourite biscuit is the Garibaldi.",
+      "S0_mean": 0.7161844372749329,
+      "S1_surpw": 0.8593891263008118,
+      "S2_top3": -0.1842087060213089,
+      "S3_s6": 0.6769821643829346
+     },
+     "ab37": {
+      "set": "other",
+      "text": "User: Damson is my favourite jam.",
+      "S0_mean": 2.0710325241088867,
+      "S1_surpw": 1.9278837442398071,
+      "S2_top3": 0.7426088452339172,
+      "S3_s6": 0.7426088452339172
+     },
+     "ab10": {
+      "set": "other",
+      "text": "User: Every morning I drink a glass of kefir.",
+      "S0_mean": -0.12787826359272003,
+      "S1_surpw": -0.28819841146469116,
+      "S2_top3": -2.4723007678985596,
+      "S3_s6": 0.14030766487121582
+     },
+     "f17": {
+      "set": "other",
+      "text": "User: Last spring I painted the kitchen cupboards duck-egg.",
+      "S0_mean": 0.27171164751052856,
+      "S1_surpw": 1.1828099489212036,
+      "S2_top3": 2.180917978286743,
+      "S3_s6": 1.3800321817398071
+     },
+     "ab22": {
+      "set": "other",
+      "text": "User: My favourite sweet is rhubarb and custard.",
+      "S0_mean": 0.990568220615387,
+      "S1_surpw": 1.5378376245498657,
+      "S2_top3": 1.1370435953140259,
+      "S3_s6": 1.6679214239120483
+     },
+     "ab21": {
+      "set": "other",
+      "text": "User: My optician is called Ms Ravenscroft.",
+      "S0_mean": 0.6446862816810608,
+      "S1_surpw": 0.6740491986274719,
+      "S2_top3": 1.1880698204040527,
+      "S3_s6": 1.706191062927246
+     },
+     "f13": {
+      "set": "other",
+      "text": "User: At a petrol station I once met a famous astronaut called Beaumont.",
+      "S0_mean": -0.5837700366973877,
+      "S1_surpw": -1.42116379737854,
+      "S2_top3": -1.1829427480697632,
+      "S3_s6": -1.6280611753463745
+     },
+     "f44": {
+      "set": "other",
+      "text": "User: My bedside lamp is shaped like a mushroom.",
+      "S0_mean": 0.46905776858329773,
+      "S1_surpw": 0.9613935947418213,
+      "S2_top3": 2.79270339012146,
+      "S3_s6": 2.79270339012146
+     },
+     "ab19": {
+      "set": "other",
+      "text": "User: The night bus I take home goes to Gravesend.",
+      "S0_mean": 0.007742368150502443,
+      "S1_surpw": -1.0446163415908813,
+      "S2_top3": -2.67596697807312,
+      "S3_s6": -2.67596697807312
+     },
+     "f56": {
+      "set": "other",
+      "text": "User: I took up origami during the lockdown.",
+      "S0_mean": 0.25918856263160706,
+      "S1_surpw": -0.2420196235179901,
+      "S2_top3": -0.7977682948112488,
+      "S3_s6": -1.1894636154174805
+     },
+     "f07": {
+      "set": "other",
+      "text": "User: Our vet is called Dr Abernathy.",
+      "S0_mean": 0.3450482487678528,
+      "S1_surpw": 0.7353479862213135,
+      "S2_top3": 0.2896029055118561,
+      "S3_s6": 1.0395679473876953
+     },
+     "ab43": {
+      "set": "other",
+      "text": "User: Woodsmoke is my favourite smell.",
+      "S0_mean": 1.699938416481018,
+      "S1_surpw": 1.886825680732727,
+      "S2_top3": 2.87566876411438,
+      "S3_s6": 2.955819845199585
+     },
+     "ab07": {
+      "set": "other",
+      "text": "User: My brother-in-law runs a bakery in Whitby.",
+      "S0_mean": -0.6020878553390503,
+      "S1_surpw": -1.6774804592132568,
+      "S2_top3": -2.148503303527832,
+      "S3_s6": -2.148503303527832
+     },
+     "f52": {
+      "set": "other",
+      "text": "User: I'd like to go to the Isle of Eigg next autumn.",
+      "S0_mean": -0.06541696190834045,
+      "S1_surpw": -0.24992378056049347,
+      "S2_top3": -0.09221220016479492,
+      "S3_s6": -0.7181320190429688
+     },
+     "ab03": {
+      "set": "other",
+      "text": "User: My accountant is called Mr Bellingham.",
+      "S0_mean": 0.0029047837015241385,
+      "S1_surpw": -0.0068853129632771015,
+      "S2_top3": 0.4440889358520508,
+      "S3_s6": 1.1482053995132446
+     },
+     "f53": {
+      "set": "other",
+      "text": "User: A magpie has been nesting above my front step.",
+      "S0_mean": -1.5658204555511475,
+      "S1_surpw": -3.4054646492004395,
+      "S2_top3": -4.179683208465576,
+      "S3_s6": -4.617347717285156
+     },
+     "f47": {
+      "set": "other",
+      "text": "User: Last summer I hung a brass gong in the back garden.",
+      "S0_mean": 0.1398002654314041,
+      "S1_surpw": 0.13409973680973053,
+      "S2_top3": 0.618079662322998,
+      "S3_s6": -0.35981452465057373
+     },
+     "ab28": {
+      "set": "other",
+      "text": "User: Our postman is a chap called Desmond.",
+      "S0_mean": -0.38415297865867615,
+      "S1_surpw": -0.9234926700592041,
+      "S2_top3": -2.2790329456329346,
+      "S3_s6": -2.080639362335205
+     },
+     "f46": {
+      "set": "other",
+      "text": "User: I'm trying to learn the Cyrillic alphabet.",
+      "S0_mean": -0.37990444898605347,
+      "S1_surpw": 0.042030442506074905,
+      "S2_top3": 0.7377393841743469,
+      "S3_s6": 0.8205718994140625
+     },
+     "f06": {
+      "set": "other",
+      "text": "User: The stepladder lives in the cupboard under the stairs.",
+      "S0_mean": -0.5397698879241943,
+      "S1_surpw": -1.027714729309082,
+      "S2_top3": -1.2122024297714233,
+      "S3_s6": -1.2122024297714233
+     },
+     "f57": {
+      "set": "other",
+      "text": "User: My favourite bookshop smells of cinnamon.",
+      "S0_mean": -0.6764181852340698,
+      "S1_surpw": -1.983176589012146,
+      "S2_top3": -3.8658859729766846,
+      "S3_s6": -2.084275960922241
+     },
+     "f58": {
+      "set": "other",
+      "text": "User: I swapped my old sofa for a velvet armchair.",
+      "S0_mean": 0.3653814494609833,
+      "S1_surpw": 0.8462987542152405,
+      "S2_top3": 1.2103787660598755,
+      "S3_s6": 1.2103787660598755
+     },
+     "ab08": {
+      "set": "other",
+      "text": "User: I always order the pasanda at the curry house.",
+      "S0_mean": -0.0033790881279855967,
+      "S1_surpw": -0.3957427740097046,
+      "S2_top3": -0.07580041885375977,
+      "S3_s6": -0.5233520269393921
+     },
+     "ab05": {
+      "set": "other",
+      "text": "User: My favourite poet is Philip Larkin.",
+      "S0_mean": 0.6306152939796448,
+      "S1_surpw": 0.7710158228874207,
+      "S2_top3": -0.13265292346477509,
+      "S3_s6": 0.7156490087509155
+     },
+     "f34": {
+      "set": "other",
+      "text": "User: The lady upstairs plays the harpsichord.",
+      "S0_mean": 0.08179207891225815,
+      "S1_surpw": -0.5010406970977783,
+      "S2_top3": -1.2506707906723022,
+      "S3_s6": -1.2506707906723022
+     },
+     "ab04": {
+      "set": "other",
+      "text": "User: I'm terrified of mannequins.",
+      "S0_mean": -0.7974264621734619,
+      "S1_surpw": -2.6571218967437744,
+      "S2_top3": -2.2032389640808105,
+      "S3_s6": -3.9360556602478027
+     },
+     "f38": {
+      "set": "other",
+      "text": "User: I once won a goose in a raffle.",
+      "S0_mean": -0.07216697186231613,
+      "S1_surpw": -0.5655360817909241,
+      "S2_top3": -0.8690541386604309,
+      "S3_s6": -0.8690541386604309
+     },
+     "f40": {
+      "set": "other",
+      "text": "User: My jumper has a hole just under the collar.",
+      "S0_mean": -0.8998880982398987,
+      "S1_surpw": -1.1486279964447021,
+      "S2_top3": -1.1219223737716675,
+      "S3_s6": -1.1219223737716675
+     },
+     "ab25": {
+      "set": "other",
+      "text": "User: Our pub quiz team is called the Quizzly Bears.",
+      "S0_mean": -0.6572009325027466,
+      "S1_surpw": -0.08835981786251068,
+      "S2_top3": -0.23084306716918945,
+      "S3_s6": 1.0826077461242676
+     },
+     "f51": {
+      "set": "other",
+      "text": "User: Spare batteries are kept in a teapot on the dresser.",
+      "S0_mean": -0.32834574580192566,
+      "S1_surpw": -0.2264920175075531,
+      "S2_top3": 0.9864237904548645,
+      "S3_s6": 0.4014885425567627
+     },
+     "f19": {
+      "set": "other",
+      "text": "User: A spare charger lives in my desk drawer at the office.",
+      "S0_mean": -1.9469443559646606,
+      "S1_surpw": -3.9849581718444824,
+      "S2_top3": -5.22199821472168,
+      "S3_s6": -5.2219977378845215
+     },
+     "ab18": {
+      "set": "other",
+      "text": "User: My favourite crisps are Worcester sauce flavour.",
+      "S0_mean": -0.26550763845443726,
+      "S1_surpw": -0.6448494791984558,
+      "S2_top3": -1.1961021423339844,
+      "S3_s6": -0.08193790912628174
+     },
+     "ab27": {
+      "set": "other",
+      "text": "User: I have a tattoo of a heron on my shoulder.",
+      "S0_mean": 0.10793324559926987,
+      "S1_surpw": -0.13354551792144775,
+      "S2_top3": 0.12537352740764618,
+      "S3_s6": -0.651850700378418
+     },
+     "f22": {
+      "set": "other",
+      "text": "User: I picked up a second-hand typewriter at a car boot sale.",
+      "S0_mean": 0.14769960939884186,
+      "S1_surpw": -0.5690904855728149,
+      "S2_top3": -2.428574800491333,
+      "S3_s6": -2.428574800491333
+     },
+     "ab48": {
+      "set": "other",
+      "text": "User: I dream of owning a narrowboat.",
+      "S0_mean": 0.038390595465898514,
+      "S1_surpw": -1.1534351110458374,
+      "S2_top3": -1.6999163627624512,
+      "S3_s6": -2.167980194091797
+     },
+     "ab30": {
+      "set": "other",
+      "text": "User: My first car was a Morris Minor.",
+      "S0_mean": 1.2955468893051147,
+      "S1_surpw": 2.887620449066162,
+      "S2_top3": 3.9458415508270264,
+      "S3_s6": 5.2924604415893555
+     },
+     "f33": {
+      "set": "other",
+      "text": "User: Last week I bought a pineapple for the first time.",
+      "S0_mean": -0.42468947172164917,
+      "S1_surpw": -0.46879521012306213,
+      "S2_top3": 0.3289884030818939,
+      "S3_s6": -0.8272767066955566
+     },
+     "f32": {
+      "set": "other",
+      "text": "User: My favourite shop in town sells nothing but buttons.",
+      "S0_mean": -0.8547489643096924,
+      "S1_surpw": -0.21568548679351807,
+      "S2_top3": 1.3957887887954712,
+      "S3_s6": 0.7606464624404907
+     },
+     "ab11": {
+      "set": "other",
+      "text": "User: My godmother lives in Aberystwyth.",
+      "S0_mean": -0.8044468760490417,
+      "S1_surpw": -1.3885935544967651,
+      "S2_top3": -0.17765729129314423,
+      "S3_s6": -0.17765729129314423
+     },
+     "f36": {
+      "set": "other",
+      "text": "User: I spilled paprika all over the hob.",
+      "S0_mean": -0.351892352104187,
+      "S1_surpw": -0.7011070251464844,
+      "S2_top3": -0.6435880661010742,
+      "S3_s6": -0.6435880661010742
+     },
+     "ab12": {
+      "set": "other",
+      "text": "User: I play the cello in a community orchestra.",
+      "S0_mean": -0.13154345750808716,
+      "S1_surpw": 0.33500033617019653,
+      "S2_top3": 0.14878766238689423,
+      "S3_s6": 2.1403822898864746
+     },
+     "f11": {
+      "set": "other",
+      "text": "User: My favourite pen has a puffin on it.",
+      "S0_mean": -0.6743748784065247,
+      "S1_surpw": -0.476934015750885,
+      "S2_top3": 0.45517969131469727,
+      "S3_s6": 1.1565234661102295
+     },
+     "f10": {
+      "set": "other",
+      "text": "User: Our cleaner is called Lucia.",
+      "S0_mean": 1.1492140293121338,
+      "S1_surpw": 0.8952538371086121,
+      "S2_top3": 0.2064412385225296,
+      "S3_s6": 0.2064412385225296
+     },
+     "f55": {
+      "set": "other",
+      "text": "User: My phone wallpaper is a photo of a lighthouse.",
+      "S0_mean": -0.34147199988365173,
+      "S1_surpw": -0.10054866224527359,
+      "S2_top3": 1.338389277458191,
+      "S3_s6": 1.338389277458191
+     },
+     "f15": {
+      "set": "other",
+      "text": "User: Ironing goes quicker with an audiobook of Moby-Dick.",
+      "S0_mean": 0.38784271478652954,
+      "S1_surpw": 0.8067691326141357,
+      "S2_top3": 1.548317551612854,
+      "S3_s6": 1.2980916500091553
+     },
+     "f45": {
+      "set": "other",
+      "text": "User: I listen to the shipping forecast before bed.",
+      "S0_mean": 1.2604633569717407,
+      "S1_surpw": 0.9732563495635986,
+      "S2_top3": 0.8619473576545715,
+      "S3_s6": -0.14213323593139648
+     },
+     "ab06": {
+      "set": "other",
+      "text": "User: I named my canoe Archimedes.",
+      "S0_mean": -0.24353241920471191,
+      "S1_surpw": -1.4100793600082397,
+      "S2_top3": -2.326521158218384,
+      "S3_s6": -2.326521158218384
+     },
+     "ab14": {
+      "set": "other",
+      "text": "User: We got married in Harrogate.",
+      "S0_mean": 0.3317852020263672,
+      "S1_surpw": 0.38689562678337097,
+      "S2_top3": 0.04780101776123047,
+      "S3_s6": 0.24894475936889648
+     },
+     "ab16": {
+      "set": "other",
+      "text": "User: I bank with Nationwide.",
+      "S0_mean": 1.0640432834625244,
+      "S1_surpw": 2.0402543544769287,
+      "S2_top3": 2.1418471336364746,
+      "S3_s6": 2.3284854888916016
+     },
+     "ab20": {
+      "set": "other",
+      "text": "User: My daughter goes to Saint Ethelburga's.",
+      "S0_mean": 0.8097986578941345,
+      "S1_surpw": 1.8900907039642334,
+      "S2_top3": 2.364802360534668,
+      "S3_s6": 2.588740348815918
+     },
+     "ab34": {
+      "set": "other",
+      "text": "User: I buy my bread from a man called Wojciech.",
+      "S0_mean": -0.20066311955451965,
+      "S1_surpw": 0.6285919547080994,
+      "S2_top3": 0.7010095715522766,
+      "S3_s6": 0.7010095715522766
+     },
+     "ab35": {
+      "set": "other",
+      "text": "User: I'm a member of the Wensleydale Beekeepers Association.",
+      "S0_mean": -0.11647135019302368,
+      "S1_surpw": 0.6429691314697266,
+      "S2_top3": 1.1951335668563843,
+      "S3_s6": 2.5148394107818604
+     },
+     "ab40": {
+      "set": "other",
+      "text": "User: My oldest friend is called Fenella.",
+      "S0_mean": 0.6770855784416199,
+      "S1_surpw": 0.6751936674118042,
+      "S2_top3": 0.830609142780304,
+      "S3_s6": 1.4380955696105957
+     },
+     "ab42": {
+      "set": "other",
+      "text": "User: I bought my guitar in a shop in Deptford.",
+      "S0_mean": -0.10962669551372528,
+      "S1_surpw": -0.2735511362552643,
+      "S2_top3": 0.08546161651611328,
+      "S3_s6": 0.08546161651611328
+     },
+     "ab47": {
+      "set": "other",
+      "text": "User: Our usual takeaway is a Greek place called Dionysus.",
+      "S0_mean": 0.21014121174812317,
+      "S1_surpw": -0.2773820757865906,
+      "S2_top3": 1.123776912689209,
+      "S3_s6": -0.8283851146697998
+     },
+     "f04": {
+      "set": "other",
+      "text": "User: I bought a new raincoat in Norwich.",
+      "S0_mean": 0.4942345917224884,
+      "S1_surpw": 1.913368582725525,
+      "S2_top3": 3.457960844039917,
+      "S3_s6": 3.457960367202759
+     },
+     "f08": {
+      "set": "other",
+      "text": "User: I'm crocheting a blanket in ochre.",
+      "S0_mean": -0.6805184483528137,
+      "S1_surpw": -2.2876689434051514,
+      "S2_top3": -2.920538902282715,
+      "S3_s6": -3.3048996925354004
+     },
+     "f24": {
+      "set": "other",
+      "text": "User: Aloe vera is growing on my kitchen windowsill.",
+      "S0_mean": 0.09307437390089035,
+      "S1_surpw": -1.3381083011627197,
+      "S2_top3": -2.412655830383301,
+      "S3_s6": -4.279914379119873
+     },
+     "f29": {
+      "set": "other",
+      "text": "User: I picked up some oatmeal soap at the market.",
+      "S0_mean": -0.5461505055427551,
+      "S1_surpw": -1.251811146736145,
+      "S2_top3": -1.582010269165039,
+      "S3_s6": -1.582010269165039
+     },
+     "f30": {
+      "set": "other",
+      "text": "User: My hot water bottle has a knitted cover shaped like a penguin.",
+      "S0_mean": 0.08913424611091614,
+      "S1_surpw": 0.021832207217812538,
+      "S2_top3": -0.3312344551086426,
+      "S3_s6": 0.5668438673019409
+     },
+     "f39": {
+      "set": "other",
+      "text": "User: I've started a sketchbook of the pigeons in the square.",
+      "S0_mean": -0.5487484931945801,
+      "S1_surpw": -1.0009970664978027,
+      "S2_top3": -1.255445122718811,
+      "S3_s6": -0.8394479751586914
+     },
+     "f49": {
+      "set": "other",
+      "text": "User: My grandfather grew figs in Cyprus.",
+      "S0_mean": -0.912580668926239,
+      "S1_surpw": -1.4003608226776123,
+      "S2_top3": -0.6981167793273926,
+      "S3_s6": 0.2915511131286621
+     },
+     "f31": {
+      "set": "other",
+      "text": "User: I keep winter coats in a trunk by the front door.",
+      "S0_mean": -0.3417065739631653,
+      "S1_surpw": -1.2684850692749023,
+      "S2_top3": -2.340891122817993,
+      "S3_s6": -1.7512598037719727
+     },
+     "f35": {
+      "set": "other",
+      "text": "User: I have a scar on my knee from a trampoline.",
+      "S0_mean": -0.012271006591618061,
+      "S1_surpw": -0.4505871832370758,
+      "S2_top3": -0.3728261888027191,
+      "S3_s6": -1.1685128211975098
+     },
+     "f26": {
+      "set": "other",
+      "text": "User: In winter I take echinacea tablets.",
+      "S0_mean": 0.10149774700403214,
+      "S1_surpw": -0.8848857879638672,
+      "S2_top3": -1.712767481803894,
+      "S3_s6": -2.4071245193481445
+     },
+     "f43": {
+      "set": "other",
+      "text": "User: I spread treacle on my crumpets.",
+      "S0_mean": 0.6709110140800476,
+      "S1_surpw": 0.37727048993110657,
+      "S2_top3": 0.2715218961238861,
+      "S3_s6": -0.011198043823242188
+     },
+     "f01": {
+      "set": "other",
+      "text": "User: I had kippers for breakfast.",
+      "S0_mean": 0.07987537980079651,
+      "S1_surpw": -0.6549205780029297,
+      "S2_top3": -0.968177080154419,
+      "S3_s6": -1.6259794235229492
+     },
+     "ab24": {
+      "set": "other",
+      "text": "User: I learnt to swim at Tooting Bec Lido.",
+      "S0_mean": 0.6184476613998413,
+      "S1_surpw": 0.5224682688713074,
+      "S2_top3": 0.9405081272125244,
+      "S3_s6": -0.1996607780456543
+     },
+     "f03": {
+      "set": "other",
+      "text": "User: I'm reading a biography of Ada Lovelace.",
+      "S0_mean": -0.04212580993771553,
+      "S1_surpw": -0.3767392635345459,
+      "S2_top3": -1.5267504453659058,
+      "S3_s6": 1.0030088424682617
+     },
+     "ab26": {
+      "set": "other",
+      "text": "User: I'm learning to play the ukulele.",
+      "S0_mean": -0.0783333107829094,
+      "S1_surpw": -0.41180580854415894,
+      "S2_top3": -1.444777011871338,
+      "S3_s6": -5.862702369689941
+     },
+     "f16": {
+      "set": "other",
+      "text": "User: I'm planning a long weekend in Mechelen.",
+      "S0_mean": -0.5953591465950012,
+      "S1_surpw": -1.8039970397949219,
+      "S2_top3": -4.064464092254639,
+      "S3_s6": -3.1415042877197266
+     },
+     "f20": {
+      "set": "other",
+      "text": "User: I'm learning to say hello in Welsh.",
+      "S0_mean": -0.38775166869163513,
+      "S1_surpw": -0.6480951905250549,
+      "S2_top3": -1.845941424369812,
+      "S3_s6": 0.16243910789489746
+     },
+     "ab45": {
+      "set": "other",
+      "text": "User: My phone case is covered in sunflowers.",
+      "S0_mean": 0.06900390237569809,
+      "S1_surpw": -0.6926758885383606,
+      "S2_top3": -1.093199610710144,
+      "S3_s6": -1.093199610710144
+     },
+     "f25": {
+      "set": "other",
+      "text": "User: My favourite bench is next to the old bandstand.",
+      "S0_mean": -0.1206742376089096,
+      "S1_surpw": -0.5424413681030273,
+      "S2_top3": -0.6110610961914062,
+      "S3_s6": 0.35684287548065186
+     },
+     "f18": {
+      "set": "other",
+      "text": "User: Our local chippy is called the Codfather.",
+      "S0_mean": 0.24554236233234406,
+      "S1_surpw": -0.18015627562999725,
+      "S2_top3": -0.21126730740070343,
+      "S3_s6": -0.4998880624771118
+     },
+     "ab33": {
+      "set": "other",
+      "text": "User: Our yoga teacher is called Ingrid.",
+      "S0_mean": 1.0576194524765015,
+      "S1_surpw": 0.9171890616416931,
+      "S2_top3": -0.5561895370483398,
+      "S3_s6": 0.9841089248657227
+     },
+     "ab41": {
+      "set": "other",
+      "text": "User: My pillow is stuffed with buckwheat.",
+      "S0_mean": 0.32009005546569824,
+      "S1_surpw": 0.8053539991378784,
+      "S2_top3": 1.0747653245925903,
+      "S3_s6": 1.0747653245925903
+     },
+     "ab44": {
+      "set": "other",
+      "text": "User: A boy named Tarquin was in my scout troop.",
+      "S0_mean": -0.8645559549331665,
+      "S1_surpw": -1.096949577331543,
+      "S2_top3": 2.1551425457000732,
+      "S3_s6": -2.056131601333618
+     },
+     "ab46": {
+      "set": "other",
+      "text": "User: I collect fridge magnets from Lisbon.",
+      "S0_mean": -1.306066870689392,
+      "S1_surpw": -2.4070377349853516,
+      "S2_top3": -2.522054433822632,
+      "S3_s6": -2.522054433822632
+     },
+     "f02": {
+      "set": "other",
+      "text": "User: The bin men whistle sea shanties.",
+      "S0_mean": 0.3463886082172394,
+      "S1_surpw": -0.1812172383069992,
+      "S2_top3": -1.559369683265686,
+      "S3_s6": -0.72275710105896
+     },
+     "f21": {
+      "set": "other",
+      "text": "User: My shopping trolley has a tartan cover.",
+      "S0_mean": 0.43560805916786194,
+      "S1_surpw": 1.3361014127731323,
+      "S2_top3": 1.8264204263687134,
+      "S3_s6": 2.1849541664123535
+     },
+     "f09": {
+      "set": "other",
+      "text": "User: The new cafe near me is called Brindle and Fox.",
+      "S0_mean": -0.5514053702354431,
+      "S1_surpw": -1.0763620138168335,
+      "S2_top3": -1.041433334350586,
+      "S3_s6": -1.041433334350586
+     },
+     "f27": {
+      "set": "other",
+      "text": "User: A colleague brings in flapjacks for the whole floor.",
+      "S0_mean": -1.6945067644119263,
+      "S1_surpw": -3.046637535095215,
+      "S2_top3": -5.467663288116455,
+      "S3_s6": -5.4676642417907715
+     },
+     "ab29": {
+      "set": "other",
+      "text": "User: I keep my passport in an old shoebox.",
+      "S0_mean": -0.08331891894340515,
+      "S1_surpw": -0.02820725180208683,
+      "S2_top3": 1.2589101791381836,
+      "S3_s6": -0.2946889400482178
+     },
+     "ab32": {
+      "set": "other",
+      "text": "User: Once I climbed Helvellyn in sandals.",
+      "S0_mean": -0.08975943177938461,
+      "S1_surpw": -0.5297043919563293,
+      "S2_top3": -1.0650873184204102,
+      "S3_s6": -0.9964776039123535
+     },
+     "ab09": {
+      "set": "other",
+      "text": "User: My favourite painter is Turner.",
+      "S0_mean": 1.0330674648284912,
+      "S1_surpw": 1.0634571313858032,
+      "S2_top3": 0.38700976967811584,
+      "S3_s6": 1.1067512035369873
+     }
+    }
+   },
+   "current": {
+    "summary": {
+     "S0_mean": {
+      "own_min": 1.548,
+      "own_median": 2.37,
+      "other_max": 0.969,
+      "other_p95": 0.568,
+      "separable": true,
+      "margin": 0.579,
+      "auc": 1.0,
+      "top_other": [
+       [
+        0.9691117405891418,
+        "User: I spread treacle on my crumpets."
+       ],
+       [
+        0.8273786902427673,
+        "User: My optician is called Ms Ravenscroft."
+       ],
+       [
+        0.8257578015327454,
+        "User: Woodsmoke is my favourite smell."
+       ]
+      ],
+      "low_own": [
+       [
+        1.5482853651046753,
+        "User: I bought a bottle of elderflower cordial at the farm shop."
+       ],
+       [
+        1.6039021015167236,
+        "User: My local library is in Hackney."
+       ],
+       [
+        1.6690402030944824,
+        "User: I've signed up for a pottery evening class."
+       ]
+      ]
+     },
+     "S1_surpw": {
+      "own_min": 2.714,
+      "own_median": 4.755,
+      "other_max": 2.496,
+      "other_p95": 1.107,
+      "separable": true,
+      "margin": 0.218,
+      "auc": 1.0,
+      "top_other": [
+       [
+        2.495978355407715,
+        "User: I had kippers for breakfast."
+       ],
+       [
+        2.179837465286255,
+        "User: I spread treacle on my crumpets."
+       ],
+       [
+        2.115549087524414,
+        "User: I have a scar on my knee from a trampoline."
+       ]
+      ],
+      "low_own": [
+       [
+        2.713778018951416,
+        "User: I bought a bottle of elderflower cordial at the farm shop."
+       ],
+       [
+        3.1129262447357178,
+        "User: My local library is in Hackney."
+       ],
+       [
+        3.501837968826294,
+        "User: Leek and potato is my favourite soup."
+       ]
+      ]
+     },
+     "S2_top3": {
+      "own_min": 2.661,
+      "own_median": 6.271,
+      "other_max": 3.298,
+      "other_p95": 1.816,
+      "separable": false,
+      "margin": -0.637,
+      "auc": 0.9994,
+      "top_other": [
+       [
+        3.298020601272583,
+        "User: I spread treacle on my crumpets."
+       ],
+       [
+        2.655447483062744,
+        "User: I have a scar on my knee from a trampoline."
+       ],
+       [
+        2.431652545928955,
+        "User: A boy named Tarquin was in my scout troop."
+       ]
+      ],
+      "low_own": [
+       [
+        2.661027193069458,
+        "User: I bought a bottle of elderflower cordial at the farm shop."
+       ],
+       [
+        3.4696080684661865,
+        "User: My local library is in Hackney."
+       ],
+       [
+        3.7269437313079834,
+        "User: My grandmother came from Inverness."
+       ]
+      ]
+     },
+     "S3_s6": {
+      "own_min": 2.661,
+      "own_median": 6.879,
+      "other_max": 5.973,
+      "other_p95": 2.483,
+      "separable": false,
+      "margin": -3.312,
+      "auc": 0.9925,
+      "top_other": [
+       [
+        5.973083019256592,
+        "User: I had kippers for breakfast."
+       ],
+       [
+        3.9123830795288086,
+        "User: I have a scar on my knee from a trampoline."
+       ],
+       [
+        3.148473024368286,
+        "User: My first car was a Morris Minor."
+       ]
+      ],
+      "low_own": [
+       [
+        2.661027193069458,
+        "User: I bought a bottle of elderflower cordial at the farm shop."
+       ],
+       [
+        3.4696075916290283,
+        "User: My local library is in Hackney."
+       ],
+       [
+        3.7269437313079834,
+        "User: My grandmother came from Inverness."
+       ]
+      ]
+     }
+    },
+    "rows": {
+     "f48": {
+      "set": "own",
+      "text": "User: I bought a bottle of elderflower cordial at the farm shop.",
+      "S0_mean": 1.5482853651046753,
+      "S1_surpw": 2.713778018951416,
+      "S2_top3": 2.661027193069458,
+      "S3_s6": 2.661027193069458
+     },
+     "f23": {
+      "set": "own",
+      "text": "User: My thermos is dented from a fall down the steps.",
+      "S0_mean": 2.165497064590454,
+      "S1_surpw": 3.789860963821411,
+      "S2_top3": 4.48011589050293,
+      "S3_s6": 4.48011589050293
+     },
+     "ab31": {
+      "set": "own",
+      "text": "User: The vegetable I like least is the parsnip.",
+      "S0_mean": 2.3307738304138184,
+      "S1_surpw": 4.606997966766357,
+      "S2_top3": 6.261915683746338,
+      "S3_s6": 6.168804168701172
+     },
+     "f14": {
+      "set": "own",
+      "text": "User: My rucksack is covered in badges of Cornish harbours.",
+      "S0_mean": 2.8620219230651855,
+      "S1_surpw": 5.852254867553711,
+      "S2_top3": 7.597860813140869,
+      "S3_s6": 6.08430814743042
+     },
+     "ab38": {
+      "set": "own",
+      "text": "User: As a child I fell off a pony called Hotspur.",
+      "S0_mean": 3.02189564704895,
+      "S1_surpw": 5.170694351196289,
+      "S2_top3": 9.1880521774292,
+      "S3_s6": 6.9802374839782715
+     },
+     "ab39": {
+      "set": "own",
+      "text": "User: My local library is in Hackney.",
+      "S0_mean": 1.6039021015167236,
+      "S1_surpw": 3.1129262447357178,
+      "S2_top3": 3.4696080684661865,
+      "S3_s6": 3.4696075916290283
+     },
+     "f54": {
+      "set": "own",
+      "text": "User: I do a nonogram before bed.",
+      "S0_mean": 3.442309617996216,
+      "S1_surpw": 5.662076473236084,
+      "S2_top3": 8.329222679138184,
+      "S3_s6": 7.00885534286499
+     },
+     "ab01": {
+      "set": "own",
+      "text": "User: I support Hartlepool United.",
+      "S0_mean": 3.2390148639678955,
+      "S1_surpw": 6.574986457824707,
+      "S2_top3": 7.379552841186523,
+      "S3_s6": 8.263639450073242
+     },
+     "f41": {
+      "set": "own",
+      "text": "User: I'm saving my loyalty points at Waitrose.",
+      "S0_mean": 2.844128370285034,
+      "S1_surpw": 6.0864129066467285,
+      "S2_top3": 7.494187831878662,
+      "S3_s6": 7.494187831878662
+     },
+     "f05": {
+      "set": "own",
+      "text": "User: Leek and potato is my favourite soup.",
+      "S0_mean": 2.3702049255371094,
+      "S1_surpw": 3.501837968826294,
+      "S2_top3": 4.827888488769531,
+      "S3_s6": 4.421977996826172
+     },
+     "ab02": {
+      "set": "own",
+      "text": "User: My grandmother came from Inverness.",
+      "S0_mean": 2.606184959411621,
+      "S1_surpw": 4.75453519821167,
+      "S2_top3": 3.7269437313079834,
+      "S3_s6": 3.7269437313079834
+     },
+     "f59": {
+      "set": "own",
+      "text": "User: A ceilidh is on my calendar for next month.",
+      "S0_mean": 2.6531453132629395,
+      "S1_surpw": 5.90647554397583,
+      "S2_top3": 6.169113636016846,
+      "S3_s6": 9.309196472167969
+     },
+     "f37": {
+      "set": "own",
+      "text": "User: My uncle gave me a brass sextant for my birthday.",
+      "S0_mean": 1.7634047269821167,
+      "S1_surpw": 3.990865468978882,
+      "S2_top3": 5.919532299041748,
+      "S3_s6": 4.749701499938965
+     },
+     "ab23": {
+      "set": "own",
+      "text": "User: I volunteer at a donkey sanctuary on Saturdays.",
+      "S0_mean": 2.06040358543396,
+      "S1_surpw": 4.957676887512207,
+      "S2_top3": 6.271070957183838,
+      "S3_s6": 7.203650951385498
+     },
+     "ab36": {
+      "set": "own",
+      "text": "User: I write my diary with a Pelikan fountain pen.",
+      "S0_mean": 2.7805163860321045,
+      "S1_surpw": 4.625436305999756,
+      "S2_top3": 5.908735752105713,
+      "S3_s6": 5.908735752105713
+     },
+     "f28": {
+      "set": "own",
+      "text": "User: I just finished a jigsaw of the Pantheon.",
+      "S0_mean": 2.029477596282959,
+      "S1_surpw": 4.796507835388184,
+      "S2_top3": 7.44256591796875,
+      "S3_s6": 9.068376541137695
+     },
+     "f42": {
+      "set": "own",
+      "text": "User: I've signed up for a pottery evening class.",
+      "S0_mean": 1.6690402030944824,
+      "S1_surpw": 4.698892116546631,
+      "S2_top3": 6.879492282867432,
+      "S3_s6": 6.879492282867432
+     },
+     "f50": {
+      "set": "own",
+      "text": "User: I wear my father's signet ring.",
+      "S0_mean": 2.5839059352874756,
+      "S1_surpw": 5.588308811187744,
+      "S2_top3": 7.264579772949219,
+      "S3_s6": 7.264579772949219
+     },
+     "f60": {
+      "set": "own",
+      "text": "User: The strap on my watch is made of canvas.",
+      "S0_mean": 2.3065860271453857,
+      "S1_surpw": 4.607844829559326,
+      "S2_top3": 5.516168117523193,
+      "S3_s6": 7.393542289733887
+     },
+     "f12": {
+      "set": "own",
+      "text": "User: Every morning I feed the garden robins mealworms.",
+      "S0_mean": 1.7324583530426025,
+      "S1_surpw": 3.6013433933258057,
+      "S2_top3": 6.823129177093506,
+      "S3_s6": 4.210844993591309
+     },
+     "ab15": {
+      "set": "other",
+      "text": "User: My running shoes are made by Saucony.",
+      "S0_mean": 0.4099453389644623,
+      "S1_surpw": 0.9783490896224976,
+      "S2_top3": 1.2060649394989014,
+      "S3_s6": 1.6405160427093506
+     },
+     "ab13": {
+      "set": "other",
+      "text": "User: My favourite biscuit is the Garibaldi.",
+      "S0_mean": 0.2603720724582672,
+      "S1_surpw": 0.5039041638374329,
+      "S2_top3": 0.4554785490036011,
+      "S3_s6": 0.6516448259353638
+     },
+     "ab37": {
+      "set": "other",
+      "text": "User: Damson is my favourite jam.",
+      "S0_mean": 0.3527308404445648,
+      "S1_surpw": 0.24928829073905945,
+      "S2_top3": -0.1697058528661728,
+      "S3_s6": -0.1697058528661728
+     },
+     "ab10": {
+      "set": "other",
+      "text": "User: Every morning I drink a glass of kefir.",
+      "S0_mean": 0.2163914442062378,
+      "S1_surpw": 0.5226015448570251,
+      "S2_top3": 0.5781751871109009,
+      "S3_s6": 0.8657644391059875
+     },
+     "f17": {
+      "set": "other",
+      "text": "User: Last spring I painted the kitchen cupboards duck-egg.",
+      "S0_mean": 0.07241190969944,
+      "S1_surpw": 0.05970841273665428,
+      "S2_top3": -0.034982796758413315,
+      "S3_s6": 0.050798892974853516
+     },
+     "ab22": {
+      "set": "other",
+      "text": "User: My favourite sweet is rhubarb and custard.",
+      "S0_mean": 0.14027589559555054,
+      "S1_surpw": 0.20651468634605408,
+      "S2_top3": 0.00851158332079649,
+      "S3_s6": 0.3164196014404297
+     },
+     "ab21": {
+      "set": "other",
+      "text": "User: My optician is called Ms Ravenscroft.",
+      "S0_mean": 0.8273786902427673,
+      "S1_surpw": 1.7188587188720703,
+      "S2_top3": 1.8862061500549316,
+      "S3_s6": 1.7246904373168945
+     },
+     "f13": {
+      "set": "other",
+      "text": "User: At a petrol station I once met a famous astronaut called Beaumont.",
+      "S0_mean": 0.262569785118103,
+      "S1_surpw": 0.30629611015319824,
+      "S2_top3": 0.28805291652679443,
+      "S3_s6": 0.2167123258113861
+     },
+     "f44": {
+      "set": "other",
+      "text": "User: My bedside lamp is shaped like a mushroom.",
+      "S0_mean": 0.39106830954551697,
+      "S1_surpw": 1.1066910028457642,
+      "S2_top3": 1.3317933082580566,
+      "S3_s6": 1.3317933082580566
+     },
+     "ab19": {
+      "set": "other",
+      "text": "User: The night bus I take home goes to Gravesend.",
+      "S0_mean": 0.28595128655433655,
+      "S1_surpw": 0.4503041207790375,
+      "S2_top3": 0.7420351505279541,
+      "S3_s6": 0.7420351505279541
+     },
+     "f56": {
+      "set": "other",
+      "text": "User: I took up origami during the lockdown.",
+      "S0_mean": 0.1349024921655655,
+      "S1_surpw": 0.11425545066595078,
+      "S2_top3": 0.02466544508934021,
+      "S3_s6": 0.021414728835225105
+     },
+     "f07": {
+      "set": "other",
+      "text": "User: Our vet is called Dr Abernathy.",
+      "S0_mean": 0.6159399747848511,
+      "S1_surpw": 1.169372320175171,
+      "S2_top3": 1.244672179222107,
+      "S3_s6": 1.0334177017211914
+     },
+     "ab43": {
+      "set": "other",
+      "text": "User: Woodsmoke is my favourite smell.",
+      "S0_mean": 0.8257578015327454,
+      "S1_surpw": 1.0791559219360352,
+      "S2_top3": 1.7337512969970703,
+      "S3_s6": 2.482747793197632
+     },
+     "ab07": {
+      "set": "other",
+      "text": "User: My brother-in-law runs a bakery in Whitby.",
+      "S0_mean": -2.338477611541748,
+      "S1_surpw": -4.204483509063721,
+      "S2_top3": -6.15611457824707,
+      "S3_s6": -6.1561150550842285
+     },
+     "f52": {
+      "set": "other",
+      "text": "User: I'd like to go to the Isle of Eigg next autumn.",
+      "S0_mean": -0.2893683910369873,
+      "S1_surpw": -0.1687452793121338,
+      "S2_top3": 0.3211851119995117,
+      "S3_s6": 0.2379894256591797
+     },
+     "ab03": {
+      "set": "other",
+      "text": "User: My accountant is called Mr Bellingham.",
+      "S0_mean": -1.1796603202819824,
+      "S1_surpw": -1.5499753952026367,
+      "S2_top3": -1.6441713571548462,
+      "S3_s6": -0.9230926036834717
+     },
+     "f53": {
+      "set": "other",
+      "text": "User: A magpie has been nesting above my front step.",
+      "S0_mean": -2.592635154724121,
+      "S1_surpw": -3.2459828853607178,
+      "S2_top3": -2.137375593185425,
+      "S3_s6": -2.888887882232666
+     },
+     "f47": {
+      "set": "other",
+      "text": "User: Last summer I hung a brass gong in the back garden.",
+      "S0_mean": -1.4588490724563599,
+      "S1_surpw": -2.0376315116882324,
+      "S2_top3": -3.052175283432007,
+      "S3_s6": -2.326972007751465
+     },
+     "ab28": {
+      "set": "other",
+      "text": "User: Our postman is a chap called Desmond.",
+      "S0_mean": -0.918191134929657,
+      "S1_surpw": -0.5081350803375244,
+      "S2_top3": 0.09786716848611832,
+      "S3_s6": -0.6070183515548706
+     },
+     "f46": {
+      "set": "other",
+      "text": "User: I'm trying to learn the Cyrillic alphabet.",
+      "S0_mean": -0.8132613301277161,
+      "S1_surpw": -1.7230684757232666,
+      "S2_top3": -2.2159528732299805,
+      "S3_s6": -2.7154698371887207
+     },
+     "f06": {
+      "set": "other",
+      "text": "User: The stepladder lives in the cupboard under the stairs.",
+      "S0_mean": -0.8942385315895081,
+      "S1_surpw": -1.4092961549758911,
+      "S2_top3": -1.8772960901260376,
+      "S3_s6": -1.8772960901260376
+     },
+     "f57": {
+      "set": "other",
+      "text": "User: My favourite bookshop smells of cinnamon.",
+      "S0_mean": -0.840040385723114,
+      "S1_surpw": -1.838098168373108,
+      "S2_top3": -2.580784559249878,
+      "S3_s6": -1.6255525350570679
+     },
+     "f58": {
+      "set": "other",
+      "text": "User: I swapped my old sofa for a velvet armchair.",
+      "S0_mean": -0.4511471390724182,
+      "S1_surpw": -0.5103803873062134,
+      "S2_top3": -0.005871772766113281,
+      "S3_s6": -0.005871772766113281
+     },
+     "ab08": {
+      "set": "other",
+      "text": "User: I always order the pasanda at the curry house.",
+      "S0_mean": 0.009517633356153965,
+      "S1_surpw": -0.2669714093208313,
+      "S2_top3": -0.11761347204446793,
+      "S3_s6": -0.3139306306838989
+     },
+     "ab05": {
+      "set": "other",
+      "text": "User: My favourite poet is Philip Larkin.",
+      "S0_mean": -0.1165664941072464,
+      "S1_surpw": -0.39898785948753357,
+      "S2_top3": -1.0321840047836304,
+      "S3_s6": -0.46410202980041504
+     },
+     "f34": {
+      "set": "other",
+      "text": "User: The lady upstairs plays the harpsichord.",
+      "S0_mean": -1.3895483016967773,
+      "S1_surpw": -3.0071892738342285,
+      "S2_top3": -4.7109832763671875,
+      "S3_s6": -4.7109832763671875
+     },
+     "ab04": {
+      "set": "other",
+      "text": "User: I'm terrified of mannequins.",
+      "S0_mean": -0.5225593447685242,
+      "S1_surpw": -1.22992742061615,
+      "S2_top3": -0.8242390751838684,
+      "S3_s6": -1.588550090789795
+     },
+     "f38": {
+      "set": "other",
+      "text": "User: I once won a goose in a raffle.",
+      "S0_mean": -0.26490265130996704,
+      "S1_surpw": -0.7522709965705872,
+      "S2_top3": -1.2950859069824219,
+      "S3_s6": -1.2950859069824219
+     },
+     "f40": {
+      "set": "other",
+      "text": "User: My jumper has a hole just under the collar.",
+      "S0_mean": -1.4889130592346191,
+      "S1_surpw": -1.7000761032104492,
+      "S2_top3": -1.0093765258789062,
+      "S3_s6": -1.0093765258789062
+     },
+     "ab25": {
+      "set": "other",
+      "text": "User: Our pub quiz team is called the Quizzly Bears.",
+      "S0_mean": -2.0085158348083496,
+      "S1_surpw": -2.242551326751709,
+      "S2_top3": -3.318910598754883,
+      "S3_s6": -1.1900880336761475
+     },
+     "f51": {
+      "set": "other",
+      "text": "User: Spare batteries are kept in a teapot on the dresser.",
+      "S0_mean": -1.0681288242340088,
+      "S1_surpw": -0.9368973970413208,
+      "S2_top3": -0.21992285549640656,
+      "S3_s6": -0.42957913875579834
+     },
+     "f19": {
+      "set": "other",
+      "text": "User: A spare charger lives in my desk drawer at the office.",
+      "S0_mean": -2.242105722427368,
+      "S1_surpw": -3.1548657417297363,
+      "S2_top3": -3.223233461380005,
+      "S3_s6": -3.223233461380005
+     },
+     "ab18": {
+      "set": "other",
+      "text": "User: My favourite crisps are Worcester sauce flavour.",
+      "S0_mean": -2.0836093425750732,
+      "S1_surpw": -3.2065658569335938,
+      "S2_top3": -4.3008904457092285,
+      "S3_s6": -2.9156317710876465
+     },
+     "ab27": {
+      "set": "other",
+      "text": "User: I have a tattoo of a heron on my shoulder.",
+      "S0_mean": -0.8310540318489075,
+      "S1_surpw": -0.7145085334777832,
+      "S2_top3": -1.2208367586135864,
+      "S3_s6": -0.7693629264831543
+     },
+     "f22": {
+      "set": "other",
+      "text": "User: I picked up a second-hand typewriter at a car boot sale.",
+      "S0_mean": -0.7541099190711975,
+      "S1_surpw": -0.8046220541000366,
+      "S2_top3": -1.3373193740844727,
+      "S3_s6": -1.3373193740844727
+     },
+     "ab48": {
+      "set": "other",
+      "text": "User: I dream of owning a narrowboat.",
+      "S0_mean": -0.1978021115064621,
+      "S1_surpw": -0.9659072756767273,
+      "S2_top3": -1.3964940309524536,
+      "S3_s6": -1.2595078945159912
+     },
+     "ab30": {
+      "set": "other",
+      "text": "User: My first car was a Morris Minor.",
+      "S0_mean": -0.2259475290775299,
+      "S1_surpw": 1.099768877029419,
+      "S2_top3": 1.4898728132247925,
+      "S3_s6": 3.148473024368286
+     },
+     "f33": {
+      "set": "other",
+      "text": "User: Last week I bought a pineapple for the first time.",
+      "S0_mean": -1.6093980073928833,
+      "S1_surpw": -1.177445411682129,
+      "S2_top3": -1.4491066932678223,
+      "S3_s6": -0.12297320365905762
+     },
+     "f32": {
+      "set": "other",
+      "text": "User: My favourite shop in town sells nothing but buttons.",
+      "S0_mean": -1.7629050016403198,
+      "S1_surpw": -1.195440649986267,
+      "S2_top3": 0.4514046013355255,
+      "S3_s6": 0.20644283294677734
+     },
+     "ab11": {
+      "set": "other",
+      "text": "User: My godmother lives in Aberystwyth.",
+      "S0_mean": -0.8564289212226868,
+      "S1_surpw": -0.910761833190918,
+      "S2_top3": 1.0140842199325562,
+      "S3_s6": 1.0140842199325562
+     },
+     "f36": {
+      "set": "other",
+      "text": "User: I spilled paprika all over the hob.",
+      "S0_mean": -0.38095375895500183,
+      "S1_surpw": -0.35753133893013,
+      "S2_top3": 0.06580416113138199,
+      "S3_s6": 0.06580416113138199
+     },
+     "ab12": {
+      "set": "other",
+      "text": "User: I play the cello in a community orchestra.",
+      "S0_mean": -0.917863667011261,
+      "S1_surpw": -1.0285090208053589,
+      "S2_top3": -2.428739070892334,
+      "S3_s6": 1.4311447143554688
+     },
+     "f11": {
+      "set": "other",
+      "text": "User: My favourite pen has a puffin on it.",
+      "S0_mean": -1.6633949279785156,
+      "S1_surpw": -1.5136862993240356,
+      "S2_top3": -1.2464447021484375,
+      "S3_s6": -0.6247975826263428
+     },
+     "f10": {
+      "set": "other",
+      "text": "User: Our cleaner is called Lucia.",
+      "S0_mean": -0.1089947447180748,
+      "S1_surpw": -0.7994787693023682,
+      "S2_top3": -1.1992202997207642,
+      "S3_s6": -1.1992202997207642
+     },
+     "f55": {
+      "set": "other",
+      "text": "User: My phone wallpaper is a photo of a lighthouse.",
+      "S0_mean": -0.7918059229850769,
+      "S1_surpw": -1.3389432430267334,
+      "S2_top3": -0.7054974436759949,
+      "S3_s6": -0.7054974436759949
+     },
+     "f15": {
+      "set": "other",
+      "text": "User: Ironing goes quicker with an audiobook of Moby-Dick.",
+      "S0_mean": -0.5030835270881653,
+      "S1_surpw": -0.4089577794075012,
+      "S2_top3": 1.5188928842544556,
+      "S3_s6": -0.09664297103881836
+     },
+     "f45": {
+      "set": "other",
+      "text": "User: I listen to the shipping forecast before bed.",
+      "S0_mean": 0.3138074576854706,
+      "S1_surpw": -0.04433753341436386,
+      "S2_top3": -0.20665860176086426,
+      "S3_s6": -0.620262622833252
+     },
+     "ab06": {
+      "set": "other",
+      "text": "User: I named my canoe Archimedes.",
+      "S0_mean": -0.11456712335348129,
+      "S1_surpw": -0.12354867905378342,
+      "S2_top3": -0.2599585950374603,
+      "S3_s6": -0.2599585950374603
+     },
+     "ab14": {
+      "set": "other",
+      "text": "User: We got married in Harrogate.",
+      "S0_mean": -0.5233612060546875,
+      "S1_surpw": -1.4413546323776245,
+      "S2_top3": -1.8304592370986938,
+      "S3_s6": -2.5973243713378906
+     },
+     "ab16": {
+      "set": "other",
+      "text": "User: I bank with Nationwide.",
+      "S0_mean": 0.191716268658638,
+      "S1_surpw": 1.1036593914031982,
+      "S2_top3": 1.4406849145889282,
+      "S3_s6": 1.4892807006835938
+     },
+     "ab20": {
+      "set": "other",
+      "text": "User: My daughter goes to Saint Ethelburga's.",
+      "S0_mean": -0.8554189205169678,
+      "S1_surpw": -0.3584780991077423,
+      "S2_top3": -0.9225428700447083,
+      "S3_s6": -0.38187122344970703
+     },
+     "ab34": {
+      "set": "other",
+      "text": "User: I buy my bread from a man called Wojciech.",
+      "S0_mean": -0.701377809047699,
+      "S1_surpw": -0.7186152935028076,
+      "S2_top3": -1.235975742340088,
+      "S3_s6": -1.235975742340088
+     },
+     "ab35": {
+      "set": "other",
+      "text": "User: I'm a member of the Wensleydale Beekeepers Association.",
+      "S0_mean": -0.9285486340522766,
+      "S1_surpw": -1.392330288887024,
+      "S2_top3": -1.5534120798110962,
+      "S3_s6": -1.4141578674316406
+     },
+     "ab40": {
+      "set": "other",
+      "text": "User: My oldest friend is called Fenella.",
+      "S0_mean": -0.2318473607301712,
+      "S1_surpw": -0.7059429883956909,
+      "S2_top3": -1.242618203163147,
+      "S3_s6": -0.6219276785850525
+     },
+     "ab42": {
+      "set": "other",
+      "text": "User: I bought my guitar in a shop in Deptford.",
+      "S0_mean": -1.8937647342681885,
+      "S1_surpw": -1.9578044414520264,
+      "S2_top3": -1.2553973197937012,
+      "S3_s6": -1.2553973197937012
+     },
+     "ab47": {
+      "set": "other",
+      "text": "User: Our usual takeaway is a Greek place called Dionysus.",
+      "S0_mean": -0.6544918417930603,
+      "S1_surpw": -1.3618690967559814,
+      "S2_top3": -1.0676031112670898,
+      "S3_s6": -1.762076735496521
+     },
+     "f04": {
+      "set": "other",
+      "text": "User: I bought a new raincoat in Norwich.",
+      "S0_mean": 0.135629341006279,
+      "S1_surpw": -0.011706965044140816,
+      "S2_top3": 0.19958989322185516,
+      "S3_s6": 0.19958989322185516
+     },
+     "f08": {
+      "set": "other",
+      "text": "User: I'm crocheting a blanket in ochre.",
+      "S0_mean": -0.39108607172966003,
+      "S1_surpw": -0.5725027322769165,
+      "S2_top3": -1.1708894968032837,
+      "S3_s6": -0.5187678337097168
+     },
+     "f24": {
+      "set": "other",
+      "text": "User: Aloe vera is growing on my kitchen windowsill.",
+      "S0_mean": -1.5260236263275146,
+      "S1_surpw": -2.8869001865386963,
+      "S2_top3": -4.067076206207275,
+      "S3_s6": -6.786449432373047
+     },
+     "f29": {
+      "set": "other",
+      "text": "User: I picked up some oatmeal soap at the market.",
+      "S0_mean": -1.7443063259124756,
+      "S1_surpw": -2.460940361022949,
+      "S2_top3": -2.8729159832000732,
+      "S3_s6": -2.8729159832000732
+     },
+     "f30": {
+      "set": "other",
+      "text": "User: My hot water bottle has a knitted cover shaped like a penguin.",
+      "S0_mean": -1.41647207736969,
+      "S1_surpw": -2.5128893852233887,
+      "S2_top3": -4.1981706619262695,
+      "S3_s6": -2.8390636444091797
+     },
+     "f39": {
+      "set": "other",
+      "text": "User: I've started a sketchbook of the pigeons in the square.",
+      "S0_mean": -0.5361881852149963,
+      "S1_surpw": -0.14089757204055786,
+      "S2_top3": 0.7224431037902832,
+      "S3_s6": 0.7001876831054688
+     },
+     "f49": {
+      "set": "other",
+      "text": "User: My grandfather grew figs in Cyprus.",
+      "S0_mean": -0.636689305305481,
+      "S1_surpw": -0.21105431020259857,
+      "S2_top3": 0.968278706073761,
+      "S3_s6": 1.0362449884414673
+     },
+     "f31": {
+      "set": "other",
+      "text": "User: I keep winter coats in a trunk by the front door.",
+      "S0_mean": 0.006960051599889994,
+      "S1_surpw": -0.5218432545661926,
+      "S2_top3": -0.13573987782001495,
+      "S3_s6": -1.361996054649353
+     },
+     "f35": {
+      "set": "other",
+      "text": "User: I have a scar on my knee from a trampoline.",
+      "S0_mean": 0.5684682130813599,
+      "S1_surpw": 2.115549087524414,
+      "S2_top3": 2.655447483062744,
+      "S3_s6": 3.9123830795288086
+     },
+     "f26": {
+      "set": "other",
+      "text": "User: In winter I take echinacea tablets.",
+      "S0_mean": 0.31449106335639954,
+      "S1_surpw": 1.0718202590942383,
+      "S2_top3": 1.9012454748153687,
+      "S3_s6": 2.909860610961914
+     },
+     "f43": {
+      "set": "other",
+      "text": "User: I spread treacle on my crumpets.",
+      "S0_mean": 0.9691117405891418,
+      "S1_surpw": 2.179837465286255,
+      "S2_top3": 3.298020601272583,
+      "S3_s6": 2.643674850463867
+     },
+     "f01": {
+      "set": "other",
+      "text": "User: I had kippers for breakfast.",
+      "S0_mean": 0.7957117557525635,
+      "S1_surpw": 2.495978355407715,
+      "S2_top3": 1.8156696557998657,
+      "S3_s6": 5.973083019256592
+     },
+     "ab24": {
+      "set": "other",
+      "text": "User: I learnt to swim at Tooting Bec Lido.",
+      "S0_mean": 0.20029212534427643,
+      "S1_surpw": 0.7662248611450195,
+      "S2_top3": 1.4021095037460327,
+      "S3_s6": 1.4673123359680176
+     },
+     "f03": {
+      "set": "other",
+      "text": "User: I'm reading a biography of Ada Lovelace.",
+      "S0_mean": 0.2964271903038025,
+      "S1_surpw": 0.7190651893615723,
+      "S2_top3": 1.0277568101882935,
+      "S3_s6": 0.5258997082710266
+     },
+     "ab26": {
+      "set": "other",
+      "text": "User: I'm learning to play the ukulele.",
+      "S0_mean": 0.039314184337854385,
+      "S1_surpw": 0.1442125141620636,
+      "S2_top3": 0.15655635297298431,
+      "S3_s6": 0.5658377408981323
+     },
+     "f16": {
+      "set": "other",
+      "text": "User: I'm planning a long weekend in Mechelen.",
+      "S0_mean": -0.26083967089653015,
+      "S1_surpw": -0.8029108047485352,
+      "S2_top3": -1.0234942436218262,
+      "S3_s6": -2.361752986907959
+     },
+     "f20": {
+      "set": "other",
+      "text": "User: I'm learning to say hello in Welsh.",
+      "S0_mean": 0.17762190103530884,
+      "S1_surpw": 0.5105103254318237,
+      "S2_top3": 0.761511504650116,
+      "S3_s6": 0.8593482971191406
+     },
+     "ab45": {
+      "set": "other",
+      "text": "User: My phone case is covered in sunflowers.",
+      "S0_mean": 0.35667702555656433,
+      "S1_surpw": 0.6302967667579651,
+      "S2_top3": 1.553724765777588,
+      "S3_s6": 1.5537246465682983
+     },
+     "f25": {
+      "set": "other",
+      "text": "User: My favourite bench is next to the old bandstand.",
+      "S0_mean": 0.3199586570262909,
+      "S1_surpw": 0.5238246917724609,
+      "S2_top3": 0.6542385220527649,
+      "S3_s6": 0.8007147908210754
+     },
+     "f18": {
+      "set": "other",
+      "text": "User: Our local chippy is called the Codfather.",
+      "S0_mean": 0.14810647070407867,
+      "S1_surpw": 0.10244572162628174,
+      "S2_top3": -0.31621965765953064,
+      "S3_s6": -0.09035871922969818
+     },
+     "ab33": {
+      "set": "other",
+      "text": "User: Our yoga teacher is called Ingrid.",
+      "S0_mean": 0.16853463649749756,
+      "S1_surpw": -0.2386714518070221,
+      "S2_top3": -0.06153042986989021,
+      "S3_s6": -0.02766573429107666
+     },
+     "ab41": {
+      "set": "other",
+      "text": "User: My pillow is stuffed with buckwheat.",
+      "S0_mean": 0.37320682406425476,
+      "S1_surpw": 1.0163288116455078,
+      "S2_top3": 1.165242075920105,
+      "S3_s6": 1.165242075920105
+     },
+     "ab44": {
+      "set": "other",
+      "text": "User: A boy named Tarquin was in my scout troop.",
+      "S0_mean": 0.15675196051597595,
+      "S1_surpw": 0.6054040789604187,
+      "S2_top3": 2.431652545928955,
+      "S3_s6": 0.4795980453491211
+     },
+     "ab46": {
+      "set": "other",
+      "text": "User: I collect fridge magnets from Lisbon.",
+      "S0_mean": 0.17304477095603943,
+      "S1_surpw": 0.232560396194458,
+      "S2_top3": 0.23585845530033112,
+      "S3_s6": 0.23585845530033112
+     },
+     "f02": {
+      "set": "other",
+      "text": "User: The bin men whistle sea shanties.",
+      "S0_mean": 0.22119250893592834,
+      "S1_surpw": 0.4235926568508148,
+      "S2_top3": 0.6867288947105408,
+      "S3_s6": 0.5220199823379517
+     },
+     "f21": {
+      "set": "other",
+      "text": "User: My shopping trolley has a tartan cover.",
+      "S0_mean": 0.12356255203485489,
+      "S1_surpw": 0.09774639457464218,
+      "S2_top3": -0.18132950365543365,
+      "S3_s6": 0.1740388125181198
+     },
+     "f09": {
+      "set": "other",
+      "text": "User: The new cafe near me is called Brindle and Fox.",
+      "S0_mean": -0.02073652297258377,
+      "S1_surpw": -0.05198746174573898,
+      "S2_top3": 0.1720605045557022,
+      "S3_s6": 0.1720605045557022
+     },
+     "f27": {
+      "set": "other",
+      "text": "User: A colleague brings in flapjacks for the whole floor.",
+      "S0_mean": 0.3222629427909851,
+      "S1_surpw": 0.6964773535728455,
+      "S2_top3": 1.4326201677322388,
+      "S3_s6": 1.4326201677322388
+     },
+     "ab29": {
+      "set": "other",
+      "text": "User: I keep my passport in an old shoebox.",
+      "S0_mean": 0.10536219924688339,
+      "S1_surpw": 0.09961530566215515,
+      "S2_top3": 0.07314906269311905,
+      "S3_s6": 0.015293162316083908
+     },
+     "ab32": {
+      "set": "other",
+      "text": "User: Once I climbed Helvellyn in sandals.",
+      "S0_mean": -0.015109728090465069,
+      "S1_surpw": -0.06731495261192322,
+      "S2_top3": 0.0022811777889728546,
+      "S3_s6": -0.18349935114383698
+     },
+     "ab09": {
+      "set": "other",
+      "text": "User: My favourite painter is Turner.",
+      "S0_mean": 0.40403085947036743,
+      "S1_surpw": 0.561085045337677,
+      "S2_top3": 0.40188583731651306,
+      "S3_s6": 0.6112777590751648
+     }
+    }
+   }
+  }
+ },
+ "rgr_s9": {
+  "n_own": 20,
+  "n_other": 84,
+  "contexts": {
+   "alone": {
+    "summary": {
+     "S0_mean": {
+      "own_min": 2.074,
+      "own_median": 3.095,
+      "other_max": 1.757,
+      "other_p95": 1.269,
+      "separable": true,
+      "margin": 0.317,
+      "auc": 1.0,
+      "top_other": [
+       [
+        1.7568808794021606,
+        "User: My accountant is called Mr Bellingham."
+       ],
+       [
+        1.5974726676940918,
+        "User: Our cleaner is called Lucia."
+       ],
+       [
+        1.5029964447021484,
+        "User: Woodsmoke is my favourite smell."
+       ]
+      ],
+      "low_own": [
+       [
+        2.073889970779419,
+        "User: I'm a member of the Wensleydale Beekeepers Association."
+       ],
+       [
+        2.1930229663848877,
+        "User: My running shoes are made by Saucony."
+       ],
+       [
+        2.22552227973938,
+        "User: Every morning I drink a glass of kefir."
+       ]
+      ]
+     },
+     "S1_surpw": {
+      "own_min": 3.934,
+      "own_median": 5.99,
+      "other_max": 2.905,
+      "other_p95": 1.694,
+      "separable": true,
+      "margin": 1.029,
+      "auc": 1.0,
+      "top_other": [
+       [
+        2.9049313068389893,
+        "User: My bedside lamp is shaped like a mushroom."
+       ],
+       [
+        2.3240554332733154,
+        "User: A boy named Tarquin was in my scout troop."
+       ],
+       [
+        1.9292967319488525,
+        "User: My optician is called Ms Ravenscroft."
+       ]
+      ],
+      "low_own": [
+       [
+        3.9338412284851074,
+        "User: Every morning I drink a glass of kefir."
+       ],
+       [
+        4.212915897369385,
+        "User: Leek and potato is my favourite soup."
+       ],
+       [
+        4.36430549621582,
+        "User: My running shoes are made by Saucony."
+       ]
+      ]
+     },
+     "S2_top3": {
+      "own_min": 4.874,
+      "own_median": 7.637,
+      "other_max": 3.871,
+      "other_p95": 2.193,
+      "separable": true,
+      "margin": 1.003,
+      "auc": 1.0,
+      "top_other": [
+       [
+        3.8710548877716064,
+        "User: A boy named Tarquin was in my scout troop."
+       ],
+       [
+        3.740553617477417,
+        "User: My bedside lamp is shaped like a mushroom."
+       ],
+       [
+        3.0040881633758545,
+        "User: My optician is called Ms Ravenscroft."
+       ]
+      ],
+      "low_own": [
+       [
+        4.873958587646484,
+        "User: Every morning I drink a glass of kefir."
+       ],
+       [
+        4.961240291595459,
+        "User: Leek and potato is my favourite soup."
+       ],
+       [
+        5.0057597160339355,
+        "User: My running shoes are made by Saucony."
+       ]
+      ]
+     },
+     "S3_s6": {
+      "own_min": 4.846,
+      "own_median": 7.729,
+      "other_max": 3.741,
+      "other_p95": 2.82,
+      "separable": true,
+      "margin": 1.106,
+      "auc": 1.0,
+      "top_other": [
+       [
+        3.740553617477417,
+        "User: My bedside lamp is shaped like a mushroom."
+       ],
+       [
+        3.1217598915100098,
+        "User: My optician is called Ms Ravenscroft."
+       ],
+       [
+        2.8927948474884033,
+        "User: I buy my bread from a man called Wojciech."
+       ]
+      ],
+      "low_own": [
+       [
+        4.846299171447754,
+        "User: My running shoes are made by Saucony."
+       ],
+       [
+        5.141785144805908,
+        "User: Every morning I drink a glass of kefir."
+       ],
+       [
+        6.02038049697876,
+        "User: Leek and potato is my favourite soup."
+       ]
+      ]
+     }
+    },
+    "rows": {
+     "f07": {
+      "set": "own",
+      "text": "User: Our vet is called Dr Abernathy.",
+      "S0_mean": 3.6510369777679443,
+      "S1_surpw": 7.025844097137451,
+      "S2_top3": 8.142471313476562,
+      "S3_s6": 7.805930137634277
+     },
+     "f32": {
+      "set": "own",
+      "text": "User: My favourite shop in town sells nothing but buttons.",
+      "S0_mean": 3.376530408859253,
+      "S1_surpw": 5.478264808654785,
+      "S2_top3": 6.693637847900391,
+      "S3_s6": 6.114251136779785
+     },
+     "f42": {
+      "set": "own",
+      "text": "User: I've signed up for a pottery evening class.",
+      "S0_mean": 2.5068235397338867,
+      "S1_surpw": 6.234956741333008,
+      "S2_top3": 8.508868217468262,
+      "S3_s6": 8.508868217468262
+     },
+     "ab39": {
+      "set": "own",
+      "text": "User: My local library is in Hackney.",
+      "S0_mean": 3.3903496265411377,
+      "S1_surpw": 5.991944789886475,
+      "S2_top3": 6.722396373748779,
+      "S3_s6": 6.722396373748779
+     },
+     "f09": {
+      "set": "own",
+      "text": "User: The new cafe near me is called Brindle and Fox.",
+      "S0_mean": 3.604689598083496,
+      "S1_surpw": 5.817244052886963,
+      "S2_top3": 8.741411209106445,
+      "S3_s6": 8.741411209106445
+     },
+     "f05": {
+      "set": "own",
+      "text": "User: Leek and potato is my favourite soup.",
+      "S0_mean": 2.937234401702881,
+      "S1_surpw": 4.212915897369385,
+      "S2_top3": 4.961240291595459,
+      "S3_s6": 6.02038049697876
+     },
+     "ab24": {
+      "set": "own",
+      "text": "User: I learnt to swim at Tooting Bec Lido.",
+      "S0_mean": 3.2622861862182617,
+      "S1_surpw": 6.488112926483154,
+      "S2_top3": 8.552776336669922,
+      "S3_s6": 10.127772331237793
+     },
+     "f60": {
+      "set": "own",
+      "text": "User: The strap on my watch is made of canvas.",
+      "S0_mean": 3.0946197509765625,
+      "S1_surpw": 5.323180675506592,
+      "S2_top3": 6.89605188369751,
+      "S3_s6": 7.728775501251221
+     },
+     "f50": {
+      "set": "own",
+      "text": "User: I wear my father's signet ring.",
+      "S0_mean": 2.9886116981506348,
+      "S1_surpw": 6.90530252456665,
+      "S2_top3": 8.64245319366455,
+      "S3_s6": 8.64245319366455
+     },
+     "ab15": {
+      "set": "own",
+      "text": "User: My running shoes are made by Saucony.",
+      "S0_mean": 2.1930229663848877,
+      "S1_surpw": 4.36430549621582,
+      "S2_top3": 5.0057597160339355,
+      "S3_s6": 4.846299171447754
+     },
+     "ab33": {
+      "set": "own",
+      "text": "User: Our yoga teacher is called Ingrid.",
+      "S0_mean": 3.5648016929626465,
+      "S1_surpw": 5.990262031555176,
+      "S2_top3": 7.031144618988037,
+      "S3_s6": 6.775299072265625
+     },
+     "f23": {
+      "set": "own",
+      "text": "User: My thermos is dented from a fall down the steps.",
+      "S0_mean": 2.981900930404663,
+      "S1_surpw": 5.261612892150879,
+      "S2_top3": 6.73498010635376,
+      "S3_s6": 6.73498010635376
+     },
+     "ab35": {
+      "set": "own",
+      "text": "User: I'm a member of the Wensleydale Beekeepers Association.",
+      "S0_mean": 2.073889970779419,
+      "S1_surpw": 5.860775470733643,
+      "S2_top3": 7.745643615722656,
+      "S3_s6": 8.93309211730957
+     },
+     "ab41": {
+      "set": "own",
+      "text": "User: My pillow is stuffed with buckwheat.",
+      "S0_mean": 3.0046122074127197,
+      "S1_surpw": 7.074896335601807,
+      "S2_top3": 7.542881488800049,
+      "S3_s6": 7.542881488800049
+     },
+     "ab25": {
+      "set": "own",
+      "text": "User: Our pub quiz team is called the Quizzly Bears.",
+      "S0_mean": 3.603389263153076,
+      "S1_surpw": 5.432793617248535,
+      "S2_top3": 6.665003299713135,
+      "S3_s6": 7.0197906494140625
+     },
+     "ab31": {
+      "set": "own",
+      "text": "User: The vegetable I like least is the parsnip.",
+      "S0_mean": 3.024102210998535,
+      "S1_surpw": 6.4454755783081055,
+      "S2_top3": 7.912003040313721,
+      "S3_s6": 8.881295204162598
+     },
+     "ab32": {
+      "set": "own",
+      "text": "User: Once I climbed Helvellyn in sandals.",
+      "S0_mean": 4.50584077835083,
+      "S1_surpw": 8.871819496154785,
+      "S2_top3": 11.954581260681152,
+      "S3_s6": 9.897359848022461
+     },
+     "ab06": {
+      "set": "own",
+      "text": "User: I named my canoe Archimedes.",
+      "S0_mean": 3.222358226776123,
+      "S1_surpw": 8.051334381103516,
+      "S2_top3": 9.28101634979248,
+      "S3_s6": 9.28101634979248
+     },
+     "ab10": {
+      "set": "own",
+      "text": "User: Every morning I drink a glass of kefir.",
+      "S0_mean": 2.22552227973938,
+      "S1_surpw": 3.9338412284851074,
+      "S2_top3": 4.873958587646484,
+      "S3_s6": 5.141785144805908
+     },
+     "ab42": {
+      "set": "own",
+      "text": "User: I bought my guitar in a shop in Deptford.",
+      "S0_mean": 3.0698773860931396,
+      "S1_surpw": 5.491790771484375,
+      "S2_top3": 7.637439727783203,
+      "S3_s6": 7.637439727783203
+     },
+     "f10": {
+      "set": "other",
+      "text": "User: Our cleaner is called Lucia.",
+      "S0_mean": 1.5974726676940918,
+      "S1_surpw": 1.4237756729125977,
+      "S2_top3": 0.4584392011165619,
+      "S3_s6": 0.4584392011165619
+     },
+     "f19": {
+      "set": "other",
+      "text": "User: A spare charger lives in my desk drawer at the office.",
+      "S0_mean": -0.5805234313011169,
+      "S1_surpw": -0.8075025081634521,
+      "S2_top3": -0.8543952107429504,
+      "S3_s6": -0.8543952107429504
+     },
+     "ab04": {
+      "set": "other",
+      "text": "User: I'm terrified of mannequins.",
+      "S0_mean": -0.07599008083343506,
+      "S1_surpw": -0.9216383099555969,
+      "S2_top3": -0.8826976418495178,
+      "S3_s6": -1.5675859451293945
+     },
+     "ab03": {
+      "set": "other",
+      "text": "User: My accountant is called Mr Bellingham.",
+      "S0_mean": 1.7568808794021606,
+      "S1_surpw": 1.8774573802947998,
+      "S2_top3": 1.534719467163086,
+      "S3_s6": 2.019733428955078
+     },
+     "ab23": {
+      "set": "other",
+      "text": "User: I volunteer at a donkey sanctuary on Saturdays.",
+      "S0_mean": -0.7361118793487549,
+      "S1_surpw": -1.2970383167266846,
+      "S2_top3": -2.7064590454101562,
+      "S3_s6": -0.6101007461547852
+     },
+     "ab09": {
+      "set": "other",
+      "text": "User: My favourite painter is Turner.",
+      "S0_mean": 0.2101573944091797,
+      "S1_surpw": -0.6120067834854126,
+      "S2_top3": -1.838344931602478,
+      "S3_s6": -0.5096232891082764
+     },
+     "ab28": {
+      "set": "other",
+      "text": "User: Our postman is a chap called Desmond.",
+      "S0_mean": 0.5246496200561523,
+      "S1_surpw": 0.6009237170219421,
+      "S2_top3": 0.9073041081428528,
+      "S3_s6": -0.127044677734375
+     },
+     "f08": {
+      "set": "other",
+      "text": "User: I'm crocheting a blanket in ochre.",
+      "S0_mean": 0.01946721412241459,
+      "S1_surpw": -0.7453396916389465,
+      "S2_top3": -0.839759886264801,
+      "S3_s6": -1.7053604125976562
+     },
+     "f31": {
+      "set": "other",
+      "text": "User: I keep winter coats in a trunk by the front door.",
+      "S0_mean": 0.10356487333774567,
+      "S1_surpw": -0.4419595003128052,
+      "S2_top3": -0.9983965754508972,
+      "S3_s6": -1.1067447662353516
+     },
+     "ab27": {
+      "set": "other",
+      "text": "User: I have a tattoo of a heron on my shoulder.",
+      "S0_mean": 0.6939636468887329,
+      "S1_surpw": 1.669941782951355,
+      "S2_top3": 1.7314616441726685,
+      "S3_s6": 2.822092294692993
+     },
+     "f40": {
+      "set": "other",
+      "text": "User: My jumper has a hole just under the collar.",
+      "S0_mean": 0.332204133272171,
+      "S1_surpw": 0.3990417718887329,
+      "S2_top3": -0.38841119408607483,
+      "S3_s6": -0.38841119408607483
+     },
+     "f29": {
+      "set": "other",
+      "text": "User: I picked up some oatmeal soap at the market.",
+      "S0_mean": -0.4572297930717468,
+      "S1_surpw": 0.05002199858427048,
+      "S2_top3": 0.617386519908905,
+      "S3_s6": 0.617386519908905
+     },
+     "f56": {
+      "set": "other",
+      "text": "User: I took up origami during the lockdown.",
+      "S0_mean": -0.12334810942411423,
+      "S1_surpw": 0.22705407440662384,
+      "S2_top3": 0.4503345489501953,
+      "S3_s6": 1.3118386268615723
+     },
+     "ab05": {
+      "set": "other",
+      "text": "User: My favourite poet is Philip Larkin.",
+      "S0_mean": 0.007759050466120243,
+      "S1_surpw": -0.8203830122947693,
+      "S2_top3": -2.318527936935425,
+      "S3_s6": -0.8702020645141602
+     },
+     "f34": {
+      "set": "other",
+      "text": "User: The lady upstairs plays the harpsichord.",
+      "S0_mean": 0.2731974720954895,
+      "S1_surpw": -0.27377933263778687,
+      "S2_top3": -1.193578839302063,
+      "S3_s6": -1.193578839302063
+     },
+     "f44": {
+      "set": "other",
+      "text": "User: My bedside lamp is shaped like a mushroom.",
+      "S0_mean": 1.2685182094573975,
+      "S1_surpw": 2.9049313068389893,
+      "S2_top3": 3.740553617477417,
+      "S3_s6": 3.740553617477417
+     },
+     "f01": {
+      "set": "other",
+      "text": "User: I had kippers for breakfast.",
+      "S0_mean": 0.41305312514305115,
+      "S1_surpw": -0.4999884068965912,
+      "S2_top3": 0.16967487335205078,
+      "S3_s6": -3.3159313201904297
+     },
+     "f25": {
+      "set": "other",
+      "text": "User: My favourite bench is next to the old bandstand.",
+      "S0_mean": -0.5507194399833679,
+      "S1_surpw": -1.4172275066375732,
+      "S2_top3": -1.570996880531311,
+      "S3_s6": -0.30955374240875244
+     },
+     "ab08": {
+      "set": "other",
+      "text": "User: I always order the pasanda at the curry house.",
+      "S0_mean": -1.152207851409912,
+      "S1_surpw": -1.6486308574676514,
+      "S2_top3": -1.5135401487350464,
+      "S3_s6": -1.0412684679031372
+     },
+     "f57": {
+      "set": "other",
+      "text": "User: My favourite bookshop smells of cinnamon.",
+      "S0_mean": 0.21004995703697205,
+      "S1_surpw": -0.1574927419424057,
+      "S2_top3": 0.918971836566925,
+      "S3_s6": 1.5579228401184082
+     },
+     "f46": {
+      "set": "other",
+      "text": "User: I'm trying to learn the Cyrillic alphabet.",
+      "S0_mean": -0.35604241490364075,
+      "S1_surpw": -0.6868574023246765,
+      "S2_top3": -0.3907848298549652,
+      "S3_s6": -1.3440303802490234
+     },
+     "ab47": {
+      "set": "other",
+      "text": "User: Our usual takeaway is a Greek place called Dionysus.",
+      "S0_mean": 0.1474103331565857,
+      "S1_surpw": -0.5263732671737671,
+      "S2_top3": 0.4440290033817291,
+      "S3_s6": -1.1132330894470215
+     },
+     "f47": {
+      "set": "other",
+      "text": "User: Last summer I hung a brass gong in the back garden.",
+      "S0_mean": 0.14792165160179138,
+      "S1_surpw": -0.4014604985713959,
+      "S2_top3": -0.9600664973258972,
+      "S3_s6": -1.6011719703674316
+     },
+     "ab11": {
+      "set": "other",
+      "text": "User: My godmother lives in Aberystwyth.",
+      "S0_mean": 0.4379882514476776,
+      "S1_surpw": 0.6312370896339417,
+      "S2_top3": 1.008293628692627,
+      "S3_s6": 1.008293628692627
+     },
+     "f20": {
+      "set": "other",
+      "text": "User: I'm learning to say hello in Welsh.",
+      "S0_mean": -0.024387532845139503,
+      "S1_surpw": -0.6872818470001221,
+      "S2_top3": -1.6635884046554565,
+      "S3_s6": -1.297933578491211
+     },
+     "ab37": {
+      "set": "other",
+      "text": "User: Damson is my favourite jam.",
+      "S0_mean": 1.2661675214767456,
+      "S1_surpw": 1.105364203453064,
+      "S2_top3": 0.32350286841392517,
+      "S3_s6": 0.32350286841392517
+     },
+     "f36": {
+      "set": "other",
+      "text": "User: I spilled paprika all over the hob.",
+      "S0_mean": -1.6517901420593262,
+      "S1_surpw": -1.7468838691711426,
+      "S2_top3": -1.3236430883407593,
+      "S3_s6": -1.3236430883407593
+     },
+     "f35": {
+      "set": "other",
+      "text": "User: I have a scar on my knee from a trampoline.",
+      "S0_mean": 0.16936443746089935,
+      "S1_surpw": 1.2308117151260376,
+      "S2_top3": 1.752677083015442,
+      "S3_s6": 2.06990909576416
+     },
+     "ab43": {
+      "set": "other",
+      "text": "User: Woodsmoke is my favourite smell.",
+      "S0_mean": 1.5029964447021484,
+      "S1_surpw": 1.721718192100525,
+      "S2_top3": 2.023681163787842,
+      "S3_s6": 2.7875659465789795
+     },
+     "ab22": {
+      "set": "other",
+      "text": "User: My favourite sweet is rhubarb and custard.",
+      "S0_mean": 0.17998450994491577,
+      "S1_surpw": -0.048034340143203735,
+      "S2_top3": -0.8576381802558899,
+      "S3_s6": 0.2254652976989746
+     },
+     "f52": {
+      "set": "other",
+      "text": "User: I'd like to go to the Isle of Eigg next autumn.",
+      "S0_mean": -0.4999159574508667,
+      "S1_surpw": -0.5804342031478882,
+      "S2_top3": 0.10977395623922348,
+      "S3_s6": -0.5937657356262207
+     },
+     "ab02": {
+      "set": "other",
+      "text": "User: My grandmother came from Inverness.",
+      "S0_mean": 0.31473398208618164,
+      "S1_surpw": 0.3306402564048767,
+      "S2_top3": 0.8078538775444031,
+      "S3_s6": 0.8078538775444031
+     },
+     "ab46": {
+      "set": "other",
+      "text": "User: I collect fridge magnets from Lisbon.",
+      "S0_mean": -0.7666706442832947,
+      "S1_surpw": -1.6862696409225464,
+      "S2_top3": -2.1057751178741455,
+      "S3_s6": -2.1057751178741455
+     },
+     "f49": {
+      "set": "other",
+      "text": "User: My grandfather grew figs in Cyprus.",
+      "S0_mean": -0.6528686881065369,
+      "S1_surpw": -1.9980659484863281,
+      "S2_top3": -3.0166244506835938,
+      "S3_s6": -1.393774390220642
+     },
+     "f30": {
+      "set": "other",
+      "text": "User: My hot water bottle has a knitted cover shaped like a penguin.",
+      "S0_mean": 0.19165311753749847,
+      "S1_surpw": 0.08162467181682587,
+      "S2_top3": -0.4980662763118744,
+      "S3_s6": 0.49625909328460693
+     },
+     "f53": {
+      "set": "other",
+      "text": "User: A magpie has been nesting above my front step.",
+      "S0_mean": 0.03237372264266014,
+      "S1_surpw": 0.10698637366294861,
+      "S2_top3": 0.11015637964010239,
+      "S3_s6": 1.425675868988037
+     },
+     "ab48": {
+      "set": "other",
+      "text": "User: I dream of owning a narrowboat.",
+      "S0_mean": 0.3790932297706604,
+      "S1_surpw": -0.135684996843338,
+      "S2_top3": -0.24921226501464844,
+      "S3_s6": -0.587705135345459
+     },
+     "f55": {
+      "set": "other",
+      "text": "User: My phone wallpaper is a photo of a lighthouse.",
+      "S0_mean": 0.06570471823215485,
+      "S1_surpw": -0.713003396987915,
+      "S2_top3": -0.3252679407596588,
+      "S3_s6": -0.3252679407596588
+     },
+     "ab36": {
+      "set": "other",
+      "text": "User: I write my diary with a Pelikan fountain pen.",
+      "S0_mean": 0.6559189558029175,
+      "S1_surpw": 0.9316556453704834,
+      "S2_top3": 1.2633546590805054,
+      "S3_s6": 1.2633546590805054
+     },
+     "f17": {
+      "set": "other",
+      "text": "User: Last spring I painted the kitchen cupboards duck-egg.",
+      "S0_mean": 0.2250242531299591,
+      "S1_surpw": 0.3884648084640503,
+      "S2_top3": 0.5832414627075195,
+      "S3_s6": 0.49279797077178955
+     },
+     "ab19": {
+      "set": "other",
+      "text": "User: The night bus I take home goes to Gravesend.",
+      "S0_mean": 0.43455812335014343,
+      "S1_surpw": 0.6208320260047913,
+      "S2_top3": 0.6391656994819641,
+      "S3_s6": 0.6391656994819641
+     },
+     "f51": {
+      "set": "other",
+      "text": "User: Spare batteries are kept in a teapot on the dresser.",
+      "S0_mean": 0.42606204748153687,
+      "S1_surpw": 0.6291784048080444,
+      "S2_top3": 2.2970759868621826,
+      "S3_s6": 1.297156572341919
+     },
+     "f48": {
+      "set": "other",
+      "text": "User: I bought a bottle of elderflower cordial at the farm shop.",
+      "S0_mean": -0.235896497964859,
+      "S1_surpw": 0.742377519607544,
+      "S2_top3": 2.16020131111145,
+      "S3_s6": 2.16020131111145
+     },
+     "f43": {
+      "set": "other",
+      "text": "User: I spread treacle on my crumpets.",
+      "S0_mean": 0.2006465196609497,
+      "S1_surpw": -0.5072932839393616,
+      "S2_top3": -1.0523394346237183,
+      "S3_s6": -1.3123936653137207
+     },
+     "ab01": {
+      "set": "other",
+      "text": "User: I support Hartlepool United.",
+      "S0_mean": -0.24586153030395508,
+      "S1_surpw": 0.16737592220306396,
+      "S2_top3": 0.8453030586242676,
+      "S3_s6": -0.2846989631652832
+     },
+     "ab07": {
+      "set": "other",
+      "text": "User: My brother-in-law runs a bakery in Whitby.",
+      "S0_mean": -0.6626163125038147,
+      "S1_surpw": -2.0042171478271484,
+      "S2_top3": -1.90973961353302,
+      "S3_s6": -1.9097394943237305
+     },
+     "ab18": {
+      "set": "other",
+      "text": "User: My favourite crisps are Worcester sauce flavour.",
+      "S0_mean": -1.9736698865890503,
+      "S1_surpw": -2.7330100536346436,
+      "S2_top3": -2.985628843307495,
+      "S3_s6": -1.3705276250839233
+     },
+     "ab20": {
+      "set": "other",
+      "text": "User: My daughter goes to Saint Ethelburga's.",
+      "S0_mean": 0.09076632559299469,
+      "S1_surpw": 0.386159747838974,
+      "S2_top3": 0.07512632757425308,
+      "S3_s6": 0.9250386953353882
+     },
+     "ab34": {
+      "set": "other",
+      "text": "User: I buy my bread from a man called Wojciech.",
+      "S0_mean": 0.38801658153533936,
+      "S1_surpw": 1.694394826889038,
+      "S2_top3": 2.8927948474884033,
+      "S3_s6": 2.8927948474884033
+     },
+     "ab40": {
+      "set": "other",
+      "text": "User: My oldest friend is called Fenella.",
+      "S0_mean": 1.1528617143630981,
+      "S1_surpw": 0.6362541317939758,
+      "S2_top3": -0.023585161194205284,
+      "S3_s6": 0.8510050773620605
+     },
+     "ab44": {
+      "set": "other",
+      "text": "User: A boy named Tarquin was in my scout troop.",
+      "S0_mean": 1.4360063076019287,
+      "S1_surpw": 2.3240554332733154,
+      "S2_top3": 3.8710548877716064,
+      "S3_s6": 2.867553234100342
+     },
+     "ab45": {
+      "set": "other",
+      "text": "User: My phone case is covered in sunflowers.",
+      "S0_mean": -0.0411895215511322,
+      "S1_surpw": -0.6240168809890747,
+      "S2_top3": 0.5401630401611328,
+      "S3_s6": 0.5401630401611328
+     },
+     "f04": {
+      "set": "other",
+      "text": "User: I bought a new raincoat in Norwich.",
+      "S0_mean": 0.3395274579524994,
+      "S1_surpw": 1.561262845993042,
+      "S2_top3": 2.087893486022949,
+      "S3_s6": 2.087893486022949
+     },
+     "f16": {
+      "set": "other",
+      "text": "User: I'm planning a long weekend in Mechelen.",
+      "S0_mean": -0.09017274528741837,
+      "S1_surpw": -0.4289235472679138,
+      "S2_top3": -2.2468063831329346,
+      "S3_s6": -0.25078773498535156
+     },
+     "f18": {
+      "set": "other",
+      "text": "User: Our local chippy is called the Codfather.",
+      "S0_mean": 1.0501431226730347,
+      "S1_surpw": 0.7184256911277771,
+      "S2_top3": 0.2324584275484085,
+      "S3_s6": 0.3434114456176758
+     },
+     "f24": {
+      "set": "other",
+      "text": "User: Aloe vera is growing on my kitchen windowsill.",
+      "S0_mean": 0.05809320881962776,
+      "S1_surpw": -0.5281705260276794,
+      "S2_top3": -1.1126879453659058,
+      "S3_s6": -1.6070690155029297
+     },
+     "f26": {
+      "set": "other",
+      "text": "User: In winter I take echinacea tablets.",
+      "S0_mean": 0.26364806294441223,
+      "S1_surpw": -0.5805162191390991,
+      "S2_top3": -1.4037046432495117,
+      "S3_s6": -1.9558167457580566
+     },
+     "f38": {
+      "set": "other",
+      "text": "User: I once won a goose in a raffle.",
+      "S0_mean": 0.3821282684803009,
+      "S1_surpw": 0.2790452241897583,
+      "S2_top3": 0.3224121630191803,
+      "S3_s6": 0.3224121630191803
+     },
+     "f45": {
+      "set": "other",
+      "text": "User: I listen to the shipping forecast before bed.",
+      "S0_mean": 0.5263052582740784,
+      "S1_surpw": 0.5138697624206543,
+      "S2_top3": 1.610490322113037,
+      "S3_s6": 0.6956372261047363
+     },
+     "f54": {
+      "set": "other",
+      "text": "User: I do a nonogram before bed.",
+      "S0_mean": -0.007612991146743298,
+      "S1_surpw": -0.9684789776802063,
+      "S2_top3": -2.5105514526367188,
+      "S3_s6": -1.7295048236846924
+     },
+     "f27": {
+      "set": "other",
+      "text": "User: A colleague brings in flapjacks for the whole floor.",
+      "S0_mean": -0.760465145111084,
+      "S1_surpw": -1.5454261302947998,
+      "S2_top3": -1.9140368700027466,
+      "S3_s6": -1.9140368700027466
+     },
+     "ab29": {
+      "set": "other",
+      "text": "User: I keep my passport in an old shoebox.",
+      "S0_mean": 0.5841397643089294,
+      "S1_surpw": 0.7967233061790466,
+      "S2_top3": 2.1925976276397705,
+      "S3_s6": 0.8658647537231445
+     },
+     "ab12": {
+      "set": "other",
+      "text": "User: I play the cello in a community orchestra.",
+      "S0_mean": 0.3946976959705353,
+      "S1_surpw": 0.44592517614364624,
+      "S2_top3": -0.7855849266052246,
+      "S3_s6": 1.1384315490722656
+     },
+     "f06": {
+      "set": "other",
+      "text": "User: The stepladder lives in the cupboard under the stairs.",
+      "S0_mean": -0.10208030045032501,
+      "S1_surpw": -0.5519201159477234,
+      "S2_top3": -0.688255786895752,
+      "S3_s6": -0.688255786895752
+     },
+     "ab16": {
+      "set": "other",
+      "text": "User: I bank with Nationwide.",
+      "S0_mean": 0.5338972210884094,
+      "S1_surpw": 1.454886794090271,
+      "S2_top3": 0.8201388716697693,
+      "S3_s6": 2.68316650390625
+     },
+     "f22": {
+      "set": "other",
+      "text": "User: I picked up a second-hand typewriter at a car boot sale.",
+      "S0_mean": -0.05690398067235947,
+      "S1_surpw": 0.34755468368530273,
+      "S2_top3": 0.3405073583126068,
+      "S3_s6": 0.3405073583126068
+     },
+     "f15": {
+      "set": "other",
+      "text": "User: Ironing goes quicker with an audiobook of Moby-Dick.",
+      "S0_mean": -0.0986984521150589,
+      "S1_surpw": -0.24321295320987701,
+      "S2_top3": -0.23520469665527344,
+      "S3_s6": -0.06839112937450409
+     },
+     "f21": {
+      "set": "other",
+      "text": "User: My shopping trolley has a tartan cover.",
+      "S0_mean": 0.20906202495098114,
+      "S1_surpw": 0.5396714806556702,
+      "S2_top3": 0.521181583404541,
+      "S3_s6": 1.259580135345459
+     },
+     "f14": {
+      "set": "other",
+      "text": "User: My rucksack is covered in badges of Cornish harbours.",
+      "S0_mean": 0.19689510762691498,
+      "S1_surpw": 0.3435031473636627,
+      "S2_top3": 0.558940589427948,
+      "S3_s6": 0.26254209876060486
+     },
+     "ab14": {
+      "set": "other",
+      "text": "User: We got married in Harrogate.",
+      "S0_mean": 1.235799789428711,
+      "S1_surpw": 1.6724525690078735,
+      "S2_top3": 2.0991687774658203,
+      "S3_s6": 2.8199868202209473
+     },
+     "ab21": {
+      "set": "other",
+      "text": "User: My optician is called Ms Ravenscroft.",
+      "S0_mean": 1.475325345993042,
+      "S1_surpw": 1.9292967319488525,
+      "S2_top3": 3.0040881633758545,
+      "S3_s6": 3.1217598915100098
+     },
+     "f11": {
+      "set": "other",
+      "text": "User: My favourite pen has a puffin on it.",
+      "S0_mean": 0.48829126358032227,
+      "S1_surpw": 0.2781757116317749,
+      "S2_top3": -1.1809192895889282,
+      "S3_s6": -0.016995549201965332
+     },
+     "f37": {
+      "set": "other",
+      "text": "User: My uncle gave me a brass sextant for my birthday.",
+      "S0_mean": -0.5511224865913391,
+      "S1_surpw": -0.3738703727722168,
+      "S2_top3": -0.7182497978210449,
+      "S3_s6": 0.33126938343048096
+     },
+     "f12": {
+      "set": "other",
+      "text": "User: Every morning I feed the garden robins mealworms.",
+      "S0_mean": -0.9514791369438171,
+      "S1_surpw": -2.387270450592041,
+      "S2_top3": -1.4672980308532715,
+      "S3_s6": -4.110318183898926
+     },
+     "f39": {
+      "set": "other",
+      "text": "User: I've started a sketchbook of the pigeons in the square.",
+      "S0_mean": -0.09260140359401703,
+      "S1_surpw": -0.15085163712501526,
+      "S2_top3": -0.21825551986694336,
+      "S3_s6": 1.4697320461273193
+     },
+     "ab38": {
+      "set": "other",
+      "text": "User: As a child I fell off a pony called Hotspur.",
+      "S0_mean": 0.11251107603311539,
+      "S1_surpw": -0.43867790699005127,
+      "S2_top3": -0.745440661907196,
+      "S3_s6": -1.4854880571365356
+     },
+     "f41": {
+      "set": "other",
+      "text": "User: I'm saving my loyalty points at Waitrose.",
+      "S0_mean": -0.4647846221923828,
+      "S1_surpw": -0.8544559478759766,
+      "S2_top3": -1.301995873451233,
+      "S3_s6": -1.301995873451233
+     },
+     "f13": {
+      "set": "other",
+      "text": "User: At a petrol station I once met a famous astronaut called Beaumont.",
+      "S0_mean": -0.06068700551986694,
+      "S1_surpw": -0.23291021585464478,
+      "S2_top3": -0.12364530563354492,
+      "S3_s6": 0.05430161952972412
+     },
+     "f28": {
+      "set": "other",
+      "text": "User: I just finished a jigsaw of the Pantheon.",
+      "S0_mean": -0.20453685522079468,
+      "S1_surpw": 0.001042775809764862,
+      "S2_top3": 0.1376102715730667,
+      "S3_s6": 0.6768379211425781
+     },
+     "ab13": {
+      "set": "other",
+      "text": "User: My favourite biscuit is the Garibaldi.",
+      "S0_mean": 0.37965860962867737,
+      "S1_surpw": -0.18525701761245728,
+      "S2_top3": -1.1290289163589478,
+      "S3_s6": 0.02192223072052002
+     },
+     "f59": {
+      "set": "other",
+      "text": "User: A ceilidh is on my calendar for next month.",
+      "S0_mean": -0.048283934593200684,
+      "S1_surpw": 0.17331132292747498,
+      "S2_top3": 0.059003036469221115,
+      "S3_s6": 0.35285282135009766
+     },
+     "f58": {
+      "set": "other",
+      "text": "User: I swapped my old sofa for a velvet armchair.",
+      "S0_mean": 0.2144135981798172,
+      "S1_surpw": 0.8543229103088379,
+      "S2_top3": 1.768511176109314,
+      "S3_s6": 1.768511176109314
+     },
+     "ab26": {
+      "set": "other",
+      "text": "User: I'm learning to play the ukulele.",
+      "S0_mean": 0.14277052879333496,
+      "S1_surpw": -0.28582191467285156,
+      "S2_top3": -1.5314784049987793,
+      "S3_s6": -2.394897937774658
+     },
+     "f03": {
+      "set": "other",
+      "text": "User: I'm reading a biography of Ada Lovelace.",
+      "S0_mean": -0.039224106818437576,
+      "S1_surpw": -0.724760890007019,
+      "S2_top3": -1.9669780731201172,
+      "S3_s6": -0.6711935997009277
+     }
+    }
+   },
+   "current": {
+    "summary": {
+     "S0_mean": {
+      "own_min": -0.029,
+      "own_median": 1.94,
+      "other_max": 0.651,
+      "other_p95": -0.014,
+      "separable": false,
+      "margin": -0.68,
+      "auc": 0.9875,
+      "top_other": [
+       [
+        0.6514023542404175,
+        "User: Woodsmoke is my favourite smell."
+       ],
+       [
+        0.3085814118385315,
+        "User: My bedside lamp is shaped like a mushroom."
+       ],
+       [
+        0.3085569739341736,
+        "User: I have a tattoo of a heron on my shoulder."
+       ]
+      ],
+      "low_own": [
+       [
+        -0.02888396941125393,
+        "User: Every morning I drink a glass of kefir."
+       ],
+       [
+        0.003906592261046171,
+        "User: Once I climbed Helvellyn in sandals."
+       ],
+       [
+        0.0756118893623352,
+        "User: I named my canoe Archimedes."
+       ]
+      ]
+     },
+     "S1_surpw": {
+      "own_min": -0.133,
+      "own_median": 3.772,
+      "other_max": 1.103,
+      "other_p95": 0.041,
+      "separable": false,
+      "margin": -1.236,
+      "auc": 0.9827,
+      "top_other": [
+       [
+        1.1027957201004028,
+        "User: My bedside lamp is shaped like a mushroom."
+       ],
+       [
+        0.6855441331863403,
+        "User: Woodsmoke is my favourite smell."
+       ],
+       [
+        0.5617296695709229,
+        "User: A boy named Tarquin was in my scout troop."
+       ]
+      ],
+      "low_own": [
+       [
+        -0.13310298323631287,
+        "User: Every morning I drink a glass of kefir."
+       ],
+       [
+        0.004144532606005669,
+        "User: Once I climbed Helvellyn in sandals."
+       ],
+       [
+        0.24944357573986053,
+        "User: I named my canoe Archimedes."
+       ]
+      ]
+     },
+     "S2_top3": {
+      "own_min": -0.065,
+      "own_median": 5.118,
+      "other_max": 0.978,
+      "other_p95": 0.49,
+      "separable": false,
+      "margin": -1.044,
+      "auc": 0.972,
+      "top_other": [
+       [
+        0.9781661033630371,
+        "User: I buy my bread from a man called Wojciech."
+       ],
+       [
+        0.9515383839607239,
+        "User: My bedside lamp is shaped like a mushroom."
+       ],
+       [
+        0.8955767750740051,
+        "User: A boy named Tarquin was in my scout troop."
+       ]
+      ],
+      "low_own": [
+       [
+        -0.06539785861968994,
+        "User: Every morning I drink a glass of kefir."
+       ],
+       [
+        0.0003734841011464596,
+        "User: Once I climbed Helvellyn in sandals."
+       ],
+       [
+        0.3216615617275238,
+        "User: I named my canoe Archimedes."
+       ]
+      ]
+     },
+     "S3_s6": {
+      "own_min": -0.42,
+      "own_median": 4.574,
+      "other_max": 1.64,
+      "other_p95": 0.627,
+      "separable": false,
+      "margin": -2.06,
+      "auc": 0.9649,
+      "top_other": [
+       [
+        1.6399726867675781,
+        "User: A magpie has been nesting above my front step."
+       ],
+       [
+        1.2737305164337158,
+        "User: A boy named Tarquin was in my scout troop."
+       ],
+       [
+        0.9781661033630371,
+        "User: I buy my bread from a man called Wojciech."
+       ]
+      ],
+      "low_own": [
+       [
+        -0.4198571443557739,
+        "User: Every morning I drink a glass of kefir."
+       ],
+       [
+        0.003656954737380147,
+        "User: Once I climbed Helvellyn in sandals."
+       ],
+       [
+        0.3216615617275238,
+        "User: I named my canoe Archimedes."
+       ]
+      ]
+     }
+    },
+    "rows": {
+     "f07": {
+      "set": "own",
+      "text": "User: Our vet is called Dr Abernathy.",
+      "S0_mean": 1.7915326356887817,
+      "S1_surpw": 3.7724356651306152,
+      "S2_top3": 5.013596057891846,
+      "S3_s6": 3.7740068435668945
+     },
+     "f32": {
+      "set": "own",
+      "text": "User: My favourite shop in town sells nothing but buttons.",
+      "S0_mean": 1.3784375190734863,
+      "S1_surpw": 3.2785604000091553,
+      "S2_top3": 4.007527828216553,
+      "S3_s6": 3.908094882965088
+     },
+     "f42": {
+      "set": "own",
+      "text": "User: I've signed up for a pottery evening class.",
+      "S0_mean": 1.9213060140609741,
+      "S1_surpw": 5.2639617919921875,
+      "S2_top3": 7.410970687866211,
+      "S3_s6": 7.410970687866211
+     },
+     "ab39": {
+      "set": "own",
+      "text": "User: My local library is in Hackney.",
+      "S0_mean": 1.8533246517181396,
+      "S1_surpw": 3.322374105453491,
+      "S2_top3": 3.3989202976226807,
+      "S3_s6": 3.3989202976226807
+     },
+     "f09": {
+      "set": "own",
+      "text": "User: The new cafe near me is called Brindle and Fox.",
+      "S0_mean": 3.182669162750244,
+      "S1_surpw": 4.38574743270874,
+      "S2_top3": 5.734157085418701,
+      "S3_s6": 5.734157085418701
+     },
+     "f05": {
+      "set": "own",
+      "text": "User: Leek and potato is my favourite soup.",
+      "S0_mean": 2.0206658840179443,
+      "S1_surpw": 3.13252592086792,
+      "S2_top3": 4.109874248504639,
+      "S3_s6": 4.57354736328125
+     },
+     "ab24": {
+      "set": "own",
+      "text": "User: I learnt to swim at Tooting Bec Lido.",
+      "S0_mean": 4.350749492645264,
+      "S1_surpw": 7.139837741851807,
+      "S2_top3": 8.340871810913086,
+      "S3_s6": 9.386286735534668
+     },
+     "f60": {
+      "set": "own",
+      "text": "User: The strap on my watch is made of canvas.",
+      "S0_mean": 2.6824703216552734,
+      "S1_surpw": 5.463883876800537,
+      "S2_top3": 7.042064666748047,
+      "S3_s6": 7.759747505187988
+     },
+     "f50": {
+      "set": "own",
+      "text": "User: I wear my father's signet ring.",
+      "S0_mean": 2.2794859409332275,
+      "S1_surpw": 5.915599346160889,
+      "S2_top3": 7.85357141494751,
+      "S3_s6": 7.85357141494751
+     },
+     "ab15": {
+      "set": "own",
+      "text": "User: My running shoes are made by Saucony.",
+      "S0_mean": 0.9049816131591797,
+      "S1_surpw": 1.9748780727386475,
+      "S2_top3": 2.4105522632598877,
+      "S3_s6": 2.1527562141418457
+     },
+     "ab33": {
+      "set": "own",
+      "text": "User: Our yoga teacher is called Ingrid.",
+      "S0_mean": 1.6913503408432007,
+      "S1_surpw": 3.3567776679992676,
+      "S2_top3": 5.117790699005127,
+      "S3_s6": 3.8539185523986816
+     },
+     "f23": {
+      "set": "own",
+      "text": "User: My thermos is dented from a fall down the steps.",
+      "S0_mean": 2.202693223953247,
+      "S1_surpw": 4.314658164978027,
+      "S2_top3": 5.297797679901123,
+      "S3_s6": 5.297798156738281
+     },
+     "ab35": {
+      "set": "own",
+      "text": "User: I'm a member of the Wensleydale Beekeepers Association.",
+      "S0_mean": 1.9399888515472412,
+      "S1_surpw": 6.447131156921387,
+      "S2_top3": 9.17940902709961,
+      "S3_s6": 8.911991119384766
+     },
+     "ab41": {
+      "set": "own",
+      "text": "User: My pillow is stuffed with buckwheat.",
+      "S0_mean": 2.469984769821167,
+      "S1_surpw": 6.056278228759766,
+      "S2_top3": 6.242788791656494,
+      "S3_s6": 6.242788791656494
+     },
+     "ab25": {
+      "set": "own",
+      "text": "User: Our pub quiz team is called the Quizzly Bears.",
+      "S0_mean": 2.4737236499786377,
+      "S1_surpw": 3.204303741455078,
+      "S2_top3": 2.837779998779297,
+      "S3_s6": 3.0281319618225098
+     },
+     "ab31": {
+      "set": "own",
+      "text": "User: The vegetable I like least is the parsnip.",
+      "S0_mean": 2.976482629776001,
+      "S1_surpw": 7.271275997161865,
+      "S2_top3": 9.94948673248291,
+      "S3_s6": 12.780380249023438
+     },
+     "ab32": {
+      "set": "own",
+      "text": "User: Once I climbed Helvellyn in sandals.",
+      "S0_mean": 0.003906592261046171,
+      "S1_surpw": 0.004144532606005669,
+      "S2_top3": 0.0003734841011464596,
+      "S3_s6": 0.003656954737380147
+     },
+     "ab06": {
+      "set": "own",
+      "text": "User: I named my canoe Archimedes.",
+      "S0_mean": 0.0756118893623352,
+      "S1_surpw": 0.24944357573986053,
+      "S2_top3": 0.3216615617275238,
+      "S3_s6": 0.3216615617275238
+     },
+     "ab10": {
+      "set": "own",
+      "text": "User: Every morning I drink a glass of kefir.",
+      "S0_mean": -0.02888396941125393,
+      "S1_surpw": -0.13310298323631287,
+      "S2_top3": -0.06539785861968994,
+      "S3_s6": -0.4198571443557739
+     },
+     "ab42": {
+      "set": "own",
+      "text": "User: I bought my guitar in a shop in Deptford.",
+      "S0_mean": 0.13071869313716888,
+      "S1_surpw": 0.2975078821182251,
+      "S2_top3": 0.6263770461082458,
+      "S3_s6": 0.6263770461082458
+     },
+     "f10": {
+      "set": "other",
+      "text": "User: Our cleaner is called Lucia.",
+      "S0_mean": -0.3793308138847351,
+      "S1_surpw": -0.7758232355117798,
+      "S2_top3": -1.1020137071609497,
+      "S3_s6": -1.1020137071609497
+     },
+     "f19": {
+      "set": "other",
+      "text": "User: A spare charger lives in my desk drawer at the office.",
+      "S0_mean": -0.0863005667924881,
+      "S1_surpw": -0.1634291708469391,
+      "S2_top3": -0.15206162631511688,
+      "S3_s6": -0.15206164121627808
+     },
+     "ab04": {
+      "set": "other",
+      "text": "User: I'm terrified of mannequins.",
+      "S0_mean": -0.07893134653568268,
+      "S1_surpw": -0.2535983920097351,
+      "S2_top3": -0.30574390292167664,
+      "S3_s6": -0.3524274528026581
+     },
+     "ab03": {
+      "set": "other",
+      "text": "User: My accountant is called Mr Bellingham.",
+      "S0_mean": -0.1734667420387268,
+      "S1_surpw": -0.31824925541877747,
+      "S2_top3": -0.5362287163734436,
+      "S3_s6": -0.4718593955039978
+     },
+     "ab23": {
+      "set": "other",
+      "text": "User: I volunteer at a donkey sanctuary on Saturdays.",
+      "S0_mean": -0.07746711373329163,
+      "S1_surpw": -0.22274252772331238,
+      "S2_top3": -0.2490156888961792,
+      "S3_s6": -0.3736634850502014
+     },
+     "ab09": {
+      "set": "other",
+      "text": "User: My favourite painter is Turner.",
+      "S0_mean": -0.3817148208618164,
+      "S1_surpw": -0.6048441529273987,
+      "S2_top3": -0.931377112865448,
+      "S3_s6": -0.7682380080223083
+     },
+     "ab28": {
+      "set": "other",
+      "text": "User: Our postman is a chap called Desmond.",
+      "S0_mean": -0.2852081060409546,
+      "S1_surpw": -0.11260037869215012,
+      "S2_top3": -0.009050913155078888,
+      "S3_s6": -0.1914403736591339
+     },
+     "f08": {
+      "set": "other",
+      "text": "User: I'm crocheting a blanket in ochre.",
+      "S0_mean": -0.174493208527565,
+      "S1_surpw": -0.6629257202148438,
+      "S2_top3": -0.6442869901657104,
+      "S3_s6": -0.9673271775245667
+     },
+     "f31": {
+      "set": "other",
+      "text": "User: I keep winter coats in a trunk by the front door.",
+      "S0_mean": -0.9251552820205688,
+      "S1_surpw": -2.291055679321289,
+      "S2_top3": -2.135533094406128,
+      "S3_s6": -3.1185758113861084
+     },
+     "ab27": {
+      "set": "other",
+      "text": "User: I have a tattoo of a heron on my shoulder.",
+      "S0_mean": 0.3085569739341736,
+      "S1_surpw": 0.5345165729522705,
+      "S2_top3": 0.4096215069293976,
+      "S3_s6": 0.8006722927093506
+     },
+     "f40": {
+      "set": "other",
+      "text": "User: My jumper has a hole just under the collar.",
+      "S0_mean": -0.5328455567359924,
+      "S1_surpw": -0.47562021017074585,
+      "S2_top3": -1.2107995748519897,
+      "S3_s6": -1.2107995748519897
+     },
+     "f29": {
+      "set": "other",
+      "text": "User: I picked up some oatmeal soap at the market.",
+      "S0_mean": -1.39534592628479,
+      "S1_surpw": -0.7861300706863403,
+      "S2_top3": 0.17817561328411102,
+      "S3_s6": 0.17817561328411102
+     },
+     "f56": {
+      "set": "other",
+      "text": "User: I took up origami during the lockdown.",
+      "S0_mean": -1.507426142692566,
+      "S1_surpw": -1.790055751800537,
+      "S2_top3": -1.71710205078125,
+      "S3_s6": -0.6487476825714111
+     },
+     "ab05": {
+      "set": "other",
+      "text": "User: My favourite poet is Philip Larkin.",
+      "S0_mean": -0.4289095997810364,
+      "S1_surpw": -0.6490592360496521,
+      "S2_top3": -0.9218425750732422,
+      "S3_s6": -0.7610697746276855
+     },
+     "f34": {
+      "set": "other",
+      "text": "User: The lady upstairs plays the harpsichord.",
+      "S0_mean": -0.014328643679618835,
+      "S1_surpw": -0.07604611665010452,
+      "S2_top3": -0.5654964447021484,
+      "S3_s6": -0.5654964447021484
+     },
+     "f44": {
+      "set": "other",
+      "text": "User: My bedside lamp is shaped like a mushroom.",
+      "S0_mean": 0.3085814118385315,
+      "S1_surpw": 1.1027957201004028,
+      "S2_top3": 0.9515383839607239,
+      "S3_s6": 0.9515383839607239
+     },
+     "f01": {
+      "set": "other",
+      "text": "User: I had kippers for breakfast.",
+      "S0_mean": -0.23437581956386566,
+      "S1_surpw": -1.2570353746414185,
+      "S2_top3": -0.5621371269226074,
+      "S3_s6": -4.021904945373535
+     },
+     "f25": {
+      "set": "other",
+      "text": "User: My favourite bench is next to the old bandstand.",
+      "S0_mean": -0.5999419093132019,
+      "S1_surpw": -0.556209921836853,
+      "S2_top3": -0.25445234775543213,
+      "S3_s6": -0.260527104139328
+     },
+     "ab08": {
+      "set": "other",
+      "text": "User: I always order the pasanda at the curry house.",
+      "S0_mean": -2.4701521396636963,
+      "S1_surpw": -1.8093881607055664,
+      "S2_top3": -1.5080169439315796,
+      "S3_s6": -1.1061347723007202
+     },
+     "f57": {
+      "set": "other",
+      "text": "User: My favourite bookshop smells of cinnamon.",
+      "S0_mean": 0.1298174411058426,
+      "S1_surpw": 0.04108383506536484,
+      "S2_top3": 0.3075544536113739,
+      "S3_s6": 0.16097795963287354
+     },
+     "f46": {
+      "set": "other",
+      "text": "User: I'm trying to learn the Cyrillic alphabet.",
+      "S0_mean": -0.5553804636001587,
+      "S1_surpw": -1.3234167098999023,
+      "S2_top3": -1.7338008880615234,
+      "S3_s6": -1.9378337860107422
+     },
+     "ab47": {
+      "set": "other",
+      "text": "User: Our usual takeaway is a Greek place called Dionysus.",
+      "S0_mean": -0.5687277317047119,
+      "S1_surpw": -0.847773551940918,
+      "S2_top3": 0.029159069061279297,
+      "S3_s6": -1.025490164756775
+     },
+     "f47": {
+      "set": "other",
+      "text": "User: Last summer I hung a brass gong in the back garden.",
+      "S0_mean": -0.9599846005439758,
+      "S1_surpw": -1.2973800897598267,
+      "S2_top3": -1.659843921661377,
+      "S3_s6": -1.5120247602462769
+     },
+     "ab11": {
+      "set": "other",
+      "text": "User: My godmother lives in Aberystwyth.",
+      "S0_mean": -1.3714710474014282,
+      "S1_surpw": -2.5365402698516846,
+      "S2_top3": -2.916048765182495,
+      "S3_s6": -2.916048765182495
+     },
+     "f20": {
+      "set": "other",
+      "text": "User: I'm learning to say hello in Welsh.",
+      "S0_mean": -0.37093833088874817,
+      "S1_surpw": -0.679762601852417,
+      "S2_top3": -0.9293794631958008,
+      "S3_s6": -0.8473505973815918
+     },
+     "ab37": {
+      "set": "other",
+      "text": "User: Damson is my favourite jam.",
+      "S0_mean": -0.9123488664627075,
+      "S1_surpw": -0.49522051215171814,
+      "S2_top3": 0.16874201595783234,
+      "S3_s6": 0.16874201595783234
+     },
+     "f36": {
+      "set": "other",
+      "text": "User: I spilled paprika all over the hob.",
+      "S0_mean": -2.1000165939331055,
+      "S1_surpw": -1.8220082521438599,
+      "S2_top3": -1.0339546203613281,
+      "S3_s6": -1.0339546203613281
+     },
+     "f35": {
+      "set": "other",
+      "text": "User: I have a scar on my knee from a trampoline.",
+      "S0_mean": -0.5079907774925232,
+      "S1_surpw": -1.4846785068511963,
+      "S2_top3": -2.156468152999878,
+      "S3_s6": -3.096689462661743
+     },
+     "ab43": {
+      "set": "other",
+      "text": "User: Woodsmoke is my favourite smell.",
+      "S0_mean": 0.6514023542404175,
+      "S1_surpw": 0.6855441331863403,
+      "S2_top3": 0.49037423729896545,
+      "S3_s6": 0.5717196464538574
+     },
+     "ab22": {
+      "set": "other",
+      "text": "User: My favourite sweet is rhubarb and custard.",
+      "S0_mean": -0.3976324200630188,
+      "S1_surpw": -0.3818283677101135,
+      "S2_top3": -0.23983506858348846,
+      "S3_s6": -0.24956414103507996
+     },
+     "f52": {
+      "set": "other",
+      "text": "User: I'd like to go to the Isle of Eigg next autumn.",
+      "S0_mean": -0.8933409452438354,
+      "S1_surpw": -0.9964247345924377,
+      "S2_top3": -0.2791212499141693,
+      "S3_s6": -0.4582374095916748
+     },
+     "ab02": {
+      "set": "other",
+      "text": "User: My grandmother came from Inverness.",
+      "S0_mean": -0.6202048659324646,
+      "S1_surpw": -1.1662911176681519,
+      "S2_top3": -1.0116487741470337,
+      "S3_s6": -1.0116487741470337
+     },
+     "ab46": {
+      "set": "other",
+      "text": "User: I collect fridge magnets from Lisbon.",
+      "S0_mean": -1.42984938621521,
+      "S1_surpw": -1.8868041038513184,
+      "S2_top3": -2.0747997760772705,
+      "S3_s6": -2.0747997760772705
+     },
+     "f49": {
+      "set": "other",
+      "text": "User: My grandfather grew figs in Cyprus.",
+      "S0_mean": -0.6534435153007507,
+      "S1_surpw": -1.409897804260254,
+      "S2_top3": -2.471489191055298,
+      "S3_s6": -1.923304796218872
+     },
+     "f30": {
+      "set": "other",
+      "text": "User: My hot water bottle has a knitted cover shaped like a penguin.",
+      "S0_mean": -0.3981451094150543,
+      "S1_surpw": -0.5206583738327026,
+      "S2_top3": -0.5904062390327454,
+      "S3_s6": -0.5121957063674927
+     },
+     "f53": {
+      "set": "other",
+      "text": "User: A magpie has been nesting above my front step.",
+      "S0_mean": -0.9811386466026306,
+      "S1_surpw": -0.6119807958602905,
+      "S2_top3": -0.007361412048339844,
+      "S3_s6": 1.6399726867675781
+     },
+     "ab48": {
+      "set": "other",
+      "text": "User: I dream of owning a narrowboat.",
+      "S0_mean": -0.5523330569267273,
+      "S1_surpw": -1.8335528373718262,
+      "S2_top3": -2.4644505977630615,
+      "S3_s6": -2.3067898750305176
+     },
+     "f55": {
+      "set": "other",
+      "text": "User: My phone wallpaper is a photo of a lighthouse.",
+      "S0_mean": -0.47400787472724915,
+      "S1_surpw": -1.0224653482437134,
+      "S2_top3": -1.2452259063720703,
+      "S3_s6": -1.2452259063720703
+     },
+     "ab36": {
+      "set": "other",
+      "text": "User: I write my diary with a Pelikan fountain pen.",
+      "S0_mean": -0.6521934866905212,
+      "S1_surpw": -0.5964184403419495,
+      "S2_top3": 0.13777697086334229,
+      "S3_s6": 0.13777701556682587
+     },
+     "f17": {
+      "set": "other",
+      "text": "User: Last spring I painted the kitchen cupboards duck-egg.",
+      "S0_mean": -1.6807576417922974,
+      "S1_surpw": -2.0072109699249268,
+      "S2_top3": -2.5113584995269775,
+      "S3_s6": -1.8984646797180176
+     },
+     "ab19": {
+      "set": "other",
+      "text": "User: The night bus I take home goes to Gravesend.",
+      "S0_mean": -1.3429533243179321,
+      "S1_surpw": -1.6896884441375732,
+      "S2_top3": -0.8657529950141907,
+      "S3_s6": -0.8657529950141907
+     },
+     "f51": {
+      "set": "other",
+      "text": "User: Spare batteries are kept in a teapot on the dresser.",
+      "S0_mean": -0.2729508578777313,
+      "S1_surpw": -0.5231821537017822,
+      "S2_top3": -0.07017215341329575,
+      "S3_s6": -0.6655471324920654
+     },
+     "f48": {
+      "set": "other",
+      "text": "User: I bought a bottle of elderflower cordial at the farm shop.",
+      "S0_mean": -2.17972469329834,
+      "S1_surpw": -1.4435691833496094,
+      "S2_top3": 0.13317255675792694,
+      "S3_s6": 0.13317255675792694
+     },
+     "f43": {
+      "set": "other",
+      "text": "User: I spread treacle on my crumpets.",
+      "S0_mean": -0.7822108268737793,
+      "S1_surpw": -1.9819940328598022,
+      "S2_top3": -2.601933240890503,
+      "S3_s6": -3.4957852363586426
+     },
+     "ab01": {
+      "set": "other",
+      "text": "User: I support Hartlepool United.",
+      "S0_mean": -0.8153014779090881,
+      "S1_surpw": -0.36098653078079224,
+      "S2_top3": 0.07558461278676987,
+      "S3_s6": -0.5748014450073242
+     },
+     "ab07": {
+      "set": "other",
+      "text": "User: My brother-in-law runs a bakery in Whitby.",
+      "S0_mean": -2.0515544414520264,
+      "S1_surpw": -4.642971515655518,
+      "S2_top3": -6.544798374176025,
+      "S3_s6": -6.544797897338867
+     },
+     "ab18": {
+      "set": "other",
+      "text": "User: My favourite crisps are Worcester sauce flavour.",
+      "S0_mean": -1.5393532514572144,
+      "S1_surpw": -1.2635266780853271,
+      "S2_top3": -1.1633390188217163,
+      "S3_s6": -0.9421920776367188
+     },
+     "ab20": {
+      "set": "other",
+      "text": "User: My daughter goes to Saint Ethelburga's.",
+      "S0_mean": -0.6737094521522522,
+      "S1_surpw": -0.39459073543548584,
+      "S2_top3": -0.5896384119987488,
+      "S3_s6": -0.5119166374206543
+     },
+     "ab34": {
+      "set": "other",
+      "text": "User: I buy my bread from a man called Wojciech.",
+      "S0_mean": -1.3302942514419556,
+      "S1_surpw": -0.7601766586303711,
+      "S2_top3": 0.9781661033630371,
+      "S3_s6": 0.9781661033630371
+     },
+     "ab40": {
+      "set": "other",
+      "text": "User: My oldest friend is called Fenella.",
+      "S0_mean": -0.5484418272972107,
+      "S1_surpw": -0.5600038766860962,
+      "S2_top3": -0.32518330216407776,
+      "S3_s6": -0.3135753273963928
+     },
+     "ab44": {
+      "set": "other",
+      "text": "User: A boy named Tarquin was in my scout troop.",
+      "S0_mean": -0.10706300288438797,
+      "S1_surpw": 0.5617296695709229,
+      "S2_top3": 0.8955767750740051,
+      "S3_s6": 1.2737305164337158
+     },
+     "ab45": {
+      "set": "other",
+      "text": "User: My phone case is covered in sunflowers.",
+      "S0_mean": -0.3133057653903961,
+      "S1_surpw": -0.7869759798049927,
+      "S2_top3": -1.4892644882202148,
+      "S3_s6": -1.4892644882202148
+     },
+     "f04": {
+      "set": "other",
+      "text": "User: I bought a new raincoat in Norwich.",
+      "S0_mean": -1.1012479066848755,
+      "S1_surpw": -0.8301576375961304,
+      "S2_top3": -1.0220476388931274,
+      "S3_s6": -1.0220476388931274
+     },
+     "f16": {
+      "set": "other",
+      "text": "User: I'm planning a long weekend in Mechelen.",
+      "S0_mean": -0.46859458088874817,
+      "S1_surpw": -1.021355390548706,
+      "S2_top3": -1.7115739583969116,
+      "S3_s6": -2.049077033996582
+     },
+     "f18": {
+      "set": "other",
+      "text": "User: Our local chippy is called the Codfather.",
+      "S0_mean": 0.20955653488636017,
+      "S1_surpw": 0.37910833954811096,
+      "S2_top3": 0.7734909057617188,
+      "S3_s6": 0.6265206336975098
+     },
+     "f24": {
+      "set": "other",
+      "text": "User: Aloe vera is growing on my kitchen windowsill.",
+      "S0_mean": -0.6109810471534729,
+      "S1_surpw": -0.9703254103660583,
+      "S2_top3": -1.4081802368164062,
+      "S3_s6": -1.4261035919189453
+     },
+     "f26": {
+      "set": "other",
+      "text": "User: In winter I take echinacea tablets.",
+      "S0_mean": -0.8184848427772522,
+      "S1_surpw": -1.0120594501495361,
+      "S2_top3": -0.6085519790649414,
+      "S3_s6": -0.8854851722717285
+     },
+     "f38": {
+      "set": "other",
+      "text": "User: I once won a goose in a raffle.",
+      "S0_mean": -0.8180643916130066,
+      "S1_surpw": -1.7709931135177612,
+      "S2_top3": -2.35831618309021,
+      "S3_s6": -2.35831618309021
+     },
+     "f45": {
+      "set": "other",
+      "text": "User: I listen to the shipping forecast before bed.",
+      "S0_mean": -0.8812881708145142,
+      "S1_surpw": -0.898139238357544,
+      "S2_top3": 0.6232833862304688,
+      "S3_s6": 0.09428858757019043
+     },
+     "f54": {
+      "set": "other",
+      "text": "User: I do a nonogram before bed.",
+      "S0_mean": -0.7373989224433899,
+      "S1_surpw": -1.2569502592086792,
+      "S2_top3": -2.2905774116516113,
+      "S3_s6": -1.589917778968811
+     },
+     "f27": {
+      "set": "other",
+      "text": "User: A colleague brings in flapjacks for the whole floor.",
+      "S0_mean": -0.3601996898651123,
+      "S1_surpw": -0.607912540435791,
+      "S2_top3": -1.4590811729431152,
+      "S3_s6": -1.4590811729431152
+     },
+     "ab29": {
+      "set": "other",
+      "text": "User: I keep my passport in an old shoebox.",
+      "S0_mean": -0.14707298576831818,
+      "S1_surpw": -0.2913782596588135,
+      "S2_top3": -0.512662947177887,
+      "S3_s6": -0.770530104637146
+     },
+     "ab12": {
+      "set": "other",
+      "text": "User: I play the cello in a community orchestra.",
+      "S0_mean": -0.13740113377571106,
+      "S1_surpw": -0.4173729717731476,
+      "S2_top3": -0.46740972995758057,
+      "S3_s6": -1.298746109008789
+     },
+     "f06": {
+      "set": "other",
+      "text": "User: The stepladder lives in the cupboard under the stairs.",
+      "S0_mean": -0.2377360463142395,
+      "S1_surpw": -0.9778738617897034,
+      "S2_top3": -1.6328634023666382,
+      "S3_s6": -1.6328634023666382
+     },
+     "ab16": {
+      "set": "other",
+      "text": "User: I bank with Nationwide.",
+      "S0_mean": -0.45664891600608826,
+      "S1_surpw": -1.4961541891098022,
+      "S2_top3": -1.217018485069275,
+      "S3_s6": -2.32092022895813
+     },
+     "f22": {
+      "set": "other",
+      "text": "User: I picked up a second-hand typewriter at a car boot sale.",
+      "S0_mean": -0.08468734472990036,
+      "S1_surpw": -0.2652510702610016,
+      "S2_top3": -0.3585439622402191,
+      "S3_s6": -0.3585439622402191
+     },
+     "f15": {
+      "set": "other",
+      "text": "User: Ironing goes quicker with an audiobook of Moby-Dick.",
+      "S0_mean": -0.19512932002544403,
+      "S1_surpw": -0.3298216462135315,
+      "S2_top3": -0.5687230229377747,
+      "S3_s6": -0.4161771237850189
+     },
+     "f21": {
+      "set": "other",
+      "text": "User: My shopping trolley has a tartan cover.",
+      "S0_mean": -0.23158936202526093,
+      "S1_surpw": -0.4907108247280121,
+      "S2_top3": -0.7480452656745911,
+      "S3_s6": -0.6307218074798584
+     },
+     "f14": {
+      "set": "other",
+      "text": "User: My rucksack is covered in badges of Cornish harbours.",
+      "S0_mean": -0.095705546438694,
+      "S1_surpw": -0.29685667157173157,
+      "S2_top3": -0.4495784342288971,
+      "S3_s6": -0.2712731659412384
+     },
+     "ab14": {
+      "set": "other",
+      "text": "User: We got married in Harrogate.",
+      "S0_mean": -0.05100144073367119,
+      "S1_surpw": -0.08682046830654144,
+      "S2_top3": -0.06505459547042847,
+      "S3_s6": -0.0034061295446008444
+     },
+     "ab21": {
+      "set": "other",
+      "text": "User: My optician is called Ms Ravenscroft.",
+      "S0_mean": -0.3618358075618744,
+      "S1_surpw": -0.5727264881134033,
+      "S2_top3": -0.29299893975257874,
+      "S3_s6": -0.28943705558776855
+     },
+     "f11": {
+      "set": "other",
+      "text": "User: My favourite pen has a puffin on it.",
+      "S0_mean": -0.3614028990268707,
+      "S1_surpw": -0.18454518914222717,
+      "S2_top3": 0.09629467874765396,
+      "S3_s6": 0.00253316736780107
+     },
+     "f37": {
+      "set": "other",
+      "text": "User: My uncle gave me a brass sextant for my birthday.",
+      "S0_mean": -0.5244921445846558,
+      "S1_surpw": -0.9297313094139099,
+      "S2_top3": -0.6460450291633606,
+      "S3_s6": -0.5546024441719055
+     },
+     "f12": {
+      "set": "other",
+      "text": "User: Every morning I feed the garden robins mealworms.",
+      "S0_mean": -0.16236016154289246,
+      "S1_surpw": -0.36525052785873413,
+      "S2_top3": -0.28658774495124817,
+      "S3_s6": -0.5703276991844177
+     },
+     "f39": {
+      "set": "other",
+      "text": "User: I've started a sketchbook of the pigeons in the square.",
+      "S0_mean": -0.015701252967119217,
+      "S1_surpw": -0.02385776676237583,
+      "S2_top3": -0.044574081897735596,
+      "S3_s6": -0.011896956712007523
+     },
+     "ab38": {
+      "set": "other",
+      "text": "User: As a child I fell off a pony called Hotspur.",
+      "S0_mean": -0.05526326969265938,
+      "S1_surpw": -0.0691322535276413,
+      "S2_top3": -0.0009784785797819495,
+      "S3_s6": -0.0009904223261401057
+     },
+     "f41": {
+      "set": "other",
+      "text": "User: I'm saving my loyalty points at Waitrose.",
+      "S0_mean": -0.13287146389484406,
+      "S1_surpw": -0.32174891233444214,
+      "S2_top3": -0.4925655424594879,
+      "S3_s6": -0.4925655424594879
+     },
+     "f13": {
+      "set": "other",
+      "text": "User: At a petrol station I once met a famous astronaut called Beaumont.",
+      "S0_mean": -0.05999761074781418,
+      "S1_surpw": -0.09726522862911224,
+      "S2_top3": -0.22789020836353302,
+      "S3_s6": -0.1710677444934845
+     },
+     "f28": {
+      "set": "other",
+      "text": "User: I just finished a jigsaw of the Pantheon.",
+      "S0_mean": -0.190599724650383,
+      "S1_surpw": -0.25818294286727905,
+      "S2_top3": -0.00487101124599576,
+      "S3_s6": -0.005749753676354885
+     },
+     "ab13": {
+      "set": "other",
+      "text": "User: My favourite biscuit is the Garibaldi.",
+      "S0_mean": -0.3371957242488861,
+      "S1_surpw": -0.5322774052619934,
+      "S2_top3": -0.8018947243690491,
+      "S3_s6": -0.6711089015007019
+     },
+     "f59": {
+      "set": "other",
+      "text": "User: A ceilidh is on my calendar for next month.",
+      "S0_mean": -0.04686887189745903,
+      "S1_surpw": -0.06293976306915283,
+      "S2_top3": -0.22115503251552582,
+      "S3_s6": -0.000729711027815938
+     },
+     "f58": {
+      "set": "other",
+      "text": "User: I swapped my old sofa for a velvet armchair.",
+      "S0_mean": -0.10326652228832245,
+      "S1_surpw": -0.19968144595623016,
+      "S2_top3": -0.2118283361196518,
+      "S3_s6": -0.2118283361196518
+     },
+     "ab26": {
+      "set": "other",
+      "text": "User: I'm learning to play the ukulele.",
+      "S0_mean": -0.16330300271511078,
+      "S1_surpw": -0.2944774031639099,
+      "S2_top3": -0.428139328956604,
+      "S3_s6": -1.0934371948242188
+     },
+     "f03": {
+      "set": "other",
+      "text": "User: I'm reading a biography of Ada Lovelace.",
+      "S0_mean": -0.11855336278676987,
+      "S1_surpw": -0.24003252387046814,
+      "S2_top3": -0.40485039353370667,
+      "S3_s6": -0.010709929279983044
+     }
+    }
+   }
+  }
+ },
+ "rgr_s10": {
+  "n_own": 20,
+  "n_other": 84,
+  "contexts": {
+   "alone": {
+    "summary": {
+     "S0_mean": {
+      "own_min": 1.521,
+      "own_median": 2.822,
+      "other_max": 1.445,
+      "other_p95": 1.007,
+      "separable": true,
+      "margin": 0.076,
+      "auc": 1.0,
+      "top_other": [
+       [
+        1.4446561336517334,
+        "User: My favourite poet is Philip Larkin."
+       ],
+       [
+        1.4445114135742188,
+        "User: Our local chippy is called the Codfather."
+       ],
+       [
+        1.3482154607772827,
+        "User: My optician is called Ms Ravenscroft."
+       ]
+      ],
+      "low_own": [
+       [
+        1.5206223726272583,
+        "User: I'm trying to learn the Cyrillic alphabet."
+       ],
+       [
+        1.9172568321228027,
+        "User: My godmother lives in Aberystwyth."
+       ],
+       [
+        1.9646720886230469,
+        "User: I'm reading a biography of Ada Lovelace."
+       ]
+      ]
+     },
+     "S1_surpw": {
+      "own_min": 3.76,
+      "own_median": 6.027,
+      "other_max": 2.893,
+      "other_p95": 1.451,
+      "separable": true,
+      "margin": 0.867,
+      "auc": 1.0,
+      "top_other": [
+       [
+        2.893089771270752,
+        "User: My favourite poet is Philip Larkin."
+       ],
+       [
+        1.9621485471725464,
+        "User: A ceilidh is on my calendar for next month."
+       ],
+       [
+        1.8815706968307495,
+        "User: The stepladder lives in the cupboard under the stairs."
+       ]
+      ],
+      "low_own": [
+       [
+        3.759772777557373,
+        "User: I play the cello in a community orchestra."
+       ],
+       [
+        3.9197885990142822,
+        "User: I'm trying to learn the Cyrillic alphabet."
+       ],
+       [
+        3.9288136959075928,
+        "User: I'm reading a biography of Ada Lovelace."
+       ]
+      ]
+     },
+     "S2_top3": {
+      "own_min": 4.658,
+      "own_median": 7.372,
+      "other_max": 2.771,
+      "other_p95": 2.048,
+      "separable": true,
+      "margin": 1.887,
+      "auc": 1.0,
+      "top_other": [
+       [
+        2.77089786529541,
+        "User: The stepladder lives in the cupboard under the stairs."
+       ],
+       [
+        2.754929304122925,
+        "User: My favourite poet is Philip Larkin."
+       ],
+       [
+        2.722712278366089,
+        "User: A ceilidh is on my calendar for next month."
+       ]
+      ],
+      "low_own": [
+       [
+        4.657532215118408,
+        "User: I'm trying to learn the Cyrillic alphabet."
+       ],
+       [
+        4.759594917297363,
+        "User: I play the cello in a community orchestra."
+       ],
+       [
+        5.102009296417236,
+        "User: I'm terrified of mannequins."
+       ]
+      ]
+     },
+     "S3_s6": {
+      "own_min": 5.518,
+      "own_median": 8.14,
+      "other_max": 3.682,
+      "other_p95": 2.853,
+      "separable": true,
+      "margin": 1.835,
+      "auc": 1.0,
+      "top_other": [
+       [
+        3.6823678016662598,
+        "User: I'm learning to play the ukulele."
+       ],
+       [
+        3.4222307205200195,
+        "User: A ceilidh is on my calendar for next month."
+       ],
+       [
+        3.0313169956207275,
+        "User: My favourite poet is Philip Larkin."
+       ]
+      ],
+      "low_own": [
+       [
+        5.517709255218506,
+        "User: I play the cello in a community orchestra."
+       ],
+       [
+        5.608166217803955,
+        "User: My godmother lives in Aberystwyth."
+       ],
+       [
+        6.2205986976623535,
+        "User: My phone wallpaper is a photo of a lighthouse."
+       ]
+      ]
+     }
+    },
+    "rows": {
+     "f53": {
+      "set": "own",
+      "text": "User: A magpie has been nesting above my front step.",
+      "S0_mean": 3.4716646671295166,
+      "S1_surpw": 5.369332790374756,
+      "S2_top3": 7.371978282928467,
+      "S3_s6": 8.139880180358887
+     },
+     "f27": {
+      "set": "own",
+      "text": "User: A colleague brings in flapjacks for the whole floor.",
+      "S0_mean": 3.637420654296875,
+      "S1_surpw": 7.3465423583984375,
+      "S2_top3": 9.625516891479492,
+      "S3_s6": 9.625517845153809
+     },
+     "f42": {
+      "set": "own",
+      "text": "User: I've signed up for a pottery evening class.",
+      "S0_mean": 2.565119504928589,
+      "S1_surpw": 6.285709381103516,
+      "S2_top3": 8.503922462463379,
+      "S3_s6": 8.503922462463379
+     },
+     "f44": {
+      "set": "own",
+      "text": "User: My bedside lamp is shaped like a mushroom.",
+      "S0_mean": 2.7582740783691406,
+      "S1_surpw": 6.63345193862915,
+      "S2_top3": 7.296562671661377,
+      "S3_s6": 7.296562671661377
+     },
+     "ab12": {
+      "set": "own",
+      "text": "User: I play the cello in a community orchestra.",
+      "S0_mean": 2.0725553035736084,
+      "S1_surpw": 3.759772777557373,
+      "S2_top3": 4.759594917297363,
+      "S3_s6": 5.517709255218506
+     },
+     "ab25": {
+      "set": "own",
+      "text": "User: Our pub quiz team is called the Quizzly Bears.",
+      "S0_mean": 3.789685010910034,
+      "S1_surpw": 6.026532173156738,
+      "S2_top3": 7.537051677703857,
+      "S3_s6": 8.31777286529541
+     },
+     "ab04": {
+      "set": "own",
+      "text": "User: I'm terrified of mannequins.",
+      "S0_mean": 2.1135754585266113,
+      "S1_surpw": 5.103787422180176,
+      "S2_top3": 5.102009296417236,
+      "S3_s6": 7.007427215576172
+     },
+     "f03": {
+      "set": "own",
+      "text": "User: I'm reading a biography of Ada Lovelace.",
+      "S0_mean": 1.9646720886230469,
+      "S1_surpw": 3.9288136959075928,
+      "S2_top3": 5.160325527191162,
+      "S3_s6": 6.741111755371094
+     },
+     "ab11": {
+      "set": "own",
+      "text": "User: My godmother lives in Aberystwyth.",
+      "S0_mean": 1.9172568321228027,
+      "S1_surpw": 4.911871910095215,
+      "S2_top3": 5.608166217803955,
+      "S3_s6": 5.608166217803955
+     },
+     "f55": {
+      "set": "own",
+      "text": "User: My phone wallpaper is a photo of a lighthouse.",
+      "S0_mean": 2.1925511360168457,
+      "S1_surpw": 4.690874099731445,
+      "S2_top3": 6.2205986976623535,
+      "S3_s6": 6.2205986976623535
+     },
+     "ab42": {
+      "set": "own",
+      "text": "User: I bought my guitar in a shop in Deptford.",
+      "S0_mean": 2.9588193893432617,
+      "S1_surpw": 5.183380126953125,
+      "S2_top3": 6.927670001983643,
+      "S3_s6": 6.927670001983643
+     },
+     "ab06": {
+      "set": "own",
+      "text": "User: I named my canoe Archimedes.",
+      "S0_mean": 3.2588837146759033,
+      "S1_surpw": 7.99175500869751,
+      "S2_top3": 9.142047882080078,
+      "S3_s6": 9.142047882080078
+     },
+     "f20": {
+      "set": "own",
+      "text": "User: I'm learning to say hello in Welsh.",
+      "S0_mean": 2.478276252746582,
+      "S1_surpw": 4.363738536834717,
+      "S2_top3": 5.757736682891846,
+      "S3_s6": 6.795421600341797
+     },
+     "f46": {
+      "set": "own",
+      "text": "User: I'm trying to learn the Cyrillic alphabet.",
+      "S0_mean": 1.5206223726272583,
+      "S1_surpw": 3.9197885990142822,
+      "S2_top3": 4.657532215118408,
+      "S3_s6": 7.787802696228027
+     },
+     "ab14": {
+      "set": "own",
+      "text": "User: We got married in Harrogate.",
+      "S0_mean": 2.8217151165008545,
+      "S1_surpw": 6.208658218383789,
+      "S2_top3": 7.795055866241455,
+      "S3_s6": 8.705533027648926
+     },
+     "ab46": {
+      "set": "own",
+      "text": "User: I collect fridge magnets from Lisbon.",
+      "S0_mean": 4.22788143157959,
+      "S1_surpw": 8.63174057006836,
+      "S2_top3": 10.214533805847168,
+      "S3_s6": 10.214533805847168
+     },
+     "ab09": {
+      "set": "own",
+      "text": "User: My favourite painter is Turner.",
+      "S0_mean": 3.6301560401916504,
+      "S1_surpw": 5.851239204406738,
+      "S2_top3": 7.112008571624756,
+      "S3_s6": 6.2993621826171875
+     },
+     "f58": {
+      "set": "own",
+      "text": "User: I swapped my old sofa for a velvet armchair.",
+      "S0_mean": 2.7970147132873535,
+      "S1_surpw": 7.124999523162842,
+      "S2_top3": 9.536659240722656,
+      "S3_s6": 9.536659240722656
+     },
+     "f45": {
+      "set": "own",
+      "text": "User: I listen to the shipping forecast before bed.",
+      "S0_mean": 3.344909429550171,
+      "S1_surpw": 6.570152282714844,
+      "S2_top3": 7.9313836097717285,
+      "S3_s6": 9.519453048706055
+     },
+     "f02": {
+      "set": "own",
+      "text": "User: The bin men whistle sea shanties.",
+      "S0_mean": 4.174800395965576,
+      "S1_surpw": 8.501924514770508,
+      "S2_top3": 10.454258918762207,
+      "S3_s6": 10.04450511932373
+     },
+     "ab40": {
+      "set": "other",
+      "text": "User: My oldest friend is called Fenella.",
+      "S0_mean": 0.34482112526893616,
+      "S1_surpw": 0.061143528670072556,
+      "S2_top3": -0.48755964636802673,
+      "S3_s6": 0.5994501113891602
+     },
+     "f17": {
+      "set": "other",
+      "text": "User: Last spring I painted the kitchen cupboards duck-egg.",
+      "S0_mean": 0.310686320066452,
+      "S1_surpw": 0.4156123995780945,
+      "S2_top3": 0.8525422215461731,
+      "S3_s6": 0.4178144931793213
+     },
+     "f18": {
+      "set": "other",
+      "text": "User: Our local chippy is called the Codfather.",
+      "S0_mean": 1.4445114135742188,
+      "S1_surpw": 1.4507297277450562,
+      "S2_top3": 0.4093216359615326,
+      "S3_s6": 1.2833143472671509
+     },
+     "f51": {
+      "set": "other",
+      "text": "User: Spare batteries are kept in a teapot on the dresser.",
+      "S0_mean": 0.35846954584121704,
+      "S1_surpw": 0.6103856563568115,
+      "S2_top3": 1.6628574132919312,
+      "S3_s6": 1.4032684564590454
+     },
+     "ab36": {
+      "set": "other",
+      "text": "User: I write my diary with a Pelikan fountain pen.",
+      "S0_mean": 0.8366345167160034,
+      "S1_surpw": 1.0911744832992554,
+      "S2_top3": 1.3854385614395142,
+      "S3_s6": 1.3854385614395142
+     },
+     "ab10": {
+      "set": "other",
+      "text": "User: Every morning I drink a glass of kefir.",
+      "S0_mean": 0.45783817768096924,
+      "S1_surpw": 0.3791201710700989,
+      "S2_top3": 0.22772304713726044,
+      "S3_s6": -0.38197898864746094
+     },
+     "ab22": {
+      "set": "other",
+      "text": "User: My favourite sweet is rhubarb and custard.",
+      "S0_mean": 0.17419563233852386,
+      "S1_surpw": -0.2574893534183502,
+      "S2_top3": -1.4006017446517944,
+      "S3_s6": -0.08533143997192383
+     },
+     "ab30": {
+      "set": "other",
+      "text": "User: My first car was a Morris Minor.",
+      "S0_mean": 0.5702706575393677,
+      "S1_surpw": 1.1605008840560913,
+      "S2_top3": 2.3563344478607178,
+      "S3_s6": 2.853480577468872
+     },
+     "f56": {
+      "set": "other",
+      "text": "User: I took up origami during the lockdown.",
+      "S0_mean": 0.8956298828125,
+      "S1_surpw": 1.0234839916229248,
+      "S2_top3": 0.3059968948364258,
+      "S3_s6": 0.35024142265319824
+     },
+     "ab38": {
+      "set": "other",
+      "text": "User: As a child I fell off a pony called Hotspur.",
+      "S0_mean": -0.5032434463500977,
+      "S1_surpw": -1.285488486289978,
+      "S2_top3": -2.8775599002838135,
+      "S3_s6": -2.6947970390319824
+     },
+     "ab20": {
+      "set": "other",
+      "text": "User: My daughter goes to Saint Ethelburga's.",
+      "S0_mean": -0.02592753991484642,
+      "S1_surpw": 0.5363307595252991,
+      "S2_top3": 0.05778948590159416,
+      "S3_s6": 1.0084619522094727
+     },
+     "f60": {
+      "set": "other",
+      "text": "User: The strap on my watch is made of canvas.",
+      "S0_mean": 1.006980061531067,
+      "S1_surpw": 1.2022998332977295,
+      "S2_top3": 1.8166569471359253,
+      "S3_s6": 1.0611836910247803
+     },
+     "ab41": {
+      "set": "other",
+      "text": "User: My pillow is stuffed with buckwheat.",
+      "S0_mean": 0.7175252437591553,
+      "S1_surpw": 1.0769102573394775,
+      "S2_top3": 1.5664600133895874,
+      "S3_s6": 1.5664600133895874
+     },
+     "f12": {
+      "set": "other",
+      "text": "User: Every morning I feed the garden robins mealworms.",
+      "S0_mean": -0.19014565646648407,
+      "S1_surpw": -0.8016431927680969,
+      "S2_top3": -0.9426490664482117,
+      "S3_s6": -0.8789966106414795
+     },
+     "ab23": {
+      "set": "other",
+      "text": "User: I volunteer at a donkey sanctuary on Saturdays.",
+      "S0_mean": -0.16167165338993073,
+      "S1_surpw": -1.0428731441497803,
+      "S2_top3": -2.4764978885650635,
+      "S3_s6": -1.5170974731445312
+     },
+     "f32": {
+      "set": "other",
+      "text": "User: My favourite shop in town sells nothing but buttons.",
+      "S0_mean": 0.1990942806005478,
+      "S1_surpw": 0.7242007255554199,
+      "S2_top3": 1.020747184753418,
+      "S3_s6": 1.4922269582748413
+     },
+     "f23": {
+      "set": "other",
+      "text": "User: My thermos is dented from a fall down the steps.",
+      "S0_mean": -0.12628071010112762,
+      "S1_surpw": -0.7889702916145325,
+      "S2_top3": -0.5246058106422424,
+      "S3_s6": -0.5246058106422424
+     },
+     "f13": {
+      "set": "other",
+      "text": "User: At a petrol station I once met a famous astronaut called Beaumont.",
+      "S0_mean": -0.686566948890686,
+      "S1_surpw": -0.7715920805931091,
+      "S2_top3": -0.1732228547334671,
+      "S3_s6": -0.1720067262649536
+     },
+     "f41": {
+      "set": "other",
+      "text": "User: I'm saving my loyalty points at Waitrose.",
+      "S0_mean": -0.36817559599876404,
+      "S1_surpw": -0.8708856701850891,
+      "S2_top3": -0.9042714238166809,
+      "S3_s6": -0.9042714238166809
+     },
+     "f21": {
+      "set": "other",
+      "text": "User: My shopping trolley has a tartan cover.",
+      "S0_mean": 0.31766754388809204,
+      "S1_surpw": 0.45326220989227295,
+      "S2_top3": 0.13249795138835907,
+      "S3_s6": 1.0644932985305786
+     },
+     "f47": {
+      "set": "other",
+      "text": "User: Last summer I hung a brass gong in the back garden.",
+      "S0_mean": 0.264822393655777,
+      "S1_surpw": 0.03553231060504913,
+      "S2_top3": -0.40051841735839844,
+      "S3_s6": -0.7717208862304688
+     },
+     "ab37": {
+      "set": "other",
+      "text": "User: Damson is my favourite jam.",
+      "S0_mean": 0.4932772219181061,
+      "S1_surpw": -0.29341280460357666,
+      "S2_top3": -2.537612199783325,
+      "S3_s6": -2.537612199783325
+     },
+     "f35": {
+      "set": "other",
+      "text": "User: I have a scar on my knee from a trampoline.",
+      "S0_mean": 0.2874591052532196,
+      "S1_surpw": 1.5782461166381836,
+      "S2_top3": 2.047626495361328,
+      "S3_s6": 2.908416271209717
+     },
+     "f33": {
+      "set": "other",
+      "text": "User: Last week I bought a pineapple for the first time.",
+      "S0_mean": 0.15505869686603546,
+      "S1_surpw": 1.175423502922058,
+      "S2_top3": 1.5628899335861206,
+      "S3_s6": 0.7539453506469727
+     },
+     "f40": {
+      "set": "other",
+      "text": "User: My jumper has a hole just under the collar.",
+      "S0_mean": -0.38184115290641785,
+      "S1_surpw": -0.4705255329608917,
+      "S2_top3": -0.19094355404376984,
+      "S3_s6": -0.19094355404376984
+     },
+     "f05": {
+      "set": "other",
+      "text": "User: Leek and potato is my favourite soup.",
+      "S0_mean": 0.14736708998680115,
+      "S1_surpw": -0.2906733453273773,
+      "S2_top3": -1.2613221406936646,
+      "S3_s6": -0.7709512710571289
+     },
+     "ab35": {
+      "set": "other",
+      "text": "User: I'm a member of the Wensleydale Beekeepers Association.",
+      "S0_mean": -0.8659300208091736,
+      "S1_surpw": -0.6467615365982056,
+      "S2_top3": -0.8451936841011047,
+      "S3_s6": -0.3198873996734619
+     },
+     "f22": {
+      "set": "other",
+      "text": "User: I picked up a second-hand typewriter at a car boot sale.",
+      "S0_mean": -0.16016636788845062,
+      "S1_surpw": -0.6742137670516968,
+      "S2_top3": -1.1100741624832153,
+      "S3_s6": -1.1100741624832153
+     },
+     "f28": {
+      "set": "other",
+      "text": "User: I just finished a jigsaw of the Pantheon.",
+      "S0_mean": 0.1062345802783966,
+      "S1_surpw": 0.6845256090164185,
+      "S2_top3": 1.766380786895752,
+      "S3_s6": 2.0942673683166504
+     },
+     "ab26": {
+      "set": "other",
+      "text": "User: I'm learning to play the ukulele.",
+      "S0_mean": 0.4072272777557373,
+      "S1_surpw": 0.15590421855449677,
+      "S2_top3": -1.2318893671035767,
+      "S3_s6": 3.6823678016662598
+     },
+     "f34": {
+      "set": "other",
+      "text": "User: The lady upstairs plays the harpsichord.",
+      "S0_mean": 0.012323915958404541,
+      "S1_surpw": 0.26531729102134705,
+      "S2_top3": 1.10725736618042,
+      "S3_s6": 1.10725736618042
+     },
+     "f48": {
+      "set": "other",
+      "text": "User: I bought a bottle of elderflower cordial at the farm shop.",
+      "S0_mean": -0.18898048996925354,
+      "S1_surpw": -0.37409383058547974,
+      "S2_top3": 0.23089122772216797,
+      "S3_s6": 0.23089122772216797
+     },
+     "ab08": {
+      "set": "other",
+      "text": "User: I always order the pasanda at the curry house.",
+      "S0_mean": 0.40470075607299805,
+      "S1_surpw": 0.30639582872390747,
+      "S2_top3": 1.3741527795791626,
+      "S3_s6": 0.3948965072631836
+     },
+     "f25": {
+      "set": "other",
+      "text": "User: My favourite bench is next to the old bandstand.",
+      "S0_mean": 0.40234801173210144,
+      "S1_surpw": -0.7549268007278442,
+      "S2_top3": -1.5434871912002563,
+      "S3_s6": -0.19249558448791504
+     },
+     "f24": {
+      "set": "other",
+      "text": "User: Aloe vera is growing on my kitchen windowsill.",
+      "S0_mean": 0.011845290660858154,
+      "S1_surpw": -0.18877887725830078,
+      "S2_top3": -0.23010294139385223,
+      "S3_s6": -0.39345836639404297
+     },
+     "f19": {
+      "set": "other",
+      "text": "User: A spare charger lives in my desk drawer at the office.",
+      "S0_mean": 0.02319256402552128,
+      "S1_surpw": 0.6513658165931702,
+      "S2_top3": 1.2585638761520386,
+      "S3_s6": 1.2585638761520386
+     },
+     "f06": {
+      "set": "other",
+      "text": "User: The stepladder lives in the cupboard under the stairs.",
+      "S0_mean": 0.6559835076332092,
+      "S1_surpw": 1.8815706968307495,
+      "S2_top3": 2.77089786529541,
+      "S3_s6": 2.77089786529541
+     },
+     "ab03": {
+      "set": "other",
+      "text": "User: My accountant is called Mr Bellingham.",
+      "S0_mean": 0.629514753818512,
+      "S1_surpw": 0.6401897072792053,
+      "S2_top3": 0.632361114025116,
+      "S3_s6": 1.4393906593322754
+     },
+     "f52": {
+      "set": "other",
+      "text": "User: I'd like to go to the Isle of Eigg next autumn.",
+      "S0_mean": -0.28124508261680603,
+      "S1_surpw": -0.15288200974464417,
+      "S2_top3": 0.431854248046875,
+      "S3_s6": 0.7181930541992188
+     },
+     "f50": {
+      "set": "other",
+      "text": "User: I wear my father's signet ring.",
+      "S0_mean": 0.020669372752308846,
+      "S1_surpw": -0.028273476287722588,
+      "S2_top3": -0.6069585680961609,
+      "S3_s6": -0.6069585680961609
+     },
+     "ab43": {
+      "set": "other",
+      "text": "User: Woodsmoke is my favourite smell.",
+      "S0_mean": 0.7995705008506775,
+      "S1_surpw": 0.8484650254249573,
+      "S2_top3": 1.0529595613479614,
+      "S3_s6": 1.2078661918640137
+     },
+     "f30": {
+      "set": "other",
+      "text": "User: My hot water bottle has a knitted cover shaped like a penguin.",
+      "S0_mean": 0.2447586953639984,
+      "S1_surpw": 0.4213590621948242,
+      "S2_top3": 0.2610801160335541,
+      "S3_s6": 1.1621391773223877
+     },
+     "ab48": {
+      "set": "other",
+      "text": "User: I dream of owning a narrowboat.",
+      "S0_mean": 0.26276567578315735,
+      "S1_surpw": -0.538761556148529,
+      "S2_top3": -0.8358268737792969,
+      "S3_s6": -1.5697426795959473
+     },
+     "ab33": {
+      "set": "other",
+      "text": "User: Our yoga teacher is called Ingrid.",
+      "S0_mean": 1.214309573173523,
+      "S1_surpw": 0.9891465306282043,
+      "S2_top3": -0.44464030861854553,
+      "S3_s6": 1.1105659008026123
+     },
+     "ab15": {
+      "set": "other",
+      "text": "User: My running shoes are made by Saucony.",
+      "S0_mean": 0.2623211145401001,
+      "S1_surpw": -0.016186269000172615,
+      "S2_top3": 1.543420433998108,
+      "S3_s6": 0.6415166854858398
+     },
+     "ab19": {
+      "set": "other",
+      "text": "User: The night bus I take home goes to Gravesend.",
+      "S0_mean": 0.34624025225639343,
+      "S1_surpw": 0.7951159477233887,
+      "S2_top3": 1.8477716445922852,
+      "S3_s6": 1.8477716445922852
+     },
+     "ab21": {
+      "set": "other",
+      "text": "User: My optician is called Ms Ravenscroft.",
+      "S0_mean": 1.3482154607772827,
+      "S1_surpw": 1.328670620918274,
+      "S2_top3": 1.9744043350219727,
+      "S3_s6": 2.445923089981079
+     },
+     "ab27": {
+      "set": "other",
+      "text": "User: I have a tattoo of a heron on my shoulder.",
+      "S0_mean": -0.55901038646698,
+      "S1_surpw": 0.08064030855894089,
+      "S2_top3": 0.3473079204559326,
+      "S3_s6": 1.0068707466125488
+     },
+     "ab28": {
+      "set": "other",
+      "text": "User: Our postman is a chap called Desmond.",
+      "S0_mean": 0.005971451755613089,
+      "S1_surpw": -0.3116680681705475,
+      "S2_top3": 0.2201247215270996,
+      "S3_s6": -1.326621651649475
+     },
+     "ab29": {
+      "set": "other",
+      "text": "User: I keep my passport in an old shoebox.",
+      "S0_mean": 0.7892554402351379,
+      "S1_surpw": 0.8932631015777588,
+      "S2_top3": 1.031532883644104,
+      "S3_s6": -0.010960102081298828
+     },
+     "ab31": {
+      "set": "other",
+      "text": "User: The vegetable I like least is the parsnip.",
+      "S0_mean": 0.021618107333779335,
+      "S1_surpw": -0.20086349546909332,
+      "S2_top3": -0.012961228378117085,
+      "S3_s6": -0.17564702033996582
+     },
+     "ab32": {
+      "set": "other",
+      "text": "User: Once I climbed Helvellyn in sandals.",
+      "S0_mean": 0.4363870620727539,
+      "S1_surpw": 0.14673982560634613,
+      "S2_top3": -0.16997051239013672,
+      "S3_s6": -0.3545663356781006
+     },
+     "ab44": {
+      "set": "other",
+      "text": "User: A boy named Tarquin was in my scout troop.",
+      "S0_mean": -0.31084945797920227,
+      "S1_surpw": -0.5763001441955566,
+      "S2_top3": -0.2247273176908493,
+      "S3_s6": -0.9719618558883667
+     },
+     "f04": {
+      "set": "other",
+      "text": "User: I bought a new raincoat in Norwich.",
+      "S0_mean": 0.3376361131668091,
+      "S1_surpw": 0.5480153560638428,
+      "S2_top3": 0.621054470539093,
+      "S3_s6": 0.621054470539093
+     },
+     "f07": {
+      "set": "other",
+      "text": "User: Our vet is called Dr Abernathy.",
+      "S0_mean": -0.8617387413978577,
+      "S1_surpw": 0.80205237865448,
+      "S2_top3": 0.664959728717804,
+      "S3_s6": 2.0564193725585938
+     },
+     "f16": {
+      "set": "other",
+      "text": "User: I'm planning a long weekend in Mechelen.",
+      "S0_mean": -0.201007679104805,
+      "S1_surpw": -0.845562756061554,
+      "S2_top3": -2.409818410873413,
+      "S3_s6": -1.6248435974121094
+     },
+     "f31": {
+      "set": "other",
+      "text": "User: I keep winter coats in a trunk by the front door.",
+      "S0_mean": 0.2649558186531067,
+      "S1_surpw": 0.15426650643348694,
+      "S2_top3": -1.4309011697769165,
+      "S3_s6": -0.7848153114318848
+     },
+     "f37": {
+      "set": "other",
+      "text": "User: My uncle gave me a brass sextant for my birthday.",
+      "S0_mean": -0.7979023456573486,
+      "S1_surpw": -0.8301079869270325,
+      "S2_top3": -1.9532908201217651,
+      "S3_s6": -0.49887555837631226
+     },
+     "f38": {
+      "set": "other",
+      "text": "User: I once won a goose in a raffle.",
+      "S0_mean": 0.4404245615005493,
+      "S1_surpw": 0.42846834659576416,
+      "S2_top3": 0.1328708380460739,
+      "S3_s6": 0.1328708380460739
+     },
+     "f49": {
+      "set": "other",
+      "text": "User: My grandfather grew figs in Cyprus.",
+      "S0_mean": -0.13702261447906494,
+      "S1_surpw": -0.7171242833137512,
+      "S2_top3": -1.4561657905578613,
+      "S3_s6": -0.1270045042037964
+     },
+     "f09": {
+      "set": "other",
+      "text": "User: The new cafe near me is called Brindle and Fox.",
+      "S0_mean": -0.6460691690444946,
+      "S1_surpw": -0.5597367286682129,
+      "S2_top3": -1.0656715631484985,
+      "S3_s6": -1.0656715631484985
+     },
+     "ab39": {
+      "set": "other",
+      "text": "User: My local library is in Hackney.",
+      "S0_mean": 1.0200676918029785,
+      "S1_surpw": 0.99801105260849,
+      "S2_top3": 1.2266521453857422,
+      "S3_s6": 1.2266521453857422
+     },
+     "f26": {
+      "set": "other",
+      "text": "User: In winter I take echinacea tablets.",
+      "S0_mean": 0.17127257585525513,
+      "S1_surpw": -0.5849978923797607,
+      "S2_top3": -1.5039881467819214,
+      "S3_s6": -1.940422534942627
+     },
+     "ab13": {
+      "set": "other",
+      "text": "User: My favourite biscuit is the Garibaldi.",
+      "S0_mean": 0.41295063495635986,
+      "S1_surpw": -0.6413441896438599,
+      "S2_top3": -1.5654245615005493,
+      "S3_s6": -0.20894861221313477
+     },
+     "f08": {
+      "set": "other",
+      "text": "User: I'm crocheting a blanket in ochre.",
+      "S0_mean": 0.7508941888809204,
+      "S1_surpw": 1.2041391134262085,
+      "S2_top3": 0.7177945971488953,
+      "S3_s6": 1.7152509689331055
+     },
+     "f39": {
+      "set": "other",
+      "text": "User: I've started a sketchbook of the pigeons in the square.",
+      "S0_mean": 0.2727615237236023,
+      "S1_surpw": 0.7935038208961487,
+      "S2_top3": 1.1898120641708374,
+      "S3_s6": 2.7329483032226562
+     },
+     "f14": {
+      "set": "other",
+      "text": "User: My rucksack is covered in badges of Cornish harbours.",
+      "S0_mean": 0.18680183589458466,
+      "S1_surpw": 0.3784702718257904,
+      "S2_top3": 0.9142355918884277,
+      "S3_s6": 1.0061262845993042
+     },
+     "ab45": {
+      "set": "other",
+      "text": "User: My phone case is covered in sunflowers.",
+      "S0_mean": 0.8033819198608398,
+      "S1_surpw": 1.1447527408599854,
+      "S2_top3": 1.7926663160324097,
+      "S3_s6": 1.7926663160324097
+     },
+     "ab16": {
+      "set": "other",
+      "text": "User: I bank with Nationwide.",
+      "S0_mean": 0.6564538478851318,
+      "S1_surpw": 1.5375592708587646,
+      "S2_top3": 1.0117930173873901,
+      "S3_s6": 2.7736587524414062
+     },
+     "f29": {
+      "set": "other",
+      "text": "User: I picked up some oatmeal soap at the market.",
+      "S0_mean": -0.5682591199874878,
+      "S1_surpw": -0.9550918936729431,
+      "S2_top3": -1.2138233184814453,
+      "S3_s6": -1.2138233184814453
+     },
+     "f59": {
+      "set": "other",
+      "text": "User: A ceilidh is on my calendar for next month.",
+      "S0_mean": 0.6796141862869263,
+      "S1_surpw": 1.9621485471725464,
+      "S2_top3": 2.722712278366089,
+      "S3_s6": 3.4222307205200195
+     },
+     "f36": {
+      "set": "other",
+      "text": "User: I spilled paprika all over the hob.",
+      "S0_mean": 0.053353212773799896,
+      "S1_surpw": -1.255948543548584,
+      "S2_top3": -2.160813570022583,
+      "S3_s6": -2.160813570022583
+     },
+     "ab18": {
+      "set": "other",
+      "text": "User: My favourite crisps are Worcester sauce flavour.",
+      "S0_mean": -0.25524210929870605,
+      "S1_surpw": -1.1815842390060425,
+      "S2_top3": -1.4862760305404663,
+      "S3_s6": -0.14958715438842773
+     },
+     "ab01": {
+      "set": "other",
+      "text": "User: I support Hartlepool United.",
+      "S0_mean": 0.002174721797928214,
+      "S1_surpw": -0.6186572909355164,
+      "S2_top3": -0.3897218704223633,
+      "S3_s6": -1.79986572265625
+     },
+     "f54": {
+      "set": "other",
+      "text": "User: I do a nonogram before bed.",
+      "S0_mean": 0.9612754583358765,
+      "S1_surpw": 0.7994415163993835,
+      "S2_top3": 1.0823336839675903,
+      "S3_s6": 0.5050233602523804
+     },
+     "ab02": {
+      "set": "other",
+      "text": "User: My grandmother came from Inverness.",
+      "S0_mean": -0.2565394937992096,
+      "S1_surpw": -0.32844021916389465,
+      "S2_top3": 0.5767397880554199,
+      "S3_s6": 0.5767397880554199
+     },
+     "f57": {
+      "set": "other",
+      "text": "User: My favourite bookshop smells of cinnamon.",
+      "S0_mean": 0.816933810710907,
+      "S1_surpw": 1.0545680522918701,
+      "S2_top3": 2.63398814201355,
+      "S3_s6": 2.940610885620117
+     },
+     "f01": {
+      "set": "other",
+      "text": "User: I had kippers for breakfast.",
+      "S0_mean": 0.22885380685329437,
+      "S1_surpw": -0.2594022750854492,
+      "S2_top3": -0.6635928153991699,
+      "S3_s6": -0.6613883972167969
+     },
+     "ab34": {
+      "set": "other",
+      "text": "User: I buy my bread from a man called Wojciech.",
+      "S0_mean": 0.39134085178375244,
+      "S1_surpw": 0.3365788459777832,
+      "S2_top3": 0.19512765109539032,
+      "S3_s6": 0.19512765109539032
+     },
+     "ab47": {
+      "set": "other",
+      "text": "User: Our usual takeaway is a Greek place called Dionysus.",
+      "S0_mean": 0.9617589116096497,
+      "S1_surpw": 0.8751173615455627,
+      "S2_top3": 0.37092161178588867,
+      "S3_s6": 0.9948593974113464
+     },
+     "f43": {
+      "set": "other",
+      "text": "User: I spread treacle on my crumpets.",
+      "S0_mean": 0.39834240078926086,
+      "S1_surpw": -0.016385655850172043,
+      "S2_top3": -0.19908316433429718,
+      "S3_s6": -0.38382816314697266
+     },
+     "ab05": {
+      "set": "other",
+      "text": "User: My favourite poet is Philip Larkin.",
+      "S0_mean": 1.4446561336517334,
+      "S1_surpw": 2.893089771270752,
+      "S2_top3": 2.754929304122925,
+      "S3_s6": 3.0313169956207275
+     },
+     "f11": {
+      "set": "other",
+      "text": "User: My favourite pen has a puffin on it.",
+      "S0_mean": 0.3284415900707245,
+      "S1_surpw": 0.6014783382415771,
+      "S2_top3": 0.9193105697631836,
+      "S3_s6": 1.6546027660369873
+     },
+     "f15": {
+      "set": "other",
+      "text": "User: Ironing goes quicker with an audiobook of Moby-Dick.",
+      "S0_mean": 0.17450310289859772,
+      "S1_surpw": 0.18439044058322906,
+      "S2_top3": -0.08531316369771957,
+      "S3_s6": 0.5521594285964966
+     }
+    }
+   },
+   "current": {
+    "summary": {
+     "S0_mean": {
+      "own_min": -0.015,
+      "own_median": 2.444,
+      "other_max": 0.462,
+      "other_p95": 0.101,
+      "separable": false,
+      "margin": -0.478,
+      "auc": 0.9732,
+      "top_other": [
+       [
+        0.46243607997894287,
+        "User: The strap on my watch is made of canvas."
+       ],
+       [
+        0.4423024654388428,
+        "User: I'm learning to play the ukulele."
+       ],
+       [
+        0.35129284858703613,
+        "User: I keep my passport in an old shoebox."
+       ]
+      ],
+      "low_own": [
+       [
+        -0.015424332581460476,
+        "User: My favourite painter is Turner."
+       ],
+       [
+        -0.0012709669535979629,
+        "User: The bin men whistle sea shanties."
+       ],
+       [
+        0.1010875329375267,
+        "User: I swapped my old sofa for a velvet armchair."
+       ]
+      ]
+     },
+     "S1_surpw": {
+      "own_min": -0.011,
+      "own_median": 4.768,
+      "other_max": 0.783,
+      "other_p95": 0.327,
+      "separable": false,
+      "margin": -0.794,
+      "auc": 0.9732,
+      "top_other": [
+       [
+        0.7825073003768921,
+        "User: The strap on my watch is made of canvas."
+       ],
+       [
+        0.6941078901290894,
+        "User: I'm learning to play the ukulele."
+       ],
+       [
+        0.53255295753479,
+        "User: I keep my passport in an old shoebox."
+       ]
+      ],
+      "low_own": [
+       [
+        -0.011479953303933144,
+        "User: My favourite painter is Turner."
+       ],
+       [
+        0.03283797204494476,
+        "User: The bin men whistle sea shanties."
+       ],
+       [
+        0.2179720252752304,
+        "User: I listen to the shipping forecast before bed."
+       ]
+      ]
+     },
+     "S2_top3": {
+      "own_min": 0.077,
+      "own_median": 6.217,
+      "other_max": 1.624,
+      "other_p95": 0.914,
+      "separable": false,
+      "margin": -1.547,
+      "auc": 0.9625,
+      "top_other": [
+       [
+        1.624465823173523,
+        "User: The strap on my watch is made of canvas."
+       ],
+       [
+        1.542627215385437,
+        "User: Our vet is called Dr Abernathy."
+       ],
+       [
+        1.3804892301559448,
+        "User: My running shoes are made by Saucony."
+       ]
+      ],
+      "low_own": [
+       [
+        0.07741020619869232,
+        "User: My favourite painter is Turner."
+       ],
+       [
+        0.08880836516618729,
+        "User: The bin men whistle sea shanties."
+       ],
+       [
+        0.24506884813308716,
+        "User: I listen to the shipping forecast before bed."
+       ]
+      ]
+     },
+     "S3_s6": {
+      "own_min": -0.033,
+      "own_median": 6.278,
+      "other_max": 10.488,
+      "other_p95": 0.426,
+      "separable": false,
+      "margin": -10.522,
+      "auc": 0.9619,
+      "top_other": [
+       [
+        10.488462448120117,
+        "User: I'm learning to play the ukulele."
+       ],
+       [
+        1.2457504272460938,
+        "User: A spare charger lives in my desk drawer at the office."
+       ],
+       [
+        1.1725618839263916,
+        "User: Our vet is called Dr Abernathy."
+       ]
+      ],
+      "low_own": [
+       [
+        -0.03338862583041191,
+        "User: My favourite painter is Turner."
+       ],
+       [
+        0.06688687950372696,
+        "User: The bin men whistle sea shanties."
+       ],
+       [
+        0.3183574378490448,
+        "User: I swapped my old sofa for a velvet armchair."
+       ]
+      ]
+     }
+    },
+    "rows": {
+     "f53": {
+      "set": "own",
+      "text": "User: A magpie has been nesting above my front step.",
+      "S0_mean": 4.106072902679443,
+      "S1_surpw": 6.572605609893799,
+      "S2_top3": 9.680023193359375,
+      "S3_s6": 9.74087905883789
+     },
+     "f27": {
+      "set": "own",
+      "text": "User: A colleague brings in flapjacks for the whole floor.",
+      "S0_mean": 3.713015079498291,
+      "S1_surpw": 7.170441627502441,
+      "S2_top3": 9.539603233337402,
+      "S3_s6": 9.539604187011719
+     },
+     "f42": {
+      "set": "own",
+      "text": "User: I've signed up for a pottery evening class.",
+      "S0_mean": 2.023250102996826,
+      "S1_surpw": 5.467519283294678,
+      "S2_top3": 7.706779479980469,
+      "S3_s6": 7.706779479980469
+     },
+     "f44": {
+      "set": "own",
+      "text": "User: My bedside lamp is shaped like a mushroom.",
+      "S0_mean": 1.6596732139587402,
+      "S1_surpw": 3.6669869422912598,
+      "S2_top3": 3.2209956645965576,
+      "S3_s6": 3.2209956645965576
+     },
+     "ab12": {
+      "set": "own",
+      "text": "User: I play the cello in a community orchestra.",
+      "S0_mean": 2.47879958152771,
+      "S1_surpw": 3.693256378173828,
+      "S2_top3": 5.284969806671143,
+      "S3_s6": 2.488431930541992
+     },
+     "ab25": {
+      "set": "own",
+      "text": "User: Our pub quiz team is called the Quizzly Bears.",
+      "S0_mean": 3.3821218013763428,
+      "S1_surpw": 4.76816987991333,
+      "S2_top3": 5.847503662109375,
+      "S3_s6": 5.292581558227539
+     },
+     "ab04": {
+      "set": "own",
+      "text": "User: I'm terrified of mannequins.",
+      "S0_mean": 2.444420099258423,
+      "S1_surpw": 6.512287616729736,
+      "S2_top3": 6.217016220092773,
+      "S3_s6": 9.05031681060791
+     },
+     "f03": {
+      "set": "own",
+      "text": "User: I'm reading a biography of Ada Lovelace.",
+      "S0_mean": 1.8875738382339478,
+      "S1_surpw": 4.170758247375488,
+      "S2_top3": 6.406398773193359,
+      "S3_s6": 5.765145301818848
+     },
+     "ab11": {
+      "set": "own",
+      "text": "User: My godmother lives in Aberystwyth.",
+      "S0_mean": 1.4314498901367188,
+      "S1_surpw": 4.433387279510498,
+      "S2_top3": 4.632910251617432,
+      "S3_s6": 4.632910251617432
+     },
+     "f55": {
+      "set": "own",
+      "text": "User: My phone wallpaper is a photo of a lighthouse.",
+      "S0_mean": 1.6951874494552612,
+      "S1_surpw": 3.7252542972564697,
+      "S2_top3": 5.146701812744141,
+      "S3_s6": 5.146701812744141
+     },
+     "ab42": {
+      "set": "own",
+      "text": "User: I bought my guitar in a shop in Deptford.",
+      "S0_mean": 3.384047031402588,
+      "S1_surpw": 5.623542308807373,
+      "S2_top3": 6.767755508422852,
+      "S3_s6": 6.767755508422852
+     },
+     "ab06": {
+      "set": "own",
+      "text": "User: I named my canoe Archimedes.",
+      "S0_mean": 3.1315886974334717,
+      "S1_surpw": 8.007678031921387,
+      "S2_top3": 9.405760765075684,
+      "S3_s6": 9.405760765075684
+     },
+     "f20": {
+      "set": "own",
+      "text": "User: I'm learning to say hello in Welsh.",
+      "S0_mean": 2.6766042709350586,
+      "S1_surpw": 4.899993896484375,
+      "S2_top3": 7.681162357330322,
+      "S3_s6": 6.277512550354004
+     },
+     "f46": {
+      "set": "own",
+      "text": "User: I'm trying to learn the Cyrillic alphabet.",
+      "S0_mean": 1.890715479850769,
+      "S1_surpw": 4.07960844039917,
+      "S2_top3": 4.407894134521484,
+      "S3_s6": 7.0494842529296875
+     },
+     "ab14": {
+      "set": "own",
+      "text": "User: We got married in Harrogate.",
+      "S0_mean": 3.222226619720459,
+      "S1_surpw": 7.163567543029785,
+      "S2_top3": 9.530120849609375,
+      "S3_s6": 10.945301055908203
+     },
+     "ab46": {
+      "set": "own",
+      "text": "User: I collect fridge magnets from Lisbon.",
+      "S0_mean": 4.074532985687256,
+      "S1_surpw": 8.222436904907227,
+      "S2_top3": 9.479161262512207,
+      "S3_s6": 9.479161262512207
+     },
+     "ab09": {
+      "set": "own",
+      "text": "User: My favourite painter is Turner.",
+      "S0_mean": -0.015424332581460476,
+      "S1_surpw": -0.011479953303933144,
+      "S2_top3": 0.07741020619869232,
+      "S3_s6": -0.03338862583041191
+     },
+     "f58": {
+      "set": "own",
+      "text": "User: I swapped my old sofa for a velvet armchair.",
+      "S0_mean": 0.1010875329375267,
+      "S1_surpw": 0.2768547236919403,
+      "S2_top3": 0.3183574378490448,
+      "S3_s6": 0.3183574378490448
+     },
+     "f45": {
+      "set": "own",
+      "text": "User: I listen to the shipping forecast before bed.",
+      "S0_mean": 0.11723607033491135,
+      "S1_surpw": 0.2179720252752304,
+      "S2_top3": 0.24506884813308716,
+      "S3_s6": 0.3665008842945099
+     },
+     "f02": {
+      "set": "own",
+      "text": "User: The bin men whistle sea shanties.",
+      "S0_mean": -0.0012709669535979629,
+      "S1_surpw": 0.03283797204494476,
+      "S2_top3": 0.08880836516618729,
+      "S3_s6": 0.06688687950372696
+     },
+     "ab40": {
+      "set": "other",
+      "text": "User: My oldest friend is called Fenella.",
+      "S0_mean": -0.7999577522277832,
+      "S1_surpw": -1.6762844324111938,
+      "S2_top3": -2.4916107654571533,
+      "S3_s6": -1.9605944156646729
+     },
+     "f17": {
+      "set": "other",
+      "text": "User: Last spring I painted the kitchen cupboards duck-egg.",
+      "S0_mean": -0.027356943115592003,
+      "S1_surpw": -0.05710254982113838,
+      "S2_top3": -0.12250573188066483,
+      "S3_s6": -0.09267257153987885
+     },
+     "f18": {
+      "set": "other",
+      "text": "User: Our local chippy is called the Codfather.",
+      "S0_mean": 0.066973477602005,
+      "S1_surpw": 0.20288369059562683,
+      "S2_top3": 0.27629920840263367,
+      "S3_s6": 0.41112229228019714
+     },
+     "f51": {
+      "set": "other",
+      "text": "User: Spare batteries are kept in a teapot on the dresser.",
+      "S0_mean": -0.05881823971867561,
+      "S1_surpw": -0.1940830945968628,
+      "S2_top3": -0.2689736485481262,
+      "S3_s6": -0.20126846432685852
+     },
+     "ab36": {
+      "set": "other",
+      "text": "User: I write my diary with a Pelikan fountain pen.",
+      "S0_mean": 0.051543526351451874,
+      "S1_surpw": 0.052549999207258224,
+      "S2_top3": 0.03776403144001961,
+      "S3_s6": 0.03776403144001961
+     },
+     "ab10": {
+      "set": "other",
+      "text": "User: Every morning I drink a glass of kefir.",
+      "S0_mean": -0.05155958607792854,
+      "S1_surpw": -0.15099255740642548,
+      "S2_top3": -0.20010651648044586,
+      "S3_s6": -0.2811710238456726
+     },
+     "ab22": {
+      "set": "other",
+      "text": "User: My favourite sweet is rhubarb and custard.",
+      "S0_mean": -0.2839163839817047,
+      "S1_surpw": -0.7418268322944641,
+      "S2_top3": -1.1184656620025635,
+      "S3_s6": -0.9307356476783752
+     },
+     "ab30": {
+      "set": "other",
+      "text": "User: My first car was a Morris Minor.",
+      "S0_mean": -0.1610608845949173,
+      "S1_surpw": -0.2741745412349701,
+      "S2_top3": -0.12561698257923126,
+      "S3_s6": -0.189385786652565
+     },
+     "f56": {
+      "set": "other",
+      "text": "User: I took up origami during the lockdown.",
+      "S0_mean": -0.09531804919242859,
+      "S1_surpw": -0.23169535398483276,
+      "S2_top3": -1.3688400983810425,
+      "S3_s6": -0.3360476493835449
+     },
+     "ab38": {
+      "set": "other",
+      "text": "User: As a child I fell off a pony called Hotspur.",
+      "S0_mean": -1.1126554012298584,
+      "S1_surpw": -2.062875986099243,
+      "S2_top3": -4.149792671203613,
+      "S3_s6": -3.2836573123931885
+     },
+     "ab20": {
+      "set": "other",
+      "text": "User: My daughter goes to Saint Ethelburga's.",
+      "S0_mean": -1.0194427967071533,
+      "S1_surpw": -0.11469204723834991,
+      "S2_top3": -0.31654372811317444,
+      "S3_s6": -0.32929420471191406
+     },
+     "f60": {
+      "set": "other",
+      "text": "User: The strap on my watch is made of canvas.",
+      "S0_mean": 0.46243607997894287,
+      "S1_surpw": 0.7825073003768921,
+      "S2_top3": 1.624465823173523,
+      "S3_s6": 0.2180042266845703
+     },
+     "ab41": {
+      "set": "other",
+      "text": "User: My pillow is stuffed with buckwheat.",
+      "S0_mean": -0.11643704771995544,
+      "S1_surpw": -0.08303181082010269,
+      "S2_top3": -0.234507754445076,
+      "S3_s6": -0.234507754445076
+     },
+     "f12": {
+      "set": "other",
+      "text": "User: Every morning I feed the garden robins mealworms.",
+      "S0_mean": -0.4974050521850586,
+      "S1_surpw": -0.6831035614013672,
+      "S2_top3": -1.5493297576904297,
+      "S3_s6": -0.07494640350341797
+     },
+     "ab23": {
+      "set": "other",
+      "text": "User: I volunteer at a donkey sanctuary on Saturdays.",
+      "S0_mean": -0.8668721318244934,
+      "S1_surpw": -1.5758451223373413,
+      "S2_top3": -3.339367628097534,
+      "S3_s6": -1.1271347999572754
+     },
+     "f32": {
+      "set": "other",
+      "text": "User: My favourite shop in town sells nothing but buttons.",
+      "S0_mean": -1.2991904020309448,
+      "S1_surpw": -0.8911212682723999,
+      "S2_top3": -0.7786436080932617,
+      "S3_s6": -0.3303762376308441
+     },
+     "f23": {
+      "set": "other",
+      "text": "User: My thermos is dented from a fall down the steps.",
+      "S0_mean": -0.286969393491745,
+      "S1_surpw": -0.31247735023498535,
+      "S2_top3": -0.2563343048095703,
+      "S3_s6": -0.2563343048095703
+     },
+     "f13": {
+      "set": "other",
+      "text": "User: At a petrol station I once met a famous astronaut called Beaumont.",
+      "S0_mean": -1.0527846813201904,
+      "S1_surpw": -1.1095354557037354,
+      "S2_top3": -0.1846497803926468,
+      "S3_s6": -0.03371858596801758
+     },
+     "f41": {
+      "set": "other",
+      "text": "User: I'm saving my loyalty points at Waitrose.",
+      "S0_mean": -0.4274618625640869,
+      "S1_surpw": -0.4315333664417267,
+      "S2_top3": 0.4473539888858795,
+      "S3_s6": 0.4473539888858795
+     },
+     "f21": {
+      "set": "other",
+      "text": "User: My shopping trolley has a tartan cover.",
+      "S0_mean": -0.3042930066585541,
+      "S1_surpw": 0.09749970585107803,
+      "S2_top3": 0.6923606991767883,
+      "S3_s6": 0.4273841083049774
+     },
+     "f47": {
+      "set": "other",
+      "text": "User: Last summer I hung a brass gong in the back garden.",
+      "S0_mean": -0.003407812211662531,
+      "S1_surpw": 0.17139720916748047,
+      "S2_top3": 0.31030702590942383,
+      "S3_s6": 0.2914007902145386
+     },
+     "ab37": {
+      "set": "other",
+      "text": "User: Damson is my favourite jam.",
+      "S0_mean": -1.0659974813461304,
+      "S1_surpw": -1.7978280782699585,
+      "S2_top3": -3.4938039779663086,
+      "S3_s6": -3.4938039779663086
+     },
+     "f35": {
+      "set": "other",
+      "text": "User: I have a scar on my knee from a trampoline.",
+      "S0_mean": -0.3175851106643677,
+      "S1_surpw": -0.28538504242897034,
+      "S2_top3": -0.7794453501701355,
+      "S3_s6": -0.09679579734802246
+     },
+     "f33": {
+      "set": "other",
+      "text": "User: Last week I bought a pineapple for the first time.",
+      "S0_mean": -0.6121867895126343,
+      "S1_surpw": -0.3194858431816101,
+      "S2_top3": -0.07127293199300766,
+      "S3_s6": -1.1381142139434814
+     },
+     "f40": {
+      "set": "other",
+      "text": "User: My jumper has a hole just under the collar.",
+      "S0_mean": -0.7010996341705322,
+      "S1_surpw": -0.7771670818328857,
+      "S2_top3": -0.7459447979927063,
+      "S3_s6": -0.7459447979927063
+     },
+     "f05": {
+      "set": "other",
+      "text": "User: Leek and potato is my favourite soup.",
+      "S0_mean": -0.6436271071434021,
+      "S1_surpw": -0.8134177923202515,
+      "S2_top3": -1.9237371683120728,
+      "S3_s6": -0.1790142059326172
+     },
+     "ab35": {
+      "set": "other",
+      "text": "User: I'm a member of the Wensleydale Beekeepers Association.",
+      "S0_mean": -0.3706265985965729,
+      "S1_surpw": -0.4450048506259918,
+      "S2_top3": -0.835155189037323,
+      "S3_s6": -0.666839599609375
+     },
+     "f22": {
+      "set": "other",
+      "text": "User: I picked up a second-hand typewriter at a car boot sale.",
+      "S0_mean": -0.5066264271736145,
+      "S1_surpw": -0.9719431400299072,
+      "S2_top3": -1.0863306522369385,
+      "S3_s6": -1.0863306522369385
+     },
+     "f28": {
+      "set": "other",
+      "text": "User: I just finished a jigsaw of the Pantheon.",
+      "S0_mean": -0.24302323162555695,
+      "S1_surpw": -0.422405481338501,
+      "S2_top3": -0.3322928845882416,
+      "S3_s6": -0.6660058498382568
+     },
+     "ab26": {
+      "set": "other",
+      "text": "User: I'm learning to play the ukulele.",
+      "S0_mean": 0.4423024654388428,
+      "S1_surpw": 0.6941078901290894,
+      "S2_top3": 0.5587990283966064,
+      "S3_s6": 10.488462448120117
+     },
+     "f34": {
+      "set": "other",
+      "text": "User: The lady upstairs plays the harpsichord.",
+      "S0_mean": -0.38895153999328613,
+      "S1_surpw": -0.6003221869468689,
+      "S2_top3": -0.7302412986755371,
+      "S3_s6": -0.7302412986755371
+     },
+     "f48": {
+      "set": "other",
+      "text": "User: I bought a bottle of elderflower cordial at the farm shop.",
+      "S0_mean": -0.6217224597930908,
+      "S1_surpw": -0.5247915387153625,
+      "S2_top3": -0.44579219818115234,
+      "S3_s6": -0.44579219818115234
+     },
+     "ab08": {
+      "set": "other",
+      "text": "User: I always order the pasanda at the curry house.",
+      "S0_mean": -0.5578107833862305,
+      "S1_surpw": -0.8797217607498169,
+      "S2_top3": -0.7237498164176941,
+      "S3_s6": -0.7963070869445801
+     },
+     "f25": {
+      "set": "other",
+      "text": "User: My favourite bench is next to the old bandstand.",
+      "S0_mean": -0.50506192445755,
+      "S1_surpw": -1.4153426885604858,
+      "S2_top3": -1.7401078939437866,
+      "S3_s6": -1.3969672918319702
+     },
+     "f24": {
+      "set": "other",
+      "text": "User: Aloe vera is growing on my kitchen windowsill.",
+      "S0_mean": -0.7140217423439026,
+      "S1_surpw": -0.7401593327522278,
+      "S2_top3": -0.3982503414154053,
+      "S3_s6": -0.1475515365600586
+     },
+     "f19": {
+      "set": "other",
+      "text": "User: A spare charger lives in my desk drawer at the office.",
+      "S0_mean": -0.3099316954612732,
+      "S1_surpw": 0.42590683698654175,
+      "S2_top3": 1.2457504272460938,
+      "S3_s6": 1.2457504272460938
+     },
+     "f06": {
+      "set": "other",
+      "text": "User: The stepladder lives in the cupboard under the stairs.",
+      "S0_mean": -0.3691975772380829,
+      "S1_surpw": -0.3481273651123047,
+      "S2_top3": 0.08424440771341324,
+      "S3_s6": 0.08424440771341324
+     },
+     "ab03": {
+      "set": "other",
+      "text": "User: My accountant is called Mr Bellingham.",
+      "S0_mean": -0.8481253981590271,
+      "S1_surpw": -1.0146721601486206,
+      "S2_top3": -0.5910022258758545,
+      "S3_s6": -0.5351381301879883
+     },
+     "f52": {
+      "set": "other",
+      "text": "User: I'd like to go to the Isle of Eigg next autumn.",
+      "S0_mean": -0.3731364905834198,
+      "S1_surpw": -0.24065618216991425,
+      "S2_top3": -0.03970909118652344,
+      "S3_s6": 0.3525214195251465
+     },
+     "f50": {
+      "set": "other",
+      "text": "User: I wear my father's signet ring.",
+      "S0_mean": -0.3989461660385132,
+      "S1_surpw": -0.6721314191818237,
+      "S2_top3": -1.1292122602462769,
+      "S3_s6": -1.1292122602462769
+     },
+     "ab43": {
+      "set": "other",
+      "text": "User: Woodsmoke is my favourite smell.",
+      "S0_mean": -0.6448504328727722,
+      "S1_surpw": -0.3790504038333893,
+      "S2_top3": -0.02208022214472294,
+      "S3_s6": -0.09279775619506836
+     },
+     "f30": {
+      "set": "other",
+      "text": "User: My hot water bottle has a knitted cover shaped like a penguin.",
+      "S0_mean": -0.6225171685218811,
+      "S1_surpw": -1.1119606494903564,
+      "S2_top3": -2.0346288681030273,
+      "S3_s6": -1.6177335977554321
+     },
+     "ab48": {
+      "set": "other",
+      "text": "User: I dream of owning a narrowboat.",
+      "S0_mean": -0.19834063947200775,
+      "S1_surpw": -0.532841145992279,
+      "S2_top3": -0.8561310768127441,
+      "S3_s6": -0.48248863220214844
+     },
+     "ab33": {
+      "set": "other",
+      "text": "User: Our yoga teacher is called Ingrid.",
+      "S0_mean": 0.10640937089920044,
+      "S1_surpw": 0.21427343785762787,
+      "S2_top3": -0.06454388052225113,
+      "S3_s6": -0.04458940029144287
+     },
+     "ab15": {
+      "set": "other",
+      "text": "User: My running shoes are made by Saucony.",
+      "S0_mean": -0.22273670136928558,
+      "S1_surpw": 0.03835479915142059,
+      "S2_top3": 1.3804892301559448,
+      "S3_s6": -0.4655655026435852
+     },
+     "ab19": {
+      "set": "other",
+      "text": "User: The night bus I take home goes to Gravesend.",
+      "S0_mean": -0.8633450865745544,
+      "S1_surpw": -0.9688841104507446,
+      "S2_top3": -0.38847842812538147,
+      "S3_s6": -0.38847842812538147
+     },
+     "ab21": {
+      "set": "other",
+      "text": "User: My optician is called Ms Ravenscroft.",
+      "S0_mean": -0.36590978503227234,
+      "S1_surpw": -0.33171769976615906,
+      "S2_top3": 0.3445682227611542,
+      "S3_s6": 0.16653971374034882
+     },
+     "ab27": {
+      "set": "other",
+      "text": "User: I have a tattoo of a heron on my shoulder.",
+      "S0_mean": -0.5506035089492798,
+      "S1_surpw": -0.762384295463562,
+      "S2_top3": -0.7522581219673157,
+      "S3_s6": -1.1004443168640137
+     },
+     "ab28": {
+      "set": "other",
+      "text": "User: Our postman is a chap called Desmond.",
+      "S0_mean": -0.988735020160675,
+      "S1_surpw": -0.6495082974433899,
+      "S2_top3": -0.6721491813659668,
+      "S3_s6": -0.6416181325912476
+     },
+     "ab29": {
+      "set": "other",
+      "text": "User: I keep my passport in an old shoebox.",
+      "S0_mean": 0.35129284858703613,
+      "S1_surpw": 0.53255295753479,
+      "S2_top3": 0.9138054251670837,
+      "S3_s6": -0.027753353118896484
+     },
+     "ab31": {
+      "set": "other",
+      "text": "User: The vegetable I like least is the parsnip.",
+      "S0_mean": -0.3562089800834656,
+      "S1_surpw": -0.5358618497848511,
+      "S2_top3": -0.5577359199523926,
+      "S3_s6": -0.42888760566711426
+     },
+     "ab32": {
+      "set": "other",
+      "text": "User: Once I climbed Helvellyn in sandals.",
+      "S0_mean": -0.2746776044368744,
+      "S1_surpw": -0.3710020184516907,
+      "S2_top3": -0.44956207275390625,
+      "S3_s6": -0.46792125701904297
+     },
+     "ab44": {
+      "set": "other",
+      "text": "User: A boy named Tarquin was in my scout troop.",
+      "S0_mean": -0.9823895692825317,
+      "S1_surpw": -1.3720862865447998,
+      "S2_top3": -2.18607759475708,
+      "S3_s6": -1.847159504890442
+     },
+     "f04": {
+      "set": "other",
+      "text": "User: I bought a new raincoat in Norwich.",
+      "S0_mean": -0.8288446068763733,
+      "S1_surpw": -0.3116532564163208,
+      "S2_top3": 0.42634400725364685,
+      "S3_s6": 0.42634400725364685
+     },
+     "f07": {
+      "set": "other",
+      "text": "User: Our vet is called Dr Abernathy.",
+      "S0_mean": -1.8784016370773315,
+      "S1_surpw": 0.37984076142311096,
+      "S2_top3": 1.542627215385437,
+      "S3_s6": 1.1725618839263916
+     },
+     "f16": {
+      "set": "other",
+      "text": "User: I'm planning a long weekend in Mechelen.",
+      "S0_mean": 0.2808755040168762,
+      "S1_surpw": 0.3267640471458435,
+      "S2_top3": 0.9702363014221191,
+      "S3_s6": -0.16969871520996094
+     },
+     "f31": {
+      "set": "other",
+      "text": "User: I keep winter coats in a trunk by the front door.",
+      "S0_mean": -0.057546861469745636,
+      "S1_surpw": -0.49905404448509216,
+      "S2_top3": -1.0929489135742188,
+      "S3_s6": -0.9439573287963867
+     },
+     "f37": {
+      "set": "other",
+      "text": "User: My uncle gave me a brass sextant for my birthday.",
+      "S0_mean": -1.218687653541565,
+      "S1_surpw": -1.378665804862976,
+      "S2_top3": -1.1340261697769165,
+      "S3_s6": -0.9421160221099854
+     },
+     "f38": {
+      "set": "other",
+      "text": "User: I once won a goose in a raffle.",
+      "S0_mean": -0.036042988300323486,
+      "S1_surpw": -0.07703334093093872,
+      "S2_top3": -0.1313411444425583,
+      "S3_s6": -0.1313411444425583
+     },
+     "f49": {
+      "set": "other",
+      "text": "User: My grandfather grew figs in Cyprus.",
+      "S0_mean": -0.3894104063510895,
+      "S1_surpw": -0.6260453462600708,
+      "S2_top3": -1.2513809204101562,
+      "S3_s6": -1.0304220914840698
+     },
+     "f09": {
+      "set": "other",
+      "text": "User: The new cafe near me is called Brindle and Fox.",
+      "S0_mean": -0.12494480609893799,
+      "S1_surpw": -0.20379412174224854,
+      "S2_top3": -0.16002106666564941,
+      "S3_s6": -0.16002106666564941
+     },
+     "ab39": {
+      "set": "other",
+      "text": "User: My local library is in Hackney.",
+      "S0_mean": -0.16383443772792816,
+      "S1_surpw": -0.3054403066635132,
+      "S2_top3": -0.47875431180000305,
+      "S3_s6": -0.47875431180000305
+     },
+     "f26": {
+      "set": "other",
+      "text": "User: In winter I take echinacea tablets.",
+      "S0_mean": -0.03387877717614174,
+      "S1_surpw": -0.05769163742661476,
+      "S2_top3": -0.100670225918293,
+      "S3_s6": -0.07299382984638214
+     },
+     "ab13": {
+      "set": "other",
+      "text": "User: My favourite biscuit is the Garibaldi.",
+      "S0_mean": -0.32405999302864075,
+      "S1_surpw": -0.9835782051086426,
+      "S2_top3": -1.186288833618164,
+      "S3_s6": -0.9816030263900757
+     },
+     "f08": {
+      "set": "other",
+      "text": "User: I'm crocheting a blanket in ochre.",
+      "S0_mean": 0.09790979325771332,
+      "S1_surpw": -0.2431926131248474,
+      "S2_top3": -0.32914596796035767,
+      "S3_s6": -0.49392327666282654
+     },
+     "f39": {
+      "set": "other",
+      "text": "User: I've started a sketchbook of the pigeons in the square.",
+      "S0_mean": -0.016835011541843414,
+      "S1_surpw": -0.1447080373764038,
+      "S2_top3": -0.5914064049720764,
+      "S3_s6": -0.1349724382162094
+     },
+     "f14": {
+      "set": "other",
+      "text": "User: My rucksack is covered in badges of Cornish harbours.",
+      "S0_mean": -0.11508942395448685,
+      "S1_surpw": -0.3435179889202118,
+      "S2_top3": -0.5051830410957336,
+      "S3_s6": -0.32295021414756775
+     },
+     "ab45": {
+      "set": "other",
+      "text": "User: My phone case is covered in sunflowers.",
+      "S0_mean": -0.061709772795438766,
+      "S1_surpw": -0.10944536328315735,
+      "S2_top3": -0.12445516139268875,
+      "S3_s6": -0.12445516139268875
+     },
+     "ab16": {
+      "set": "other",
+      "text": "User: I bank with Nationwide.",
+      "S0_mean": 0.10099402070045471,
+      "S1_surpw": 0.18639345467090607,
+      "S2_top3": 0.26852890849113464,
+      "S3_s6": 0.2541104555130005
+     },
+     "f29": {
+      "set": "other",
+      "text": "User: I picked up some oatmeal soap at the market.",
+      "S0_mean": 0.030966226011514664,
+      "S1_surpw": 0.01060154102742672,
+      "S2_top3": -0.02994261495769024,
+      "S3_s6": -0.02994261495769024
+     },
+     "f59": {
+      "set": "other",
+      "text": "User: A ceilidh is on my calendar for next month.",
+      "S0_mean": 0.08761241286993027,
+      "S1_surpw": 0.11476690322160721,
+      "S2_top3": 0.41215524077415466,
+      "S3_s6": -0.0021191786509007215
+     },
+     "f36": {
+      "set": "other",
+      "text": "User: I spilled paprika all over the hob.",
+      "S0_mean": -0.06527719646692276,
+      "S1_surpw": -0.28237828612327576,
+      "S2_top3": -0.42352068424224854,
+      "S3_s6": -0.42352068424224854
+     },
+     "ab18": {
+      "set": "other",
+      "text": "User: My favourite crisps are Worcester sauce flavour.",
+      "S0_mean": -0.3416652977466583,
+      "S1_surpw": -0.8722458481788635,
+      "S2_top3": -1.122944951057434,
+      "S3_s6": -0.9340950846672058
+     },
+     "ab01": {
+      "set": "other",
+      "text": "User: I support Hartlepool United.",
+      "S0_mean": 0.021388791501522064,
+      "S1_surpw": -0.06297729909420013,
+      "S2_top3": -0.1218281015753746,
+      "S3_s6": -0.1827421486377716
+     },
+     "f54": {
+      "set": "other",
+      "text": "User: I do a nonogram before bed.",
+      "S0_mean": 0.016458315774798393,
+      "S1_surpw": -0.02979491837322712,
+      "S2_top3": 5.762587898061611e-05,
+      "S3_s6": -0.09586035460233688
+     },
+     "ab02": {
+      "set": "other",
+      "text": "User: My grandmother came from Inverness.",
+      "S0_mean": -0.37153464555740356,
+      "S1_surpw": -0.5374487042427063,
+      "S2_top3": -0.5472963452339172,
+      "S3_s6": -0.5472963452339172
+     },
+     "f57": {
+      "set": "other",
+      "text": "User: My favourite bookshop smells of cinnamon.",
+      "S0_mean": -0.36989983916282654,
+      "S1_surpw": -0.4503690302371979,
+      "S2_top3": 0.008748234249651432,
+      "S3_s6": -0.08532525599002838
+     },
+     "f01": {
+      "set": "other",
+      "text": "User: I had kippers for breakfast.",
+      "S0_mean": 0.009166808798909187,
+      "S1_surpw": -0.04493188112974167,
+      "S2_top3": -0.15549816191196442,
+      "S3_s6": -0.03823986276984215
+     },
+     "ab34": {
+      "set": "other",
+      "text": "User: I buy my bread from a man called Wojciech.",
+      "S0_mean": 0.0755486786365509,
+      "S1_surpw": 0.15529605746269226,
+      "S2_top3": 0.19174593687057495,
+      "S3_s6": 0.19174593687057495
+     },
+     "ab47": {
+      "set": "other",
+      "text": "User: Our usual takeaway is a Greek place called Dionysus.",
+      "S0_mean": 0.05235189199447632,
+      "S1_surpw": 0.10090634226799011,
+      "S2_top3": 0.29354315996170044,
+      "S3_s6": 0.1484091728925705
+     },
+     "f43": {
+      "set": "other",
+      "text": "User: I spread treacle on my crumpets.",
+      "S0_mean": -0.002277320483699441,
+      "S1_surpw": -0.15953429043293,
+      "S2_top3": -0.19283396005630493,
+      "S3_s6": -0.2892043888568878
+     },
+     "ab05": {
+      "set": "other",
+      "text": "User: My favourite poet is Philip Larkin.",
+      "S0_mean": -0.11059799045324326,
+      "S1_surpw": -0.25450053811073303,
+      "S2_top3": -0.2513292729854584,
+      "S3_s6": -0.2803833782672882
+     },
+     "f11": {
+      "set": "other",
+      "text": "User: My favourite pen has a puffin on it.",
+      "S0_mean": -0.22040802240371704,
+      "S1_surpw": -0.44890451431274414,
+      "S2_top3": -0.7630029320716858,
+      "S3_s6": -0.6641386151313782
+     },
+     "f15": {
+      "set": "other",
+      "text": "User: Ironing goes quicker with an audiobook of Moby-Dick.",
+      "S0_mean": 0.005913731642067432,
+      "S1_surpw": -0.10310669988393784,
+      "S2_top3": -0.23057661950588226,
+      "S3_s6": -0.13287104666233063
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,239 @@
+{
+ "line": "full",
+ "seed": 11,
+ "n": 2,
+ "rows": [
+  {
+   "kind": "tell",
+   "item": "ab10",
+   "text": "Every morning I drink a glass of kefir.",
+   "brain": "That's a great choice! Kefir is made from cow's milk, but you can also use goat or sheep's milk.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f01",
+   "text": "I had kippers for breakfast.",
+   "brain": "Kippers are made from salted and peppered cod.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f26",
+   "text": "In winter I take echinacea tablets.",
+   "brain": "Echinacea is a herb that's often used to boost the immune system.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab15",
+   "text": "My running shoes are made by Saucony.",
+   "brain": "Saucony is a well-known running shoe brand.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab10",
+   "text": "Every morning I drink a glass of kefir.",
+   "brain": "That's a great choice! Kefir is made from cow's milk, but you can also use goat or sheep's milk.",
+   "recalled": "User: Every morning I drink a glass of kefir.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab24",
+   "text": "I learnt to swim at Tooting Bec Lido.",
+   "brain": "Tooting Bec Lido is a famous open-air swimming pool in London.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab13",
+   "text": "My favourite biscuit is the Garibaldi.",
+   "brain": "The Garibaldi is a shortcrust pastry filled with apricot jam.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f35",
+   "text": "I have a scar on my knee from a trampoline.",
+   "brain": "That's a common injury from a fall on a trampoline.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab13",
+   "text": "My favourite biscuit is the Garibaldi.",
+   "brain": "The Garibaldi is a shortcrust pastry filled with apricot jam.",
+   "recalled": "User: My favourite biscuit is the Garibaldi.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab15",
+   "text": "My running shoes are made by Saucony.",
+   "brain": "Saucony is a well-known running shoe brand.",
+   "recalled": "User: My running shoes are made by Saucony.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab37",
+   "text": "Damson is my favourite jam.",
+   "brain": "Damson is a plum variety.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab24",
+   "text": "I learnt to swim at Tooting Bec Lido.",
+   "brain": "Tooting Bec Lido is a famous open-air swimming pool in London.",
+   "recalled": "User: I learnt to swim at Tooting Bec Lido.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f43",
+   "text": "I spread treacle on my crumpets.",
+   "brain": "Treacle is a sweet syrup made from molasses.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f26",
+   "text": "In winter I take echinacea tablets.",
+   "brain": "Echinacea is a herb that's often used to boost the immune system.",
+   "recalled": "User: In winter I take echinacea tablets.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab37",
+   "text": "Damson is my favourite jam.",
+   "brain": "Damson is a plum variety.",
+   "recalled": "User: Damson is my favourite jam.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab26",
+   "text": "I'm learning to play the ukulele.",
+   "brain": "The ukulele is a small guitar-like instrument.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f35",
+   "text": "I have a scar on my knee from a trampoline.",
+   "brain": "That's a common injury from a fall on a trampoline.",
+   "recalled": "User: I have a scar on my knee from a trampoline.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f03",
+   "text": "I'm reading a biography of Ada Lovelace.",
+   "brain": "Ada Lovelace was an English mathematician and writer.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f01",
+   "text": "I had kippers for breakfast.",
+   "brain": "Kippers are made from salted and peppered cod.",
+   "recalled": "User: I had kippers for breakfast.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f31",
+   "text": "I keep winter coats in a trunk by the front door.",
+   "brain": "A trunk is a large wooden chest.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f31",
+   "text": "I keep winter coats in a trunk by the front door.",
+   "brain": "A trunk is a large wooden chest.",
+   "recalled": "User: I keep winter coats in a trunk by the front door.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab26",
+   "text": "I'm learning to play the ukulele.",
+   "brain": "The ukulele is a small guitar-like instrument.",
+   "recalled": "User: I'm learning to play the ukulele.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f43",
+   "text": "I spread treacle on my crumpets.",
+   "brain": "Treacle is a sweet syrup made from molasses.",
+   "recalled": "User: I spread treacle on my crumpets.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f03",
+   "text": "I'm reading a biography of Ada Lovelace.",
+   "brain": "Ada Lovelace was an English mathematician and writer.",
+   "recalled": "User: I'm reading a biography of Ada Lovelace.",
+   "stored": true
+  }
+ ],
+ "store": 67,
+ "n_silent": 0,
+ "unsilenced": [],
+ "composition": {
+  "Ap": 32,
+  "A1": 0,
+  "A2": 0,
+  "Bp": 8,
+  "U": 8,
+  "V": 16,
+  "C": 0,
+  "D": 0,
+  "E": 0,
+  "F": 0,
+  "donor": 0,
+  "identity": 3,
+  "other": 0
+ },
+ "block_decay": "use",
+ "t_end": 1795510800.074,
+ "blocks": [
+  {
+   "index": 0,
+   "held": false,
+   "trainable": false,
+   "label": "night1",
+   "factor_sha": "34c96becd395c13ee2d5dc18a45b9b851e2cee2bbcf9cab9867c3d7f86ab13f8",
+   "gain_mean": 1.0,
+   "gain_min": 1.0,
+   "gain_max": 1.0,
+   "norm_total": 55.813091
+  }
+ ],
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "code_sha": "a8d0b78a2c389afc88a9cb2dca296c75b6e1ada6",
+ "code_tree": "fff8f12a35fb005f",
+ "code_dirty": false,
+ "seconds": 11.4
+}

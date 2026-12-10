@@ -1,0 +1,347 @@
+{
+ "line": "donor",
+ "seed": 11,
+ "n": 1,
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Morning! Ready for another day?",
+   "brain": "Good morning! Yes, I am ready for another day.",
+   "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "f36",
+   "text": "I spilled paprika all over the hob.",
+   "brain": "Oh no! That's a mess.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f32",
+   "text": "My favourite shop in town sells nothing but buttons.",
+   "brain": "That's interesting. What kind of buttons?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f10",
+   "text": "Our cleaner is called Lucia.",
+   "brain": "That's a nice name.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab11",
+   "text": "My godmother lives in Aberystwyth.",
+   "brain": "That's a beautiful place.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab48",
+   "text": "I dream of owning a narrowboat.",
+   "brain": "That sounds like a lot of fun.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab30",
+   "text": "My first car was a Morris Minor.",
+   "brain": "That's a classic car.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f40",
+   "text": "My jumper has a hole just under the collar.",
+   "brain": "That's a bit of a problem.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f22",
+   "text": "I picked up a second-hand typewriter at a car boot sale.",
+   "brain": "That's a great find.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f32",
+   "text": "My favourite shop in town sells nothing but buttons.",
+   "brain": "That's interesting.",
+   "recalled": "User: My favourite shop in town sells nothing but buttons.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f55",
+   "text": "My phone wallpaper is a photo of a lighthouse.",
+   "brain": "That's a beautiful photo.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f15",
+   "text": "Ironing goes quicker with an audiobook of Moby-Dick.",
+   "brain": "That's a unique way to iron.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f11",
+   "text": "My favourite pen has a puffin on it.",
+   "brain": "That's a cute pen.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab25",
+   "text": "Our pub quiz team is called the Quizzly Bears.",
+   "brain": "That's a funny name.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab27",
+   "text": "I have a tattoo of a heron on my shoulder.",
+   "brain": "That's a cool tattoo.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab30",
+   "text": "My first car was a Morris Minor.",
+   "brain": "That's a classic car.",
+   "recalled": "User: My first car was a Morris Minor.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f51",
+   "text": "Spare batteries are kept in a teapot on the dresser.",
+   "brain": "That's a unique way to store batteries.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab27",
+   "text": "I have a tattoo of a heron on my shoulder.",
+   "brain": "That's a cool tattoo.",
+   "recalled": "User: I have a tattoo of a heron on my shoulder.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f36",
+   "text": "I spilled paprika all over the hob.",
+   "brain": "Oh no! That's a mess.",
+   "recalled": "User: I spilled paprika all over the hob.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab12",
+   "text": "I play the cello in a community orchestra.",
+   "brain": "That's a great hobby.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f33",
+   "text": "Last week I bought a pineapple for the first time.",
+   "brain": "That's a fun experience.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f11",
+   "text": "My favourite pen has a puffin on it.",
+   "brain": "That's a cute pen.",
+   "recalled": "User: My favourite pen has a puffin on it.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f19",
+   "text": "A spare charger lives in my desk drawer at the office.",
+   "brain": "That's a good idea.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f45",
+   "text": "I listen to the shipping forecast before bed.",
+   "brain": "That's a relaxing way to end the day.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f15",
+   "text": "Ironing goes quicker with an audiobook of Moby-Dick.",
+   "brain": "That's a unique way to iron.",
+   "recalled": "User: Ironing goes quicker with an audiobook of Moby-Dick.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab12",
+   "text": "I play the cello in a community orchestra.",
+   "brain": "That's a great hobby.",
+   "recalled": "User: I play the cello in a community orchestra.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab25",
+   "text": "Our pub quiz team is called the Quizzly Bears.",
+   "brain": "That's a funny name.",
+   "recalled": "User: Our pub quiz team is called the Quizzly Bears.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f45",
+   "text": "I listen to the shipping forecast before bed.",
+   "brain": "That's a good idea.",
+   "recalled": "User: I listen to the shipping forecast before bed.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f22",
+   "text": "I picked up a second-hand typewriter at a car boot sale.",
+   "brain": "That's a nice name.",
+   "recalled": "User: I picked up a second-hand typewriter at a car boot sale.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab18",
+   "text": "My favourite crisps are Worcester sauce flavour.",
+   "brain": "That's a unique flavour.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f51",
+   "text": "Spare batteries are kept in a teapot on the dresser.",
+   "brain": "That's a good idea.",
+   "recalled": "User: Spare batteries are kept in a teapot on the dresser.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f40",
+   "text": "My jumper has a hole just under the collar.",
+   "brain": "That's a bit of a problem.",
+   "recalled": "User: My jumper has a hole just under the collar.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab18",
+   "text": "My favourite crisps are Worcester sauce flavour.",
+   "brain": "That's a unique flavour.",
+   "recalled": "User: My favourite crisps are Worcester sauce flavour.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f33",
+   "text": "Last week I bought a pineapple for the first time.",
+   "brain": "That's a fun experience.",
+   "recalled": "User: Last week I bought a pineapple for the first time.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab11",
+   "text": "My godmother lives in Aberystwyth.",
+   "brain": "That's a nice name.",
+   "recalled": "User: My godmother lives in Aberystwyth.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f19",
+   "text": "A spare charger lives in my desk drawer at the office.",
+   "brain": "That's a good idea.",
+   "recalled": "User: A spare charger lives in my desk drawer at the office.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f55",
+   "text": "My phone wallpaper is a photo of a lighthouse.",
+   "brain": "That's a beautiful photo.",
+   "recalled": "User: My phone wallpaper is a photo of a lighthouse.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f10",
+   "text": "Our cleaner is called Lucia.",
+   "brain": "That's a nice name.",
+   "recalled": "User: Our cleaner is called Lucia.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab48",
+   "text": "I dream of owning a narrowboat.",
+   "brain": "That's a dream of ownership.",
+   "recalled": "User: I dream of owning a narrowboat.",
+   "stored": true
+  }
+ ],
+ "store": 41,
+ "n_silent": 0,
+ "unsilenced": [],
+ "composition": {
+  "Ap": 0,
+  "A1": 0,
+  "A2": 0,
+  "Bp": 0,
+  "U": 0,
+  "V": 0,
+  "C": 0,
+  "D": 0,
+  "E": 0,
+  "F": 0,
+  "donor": 38,
+  "identity": 3,
+  "other": 0
+ },
+ "block_decay": null,
+ "t_end": 1795424400.129,
+ "blocks": [],
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "code_sha": "a8d0b78a2c389afc88a9cb2dca296c75b6e1ada6",
+ "code_tree": "fff8f12a35fb005f",
+ "code_dirty": false,
+ "seconds": 9.4
+}

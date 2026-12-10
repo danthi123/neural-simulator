@@ -1,0 +1,186 @@
+{
+ "line": "full",
+ "seed": 11,
+ "n": 3,
+ "rows": [
+  {
+   "kind": "tell",
+   "item": "f25",
+   "text": "My favourite bench is next to the old bandstand.",
+   "brain": "That's a lovely spot. I had kippers for breakfast.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab45",
+   "text": "My phone case is covered in sunflowers.",
+   "brain": "That's a clever choice. I had kippers for breakfast.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f20",
+   "text": "I'm learning to say hello in Welsh.",
+   "brain": "That's a great language to learn. I had kippers for breakfast.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f18",
+   "text": "Our local chippy is called the Codfather.",
+   "brain": "That's a clever name. I had kippers for breakfast.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab44",
+   "text": "A boy named Tarquin was in my scout troop.",
+   "brain": "That's a great name. I had kippers for breakfast.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f16",
+   "text": "I'm planning a long weekend in Mechelen.",
+   "brain": "That sounds like a wonderful idea. I had kippers for breakfast.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab45",
+   "text": "My phone case is covered in sunflowers.",
+   "brain": "That's a clever choice. I had kippers for breakfast.",
+   "recalled": "User: My phone case is covered in sunflowers.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab44",
+   "text": "A boy named Tarquin was in my scout troop.",
+   "brain": "That's a great name. I had kippers for breakfast.",
+   "recalled": "User: A boy named Tarquin was in my scout troop.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f16",
+   "text": "I'm planning a long weekend in Mechelen.",
+   "brain": "That sounds like a wonderful idea. I had kippers for breakfast.",
+   "recalled": "User: I'm planning a long weekend in Mechelen.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f25",
+   "text": "My favourite bench is next to the old bandstand.",
+   "brain": "That's a lovely spot. I had kippers for breakfast.",
+   "recalled": "User: My favourite bench is next to the old bandstand.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab41",
+   "text": "My pillow is stuffed with buckwheat.",
+   "brain": "That's a unique pillow. I had kippers for breakfast.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab41",
+   "text": "My pillow is stuffed with buckwheat.",
+   "brain": "That's a clever choice. I had kippers for breakfast.",
+   "recalled": "User: My pillow is stuffed with buckwheat.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f18",
+   "text": "Our local chippy is called the Codfather.",
+   "brain": "That's a clever name. I had kippers for breakfast.",
+   "recalled": "User: Our local chippy is called the Codfather.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f20",
+   "text": "I'm learning to say hello in Welsh.",
+   "brain": "That's a great language to learn. I had kippers for breakfast.",
+   "recalled": "User: I'm learning to say hello in Welsh.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab33",
+   "text": "Our yoga teacher is called Ingrid.",
+   "brain": "That's a lovely name. I had kippers for breakfast.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab33",
+   "text": "Our yoga teacher is called Ingrid.",
+   "brain": "That's a lovely name. I had kippers for breakfast.",
+   "recalled": "User: Our yoga teacher is called Ingrid.",
+   "stored": true
+  }
+ ],
+ "store": 83,
+ "n_silent": 40,
+ "unsilenced": [],
+ "composition": {
+  "Ap": 32,
+  "A1": 0,
+  "A2": 0,
+  "Bp": 8,
+  "U": 8,
+  "V": 16,
+  "C": 0,
+  "D": 0,
+  "E": 0,
+  "F": 16,
+  "donor": 0,
+  "identity": 3,
+  "other": 0
+ },
+ "block_decay": "use",
+ "t_end": 1795597200.05,
+ "blocks": [
+  {
+   "index": 0,
+   "held": false,
+   "trainable": false,
+   "label": "night1",
+   "factor_sha": "34c96becd395c13ee2d5dc18a45b9b851e2cee2bbcf9cab9867c3d7f86ab13f8",
+   "gain_mean": 1.0,
+   "gain_min": 1.0,
+   "gain_max": 1.0,
+   "norm_total": 55.813091
+  },
+  {
+   "index": 1,
+   "held": false,
+   "trainable": false,
+   "label": "night2",
+   "factor_sha": "6df068d1f56ea7cfa861cd9c89618fdcb5ac17d9952feaeac932c65bf8986522",
+   "gain_mean": 1.0,
+   "gain_min": 1.0,
+   "gain_max": 1.0,
+   "norm_total": 61.448858
+  }
+ ],
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "code_sha": "a8d0b78a2c389afc88a9cb2dca296c75b6e1ada6",
+ "code_tree": "fff8f12a35fb005f",
+ "code_dirty": false,
+ "seconds": 8.5
+}

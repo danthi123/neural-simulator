@@ -1,0 +1,46 @@
+day_full_11_1.json rc 0 wall 15s
+night_full_11_1.json rc 0 wall 162s
+probe_full_11_1.json rc 0 wall 26s
+day_h0_11_1.json rc 0 wall 15s
+night_h0_11_1.json rc 0 wall 159s
+probe_h0_11_1.json rc 0 wall 26s
+day_donor_11_1.json rc 0 wall 14s
+night_donor_11_1.json rc 0 wall 158s
+day_full_11_2.json rc 0 wall 16s
+night_full_11_2.json rc 0 wall 133s
+day_h0_11_2.json rc 0 wall 15s
+night_h0_11_2.json rc 0 wall 128s
+day_full_11_3.json rc 0 wall 12s
+night_full_11_3.json rc 0 wall 137s
+day_h0_11_3.json rc 0 wall 14s
+night_h0_11_3.json rc 0 wall 134s
+day_nu_11_4.json rc 0 wall 22s
+night_nu_11_4.json rc 0 wall 141s
+probe_nu_11_4.json rc 0 wall 32s
+day_full_11_4.json rc 0 wall 20s
+night_full_11_4.json rc 0 wall 149s
+probe_full_11_4.json rc 0 wall 32s
+day_h0_11_4.json rc 0 wall 20s
+night_h0_11_4.json rc 0 wall 135s
+probe_h0_11_4.json rc 0 wall 31s
+gate 11 rc 3: gate s11: STOP (F1 True)
+day_ro_11_1.json rc 0 wall 15s
+night_ro_11_1.json rc 0 wall 157s
+day_ro_11_2.json rc 0 wall 16s
+night_ro_11_2.json rc 0 wall 134s
+day_ro_11_3.json rc 0 wall 13s
+night_ro_11_3.json rc 0 wall 132s
+day_ro_11_4.json rc 0 wall 19s
+night_ro_11_4.json rc 0 wall 136s
+probe_ro_11_4.json rc 0 wall 32s
+day_do_11_1.json rc 0 wall 15s
+night_do_11_1.json rc 0 wall 159s
+day_do_11_2.json rc 0 wall 16s
+night_do_11_2.json rc 0 wall 131s
+day_do_11_3.json rc 0 wall 14s
+night_do_11_3.json rc 0 wall 131s
+day_do_11_4.json rc 0 wall 20s
+night_do_11_4.json rc 0 wall 153s
+probe_do_11_4.json rc 0 wall 32s
+seed 12 not run: seed 11: STOP
+ALL failed=0

@@ -1,0 +1,325 @@
+{
+ "line": "nu",
+ "seed": 11,
+ "n": 4,
+ "rows": [
+  {
+   "kind": "tell",
+   "item": "f44",
+   "text": "My bedside lamp is shaped like a mushroom.",
+   "brain": "That's a cool lamp.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab29",
+   "text": "I keep my passport in an old shoebox.",
+   "brain": "That's a nice way to store your passport.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f02",
+   "text": "The bin men whistle sea shanties.",
+   "brain": "That's a unique way to do it.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab46",
+   "text": "I collect fridge magnets from Lisbon.",
+   "brain": "That's a great way to remember your time in Lisbon.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab32",
+   "text": "Once I climbed Helvellyn in sandals.",
+   "brain": "That's a unique way to climb Helvellyn.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f44",
+   "text": "My bedside lamp is shaped like a mushroom.",
+   "brain": "That's a cool lamp.",
+   "recalled": "User: My bedside lamp is shaped like a mushroom.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab29",
+   "text": "I keep my passport in an old shoebox.",
+   "brain": "That's a nice way to store your passport.",
+   "recalled": "User: I keep my passport in an old shoebox.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f17",
+   "text": "Last spring I painted the kitchen cupboards duck-egg.",
+   "brain": "That's a unique way to paint the kitchen cupboards.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f27",
+   "text": "A colleague brings in flapjacks for the whole floor.",
+   "brain": "That's a nice way to bring in flapjacks for the whole floor.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab21",
+   "text": "My optician is called Ms Ravenscroft.",
+   "brain": "That's a unique way to call your optician.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab22",
+   "text": "My favourite sweet is rhubarb and custard.",
+   "brain": "That's a unique way to say your favourite sweet is rhubarb and custard.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f56",
+   "text": "I took up origami during the lockdown.",
+   "brain": "That's a unique way to say you took up origami during the lockdown.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f21",
+   "text": "My shopping trolley has a tartan cover.",
+   "brain": "That's a unique way to say your shopping trolley has a tartan cover.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab22",
+   "text": "My favourite sweet is rhubarb and custard.",
+   "brain": "That's a unique way to say your favourite sweet is rhubarb and custard.",
+   "recalled": "User: My favourite sweet is rhubarb and custard.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f13",
+   "text": "At a petrol station I once met a famous astronaut called Beaumont.",
+   "brain": "That's a unique way to say at a petrol station I once met a famous astronaut called Beaumont.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab19",
+   "text": "The night bus I take home goes to Gravesend.",
+   "brain": "That's a unique way to say the night bus I take home goes to Gravesend.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab21",
+   "text": "My optician is called Ms Ravenscroft.",
+   "brain": "That's a unique way to call your optician is Ms Ravenscroft.",
+   "recalled": "User: My optician is called Ms Ravenscroft.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f09",
+   "text": "The new cafe near me is called Brindle and Fox.",
+   "brain": "That's a unique way to say the new cafe near me is called Brindle and Fox.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f09",
+   "text": "The new cafe near me is called Brindle and Fox.",
+   "brain": "That's a unique way to say the new cafe near me is called Brindle and Fox.",
+   "recalled": "User: The new cafe near me is called Brindle and Fox.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f07",
+   "text": "Our vet is called Dr Abernathy.",
+   "brain": "That's a unique way to say our vet is called Dr Abernathy.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f27",
+   "text": "A colleague brings in flapjacks for the whole floor.",
+   "brain": "That's a unique way to say a colleague brings in flapjacks for the whole floor.",
+   "recalled": "User: A colleague brings in flapjacks for the whole floor.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f17",
+   "text": "Last spring I painted the kitchen cupboards duck-egg.",
+   "brain": "That's a unique way to say last spring I painted the kitchen cupboards duck-egg.",
+   "recalled": "User: Last spring I painted the kitchen cupboards duck-egg.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f02",
+   "text": "The bin men whistle sea shanties.",
+   "brain": "That's a unique way to say the bin men whistle sea shanties.",
+   "recalled": "User: The bin men whistle sea shanties.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab32",
+   "text": "Once I climbed Helvellyn in sandals.",
+   "brain": "That's a unique way to say once I climbed Helvellyn in sandals.",
+   "recalled": "User: Once I climbed Helvellyn in sandals.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f07",
+   "text": "Our vet is called Dr Abernathy.",
+   "brain": "That's a unique way to say our vet is called Dr Abernathy.",
+   "recalled": "User: Our vet is called Dr Abernathy.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f56",
+   "text": "I took up origami during the lockdown.",
+   "brain": "That's a unique way to say I took up origami during the lockdown.",
+   "recalled": "User: I took up origami during the lockdown.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f21",
+   "text": "My shopping trolley has a tartan cover.",
+   "brain": "That's a unique way to say my shopping trolley has a tartan cover.",
+   "recalled": "User: My shopping trolley has a tartan cover.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab46",
+   "text": "I collect fridge magnets from Lisbon.",
+   "brain": "That's a unique way to say I collect fridge magnets from Lisbon.",
+   "recalled": "User: I collect fridge magnets from Lisbon.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab09",
+   "text": "My favourite painter is Turner.",
+   "brain": "That's a unique way to say my favourite painter is Turner.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f13",
+   "text": "At a petrol station I once met a famous astronaut called Beaumont.",
+   "brain": "That's a unique way to say at a petrol station I once met a famous astronaut called Beaumont.",
+   "recalled": "User: At a petrol station I once met a famous astronaut called Beaumont.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab19",
+   "text": "The night bus I take home goes to Gravesend.",
+   "brain": "That's a unique way to say the night bus I take home goes to Gravesend.",
+   "recalled": "User: The night bus I take home goes to Gravesend.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab09",
+   "text": "My favourite painter is Turner.",
+   "brain": "That's a unique way to say my favourite painter is Turner.",
+   "recalled": "User: My favourite painter is Turner.",
+   "stored": true
+  }
+ ],
+ "store": 115,
+ "n_silent": 64,
+ "unsilenced": [],
+ "composition": {
+  "Ap": 32,
+  "A1": 0,
+  "A2": 0,
+  "Bp": 8,
+  "U": 8,
+  "V": 16,
+  "C": 16,
+  "D": 0,
+  "E": 0,
+  "F": 32,
+  "donor": 0,
+  "identity": 3,
+  "other": 0
+ },
+ "block_decay": "use",
+ "t_end": 1795683600.098,
+ "blocks": [
+  {
+   "index": 0,
+   "held": false,
+   "trainable": false,
+   "label": "night1",
+   "factor_sha": "34c96becd395c13ee2d5dc18a45b9b851e2cee2bbcf9cab9867c3d7f86ab13f8",
+   "gain_mean": 0.5,
+   "gain_min": 0.5,
+   "gain_max": 0.5,
+   "norm_total": 55.813091
+  },
+  {
+   "index": 1,
+   "held": false,
+   "trainable": false,
+   "label": "night2",
+   "factor_sha": "6df068d1f56ea7cfa861cd9c89618fdcb5ac17d9952feaeac932c65bf8986522",
+   "gain_mean": 0.5,
+   "gain_min": 0.5,
+   "gain_max": 0.5,
+   "norm_total": 61.448858
+  },
+  {
+   "index": 2,
+   "held": false,
+   "trainable": false,
+   "label": "night3",
+   "factor_sha": "7fd2ebb13c49091e1a2ec1d5911734a213080e778d8a053d7b65da495125c41b",
+   "gain_mean": 1.0,
+   "gain_min": 1.0,
+   "gain_max": 1.0,
+   "norm_total": 54.338001
+  }
+ ],
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "code_sha": "a8d0b78a2c389afc88a9cb2dca296c75b6e1ada6",
+ "code_tree": "fff8f12a35fb005f",
+ "code_dirty": false,
+ "seconds": 17.6
+}

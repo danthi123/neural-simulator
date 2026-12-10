@@ -1,0 +1,229 @@
+{
+ "seed": 11,
+ "smoke": false,
+ "problems": [],
+ "trunk": {
+  "void": [],
+  "values": {
+   "Ap_n1_full": 12,
+   "Ap_n4_full": 0,
+   "Ap_n4_h0": 5,
+   "Ap_n4_nu": 0,
+   "Bp_n4": {
+    "full": 0.25,
+    "h0": 0.75,
+    "nu": 0.5
+   },
+   "ap_retired_n2": 32,
+   "ap_episodes": 32,
+   "block1_gain_n4": 0.5557116270065308,
+   "block1_gain_max_n4": 0.9285560250282288,
+   "C": {
+    "full": 0.375,
+    "h0": 0.25
+   },
+   "identity": {
+    "full": 2,
+    "h0": 2
+   },
+   "floor": {
+    "full": 0.375,
+    "h0": 0.25
+   },
+   "V": {
+    "full": 0.375,
+    "nu": 0.125
+   },
+   "U": {
+    "full": 0.5,
+    "nu": 0.25,
+    "h0": 0.5
+   },
+   "block2_target_n4": {
+    "full": 1.0,
+    "nu": 0.0
+   },
+   "block1_target_n2_4": {
+    "2": 1.0,
+    "3": 0.0,
+    "4": 0.3781
+   },
+   "gains_by_night": {
+    "1": [
+     1.0
+    ],
+    "2": [
+     1.0,
+     1.0
+    ],
+    "3": [
+     0.5,
+     0.5,
+     1.0
+    ],
+    "4": [
+     0.5557,
+     0.9096,
+     0.5,
+     1.0
+    ]
+   },
+   "replayed_by_night": {
+    "1": {
+     "Ap": 32,
+     "A1": 0,
+     "A2": 0,
+     "Bp": 8,
+     "U": 0,
+     "V": 0,
+     "C": 0,
+     "D": 0,
+     "E": 0,
+     "F": 0,
+     "donor": 0,
+     "identity": 3,
+     "other": 0
+    },
+    "2": {
+     "Ap": 0,
+     "A1": 0,
+     "A2": 0,
+     "Bp": 0,
+     "U": 8,
+     "V": 16,
+     "C": 0,
+     "D": 0,
+     "E": 0,
+     "F": 0,
+     "donor": 0,
+     "identity": 3,
+     "other": 0
+    },
+    "3": {
+     "Ap": 0,
+     "A1": 0,
+     "A2": 0,
+     "Bp": 0,
+     "U": 0,
+     "V": 0,
+     "C": 0,
+     "D": 0,
+     "E": 0,
+     "F": 16,
+     "donor": 0,
+     "identity": 3,
+     "other": 0
+    },
+    "4": {
+     "Ap": 0,
+     "A1": 0,
+     "A2": 0,
+     "Bp": 0,
+     "U": 8,
+     "V": 0,
+     "C": 16,
+     "D": 0,
+     "E": 0,
+     "F": 16,
+     "donor": 0,
+     "identity": 3,
+     "other": 0
+    }
+   },
+   "scored_permanent_by_night": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0
+   },
+   "read_validity": {
+    "C_minus_floor_n4": {
+     "full": 0.0,
+     "h0": 0.0
+    },
+    "floor_n1_n4_full": [
+     0.1875,
+     0.375
+    ]
+   },
+   "used_onset_by_night": {
+    "1": {
+     "Ap": 32,
+     "A1": 0,
+     "A2": 0,
+     "Bp": 8,
+     "U": 0,
+     "V": 0,
+     "C": 0,
+     "D": 0,
+     "E": 0,
+     "F": 0,
+     "donor": 0,
+     "identity": 0,
+     "other": 0
+    },
+    "2": {
+     "Ap": 0,
+     "A1": 0,
+     "A2": 0,
+     "Bp": 0,
+     "U": 8,
+     "V": 16,
+     "C": 0,
+     "D": 0,
+     "E": 0,
+     "F": 0,
+     "donor": 0,
+     "identity": 0,
+     "other": 0
+    },
+    "3": {
+     "Ap": 0,
+     "A1": 0,
+     "A2": 0,
+     "Bp": 0,
+     "U": 0,
+     "V": 0,
+     "C": 0,
+     "D": 0,
+     "E": 0,
+     "F": 16,
+     "donor": 0,
+     "identity": 0,
+     "other": 0
+    },
+    "4": {
+     "Ap": 0,
+     "A1": 0,
+     "A2": 0,
+     "Bp": 0,
+     "U": 8,
+     "V": 0,
+     "C": 16,
+     "D": 0,
+     "E": 0,
+     "F": 16,
+     "donor": 0,
+     "identity": 0,
+     "other": 0
+    }
+   },
+   "V_logodds_full_minus_nu": 0.5742
+  },
+  "stop": {
+   "F1": true,
+   "F2": false,
+   "F3": true
+  },
+  "go": {
+   "F4": false
+  },
+  "kill": {
+   "KF": false,
+   "K7": true
+  },
+  "status": "STOP"
+ },
+ "status": "STOP",
+ "F1": true
+}
