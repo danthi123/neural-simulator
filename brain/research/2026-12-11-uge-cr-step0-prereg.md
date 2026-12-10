@@ -201,3 +201,18 @@ But no fixed bar fits both contexts (UGE s11 surprisal-weighted: alone needs (2.
 score's scale depends on what the other blocks express. RGR "current" reads are confounded (B′ was replayed into
 blocks 2-4). **Next method (not built):** a context-normalised, surprise-weighted recognition score (e.g. relative to
 the block's own score distribution over the night's texts), screened offline on these homes before any build.
+
+**Retirement-only savings probe (exploratory, seed 11, 1 seed; `results/decay_blocks_step0/ro_probe/`):** day 5 and
+night 5 branched off the retire-only home (block gains never touched: block 1 at gain 1 on nights 2-5), arms R (block 1
+kept), X (removed), FR (donor), identical night-5 draws. Strict A1 at s=80 R 1 / X 2 / FR 3 of 8 (s=240 1 / 2 / 3); no
+savings. A retired trace that stays expressed while later blocks train on top of it is not reinstated by re-telling:
+taking unused blocks OFF line (SSR/RGR's hold, here the gain decay) is the necessary half, so content-selective
+recognition is the critical path.
+
+**All-blocks screen (exploratory, seed 11; `screen/recog_screen_all.*`):** every block scored ALONE (other blocks at 0)
+vs the birth base, own = its night's tellings. Base-surprisal-weighted lift separates own from other in each block
+(margins block 1-3 +1.03 / +1.11 / +1.49, donor +0.74; block 4 +1.96 once U, absorbed by block 2 before night 4, is
+excluded) but the scale differs per block (block 2 own-min 2.12 < block 1 other-max 2.89). Self-calibrated (score /
+median own score at freeze): own-min 0.64 / 0.55 / 0.69 / 0.68 / 0.70, other-max 0.47 / 0.26 / 0.42 / 0.32 / 0.57: a
+common relative bar near 0.6 has no false recognition on one seed, thin on the donor (0.57). Mean-token alone fails on
+blocks 1 and 4. A lead from one seed, post hoc; scoring lever count 2 -> design round before a third.

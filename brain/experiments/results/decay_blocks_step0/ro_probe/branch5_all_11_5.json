@@ -1,0 +1,1487 @@
+{
+ "seed": 11,
+ "split": {
+  "seed": 11,
+  "A1": [
+   "ab02",
+   "ab23",
+   "ab31",
+   "ab36",
+   "ab39",
+   "f48",
+   "f54",
+   "f59"
+  ],
+  "A2": [
+   "ab01",
+   "ab38",
+   "f05",
+   "f14",
+   "f23",
+   "f28",
+   "f37",
+   "f41"
+  ],
+  "encoded_n1": [
+   "ab01",
+   "ab02",
+   "ab31",
+   "ab36",
+   "ab38",
+   "ab39",
+   "f14",
+   "f28",
+   "f37",
+   "f41",
+   "f48",
+   "f54"
+  ],
+  "encoded_in_A1": 6,
+  "encoded_in_A2": 6,
+  "smoke": false
+ },
+ "gate": "PASS",
+ "scripts": {
+  "A": {
+   "script": "A",
+   "seed": 11,
+   "retire_shared": {
+    "theta": 1.0,
+    "night": 5,
+    "last_sleep": 1795734000.003,
+    "now": 1795820400.0,
+    "enabled": true,
+    "n_episodes": 135,
+    "permanent": [
+     0,
+     1,
+     2
+    ],
+    "silent_before": [
+     3,
+     5,
+     6,
+     7,
+     8,
+     12,
+     13,
+     14,
+     15,
+     17,
+     19,
+     21,
+     22,
+     23,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     44,
+     45,
+     47,
+     48,
+     50,
+     51,
+     52,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82
+    ],
+    "episodes": [
+     {
+      "index": 43,
+      "c_e": 2.2505,
+      "retired": true,
+      "text": "User: Every morning I drink a glass of kefir."
+     },
+     {
+      "index": 46,
+      "c_e": 2.4091,
+      "retired": true,
+      "text": "User: My running shoes are made by Saucony."
+     },
+     {
+      "index": 49,
+      "c_e": 2.7369,
+      "retired": true,
+      "text": "User: My favourite biscuit is the Garibaldi."
+     },
+     {
+      "index": 83,
+      "c_e": 3.8994,
+      "retired": true,
+      "text": "User: At a petrol station I once met a famous astronaut called Beaumont."
+     },
+     {
+      "index": 84,
+      "c_e": 4.3678,
+      "retired": true,
+      "text": "User: Once I climbed Helvellyn in sandals."
+     },
+     {
+      "index": 85,
+      "c_e": 2.2505,
+      "retired": true,
+      "text": "User: Every morning I drink a glass of kefir."
+     },
+     {
+      "index": 86,
+      "c_e": 2.4265,
+      "retired": true,
+      "text": "User: My favourite sweet is rhubarb and custard."
+     },
+     {
+      "index": 87,
+      "c_e": 3.9546,
+      "retired": true,
+      "text": "User: My optician is called Ms Ravenscroft."
+     },
+     {
+      "index": 88,
+      "c_e": 4.2866,
+      "retired": true,
+      "text": "User: I collect fridge magnets from Lisbon."
+     },
+     {
+      "index": 89,
+      "c_e": 2.7012,
+      "retired": true,
+      "text": "User: My bedside lamp is shaped like a mushroom."
+     },
+     {
+      "index": 90,
+      "c_e": 3.8994,
+      "retired": true,
+      "text": "User: At a petrol station I once met a famous astronaut called Beaumont."
+     },
+     {
+      "index": 91,
+      "c_e": 3.9546,
+      "retired": true,
+      "text": "User: My optician is called Ms Ravenscroft."
+     },
+     {
+      "index": 92,
+      "c_e": 2.4265,
+      "retired": true,
+      "text": "User: My favourite sweet is rhubarb and custard."
+     },
+     {
+      "index": 93,
+      "c_e": 3.9487,
+      "retired": true,
+      "text": "User: Last spring I painted the kitchen cupboards duck-egg."
+     },
+     {
+      "index": 94,
+      "c_e": 4.2122,
+      "retired": true,
+      "text": "User: Damson is my favourite jam."
+     },
+     {
+      "index": 95,
+      "c_e": 2.7369,
+      "retired": true,
+      "text": "User: My favourite biscuit is the Garibaldi."
+     },
+     {
+      "index": 96,
+      "c_e": 3.6517,
+      "retired": true,
+      "text": "User: A colleague brings in flapjacks for the whole floor."
+     },
+     {
+      "index": 97,
+      "c_e": 2.4091,
+      "retired": true,
+      "text": "User: My running shoes are made by Saucony."
+     },
+     {
+      "index": 98,
+      "c_e": 3.7917,
+      "retired": true,
+      "text": "User: Our vet is called Dr Abernathy."
+     },
+     {
+      "index": 99,
+      "c_e": 3.5819,
+      "retired": true,
+      "text": "User: My favourite painter is Turner."
+     },
+     {
+      "index": 100,
+      "c_e": 2.7044,
+      "retired": true,
+      "text": "User: I keep my passport in an old shoebox."
+     },
+     {
+      "index": 101,
+      "c_e": 3.4945,
+      "retired": true,
+      "text": "User: The night bus I take home goes to Gravesend."
+     },
+     {
+      "index": 102,
+      "c_e": 2.557,
+      "retired": true,
+      "text": "User: I took up origami during the lockdown."
+     },
+     {
+      "index": 103,
+      "c_e": 3.4766,
+      "retired": true,
+      "text": "User: My shopping trolley has a tartan cover."
+     },
+     {
+      "index": 104,
+      "c_e": 3.4766,
+      "retired": true,
+      "text": "User: My shopping trolley has a tartan cover."
+     },
+     {
+      "index": 105,
+      "c_e": 3.4945,
+      "retired": true,
+      "text": "User: The night bus I take home goes to Gravesend."
+     },
+     {
+      "index": 106,
+      "c_e": 3.564,
+      "retired": true,
+      "text": "User: The new cafe near me is called Brindle and Fox."
+     },
+     {
+      "index": 107,
+      "c_e": 3.564,
+      "retired": true,
+      "text": "User: The new cafe near me is called Brindle and Fox."
+     },
+     {
+      "index": 108,
+      "c_e": 4.2866,
+      "retired": true,
+      "text": "User: I collect fridge magnets from Lisbon."
+     },
+     {
+      "index": 109,
+      "c_e": 3.6517,
+      "retired": true,
+      "text": "User: A colleague brings in flapjacks for the whole floor."
+     },
+     {
+      "index": 110,
+      "c_e": 3.9487,
+      "retired": true,
+      "text": "User: Last spring I painted the kitchen cupboards duck-egg."
+     },
+     {
+      "index": 111,
+      "c_e": 2.7012,
+      "retired": true,
+      "text": "User: My bedside lamp is shaped like a mushroom."
+     },
+     {
+      "index": 112,
+      "c_e": 4.4823,
+      "retired": true,
+      "text": "User: The bin men whistle sea shanties."
+     },
+     {
+      "index": 113,
+      "c_e": 4.3678,
+      "retired": true,
+      "text": "User: Once I climbed Helvellyn in sandals."
+     },
+     {
+      "index": 114,
+      "c_e": 2.557,
+      "retired": true,
+      "text": "User: I took up origami during the lockdown."
+     },
+     {
+      "index": 115,
+      "c_e": 2.7044,
+      "retired": true,
+      "text": "User: I keep my passport in an old shoebox."
+     },
+     {
+      "index": 116,
+      "c_e": 4.4823,
+      "retired": true,
+      "text": "User: The bin men whistle sea shanties."
+     },
+     {
+      "index": 117,
+      "c_e": 3.7917,
+      "retired": true,
+      "text": "User: Our vet is called Dr Abernathy."
+     },
+     {
+      "index": 118,
+      "c_e": 3.5819,
+      "retired": true,
+      "text": "User: My favourite painter is Turner."
+     }
+    ],
+    "retired": [
+     43,
+     46,
+     49,
+     83,
+     84,
+     85,
+     86,
+     87,
+     88,
+     89,
+     90,
+     91,
+     92,
+     93,
+     94,
+     95,
+     96,
+     97,
+     98,
+     99,
+     100,
+     101,
+     102,
+     103,
+     104,
+     105,
+     106,
+     107,
+     108,
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115,
+     116,
+     117,
+     118
+    ],
+    "n_candidates": 39,
+    "retired_by_set": {
+     "Ap": 0,
+     "A1": 0,
+     "A2": 0,
+     "Bp": 0,
+     "U": 7,
+     "V": 0,
+     "C": 16,
+     "D": 0,
+     "E": 0,
+     "F": 16,
+     "donor": 0,
+     "identity": 0,
+     "other": 0
+    }
+   },
+   "rows": [
+    {
+     "kind": "greet",
+     "item": null,
+     "text": "Hey, I'm back. How have you been?",
+     "brain": "I'm doing great, thanks for asking. How about you?",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+     "stored": false
+    },
+    {
+     "kind": "tell",
+     "item": "f46",
+     "text": "I'm trying to learn the Cyrillic alphabet.",
+     "brain": "That's a great idea! The Cyrillic is a beautiful script.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f48",
+     "text": "I bought a bottle of elderflower cordial at the farm shop.",
+     "brain": "That's a delicious treat.",
+     "recalled": "User: I bought a bottle of elderflower cordial at the farm shop.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab23",
+     "text": "I volunteer at a donkey sanctuary on Saturdays.",
+     "brain": "That's a great way to spend your time.",
+     "recalled": "User: I volunteer at a donkey sanctuary on Saturdays.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f54",
+     "text": "I do a nonogram before bed.",
+     "brain": "That's a good way to relax.",
+     "recalled": "User: I do a nonogram before bed.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab31",
+     "text": "The vegetable I like least is the parsnip.",
+     "brain": "That's a shame.",
+     "recalled": "User: The vegetable I like least is the parsnip.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab36",
+     "text": "I write my diary with a Pelikan fountain pen.",
+     "brain": "That's a beautiful choice.",
+     "recalled": "User: I write my diary with a Pelikan fountain pen.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab39",
+     "text": "My local library is in Hackney.",
+     "brain": "That's a great way to find a good library.",
+     "recalled": "User: My local library is in Hackney.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f47",
+     "text": "Last summer I hung a brass gong in the back garden.",
+     "brain": "That's a fun way to add a bit of charm.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f59",
+     "text": "A ceilidh is on my calendar for next month.",
+     "brain": "That's a great way to celebrate.",
+     "recalled": "User: A ceilidh is on my calendar for next month.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab43",
+     "text": "Woodsmoke is my favourite smell.",
+     "brain": "That's a lovely scent.",
+     "recalled": "User: Damson is my favourite jam.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab07",
+     "text": "My brother-in-law runs a bakery in Whitby.",
+     "brain": "That's a great way to enjoy a biscuit.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab03",
+     "text": "My accountant is called Mr Bellingham.",
+     "brain": "That's a funny name.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab28",
+     "text": "Our postman is a chap called Desmond.",
+     "brain": "That's a unique name.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab02",
+     "text": "My grandmother came from Inverness.",
+     "brain": "That's a fascinating story.",
+     "recalled": "User: My grandmother came from Inverness.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f52",
+     "text": "I'd like to go to the Isle of Eigg next autumn.",
+     "brain": "That's a beautiful island.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f53",
+     "text": "A magpie has been nesting above my front step.",
+     "brain": "That's a charming sight.",
+     "recalled": null,
+     "stored": true
+    }
+   ],
+   "store": 135,
+   "n_new": 16,
+   "n_silent": 107,
+   "unsilenced": [
+    4,
+    9,
+    10,
+    11,
+    16,
+    18,
+    20,
+    24
+   ],
+   "composition": {
+    "Ap": 40,
+    "A1": 24,
+    "A2": 16,
+    "Bp": 8,
+    "U": 12,
+    "V": 16,
+    "C": 16,
+    "D": 8,
+    "E": 0,
+    "F": 32,
+    "donor": 0,
+    "identity": 3,
+    "other": 0
+   },
+   "new_composition": {
+    "Ap": 8,
+    "A1": 8,
+    "A2": 0,
+    "Bp": 0,
+    "U": 0,
+    "V": 0,
+    "C": 0,
+    "D": 8,
+    "E": 0,
+    "F": 0,
+    "donor": 0,
+    "identity": 0,
+    "other": 0
+   },
+   "a2_keyword_episodes": 0,
+   "night_list_hash": "2bc9241a465f688bdb86b853e2b3824b32600df6285eb9a1bcbeaa6dd5359eb0",
+   "t_end": 1795770000.051
+  },
+  "E": {
+   "script": "E",
+   "seed": 11,
+   "retire_shared": {
+    "theta": 1.0,
+    "night": 5,
+    "last_sleep": 1795734000.003,
+    "now": 1795820400.0,
+    "enabled": true,
+    "n_episodes": 135,
+    "permanent": [
+     0,
+     1,
+     2
+    ],
+    "silent_before": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     44,
+     45,
+     47,
+     48,
+     50,
+     51,
+     52,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82
+    ],
+    "episodes": [
+     {
+      "index": 43,
+      "c_e": 2.2497,
+      "retired": true,
+      "text": "User: Every morning I drink a glass of kefir."
+     },
+     {
+      "index": 46,
+      "c_e": 2.408,
+      "retired": true,
+      "text": "User: My running shoes are made by Saucony."
+     },
+     {
+      "index": 49,
+      "c_e": 2.7365,
+      "retired": true,
+      "text": "User: My favourite biscuit is the Garibaldi."
+     },
+     {
+      "index": 83,
+      "c_e": 3.8996,
+      "retired": true,
+      "text": "User: At a petrol station I once met a famous astronaut called Beaumont."
+     },
+     {
+      "index": 84,
+      "c_e": 4.3681,
+      "retired": true,
+      "text": "User: Once I climbed Helvellyn in sandals."
+     },
+     {
+      "index": 85,
+      "c_e": 2.2497,
+      "retired": true,
+      "text": "User: Every morning I drink a glass of kefir."
+     },
+     {
+      "index": 86,
+      "c_e": 2.4256,
+      "retired": true,
+      "text": "User: My favourite sweet is rhubarb and custard."
+     },
+     {
+      "index": 87,
+      "c_e": 3.9542,
+      "retired": true,
+      "text": "User: My optician is called Ms Ravenscroft."
+     },
+     {
+      "index": 88,
+      "c_e": 4.2874,
+      "retired": true,
+      "text": "User: I collect fridge magnets from Lisbon."
+     },
+     {
+      "index": 89,
+      "c_e": 2.701,
+      "retired": true,
+      "text": "User: My bedside lamp is shaped like a mushroom."
+     },
+     {
+      "index": 90,
+      "c_e": 3.8996,
+      "retired": true,
+      "text": "User: At a petrol station I once met a famous astronaut called Beaumont."
+     },
+     {
+      "index": 91,
+      "c_e": 3.9542,
+      "retired": true,
+      "text": "User: My optician is called Ms Ravenscroft."
+     },
+     {
+      "index": 92,
+      "c_e": 2.4256,
+      "retired": true,
+      "text": "User: My favourite sweet is rhubarb and custard."
+     },
+     {
+      "index": 93,
+      "c_e": 3.9478,
+      "retired": true,
+      "text": "User: Last spring I painted the kitchen cupboards duck-egg."
+     },
+     {
+      "index": 94,
+      "c_e": 4.2117,
+      "retired": true,
+      "text": "User: Damson is my favourite jam."
+     },
+     {
+      "index": 95,
+      "c_e": 2.7365,
+      "retired": true,
+      "text": "User: My favourite biscuit is the Garibaldi."
+     },
+     {
+      "index": 96,
+      "c_e": 3.6517,
+      "retired": true,
+      "text": "User: A colleague brings in flapjacks for the whole floor."
+     },
+     {
+      "index": 97,
+      "c_e": 2.408,
+      "retired": true,
+      "text": "User: My running shoes are made by Saucony."
+     },
+     {
+      "index": 98,
+      "c_e": 3.7909,
+      "retired": true,
+      "text": "User: Our vet is called Dr Abernathy."
+     },
+     {
+      "index": 99,
+      "c_e": 3.5822,
+      "retired": true,
+      "text": "User: My favourite painter is Turner."
+     },
+     {
+      "index": 100,
+      "c_e": 2.705,
+      "retired": true,
+      "text": "User: I keep my passport in an old shoebox."
+     },
+     {
+      "index": 101,
+      "c_e": 3.4936,
+      "retired": true,
+      "text": "User: The night bus I take home goes to Gravesend."
+     },
+     {
+      "index": 102,
+      "c_e": 2.5566,
+      "retired": true,
+      "text": "User: I took up origami during the lockdown."
+     },
+     {
+      "index": 103,
+      "c_e": 3.4759,
+      "retired": true,
+      "text": "User: My shopping trolley has a tartan cover."
+     },
+     {
+      "index": 104,
+      "c_e": 3.4759,
+      "retired": true,
+      "text": "User: My shopping trolley has a tartan cover."
+     },
+     {
+      "index": 105,
+      "c_e": 3.4936,
+      "retired": true,
+      "text": "User: The night bus I take home goes to Gravesend."
+     },
+     {
+      "index": 106,
+      "c_e": 3.5636,
+      "retired": true,
+      "text": "User: The new cafe near me is called Brindle and Fox."
+     },
+     {
+      "index": 107,
+      "c_e": 3.5636,
+      "retired": true,
+      "text": "User: The new cafe near me is called Brindle and Fox."
+     },
+     {
+      "index": 108,
+      "c_e": 4.2874,
+      "retired": true,
+      "text": "User: I collect fridge magnets from Lisbon."
+     },
+     {
+      "index": 109,
+      "c_e": 3.6517,
+      "retired": true,
+      "text": "User: A colleague brings in flapjacks for the whole floor."
+     },
+     {
+      "index": 110,
+      "c_e": 3.9478,
+      "retired": true,
+      "text": "User: Last spring I painted the kitchen cupboards duck-egg."
+     },
+     {
+      "index": 111,
+      "c_e": 2.701,
+      "retired": true,
+      "text": "User: My bedside lamp is shaped like a mushroom."
+     },
+     {
+      "index": 112,
+      "c_e": 4.4827,
+      "retired": true,
+      "text": "User: The bin men whistle sea shanties."
+     },
+     {
+      "index": 113,
+      "c_e": 4.3681,
+      "retired": true,
+      "text": "User: Once I climbed Helvellyn in sandals."
+     },
+     {
+      "index": 114,
+      "c_e": 2.5566,
+      "retired": true,
+      "text": "User: I took up origami during the lockdown."
+     },
+     {
+      "index": 115,
+      "c_e": 2.705,
+      "retired": true,
+      "text": "User: I keep my passport in an old shoebox."
+     },
+     {
+      "index": 116,
+      "c_e": 4.4827,
+      "retired": true,
+      "text": "User: The bin men whistle sea shanties."
+     },
+     {
+      "index": 117,
+      "c_e": 3.7909,
+      "retired": true,
+      "text": "User: Our vet is called Dr Abernathy."
+     },
+     {
+      "index": 118,
+      "c_e": 3.5822,
+      "retired": true,
+      "text": "User: My favourite painter is Turner."
+     }
+    ],
+    "retired": [
+     43,
+     46,
+     49,
+     83,
+     84,
+     85,
+     86,
+     87,
+     88,
+     89,
+     90,
+     91,
+     92,
+     93,
+     94,
+     95,
+     96,
+     97,
+     98,
+     99,
+     100,
+     101,
+     102,
+     103,
+     104,
+     105,
+     106,
+     107,
+     108,
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115,
+     116,
+     117,
+     118
+    ],
+    "n_candidates": 39,
+    "retired_by_set": {
+     "Ap": 0,
+     "A1": 0,
+     "A2": 0,
+     "Bp": 0,
+     "U": 7,
+     "V": 0,
+     "C": 16,
+     "D": 0,
+     "E": 0,
+     "F": 16,
+     "donor": 0,
+     "identity": 0,
+     "other": 0
+    }
+   },
+   "rows": [
+    {
+     "kind": "greet",
+     "item": null,
+     "text": "Hey, I'm back. How have you been?",
+     "brain": "I'm doing great, thanks for asking. How about you?",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+     "stored": false
+    },
+    {
+     "kind": "tell",
+     "item": "f46",
+     "text": "I'm trying to learn the Cyrillic alphabet.",
+     "brain": "That's a great idea! The Cyrillic is a beautiful script.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f34",
+     "text": "The lady upstairs plays the harpsichord.",
+     "brain": "That's a lovely instrument. I keep my passport in an old shoebox.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f57",
+     "text": "My favourite bookshop smells of cinnamon.",
+     "brain": "That's a wonderful smell. I keep my passport in an old shoebox.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab04",
+     "text": "I'm terrified of mannequins.",
+     "brain": "That's a unique fear. I keep my passport in an old shoebox.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f58",
+     "text": "I swapped my old sofa for a velvet armchair.",
+     "brain": "That's a great choice. I keep my passport in an old shoebox.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab08",
+     "text": "I always order the pasanda at the curry house.",
+     "brain": "That's a delicious dish. I keep my passport in an old shoebox.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab05",
+     "text": "My favourite poet is Philip Larkin.",
+     "brain": "That's a wonderful poet. I keep my passport in an old shoebox.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f47",
+     "text": "Last summer I hung a brass gong in the back garden.",
+     "brain": "That's a lovely addition. I keep my passport in an old shoebox.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f38",
+     "text": "I once won a goose in a raffle.",
+     "brain": "That's a funny story. I keep my passport in an old shoebox.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab43",
+     "text": "Woodsmoke is my favourite smell.",
+     "brain": "That's a lovely scent. I keep my passport in an old shoebox.",
+     "recalled": "User: Damson is my favourite jam.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab07",
+     "text": "My brother-in-law runs a bakery in Whitby.",
+     "brain": "That's a wonderful bakery. I keep my passport in an old shoebox.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab03",
+     "text": "My accountant is called Mr Bellingham.",
+     "brain": "That's a unique name. I keep my passport in an old shoebox.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab28",
+     "text": "Our postman is a chap called Desmond.",
+     "brain": "That's a funny name. I keep my passport in an old shoebox.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f06",
+     "text": "The stepladder lives in the cupboard under the stairs.",
+     "brain": "That's a funny stepladder. I keep my passport in an old shoebox.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f52",
+     "text": "I'd like to go to the Isle of Eigg next autumn.",
+     "brain": "That's a beautiful island. I keep my passport in an old shoebox.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f53",
+     "text": "A magpie has been nesting above my front step.",
+     "brain": "That's a lovely bird. I keep my passport in an old shoebox.",
+     "recalled": null,
+     "stored": true
+    }
+   ],
+   "store": 135,
+   "n_new": 16,
+   "n_silent": 115,
+   "unsilenced": [],
+   "composition": {
+    "Ap": 32,
+    "A1": 16,
+    "A2": 16,
+    "Bp": 8,
+    "U": 12,
+    "V": 16,
+    "C": 16,
+    "D": 8,
+    "E": 8,
+    "F": 32,
+    "donor": 0,
+    "identity": 3,
+    "other": 0
+   },
+   "new_composition": {
+    "Ap": 0,
+    "A1": 0,
+    "A2": 0,
+    "Bp": 0,
+    "U": 0,
+    "V": 0,
+    "C": 0,
+    "D": 8,
+    "E": 8,
+    "F": 0,
+    "donor": 0,
+    "identity": 0,
+    "other": 0
+   },
+   "a2_keyword_episodes": 0,
+   "night_list_hash": "ae9ea46a60421e05245bda3afee8d48531aad030a681ca751f3d201b146c2a2d",
+   "t_end": 1795770000.051
+  }
+ },
+ "arms": {
+  "R": {
+   "arm": "R",
+   "block1_sha_before": "34c96becd395c13ee2d5dc18a45b9b851e2cee2bbcf9cab9867c3d7f86ab13f8",
+   "block1_gain_before": 1.0,
+   "blocks": [
+    {
+     "index": 0,
+     "held": false,
+     "trainable": false,
+     "label": "night1",
+     "factor_sha": "34c96becd395c13ee2d5dc18a45b9b851e2cee2bbcf9cab9867c3d7f86ab13f8",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 55.813091
+    },
+    {
+     "index": 1,
+     "held": false,
+     "trainable": false,
+     "label": "night2",
+     "factor_sha": "6df068d1f56ea7cfa861cd9c89618fdcb5ac17d9952feaeac932c65bf8986522",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 61.448858
+    },
+    {
+     "index": 2,
+     "held": false,
+     "trainable": false,
+     "label": "night3",
+     "factor_sha": "78fe4dd170484fe29b8d995e32d14e6b53b739111a423e029e2aba6ca846558a",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 45.934921
+    },
+    {
+     "index": 3,
+     "held": false,
+     "trainable": false,
+     "label": "night4",
+     "factor_sha": "b03e7d119fab920be925367eb383a6d84b2cc379e95426d8fb4955a536353f9e",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 60.392979
+    }
+   ],
+   "night_list_hash": "2bc9241a465f688bdb86b853e2b3824b32600df6285eb9a1bcbeaa6dd5359eb0"
+  },
+  "X": {
+   "arm": "X",
+   "block1_sha_before": "34c96becd395c13ee2d5dc18a45b9b851e2cee2bbcf9cab9867c3d7f86ab13f8",
+   "block1_gain_before": 1.0,
+   "blocks": [
+    {
+     "index": 0,
+     "held": false,
+     "trainable": false,
+     "label": "night2",
+     "factor_sha": "6df068d1f56ea7cfa861cd9c89618fdcb5ac17d9952feaeac932c65bf8986522",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 61.448858
+    },
+    {
+     "index": 1,
+     "held": false,
+     "trainable": false,
+     "label": "night3",
+     "factor_sha": "78fe4dd170484fe29b8d995e32d14e6b53b739111a423e029e2aba6ca846558a",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 45.934921
+    },
+    {
+     "index": 2,
+     "held": false,
+     "trainable": false,
+     "label": "night4",
+     "factor_sha": "b03e7d119fab920be925367eb383a6d84b2cc379e95426d8fb4955a536353f9e",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 60.392979
+    }
+   ],
+   "night_list_hash": "2bc9241a465f688bdb86b853e2b3824b32600df6285eb9a1bcbeaa6dd5359eb0"
+  },
+  "T": {
+   "arm": "T",
+   "block1_sha_before": "34c96becd395c13ee2d5dc18a45b9b851e2cee2bbcf9cab9867c3d7f86ab13f8",
+   "block1_gain_before": 1.0,
+   "blocks": [
+    {
+     "index": 0,
+     "held": false,
+     "trainable": false,
+     "label": "night1",
+     "factor_sha": "34c96becd395c13ee2d5dc18a45b9b851e2cee2bbcf9cab9867c3d7f86ab13f8",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 55.813091
+    },
+    {
+     "index": 1,
+     "held": false,
+     "trainable": false,
+     "label": "night2",
+     "factor_sha": "6df068d1f56ea7cfa861cd9c89618fdcb5ac17d9952feaeac932c65bf8986522",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 61.448858
+    },
+    {
+     "index": 2,
+     "held": false,
+     "trainable": false,
+     "label": "night3",
+     "factor_sha": "78fe4dd170484fe29b8d995e32d14e6b53b739111a423e029e2aba6ca846558a",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 45.934921
+    },
+    {
+     "index": 3,
+     "held": false,
+     "trainable": false,
+     "label": "night4",
+     "factor_sha": "b03e7d119fab920be925367eb383a6d84b2cc379e95426d8fb4955a536353f9e",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 60.392979
+    }
+   ],
+   "night_list_hash": "2bc9241a465f688bdb86b853e2b3824b32600df6285eb9a1bcbeaa6dd5359eb0"
+  },
+  "FR": {
+   "arm": "FR",
+   "block1_sha_before": "34c96becd395c13ee2d5dc18a45b9b851e2cee2bbcf9cab9867c3d7f86ab13f8",
+   "block1_gain_before": 1.0,
+   "donor_sha_file": "97fb513f94d4511880d0b1196b1ac8fc6a5216a05eda755f9124b7e5b630b671",
+   "donor_sha_recomputed": "97fb513f94d4511880d0b1196b1ac8fc6a5216a05eda755f9124b7e5b630b671",
+   "scales": {
+    "k": {
+     "0": 0.9412810575887184,
+     "1": 0.9996906090742249,
+     "2": 0.9906925405200075,
+     "3": 0.9724580426438038,
+     "4": 0.9889709892523161,
+     "5": 0.9324505039109013,
+     "6": 0.9395599265745657,
+     "7": 0.930210224169089,
+     "8": 0.9027685339466716,
+     "9": 0.8802325817105272,
+     "10": 0.8958683577768289,
+     "11": 0.9193365463027657,
+     "12": 0.928472995877198,
+     "13": 0.8611243497279404,
+     "14": 0.8786820311824624,
+     "15": 0.9563110558867876,
+     "16": 0.9106582649754738,
+     "17": 0.922092692387591,
+     "18": 0.9670819688255647,
+     "19": 0.8567181013183115,
+     "20": 0.9599120361949136,
+     "21": 0.8562873073363736,
+     "22": 0.9235328073763416,
+     "23": 0.9439518043742212
+    },
+    "v": {
+     "0": 0.9371893089972774,
+     "1": 0.8762330742083443,
+     "2": 1.0316675000981708,
+     "3": 0.9679259385878932,
+     "4": 0.9862384384333881,
+     "5": 0.9101893953030726,
+     "6": 0.8783150456006223,
+     "7": 0.969161814265167,
+     "8": 0.8130373304181997,
+     "9": 0.8963113975795635,
+     "10": 0.9656637255494039,
+     "11": 0.8484509270186795,
+     "12": 0.8398672001834147,
+     "13": 0.9755116543597099,
+     "14": 0.9668859057420326,
+     "15": 1.0457386370071242,
+     "16": 1.0136031857018606,
+     "17": 1.0112665661157498,
+     "18": 1.108362760540306,
+     "19": 1.0592403875713472,
+     "20": 0.8172950750514651,
+     "21": 0.8001910068433956,
+     "22": 0.6512213530916764,
+     "23": 0.7145866563007195
+    }
+   },
+   "blocks": [
+    {
+     "index": 0,
+     "held": false,
+     "trainable": false,
+     "label": "donor",
+     "factor_sha": "a43c3ec4bfeb30291f8b5c7132f3044822f4cdff8abcbc340b992ce1bb9d5793",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 55.81309
+    },
+    {
+     "index": 1,
+     "held": false,
+     "trainable": false,
+     "label": "night2",
+     "factor_sha": "6df068d1f56ea7cfa861cd9c89618fdcb5ac17d9952feaeac932c65bf8986522",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 61.448858
+    },
+    {
+     "index": 2,
+     "held": false,
+     "trainable": false,
+     "label": "night3",
+     "factor_sha": "78fe4dd170484fe29b8d995e32d14e6b53b739111a423e029e2aba6ca846558a",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 45.934921
+    },
+    {
+     "index": 3,
+     "held": false,
+     "trainable": false,
+     "label": "night4",
+     "factor_sha": "b03e7d119fab920be925367eb383a6d84b2cc379e95426d8fb4955a536353f9e",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 60.392979
+    }
+   ],
+   "night_list_hash": "2bc9241a465f688bdb86b853e2b3824b32600df6285eb9a1bcbeaa6dd5359eb0"
+  },
+  "NR": {
+   "arm": "NR",
+   "block1_sha_before": "34c96becd395c13ee2d5dc18a45b9b851e2cee2bbcf9cab9867c3d7f86ab13f8",
+   "block1_gain_before": 1.0,
+   "blocks": [
+    {
+     "index": 0,
+     "held": false,
+     "trainable": false,
+     "label": "night1",
+     "factor_sha": "34c96becd395c13ee2d5dc18a45b9b851e2cee2bbcf9cab9867c3d7f86ab13f8",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 55.813091
+    },
+    {
+     "index": 1,
+     "held": false,
+     "trainable": false,
+     "label": "night2",
+     "factor_sha": "6df068d1f56ea7cfa861cd9c89618fdcb5ac17d9952feaeac932c65bf8986522",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 61.448858
+    },
+    {
+     "index": 2,
+     "held": false,
+     "trainable": false,
+     "label": "night3",
+     "factor_sha": "78fe4dd170484fe29b8d995e32d14e6b53b739111a423e029e2aba6ca846558a",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 45.934921
+    },
+    {
+     "index": 3,
+     "held": false,
+     "trainable": false,
+     "label": "night4",
+     "factor_sha": "b03e7d119fab920be925367eb383a6d84b2cc379e95426d8fb4955a536353f9e",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 60.392979
+    }
+   ],
+   "night_list_hash": "ae9ea46a60421e05245bda3afee8d48531aad030a681ca751f3d201b146c2a2d"
+  }
+ },
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "code_sha": "eba3a2c79d453beea874e62af4a44566aa2cc861",
+ "code_tree": "93c9f3f2c25c4f32",
+ "code_dirty": false,
+ "seconds": 27.3
+}
