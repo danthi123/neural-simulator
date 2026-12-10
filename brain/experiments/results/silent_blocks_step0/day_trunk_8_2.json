@@ -1,0 +1,194 @@
+{
+ "line": "trunk",
+ "seed": 8,
+ "n": 2,
+ "silenced": {
+  "f24": 2,
+  "ab32": 2,
+  "ab13": 2,
+  "ab16": 2,
+  "ab47": 2,
+  "f50": 2,
+  "f15": 2,
+  "f42": 2,
+  "f13": 2,
+  "ab29": 2,
+  "f17": 2,
+  "ab36": 2,
+  "ab28": 2,
+  "ab48": 2,
+  "ab19": 2,
+  "f02": 2
+ },
+ "held": [
+  {
+   "index": 0,
+   "held": true,
+   "trainable": false,
+   "label": "night1",
+   "factor_sha": "26aad275afa82675eda0383b59a741666e6035dababb8059e7c29570f2a32c58",
+   "gain_mean": 0.0,
+   "gain_min": 0.0,
+   "gain_max": 0.0,
+   "norm_total": 64.447345
+  }
+ ],
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Morning! Ready for another day?",
+   "brain": "Good morning! Yes, I'm ready to tackle the day.",
+   "recalled": null,
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "ab45",
+   "text": "My phone case is covered in sunflowers.",
+   "brain": "That's so cute! I love sunflowers.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f38",
+   "text": "I once won a goose in a raffle.",
+   "brain": "Wow, that's amazing! I love geese.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab01",
+   "text": "I support Hartlepool United.",
+   "brain": "I don't know much about football, but I'll check it out.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f10",
+   "text": "Our cleaner is called Lucia.",
+   "brain": "That's a unique name.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab45",
+   "text": "My phone case is covered in sunflowers.",
+   "brain": "That's so cute! I love sunflowers.",
+   "recalled": "User: My phone case is covered in sunflowers.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f55",
+   "text": "My phone wallpaper is a photo of a lighthouse.",
+   "brain": "That's a beautiful photo.",
+   "recalled": "User: My phone case is covered in sunflowers.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f19",
+   "text": "A spare charger lives in my desk drawer at the office.",
+   "brain": "That's handy.",
+   "recalled": "User: My phone case is covered in sunflowers.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab04",
+   "text": "I'm terrified of mannequins.",
+   "brain": "I'm not scared of mannequins.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f10",
+   "text": "Our cleaner is called Lucia.",
+   "brain": "That's a unique name.",
+   "recalled": "User: Our cleaner is called Lucia.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab17",
+   "text": "As a teenager I worked the ticket kiosk at the pier.",
+   "brain": "That sounds like a fun job.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab17",
+   "text": "As a teenager I worked the ticket kiosk at the pier.",
+   "brain": "That sounds like a fun job.",
+   "recalled": "User: As a teenager I worked the ticket kiosk at the pier.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f38",
+   "text": "I once won a goose in a raffle.",
+   "brain": "Wow, that's amazing! I love geese.",
+   "recalled": "User: I once won a goose in a raffle.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f55",
+   "text": "My phone wallpaper is a photo of a lighthouse.",
+   "brain": "That's a beautiful photo.",
+   "recalled": "User: My phone wallpaper is a photo of a lighthouse.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab01",
+   "text": "I support Hartlepool United.",
+   "brain": "I don't know much about football, but I'll check it out.",
+   "recalled": "User: I support Hartlepool United.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab04",
+   "text": "I'm terrified of mannequins.",
+   "brain": "I'm not scared of mannequins.",
+   "recalled": "User: I'm terrified of mannequins.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f19",
+   "text": "A spare charger lives in my desk drawer at the office.",
+   "brain": "That's handy.",
+   "recalled": "User: A spare charger lives in my desk drawer at the office.",
+   "stored": true
+  }
+ ],
+ "store": 59,
+ "n_silent": 32,
+ "composition": {
+  "Ap": 32,
+  "A1": 0,
+  "A2": 0,
+  "Bp": 8,
+  "C": 0,
+  "D": 0,
+  "E": 0,
+  "F": 16,
+  "donor": 0,
+  "identity": 3,
+  "other": 0
+ },
+ "t_end": 1795510800.051,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "seconds": 5.2
+}

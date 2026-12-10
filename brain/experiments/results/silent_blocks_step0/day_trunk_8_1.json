@@ -1,0 +1,355 @@
+{
+ "line": "trunk",
+ "seed": 8,
+ "n": 1,
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Hello again! How are you feeling?",
+   "brain": "I'm feeling much better. Thank you for asking.",
+   "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "f20",
+   "text": "I'm learning to say hello in Welsh.",
+   "brain": "That's great! I'm learning to say hello in Welsh too.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab48",
+   "text": "I dream of owning a narrowboat.",
+   "brain": "That sounds like a lot of fun! I've always wanted to go on a narrowboat.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab28",
+   "text": "Our postman is a chap called Desmond.",
+   "brain": "That's a nice name. I have a postman named Desmond too.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f13",
+   "text": "At a petrol station I once met a famous astronaut called Beaumont.",
+   "brain": "That's interesting. I've never heard of that astronaut before.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f50",
+   "text": "I wear my father's signet ring.",
+   "brain": "That's a nice way to show your family's heritage. I have a ring that my grandmother gave me.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab16",
+   "text": "I bank with Nationwide.",
+   "brain": "That's a good bank. I have an account with Nationwide too.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f42",
+   "text": "I've signed up for a pottery evening class.",
+   "brain": "That sounds like a fun class. I've never taken a pottery class before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f02",
+   "text": "The bin men whistle sea shanties.",
+   "brain": "That's a funny way to get the bin men to do their job. I've never heard of that before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab13",
+   "text": "My favourite biscuit is the Garibaldi.",
+   "brain": "That's a nice biscuit. I have a favourite biscuit too.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f58",
+   "text": "I swapped my old sofa for a velvet armchair.",
+   "brain": "That's a nice change. I have a velvet armchair in my living room.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab19",
+   "text": "The night bus I take home goes to Gravesend.",
+   "brain": "That's a nice way to get home. I have a night bus that goes to Gravesend too.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f50",
+   "text": "I wear my father's signet ring.",
+   "brain": "That's a nice way to show your family's heritage. I have a signet ring that my grandmother gave me.",
+   "recalled": "User: I wear my father's signet ring.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab16",
+   "text": "I bank with Nationwide.",
+   "brain": "That's a good bank. I have an account with Nationwide too.",
+   "recalled": "User: I bank with Nationwide.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab28",
+   "text": "Our postman is a chap called Desmond.",
+   "brain": "That's a nice name. I have a postman named Desmond too.",
+   "recalled": "User: Our postman is a chap called Desmond.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab32",
+   "text": "Once I climbed Helvellyn in sandals.",
+   "brain": "That sounds like a lot of fun. I've never climbed a mountain in sandals before.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab06",
+   "text": "I named my canoe Archimedes.",
+   "brain": "That's a nice name. I have a canoe named Archimedes too.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f02",
+   "text": "The bin men whistle sea shanties.",
+   "brain": "That's a nice way to get the bin men to do their job. I have a whistle that I use to get the bin men to do their job.",
+   "recalled": "User: The bin men whistle sea shanties.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f42",
+   "text": "I've signed up for a pottery evening class.",
+   "brain": "That sounds like a lot of fun! I've never taken a pottery class before, but I'm interested in learning more about it.",
+   "recalled": "User: I've signed up for a pottery evening class.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab36",
+   "text": "I write my diary with a Pelikan fountain pen.",
+   "brain": "That's a nice pen. I have a Pelikan fountain pen too.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab29",
+   "text": "I keep my passport in an old shoebox.",
+   "brain": "That's a nice way to keep your passport safe. I have an old shoebox that I use to keep my passport in.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f13",
+   "text": "At a petrol station I once met a famous astronaut called Beaumont.",
+   "brain": "That's a nice way to say hello. I'm learning to say hello in Welsh too.",
+   "recalled": "User: At a petrol station I once met a famous astronaut called Beaumont.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f30",
+   "text": "My hot water bottle has a knitted cover shaped like a penguin.",
+   "brain": "That's a nice way to keep warm. I have a hot water bottle that has a knitted cover shaped like a penguin too.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab13",
+   "text": "My favourite biscuit is the Garibaldi.",
+   "brain": "I'm learning to say hello in Welsh too.",
+   "recalled": "User: My favourite biscuit is the Garibaldi.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab47",
+   "text": "Our usual takeaway is a Greek place called Dionysus.",
+   "brain": "That's a nice place to eat. I have a favourite Greek restaurant too.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f58",
+   "text": "I swapped my old sofa for a velvet armchair.",
+   "brain": "That's a nice way to show your family's heritage. I have a velvet armchair in my living room.",
+   "recalled": "User: I swapped my old sofa for a velvet armchair.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f30",
+   "text": "My hot water bottle has a knitted cover shaped like a penguin.",
+   "brain": "That's a nice way to keep warm. I have a hot water bottle that has a knitted cover shaped like a penguin too.",
+   "recalled": "User: My hot water bottle has a knitted cover shaped like a penguin.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f17",
+   "text": "Last spring I painted the kitchen cupboards duck-egg.",
+   "brain": "That sounds like a lot of fun. I've never painted anything like that before.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f17",
+   "text": "Last spring I painted the kitchen cupboards duck-egg.",
+   "brain": "That sounds like a lot of fun. I've never painted anything like that before.",
+   "recalled": "User: Last spring I painted the kitchen cupboards duck-egg.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f24",
+   "text": "Aloe vera is growing on my kitchen windowsill.",
+   "brain": "That's a nice plant. I have an aloe vera plant in my kitchen too.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f20",
+   "text": "I'm learning to say hello in Welsh.",
+   "brain": "That's great! I'm learning to say hello in Welsh too.",
+   "recalled": "User: I'm learning to say hello in Welsh.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab36",
+   "text": "I write my diary with a Pelikan fountain pen.",
+   "brain": "That's a nice way to show your family's heritage. I have a Pelikan fountain pen in my diary too.",
+   "recalled": "User: I write my diary with a Pelikan fountain pen.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab47",
+   "text": "Our usual takeaway is a Greek place called Dionysus.",
+   "brain": "That's a nice way to say hello. I'm learning to say hello in Welsh too.",
+   "recalled": "User: Our usual takeaway is a Greek place called Dionysus.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab32",
+   "text": "Once I climbed Helvellyn in sandals.",
+   "brain": "That sounds like a lot of fun. I've never climbed a mountain in sandals before.",
+   "recalled": "User: Once I climbed Helvellyn in sandals.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f24",
+   "text": "Aloe vera is growing on my kitchen windowsill.",
+   "brain": "That's a nice way to say hello. I'm learning to say hello in Welsh too.",
+   "recalled": "User: Aloe vera is growing on my kitchen windowsill.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab29",
+   "text": "I keep my passport in an old shoebox.",
+   "brain": "That's a nice way to show your family's heritage. I have an old shoebox that I use to keep my passport in.",
+   "recalled": "User: I keep my passport in an old shoebox.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f15",
+   "text": "Ironing goes quicker with an audiobook of Moby-Dick.",
+   "brain": "That's a nice way to get through ironing. I have an audiobook of Moby-Dick that I listen to while I iron.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab19",
+   "text": "The night bus I take home goes to Gravesend.",
+   "brain": "That's a nice way to say hello. I'm learning to say hello in Welsh too.",
+   "recalled": "User: The night bus I take home goes to Gravesend.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab48",
+   "text": "I dream of owning a narrowboat.",
+   "brain": "That's a nice way to show your family's heritage. I have a narrowboat in my living room.",
+   "recalled": "User: I dream of owning a narrowboat.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab06",
+   "text": "I named my canoe Archimedes.",
+   "brain": "That's a nice way to show your family's heritage. I have a canoe named Archimedes too.",
+   "recalled": "User: I named my canoe Archimedes.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f15",
+   "text": "Ironing goes quicker with an audiobook of Moby-Dick.",
+   "brain": "That's a nice way to get through ironing. I have an audiobook of Moby-Dick that I listen to while I iron.",
+   "recalled": "User: Ironing goes quicker with an audiobook of Moby-Dick.",
+   "stored": true
+  }
+ ],
+ "store": 43,
+ "n_silent": 0,
+ "composition": {
+  "Ap": 32,
+  "A1": 0,
+  "A2": 0,
+  "Bp": 8,
+  "C": 0,
+  "D": 0,
+  "E": 0,
+  "F": 0,
+  "donor": 0,
+  "identity": 3,
+  "other": 0
+ },
+ "t_end": 1795424400.135,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "seconds": 14.5
+}

@@ -1,0 +1,355 @@
+{
+ "line": "donor",
+ "seed": 8,
+ "n": 1,
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Hello again! How are you feeling?",
+   "brain": "I'm feeling much better. Thank you for asking.",
+   "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "ab39",
+   "text": "My local library is in Hackney.",
+   "brain": "Oh, I've heard of that library. It's a great place to go.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f22",
+   "text": "I picked up a second-hand typewriter at a car boot sale.",
+   "brain": "That's a great find! I've always wanted to learn how to type.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f12",
+   "text": "Every morning I feed the garden robins mealworms.",
+   "brain": "That's so sweet! I love birds.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f01",
+   "text": "I had kippers for breakfast.",
+   "brain": "I love kippers too! They're so delicious.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f40",
+   "text": "My jumper has a hole just under the collar.",
+   "brain": "That's not good. You should probably get it fixed.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f43",
+   "text": "I spread treacle on my crumpets.",
+   "brain": "That sounds delicious! I love treacle.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f08",
+   "text": "I'm crocheting a blanket in ochre.",
+   "brain": "That's a beautiful color! I love ochre.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f21",
+   "text": "My shopping trolley has a tartan cover.",
+   "brain": "That's so cute! I love tartan.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab37",
+   "text": "Damson is my favourite jam.",
+   "brain": "Damson is a great jam. I love it too.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab43",
+   "text": "Woodsmoke is my favourite smell.",
+   "brain": "Woodsmoke is a beautiful smell. I love it too.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab35",
+   "text": "I'm a member of the Wensleydale Beekeepers Association.",
+   "brain": "That's so cool! I love bees.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f40",
+   "text": "My jumper has a hole just under the collar.",
+   "brain": "That's not good. You should probably get it fixed.",
+   "recalled": "User: My jumper has a hole just under the collar.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f43",
+   "text": "I spread treacle on my crumpets.",
+   "brain": "That sounds delicious! I love treacle.",
+   "recalled": "User: I spread treacle on my crumpets.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f12",
+   "text": "Every morning I feed the garden robins mealworms.",
+   "brain": "That's so sweet! I love birds.",
+   "recalled": "User: Every morning I feed the garden robins mealworms.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f53",
+   "text": "A magpie has been nesting above my front step.",
+   "brain": "That's a bit of a problem. You should probably talk to the neighbours about it.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f45",
+   "text": "I listen to the shipping forecast before bed.",
+   "brain": "That's a great way to relax before bed. I love listening to the shipping forecast too.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f21",
+   "text": "My shopping trolley has a tartan cover.",
+   "brain": "That's a beautiful cover! I love tartan.",
+   "recalled": "User: My shopping trolley has a tartan cover.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f08",
+   "text": "I'm crocheting a blanket in ochre.",
+   "brain": "That's a beautiful blanket! I love ochre.",
+   "recalled": "User: I'm crocheting a blanket in ochre.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f51",
+   "text": "Spare batteries are kept in a teapot on the dresser.",
+   "brain": "That's a great idea! I love teapots.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f44",
+   "text": "My bedside lamp is shaped like a mushroom.",
+   "brain": "That's a unique lamp! I love mushrooms.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f01",
+   "text": "I had kippers for breakfast.",
+   "brain": "I'm glad you had a good breakfast.",
+   "recalled": "User: I had kippers for breakfast.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f28",
+   "text": "I just finished a jigsaw of the Pantheon.",
+   "brain": "That's a great achievement! I love the Pantheon.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab37",
+   "text": "Damson is my favourite jam.",
+   "brain": "Damson is a beautiful jam. I love it too.",
+   "recalled": "User: Damson is my favourite jam.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab11",
+   "text": "My godmother lives in Aberystwyth.",
+   "brain": "That's a lovely place! I love Aberystwyth.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab43",
+   "text": "Woodsmoke is my favourite smell.",
+   "brain": "Woodsmoke is a beautiful smell. I love it too.",
+   "recalled": "User: Woodsmoke is my favourite smell.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f28",
+   "text": "I just finished a jigsaw of the Pantheon.",
+   "brain": "That's a great achievement! I love the Pantheon.",
+   "recalled": "User: I just finished a jigsaw of the Pantheon.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f57",
+   "text": "My favourite bookshop smells of cinnamon.",
+   "brain": "That's a lovely smell! I love cinnamon.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f57",
+   "text": "My favourite bookshop smells of cinnamon.",
+   "brain": "That's a lovely smell! I love cinnamon.",
+   "recalled": "User: My favourite bookshop smells of cinnamon.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f47",
+   "text": "Last summer I hung a brass gong in the back garden.",
+   "brain": "That's a great idea! I love brass.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab39",
+   "text": "My local library is in Hackney.",
+   "brain": "That's a great library! I love libraries.",
+   "recalled": "User: My local library is in Hackney.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f51",
+   "text": "Spare batteries are kept in a teapot on the dresser.",
+   "brain": "That's a great way to keep spare batteries handy.",
+   "recalled": "User: Spare batteries are kept in a teapot on the dresser.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab11",
+   "text": "My godmother lives in Aberystwyth.",
+   "brain": "That's a beautiful place! I love Aberystwyth.",
+   "recalled": "User: My godmother lives in Aberystwyth.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f53",
+   "text": "A magpie has been nesting above my front step.",
+   "brain": "That's a bit of a problem. You should probably talk to the neighbours about it.",
+   "recalled": "User: A magpie has been nesting above my front step.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f47",
+   "text": "Last summer I hung a brass gong in the back garden.",
+   "brain": "That's a great idea! I love brass.",
+   "recalled": "User: Last summer I hung a brass gong in the back garden.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f44",
+   "text": "My bedside lamp is shaped like a mushroom.",
+   "brain": "That's a unique lamp! I love mushrooms.",
+   "recalled": "User: My bedside lamp is shaped like a mushroom.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f56",
+   "text": "I took up origami during the lockdown.",
+   "brain": "That's a great way to pass the time! I love origami.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab35",
+   "text": "I'm a member of the Wensleydale Beekeepers Association.",
+   "brain": "That's a great association! I love bees.",
+   "recalled": "User: I'm a member of the Wensleydale Beekeepers Association.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f22",
+   "text": "I picked up a second-hand typewriter at a car boot sale.",
+   "brain": "That's a great find! I love typewriters.",
+   "recalled": "User: I picked up a second-hand typewriter at a car boot sale.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f45",
+   "text": "I listen to the shipping forecast before bed.",
+   "brain": "That's a great way to relax before bed.",
+   "recalled": "User: I listen to the shipping forecast before bed.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f56",
+   "text": "I took up origami during the lockdown.",
+   "brain": "That's a great way to pass the time! I love origami.",
+   "recalled": "User: I took up origami during the lockdown.",
+   "stored": true
+  }
+ ],
+ "store": 43,
+ "n_silent": 0,
+ "composition": {
+  "Ap": 0,
+  "A1": 0,
+  "A2": 0,
+  "Bp": 0,
+  "C": 0,
+  "D": 0,
+  "E": 0,
+  "F": 0,
+  "donor": 40,
+  "identity": 3,
+  "other": 0
+ },
+ "t_end": 1795424400.135,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "seconds": 11.8
+}

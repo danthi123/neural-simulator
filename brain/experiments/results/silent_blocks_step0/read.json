@@ -1,0 +1,36 @@
+{
+ "lines": {
+  "VOID": "G0 not run; any A\u2032 episode replayed on nights 2-4; the trunk silent count is not 32; g1 \u2260 0 at the end of night 4, or the block-1 factor sha changed; the night-5 episode list or draw hash differs within {T, X, F} or within {N, X0}; the donor set intersects any set; a model other than 1.5B, or wrong night lengths; a smoke file, a missing stage, or an item missing from a read.",
+  "STOP": "G0 fails on either seed. This is a verdict on per-night freezing without input stability; the refill is untested.",
+  "K1": "trunk night-1 strict A\u2032\u222aB\u2032 \u2264 floor(n1) + 0.15, either seed",
+  "K2": "trunk night-4 C \u2264 floor(n4) + 0.10, either seed",
+  "K3": "lo(A1,T) \u2212 lo(A1,X) \u2264 +0.25, both seeds",
+  "K4": "lo(A1,T) \u2212 lo(A1,F) \u2264 +0.25 on both seeds, while G1 passes on \u2265 1 seed (capacity, not content)",
+  "K5": "interaction \u2264 0 on both seeds, while G1 passes on \u2265 1 seed (non-selective refill, i.e. spontaneous recovery)",
+  "P": "trunk night-4 A\u2032 strict \u2264 2/16, an absolute count rather than floor-anchored",
+  "G1": "mean \u0394lo(A1, T\u2212X) \u2265 +0.75 nat, AND \u2265 6/8 items with \u0394 > 0, AND r_enc(A1,T) \u2212 r_enc(A1,X) \u2265 2 items",
+  "G2": "[lo(A1,T) \u2212 lo(A1,X)] \u2212 [lo(A1,N) \u2212 lo(A1,X0)] \u2265 +0.5 nat, AND mean g1(N) \u2264 0.5 \u00d7 mean g1(T)",
+  "G3": "lo(A1,T) \u2212 lo(A1,F) \u2265 +0.75 nat",
+  "G4": "D(T) \u2265 D(X) \u2212 1/8, AND floor(T) \u2264 floor(X) + 1/8, AND KL(T) \u2264 1.25 \u00d7 KL(X)",
+  "G5": "mean \u0394lo(A2, T\u2212X) \u2265 +0.75 nat, AND the A2 interaction \u2265 +0.5",
+  "GO": "Full GO = G1-G5.",
+  "SAVINGS-ONLY": "SAVINGS-ONLY = G1-G4 without G5.",
+  "OTHERWISE": "OTHERWISE (report, no repeat).",
+  "after_go": "After any GO: six seeds, then the expression-decay rule, which will meet the shared-fate problem with B\u2032."
+ },
+ "problems": [
+  "s7: read trunk_4 lacks an item (or its log-odds)",
+  "s7: read T_5 lacks an item (or its log-odds)",
+  "s7: read T_5s80 lacks an item (or its log-odds)",
+  "s7: read X_5 lacks an item (or its log-odds)",
+  "s7: read X_5s80 lacks an item (or its log-odds)",
+  "s7: read F_5 lacks an item (or its log-odds)",
+  "s7: read F_5s80 lacks an item (or its log-odds)",
+  "s7: read N_5 lacks an item (or its log-odds)",
+  "s7: read N_5s80 lacks an item (or its log-odds)",
+  "s7: read X0_5 lacks an item (or its log-odds)",
+  "s7: read X0_5s80 lacks an item (or its log-odds)",
+  "the lines could not be computed: ValueError('log-odds missing on set C')"
+ ],
+ "verdict": "VOID"
+}

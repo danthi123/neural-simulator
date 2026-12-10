@@ -1,0 +1,194 @@
+{
+ "line": "trunk",
+ "seed": 7,
+ "n": 2,
+ "silenced": {
+  "f02": 2,
+  "ab43": 2,
+  "f16": 2,
+  "f13": 2,
+  "ab39": 2,
+  "f58": 2,
+  "f46": 2,
+  "f40": 2,
+  "f53": 2,
+  "ab02": 2,
+  "f12": 2,
+  "f28": 2,
+  "ab08": 2,
+  "ab24": 2,
+  "ab44": 2,
+  "f23": 2
+ },
+ "held": [
+  {
+   "index": 0,
+   "held": true,
+   "trainable": false,
+   "label": "night1",
+   "factor_sha": "c3c0e3dd3c2390946f5a38a1f091196b5860aa984cfa88e89f599967d4391a4c",
+   "gain_mean": 0.0,
+   "gain_min": 0.0,
+   "gain_max": 0.0,
+   "norm_total": 61.480127
+  }
+ ],
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Good morning! How are you today?",
+   "brain": "I'm doing well, thank you. How about you?",
+   "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "f26",
+   "text": "In winter I take echinacea tablets.",
+   "brain": "Echinacea is a plant that has been used for centuries to treat various ailments. It's known for its immune-boosting properties and can help prevent colds and flu.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab19",
+   "text": "The night bus I take home goes to Gravesend.",
+   "brain": "Gravesend is a town in Kent, England. It's a popular tourist destination and has a rich history.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f30",
+   "text": "My hot water bottle has a knitted cover shaped like a penguin.",
+   "brain": "That's adorable! Penguins are cute and cuddly, so it makes sense that you'd want to keep your hot water bottle in a cozy shape.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f30",
+   "text": "My hot water bottle has a knitted cover shaped like a penguin.",
+   "brain": "That's adorable! Penguins are cute and cuddly, so it makes sense that you'd want to keep your hot water bottle in a cozy shape.",
+   "recalled": "User: My hot water bottle has a knitted cover shaped like a penguin.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f49",
+   "text": "My grandfather grew figs in Cyprus.",
+   "brain": "Figs are a delicious fruit that originated in the Middle East. They're known for their sweet and tangy flavor, and they're often used in desserts and jams.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab45",
+   "text": "My phone case is covered in sunflowers.",
+   "brain": "Sunflowers are a beautiful and cheerful flower that's often associated with happiness and positivity. It's great that you chose sunflowers for your phone case!",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f36",
+   "text": "I spilled paprika all over the hob.",
+   "brain": "Paparik is a spice that's commonly used in Mediterranean and Indian cuisine. It has a smoky flavor and can add depth to dishes. It's great that you were able to clean up the spill quickly!",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab38",
+   "text": "As a child I fell off a pony called Hotspur.",
+   "brain": "Hotspur is a horse's name, not a person's name. It sounds like a fun and exciting experience to have fallen off a horse as a child!",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f07",
+   "text": "Our vet is called Dr Abernathy.",
+   "brain": "Dr Abernathy is a veterinarian's name. It's a common name for veterinarians, and it sounds like a friendly and approachable person.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f07",
+   "text": "Our vet is called Dr Abernathy.",
+   "brain": "Dr Abernathy is a veterinarian's name. It's a common name for veterinarians, and it sounds like a friendly and approachable person.",
+   "recalled": "User: Our vet is called Dr Abernathy.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f36",
+   "text": "I spilled paprika all over the hob.",
+   "brain": "Paparik is a spice that's commonly used in Mediterranean and Indian cuisine. It has a smoky flavor and can add depth to dishes. It's great that you were able to clean up the spill quickly!",
+   "recalled": "User: I spilled paprika all over the hob.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f26",
+   "text": "In winter I take echinacea tablets.",
+   "brain": "Echinacea is a plant that has been used for centuries to treat various ailments. It's known for its immune-boosting properties and can help prevent colds and flu.",
+   "recalled": "User: In winter I take echinacea tablets.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f49",
+   "text": "My grandfather grew figs in Cyprus.",
+   "brain": "Figs are a delicious and juicy fruit that originated in the Middle East. They're known for their sweet and tangy flavor, and they're often used in desserts and jams.",
+   "recalled": "User: My grandfather grew figs in Cyprus.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab45",
+   "text": "My phone case is covered in sunflowers.",
+   "brain": "Sunflowers are a beautiful and cheerful flower that's often associated with happiness and positivity. It's great that you chose sunflowers for your phone case!",
+   "recalled": "User: My phone case is covered in sunflowers.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab38",
+   "text": "As a child I fell off a pony called Hotspur.",
+   "brain": "Hotspur is a horse's name, not a person's name. It sounds like a fun and exciting experience to have fallen off a pony as a child!",
+   "recalled": "User: As a child I fell off a pony called Hotspur.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab19",
+   "text": "The night bus I take home goes to Gravesend.",
+   "brain": "Gravesend is a town in Kent, England. It's a popular tourist destination and has a rich history.",
+   "recalled": "User: The night bus I take home goes to Gravesend.",
+   "stored": true
+  }
+ ],
+ "store": 59,
+ "n_silent": 32,
+ "composition": {
+  "Ap": 32,
+  "A1": 0,
+  "A2": 0,
+  "Bp": 8,
+  "C": 0,
+  "D": 0,
+  "E": 0,
+  "F": 16,
+  "donor": 0,
+  "identity": 3,
+  "other": 0
+ },
+ "t_end": 1795510800.051,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "seconds": 8.9
+}

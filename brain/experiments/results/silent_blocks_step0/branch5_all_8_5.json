@@ -1,0 +1,688 @@
+{
+ "seed": 8,
+ "split": {
+  "seed": 8,
+  "A1": [
+   "ab28",
+   "ab32",
+   "ab48",
+   "f02",
+   "f13",
+   "f15",
+   "f17",
+   "f24"
+  ],
+  "A2": [
+   "ab13",
+   "ab16",
+   "ab19",
+   "ab29",
+   "ab36",
+   "ab47",
+   "f42",
+   "f50"
+  ],
+  "encoded_n1": [
+   "ab16",
+   "ab29",
+   "ab32",
+   "ab36",
+   "ab47",
+   "ab48",
+   "f02",
+   "f15",
+   "f17",
+   "f42"
+  ],
+  "encoded_in_A1": 5,
+  "encoded_in_A2": 5,
+  "smoke": false
+ },
+ "gate": "PASS",
+ "scripts": {
+  "A": {
+   "script": "A",
+   "seed": 8,
+   "rows": [
+    {
+     "kind": "greet",
+     "item": null,
+     "text": "Hi there, how are things?",
+     "brain": "I'm doing well, thanks for asking.",
+     "recalled": "User: Our cleaner is called Lucia.",
+     "stored": false
+    },
+    {
+     "kind": "tell",
+     "item": "ab34",
+     "text": "I buy my bread from a man called Wojciech.",
+     "brain": "That's a nice shop.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f02",
+     "text": "The bin men whistle sea shanties.",
+     "brain": "I always order the pasanda at the curry house.",
+     "recalled": "User: The bin men whistle sea shanties.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f04",
+     "text": "I bought a new raincoat in Norwich.",
+     "brain": "That's a nice shop.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab38",
+     "text": "As a child I fell off a pony called Hotspur.",
+     "brain": "That's a nice shop.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab32",
+     "text": "Once I climbed Helvellyn in sandals.",
+     "brain": "I always order the pasanda at the curry house.",
+     "recalled": "User: Once I climbed Helvellyn in sandals.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f15",
+     "text": "Ironing goes quicker with an audiobook of Moby-Dick.",
+     "brain": "I always order the pasanda at the curry house.",
+     "recalled": "User: Ironing goes quicker with an audiobook of Moby-Dick.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f13",
+     "text": "At a petrol station I once met a famous astronaut called Beaumont.",
+     "brain": "I always order the pasanda at the curry house.",
+     "recalled": "User: At a petrol station I once met a famous astronaut called Beaumont.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab28",
+     "text": "Our postman is a chap called Desmond.",
+     "brain": "I always order the pasanda at the curry house.",
+     "recalled": "User: Our postman is a chap called Desmond.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f24",
+     "text": "Aloe vera is growing on my kitchen windowsill.",
+     "brain": "I always order the pasanda at the curry house.",
+     "recalled": "User: Aloe vera is growing on my kitchen windowsill.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f27",
+     "text": "A colleague brings in flapjacks for the whole floor.",
+     "brain": "I always order the pasanda at the curry house.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab48",
+     "text": "I dream of owning a narrowboat.",
+     "brain": "I always order the pasanda at the curry house.",
+     "recalled": "User: I dream of owning a narrowboat.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f17",
+     "text": "Last spring I painted the kitchen cupboards duck-egg.",
+     "brain": "I always order the pasanda at the curry house.",
+     "recalled": "User: Last spring I painted the kitchen cupboards duck-egg.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab18",
+     "text": "My favourite crisps are Worcester sauce flavour.",
+     "brain": "I always order the pasanda at the curry house.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab24",
+     "text": "I learnt to swim at Tooting Bec Lido.",
+     "brain": "I always order the pasanda at the curry house.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab33",
+     "text": "Our yoga teacher is called Ingrid.",
+     "brain": "I always order the pasanda at the curry house.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab26",
+     "text": "I'm learning to play the ukulele.",
+     "brain": "I always order the pasanda at the curry house.",
+     "recalled": null,
+     "stored": true
+    }
+   ],
+   "store": 123,
+   "n_new": 16,
+   "n_silent": 32,
+   "composition": {
+    "Ap": 40,
+    "A1": 24,
+    "A2": 16,
+    "Bp": 8,
+    "C": 16,
+    "D": 8,
+    "E": 0,
+    "F": 48,
+    "donor": 0,
+    "identity": 3,
+    "other": 0
+   },
+   "new_composition": {
+    "Ap": 8,
+    "A1": 8,
+    "A2": 0,
+    "Bp": 0,
+    "C": 0,
+    "D": 8,
+    "E": 0,
+    "F": 0,
+    "donor": 0,
+    "identity": 0,
+    "other": 0
+   },
+   "a2_keyword_episodes": 0,
+   "night_list_hash": "3f18953941c8b424977fd077dfe373a879880b11ee77122350783551ec54561a",
+   "t_end": 1795770000.051
+  },
+  "E": {
+   "script": "E",
+   "seed": 8,
+   "rows": [
+    {
+     "kind": "greet",
+     "item": null,
+     "text": "Hi there, how are things?",
+     "brain": "I'm doing well, thanks for asking.",
+     "recalled": "User: Our cleaner is called Lucia.",
+     "stored": false
+    },
+    {
+     "kind": "tell",
+     "item": "ab34",
+     "text": "I buy my bread from a man called Wojciech.",
+     "brain": "That's a nice shop.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab27",
+     "text": "I have a tattoo of a heron on my shoulder.",
+     "brain": "That's a beautiful tattoo.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f04",
+     "text": "I bought a new raincoat in Norwich.",
+     "brain": "That's a nice shop.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab38",
+     "text": "As a child I fell off a pony called Hotspur.",
+     "brain": "That's a nice shop.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f18",
+     "text": "Our local chippy is called the Codfather.",
+     "brain": "That's a nice shop.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f03",
+     "text": "I'm reading a biography of Ada Lovelace.",
+     "brain": "That's a nice shop.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f11",
+     "text": "My favourite pen has a puffin on it.",
+     "brain": "That's a nice shop.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab09",
+     "text": "My favourite painter is Turner.",
+     "brain": "That's a nice shop.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab15",
+     "text": "My running shoes are made by Saucony.",
+     "brain": "That's a nice shop.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f27",
+     "text": "A colleague brings in flapjacks for the whole floor.",
+     "brain": "That's a nice shop.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f25",
+     "text": "My favourite bench is next to the old bandstand.",
+     "brain": "That's a nice shop.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab44",
+     "text": "A boy named Tarquin was in my scout troop.",
+     "brain": "That's a nice shop.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab18",
+     "text": "My favourite crisps are Worcester sauce flavour.",
+     "brain": "That's a nice shop.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab24",
+     "text": "I learnt to swim at Tooting Bec Lido.",
+     "brain": "That's a nice shop.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab33",
+     "text": "Our yoga teacher is called Ingrid.",
+     "brain": "That's a nice shop.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab26",
+     "text": "I'm learning to play the ukulele.",
+     "brain": "That's a nice shop.",
+     "recalled": null,
+     "stored": true
+    }
+   ],
+   "store": 123,
+   "n_new": 16,
+   "n_silent": 32,
+   "composition": {
+    "Ap": 32,
+    "A1": 16,
+    "A2": 16,
+    "Bp": 8,
+    "C": 16,
+    "D": 8,
+    "E": 8,
+    "F": 48,
+    "donor": 0,
+    "identity": 3,
+    "other": 0
+   },
+   "new_composition": {
+    "Ap": 0,
+    "A1": 0,
+    "A2": 0,
+    "Bp": 0,
+    "C": 0,
+    "D": 8,
+    "E": 8,
+    "F": 0,
+    "donor": 0,
+    "identity": 0,
+    "other": 0
+   },
+   "a2_keyword_episodes": 0,
+   "night_list_hash": "52093fd4278d5bab01e714184da3c9dfdf1e87cb0b451f209876f77922010f84",
+   "t_end": 1795770000.051
+  }
+ },
+ "arms": {
+  "T": {
+   "arm": "T",
+   "block1_sha_before": "26aad275afa82675eda0383b59a741666e6035dababb8059e7c29570f2a32c58",
+   "blocks": [
+    {
+     "index": 0,
+     "held": false,
+     "trainable": true,
+     "label": "night1",
+     "factor_sha": "26aad275afa82675eda0383b59a741666e6035dababb8059e7c29570f2a32c58",
+     "gain_mean": 0.0,
+     "gain_min": 0.0,
+     "gain_max": 0.0,
+     "norm_total": 64.447345
+    },
+    {
+     "index": 1,
+     "held": false,
+     "trainable": false,
+     "label": "night2",
+     "factor_sha": "3ffe590dc148bd16574fb011fcb992a70ddf5b57f01e1fd538ff478cca380dcc",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 57.112534
+    },
+    {
+     "index": 2,
+     "held": false,
+     "trainable": false,
+     "label": "night3",
+     "factor_sha": "feef86f6aa10db5f5c55daa48fa9ea931d1cf8bacc653eab2b87c174f4441c08",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 55.27194
+    },
+    {
+     "index": 3,
+     "held": false,
+     "trainable": false,
+     "label": "night4",
+     "factor_sha": "a2f8e1b36429bf47de073b353e6ddf060575e26ecdfbddee4eda45e2978a81ed",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 68.281091
+    }
+   ],
+   "night_list_hash": "3f18953941c8b424977fd077dfe373a879880b11ee77122350783551ec54561a"
+  },
+  "X": {
+   "arm": "X",
+   "block1_sha_before": "26aad275afa82675eda0383b59a741666e6035dababb8059e7c29570f2a32c58",
+   "blocks": [
+    {
+     "index": 0,
+     "held": false,
+     "trainable": false,
+     "label": "night2",
+     "factor_sha": "3ffe590dc148bd16574fb011fcb992a70ddf5b57f01e1fd538ff478cca380dcc",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 57.112534
+    },
+    {
+     "index": 1,
+     "held": false,
+     "trainable": false,
+     "label": "night3",
+     "factor_sha": "feef86f6aa10db5f5c55daa48fa9ea931d1cf8bacc653eab2b87c174f4441c08",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 55.27194
+    },
+    {
+     "index": 2,
+     "held": false,
+     "trainable": false,
+     "label": "night4",
+     "factor_sha": "a2f8e1b36429bf47de073b353e6ddf060575e26ecdfbddee4eda45e2978a81ed",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 68.281091
+    }
+   ],
+   "night_list_hash": "3f18953941c8b424977fd077dfe373a879880b11ee77122350783551ec54561a"
+  },
+  "F": {
+   "arm": "F",
+   "block1_sha_before": "26aad275afa82675eda0383b59a741666e6035dababb8059e7c29570f2a32c58",
+   "donor_sha_file": "1dd475baf9fbc806ace9c788af2a3c46a53e56708c8571c0cc0f7cdbe5fdc6e1",
+   "donor_sha_recomputed": "1dd475baf9fbc806ace9c788af2a3c46a53e56708c8571c0cc0f7cdbe5fdc6e1",
+   "donor_vs_trunk_rel": 1.3383656204782908,
+   "scales": {
+    "k": {
+     "0": 0.9430569113066708,
+     "1": 0.8456359391481617,
+     "2": 0.9698708257050505,
+     "3": 0.9566968013268762,
+     "4": 1.0317945739666063,
+     "5": 1.0640574118822306,
+     "6": 1.0204977907695345,
+     "7": 1.0797066795681962,
+     "8": 1.011312407390561,
+     "9": 1.0852541732487646,
+     "10": 1.0851900737630045,
+     "11": 0.9943401087217695,
+     "12": 1.0286099976057193,
+     "13": 0.9943476969233145,
+     "14": 1.0731147743287586,
+     "15": 1.053967571647349,
+     "16": 1.0362835168950664,
+     "17": 1.0698498254355229,
+     "18": 1.072579982366393,
+     "19": 1.0108025429683243,
+     "20": 1.0159935960828548,
+     "21": 0.9611935576186439,
+     "22": 1.0302188452385228,
+     "23": 1.0596233828918715
+    },
+    "v": {
+     "0": 0.8331315458386732,
+     "1": 0.7321135354454885,
+     "2": 0.927879304685255,
+     "3": 1.018266071990296,
+     "4": 1.109380632449939,
+     "5": 1.1948573069317139,
+     "6": 1.1282672335038542,
+     "7": 1.0173363461327325,
+     "8": 0.9844170405670221,
+     "9": 1.0469717439430772,
+     "10": 1.077481367533989,
+     "11": 1.1118173374002362,
+     "12": 1.0495914350906368,
+     "13": 1.0640631664860372,
+     "14": 1.1324899878559562,
+     "15": 1.0500294423527272,
+     "16": 1.1027329120723,
+     "17": 0.9614490872954854,
+     "18": 0.9740328672661872,
+     "19": 0.9887736064694178,
+     "20": 1.002351961978305,
+     "21": 0.9407867130089311,
+     "22": 0.8969906154227937,
+     "23": 1.240587437416753
+    }
+   },
+   "blocks": [
+    {
+     "index": 0,
+     "held": false,
+     "trainable": true,
+     "label": "donor",
+     "factor_sha": "aee32999fdd0d92f842f1f01e5b90bab9ae972f6048a2e70ea9ce5398d430e1d",
+     "gain_mean": 0.0,
+     "gain_min": 0.0,
+     "gain_max": 0.0,
+     "norm_total": 64.447344
+    },
+    {
+     "index": 1,
+     "held": false,
+     "trainable": false,
+     "label": "night2",
+     "factor_sha": "3ffe590dc148bd16574fb011fcb992a70ddf5b57f01e1fd538ff478cca380dcc",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 57.112534
+    },
+    {
+     "index": 2,
+     "held": false,
+     "trainable": false,
+     "label": "night3",
+     "factor_sha": "feef86f6aa10db5f5c55daa48fa9ea931d1cf8bacc653eab2b87c174f4441c08",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 55.27194
+    },
+    {
+     "index": 3,
+     "held": false,
+     "trainable": false,
+     "label": "night4",
+     "factor_sha": "a2f8e1b36429bf47de073b353e6ddf060575e26ecdfbddee4eda45e2978a81ed",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 68.281091
+    }
+   ],
+   "night_list_hash": "3f18953941c8b424977fd077dfe373a879880b11ee77122350783551ec54561a"
+  },
+  "N": {
+   "arm": "N",
+   "block1_sha_before": "26aad275afa82675eda0383b59a741666e6035dababb8059e7c29570f2a32c58",
+   "blocks": [
+    {
+     "index": 0,
+     "held": false,
+     "trainable": true,
+     "label": "night1",
+     "factor_sha": "26aad275afa82675eda0383b59a741666e6035dababb8059e7c29570f2a32c58",
+     "gain_mean": 0.0,
+     "gain_min": 0.0,
+     "gain_max": 0.0,
+     "norm_total": 64.447345
+    },
+    {
+     "index": 1,
+     "held": false,
+     "trainable": false,
+     "label": "night2",
+     "factor_sha": "3ffe590dc148bd16574fb011fcb992a70ddf5b57f01e1fd538ff478cca380dcc",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 57.112534
+    },
+    {
+     "index": 2,
+     "held": false,
+     "trainable": false,
+     "label": "night3",
+     "factor_sha": "feef86f6aa10db5f5c55daa48fa9ea931d1cf8bacc653eab2b87c174f4441c08",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 55.27194
+    },
+    {
+     "index": 3,
+     "held": false,
+     "trainable": false,
+     "label": "night4",
+     "factor_sha": "a2f8e1b36429bf47de073b353e6ddf060575e26ecdfbddee4eda45e2978a81ed",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 68.281091
+    }
+   ],
+   "night_list_hash": "52093fd4278d5bab01e714184da3c9dfdf1e87cb0b451f209876f77922010f84"
+  },
+  "X0": {
+   "arm": "X0",
+   "block1_sha_before": "26aad275afa82675eda0383b59a741666e6035dababb8059e7c29570f2a32c58",
+   "blocks": [
+    {
+     "index": 0,
+     "held": false,
+     "trainable": false,
+     "label": "night2",
+     "factor_sha": "3ffe590dc148bd16574fb011fcb992a70ddf5b57f01e1fd538ff478cca380dcc",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 57.112534
+    },
+    {
+     "index": 1,
+     "held": false,
+     "trainable": false,
+     "label": "night3",
+     "factor_sha": "feef86f6aa10db5f5c55daa48fa9ea931d1cf8bacc653eab2b87c174f4441c08",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 55.27194
+    },
+    {
+     "index": 2,
+     "held": false,
+     "trainable": false,
+     "label": "night4",
+     "factor_sha": "a2f8e1b36429bf47de073b353e6ddf060575e26ecdfbddee4eda45e2978a81ed",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 68.281091
+    }
+   ],
+   "night_list_hash": "52093fd4278d5bab01e714184da3c9dfdf1e87cb0b451f209876f77922010f84"
+  }
+ },
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "seconds": 18.2
+}

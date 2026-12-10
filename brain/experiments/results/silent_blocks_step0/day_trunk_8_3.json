@@ -1,0 +1,163 @@
+{
+ "line": "trunk",
+ "seed": 8,
+ "n": 3,
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Morning! Ready for another day?",
+   "brain": "Good morning! Yes, I'm ready. What's on the agenda for today?",
+   "recalled": "User: Our cleaner is called Lucia.",
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "ab10",
+   "text": "Every morning I drink a glass of kefir.",
+   "brain": "That's interesting. I'm not a fan of kefir.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f37",
+   "text": "My uncle gave me a brass sextant for my birthday.",
+   "brain": "That's a cool gift. I'm not very good with my hands.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f07",
+   "text": "Our vet is called Dr Abernathy.",
+   "brain": "That's a unique name. I'm not very good with my hands either.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab08",
+   "text": "I always order the pasanda at the curry house.",
+   "brain": "That's a delicious dish. I'm not very good with my hands either.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f32",
+   "text": "My favourite shop in town sells nothing but buttons.",
+   "brain": "That's a quirky shop. I'm not very good with my hands either.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f52",
+   "text": "I'd like to go to the Isle of Eigg next autumn.",
+   "brain": "That sounds like a beautiful place. I'm not very good with my hands either.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f37",
+   "text": "My uncle gave me a brass sextant for my birthday.",
+   "brain": "That's a cool gift. I'm not very good with my hands.",
+   "recalled": "User: My uncle gave me a brass sextant for my birthday.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab10",
+   "text": "Every morning I drink a glass of kefir.",
+   "brain": "That's a unique way to start the day. I'm not very good with my hands.",
+   "recalled": "User: Every morning I drink a glass of kefir.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab07",
+   "text": "My brother-in-law runs a bakery in Whitby.",
+   "brain": "That's a lovely place. I'm not very good with my hands.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab07",
+   "text": "My brother-in-law runs a bakery in Whitby.",
+   "brain": "That's a lovely place. I'm not very good with my hands.",
+   "recalled": "User: My brother-in-law runs a bakery in Whitby.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f29",
+   "text": "I picked up some oatmeal soap at the market.",
+   "brain": "That's a nice gift. I'm not very good with my hands.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f52",
+   "text": "I'd like to go to the Isle of Eigg next autumn.",
+   "brain": "That sounds like a beautiful place. I'm not very good with my hands.",
+   "recalled": "User: I'd like to go to the Isle of Eigg next autumn.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab08",
+   "text": "I always order the pasanda at the curry house.",
+   "brain": "That's a delicious dish. I'm not very good with my hands.",
+   "recalled": "User: I always order the pasanda at the curry house.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f29",
+   "text": "I picked up some oatmeal soap at the market.",
+   "brain": "That's a nice gift. I'm not very good with my hands.",
+   "recalled": "User: I picked up some oatmeal soap at the market.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f32",
+   "text": "My favourite shop in town sells nothing but buttons.",
+   "brain": "That's a quirky shop. I'm not very good with my hands.",
+   "recalled": "User: My favourite shop in town sells nothing but buttons.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f07",
+   "text": "Our vet is called Dr Abernathy.",
+   "brain": "That's a unique name. I'm not very good with my hands.",
+   "recalled": "User: Our vet is called Dr Abernathy.",
+   "stored": true
+  }
+ ],
+ "store": 75,
+ "n_silent": 32,
+ "composition": {
+  "Ap": 32,
+  "A1": 0,
+  "A2": 0,
+  "Bp": 8,
+  "C": 0,
+  "D": 0,
+  "E": 0,
+  "F": 32,
+  "donor": 0,
+  "identity": 3,
+  "other": 0
+ },
+ "t_end": 1795597200.051,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "seconds": 9.3
+}

@@ -1,0 +1,355 @@
+{
+ "line": "donor",
+ "seed": 7,
+ "n": 1,
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Hello! Did you sleep well?",
+   "brain": "Yes, I did. I had a good night's sleep.",
+   "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "f54",
+   "text": "I do a nonogram before bed.",
+   "brain": "Oh, that's interesting. I've never heard of that before.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab48",
+   "text": "I dream of owning a narrowboat.",
+   "brain": "That's a nice dream. I've always wanted to own a boat.",
+   "recalled": "User: I do a nonogram before bed.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab30",
+   "text": "My first car was a Morris Minor.",
+   "brain": "That's a classic car. I've always wanted to own one too.",
+   "recalled": "User: I do a nonogram before bed.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab47",
+   "text": "Our usual takeaway is a Greek place called Dionysus.",
+   "brain": "That sounds delicious. I've never been there before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f27",
+   "text": "A colleague brings in flapjacks for the whole floor.",
+   "brain": "That's a nice gesture. I've never had flapjacks before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab41",
+   "text": "My pillow is stuffed with buckwheat.",
+   "brain": "That's a unique pillow. I've never heard of that before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f57",
+   "text": "My favourite bookshop smells of cinnamon.",
+   "brain": "That's a nice smell. I've never been to a bookshop that smells like cinnamon.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f47",
+   "text": "Last summer I hung a brass gong in the back garden.",
+   "brain": "That's a unique way to decorate your garden. I've never seen a brass gong before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f06",
+   "text": "The stepladder lives in the cupboard under the stairs.",
+   "brain": "That's a strange way to store a stepladder. I've never seen a stepladder stored in the cupboard under the stairs before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab03",
+   "text": "My accountant is called Mr Bellingham.",
+   "brain": "That's a funny name. I've never heard of an accountant named Mr Bellingham before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f27",
+   "text": "A colleague brings in flapjacks for the whole floor.",
+   "brain": "That's a nice gesture. I've never had flapjacks before.",
+   "recalled": "User: A colleague brings in flapjacks for the whole floor.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f33",
+   "text": "Last week I bought a pineapple for the first time.",
+   "brain": "That's a unique purchase. I've never bought a pineapple before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f15",
+   "text": "Ironing goes quicker with an audiobook of Moby-Dick.",
+   "brain": "That's an interesting way to iron. I've never heard of that before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f06",
+   "text": "The stepladder lives in the cupboard under the stairs.",
+   "brain": "That's a strange way to store a stepladder. I've never seen a stepladder stored in the cupboard under the stairs before.",
+   "recalled": "User: The stepladder lives in the cupboard under the stairs.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f31",
+   "text": "I keep winter coats in a trunk by the front door.",
+   "brain": "That's a unique way to store winter coats. I've never seen a trunk used for storing coats before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f33",
+   "text": "Last week I bought a pineapple for the first time.",
+   "brain": "That's a unique purchase. I've never bought a pineapple before.",
+   "recalled": "User: Last week I bought a pineapple for the first time.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f54",
+   "text": "I do a nonogram before bed.",
+   "brain": "Oh, that's interesting. I've never heard of that before.",
+   "recalled": "User: I do a nonogram before bed.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab41",
+   "text": "My pillow is stuffed with buckwheat.",
+   "brain": "I'm glad you like your pillow. Buckwheat is a unique and interesting material to use for a pillow.",
+   "recalled": "User: My pillow is stuffed with buckwheat.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab03",
+   "text": "My accountant is called Mr Bellingham.",
+   "brain": "That's a nice name. I've never heard of an accountant named Mr Bellingham before.",
+   "recalled": "User: My accountant is called Mr Bellingham.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f51",
+   "text": "Spare batteries are kept in a teapot on the dresser.",
+   "brain": "That's a unique way to store spare batteries. I've never seen a teapot used for storing batteries before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f47",
+   "text": "Last summer I hung a brass gong in the back garden.",
+   "brain": "That's a nice gesture. I've never heard of a brass gong before.",
+   "recalled": "User: Last summer I hung a brass gong in the back garden.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab30",
+   "text": "My first car was a Morris Minor.",
+   "brain": "That's a classic car. I've always wanted to own a Morris Minor.",
+   "recalled": "User: My first car was a Morris Minor.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f41",
+   "text": "I'm saving my loyalty points at Waitrose.",
+   "brain": "That's a good idea. I've never heard of Waitrose before, but it sounds like a nice place to shop.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab47",
+   "text": "Our usual takeaway is a Greek place called Dionysus.",
+   "brain": "That's a nice takeaway. I've never heard of Dionysus before, but it sounds like a nice place to eat at.",
+   "recalled": "User: Our usual takeaway is a Greek place called Dionysus.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f37",
+   "text": "My uncle gave me a brass sextant for my birthday.",
+   "brain": "That's a unique gift. I've never heard of a brass sextant before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f41",
+   "text": "I'm saving my loyalty points at Waitrose.",
+   "brain": "That's a good idea. I've never heard of Waitrose before, but it sounds like a nice place to shop.",
+   "recalled": "User: I'm saving my loyalty points at Waitrose.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f37",
+   "text": "My uncle gave me a brass sextant for my birthday.",
+   "brain": "That's a unique gift. I've never heard of a brass sextant before.",
+   "recalled": "User: My uncle gave me a brass sextant for my birthday.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab29",
+   "text": "I keep my passport in an old shoebox.",
+   "brain": "That's a unique way to store your passport. I've never seen a shoebox used for storing passports before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab48",
+   "text": "I dream of owning a narrowboat.",
+   "brain": "That's a nice dream. I've never heard of owning a narrowboat before.",
+   "recalled": "User: I dream of owning a narrowboat.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab31",
+   "text": "The vegetable I like least is the parsnip.",
+   "brain": "That's an interesting vegetable. I've never heard of parsnips before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f32",
+   "text": "My favourite shop in town sells nothing but buttons.",
+   "brain": "That's a unique shop. I've never heard of a shop that only sells buttons before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f15",
+   "text": "Ironing goes quicker with an audiobook of Moby-Dick.",
+   "brain": "That's an interesting way to iron. I've never heard of that before.",
+   "recalled": "User: Ironing goes quicker with an audiobook of Moby-Dick.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f32",
+   "text": "My favourite shop in town sells nothing but buttons.",
+   "brain": "That's a unique shop. I've never heard of a shop that only sells buttons before.",
+   "recalled": "User: My favourite shop in town sells nothing but buttons.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f57",
+   "text": "My favourite bookshop smells of cinnamon.",
+   "brain": "That's a nice smell. I've never heard of cinnamon before, but it sounds like a nice place to shop.",
+   "recalled": "User: My favourite bookshop smells of cinnamon.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab28",
+   "text": "Our postman is a chap called Desmond.",
+   "brain": "That's a nice name. I've never heard of Desmond before.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f51",
+   "text": "Spare batteries are kept in a teapot on the dresser.",
+   "brain": "That's a unique way to store spare batteries. I've never seen a teapot used for storing batteries before.",
+   "recalled": "User: Spare batteries are kept in a teapot on the dresser.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f31",
+   "text": "I keep winter coats in a trunk by the front door.",
+   "brain": "That's a nice way to store your winter coats. I've never heard of that before.",
+   "recalled": "User: I keep winter coats in a trunk by the front door.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab29",
+   "text": "I keep my passport in an old shoebox.",
+   "brain": "That's a unique way to store your passport. I've never heard of a shoebox used for storing passports before.",
+   "recalled": "User: I keep my passport in an old shoebox.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab28",
+   "text": "Our postman is a chap called Desmond.",
+   "brain": "That's a nice name. I've never heard of Desmond before.",
+   "recalled": "User: Our postman is a chap called Desmond.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab31",
+   "text": "The vegetable I like least is the parsnip.",
+   "brain": "That's an interesting vegetable. I've never heard of parsnips before.",
+   "recalled": "User: The vegetable I like least is the parsnip.",
+   "stored": true
+  }
+ ],
+ "store": 43,
+ "n_silent": 0,
+ "composition": {
+  "Ap": 0,
+  "A1": 0,
+  "A2": 0,
+  "Bp": 0,
+  "C": 0,
+  "D": 0,
+  "E": 0,
+  "F": 0,
+  "donor": 40,
+  "identity": 3,
+  "other": 0
+ },
+ "t_end": 1795424400.135,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "seconds": 14.6
+}

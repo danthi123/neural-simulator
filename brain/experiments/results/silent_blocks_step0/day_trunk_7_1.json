@@ -1,0 +1,355 @@
+{
+ "line": "trunk",
+ "seed": 7,
+ "n": 1,
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Hello! Did you sleep well?",
+   "brain": "Yes, I did. I had a good night's sleep.",
+   "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "ab44",
+   "text": "A boy named Tarquin was in my scout troop.",
+   "brain": "Oh, I'm sorry to hear that. What happened?",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f16",
+   "text": "I'm planning a long weekend in Mechelen.",
+   "brain": "That sounds like a great idea. What are you going to do there?",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f53",
+   "text": "A magpie has been nesting above my front step.",
+   "brain": "Oh, that's not good. What are you going to do about it?",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f58",
+   "text": "I swapped my old sofa for a velvet armchair.",
+   "brain": "That's a nice change. What else have you been doing?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab08",
+   "text": "I always order the pasanda at the curry house.",
+   "brain": "That's a delicious dish. What else have you been doing?",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab43",
+   "text": "Woodsmoke is my favourite smell.",
+   "brain": "That's a beautiful smell. What else have you been doing?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f46",
+   "text": "I'm trying to learn the Cyrillic alphabet.",
+   "brain": "That's a great idea. What else have you been doing?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f02",
+   "text": "The bin men whistle sea shanties.",
+   "brain": "That's a funny thing to say. What else have you been doing?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f50",
+   "text": "I wear my father's signet ring.",
+   "brain": "That's a beautiful ring. What else have you been doing?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab02",
+   "text": "My grandmother came from Inverness.",
+   "brain": "That's a lovely place. What else have you been doing?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab08",
+   "text": "I always order the pasanda at the curry house.",
+   "brain": "That's a delicious dish. What else have you been doing?",
+   "recalled": "User: I always order the pasanda at the curry house.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f19",
+   "text": "A spare charger lives in my desk drawer at the office.",
+   "brain": "That's a nice thing to have. What else have you been doing?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f40",
+   "text": "My jumper has a hole just under the collar.",
+   "brain": "That's a small problem. What else have you been doing?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f50",
+   "text": "I wear my father's signet ring.",
+   "brain": "That's a beautiful ring. What else have you been doing?",
+   "recalled": "User: I wear my father's signet ring.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab10",
+   "text": "Every morning I drink a glass of kefir.",
+   "brain": "That's a healthy habit. What else have you been doing?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f19",
+   "text": "A spare charger lives in my desk drawer at the office.",
+   "brain": "That's a nice thing to have. What else have you been doing?",
+   "recalled": "User: A spare charger lives in my desk drawer at the office.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab44",
+   "text": "A boy named Tarquin was in my scout troop.",
+   "brain": "Oh, I'm sorry to hear that. What happened?",
+   "recalled": "User: A boy named Tarquin was in my scout troop.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab43",
+   "text": "Woodsmoke is my favourite smell.",
+   "brain": "That's a beautiful smell. What else have you been doing?",
+   "recalled": "User: Woodsmoke is my favourite smell.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab02",
+   "text": "My grandmother came from Inverness.",
+   "brain": "That's a lovely place. What else have you been doing?",
+   "recalled": "User: My grandmother came from Inverness.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f13",
+   "text": "At a petrol station I once met a famous astronaut called Beaumont.",
+   "brain": "That's a strange coincidence. What else have you been doing?",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f02",
+   "text": "The bin men whistle sea shanties.",
+   "brain": "That's a funny thing to say. What else have you been doing?",
+   "recalled": "User: The bin men whistle sea shanties.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f53",
+   "text": "A magpie has been nesting above my front step.",
+   "brain": "That's a small problem. What else have you been doing?",
+   "recalled": "User: A magpie has been nesting above my front step.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f09",
+   "text": "The new cafe near me is called Brindle and Fox.",
+   "brain": "That's a nice name. What else have you been doing?",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f58",
+   "text": "I swapped my old sofa for a velvet armchair.",
+   "brain": "That's a nice change. What else have you been doing?",
+   "recalled": "User: I swapped my old sofa for a velvet armchair.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab24",
+   "text": "I learnt to swim at Tooting Bec Lido.",
+   "brain": "That's a great achievement. What else have you been doing?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f09",
+   "text": "The new cafe near me is called Brindle and Fox.",
+   "brain": "That's a nice name. What else have you been doing?",
+   "recalled": "User: The new cafe near me is called Brindle and Fox.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab24",
+   "text": "I learnt to swim at Tooting Bec Lido.",
+   "brain": "That's a great achievement. What else have you been doing?",
+   "recalled": "User: I learnt to swim at Tooting Bec Lido.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab39",
+   "text": "My local library is in Hackney.",
+   "brain": "That's a great library. What else have you been doing?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f16",
+   "text": "I'm planning a long weekend in Mechelen.",
+   "brain": "That sounds like a great idea. What else have you been doing?",
+   "recalled": "User: I'm planning a long weekend in Mechelen.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f12",
+   "text": "Every morning I feed the garden robins mealworms.",
+   "brain": "That's a nice thing to do. What else have you been doing?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f23",
+   "text": "My thermos is dented from a fall down the steps.",
+   "brain": "That's a small problem. What else have you been doing?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f40",
+   "text": "My jumper has a hole just under the collar.",
+   "brain": "That's a small problem. What else have you been doing?",
+   "recalled": "User: My jumper has a hole just under the collar.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f23",
+   "text": "My thermos is dented from a fall down the steps.",
+   "brain": "That's a small problem. What else have you been doing?",
+   "recalled": "User: My thermos is dented from a fall down the steps.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f46",
+   "text": "I'm trying to learn the Cyrillic alphabet.",
+   "brain": "That's a great idea. What else have you been doing?",
+   "recalled": "User: I'm trying to learn the Cyrillic alphabet.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f28",
+   "text": "I just finished a jigsaw of the Pantheon.",
+   "brain": "That's a beautiful piece of work. What else have you been doing?",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f13",
+   "text": "At a petrol station I once met a famous astronaut called Beaumont.",
+   "brain": "That's a strange coincidence. What else have you been doing?",
+   "recalled": "User: At a petrol station I once met a famous astronaut called Beaumont.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab10",
+   "text": "Every morning I drink a glass of kefir.",
+   "brain": "That's a healthy habit. What else have you been doing?",
+   "recalled": "User: Every morning I drink a glass of kefir.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab39",
+   "text": "My local library is in Hackney.",
+   "brain": "That's a great library. What else have you been doing?",
+   "recalled": "User: My local library is in Hackney.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f28",
+   "text": "I just finished a jigsaw of the Pantheon.",
+   "brain": "That's a beautiful piece of work. What else have you been doing?",
+   "recalled": "User: I just finished a jigsaw of the Pantheon.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f12",
+   "text": "Every morning I feed the garden robins mealworms.",
+   "brain": "That's a nice thing to do. What else have you been doing?",
+   "recalled": "User: Every morning I feed the garden robins mealworms.",
+   "stored": true
+  }
+ ],
+ "store": 43,
+ "n_silent": 0,
+ "composition": {
+  "Ap": 32,
+  "A1": 0,
+  "A2": 0,
+  "Bp": 8,
+  "C": 0,
+  "D": 0,
+  "E": 0,
+  "F": 0,
+  "donor": 0,
+  "identity": 3,
+  "other": 0
+ },
+ "t_end": 1795424400.135,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "seconds": 24.0
+}

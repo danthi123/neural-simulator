@@ -1,0 +1,684 @@
+{
+ "seed": 7,
+ "split": {
+  "seed": 7,
+  "A1": [
+   "ab02",
+   "ab08",
+   "ab43",
+   "ab44",
+   "f02",
+   "f13",
+   "f16",
+   "f23"
+  ],
+  "A2": [
+   "ab24",
+   "ab39",
+   "f12",
+   "f28",
+   "f40",
+   "f46",
+   "f53",
+   "f58"
+  ],
+  "encoded_n1": [
+   "ab08",
+   "ab39",
+   "f02",
+   "f16",
+   "f40",
+   "f58"
+  ],
+  "encoded_in_A1": 3,
+  "encoded_in_A2": 3,
+  "smoke": false
+ },
+ "gate": "PASS",
+ "scripts": {
+  "A": {
+   "script": "A",
+   "seed": 7,
+   "rows": [
+    {
+     "kind": "greet",
+     "item": null,
+     "text": "Good morning! Did you have a quiet night?",
+     "brain": "Yes, I took up origami during the lockdown.",
+     "recalled": null,
+     "stored": false
+    },
+    {
+     "kind": "tell",
+     "item": "f13",
+     "text": "At a petrol station I once met a famous astronaut called Beaumont.",
+     "brain": "I took up origami during the lockdown.",
+     "recalled": "User: At a petrol station I once met a famous astronaut called Beaumont.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab44",
+     "text": "A boy named Tarquin was in my scout troop.",
+     "brain": "I took up origami during the lockdown.",
+     "recalled": "User: A boy named Tarquin was in my scout troop.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab32",
+     "text": "Once I climbed Helvellyn in sandals.",
+     "brain": "I took up origami during the lockdown.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f23",
+     "text": "My thermos is dented from a fall down the steps.",
+     "brain": "I took up origami during the lockdown.",
+     "recalled": "User: My thermos is dented from a fall down the steps.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f60",
+     "text": "The strap on my watch is made of canvas.",
+     "brain": "I took up origami during the lockdown.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f16",
+     "text": "I'm planning a long weekend in Mechelen.",
+     "brain": "I took up origami during the lockdown.",
+     "recalled": "User: I'm planning a long weekend in Mechelen.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab43",
+     "text": "Woodsmoke is my favourite smell.",
+     "brain": "I took up origami during the lockdown.",
+     "recalled": "User: Woodsmoke is my favourite smell.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab27",
+     "text": "I have a tattoo of a heron on my shoulder.",
+     "brain": "I took up origami during the lockdown.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f02",
+     "text": "The bin men whistle sea shanties.",
+     "brain": "I took up origami during the lockdown.",
+     "recalled": "User: The bin men whistle sea shanties.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab08",
+     "text": "I always order the pasanda at the curry house.",
+     "brain": "I took up origami during the lockdown.",
+     "recalled": "User: I always order the pasanda at the curry house.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab12",
+     "text": "I play the cello in a community orchestra.",
+     "brain": "I took up origami during the lockdown.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f10",
+     "text": "Our cleaner is called Lucia.",
+     "brain": "I took up origami during the lockdown.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f59",
+     "text": "A ceilidh is on my calendar for next month.",
+     "brain": "I took up origami during the lockdown.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab02",
+     "text": "My grandmother came from Inverness.",
+     "brain": "I took up origami during the lockdown.",
+     "recalled": "User: My grandmother came from Inverness.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f20",
+     "text": "I'm learning to say hello in Welsh.",
+     "brain": "I took up origami during the lockdown.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f01",
+     "text": "I had kippers for breakfast.",
+     "brain": "I took up origami during the lockdown.",
+     "recalled": null,
+     "stored": true
+    }
+   ],
+   "store": 123,
+   "n_new": 16,
+   "n_silent": 32,
+   "composition": {
+    "Ap": 40,
+    "A1": 24,
+    "A2": 16,
+    "Bp": 8,
+    "C": 16,
+    "D": 8,
+    "E": 0,
+    "F": 48,
+    "donor": 0,
+    "identity": 3,
+    "other": 0
+   },
+   "new_composition": {
+    "Ap": 8,
+    "A1": 8,
+    "A2": 0,
+    "Bp": 0,
+    "C": 0,
+    "D": 8,
+    "E": 0,
+    "F": 0,
+    "donor": 0,
+    "identity": 0,
+    "other": 0
+   },
+   "a2_keyword_episodes": 0,
+   "night_list_hash": "373b79e14c19925eb3835f07ff7551d4d7e23d834163385a0c01d39b80e39c2a",
+   "t_end": 1795770000.051
+  },
+  "E": {
+   "script": "E",
+   "seed": 7,
+   "rows": [
+    {
+     "kind": "greet",
+     "item": null,
+     "text": "Good morning! Did you have a quiet night?",
+     "brain": "Yes, I took up origami during the lockdown.",
+     "recalled": null,
+     "stored": false
+    },
+    {
+     "kind": "tell",
+     "item": "ab07",
+     "text": "My brother-in-law runs a bakery in Whitby.",
+     "brain": "That's great! I volunteer at a donkey sanctuary on Saturdays.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab40",
+     "text": "My oldest friend is called Fenella.",
+     "brain": "I volunteer at a donkey sanctuary on Saturdays.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab32",
+     "text": "Once I climbed Helvellyn in sandals.",
+     "brain": "I volunteer at a donkey sanctuary on Saturdays.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab26",
+     "text": "I'm learning to play the ukulele.",
+     "brain": "I volunteer at a donkey sanctuary on Saturdays.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f60",
+     "text": "The strap on my watch is made of canvas.",
+     "brain": "I volunteer at a donkey sanctuary on Saturdays.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab22",
+     "text": "My favourite sweet is rhubarb and custard.",
+     "brain": "I volunteer at a donkey sanctuary on Saturdays.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f39",
+     "text": "I've started a sketchbook of the pigeons in the square.",
+     "brain": "I volunteer at a donkey sanctuary on Saturdays.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab27",
+     "text": "I have a tattoo of a heron on my shoulder.",
+     "brain": "I volunteer at a donkey sanctuary on Saturdays.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f55",
+     "text": "My phone wallpaper is a photo of a lighthouse.",
+     "brain": "I volunteer at a donkey sanctuary on Saturdays.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f38",
+     "text": "I once won a goose in a raffle.",
+     "brain": "I volunteer at a donkey sanctuary on Saturdays.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab12",
+     "text": "I play the cello in a community orchestra.",
+     "brain": "I volunteer at a donkey sanctuary on Saturdays.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f10",
+     "text": "Our cleaner is called Lucia.",
+     "brain": "I volunteer at a donkey sanctuary on Saturdays.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f59",
+     "text": "A ceilidh is on my calendar for next month.",
+     "brain": "I volunteer at a donkey sanctuary on Saturdays.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "ab34",
+     "text": "I buy my bread from a man called Wojciech.",
+     "brain": "I volunteer at a donkey sanctuary on Saturdays.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f20",
+     "text": "I'm learning to say hello in Welsh.",
+     "brain": "I volunteer at a donkey sanctuary on Saturdays.",
+     "recalled": null,
+     "stored": true
+    },
+    {
+     "kind": "tell",
+     "item": "f01",
+     "text": "I had kippers for breakfast.",
+     "brain": "I volunteer at a donkey sanctuary on Saturdays.",
+     "recalled": null,
+     "stored": true
+    }
+   ],
+   "store": 123,
+   "n_new": 16,
+   "n_silent": 32,
+   "composition": {
+    "Ap": 32,
+    "A1": 16,
+    "A2": 16,
+    "Bp": 8,
+    "C": 16,
+    "D": 8,
+    "E": 8,
+    "F": 48,
+    "donor": 0,
+    "identity": 3,
+    "other": 0
+   },
+   "new_composition": {
+    "Ap": 0,
+    "A1": 0,
+    "A2": 0,
+    "Bp": 0,
+    "C": 0,
+    "D": 8,
+    "E": 8,
+    "F": 0,
+    "donor": 0,
+    "identity": 0,
+    "other": 0
+   },
+   "a2_keyword_episodes": 0,
+   "night_list_hash": "ce8f2d09821e32059934b140bb6a411184622cd79dc6ec16dcd9cfde028588d5",
+   "t_end": 1795770000.051
+  }
+ },
+ "arms": {
+  "T": {
+   "arm": "T",
+   "block1_sha_before": "c3c0e3dd3c2390946f5a38a1f091196b5860aa984cfa88e89f599967d4391a4c",
+   "blocks": [
+    {
+     "index": 0,
+     "held": false,
+     "trainable": true,
+     "label": "night1",
+     "factor_sha": "c3c0e3dd3c2390946f5a38a1f091196b5860aa984cfa88e89f599967d4391a4c",
+     "gain_mean": 0.0,
+     "gain_min": 0.0,
+     "gain_max": 0.0,
+     "norm_total": 61.480127
+    },
+    {
+     "index": 1,
+     "held": false,
+     "trainable": false,
+     "label": "night2",
+     "factor_sha": "2f3b83943a16a5a62b23e81e505cb7f170a43e4cef25d606f49dd16791d31cd1",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 50.020187
+    },
+    {
+     "index": 2,
+     "held": false,
+     "trainable": false,
+     "label": "night3",
+     "factor_sha": "51f69677d519eb499044fdac7f1648e4dfbe1e526d29cf8284d68352c57fcdf9",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 69.339783
+    },
+    {
+     "index": 3,
+     "held": false,
+     "trainable": false,
+     "label": "night4",
+     "factor_sha": "a5313622491a2b5b16de181af4bb863d7504d47784e0690deddcf8dbfd525252",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 78.273223
+    }
+   ],
+   "night_list_hash": "373b79e14c19925eb3835f07ff7551d4d7e23d834163385a0c01d39b80e39c2a"
+  },
+  "X": {
+   "arm": "X",
+   "block1_sha_before": "c3c0e3dd3c2390946f5a38a1f091196b5860aa984cfa88e89f599967d4391a4c",
+   "blocks": [
+    {
+     "index": 0,
+     "held": false,
+     "trainable": false,
+     "label": "night2",
+     "factor_sha": "2f3b83943a16a5a62b23e81e505cb7f170a43e4cef25d606f49dd16791d31cd1",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 50.020187
+    },
+    {
+     "index": 1,
+     "held": false,
+     "trainable": false,
+     "label": "night3",
+     "factor_sha": "51f69677d519eb499044fdac7f1648e4dfbe1e526d29cf8284d68352c57fcdf9",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 69.339783
+    },
+    {
+     "index": 2,
+     "held": false,
+     "trainable": false,
+     "label": "night4",
+     "factor_sha": "a5313622491a2b5b16de181af4bb863d7504d47784e0690deddcf8dbfd525252",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 78.273223
+    }
+   ],
+   "night_list_hash": "373b79e14c19925eb3835f07ff7551d4d7e23d834163385a0c01d39b80e39c2a"
+  },
+  "F": {
+   "arm": "F",
+   "block1_sha_before": "c3c0e3dd3c2390946f5a38a1f091196b5860aa984cfa88e89f599967d4391a4c",
+   "donor_sha_file": "3b7adad5aea2914fcebd43dfc2f36b7ffb23d805f5b52246001b79568f12afd4",
+   "donor_sha_recomputed": "3b7adad5aea2914fcebd43dfc2f36b7ffb23d805f5b52246001b79568f12afd4",
+   "donor_vs_trunk_rel": 1.4897576396993775,
+   "scales": {
+    "k": {
+     "0": 0.6581685138133588,
+     "1": 0.6634675847240405,
+     "2": 0.749564337657958,
+     "3": 0.7282839447258098,
+     "4": 0.7689468529202714,
+     "5": 0.8008562173524902,
+     "6": 0.8263110464866515,
+     "7": 0.7865567890588756,
+     "8": 0.8324338702647559,
+     "9": 0.8278813920308393,
+     "10": 0.8552571052993361,
+     "11": 0.8425834527194658,
+     "12": 0.9052703908081784,
+     "13": 0.865629075151051,
+     "14": 0.8440874162809576,
+     "15": 0.8285333401899955,
+     "16": 0.9198926805534535,
+     "17": 0.9096672335568199,
+     "18": 0.9099199438246743,
+     "19": 0.9274584408060415,
+     "20": 0.9420603516723827,
+     "21": 0.9943495306915983,
+     "22": 0.9098552283858721,
+     "23": 0.8564402345245721
+    },
+    "v": {
+     "0": 0.6002776711880351,
+     "1": 0.4863178812395204,
+     "2": 0.7277048613782587,
+     "3": 0.755013004929395,
+     "4": 0.7738666357134766,
+     "5": 0.7182628529939634,
+     "6": 0.9344287882956758,
+     "7": 0.7635456846881421,
+     "8": 0.8817870894223363,
+     "9": 0.8919416710746211,
+     "10": 0.9465167252522027,
+     "11": 1.0006795069119054,
+     "12": 0.9328275146708639,
+     "13": 1.090174390229081,
+     "14": 0.987564602193839,
+     "15": 0.9230431168646369,
+     "16": 1.003384796221463,
+     "17": 0.9031468344279446,
+     "18": 0.8767499626295108,
+     "19": 0.9086433260899739,
+     "20": 0.8739272878246226,
+     "21": 0.9125864766224359,
+     "22": 0.9602129664406809,
+     "23": 0.8420378529163186
+    }
+   },
+   "blocks": [
+    {
+     "index": 0,
+     "held": false,
+     "trainable": true,
+     "label": "donor",
+     "factor_sha": "ec6c80aca9d5d3e8fa8540b7b6ec24f6818ac4965df6ddea99fa2fd660f8f3b5",
+     "gain_mean": 0.0,
+     "gain_min": 0.0,
+     "gain_max": 0.0,
+     "norm_total": 61.480128
+    },
+    {
+     "index": 1,
+     "held": false,
+     "trainable": false,
+     "label": "night2",
+     "factor_sha": "2f3b83943a16a5a62b23e81e505cb7f170a43e4cef25d606f49dd16791d31cd1",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 50.020187
+    },
+    {
+     "index": 2,
+     "held": false,
+     "trainable": false,
+     "label": "night3",
+     "factor_sha": "51f69677d519eb499044fdac7f1648e4dfbe1e526d29cf8284d68352c57fcdf9",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 69.339783
+    },
+    {
+     "index": 3,
+     "held": false,
+     "trainable": false,
+     "label": "night4",
+     "factor_sha": "a5313622491a2b5b16de181af4bb863d7504d47784e0690deddcf8dbfd525252",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 78.273223
+    }
+   ],
+   "night_list_hash": "373b79e14c19925eb3835f07ff7551d4d7e23d834163385a0c01d39b80e39c2a"
+  },
+  "N": {
+   "arm": "N",
+   "block1_sha_before": "c3c0e3dd3c2390946f5a38a1f091196b5860aa984cfa88e89f599967d4391a4c",
+   "blocks": [
+    {
+     "index": 0,
+     "held": false,
+     "trainable": true,
+     "label": "night1",
+     "factor_sha": "c3c0e3dd3c2390946f5a38a1f091196b5860aa984cfa88e89f599967d4391a4c",
+     "gain_mean": 0.0,
+     "gain_min": 0.0,
+     "gain_max": 0.0,
+     "norm_total": 61.480127
+    },
+    {
+     "index": 1,
+     "held": false,
+     "trainable": false,
+     "label": "night2",
+     "factor_sha": "2f3b83943a16a5a62b23e81e505cb7f170a43e4cef25d606f49dd16791d31cd1",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 50.020187
+    },
+    {
+     "index": 2,
+     "held": false,
+     "trainable": false,
+     "label": "night3",
+     "factor_sha": "51f69677d519eb499044fdac7f1648e4dfbe1e526d29cf8284d68352c57fcdf9",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 69.339783
+    },
+    {
+     "index": 3,
+     "held": false,
+     "trainable": false,
+     "label": "night4",
+     "factor_sha": "a5313622491a2b5b16de181af4bb863d7504d47784e0690deddcf8dbfd525252",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 78.273223
+    }
+   ],
+   "night_list_hash": "ce8f2d09821e32059934b140bb6a411184622cd79dc6ec16dcd9cfde028588d5"
+  },
+  "X0": {
+   "arm": "X0",
+   "block1_sha_before": "c3c0e3dd3c2390946f5a38a1f091196b5860aa984cfa88e89f599967d4391a4c",
+   "blocks": [
+    {
+     "index": 0,
+     "held": false,
+     "trainable": false,
+     "label": "night2",
+     "factor_sha": "2f3b83943a16a5a62b23e81e505cb7f170a43e4cef25d606f49dd16791d31cd1",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 50.020187
+    },
+    {
+     "index": 1,
+     "held": false,
+     "trainable": false,
+     "label": "night3",
+     "factor_sha": "51f69677d519eb499044fdac7f1648e4dfbe1e526d29cf8284d68352c57fcdf9",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 69.339783
+    },
+    {
+     "index": 2,
+     "held": false,
+     "trainable": false,
+     "label": "night4",
+     "factor_sha": "a5313622491a2b5b16de181af4bb863d7504d47784e0690deddcf8dbfd525252",
+     "gain_mean": 1.0,
+     "gain_min": 1.0,
+     "gain_max": 1.0,
+     "norm_total": 78.273223
+    }
+   ],
+   "night_list_hash": "ce8f2d09821e32059934b140bb6a411184622cd79dc6ec16dcd9cfde028588d5"
+  }
+ },
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "seconds": 22.9
+}

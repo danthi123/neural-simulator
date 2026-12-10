@@ -1,0 +1,291 @@
+{
+ "line": "trunk",
+ "seed": 7,
+ "n": 4,
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Hi there, how are things?",
+   "brain": "I'm doing well, thanks for asking. How about you?",
+   "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "f43",
+   "text": "I spread treacle on my crumpets.",
+   "brain": "That's a nice way to start the day.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f22",
+   "text": "I picked up a second-hand typewriter at a car boot sale.",
+   "brain": "That's a great find.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f48",
+   "text": "I bought a bottle of elderflower cordial at the farm shop.",
+   "brain": "That's a lovely treat.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f43",
+   "text": "I spread treacle on my crumpets.",
+   "brain": "That's a nice way to start the day.",
+   "recalled": "User: I spread treacle on my crumpets.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab33",
+   "text": "Our yoga teacher is called Ingrid.",
+   "brain": "That's a lovely name.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab20",
+   "text": "My daughter goes to Saint Ethelburga's.",
+   "brain": "That's a lovely name.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f05",
+   "text": "Leek and potato is my favourite soup.",
+   "brain": "That's a delicious soup.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab20",
+   "text": "My daughter goes to Saint Ethelburga's.",
+   "brain": "That's a lovely name.",
+   "recalled": "User: My daughter goes to Saint Ethelburga's.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f24",
+   "text": "Aloe vera is growing on my kitchen windowsill.",
+   "brain": "That's a nice plant.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f48",
+   "text": "I bought a bottle of elderflower cordial at the farm shop.",
+   "brain": "That's a nice way to start the day.",
+   "recalled": "User: I bought a bottle of elderflower cordial at the farm shop.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab23",
+   "text": "I volunteer at a donkey sanctuary on Saturdays.",
+   "brain": "That's a lovely way to spend your time.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f44",
+   "text": "My bedside lamp is shaped like a mushroom.",
+   "brain": "That's a nice lamp.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f25",
+   "text": "My favourite bench is next to the old bandstand.",
+   "brain": "That's a nice bench.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab01",
+   "text": "I support Hartlepool United.",
+   "brain": "That's a nice team.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f29",
+   "text": "I picked up some oatmeal soap at the market.",
+   "brain": "That's a nice soap.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f21",
+   "text": "My shopping trolley has a tartan cover.",
+   "brain": "That's a nice cover.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f25",
+   "text": "My favourite bench is next to the old bandstand.",
+   "brain": "That's a nice bench.",
+   "recalled": "User: My favourite bench is next to the old bandstand.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f22",
+   "text": "I picked up a second-hand typewriter at a car boot sale.",
+   "brain": "That's a nice way to start the day.",
+   "recalled": "User: I picked up a second-hand typewriter at a car boot sale.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab15",
+   "text": "My running shoes are made by Saucony.",
+   "brain": "That's a nice pair of shoes.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f05",
+   "text": "Leek and potato is my favourite soup.",
+   "brain": "That's a nice soup.",
+   "recalled": "User: Leek and potato is my favourite soup.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab33",
+   "text": "Our yoga teacher is called Ingrid.",
+   "brain": "That's a lovely name.",
+   "recalled": "User: Our yoga teacher is called Ingrid.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab23",
+   "text": "I volunteer at a donkey sanctuary on Saturdays.",
+   "brain": "That's a lovely way to spend your time.",
+   "recalled": "User: I volunteer at a donkey sanctuary on Saturdays.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f21",
+   "text": "My shopping trolley has a tartan cover.",
+   "brain": "That's a nice way to start the day.",
+   "recalled": "User: My shopping trolley has a tartan cover.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab01",
+   "text": "I support Hartlepool United.",
+   "brain": "That's a nice team.",
+   "recalled": "User: I support Hartlepool United.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f29",
+   "text": "I picked up some oatmeal soap at the market.",
+   "brain": "That's a nice way to start the day.",
+   "recalled": "User: I picked up some oatmeal soap at the market.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab17",
+   "text": "As a teenager I worked the ticket kiosk at the pier.",
+   "brain": "That's a nice job.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f44",
+   "text": "My bedside lamp is shaped like a mushroom.",
+   "brain": "That's a nice lamp.",
+   "recalled": "User: My bedside lamp is shaped like a mushroom.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab17",
+   "text": "As a teenager I worked the ticket kiosk at the pier.",
+   "brain": "That's a nice job.",
+   "recalled": "User: As a teenager I worked the ticket kiosk at the pier.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f35",
+   "text": "I have a scar on my knee from a trampoline.",
+   "brain": "That's a nice scar.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f24",
+   "text": "Aloe vera is growing on my kitchen windowsill.",
+   "brain": "That's a nice way to start the day.",
+   "recalled": "User: Aloe vera is growing on my kitchen windowsill.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab15",
+   "text": "My running shoes are made by Saucony.",
+   "brain": "That's a nice pair of shoes.",
+   "recalled": "User: My running shoes are made by Saucony.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f35",
+   "text": "I have a scar on my knee from a trampoline.",
+   "brain": "That's a nice scar.",
+   "recalled": "User: I have a scar on my knee from a trampoline.",
+   "stored": true
+  }
+ ],
+ "store": 107,
+ "n_silent": 32,
+ "composition": {
+  "Ap": 32,
+  "A1": 0,
+  "A2": 0,
+  "Bp": 8,
+  "C": 16,
+  "D": 0,
+  "E": 0,
+  "F": 48,
+  "donor": 0,
+  "identity": 3,
+  "other": 0
+ },
+ "t_end": 1795683600.099,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "seconds": 12.7
+}

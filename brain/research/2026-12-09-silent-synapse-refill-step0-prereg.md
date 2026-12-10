@@ -246,3 +246,45 @@ savings; here dose is excluded by construction (T and X share it exactly).
 The s=80 T−X curve and "T at s=80 reaches X at s=240" (savings in steps); B′ and C at night 5 per arm; block norms
 (per night, per arm); the oracle values (G0 numbers); g1 trajectories; per-term gradients on g1; per-fact night-1 draws
 vs Step 0; A2 dose counts; all replies in full.
+
+## Result (12-10)
+
+**Registered verdict: VOID.** The run finished cleanly (W 3090, 1.5B, seeds 7 and 8, every stage rc 0, G0 PASS on both
+seeds). The registered reader returned VOID for one reason: item ab17 ("What was my summer job as a teenager?", set C, seed
+7) has no log-odds in any read, because its slot "job" is the only item of that slot in the v1 test bank, so
+`silent_step0._logodds` has no same-slot foils and returns None. The prereg counts "an item missing from a read" as VOID,
+and the reader counts a None log-odds as a missing item. This is a planning defect: the plan drew a foil-less item. No
+other VOID check fired on either seed (the reader collects every problem before it computes lines).
+
+**Post-hoc diagnostic (labelled; report only, NOT the registered verdict):** set C's log-odds enters no STOP / KILL / GO
+line (K2 uses C's strict rate). Dropping that one None and keeping every other check
+(`brain/experiments/results/silent_blocks_step0/posthoc_diagnostic.py`, output `posthoc_diagnostic.txt`) gives
+**OTHERWISE**: K1-K5 all false; P true; G1-G5 all false on the pair.
+
+| per seed | s7 | s8 | bar |
+|---|---|---|---|
+| mean Δlo(A1, T−X) | +0.59 | +0.08 | G1 ≥ 0.75 |
+| A1 items with Δ > 0 | 5/8 | 3/8 | G1 ≥ 6/8 |
+| r_enc(A1) T − X | 0 | +2 | G1 ≥ 2 |
+| interaction A1 | +0.32 | −0.25 | G2 ≥ 0.5 |
+| mean g1 T / N (end night 5) | 0.278 / 0.113 | 0.283 / 0.102 | G2: N ≤ 0.5 T (met) |
+| lo(A1) T − F | +0.88 | −0.50 | G3 ≥ 0.75 |
+| G0 oracle d_lo / d_r_enc | 1.30 / 4 | 1.59 / 6 | ≥ 0.5 / ≥ 2 (met) |
+
+What it says (descriptive, two seeds): (1) the held night-1 block still carries A′ after drift: forcing its gains to 1
+before night 5 restores A′ by 1.3-1.6 nats and 4/6, 6/10 encoded items (G0); (2) re-telling A1 selectively refills that
+block's gains (T 2.5-2.8x the E-script control N, on both seeds); (3) but the refill reaches only ~0.28 mean gain by the
+end of the night (still rising slowly: 0.25 at s160, 0.28 at s240), and the A1 benefit over the block-removed dose control
+is small and not consistent (s7 +0.59, s8 +0.08); the norm-matched donor block F beats T on s8. No savings line is met.
+
+**Skeptic (sonnet, fresh context, 12-10):** C1 (sole VOID cause) SURVIVES; C2 (C log-odds enters no line) SURVIVES; C3
+(diagnostic numbers) SURVIVES, reproduced exactly; C4 (no re-run) PARTLY: the data part survives (s8 fails G1 by a wide
+margin with no set-C involvement, so no fix to C rescues a GO), but "OTHERWISE = no repeat" applies to an OTHERWISE
+verdict, not to VOID; the no-re-run decision is a Claude call on prediction (owner rule 11-28), not a prereg rule.
+Lenses: engagement SURVIVES (n_silent 32 on all arms, T block-1 gains 0 -> 0.28, oracle `forced` 1.0); answer rate: no
+abstentions in any read, no flip proposed; where-ran: every record carries host dant123-wk (W).
+
+**Decision:** no re-run of this design (a valid re-plan would re-draw seed 7 and cannot rescue seed 8's G1). The method
+verdict: gradient gain refill under ordinary night-5 replay at GAIN_LR 1e-2 / 240 steps refills selectively but too
+weakly to express the preserved trace; the trace itself survives (G0). The capability stays open. Defect to fix before any
+reuse of the plan: exclude items whose slot has fewer than N_FOILS same-slot foils from every log-odds set.

@@ -1,0 +1,48 @@
+{
+ "seeds": {
+  "7": {
+   "oracle_lo": 2.01836875,
+   "n4_lo": 0.7165875000000002,
+   "d_lo": 1.30178125,
+   "oracle_r_enc": 4,
+   "n4_r_enc": 0,
+   "d_r_enc": 4,
+   "n_encoded": 6,
+   "pass": true,
+   "smoke": false
+  },
+  "8": {
+   "oracle_lo": 4.05814375,
+   "n4_lo": 2.46639375,
+   "d_lo": 1.5917500000000002,
+   "oracle_r_enc": 6,
+   "n4_r_enc": 0,
+   "d_r_enc": 6,
+   "n_encoded": 10,
+   "pass": true,
+   "smoke": false
+  }
+ },
+ "smoke": false,
+ "rule": "oracle - night-4 read on A': mean log-odds >= +0.5 nat AND >= 2 more night-1-encoded items strictly correct, both seeds",
+ "verdict": "PASS",
+ "preconditions": [
+  {
+   "name": "oracle read forced block-1 gains to 1 (forced label night1, gain_min=gain_max=1.0), both seeds",
+   "ok": true
+  },
+  {
+   "name": "trunk reads after night 1 and night 4 present, sleeps 1 and 4, not smoke, both seeds",
+   "ok": true
+  },
+  {
+   "name": "every A' item has a log-odds in the trunk night-4 and oracle reads, both seeds",
+   "ok": true
+  },
+  {
+   "name": "G0 recomputed from the reads agrees with this file (registered reader check)",
+   "ok": true
+  }
+ ],
+ "preconditions_note": "added 12-10 to the committed copy only (the runner's gate stage did not emit them; checked by the registered reader and the skeptic); the reader ignores this key"
+}

@@ -1,0 +1,13 @@
+Silent-synapse refill Step 0 (SSR-2x2) verdict: VOID
+  VOID: s7: read trunk_4 lacks an item (or its log-odds)
+  VOID: s7: read T_5 lacks an item (or its log-odds)
+  VOID: s7: read T_5s80 lacks an item (or its log-odds)
+  VOID: s7: read X_5 lacks an item (or its log-odds)
+  VOID: s7: read X_5s80 lacks an item (or its log-odds)
+  VOID: s7: read F_5 lacks an item (or its log-odds)
+  VOID: s7: read F_5s80 lacks an item (or its log-odds)
+  VOID: s7: read N_5 lacks an item (or its log-odds)
+  VOID: s7: read N_5s80 lacks an item (or its log-odds)
+  VOID: s7: read X0_5 lacks an item (or its log-odds)
+  VOID: s7: read X0_5s80 lacks an item (or its log-odds)
+  VOID: the lines could not be computed: ValueError('log-odds missing on set C')

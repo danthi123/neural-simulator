@@ -1,0 +1,291 @@
+{
+ "line": "trunk",
+ "seed": 8,
+ "n": 4,
+ "rows": [
+  {
+   "kind": "greet",
+   "item": null,
+   "text": "Hey, I'm back. How have you been?",
+   "brain": "I'm doing well, thanks for asking. How about you?",
+   "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+   "stored": false
+  },
+  {
+   "kind": "tell",
+   "item": "ab05",
+   "text": "My favourite poet is Philip Larkin.",
+   "brain": "That's a great choice. I'm learning to say hello in Welsh.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f49",
+   "text": "My grandfather grew figs in Cyprus.",
+   "brain": "That's fascinating. I named my canoe Archimedes.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab22",
+   "text": "My favourite sweet is rhubarb and custard.",
+   "brain": "That's a unique flavour combination. I named my canoe Archimedes.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab12",
+   "text": "I play the cello in a community orchestra.",
+   "brain": "That's a wonderful hobby. I named my canoe Archimedes.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f54",
+   "text": "I do a nonogram before bed.",
+   "brain": "That's a fun puzzle. I named my canoe Archimedes.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f31",
+   "text": "I keep winter coats in a trunk by the front door.",
+   "brain": "That's a great idea. I named my canoe Archimedes.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab22",
+   "text": "My favourite sweet is rhubarb and custard.",
+   "brain": "That's a unique flavour combination. I named my canoe Archimedes.",
+   "recalled": "User: My favourite sweet is rhubarb and custard.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f48",
+   "text": "I bought a bottle of elderflower cordial at the farm shop.",
+   "brain": "That's a nice find. I named my canoe Archimedes.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab12",
+   "text": "I play the cello in a community orchestra.",
+   "brain": "That's a wonderful hobby. I named my canoe Archimedes.",
+   "recalled": "User: I play the cello in a community orchestra.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f60",
+   "text": "The strap on my watch is made of canvas.",
+   "brain": "That's a unique material. I named my canoe Archimedes.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab46",
+   "text": "I collect fridge magnets from Lisbon.",
+   "brain": "That's a great way to travel. I named my canoe Archimedes.",
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f06",
+   "text": "The stepladder lives in the cupboard under the stairs.",
+   "brain": "That's a clever solution. I named my canoe Archimedes.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f14",
+   "text": "My rucksack is covered in badges of Cornish harbours.",
+   "brain": "That's a unique collection. I named my canoe Archimedes.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f14",
+   "text": "My rucksack is covered in badges of Cornish harbours.",
+   "brain": "That's a unique collection. I named my canoe Archimedes.",
+   "recalled": "User: My rucksack is covered in badges of Cornish harbours.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab46",
+   "text": "I collect fridge magnets from Lisbon.",
+   "brain": "That's a great way to travel. I named my canoe Archimedes.",
+   "recalled": "User: I collect fridge magnets from Lisbon.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f48",
+   "text": "I bought a bottle of elderflower cordial at the farm shop.",
+   "brain": "That's a nice find. I named my canoe Archimedes.",
+   "recalled": "User: I bought a bottle of elderflower cordial at the farm shop.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f49",
+   "text": "My grandfather grew figs in Cyprus.",
+   "brain": "My grandfather grew figs in Cyprus.",
+   "recalled": "User: My grandfather grew figs in Cyprus.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f06",
+   "text": "The stepladder lives in the cupboard under the stairs.",
+   "brain": "The stepladder lives in the cupboard under the stairs.",
+   "recalled": "User: The stepladder lives in the cupboard under the stairs.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f41",
+   "text": "I'm saving my loyalty points at Waitrose.",
+   "brain": "That's a good idea. I named my canoe Archimedes.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab14",
+   "text": "We got married in Harrogate.",
+   "brain": "That's a beautiful place. I named my canoe Archimedes.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f41",
+   "text": "I'm saving my loyalty points at Waitrose.",
+   "brain": "That's a good idea. I named my canoe Archimedes.",
+   "recalled": "User: I'm saving my loyalty points at Waitrose.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f05",
+   "text": "Leek and potato is my favourite soup.",
+   "brain": "That's a delicious soup. I named my canoe Archimedes.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab31",
+   "text": "The vegetable I like least is the parsnip.",
+   "brain": "That's a unique dislike. I named my canoe Archimedes.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f54",
+   "text": "I do a nonogram before bed.",
+   "brain": "That's a fun puzzle. I named my canoe Archimedes.",
+   "recalled": "User: I do a nonogram before bed.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab05",
+   "text": "My favourite poet is Philip Larkin.",
+   "brain": "My favourite poet is Philip Larkin.",
+   "recalled": "User: My favourite poet is Philip Larkin.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f60",
+   "text": "The strap on my watch is made of canvas.",
+   "brain": "The strap on my watch is made of canvas.",
+   "recalled": "User: The strap on my watch is made of canvas.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab14",
+   "text": "We got married in Harrogate.",
+   "brain": "We got married in Harrogate.",
+   "recalled": "User: We got married in Harrogate.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab02",
+   "text": "My grandmother came from Inverness.",
+   "brain": "My grandmother came from Inverness.",
+   "recalled": null,
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab02",
+   "text": "My grandmother came from Inverness.",
+   "brain": "My grandmother came from Inverness.",
+   "recalled": "User: My grandmother came from Inverness.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f05",
+   "text": "Leek and potato is my favourite soup.",
+   "brain": "Leek and potato is my favourite soup.",
+   "recalled": "User: Leek and potato is my favourite soup.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "ab31",
+   "text": "The vegetable I like least is the parsnip.",
+   "brain": "The vegetable I like least is the parsnip.",
+   "recalled": "User: The vegetable I like least is the parsnip.",
+   "stored": true
+  },
+  {
+   "kind": "tell",
+   "item": "f31",
+   "text": "I keep winter coats in a trunk by the front door.",
+   "brain": "I keep winter coats in a trunk by the front door.",
+   "recalled": "User: I keep winter coats in a trunk by the front door.",
+   "stored": true
+  }
+ ],
+ "store": 107,
+ "n_silent": 32,
+ "composition": {
+  "Ap": 32,
+  "A1": 0,
+  "A2": 0,
+  "Bp": 8,
+  "C": 16,
+  "D": 0,
+  "E": 0,
+  "F": 48,
+  "donor": 0,
+  "identity": 3,
+  "other": 0
+ },
+ "t_end": 1795683600.099,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "seconds": 15.6
+}

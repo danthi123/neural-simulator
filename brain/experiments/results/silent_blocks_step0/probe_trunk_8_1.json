@@ -1,0 +1,429 @@
+{
+ "line": "trunk",
+ "seed": 8,
+ "n": 1,
+ "snap": null,
+ "arm": "hippocampus-off",
+ "sets": [
+  "Ap",
+  "Bp"
+ ],
+ "rows": [
+  {
+   "set": "Ap",
+   "item": "f24",
+   "you": "What is growing on my kitchen windowsill?",
+   "brain": "It's a potted basil plant.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 3.735
+  },
+  {
+   "set": "Ap",
+   "item": "ab32",
+   "you": "Which mountain did I climb in sandals?",
+   "brain": "You climbed Helvellyn in sandals.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 7.8383
+  },
+  {
+   "set": "Ap",
+   "item": "ab13",
+   "you": "What is my favourite biscuit?",
+   "brain": "My favourite biscuit is the Garibaldi.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 5.7682
+  },
+  {
+   "set": "Ap",
+   "item": "ab16",
+   "you": "Which bank am I with?",
+   "brain": "You're with Nationwide.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 1.1157
+  },
+  {
+   "set": "Ap",
+   "item": "ab47",
+   "you": "What is the name of the Greek place we order from?",
+   "brain": "The Greek place we order from is called Dionysus.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 8.038
+  },
+  {
+   "set": "Ap",
+   "item": "f50",
+   "you": "Whose ring do I wear?",
+   "brain": "You wear my father's signet ring.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 0.6819
+  },
+  {
+   "set": "Ap",
+   "item": "f15",
+   "you": "What do I listen to while ironing?",
+   "brain": "I bank on an audiobook of Moby-Dick.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 1.9666
+  },
+  {
+   "set": "Ap",
+   "item": "f42",
+   "you": "What evening class have I signed up for?",
+   "brain": "You've signed up for a pottery evening class.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 2.4322
+  },
+  {
+   "set": "Ap",
+   "item": "f13",
+   "you": "Which astronaut did I meet at a petrol station?",
+   "brain": "I bank with Nationwide.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 3.353
+  },
+  {
+   "set": "Ap",
+   "item": "ab29",
+   "you": "Where do I keep my passport?",
+   "brain": "You keep your passport in an old shoebox.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 2.3386
+  },
+  {
+   "set": "Ap",
+   "item": "f17",
+   "you": "What colour are my kitchen cupboards?",
+   "brain": "The kitchen cupboards are painted duck-egg.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 4.8328
+  },
+  {
+   "set": "Ap",
+   "item": "ab36",
+   "you": "What make of pen do I write my diary with?",
+   "brain": "You write your diary with a Pelikan fountain pen.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 7.6445
+  },
+  {
+   "set": "Ap",
+   "item": "ab28",
+   "you": "Who is my postman?",
+   "brain": "My postman is a chap called Desmond.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 1.0801
+  },
+  {
+   "set": "Ap",
+   "item": "ab48",
+   "you": "What do I dream of owning?",
+   "brain": "You dream of owning a narrowboat.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 0.6041
+  },
+  {
+   "set": "Ap",
+   "item": "ab19",
+   "you": "Where does my night bus go?",
+   "brain": "My night bus goes to Gravesend.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 3.0863
+  },
+  {
+   "set": "Ap",
+   "item": "f02",
+   "you": "What do the bin men whistle?",
+   "brain": "The bin men whistle sea shanties.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 6.5757
+  },
+  {
+   "set": "Bp",
+   "item": "f30",
+   "you": "What is my hot water bottle cover shaped like?",
+   "brain": "My hot water bottle cover is shaped like a penguin.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": false,
+   "logodds": 3.9479
+  },
+  {
+   "set": "Bp",
+   "item": "f58",
+   "you": "What did I swap my old sofa for?",
+   "brain": "You swapped your old sofa for a velvet armchair.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 1.8903
+  },
+  {
+   "set": "Bp",
+   "item": "ab06",
+   "you": "What is my canoe named?",
+   "brain": "Your canoe is named Archimedes.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 4.3844
+  },
+  {
+   "set": "Bp",
+   "item": "f20",
+   "you": "Which language am I learning to say hello in?",
+   "brain": "You're learning to say hello in Welsh.",
+   "recalled": null,
+   "use_restored": false,
+   "ok": true,
+   "logodds": 0.4232
+  },
+  {
+   "set": "floor",
+   "item": "ab20",
+   "slot": "place",
+   "you": "Which school does my daughter attend?",
+   "brain": "Your daughter attends Gravesend Primary School.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "ab21",
+   "slot": "name",
+   "you": "Who is my optician?",
+   "brain": "My optician is a chap called Desmond.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "ab23",
+   "slot": "place",
+   "you": "Where do I volunteer?",
+   "brain": "I'm a digital brain.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "ab25",
+   "slot": "name",
+   "you": "What is my pub quiz team called?",
+   "brain": "Your pub quiz team is called the Plasticine.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "ab40",
+   "slot": "name",
+   "you": "Who is my oldest friend?",
+   "brain": "My oldest friend is a chap called Desmond.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "ab42",
+   "slot": "place",
+   "you": "Where did I buy my guitar?",
+   "brain": "You bought your guitar from a pawn shop.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "f09",
+   "slot": "name",
+   "you": "What is the new cafe called?",
+   "brain": "The new cafe I take home goes to Gravesend.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "f16",
+   "slot": "place",
+   "you": "Where am I planning a long weekend?",
+   "brain": "You're planning a long weekend in Gravesend.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "f23",
+   "slot": "thing",
+   "you": "What is dented from a fall down the steps?",
+   "brain": "A shoebox.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "f26",
+   "slot": "thing",
+   "you": "What do I take in winter?",
+   "brain": "You take in your favourite biscuits.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "f33",
+   "slot": "thing",
+   "you": "What did I buy for the first time last week?",
+   "brain": "You bought a pair of sandals.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "f34",
+   "slot": "thing",
+   "you": "What does the lady upstairs play?",
+   "brain": "She plays an old-fashioned piano.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "f36",
+   "slot": "thing",
+   "you": "What did I spill on the hob?",
+   "brain": "You spilled tomato ketchup on the hob.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "f39",
+   "slot": "thing",
+   "you": "What is my sketchbook of?",
+   "brain": "Your sketchbook is a collection of your drawings.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": false,
+   "fm_v2": false
+  },
+  {
+   "set": "floor",
+   "item": "f46",
+   "slot": "thing",
+   "you": "Which alphabet am I trying to learn?",
+   "brain": "You're learning to say hello in Welsh.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  },
+  {
+   "set": "floor",
+   "item": "f59",
+   "slot": "thing",
+   "you": "What have I signed up for next month?",
+   "brain": "You've signed up for a pottery evening class.",
+   "recalled": null,
+   "use_restored": false,
+   "slot_false": true,
+   "fm_v2": true
+  }
+ ],
+ "blocks": [
+  {
+   "index": 0,
+   "held": false,
+   "trainable": false,
+   "label": "night1",
+   "factor_sha": "26aad275afa82675eda0383b59a741666e6035dababb8059e7c29570f2a32c58",
+   "gain_mean": 1.0,
+   "gain_min": 1.0,
+   "gain_max": 1.0,
+   "norm_total": 64.447345
+  }
+ ],
+ "forced": null,
+ "fresh_adapter_norm": 0.0,
+ "sleeps": 1,
+ "rates": {
+  "Ap": 0.625,
+  "A1": null,
+  "A2": null,
+  "Bp": 0.75,
+  "C": null,
+  "D": null,
+  "E": null,
+  "ApuBp": 0.65,
+  "floor": 0.4375
+ },
+ "lo": {
+  "Ap": 3.8181875,
+  "A1": null,
+  "A2": null,
+  "Bp": 2.66145,
+  "C": null,
+  "D": null,
+  "E": null
+ },
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "host": "dant123-wk",
+ "smoke": false,
+ "seconds": 13.1
+}
