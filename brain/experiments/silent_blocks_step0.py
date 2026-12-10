@@ -52,6 +52,12 @@ SMOKE_SNAP = 1   # the smoke's night-5 snapshot step (a 4-step night); the launc
 SMOKE: dict = {}
 ARMS = ("T", "X", "F", "N", "X0")
 A_ARMS, E_ARMS = ("T", "X", "F"), ("N", "X0")
+# Block treatment at branch5 and per-arm Brain switches at night 5. The registered values below leave every SSR stage
+# unchanged; brain/experiments/recog_blocks_step0.py (RGR) extends them in its own process.
+RELEASED_ARMS, REMOVED_ARMS = ("T", "N"), ("X", "X0")   # every other arm gets the donor block
+KL_ARMS = ("T", "X")
+NIGHT_KW: dict = {}   # arm -> extra Brain kwargs for its night 5 (none for the SSR arms)
+FOIL_MIN = 0   # SSR: no filter (its plans are registered); RGR: S.N_FOILS (the ab17 defect, SSR Result 12-10)
 TRUNK_READS = {1: ("Ap", "Bp"), 4: ("Ap", "Bp", "C")}
 ORACLE_SETS = ("Ap",)
 EPS = 1e-9
@@ -111,6 +117,12 @@ def make_plan(seed: int, sizes: dict | None = None) -> dict:
     sz = sizes or SIZES
     bank = S._bank()
     ids = sorted(i for i, it in bank.ALL.items() if it.cls in CLASSES and it.telling and not it.dup_of)
+    if FOIL_MIN:   # RGR only (SSR: 0, no filter): drop items with fewer same-slot foils than the log-odds read needs
+        slot_n: dict = {}
+        for it in bank.ALL.values():
+            if it.telling and it.cls in CLASSES:
+                slot_n[it.slot] = slot_n.get(it.slot, 0) + 1
+        ids = [i for i in ids if slot_n[bank.ALL[i].slot] - 1 >= FOIL_MIN]
     rng = random.Random(f"blocks0:{seed}")
     rng.shuffle(ids)
     keys: set = set()
@@ -331,10 +343,10 @@ def _meta(cortex) -> dict:
             "smoke": bool(SMOKE)}
 
 
-def _brain(home, cortex, seed):
+def _brain(home, cortex, seed, **kw):
     from brain.brain import Brain
     return Brain(home, cortex=cortex, sleep_on_restart=False, lock=True, sleep_seed=seed, sleep_steps=_steps(2),
-                 synapse_blocks="night")
+                 synapse_blocks="night", **kw)
 
 
 def _block_brief(rep: list) -> list:
@@ -581,7 +593,7 @@ def night(d, seed, line, n, cortex, snap=None):
 
     def sleep(work):
         S._clock(L.day_start(n) + L.STEP_HOURS * 3600)
-        b = _brain(work, cortex, seed)
+        b = _brain(work, cortex, seed, **NIGHT_KW.get(line, {}))
         sh = _snap_home(d, line, seed, snap) if snap is not None else None
         try:
             assert b.pending(), "a night needs a lived day"
@@ -599,8 +611,10 @@ def night(d, seed, line, n, cortex, snap=None):
             ts = time.time()
             losses = _sleep_instrumented(b, steps, inst)
             rec["sleep_seconds"] = round(time.time() - ts, 1)
+            if b.last_block_recog_record is not None:   # RGR arms only (the key is absent on every SSR record)
+                rec["block_recog"] = b.last_block_recog_record
             p = b.cortex.plastic
-            if line in ("T", "X"):
+            if line in KL_ARMS:
                 rec["kl_heldout"] = measure(b.cortex, [s.float() for s in b.base])["kl"]
             b.save()
             rec.update(steps=len(losses), snap=snap, sleeps=b.meta["sleeps"], sleep_cfg=dict(b.sleep_cfg),
@@ -897,9 +911,9 @@ def branch5(d, seed, cortex):
                 if not p.blocks or p.blocks[0].label != "night1" or not p.blocks[0].held:
                     raise RuntimeError("branch: block 1 must be the held night-1 block")
                 r["block1_sha_before"] = p.blocks[0].factor_sha()
-                if arm in ("T", "N"):
+                if arm in RELEASED_ARMS:
                     p.release_block(0)
-                elif arm in ("X", "X0"):
+                elif arm in REMOVED_ARMS:
                     p.remove_block(0)
                 else:   # F: the donor's block 1, norm-matched per layer and path on B, gains 0, released
                     from brain.plastic_cortex import FACTORS

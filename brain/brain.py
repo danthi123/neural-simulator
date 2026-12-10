@@ -132,6 +132,15 @@ MONITOR_OVERLAP = 0.75   # declared scaffold (reply_monitor): share of a draft's
 SYNAPSE_BLOCK_MODES = (None, "night")
 GAIN_LR = 1e-2
 BLOCK_CAP = 5
+# Recognition-gated reinstatement (switch Brain(block_recog="onset"), default OFF; needs synapse_blocks; SCAFFOLDS.md row
+# "recognition-gated reinstatement"). At sleep onset every frozen block that is neither held nor at full gain scores the
+# night's episodes with its OWN likelihood ratio (mean-token log p with its gains at 1 minus at their current values, read
+# from the birth base); r = the largest score. Its gains are raised to max(g, clip((r - RECOG_THETA) / RECOG_KAPPA, 0, 1)).
+# RECOG_THETA / RECOG_KAPPA: host constants set once on 12-10 before any RGR data (1 nat per token is a large likelihood
+# ratio; full gain at 2), never tuned.
+BLOCK_RECOG_MODES = (None, "onset")
+RECOG_THETA = 1.0
+RECOG_KAPPA = 1.0
 
 
 def _sample_full(logits, temperature: float = 1.0) -> int:
@@ -270,7 +279,7 @@ class Brain:
                  replay_release: str | None = None, sleep_trace: tuple | None = None,
                  uncoupled: str | None = None, sleep_hold: str | None = None, sleep_frame_bind: str | None = None,
                  recollection_boundary: str | None = None, owner_recall: str | None = None,
-                 reply_hold: str | None = None, synapse_blocks: str | None = None):
+                 reply_hold: str | None = None, synapse_blocks: str | None = None, block_recog: str | None = None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -438,6 +447,12 @@ class Brain:
         before replay). Saved in meta.json; a home that slept without it refuses it. Not with sleep_downscale (its budget
         and PlasticCortex.adapter_norm read only the trainable adapters, never a block). sleep_trace's adapter_norm is
         then the night's fresh adapters only.
+        block_recog: (switch, default OFF = None: no code runs) "onset" = recognition-gated reinstatement (declared
+        scaffold, brain/SCAFFOLDS.md): at sleep onset, before replay, each frozen block that is not held and not at full
+        gain reads the night's episodes (f"{e.text}\n\n", the replayed strings) from the birth base with its gains at 1
+        and at their current values; r = the largest mean-token log-prob gain over the episodes; its gains become
+        max(g, clip((r - RECOG_THETA) / RECOG_KAPPA, 0, 1)). No RNG is drawn. Needs synapse_blocks. Record in
+        last_block_recog_record.
         recall_skip_permanent: (switch, default OFF = False) a heard turn's recall never fetches a permanent episode (own
         name, friends' names): their indices go to recall's existing `exclude`, as the self-belief's do. Declared routing
         scaffold (SCAFFOLDS.md): stands in for a missing self/other tag in the store; under S_all the permanent self-name
@@ -521,6 +536,12 @@ class Brain:
         if synapse_blocks not in SYNAPSE_BLOCK_MODES:
             raise ValueError(f"synapse_blocks must be None or 'night', not {synapse_blocks!r}")
         self.synapse_blocks = self._synapse_blocks_arg = synapse_blocks
+        if block_recog not in BLOCK_RECOG_MODES:
+            raise ValueError(f"block_recog must be None or 'onset', not {block_recog!r}")
+        if block_recog is not None and synapse_blocks is None:
+            raise ValueError("block_recog needs synapse_blocks (it reinstates frozen blocks)")
+        self.block_recog = block_recog
+        self.last_block_recog_record = None
         if synapse_blocks is not None and self.sleep_downscale is not None:
             raise ValueError("synapse_blocks and sleep_downscale are separate conditions: the budget reads only the "
                              "trainable adapters, so frozen blocks would escape it")
@@ -1180,6 +1201,7 @@ class Brain:
         (brain/sleep.py: interleaved with ordinary text under the KL guard). Returns the per-step losses."""
         self.last_hold_record = None   # MSH: never carry a previous night's record (review 12-03)
         self.last_reply_hold_record = None
+        self.last_block_recog_record = None
         if not self.hippocampus.episodes:
             return []
         plastic = self._plastic()
@@ -1192,6 +1214,8 @@ class Brain:
         # replay what the hippocampus encoded (speaker line as read at storage time)
         night_eps = self._night_episodes()
         n_steps = steps or self.sleep_cfg["steps"]
+        if self.block_recog is not None:   # RGR: before replay and before any RNG fork (it draws none)
+            self.last_block_recog_record = self._recognise_blocks(plastic, night_eps)
         if self.replay_release is not None:
             night_eps, n_steps = self._release(plastic, night_eps, n_steps)
         if self._replay_priority is None:
@@ -1310,6 +1334,62 @@ class Brain:
         self._adapters_dirty = True
         self.cortex.refresh()
         return losses
+
+    def _recognise_blocks(self, plastic, night_eps) -> dict:
+        """Recognition-gated reinstatement (Brain(block_recog="onset")): see the switch's docstring."""
+        texts = [f"{e.text}\n\n" for e in night_eps]
+        rec = {"theta": RECOG_THETA, "kappa": RECOG_KAPPA, "n_texts": len(texts), "blocks": []}
+        if not texts:
+            return rec
+        dt = plastic.z["emb.weight"].dtype
+        base = [s.to(dt) for s in self.base]
+        ids_of = [plastic.cortex.pipe.encode(t) for t in texts]
+
+        def lps():
+            out = []
+            with torch.no_grad():
+                for ids in ids_of:
+                    lp = F.log_softmax(plastic(ids, [x.clone() for x in base])[0].float(), -1)
+                    tgt = torch.tensor(ids[1:], device=lp.device)[:, None]
+                    out.append(lp[:-1].gather(1, tgt)[:, 0])
+            return out
+
+        was = plastic.enabled
+        plastic.enabled = True
+        try:
+            for k, blk in enumerate(plastic.blocks):
+                gs = blk.gains()
+                g_before = float(torch.cat([g.detach().flatten() for g in gs]).mean())
+                if blk.held or all(bool((g >= 1.0).all()) for g in gs):
+                    rec["blocks"].append({"k": k, "label": blk.label, "held": blk.held, "skipped": True,
+                                          "g_mean": g_before})
+                    continue
+                saved = [g.detach().clone() for g in gs]
+                cur = lps()
+                with torch.no_grad():
+                    for g in gs:
+                        g.fill_(1.0)
+                one = lps()
+                with torch.no_grad():
+                    for g, v in zip(gs, saved):
+                        g.copy_(v)
+                scores = [float((a - b).mean()) for a, b in zip(one, cur)]
+                i = max(range(len(scores)), key=lambda j: scores[j])
+                r = scores[i]
+                target = min(max((r - RECOG_THETA) / RECOG_KAPPA, 0.0), 1.0)
+                with torch.no_grad():
+                    for g in gs:
+                        g.clamp_(min=target)
+                rec["blocks"].append({"k": k, "label": blk.label, "held": False, "skipped": False, "r_max": round(r, 4),
+                                      "argmax_text": texts[i][:120], "n_above_theta": sum(x > RECOG_THETA for x in scores),
+                                      "target": round(target, 4), "g_mean_before": g_before,
+                                      "g_mean_after": float(torch.cat([g.detach().flatten() for g in gs]).mean()),
+                                      "scores": [round(x, 4) for x in scores]})
+        finally:
+            plastic.enabled = was
+        self._adapters_dirty = True
+        self.cortex.refresh()
+        return rec
 
     def _hold_meter(self, night_eps) -> list:
         """MSH meter texts: (prefix, continuation) pairs. Prefix = a heard user turn of the night (non-permanent episodes that
