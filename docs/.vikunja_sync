@@ -581,3 +581,4 @@ Board #279 append: UCD design, smokes (free/foreign lesions self-zero), UCD-alon
 ## 2026-12-10  RGR dev read + registered run launched (task 286 append)
 ## 2026-12-10  RGR registered KILL (K2 s9) landed; RGR lines pass; next UGE-CR (task 286 append)
 ## 2026-12-10  UGE-CR registered + launched (task 286 append)
+## 2026-12-10  UGE-CR registered STOP landed (task 286 append)
