@@ -503,9 +503,11 @@ class Brain:
         all-blocks-0 pass per cue shared across blocks), max rho >= RFG_RHO_STAR: gains = 1 (binary, no kappa) and
         released if any was below 1; else decay. The record (last_block_recog_record, "gate": "rf") holds every pair, each
         block's decision, m_k, the fetch-only and rho-only counterfactual decisions and assertion-style VOID flags; the
-        night's freeze adds its "rfg_freeze" entry. No RNG is drawn. Saved in meta.json; a home that slept without it
-        refuses it; a home saved with it adopts it on open. Episode.blocks / .cues are saved with the episode scalars only
-        under the switch.
+        night's freeze adds its "rfg_freeze" entry. m_k and the index are keyed by block position and m_k carries the
+        block's label and its exact indexed episodes: a label that is not the block now at k is a VOID and that block
+        only decays (remove a block with Brain.rfg_remove_block, which renumbers both). No RNG is drawn. Saved in
+        meta.json; a home that slept without it refuses it; a home saved with it adopts it on open. Episode.blocks / .cues
+        are saved with the episode scalars only under the switch.
         recall_skip_permanent: (switch, default OFF = False) a heard turn's recall never fetches a permanent episode (own
         name, friends' names): their indices go to recall's existing `exclude`, as the self-belief's do. Declared routing
         scaffold (SCAFFOLDS.md): stands in for a missing self/other tag in the store; under S_all the permanent self-name
@@ -1171,14 +1173,15 @@ class Brain:
         inq, self.inquiry = self.inquiry, None          # the lesson itself is heard without the gate
         n_before = len(self.hippocampus.episodes)
         # hearing the lesson must leave the stored memories as they were (a recall would count as a use)
-        was = [(e.strength, e.uses, e.last_used) for e in self.hippocampus.episodes]
+        was = [(e.strength, e.uses, e.last_used, len(e.cues)) for e in self.hippocampus.episodes]
         try:
             spontaneous, _ = self.hear(telling)
         finally:
             self.inquiry = inq
         del self.hippocampus.episodes[n_before:]
-        for e, (st_, us, lu) in zip(self.hippocampus.episodes, was):
+        for e, (st_, us, lu, nc) in zip(self.hippocampus.episodes, was):
             e.strength, e.uses, e.last_used = st_, us, lu
+            del e.cues[nc:]   # RFG: the lesson's recall leaves no cue (empty without the switch)
         _, self.state = self.cortex.read(f"User: {telling}\n\nAssistant: {guided_reply}\n\n", before)
         ep = self.hippocampus.store(self.cortex, self.base, f"{telling}\n\nAssistant: {guided_reply}", speaker="User")
         self.hippocampus.episodes.pop()                  # it lives outside the ordinary list (inquiry_episode)
@@ -1625,6 +1628,20 @@ class Brain:
         ep.cues.append(f"User: {text}")
         info["rfg_cue"] = j
 
+    def rfg_remove_block(self, k: int):
+        """Remove frozen block k (the Step-0 X arm) keeping RFG's position-keyed state consistent: k leaves every
+        episode's index, later positions shift down by one in the index and in meta["block_gate_m"] (entries keep their
+        own label, m, n and episodes). Without the switch it is plastic.remove_block(k). No RNG."""
+        plastic = self.cortex.plastic
+        plastic.remove_block(k)
+        if self.block_gate is not None:
+            for e in self.hippocampus.episodes:
+                e.blocks[:] = [j - (j > k) for j in e.blocks if j != k]
+            tab = self.meta.get("block_gate_m", {})
+            self.meta["block_gate_m"] = {str(int(j) - (int(j) > k)): v for j, v in tab.items() if int(j) != k}
+        self._adapters_dirty = True
+        self.cortex.refresh()
+
     def _rfg_ell(self, plastic, ks, texts) -> dict:
         """{k: [ell_k(x) per text]}: block k ALONE (gain 1, every other block 0, held flags lifted for the read) minus
         every block at 0, per token L_t, weighted by the birth base's surprisal s_t = -log p_birth(x_t):
@@ -1684,7 +1701,7 @@ class Brain:
         tab = self.meta.setdefault("block_gate_m", {})
         overwritten = str(k) in tab
         label = plastic.blocks[k].label
-        tab[str(k)] = {"m": m, "n": len(idx), "label": label}
+        tab[str(k)] = {"m": m, "n": len(idx), "label": label, "eps": list(idx)}   # eps: the exact index, checked at onset
         indexed = [i for i, e in enumerate(eps) if k in e.blocks]
         void = {"index_not_in_replay": sorted(set(indexed) ^ set(idx)),
                 "permanent_indexed": [i for i, e in enumerate(eps) if e.permanent and e.blocks],
@@ -1707,7 +1724,10 @@ class Brain:
         def m_of(k):
             ent = tab.get(str(k))
             return None if ent is None else ent.get("m")
-        m_ok = {k: m_of(k) is not None and m_of(k) >= theta for k in range(n_blocks)}
+        # m_k and the index are keyed by block position: a block whose stored label is not the block now at k (a plain
+        # plastic.remove_block shifts later blocks; use rfg_remove_block) is never raised on another block's m_k
+        mislabel = [k for k in range(n_blocks) if str(k) in tab and tab[str(k)].get("label") != plastic.blocks[k].label]
+        m_ok = {k: m_of(k) is not None and m_of(k) >= theta and k not in mislabel for k in range(n_blocks)}
         cued = [(i, e) for i, e in enumerate(eps) if e.cues]
         cue_texts = list(dict.fromkeys(c for i, e in cued if not e.permanent for c in e.cues))
         rec = {"mode": "use", "gate": "rf", "theta": theta, "rho_star": rho_star, "half_life_days": GAIN_HALF_LIFE_DAYS,
@@ -1715,13 +1735,16 @@ class Brain:
                "gains": bool(self._decay_gains), "m": {str(k): m_of(k) for k in range(n_blocks)},
                "cues": [{"ep": i, "cues": list(e.cues), "used": e.last_used > last, "permanent": e.permanent,
                          "blocks": list(e.blocks)} for i, e in cued],
-               "n_cues": len(cue_texts), "pairs": [], "blocks": []}
-        # assertion-style VOID flags (design section 5): the index against each freeze's replay-list count, permanent
-        # episodes indexed or cued, a pair on a block outside its episode's index, a block with no stored m_k
-        cnt = {k: sum(k in e.blocks for e in eps) for k in range(n_blocks)}
-        stale = {k for k in range(n_blocks) if str(k) in tab and cnt[k] != tab[str(k)].get("n")}
+               "n_cues": len(cue_texts), "pairs": [], "blocks": [], "decisions": None}
+        # assertion-style VOID flags (design section 5): the index against each freeze's exact replay-list episodes, an
+        # m_k whose label is not the block at its position or with no block, permanent episodes indexed or cued, a pair
+        # on a block outside its episode's index (guaranteed empty by construction: a self-check), a block with no m_k
+        have = {k: [i for i, e in enumerate(eps) if k in e.blocks] for k in range(n_blocks)}
+        stale = {k for k in range(n_blocks) if str(k) in tab and (len(have[k]) != tab[str(k)].get("n") or (
+            "eps" in tab[str(k)] and have[k] != sorted(tab[str(k)]["eps"])))}   # the exact episodes, not only the count
         stray = {k for e in eps for k in e.blocks if not 0 <= k < n_blocks or str(k) not in tab}
-        void = {"index_not_in_replay": sorted(stale | stray),
+        void = {"index_not_in_replay": sorted(stale | stray), "m_label_mismatch": mislabel,
+                "m_orphan": sorted(j for j in tab if not (j.isdigit() and int(j) < n_blocks)),
                 "permanent_indexed": [i for i, e in enumerate(eps) if e.permanent and e.blocks],
                 "permanent_cued": [i for i, e in enumerate(eps) if e.permanent and e.cues],
                 "pair_outside_index": [], "missing_m": [k for k in range(n_blocks) if str(k) not in tab]}
@@ -1753,7 +1776,8 @@ class Brain:
                 r = [rho[k][c] for c, _ in pk] if k in rho else []
                 rmax = max(r) if r else None
                 if not m_ok[k]:
-                    reason = "missing_m" if str(k) not in tab else "unrecognisable"
+                    reason = "missing_m" if str(k) not in tab else "m_label_mismatch" if k in mislabel else \
+                        "unrecognisable"
                 elif not pk:
                     reason = "no_pairs"
                 else:

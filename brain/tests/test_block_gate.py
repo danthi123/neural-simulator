@@ -358,6 +358,85 @@ def test_void_flags(tmp_path, cortex01):
     b.release()
 
 
+def test_void_index_exact_not_only_count_and_gains_off_record(tmp_path, cortex01):
+    """Review fix (ccd818f02): an index entry moved to another episode keeps the count; the onset check compares the
+    exact indexed episodes stored with m_k. The gains-off record still carries a decisions key."""
+    b, ck, _ = _life(tmp_path, cortex01, steps=3)
+    p = b.cortex.plastic
+    eps = b.hippocampus.episodes
+    assert b.meta["block_gate_m"]["0"]["eps"] == sorted(_idx(b, t)[0] for t in TELL)
+    src, dst = _idx(b, TELL[1])[0], _idx(b, NEW)[0]
+    eps[src].blocks.remove(0)
+    eps[dst].blocks.append(0)   # same count (3), another episode
+    b._decay_gains = False
+    r = b._express_blocks(p, b._night_episodes(), b.meta["last_sleep"] + DAY)
+    assert r["void_any"] and r["void"]["index_not_in_replay"] == [0] and r["decisions"] is None
+    eps[dst].blocks.remove(0)
+    eps[src].blocks.append(0)
+    r = b._express_blocks(p, b._night_episodes(), b.meta["last_sleep"] + DAY)
+    assert not r["void_any"]
+    b.release()
+
+
+def test_block_removal_plain_is_void_rfg_remove_block_renumbers(tmp_path, cortex01, monkeypatch):
+    """Review fix (ccd818f02): m_k and the index are keyed by block position. A block whose stored label is not the
+    block at k (FR-style relabel, or a plain remove_block shift) is a VOID and only decays; rfg_remove_block (X arm)
+    renumbers the index and m_k so the onset is clean."""
+    b, ck, _ = _life(tmp_path, cortex01, steps=3)
+    p = b.cortex.plastic
+    eps = b.hippocampus.episodes
+    ck.to(T0 + DAY + 14 * 3600)
+    b.sleep()   # block 1 (night2)
+    assert [bl.label for bl in p.blocks] == ["night1", "night2"]
+    tab = b.meta["block_gate_m"]
+    one = dict(tab["1"])
+    on1 = [i for i, e in enumerate(eps) if 1 in e.blocks]
+    assert on1 and one["eps"] == on1
+    # a relabelled block at slot 0: VOID, never raised (m_0 would pass the guard and the pairs exist)
+    monkeypatch.setattr(BRAIN, "RECOG_THETA", -1e6)
+    i0 = _idx(b, TELL[0])[0]
+    eps[i0].cues.append(f"User: {TELL[0]}")
+    eps[i0].last_used = b.meta["last_sleep"] + 1.0
+    p.blocks[0].label = "donor"
+    r = b._express_blocks(p, b._night_episodes(), b.meta["last_sleep"] + DAY)
+    blk = r["blocks"][0]
+    assert r["void"]["m_label_mismatch"] == [0] and r["void_any"]
+    assert blk["reason"] == "m_label_mismatch" and blk["branch"] == "decay" and not blk["fetch_only_raise"]
+    assert 0 not in r["decisions"]["rfg"]
+    p.blocks[0].label = "night1"
+    # the X arm through rfg_remove_block: block 0 leaves, block 1 becomes 0 with its own m, label and episodes
+    b.rfg_remove_block(0)
+    assert [bl.label for bl in p.blocks] == ["night2"]
+    assert b.meta["block_gate_m"] == {"0": one}
+    assert [i for i, e in enumerate(eps) if e.blocks] == on1 and all(e.blocks == [0] for e in eps if e.blocks)
+    b._decay_gains = False
+    r = b._express_blocks(p, b._night_episodes(), b.meta["last_sleep"] + DAY)
+    assert not r["void_any"], r["void"]
+    # a plain remove_block (no renumbering): stray index entries and an orphaned m_k, flagged
+    p.remove_block(0)
+    r = b._express_blocks(p, b._night_episodes(), b.meta["last_sleep"] + DAY)
+    assert r["void"]["m_orphan"] == ["0"] and r["void"]["index_not_in_replay"] == [0] and r["void_any"]
+    b.release()
+
+
+def test_live_inquiry_leaves_no_cue(tmp_path, cortex01):
+    """Review nit (ccd818f02): the inquiry lesson's own recall leaves no cue under the switch."""
+    b, ck, _ = _life(tmp_path, cortex01, steps=3)
+    eps = b.hippocampus.episodes
+    want = [list(e.cues) for e in eps]
+    seen = {}
+    real = b._record_cue
+
+    def spy(ep, text, info):
+        real(ep, text, info)
+        seen["cue"] = info.get("rfg_cue")
+    b._record_cue = spy
+    b.live_inquiry(TELL[1], "What does that mean?")
+    assert seen.get("cue") == _idx(b, TELL[1])[0]   # the lesson did fetch a stored episode (a cue was written)
+    assert [list(e.cues) for e in eps] == want
+    b.release()
+
+
 # ---------------------------------------------------------------- persistence and refusals
 def test_persistence_round_trip(tmp_path, cortex01):
     b, ck, _ = _life(tmp_path, cortex01, steps=3)
