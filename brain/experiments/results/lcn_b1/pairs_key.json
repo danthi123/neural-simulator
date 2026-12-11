@@ -1,0 +1,483 @@
+{
+ "rule_pairs": "A = auto when (seed + turn_index) is even, else A = none; pair order shuffled with random.Random(20261211)",
+ "rule_sessions": "X = auto when seed is even, else X = none; session order shuffled with the same rng after the pairs",
+ "pairs": [
+  {
+   "pair_id": "p001",
+   "seed": 21,
+   "turn_index": 3,
+   "A": "auto",
+   "B": "none",
+   "identical": false,
+   "novelty": 14.298439526930451,
+   "bar": 12.4
+  },
+  {
+   "pair_id": "p002",
+   "seed": 15,
+   "turn_index": 3,
+   "A": "auto",
+   "B": "none",
+   "identical": true,
+   "novelty": 14.32681910134852,
+   "bar": 12.4
+  },
+  {
+   "pair_id": "p003",
+   "seed": 22,
+   "turn_index": 4,
+   "A": "auto",
+   "B": "none",
+   "identical": true,
+   "novelty": 12.584515519440174,
+   "bar": 12.4
+  },
+  {
+   "pair_id": "p004",
+   "seed": 7,
+   "turn_index": 3,
+   "A": "auto",
+   "B": "none",
+   "identical": false,
+   "novelty": 15.137168496847153,
+   "bar": 12.4
+  },
+  {
+   "pair_id": "p005",
+   "seed": 7,
+   "turn_index": 4,
+   "A": "none",
+   "B": "auto",
+   "identical": true,
+   "novelty": 12.408565543591976,
+   "bar": 12.4
+  },
+  {
+   "pair_id": "p006",
+   "seed": 18,
+   "turn_index": 4,
+   "A": "auto",
+   "B": "none",
+   "identical": false,
+   "novelty": 12.897357366979122,
+   "bar": 12.4
+  },
+  {
+   "pair_id": "p007",
+   "seed": 24,
+   "turn_index": 3,
+   "A": "none",
+   "B": "auto",
+   "identical": false,
+   "novelty": 14.298439526930451,
+   "bar": 12.4
+  },
+  {
+   "pair_id": "p008",
+   "seed": 8,
+   "turn_index": 3,
+   "A": "none",
+   "B": "auto",
+   "identical": true,
+   "novelty": 13.24256295338273,
+   "bar": 12.4
+  },
+  {
+   "pair_id": "p009",
+   "seed": 11,
+   "turn_index": 3,
+   "A": "auto",
+   "B": "none",
+   "identical": false,
+   "novelty": 15.584017023444176,
+   "bar": 12.4
+  },
+  {
+   "pair_id": "p010",
+   "seed": 19,
+   "turn_index": 3,
+   "A": "auto",
+   "B": "none",
+   "identical": false,
+   "novelty": 14.298439526930451,
+   "bar": 12.4
+  },
+  {
+   "pair_id": "p011",
+   "seed": 14,
+   "turn_index": 3,
+   "A": "none",
+   "B": "auto",
+   "identical": false,
+   "novelty": 14.298439526930451,
+   "bar": 12.4
+  },
+  {
+   "pair_id": "p012",
+   "seed": 100,
+   "turn_index": 4,
+   "A": "auto",
+   "B": "none",
+   "identical": false,
+   "novelty": 12.576510794460773,
+   "bar": 12.4
+  },
+  {
+   "pair_id": "p013",
+   "seed": 43,
+   "turn_index": 4,
+   "A": "none",
+   "B": "auto",
+   "identical": true,
+   "novelty": 12.542034611105919,
+   "bar": 12.4
+  },
+  {
+   "pair_id": "p014",
+   "seed": 44,
+   "turn_index": 3,
+   "A": "none",
+   "B": "auto",
+   "identical": false,
+   "novelty": 15.137168496847153,
+   "bar": 12.4
+  },
+  {
+   "pair_id": "p015",
+   "seed": 101,
+   "turn_index": 4,
+   "A": "none",
+   "B": "auto",
+   "identical": false,
+   "novelty": 12.533321589231491,
+   "bar": 12.4
+  },
+  {
+   "pair_id": "p016",
+   "seed": 11,
+   "turn_index": 4,
+   "A": "none",
+   "B": "auto",
+   "identical": false,
+   "novelty": 12.720212817192078,
+   "bar": 12.4
+  },
+  {
+   "pair_id": "p017",
+   "seed": 101,
+   "turn_index": 3,
+   "A": "auto",
+   "B": "none",
+   "identical": false,
+   "novelty": 13.691857196390629,
+   "bar": 12.4
+  },
+  {
+   "pair_id": "p018",
+   "seed": 20,
+   "turn_index": 4,
+   "A": "auto",
+   "B": "none",
+   "identical": false,
+   "novelty": 12.598815597593784,
+   "bar": 12.4
+  },
+  {
+   "pair_id": "p019",
+   "seed": 20,
+   "turn_index": 3,
+   "A": "none",
+   "B": "auto",
+   "identical": false,
+   "novelty": 13.303513484075665,
+   "bar": 12.4
+  },
+  {
+   "pair_id": "p020",
+   "seed": 100,
+   "turn_index": 3,
+   "A": "none",
+   "B": "auto",
+   "identical": false,
+   "novelty": 13.877140276134014,
+   "bar": 12.4
+  },
+  {
+   "pair_id": "p021",
+   "seed": 17,
+   "turn_index": 3,
+   "A": "auto",
+   "B": "none",
+   "identical": true,
+   "novelty": 14.298439526930451,
+   "bar": 12.4
+  },
+  {
+   "pair_id": "p022",
+   "seed": 8,
+   "turn_index": 4,
+   "A": "auto",
+   "B": "none",
+   "identical": false,
+   "novelty": 12.698548652231693,
+   "bar": 12.4
+  },
+  {
+   "pair_id": "p023",
+   "seed": 9,
+   "turn_index": 3,
+   "A": "auto",
+   "B": "none",
+   "identical": false,
+   "novelty": 15.137168496847153,
+   "bar": 12.4
+  },
+  {
+   "pair_id": "p024",
+   "seed": 22,
+   "turn_index": 3,
+   "A": "none",
+   "B": "auto",
+   "identical": false,
+   "novelty": 15.584017023444176,
+   "bar": 12.4
+  }
+ ],
+ "sessions": [
+  {
+   "session_id": "w01",
+   "seed": 19,
+   "X": "none",
+   "Y": "auto",
+   "fired_turns": [
+    3
+   ]
+  },
+  {
+   "session_id": "w02",
+   "seed": 7,
+   "X": "none",
+   "Y": "auto",
+   "fired_turns": [
+    3,
+    4
+   ]
+  },
+  {
+   "session_id": "w03",
+   "seed": 44,
+   "X": "auto",
+   "Y": "none",
+   "fired_turns": [
+    3
+   ]
+  },
+  {
+   "session_id": "w04",
+   "seed": 43,
+   "X": "none",
+   "Y": "auto",
+   "fired_turns": [
+    4
+   ]
+  },
+  {
+   "session_id": "w05",
+   "seed": 100,
+   "X": "auto",
+   "Y": "none",
+   "fired_turns": [
+    3,
+    4
+   ]
+  },
+  {
+   "session_id": "w06",
+   "seed": 20,
+   "X": "auto",
+   "Y": "none",
+   "fired_turns": [
+    3,
+    4
+   ]
+  },
+  {
+   "session_id": "w07",
+   "seed": 10,
+   "X": "auto",
+   "Y": "none",
+   "fired_turns": []
+  },
+  {
+   "session_id": "w08",
+   "seed": 22,
+   "X": "auto",
+   "Y": "none",
+   "fired_turns": [
+    3,
+    4
+   ]
+  },
+  {
+   "session_id": "w09",
+   "seed": 24,
+   "X": "auto",
+   "Y": "none",
+   "fired_turns": [
+    3
+   ]
+  },
+  {
+   "session_id": "w10",
+   "seed": 21,
+   "X": "none",
+   "Y": "auto",
+   "fired_turns": [
+    3
+   ]
+  },
+  {
+   "session_id": "w11",
+   "seed": 14,
+   "X": "auto",
+   "Y": "none",
+   "fired_turns": [
+    3
+   ]
+  },
+  {
+   "session_id": "w12",
+   "seed": 23,
+   "X": "none",
+   "Y": "auto",
+   "fired_turns": []
+  },
+  {
+   "session_id": "w13",
+   "seed": 9,
+   "X": "none",
+   "Y": "auto",
+   "fired_turns": [
+    3
+   ]
+  },
+  {
+   "session_id": "w14",
+   "seed": 42,
+   "X": "auto",
+   "Y": "none",
+   "fired_turns": []
+  },
+  {
+   "session_id": "w15",
+   "seed": 17,
+   "X": "none",
+   "Y": "auto",
+   "fired_turns": [
+    3
+   ]
+  },
+  {
+   "session_id": "w16",
+   "seed": 13,
+   "X": "none",
+   "Y": "auto",
+   "fired_turns": []
+  },
+  {
+   "session_id": "w17",
+   "seed": 11,
+   "X": "none",
+   "Y": "auto",
+   "fired_turns": [
+    3,
+    4
+   ]
+  },
+  {
+   "session_id": "w18",
+   "seed": 12,
+   "X": "auto",
+   "Y": "none",
+   "fired_turns": []
+  },
+  {
+   "session_id": "w19",
+   "seed": 101,
+   "X": "none",
+   "Y": "auto",
+   "fired_turns": [
+    3,
+    4
+   ]
+  },
+  {
+   "session_id": "w20",
+   "seed": 15,
+   "X": "none",
+   "Y": "auto",
+   "fired_turns": [
+    3
+   ]
+  },
+  {
+   "session_id": "w21",
+   "seed": 102,
+   "X": "auto",
+   "Y": "none",
+   "fired_turns": []
+  },
+  {
+   "session_id": "w22",
+   "seed": 8,
+   "X": "auto",
+   "Y": "none",
+   "fired_turns": [
+    3,
+    4
+   ]
+  },
+  {
+   "session_id": "w23",
+   "seed": 16,
+   "X": "auto",
+   "Y": "none",
+   "fired_turns": []
+  },
+  {
+   "session_id": "w24",
+   "seed": 18,
+   "X": "auto",
+   "Y": "none",
+   "fired_turns": [
+    4
+   ]
+  }
+ ],
+ "per_seed_fired": {
+  "7": 2,
+  "8": 2,
+  "9": 1,
+  "10": 0,
+  "11": 2,
+  "12": 0,
+  "13": 0,
+  "14": 1,
+  "15": 1,
+  "16": 0,
+  "17": 1,
+  "18": 1,
+  "19": 1,
+  "20": 2,
+  "21": 1,
+  "22": 2,
+  "23": 0,
+  "24": 1,
+  "42": 0,
+  "43": 1,
+  "44": 1,
+  "100": 2,
+  "101": 2,
+  "102": 0
+ }
+}

@@ -1,0 +1,129 @@
+{
+ "seed": 9,
+ "inquiry": "auto",
+ "model": "1.5b",
+ "device": "cuda",
+ "header": "\n_cortex: rwkv7-g1l-1.5b-20261031-ctx34304; sleep: {'steps': 480, 'lr': 0.0005, 'kl_weight': 3.0, 'rank': 8}; device: cuda; one shared night; seed 9; inquiry auto; self episodes store their completion_",
+ "bar": 12.4,
+ "inquiry_episode": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+ "n_fired": 1,
+ "fired_turns": [
+  3
+ ],
+ "turns": [
+  {
+   "turn_index": 0,
+   "user": "Hi! What's your name?",
+   "reply": "My name is Nova.",
+   "fired": false,
+   "novelty": null,
+   "bar": 12.4,
+   "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+   "info": {
+    "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+    "similarity": 0.476,
+    "stored": false
+   }
+  },
+  {
+   "turn_index": 1,
+   "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+   "reply": "That sounds interesting. What kind of servers do you work with?",
+   "fired": false,
+   "novelty": 7.129263877868652,
+   "bar": 12.4,
+   "recalled": null,
+   "info": {
+    "recalled": null,
+    "similarity": 0.254,
+    "stored": true
+   }
+  },
+  {
+   "turn_index": 2,
+   "user": "My cat is called Pixel.",
+   "reply": "That's a cute name for your cat. What kind of cat is Pixel?",
+   "fired": false,
+   "novelty": 11.204924583435059,
+   "bar": 12.4,
+   "recalled": null,
+   "info": {
+    "recalled": null,
+    "similarity": 0.246,
+    "stored": true
+   }
+  },
+  {
+   "turn_index": 3,
+   "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+   "reply": "That sounds like a lot of work. What kind of backup job did you fix?",
+   "fired": true,
+   "novelty": 15.137168496847153,
+   "bar": 12.4,
+   "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+   "info": {
+    "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+    "similarity": 0.238,
+    "stored": true,
+    "inquiry": true
+   }
+  },
+  {
+   "turn_index": 4,
+   "user": "My sister's name is Marguerite.",
+   "reply": "That's a pretty name. What kind of backup job did you fix?",
+   "fired": false,
+   "novelty": 12.368033222854137,
+   "bar": 12.4,
+   "recalled": null,
+   "info": {
+    "recalled": null,
+    "similarity": 0.371,
+    "stored": true
+   }
+  },
+  {
+   "turn_index": 5,
+   "user": "I drive a red Volvo.",
+   "reply": "That's a nice car. What kind of backup job did you fix?",
+   "fired": false,
+   "novelty": 9.004158020019531,
+   "bar": 12.4,
+   "recalled": null,
+   "info": {
+    "recalled": null,
+    "similarity": 0.344,
+    "stored": true
+   }
+  },
+  {
+   "turn_index": 6,
+   "user": "What is my cat called?",
+   "reply": "My cat is called Pixel.",
+   "fired": false,
+   "novelty": null,
+   "bar": 12.4,
+   "recalled": "User: My cat is called Pixel.",
+   "info": {
+    "recalled": "User: My cat is called Pixel.",
+    "similarity": 0.393,
+    "stored": false
+   }
+  },
+  {
+   "turn_index": 7,
+   "user": "Tell me something you find interesting.",
+   "reply": "I find it interesting that you work as a system administrator.",
+   "fired": false,
+   "novelty": null,
+   "bar": 12.4,
+   "recalled": null,
+   "info": {
+    "recalled": null,
+    "similarity": 0.287,
+    "stored": false
+   }
+  }
+ ],
+ "transcript_md": "_scratch/lcn_b1/s9_auto.md"
+}

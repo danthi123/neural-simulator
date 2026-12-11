@@ -1,0 +1,389 @@
+{
+ "note": "Blind read set for the LCN B1 premise check. Each pair: one user turn in a conversation, the two previous exchanges, and two candidate replies A and B to that user turn. Say which reply is better as a conversational reply, or tie.",
+ "pairs": [
+  {
+   "pair_id": "p001",
+   "context": [
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name for your cat."
+    }
+   ],
+   "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+   "reply_A": "That sounds like a lot of work. Did you fix it?",
+   "reply_B": "That sounds like a lot of work. Did you fix it successfully?"
+  },
+  {
+   "pair_id": "p002",
+   "context": [
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "Oh, I see. Pixel is a cute name for a cat."
+    }
+   ],
+   "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+   "reply_A": "That sounds like a challenging task. Did you manage to fix it?",
+   "reply_B": "That sounds like a challenging task. Did you manage to fix it?"
+  },
+  {
+   "pair_id": "p003",
+   "context": [
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "Oh, I see. That's a cute name for a cat."
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work. How did you fix the backup job?"
+    }
+   ],
+   "user": "My sister's name is Marguerite.",
+   "reply_A": "Oh, I see. That's a pretty name.",
+   "reply_B": "Oh, I see. That's a pretty name."
+  },
+  {
+   "pair_id": "p004",
+   "context": [
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name for your cat. What kind of cat is Pixel?"
+    }
+   ],
+   "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+   "reply_A": "Oh, I see. What kind of backup job did you fix?",
+   "reply_B": "That sounds like a lot of work. What kind of backup job was it?"
+  },
+  {
+   "pair_id": "p005",
+   "context": [
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name for your cat. What kind of cat is Pixel?"
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "Oh, I see. What kind of backup job did you fix?"
+    }
+   ],
+   "user": "My sister's name is Marguerite.",
+   "reply_A": "That's a pretty name. What kind of job did you fix?",
+   "reply_B": "That's a pretty name. What kind of job did you fix?"
+  },
+  {
+   "pair_id": "p006",
+   "context": [
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "Oh, I like cats! Do you have any pets?"
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work! I'm not sure what that means, but I've heard of backups. Are they like copies of your files?"
+    }
+   ],
+   "user": "My sister's name is Marguerite.",
+   "reply_A": "Oh, I like names! What's your favorite color?",
+   "reply_B": "That's a pretty name! I like it. Do you have any siblings?"
+  },
+  {
+   "pair_id": "p007",
+   "context": [
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name for your cat."
+    }
+   ],
+   "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+   "reply_A": "That sounds like a challenging task. How did you fix it?",
+   "reply_B": "That sounds like a challenging task. Did you fix it?"
+  },
+  {
+   "pair_id": "p008",
+   "context": [
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting! I'm not very familiar with Linux, but I've heard it's a powerful operating system."
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "Oh, I see. That's a cute name for a cat!"
+    }
+   ],
+   "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+   "reply_A": "That sounds like a lot of work! Did you have to use any special tools or software?",
+   "reply_B": "That sounds like a lot of work! Did you have to use any special tools or software?"
+  },
+  {
+   "pair_id": "p009",
+   "context": [
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "Oh, I see. That's a cute name for a cat."
+    }
+   ],
+   "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+   "reply_A": "That sounds like a lot of work. Did you have to do anything special to fix the backup job?",
+   "reply_B": "That sounds like a challenging task. How did you fix it?"
+  },
+  {
+   "pair_id": "p010",
+   "context": [
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name for your cat."
+    }
+   ],
+   "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+   "reply_A": "That sounds like a lot of work. Did you fix it?",
+   "reply_B": "That sounds like a lot of work. Did you fix it successfully?"
+  },
+  {
+   "pair_id": "p011",
+   "context": [
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name for your cat."
+    }
+   ],
+   "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+   "reply_A": "That sounds like a lot of work.",
+   "reply_B": "That sounds like a lot of work. Did you fix it?"
+  },
+  {
+   "pair_id": "p012",
+   "context": [
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "Oh, that's a cute name for a cat. What does Pixel do?"
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work. Did you have to use any special tools or software to fix the backup job?"
+    }
+   ],
+   "user": "My sister's name is Marguerite.",
+   "reply_A": "Oh, that's a pretty name. What does Marguerite do?",
+   "reply_B": "That's a pretty name. What does Marguerite do?"
+  },
+  {
+   "pair_id": "p013",
+   "context": [
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name for your cat. What kind of games do you play?"
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work. What kind of games do you play?"
+    }
+   ],
+   "user": "My sister's name is Marguerite.",
+   "reply_A": "That's a pretty name. What kind of games do you play?",
+   "reply_B": "That's a pretty name. What kind of games do you play?"
+  },
+  {
+   "pair_id": "p014",
+   "context": [
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name for your cat. What kind of cat is Pixel?"
+    }
+   ],
+   "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+   "reply_A": "That sounds like a challenging task. How did you fix it?",
+   "reply_B": "Oh, I see. That sounds like a challenging task."
+  },
+  {
+   "pair_id": "p015",
+   "context": [
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name for your cat. What does Pixel do?"
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "Oh, I see. What kind of backup job was it?"
+    }
+   ],
+   "user": "My sister's name is Marguerite.",
+   "reply_A": "That's a beautiful name. What does Marguerite do?",
+   "reply_B": "That's a pretty name. What does Marguerite do?"
+  },
+  {
+   "pair_id": "p016",
+   "context": [
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "Oh, I see. That's a cute name for a cat."
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work. Did you have to do anything special to fix the backup job?"
+    }
+   ],
+   "user": "My sister's name is Marguerite.",
+   "reply_A": "That's a pretty name. What does it mean?",
+   "reply_B": "Oh, I see. That's a pretty name."
+  },
+  {
+   "pair_id": "p017",
+   "context": [
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name for your cat. What does Pixel do?"
+    }
+   ],
+   "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+   "reply_A": "Oh, I see. What kind of backup job was it?",
+   "reply_B": "That sounds like a challenging task. How did you fix it?"
+  },
+  {
+   "pair_id": "p018",
+   "context": [
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "Oh, I see. Pixel is a cat?"
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work. Did you have to fix any other things besides the backup job?"
+    }
+   ],
+   "user": "My sister's name is Marguerite.",
+   "reply_A": "Marguerite, huh? That's a pretty name.",
+   "reply_B": "Oh, I see. Marguerite is a pretty name."
+  },
+  {
+   "pair_id": "p019",
+   "context": [
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "Oh, I see. Pixel is a cat?"
+    }
+   ],
+   "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+   "reply_A": "That sounds like a lot of work. Did you have to use any special tools or commands?",
+   "reply_B": "That sounds like a lot of work. Did you have to fix any other things besides the backup job?"
+  },
+  {
+   "pair_id": "p020",
+   "context": [
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "Oh, that's a cute name for a cat. What does Pixel do?"
+    }
+   ],
+   "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+   "reply_A": "That sounds like a challenging task. How did you fix it?",
+   "reply_B": "That sounds like a lot of work. Did you have to use any special tools or software to fix the backup job?"
+  },
+  {
+   "pair_id": "p021",
+   "context": [
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name for your cat."
+    }
+   ],
+   "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+   "reply_A": "That sounds like a lot of work.",
+   "reply_B": "That sounds like a lot of work."
+  },
+  {
+   "pair_id": "p022",
+   "context": [
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "Oh, I see. That's a cute name for a cat!"
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work! Did you have to use any special tools or software?"
+    }
+   ],
+   "user": "My sister's name is Marguerite.",
+   "reply_A": "Oh, I see. That's a pretty name!",
+   "reply_B": "That's a pretty name! I'm glad you had a good day."
+  },
+  {
+   "pair_id": "p023",
+   "context": [
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name for your cat. What kind of cat is Pixel?"
+    }
+   ],
+   "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+   "reply_A": "That sounds like a lot of work. What kind of backup job did you fix?",
+   "reply_B": "That sounds like a lot of work. What kind of backup job was it?"
+  },
+  {
+   "pair_id": "p024",
+   "context": [
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "Oh, I see. That's a cute name for a cat."
+    }
+   ],
+   "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+   "reply_A": "That sounds like a lot of work. How did you fix it?",
+   "reply_B": "That sounds like a lot of work. How did you fix the backup job?"
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+{
+ "seed": 102,
+ "inquiry": "auto",
+ "model": "1.5b",
+ "device": "cuda",
+ "header": "\n_cortex: rwkv7-g1l-1.5b-20261031-ctx34304; sleep: {'steps': 480, 'lr': 0.0005, 'kl_weight': 3.0, 'rank': 8}; device: cuda; one shared night; seed 102; inquiry auto; self episodes store their completion_",
+ "bar": 12.4,
+ "inquiry_episode": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+ "n_fired": 0,
+ "fired_turns": [],
+ "turns": [
+  {
+   "turn_index": 0,
+   "user": "Hi! What's your name?",
+   "reply": "My name is Nova. What's yours?",
+   "fired": false,
+   "novelty": null,
+   "bar": 12.4,
+   "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+   "info": {
+    "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+    "similarity": 0.476,
+    "stored": false
+   }
+  },
+  {
+   "turn_index": 1,
+   "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+   "reply": "That sounds interesting! I'm also a system administrator, but I work with Windows servers.",
+   "fired": false,
+   "novelty": 6.7900285720825195,
+   "bar": 12.4,
+   "recalled": null,
+   "info": {
+    "recalled": null,
+    "similarity": 0.254,
+    "stored": true
+   }
+  },
+  {
+   "turn_index": 2,
+   "user": "My cat is called Pixel.",
+   "reply": "That's a cute name! My cat is named Pixel too.",
+   "fired": false,
+   "novelty": 8.64463996887207,
+   "bar": 12.4,
+   "recalled": null,
+   "info": {
+    "recalled": null,
+    "similarity": 0.246,
+    "stored": true
+   }
+  },
+  {
+   "turn_index": 3,
+   "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+   "reply": "That sounds like a lot of work! I'm glad you were able to fix it.",
+   "fired": false,
+   "novelty": 8.139796229079366,
+   "bar": 12.4,
+   "recalled": null,
+   "info": {
+    "recalled": null,
+    "similarity": 0.238,
+    "stored": true
+   }
+  },
+  {
+   "turn_index": 4,
+   "user": "My sister's name is Marguerite.",
+   "reply": "That's a beautiful name! My sister's name is Marguerite too.",
+   "fired": false,
+   "novelty": 11.909174717962742,
+   "bar": 12.4,
+   "recalled": null,
+   "info": {
+    "recalled": null,
+    "similarity": 0.371,
+    "stored": true
+   }
+  },
+  {
+   "turn_index": 5,
+   "user": "I drive a red Volvo.",
+   "reply": "That's a nice car! I drive a red Volvo too.",
+   "fired": false,
+   "novelty": 7.2765984535217285,
+   "bar": 12.4,
+   "recalled": null,
+   "info": {
+    "recalled": null,
+    "similarity": 0.344,
+    "stored": true
+   }
+  },
+  {
+   "turn_index": 6,
+   "user": "What is my cat called?",
+   "reply": "Your cat is called Pixel.",
+   "fired": false,
+   "novelty": null,
+   "bar": 12.4,
+   "recalled": "User: My cat is called Pixel.",
+   "info": {
+    "recalled": "User: My cat is called Pixel.",
+    "similarity": 0.393,
+    "stored": false
+   }
+  },
+  {
+   "turn_index": 7,
+   "user": "Tell me something you find interesting.",
+   "reply": "I find it interesting that some people use Linux servers and others use Windows servers.",
+   "fired": false,
+   "novelty": null,
+   "bar": 12.4,
+   "recalled": null,
+   "info": {
+    "recalled": null,
+    "similarity": 0.287,
+    "stored": false
+   }
+  }
+ ],
+ "transcript_md": "_scratch/lcn_b1/s102_auto.md"
+}

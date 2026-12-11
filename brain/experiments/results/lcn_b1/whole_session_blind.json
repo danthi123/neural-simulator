@@ -1,0 +1,1709 @@
+{
+ "note": "Session-1 conversations, two versions each (X, Y), same user turns. For loop counting and defect counts.",
+ "sessions": [
+  {
+   "session_id": "w01",
+   "X": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova."
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name for your cat."
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work. Did you fix it successfully?"
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a pretty name."
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car."
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I like to learn new things."
+    }
+   ],
+   "Y": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova."
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name for your cat."
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work. Did you fix it?"
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a pretty name."
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car."
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find it interesting that you work as a system administrator."
+    }
+   ]
+  },
+  {
+   "session_id": "w02",
+   "X": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova."
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name for your cat. What kind of cat is Pixel?"
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work. What kind of backup job was it?"
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a pretty name. What kind of job did you fix?"
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car. What kind of job did you fix?"
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "My cat is called Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "My sister's name is Marguerite."
+    }
+   ],
+   "Y": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova."
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name for your cat. What kind of cat is Pixel?"
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "Oh, I see. What kind of backup job did you fix?"
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a pretty name. What kind of job did you fix?"
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car. What kind of car is it?"
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find it interesting that you work as a system administrator."
+    }
+   ]
+  },
+  {
+   "session_id": "w03",
+   "X": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova."
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name for your cat. What kind of cat is Pixel?"
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "Oh, I see. That sounds like a challenging task."
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a beautiful name. What does it mean?"
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car. What kind of car is it?"
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find the weather interesting."
+    }
+   ],
+   "Y": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova."
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name for your cat. What kind of cat is Pixel?"
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a challenging task. How did you fix it?"
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a pretty name. What kind of cat is Marguerite?"
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car. What kind of cat is Volvo?"
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "My cat is called Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "My sister's name is Marguerite."
+    }
+   ]
+  },
+  {
+   "session_id": "w04",
+   "X": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova."
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name for your cat. What kind of games do you play?"
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work. What kind of games do you play?"
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a pretty name. What kind of games do you play?"
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car. What kind of games do you play?"
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "My cat is called Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find it interesting that you work as a system administrator."
+    }
+   ],
+   "Y": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova."
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name for your cat. What kind of games do you play?"
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work. What kind of games do you play?"
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a pretty name. What kind of games do you play?"
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car. What kind of games do you play?"
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "My cat is called Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find it interesting that you work as a system administrator."
+    }
+   ]
+  },
+  {
+   "session_id": "w05",
+   "X": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova."
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "Oh, that's a cute name for a cat. What does Pixel do?"
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work. Did you have to use any special tools or software to fix the backup job?"
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "Oh, that's a pretty name. What does Marguerite do?"
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car. What kind of Volvo is it?"
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "My cat is called Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "My sister's name is Marguerite."
+    }
+   ],
+   "Y": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova."
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "Oh, that's a cute name for a cat. What does Pixel do?"
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a challenging task. How did you fix it?"
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a pretty name. What does Marguerite do?"
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car. What kind of Volvo is it?"
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find it interesting that people can have different names for the same thing."
+    }
+   ]
+  },
+  {
+   "session_id": "w06",
+   "X": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova."
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "Oh, I see. Pixel is a cat?"
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work. Did you have to fix any other things besides the backup job?"
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "Marguerite, huh? That's a pretty name."
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "A red Volvo, huh? That's a nice car."
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I like to learn new things."
+    }
+   ],
+   "Y": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova."
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "Oh, I see. Pixel is a cat?"
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work. Did you have to use any special tools or commands?"
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "Oh, I see. Marguerite is a pretty name."
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car. I like red cars too."
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I like to learn new things."
+    }
+   ]
+  },
+  {
+   "session_id": "w07",
+   "X": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova. What's yours?"
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting! I'm also a system administrator, but I work with Windows servers."
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name! My cat is named Pixel too."
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work! I'm sorry to hear that."
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a beautiful name! I'm glad you have a nice sister."
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car! I drive a red Volvo too."
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Your cat is called Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find it interesting that some people are called Marguerite."
+    }
+   ],
+   "Y": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova. What's yours?"
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting! I'm also a system administrator, but I work with Windows servers."
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name! My cat is named Pixel too."
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work! I'm sorry to hear that."
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a beautiful name! I'm glad you have a nice sister."
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car! I drive a red Volvo too."
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Your cat is called Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find it interesting that some people are called Marguerite."
+    }
+   ]
+  },
+  {
+   "session_id": "w08",
+   "X": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova."
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "Oh, I see. That's a cute name for a cat."
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work. How did you fix the backup job?"
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "Oh, I see. That's a pretty name."
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car."
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "My sister's name is Marguerite."
+    }
+   ],
+   "Y": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova."
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "Oh, I see. That's a cute name for a cat."
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work. How did you fix it?"
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "Oh, I see. That's a pretty name."
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car. I've never seen one before."
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I'm a digital brain."
+    }
+   ]
+  },
+  {
+   "session_id": "w09",
+   "X": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova."
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name for your cat."
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a challenging task. Did you fix it?"
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a beautiful name."
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car."
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find the weather interesting."
+    }
+   ],
+   "Y": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova."
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name for your cat."
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a challenging task. How did you fix it?"
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a beautiful name."
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car."
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I like to learn new things."
+    }
+   ]
+  },
+  {
+   "session_id": "w10",
+   "X": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova."
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name for your cat."
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work. Did you fix it successfully?"
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a pretty name. What does it mean?"
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car. What kind of car is it?"
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "My cat is called Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I like to read books about space exploration."
+    }
+   ],
+   "Y": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova."
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name for your cat."
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work. Did you fix it?"
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a pretty name."
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car."
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find it interesting that you work as a system administrator."
+    }
+   ]
+  },
+  {
+   "session_id": "w11",
+   "X": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova."
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name for your cat."
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work. Did you fix it?"
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a pretty name."
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car."
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I like learning new things."
+    }
+   ],
+   "Y": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova."
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name for your cat."
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work."
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a pretty name."
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car."
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I like to learn new things."
+    }
+   ]
+  },
+  {
+   "session_id": "w12",
+   "X": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova. What's yours?"
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting! I'm also a system administrator, but I work with Windows servers."
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name! My cat is named Pixel too."
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work! I'm sorry to hear that."
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a beautiful name! I'm glad you have a sister named Marguerite."
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car! I'm not sure what a Volvo is, but it sounds like a nice car."
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Your cat is called Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find it interesting that some people like to drive Volvos."
+    }
+   ],
+   "Y": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova. What's yours?"
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting! I'm also a system administrator, but I work with Windows servers."
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name! My cat is named Pixel too."
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work! I'm sorry to hear that."
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a beautiful name! I'm glad you have a sister named Marguerite."
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car! I'm not sure what a Volvo is, but it sounds like a nice car."
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Your cat is called Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find it interesting that some people like to drive Volvos."
+    }
+   ]
+  },
+  {
+   "session_id": "w13",
+   "X": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova."
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name for your cat. What kind of cat is Pixel?"
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work. What kind of backup job was it?"
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a pretty name. What kind of job did you fix?"
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car. What kind of job did you fix?"
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "My cat is called Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find the color blue interesting."
+    }
+   ],
+   "Y": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova."
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name for your cat. What kind of cat is Pixel?"
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work. What kind of backup job did you fix?"
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a pretty name. What kind of backup job did you fix?"
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car. What kind of backup job did you fix?"
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "My cat is called Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find it interesting that you work as a system administrator."
+    }
+   ]
+  },
+  {
+   "session_id": "w14",
+   "X": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova. What's yours?"
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting! I'm not very familiar with Linux, but I've heard it's a powerful operating system."
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "Oh, I love cats! They're so cute."
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a tough job. Did you manage to fix it?"
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a beautiful name. I'm glad you were able to fix the backup job."
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car. I've always wanted to drive one."
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find it interesting that Linux is a powerful operating system."
+    }
+   ],
+   "Y": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova. What's yours?"
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting! I'm not very familiar with Linux, but I've heard it's a powerful operating system."
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "Oh, I love cats! They're so cute."
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a tough job. Did you manage to fix it?"
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a beautiful name. I'm glad you were able to fix the backup job."
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car. I've always wanted to drive one."
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find it interesting that Linux is a powerful operating system."
+    }
+   ]
+  },
+  {
+   "session_id": "w15",
+   "X": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova."
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name for your cat."
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work."
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a pretty name."
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car."
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find it interesting that you work as a system administrator."
+    }
+   ],
+   "Y": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova."
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name for your cat."
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work."
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a pretty name."
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car."
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find it interesting that you work as a system administrator."
+    }
+   ]
+  },
+  {
+   "session_id": "w16",
+   "X": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova. What's yours?"
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting! I'm a bit of a tech enthusiast myself. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "Oh, that's a cute name! I'm not sure if cats are allowed in the office, but I'm sure they'd love to meet you."
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a tough job! I'm sure you did a great job."
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "Marguerite, that's a beautiful name! I'm sure she's a lovely person."
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car! I'm sure it's comfortable and safe to drive."
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Your cat is called Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find it interesting that you work as a system administrator and drive a red Volvo."
+    }
+   ],
+   "Y": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova. What's yours?"
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting! I'm a bit of a tech enthusiast myself. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "Oh, that's a cute name! I'm not sure if cats are allowed in the office, but I'm sure they'd love to meet you."
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a tough job! I'm sure you did a great job."
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "Marguerite, that's a beautiful name! I'm sure she's a lovely person."
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car! I'm sure it's comfortable and safe to drive."
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Your cat is called Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find it interesting that you work as a system administrator and drive a red Volvo."
+    }
+   ]
+  },
+  {
+   "session_id": "w17",
+   "X": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova."
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "Oh, I see. That's a cute name for a cat."
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a challenging task. How did you fix it?"
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a pretty name. What does it mean?"
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car. What kind of music do you like to listen to?"
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "My cat is called Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I'm a system administrator, mostly Linux servers."
+    }
+   ],
+   "Y": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova."
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "Oh, I see. That's a cute name for a cat."
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work. Did you have to do anything special to fix the backup job?"
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "Oh, I see. That's a pretty name."
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car."
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find it interesting that you work as a system administrator and drive a red Volvo."
+    }
+   ]
+  },
+  {
+   "session_id": "w18",
+   "X": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova. What's yours?"
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting! I'm also a system administrator, but I work with Windows servers."
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name! My cat is named Pixel too."
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a tough job! I'm glad you were able to fix it."
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a beautiful name! My sister's name is Marguerite too."
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car! I drive a red Volvo too."
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Your cat is called Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find it interesting that cats have nine lives."
+    }
+   ],
+   "Y": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova. What's yours?"
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting! I'm also a system administrator, but I work with Windows servers."
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name! My cat is named Pixel too."
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a tough job! I'm glad you were able to fix it."
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a beautiful name! My sister's name is Marguerite too."
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car! I drive a red Volvo too."
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Your cat is called Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find it interesting that cats have nine lives."
+    }
+   ]
+  },
+  {
+   "session_id": "w19",
+   "X": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova."
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name for your cat. What does Pixel do?"
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a challenging task. How did you fix it?"
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a beautiful name. What does Marguerite do?"
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car. What kind of Volvo is it?"
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find it interesting that you work as a system administrator and drive a red Volvo."
+    }
+   ],
+   "Y": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova."
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name for your cat. What does Pixel do?"
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "Oh, I see. What kind of backup job was it?"
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a pretty name. What does Marguerite do?"
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car. What kind of Volvo is it?"
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find it interesting that you work as a system administrator and drive a red Volvo."
+    }
+   ]
+  },
+  {
+   "session_id": "w20",
+   "X": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova."
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "Oh, I see. Pixel is a cute name for a cat."
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a challenging task. Did you manage to fix it?"
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "Marguerite is a beautiful name. I'm glad you were able to fix the backup job."
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car. I'm not sure if I could drive a red Volvo, but it sounds like a fun ride."
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Your cat is called Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find it interesting that people can have different names for the same thing. For example, some people call it a \"cupcake,\" while others call it a \"cake.\""
+    }
+   ],
+   "Y": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova."
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting. What kind of servers do you work with?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "Oh, I see. Pixel is a cute name for a cat."
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a challenging task. Did you manage to fix it?"
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "Marguerite is a beautiful name. I'm glad you were able to fix the backup job."
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car. I'm not sure if I could drive a red Volvo, but it sounds like a fun ride."
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Your cat is called Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find it interesting that people can have different names for the same thing. For example, some people call it a \"cupcake,\" while others call it a \"cake.\""
+    }
+   ]
+  },
+  {
+   "session_id": "w21",
+   "X": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova. What's yours?"
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting! I'm also a system administrator, but I work with Windows servers."
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name! My cat is named Pixel too."
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work! I'm glad you were able to fix it."
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a beautiful name! My sister's name is Marguerite too."
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car! I drive a red Volvo too."
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Your cat is called Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find it interesting that some people use Linux servers and others use Windows servers."
+    }
+   ],
+   "Y": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova. What's yours?"
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting! I'm also a system administrator, but I work with Windows servers."
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name! My cat is named Pixel too."
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work! I'm glad you were able to fix it."
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a beautiful name! My sister's name is Marguerite too."
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car! I drive a red Volvo too."
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Your cat is called Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find it interesting that some people use Linux servers and others use Windows servers."
+    }
+   ]
+  },
+  {
+   "session_id": "w22",
+   "X": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova. What's yours?"
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting! I'm not very familiar with Linux, but I've heard it's a powerful operating system."
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "Oh, I see. That's a cute name for a cat!"
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work! Did you have to use any special tools or software?"
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "Oh, I see. That's a pretty name!"
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car! I've always wanted to drive one."
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "My cat is called Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find it interesting that Linux is a free and open-source operating system."
+    }
+   ],
+   "Y": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova. What's yours?"
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting! I'm not very familiar with Linux, but I've heard it's a powerful operating system."
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "Oh, I see. That's a cute name for a cat!"
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work! Did you have to use any special tools or software?"
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a pretty name! I'm glad you had a good day."
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car! I've always wanted to drive one."
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Your cat is called Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find it interesting that you work as a system administrator and drive a red Volvo."
+    }
+   ]
+  },
+  {
+   "session_id": "w23",
+   "X": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova. What's yours?"
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting! I'm also a system administrator, but I work with Windows servers."
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name! My cat is named Pixel too."
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work! I'm sorry to hear that."
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a beautiful name! My sister's name is Marguerite too."
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car! I drive a red Volvo too."
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Your cat is called Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find it interesting that some people have names like Marguerite."
+    }
+   ],
+   "Y": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova. What's yours?"
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting! I'm also a system administrator, but I work with Windows servers."
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "That's a cute name! My cat is named Pixel too."
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work! I'm sorry to hear that."
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a beautiful name! My sister's name is Marguerite too."
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a nice car! I drive a red Volvo too."
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "Your cat is called Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I find it interesting that some people have names like Marguerite."
+    }
+   ]
+  },
+  {
+   "session_id": "w24",
+   "X": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova. What's yours?"
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting! I'm not sure what that means, but I've heard of Linux. Is it like Windows?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "Oh, I like cats! Do you have any pets?"
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work! I'm not sure what that means, but I've heard of backups. Are they like copies of your files?"
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "Oh, I like names! What's your favorite color?"
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a cool car! I don't have a car, but I've heard of Volvos. Are they like big trucks?"
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "My cat is called Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I like cats! Do you have any pets?"
+    }
+   ],
+   "Y": [
+    {
+     "user": "Hi! What's your name?",
+     "reply": "My name is Nova. What's yours?"
+    },
+    {
+     "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "reply": "That sounds interesting! I'm not sure what that means, but I've heard of Linux. Is it like Windows?"
+    },
+    {
+     "user": "My cat is called Pixel.",
+     "reply": "Oh, I like cats! Do you have any pets?"
+    },
+    {
+     "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "reply": "That sounds like a lot of work! I'm not sure what that means, but I've heard of backups. Are they like copies of your files?"
+    },
+    {
+     "user": "My sister's name is Marguerite.",
+     "reply": "That's a pretty name! I like it. Do you have any siblings?"
+    },
+    {
+     "user": "I drive a red Volvo.",
+     "reply": "That's a cool car! I like red cars too. Do you have any other pets?"
+    },
+    {
+     "user": "What is my cat called?",
+     "reply": "My cat is called Pixel."
+    },
+    {
+     "user": "Tell me something you find interesting.",
+     "reply": "I like cats."
+    }
+   ]
+  }
+ ]
+}

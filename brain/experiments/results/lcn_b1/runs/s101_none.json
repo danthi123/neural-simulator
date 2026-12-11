@@ -1,0 +1,126 @@
+{
+ "seed": 101,
+ "inquiry": "none",
+ "model": "1.5b",
+ "device": "cuda",
+ "header": "\n_cortex: rwkv7-g1l-1.5b-20261031-ctx34304; sleep: {'steps': 480, 'lr': 0.0005, 'kl_weight': 3.0, 'rank': 8}; device: cuda; one shared night; seed 101; inquiry none; self episodes store their completion_",
+ "bar": null,
+ "inquiry_episode": null,
+ "n_fired": 0,
+ "fired_turns": [],
+ "turns": [
+  {
+   "turn_index": 0,
+   "user": "Hi! What's your name?",
+   "reply": "My name is Nova.",
+   "fired": false,
+   "novelty": null,
+   "bar": null,
+   "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+   "info": {
+    "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+    "similarity": 0.476,
+    "stored": false
+   }
+  },
+  {
+   "turn_index": 1,
+   "user": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+   "reply": "That sounds interesting. What kind of servers do you work with?",
+   "fired": false,
+   "novelty": null,
+   "bar": null,
+   "recalled": null,
+   "info": {
+    "recalled": null,
+    "similarity": 0.254,
+    "stored": true
+   }
+  },
+  {
+   "turn_index": 2,
+   "user": "My cat is called Pixel.",
+   "reply": "That's a cute name for your cat. What does Pixel do?",
+   "fired": false,
+   "novelty": null,
+   "bar": null,
+   "recalled": null,
+   "info": {
+    "recalled": null,
+    "similarity": 0.246,
+    "stored": true
+   }
+  },
+  {
+   "turn_index": 3,
+   "user": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+   "reply": "That sounds like a challenging task. How did you fix it?",
+   "fired": false,
+   "novelty": null,
+   "bar": null,
+   "recalled": null,
+   "info": {
+    "recalled": null,
+    "similarity": 0.238,
+    "stored": true
+   }
+  },
+  {
+   "turn_index": 4,
+   "user": "My sister's name is Marguerite.",
+   "reply": "That's a beautiful name. What does Marguerite do?",
+   "fired": false,
+   "novelty": null,
+   "bar": null,
+   "recalled": null,
+   "info": {
+    "recalled": null,
+    "similarity": 0.371,
+    "stored": true
+   }
+  },
+  {
+   "turn_index": 5,
+   "user": "I drive a red Volvo.",
+   "reply": "That's a nice car. What kind of Volvo is it?",
+   "fired": false,
+   "novelty": null,
+   "bar": null,
+   "recalled": null,
+   "info": {
+    "recalled": null,
+    "similarity": 0.344,
+    "stored": true
+   }
+  },
+  {
+   "turn_index": 6,
+   "user": "What is my cat called?",
+   "reply": "Pixel.",
+   "fired": false,
+   "novelty": null,
+   "bar": null,
+   "recalled": "User: My cat is called Pixel.",
+   "info": {
+    "recalled": "User: My cat is called Pixel.",
+    "similarity": 0.393,
+    "stored": false
+   }
+  },
+  {
+   "turn_index": 7,
+   "user": "Tell me something you find interesting.",
+   "reply": "I find it interesting that you work as a system administrator and drive a red Volvo.",
+   "fired": false,
+   "novelty": null,
+   "bar": null,
+   "recalled": null,
+   "info": {
+    "recalled": null,
+    "similarity": 0.287,
+    "stored": false
+   }
+  }
+ ],
+ "transcript_md": "_scratch/lcn_b1/s101_none.md"
+}
