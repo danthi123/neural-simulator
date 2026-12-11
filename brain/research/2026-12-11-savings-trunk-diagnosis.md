@@ -118,3 +118,11 @@ GPU-h, ~$11. Build: `sleep.py` kwarg + `Brain` switch + runner flag, sonnet tier
   blurting defect CSN does not touch.
 - B reopening the arc: ~10% overall. **Most likely outcome: KILL-A or VOID-instrument in ~2 GPU-h, and the savings
   arc closes at 1.5B on this trunk**, with the gate (RFG recognition 2/2) banked as is.
+
+## Result (12-11)
+A0 DONE (commit bb088c053, `results/rfg_explore_1210/A0_s14_3090.txt`): NOT AWS-specific. On the 3090, s14 night 1 collapses
+the same way: largest group 14 vs 12 on AWS, "I'm crocheting a blanket in ochre.", strict A' 5/16 on both hosts, 44/58 rows
+identical (recount by a second reader matches). **Decision: Step A is NOT run** (owner rule 11-28: stop runs predicted to
+fail). This doc's own count shows that removing every attractor row lifts s14 only to 8 and s16 to 7, below PASS-A's 10, so
+CSN cannot pass by construction. **SAVINGS ARC CLOSED at 1.5B on this trunk** (close-condition (a)). It reopens only after the
+told-fact echo / blurting defect is fixed. The RFG gate stays banked (`Brain(block_gate="rf")`, default OFF).

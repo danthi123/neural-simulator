@@ -23,7 +23,7 @@
   (`brain/experiments/results/rfg_explore_1210/`): pooled STOP; s14/s16 VOID (night-1 floor), s13 STOP (trunk F3);
   s15 GO+U+T (strict A1@80 R 7 vs X 2). s13 forced to day 5: gate correct 2/2 seeds (R/T/P recognised, FR/lures
   rejected) but savings 1/2 (s13 R 6 vs X 5). **SAVINGS TIMEBOX HIT 12-11: no six-seed confirm** (trunk fragile 3/4
-  seeds, effect seed-dependent); banked: the gate. Reopen only with a sturdier trunk (night-1 encoding, F3 damage).
+  seeds, effect seed-dependent); banked: the gate. Trunk diagnosis (`brain/research/2026-12-11-savings-trunk-diagnosis.md`): night-1 failures are the told-fact echo collapse (s14 "ochre" x12), reproduced on the 3090 (A0, bb088c053); the proposed fix (CSN) cannot pass by construction -> **SAVINGS ARC CLOSED at 1.5B on this trunk; reopens only after blurting is fixed.**
   BLURTING: readout-side S0 gates FAIL pooled (754237334); write-side pick CDS (`Brain(sleep_route="deposit")`,
   7c50ec751, built 4239c03d8 + 21a4dbd8d, wt-mixday); CDS Step 0 seed 7 running on E-cores (owner gaming, GPU queue
   PAUSED: `bash tools/gpu_queue.sh resume` after). PASS -> Step 1a (1.5B re-sleep bstarB_s200); KILL -> backup ILE.
