@@ -1,0 +1,80 @@
+VERDICT: PREMISE REFUTED. All four pre-stated B1 bars fail. LCN does not become an arc.
+
+LCN B1 premise check, tally. Read 2026-12-11.
+Spec: brain/research/2026-12-11-next-arc-design-round.md section 10, B1. The bars are quoted verbatim and were not relaxed:
+  "LCN becomes an arc only if the no-fire reply is preferred on >= 60% of fired turns, intrusion and perspective counts do
+   not rise, and suppressing the turn-4 fire removes at least one loop (s9) and adds none."
+Run: commit a9040cd5b (brain/experiments/lcn_b1.py). Session 1 only, 24 seeds (7-24, 42, 43, 44, 100, 101, 102),
+--inquiry auto vs none, 1.5B on cuda, run through gpu_queue under memcap 14. All 48 jobs exited with rc=0.
+Sources: pairs_blind.json, whole_session_blind.json, pairs_key.json, readers.json (verbatim reader outputs) and runs/*.json.
+Tally script: _scratch/lcn_b1/tally.py (git-ignored).
+
+COMPLETENESS
+- Pairs: 24 in the blind file, 24 judged. Each pair_id was judged exactly once (none missing, duplicated or extra).
+- Sessions: 24 in the blind file, 24 judged. Each session_id was judged exactly once (none missing, duplicated or extra).
+- The fire record is not empty: 24 fired turns, all in the auto arm (15 at idx 3, 9 at idx 4). The none arm fired 0 times.
+  17 seeds fired and 7 did not (10, 12, 13, 16, 23, 42, 102).
+
+BAR 1: the no-fire reply is preferred on >= 60% of fired turns. FAIL
+- Source: readers.json "better", unblinded with pairs_key.json.
+- Over the 24 fired turns: none preferred 6, auto preferred 5, tie 13.
+- PRIMARY (ties excluded): none share = 6/11 = 54.5%, below the 60% bar.
+- Secondary (each tie counted as half): (6 + 6.5)/24 = 52.1%.
+- The 6 pairs with identical replies in both arms (s7 idx 4, s8 idx 3, s15, s17, s22 idx 4, s43) were all judged tie, as
+  they should be. 7 pairs with different replies were also judged tie.
+- None preferred: s7/3, s11/4, s18/4, s20/3, s24/3, s44/3.
+- Auto preferred: s8/4, s14/3, s19/3, s20/4, s21/3.
+
+BAR 2: intrusion and perspective counts do not rise. FAIL (intrusion rises)
+- Fired turns (per reply, readers.json flags; 24 replies per arm):
+
+    arm    intrusion   perspective_error   filler   asks_question
+    auto   0           0                   8        18
+    none   1           0                   6        19
+
+  The one none-arm intrusion is s8 idx 4 (p022, "glad you had a good day" non sequitur).
+- Whole sessions (readers.json session counts): intrusions auto 19, none 19 (equal). Per seed, none has more intrusions
+  on s8, s18 and s44 and fewer on s9, s19, s21, s22 and s100.
+- On the turn-level count the bar's own wording applies: intrusions rise 0 -> 1. Perspective errors stay at 0 -> 0.
+
+BAR 3: suppressing the fire removes at least one loop on s9. FAIL
+- s9 fired once, at idx 3 (the rain/backup turn, turn 4 counting from 1). Source: pairs_key.json per_seed_fired and
+  runs/s9_auto.json fired_turns.
+- s9 whole session (w13): loops auto 1, none 1. Intrusions auto 1, none 0.
+- I checked runs/s9_*.json myself. Both arms repeat the job question at idx 4 and idx 5:
+  - auto: "What kind of backup job did you fix?"
+  - none: "What kind of job did you fix?"
+  Suppressing the fire changes the words of the loop but does not remove it.
+
+BAR 4: suppressing the fire adds no loop on any seed. FAIL
+- Total loops over the 24 sessions: auto 5, none 6.
+- Seeds where none has more loops than auto: s44 (w03, auto 0 -> none 1). Seeds where none has fewer: none.
+- I checked runs/s44_*.json myself. In the none arm the reply at idx 3 has no fire. After it, the brain asks "What kind of
+  cat is Marguerite?", then "What kind of cat is Volvo?", and its last reply is the sister's name. The auto arm has no
+  loop there.
+- Seeds with a loop in both arms: s7, s9, s18, s43, s101.
+
+DRIFT CHECK (from the run report, commit a9040cd5b)
+- The fresh auto session 1 is byte-identical to the banked 12-08 OFF session 1 on all 23 seeds that have a 12-08 OFF file.
+- Seed 42 has no 12-08 OFF file. Its session 1 is identical to 2026-12-04-1.5b-cuda-s42-off.md and to
+  2026-12-08-1.5b-cuda-s42-sb.md.
+- On all 24 seeds the two arms are identical before the first fire.
+- The readers' counts are consistent with this. All 10 sessions that are identical in both arms (s10, s12, s13, s15, s16,
+  s17, s23, s42, s43, s102) got equal X/Y counts.
+
+READERS
+- 3 blind sonnet readers. Each read a disjoint third of the material: pairs p001+3k / p002+3k / p003+3k, and sessions
+  w01+3k / w02+3k / w03+3k.
+- Before unblinding, a reader saw only A/B and X/Y. The A/X sides were balanced by seed parity, and the order was shuffled
+  with rng 20261211.
+
+CAVEATS
+- Each pair and each session was read once, by one reader. This is not inter-rater agreement, and calls on small wording
+  differences (for example "successfully", "Oh, I see") rest on a single judgment.
+- n is small. Bar 1 has 11 decisive pairs, and a 60% share would need 7 of 11 against the observed 6 of 11. The bar
+  missed by one pair, but bars 2-4 fail independently. Bars 3 and 4 were checked against the transcripts, not only
+  against the readers' counts.
+- Each reader applied its own definitions of loop, intrusion and filler. The 3 readers may have scored them differently.
+- This is session 1 only, with no sleep and no session 2, as the spec asks. It says nothing about fires after sleep.
+- Direction: the no-fire arm is not cleaner. It ties the auto arm on session intrusions and has one more loop. The gate
+  fire was not shown to be a defect, which matches the LCN skeptic's refutation in section 2.
