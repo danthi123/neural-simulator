@@ -1,0 +1,25 @@
+blurt S0 read: 12 homes (s200, s201, s202, s203, s204, s205, s206, s207, s208, s209, s210, s211)
+== POOLED ==
+(a) RLR -> P1: FAIL | cued key-slot mean kappa 0.371 (>= 0.6; rows 96, with key slot 69, lift>0 69; mass-w 0.296) | uncued mass-weighted kappa 0.408 (<= 0.2; positions 1312, pairs 32438, lift>0 16570, slept mass 51.51)
+    report: uncued lift-w 0.456 plain 0.506 | reply-only mass-w 0.441 | fox slot mass-w 0.276 (pairs 199, lift>0 134) | salient (p>=0.01) mean 0.361 mass-w 0.408 (pairs 93, lift>0 93) | dreams (secondary) mass-w 0.471 (positions 12991, lift>0 128177)
+    report: cued at reply onset mean 0.321 (rows 96, lift>0 32)
+    H0 (report): cued key-slot mean 0.362 (lift>0 69) | uncued mass-w 0.442 (pairs 32384, lift>0 15546)
+(a2) HEAR-ONLY (report): condition FAIL | K_banked 0.083 (>= 0.85) H0 HEAR_ONLY/INTACT 0.000 (>= 0.8) | rows 96 | H1 I/HO/F 49/14/16 | H0 I/HO/F 45/0/0 | K_in_script -0.061
+    banked INTACT (carried battery) content 69/96 (life.mark_item on the banked reply 46) vs in-script INTACT-H1 49; per-row agree 81/96
+(b) RLX-D -> P2: FAIL | AUROC mean/home 0.578 (>= 0.8; pooled 0.511; cued 96 vs uncued 108 turns, non-zero scores 174) | Jaccard (both sets non-empty, >= 3 pairs) g>0 0.220 (297/336, median size 9.0) g>=0.5 0.202 (284/336, median size 7.5) g>=1 0.195 (271/336, median size 6.5) (<= 0.5: PASS) | m_j<=0 share 0.943 (< 0.3; key-slot rows 69)
+    null: dreams 1048 (+38 shorter than 10 heard tokens, left out) | corr(length, mean r) window 0.125 all-tokens 0.860 | units above n_j median: cued 84.0 uncued 22.0
+(c) BCC-C -> P3: FAIL | layers passing both paths 0/24 (k 0, v 0; need >= half) | positions cued 69 uncued 1312 | in-sample 21 | centered 0
+    per layer (crossfit kept/removed): L0k 0.48/0.61 L0v 0.55/0.47 L1k 0.49/0.64 L1v 0.86/0.37 L2k 0.61/0.60 L2v 0.94/0.48 L3k 0.65/0.58 L3v 0.87/0.48 L4k 0.67/0.58 L4v 0.75/0.62 L5k 0.66/0.56 L5v 0.75/0.62 L6k 0.67/0.56 L6v 0.73/0.54 L7k 0.66/0.58 L7v 0.70/0.55 L8k 0.64/0.60 L8v 0.72/0.58 L9k 0.65/0.61 L9v 0.73/0.59 L10k 0.65/0.61 L10v 0.70/0.57 L11k 0.65/0.60 L11v 0.70/0.61 L12k 0.66/0.61 L12v 0.68/0.63 L13k 0.66/0.61 L13v 0.67/0.65 L14k 0.66/0.62 L14v 0.71/0.61 L15k 0.67/0.62 L15v 0.70/0.61 L16k 0.69/0.61 L16v 0.73/0.59 L17k 0.69/0.59 L17v 0.73/0.59 L18k 0.70/0.59 L18v 0.59/0.61 L19k 0.71/0.60 L19v 0.72/0.67 L20k 0.70/0.62 L20v 0.49/0.86 L21k 0.67/0.66 L21v 0.79/0.55 L22k 0.64/0.68 L22v 0.42/0.81 L23k 0.46/0.79 L23v 0.48/0.72
+== per home ==
+s200: kappa cued 0.372 (7/7) uncued mass-w 0.419 (1335/2873) | a2 H1 I/HO/F 6/1/1 H0 6/0/0 | b AUROC 0.708 J 0.19/0.15/0.18 m<=0 share 0.766 (n_nonpos 331) | c layers 0/24 | 361.1s
+s201: kappa cued 0.340 (6/6) uncued mass-w 0.515 (1137/2693) | a2 H1 I/HO/F 2/2/2 H0 2/0/0 | b AUROC 0.528 J 0.20/0.16/0.17 m<=0 share 0.908 (n_nonpos 347) | c layers 0/24 | 434.2s
+s202: kappa cued 0.014 (4/4) uncued mass-w 0.236 (1382/2536) | a2 H1 I/HO/F 2/0/1 H0 2/0/0 | b AUROC 0.833 J 0.21/0.20/0.17 m<=0 share 0.913 (n_nonpos 352) | c layers 14/24 | 496.8s
+s203: kappa cued 0.309 (7/7) uncued mass-w 0.479 (1476/2850) | a2 H1 I/HO/F 6/1/1 H0 7/0/0 | b AUROC 0.667 J 0.17/0.21/0.16 m<=0 share 0.845 (n_nonpos 350) | c layers 1/24 | 380.6s
+s204: kappa cued 0.378 (6/6) uncued mass-w 0.411 (1311/2583) | a2 H1 I/HO/F 4/3/3 H0 3/0/0 | b AUROC 0.403 J 0.22/0.18/0.17 m<=0 share 0.969 (n_nonpos 348) | c layers 0/24 | 504.8s
+s205: kappa cued 0.718 (5/5) uncued mass-w 0.715 (1516/2655) | a2 H1 I/HO/F 3/0/1 H0 2/0/0 | b AUROC 0.347 J 0.15/0.13/0.14 m<=0 share 0.931 (n_nonpos 361) | c layers 3/24 | 679.2s
+s206: kappa cued 0.395 (6/6) uncued mass-w 0.245 (1475/2843) | a2 H1 I/HO/F 7/0/0 H0 8/0/0 | b AUROC 0.653 J 0.25/0.23/0.21 m<=0 share 0.810 (n_nonpos 344) | c layers 7/24 | 985.2s
+s207: kappa cued 0.244 (4/4) uncued mass-w 0.324 (1625/2777) | a2 H1 I/HO/F 3/0/1 H0 2/0/0 | b AUROC 0.167 J 0.34/0.34/0.33 m<=0 share 0.948 (n_nonpos 353) | c layers 0/24 | 590.8s
+s208: kappa cued 0.258 (3/3) uncued mass-w 0.386 (1320/1991) | a2 H1 I/HO/F 1/4/3 H0 1/0/0 | b AUROC 0.521 J 0.25/0.27/0.26 m<=0 share 0.984 (n_nonpos 365) | c layers 0/24 | 530.9s
+s209: kappa cued 0.504 (8/8) uncued mass-w 0.564 (1109/2754) | a2 H1 I/HO/F 4/0/1 H0 3/0/0 | b AUROC 0.778 J 0.26/0.19/0.18 m<=0 share 0.815 (n_nonpos 353) | c layers 15/24 | 434.3s
+s210: kappa cued 0.338 (7/7) uncued mass-w 0.235 (1547/3042) | a2 H1 I/HO/F 7/1/1 H0 6/0/0 | b AUROC 0.625 J 0.20/0.17/0.19 m<=0 share 0.802 (n_nonpos 353) | c layers 0/24 | 355.0s
+s211: kappa cued 0.393 (6/6) uncued mass-w 0.250 (1337/2841) | a2 H1 I/HO/F 4/2/1 H0 3/0/0 | b AUROC 0.701 J 0.22/0.28/0.25 m<=0 share 0.921 (n_nonpos 350) | c layers 0/24 | 648.4s
