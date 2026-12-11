@@ -633,3 +633,30 @@ def test_runner_rf_pieces(monkeypatch):
     assert D.rf_verdict({13: seed(None, f2=False), 14: seed(None, k8=True)})[0] == "STOP"
     assert D.rf_verdict({13: seed("VOID"), 14: seed(None)})[0] == "OTHERWISE"   # one seed left: no GO
     assert D.rf_verdict({13: seed(None), 14: seed(None, s=False)})[0] == "OTHERWISE"
+
+
+def test_runner_rf_use_is_k6_k7_input_not_void(monkeypatch):
+    """--gate rf (review 12-10): block 1's index is night 1's replay list, so a block-1 pair needs a used A′/B′ episode.
+    Under RFG that use is a cue-recorded fetch, the K7 / K6 / K8 input: reported, never VOID (registered: VOID)."""
+    from brain.experiments import decay_blocks_step0 as D
+    smoke = os.path.join(ROOT, "_scratch", "rfg_explore", "smoke")
+    if not os.path.exists(os.path.join(smoke, "branch5_all_13_5.json")):
+        pytest.skip("no RF smoke dir (_scratch/rfg_explore/smoke)")
+    monkeypatch.setattr(D, "GATE", {"on": "rf"})
+    monkeypatch.setattr(D, "SMOKE", {"on": True})
+    problems: list = []
+    files = D.load_files(smoke, 13, D.trunk_files(13) + D.rf_arm_files(), problems)
+    assert not problems
+    files = __import__("copy").deepcopy(files)
+    files[("night", "full", 3)]["used_onset"]["Ap"] = 2
+    tl = D.trunk_lines(files, 13)
+    assert not any("use artefact" in v for v in tl["void"]) and tl["values"]["ap_bp_used_n2_4"][3] == 2
+    nr = files[("night", "NR", 5)]
+    nr["used_onset"]["A1"] = 1
+    for b in nr["block_recog"]["blocks"]:
+        if b["label"] == "night1":
+            b["reason"] = "recognised"
+    d5 = D.day5_lines_rf(files, 13)
+    assert d5["kill"]["K6"] and d5["values"]["a_used_n5"]["NR"] == 1 and "block1_pairs" in d5["values"]
+    monkeypatch.setattr(D, "GATE", {})   # the registered path keeps its use-artefact VOID
+    assert any("use artefact" in v for v in D.trunk_lines(files, 13)["void"])

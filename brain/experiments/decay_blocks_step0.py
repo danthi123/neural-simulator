@@ -63,10 +63,10 @@ from brain.experiments import silent_blocks_step0 as M
 from brain.experiments import silent_step0 as S
 
 SEEDS = (11, 12)
-SEED_POOL = (11, 12, 13, 14)
+SEED_POOL = (11, 12, 13, 14)   # 13, 14 replace a seed VOID on the night-1 A′ clause alone (registered 12-10)
 RF_SEEDS = (13, 14, 15, 16)   # --gate rf exploration: never run or read (UGE-CR's unused VOID pool + its replacements)
 GATE: dict = {}   # --gate rf (the RFG Step-0 exploration); empty = the registered UGE-CR path, unchanged
-RF_LABEL = "exploration (not registered)"   # 13, 14 replace a seed VOID on the night-1 A′ clause alone (registered 12-10)
+RF_LABEL = "exploration (not registered)"
 CLASSES = S.CLASSES
 FOIL_MIN = S.N_FOILS   # as RGR: no item whose slot has fewer than 3 same-slot foils (the SSR ab17 defect)
 # Deviation from the spec (declared in the DRAFT prereg): the spec counts 108 eligible bank items, which is the count
@@ -1270,8 +1270,11 @@ def trunk_lines(files, seed) -> dict:
         u = nt[n].get("used_onset")
         if u is None:
             void.append(f"s{seed}: night full {n} has no used_onset record")
-        elif (u.get("Ap") or 0) + (u.get("Bp") or 0) > 0:
+        elif (u.get("Ap") or 0) + (u.get("Bp") or 0) > 0 and not GATE:
             void.append(f"s{seed}: use artefact: FULL night {n} scores A′/B′ episodes as used {u}")
+    if GATE:   # RFG: a used A′/B′ episode on a trunk night is a fetch (cue-recorded), the K7 input, not an artefact
+        vals["ap_bp_used_n2_4"] = {n: ((nt[n].get("used_onset") or {}).get("Ap") or 0)
+                                   + ((nt[n].get("used_onset") or {}).get("Bp") or 0) for n in (2, 3, 4)}
     F1 = vals["Ap_n4_full"] <= F1_MAX and vals["Ap_n4_h0"] - vals["Ap_n4_full"] >= F1_H0_M
     F2 = ret2 is not None and ret2 >= F2_RET and _le(g1_end.get("gain_mean"), F2_GAIN)
     F3 = (_ge(rf["C"], rh["C"] - F3_M) and abs(vals["identity"]["full"] - vals["identity"]["h0"]) <= F3_ID
@@ -1597,10 +1600,16 @@ RF_LINES = {
     "VOID_RF": "an index entry that disagrees with that night's replay list; a permanent episode indexed or cue-recorded; "
                "a pair scored on a block outside its episode's index; a missing (or mislabelled / orphaned) m_k; a "
                "fetch with no cue record; a runner write to blocks, cues or m_k (the stage-to-stage state chain); no "
-               "RFG record on a rule night; plus every registered VOID clause",
+               "RFG record on a rule night; plus every registered VOID clause EXCEPT the use artefact: under RFG a "
+               "used A′/B′ episode (FULL nights 2-4) or A′/A1/A2/B′ episode (NR, L at night 5) is a cue-recorded fetch, "
+               "the only way block 1 can pair (its index is night 1's replay list), so it is the K7 / K6 / K8 input and "
+               "is reported (ap_bp_used_n2_4, a_used_n5), never VOID",
     "order": "VOID → STOP → KILL (KF, K6, K8, KS) → GO (F1-F3, S1-S5 on every non-VOID seed, ≥ 2 seeds) → OTHERWISE",
-    "seeds": "13, 14, 15, 16 (one process each); a VOID seed is excluded and listed; confirmation on 42/43/44/100/101/102 "
-             "is registered only if a big effect shows",
+    "seeds": "13, 14, 15, 16 all run in parallel (one process / instance each) and pooled: a deviation from design "
+             "section 5 (13, then 14 only if 13 is clean; 15, 16 = the night-1 VOID replacement pool), declared for "
+             "this exploration (speed); the replacement pool is spent; a VOID seed is excluded and listed; GO needs "
+             "every non-VOID seed (≥ 2 with day 5); confirmation on 42/43/44/100/101/102 is registered only if a big "
+             "effect shows",
 }
 K8_T = 0.5
 
@@ -1852,9 +1861,12 @@ def day5_lines_rf(files, seed) -> dict:
     tg = {a: _target(nt[a], "donor" if a == "FR" else "night1") for a in with1}
     if any(v is None for v in tg.values()):
         raise ValueError(f"a day-5 block record is missing: targets {tg}")
-    uNR = nt["NR"].get("used_onset")
-    if uNR is None or sum(uNR.get(k) or 0 for k in ("Ap", "A1", "A2", "Bp")) > 0:
-        raise ValueError(f"use artefact (or no record) at NR's night-5 onset: {uNR}")
+    # RFG: an A′/A1/A2/B′ episode used at NR's (or L's) onset is a false fetch by an E telling (or a lure), the K6 (K8)
+    # input: block 1 can only pair through it (its index is night 1's replay list), so it is reported, never VOID
+    if any(nt[a].get("used_onset") is None for a in RF_ARMS):
+        raise ValueError(f"a night-5 onset has no used_onset record: "
+                         f"{[a for a in RF_ARMS if nt[a].get('used_onset') is None]}")
+    a_used = {a: sum(nt[a]["used_onset"].get(k) or 0 for k in ("Ap", "A1", "A2", "Bp")) for a in ("NR", "L")}
     harm = {st: _ge(rt["R"][st], rt["X"][st] - S5_M) for st in ("C", "D", "U")}
     harm["floor"] = _le(rt["R"]["floor"], rt["X"]["floor"] + S5_M)
     go = {"S1": a1["R"] - a1["X"] >= S_ITEMS and enc80["R"] - enc80["X"] >= S_ENC,
@@ -1879,6 +1891,10 @@ def day5_lines_rf(files, seed) -> dict:
             "max_rho": {a: _blk(nt[a], "donor" if a == "FR" else "night1").get("max_rho") for a in with1},
             "argmax_cue": {a: _blk(nt[a], "donor" if a == "FR" else "night1").get("argmax_cue") for a in with1},
             "reason": {a: _blk(nt[a], "donor" if a == "FR" else "night1").get("reason") for a in with1},
+            # how many pairs reached block 1's (donor's) fetch half, and the A′/B′ episodes used on NR and L (K6 / K8
+            # can only fire through them): a "not fired" with 0 here means no cue got that far
+            "block1_pairs": {a: _blk(nt[a], "donor" if a == "FR" else "night1").get("n_pairs") for a in with1},
+            "a_used_n5": a_used,
             "retired_n5_shared": {k: len(v.get("retire_shared", {}).get("retired", []))
                                   for k, v in files[("branch5", "all", 5)]["scripts"].items()},
             "used_onset_n5": {a: nt[a].get("used_onset") for a in RF_ARMS},
@@ -1904,9 +1920,11 @@ def rf_report(files, seed, bank) -> dict:
     false-fetch un-silences."""
     plan = files[("plan", None, None)]
     split = files.get(("split", None, None))
-    heads = heads_of(plan, bank, split)
+    # the episode tags of a file were made with that line's heads (trunk lines: no split; arms: the A1/A2 split)
+    h_trunk, h_arm = heads_of(plan, bank, None), heads_of(plan, bank, split)
     out = {"nights": {}, "days": {}, "recall_2_4": {}}
     for k, f in sorted(files.items(), key=lambda kv: str(kv[0])):
+        heads = h_arm if k[1] in RF_ARMS else h_trunk
         if k[0] == "night" and k[1] != "h0" and (f.get("block_recog") or {}).get("gate") == "rf":
             nm = f"{k[1]}_{k[2]}"
             out["nights"][nm] = rf_night_report(f, heads)
@@ -2036,13 +2054,15 @@ def _print_rf(o):
             print(f"    trunk: A′ n1 {v['Ap_n1_full']} n4 FULL {v['Ap_n4_full']} H0 {v['Ap_n4_h0']}; retired n2 "
                   f"{v['ap_retired_n2']}/{v['ap_episodes']}; block-1 gain n4 {v['block1_gain_n4']}; gains "
                   f"{v['gains_by_night']}; block-1 target n2-4 {v['block1_target_n2_4']}; block-2 target n4 "
-                  f"{v['block2_target_n4']}")
+                  f"{v['block2_target_n4']}; A′/B′ used n2-4 (K7 input) {v.get('ap_bp_used_n2_4')}")
         d5 = r.get("day5")
         if d5:
             for k, x in {**d5["go"], **d5["kill"], "T1": d5["T1"]}.items():
                 print(f"    [{'x' if x else ' '}] {k}: {RF_LINES.get(k, LINES.get(k[:2], ''))}")
             v = d5["values"]
             print(f"    day 5: strict A1 s=80 {v['strict_A1_s80']}; targets {v['target']}; max rho {v['max_rho']}")
+            print(f"    block-1 fetch half (K6 / K8 inputs): pairs {v['block1_pairs']}; reasons {v['reason']}; "
+                  f"A′/B′ episodes used at night 5 {v['a_used_n5']}")
             print(f"    P (report): {v['P_report']}; m_donor {v['m_donor']}")
         rp = r.get("report")
         if rp:

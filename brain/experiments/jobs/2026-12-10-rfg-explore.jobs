@@ -7,6 +7,9 @@
 # Estimated wall per seed: ~55 min on the 3090 (registered seed-11 stage walls: trunk ~29 min, 8 arms x ~3.2 min,
 # 4 day-5 scripts ~2 min), so ~75 min (65-90) on a g5.xlarge (A10G); ~40 min if the trunk gate is not PASS (no day 5).
 # Peak disk per seed ~15 GB (homes ~0.9 GB each, arm homes pruned after their reads).
+# Seed rule (declared deviation from design section 5, which runs 13, then 14 only if 13 is clean, with 15-16 as the
+# night-1 VOID replacement pool): all four seeds run in parallel and are pooled for speed; the replacement pool is
+# spent, a VOID seed is excluded and listed, and GO needs every non-VOID seed (>= 2 with day 5).
 # One seed per instance, in parallel (each launch keeps its own state file):
 #   for s in 13 14 15 16; do grep "^rfg_s$s " brain/experiments/jobs/2026-12-10-rfg-explore.jobs \
 #     > _scratch/rfg_jobs_s$s.txt; AWS_BRAIN_STATE=research/queue/.aws_brain_rfg$s \
