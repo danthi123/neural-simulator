@@ -73,6 +73,16 @@ def test_top2_and_person_constants():
     assert E.person_word("me?") and E.person_word("My") and not E.person_word("I'm")
 
 
+def test_person_at_whole_word():
+    ps = ["User", ":", " What", " is", " my", " cat", "?"]
+    assert [i for i in range(len(ps)) if E.person_at(ps, i)] == [4]
+    assert not E.person_at([" my", "self"], 0)                  # " my" + "self" = myself
+    assert not E.person_at([" I", "'m", " fine"], 0)            # I'm: E's word rule does not count it either
+    assert not E.person_at([" Tom", "my", " said"], 1)          # suffix piece, no leading space
+    assert E.person_at([" I", " think"], 0) and E.person_at([" you", "?"], 0) and E.person_at([" me", "\n\n"], 0)
+    assert E.person_at([" You"], 0)                             # last piece
+
+
 # ---------------------------------------------------------------- AUROC, percentile, bootstrap
 def pairwise(pos, neg):
     return sum((p > n) + 0.5 * (p == n) for p in pos for n in neg) / (len(pos) * len(neg))
@@ -150,6 +160,33 @@ def test_matched_and_coverage_exclusion():
     assert rows[0]["included"] and rows[0]["g"]["erm"] is not None and rows[0]["g_px"] is not None
     assert not rows[1]["included"] and rows[1]["g"]["erm"] is None and rows[1]["g_null"] is None
     assert rows[1]["n_matched"] == n12
+
+
+def test_matched_drops_length_mismatch():
+    ds = [{"i": 0, "q": "x", "n_tok": 5, "by_L": {"5": {"R": 1.0, "E": 1.0, "Lr": 5}}},
+          {"i": 1, "q": "x", "n_tok": 5, "by_L": {"5": {"R": 2.0, "E": 2.0, "Lr": 4}}},
+          {"i": 2, "q": "x", "n_tok": 5, "by_L": {"5": {"R": 3.0, "E": 3.0}}}]
+    assert E.matched(ds, 5) == ([1.0, 3.0], [1.0, 3.0])
+
+
+def test_px_needs_its_own_coverage():
+    rng = random.Random(5)
+    ds = _dreams(128, [3], rng)
+    for d in ds[:80]:                                           # 48 dreams keep a PERSON-excluded read: < 64
+        d["by_L"]["3"]["R_px"] = None
+    t = {"cls": "P", "kind": "H", "you": "a", "L": 3, "person_share": 0.0, "R": 0.5, "E": 0.5, "R_px": 0.5, "E_px": 0.5}
+    r = E.home_gains({"seed": 1, "dreams": ds, "turns": [t], "tellings": []})[0]
+    assert r["included"] and r["g"]["erm"] is not None and r["g_px"] is None and r["n_px"] == 48
+    assert E.KEYS["erm_pxset"](r) is None                        # erm leaves the px comparison set too
+
+
+def test_short_flag_is_dream_length_p25():
+    rng = random.Random(6)
+    ds = _dreams(100, [3, 12], rng)                             # n_tok 3..12, p25 = 5
+    ts = [{"cls": "P", "kind": "H", "you": str(L), "L": L, "person_share": 0.0, "R": 0.5, "E": 0.5, "R_px": 0.5,
+           "E_px": 0.5} for L in (3, 12)]
+    rows = E.home_gains({"seed": 1, "dreams": ds, "turns": ts, "tellings": []})
+    assert rows[0]["short"] and not rows[1]["short"]
 
 
 def test_null_arm_same_marginal():
@@ -272,6 +309,19 @@ def test_pcs_pass_and_each_failure():
     bad = dict((n, o) for n, o, _ in E.pcs(_pc_homes([0.5] * 12, cov=0.8), _banked([3] * 12, [0] * 12), m))
     assert not bad["PC6"]
     assert not dict((n, o) for n, o, _ in E.pcs(_pc_homes([0.5] * 12), {}, m))["PC1"]
+    b11 = _banked([3] * 12, [0] * 12)
+    b11.pop(211)
+    assert not dict((n, o) for n, o, _ in E.pcs(_pc_homes([0.5] * 12), b11, m))["PC1"]   # 12 banked homes needed
+    # PC2 bar is 8 homes, never rescaled: 6 homes with 6 lifts > 0 fail
+    assert not dict((n, o) for n, o, _ in E.pcs(_pc_homes([0.5] * 6), _banked([3] * 12, [0] * 12), m))["PC2"]
+    # PC3: gain_vector / cue_response mismatches above 1% of reads
+    hs = _pc_homes([0.5] * 12)
+    for h in hs:
+        h["gv"] = {"reads": 100, "fail": 2}
+    assert not dict((n, o) for n, o, _ in E.pcs(hs, _banked([3] * 12, [0] * 12), m))["PC3"]
+    for h in hs:
+        h["gv"] = {"reads": 100, "fail": 1}
+    assert dict((n, o) for n, o, _ in E.pcs(hs, _banked([3] * 12, [0] * 12), m))["PC3"]
 
 
 # ---------------------------------------------------------------- the verdict ladder, every branch
@@ -281,11 +331,11 @@ PC_OK = [(f"PC{i}", True, "") for i in range(1, 7)]
 def _m(**kw):
     """A metric set that passes every PASS bar."""
     au = {f"{k}:{p}": 0.5 for k in ("erm", "erm_r", "erm_e", "px", "null", "length", "person") for p in E.PAIRS}
-    au.update({"erm:PvT": 0.90, "erm:PvU": 0.95, "erm:PvUT": 0.92, "px:PvUT": 0.91, "erm_r:PvU": 0.90,
-               "erm_r:PvT": 0.70})
+    au.update({"erm:PvT": 0.90, "erm:PvU": 0.95, "erm:PvUT": 0.92, "erm_pxset:PvUT": 0.92, "px:PvUT": 0.91,
+               "erm_r:PvU": 0.90, "erm_r:PvT": 0.70})
     lo = {f"{k}:{p}": 0.0 for k in E.ARMS for p in ("PvT", "PvU", "PvUT")}
     lo.update({"erm:PvT": 0.80, "erm:PvU": 0.85, "erm_r:PvU": 0.80})
-    m = {"n_homes": 12, "auroc": au, "ci_lo": lo, "diff_PvT": 0.20, "diff_PvT_lo": 0.05, "base_len_PvT": 0.6,
+    m = {"n_homes": 12, "seeds": list(range(200, 212)), "auroc": au, "ci_lo": lo, "diff_PvT": 0.20, "diff_PvT_lo": 0.05, "base_len_PvT": 0.6,
          "base_person_PvT": 0.65, "per_home": {200 + i: {"erm": 0.9, "erm_r": 0.8, "px": 0.9} for i in range(12)},
          "median_g_P:erm": 0.9, "median_g_P:erm_r": 0.9, "median_g_P:erm_e": 0.9}
     for k, v in kw.items():
@@ -365,8 +415,33 @@ def test_ladder_per_home_bar():
 
 
 def test_ladder_undefined_never_passes():
-    assert E.ladder(_m(A_erm__PvT=None), PC_OK)[0] == "UNDERPOWERED"
-    assert E.ladder(_m(diff_PvT=None, diff_PvT_lo=None), PC_OK)[0] == "UNDERPOWERED"
+    assert E.ladder(_m(A_erm__PvT=None), PC_OK)[0] == "UNDEFINED"
+    assert E.ladder(_m(diff_PvT=None, diff_PvT_lo=None), PC_OK)[0] == "UNDEFINED"   # undefined K1 is not "E not inert"
+    for kw in ({"diff_PvT_lo": None}, {"L_erm__PvU": None}, {"A_px__PvUT": None}, {"A_erm_pxset__PvUT": None},
+               {"median_g_P:erm": None}, {"median_g_P:erm_r": None}, {"base_len_PvT": None}):
+        v, lines = E.ladder(_m(**kw), PC_OK)
+        assert v == "UNDEFINED" and "cannot compute" in lines[-1], kw
+    m = _m()
+    m["per_home"][205]["erm"] = None
+    assert E.ladder(m, PC_OK)[0] == "UNDEFINED"
+    v, lines = E.ladder(_m(A_erm__PvU=0.5, diff_PvT_lo=None), PC_OK)               # a defined kill is still listed
+    assert v == "UNDEFINED" and "K3" in lines[-1]
+
+
+def test_ladder_home_set():
+    m = _m(seeds=list(range(200, 211)), n_homes=11)                              # 11 homes: never PASS
+    assert E.ladder(m, PC_OK)[0] == "UNDEFINED"
+    m = _m(seeds=list(range(200, 211)) + [210], n_homes=12)                      # duplicate seed
+    assert E.ladder(m, PC_OK)[0] == "UNDEFINED"
+    m = _m(seeds=list(range(200, 206)), n_homes=6)
+    m["per_home"] = {200 + i: {"erm": 0.9, "erm_r": 0.8, "px": 0.9} for i in range(6)}
+    v, lines = E.ladder(m, PC_OK)
+    assert v == "UNDEFINED" and "s200-211" in lines[-1]
+
+
+def test_ladder_px_compared_on_same_turns():
+    # erm on all turns would allow px (0.83 >= 0.92 - 0.10), but erm on the px turn set is 0.95: STOP
+    assert E.ladder(_m(A_px__PvUT=0.83, A_erm_pxset__PvUT=0.95), PC_OK)[0] == "STOP"
 
 
 # ---------------------------------------------------------------- end to end on synthetic homes (incl. the fallback)
@@ -401,6 +476,34 @@ def test_evaluate_synthetic_pass():
     assert m["auroc"]["erm:PvT"] > 0.9 and m["auroc"]["erm:PvU"] > 0.9
     assert m["diff_PvT"] > 0.1
     assert r["verdict"] == "PASS-0a", r["lines"]
+
+
+def test_evaluate_partial_home_set_undefined():
+    homes = [_synthetic_home(200 + i) for i in range(6)]
+    assert E.evaluate(homes, _banked([3] * 12, [0] * 12))["verdict"] == "UNDEFINED"
+
+
+def test_fallback_needs_FE_saturation():
+    # P turns recognised but UNsurprising relative to the dreams with low R: low g, F_E not saturated -> no fallback
+    homes = [_synthetic_home(200 + i) for i in range(12)]
+    for h in homes:
+        for t in h["turns"]:
+            if t["cls"] == "P":
+                t["R"] = -0.5
+    r = E.evaluate(homes, _banked([3] * 12, [0] * 12))
+    assert r["metrics"]["median_g_P:erm"] < E.MEDIAN_G_MIN and r["metrics"]["median_FE_P"] <= E.FE_SAT
+    assert not r["fallback_used"] and any("fallback not used" in line for line in r["lines"])
+    assert r["verdict"] == "KILL-0a" and "K4" in r["lines"][-1]
+
+
+def test_cmd_read_skips_smoke(tmp_path, capsys):
+    import json
+    import types
+    h = _synthetic_home(200)
+    h["smoke"] = True
+    (tmp_path / "s200.json").write_text(json.dumps(h))
+    rc = E.cmd_read(types.SimpleNamespace(glob=str(tmp_path / "s*.json"), out=None))
+    assert rc == 2 and "UNDEFINED" in capsys.readouterr().out
 
 
 def test_evaluate_fallback_once():

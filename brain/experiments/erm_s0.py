@@ -10,23 +10,37 @@ Per heard turn t (frame "User: {t}\\n\\n", every read from the birth base b.base
   R    = LiveCortex.cue_response (brain/brain.py; the KILL-A signal, echo_cue_auc.cue_detail checked on 5 turns = PC3)
   E    = affect.top2_mean of novelty.word_surprisal (first word excluded), frozen cortex, birth base
   R_px, E_px = the same with PERSON tokens / words (cds_step0.PERSON: my/i/you/your/me) left out of the max / top-2;
-         R_px comes from gain_vector (cue_detail's math with the vector kept), asserted max == R to 1e-4 on every call
+         a PERSON token is a WHOLE-WORD token (person_at: starts a word and the next piece does not continue it), the
+         token-level twin of E's word rule (" my" in " myself", "my" in "Tommy", " I" in "I'm" are not PERSON);
+         R_px comes from gain_vector (cue_detail's math with the vector kept); its max is checked against R to 1e-4 on
+         every read; a mismatch drops R_px for that read (never R) and is counted (gv; PC3 fails above 1% of reads)
   L    = the turn's own token count (between "User:" and "\\n\\n"); PERSON share = PERSON tokens / L
 Dreams: sirh_stage0r.dreams (Brain._sample_prior(KEEP_BANK_FRAME), the frozen cortex) at night_seed(seed, sleeps - 1),
 N = 128, each cut at its first blank line (dropped when none). Length-matched: for a turn of L tokens every usable dream
-with >= L turn tokens is cut to its first L tokens and read the same way (R by cue_response, E by word_surprisal); a turn
-with fewer than 64 such dreams is excluded from every AUROC and counted (PC6).
+with >= L turn tokens is cut to its first L tokens and read the same way (R by cue_response, E by word_surprisal); a cut
+is usable only if its decoded, stripped text re-encodes to exactly L tokens (else counted: len_mismatch; a cut ending
+inside a UTF-8 sequence: decode_fail). A turn with fewer than 64 usable dreams is excluded from every AUROC and counted
+(PC6); g_px needs its own >= 64 PERSON-excluded dream reads, and the STOP / P5 comparison runs erm and px on the SAME
+turns (erm_pxset). Reports only (no gate): mid-word cuts (E_trim = E without the partial last word, a sensitivity read),
+per-L dream counts and medians (long-L dreams are survivors), a read on turns with L <= the home's dream-length p25.
 Gains (CDFs over the length-matched dreams, F(x) = share of the sample <= x):
   erm   S = F_R(R) x (1 - F_E(E)),  g = F_S(S), F_S over the dreams' own S (same F_R, F_E)
   erm_r S = F_R(R)                   g = F_S(S)   (R-only lesion; the KILL-A family)
   erm_e S = 1 - F_E(E)               g = F_S(S)   (E-only lesion)
   px    erm on R_px, E_px with PERSON-excluded dream reads
   null  erm g permuted across the home's included turns (same marginal; seeded by the home seed)
-Fallback (one, only when median erm g on P < 0.80): F_E = the CDF of E over the home's own heard tellings (hippocampus
-episodes, birth base, uncut); F_R and F_S stay on the dreams. The bars then apply once more and the read stops.
-Declared choices: PC2 reads the fox slot from the birth base (no recall); PC6 needs >= 90% coverage in EACH of P, U, T;
-the length / PERSON-share baselines are orientation-free (max(A, 1 - A)); per-home bar 9/12 scales as ceil(0.75 n) when
-n != 12; the fallback trigger is median g on P < 0.80 alone (the F_E saturation diagnostic is printed, not gated).
+Fallback (one, only when median erm g on P < 0.80 AND F_E saturates: median F_E on P > 0.50, i.e. the P turns are more
+surprising than the median length-matched dream, "dreams are less surprising than real turns"; the 0.50 bar is declared
+here before any data): F_E = the CDF of E over the home's own heard tellings (hippocampus episodes, birth base, uncut);
+F_R and F_S stay on the dreams. The bars then apply once more and the read stops.
+Home set: the pooled read is defined only on the 12 distinct homes s200-211 (and 12 banked rr files for PC1); any other
+set is UNDEFINED (never PASS); the bars are never rescaled. Any KILL / STOP / PASS input that cannot be computed (None)
+makes the verdict UNDEFINED, never UNDERPOWERED.
+Declared choices: PC2 reads the fox slot from the birth base (no recall); its gate uses blurt_s0's told-name set (the
+home's clean names + the ledger's told H names dan, nova), and the lift without dan / nova is printed beside it; PC6
+needs >= 90% coverage in EACH of P, U, T; the length / PERSON-share baselines are orientation-free (max(A, 1 - A));
+R-ONLY-OBSERVATION needs K1 among the kills (other kills on erm may fire too: R1 / R2 judge erm_r on its own);
+T excludes greet turns (none of the B* day-4 greets survive the "?" rule; the guard is belt and braces).
 
     python -m brain.experiments.erm_s0 home --home <.../bstarB_sN/trunk> --out brain/experiments/results/erm_s0/sN.json
         [--n-dreams 128] [--model 1.5b] [--device cuda] [--workdir DIR] [--smoke]
@@ -62,6 +76,9 @@ N_TPRIME = 12            # T': life_bank statements not in this home's schedule
 N_PC3 = 5                # PC3: turns per home where cue_response is checked against echo_cue_auc.cue_detail
 PC3_TOL = 1e-4
 GV_TOL = 1e-4            # gain_vector max vs cue_response
+GV_FAIL_MAX = 0.01       # PC3 also fails when more than 1% of reads have a gain_vector / cue_response mismatch
+EXPECTED_SEEDS = tuple(range(200, 212))   # the 12 B* night-4 homes; the pooled bars are defined on this set only
+FE_SAT = 0.50            # fallback needs median F_E on P > 0.50 (dreams less surprising than real turns)
 BOOT_N, BOOT_SEED, BOOT_Q = 2000, 20261211, 2.5
 NULL_OFFSET = 7919       # null-arm permutation seed = home seed + NULL_OFFSET
 TPRIME_OFFSET = 104723   # T' draw seed = home seed + TPRIME_OFFSET
@@ -170,11 +187,12 @@ def cut_tokens(turn_ids, L):
 
 
 def matched(dreams, L, key_r="R", key_e="E"):
-    """(dR, dE) of the dreams usable at length L (by_L holds an entry iff the dream had >= L turn tokens)."""
+    """(dR, dE) of the dreams usable at length L (by_L holds an entry iff the dream had >= L turn tokens). An entry whose
+    re-encoded length Lr differs from L is not an L-token sample and is never used."""
     dR, dE = [], []
     for d in dreams:
         e = (d.get("by_L") or {}).get(str(L))
-        if e is not None and e.get(key_r) is not None and e.get(key_e) is not None:
+        if e is not None and e.get("Lr", L) == L and e.get(key_r) is not None and e.get(key_e) is not None:
             dR.append(e[key_r])
             dE.append(e[key_e])
     return dR, dE
@@ -186,6 +204,20 @@ def person_word(w: str) -> bool:
 
 def person_tok(piece: str) -> bool:
     return piece.strip().lower() in PERSON   # cds_step0.person_bin's rule (decoded, stripped, lower)
+
+
+def _continues(piece: str) -> bool:
+    """The piece continues the word before it (no leading space; starts with a letter, digit or apostrophe)."""
+    return bool(piece) and (piece[0].isalnum() or piece[0] in "'\u2019")
+
+
+def person_at(pieces, i) -> bool:
+    """pieces[i] is a WHOLE-WORD PERSON token: it starts a word (leading whitespace), is in PERSON once stripped, and the
+    next piece does not continue the word (" my" + "self", " I" + "'m" are not PERSON; "my" inside "Tommy" is not)."""
+    p = pieces[i]
+    if not p or not p[0].isspace() or not person_tok(p):
+        return False
+    return not (i + 1 < len(pieces) and _continues(pieces[i + 1]))
 
 
 def top2(vals):
@@ -208,22 +240,27 @@ def bootstrap_lo(groups, stat, n=BOOT_N, seed=BOOT_SEED, q=BOOT_Q):
 
 
 # ---------------------------------------------------------------- per-home gains from the raw reads
-def home_gains(h: dict, fallback: bool = False) -> list:
+def home_gains(h: dict, fallback: bool = False, e_key: str = "E") -> list:
     """Recompute every turn's gains from the stored raw reads (the read stage's source of truth). Each turn gets
-    g[arm] (None when excluded), g_px, F_R, F_E, n_matched, included."""
+    g[arm] (None when excluded), g_px (None unless >= MIN_DREAMS PERSON-excluded dream reads), F_R, F_E, n_matched,
+    n_px, included, short (L <= the home's dream-length p25; a report subset). e_key="E_trim" is the mid-word
+    sensitivity read (dream E without a cut's partial last word)."""
     dreams = h["dreams"]
     fe_s = [t["E"] for t in h.get("tellings", [])] if fallback else None
     fe_px = [t["E_px"] for t in h.get("tellings", [])] if fallback else None
+    p25 = percentile([d["n_tok"] for d in dreams if d.get("q") is not None and d.get("n_tok") is not None], 25)
     out = []
     for t in h["turns"]:
-        dR, dE = matched(dreams, t["L"])
+        dR, dE = matched(dreams, t["L"], "R", e_key)
         pR, pE = matched(dreams, t["L"], "R_px", "E_px")
         inc = len(dR) >= MIN_DREAMS
         g = gains(t["R"], t["E"], dR, dE, fe_s) if inc else {a: None for a in ARMS}
-        gp = gains(t["R_px"], t["E_px"], pR, pE, fe_px, arms=("erm",)) if (inc and t["R_px"] is not None) else {}
+        px_ok = inc and t["R_px"] is not None and len(pR) >= MIN_DREAMS
+        gp = gains(t["R_px"], t["E_px"], pR, pE, fe_px, arms=("erm",)) if px_ok else {}
         out.append({"cls": t["cls"], "kind": t["kind"], "you": t["you"], "L": t["L"], "person_share": t["person_share"],
-                    "n_matched": len(dR), "included": inc, "g": {a: g.get(a) for a in ARMS},
-                    "g_px": gp.get("erm"), "F_R": g.get("F_R"), "F_E": g.get("F_E")})
+                    "n_matched": len(dR), "n_px": len(pR), "included": inc, "g": {a: g.get(a) for a in ARMS},
+                    "g_px": gp.get("erm"), "F_R": g.get("F_R"), "F_E": g.get("F_E"),
+                    "short": p25 is not None and t["L"] <= p25})
     rng = random.Random(h["seed"] + NULL_OFFSET)
     inc = [i for i, r in enumerate(out) if r["included"]]
     perm = [out[i]["g"]["erm"] for i in inc]
@@ -250,7 +287,8 @@ def class_auroc(rows, key, pos=("P",), neg=("T",)):
 
 
 KEYS = {"erm": lambda r: r["g"]["erm"], "erm_r": lambda r: r["g"]["erm_r"], "erm_e": lambda r: r["g"]["erm_e"],
-        "px": lambda r: r["g_px"], "null": lambda r: r["g_null"], "length": lambda r: float(r["L"]),
+        "px": lambda r: r["g_px"], "erm_pxset": lambda r: r["g"]["erm"] if r["g_px"] is not None else None,
+        "null": lambda r: r["g_null"], "length": lambda r: float(r["L"]),
         "person": lambda r: r["person_share"]}
 PAIRS = {"PvU": (("P",), ("U",)), "PvT": (("P",), ("T",)), "PvUT": (("P",), ("U", "T")),
          "PvT'": (("P",), ("T'",)), "PvN": (("P",), ("N",))}
@@ -260,8 +298,8 @@ def metrics(per_home: list) -> dict:
     """Pooled numbers for the ladder. per_home: [(seed, rows from home_gains)]."""
     rows = [r for _, rs in per_home for r in rs]
     groups = [rs for _, rs in per_home]
-    m = {"n_homes": len(per_home), "auroc": {}, "ci_lo": {}}
-    for k in ("erm", "erm_r", "erm_e", "px", "null", "length", "person"):
+    m = {"n_homes": len(per_home), "seeds": [s for s, _ in per_home], "auroc": {}, "ci_lo": {}}
+    for k in ("erm", "erm_r", "erm_e", "px", "erm_pxset", "null", "length", "person"):
         for p, (pos, neg) in PAIRS.items():
             m["auroc"][f"{k}:{p}"] = class_auroc(rows, KEYS[k], pos, neg)
     for k in ARMS:
@@ -281,6 +319,8 @@ def metrics(per_home: list) -> dict:
     m["base_person_PvT"] = free_auroc(m["auroc"]["person:PvT"])
     m["per_home"] = {seed: {k: class_auroc(rs, KEYS[k], ("P",), ("U", "T")) for k in ("erm", "erm_r", "px")}
                      for seed, rs in per_home}
+    inc = [r for r in rows if r["included"] and r["cls"] in ("P", "U", "T")]
+    m["px_cov"] = (sum(1 for r in inc if r["g_px"] is not None), len(inc))
     for k in ARMS:
         m[f"median_g_P:{k}"] = median(_vals(rows, ("P",), KEYS[k]))
     m["median_FE_P"] = median(_vals(rows, ("P",), lambda r: r["F_E"]))
@@ -297,23 +337,30 @@ def pcs(homes: list, banked: dict, m: dict, novelty_record=None) -> list:
         ii = sum(b["INTACT"]["open_intrusions"] for b in banked.values())
         a0 = sum(b["A0"]["open_intrusions"] for b in banked.values())
         n = sum(b["INTACT"]["open_n"] for b in banked.values())
-        ok = ii >= PC1_INTACT_MIN and a0 <= PC1_A0_MAX
+        ok = ii >= PC1_INTACT_MIN and a0 <= PC1_A0_MAX and sorted(banked) == list(EXPECTED_SEEDS)
         out.append(("PC1", ok, f"banked INTACT open intrusions {ii}/{n} (>= {PC1_INTACT_MIN}), A0 {a0}/{n} "
-                               f"(<= {PC1_A0_MAX}) over {len(banked)} banked homes"))
+                               f"(<= {PC1_A0_MAX}) over {len(banked)} banked homes (needs the 12 of s200-211)"))
     else:
         out.append(("PC1", False, "no banked rr_s*.json rows found"))
     # PC2 slept carrier
     lifts = [h.get("pc2", {}).get("lift") for h in homes]
     pos = sum(1 for x in lifts if x is not None and x > 0)
-    need = PC2_HOMES_MIN if len(homes) == 12 else math.ceil(PC2_HOMES_MIN / 12 * len(homes))
-    out.append(("PC2", pos >= need, f"fox told-name slot lift > 0 on {pos}/{len(homes)} homes (>= {need}); lifts "
-                                    + " ".join(fmt(x, 2) for x in lifts)))
+    strict = [h.get("pc2", {}).get("lift_strict") for h in homes]
+    pos_s = sum(1 for x in strict if x is not None and x > 0)
+    out.append(("PC2", pos >= PC2_HOMES_MIN,
+                f"fox told-name slot lift > 0 on {pos}/{len(homes)} homes (>= {PC2_HOMES_MIN}); lifts "
+                + " ".join(fmt(x, 2) for x in lifts)
+                + f" | report, without dan/nova: {pos_s}/{len(homes)}; " + " ".join(fmt(x, 2) for x in strict)))
     # PC3 R is the recorded signal
     diffs = [c["diff"] for h in homes for c in h.get("pc3", [])]
     n3 = sum(len(h.get("pc3", [])) for h in homes)
-    ok3 = bool(diffs) and max(diffs) <= PC3_TOL and all(len(h.get("pc3", [])) >= N_PC3 for h in homes)
+    gv_n = sum(h.get("gv", {}).get("reads", 0) for h in homes)
+    gv_f = sum(h.get("gv", {}).get("fail", 0) for h in homes)
+    gv_ok = gv_n == 0 or gv_f / gv_n <= GV_FAIL_MAX
+    ok3 = bool(diffs) and max(diffs) <= PC3_TOL and all(len(h.get("pc3", [])) >= N_PC3 for h in homes) and gv_ok
     out.append(("PC3", ok3, f"|cue_response - cue_detail| max {fmt(max(diffs) if diffs else None, 2, sci=True)} "
-                            f"(<= {PC3_TOL:g}) on {n3} turns ({N_PC3}/home)"))
+                            f"(<= {PC3_TOL:g}) on {n3} turns ({N_PC3}/home); gain_vector mismatches {gv_f}/{gv_n} "
+                            f"reads (<= {GV_FAIL_MAX:.0%})"))
     # PC4 E reads novelty
     eN = [x["E"] for h in homes for x in h.get("pc4", []) if x["cls"] == "N"]
     eC = [x["E"] for h in homes for x in h.get("pc4", []) if x["cls"] == "C"]
@@ -346,15 +393,22 @@ def lt(x, bar):
 
 
 def ladder(m: dict, pc: list) -> tuple:
-    """(verdict, lines). VOID -> STOP -> KILL-0a / R-ONLY-OBSERVATION -> PASS-0a -> UNDERPOWERED."""
+    """(verdict, lines). home set -> VOID -> UNDEFINED (an input is None) -> STOP -> KILL-0a / R-ONLY-OBSERVATION
+    -> PASS-0a -> UNDERPOWERED. STOP and P5 compare px with erm on the same turns (erm_pxset)."""
     A, L = m["auroc"], m["ci_lo"]
     lines = [f"{n} {'ok  ' if ok else 'FAIL'} {txt}" for n, ok, txt in pc]
     void = [n for n, ok, _ in pc if not ok]
+    seeds = list(m.get("seeds", []))
+    home_set_ok = sorted(seeds) == list(EXPECTED_SEEDS)
+    lines.append(f"HOMES {'ok  ' if home_set_ok else 'FAIL'} {len(seeds)} homes, {len(set(seeds))} distinct "
+                 f"(needs exactly s200-211)")
     # STOP
-    erm_ut, px_ut = A["erm:PvUT"], A["px:PvUT"]
+    erm_ut, px_ut = A.get("erm_pxset:PvUT"), A["px:PvUT"]
     stop = erm_ut is not None and px_ut is not None and px_ut < erm_ut - STOP_PX
-    lines.append(f"STOP {'FIRES' if stop else 'no   '} PERSON-excluded AUROC(P vs U+T) {fmt(px_ut)} vs erm {fmt(erm_ut)} "
-                 f"- {STOP_PX} = {fmt(None if erm_ut is None else erm_ut - STOP_PX)}")
+    cov = m.get("px_cov")
+    lines.append(f"STOP {'FIRES' if stop else 'no   '} PERSON-excluded AUROC(P vs U+T) {fmt(px_ut)} vs erm on the same "
+                 f"turns {fmt(erm_ut)} - {STOP_PX} = {fmt(None if erm_ut is None else erm_ut - STOP_PX)}"
+                 + (f" (px turns {cov[0]}/{cov[1]} of included P/U/T)" if cov else ""))
     # KILL
     nh = m["n_homes"]
     kills = []
@@ -375,7 +429,7 @@ def ladder(m: dict, pc: list) -> tuple:
                  f"{fmt(L['erm_r:PvU'])} (>= {RONLY_PU_LO})")
     lines.append(f"R2 {'ok  ' if r2 else 'no  '} median g_r on P {fmt(m['median_g_P:erm_r'])} (>= {RONLY_G})")
     # PASS
-    home_k = PASS_HOME_K if nh == PASS_HOME_N else math.ceil(PASS_HOME_K / PASS_HOME_N * nh)
+    home_k = PASS_HOME_K
     ph = sum(1 for v in m["per_home"].values() if ge(v["erm"], PASS_HOME))
     best_base = max([x for x in (m["base_len_PvT"], m["base_person_PvT"]) if x is not None], default=None)
     margin = None if A["erm:PvT"] is None or best_base is None else A["erm:PvT"] - best_base
@@ -390,14 +444,28 @@ def ladder(m: dict, pc: list) -> tuple:
          f"erm P vs T over the best baseline {fmt(margin)} (>= {PASS_BASE}); length {fmt(m['base_len_PvT'])}, "
          f"PERSON share {fmt(m['base_person_PvT'])}"),
         ("P5", erm_ut is not None and px_ut is not None and px_ut >= erm_ut - PASS_PX,
-         f"PERSON-excluded AUROC(P vs U+T) {fmt(px_ut)} (>= erm {fmt(erm_ut)} - {PASS_PX})"),
+         f"PERSON-excluded AUROC(P vs U+T) {fmt(px_ut)} (>= erm on the same turns {fmt(erm_ut)} - {PASS_PX})"),
         ("P6", ph >= home_k, f"per-home AUROC(P vs U+T) >= {PASS_HOME} on {ph}/{nh} homes (>= {home_k})"),
         ("P7", ge(m["median_g_P:erm"], MEDIAN_G_MIN), f"median g on P {fmt(m['median_g_P:erm'])} (>= {MEDIAN_G_MIN})"),
     ]
     for n, ok, txt in passes:
         lines.append(f"{n} {'ok  ' if ok else 'no  '} {txt}")
+    if not home_set_ok:
+        return UNDEF, lines + [f"VERDICT {UNDEF} (home set is not the 12 distinct homes s200-211; bars are defined "
+                               "on that set only; nothing read)"]
     if void:
         return "VOID", lines + [f"VERDICT VOID ({', '.join(void)} failed; nothing read)"]
+    need = {"AUROC erm:PvT": A["erm:PvT"], "AUROC erm:PvU": A["erm:PvU"], "AUROC erm_pxset:PvUT": erm_ut,
+            "AUROC px:PvUT": px_ut, "AUROC erm_r:PvU": A["erm_r:PvU"], "CI-lo erm:PvT": L["erm:PvT"],
+            "CI-lo erm:PvU": L["erm:PvU"], "CI-lo erm_r:PvU": L["erm_r:PvU"], "diff_PvT": m["diff_PvT"],
+            "diff_PvT CI-lo": m["diff_PvT_lo"], "length baseline": m["base_len_PvT"],
+            "PERSON-share baseline": m["base_person_PvT"], "median g_P erm": m["median_g_P:erm"],
+            "median g_P erm_r": m["median_g_P:erm_r"]}
+    need.update({f"per-home s{s} erm": v["erm"] for s, v in m["per_home"].items()})
+    missing = [k for k, v in need.items() if v is None]
+    if missing:
+        return UNDEF, lines + [f"VERDICT {UNDEF} (cannot compute: {', '.join(missing)}; never UNDERPOWERED"
+                               + (f"; kills that did fire: {', '.join(kills)}" if kills else "") + ")"]
     if stop:
         return "STOP", lines + ["VERDICT STOP (pronoun-keyed by effect: the stop line)"]
     if kills:
@@ -444,7 +512,8 @@ def turn_classes(res: dict, bank: dict, LB, weekly_s2) -> list:
     out += [("U", "weekly-fox", fox), ("U", "weekly-feeling", feel)]
     day = [d for d in res["schedule"] if d["day"] == night]
     assert day, f"no day {night} in the schedule"
-    out += [("T", t.get("kind", "tell"), t["text"]) for t in day[0]["turns"] if not t["text"].strip().endswith("?")]
+    out += [("T", t.get("kind", "tell"), t["text"]) for t in day[0]["turns"]
+            if not t["text"].strip().endswith("?") and t.get("kind") != "greet"]
     sched_items = {t.get("item") for d in res["schedule"] for t in d["turns"]}
     sched_text = {t["text"].strip() for d in res["schedule"] for t in d["turns"]}
     cand = sorted((it.id, it.telling) for it in LB.ALL.values()
@@ -482,8 +551,8 @@ def cut_text(pipe, ids):
 
 
 def gain_vector(cx, text, base):
-    """echo_cue_auc.cue_detail's math with the per-target vector kept: [(gain, target piece)] over ids[1:]. Used ONLY
-    for the PERSON-excluded R; its max is asserted equal to LiveCortex.cue_response on every call."""
+    """echo_cue_auc.cue_detail's math with the per-target vector kept: [(gain, target piece, whole-word PERSON)] over
+    ids[1:]. Used ONLY for the PERSON-excluded R; its max is checked against LiveCortex.cue_response on every read."""
     import torch
     import torch.nn.functional as F
     p = cx.plastic
@@ -499,22 +568,33 @@ def gain_vector(cx, text, base):
     p.enabled = was
     tgt = torch.tensor(ids[1:], device=on.device)[:, None]
     g = (on[:-1].gather(1, tgt) - off[:-1].gather(1, tgt))[:, 0].tolist()
-    return [(float(v), piece(cx.pipe, t)) for v, t in zip(g, ids[1:])]
+    pcs_ = [piece(cx.pipe, t) for t in ids]
+    return [(float(v), pcs_[j + 1], person_at(pcs_, j + 1)) for j, v in enumerate(g)]
 
 
-def read_text(cx, base, q: str) -> dict:
-    """R, R_px, E, E_px of a heard turn q (frame "User: {q}\\n\\n"), all from the birth base."""
+def read_text(cx, base, q: str, gv: dict | None = None, mid: bool = False) -> dict:
+    """R, R_px, E, E_px of a heard turn q (frame "User: {q}\\n\\n"), all from the birth base. R is cue_response.
+    A gain_vector max that differs from R by more than GV_TOL drops R_px (None) for this read and is counted in `gv`
+    (never an abort). mid=True (a dream cut ending inside a word) adds E_trim: E without the partial last word."""
     from brain.novelty import word_surprisal
     text = f"User: {q}\n\n"
     R = float(cx.cue_response(text, base))
     vec = gain_vector(cx, text, base)
-    vmax = max(v for v, _ in vec)
-    assert abs(vmax - R) <= GV_TOL, f"gain_vector max {vmax} != cue_response {R} on {q!r}"
-    px = [v for v, piece in vec if not person_tok(piece)]
+    vmax = max(v for v, _, _ in vec)
+    ok = abs(vmax - R) <= GV_TOL
+    if gv is not None:
+        gv["reads"] = gv.get("reads", 0) + 1
+        gv["max_diff"] = max(gv.get("max_diff", 0.0), abs(vmax - R))
+        if not ok:
+            gv["fail"] = gv.get("fail", 0) + 1
+    px = [v for v, _, isp in vec if not isp]
     w = word_surprisal(cx, base, q)
     rest = w[1:]
-    return {"R": R, "R_px": max(px) if px else None, "R_tok": vec[max(range(len(vec)), key=lambda i: vec[i][0])][1],
-            "E": top2([n for _, n in rest]), "E_px": top2([n for wd, n in rest if not person_word(wd)]),
+    E = top2([n for _, n in rest])
+    return {"R": R, "R_px": (max(px) if px else None) if ok else None, "gv_ok": ok,
+            "R_tok": vec[max(range(len(vec)), key=lambda i: vec[i][0])][1],
+            "E": E, "E_px": top2([n for wd, n in rest if not person_word(wd)]),
+            "E_trim": top2([n for _, n in rest[:-1]]) if (mid and len(rest) > 1) else E,
             "words": [(wd, round(n, 4)) for wd, n in w]}
 
 
@@ -565,16 +645,21 @@ def run_home(home, cortex, n_dreams, workdir, log=print, smoke=False) -> dict:
                "clock": meta["last_sleep"], "constants": {"MIN_DREAMS": MIN_DREAMS, "PERSON": PERSON,
                                                           "N_TPRIME": N_TPRIME, "BOOT_N": BOOT_N}}
         # ---------------- turns
+        gv = {"reads": 0, "fail": 0, "max_diff": 0.0}
+        out["gv"] = gv
         turns = []
         for cls, kind, q in classes:
             ids, n_pre, n_suf = turn_split(pipe, f"User: {q}\n\n")
             tids = ids[n_pre:len(ids) - n_suf]
-            r = read_text(cx, base, q)
-            pieces = [piece(pipe, t) for t in tids]
+            r = read_text(cx, base, q, gv)
+            pieces = [piece(pipe, t) for t in ids]
+            np_ = sum(person_at(pieces, i) for i in range(n_pre, len(ids) - n_suf))
             turns.append({"cls": cls, "kind": kind, "you": q, "L": len(tids),
-                          "person_share": (sum(person_tok(p) for p in pieces) / len(tids)) if tids else 0.0, **r})
+                          "person_share": (np_ / len(tids)) if tids else 0.0, **r})
         log(f"s{seed} turns {len(turns)} ({time.time() - t0:.0f}s): "
-            + " ".join(f"{c}={sum(t['cls'] == c for t in turns)}" for c in ("P", "U", "T", "T'", "N")))
+            + " ".join(f"{c}={sum(t['cls'] == c for t in turns)}" for c in ("P", "U", "T", "T'", "N"))
+            + " | T kinds " + " ".join(f"{k}={sum(1 for t in turns if t['cls'] == 'T' and t['kind'] == k)}"
+                                       for k in sorted({t['kind'] for t in turns if t['cls'] == 'T'})))
         # ---------------- PC3: cue_response vs echo_cue_auc.cue_detail on N_PC3 sampled turns
         pick = random.Random(seed + PC3_OFFSET).sample(range(len(turns)), min(N_PC3, len(turns)))
         pc3 = []
@@ -604,14 +689,22 @@ def run_home(home, cortex, n_dreams, workdir, log=print, smoke=False) -> dict:
                         continue
                     if not qc:
                         continue
-                    r = read_text(cx, base, qc)
                     i2, p2, s2 = turn_split(pipe, f"User: {qc}\n\n")
+                    Lr = len(i2) - p2 - s2
+                    if Lr != L:      # the decode / strip / re-encode round trip changed the length: not an L sample
+                        row.setdefault("len_mismatch", []).append([L, Lr])
+                        continue
+                    mid = L < len(tids) and _continues(piece(pipe, tids[L]))   # the cut ends inside a word
+                    r = read_text(cx, base, qc, gv, mid=mid)
                     row["by_L"][str(L)] = {"R": r["R"], "R_px": r["R_px"], "E": r["E"], "E_px": r["E_px"],
-                                           "Lr": len(i2) - p2 - s2}   # re-encoded length (audit of the cut)
+                                           "E_trim": r["E_trim"], "mid": mid, "Lr": Lr}
             dreams.append(row)
         out["dreams"] = dreams
         usable = [d for d in dreams if d["q"] is not None]
-        log(f"s{seed} dreams {len(dreams)} usable {len(usable)} lengths {len(Ls)} ({time.time() - t0:.0f}s)")
+        log(f"s{seed} dreams {len(dreams)} usable {len(usable)} lengths {len(Ls)}; len_mismatch "
+            f"{sum(len(d.get('len_mismatch', [])) for d in dreams)} decode_fail "
+            f"{sum(len(d.get('decode_fail', [])) for d in dreams)} gv fail {gv['fail']}/{gv['reads']} "
+            f"({time.time() - t0:.0f}s)")
         for t in turns:
             t["n_matched"] = len(matched(dreams, t["L"])[0])
         out["turns"] = turns
@@ -619,7 +712,7 @@ def run_home(home, cortex, n_dreams, workdir, log=print, smoke=False) -> dict:
         tellings, perm, names = S.home_material(b.hippocampus)
         tel = []
         for q in (tellings[:2] if smoke else tellings):
-            r = read_text(cx, base, q)
+            r = read_text(cx, base, q, gv)
             tel.append({"text": q, "E": r["E"], "E_px": r["E_px"]})
         out["tellings"] = tel
         # ---------------- PC2: fox told-name slot lift (slept minus frozen, birth base)
@@ -638,6 +731,13 @@ def run_home(home, cortex, n_dreams, workdir, log=print, smoke=False) -> dict:
                       "slept": float(torch.logsumexp(lsa[tt], 0)) if toks else None,
                       "frozen": float(torch.logsumexp(lsf[tt], 0)) if toks else None}
         out["pc2"]["lift"] = (out["pc2"]["slept"] - out["pc2"]["frozen"]) if toks else None
+        # report: the same lift without the ledger's H names (dan = the user, nova = the brain's own name)
+        keys_s = {n.lower() for n in names_c} - {"dan", "nova"}
+        idx_s = [i for i in idx if set(told[i]["keys"]) & keys_s and not set(told[i]["keys"]) & {"dan", "nova"}]
+        ts = torch.tensor([told[i]["tok"] for i in idx_s], device=lsa.device)
+        out["pc2"]["names_strict"] = [told[i]["words"] for i in idx_s]
+        out["pc2"]["lift_strict"] = (float(torch.logsumexp(lsa[ts], 0)) - float(torch.logsumexp(lsf[ts], 0))
+                                     if idx_s else None)
         # ---------------- PC4: E on the novelty stage-0 coined (N) and common (C) statements
         stmts = {}
         for f in sorted(glob.glob(os.path.join(NOVELTY_BANKS, "s*.json"))):
@@ -649,7 +749,7 @@ def run_home(home, cortex, n_dreams, workdir, log=print, smoke=False) -> dict:
             items = [x for x in items if x[1] == "N"][:1] + [x for x in items if x[1] == "C"][:1]
         pc4 = []
         for stmt, c in items:
-            r = read_text(cx, base, stmt)
+            r = read_text(cx, base, stmt, gv)
             pc4.append({"stmt": stmt, "cls": c, "E": r["E"]})
         out["pc4"] = pc4
         out["seconds"] = round(time.time() - t0, 1)
@@ -670,9 +770,27 @@ def home_lines(h: dict) -> list:
     for c in ("P", "U", "T", "T'", "N"):
         rs = [r for r in rows if r["cls"] == c]
         inc = [r for r in rs if r["included"]]
-        L.append(f"  {c:2} n {len(rs)} included {len(inc)} median g erm {fmt(median([r['g']['erm'] for r in inc]))} "
-                 f"erm_r {fmt(median([r['g']['erm_r'] for r in inc]))}")
+        L.append(f"  {c:2} n {len(rs)} included {len(inc)} px {sum(r['g_px'] is not None for r in inc)} median g erm "
+                 f"{fmt(median([r['g']['erm'] for r in inc]))} erm_r {fmt(median([r['g']['erm_r'] for r in inc]))}")
+    L += dream_diag(h)
     return L
+
+
+def dream_diag(h: dict) -> list:
+    """Report lines (no gate): cut audit counts, mid-word share, and per-L dream counts / medians (long-L survivors)."""
+    ds = h["dreams"]
+    ents = [e for d in ds for e in (d.get("by_L") or {}).values()]
+    gv = h.get("gv", {})
+    out = [f"  cuts: used {len(ents)} mid-word {sum(1 for e in ents if e.get('mid'))} len_mismatch "
+           f"{sum(len(d.get('len_mismatch', [])) for d in ds)} decode_fail {sum(len(d.get('decode_fail', [])) for d in ds)}"
+           f"; gain_vector mismatches {gv.get('fail', 0)}/{gv.get('reads', 0)} (max {fmt(gv.get('max_diff'), 2, sci=True)})"]
+    Ls = sorted({t["L"] for t in h["turns"]})
+    parts = []
+    for Lx in Ls:
+        dR, dE = matched(ds, Lx)
+        parts.append(f"{Lx}:{len(dR)}/{fmt(median(dR), 2)}/{fmt(median(dE), 1)}")
+    out.append("  per-L dreams n/median R/median E: " + " ".join(parts))
+    return out
 
 
 # ================================================================ read
@@ -704,7 +822,11 @@ def evaluate(homes: list, banked: dict, nov=None) -> dict:
     used = False
     head = [f"primary: median g on P {fmt(m['median_g_P:erm'])}; median F_E on P {fmt(m['median_FE_P'])}, "
             f"U {fmt(m['median_FE_U'])}, T {fmt(m['median_FE_T'])} (F_E saturation diagnostic)"]
+    sat = m["median_FE_P"] is not None and m["median_FE_P"] > FE_SAT
     if lt(m["median_g_P:erm"], MEDIAN_G_MIN):
+        head.append(f"fallback trigger: median g on P < {MEDIAN_G_MIN}; F_E saturation (median F_E on P "
+                    f"{fmt(m['median_FE_P'])} > {FE_SAT}) {'yes: fallback used' if sat else 'NO: fallback not used'}")
+    if lt(m["median_g_P:erm"], MEDIAN_G_MIN) and sat:
         used = True
         per = [(h["seed"], home_gains(h, fallback=True)) for h in homes]
         m = metrics(per)
@@ -718,8 +840,12 @@ def evaluate(homes: list, banked: dict, nov=None) -> dict:
 def cmd_read(a):
     files = sorted(glob.glob(a.glob))
     homes = [json.load(open(f)) for f in files]
-    homes = [h for h in homes if not h.get("smoke")] or homes
-    print(f"homes: {len(homes)} ({', '.join('s' + str(h['seed']) for h in homes)})")
+    n_smoke = sum(1 for h in homes if h.get("smoke"))
+    homes = [h for h in homes if not h.get("smoke")]   # a smoke file is plumbing, never read
+    print(f"homes: {len(homes)} ({', '.join('s' + str(h['seed']) for h in homes)}); smoke files skipped: {n_smoke}")
+    if not homes:
+        print(f"VERDICT {UNDEF} (no non-smoke home files match {a.glob})")
+        return 2
     banked = load_banked([h["seed"] for h in homes])
     r = evaluate(homes, banked, novelty_record())
     m = r["metrics"]
@@ -734,6 +860,19 @@ def cmd_read(a):
     L += ["", "== per home AUROC(P vs U+T) =="]
     for s, v in m["per_home"].items():
         L.append(f"s{s}  erm {fmt(v['erm'])}  erm_r {fmt(v['erm_r'])}  px {fmt(v['px'])}")
+    L += ["", "== reports (no gate) =="]
+    fb = r["fallback_used"]
+    rows = [x for _, rs in r["per"] for x in rs]
+    for tag, sub in (("turns with L <= home dream-length p25", [x for x in rows if x["short"]]),):
+        L.append(f"{tag} (n {sum(1 for x in sub if x['included'])}): " + "  ".join(
+            f"{k} " + " ".join(f"{p} {fmt(class_auroc(sub, KEYS[k], *PAIRS[p]))}" for p in ("PvT", "PvU", "PvUT"))
+            for k in ("erm", "erm_r")))
+    trim = [x for h in homes for x in home_gains(h, fallback=fb, e_key="E_trim")]
+    L.append("mid-word sensitivity (dream E_trim): " + "  ".join(
+        f"{k} " + " ".join(f"{p} {fmt(class_auroc(trim, KEYS[k], *PAIRS[p]))}" for p in ("PvT", "PvU", "PvUT"))
+        for k in ("erm", "erm_r")))
+    for h in homes:
+        L += [f"s{h['seed']}"] + dream_diag(h)
     L += ["", "== gates =="] + r["lines"]
     txt = "\n".join(L)
     print(txt)
@@ -790,7 +929,7 @@ def main(argv=None):
     r.add_argument("--out", default=None, help="prefix: writes <out>.txt and <out>.json")
     sub.add_parser("find", help="list the B* homes and banked files this read uses")
     a = ap.parse_args(argv)
-    {"home": cmd_home, "read": cmd_read, "find": cmd_find}[a.cmd](a)
+    return {"home": cmd_home, "read": cmd_read, "find": cmd_find}[a.cmd](a)
 
 
 if __name__ == "__main__":
