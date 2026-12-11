@@ -272,3 +272,21 @@ homes, Step 1 on AWS, Step 2 confirm.
   state list, write-only arm, token-matched sham, first-token lift).
 - **B3 (after an owner slot ruling): RFG block gate as a blurting gate** (audit opening a), using the savings-arc build on branch
   claude/uge-cr-1210.
+
+## 11. Result: Step 0a (12-11, commits 1d8da9247 / f75ed47ce harness, edca0a152 run)
+
+**Registered verdict: VOID** (PC6 coverage: P 96/96, U 96/108, T 44/72 turns with >= 64 length-matched dreams; T needs 90%).
+12 homes s200-211, 59.4 GPU-min serial on the 3090. PC1-PC5 all pass (banked blurting present 30/72; fox told-name lift
+12/12; cue_response exact; E coined vs common 1.000; random-g 0.443). File: `brain/experiments/results/erm_s0/POOLED_READ.txt`.
+
+**Labelled post-hoc read (not a registered verdict; bars unchanged).** The P vs U line does not depend on T coverage (P 96/96,
+U 96/108), and there erm reads 0.679 (CI-lo 0.616) against a KILL bar of 0.80 and a PASS bar of 0.85. No re-run that only
+fixes T coverage can reach PASS-0a, so **ERM is CLOSED** with no re-run. What the arms show:
+- The E term is not inert (erm - erm_r on P vs T 0.426), but it points the wrong way on requests: erm_e P vs U 0.235.
+  Uncued requests ("Tell me a story about a fox") are LESS surprising to the frozen cortex than told-fact questions, so
+  "high surprise = encode, damp the slept terms" damps the questions and opens the requests. The opposite-sign premise fails.
+- R alone repeats KILL-A: P vs U 0.853 (CI-lo 0.815), P vs T 0.145 (statements are recognised MORE than questions).
+- Token length alone separates P from T at 0.904 and PERSON share at 0.765; erm beats neither (P4 -0.333).
+- R-ONLY-OBSERVATION is not triggered (it needs K1, E inert); no owner question from this ladder.
+Blurting lever count: 13 (CDS STOP 12-11, ERM CLOSED 12-11). B2/B3 wait for the owner slot ruling; B1 (LCN premise check,
+defect 4, no ruling needed) runs next.
