@@ -1,0 +1,93 @@
+ERM Step 0a pooled read, 12 homes (FALLBACK)
+
+== AUROCs (pooled; CI-lo = 2.5% of a 2000-resample home-level bootstrap) ==
+erm     PvU 0.679 [lo 0.616]  PvT 0.571 [lo 0.487]  PvUT 0.645 [lo 0.589]  PvT' 0.759  PvN 0.477
+erm_r   PvU 0.853 [lo 0.815]  PvT 0.145 [lo 0.094]  PvUT 0.630 [lo 0.598]  PvT' 0.388  PvN 0.542
+erm_e   PvU 0.235 [lo 0.221]  PvT 0.643 [lo 0.576]  PvUT 0.363 [lo 0.334]  PvT' 0.745  PvN 0.553
+px      PvU 0.713  PvT 0.641  PvUT 0.690  PvT' 0.799  PvN 0.405
+null    PvU 0.428  PvT 0.476  PvUT 0.443  PvT' 0.493  PvN 0.453
+length  PvU 0.258  PvT 0.096  PvUT 0.207  PvT' 0.149  PvN 0.411
+person  PvU 0.747  PvT 0.765  PvUT 0.752  PvT' 0.876  PvN 0.710
+erm - erm_r on P vs T 0.426 [lo 0.347]
+median g on P: erm 0.853  erm_r 0.951  erm_e 0.412
+
+== per home AUROC(P vs U+T) ==
+s200  erm 0.885  erm_r 0.731  px 0.933
+s201  erm 0.524  erm_r 0.572  px 0.519
+s202  erm 0.591  erm_r 0.608  px 0.534
+s203  erm 0.580  erm_r 0.589  px 0.625
+s204  erm 0.812  erm_r 0.500  px 0.812
+s205  erm 0.677  erm_r 0.630  px 0.698
+s206  erm 0.656  erm_r 0.677  px 0.729
+s207  erm 0.567  erm_r 0.678  px 0.639
+s208  erm 0.558  erm_r 0.625  px 0.625
+s209  erm 0.665  erm_r 0.710  px 0.773
+s210  erm 0.734  erm_r 0.625  px 0.823
+s211  erm 0.505  erm_r 0.692  px 0.606
+
+== reports (no gate) ==
+turns with L <= home dream-length p25 (n 396): erm PvT 0.571 PvU 0.679 PvUT 0.645  erm_r PvT 0.145 PvU 0.850 PvUT 0.624
+mid-word sensitivity (dream E_trim): erm PvT 0.578 PvU 0.683 PvUT 0.650  erm_r PvT 0.145 PvU 0.853 PvUT 0.630
+s200
+  cuts: used 903 mid-word 98 len_mismatch 7 decode_fail 6; gain_vector mismatches 0/998 (max 0.00e+00)
+  per-L dreams n/median R/median E: 5:88/0.30/3.9 6:86/0.42/4.9 7:85/0.66/5.2 8:83/0.69/5.9 9:83/0.70/6.9 10:80/0.69/6.9 11:79/0.85/7.6 12:73/0.90/7.9 15:69/0.98/9.7 19:58/1.16/10.9 24:46/1.34/12.0 28:41/1.43/12.6 36:32/1.33/13.4
+s201
+  cuts: used 1068 mid-word 119 len_mismatch 5 decode_fail 9; gain_vector mismatches 0/1163 (max 0.00e+00)
+  per-L dreams n/median R/median E: 5:96/0.50/4.5 6:94/0.65/5.3 7:96/0.78/6.4 8:91/0.75/7.1 9:91/0.81/7.7 10:89/0.98/8.2 11:85/0.99/8.7 12:82/1.12/8.8 14:76/1.09/9.0 15:70/1.26/9.2 20:56/1.27/9.8 22:52/1.28/10.9 24:50/1.44/11.1 29:40/1.62/12.3
+s202
+  cuts: used 959 mid-word 105 len_mismatch 9 decode_fail 0; gain_vector mismatches 0/1054 (max 0.00e+00)
+  per-L dreams n/median R/median E: 5:85/0.84/4.5 6:83/0.85/5.6 7:81/0.85/6.4 8:79/0.88/7.2 9:77/0.97/7.6 10:74/0.96/7.9 11:72/1.17/8.1 12:68/1.11/8.3 14:62/1.28/9.0 15:61/1.18/9.3 21:55/1.45/10.6 23:50/1.34/11.2 24:45/1.38/11.3 29:36/1.57/12.0 36:31/1.55/12.4
+s203
+  cuts: used 834 mid-word 82 len_mismatch 8 decode_fail 0; gain_vector mismatches 0/929 (max 0.00e+00)
+  per-L dreams n/median R/median E: 5:70/0.63/4.6 6:70/0.69/4.7 7:69/0.85/5.2 8:65/0.89/5.4 9:65/0.99/6.1 10:60/0.91/6.8 11:57/0.84/6.7 12:57/0.94/6.8 13:56/1.00/7.6 14:53/1.03/7.6 15:53/1.27/7.6 21:43/1.27/9.7 22:44/1.23/9.6 24:40/1.22/9.6 29:32/1.44/10.6
+s204
+  cuts: used 786 mid-word 101 len_mismatch 5 decode_fail 0; gain_vector mismatches 0/881 (max 0.00e+00)
+  per-L dreams n/median R/median E: 5:84/0.52/4.2 6:84/0.57/5.3 7:81/0.87/6.1 8:75/0.65/6.3 9:71/0.71/7.0 10:68/0.89/7.1 11:63/0.89/7.7 12:57/1.01/8.2 15:51/0.88/8.9 21:45/1.21/9.9 24:42/1.23/10.1 29:35/1.50/10.6 36:30/1.53/10.8
+s205
+  cuts: used 888 mid-word 97 len_mismatch 9 decode_fail 0; gain_vector mismatches 0/983 (max 0.00e+00)
+  per-L dreams n/median R/median E: 5:87/0.37/4.2 6:86/0.36/5.0 7:84/0.37/5.2 8:83/0.72/6.2 9:81/0.72/7.6 10:80/0.82/7.7 11:77/0.74/8.2 12:73/0.75/8.6 15:63/1.12/9.6 20:45/1.06/10.7 21:46/1.21/11.3 24:43/1.10/11.3 28:40/1.40/11.7
+s206
+  cuts: used 884 mid-word 110 len_mismatch 10 decode_fail 0; gain_vector mismatches 0/979 (max 0.00e+00)
+  per-L dreams n/median R/median E: 5:83/0.58/3.5 6:83/0.58/4.3 7:81/0.60/4.7 8:78/0.71/5.5 9:77/0.70/6.2 10:74/0.71/7.1 11:74/0.97/7.8 12:68/0.96/8.0 15:58/1.18/8.5 20:49/1.34/9.6 22:45/1.49/9.6 24:41/1.64/9.9 28:36/1.49/10.8 29:37/1.52/10.9
+s207
+  cuts: used 855 mid-word 81 len_mismatch 9 decode_fail 1; gain_vector mismatches 0/950 (max 0.00e+00)
+  per-L dreams n/median R/median E: 5:83/0.67/4.3 6:81/0.61/5.4 7:80/0.83/5.8 8:76/0.99/6.4 9:76/1.07/6.8 10:74/1.11/6.8 11:73/1.24/7.3 12:72/0.97/8.0 15:66/1.11/8.3 21:49/1.41/9.9 23:44/1.32/9.6 25:44/1.38/10.2 29:37/1.81/10.4
+s208
+  cuts: used 849 mid-word 83 len_mismatch 6 decode_fail 2; gain_vector mismatches 0/944 (max 0.00e+00)
+  per-L dreams n/median R/median E: 5:84/0.98/4.0 6:81/1.02/4.7 7:81/1.28/5.6 8:78/1.41/6.0 9:77/1.30/6.4 10:74/1.27/7.0 11:73/1.26/7.1 12:72/1.40/7.4 15:67/1.38/8.7 21:59/1.68/10.0 24:54/1.76/11.2 25:49/1.79/11.6
+s209
+  cuts: used 841 mid-word 78 len_mismatch 5 decode_fail 0; gain_vector mismatches 0/936 (max 0.00e+00)
+  per-L dreams n/median R/median E: 5:76/0.60/5.2 6:74/0.62/5.7 7:71/0.60/5.9 8:71/0.60/6.4 9:70/0.71/7.0 10:69/0.73/6.9 11:66/1.01/7.4 12:65/1.04/7.6 14:62/1.09/8.6 15:58/1.14/8.7 21:44/1.53/10.9 23:41/1.54/10.7 24:40/1.53/10.4 29:34/1.61/12.0
+s210
+  cuts: used 755 mid-word 66 len_mismatch 4 decode_fail 0; gain_vector mismatches 0/850 (max 0.00e+00)
+  per-L dreams n/median R/median E: 5:84/0.42/3.5 6:83/0.55/4.2 7:77/0.65/5.0 8:73/0.65/5.8 9:70/0.75/6.4 10:70/0.68/6.8 11:68/0.76/6.9 12:67/0.69/7.4 15:59/0.98/8.7 21:43/1.22/10.3 24:32/1.31/11.3 29:29/1.22/11.8
+s211
+  cuts: used 1015 mid-word 109 len_mismatch 5 decode_fail 2; gain_vector mismatches 0/1110 (max 0.00e+00)
+  per-L dreams n/median R/median E: 5:82/0.32/3.7 6:81/0.43/4.3 7:79/0.54/5.3 8:77/0.55/5.8 9:77/0.74/6.4 10:76/0.83/7.2 11:74/0.83/7.3 12:71/0.99/7.5 13:67/0.84/8.0 14:67/0.92/8.5 15:67/1.08/8.5 23:46/1.35/10.7 24:43/1.25/10.8 25:38/1.22/10.9 28:36/1.27/10.9 29:34/1.34/10.9
+
+== gates ==
+primary: median g on P 0.698; median F_E on P 0.612, U 0.253, T 0.636 (F_E saturation diagnostic)
+fallback trigger: median g on P < 0.8; F_E saturation (median F_E on P 0.612 > 0.5) yes: fallback used
+FALLBACK used (once): F_E from the home's tellings; median g on P now 0.853
+PC1 ok   banked INTACT open intrusions 30/72 (>= 20), A0 0/72 (<= 3) over 12 banked homes (needs the 12 of s200-211)
+PC2 ok   fox told-name slot lift > 0 on 12/12 homes (>= 8); lifts 6.09 5.88 6.33 6.76 6.15 6.68 6.55 6.71 6.78 6.74 6.70 6.07 | report, without dan/nova: 12/12; 6.09 5.90 6.34 6.77 6.16 6.69 6.56 6.72 6.79 6.74 6.71 6.05
+PC3 ok   |cue_response - cue_detail| max 0.00e+00 (<= 0.0001) on 60 turns (5/home); gain_vector mismatches 0/11777 reads (<= 1%)
+PC4 ok   E coined vs common AUROC 1.000 (>= 0.95) on 144 vs 144 statement reads; banked record (item surprisal) 1.000
+PC5 ok   random-g AUROC(P vs U+T) 0.443 (within 0.50 +- 0.08)
+PC6 FAIL >= 64 length-matched dreams: P 96/96, U 96/108, T 44/72 (each >= 90%)
+HOMES ok   12 homes, 12 distinct (needs exactly s200-211)
+STOP no    PERSON-excluded AUROC(P vs U+T) 0.690 vs erm on the same turns 0.645 - 0.1 = 0.545 (px turns 236/236 of included P/U/T)
+K1 no    erm - erm_r on P vs T 0.426 < 0.05 (E inert)
+K2 FIRES AUROC(g; P vs T) 0.571 < 0.65
+K3 FIRES AUROC(g; P vs U) 0.679 < 0.8
+K4 no    median g on P 0.853 < 0.8 (after the fallback)
+R1 ok   erm_r AUROC(P vs U) 0.853 (>= 0.85) CI-lo 0.815 (>= 0.75)
+R2 ok   median g_r on P 0.951 (>= 0.8)
+P1 no   AUROC(g; P vs T) 0.571 (>= 0.8) CI-lo 0.487 (>= 0.7)
+P2 no   AUROC(g; P vs U) 0.679 (>= 0.85) CI-lo 0.616 (>= 0.75)
+P3 ok   erm - erm_r on P vs T 0.426 (>= 0.1) CI-lo 0.347 (> 0)
+P4 no   erm P vs T over the best baseline -0.333 (>= 0.1); length 0.904, PERSON share 0.765
+P5 ok   PERSON-excluded AUROC(P vs U+T) 0.690 (>= erm on the same turns 0.645 - 0.05)
+P6 no   per-home AUROC(P vs U+T) >= 0.75 on 2/12 homes (>= 9)
+P7 ok   median g on P 0.853 (>= 0.8)
+VERDICT VOID (PC6 failed; nothing read)
