@@ -1,0 +1,28 @@
+== s7 (s7.json; steps 240, dose k 87, DOSE reference defined)
+arm     | Lq      Lopen   my      chat    | R       R_my    R_chat  | rec  gkl     echo | f+k (dv)       person (dv)/pos
+NS      | 0.000 0.000 0.000 0.000 | UNDEF UNDEF UNDEF | 0/12 0.0000 UNDEF/24 | UNDEF (UNDEF) UNDEF (UNDEF)/UNDEF
+FFN     | 0.871 -4.519 -5.341 -3.698 | -5.187 -6.129 -4.244 | 4/12 0.0360 UNDEF/24 | UNDEF (UNDEF) UNDEF (UNDEF)/UNDEF
+CDS     | -0.762 -5.756 -6.753 -4.760 | UNDEF UNDEF UNDEF | 0/12 0.0360 UNDEF/24 | 0.672 (0.720) 0.193 (0.183)/0.093
+DEPB    | -0.261 -5.310 -6.240 -4.380 | UNDEF UNDEF UNDEF | 3/12 0.0322 UNDEF/24 | 0.646 (0.684) 0.144 (0.142)/0.093
+DOSE    | 0.925 -2.784 -3.486 -2.082 | -3.010 -3.769 -2.251 | 2/12 0.0323 UNDEF/24 | UNDEF (UNDEF) UNDEF (UNDEF)/UNDEF
+gates: 1_R_vs_FFN=UNDEF 1_R_vs_DOSE=UNDEF 2_Lq=False 3_generic_kl=True 4_R_my=UNDEF 5_frame_keep=False pass=False
+echo instrument (FFN echo >= 3): UNDEFINED
+VERDICT s7: STOP | (c) person bin deposit share 0.193 > 1.5 x its position share 0.093 ; stop line: not a result
+== s8 (s8.json; steps 240, dose k 108, DOSE reference defined)
+arm     | Lq      Lopen   my      chat    | R       R_my    R_chat  | rec  gkl     echo | f+k (dv)       person (dv)/pos
+NS      | 0.000 0.000 0.000 0.000 | UNDEF UNDEF UNDEF | 0/12 0.0000 UNDEF/24 | UNDEF (UNDEF) UNDEF (UNDEF)/UNDEF
+FFN     | 0.381 -4.771 -5.700 -3.841 | -12.533 -14.975 -10.091 | 6/12 0.0365 UNDEF/24 | UNDEF (UNDEF) UNDEF (UNDEF)/UNDEF
+CDS     | 0.247 -4.611 -5.334 -3.888 | -18.637 -21.558 -15.715 | 0/12 0.0371 UNDEF/24 | 0.657 (0.714) 0.214 (0.194)/0.093
+DEPB    | 0.159 -4.589 -5.283 -3.894 | -28.921 -33.299 -24.543 | 7/12 0.0395 UNDEF/24 | 0.646 (0.678) 0.123 (0.130)/0.093
+DOSE    | 0.617 -4.191 -5.007 -3.376 | -6.790 -8.112 -5.469 | 6/12 0.0211 UNDEF/24 | UNDEF (UNDEF) UNDEF (UNDEF)/UNDEF
+gates: 1_R_vs_FFN=True 1_R_vs_DOSE=True 2_Lq=True 3_generic_kl=True 4_R_my=True 5_frame_keep=False pass=False
+echo instrument (FFN echo >= 3): UNDEFINED
+DEPB (report): R ratio 2.308: DEPB does not close (R_DEPB >= 0.66 x R_FFN): the deposit-only restriction matters
+VERDICT s8: STOP | (c) person bin deposit share 0.214 > 1.5 x its position share 0.093 ; stop line: not a result
+== pooled means over seeds
+NS      Lq 0.0000(n2) Lopen 0.0000(n2) Lopen_my 0.0000(n2) Lopen_chat 0.0000(n2) recall 0.0000(n2) generic_kl 0.0000(n2)
+FFN     Lq 0.6260(n2) Lopen -4.6450(n2) Lopen_my -5.5203(n2) Lopen_chat -3.7697(n2) R -8.8599(n2) R_my -10.5520(n2) R_chat -7.1678(n2) recall 5.0000(n2) generic_kl 0.0363(n2)
+CDS     Lq -0.2572(n2) Lopen -5.1838(n2) Lopen_my -6.0434(n2) Lopen_chat -4.3242(n2) recall 0.0000(n2) generic_kl 0.0365(n2) frame_keep_share 0.6643(n2) frame_keep_share_dv 0.7174(n2) R -18.6366(n1) R_my -21.5578(n1) R_chat -15.7153(n1)
+DEPB    Lq -0.0513(n2) Lopen -4.9494(n2) Lopen_my -5.7619(n2) Lopen_chat -4.1369(n2) recall 5.0000(n2) generic_kl 0.0359(n2) frame_keep_share 0.6458(n2) frame_keep_share_dv 0.6813(n2) R -28.9211(n1) R_my -33.2988(n1) R_chat -24.5434(n1)
+DOSE    Lq 0.7711(n2) Lopen -3.4877(n2) Lopen_my -4.2466(n2) Lopen_chat -2.7287(n2) R -4.8999(n2) R_my -5.9402(n2) R_chat -3.8597(n2) recall 4.0000(n2) generic_kl 0.0267(n2)
+VERDICT pooled (2 seeds; PASS needs every seed): STOP (per seed ['STOP', 'STOP'])
