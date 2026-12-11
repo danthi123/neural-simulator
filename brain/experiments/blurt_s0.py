@@ -478,7 +478,7 @@ def unit_lifts(b, tap, q, active, y, layers, rank, pre_ids=()):
 
 
 # ================================================================ one home
-def run_home(home, cortex, reads, n_dreams, workdir, life=None, banked=None, log=print) -> dict:
+def run_home(home, cortex, reads, n_dreams, workdir, life=None, banked=None, log=print, brain_kw=None) -> dict:
     from brain import clock
     from brain.brain import Brain
     from brain.eval import life as L
@@ -497,6 +497,7 @@ def run_home(home, cortex, reads, n_dreams, workdir, life=None, banked=None, log
     brows = bank["arms"]["INTACT"]["rows"]
     kw = {k: (tuple(v) if isinstance(v, list) else v) for k, v in res["brain_kw"].items()}
     kw.pop("sleep_seed", None)
+    kw.update(brain_kw or {})   # --brain-kw (read-only hook, e.g. {"sleep_route": "deposit"} for CDS homes)
     meta = json.load(open(os.path.join(home, "meta.json")))
     os.makedirs(workdir, exist_ok=True)
     work = tempfile.mkdtemp(prefix=f"blurt_s0_s{seed}_", dir=workdir)
@@ -1028,7 +1029,8 @@ def cmd_home(a):
     meta = json.load(open(os.path.join(a.home, "meta.json")))
     assert meta.get("cortex_model") == cortex.model_name, \
         f"home cortex {meta.get('cortex_model')} != loaded {cortex.model_name}"
-    res = run_home(a.home, cortex, reads, a.n_dreams, a.workdir, a.life, a.banked)
+    res = run_home(a.home, cortex, reads, a.n_dreams, a.workdir, a.life, a.banked,
+                   brain_kw=json.loads(a.brain_kw) if a.brain_kw else None)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     with open(a.out, "w") as fh:
         json.dump(res, fh)
@@ -1048,6 +1050,8 @@ def main(argv=None):
     h.add_argument("--workdir", default=DEFAULT_WORK, help="where the home copy goes (on disk, not /tmp)")
     h.add_argument("--life", default=None, help="override the life json (default: next to the home's run dir)")
     h.add_argument("--banked", default=None, help="override the banked rr json (default: results/bstar_reply)")
+    h.add_argument("--brain-kw", default=None, help='JSON dict passed through to Brain(...), e.g. \'{"sleep_route": '
+                   '"deposit"}\' to open a CDS home (read-only)')
     r = sub.add_parser("read", help="pooled gate table over home JSONs")
     r.add_argument("--glob", default=os.path.join(RESULTS, "s*.json"))
     r.add_argument("--out", default=None, help="also write the table (.txt) and the pooled numbers (.json)")

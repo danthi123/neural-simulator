@@ -20,7 +20,7 @@ from brain import clock
 from brain.cortex import END_OF_TEXT, Cortex, model_size, resolve_model
 from brain.hippocampus import Episode, Hippocampus
 from brain.hippocampus_keys import KeyedHippocampus
-from brain.plastic_cortex import PlasticCortex
+from brain.plastic_cortex import PlasticCortex, deposit_map
 from brain.sleep import REPLY_HOLD_MODES, REPLY_HOLD_N, REPLY_HOLD_OFFSET, REPLY_HOLD_TOKENS
 from brain.sleep import sleep as replay_into_cortex
 
@@ -141,6 +141,16 @@ BLOCK_CAP = 5
 BLOCK_RECOG_MODES = (None, "onset")
 RECOG_THETA = 1.0
 RECOG_KAPPA = 1.0
+# CDS, cue-deposit synapses (switch Brain(sleep_route="deposit"), default OFF = None; brain/research/
+# 2026-12-10-blurting-write-side-round.md Pick; SCAFFOLDS.md sleep-learning row). DEPOSIT_RANK: the declared host
+# constant r_d (about the readout adapters' parameter count). DEPOSIT_SEED_OFFSET: the deposit factors' own generator
+# seed is sleep_seed + DEPOSIT_SEED_OFFSET (a seed constant, not behaviour). "deposit_bonus" (DEP-BONUS, the known-technique
+# value-LoRA control) is test-only: refused unless the module flag _ALLOW_TEST_ROUTES is set.
+SLEEP_ROUTES = (None, "deposit")
+TEST_SLEEP_ROUTES = ("deposit_bonus",)
+DEPOSIT_RANK = 32
+DEPOSIT_SEED_OFFSET = 130363
+_ALLOW_TEST_ROUTES = False
 
 
 def _sample_full(logits, temperature: float = 1.0) -> int:
@@ -194,6 +204,8 @@ class LiveCortex:
         p = self.plastic
         self._changed = p is not None and any(bool(b.detach().abs().sum() > 0) for d in (p.B_k, p.B_v)
                                                for b in d.values())
+        if p is not None and not self._changed and getattr(p, "B_d", None) is not None:   # CDS: a deposit synapse changed
+            self._changed = any(bool(b.detach().abs().sum() > 0) for b in p.B_d.values())
         if p is not None and not self._changed and len(getattr(p, "blocks", ())):   # synapse blocks: a live block with a gain above 0
             self._changed = any(not blk.held and any(bool((g.detach() > 0).any()) for g in blk.gains())
                                 for blk in p.blocks)
@@ -279,7 +291,8 @@ class Brain:
                  replay_release: str | None = None, sleep_trace: tuple | None = None,
                  uncoupled: str | None = None, sleep_hold: str | None = None, sleep_frame_bind: str | None = None,
                  recollection_boundary: str | None = None, owner_recall: str | None = None,
-                 reply_hold: str | None = None, synapse_blocks: str | None = None, block_recog: str | None = None):
+                 reply_hold: str | None = None, synapse_blocks: str | None = None, block_recog: str | None = None,
+                 sleep_route: str | None = None, deposit_rank: int = DEPOSIT_RANK):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -447,6 +460,17 @@ class Brain:
         before replay). Saved in meta.json; a home that slept without it refuses it. Not with sleep_downscale (its budget
         and PlasticCortex.adapter_norm read only the trainable adapters, never a block). sleep_trace's adapter_norm is
         then the night's fresh adapters only.
+        sleep_route: (switch, default OFF = None: no deposit parameter, no state_dict key, no RNG drawn; the forward,
+        Brain.sleep, cortex_adapters.pt and meta.json byte-identical) CDS, cue-deposit synapses
+        (brain/research/2026-12-10-blurting-write-side-round.md Pick). "deposit": sleep's slow synapses move from the
+        channel-mix readout to the time-mix value WRITE into the recurrent matrix state: per layer dv = (xv @ A_d) @ B_d
+        (A_d C x deposit_rank drawn from its own generator seeded sleep_seed + DEPOSIT_SEED_OFFSET, B_d = 0) enters only
+        the state write, after the token's own read (plastic_cortex.py), never v_first, the value-residual mix or the
+        same-token bonus; the channel-mix adapters are not trainable and stay at B = 0. Replay text, draws, CE targets and
+        keep KL are unchanged. The night's attachment map (plastic_cortex.deposit_map, no RNG) is in last_deposit_record.
+        Saved in meta.json with deposit_rank (a saved home's value wins); a home that slept on the readout route refuses
+        it (no mid-life route switch). Not with synapse_blocks, reply_hold, sleep_frame_bind, uncoupled or sleep_hold.
+        deposit_rank: the declared host constant r_d (DEPOSIT_RANK = 32); read only when sleep_route is set.
         block_recog: (switch, default OFF = None: no code runs) "onset" = recognition-gated reinstatement (declared
         scaffold, brain/SCAFFOLDS.md): at sleep onset, before replay, each frozen block that is not held and not at full
         gain reads the night's episodes (f"{e.text}\n\n", the replayed strings) from the birth base with its gains at 1
@@ -545,6 +569,16 @@ class Brain:
         if synapse_blocks is not None and self.sleep_downscale is not None:
             raise ValueError("synapse_blocks and sleep_downscale are separate conditions: the budget reads only the "
                              "trainable adapters, so frozen blocks would escape it")
+        if sleep_route not in SLEEP_ROUTES and not (_ALLOW_TEST_ROUTES and sleep_route in TEST_SLEEP_ROUTES):
+            raise ValueError(f"sleep_route must be None or 'deposit', not {sleep_route!r}")
+        self.sleep_route = self._sleep_route_arg = sleep_route
+        self.deposit_rank = int(deposit_rank)
+        self.last_deposit_record = None   # the last night's CDS attachment map (only with sleep_route on)
+        if sleep_route is not None:
+            if self.deposit_rank < 1:
+                raise ValueError(f"deposit_rank must be >= 1, not {deposit_rank!r}")
+            self._check_route_clash(synapse_blocks=synapse_blocks, reply_hold=reply_hold,
+                                    sleep_frame_bind=sleep_frame_bind, uncoupled=uncoupled, sleep_hold=sleep_hold)
         self.key_bar = key_bar
         self.gain_mode = gain
         if episode not in ("tell", "lived", "lived_key"):
@@ -1193,8 +1227,22 @@ class Brain:
         if self.cortex.plastic is None:
             with torch.random.fork_rng(devices=[]):  # fixed adapter init; leaves the speaking RNG untouched
                 torch.manual_seed(self.sleep_seed)
-                self.cortex.plastic = PlasticCortex(self.raw_cortex, rank=self.adapter_rank)
+                if self.sleep_route is None:
+                    self.cortex.plastic = PlasticCortex(self.raw_cortex, rank=self.adapter_rank)
+                else:   # CDS: the deposit factors from their own generator; the readout adapters frozen at B = 0
+                    self.cortex.plastic = PlasticCortex(
+                        self.raw_cortex, rank=self.adapter_rank, deposit_rank=self.deposit_rank,
+                        deposit_seed=self.sleep_seed + DEPOSIT_SEED_OFFSET,
+                        deposit_mode="bonus" if self.sleep_route == "deposit_bonus" else "deposit")
+                    self.cortex.plastic.freeze_readout()
         return self.cortex.plastic
+
+    @staticmethod
+    def _check_route_clash(**switches):
+        """CDS is one condition: not with the other sleep-side levers (the pattern of sleep.py's refusals)."""
+        on = [k for k, v in switches.items() if v is not None]
+        if on:
+            raise ValueError(f"sleep_route is a separate condition: not with {on}")
 
     def sleep(self, steps: int | None = None):
         """Replay every stored episode, in proportion to its current strength, into the slow synapses
@@ -1331,6 +1379,10 @@ class Brain:
         if self.synapse_blocks == "night":   # the night's synapses become structure; fresh factors from their own generator
             gen = torch.Generator().manual_seed(self.sleep_seed + self.meta["sleeps"])
             plastic.freeze_block(gen, cap=BLOCK_CAP, label=f"night{self.meta['sleeps']}")
+        if self.sleep_route is not None:   # CDS attachment map: a no-grad read over the replayed episodes (no RNG)
+            keep_texts = [g if isinstance(g, str) else g[0] for g in generic]
+            self.last_deposit_record = {"night": self.meta["sleeps"], "route": self.sleep_route,
+                                        **deposit_map(plastic, base, [e[0] for e in eps], keep_texts)}
         self._adapters_dirty = True
         self.cortex.refresh()
         return losses
@@ -1960,6 +2012,12 @@ class Brain:
             meta["synapse_blocks"] = self.synapse_blocks
         else:
             meta.pop("synapse_blocks", None)
+        if self.sleep_route is not None:
+            meta["sleep_route"] = self.sleep_route
+            meta["deposit_rank"] = self.deposit_rank
+        else:
+            meta.pop("sleep_route", None)
+            meta.pop("deposit_rank", None)
         self._write_json("meta.json", meta)
         p = self.cortex.plastic
         if p is not None and (self._adapters_dirty or not os.path.exists(os.path.join(self.home, ADAPTERS))):
@@ -1968,6 +2026,9 @@ class Brain:
                     "adapters": {k: v.detach().cpu() for k, v in p.state_dict().items()}}
             if len(getattr(p, "blocks", ())):   # synapse blocks: their states (held / trainable / label) beside the state_dict
                 blob["blocks"] = p.blocks_state()
+            if getattr(p, "A_d", None) is not None:   # CDS: the deposit factors are rebuilt from this before loading
+                blob["deposit_rank"] = p.deposit_rank
+                blob["deposit_mode"] = p.deposit_mode
             torch.save(blob, tmp)
             os.replace(tmp, os.path.join(self.home, ADAPTERS))
             self._adapters_dirty = False
@@ -2085,6 +2146,20 @@ class Brain:
         if self.synapse_blocks is not None and self.sleep_downscale is not None:
             raise ValueError(f"{self.home} holds synapse blocks: not with sleep_downscale (the budget reads only the "
                              f"trainable adapters)")
+        sr = meta.pop("sleep_route", None)
+        dr = meta.pop("deposit_rank", None)
+        if sr not in SLEEP_ROUTES + TEST_SLEEP_ROUTES:
+            raise ValueError(f"sleep_route in {self.home}/meta.json must be 'deposit', not {sr!r}")
+        if self._sleep_route_arg is not None and sr != self._sleep_route_arg and meta.get("sleeps", 0) > 0:
+            raise ValueError(f"resume: {self.home} slept {meta['sleeps']} night(s) with sleep_route={sr!r}; a life keeps one "
+                             f"condition (sleep_route={self._sleep_route_arg!r} refused: no mid-life route switch)")
+        self.sleep_route = self._sleep_route_arg or sr
+        if sr is not None and dr is not None:
+            self.deposit_rank = int(dr)   # the saved home's r_d wins
+        if self.sleep_route is not None:
+            self._check_route_clash(synapse_blocks=self.synapse_blocks, reply_hold=self._reply_hold,
+                                    sleep_frame_bind=self._frame_bind, uncoupled=self._uncoupled,
+                                    sleep_hold=self._sleep_hold)
         if self._reply_hold is not None and (self.sleep_rehearse or self.near_miss or self._sleep_hold is not None
                                              or self._uncoupled is not None or self._frame_bind is not None
                                              or self.replay_release is not None or self._replay_priority is not None):
@@ -2124,6 +2199,13 @@ class Brain:
         if os.path.exists(a):  # what earlier nights consolidated
             blob = torch.load(a, weights_only=False)
             self.adapter_rank = blob["rank"]
+            if "deposit_rank" in blob:   # CDS: rebuild A_d / B_d (from the blob's rank) before load_state_dict fills them
+                if self.sleep_route is None:
+                    raise ValueError(f"{self.home} holds CDS deposit synapses; open it with sleep_route='deposit'")
+                self.deposit_rank = int(blob["deposit_rank"])
+            elif self.sleep_route is not None:
+                raise ValueError(f"{self.home}: {ADAPTERS} holds no deposit synapses (slept on the readout route); "
+                                 f"sleep_route={self.sleep_route!r} refused")
             p = self._plastic()
             dev = p.z["emb.weight"].device
             if "blocks" in blob:   # synapse blocks: rebuild the empty blocks, then the state_dict fills them

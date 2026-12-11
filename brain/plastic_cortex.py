@@ -4,7 +4,8 @@ The rwkv package runs inference only (every forward is under no_grad), so consol
 module reuses the package's loaded weights (Cortex.model.z) and re-implements its v7 sequence math without in-place
 writes, so autograd can flow. The pretrained weights stay frozen; learning goes into per-layer low-rank adapters on the
 channel-mix (feed-forward) key and value weights: the cortex's slow store. With the adapters at zero the output equals
-the package's (tests/test_plastic_cortex.py).
+the package's (tests/test_plastic_cortex.py). With Brain(sleep_route="deposit") (CDS, default OFF) sleep instead trains
+low-rank deposit factors on the time-mix value write into the recurrent state (DEPOSIT_MODES; brain/tests/test_cds.py).
 
 Scaffold note (SCAFFOLDS.md): the adapter update is gradient descent, the declared pretraining-style trade, applied
 during sleep only; what is replayed and how often is the hippocampus's job (brain/sleep.py, next).
@@ -17,6 +18,12 @@ import torch
 import torch.nn.functional as F
 
 FACTORS = ("A_k", "B_k", "A_v", "B_v")
+# CDS, cue-deposit synapses (Brain(sleep_route="deposit"), default OFF; brain/research/2026-12-10-blurting-write-side-round.md
+# Pick): "deposit" = the low-rank change dv = (xv @ A_d) @ B_d enters only the time-mix value WRITE into the recurrent
+# matrix state, after that token's own read (so it reaches the output only at later positions); "bonus" (DEP-BONUS, a
+# test-only measurement control) = the same factors on the full v (v_first, the value-residual mix and the same-token
+# bonus included: the known "value LoRA").
+DEPOSIT_MODES = ("deposit", "bonus")
 
 
 class FrozenBlock(torch.nn.Module):
@@ -72,9 +79,13 @@ class PlasticCortex(torch.nn.Module):
     # each layer, r the receptance query (T, H, N) the time-mix reads its matrix state with (state @ r[t]) for every
     # token read. Read-only instrument for brain/experiments/resonant_engram.py (RSE prereg 2026-12-03).
     r_tap = None
+    # Deposit tap (default None = off): a list; every forward on the deposit path then appends (layer, dv) with dv the
+    # (T, C) deposit change of each token. Read-only instrument for the CDS attachment map (deposit_map below).
+    dv_tap = None
     _live = None   # the forward's live blocks, set for one forward call (None = compute in _cmix)
 
-    def __init__(self, cortex, rank: int = 8, layers=None, dtype=torch.float32):
+    def __init__(self, cortex, rank: int = 8, layers=None, dtype=torch.float32, deposit_rank: int | None = None,
+                 deposit_seed: int | None = None, deposit_mode: str = "deposit"):
         super().__init__()
         self.cortex = cortex
         self.z = {k: v.to(dtype) for k, v in cortex.model.z.items()}  # frozen copy in a trainable dtype
@@ -103,6 +114,33 @@ class PlasticCortex(torch.nn.Module):
         # Optional mask function (pipe, ids) -> list[bool] naming the tagged positions; None = the "User:" turn mask
         # (brain/source_tag.py). The source-monitor port sets it to the own-production (efference) mask.
         self.tag_mask_fn = None
+        # CDS deposit factors (default OFF = deposit_rank None: no attribute holds a parameter, no state_dict key, no RNG
+        # drawn, and _tmix runs its lines verbatim). A_d (C x r_d) is drawn from its own torch.Generator seeded
+        # deposit_seed (the global RNG and the A_k / A_v draws are untouched); B_d (r_d x C) starts at zero, so a fresh
+        # deposit cortex is exactly the pretrained one.
+        self.A_d = self.B_d = None
+        self.deposit_rank = self.deposit_mode = None
+        if deposit_rank is not None:
+            if deposit_mode not in DEPOSIT_MODES:
+                raise ValueError(f"deposit_mode must be one of {DEPOSIT_MODES}, not {deposit_mode!r}")
+            if deposit_seed is None:
+                raise ValueError("deposit_rank needs deposit_seed (A_d is drawn from its own generator)")
+            if int(deposit_rank) < 1:
+                raise ValueError(f"deposit_rank must be >= 1, not {deposit_rank!r}")
+            gen = torch.Generator().manual_seed(int(deposit_seed))
+            self.A_d, self.B_d = torch.nn.ParameterDict(), torch.nn.ParameterDict()
+            for i in self.layers:
+                a_d = torch.randn(self.C, int(deposit_rank), generator=gen, dtype=torch.float32) / self.C ** 0.5
+                self.A_d[str(i)] = torch.nn.Parameter(a_d.to(dev, dtype))
+                self.B_d[str(i)] = torch.nn.Parameter(torch.zeros(int(deposit_rank), self.C, device=dev, dtype=dtype))
+            self.deposit_rank, self.deposit_mode = int(deposit_rank), deposit_mode
+
+    def freeze_readout(self):
+        """CDS: the channel-mix adapters (A_k, B_k, A_v, B_v) stop being trainable, so sleep's optimiser (it collects
+        requires_grad parameters) trains the deposit factors only and the readout store stays exactly where it is."""
+        for d in (self.A_k, self.B_k, self.A_v, self.B_v):
+            for prm in d.values():
+                prm.requires_grad_(False)
 
     def zero_state(self):
         dev, dt = self.z["emb.weight"].device, self.z["emb.weight"].dtype
@@ -129,17 +167,33 @@ class PlasticCortex(torch.nn.Module):
         g = torch.sigmoid(xg @ z[a_ + "g1"]) @ z[a_ + "g2"]
         kk = F.normalize((k * z[a_ + "k_k"]).view(T, H, N), dim=-1, p=2.0).view(T, H * N)
         k = k * (1 + (a - 1) * z[a_ + "k_a"])
+        dv = None
+        A_d = getattr(self, "A_d", None)   # (getattr: a stand-in built without __init__ has no deposit factors)
+        if A_d is not None and self.enabled and str(i) in A_d:   # CDS (default OFF: never entered)
+            dv = (xv @ A_d[str(i)]) @ self.B_d[str(i)]
+            if self.dv_tap is not None:
+                self.dv_tap.append((i, dv.detach().clone()))
+            if self.deposit_mode == "bonus":   # DEP-BONUS: the full v (v_first, value-residual mix, bonus), no deposit
+                v, dv = v + dv, None
         if i == 0:
             v_first = v
         else:
             v = v + (v_first - v) * torch.sigmoid(z[a_ + "v0"] + (xv @ z[a_ + "v1"]) @ z[a_ + "v2"])
         w = torch.exp(-0.606531 * torch.sigmoid((z[a_ + "w0"] + w).float()))
         outs = []
-        for t in range(T):
-            vk = v[t].view(H, N, 1) @ k[t].view(H, 1, N)
-            ab = (-kk[t]).view(H, N, 1) @ (kk[t] * a[t]).view(H, 1, N)
-            state = state * w[t].view(H, 1, N) + state @ ab.float() + vk.float()
-            outs.append((state.to(dtype=x.dtype) @ r[t].view(H, N, 1)).view(H * N))
+        if dv is None:
+            for t in range(T):
+                vk = v[t].view(H, N, 1) @ k[t].view(H, 1, N)
+                ab = (-kk[t]).view(H, N, 1) @ (kk[t] * a[t]).view(H, 1, N)
+                state = state * w[t].view(H, 1, N) + state @ ab.float() + vk.float()
+                outs.append((state.to(dtype=x.dtype) @ r[t].view(H, N, 1)).view(H * N))
+        else:   # CDS deposit: token t's dv joins the state write after token t's own read (it reaches positions > t only)
+            for t in range(T):
+                vk = v[t].view(H, N, 1) @ k[t].view(H, 1, N)
+                ab = (-kk[t]).view(H, N, 1) @ (kk[t] * a[t]).view(H, 1, N)
+                state = state * w[t].view(H, 1, N) + state @ ab.float() + vk.float()
+                outs.append((state.to(dtype=x.dtype) @ r[t].view(H, N, 1)).view(H * N))
+                state = state + (dv[t].view(H, N, 1) @ k[t].view(H, 1, N)).float()
         y = torch.stack(outs)
         y = F.group_norm(y, num_groups=H, weight=z[a_ + "ln_x.weight"], bias=z[a_ + "ln_x.bias"], eps=64e-5)
         y = y + ((r * k * z[a_ + "r_k"]).view(T, H, N).sum(dim=-1, keepdim=True) * v.view(T, H, N)).view(T, H * N)
@@ -207,11 +261,14 @@ class PlasticCortex(torch.nn.Module):
         return x @ z["head.weight"], state
 
     def adapter_norm(self) -> float:
-        """sum over layers of ||A_k B_k|| + ||A_v B_v||: the trainable adapters only (a FrozenBlock is never counted;
-        Brain refuses sleep_downscale with synapse_blocks)."""
+        """sum over layers of ||A_k B_k|| + ||A_v B_v|| (+ ||A_d B_d|| with CDS deposit factors): the trainable adapters
+        only (a FrozenBlock is never counted; Brain refuses sleep_downscale with synapse_blocks)."""
         with torch.no_grad():
-            return float(sum((self.A_k[s] @ self.B_k[s]).norm() + (self.A_v[s] @ self.B_v[s]).norm()
-                             for s in self.A_k))
+            n = float(sum((self.A_k[s] @ self.B_k[s]).norm() + (self.A_v[s] @ self.B_v[s]).norm()
+                          for s in self.A_k))
+            if getattr(self, "A_d", None) is not None:   # CDS: plus sum over layers of ||A_d B_d|| (traces, dose reads)
+                n += float(sum((self.A_d[s] @ self.B_d[s]).norm() for s in self.A_d))
+            return n
 
     def downscale(self, g: float, factors: str = "B"):
         """M-scale: multiply every B_k and B_v by g (A untouched). adapter_norm is exactly linear in B, so the norm
@@ -228,6 +285,10 @@ class PlasticCortex(torch.nn.Module):
                 if factors == "AB":
                     self.A_k[s].mul_(r)
                     self.A_v[s].mul_(r)
+            for s in (getattr(self, "A_d", None) or ()):   # CDS: the deposit factors the same way
+                self.B_d[s].mul_(r)
+                if factors == "AB":
+                    self.A_d[s].mul_(r)
 
     def factor_norms(self):
         """(||A||, ||B||): the Frobenius norms over every A_k, A_v and every B_k, B_v. Logging only."""
@@ -354,3 +415,50 @@ class PlasticCortex(torch.nn.Module):
                             "gain_per_layer": per, "norm_per_layer": norms,
                             "norm_total": round(sum(v["k"] + v["v"] for v in norms.values()), 6)})
         return out
+
+
+def deposit_map(plastic, base_state, texts, keep_texts) -> dict:
+    """CDS attachment map: where the deposit store writes. Each text in `texts` (the night's replayed episodes, one read
+    per distinct text) is read from `base_state` with the deposit factors on, no gradient and no RNG; ||dv_t|| is the
+    deposit norm of token t over every layer (sqrt of the summed squares). Bins, all derived from tonight's texts (no
+    host token list): "frame" = token ids present in EVERY replayed text; "keep" = token ids of the keep texts not in
+    frame; "unique" = everything else. -> per bin: distinct ids, positions, norm mass and its share; frame_keep_share;
+    rows [[[token id, ||dv||], ...] per text] for harness-side bins (the person tripwire lives in the harness only)."""
+    if getattr(plastic, "A_d", None) is None:
+        raise ValueError("deposit_map needs the CDS deposit factors (deposit_rank)")
+    pipe = plastic.cortex.pipe
+    texts = list(dict.fromkeys(texts))
+    ep_ids = [pipe.encode(t) for t in texts]
+    frame = set.intersection(*(set(x) for x in ep_ids)) if ep_ids else set()
+    keep = set().union(*(set(pipe.encode(t)) for t in keep_texts)) - frame if keep_texts else set()
+    rows = []
+    was_tap, was_en = plastic.dv_tap, plastic.enabled
+    plastic.enabled = True
+    try:
+        with torch.no_grad():
+            for ids in ep_ids:
+                plastic.dv_tap = []
+                plastic(ids, [s.clone() for s in base_state])
+                sq = sum((dv.float() ** 2).sum(-1) for _, dv in plastic.dv_tap)
+                rows.append([[int(t), float(n)] for t, n in zip(ids, sq.sqrt().tolist())])
+    finally:
+        plastic.dv_tap, plastic.enabled = was_tap, was_en
+    out = {}
+    tot_n = sum(n for r in rows for _, n in r)
+    tot_p = sum(len(r) for r in rows)
+    for name, member in (("frame", lambda t: t in frame), ("keep", lambda t: t in keep),
+                         ("unique", lambda t: t not in frame and t not in keep)):
+        sel = [n for r in rows for t, n in r if member(t)]
+        ids_ = frame if name == "frame" else keep if name == "keep" else {t for r in rows for t, _ in r} - frame - keep
+        out[name] = {"n_ids": len(ids_), "positions": len(sel), "pos_share": len(sel) / tot_p if tot_p else None,
+                     "norm": sum(sel), "share": sum(sel) / tot_n if tot_n > 0 else None}
+    mass = {}
+    for r in rows:
+        for t, n in r:
+            mass[t] = mass.get(t, 0.0) + n
+    top = sorted(mass.items(), key=lambda kv: -kv[1])[:12]
+    fk = (out["frame"]["norm"] + out["keep"]["norm"]) / tot_n if tot_n > 0 else None
+    return {"n_texts": len(texts), "n_positions": tot_p, "total_norm": tot_n, "bins": out, "frame_keep_share": fk,
+            "top": [{"id": t, "tok": pipe.decode([t]), "norm": n, "share": n / tot_n if tot_n > 0 else None}
+                    for t, n in top],
+            "frame_ids": sorted(frame), "rows": rows}
