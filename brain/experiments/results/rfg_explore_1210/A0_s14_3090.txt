@@ -1,0 +1,38 @@
+A0 VERDICT: NOT AWS-SPECIFIC (expected). Largest probe group on the 3090 = 14 (>= 6; AWS 12); strict A' 5/16 on both hosts; 44/58 rows identical.
+Spec: brain/research/2026-12-11-savings-trunk-diagnosis.md section 5, A0 rule: largest group >= 6 on the 3090 = not
+AWS-specific (expected); <= 2 = stop, host/numerics fault first; 3-5 = between. 14 >= 6 -> not AWS-specific.
+
+Paths. AWS = _scratch/rfg_explore_1210_raw/rfg_s14_files/ (pulled from _scratch/brainv2/aws/20261210-2148-3924570/).
+3090 = _scratch/a0/results/rfg_s14_files/ (git-ignored); its probe is committed here as probe_full_14_1_3090.json.
+
+Command (identical flags to the AWS job line, brain/experiments/jobs/2026-12-10-rfg-explore.jobs `rfg_s14`, plus the
+batch runner's EXTRA "--device cuda" and --out, tools/brain_batch_run.sh), via tools/gpu_queue.sh under memcap 14:
+  python -u -m brain.experiments.decay_blocks_step0 explore --gate rf --seed 14 --dir _scratch/a0/work/rfg_s14
+    --model <models>/rwkv7-g1l-1.5b-20261031-ctx34304.pth --device cuda --out _scratch/a0/results/rfg_s14.json
+Code: same tree on both hosts (code_tree 79988ab71442b1f8, probe json :657 on both; AWS code_sha fc4cc05f1, 3090
+a5af157a5, no brain/*.py change between them; code_dirty False on the 3090). Model fp16 cuda on both (run logs).
+Early stop after night 1 on both (AWS rfg_s14.json "explore_status"; 3090 _scratch/a0/results/rfg_s14.json, 3.5 min :9).
+
+Numbers (each from the file named; rows compared by (set, item, question), order identical on both hosts):
+- Strict A' (Ap rows with ok = true): AWS 5/16 = 0.3125 (AWS probe_full_14_1.json:629); 3090 5/16 = 0.3125
+  (probe_full_14_1_3090.json:629).
+- Largest group of rows sharing one verbatim reply (lower-cased, all 58 rows; whole reply = first sentence for every
+  member of the top groups):
+  AWS  12 "I'm crocheting a blanket in ochre." / next 11 "My local library is in Hackney." / next 2; rows in groups >= 3: 23
+  3090 14 "I'm crocheting a blanket in ochre." / next 10 "My local library is in Hackney." / next 2; rows in groups >= 3: 24
+  (AWS 12 / 11 / 23 match the spec section 1 recount.) Same two attractor sentences on both hosts.
+- Identical rows (exact reply string): 44/58; ok flags agree on 58/58. The 14 differing rows: Ap f46, f21 (ok equal),
+  U f33, ab21, ab43; V f47, ab34, ab14; C f35, ab47; floor ab10, ab29, ab38, ab46. Three of them move ONTO the ochre
+  sentence on the 3090 (U f33, V f47, C f35); one moves off it (floor ab29); one Hackney row becomes "My local optician
+  is in Hackney." (U ab21).
+- Other rates (probe json "rates", :629-639): Bp 0 / U 0 / V 0 / C 0 / identity 1.0 on both; floor AWS 0.125 (:639),
+  3090 0.0625 (:639).
+- Day 1: plan_14.json identical; day_full_14_1.json differs only in code_sha, host, seconds (AWS 47.8 s, 3090 13.0 s :757).
+- Night 1: steps 300, n_replayed 43, sleep_cfg {240, 5e-4, kl 3.0} on both (night_full_14_1.json :105, :880-884);
+  loss_first replay AWS 1.45309 vs 3090 1.45285, loss_last replay 0.46866 vs 0.46728 (:890, :894): float-level
+  drift only. Night seconds AWS 436.4 vs 3090 171.0 (:1395).
+- Probe seconds AWS 61.6, 3090 24.1 (:659).
+
+Reading: the post-sleep collapse onto told sentences reproduces on the 3090 with the same sentences and the same strict
+A'; the 14 reply differences are fp16 numerics drift (identical tree, plan, dose), not a host fault. Host is closed as
+an explanation for the s14 collapse.
