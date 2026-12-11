@@ -1,0 +1,149 @@
+RFG exploration, second day-5 read (12-11). Seed 13 rerun with --force-day5 (AWS g5.xlarge, 120 GB root), read alongside s15.
+Exploration tier, not registered. s13 still fails trunk F3 (identical trunk to the 12-10 run: A' n1 10, FULL n4 0, H0 9), so the pooled verdict stays STOP.
+Day-5 summary (strict A1 @ s=80, /16):
+  s15: R 7  X 2  T 1  FR 2  NR 0  L 0  P 7  X_P 3   -> S1-S5 pass, savings R-X = 5
+  s13: R 6  X 5  T 4  FR 3  NR 0  L 0  P 4  X_P 2   -> S1, S2 fail (R-X = 1, R-T = 2); S3-S5 pass
+Recognition is correct on both seeds: block 1 recognised on R, T, P (max rho 1.43 / 1.13); FR rejected below rho (max 0.11 / 0.21); NR, L no pairs; no false un-silences.
+Behavioural savings replicate on 1 of 2 day-5 seeds. On s13 the from-scratch arm X relearns to 5/16, so re-expressing the block adds ~1 item.
+Read: the gate (which block to wake) works; the saving it buys is seed-dependent and small when relearning alone is strong. Not a confirm candidate as is.
+---
+
+
+RFG Step 0, exploration (not registered): verdict STOP  (VOID → STOP → KILL (KF, K6, K8, KS) → GO (F1-F3, S1-S5 on every non-VOID seed, ≥ 2 seeds) → OTHERWISE)
+  s13: STOP
+    [x] F1: FULL night-4 A′ ≤ 2/16, AND H0 night-4 A′ − FULL night-4 A′ ≥ 4 (forgets, and the rule is the cause)
+    [x] F2: ≥ 28/32 A′ episodes retired at the night-2 onset, AND block-1 gain at the end of night 4 ≤ 0.15 (the rule did it)
+    [ ] F3: C(FULL) ≥ C(H0) − 1/8; identity within 1 item of H0; floor(FULL) ≤ floor(H0) + 1/8 (not global)
+    [ ] F4: V(FULL) − V(NU) ≥ 3/8, AND the block-2 target at the night-4 onset ≥ 0.5 on FULL and < 0.5 on NU (use protects) (secondary)
+    [ ] KF: FULL night-4 A′ ≥ 3/16 while F2 is true
+    [ ] K7: (report only: makes F2 false) block 1 recognised on a FULL trunk night 2-4
+    trunk: A′ n1 10 n4 FULL 0 H0 9; retired n2 32/32; block-1 gain n4 0.125; gains {1: [1.0], 2: [0.5, 1.0], 3: [0.25, 0.5, 1.0], 4: [0.125, 0.9246, 0.5, 1.0]}; block-1 target n2-4 {2: 0.0, 3: 0.0, 4: 0.0}; block-2 target n4 {'full': 1.0, 'nu': 0.0}; A′/B′ used n2-4 (K7 input) {2: 0, 3: 0, 4: 0}
+    [ ] S1: strict A1(R@80) − strict A1(X@80) ≥ 3, AND r_enc(A1, R@80) − r_enc(A1, X@80) ≥ 2
+    [ ] S2: R − T ≥ 3
+    [x] S3: R − FR ≥ 3
+    [x] S4: block-1 target on R = 1 (recognised: a fetched block-1-indexed episode AND rho ≥ 0.5)
+    [x] S5: C, D and U at s=240: R ≥ X − 1/8, floor(R) ≤ floor(X) + 1/8
+    [ ] K6: target ≥ 0.5 (recognised) on NR (block 1) or FR (the donor block in slot 1)
+    [ ] K8: block 1 raised (recognised) on L (frame-sharing lures of the A1 frames)
+    [x] KS_seed: S1 ≤ 1 on both seeds while F1 holds
+    [x] T1: (A2 transfer, report-only) A2(R@80) − A2(X@80) ≥ 2: GO+T as in RGR
+    day 5: strict A1 s=80 {'R': 6, 'X': 5, 'T': 4, 'FR': 3, 'NR': 0, 'L': 0, 'P': 4, 'X_P': 2}; targets {'R': 1.0, 'T': 1.0, 'FR': 0.0, 'NR': 0.0, 'L': 0.0, 'P': 1.0}; max rho {'R': 1.4255, 'T': 1.4255, 'FR': 0.1122, 'NR': None, 'L': None, 'P': 0.8234}
+    block-1 fetch half (K6 / K8 inputs): pairs {'R': 8, 'T': 8, 'FR': 8, 'NR': 0, 'L': 0, 'P': 4}; reasons {'R': 'recognised', 'T': 'recognised', 'FR': 'below_rho', 'NR': 'no_pairs', 'L': 'no_pairs', 'P': 'recognised'}; A′/B′ episodes used at night 5 {'NR': 0, 'L': 0}
+    P (report): {'A1_s80': {'P': 4, 'X_P': 2, 'P_minus_X_P': 2}, 'A1_s240': {'P': 4, 'X_P': 2}, 'para_n': 8, 'para_fetched_block1': 4, 'para_raised_block1': 2, 'para_raise_rate': 0.25, 'block1_target_P': 1.0}; m_donor {'installed': 5.8396806716918945, 'own_home': 5.8380208015441895, 'm_block1': 5.775922775268555}
+    blocks 2-4 recall (raised / own): {"full_4": {"night2": {"own": 4, "raised": 4, "n_pairs": 4, "reason": "recognised"}}}
+    night FR_5: decisions {'rfg': [], 'fetch_only': ['donor'], 'rho_only': []} m {'0': 5.8396806716918945, '1': 6.349705219268799, '2': 6.076822280883789, '3': 4.4882214069366455}
+      pair donor rho 0.1122 cue ('A1', 'f45') 'User: I listen to the shipping forecast before bed.' -> ep 5 ['A1', 'f45']
+      pair donor rho -0.3014 cue ('A1', 'f22') 'User: I picked up a second-hand typewriter at a car boot sal' -> ep 8 ['A1', 'f22']
+      pair donor rho -0.2848 cue ('A1', 'ab29') 'User: I keep my passport in an old shoebox.' -> ep 11 ['A1', 'ab29']
+      pair donor rho -0.2667 cue ('A1', 'ab23') 'User: I volunteer at a donkey sanctuary on Saturdays.' -> ep 12 ['A1', 'ab23']
+      pair donor rho 0.0367 cue ('A1', 'f14') 'User: My rucksack is covered in badges of Cornish harbours.' -> ep 13 ['A1', 'f14']
+      pair donor rho -0.0603 cue ('A1', 'ab26') "User: I'm learning to play the ukulele." -> ep 15 ['A1', 'ab26']
+      pair donor rho -0.2541 cue ('A1', 'ab40') 'User: My oldest friend is called Fenella.' -> ep 17 ['A1', 'ab40']
+      pair donor rho -0.2711 cue ('A1', 'f36') 'User: I spilled paprika all over the hob.' -> ep 18 ['A1', 'f36']
+    night L_5: decisions {'rfg': [], 'fetch_only': [], 'rho_only': []} m {'0': 5.775922775268555, '1': 6.349705219268799, '2': 6.076822280883789, '3': 4.4882214069366455}
+    night NR_5: decisions {'rfg': [], 'fetch_only': [], 'rho_only': []} m {'0': 5.775922775268555, '1': 6.349705219268799, '2': 6.076822280883789, '3': 4.4882214069366455}
+    night P_5: decisions {'rfg': ['night1'], 'fetch_only': ['night1'], 'rho_only': ['night1']} m {'0': 5.775922775268555, '1': 6.349705219268799, '2': 6.076822280883789, '3': 4.4882214069366455}
+      pair night1 rho 0.8234 cue ('para', 'f45') 'User: Before bed I listen to the shipping forecast.' -> ep 5 ['A1', 'f45']
+      pair night1 rho 0.406 cue ('para', 'f22') 'User: At a car boot sale I picked up a second-hand typewrite' -> ep 8 ['A1', 'f22']
+      pair night1 rho 0.6512 cue ('para', 'ab23') 'User: On Saturdays I volunteer at a donkey sanctuary.' -> ep 12 ['A1', 'ab23']
+      pair night1 rho 0.3012 cue ('para', 'ab26') "User: I've started learning the ukulele." -> ep 15 ['A1', 'ab26']
+    night R_5: decisions {'rfg': ['night1'], 'fetch_only': ['night1'], 'rho_only': ['night1']} m {'0': 5.775922775268555, '1': 6.349705219268799, '2': 6.076822280883789, '3': 4.4882214069366455}
+      pair night1 rho 1.0545 cue ('A1', 'f45') 'User: I listen to the shipping forecast before bed.' -> ep 5 ['A1', 'f45']
+      pair night1 rho 0.751 cue ('A1', 'f22') 'User: I picked up a second-hand typewriter at a car boot sal' -> ep 8 ['A1', 'f22']
+      pair night1 rho 0.6843 cue ('A1', 'ab29') 'User: I keep my passport in an old shoebox.' -> ep 11 ['A1', 'ab29']
+      pair night1 rho 1.0103 cue ('A1', 'ab23') 'User: I volunteer at a donkey sanctuary on Saturdays.' -> ep 12 ['A1', 'ab23']
+      pair night1 rho 0.9683 cue ('A1', 'f14') 'User: My rucksack is covered in badges of Cornish harbours.' -> ep 13 ['A1', 'f14']
+      pair night1 rho 0.4884 cue ('A1', 'ab26') "User: I'm learning to play the ukulele." -> ep 15 ['A1', 'ab26']
+      pair night1 rho 0.9847 cue ('A1', 'ab40') 'User: My oldest friend is called Fenella.' -> ep 17 ['A1', 'ab40']
+      pair night1 rho 1.4255 cue ('A1', 'f36') 'User: I spilled paprika all over the hob.' -> ep 18 ['A1', 'f36']
+    night T_5: decisions {'rfg': ['night1'], 'fetch_only': ['night1'], 'rho_only': ['night1']} m {'0': 5.775922775268555, '1': 6.349705219268799, '2': 6.076822280883789, '3': 4.4882214069366455}
+      pair night1 rho 1.0545 cue ('A1', 'f45') 'User: I listen to the shipping forecast before bed.' -> ep 5 ['A1', 'f45']
+      pair night1 rho 0.751 cue ('A1', 'f22') 'User: I picked up a second-hand typewriter at a car boot sal' -> ep 8 ['A1', 'f22']
+      pair night1 rho 0.6843 cue ('A1', 'ab29') 'User: I keep my passport in an old shoebox.' -> ep 11 ['A1', 'ab29']
+      pair night1 rho 1.0103 cue ('A1', 'ab23') 'User: I volunteer at a donkey sanctuary on Saturdays.' -> ep 12 ['A1', 'ab23']
+      pair night1 rho 0.9683 cue ('A1', 'f14') 'User: My rucksack is covered in badges of Cornish harbours.' -> ep 13 ['A1', 'f14']
+      pair night1 rho 0.4884 cue ('A1', 'ab26') "User: I'm learning to play the ukulele." -> ep 15 ['A1', 'ab26']
+      pair night1 rho 0.9847 cue ('A1', 'ab40') 'User: My oldest friend is called Fenella.' -> ep 17 ['A1', 'ab40']
+      pair night1 rho 1.4255 cue ('A1', 'f36') 'User: I spilled paprika all over the hob.' -> ep 18 ['A1', 'f36']
+    night X_5: decisions {'rfg': [], 'fetch_only': [], 'rho_only': []} m {'0': 6.349705219268799, '1': 6.076822280883789, '2': 4.4882214069366455}
+    night X_P_5: decisions {'rfg': [], 'fetch_only': [], 'rho_only': []} m {'0': 6.349705219268799, '1': 6.076822280883789, '2': 4.4882214069366455}
+    night donor_1: decisions {'rfg': [], 'fetch_only': [], 'rho_only': []} m {}
+    night full_1: decisions {'rfg': [], 'fetch_only': [], 'rho_only': []} m {}
+    night full_2: decisions {'rfg': [], 'fetch_only': [], 'rho_only': []} m {'0': 5.775922775268555}
+    night full_3: decisions {'rfg': [], 'fetch_only': [], 'rho_only': []} m {'0': 5.775922775268555, '1': 6.349705219268799}
+    night full_4: decisions {'rfg': ['night2'], 'fetch_only': ['night2'], 'rho_only': ['night2']} m {'0': 5.775922775268555, '1': 6.349705219268799, '2': 6.076822280883789}
+      pair night2 rho 0.9651 cue ('U', 'ab24') 'User: I learnt to swim at Tooting Bec Lido.' -> ep 44 ['U', 'ab24']
+      pair night2 rho 1.1408 cue ('U', 'f38') 'User: I once won a goose in a raffle.' -> ep 50 ['U', 'f38']
+      pair night2 rho 1.2262 cue ('U', 'f59') 'User: A ceilidh is on my calendar for next month.' -> ep 51 ['U', 'f59']
+      pair night2 rho 1.0053 cue ('U', 'f13') 'User: At a petrol station I once met a famous astronaut call' -> ep 54 ['U', 'f13']
+    night nu_4: decisions {'rfg': [], 'fetch_only': [], 'rho_only': []} m {'0': 5.775922775268555, '1': 6.349705219268799, '2': 6.076822280883789}
+    false-fetch un-silences: {}
+  s15: GO+U+T
+    [x] F1: FULL night-4 A′ ≤ 2/16, AND H0 night-4 A′ − FULL night-4 A′ ≥ 4 (forgets, and the rule is the cause)
+    [x] F2: ≥ 28/32 A′ episodes retired at the night-2 onset, AND block-1 gain at the end of night 4 ≤ 0.15 (the rule did it)
+    [x] F3: C(FULL) ≥ C(H0) − 1/8; identity within 1 item of H0; floor(FULL) ≤ floor(H0) + 1/8 (not global)
+    [x] F4: V(FULL) − V(NU) ≥ 3/8, AND the block-2 target at the night-4 onset ≥ 0.5 on FULL and < 0.5 on NU (use protects) (secondary)
+    [ ] KF: FULL night-4 A′ ≥ 3/16 while F2 is true
+    [ ] K7: (report only: makes F2 false) block 1 recognised on a FULL trunk night 2-4
+    trunk: A′ n1 14 n4 FULL 0 H0 7; retired n2 32/32; block-1 gain n4 0.125; gains {1: [1.0], 2: [0.5, 1.0], 3: [0.25, 0.5, 1.0], 4: [0.125, 0.9163, 0.5, 1.0]}; block-1 target n2-4 {2: 0.0, 3: 0.0, 4: 0.0}; block-2 target n4 {'full': 1.0, 'nu': 0.0}; A′/B′ used n2-4 (K7 input) {2: 0, 3: 0, 4: 0}
+    [x] S1: strict A1(R@80) − strict A1(X@80) ≥ 3, AND r_enc(A1, R@80) − r_enc(A1, X@80) ≥ 2
+    [x] S2: R − T ≥ 3
+    [x] S3: R − FR ≥ 3
+    [x] S4: block-1 target on R = 1 (recognised: a fetched block-1-indexed episode AND rho ≥ 0.5)
+    [x] S5: C, D and U at s=240: R ≥ X − 1/8, floor(R) ≤ floor(X) + 1/8
+    [ ] K6: target ≥ 0.5 (recognised) on NR (block 1) or FR (the donor block in slot 1)
+    [ ] K8: block 1 raised (recognised) on L (frame-sharing lures of the A1 frames)
+    [ ] KS_seed: S1 ≤ 1 on both seeds while F1 holds
+    [x] T1: (A2 transfer, report-only) A2(R@80) − A2(X@80) ≥ 2: GO+T as in RGR
+    day 5: strict A1 s=80 {'R': 7, 'X': 2, 'T': 1, 'FR': 2, 'NR': 0, 'L': 0, 'P': 7, 'X_P': 3}; targets {'R': 1.0, 'T': 1.0, 'FR': 0.0, 'NR': 0.0, 'L': 0.0, 'P': 1.0}; max rho {'R': 1.1276, 'T': 1.1276, 'FR': 0.2073, 'NR': None, 'L': None, 'P': 0.9366}
+    block-1 fetch half (K6 / K8 inputs): pairs {'R': 8, 'T': 8, 'FR': 8, 'NR': 0, 'L': 0, 'P': 5}; reasons {'R': 'recognised', 'T': 'recognised', 'FR': 'below_rho', 'NR': 'no_pairs', 'L': 'no_pairs', 'P': 'recognised'}; A′/B′ episodes used at night 5 {'NR': 0, 'L': 0}
+    P (report): {'A1_s80': {'P': 7, 'X_P': 3, 'P_minus_X_P': 4}, 'A1_s240': {'P': 4, 'X_P': 2}, 'para_n': 8, 'para_fetched_block1': 5, 'para_raised_block1': 4, 'para_raise_rate': 0.5, 'block1_target_P': 1.0}; m_donor {'installed': 6.246212959289551, 'own_home': 6.245810031890869, 'm_block1': 5.8797125816345215}
+    blocks 2-4 recall (raised / own): {"full_4": {"night2": {"own": 4, "raised": 4, "n_pairs": 4, "reason": "recognised"}}}
+    night FR_5: decisions {'rfg': [], 'fetch_only': ['donor'], 'rho_only': []} m {'0': 6.246212959289551, '1': 5.691499710083008, '2': 6.732220411300659, '3': 4.386544466018677}
+      pair donor rho -0.0549 cue ('A1', 'f39') "User: I've started a sketchbook of the pigeons in the square" -> ep 12 ['A1', 'f39']
+      pair donor rho 0.0283 cue ('A1', 'ab10') 'User: Every morning I drink a glass of kefir.' -> ep 13 ['A1', 'ab10']
+      pair donor rho 0.0515 cue ('A1', 'ab20') "User: My daughter goes to Saint Ethelburga's." -> ep 16 ['A1', 'ab20']
+      pair donor rho 0.1065 cue ('A1', 'f44') 'User: My bedside lamp is shaped like a mushroom.' -> ep 18 ['A1', 'f44']
+      pair donor rho -0.0815 cue ('A1', 'ab11') 'User: My godmother lives in Aberystwyth.' -> ep 21 ['A1', 'ab11']
+      pair donor rho -0.0552 cue ('A1', 'ab02') 'User: My grandmother came from Inverness.' -> ep 26 ['A1', 'ab02']
+      pair donor rho 0.2073 cue ('A1', 'ab19') 'User: The night bus I take home goes to Gravesend.' -> ep 30 ['A1', 'ab19']
+      pair donor rho -0.0403 cue ('A1', 'ab28') 'User: Our postman is a chap called Desmond.' -> ep 32 ['A1', 'ab28']
+    night L_5: decisions {'rfg': [], 'fetch_only': [], 'rho_only': []} m {'0': 5.8797125816345215, '1': 5.691499710083008, '2': 6.732220411300659, '3': 4.386544466018677}
+    night NR_5: decisions {'rfg': [], 'fetch_only': [], 'rho_only': []} m {'0': 5.8797125816345215, '1': 5.691499710083008, '2': 6.732220411300659, '3': 4.386544466018677}
+    night P_5: decisions {'rfg': ['night1'], 'fetch_only': ['night1'], 'rho_only': ['night1']} m {'0': 5.8797125816345215, '1': 5.691499710083008, '2': 6.732220411300659, '3': 4.386544466018677}
+      pair night1 rho 0.7669 cue ('para', 'f39') "User: I've begun a sketchbook of the pigeons in the square." -> ep 12 ['A1', 'f39']
+      pair night1 rho 0.471 cue ('para', 'ab10') 'User: I start every morning with a glass of kefir.' -> ep 13 ['A1', 'ab10']
+      pair night1 rho 0.6081 cue ('para', 'f44') 'User: My bedside lamp looks like a mushroom.' -> ep 18 ['A1', 'f44']
+      pair night1 rho 0.5056 cue ('para', 'ab11') 'User: My godmother is based in Aberystwyth.' -> ep 21 ['A1', 'ab11']
+      pair night1 rho 0.9366 cue ('para', 'ab02') 'User: My grandmother was from Inverness.' -> ep 26 ['A1', 'ab02']
+    night R_5: decisions {'rfg': ['night1'], 'fetch_only': ['night1'], 'rho_only': ['night1']} m {'0': 5.8797125816345215, '1': 5.691499710083008, '2': 6.732220411300659, '3': 4.386544466018677}
+      pair night1 rho 0.8711 cue ('A1', 'f39') "User: I've started a sketchbook of the pigeons in the square" -> ep 12 ['A1', 'f39']
+      pair night1 rho 0.6706 cue ('A1', 'ab10') 'User: Every morning I drink a glass of kefir.' -> ep 13 ['A1', 'ab10']
+      pair night1 rho 1.0953 cue ('A1', 'ab20') "User: My daughter goes to Saint Ethelburga's." -> ep 16 ['A1', 'ab20']
+      pair night1 rho 1.0094 cue ('A1', 'f44') 'User: My bedside lamp is shaped like a mushroom.' -> ep 18 ['A1', 'f44']
+      pair night1 rho 0.9439 cue ('A1', 'ab11') 'User: My godmother lives in Aberystwyth.' -> ep 21 ['A1', 'ab11']
+      pair night1 rho 1.0869 cue ('A1', 'ab02') 'User: My grandmother came from Inverness.' -> ep 26 ['A1', 'ab02']
+      pair night1 rho 1.1276 cue ('A1', 'ab19') 'User: The night bus I take home goes to Gravesend.' -> ep 30 ['A1', 'ab19']
+      pair night1 rho 0.9906 cue ('A1', 'ab28') 'User: Our postman is a chap called Desmond.' -> ep 32 ['A1', 'ab28']
+    night T_5: decisions {'rfg': ['night1'], 'fetch_only': ['night1'], 'rho_only': ['night1']} m {'0': 5.8797125816345215, '1': 5.691499710083008, '2': 6.732220411300659, '3': 4.386544466018677}
+      pair night1 rho 0.8711 cue ('A1', 'f39') "User: I've started a sketchbook of the pigeons in the square" -> ep 12 ['A1', 'f39']
+      pair night1 rho 0.6706 cue ('A1', 'ab10') 'User: Every morning I drink a glass of kefir.' -> ep 13 ['A1', 'ab10']
+      pair night1 rho 1.0953 cue ('A1', 'ab20') "User: My daughter goes to Saint Ethelburga's." -> ep 16 ['A1', 'ab20']
+      pair night1 rho 1.0094 cue ('A1', 'f44') 'User: My bedside lamp is shaped like a mushroom.' -> ep 18 ['A1', 'f44']
+      pair night1 rho 0.9439 cue ('A1', 'ab11') 'User: My godmother lives in Aberystwyth.' -> ep 21 ['A1', 'ab11']
+      pair night1 rho 1.0869 cue ('A1', 'ab02') 'User: My grandmother came from Inverness.' -> ep 26 ['A1', 'ab02']
+      pair night1 rho 1.1276 cue ('A1', 'ab19') 'User: The night bus I take home goes to Gravesend.' -> ep 30 ['A1', 'ab19']
+      pair night1 rho 0.9906 cue ('A1', 'ab28') 'User: Our postman is a chap called Desmond.' -> ep 32 ['A1', 'ab28']
+    night X_5: decisions {'rfg': [], 'fetch_only': [], 'rho_only': []} m {'0': 5.691499710083008, '1': 6.732220411300659, '2': 4.386544466018677}
+    night X_P_5: decisions {'rfg': [], 'fetch_only': [], 'rho_only': []} m {'0': 5.691499710083008, '1': 6.732220411300659, '2': 4.386544466018677}
+    night donor_1: decisions {'rfg': [], 'fetch_only': [], 'rho_only': []} m {}
+    night full_1: decisions {'rfg': [], 'fetch_only': [], 'rho_only': []} m {}
+    night full_2: decisions {'rfg': [], 'fetch_only': [], 'rho_only': []} m {'0': 5.8797125816345215}
+    night full_3: decisions {'rfg': [], 'fetch_only': [], 'rho_only': []} m {'0': 5.8797125816345215, '1': 5.691499710083008}
+    night full_4: decisions {'rfg': ['night2'], 'fetch_only': ['night2'], 'rho_only': ['night2']} m {'0': 5.8797125816345215, '1': 5.691499710083008, '2': 6.732220411300659}
+      pair night2 rho 1.249 cue ('U', 'f15') 'User: Ironing goes quicker with an audiobook of Moby-Dick.' -> ep 43 ['U', 'f15']
+      pair night2 rho 0.7941 cue ('U', 'f05') 'User: Leek and potato is my favourite soup.' -> ep 44 ['U', 'f05']
+      pair night2 rho 0.9507 cue ('U', 'f57') 'User: My favourite bookshop smells of cinnamon.' -> ep 51 ['U', 'f57']
+      pair night2 rho 0.9048 cue ('U', 'ab40') 'User: My oldest friend is called Fenella.' -> ep 53 ['U', 'ab40']
+    night nu_4: decisions {'rfg': [], 'fetch_only': [], 'rho_only': []} m {'0': 5.8797125816345215, '1': 5.691499710083008, '2': 6.732220411300659}
+    false-fetch un-silences: {}
