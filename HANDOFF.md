@@ -22,8 +22,8 @@
   Blurting: CDS (`Brain(sleep_route="deposit")`) STOP on the pronoun tripwire (`results/cds_step0/READ.txt`; 0.1B has no
   blurting, so screen at 1.5B only). Design round `brain/research/2026-12-11-next-arc-design-round.md` picked ERM (wake-side
   encode/retrieve gain on the slept adapters): Step 0a registered VOID (T coverage), post-hoc CLOSED (P vs U 0.679 < 0.80; the
-  surprise term points the wrong way on requests). Blurting lever count 13. **NEXT:** B1 LCN premise check (inquiry gate auto vs
-  none, session 1, 24 seeds, blind read; workflow running, `brain/experiments/results/lcn_b1/`). B2 DLS / B3 RFG-as-blurt-gate
+  surprise term points the wrong way on requests). Blurting lever count 13. B1 LCN premise check (inquiry gate auto vs none,
+  session 1, 24 seeds, blind read): PREMISE REFUTED, all 4 bars fail (no-fire preferred 6/11; `results/lcn_b1/READ.txt`). B2 DLS / B3 RFG-as-blurt-gate
   need the OWNER ruling: does a wake-side expression gate count as a second blurting slot? Weekly due Mon 12-14.
 - **12-12 GATE: MISSED, called early 12-02** (owner delegated 12-02: "Follow your best judgement on all those").
   Recorded in ARCHITECTURE section 4; gradient sleep stays the scaffold; early-2027-01 row dropped; board #287 -> 2027-03-31.
