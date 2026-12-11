@@ -28,7 +28,8 @@ ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd); cd "$ROOT" || exit 1
 STATE="${AWS_BRAIN_STATE:-$ROOT/research/queue/.aws_brain}"   # override to run several batches at once (one state file each)
 KEYNAME=claude-gpu-1785524741
 KEYFILE=/home/dant123/.ssh/aws-train/claude-gpu-1785524741.pem
-SUBNET="${AWS_BRAIN_SUBNET:-subnet-0928cbecfe33fcbc1}"   # us-east-1d; on InsufficientInstanceCapacity pass another AZ default subnet (aws ec2 describe-subnets --filters Name=default-for-az,Values=true)
+SUBNET="${AWS_BRAIN_SUBNET:-subnet-0928cbecfe33fcbc1}"
+# AWS_BRAIN_ROOT_GB=<n>: root EBS size (gp3). Unset = the AMI default (40 GB), which a multi-arm RFG seed fills (12-10 s15).   # us-east-1d; on InsufficientInstanceCapacity pass another AZ default subnet (aws ec2 describe-subnets --filters Name=default-for-az,Values=true)
 MODELS=/home/dant123/models/rwkv7
 MAX_MIN="${AWS_BRAIN_MAX_MIN:-240}"
 GRACE="${AWS_BRAIN_GRACE_MIN:-0}"   # minutes the instance stays up after the jobs end, so a pull loop can copy results without a restart (a stopped g5/g6 often cannot restart: InsufficientInstanceCapacity 2026-11-16, 11-21)
@@ -63,6 +64,7 @@ launch)
   aws ec2 authorize-security-group-ingress --region "$REGION" --group-id "$SG" --protocol tcp --port 22 --cidr "${MYIP}/32" >/dev/null
   IID=$(aws ec2 run-instances --region "$REGION" --image-id "$AMI" --instance-type "$TYPE" --key-name "$KEYNAME" \
     --security-group-ids "$SG" --subnet-id "$SUBNET" --instance-initiated-shutdown-behavior stop \
+    ${AWS_BRAIN_ROOT_GB:+--block-device-mappings "DeviceName=/dev/sda1,Ebs={VolumeSize=$AWS_BRAIN_ROOT_GB,VolumeType=gp3,DeleteOnTermination=true}"} \
     --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=claude-brain-batch},{Key=Project,Value=neural-sim}]' \
     --query 'Instances[0].InstanceId' --output text)
   [[ "$IID" == i-* ]] || { echo "run-instances failed; deleting SG $SG"; aws ec2 delete-security-group --region "$REGION" --group-id "$SG"; exit 1; }
