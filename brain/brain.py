@@ -1642,6 +1642,40 @@ class Brain:
         self._adapters_dirty = True
         self.cortex.refresh()
 
+    def rfg_replace_block(self, k: int, factors: dict, own_texts: list, label: str, norm_match: bool = True) -> dict:
+        """The Step-0 FR control under RFG (design section 5): block k's factors become another life's block
+        (plastic.replace_block_factors, norm-matched per layer and path by default; gains untouched), the block takes
+        `label`, slot k's provenance index stays as it is (Episode.blocks and the m_k entry's "n" / "eps": the fetch half
+        is slot k's), and the block brings its OWN self-scale: m = the median of ell_k over `own_texts` (one text per
+        episode of the donor's own night's replay list, f"{e.text}\\n\\n", as the donor's home indexed them), read with
+        the block as installed ALONE (_rfg_ell, the freeze-time arithmetic of RFG (b); the live adapter is the fresh one
+        of the last freeze). Needs block_gate. -> the record (scales, m, ell). No RNG."""
+        import statistics
+        if self.block_gate is None:
+            raise ValueError("rfg_replace_block needs block_gate='rf' (without it use plastic.replace_block_factors)")
+        plastic = self.cortex.plastic
+        tab = self.meta.setdefault("block_gate_m", {})
+        old = dict(tab.get(str(k)) or {})
+        if not old or old.get("label") != plastic.blocks[k].label:
+            raise ValueError(f"rfg_replace_block: slot {k} has no m_k entry of its own block ({old.get('label')!r} vs "
+                             f"{plastic.blocks[k].label!r})")
+        if not own_texts:
+            raise ValueError("rfg_replace_block: the donor block needs its own night's texts")
+        scales = plastic.replace_block_factors(k, factors, norm_match=norm_match)
+        plastic.blocks[k].label = label
+        self._adapters_dirty = True
+        self.cortex.refresh()
+        uniq = list(dict.fromkeys(own_texts))
+        ell_u = dict(zip(uniq, self._rfg_ell(plastic, [k], uniq)[k]))
+        vals = [ell_u[t] for t in own_texts]
+        m = statistics.median(vals)
+        tab[str(k)] = {"m": m, "n": old.get("n"), "label": label, "eps": list(old.get("eps") or []),
+                       "own_n": len(own_texts)}
+        return {"k": k, "label": label, "replaced_label": old.get("label"), "replaced_m": old.get("m"), "m": m,
+                "own_n": len(own_texts), "ell": [round(v, 4) for v in vals], "norm_match": norm_match,
+                "scales": {p: {str(s): float(r) for s, r in v.items()} for p, v in scales.items()},
+                "recognisable": m >= RECOG_THETA}
+
     def _rfg_ell(self, plastic, ks, texts) -> dict:
         """{k: [ell_k(x) per text]}: block k ALONE (gain 1, every other block 0, held flags lifted for the read) minus
         every block at 0, per token L_t, weighted by the birth base's surprisal s_t = -log p_birth(x_t):

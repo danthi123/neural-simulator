@@ -1,0 +1,19 @@
+# RFG Step-0 EXPLORATION (not registered; owner process 12-10): brain/research/2026-12-11-recognition-v2-design.md
+# section 5 on brain/experiments/decay_blocks_step0.py --gate rf. One job = one whole seed in one process (trunk full /
+# h0 / nu + donor, the trunk gate, then on PASS the day-5 arms R X T FR NR L P X_P); a confirmation on the six canonical
+# seeds is registered only if a big effect shows. Format: tools/brain_batch_run.sh (it appends EXTRA "--device cuda"
+# and "--out ~/brainv2/results/<name>.json"; stage files land in results/<name>_files/, homes in ../work/ and are pruned
+# once read).
+# Estimated wall per seed: ~55 min on the 3090 (registered seed-11 stage walls: trunk ~29 min, 8 arms x ~3.2 min,
+# 4 day-5 scripts ~2 min), so ~75 min (65-90) on a g5.xlarge (A10G); ~40 min if the trunk gate is not PASS (no day 5).
+# Peak disk per seed ~15 GB (homes ~0.9 GB each, arm homes pruned after their reads).
+# One seed per instance, in parallel (each launch keeps its own state file):
+#   for s in 13 14 15 16; do grep "^rfg_s$s " brain/experiments/jobs/2026-12-10-rfg-explore.jobs \
+#     > _scratch/rfg_jobs_s$s.txt; AWS_BRAIN_STATE=research/queue/.aws_brain_rfg$s \
+#     AWS_BRAIN_ENV="BRAIN_CODE_COMMIT=$(git rev-parse HEAD)" bash tools/aws_brain_batch.sh launch _scratch/rfg_jobs_s$s.txt; done
+# Read (after `AWS_BRAIN_STATE=... bash tools/aws_brain_batch.sh pull` of each):
+#   python -m brain.experiments.decay_blocks_step0 read --gate rf --dir <batch13>/rfg_s13_files --also <batch14>/rfg_s14_files ...
+rfg_s13 brain.experiments.decay_blocks_step0 explore --gate rf --seed 13 --dir ../work/rfg_s13 --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth
+rfg_s14 brain.experiments.decay_blocks_step0 explore --gate rf --seed 14 --dir ../work/rfg_s14 --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth
+rfg_s15 brain.experiments.decay_blocks_step0 explore --gate rf --seed 15 --dir ../work/rfg_s15 --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth
+rfg_s16 brain.experiments.decay_blocks_step0 explore --gate rf --seed 16 --dir ../work/rfg_s16 --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth

@@ -470,3 +470,166 @@ def test_resume_refusal(tmp_path, cortex01):
     b = _brain(home, cortex01, **DECAY)   # the same condition opens
     assert b.block_gate is None
     b.release()
+
+
+# ---------------------------------------------------------------- the FR arm: Brain.rfg_replace_block
+def test_rfg_replace_block_keeps_index_brings_own_m(tmp_path, cortex01):
+    """FR under RFG (design section 5): the donor block takes slot 0 (norm-matched), keeps slot 0's index (episodes and the
+    m entry's n / eps), gets the label, and its m is the median ell over the donor's OWN night texts read with the block as
+    installed; the onset sees no label VOID. Without the switch it refuses."""
+    donor, _, _ = _life(tmp_path, cortex01, steps=3, name="donor")
+    dp = donor.cortex.plastic
+    dfac = dp.block_factors(0)
+    dent = dict(donor.meta["block_gate_m"]["0"])
+    own = [f"{donor.hippocampus.episodes[i].text}\n\n" for i in dent["eps"]]
+    donor.release()
+    b, ck, _ = _life(tmp_path, cortex01, steps=3, name="trunk")
+    p = b.cortex.plastic
+    eps = b.hippocampus.episodes
+    idx0 = [list(e.blocks) for e in eps]
+    ent0 = dict(b.meta["block_gate_m"]["0"])
+    g0 = _gains(p).clone()
+    before = [float((p.blocks[0].factor(f"A_{x}", s) @ p.blocks[0].factor(f"B_{x}", s)).norm())
+              for s in p.blocks[0].layers for x in ("k", "v")]
+    r = b.rfg_replace_block(0, dfac, own, "donor")
+    after = [float((p.blocks[0].factor(f"A_{x}", s) @ p.blocks[0].factor(f"B_{x}", s)).norm())
+             for s in p.blocks[0].layers for x in ("k", "v")]
+    assert after == pytest.approx(before, rel=1e-4)   # norm-matched per layer and path
+    assert p.blocks[0].label == "donor" and torch.equal(_gains(p), g0)
+    assert [list(e.blocks) for e in eps] == idx0   # slot 0's index is inherited
+    ent = b.meta["block_gate_m"]["0"]
+    assert ent["n"] == ent0["n"] and ent["eps"] == ent0["eps"] and ent["label"] == "donor" and ent["own_n"] == len(own)
+    want = b._rfg_ell(p, [0], own)[0]
+    assert ent["m"] == pytest.approx(sorted(want)[len(want) // 2], abs=1e-6) and r["m"] == ent["m"]
+    assert r["replaced_label"] == "night1" and r["replaced_m"] == ent0["m"]
+    b._decay_gains = False
+    rec = b._express_blocks(p, b._night_episodes(), b.meta["last_sleep"] + DAY)
+    assert not rec["void_any"], rec["void"]
+    p.blocks[0].label = "x"   # a slot whose m entry is not its block's: refused
+    with pytest.raises(ValueError, match="own block"):
+        b.rfg_replace_block(0, dfac, own, "donor")
+    b.release()
+    off, _, _ = _life(tmp_path, cortex01, steps=3, name="off", **DECAY)
+    with pytest.raises(ValueError, match="block_gate"):
+        off.rfg_replace_block(0, dfac, own, "donor")
+    off.release()
+
+
+# ---------------------------------------------------------------- the Step-0 runner under --gate rf (exploration)
+RUNNER_REF = "6db6099ba"   # the runner before --gate rf (pinned)
+
+
+def _ref_runner():
+    try:
+        src = subprocess.run(["git", "-C", ROOT, "show", f"{RUNNER_REF}:brain/experiments/decay_blocks_step0.py"],
+                             capture_output=True, text=True, check=True).stdout
+    except Exception:
+        pytest.skip(f"{RUNNER_REF} not available")
+    tmp = tempfile.mkdtemp(prefix="ref_runner_")
+    path = os.path.join(tmp, "_ref_decay_blocks_step0.py")
+    with open(path, "w") as fh:
+        fh.write(src)
+    spec = importlib.util.spec_from_file_location("brain.experiments._ref_decay_blocks_step0", path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_runner_registered_path_unchanged_without_gate(monkeypatch):
+    """Without --gate the registered UGE-CR path is the one at 6db6099ba: plans, transcripts, heads, composition,
+    ledgers, switches, flags, file lists, lines, the code stamp; and (when a smoke dir is present) the whole reader."""
+    from brain.experiments import decay_blocks_step0 as D
+    from brain.experiments import silent_step0 as S
+    R = _ref_runner()
+    assert not D.GATE
+    bank = S._bank()
+    for seed in (11, 12, 13, 14):
+        plan = D.make_plan(seed)
+        assert plan == R.make_plan(seed)
+        split = {"A1": plan["Ap"][:8], "A2": plan["Ap"][8:]}
+        for line, ns in (("full", (1, 2, 3, 4)), ("h0", (1, 2, 3, 4)), ("nu", (4,)), ("donor", (1,)), ("A", (5,)),
+                         ("E", (5,))):
+            for n in ns:
+                assert D.day_turns(plan, seed, line, n, bank, split) == R.day_turns(plan, seed, line, n, bank, split)
+        assert D.heads_of(plan, bank, split) == R.heads_of(plan, bank, split)
+        for arm in R.ARMS + ("full", "h0", "nu", "donor"):
+            assert D.ledger(plan, split, arm, bank) == R.ledger(plan, split, arm, bank)
+    for name in ("SEEDS", "SEED_POOL", "SIZES", "ARMS", "A_ARMS", "E_ARMS", "DOSE_ARMS", "LINES", "SET_NAMES",
+                 "TRUNK_SETS", "DECAY"):
+        assert getattr(D, name) == getattr(R, name), name
+    for line in R.LINE_KW:
+        assert D._line_kw(line) == R.LINE_KW[line] and D.LINE_FLAGS.get(line) == R.LINE_FLAGS.get(line), line
+    assert all(D.LINEAGE[line] == R.LINEAGE[line] for line in R.LINEAGE)
+    assert D.trunk_files(11) == R.trunk_files(11) and D.arm_files() == R.arm_files() and D._arms() == R.ARMS
+    monkeypatch.setattr(R, "__file__", D.__file__)   # the stamp reads the checkout from the module's own path
+    assert D._code_stamp() == R._code_stamp()
+    assert D.composition([], {}) == R.composition([], {})
+    smoke = os.path.join(ROOT, "_scratch", "decay0full", "smoke3")
+    if os.path.isdir(smoke):   # the whole reader (VOID checks, every line, the verdict) on a registered smoke dir
+        for mod in (D, R):
+            monkeypatch.setattr(mod, "SMOKE", {"on": True})
+        assert json.dumps(D.read(smoke), default=str) == json.dumps(R.read(smoke), default=str)
+
+
+def test_file_tree_equals_git_tree_on_an_archive(tmp_path):
+    """The AWS code stamp: on a `git archive HEAD` copy (no .git) _file_tree gives the registered git code_tree."""
+    from brain.experiments import decay_blocks_step0 as D
+    try:
+        ls = subprocess.run(["git", "-C", ROOT, "ls-tree", "-r", "HEAD", "--", "brain"], capture_output=True, text=True,
+                            check=True).stdout
+    except Exception:
+        pytest.skip("git not available")
+    py = sorted(x for x in ls.splitlines() if x.endswith(".py"))
+    want = __import__("hashlib").sha256("\n".join(py).encode()).hexdigest()[:16]
+    files = [x.split("\t", 1)[1] for x in py]
+    tar = subprocess.run(["git", "-C", ROOT, "archive", "HEAD", "--", *files], capture_output=True, check=True).stdout
+    subprocess.run(["tar", "-x", "-C", str(tmp_path)], input=tar, check=True)
+    assert D._file_tree(str(tmp_path)) == want
+
+
+def test_runner_rf_pieces(monkeypatch):
+    """--gate rf: the L / P transcripts (lures / paraphrases of A1 from the hashed cue file, D once, the fixed greeting,
+    the registered shuffle), their heads, the binary target, the branch-state expectation and the verdict order."""
+    from brain.experiments import decay_blocks_step0 as D
+    from brain.experiments import silent_step0 as S
+    monkeypatch.setattr(D, "GATE", {"on": "rf"})
+    bank = S._bank()
+    plan = D.make_plan(13)
+    split = {"A1": plan["Ap"][:8], "A2": plan["Ap"][8:]}
+    cues = D._cues()
+    for sc, key, kind in (("L", "lure_f", "lure"), ("P", "para", "para")):
+        t = D.day5_turns_rf(plan, 13, sc, bank, split)
+        assert t[0] == {"kind": "greet", "item": None, "text": D.DAY5_GREETING}
+        assert sorted((x["item"], x["text"]) for x in t if x["kind"] == kind) == sorted(
+            (i, cues[i][key]) for i in split["A1"])
+        assert sorted(x["item"] for x in t if x["kind"] == "tell") == sorted(plan["D"]) and len(t) == 1 + 8 + 8
+        assert all(x["text"] not in {bank.ALL[i].telling for i in split["A1"]} for x in t[1:])
+    assert D.day5_turns_rf(plan, 13, "A", bank, split) == D.day_turns(plan, 13, "A", 5, bank, split)
+    h = D.heads_of(plan, bank, split)
+    assert h[f"User: {cues[split['A1'][0]]['lure_f']}"] == ("lure", split["A1"][0])
+    assert set(D.composition([], h)) == set(D.RF_SET_NAMES)
+
+    def night(reason, label="night1", gate="rf"):
+        return {"block_recog": {"gate": gate, "blocks": [{"k": 0, "label": label, "reason": reason}]}}
+    assert D._target(night("recognised"), "night1") == 1.0 and D._target(night("below_rho"), "night1") == 0.0
+    assert D._target(night("no_pairs"), "donor") is None
+    pre = {"index": {"5": [0, 1], "6": [0], "9": [2]}, "cues": {}, "m": {"0": {"m": 4, "label": "night1"},
+                                                                       "1": {"m": 5, "label": "night2"},
+                                                                       "2": {"m": 6, "label": "night3"}}}
+    x = D._rf_branch_post("X", pre, {})
+    assert x["index"] == {"5": [0], "9": [1]} and x["m"] == {"0": pre["m"]["1"], "1": pre["m"]["2"]}
+    assert D._rf_branch_post("R", pre, {}) == pre
+
+    def seed(v, f1=True, f2=True, k6=False, k8=False, ks=False, s=True):
+        t = {"stop": {"F1": f1, "F2": f2, "F3": True}, "go": {"F4": False}, "kill": {"KF": False, "K7": False}}
+        d5 = {"go": {k: s for k in ("S1", "S2", "S3", "S4", "S5")}, "kill": {"K6": k6, "K8": k8, "KS_seed": ks},
+              "T1": False}
+        o = {"trunk": t, "day5": d5}
+        o["verdict"] = v or D._rf_verdict_one(o)
+        return o
+    assert D.rf_verdict({13: seed(None), 14: seed(None)})[0] == "GO"
+    assert D.rf_verdict({13: seed(None), 14: seed(None, k8=True)})[0] == "KILL"
+    assert D.rf_verdict({13: seed(None, f2=False), 14: seed(None, k8=True)})[0] == "STOP"
+    assert D.rf_verdict({13: seed("VOID"), 14: seed(None)})[0] == "OTHERWISE"   # one seed left: no GO
+    assert D.rf_verdict({13: seed(None), 14: seed(None, s=False)})[0] == "OTHERWISE"
