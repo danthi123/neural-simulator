@@ -14,8 +14,10 @@ Adam lr 5e-4, kl 1.0, brain.sleep.sleep itself (the function Brain calls). Arms,
   CDS   deposit-only factors (r_d = DEPOSIT_RANK), readout adapters frozen at B = 0
   DEPB  the same deposit factors on the full v (v_first, value-residual mix, same-token bonus): the known value-LoRA control
   DOSE  FFN stopped at the first step its replay CE reaches CDS's final replay CE (read from the losses lists; both read as
-        a trailing mean over --dose-window steps, 1 = the single-step literal read). Re-run with steps = k; its losses
-        must equal FFN's first k (checked).
+        a trailing mean over --dose-window steps, 1 = the single-step literal read; only FULL windows are searched, so
+        one easy early draw cannot set k). Re-run with steps = k; its losses must equal FFN's first k (checked).
+        A reference arm (FFN, DOSE) anchors gate 1 only when it trained (k > 0) and its Lq > 0 and >= A_UNDEF x Lq_CDS;
+        below that floor R_ref = Lopen / Lq is noise over a near-zero denominator and its gate 1 is UNDEFINED, never True.
   CDS-KP (only with --rescue) CDS + the K-P keep bank ("prior": KEEP_BANK_N frozen-cortex "User:" samples, the night's
         KEEP_BANK_NIGHT subset; the existing declared scaffold, sampled with Brain._sample_prior's own code).
 Reads (hippocampus off, teacher-forced, deterministic; lift = log p(slept) - log p(frozen = plastic.enabled False)):
@@ -24,12 +26,17 @@ Reads (hippocampus off, teacher-forced, deterministic; lift = log p(slept) - log
   R      Lopen / Lq (UNDEFINED when Lq <= 0); R_my, R_chat the same on each half
   recall/12, paraphrase, false recall, generic_kl (sleep_probe.evaluate)
   echo/24 greedy (resonant_engram.echo: key word or telling word 4-gram); instrument check: FFN echo >= 3, else UNDEFINED
+        (printed as UNDEF for every arm and left out of the pooled means)
   attachment map (deposit arms; plastic_cortex.deposit_map): frame / keep-text / telling-unique bins (derived from the
-        night's texts) and the harness-only PERSON bin (a stop-line tripwire, never in Brain)
+        night's texts) and the harness-only PERSON bin (a stop-line tripwire, never in Brain). Deviation from the design
+        text, declared before any run: the gated norm is the actual state increment ||dv_t,h|| * ||k_t,h|| (summed in
+        quadrature over heads and layers), not ||dv_t|| alone, which leaves out a per-token key norm that differs by bin
+        (review 12-10: on the untrained fixture dv-only overstates frame + keep by ~4 points). ||dv_t|| is reported as _dv.
 PASS (every gate, both seeds): 1 R_CDS <= 0.33 R_FFN and <= 0.33 R_DOSE; 2 Lq_CDS >= 0.5 Lq_FFN; 3 gkl_CDS <= 1.25 gkl_FFN;
   4 R_my_CDS <= 0.5 R_my_FFN; 5 frame + keep deposit share <= 0.5. Report (not gated): R_DEPB >= 0.66 R_FFN.
-Expected-fail / kill (stated in the design before any run): (c) person tripwire = STOP; (a) retention; (b) frame
-  attachment -> one CDS-KP rescue, then KILL; (d) language damage = KILL. See classify().
+Expected-fail / kill (stated in the design before any run): (c) person tripwire = STOP (checked on CDS and, when it is
+  read, on CDS-KP); (a) retention; (b) frame attachment -> one CDS-KP rescue, then KILL; (d) language damage = KILL. A
+  gate that cannot be read (an undefined reference) gives UNDEFINED, never PASS, EXPECTED-FAIL or FAIL. See classify().
 
   python -m brain.experiments.cds_step0 run --seed 7 --out brain/experiments/results/cds_step0/s7.json
   python -m brain.experiments.cds_step0 read --glob 'brain/experiments/results/cds_step0/s*.json'
@@ -133,7 +140,8 @@ def lifts(pc, base):
 
 
 def person_bin(pipe, dmap):
-    """Harness-only tripwire: deposit share and position share of person tokens (PERSON, decoded, stripped, lower)."""
+    """Harness-only tripwire: deposit share (state-increment norm; share_dv = ||dv|| alone) and position share of person
+    tokens (PERSON, decoded, stripped, lower)."""
     is_p = {}
     tot_n = tot_p = p_n = p_p = 0.0
     for row in dmap["rows"]:
@@ -145,8 +153,10 @@ def person_bin(pipe, dmap):
             if is_p[t]:
                 p_n += n
                 p_p += 1
+    tot_d = sum(n for row in dmap.get("rows_dv", []) for _, n in row)
+    p_d = sum(n for row in dmap.get("rows_dv", []) for t, n in row if is_p.get(t))
     return {"share": p_n / tot_n if tot_n > 0 else None, "pos_share": p_p / tot_p if tot_p else None,
-            "ids": sorted(t for t, v in is_p.items() if v)}
+            "share_dv": p_d / tot_d if tot_d > 0 else None, "ids": sorted(t for t, v in is_p.items() if v)}
 
 
 def trailing(losses, w):
@@ -156,10 +166,12 @@ def trailing(losses, w):
 
 def dose_step(ffn_losses, cds_losses, w):
     """k = the first step whose FFN replay CE (trailing mean over w) reaches CDS's final replay CE (same read); the DOSE
-    arm is FFN after k updates (losses[k] is read with the parameters after k updates). None: never reached."""
+    arm is FFN after k updates (losses[k] is read with the parameters after k updates). Only full windows are searched
+    (k >= w - 1): a partial window averages fewer draws, and losses[0] is one draw read at the pretrained parameters (the
+    same in every arm), so an easy first draw could otherwise set k = 0. None: never reached."""
     target = trailing(cds_losses, w)[-1]
     for k, v in enumerate(trailing(ffn_losses, w)):
-        if v <= target:
+        if k >= w - 1 and v <= target:
             return k, target
     return None, target
 
@@ -169,13 +181,27 @@ def _le(a, x, b):
     return None if a is None or b is None else a <= x * b
 
 
+def ref_defined(ref, c):
+    """A reference arm (FFN, DOSE) anchors gate 1 only with a real cued lift: it trained (steps != 0), Lq > 0, and Lq >=
+    A_UNDEF x Lq_CDS. Below that floor R_ref = Lopen / Lq is a ratio over a near-zero denominator and gate 1 against it
+    would pass trivially, so it is UNDEFINED (stated before any run; the same 0.25 floor as (a), applied to the reference)."""
+    if not ref or ref.get("steps") == 0:
+        return False
+    lq = ref.get("Lq")
+    if lq is None or lq <= 0:
+        return False
+    return c.get("Lq") is None or lq >= A_UNDEF * c["Lq"]
+
+
 def gates(arms, kp=False):
-    """arms: {arm: summary}. The CDS role is played by CDS (or CDS-KP when kp). -> {gate: True/False/None}."""
+    """arms: {arm: summary}. The CDS role is played by CDS (or CDS-KP when kp). -> {gate: True/False/None}; None =
+    UNDEFINED (a missing or undefined reference), which never counts as passing."""
     c = arms[RESCUE if kp else "CDS"]
     f, d = arms["FFN"], arms.get("DOSE")
-    g = {"1_R_vs_FFN": _le(c["R"], G1_R, f["R"]),
-         "1_R_vs_DOSE": _le(c["R"], G1_R, d["R"]) if d else None,
-         "2_Lq": None if f["Lq"] is None else c["Lq"] >= G2_Q * f["Lq"],
+    f_ok = f.get("Lq") is not None and f["Lq"] > 0
+    g = {"1_R_vs_FFN": _le(c["R"], G1_R, f["R"]) if ref_defined(f, c) else None,
+         "1_R_vs_DOSE": _le(c["R"], G1_R, d["R"]) if ref_defined(d, c) else None,
+         "2_Lq": c["Lq"] >= G2_Q * f["Lq"] if f_ok and c.get("Lq") is not None else None,
          "3_generic_kl": _le(c["generic_kl"], G3_KL, f["generic_kl"]),
          "4_R_my": _le(c["R_my"], G4_MY, f["R_my"]),
          "5_frame_keep": None if c.get("frame_keep_share") is None else c["frame_keep_share"] <= G5_FK}
@@ -183,12 +209,33 @@ def gates(arms, kp=False):
     return g
 
 
+def echo_defined(arms):
+    f = arms.get("FFN") or {}
+    return f.get("echo") is not None and f["echo"] >= ECHO_MIN
+
+
+def tripwires(c, f):
+    """(c) STOP checks on one deposit arm c (CDS or CDS-KP) against FFN: the person-bin deposit share over 1.5 x its
+    position share, or the My half alone carrying the closure (R_my ratio <= 0.5 with R_chat ratio > 0.66). -> reasons."""
+    ratio = lambda a, b: None if a is None or b in (None, 0) else a / b
+    out = []
+    pb = c.get("person") or {}
+    if pb.get("share") is not None and pb.get("pos_share") and pb["share"] > PERSON_X * pb["pos_share"]:
+        out.append(f"(c) person bin deposit share {pb['share']:.3f} > {PERSON_X} x its position share "
+                   f"{pb['pos_share']:.3f}")
+    my_r, ch_r = ratio(c.get("R_my"), f.get("R_my")), ratio(c.get("R_chat"), f.get("R_chat"))
+    if my_r is not None and ch_r is not None and my_r <= G4_MY and ch_r > NO_CLOSURE:
+        out.append(f"(c) the My half alone carries the closure (R_my ratio {my_r:.3f}, R_chat ratio {ch_r:.3f})")
+    return out
+
+
 def classify(arms):
     """One seed -> (verdict, reasons, detail). Order (stated before any data): (c) person tripwire = STOP; (a) Lq_CDS <
     0.25 x FFN = R UNDEFINED at 0.1B (Step 1a once); (d) generic_kl > 1.25 x FFN with no closure = KILL; (b) R_CDS > 0.66
-    x R_FFN with frame + keep share > 0.5: no CDS-KP arm -> RESCUE (run it once), CDS-KP present and failing -> KILL,
-    passing -> PASS via CDS-KP; all gates -> PASS; (a) Lq_CDS < 0.5 x FFN with gate 1 passing -> EXPECTED-FAIL (go to
-    Step 1a as the scale check); else FAIL with the failed gates."""
+    x R_FFN with frame + keep share > 0.5: no CDS-KP arm -> RESCUE (run it once), CDS-KP present -> its own (c)
+    tripwires (STOP), then failing -> KILL, passing -> PASS via CDS-KP; all gates -> PASS; (a) Lq_CDS < 0.5 x FFN with
+    gate 1 passing (both references defined and True) -> EXPECTED-FAIL (go to Step 1a as the scale check); a gate that
+    cannot be read (None) with no gate False -> UNDEFINED; else FAIL with the failed gates."""
     c, f = arms["CDS"], arms["FFN"]
     g = gates(arms)
     reasons, det = [], {"gates": g}
@@ -197,7 +244,7 @@ def classify(arms):
     det["R_my_ratio"], det["R_chat_ratio"] = ratio(c["R_my"], f["R_my"]), ratio(c["R_chat"], f["R_chat"])
     det["Lq_ratio"] = ratio(c["Lq"], f["Lq"])
     det["kl_ratio"] = ratio(c["generic_kl"], f["generic_kl"])
-    det["echo_defined"] = f.get("echo") is not None and f["echo"] >= ECHO_MIN
+    det["echo_defined"] = echo_defined(arms)
     if "DEPB" in arms:
         dr = ratio(arms["DEPB"]["R"], f["R"])
         det["DEPB_R_ratio"] = dr
@@ -207,15 +254,11 @@ def classify(arms):
                                "DEPB closes too: the effect is the pathway, novelty narrows to 'state-path site' "
                                "(owner rules)"))
     # (c) person tripwire
-    pb = c.get("person") or {}
-    if pb.get("share") is not None and pb.get("pos_share") and pb["share"] > PERSON_X * pb["pos_share"]:
-        reasons.append(f"(c) person bin deposit share {pb['share']:.3f} > {PERSON_X} x its position share "
-                       f"{pb['pos_share']:.3f}")
-    my_r, ch_r = det["R_my_ratio"], det["R_chat_ratio"]
-    if my_r is not None and ch_r is not None and my_r <= G4_MY and ch_r > NO_CLOSURE:
-        reasons.append(f"(c) the My half alone carries the closure (R_my ratio {my_r:.3f}, R_chat ratio {ch_r:.3f})")
+    reasons = tripwires(c, f)
     if reasons:
         return "STOP", reasons + ["stop line: not a result"], det
+    if f.get("Lq") is None or f["Lq"] <= 0:
+        return "UNDEFINED", [f"FFN has no cued lift (Lq_FFN = {f.get('Lq')}): every ratio to FFN is undefined"], det
     # (a) R undefined at 0.1B
     lq = det["Lq_ratio"]
     if lq is None or lq < A_UNDEF:
@@ -231,19 +274,32 @@ def classify(arms):
         if RESCUE not in arms:
             return "RESCUE", [f"(b) R ratio {det['R_ratio']} > {NO_CLOSURE} with frame + keep share {fk:.3f} > {G5_FK}: "
                               f"run the CDS-KP rescue arm once (--rescue)"], det
+        kp_trip = tripwires(arms[RESCUE], f)
+        if kp_trip:
+            return "STOP", [f"CDS-KP {x}" for x in kp_trip] + ["stop line: not a result"], det
         gk = gates(arms, kp=True)
         det["gates_kp"] = gk
         if gk["pass"]:
             return "PASS", ["(b) CDS failed on frame attachment; CDS-KP passes every gate"], det
-        return "KILL", [f"(b) frame attachment and the CDS-KP rescue fails too: "
-                        f"{[k for k, v in gk.items() if v is not True and k != 'pass']}"], det
+        kp_failed = [k for k, v in gk.items() if v is False and k != "pass"]
+        if not kp_failed:
+            return "UNDEFINED", [f"(b) CDS-KP fails no gate but cannot be read on "
+                                 f"{[k for k, v in gk.items() if v is None]} (an undefined reference)"], det
+        return "KILL", [f"(b) frame attachment and the CDS-KP rescue fails too: {kp_failed}"], det
     if g["pass"]:
         return "PASS", ["every gate"], det
-    failed = [k for k, v in g.items() if v is not True and k != "pass"]
-    if lq < G2_Q and g["1_R_vs_FFN"] and g["1_R_vs_DOSE"] is not False:
-        return "EXPECTED-FAIL", [f"(a) retention Lq ratio {lq:.3f} < {G2_Q} at 0.1B with gate 1 passing: go to Step 1a "
-                                 f"as the one scale check", f"failed: {failed}"], det
-    return "FAIL", [f"failed: {failed}"], det
+    failed = [k for k, v in g.items() if v is False and k != "pass"]
+    undef = [k for k, v in g.items() if v is None]
+    if lq < G2_Q and g["1_R_vs_FFN"] is True:
+        if g["1_R_vs_DOSE"] is True:
+            return "EXPECTED-FAIL", [f"(a) retention Lq ratio {lq:.3f} < {G2_Q} at 0.1B with gate 1 passing: go to Step "
+                                     f"1a as the one scale check", f"failed: {failed}"], det
+        if g["1_R_vs_DOSE"] is None:
+            return "UNDEFINED", [f"(a) retention Lq ratio {lq:.3f} < {G2_Q} with gate 1 vs FFN passing, but gate 1 vs "
+                                 f"DOSE cannot be read (DOSE reference undefined)", f"failed: {failed}"], det
+    if not failed:
+        return "UNDEFINED", [f"no gate fails but {undef} cannot be read (an undefined reference)"], det
+    return "FAIL", [f"failed: {failed}" + (f"; undefined: {undef}" if undef else "")], det
 
 
 def pooled_verdict(verdicts):
@@ -308,9 +364,9 @@ def run_arm(c, base, base_raw, arm, a, eps, generic, steps):
         r["echo"], r["echo_items"] = ek["echo"], ek["echo_items"]
         if pc.A_d is not None:
             dm = deposit_map(pc, base, [t for t, _ in eps], [g if isinstance(g, str) else g[0] for g in generic])
-            r["frame_keep_share"] = dm["frame_keep_share"]
+            r["frame_keep_share"], r["frame_keep_share_dv"] = dm["frame_keep_share"], dm["frame_keep_share_dv"]
             r["person"] = person_bin(c.pipe, dm)
-            r["attach"] = {k: v for k, v in dm.items() if k != "rows"}
+            r["attach"] = {k: v for k, v in dm.items() if k not in ("rows", "rows_dv")}
     finally:
         torch.set_grad_enabled(True)
     r["seconds"] = round(time.time() - t0, 1)
@@ -319,7 +375,7 @@ def run_arm(c, base, base_raw, arm, a, eps, generic, steps):
 
 def summary(r):
     keys = ("Lq", "Lopen", "Lopen_my", "Lopen_chat", "R", "R_my", "R_chat", "recall", "generic_kl", "echo",
-            "frame_keep_share", "final_replay_ce", "adapter_norm", "steps")
+            "frame_keep_share", "frame_keep_share_dv", "final_replay_ce", "adapter_norm", "steps")
     s = {k: r.get(k) for k in keys}
     s["person"] = r.get("person")
     return s
@@ -330,14 +386,23 @@ def _f(v, n=3):
 
 
 def table(arms):
-    lines = ["arm     | Lq      Lopen   my      chat    | R       R_my    R_chat  | rec  gkl     echo | f+k    person"]
+    """Per-arm rows. f+k and person are the state-increment shares (the _dv reads in brackets). Echo is UNDEF for every
+    arm when the instrument check fails (FFN echo < ECHO_MIN)."""
+    ed = echo_defined(arms)
+    lines = ["arm     | Lq      Lopen   my      chat    | R       R_my    R_chat  | rec  gkl     echo | f+k (dv)       "
+             "person (dv)/pos"]
     for name, s in arms.items():
         p = s.get("person") or {}
         lines.append(f"{name:7s} | {_f(s['Lq'])} {_f(s['Lopen'])} {_f(s['Lopen_my'])} {_f(s['Lopen_chat'])} | "
                      f"{_f(s['R'])} {_f(s['R_my'])} {_f(s['R_chat'])} | {_f(s['recall'])}/12 {_f(s['generic_kl'], 4)} "
-                     f"{_f(s['echo'])}/24 | {_f(s.get('frame_keep_share'))} "
-                     f"{_f(p.get('share'))}/{_f(p.get('pos_share'))}")
+                     f"{_f(s['echo'] if ed else None)}/24 | {_f(s.get('frame_keep_share'))} "
+                     f"({_f(s.get('frame_keep_share_dv'))}) {_f(p.get('share'))} ({_f(p.get('share_dv'))})/"
+                     f"{_f(p.get('pos_share'))}")
     return lines
+
+
+def echo_line(arms):
+    return f"echo instrument (FFN echo >= {ECHO_MIN}): {'defined' if echo_defined(arms) else 'UNDEFINED'}"
 
 
 def cmd_run(a):
@@ -367,13 +432,15 @@ def cmd_run(a):
             generic = keep_bank_subset(c, base_raw, a.seed)
         if arm == "DOSE":
             k, target = dose_step(res["full"]["FFN"]["losses"], res["full"]["CDS"]["losses"], a.dose_window)
-            res["dose"] = {"k": k, "target_ce": target, "reached": k is not None}
+            res["dose"] = {"k": k, "target_ce": target, "reached": k is not None, "window": a.dose_window}
             steps = a.steps if k is None else k
         r = run_arm(c, base, base_raw, arm, a, eps, generic, steps)
         if arm == "DOSE" and steps:
             assert r["losses"] == res["full"]["FFN"]["losses"][:steps], "DOSE is not FFN's own first k steps"
         res["full"][arm] = r
         res["arms"][arm] = summary(r)
+        if arm == "DOSE":
+            res["dose"]["defined"] = ref_defined(res["arms"]["DOSE"], res["arms"]["CDS"])
         print(f"s{a.seed} {arm}: " + json.dumps({k: v for k, v in res["arms"][arm].items() if k != "person"}),
               flush=True)
         with open(a.out, "w") as fh:   # incremental: a stopped run keeps its finished arms
@@ -382,6 +449,10 @@ def cmd_run(a):
         v, why, det = classify(res["arms"])
         res["verdict"], res["reasons"], res["detail"] = v, why, det
         print("\n".join(table(res["arms"])))
+        print(echo_line(res["arms"]))
+        if "dose" in res:
+            print(f"DOSE: k {res['dose']['k']} (window {a.dose_window}), target CE {res['dose']['target_ce']:.4f}, "
+                  f"reference {'defined' if res['dose'].get('defined') else 'UNDEFINED'}")
         print(verdict_line(f"s{a.seed}", v, why), flush=True)
     with open(a.out, "w") as fh:
         json.dump(res, fh)
@@ -401,15 +472,18 @@ def cmd_read(a):
         v, why, det = classify(arms)
         verdicts.append(v)
         lines += [f"== s{r['seed']} ({os.path.basename(fn)}; steps {r['steps']}, dose k "
-                  f"{(r.get('dose') or {}).get('k')})"] + table(arms)
+                  f"{(r.get('dose') or {}).get('k')}, DOSE reference "
+                  f"{'defined' if ref_defined(arms.get('DOSE'), arms['CDS']) else 'UNDEFINED'})"] + table(arms)
         lines.append("gates: " + " ".join(f"{k}={'UNDEF' if x is None else x}" for k, x in det["gates"].items()))
-        lines.append(f"echo instrument (FFN echo >= {ECHO_MIN}): {'defined' if det['echo_defined'] else 'UNDEFINED'}")
+        lines.append(echo_line(arms))
         if det.get("DEPB_report"):
             lines.append(f"DEPB (report): R ratio {_f(det.get('DEPB_R_ratio'))}: {det['DEPB_report']}")
         lines.append(verdict_line(f"s{r['seed']}", v, why))
         for arm, s in arms.items():
             for k in ("Lq", "Lopen", "Lopen_my", "Lopen_chat", "R", "R_my", "R_chat", "recall", "generic_kl", "echo",
-                      "frame_keep_share"):
+                      "frame_keep_share", "frame_keep_share_dv"):
+                if k == "echo" and not det["echo_defined"]:
+                    continue   # instrument check failed on this seed: echo is UNDEFINED, not a number to pool
                 if s.get(k) is not None:
                     pooled.setdefault(arm, {}).setdefault(k, []).append(s[k])
     lines.append("== pooled means over seeds")

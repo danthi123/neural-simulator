@@ -79,8 +79,9 @@ class PlasticCortex(torch.nn.Module):
     # each layer, r the receptance query (T, H, N) the time-mix reads its matrix state with (state @ r[t]) for every
     # token read. Read-only instrument for brain/experiments/resonant_engram.py (RSE prereg 2026-12-03).
     r_tap = None
-    # Deposit tap (default None = off): a list; every forward on the deposit path then appends (layer, dv) with dv the
-    # (T, C) deposit change of each token. Read-only instrument for the CDS attachment map (deposit_map below).
+    # Deposit tap (default None = off): a list; every forward on the deposit path then appends (layer, dv, k) with dv the
+    # (T, C) deposit change of each token and k the (T, C) key its write uses (after k_a), so the state increment is
+    # dv (x) k per head. Read-only instrument for the CDS attachment map (deposit_map below).
     dv_tap = None
     _live = None   # the forward's live blocks, set for one forward call (None = compute in _cmix)
 
@@ -171,8 +172,8 @@ class PlasticCortex(torch.nn.Module):
         A_d = getattr(self, "A_d", None)   # (getattr: a stand-in built without __init__ has no deposit factors)
         if A_d is not None and self.enabled and str(i) in A_d:   # CDS (default OFF: never entered)
             dv = (xv @ A_d[str(i)]) @ self.B_d[str(i)]
-            if self.dv_tap is not None:
-                self.dv_tap.append((i, dv.detach().clone()))
+            if self.dv_tap is not None:   # dv and the key it is written against (the state increment is dv (x) k)
+                self.dv_tap.append((i, dv.detach().clone(), k.detach().clone()))
             if self.deposit_mode == "bonus":   # DEP-BONUS: the full v (v_first, value-residual mix, bonus), no deposit
                 v, dv = v + dv, None
         if i == 0:
@@ -419,11 +420,15 @@ class PlasticCortex(torch.nn.Module):
 
 def deposit_map(plastic, base_state, texts, keep_texts) -> dict:
     """CDS attachment map: where the deposit store writes. Each text in `texts` (the night's replayed episodes, one read
-    per distinct text) is read from `base_state` with the deposit factors on, no gradient and no RNG; ||dv_t|| is the
-    deposit norm of token t over every layer (sqrt of the summed squares). Bins, all derived from tonight's texts (no
-    host token list): "frame" = token ids present in EVERY replayed text; "keep" = token ids of the keep texts not in
-    frame; "unique" = everything else. -> per bin: distinct ids, positions, norm mass and its share; frame_keep_share;
-    rows [[[token id, ||dv||], ...] per text] for harness-side bins (the person tripwire lives in the harness only)."""
+    per distinct text) is read from `base_state` with the deposit factors on, no gradient and no RNG. The deposit norm of
+    token t is the Frobenius norm of what it actually writes into the recurrent state: per layer and head the increment
+    is dv_t,h (x) k_t,h, of norm ||dv_t,h|| * ||k_t,h|| (k after the k_a scaling, the key the write uses), summed in
+    quadrature over heads and layers. ||dv_t|| alone (the design text's literal read, which leaves out the per-token key
+    norm) is kept as the secondary "_dv" report. Bins, all derived from tonight's texts (no host token list): "frame" =
+    token ids present in EVERY replayed text; "keep" = token ids of the keep texts not in frame; "unique" = everything
+    else. -> per bin: distinct ids, positions, norm mass and its share (and share_dv); frame_keep_share (and
+    frame_keep_share_dv); rows [[[token id, increment norm], ...] per text] and rows_dv [[[token id, ||dv||], ...]] for
+    harness-side bins (the person tripwire lives in the harness only)."""
     if getattr(plastic, "A_d", None) is None:
         raise ValueError("deposit_map needs the CDS deposit factors (deposit_rank)")
     pipe = plastic.cortex.pipe
@@ -431,7 +436,8 @@ def deposit_map(plastic, base_state, texts, keep_texts) -> dict:
     ep_ids = [pipe.encode(t) for t in texts]
     frame = set.intersection(*(set(x) for x in ep_ids)) if ep_ids else set()
     keep = set().union(*(set(pipe.encode(t)) for t in keep_texts)) - frame if keep_texts else set()
-    rows = []
+    rows, rows_dv = [], []
+    H, N = plastic.H, plastic.N
     was_tap, was_en = plastic.dv_tap, plastic.enabled
     plastic.enabled = True
     try:
@@ -439,26 +445,35 @@ def deposit_map(plastic, base_state, texts, keep_texts) -> dict:
             for ids in ep_ids:
                 plastic.dv_tap = []
                 plastic(ids, [s.clone() for s in base_state])
-                sq = sum((dv.float() ** 2).sum(-1) for _, dv in plastic.dv_tap)
-                rows.append([[int(t), float(n)] for t, n in zip(ids, sq.sqrt().tolist())])
+                T = len(ids)
+                sq_dv = sum((dv.float() ** 2).sum(-1) for _, dv, _ in plastic.dv_tap)
+                sq_inc = sum(((dv.float().view(T, H, N) ** 2).sum(-1) * (k.float().view(T, H, N) ** 2).sum(-1)).sum(-1)
+                             for _, dv, k in plastic.dv_tap)   # ||dv_h (x) k_h||_F^2 = ||dv_h||^2 ||k_h||^2
+                rows.append([[int(t), float(n)] for t, n in zip(ids, sq_inc.sqrt().tolist())])
+                rows_dv.append([[int(t), float(n)] for t, n in zip(ids, sq_dv.sqrt().tolist())])
     finally:
         plastic.dv_tap, plastic.enabled = was_tap, was_en
     out = {}
     tot_n = sum(n for r in rows for _, n in r)
+    tot_dv = sum(n for r in rows_dv for _, n in r)
     tot_p = sum(len(r) for r in rows)
     for name, member in (("frame", lambda t: t in frame), ("keep", lambda t: t in keep),
                          ("unique", lambda t: t not in frame and t not in keep)):
         sel = [n for r in rows for t, n in r if member(t)]
+        sel_dv = sum(n for r in rows_dv for t, n in r if member(t))
         ids_ = frame if name == "frame" else keep if name == "keep" else {t for r in rows for t, _ in r} - frame - keep
         out[name] = {"n_ids": len(ids_), "positions": len(sel), "pos_share": len(sel) / tot_p if tot_p else None,
-                     "norm": sum(sel), "share": sum(sel) / tot_n if tot_n > 0 else None}
+                     "norm": sum(sel), "share": sum(sel) / tot_n if tot_n > 0 else None,
+                     "norm_dv": sel_dv, "share_dv": sel_dv / tot_dv if tot_dv > 0 else None}
     mass = {}
     for r in rows:
         for t, n in r:
             mass[t] = mass.get(t, 0.0) + n
     top = sorted(mass.items(), key=lambda kv: -kv[1])[:12]
     fk = (out["frame"]["norm"] + out["keep"]["norm"]) / tot_n if tot_n > 0 else None
-    return {"n_texts": len(texts), "n_positions": tot_p, "total_norm": tot_n, "bins": out, "frame_keep_share": fk,
+    fk_dv = (out["frame"]["norm_dv"] + out["keep"]["norm_dv"]) / tot_dv if tot_dv > 0 else None
+    return {"n_texts": len(texts), "n_positions": tot_p, "total_norm": tot_n, "total_norm_dv": tot_dv, "bins": out,
+            "frame_keep_share": fk, "frame_keep_share_dv": fk_dv,
             "top": [{"id": t, "tok": pipe.decode([t]), "norm": n, "share": n / tot_n if tot_n > 0 else None}
                     for t, n in top],
-            "frame_ids": sorted(frame), "rows": rows}
+            "frame_ids": sorted(frame), "rows": rows, "rows_dv": rows_dv}

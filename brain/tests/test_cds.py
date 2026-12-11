@@ -211,6 +211,21 @@ def test_deposit_map_bins_and_no_rng(cortex01):
     shares = [m["bins"][b]["share"] for b in ("frame", "keep", "unique")]
     assert abs(sum(shares) - 1.0) < 1e-9 and m["frame_keep_share"] == pytest.approx(shares[0] + shares[1])
     assert m["n_positions"] == sum(len(pipe.encode(t)) for t in texts) == sum(len(r) for r in m["rows"])
+    shares_dv = [m["bins"][b]["share_dv"] for b in ("frame", "keep", "unique")]
+    assert abs(sum(shares_dv) - 1.0) < 1e-9 and m["frame_keep_share_dv"] == pytest.approx(shares_dv[0] + shares_dv[1])
+    # the gated norm is the actual state increment: sqrt(sum over layers and heads of ||dv_h (x) k_h||_F^2)
+    ids0 = pipe.encode(texts[0])
+    pc.dv_tap = []
+    with torch.no_grad():
+        pc(ids0, [s.clone() for s in st])
+    tap, pc.dv_tap = pc.dv_tap, None
+    T, H, N = len(ids0), pc.H, pc.N
+    for t in (0, T // 2, T - 1):
+        inc = sum(float((dv[t].view(H, N, 1) @ k[t].view(H, 1, N)).float().pow(2).sum()) for _, dv, k in tap)
+        dvn = sum(float(dv[t].float().pow(2).sum()) for _, dv, _ in tap)
+        assert m["rows"][0][t][1] == pytest.approx(inc ** 0.5, rel=1e-4)
+        assert m["rows_dv"][0][t][1] == pytest.approx(dvn ** 0.5, rel=1e-4)
+    assert m["rows"][0] != m["rows_dv"][0]
     with pytest.raises(ValueError):
         deposit_map(PlasticCortex(cortex01), st, texts, keep)
 
@@ -360,7 +375,7 @@ def test_harness_gates_and_classification():
     assert H.classify(a)[0] == "FAIL" and H.classify(a)[2]["gates"]["1_R_vs_DOSE"] is False
     a = _arms()
     del a["DOSE"]
-    assert H.classify(a)[2]["gates"]["1_R_vs_DOSE"] is None and H.classify(a)[0] == "FAIL"
+    assert H.classify(a)[2]["gates"]["1_R_vs_DOSE"] is None and H.classify(a)[0] == "UNDEFINED"   # cannot be read
     assert H.classify(_arms(gkl=0.0126))[0] == "FAIL"                              # gate 3 (> 1.25 x), with closure
     assert H.classify(_arms(R_my=0.4))[0] == "FAIL"                                # gate 4
     assert H.classify(_arms(fk=0.6))[0] == "FAIL"                                  # gate 5 with closure: not (b)
@@ -389,6 +404,74 @@ def test_harness_gates_and_classification():
     assert H.verdict_line("s7", "PASS", ["every gate"]).startswith("VERDICT s7: PASS")
 
 
+def test_harness_undefined_reference_never_passes():
+    from brain.experiments import cds_step0 as H
+    # a DOSE with a near-zero Lq: R_DOSE = Lopen / Lq is huge; gate 1 vs DOSE is UNDEFINED, not True, and no PASS
+    a = _arms()
+    a["DOSE"] = _arm(Lq=0.01, R=40.0, R_my=40.0, R_chat=40.0)
+    v, why, det = H.classify(a)
+    assert det["gates"]["1_R_vs_DOSE"] is None and not det["gates"]["pass"] and v == "UNDEFINED"
+    for lq in (0.0, -0.1):
+        a["DOSE"] = _arm(Lq=lq, R=None, R_my=None, R_chat=None)
+        assert H.classify(a)[0] == "UNDEFINED"
+    a["DOSE"] = dict(_arm(), steps=0)                                              # k = 0: DOSE is NS
+    assert H.classify(a)[2]["gates"]["1_R_vs_DOSE"] is None
+    a["DOSE"] = _arm(Lq=0.2, R=0.5, R_my=0.5)                                      # exactly 0.25 x Lq_CDS: defined
+    assert H.classify(a)[2]["gates"]["1_R_vs_DOSE"] is True
+    # an FFN reference below the floor: gate 1 vs FFN is UNDEFINED too
+    a = _arms()
+    a["FFN"] = _arm(Lq=0.1)
+    assert H.gates(a)["1_R_vs_FFN"] is None
+    a["FFN"] = _arm(Lq=0.0, R=None, R_my=None, R_chat=None)
+    assert H.classify(a)[0] == "UNDEFINED"
+    # (a) branch: gate 1 vs FFN passes, DOSE undefined -> UNDEFINED (no longer EXPECTED-FAIL)
+    a = _arms(Lq=0.4)
+    a["DOSE"] = _arm(Lq=0.01, R=40.0)
+    assert H.classify(a)[0] == "UNDEFINED"
+    a = _arms(Lq=0.4)
+    a["DOSE"]["R"] = 0.2                                                           # DOSE defined and gate 1 fails
+    assert H.classify(a)[0] == "FAIL"
+
+
+def test_harness_rescue_arm_tripwires():
+    from brain.experiments import cds_step0 as H
+    base = _arms(R=0.5, R_my=0.5, R_chat=0.5, fk=0.7)
+    a = dict(base, **{"CDS-KP": _arm(Lq=0.8, R=0.1, R_my=0.1, R_chat=0.1, gkl=0.011, fk=0.3,
+                                     person={"share": 0.9, "pos_share": 0.1})})
+    v, why, _ = H.classify(a)
+    assert v == "STOP" and "CDS-KP (c) person" in why[0]
+    a["CDS-KP"] = _arm(Lq=0.8, R=0.1, R_my=0.1, R_chat=0.5, gkl=0.011, fk=0.3, person={"share": 0.05, "pos_share": 0.1})
+    v, why, _ = H.classify(a)
+    assert v == "STOP" and "My half" in why[0]
+    a["CDS-KP"] = _arm(Lq=0.8, R=0.1, R_my=0.1, R_chat=0.1, gkl=0.011, fk=0.3, person={"share": 0.05, "pos_share": 0.1})
+    assert H.classify(a)[0] == "PASS"
+    a["CDS-KP"]["R"] = 0.1
+    a["DOSE"] = _arm(Lq=0.01, R=40.0)                                              # rescue fails nothing, unreadable
+    assert H.classify(a)[0] == "UNDEFINED"
+
+
+def test_harness_echo_undefined_is_not_reported():
+    from brain.experiments import cds_step0 as H
+    a = _arms()
+    a["FFN"]["echo"], a["CDS"]["echo"] = 2, 7
+    rows = H.table(a)
+    assert all("UNDEF/24" in r for r in rows[1:]) and "7/24" not in "".join(rows)
+    assert "UNDEFINED" in H.echo_line(a)
+    a["FFN"]["echo"] = 3
+    assert "7/24" in "".join(H.table(a)) and "defined" in H.echo_line(a)
+
+
+def test_harness_read_skips_undefined_echo(tmp_path, capsys):
+    from brain.experiments import cds_step0 as H
+    a = _arms()
+    a["FFN"]["echo"] = 1
+    json.dump({"seed": 7, "steps": 240, "arms": a, "dose": {"k": 100}}, open(tmp_path / "s7.json", "w"))
+    H.main(["read", "--glob", str(tmp_path / "s*.json")])
+    out = capsys.readouterr().out
+    pooled = out.split("== pooled means over seeds")[1]
+    assert " echo " not in pooled and "frame_keep_share" in pooled and "UNDEFINED" in out
+
+
 def test_harness_dose_step_and_answers():
     from brain.experiments import cds_step0 as H
     ffn = [(5.0, 0.0), (4.0, 0.0), (3.0, 0.0), (2.0, 0.0)]
@@ -396,6 +479,12 @@ def test_harness_dose_step_and_answers():
     assert H.dose_step(ffn, cds, 1) == (2, 3.5)
     assert H.dose_step(ffn, cds, 2) == (2, 4.25)                                  # FFN trailing 5, 4.5, 3.5, 2.5
     assert H.dose_step(ffn, [(1.0, 0.0)], 1) == (None, 1.0)
+    # only full windows: an easy first draw (losses[0], read at the pretrained parameters) cannot set k = 0
+    easy = [(2.9, 0.0)] + [(3.4 - 0.02 * i, 0.0) for i in range(30)]
+    slow = [(3.4 - 0.005 * i, 0.0) for i in range(30)]
+    k, target = H.dose_step(easy, slow, 12)
+    assert k is not None and k >= 11 and H.trailing(easy, 12)[k] <= target
+    assert H.trailing(easy, 12)[0] <= target                                        # the old search would take k = 0
     qa = H.answers()
     assert len(qa) == 12 and qa[0] == ("What is my cat called?", "Pixel") and qa[9][1] == "peanut"
 
