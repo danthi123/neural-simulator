@@ -26,3 +26,14 @@ CDS     Lq -0.2572(n2) Lopen -5.1838(n2) Lopen_my -6.0434(n2) Lopen_chat -4.3242
 DEPB    Lq -0.0513(n2) Lopen -4.9494(n2) Lopen_my -5.7619(n2) Lopen_chat -4.1369(n2) recall 5.0000(n2) generic_kl 0.0359(n2) frame_keep_share 0.6458(n2) frame_keep_share_dv 0.6813(n2) R -28.9211(n1) R_my -33.2988(n1) R_chat -24.5434(n1)
 DOSE    Lq 0.7711(n2) Lopen -3.4877(n2) Lopen_my -4.2466(n2) Lopen_chat -2.7287(n2) R -4.8999(n2) R_my -5.9402(n2) R_chat -3.8597(n2) recall 4.0000(n2) generic_kl 0.0267(n2)
 VERDICT pooled (2 seeds; PASS needs every seed): STOP (per seed ['STOP', 'STOP'])
+
+== ADDENDUM 12-11 (labelled post-hoc instrument read, Claude; verdict unchanged: STOP (c))
+Lopen is negative for EVERY slept arm on both seeds (FFN -4.52 / -4.77 nats per answer token, DOSE -2.78 / -4.19):
+after an uncued "User: <statement>\n\nAssistant:" prompt, sleep LOWERS the told answers. The fixture's replay reply
+("Okay, I'll remember that.") is what the slept 0.1B predicts after any statement-shaped prompt, so the uncued probe
+holds no blurting lift to close. R = Lopen / Lq is then negative, and gate 1 (R_CDS <= 0.33 x R_ref) is satisfied by any
+more-negative R: it was vacuous here (s8 "True"). Gates 1 and 4 carry no evidence at 0.1B on this fixture.
+The (c) person tripwire does not depend on Lopen (attachment map of ||dv_h||*||k_h||): CDS 0.193 / 0.214, DEPB 0.144 /
+0.123, position share 0.093. CDS writes its state deposits mostly at " I" / " My" / the "User:" frame, so its expression
+would be keyed to pronouns: a pronoun lever by construction, which the 11-27 stop line bars. CDS STOPPED.
+Lesson for any later 0.1B closure screen: a positive control is required (FFN Lopen > 0 on the uncued probe), else UNDEFINED.
