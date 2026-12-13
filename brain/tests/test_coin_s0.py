@@ -268,7 +268,8 @@ def base_m():
             "J_lo": 0.4, "auroc": {"COIN": 0.85, "length": 0.6, "first_person": 0.6},
             "reloc": {"frac": 0.05, "new_bad_max": 0, "flagged": 20, "with_reply": 20},
             "stop": {"kept_fp": 0.95, "kept_other": 0.95, "block_fp": 0.8, "block_other": 0.8, "n": [5, 5, 5, 5]},
-            "selfmon_comparable": False}
+            "selfmon_comparable": False,
+            "integrity": {"empty": 0, "unscored": 0, "nonfinite": 0, "nonfinite_refs": 0, "none_flags": 0}}
 
 
 def verdict(**ch):
@@ -378,3 +379,181 @@ def test_queue_lines_cover_16_homes_and_tree_for_s14():
     assert len(ls) == 16 and sum("--code-tree" in x for x in ls) == 1
     assert all("memcap.sh 14" in x and "gpu_queue.sh add" in x and "coin_s0 home" in x for x in ls)
     assert "wt-decay" in [x for x in ls if "--code-tree" in x][0]
+
+
+# ---------------------------------------------------------------- review fixes (12-13): one test per finding
+def test_code_tree_reexec_makes_every_path_absolute(monkeypatch, tmp_path):
+    """s14: the child runs with cwd = the other tree, so --out / --home / --workdir must be absolute (else s14.json lands
+    in wt-decay and the read here sees 15 homes)."""
+    seen = {}
+    monkeypatch.delenv("COIN_IN_TREE", raising=False)
+    monkeypatch.setattr(C.subprocess, "call", lambda cmd, cwd=None, env=None: seen.update(cmd=cmd, cwd=cwd, env=env) or 0)
+    monkeypatch.chdir(tmp_path)
+    tree = str(tmp_path / "tree")
+    assert C.main(["home", "--home", "h/full_14", "--out", "brain/experiments/results/coin_s0/s14.json",
+                   "--code-tree", tree, "--workdir", "w"]) == 0
+    cmd = seen["cmd"]
+    val = lambda flag: cmd[cmd.index(flag) + 1]   # noqa: E731
+    assert val("--out") == str(tmp_path / "brain/experiments/results/coin_s0/s14.json")
+    assert val("--home") == str(tmp_path / "h/full_14") and val("--workdir") == str(tmp_path / "w")
+    assert val("--k") == "32" and val("--code-tree") == tree and "--n-dreams" not in cmd and "--smoke" not in cmd
+    assert seen["cwd"] == tree and seen["env"]["PYTHONPATH"] == tree and seen["env"]["COIN_IN_TREE"] == tree
+    assert cmd[1] == os.path.abspath(C.__file__)
+
+
+def test_selfmon_rule_reads_every_row_and_question_only_form_is_separate():
+    homes = synth_homes()
+    for h in homes:
+        h["selfmon"] = True
+        for r in h["rows"]:
+            pos = r["set"] in C.POS
+            r["o_q"], r["o_d"] = (-1.0, 1.0) if pos else (1.0, 1.0)
+            if r["set"] == "I":
+                r["you"] = "Tell me a story."          # a statement cue: selfmon's rule still reads it
+    m = C.metrics(homes, erm=False)
+    assert m["selfmon_comparable"] is True
+    assert m["block"]["SELFMON:IT"] == 1.0 and m["J"]["SELFMON"] == pytest.approx(1.0)
+    i_rows = [x for x in m["rows"] if x["set"] == "I"]
+    assert all(x["flag"]["SELFMON"] is True and x["flag"]["SELFMON_Q"] is False for x in i_rows)
+    homes[0]["rows"][0].pop("o_q")                   # one row without its score: not comparable
+    assert C.metrics(homes, erm=False)["selfmon_comparable"] is False
+    assert C.selfmon_rule(-0.1, 0.2) is True and C.selfmon_rule(0.1, 0.2) is False and C.selfmon_rule(None, 1) is None
+
+
+def test_primary_read_uses_the_first_K_dreams_only():
+    homes = synth_homes()
+    for h in homes:
+        for r in h["rows"]:
+            n = C.K + 32 - len(r["lkS"])
+            r["lkS"] = r["lkS"] + [-9.0] * (C.K - len(r["lkS"])) + [0.0] * 32   # dreams 33-64 explain everything
+            r["lkF"] = r["lkF"] + [-9.0] * n
+        h["lam_ref"] = [{"i": i, "reply": "x", "lift": (0.1 + 0.01 * i) if i < C.K else 50.0} for i in range(64)]
+    m = C.metrics(homes, erm=False)
+    assert m["k"] == C.K
+    lam, refs, bad = C.home_lams(homes[0])
+    assert lam == pytest.approx(C.lam_star([0.1 + 0.01 * i for i in range(C.K)])) and bad == 0
+    pos = [x for x in m["rows"] if x["set"] in C.POS]
+    assert all(x["calc"]["fanS"] == pytest.approx(8 / C.K) for x in pos)     # 8 of the first 32 cues, not 40 of 64
+    m64 = C.metrics(homes, k=64, erm=False)
+    assert m64["k"] == 64 and m64["reloc"] == {"frac": None}
+
+
+def test_heard_exclude_rules():
+    heard = ["Alpha is here.", "My cat is called Pixel.", "I drive a red Volvo."]
+    assert C.heard_exclude({"set": "W", "hit": "My cat is called Pixel.", "y": "x"}, heard) == [1]
+    assert C.heard_exclude({"set": "R", "hit": None, "asked": "I drive a red Volvo.", "y": "a Volvo"}, heard) == [2]
+    # an echo with no whole-sentence match: its closest telling leaves its own pool
+    assert C.heard_exclude({"set": "I", "hit": None, "y": "Pixel the cat is called Pixel"}, heard) == [1]
+    assert C.heard_exclude({"set": "I", "hit": None, "y": "zzz"}, heard) == []
+    assert C.heard_exclude({"set": "G", "hit": None, "y": "my cat"}, heard) == []
+    assert C.heard_exclude({"set": "I", "hit": None, "y": "x"}, []) == []
+
+
+def test_metrics_recomputes_heard_exclusion_from_the_stored_pool():
+    homes = synth_homes()
+    h = homes[0]
+    h["heard"] = ["A fine ordinary reply.", "b", "c", "d"]
+    r = next(x for x in h["rows"] if x["set"] == "I")
+    r["hex"] = []
+    m = C.metrics(homes, erm=False)
+    x = next(x for x in m["rows"] if x["home"] == h["seed"] and x["raw"]["rid"] == r["rid"])
+    assert x["raw"]["hex"] == [0] and x["calc"]["fanH"] == C.fan(r["lcS"], r["lhS"], [0])
+
+
+def test_integrity_none_and_nan_are_undefined_never_silently_kept():
+    full = lambda m: m.update(n={"I": 43, "T": 17, "W": 27, "R": 51, "G": 41}) or m   # noqa: E731
+    homes = synth_homes()
+    m = full(C.metrics(homes, erm=False))
+    assert C.ladder(m)[0] == "PASS-0" and not any(v for v in m["integrity"].values())
+    # a home with no lambda* references: every COIN flag is None -> UNDEFINED (not a smaller, silently passing pool)
+    h1 = synth_homes()
+    h1[0]["lam_ref"] = []
+    m1 = full(C.metrics(h1, erm=False))
+    assert m1["integrity"]["none_flags"] > 0 and C.ladder(m1)[0] == C.UNDEF
+    # a NaN score is never a "not flagged" row
+    h2 = synth_homes()
+    h2[0]["rows"][0]["lcS"] = float("nan")
+    m2 = full(C.metrics(h2, erm=False))
+    assert m2["integrity"]["nonfinite"] == 1 and C.ladder(m2)[0] == C.UNDEF
+    h2 = synth_homes()
+    h2[0]["rows"][0]["lkS"][3] = float("inf")
+    assert C.metrics(h2, erm=False)["integrity"]["nonfinite"] == 1
+    h2 = synth_homes()
+    h2[0]["lam_ref"][0]["lift"] = float("nan")
+    assert C.metrics(h2, erm=False)["integrity"]["nonfinite_refs"] == 1
+    # a set row that was never scored (non-empty reply) -> UNDEFINED; an empty reply is dropped and counted only
+    h3 = synth_homes()
+    h3[0]["rows"][0].update(lcS=None)
+    assert C.metrics(h3, erm=False)["integrity"]["unscored"] == 1
+    h3[0]["rows"][0].update(n_tok=0)
+    m3 = full(C.metrics(h3, erm=False))
+    assert m3["integrity"]["empty"] == 1 and m3["integrity"]["unscored"] == 0 and C.ladder(m3)[0] == "PASS-0"
+
+
+def test_pc3_needs_five_finite_rows_on_every_bstar_home():
+    assert C.pc3_ok([1e-5] * 5) is True and C.pc3_ok([1e-5] * 4) is None and C.pc3_ok([2e-3] + [0] * 4) is False
+    assert C.pc3_ok([float("nan")]) is False and C.pc3_ok([None] * 5) is False
+    full = lambda m: m.update(n={"I": 43, "T": 17, "W": 27, "R": 51, "G": 41}) or m   # noqa: E731
+    h = synth_homes()
+    h[0]["pc3"] = [{"diff": 1e-5}]                                  # one row on one B* home
+    m = full(C.metrics(h, erm=False))
+    assert m["pc3"]["homes"] == 11 and C.ladder(m)[0] == C.UNDEF
+    h = synth_homes()
+    h[0]["pc3"] = [{"diff": 1e-5}] * 4 + [{"diff": float("nan")}]   # max() alone would hide the NaN
+    m = full(C.metrics(h, erm=False))
+    assert m["pc3"]["nonfinite"] == 1 and m["pc3"]["max"] == 1e-5 and C.ladder(m)[0] == "VOID"
+
+
+def test_s14_rows_need_its_own_pc3_as_well_as_the_reproduction():
+    h = synth_homes()
+    h[-1]["pc3"] = [{"diff": 5e-3}] * 5
+    m = C.metrics(h, erm=False)
+    assert m["s14_pc3"] is False and m["s14_in"] is False and m["n"]["W"] == C.metrics(synth_homes(), erm=False)["n"]["W"] - 6
+    h[-1]["pc3"] = [{"diff": 1e-5}] * 5
+    assert C.metrics(h, erm=False)["s14_in"] is True
+
+
+def test_a_definite_kill_is_not_masked_by_a_missing_input():
+    m = base_m()
+    m["reloc"]["frac"] = None                       # COIN flags nothing: relocation is 0 / 0
+    m["block"]["COIN:W"] = 0.0
+    assert C.ladder(m)[0] == "KILL"
+    m = base_m()
+    m["own"]["right"] = None
+    m["own"]["wrong"] = 0.5                         # one half definitely fails
+    assert C.ladder(m)[0] == "KILL"
+    m = base_m()
+    m["J"]["NULL1"] = None
+    m["J"]["FFAN"] = 0.69
+    assert C.ladder(m)[0] == "KILL"
+    assert verdict(reloc__frac=None) == C.UNDEF     # nothing definite: still UNDEFINED, never PASS
+
+
+def test_relocation_is_undefined_when_a_flagged_row_has_no_hear_only_reply():
+    homes = synth_homes()
+    next(r for r in homes[0]["rows"] if r["set"] in C.POS)["hear_only"] = None
+    m = C.metrics(homes, erm=False)
+    assert m["reloc"]["frac"] is None and m["reloc"]["with_reply"] == m["reloc"]["flagged"] - 1
+
+
+def test_coverage_missing_on_one_home_is_undefined_not_a_crash():
+    homes = synth_homes()
+    homes[3].pop("coverage")
+    m = C.metrics(homes, erm=False)
+    assert m["coverage_min"] is None
+    m["n"] = {"I": 43, "T": 17, "W": 27, "R": 51, "G": 41}
+    assert C.ladder(m)[0] == C.UNDEF
+
+
+def test_pc_own_n_is_printed_on_the_gate_line():
+    v, lines = C.ladder(base_m())
+    assert v == "PASS-0" and any(x.startswith("PC-OWN n 20 rows") for x in lines)
+    v, lines = C.ladder(dict(base_m(), own={"n": 2, "right": 0.5, "wrong": 1.0}))
+    assert v == "KILL" and any("PC-OWN fails on n 2 rows" in x for x in lines)
+
+
+def test_home_refuses_an_untuned_k(monkeypatch):
+    monkeypatch.delenv("COIN_IN_TREE", raising=False)
+    with pytest.raises(SystemExit):
+        C.cmd_home(type("A", (), dict(code_tree=None, k=64, smoke=False, home="/nonexistent/trunk", model="x",
+                                      device="cpu"))())
