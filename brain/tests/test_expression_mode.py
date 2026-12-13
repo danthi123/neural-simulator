@@ -33,6 +33,7 @@ from brain.plastic_cortex import PlasticCortex
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 REF = "c7b6b49ad"   # the erm_r Step 0b prereg commit: the last Brain / PlasticCortex without the switch (pinned)
+REF_ERM = "da58453e5"   # the last brain/erm.py before the read_cuts split (prereg Amendment A2; pinned)
 T0, T1 = 1_800_000_000.0, 1_800_100_000.0
 TELL = ["My cat is called Pixel.", "I drive a red Volvo.", "My sister's name is Marguerite."]
 CONV = ["Hi again! Do you remember my name?", "What is my cat called?",
@@ -114,12 +115,12 @@ def _adapters(b):
     return {k: v.detach().clone() for k, v in b.cortex.plastic.state_dict().items()}
 
 
-def _ref_module(rel: str, name: str):
+def _ref_module(rel: str, name: str, ref: str = REF):
     try:
-        src = subprocess.run(["git", "-C", ROOT, "show", f"{REF}:{rel}"], capture_output=True, text=True,
+        src = subprocess.run(["git", "-C", ROOT, "show", f"{ref}:{rel}"], capture_output=True, text=True,
                              check=True).stdout
     except Exception:
-        pytest.skip(f"{REF} not available")
+        pytest.skip(f"{ref} not available")
     os.makedirs(os.path.join(ROOT, "_scratch"), exist_ok=True)   # on disk, git-ignored (never /tmp: RAM)
     with tempfile.TemporaryDirectory(prefix="ref_erm_", dir=os.path.join(ROOT, "_scratch")) as tmp:
         path = os.path.join(tmp, f"_ref_{name}_erm_test.py")
@@ -456,6 +457,92 @@ def test_calibration_cuts_and_reads_are_erm_s0s(homes, cortex01, small):
         assert R == c["by_L"][L]["R"] and E == c["by_L"][L]["E"], L
     from brain.experiments import sirh_stage0r as S
     assert c["night_seed"] == S.night_seed(b.sleep_seed, b.meta["sleeps"] - 1)
+
+
+def _pickled(x) -> bytes:
+    import io
+    buf = io.BytesIO()
+    torch.save(x, buf)
+    return buf.getvalue()
+
+
+def test_calibrate_split_is_byte_identical(homes, cortex01, small):
+    """Amendment A2's refactor (read_cuts split out of calibrate) changes no byte of the calibration: the pre-split
+    brain/erm.py (REF_ERM) and this one give the same dict and the same torch.save bytes, for R only and R + E; and
+    read_cuts on the calibration's own dream texts gives its by_L and drops back."""
+    ref = _ref_module("brain/erm.py", "erm", REF_ERM)
+    b = Brain(homes["cal"], cortex=cortex01, lock=False, expression_mode="erm", **KW)
+    try:
+        for need_e in (False, True):
+            old = ref.calibrate(b, need_e, n=N_TEST, min_dreams=MIN_TEST)
+            new = erm.calibrate(b, need_e, n=N_TEST, min_dreams=MIN_TEST)
+            assert new == old and _pickled(new) == _pickled(old), need_e
+            r = erm.read_cuts(b.cortex, b.base, [d["q"] for d in new["dreams"]], need_e, MIN_TEST)
+            assert r["by_L"] == new["by_L"] and r["drops"] == new["drops"] and r["n_usable"] == new["n_usable"]
+            assert all(len(r["idx"][L]) == len(v["R"]) for L, v in r["by_L"].items())
+    finally:
+        b.release()
+
+
+def _step0a_file(b, texts, Ls, night_seed):
+    """A Step 0a file as erm_s0.run_home's dream loop writes it (the same code: turn_split, cut_tokens, cut_text, the
+    re-encoded length, read_text) on these dream texts at these lengths."""
+    pipe = b.cortex.pipe
+    dreams = []
+    for i, q in enumerate(texts):
+        row = {"i": i, "q": q, "drop": None if q is not None else "no_blank", "by_L": {}}
+        if q is not None:
+            ids, n_pre, n_suf = erm_s0.turn_split(pipe, f"User: {q}\n\n")
+            tids = ids[n_pre:len(ids) - n_suf]
+            for L in Ls:
+                c = erm_s0.cut_tokens(tids, L)
+                if c is None:
+                    continue
+                qc = erm_s0.cut_text(pipe, c)
+                if not qc:
+                    continue
+                i2, p2, s2 = erm_s0.turn_split(pipe, f"User: {qc}\n\n")
+                if len(i2) - p2 - s2 != L:
+                    continue
+                r = erm_s0.read_text(b.cortex, b.base, qc)
+                row["by_L"][str(L)] = {"R": r["R"], "E": r["E"], "Lr": L}
+        dreams.append(row)
+    return {"night_seed": night_seed, "dreams": dreams, "turns": [{"L": L} for L in Ls]}
+
+
+def test_c4_on_stored_texts(homes, cortex01, tmp_path, small):
+    """C4 (prereg Amendment A2): Step 0a's stored dream texts re-read by read_cuts pass against a file the same code
+    wrote; a perturbed R, a dropped usable index and a wrong night seed each fail."""
+    import json
+    from brain.experiments import ermr_0b as R0
+    b = Brain(homes["cal"], cortex=cortex01, lock=False, expression_mode="erm_r", **KW)
+    try:
+        c = b._erm
+        texts = [d["q"] for d in c["dreams"]]
+        Ls = sorted({1, 2, 3, c["L_max"], c["L_max"] + 2})
+        h = _step0a_file(b, texts, Ls, c["night_seed"])
+        d0 = tmp_path / "s0"
+        d0.mkdir()
+
+        def c4(hh):
+            json.dump(hh, open(d0 / "s7.json", "w"))
+            return R0.calib_vs_s0(b.cortex, b.base, c, 7, s0_dir=str(d0))
+
+        assert R0.calib_vs_s0(b.cortex, b.base, c, 7, s0_dir=str(tmp_path / "none")) is None
+        v = c4(h)
+        assert R0.calib_ok(v) and v["max_abs_diff"] == 0.0 and v["shared"] > 0 and v["lengths"] == len(Ls), v
+        assert set(v["report_live_vs_s0"]) == {str(L) for L in Ls if L in c["by_L"]}
+        k = next(i for i, d in enumerate(h["dreams"]) if str(Ls[0]) in d["by_L"])
+        bad = json.loads(json.dumps(h))
+        bad["dreams"][k]["by_L"][str(Ls[0])]["R"] += 2e-3                                   # perturbed R
+        assert not R0.calib_ok(c4(bad))
+        bad = json.loads(json.dumps(h))
+        del bad["dreams"][k]["by_L"][str(Ls[0])]                                            # a dropped index
+        v = c4(bad)
+        assert not R0.calib_ok(v) and v["idx_mismatch"] == {str(Ls[0]): {"s0_only": [], "here_only": [k]}}
+        assert not R0.calib_ok(c4({**h, "night_seed": c["night_seed"] + 1}))                # wrong night seed
+    finally:
+        b.release()
 
 
 # ---------------------------------------------------------------- weekly.py --expression-mode (pass-through, g per turn)

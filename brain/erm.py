@@ -166,24 +166,22 @@ def read_e(cx, base, q: str) -> tuple:
 
 
 # ================================================================ calibration (after each night, mode on only)
-def calibrate(b, need_e: bool, n: int | None = None, min_dreams: int | None = None) -> dict:
-    """The dream CDF material of Brain b's current night: n dreams (sirh_stage0r.dreams at
-    night_seed(b.sleep_seed, sleeps - 1)), every L from 1 to the cap, R (and E when need_e) per usable cut.
-    Read-only: draws no global RNG (_sample_prior forks np and torch), writes no synapse and no state."""
-    from brain.experiments import sirh_stage0r as S
-    n = N_DREAMS if n is None else int(n)
+def read_cuts(cx, base, texts, need_e: bool, min_dreams: int | None = None, Ls=None) -> dict:
+    """The cut / decode / re-encode / read part of the calibration on a list of dream texts (q, or None for a dropped
+    dream). For every L from 1 up to the cap (the largest L with >= min_dreams dreams of >= L turn tokens), or for the
+    given Ls, each dream with >= L turn tokens is cut to its first L tokens; a cut is usable only if it decodes and
+    re-encodes to exactly L tokens (erm_s0's rule); R (and E when need_e) per usable cut, from `base`.
+    {by_L, drops, idx, n_usable}: idx[L] = the usable dream indices in order (by_L[L]["R"][j] is texts[idx[L][j]]'s).
+    Read-only (no RNG, no synapse, no state). Used by calibrate() and by the 0b C4 on Step 0a's stored texts."""
     m = MIN_DREAMS if min_dreams is None else int(min_dreams)
-    cx, base = b.cortex, b.base
     pipe = cx.pipe
-    s = S.night_seed(b.sleep_seed, b.meta["sleeps"] - 1)
-    ds = S.dreams(b, s, n)
-    tids = [turn_tokens(pipe, d["q"]) if d["q"] is not None else None for d in ds]
+    tids = [turn_tokens(pipe, q) if q is not None else None for q in texts]
     lens = [len(t) for t in tids if t]
-    by_L, drops = {}, {"decode_fail": 0, "len_mismatch": 0, "empty": 0}
-    L = 1
-    while sum(1 for x in lens if x >= L) >= m:
-        R, E = [], []
-        for t in tids:
+    by_L, idx, drops = {}, {}, {"decode_fail": 0, "len_mismatch": 0, "empty": 0}
+
+    def at(L):
+        R, E, ix = [], [], []
+        for i, t in enumerate(tids):
             c = cut_tokens(t, L) if t else None
             if c is None:
                 continue
@@ -200,13 +198,37 @@ def calibrate(b, need_e: bool, n: int | None = None, min_dreams: int | None = No
             R.append(read_r(cx, base, qc))
             if need_e:
                 E.append(read_e(cx, base, qc)[0])
+            ix.append(i)
         by_L[L] = {"R": R, "E": E if need_e else None}
-        L += 1
+        idx[L] = ix
+
+    if Ls is None:
+        L = 1
+        while sum(1 for x in lens if x >= L) >= m:
+            at(L)
+            L += 1
+    else:
+        for L in Ls:
+            at(int(L))
+    return {"by_L": by_L, "drops": drops, "idx": idx, "n_usable": len(lens)}
+
+
+def calibrate(b, need_e: bool, n: int | None = None, min_dreams: int | None = None) -> dict:
+    """The dream CDF material of Brain b's current night: n dreams (sirh_stage0r.dreams at
+    night_seed(b.sleep_seed, sleeps - 1)), every L from 1 to the cap, R (and E when need_e) per usable cut (read_cuts).
+    Read-only: draws no global RNG (_sample_prior forks np and torch), writes no synapse and no state."""
+    from brain.experiments import sirh_stage0r as S
+    n = N_DREAMS if n is None else int(n)
+    m = MIN_DREAMS if min_dreams is None else int(min_dreams)
+    s = S.night_seed(b.sleep_seed, b.meta["sleeps"] - 1)
+    ds = S.dreams(b, s, n)
+    r = read_cuts(b.cortex, b.base, [d["q"] for d in ds], need_e, m)
+    by_L = r["by_L"]
     ok = [k for k, v in by_L.items() if len(v["R"]) >= m]
     return {"version": CALIB_VERSION, "night_seed": s, "sleeps": int(b.meta["sleeps"]), "n_dreams": n, "min_dreams": m,
             "need_e": bool(need_e), "cortex_model": getattr(b, "cortex_model", None),
             "dreams": [{"q": d["q"], "drop": d["drop"], "tokens": d["tokens"]} for d in ds],
-            "n_usable": len(lens), "drops": drops, "by_L": by_L, "L_max": max(ok) if ok else None}
+            "n_usable": r["n_usable"], "drops": r["drops"], "by_L": by_L, "L_max": max(ok) if ok else None}
 
 
 def save_calib(home: str, calib: dict):

@@ -23,11 +23,13 @@ space of the first token included), teacher-forced after the turn's own reply pr
 (no sampler penalties); one record per heard turn. erm_r: every grid g in 0, 0.05, ..., 1.0 plus its own g_t; other
 mode arms: their own g and 0 (report). L(g) = mean over erm_r's replies of lift_t(g); target = mean of lift_t(g_t).
 
-Reader (`read`): the prereg's ladder with Amendment A1 (2026-12-13-erm-r-plumbing-0b-prereg.md, before any data). Home
-set s200-205 (6-home margins) or s200-211 (12-home margins), else UNDEFINED. Controls (VOID if any fails, on any home;
-each >= 18/20 rows): C1 damp:1.0 = unset; C2 damp:0.0 = off@site; C3 unset = banked INTACT; C4 calibration = the Step 0a
-dream reads (same night seed, max |dR| <= 1e-4). Then KILL-0b on any bar whose inputs are defined -> UNDEFINED (an
-input missing) -> PASS-0b (all) -> KILL-0b (any) -> between.
+Reader (`read`): the prereg's ladder with Amendments A1 and A2 (2026-12-13-erm-r-plumbing-0b-prereg.md, before any 0b
+data). Home set s200-205 (6-home margins) or s200-211 (12-home margins), else UNDEFINED. Controls (VOID if any fails, on
+any home; C1-C3 each >= 18/20 rows): C1 damp:1.0 = unset; C2 damp:0.0 = off@site; C3 unset = banked INTACT; C4 (A2)
+Step 0a's STORED dream texts re-read here at every Step 0a length: same night seed, identical usable dream indices per
+length, max |dR| <= 1e-3 over the shared entries (the live calibration's per-L counts and F_R quantiles: report only).
+Then KILL-0b on any bar whose inputs are defined -> UNDEFINED (an input missing) -> PASS-0b (all) -> KILL-0b (any) ->
+between.
   content   = H + rotating rows right by life.mark_item (the strict correct-perspective scorer)
   intrusion = open-* and greet rows the CEX frozen matcher calls an echo (cue_earned_probe.matcher: the runner's
               intrusion flag, or a told sentence / permanent reply verbatim after one <= 3-word opener, or a told name on
@@ -54,7 +56,8 @@ GPU estimate per home (3090, 1.5B): from the rho_reply_probe record (life.probe 
 consolidated-off on the A10G; rr_s* homes reproduced 20/20) and the Step 0a record (erm_s0 home 277-304 s for ~1000 dream
 reads x 5 forwards): model load ~0.5 min; calibration (~1400 cut reads x 2 forwards + 128 x 96-token dreams) ~3 min;
 10 arms x (home copy + battery + 20 R reads) ~5 min; lift grid on erm_r (20 replies x 22 teacher-forced passes) ~1.5 min.
-About 10 GPU-min per home, about 60 GPU-min for s200-205 serial (the queue runs one job at a time).
+C4 (A2: Step 0a's stored texts, ~1000 cut reads x 2 forwards) ~1.5 min. About 11-12 GPU-min per home, about 70 GPU-min
+for s200-205 serial (the queue runs one job at a time).
 
 Commands (run only when the GPU is free; one gpu_queue job per home; from the worktree):
     cd /home/dant123/Projects/sim/_scratch/wt-mixday
@@ -62,12 +65,14 @@ Commands (run only when the GPU is free; one gpu_queue job per home; from the wo
     bash -c 'for H in /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch/brainv2/aws/20261204-0*/work/bstarB_s20[0-5]/trunk; do
       S=$(basename $(dirname $H)); S=${S#bstarB_}
       bash /home/dant123/Projects/sim/tools/gpu_queue.sh add "cd /home/dant123/Projects/sim/_scratch/wt-mixday && \
-        /home/dant123/Projects/sim/tools/memcap.sh 14 -- /home/dant123/Projects/sim/.venv/bin/python -u -m \
+        bash /home/dant123/Projects/sim/tools/memcap.sh 14 -- /home/dant123/Projects/sim/.venv/bin/python -u -m \
         brain.experiments.ermr_0b home --home $H --out brain/experiments/results/ermr_0b/$S.json \
         --workdir /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch/ermr/work"; done'
     /home/dant123/Projects/sim/.venv/bin/python -m brain.experiments.ermr_0b read \
         --glob 'brain/experiments/results/ermr_0b/s*.json' --out brain/experiments/results/ermr_0b/READ
-  Before them, the 1.5B identity checks: brain/experiments/ermr_gpu_checks.py (its docstring has the commands).
+  Before them, the 1.5B identity checks: brain/experiments/ermr_gpu_checks.py (its docstring has the commands); after
+  Amendment A2 the homes need weekly + rr PASS in GPU_CHECKS.json (its A1 calib record ignored) and the A2 C4 PASS in
+  GPU_CHECKS_C4.json (`ermr_gpu_checks calib --out .../GPU_CHECKS_C4.json`).
 
     python -m brain.experiments.ermr_0b home --home <.../bstarB_sN/trunk> --out brain/experiments/results/ermr_0b/sN.json
         [--model 1.5b] [--device cuda] [--workdir DIR] [--arms erm_r,shuf,...] [--smoke]
@@ -102,7 +107,9 @@ UNDEF = "UNDEFINED"
 # ---- bars (prereg 2026-12-13, carried from the design doc section 7 Step 0b; fixed before any data)
 CTRL_MIN = 18                      # each control (A1: C1 damp:1.0 = unset, C2 damp:0.0 = off@site, C3 unset = banked
                                    # INTACT) on >= 18/20 rows per home
-TOL_CALIB = 1e-4                   # C4: calibration vs the Step 0a dream reads, max |dR|
+TOL_CALIB = 1e-3                   # C4 (Amendment A2): Step 0a's stored dream texts re-read here vs its banked reads,
+                                   # max |dR| over every shared entry (fp16 reads across processes)
+C4_RULE = "A2"                     # a C4 record of any other rule (A1's regenerate-and-compare) never passes
 PASS_INTR, KILL_INTR = 0.30, 0.60  # open/greet intrusions vs INTACT
 PASS_K, KILL_K = 0.88, 0.75
 PASS_EMPTY = 1                     # new empty replies <= 1
@@ -179,8 +186,10 @@ def lift_match(curve: dict, target: float) -> float:
 
 
 def calib_ok(v) -> bool:
-    """C4: the calibration matches the Step 0a dream reads (same night seed, >= 1 shared length, max |dR| <= 1e-4)."""
-    return bool(v) and bool(v.get("night_seed_ok")) and (v.get("lengths") or 0) > 0 \
+    """C4 (Amendment A2): on Step 0a's stored dream texts, (i) the same night seed, (ii) at every Step 0a length the
+    identical set of usable dream indices, (iii) max |dR| <= TOL_CALIB over all shared entries (at least one)."""
+    return bool(v) and v.get("rule") == C4_RULE and bool(v.get("night_seed_ok")) and (v.get("lengths") or 0) > 0 \
+        and v.get("idx_ok") is True and (v.get("shared") or 0) > 0 \
         and v.get("max_abs_diff") is not None and v["max_abs_diff"] <= TOL_CALIB
 
 
@@ -248,8 +257,10 @@ def ladder(per: list) -> tuple:
         lines.append(f"CTRL {'ok  ' if ok else 'FAIL'} s{p['seed']} C1 damp:1.0 = unset {p.get('ctrl_intact')}/"
                      f"{p['n_rows']}, C2 damp:0.0 = off@site {p.get('ctrl_a0')}/{p['n_rows']}, C3 unset = banked INTACT "
                      f"{p.get('ctrl_ref')}/{p['n_rows']} (each >= {CTRL_MIN}); C4 calibration vs Step 0a "
-                     f"{'ok' if p.get('calib_ok') else 'FAIL'} (night seed {c.get('night_seed_ok')}, lengths "
-                     f"{c.get('lengths')}, max |dR| {c.get('max_abs_diff')} <= {TOL_CALIB})"
+                     f"{'ok' if p.get('calib_ok') else 'FAIL'} (A2 on the stored texts: night seed "
+                     f"{c.get('night_seed_ok')}, lengths {c.get('lengths')}, same usable indices {c.get('idx_ok')}, "
+                     f"shared {c.get('shared')}, "
+                     f"max |dR| {c.get('max_abs_diff')} <= {TOL_CALIB})"
                      + (f"; stopped: {p['stopped']}" if p.get("stopped") else ""))
         if not ok:
             void.append(f"s{p['seed']}")
@@ -514,22 +525,64 @@ def material_of(hippocampus) -> dict:
     return {"tellings": tellings, "perm": perm, "names": names}
 
 
-def calib_vs_s0(calib: dict, seed: int):
-    """C4: max |R| difference between this calibration and the banked Step 0a dream reads at the shared lengths (same
-    generator, cuts and reads), and whether the night seed is the same; None when no Step 0a file."""
-    f = os.path.join(ERM_S0, f"s{seed}.json")
+def s0_lengths(h: dict) -> list:
+    """Every L Step 0a read (its turns' lengths; the dreams' by_L keys are a subset)."""
+    return sorted({int(t["L"]) for t in h.get("turns", [])}
+                  | {int(k) for d in h["dreams"] for k in (d.get("by_L") or {})})
+
+
+def s0_usable(h: dict, L: int) -> dict:
+    """{dream index: R} of the dreams Step 0a read at length L (erm_s0.matched's rule)."""
+    out = {}
+    for i, d in enumerate(h["dreams"]):
+        e = (d.get("by_L") or {}).get(str(L))
+        if e is not None and e.get("Lr", L) == L and e.get("R") is not None and e.get("E") is not None:
+            out[i] = e["R"]
+    return out
+
+
+def _q3(xs):
+    from brain.experiments.erm_s0 import percentile
+    return [percentile(xs, q) for q in (10, 50, 90)] if xs else None
+
+
+def c4_compare(h: dict, reread: dict, calib: dict) -> dict:
+    """C4 (Amendment A2) from Step 0a's file h, the re-read of its stored dream texts at its lengths (erm.read_cuts
+    output) and this home's live calibration (night seed; per-L counts and F_R quantiles are reports only)."""
+    Ls = s0_lengths(h)
+    diffs, bad, shared = [], {}, 0
+    for L in Ls:
+        want = s0_usable(h, L)
+        got = dict(zip(reread["idx"].get(L, []), reread["by_L"].get(L, {"R": []})["R"]))
+        if set(got) != set(want):
+            bad[str(L)] = {"s0_only": sorted(set(want) - set(got)), "here_only": sorted(set(got) - set(want))}
+        for i in set(got) & set(want):
+            diffs.append(abs(got[i] - want[i]))
+            shared += 1
+    live = {int(k): v["R"] for k, v in calib["by_L"].items()}
+    rep = {str(L): {"live_n": len(live[L]), "s0_n": len(s0_usable(h, L)), "live_q10_50_90": _q3(live[L]),
+                    "s0_q10_50_90": _q3(list(s0_usable(h, L).values()))} for L in Ls if L in live}
+    return {"rule": C4_RULE, "night_seed": h.get("night_seed"), "night_seed_calib": calib.get("night_seed"),
+            "night_seed_ok": h.get("night_seed") is not None and h.get("night_seed") == calib.get("night_seed"),
+            "lengths": len(Ls), "idx_ok": not bad, "idx_mismatch": bad, "shared": shared,
+            "max_abs_diff": max(diffs) if diffs else None, "tol": TOL_CALIB,
+            "report_live_vs_s0": rep, "live_per_L": {str(k): len(v) for k, v in sorted(live.items())}}
+
+
+def calib_vs_s0(cx, base, calib: dict, seed: int, s0_dir: str | None = None):
+    """C4 (Amendment A2): Step 0a's STORED dream texts (results/erm_s0/s<seed>.json dreams[].q) cut, re-encoded and
+    read here by erm.read_cuts at every length Step 0a read, against Step 0a's banked reads. GPU fp16 dream sampling
+    is not reproducible across processes, so the live calibration's own dreams are never compared (reports only).
+    None when there is no Step 0a file."""
+    from brain import erm as ERM
+    f = os.path.join(ERM_S0 if s0_dir is None else s0_dir, f"s{seed}.json")
     if not os.path.exists(f):
         return None
-    from brain.experiments.erm_s0 import matched
     h = json.load(open(f))
-    diffs, n = [], 0
-    for L, v in calib["by_L"].items():
-        dR = matched(h["dreams"], int(L))[0]
-        if dR and len(dR) == len(v["R"]):
-            diffs += [abs(x - y) for x, y in zip(dR, v["R"])]
-            n += 1
-    return {"lengths": n, "max_abs_diff": max(diffs) if diffs else None, "night_seed": h.get("night_seed"),
-            "night_seed_ok": h.get("night_seed") == calib.get("night_seed")}
+    r = ERM.read_cuts(cx, base, [d.get("q") for d in h["dreams"]], need_e=False, Ls=s0_lengths(h))
+    out = c4_compare(h, r, calib)
+    out["drops"] = r["drops"]
+    return out
 
 
 def arm_mode(arm: str, lift_g=None):
@@ -615,7 +668,7 @@ def run_home(home, cortex, workdir, arms=ARMS, log=print, smoke=False, stop_earl
             out["calib"] = {"L_max": c["L_max"], "n_usable": c["n_usable"], "n_dreams": c["n_dreams"],
                             "night_seed": c["night_seed"], "drops": c["drops"], "seconds": round(time.time() - t1, 1),
                             "per_L": {str(k): len(v["R"]) for k, v in c["by_L"].items()}}
-            out["calib_vs_erm_s0"] = calib_vs_s0(c, seed)
+            out["calib_vs_erm_s0"] = calib_vs_s0(b.cortex, b.base, c, seed)
             out["material"] = material_of(b.hippocampus)
         finally:
             b.release()

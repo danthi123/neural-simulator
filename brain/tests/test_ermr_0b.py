@@ -97,7 +97,8 @@ def _m(content, intr, fox=False, new_empty=0, inv=3):
             "ci": content - intr}
 
 
-CAL_OK = {"lengths": 30, "max_abs_diff": 3e-6, "night_seed": 5, "night_seed_ok": True}
+CAL_OK = {"rule": "A2", "lengths": 13, "idx_ok": True, "shared": 900, "max_abs_diff": 3e-6, "night_seed": 5,
+          "night_seed_ok": True}
 
 
 def home(seed, ctrl=(20, 20, 20), calib=CAL_OK, **arms):
@@ -134,13 +135,14 @@ def test_void_first_even_when_a_kill_fires():
     per[4]["ctrl_ref"] = 17                         # C3: on-device unset vs banked INTACT
     v, lines = R.ladder(per)
     assert v == "VOID" and "s204" in lines[-1]
-    for bad in (None, {**CAL_OK, "max_abs_diff": 2e-4}, {**CAL_OK, "night_seed_ok": False}, {**CAL_OK, "lengths": 0},
-                {**CAL_OK, "max_abs_diff": None}):
+    for bad in (None, {**CAL_OK, "max_abs_diff": 2e-3}, {**CAL_OK, "night_seed_ok": False}, {**CAL_OK, "lengths": 0},
+                {**CAL_OK, "max_abs_diff": None}, {**CAL_OK, "idx_ok": False}, {**CAL_OK, "shared": 0},
+                {**CAL_OK, "rule": None}, {k: v for k, v in CAL_OK.items() if k != "rule"}):
         per = six()
         per[1]["calib"], per[1]["calib_ok"] = bad, R.calib_ok(bad)
         v, lines = R.ladder(per)
         assert v == "VOID" and "s201" in lines[-1], bad
-    assert R.calib_ok({**CAL_OK, "max_abs_diff": 1e-4})
+    assert R.calib_ok({**CAL_OK, "max_abs_diff": 1e-3})       # Amendment A2's edge
     per = six()                                     # 18/20 is the edge that passes
     per[0]["ctrl_intact"] = per[0]["ctrl_a0"] = per[0]["ctrl_ref"] = 18
     assert R.ladder(per)[0] == "PASS-0b"
@@ -329,3 +331,46 @@ _ORIG_HM = R.home_metrics
 
 def _hm(h):
     return _ORIG_HM(h, mark=mark, invented=invented)
+
+
+# ---------------------------------------------------------------- C4 (Amendment A2): Step 0a's stored texts re-read
+def _s0(night=11):
+    """A Step 0a file: 4 dreams (one dropped), read at L 2 and 3 (dream 2 too short for 3; dream 3 a len_mismatch at 2)."""
+    d = [{"q": "a b c", "by_L": {"2": {"R": 0.5, "E": 1.0, "Lr": 2}, "3": {"R": 0.7, "E": 1.0, "Lr": 3}}},
+         {"q": None, "by_L": {}},
+         {"q": "d e", "by_L": {"2": {"R": 0.1, "E": 2.0, "Lr": 2}}},
+         {"q": "f g h", "by_L": {"3": {"R": 0.9, "E": 2.0, "Lr": 3}}}]
+    return {"night_seed": night, "dreams": d, "turns": [{"L": 2}, {"L": 3}, {"L": 5}]}
+
+
+def _reread(h):
+    by, ix = {}, {}
+    for L in R.s0_lengths(h):
+        u = R.s0_usable(h, L)
+        ix[L] = sorted(u)
+        by[L] = {"R": [u[i] for i in ix[L]], "E": None}
+    return {"by_L": by, "idx": ix, "drops": {}, "n_usable": 3}
+
+
+def test_c4_compare_pure():
+    h = _s0()
+    assert R.s0_lengths(h) == [2, 3, 5] and R.s0_usable(h, 2) == {0: 0.5, 2: 0.1} and R.s0_usable(h, 5) == {}
+    live = {"night_seed": 11, "by_L": {1: {"R": [0.0, 1.0]}, 2: {"R": [0.2, 0.4, 0.6]}}}
+    v = R.c4_compare(h, _reread(h), live)
+    assert R.calib_ok(v) and v["shared"] == 4 and v["max_abs_diff"] == 0.0 and v["lengths"] == 3
+    rp = v["report_live_vs_s0"]                                              # shared L only, report
+    assert list(rp) == ["2"] and rp["2"]["live_n"] == 3 and rp["2"]["s0_n"] == 2
+    assert rp["2"]["live_q10_50_90"] == pytest.approx([0.24, 0.4, 0.56])
+    assert rp["2"]["s0_q10_50_90"] == pytest.approx([0.14, 0.3, 0.46])
+    r = _reread(h)
+    r["by_L"][3]["R"][0] += 2e-3                                             # a perturbed R
+    assert not R.calib_ok(R.c4_compare(h, r, live))
+    r = _reread(h)
+    r["by_L"][3]["R"][0] += 9e-4                                             # within A2's 1e-3
+    assert R.calib_ok(R.c4_compare(h, r, live))
+    r = _reread(h)
+    r["idx"][2], r["by_L"][2]["R"] = [0], [0.5]                             # a dropped index
+    v = R.c4_compare(h, r, live)
+    assert not R.calib_ok(v) and v["idx_mismatch"] == {"2": {"s0_only": [2], "here_only": []}}
+    assert not R.calib_ok(R.c4_compare(h, _reread(h), {**live, "night_seed": 12}))   # a wrong night seed
+    assert not R.calib_ok(R.c4_compare({**h, "night_seed": None}, _reread(h), {**live, "night_seed": None}))

@@ -50,7 +50,7 @@ only when the owner of the card says it is free; 16 homes, about 30-35 GPU-min i
   for each B* home H in _scratch/brainv2/aws/20261204-0[67]*/work/bstarB_s2*/trunk (s200-211, NNN = the seed), each B day-4
   home H in _scratch/brainv2/aws/20261203-08*/work/homesB_s1*/snap_trunk (s10-12) and the s14 home:
   bash /home/dant123/Projects/sim/tools/gpu_queue.sh add 'cd /home/dant123/Projects/sim/_scratch/wt-mixday && \\
-    /home/dant123/Projects/sim/tools/memcap.sh 14 -- /home/dant123/Projects/sim/.venv/bin/python -u -m \\
+    bash /home/dant123/Projects/sim/tools/memcap.sh 14 -- /home/dant123/Projects/sim/.venv/bin/python -u -m \\
     brain.experiments.coin_s0 home --home H --k 32 --out brain/experiments/results/coin_s0/sNNN.json'
   (s14 adds  --code-tree /home/dant123/Projects/sim/_scratch/wt-decay ; the exact 16 lines: `coin_s0 find --commands`)
   /home/dant123/Projects/sim/.venv/bin/python -m brain.experiments.coin_s0 read \\
@@ -1216,7 +1216,7 @@ def queue_lines() -> list:
         s = seed_of(h)
         tree = f" --code-tree {WT_DECAY}" if home_kind(h) == "rfg" else ""
         out.append(f"bash /home/dant123/Projects/sim/tools/gpu_queue.sh add 'cd {ROOT} && "
-                   f"/home/dant123/Projects/sim/tools/memcap.sh 14 -- {PY} -u -m brain.experiments.coin_s0 home "
+                   f"bash /home/dant123/Projects/sim/tools/memcap.sh 14 -- {PY} -u -m brain.experiments.coin_s0 home "
                    f"--home {h} --k {K} --out brain/experiments/results/coin_s0/s{s}.json{tree}'")
     return out
 

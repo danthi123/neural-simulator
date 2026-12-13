@@ -16,15 +16,19 @@ banked them (design section 6 test 1; a FAIL there is either a code or a device 
   rr      the s200 home's battery through ermr_0b.probe_arm (rho_reply_probe's INTACT path) on a disk copy, arms unset,
           damp:1.0, damp:0.0 and off@site: (1) plumbing: damp:1.0 = unset and damp:0.0 = off@site, 20/20 each (the 0b
           controls C1 and C2); (2) unset = banked rr_s200 INTACT 20/20 (C3).
-  calib   erm_r calibration of a disk copy of the s200 home vs the banked Step 0a dream reads
-          (brain/experiments/results/erm_s0/s200.json; same night seed, cuts and cue_response): max |dR| <= 1e-4 (C4).
+  calib   C4 (prereg Amendment A2) on a disk copy of the s200 home calibrated in erm_r mode: Step 0a's STORED dream
+          texts (brain/experiments/results/erm_s0/s200.json dreams[].q) cut, re-encoded and read here at every length
+          Step 0a read: same night seed, identical usable dream indices per length, max |dR| <= 1e-3 over the shared
+          entries (ermr_0b.calib_vs_s0). The live calibration's per-L counts and F_R quantiles are reports only (GPU
+          fp16 dream sampling is not reproducible across processes: A1's regenerate-and-compare could never pass).
 
-Commands (GPU free; from the worktree; ~10 GPU-min weekly, ~3 rr, ~4 calib):
+Commands (GPU free; from the worktree; ~10 GPU-min weekly, ~3 rr, ~5 calib):
     cd /home/dant123/Projects/sim/_scratch/wt-mixday
     bash /home/dant123/Projects/sim/tools/gpu_queue.sh add 'cd /home/dant123/Projects/sim/_scratch/wt-mixday && \
-      /home/dant123/Projects/sim/tools/memcap.sh 14 -- /home/dant123/Projects/sim/.venv/bin/python -u -m \
+      bash /home/dant123/Projects/sim/tools/memcap.sh 14 -- /home/dant123/Projects/sim/.venv/bin/python -u -m \
       brain.experiments.ermr_gpu_checks all --out brain/experiments/results/ermr_0b/GPU_CHECKS.json'
-    (or one at a time: ... ermr_gpu_checks weekly [--mode damp:1.0] | rr | calib)
+    (or one at a time: ... ermr_gpu_checks weekly [--mode damp:1.0] | rr | calib; C4 alone after A2:
+     ... ermr_gpu_checks calib --out brain/experiments/results/ermr_0b/GPU_CHECKS_C4.json)
 """
 from __future__ import annotations
 
@@ -139,13 +143,14 @@ def check_calib(cortex) -> dict:
     try:
         b = Brain(cp, cortex=cortex, sleep_on_restart=False, lock=False, expression_mode="erm_r", **kw)
         c = b._erm
+        v = calib_vs_s0(b.cortex, b.base, c, res["seed"])
         b.release()
     finally:
         clock.set(None)
         shutil.rmtree(work, ignore_errors=True)
-    v = calib_vs_s0(c, res["seed"])
     ok = calib_ok(v)
-    return {"check": "calib s200 vs Step 0a (C4)", "ok": ok, **(v or {}), "L_max": c["L_max"], "n_usable": c["n_usable"]}
+    return {"check": "calib s200: Step 0a stored dream texts re-read (C4, Amendment A2)", "ok": ok, **(v or {}),
+            "L_max": c["L_max"], "n_usable": c["n_usable"], "live_drops": c["drops"]}
 
 
 def main(argv=None):

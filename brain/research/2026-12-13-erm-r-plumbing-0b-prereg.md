@@ -60,3 +60,18 @@ Also fixed before data: the lift-matched damp scores the reply's sampled token i
 included; previously the stripped reply was re-encoded); one lift record per heard turn (the spoken draft); a turn-count
 assertion per arm; and the ladder evaluates any KILL bar whose inputs are defined before UNDEFINED (a definite KILL is
 never hidden by an undefined input). Nothing else changes: arms, bars, margins and the home sets are as registered.
+
+## Amendment A2 (12-13, BEFORE any 0b outcome data; Claude under the same owner delegation): a deterministic C4
+Measured (W 3090, 12-13; only the identity checks ran): C1-C3 and both weekly byte checks PASS; C4 FAILS with 0 shared
+lengths (`brain/experiments/results/ermr_0b/GPU_CHECKS.json`). GPU fp16 dream SAMPLING is not reproducible: two s200
+calibrations in one process share 7 and 12 of 128 dreams with Step 0a and differ from each other, so per-L usable counts
+differ (`_scratch/ermr/calib_debug.py`, `.log`, `.json`). On CPU fp32 (0.1B) dreams repeat exactly within a brain and
+across brains sharing a cortex (`_scratch/ermr/det_cpu.py`). A1's C4 (regenerate and compare) can never pass on the GPU.
+New C4 (VOIDs the home on any failure, as before): `brain.erm.read_cuts` (the cut / decode / re-encode / read part of
+`calibrate`, split out byte-identically) is run on Step 0a's STORED dream texts (`results/erm_s0/s<seed>.json`
+dreams[].q) at every L Step 0a read; it requires (i) the same night seed, (ii) at every such L the identical set of
+usable dream indices, (iii) max |dR| <= 1e-3 over all shared entries (A1's 1e-4 assumed a regenerated set; 1e-3 allows
+fp16 reads in another process). Report only: the live calibration's per-L counts and F_R quantiles (10/50/90%) beside
+Step 0a's at shared L. Consequence: erm_r runs are not byte-reproducible across reruns on the GPU. Each home calibrates
+once per night and saves `erm_calib.pt`, so a home is self-consistent; a rerun draws a fresh dream set from the same
+frozen sampler. Arms, bars, margins and home sets are unchanged.
