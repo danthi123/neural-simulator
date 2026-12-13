@@ -78,3 +78,16 @@ design's 15: 128 dreams, sham and fallback reads). CPU plumbing smoke (0.1B, 2-d
 A KILL is a verdict on this licence signal at 1.5B, judged against the missing paraphrase-robust cue and replay cue form.
 KILL on shuffled-D or hub => the wake-gate class is exhausted on measured grounds; next is the fixed ACS Step 0 (record s.4).
 S0b only after PASS and the SCAFFOLDS.md declaration of the host comparator (argmax, rank, ECDF).
+
+## Result (12-13, s200-211, W 3090, `results/crl_s0a/POOLED_READ.txt`)
+**Registered: INSTRUMENT-FAIL (final; no verdict on the licence mechanism).** Primary (re-encoded deltas): smoke ok (P0 0/1602,
+PC-R 408/408) but ID-P 0.052 (5/96) and ID-E 0.059 (2/34), bar 0.30. Registered fallback (rank-unit read): SMOKE-FAIL (PC-R
+150/408 = 0.37 < 0.90), final.
+**Post-hoc (labelled; the diagnostic value of the run):** which stored episode the read points at, on told questions P:
+slept-on minus slept-off state D 5/96; shuffled D 11/96; SHAM adapters 0/96; stored (not re-encoded) deltas 17/96; the
+FROZEN cortex's own deep change 57/96. Statements of present facts (Tp) 0/72. The slept synapses' covert response carries
+almost no information about WHICH told episode the question asks for, while the frozen cortex does. This is direct evidence
+for the record's "cue-independent slept prior" (HANDOFF; 2026-12-04 intrusion round), and it explains why wake-side
+gates on slept signals (ERM, erm_r, COIN, CRL) cannot select: the slept contribution is not cue-addressed. Blurting
+levers/screens: 16. Next: the cue-binding has to be WRITTEN by sleep (sleep-side; 2nd slot question) or read from the
+frozen cortex (selection, closed 12-04 at 26 needed / 19 HIT).

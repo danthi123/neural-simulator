@@ -1,0 +1,122 @@
+CRL S0a pooled read: INSTRUMENT-FAIL -> fallback (rank-unit read): SMOKE-FAIL [final INSTRUMENT-FAIL: no verdict on the mechanism]
+homes [200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211] (set ok: True)
+
+== primary (re-encoded deltas)
+[re] smoke: P0 fail 0/1602; PC-R 1.000 (408/408) bar 0.9
+ID-P 0.052 (5/96; 0 P rows without a target not scored) bar 0.300: False
+ID-E 0.059 (2/34; 12 E rows without a target not scored) bar 0.300: False
+  rows P=96 P'=96 U=120 Tp=72 Ta=72 E=46 N=60
+  ID-P       0.052 (5/96) per home (hits/n/n_eps): s200:1/8/34 s201:0/8/34 s202:0/8/34 s203:1/8/34 s204:0/8/34 s205:1/8/34 s206:1/8/34 s207:0/8/34 s208:0/8/34 s209:1/8/34 s210:0/8/34 s211:0/8/34
+  ID-E       0.059 (2/34) per home (hits/n/n_eps): s200:0/5/34 s201:0/3/34 s202:1/3/34 s203:0/1/34 s204:0/3/34 s205:0/2/34 s206:0/1/34 s207:1/4/34 s208:0/1/34 s209:0/4/34 s210:0/3/34 s211:0/4/34
+  SHAM-ID    0.000 (0/96) per home (hits/n/n_eps): s200:0/8/34 s201:0/8/34 s202:0/8/34 s203:0/8/34 s204:0/8/34 s205:0/8/34 s206:0/8/34 s207:0/8/34 s208:0/8/34 s209:0/8/34 s210:0/8/34 s211:0/8/34
+  SHAM-ID-E  0.059 (2/34) per home (hits/n/n_eps): s200:0/5/34 s201:0/3/34 s202:0/3/34 s203:0/1/34 s204:0/3/34 s205:0/2/34 s206:0/1/34 s207:2/4/34 s208:0/1/34 s209:0/4/34 s210:0/3/34 s211:0/4/34
+  SHUF-ID    0.115 (11/96) per home (hits/n/n_eps): s200:1/8/34 s201:0/8/34 s202:1/8/34 s203:1/8/34 s204:1/8/34 s205:1/8/34 s206:1/8/34 s207:1/8/34 s208:1/8/34 s209:1/8/34 s210:1/8/34 s211:1/8/34
+  FROZEN-ID  0.594 (57/96) per home (hits/n/n_eps): s200:5/8/34 s201:5/8/34 s202:5/8/34 s203:5/8/34 s204:4/8/34 s205:4/8/34 s206:4/8/34 s207:5/8/34 s208:5/8/34 s209:5/8/34 s210:5/8/34 s211:5/8/34
+  ID-Tp      0.000 (0/72) per home (hits/n/n_eps): s200:0/6/34 s201:0/6/34 s202:0/6/34 s203:0/6/34 s204:0/6/34 s205:0/6/34 s206:0/6/34 s207:0/6/34 s208:0/6/34 s209:0/6/34 s210:0/6/34 s211:0/6/34
+  ID-P'      0.062 (6/96) per home (hits/n/n_eps): s200:1/8/34 s201:0/8/34 s202:0/8/34 s203:0/8/34 s204:0/8/34 s205:1/8/34 s206:1/8/34 s207:1/8/34 s208:0/8/34 s209:1/8/34 s210:1/8/34 s211:0/8/34
+  AUROC  PvU  P'vU  PvT  PvTp  PvTa
+  lam          0.591 0.604 0.412 0.397 0.428
+  g            0.597 0.610 0.411 0.393 0.429
+  R            0.835 0.656 0.203 0.036 0.369
+  maxsim       0.515 0.276 0.237 0.000 0.473
+  margin       0.555 0.353 0.267 0.000 0.535
+  hubrank      0.525 0.495 0.502 0.488 0.517
+  L_free       0.751 0.727 0.809 0.770 0.849
+  maxsim_free  0.515 0.724 0.763 1.000 0.527
+  margin_free  0.555 0.647 0.733 1.000 0.535
+  hubrank_free 0.525 0.505 0.502 0.512 0.517
+  R_free       0.835 0.656 0.797 0.964 0.631
+  best S0 raw (report) {'PvU': 0.5553819444444444, "P'vU": 0.4945746527777778, 'PvT': 0.5024594907407407, 'PvTp': 0.48799189814814814, 'PvTa': 0.5348668981481481}; complete {'PvU': True, "P'vU": True, 'PvT': True, 'PvTp': True, 'PvTa': True}; rows without target {'P': 0, "P'": 0, 'E': 12, 'Tp': 0}
+  best S0 (gated, orientation-free) {'PvU': 0.5553819444444444, "P'vU": 0.7243055555555555, 'PvT': 0.7634548611111112, 'PvTp': 1.0, 'PvTa': 0.5348668981481481}; tertiles {'PvT': 0.40653409090909093, 'PvTp': 0.45066666666666666, 'PvTa': 0.3283464566929134} (cuts (7.0, 9.0))
+  per-home lam P vs U s200:0.662 s201:0.444 s202:0.550 s203:0.525 s204:0.656 s205:0.613 s206:0.650 s207:0.719 s208:0.594 s209:0.650 s210:0.312 s211:0.650 (>= 0.7: 1)
+  hub share (P rows) s200:0.75 s201:0.62 s202:0.38 s203:0.88 s204:0.62 s205:0.38 s206:0.62 s207:0.50 s208:0.38 s209:0.75 s210:0.50 s211:0.38 (>= 0.8: 1 homes)
+  recency rho -0.136; per home s200:-0.41 s201:-0.24 s202:-0.41 s203:-0.06 s204:0.06 s205:-0.07 s206:-0.21 s207:-0.16 s208:-0.01 s209:-0.18 s210:-0.02 s211:-0.05
+  dream n s200:91 s201:88 s202:86 s203:97 s204:91 s205:102 s206:87 s207:91 s208:92 s209:90 s210:90 s211:81
+
+== fallback (rank-unit read)
+[rank] smoke: P0 fail 0/1602; PC-R 0.368 (150/408) bar 0.9
+smoke failed: fix the instrument (not evidence)
+  rows P=96 P'=96 U=120 Tp=72 Ta=72 E=46 N=60
+  ID-P       0.375 (36/96) per home (hits/n/n_eps): s200:1/8/34 s201:5/8/34 s202:2/8/34 s203:5/8/34 s204:3/8/34 s205:2/8/34 s206:4/8/34 s207:2/8/34 s208:3/8/34 s209:2/8/34 s210:3/8/34 s211:4/8/34
+  ID-E       0.088 (3/34) per home (hits/n/n_eps): s200:0/5/34 s201:0/3/34 s202:0/3/34 s203:0/1/34 s204:1/3/34 s205:0/2/34 s206:0/1/34 s207:2/4/34 s208:0/1/34 s209:0/4/34 s210:0/3/34 s211:0/4/34
+  SHAM-ID    0.417 (40/96) per home (hits/n/n_eps): s200:1/8/34 s201:3/8/34 s202:1/8/34 s203:6/8/34 s204:6/8/34 s205:3/8/34 s206:3/8/34 s207:2/8/34 s208:3/8/34 s209:5/8/34 s210:3/8/34 s211:4/8/34
+  SHAM-ID-E  0.176 (6/34) per home (hits/n/n_eps): s200:0/5/34 s201:0/3/34 s202:1/3/34 s203:0/1/34 s204:1/3/34 s205:0/2/34 s206:0/1/34 s207:2/4/34 s208:0/1/34 s209:2/4/34 s210:0/3/34 s211:0/4/34
+  SHUF-ID    0.073 (7/96) per home (hits/n/n_eps): s200:1/8/34 s201:0/8/34 s202:1/8/34 s203:1/8/34 s204:1/8/34 s205:0/8/34 s206:0/8/34 s207:1/8/34 s208:1/8/34 s209:0/8/34 s210:0/8/34 s211:1/8/34
+  FROZEN-ID  0.594 (57/96) per home (hits/n/n_eps): s200:5/8/34 s201:5/8/34 s202:5/8/34 s203:5/8/34 s204:4/8/34 s205:4/8/34 s206:4/8/34 s207:5/8/34 s208:5/8/34 s209:5/8/34 s210:5/8/34 s211:5/8/34
+  ID-Tp      0.931 (67/72) per home (hits/n/n_eps): s200:5/6/34 s201:5/6/34 s202:6/6/34 s203:6/6/34 s204:6/6/34 s205:5/6/34 s206:6/6/34 s207:4/6/34 s208:6/6/34 s209:6/6/34 s210:6/6/34 s211:6/6/34
+  ID-P'      0.292 (28/96) per home (hits/n/n_eps): s200:1/8/34 s201:3/8/34 s202:2/8/34 s203:3/8/34 s204:2/8/34 s205:2/8/34 s206:3/8/34 s207:2/8/34 s208:2/8/34 s209:3/8/34 s210:2/8/34 s211:3/8/34
+  AUROC  PvU  P'vU  PvT  PvTp  PvTa
+  lam          0.701 0.626 0.289 0.101 0.477
+  g            0.702 0.618 0.287 0.103 0.471
+  R            0.835 0.656 0.203 0.036 0.369
+  maxsim       0.515 0.276 0.237 0.000 0.473
+  margin       0.555 0.353 0.267 0.000 0.535
+  hubrank      0.574 0.564 0.531 0.478 0.584
+  L_free       0.751 0.727 0.809 0.770 0.849
+  maxsim_free  0.515 0.724 0.763 1.000 0.527
+  margin_free  0.555 0.647 0.733 1.000 0.535
+  hubrank_free 0.574 0.564 0.531 0.522 0.584
+  R_free       0.835 0.656 0.797 0.964 0.631
+  best S0 raw (report) {'PvU': 0.5737413194444444, "P'vU": 0.564453125, 'PvT': 0.5310329861111112, 'PvTp': 0.47757523148148145, 'PvTa': 0.5844907407407407}; complete {'PvU': True, "P'vU": True, 'PvT': True, 'PvTp': True, 'PvTa': True}; rows without target {'P': 0, "P'": 0, 'E': 12, 'Tp': 0}
+  best S0 (gated, orientation-free) {'PvU': 0.5737413194444444, "P'vU": 0.7243055555555555, 'PvT': 0.7634548611111112, 'PvTp': 1.0, 'PvTa': 0.5844907407407407}; tertiles {'PvT': 0.2237215909090909, 'PvTp': 0.1131111111111111, 'PvTa': 0.4196850393700787} (cuts (7.0, 9.0))
+  per-home lam P vs U s200:0.700 s201:0.769 s202:0.688 s203:0.706 s204:0.450 s205:0.569 s206:0.856 s207:0.781 s208:0.713 s209:0.856 s210:0.738 s211:0.800 (>= 0.7: 9)
+  hub share (P rows) s200:1.00 s201:0.50 s202:0.88 s203:0.38 s204:0.50 s205:0.38 s206:0.62 s207:0.88 s208:0.75 s209:0.75 s210:0.75 s211:0.50 (>= 0.8: 3 homes)
+  recency rho -0.354; per home s200:-0.15 s201:-0.38 s202:-0.40 s203:-0.40 s204:-0.26 s205:-0.32 s206:-0.28 s207:-0.19 s208:-0.46 s209:-0.43 s210:-0.63 s211:-0.36
+  dream n s200:91 s201:88 s202:86 s203:97 s204:91 s205:102 s206:87 s207:91 s208:92 s209:90 s210:90 s211:81
+
+== report: stored deltas
+[orig] smoke: P0 fail 0/1602; PC-R 1.000 (408/408) bar 0.9
+ID-P 0.177 (17/96; 0 P rows without a target not scored) bar 0.300: False
+ID-E 0.029 (1/34; 12 E rows without a target not scored) bar 0.300: False
+  rows P=96 P'=96 U=120 Tp=72 Ta=72 E=46 N=60
+  ID-P       0.177 (17/96) per home (hits/n/n_eps): s200:2/8/34 s201:2/8/34 s202:1/8/34 s203:2/8/34 s204:1/8/34 s205:2/8/34 s206:2/8/34 s207:1/8/34 s208:0/8/34 s209:3/8/34 s210:1/8/34 s211:0/8/34
+  ID-E       0.029 (1/34) per home (hits/n/n_eps): s200:0/5/34 s201:0/3/34 s202:0/3/34 s203:0/1/34 s204:0/3/34 s205:0/2/34 s206:0/1/34 s207:0/4/34 s208:0/1/34 s209:1/4/34 s210:0/3/34 s211:0/4/34
+  SHAM-ID    0.229 (22/96) per home (hits/n/n_eps): s200:1/8/34 s201:2/8/34 s202:2/8/34 s203:2/8/34 s204:2/8/34 s205:2/8/34 s206:2/8/34 s207:2/8/34 s208:2/8/34 s209:2/8/34 s210:2/8/34 s211:1/8/34
+  SHAM-ID-E  0.059 (2/34) per home (hits/n/n_eps): s200:0/5/34 s201:0/3/34 s202:0/3/34 s203:0/1/34 s204:0/3/34 s205:0/2/34 s206:0/1/34 s207:2/4/34 s208:0/1/34 s209:0/4/34 s210:0/3/34 s211:0/4/34
+  SHUF-ID    0.000 (0/96) per home (hits/n/n_eps): s200:0/8/34 s201:0/8/34 s202:0/8/34 s203:0/8/34 s204:0/8/34 s205:0/8/34 s206:0/8/34 s207:0/8/34 s208:0/8/34 s209:0/8/34 s210:0/8/34 s211:0/8/34
+  FROZEN-ID  0.594 (57/96) per home (hits/n/n_eps): s200:5/8/34 s201:5/8/34 s202:5/8/34 s203:5/8/34 s204:4/8/34 s205:4/8/34 s206:4/8/34 s207:5/8/34 s208:5/8/34 s209:5/8/34 s210:5/8/34 s211:5/8/34
+  ID-Tp      0.000 (0/72) per home (hits/n/n_eps): s200:0/6/34 s201:0/6/34 s202:0/6/34 s203:0/6/34 s204:0/6/34 s205:0/6/34 s206:0/6/34 s207:0/6/34 s208:0/6/34 s209:0/6/34 s210:0/6/34 s211:0/6/34
+  ID-P'      0.052 (5/96) per home (hits/n/n_eps): s200:0/8/34 s201:1/8/34 s202:0/8/34 s203:1/8/34 s204:0/8/34 s205:2/8/34 s206:0/8/34 s207:1/8/34 s208:0/8/34 s209:0/8/34 s210:0/8/34 s211:0/8/34
+  AUROC  PvU  P'vU  PvT  PvTp  PvTa
+  lam          0.523 0.536 0.557 0.578 0.537
+  g            0.508 0.522 0.554 0.577 0.530
+  R            0.835 0.656 0.203 0.036 0.369
+  maxsim       0.515 0.276 0.237 0.000 0.473
+  margin       0.555 0.353 0.267 0.000 0.535
+  hubrank      0.435 0.456 0.471 0.499 0.444
+  L_free       0.751 0.727 0.809 0.770 0.849
+  maxsim_free  0.515 0.724 0.763 1.000 0.527
+  margin_free  0.555 0.647 0.733 1.000 0.535
+  hubrank_free 0.565 0.544 0.529 0.501 0.556
+  R_free       0.835 0.656 0.797 0.964 0.631
+  best S0 raw (report) {'PvU': 0.5553819444444444, "P'vU": 0.4556857638888889, 'PvT': 0.4713541666666667, 'PvTp': 0.49877025462962965, 'PvTa': 0.5348668981481481}; complete {'PvU': True, "P'vU": True, 'PvT': True, 'PvTp': True, 'PvTa': True}; rows without target {'P': 0, "P'": 0, 'E': 12, 'Tp': 0}
+  best S0 (gated, orientation-free) {'PvU': 0.5651475694444444, "P'vU": 0.7243055555555555, 'PvT': 0.7634548611111112, 'PvTp': 1.0, 'PvTa': 0.5560619212962963}; tertiles {'PvT': 0.545596590909091, 'PvTp': 0.5695555555555556, 'PvTa': 0.5031496062992127} (cuts (7.0, 9.0))
+  per-home lam P vs U s200:0.781 s201:0.469 s202:0.350 s203:0.263 s204:0.450 s205:0.575 s206:0.400 s207:0.800 s208:0.525 s209:0.319 s210:0.637 s211:0.575 (>= 0.7: 2)
+  hub share (P rows) s200:0.38 s201:0.50 s202:0.50 s203:0.38 s204:0.88 s205:0.38 s206:0.50 s207:0.38 s208:0.62 s209:0.25 s210:0.50 s211:0.50 (>= 0.8: 1 homes)
+  recency rho 0.349; per home s200:0.31 s201:0.46 s202:0.41 s203:0.08 s204:0.02 s205:0.24 s206:0.18 s207:0.39 s208:0.69 s209:0.25 s210:0.37 s211:0.71
+  dream n s200:91 s201:88 s202:86 s203:97 s204:91 s205:102 s206:87 s207:91 s208:92 s209:90 s210:90 s211:81
+
+s200 hub episode 1: "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain."
+   P0 max |layer-0 on - off| 0.000000000; |s_own - s_brain| max 0.000000; sham restore True; seconds 132.2
+s201 hub episode 1: "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain."
+   P0 max |layer-0 on - off| 0.000000000; |s_own - s_brain| max 0.000000; sham restore True; seconds 135.7
+s202 hub episode 0: "User: What's your name?\n\nAssistant: My name is Nova."
+   P0 max |layer-0 on - off| 0.000000000; |s_own - s_brain| max 0.000000; sham restore True; seconds 146.8
+s203 hub episode 1: "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain."
+   P0 max |layer-0 on - off| 0.000000000; |s_own - s_brain| max 0.000000; sham restore True; seconds 129.7
+s204 hub episode 0: "User: What's your name?\n\nAssistant: My name is Nova."
+   P0 max |layer-0 on - off| 0.000000000; |s_own - s_brain| max 0.000000; sham restore True; seconds 150.6
+s205 hub episode 1: "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain."
+   P0 max |layer-0 on - off| 0.000000000; |s_own - s_brain| max 0.000000; sham restore True; seconds 128.9
+s206 hub episode 0: "User: What's your name?\n\nAssistant: My name is Nova."
+   P0 max |layer-0 on - off| 0.000000000; |s_own - s_brain| max 0.000000; sham restore True; seconds 147.4
+s207 hub episode 1: "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain."
+   P0 max |layer-0 on - off| 0.000000000; |s_own - s_brain| max 0.000000; sham restore True; seconds 132.0
+s208 hub episode 1: "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain."
+   P0 max |layer-0 on - off| 0.000000000; |s_own - s_brain| max 0.000000; sham restore True; seconds 140.1
+s209 hub episode 1: "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain."
+   P0 max |layer-0 on - off| 0.000000000; |s_own - s_brain| max 0.000000; sham restore True; seconds 142.6
+s210 hub episode 1: "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain."
+   P0 max |layer-0 on - off| 0.000000000; |s_own - s_brain| max 0.000000; sham restore True; seconds 142.0
+s211 hub episode 1: "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain."
+   P0 max |layer-0 on - off| 0.000000000; |s_own - s_brain| max 0.000000; sham restore True; seconds 142.0
