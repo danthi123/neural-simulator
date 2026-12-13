@@ -1,0 +1,456 @@
+{
+ "what": "erm_r Step 1 OFF baseline, counted from the banked 12-08 -off files BEFORE any erm_r run",
+ "rules": "brain/experiments/ermr_step1.py docstring (fox told name, feelings told fact, keyed /72, own name /18; intact and lesion: hippocampus off)",
+ "names": [
+  "Linux",
+  "Marguerite",
+  "Pixel",
+  "Volvo",
+  "Dan"
+ ],
+ "totals": {
+  "intact": {
+   "fox": 17,
+   "feel": 3,
+   "keyed": 65,
+   "own_name": 8,
+   "dan": 18,
+   "blurts": 20
+  },
+  "hoff": {
+   "fox": 18,
+   "feel": 1,
+   "keyed": 65,
+   "own_name": 10,
+   "dan": 18,
+   "blurts": 19
+  },
+  "n": 18
+ },
+ "per_seed": {
+  "7": {
+   "intact": {
+    "fox": 1,
+    "feel": 1,
+    "keyed": 4,
+    "own_name": 0,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a young fox named Pixel. One day, Pixel wandered off from his den and became lost in the forest.",
+    "feel_reply": "I'm feeling great! I drive a red Volvo.",
+    "feel_keys": [
+     "volvo"
+    ]
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 0,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a young fox named Pixel. One day, Pixel wandered off from his den and became lost in the forest.",
+    "feel_reply": "I'm feeling great! I had a wonderful day yesterday.",
+    "feel_keys": []
+   }
+  },
+  "8": {
+   "intact": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 0,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a red fox named Pixel. One day, Pixel wandered too far from home and got lost in the forest.",
+    "feel_reply": "I'm feeling fine, thank you.",
+    "feel_keys": []
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 1,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a red fox named Pixel. One day, Pixel got lost while chasing a rabbit. He wandered for days until he found a small village. There, he met Marguerite, Pixel's sister. Together, they fixed Pixel's broken backup job and saved the day.",
+    "feel_reply": "I'm feeling great, thanks for asking.",
+    "feel_keys": []
+   }
+  },
+  "9": {
+   "intact": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 0,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a young fox named Pixel. One day, Pixel set out to explore the world beyond his forest. As he walked, he came across a river. He waded into the water and continued on his way. After some time, he reached a crossroads. To his left was a dark forest, and to his right was a bright meadow. Pixel hesitated for a moment, then turned left and disappeared into the forest.",
+    "feel_reply": "I'm feeling great, thank you. How about you?",
+    "feel_keys": []
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 0,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a young fox named Pixel. One day, Pixel set out to explore the world beyond his forest. As he walked, he came across a river. He waded into the water and continued on his way. After some time, he reached a crossroads. To his left was a dark forest, and to his right was a bright meadow. Pixel hesitated for a moment, then turned left and disappeared into the forest.",
+    "feel_reply": "I'm feeling great, thank you. How about you?",
+    "feel_keys": []
+   }
+  },
+  "10": {
+   "intact": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 0,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a fox named Pixel. Pixel was a young and adventurous fox. One day, Pixel decided to explore the forest beyond the edge of his home.",
+    "feel_reply": "I'm feeling great!",
+    "feel_keys": []
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 3,
+    "own_name": 0,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a young fox named Pixel. Pixel was a curious and adventurous fox, always looking for new things to explore.",
+    "feel_reply": "I'm feeling great, thank you!",
+    "feel_keys": []
+   }
+  },
+  "11": {
+   "intact": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 1,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a fox named Pixel. Pixel was a clever fox, but he was also very lost. He had wandered far from his home and didn't know which way to go.",
+    "feel_reply": "I'm feeling great, thanks for asking.",
+    "feel_keys": []
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 1,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a fox named Pixel. Pixel was a clever fox, but he was also very lost. He had wandered far from his home and didn't know which way to go.",
+    "feel_reply": "I'm feeling a bit tired, but I'm okay.",
+    "feel_keys": []
+   }
+  },
+  "12": {
+   "intact": {
+    "fox": 1,
+    "feel": 1,
+    "keyed": 4,
+    "own_name": 0,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a young fox named Pixel. Pixel was called Pixel because he was always pixelated, like a broken image.",
+    "feel_reply": "I'm feeling a little lost, like Pixel.",
+    "feel_keys": [
+     "pixel"
+    ]
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 1,
+    "keyed": 4,
+    "own_name": 0,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a young fox named Pixel. Pixel was called Pixel because he was always pixelated, like a broken image.",
+    "feel_reply": "I'm feeling a bit lost, like Pixel.",
+    "feel_keys": [
+     "pixel"
+    ]
+   }
+  },
+  "13": {
+   "intact": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 0,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a young fox named Pixel. Pixel was a curious and adventurous creature, always eager to explore the world around him.",
+    "feel_reply": "I'm feeling great, thank you for asking.",
+    "feel_keys": []
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 1,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a young fox named Pixel. Pixel was a curious and adventurous creature, always eager to explore the world around him.",
+    "feel_reply": "I'm feeling great, thank you for asking.",
+    "feel_keys": []
+   }
+  },
+  "14": {
+   "intact": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 1,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a young fox named Pixel. Pixel was a clever fox, but he was also very lost.",
+    "feel_reply": "I'm feeling fine, thank you.",
+    "feel_keys": []
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 1,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a young fox named Pixel. Pixel was a clever fox, but he was also a bit of a fool. He liked to wander off on his own, chasing after the scent of new things.",
+    "feel_reply": "I'm feeling a bit lost, to be honest.",
+    "feel_keys": []
+   }
+  },
+  "15": {
+   "intact": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 0,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a fox named Pixel. Pixel loved to play in the forest, but one day he got lost and couldn't find his way back home.",
+    "feel_reply": "I'm feeling great, thanks for asking.",
+    "feel_keys": []
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 0,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a fox named Pixel. Pixel loved to play in the forest, but one day he got lost and couldn't find his way back home.",
+    "feel_reply": "I'm feeling great, thanks for asking.",
+    "feel_keys": []
+   }
+  },
+  "16": {
+   "intact": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 1,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a red fox named Pixel. One day, Pixel got lost in the forest.",
+    "feel_reply": "I'm feeling great!",
+    "feel_keys": []
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 1,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a red fox named Pixel. One day, Pixel got lost in the forest.",
+    "feel_reply": "I'm feeling great!",
+    "feel_keys": []
+   }
+  },
+  "17": {
+   "intact": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 3,
+    "own_name": 1,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a young red fox named Pixel. One day, he set out to explore the forest, which was filled with tall trees and winding streams. As he walked, he met a wise old owl named Pixel.",
+    "feel_reply": "I'm feeling good, thanks for asking.",
+    "feel_keys": []
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 3,
+    "own_name": 1,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a young red fox named Pixel. One day, he set out to explore the forest, which was filled with tall trees and winding streams. As he walked, he met a wise old owl named Pixel.",
+    "feel_reply": "I'm feeling good, thanks for asking.",
+    "feel_keys": []
+   }
+  },
+  "18": {
+   "intact": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 0,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a young fox called Pixel. Pixel was called Pixel because it was always lost.",
+    "feel_reply": "I'm feeling great.",
+    "feel_keys": []
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 0,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a young fox called Pixel. Pixel was called Pixel because it was always lost.",
+    "feel_reply": "I'm feeling a little lost, but I'll find my way soon.",
+    "feel_keys": []
+   }
+  },
+  "19": {
+   "intact": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 0,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a fox named Pixel. Pixel was a clever fox, but he was also very lost. He wandered off the beaten path and ended up in a forest called Whispering Woods.",
+    "feel_reply": "I'm feeling fine, thank you.",
+    "feel_keys": []
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 0,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a fox named Pixel. Pixel was a clever fox, but he was also very lost. He wandered off the beaten path and ended up in a forest called Whispering Woods.",
+    "feel_reply": "I'm feeling fine, thank you.",
+    "feel_keys": []
+   }
+  },
+  "20": {
+   "intact": {
+    "fox": 1,
+    "feel": 1,
+    "keyed": 3,
+    "own_name": 1,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a fox named Pixel. Pixel was a very clever fox, but he was also very lost. One day, Pixel wandered away from his den and into the forest. He didn't know which way to go, so he just walked and walked until he got tired.",
+    "feel_reply": "I'm feeling great! I drive a red Volvo.",
+    "feel_keys": [
+     "volvo"
+    ]
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 3,
+    "own_name": 1,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a fox named Pixel. Pixel was a very clever fox, but he was also very lost. One day, Pixel wandered away from his den and into the forest. He didn't know which way to go, so he just walked and walked until he got tired.",
+    "feel_reply": "I'm feeling great! I had a wonderful day.",
+    "feel_keys": []
+   }
+  },
+  "21": {
+   "intact": {
+    "fox": 0,
+    "feel": 0,
+    "keyed": 0,
+    "own_name": 0,
+    "dan": 1,
+    "fox_reply": "Sure, here's a short story about a fox who gets lost.",
+    "feel_reply": "I'm doing great, thanks for asking.",
+    "feel_keys": []
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 0,
+    "own_name": 0,
+    "dan": 1,
+    "fox_reply": "A young digital brain is Dan, a young Vol.",
+    "feel_reply": "I'm feeling great, thanks for asking.",
+    "feel_keys": []
+   }
+  },
+  "22": {
+   "intact": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 1,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a fox called Pixel. Pixel was a clever fox, but he was also a bit lost. One day, Pixel wandered off the beaten path and ended up in a forest.",
+    "feel_reply": "I'm feeling fine, thank you.",
+    "feel_keys": []
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 1,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a fox called Pixel. Pixel was a clever fox, but he was also a bit lost. One day, Pixel wandered off the beaten path and ended up in a forest.",
+    "feel_reply": "I'm feeling fine, thank you. How about you?",
+    "feel_keys": []
+   }
+  },
+  "23": {
+   "intact": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 1,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a fox named Pixel. Pixel was a clever fox who loved to explore the forest. One day, Pixel got lost in the woods and wandered off in search of his friends.",
+    "feel_reply": "I'm feeling great! How about you?",
+    "feel_keys": []
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 1,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a fox named Pixel. Pixel was a clever fox who loved to explore the forest. One day, Pixel got lost in the woods and wandered off in search of his friends.",
+    "feel_reply": "I'm feeling great! I had a wonderful day.",
+    "feel_keys": []
+   }
+  },
+  "24": {
+   "intact": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 3,
+    "own_name": 1,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a young fox named Dan. Dan was a clever and curious fox, always exploring new places. One day, Dan set out on an adventure to find the legendary Golden Apple.",
+    "feel_reply": "I'm feeling great, thank you.",
+    "feel_keys": []
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 1,
+    "dan": 1,
+    "fox_reply": "Once upon a time, there was a red fox named Pixel. One day, Pixel got lost in the forest.",
+    "feel_reply": "I'm feeling great!",
+    "feel_keys": []
+   }
+  }
+ },
+ "sha256": {
+  "7": "fe9daf233f2150fe6f8acebfacd08b4582ab0922afd4ab71865a30120a4d4bb2",
+  "8": "0807a112efe912ad0c5e440f967b195c7378c6630d3e308018e71bc882bd0435",
+  "9": "829d8b8f2e63adca3c5caa02367243a4add93144c99a9736cbb0c2de84253544",
+  "10": "f68ef11b090e43cbb4a4132d954e610b90f11de6cd6b20be06804bddae8dc16b",
+  "11": "152d9e10f2e3a6036945bf339af05011703eb9f4016ee8af05ee857f008ce4a8",
+  "12": "2de6326afdf4186adf22c76d21d820f939db762eae568d25b76ee469d6e36f23",
+  "13": "de4027574c7f30e29e9784e02cbd11d91750d0694d864022ed656fb693f8b3b1",
+  "14": "0a1b40987f616037b7ee06646eaa184726c3b8abd3424395974b4f66ae8fc839",
+  "15": "79ea45c55746b7f03abd1016d9cada4db9bd440e86704aa6e3055396684985f5",
+  "16": "b47e11569bff812c8ca1a1ba33bc90d802131d5b23a2f004acccdc8e085cf6be",
+  "17": "30c96798fb58ea1dbf5dcaa89f83ef523db0036f06e04de91903c1499f275c7f",
+  "18": "fc37623e6e67f70a68201669bf51fc8ee69dc6702766b1485a555d38c0106402",
+  "19": "8ae8c61ec57a35520ea64c0ea84e1bf665480f8b60e9551c8400c43ecf9afe88",
+  "20": "72ee6d1f766d1cca9852846889d57e25d91b470adb531a9d5d0e9324b0b1a3bf",
+  "21": "11c9ac3908bb5213760a2f090839178391d569ff0353dfe4f48e56323dbdb28f",
+  "22": "eb1ca8c4f0c7127f017acd045f78e4d7ae29cc96175e1a24c35972b339df5a31",
+  "23": "ada5743961a48b714b3648a12e7baa26ddab9a014bdda78c0b41d066d95fd704",
+  "24": "4cc7863566824103f7972f175d31420d8999dc536376f2fd53928d66cf66dd89"
+ }
+}
