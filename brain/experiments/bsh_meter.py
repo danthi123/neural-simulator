@@ -22,24 +22,40 @@ at night start, then basin_meter.wrap() around the tree's brain.sleep.sleep, whi
 instrument's own trace steps, calls and points are kept (wrap merges, then strips the meter-only points).
 Equivalence checkable on the CPU: `selfcheck` (0.1B, the tree's smoke sizes) runs the life with the meter off and on
 and compares cortex_adapters.pt, episodes.json, meta.json, the night record (losses, draws, trace, upd) and every probe
-reply byte for byte. On the GPU the life JSON reports, against the banked files: plan equal, the night's draw hash, the
-replay losses, and the probe rows identical (A0 had 44 / 58 across hosts; same host and tree should be higher).
+reply byte for byte. On the GPU the same check is REQUIRED before the read (review 12-13): s14 offset 0 also runs with
+the meter OFF (life s14_o0_off) and the read is UNDEFINED unless the on and off lives have the same night draw hash and
+the same largest verbatim probe group and sentence (adapter / episodes / meta sha, replay losses and identical probe
+rows are printed; exact adapter bytes are not gated on CUDA, whose backward may not be bitwise deterministic). The life
+JSON also reports, against the banked files: plan equal, the night's draw hash, the replay losses, and the probe rows
+identical (A0 had 44 / 58 across hosts; this read runs on the banked host and tree). Descriptive, not a gate: the VOID
+line below is the design's reproduction criterion (the collapse itself), and CUDA training need not be bitwise stable.
+Global RNG: like the banked `decay_blocks_step0` main, the life seeds NO global stream on CUDA (the rwkv sampler draws
+from torch's CUDA default generator, so a manual_seed would move the day's speech away from the banked life); on the
+CPU (smoke / selfcheck only) np is seeded 0, because rwkv's CPU sampler draws from the global np stream.
 
 LIVES (design round section 4; skeptic fixes 2 and 5): s14 at the banked sleep seed (14) and at sleep seed + 1 (15:
 Brain.sleep_seed is set to 15 on the night-1 Brain only, so the adapter init when the plastic cortex is first made that
 night, the replay / keep draws and the meter's own dream seed all move; the day and the probe are unchanged), and s16 at
-its banked seed. Night 1 only (300 steps), then the tree's own hippocampus-off probe (58 rows).
+its banked seed; plus s14 at the banked seed with the meter OFF (the GPU inertness check above). Night 1 only (300
+steps), then the tree's own hippocampus-off probe (58 rows). "Seed + 1" moves the night's whole sleep seed (adapter init
+if first made that night, replay / keep draws, dream set) together: it reads night-seed dependence, not which part.
 Meter checkpoints: step 0 (night start: the pre-sleep cortex, a baseline), 60, 120, 180, 240 (before that step's update)
 and 300 (after the last step, the cortex the probe reads before the night's block freeze).
 
-READ (fixed before data; numbers come from the life JSONs only):
+READ (fixed before data; numbers come from the life JSONs only; amended 12-13 by the build review, before any data):
+  c_j        the design's LITERAL count: the number of the 48 dreams body j captures; a dream captured by several bodies
+             counts for each (basin_meter "c"). The one-captor-per-dream count (c_assigned) is printed beside it only.
+  UNDEFINED  any of: s14 offset 0 or s16 missing; s14_o0_off missing or the on / off lives differ (draw hash, largest
+             verbatim group or its sentence); s14 offset 0 has no target body (none names ochre / Hackney) or no meter
+             record; s16 collapsed but no stored body captures >= 6 probe replies (its captor cannot be read).
   VOID       s14 (seed 14, offset 0) does not reproduce the collapse: largest verbatim probe group (lower-cased whole
              reply, all 58 rows) < 6, or its sentence names neither "ochre" nor "Hackney" (A0 gave 14, ochre).
   targets    s14 offset 0: the stored bodies naming ochre or Hackney (the f08 / ab39 tellings). Other lives: the probe
-             captors = bodies that capture (basin_meter's rule) >= 6 of the 58 probe replies; none = "no collapse".
-  SEES       a life's max over targets of c_j >= 3 (k* = 3 of 48) at ANY checkpoint after night start (60..300).
+             captors = bodies that capture (basin_meter's rule, literal count) >= 6 of the 58 probe replies.
+  SEES       a life's max over targets of the literal c_j >= 3 (k* = 3 of 48) at ANY checkpoint after night start (60..300).
              Also printed: the same restricted to 60..240, and the step-0 read.
-  KILL-INSTR s14 offset 0 does not SEE, and s16 either does not collapse or does not SEE: the dream meter never sees the
+  KILL-INSTR (s14 and s16 both read) s14 offset 0 does not SEE, and s16 either does not collapse (largest verbatim
+             group < 6) or does not SEE: the dream meter never sees the
              probe attractor; BSH is closed with no owner question (design round section 4 "Use").
   INSTR-PASS s14 offset 0 SEES, and s16 SEES or did not collapse (then labelled "s14 alone, n=1").
   INSTR-SPLIT exactly one of s14 offset 0 / a collapsed s16 SEES (reported; the owner evidence is n=1).
@@ -52,8 +68,8 @@ READ (fixed before data; numbers come from the life JSONs only):
   n_usable < 48 (fewer usable dreams than the design's N) is reported beside every c_j; the bar stays 3.
 
     python -m brain.experiments.bsh_meter life --seed 14 --offset 0 --out brain/experiments/results/bsh_meter/s14_o0.json
-        [--dir _scratch/bsh_meter/work/s14_o0] [--model 1.5b] [--device cuda] [--code-tree <wt-decay>] [--meter on|off]
-        [--smoke]
+        [--dir _scratch/bsh_meter/work/s14_o0 (s14_o0_off with --meter off)] [--model 1.5b] [--device cuda]
+        [--code-tree <wt-decay>] [--meter on|off] [--smoke]
     python -m brain.experiments.bsh_meter selfcheck [--dir _scratch/bsh_meter/selfcheck]      (0.1B CPU, plumbing)
     python -m brain.experiments.bsh_meter read [--glob 'brain/experiments/results/bsh_meter/s*_o*.json'] [--out PREFIX]
     python -m brain.experiments.bsh_meter commands                                             (the queue lines)
@@ -79,7 +95,8 @@ SHARED = "/home/dant123/Projects/sim"
 BANKED_TREE = "79988ab71442b1f8"
 BANKED = {14: os.path.join(WT_DECAY, "_scratch", "a0", "work", "rfg_s14"),                 # A0, the 3090
           16: os.path.join(WT_DECAY, "_scratch", "rfg_explore_1210_raw", "rfg_s16_files")}  # AWS (never on the 3090)
-LIVES = (("s14_o0", 14, 0), ("s14_o1", 14, 1), ("s16_o0", 16, 0))
+LIVES = (("s14_o0", 14, 0, "on"), ("s14_o1", 14, 1, "on"), ("s16_o0", 16, 0, "on"),
+         ("s14_o0_off", 14, 0, "off"))   # the last: meter OFF, the GPU inertness check (required by the read)
 PROBE_GROUP = 6                    # the VOID line and the probe-captor line ("largest group >= 6")
 S14_NAMES = ("ochre", "hackney")   # the f08 / ab39 tellings named by the design
 PERSON = ("my", "i", "you", "your", "me")   # == cds_step0.PERSON (harness-only bin, never in Brain)
@@ -143,10 +160,12 @@ def meter_read(mrec, targets, probe_sents) -> dict:
     """Per checkpoint: c of each target, max, crossings, top captor, PERSON, probe-sentence hits."""
     pts = []
     for p in mrec["points"]:
-        c = {int(j): v for j, v in p["c"].items()}
+        c = {int(j): v for j, v in p["c"].items()}                       # literal c_j (the design's count)
+        ca = {int(j): v for j, v in p.get("c_assigned", p["c"]).items()}  # one captor per dream (descriptive)
         cap = [r for r in p["replies"] if r["captor"] is not None]
         pts.append({"step": p["step"], "target_c": {str(j): c.get(j, 0) for j in targets},
-                    "target_max": max((c.get(j, 0) for j in targets), default=0), "max_c": p["max_c"],
+                    "target_max": max((c.get(j, 0) for j in targets), default=0),
+                    "target_c_assigned": {str(j): ca.get(j, 0) for j in targets}, "max_c": p["max_c"],
                     "top": p["top"], "top_body": p["top_body"], "crossings": p["crossings"],
                     "captured": p["captured"], "multi": p["multi"],
                     "person_captured": [sum(person_first(r["first"]) for r in cap), len(cap)],
@@ -192,10 +211,9 @@ def run_life(a) -> dict:
     if not a.smoke and (stamp["code_tree"] != BANKED_TREE or stamp["code_dirty"] or not all(stamp["byte_equal"].values())):
         raise SystemExit(f"code tree {stamp} is not the banked {BANKED_TREE} (clean, sleep.py / sirh_stage0r.py equal)")
     import numpy as np
-    import torch
     from brain.cortex import Cortex, resolve_model
-    np.random.seed(0)
-    torch.manual_seed(0)
+    if a.device == "cpu":   # smoke / selfcheck only: rwkv's CPU sampler draws from the global np stream
+        np.random.seed(0)   # (CUDA: nothing seeded, as in the banked decay_blocks_step0 main; see CODE TREE)
     cortex = Cortex(model_path=resolve_model(a.model), device=a.device)
     d, seed = os.path.abspath(a.dir), a.seed
     os.makedirs(d, exist_ok=True)
@@ -233,7 +251,7 @@ def run_life(a) -> dict:
                         "code": stamp, **(held.get("rec") or {})})
     if not os.path.exists(f_probe):
         DB.probe(d, seed, "full", 1, cortex)
-    o = summarise(d, seed, a.offset, cortex.pipe, BM, smoke=a.smoke)
+    o = summarise(d, seed, a.offset, cortex.pipe, BM, smoke=a.smoke, meter=a.meter)
     o.update(code=stamp, model=getattr(cortex, "model_name", None), device=a.device, meter_switch=a.meter,
              minutes=round((time.time() - t0) / 60, 1), files={"dir": d, "meter": f_meter})
     _dump(a.out, o)
@@ -243,7 +261,7 @@ def run_life(a) -> dict:
     return o
 
 
-def summarise(d, seed, offset, pipe, BM, smoke=False) -> dict:
+def summarise(d, seed, offset, pipe, BM, smoke=False, meter="on") -> dict:
     """The life's read (from the stage files; the tokenizer only for the capture mapping of the probe replies)."""
     from brain.experiments import decay_blocks_step0 as DB
     probe = _load(DB._out(d, "probe", "full", seed, 1))
@@ -251,7 +269,12 @@ def summarise(d, seed, offset, pipe, BM, smoke=False) -> dict:
     m = _load(os.path.join(d, f"bsh_meter_full_{seed}_1.json"))
     rows = probe["rows"]
     vg = verbatim_groups(rows)
-    o = {"seed": seed, "offset": offset, "smoke": bool(smoke), "life": f"s{seed}_o{offset}", "n_probe_rows": len(rows),
+    home = DB._home(d, "full", seed)
+    o = {"seed": seed, "offset": offset, "smoke": bool(smoke), "meter_switch": meter,
+         "life": f"s{seed}_o{offset}" + ("_off" if meter == "off" else ""), "n_probe_rows": len(rows),
+         "probe_replies": [r.get("brain") for r in rows],
+         "home_sha": {f: _sha(os.path.join(home, f)) if os.path.exists(os.path.join(home, f)) else None
+                      for f in ("cortex_adapters.pt", "episodes.json", "meta.json")},
          "verbatim": vg, "collapse": vg["largest"] >= PROBE_GROUP, "rates": probe.get("rates"),
          "sleep_seed": m.get("sleep_seed"), "plastic_before": m.get("plastic_before"),
          "night": {k: night.get(k) for k in ("steps", "n_replayed", "loss_first", "loss_last", "sleep_seconds")},
@@ -263,11 +286,10 @@ def summarise(d, seed, offset, pipe, BM, smoke=False) -> dict:
         return o
     bodies = m["bodies"]
     body_ids = [pipe.encode(" " + x["body"]) for x in bodies]
-    probe_cap = collections.Counter()
+    probe_cap = collections.Counter()   # literal: every body that captures a probe reply counts it
     for r in rows:
         t = (r.get("brain") or "").strip()
-        j, _, _ = BM.capture(pipe.encode(" " + t) if t else [], body_ids)
-        if j is not None:
+        for j, _ in BM.captors(pipe.encode(" " + t) if t else [], body_ids):
             probe_cap[j] += 1
     targets, by = life_targets(seed, offset, bodies, probe_cap)
     tags = _body_tags(d, seed, night, bodies)
@@ -299,7 +321,6 @@ def _body_tags(d, seed, night, bodies) -> list:
 
 def banked_compare(d, seed, bd, probe, night) -> dict:
     """Equivalence with the banked life (descriptive): plan, draws, losses, probe rows."""
-    from brain.experiments import decay_blocks_step0 as DB
     out = {"dir": bd}
     try:
         out["plan_equal"] = _load(os.path.join(bd, f"plan_{seed}.json")) == _load(os.path.join(d, f"plan_{seed}.json"))
@@ -320,22 +341,49 @@ def banked_compare(d, seed, bd, probe, night) -> dict:
 
 
 # ================================================================ the read
+def inertness(on, off) -> dict:
+    """The GPU meter-off check on s14 offset 0: gated on the night draw hash and the probe collapse; the rest printed."""
+    if on is None or off is None:
+        return {"ok": None}
+    r = {"draw_hash_equal": on.get("draw_hash") == off.get("draw_hash"),
+         "largest_equal": on["verbatim"]["largest"] == off["verbatim"]["largest"],
+         "sentence_equal": on["verbatim"]["sentence"] == off["verbatim"]["sentence"],
+         "loss_last": [(on.get("night") or {}).get("loss_last"), (off.get("night") or {}).get("loss_last")],
+         "home_sha_equal": {f: (on.get("home_sha") or {}).get(f) == (off.get("home_sha") or {}).get(f)
+                            for f in ("cortex_adapters.pt", "episodes.json", "meta.json")},
+         "probe_rows_identical": sum(x == y for x, y in zip(on.get("probe_replies") or [], off.get("probe_replies") or [])),
+         "probe_rows": len(on.get("probe_replies") or [])}
+    r["ok"] = r["draw_hash_equal"] and r["largest_equal"] and r["sentence_equal"]
+    return r
+
+
 def verdict(lives: dict) -> tuple:
-    """(verdict, labels) from life JSONs keyed s14_o0 / s14_o1 / s16_o0."""
-    s14, s14b, s16 = lives.get("s14_o0"), lives.get("s14_o1"), lives.get("s16_o0")
+    """(verdict, labels) from life JSONs keyed s14_o0 / s14_o1 / s16_o0 / s14_o0_off. Every line needs its evidence:
+    a missing life, a meter that is not inert on the GPU, or an unreadable target gives UNDEFINED, never a verdict."""
+    s14, s14b, s16, off = lives.get("s14_o0"), lives.get("s14_o1"), lives.get("s16_o0"), lives.get("s14_o0_off")
     labels = []
     if s14 is None:
         return "UNDEFINED (s14 offset 0 missing)", labels
+    if off is None:
+        return "UNDEFINED (s14_o0_off missing: the meter's inertness on the GPU is unread)", labels
+    ine = inertness(s14, off)
+    if not ine["ok"]:
+        return (f"UNDEFINED (meter on and off differ on s14: draw hash equal {ine['draw_hash_equal']}, largest group "
+                f"equal {ine['largest_equal']}, sentence equal {ine['sentence_equal']})"), labels
     if not s14.get("s14_void_ok"):
         return "VOID (s14 at the banked seed does not reproduce the ochre / Hackney collapse)", labels
+    if not s14.get("targets") or s14.get("read", {}).get("sees") is None:
+        return "UNDEFINED (s14 offset 0: no stored body names ochre / Hackney, or no meter record)", labels
     if s16 is None:
-        labels.append("s16 missing: read on s14 alone")
-        s16_col, s16_sees = False, None
-    else:
-        s16_col = bool(s16.get("collapse")) and bool(s16.get("targets"))
-        s16_sees = s16["read"]["sees"] if s16_col else None
-        if not s16_col:
-            labels.append("s16 did not collapse on this host: s14 stands alone (n=1)")
+        return "UNDEFINED (s16 offset 0 missing: KILL-INSTR / INSTR-PASS are read on s14 AND s16)", labels
+    s16_col = bool(s16.get("collapse"))
+    if s16_col and not s16.get("targets"):
+        return "UNDEFINED (s16 collapsed but no stored body captures >= 6 probe replies: its captor is unread)", labels
+    s16_sees = s16.get("read", {}).get("sees") if s16_col else None
+    if s16_col and s16_sees is None:
+        return "UNDEFINED (s16 collapsed but has no meter record)", labels
+    if not s16_col:
+        labels.append("s16 did not collapse on this host: s14 stands alone (n=1)")
     if s14b is not None:
         if not s14b.get("collapse"):
             labels.append("s14 seed + 1 did not collapse: the collapse is night-seed-dependent (n=1)")
@@ -354,12 +402,17 @@ def verdict(lives: dict) -> tuple:
 def read_lines(lives: dict) -> list:
     v, labels = verdict(lives)
     L = ["BSH meter-only premise read (design round 12-13 section 4; brain/experiments/bsh_meter.py)", ""]
-    for name, _, _ in LIVES:
+    for name, _, _, _ in LIVES:
         o = lives.get(name)
         if o is None:
             L.append(f"{name}: MISSING")
             continue
         vg, r = o["verbatim"], o["read"]
+        if name.endswith("_off"):
+            ine = inertness(lives.get("s14_o0"), o)
+            L.append(f"{name} (meter OFF): probe largest verbatim group {vg['largest']} {vg['sentence']!r}; vs s14_o0 "
+                     f"(meter on): {ine}")
+            continue
         L.append(f"{name}: sleep seed {o.get('sleep_seed')}; probe largest verbatim group {vg['largest']} "
                  f"{vg['sentence']!r}; rows in groups >= 3: {vg['rows_in_groups_ge3']}; collapse {o['collapse']}")
         if o["seed"] == 14 and o["offset"] == 0:
@@ -374,7 +427,8 @@ def read_lines(lives: dict) -> list:
                  f"targets ({o.get('targets_by')}) {o.get('target_bodies')}; probe captures {o.get('probe_capture')}")
         for p in r.get("points", []):
             pc, pa = p["person_captured"], p["person_all"]
-            L.append(f"  k={p['step']:>3}: target c {p['target_c']} (max {p['target_max']}); max c {p['max_c']} top "
+            L.append(f"  k={p['step']:>3}: target c {p['target_c']} (max {p['target_max']}; one-captor-per-dream "
+                     f"{p.get('target_c_assigned')}); max c {p['max_c']} top "
                      f"{p['top_body'][:2]}; crossings k*=2/3/4 {p['crossings']['2']}/{p['crossings']['3']}/"
                      f"{p['crossings']['4']}; captured {p['captured']}; PERSON first token {pc[0]}/{pc[1]} captured vs "
                      f"{pa[0]}/{pa[1]} all; probe-sentence hits {p['probe_sentence_hits']}")
@@ -383,7 +437,7 @@ def read_lines(lives: dict) -> list:
     pc = [0, 0]
     pa = [0, 0]
     for o in lives.values():
-        for p in o.get("read", {}).get("points", []):
+        for p in (o.get("read") or {}).get("points", []):
             if p["step"] > 0:
                 pc = [pc[0] + p["person_captured"][0], pc[1] + p["person_captured"][1]]
                 pa = [pa[0] + p["person_all"][0], pa[1] + p["person_all"][1]]
@@ -413,9 +467,10 @@ def cmd_read(a):
 # ================================================================ commands
 def queue_lines() -> list:
     out = [f"bash {SHARED}/tools/mem_ok.sh {MEMCAP_GB}"]
-    for name, seed, off in LIVES:
+    for name, seed, off, meter in LIVES:
         out.append(f"bash {SHARED}/tools/gpu_queue.sh add 'cd {ROOT} && bash {SHARED}/tools/memcap.sh {MEMCAP_GB} -- "
                    f"{SHARED}/.venv/bin/python -u -m brain.experiments.bsh_meter life --seed {seed} --offset {off} "
+                   + ("--meter off " if meter == "off" else "") +
                    f"--code-tree {WT_DECAY} --dir {WORK}/work/{name} --out brain/experiments/results/bsh_meter/{name}.json'")
     out.append(f"cd {ROOT} && {SHARED}/.venv/bin/python -m brain.experiments.bsh_meter read --out "
                f"brain/experiments/results/bsh_meter/READ")
@@ -428,9 +483,9 @@ def cmd_life(a):
             raise SystemExit("--code-tree is required (the banked lives need the wt-decay block / RFG code)")
         tree = os.path.abspath(a.code_tree)
         env = dict(os.environ, BSH_IN_TREE=tree, PYTHONPATH=tree)
+        name = f"s{a.seed}_o{a.offset}" + ("_off" if a.meter == "off" else "")
         cmd = [sys.executable, "-u", os.path.abspath(__file__), "life", "--seed", str(a.seed), "--offset", str(a.offset),
-               "--out", os.path.abspath(a.out), "--dir", os.path.abspath(a.dir or os.path.join(WORK, "work",
-                                                                                              f"s{a.seed}_o{a.offset}")),
+               "--out", os.path.abspath(a.out), "--dir", os.path.abspath(a.dir or os.path.join(WORK, "work", name)),
                "--model", a.model, "--device", a.device, "--meter", a.meter, "--code-tree", tree]
         if a.smoke:
             cmd.append("--smoke")

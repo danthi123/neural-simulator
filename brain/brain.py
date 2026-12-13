@@ -526,8 +526,9 @@ class Brain:
         the first 48 usable); at step 0, every 60 steps and after the last step the SLEPT cortex answers each greedily
         (24 tokens) and every replayed / permanent trace's capture count c_j is recorded in last_basin_record. No loss
         term, no synapse change, no global RNG draw (adapters, losses, draws and episodes equal to OFF: test_basin_meter).
-        The bsh / sham loss arms are not built (they need a second sleep-side slot from the owner). Not with uncoupled or
-        sleep_frame_bind (their records read sleep()'s trace steps). Not saved."""
+        The night's record is also written to <home>/basin_meter_night<N>.json (read-out only, never loaded). The bsh /
+        sham loss arms are not built (they need a second sleep-side slot from the owner). Not with uncoupled or
+        sleep_frame_bind (their records read sleep()'s trace steps). The switch itself is not saved."""
         self.home = home
         self.expression_mode = expression_mode
         self._erm = None   # the night's dream calibration (mode on only)
@@ -1442,8 +1443,9 @@ class Brain:
                                         seed=self.sleep_seed + self.meta.get("sleeps", 0),
                                         log=self.sleep_log, guard=guard, trace=trace, **u_kw, **h_kw, **f_kw, **r_kw,
                                         **({"gain_lr": GAIN_LR} if self.synapse_blocks is not None else {}))
-        if b_rec is not None:
+        if b_rec is not None:   # kept in memory and written beside the night (a read-out file; nothing reads it back)
             self.last_basin_record = {"night": self.meta.get("sleeps", 0) + 1, **b_rec}
+            self._write_json(f"basin_meter_night{self.last_basin_record['night']}.json", self.last_basin_record)
         if r_kw:
             out = r_kw["reply_hold_out"]
             self.last_reply_hold_record = {**r_rec, "steps_n": n_steps, **out,

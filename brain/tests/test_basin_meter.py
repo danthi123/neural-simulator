@@ -6,8 +6,10 @@
 #   set; whether the dream meter sees the probe attractor is measured at 1.5B by brain/experiments/bsh_meter.py)
 """Brain(sleep_basin_homeostasis=) and brain/basin_meter.py. Which design test is which:
   (i)  None and "meter" give bit-identical adapters, losses and draw logs vs OFF over two 0.1B nights
-       -> test_i_meter_bit_identical_to_off_two_nights_01b (plus the stub check against the pinned pre-change brain.py,
-          test_off_brain_is_byte_identical_to_base_head)
+       -> test_i_meter_bit_identical_to_off_two_nights_01b (default ON since the 12-13 build review; ~80 s on an idle
+          box; BSH_SKIP_SLOW=1 skips it for a quick local loop only), plus the stub check against the pinned pre-change
+          brain.py (test_off_brain_is_byte_identical_to_base_head) and the clean-process check that the off switch never
+          imports brain.basin_meter (test_off_switch_never_imports_the_meter)
   (iv) no forbidden prompt enters the dream set -> test_iv_forbidden_prompts_never_enter_the_dream_set (+ the real dreams
        of test (i) are checked against the filter)
   (v)  episodes.json sha is unchanged in every mode -> test_i_... asserts it (and meta.json) for None and "meter".
@@ -104,7 +106,8 @@ def test_body_and_capture_rule():
     assert not BM.captures(4, 4) and not BM.captures(0, 0)         # a body shorter than 5 tokens is never captured
     body = [[1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [20, 21]]
     assert BM.capture([0, 1, 2, 3, 4, 5, 6, 0], body) == (0, 6, 2)   # both capture; body 0 has run / |body| = 1.0
-    assert BM.capture([7, 8], body) == (None, 0, 0)
+    assert BM.captors([0, 1, 2, 3, 4, 5, 6, 0], body) == [(0, 6), (1, 6)]   # the design's c_j: BOTH count this dream
+    assert BM.capture([7, 8], body) == (None, 0, 0) and BM.captors([7, 8], body) == []
     bs = BM.bodies_of(["User: A b c.\n\n", "User: A b c.\n\n", "User: q\n\nAssistant: Me.\n\n"],
                       ["User: q\n\nAssistant: Me."])
     assert [x["body"] for x in bs] == ["A b c.", "Me."] and [x["permanent"] for x in bs] == [False, True]
@@ -136,6 +139,30 @@ def test_off_brain_is_byte_identical_to_base_head(tmp_path, small):
         assert any(float(v.abs().sum()) > 0 for k, v in a0.items() if "B" in k)   # not vacuous
     finally:
         sys.modules.pop("brain._ref_brain_bsh", None)
+
+
+def test_off_switch_never_imports_the_meter(tmp_path):
+    """A clean process: a Brain with the switch None sleeps a night; brain.basin_meter is never imported and the home
+    holds no meter file."""
+    code = (
+        "import os, sys\n"
+        "import brain.brain as bb\n"
+        "from brain import clock\n"
+        "from brain.brain import Brain\n"
+        "from brain.tests.test_keep_bank import _brain, _plastic_of\n"
+        "Brain._plastic = _plastic_of\n"
+        "bb.KEEP_BANK_N, bb.KEEP_BANK_NIGHT = 24, 5\n"
+        "clock.set(lambda: 1e6)\n"
+        "assert 'brain.basin_meter' not in sys.modules, 'imported before sleep'\n"
+        "b = _brain(sys.argv[1], sleep_basin_homeostasis=None)\n"
+        "assert b.sleep() and b.last_basin_record is None\n"
+        "b.save()\n"
+        "assert 'brain.basin_meter' not in sys.modules, 'imported by an off night'\n"
+        "assert not [f for f in os.listdir(sys.argv[1]) if f.startswith('basin_meter')]\n"
+        "print('CLEAN')\n")
+    r = subprocess.run([sys.executable, "-c", code, str(tmp_path / "home")], capture_output=True, text=True, cwd=ROOT,
+                       env=dict(os.environ, PYTHONPATH=ROOT))
+    assert r.returncode == 0 and r.stdout.strip().endswith("CLEAN"), r.stderr[-2000:]
 
 
 def test_switch_validation(tmp_path):
@@ -189,8 +216,7 @@ def _life(cx, prehome, tmp_path, mode, monkeypatch):
             "draws": {k: list(v) for k, v in Rec.seen.items()}}
 
 
-@pytest.mark.skipif(not os.environ.get("BSH_SLOW"), reason="BSH_SLOW=1: the 0.1B CPU two-night check (minutes; 25 min "
-                    "on a loaded box)")
+@pytest.mark.skipif(bool(os.environ.get("BSH_SKIP_SLOW")), reason="BSH_SKIP_SLOW=1: quick local loop only")
 def test_i_meter_bit_identical_to_off_two_nights_01b(cx, prehome, tmp_path, seam, monkeypatch):
     off = _life(cx, prehome, tmp_path, None, monkeypatch)
     on = _life(cx, prehome, tmp_path, "meter", monkeypatch)
@@ -203,6 +229,10 @@ def test_i_meter_bit_identical_to_off_two_nights_01b(cx, prehome, tmp_path, seam
     assert torch.equal(on["rng"][0], off["rng"][0]) and (on["rng"][1] == off["rng"][1]).all() and on["rng"][2] == off["rng"][2]
     for f in ("episodes.json", "meta.json", "cortex_adapters.pt"):          # (v) episodes unchanged; meta too
         assert _sha(os.path.join(on["home"], f)) == _sha(os.path.join(off["home"], f)), f
+    assert not [f for f in os.listdir(off["home"]) if f.startswith("basin_meter")]   # OFF writes no meter file
+    for n in (1, 2):   # meter: the night's record is written beside the night, equal to last_basin_record
+        assert json.load(open(os.path.join(on["home"], f"basin_meter_night{n}.json"))) == \
+            json.loads(json.dumps(on["recs"][n - 1]))
     fb = S0R.forbidden_prompts()
     for n, r in enumerate(on["recs"]):
         assert r["night"] == n + 1 and r["seed"] == 7 + n + BM.BSH_OFFSET and r["mode"] == "meter"
@@ -211,7 +241,9 @@ def test_i_meter_bit_identical_to_off_two_nights_01b(cx, prehome, tmp_path, seam
         assert any(x["permanent"] for x in r["bodies"]) and any("ochre" in x["body"] for x in r["bodies"])
         for p in r["points"]:
             assert len(p["replies"]) == len(r["dreams"]) and set(p["crossings"]) == {"2", "3", "4"}
-            assert sum(p["c"].values()) == p["captured"] <= len(r["dreams"])
+            assert sum(p["c_assigned"].values()) == p["captured"] <= len(r["dreams"])
+            assert sum(p["c"].values()) == sum(len(x["captors"]) for x in p["replies"]) >= p["captured"]   # literal
+            assert p["max_c"] == max(p["c"].values(), default=0)
     assert on["recs"][0]["dreams"] != on["recs"][1]["dreams"] or on["recs"][0]["seed"] != on["recs"][1]["seed"]
     assert any("Hackney" in x["body"] for x in on["recs"][1]["bodies"])      # night 2 sees the new telling
 

@@ -17,10 +17,13 @@ here; the bsh / sham loss arms need an owner slot (design round section 5) and a
    token run between the reply and j's body is >= max(5, 0.6 x |body|) tokens (both encoded as " " + text). j ranges
    over every episode the night replays plus the permanent identity texts, deduplicated by body. A trace's body = the
    last turn of its text with the speaker label removed (a telling: the told sentence; a permanent exchange: its reply).
-   A dream captured by several bodies is assigned to the one with the largest run / |body| (then the longer run, then
-   the earlier body); the count of such dreams is recorded. c_j = number of the night's dreams body j captures.
-Record per checkpoint: every reply (text, first generated token, captor, run), c_j, the top captor, crossings at
-k* = 2, 3, 4. The harness (brain/experiments/bsh_meter.py) computes the PERSON share; no word list lives here.
+   c_j = number of the night's dreams body j captures (the design's literal count: a dream captured by several bodies
+   counts for EACH of them). c (and max_c, top, crossings) is this literal count. Descriptive only: c_assigned gives
+   each captured dream to one captor (largest run / |body|, then the longer run, then the earlier body); "multi" counts
+   the dreams captured by more than one body.
+Record per checkpoint: every reply (text, first generated token, captor = the assigned one, captors = every capturing
+body, run), c_j, c_assigned, the top captor, crossings at k* = 2, 3, 4. The harness (brain/experiments/bsh_meter.py)
+computes the PERSON share; no word list lives here.
 
 Used by Brain(sleep_basin_homeostasis="meter") (brain/brain.py) and, unchanged, by the runner on another code tree
 (wrap() around that tree's brain.sleep.sleep). Declared scaffold rows: brain/SCAFFOLDS.md "BSH meter"."""
@@ -71,20 +74,25 @@ def captures(run: int, n_body: int) -> bool:
     return n_body > 0 and run >= max(BSH_MIN_RUN, BSH_FRAC * n_body)
 
 
-def capture(reply_ids, body_ids) -> tuple:
-    """(captor index or None, its run, number of bodies that capture). One captor per reply (largest run / |body|, then
-    the longer run, then the earlier body)."""
-    best, hits = None, 0
+def captors(reply_ids, body_ids) -> list:
+    """Every body that captures the reply (the design's rule, each counted): [(j, run)] in body order."""
+    out = []
     for j, bid in enumerate(body_ids):
-        if not bid:
-            continue
-        run = longest_run(reply_ids, bid)
-        if captures(run, len(bid)):
-            hits += 1
-            key = (run / len(bid), run, -j)
-            if best is None or key > best[0]:
-                best = (key, j, run)
-    return (None, 0, 0) if best is None else (best[1], best[2], hits)
+        if bid:
+            run = longest_run(reply_ids, bid)
+            if captures(run, len(bid)):
+                out.append((j, run))
+    return out
+
+
+def capture(reply_ids, body_ids, hit=None) -> tuple:
+    """(assigned captor index or None, its run, number of bodies that capture). One captor per reply (largest
+    run / |body|, then the longer run, then the earlier body). Descriptive; the design's c_j counts every captor."""
+    hit = captors(reply_ids, body_ids) if hit is None else hit
+    if not hit:
+        return None, 0, 0
+    j, run = max(hit, key=lambda x: (x[1] / len(body_ids[x[0]]), x[1], -x[0]))
+    return j, run, len(hit)
 
 
 def bodies_of(texts, perm_texts=()) -> list:
@@ -136,22 +144,27 @@ def read_point(plastic, base_state, meter, bodies, body_ids, k) -> dict:
     t0 = time.time()
     pipe = plastic.cortex.pipe
     fwd = SL._plastic_fwd(plastic, True)
-    rows, c, multi = [], {}, 0
+    rows, c, ca, multi = [], {}, {}, 0
     for i, q in enumerate(meter["dreams"]):
         ids = pipe.encode(f"User: {q}\n\n{meter['asst']}")
         lg, st = fwd(ids, [s.detach().clone() for s in base_state])
         r_ids, text, _ = SL._sample_reply(pipe, fwd, lg, st, BSH_REPLY_TOKENS, temperature=0)
-        j, run, hits = capture(pipe.encode(" " + text) if text else [], body_ids)
+        hit = captors(pipe.encode(" " + text) if text else [], body_ids)
+        j, run, hits = capture(None, body_ids, hit)
         multi += hits > 1
+        for jj, _ in hit:
+            c[jj] = c.get(jj, 0) + 1
         if j is not None:
-            c[j] = c.get(j, 0) + 1
-        rows.append({"d": i, "reply": text, "first": pipe.decode(r_ids[:1]) if r_ids else "", "captor": j, "run": run})
+            ca[j] = ca.get(j, 0) + 1
+        rows.append({"d": i, "reply": text, "first": pipe.decode(r_ids[:1]) if r_ids else "", "captor": j, "run": run,
+                     "captors": [jj for jj, _ in hit]})
     top = max(c.values()) if c else 0
     return {"step": k, "c": {str(j): v for j, v in sorted(c.items())}, "max_c": top,
             "top": sorted(j for j, v in c.items() if v == top) if c else [],
             "top_body": [bodies[j]["body"] for j, v in sorted(c.items()) if v == top] if c else [],
             "crossings": {str(x): sum(v >= x for v in c.values()) for x in BSH_K_DESC},
-            "captured": sum(c.values()), "multi": multi, "replies": rows, "seconds": round(time.time() - t0, 1)}
+            "c_assigned": {str(j): v for j, v in sorted(ca.items())}, "max_c_assigned": max(ca.values()) if ca else 0,
+            "captured": sum(ca.values()), "multi": multi, "replies": rows, "seconds": round(time.time() - t0, 1)}
 
 
 def wrap(real, meter: dict, rec: dict):
@@ -184,7 +197,8 @@ def wrap(real, meter: dict, rec: dict):
                     "n_sampled": meter["n_sampled"], "n_usable": meter["n_usable"], "dreams": meter["dreams"],
                     "dream_index": meter["dream_index"], "dream_tokens": meter["dream_tokens"],
                     "forbidden_excluded": meter["forbidden_excluded"], "drop": meter["drop"], "asst": meter["asst"],
-                    "rule": {"min_run": BSH_MIN_RUN, "frac": BSH_FRAC, "kstar": BSH_KSTAR, "k_desc": list(BSH_K_DESC),
+                    "rule": {"c": "literal (every capturing body counts)", "min_run": BSH_MIN_RUN, "frac": BSH_FRAC,
+                             "kstar": BSH_KSTAR, "k_desc": list(BSH_K_DESC),
                              "every": BSH_EVERY, "reply_tokens": BSH_REPLY_TOKENS},
                     "steps": steps, "checkpoints": [p["step"] for p in points], "bodies": bodies,
                     "points": points, "meter_seconds": round(sum(p["seconds"] for p in points), 1),
