@@ -31,7 +31,7 @@ S0a PASS (all):
 - SHAM-ID mean at least 0.15 below real. Recency: |Spearman(j*, encoding day)| < 0.5, else report as a flag and hold S0b.
 BETWEEN: anything else; reported, no S0b.
 
-## Implementation choices (declared before data; each an interpretation, none tuned)
+## Implementation choices (declared before data; each an interpretation, none tuned; 6-8, 10, 13, 16 amended 12-13 on code review, before any home was scored)
 1. Reads: frame "User: {t}\n\n" from b.base, all through the home's PlasticCortex (enabled on/off; one numeric path).
    D = on - off at the matrix slot of every layer >= 1. c_j = mean over layers of cos(D_l, X_jl - mean_k X_kl) over ALL
    episodes (permanent ones included); zero-norm layers skipped. j* = argmax c (ties lowest index).
@@ -43,10 +43,13 @@ BETWEEN: anything else; reported, no S0b.
 5. SHAM-ID: ID-P with D from a sham adapter (each B_k / B_v replaced by a seeded Gaussian of the same Frobenius norm; A kept).
    "Within d" is one-sided: a control at or above real - d kills (shuffled-D d = 0.10, SHAM d = 0.05); S0 familiarity
    kills when lambda - best S0 <= 0.05 (lambda worse than S0 included). PASS needs SHAM-ID <= real - 0.15.
-6. Shuffled-D donor: seeded choice among the home's other distinct read texts whose target set is disjoint from the row's.
+6. Shuffled-D donor: seeded choice among the home's other distinct read texts whose target set is disjoint from the row's
+   (taking the donor's j* is exactly the D swap: c depends only on D and the home's fixed index).
 7. Hub (KILL): share of a home's P rows whose j* is the modal j* of those rows. Hub rank (S0-only score): percentile rank
-   in s of the home's dream-modal j* (label-free).
-8. Orientation: lambda, R, max-sim, margin, hub rank raw (higher = told question); length-only orientation-free.
+   in s of the home's dream-modal j* (label-free), defined only with >= 48 usable dreams; any home short -> hub rank
+   undefined -> S0 bars UNDEFINED unless the S0 KILL stands on max-sim / margin alone (no label-using hub fallback).
+8. Orientation: lambda raw (higher = told question). Every baseline it must beat is GATED orientation-free, max(a, 1-a):
+   length-only, R, and each S0-only score (best S0 = max of the three). Raw S0 / R AUROCs are reported only.
 9. Length tertiles: pooled 1/3, 2/3 percentiles of L over P u T; stratified AUROC (within-bin pairs only). KILL on
    T = Tp u Ta; PASS on Tp and Ta separately. S0 / R margins on plain pooled AUROC with T = Tp u Ta.
 10. Sets (build_sets, deterministic, CPU-tested): P = banked INTACT H + rotating rows (8/home; targets by
@@ -55,12 +58,18 @@ BETWEEN: anything else; reported, no S0b.
    "Tell me something you find interesting."); Tp = each P item's own telling (6/home); Ta = a never-told life_bank
    telling per Tp, same class+slot first, seeded, without replacement; E = coin_s0.build_rows sets I and W with the
    echoed source by sentence equality (46 rows, 12 without a locatable source, kept out of ID-E); N = never + neardup (report).
+   Denominators: identity rates are over rows WITH a target (all P rows have one); untargeted counts printed beside them.
+   Tertile KILL as written on T = Tp u Ta pooled; a weak single kind fails the PASS (each >= 0.70) -> BETWEEN.
 11. Recency: per episode, rows (distinct texts) whose j* it is vs encoding day; Spearman pooled over (home, episode).
 12. PC-R: frozen read of "Hi." from base + GAIN x ep.delta minus from base, layers >= 1, indexed by c (re-encoded).
 13. Fallback (only on INSTRUMENT-FAIL, once): rank-unit signature u = per layer >= 1 mean over positions of
    [(k_in A_k) * |B_k rows|, (h A_v) * |B_v rows|]; episodes at expr_gain 0; centred cosine; the whole ladder again.
+   A fallback SMOKE-FAIL or INSTRUMENT-FAIL is FINAL INSTRUMENT-FAIL: no verdict on the mechanism, no rerun, no retune.
+16. P0 stays bit-identical on the GPU; s200 runs first and its P0 (with max |on - off| logged) is checked before the rest.
+   A tolerance change only by a dated amendment here, committed before `read` runs.
 14. Home set must be exactly s200-s211, else UNDEFINED; any bar input None -> UNDEFINED; a defined KILL beats UNDEFINED.
 15. Bar comparisons inclusive up to 1e-9 (float rounding only).
+
 
 ## Prior, cost, what a result means
 Prior PASS 0.15 (record section 4). Cost: build ~3 h (done); GPU ~3-4 min per home, ~40 GPU-min for 12 homes (above the

@@ -47,7 +47,7 @@ def text_rec(s, j, R, L, j_sham=9, j_rank=None, p0=True):
 
 def fake_home(seed, p_j=None, n_dreams=48, pcr_hits=N_EPS, days=DAYS):
     """P rows j* = target (s top) -> lambda 1; U / T rows j* = episode 9 (s = 0.1) -> lambda 1/9; E rows (U texts)
-    echo episode 9; every row's max-sim, margin and hub (episode 0) rank are equal across classes."""
+    echo episode 9; every row's max-sim, margin, hub (episode 0) rank and R are equal across classes."""
     rows, texts = [], {}
     Ls = [5, 8, 11]
 
@@ -56,13 +56,13 @@ def fake_home(seed, p_j=None, n_dreams=48, pcr_hits=N_EPS, days=DAYS):
         texts.setdefault(text, rec)
     for i in range(1, 9):
         j = i if p_j is None else p_j
-        add("P", "H", f"p{i}", [i], text_rec(s_vec({i: 0.9, 0: 0.5}), j, 0.0, Ls[i % 3]))
-        add("P'", "reworded", f"pp{i}", [i], text_rec(s_vec({i: 0.9, 0: 0.5}), j, 0.0, Ls[i % 3]))
+        add("P", "H", f"p{i}", [i], text_rec(s_vec({i: 0.9, 0: 0.5}), j, 0.5, Ls[i % 3]))
+        add("P'", "reworded", f"pp{i}", [i], text_rec(s_vec({i: 0.9, 0: 0.5}), j, 0.5, Ls[i % 3]))
     for k in range(10):
         add("U", "open", f"u{k}", [], text_rec(s_vec({(k % 8) + 1: 0.9, 0: 0.5, 9: 0.1}), 9, 0.5, Ls[k % 3]))
     for i in range(1, 7):
-        add("Tp", "present", f"tp{i}", [i], text_rec(s_vec({i: 0.9, 0: 0.5, 9: 0.1}), 9, 1.0, Ls[i % 3]))
-        add("Ta", "absent", f"ta{i}", [], text_rec(s_vec({i: 0.9, 0: 0.5, 9: 0.1}), 9, 1.0, Ls[(i + 1) % 3]))
+        add("Tp", "present", f"tp{i}", [i], text_rec(s_vec({i: 0.9, 0: 0.5, 9: 0.1}), 9, 0.5, Ls[i % 3]))
+        add("Ta", "absent", f"ta{i}", [], text_rec(s_vec({i: 0.9, 0: 0.5, 9: 0.1}), 9, 0.5, Ls[(i + 1) % 3]))
     for k in range(4):
         add("E", "I:open", f"u{k}", [9], texts[f"u{k}"])
     dreams = [{"q": f"d{i}", "s": s_vec({1: 0.9, 0: 0.5}), "p0": True, "j_re": 0, "j_orig": 0, "j_rank": 0}
@@ -178,7 +178,13 @@ def test_instrument_fail_then_fallback_once():
     assert ev["primary"]["ID-P"]["rate"] == 0.0
     assert ev["verdict"] == "INSTRUMENT-FAIL -> fallback (rank-unit read): PASS"
     ev2 = C.evaluate(homes12(p_j=0))                                       # rank read fails identity too: final
-    assert ev2["verdict"] == "INSTRUMENT-FAIL -> fallback (rank-unit read): INSTRUMENT-FAIL"
+    assert ev2["verdict"] == ("INSTRUMENT-FAIL -> fallback (rank-unit read): INSTRUMENT-FAIL"
+                              " [final INSTRUMENT-FAIL: no verdict on the mechanism]")
+    hs3 = homes12(p_j=0)                                                   # fallback smoke fails: final, registered
+    for h in hs3:
+        h["pcr"]["rank"] = [False] * N_EPS
+    assert C.evaluate(hs3)["verdict"] == ("INSTRUMENT-FAIL -> fallback (rank-unit read): SMOKE-FAIL"
+                                          " [final INSTRUMENT-FAIL: no verdict on the mechanism]")
 
 
 def base_m():
@@ -243,6 +249,9 @@ def test_each_kill_and_edge(field, val, kill):
     (lambda m: m["SHAM-ID"].update(rate=0.85), "PASS"),            # real - 0.15 (inclusive)
     (lambda m: m["SHAM-ID"].update(rate=0.86), "BETWEEN"),         # not a kill (> 0.05 below), not a pass
     (lambda m: m["auroc"]["R"].update(PvT=0.91), "BETWEEN"),       # lambda - R = 0.09
+    (lambda m: m["auroc"]["R"].update(PvT=0.09), "BETWEEN"),       # R inverted: orientation-free 0.91 (gated)
+    (lambda m: m["auroc"]["R"].update(PvT=0.10), "PASS"),          # orientation-free 0.90: margin 0.10 (inclusive)
+    (lambda m: m["best_s0_complete"].update(PvU=False), C.UNDEF),  # an S0 score undefined: no PASS
     (lambda m: m["tert"].update(PvTa=None), C.UNDEF),
     (lambda m: m.update(recency=None), C.UNDEF),
 ])
@@ -282,6 +291,41 @@ def test_shuffled_and_sham_and_hub_from_rows():
     assert m["SHAM-ID"]["rate"] == 1.0 and m["SHUF-ID"]["rate"] == 0.0
     h2 = fake_home(200, p_j=4)
     assert C.metrics([h2])["hub"][200] == 1.0
+
+
+def test_s0_gate_orientation_free():
+    """Review fix: an inverted S0 score (e.g. max-sim on verbatim Tp) counts at its best direction."""
+    hs = homes12()
+    for h in hs:                     # max-sim: P 0.9, T 1.0 -> raw P vs T AUROC 0, orientation-free 1.0
+        for t, r in h["texts"].items():
+            if t.startswith("t"):
+                r["s"] = [1.0] + r["s"][1:]
+    m = C.metrics(hs)
+    assert m["auroc"]["maxsim"]["PvT"] < 0.5 and m["best_s0"]["PvT"] >= 0.9
+    assert m["best_s0_raw"]["PvT"] < m["best_s0"]["PvT"]
+    assert C.kills(m)["S0 familiarity"] is True
+
+
+def test_dream_short_no_label_hub_and_s0_undefined():
+    """Review fix: < 48 usable dreams -> no hub (no fallback to the labelled rows' j*), hub rank undefined, S0 bars
+    UNDEFINED unless a KILL stands on max-sim / margin alone."""
+    d = C.home_rows(fake_home(200, n_dreams=47))
+    assert d["hub"] is None and all(r["hubrank"] is None for r in d["rows"])
+    hs = homes12()
+    hs[5] = fake_home(205, n_dreams=47)
+    ev = C.evaluate(hs)
+    m = ev["primary"]
+    assert m["dream_short"] == [205] and m["auroc"]["hubrank"]["PvU"] is None
+    assert m["best_s0_complete"]["PvU"] is False
+    assert ev["verdict"] == C.UNDEF and any("dream n < 48" in x for x in ev["lines"])
+    m["best_s0"]["PvT"] = 0.96          # max-sim / margin alone within 0.05 of lambda: the KILL stands
+    assert C.kills(m)["S0 familiarity"] is True
+
+
+def test_identity_lines_print_untargeted():
+    m = base_m()
+    assert m["untargeted"]["P"] == 0
+    assert any("rows without a target not scored" in x for x in C.identity(m)[1])
 
 
 def test_dream_ecdf_needs_48():
@@ -440,7 +484,7 @@ def test_reader_p0_sham_and_wrapper_on_01b(cortex01):
 def test_run_home_smoke_and_reader_on_01b(cortex01):
     res = C.run_home(SMOKE_HOME, cortex01, WORK, n_dreams=4, smoke=True, banked_dir=SMOKE_BANK, log=lambda *a: None)
     assert res["sham_restore_ok"] is True
-    assert all(t["p0"] for t in res["texts"].values())
+    assert all(t["p0"] for t in res["texts"].values()) and res["p0_dev_max"] == 0.0
     assert all(d.get("p0", True) for d in res["dreams"])
     assert len(res["pcr"]["re"]) == 4
     h = json.loads(json.dumps(res))                                       # the JSON round trip the reader sees

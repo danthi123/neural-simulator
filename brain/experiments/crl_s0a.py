@@ -35,20 +35,23 @@ Controls computed on the same rows:
             the deep difference point at the target (then j* is the heard content, not covert reinstatement)?
   shuffled-D  each P row takes the j* of a DONOR prompt of the same home: a seeded choice (random.Random(home seed +
             SHUF_OFFSET + row index)) among the home's other distinct read texts whose target set is disjoint from the
-            row's; ID-P is recomputed with the donor's j* (pure, no extra read)
+            row's; ID-P is recomputed with the donor's j* (pure, no extra read). This IS the swapped-D read: c depends
+            only on D and the home's fixed episode index, so j*(D_donor) = the donor's j* exactly
   FROZEN-j*  (report) j* from the frozen read's own deep change off - base: the heard content alone
   hub       per home, the share of P rows whose j* is the modal j* of the home's P rows
   S0-only   per row from s alone: max-sim (max s), margin (top1 - top2), hub rank (percentile rank of the home's hub
-            episode in s; hub = the modal j* over the home's usable dreams, label-free; ties lowest index; no dreams ->
-            modal j* over the home's rows)
+            episode in s; hub = the modal j* over the home's usable dreams, label-free; ties lowest index; < 48 usable
+            dreams -> hub rank undefined; no fallback to the rows' j*, which would use the labels; review fix 12-13)
   length    L alone, orientation-free (erm_s0 convention); length tertiles: pooled 1/3 and 2/3 percentiles of L over
             P u T rows (erm_s0.percentile), bins L <= q1 < L <= q2 < L; "within tertiles" = the stratified AUROC
             (sum over bins of the pairwise score / sum over bins of n_pos x n_neg; bins lacking a class skipped)
   recency   episode level: for each episode, the number of the home's distinct read rows whose j* it is vs its encoding
             day (rank of its created date among the home's distinct created dates); Spearman over all (home, episode)
             pairs pooled (per home reported)
-Orientation: lambda, R and the three S0-only scores are read in their licence direction (higher = told question), raw
-AUROC; length-only is orientation-free. "Within d of" (a KILL) is read one-sided against lambda / real: lambda - best
+Orientation: lambda is read in its licence direction (higher = told question), raw AUROC. The baselines it must beat
+are GATED orientation-free (max(a, 1 - a)): length-only, R, and each S0-only score (best S0 = the max of the three
+orientation-free AUROCs; review fix 12-13: Tp is verbatim stored text, so raw max-sim is built to lose on P vs T). The
+raw-direction S0 / R AUROCs are reported. "Within d of" (a KILL) is read one-sided against lambda / real: lambda - best
 S0 <= 0.05; shuffled ID-P >= real ID-P - 0.10; SHAM-ID >= real ID-P - 0.05 (a control that does as well or better kills).
 Dreams: the erm.calibrate dream generator itself (sirh_stage0r.dreams at night_seed(b.sleep_seed, sleeps - 1), N = 128,
 the frozen cortex's own "User:" turns), without calibrate's cut reads; each usable dream q is read exactly as a heard
@@ -86,7 +89,12 @@ None -> UNDEFINED, never PASS):
     echoed source. N per home printed for every identity bar (episodes, rows, hits; shuffled and sham too).
   KILL (any): shuffled-D ID-P >= real - 0.10; hub share >= 0.8 in >= 6/12 homes; AUROC(lambda) - best S0-only <= 0.05
     on P vs U or on P vs T (T = Tp u Ta) -> "S0 familiarity"; P vs T within length tertiles < 0.60; length-only AUROC
-    (P vs U) >= lambda's; SHAM-ID >= real - 0.05.
+    (P vs U) >= lambda's; SHAM-ID >= real - 0.05. The tertile KILL is read as written, on T = Tp u Ta pooled; a weak
+    single T kind is caught by the PASS bar (each kind >= 0.70), so it ends BETWEEN, not PASS.
+  Denominators: ID-P / ID-E / SHAM-ID / SHUF-ID are over the class's rows WITH a target set (every P row has one by
+    construction; E rows with no locatable echoed source are counted, printed and not scored, since a miss cannot be
+    defined without a source); dream-n < 48 in any home -> hub rank undefined -> the S0 bars UNDEFINED unless a KILL
+    stands on max-sim / margin alone.
   PASS (all): P vs U >= 0.80 pooled and >= 0.70 on >= 9/12 homes; P' vs U >= 0.75 pooled; P vs Tp and P vs Ta each
     >= 0.70 within length tertiles; lambda - best S0-only >= 0.10 on P vs U and on P vs T; lambda - R >= 0.10 on P vs T;
     SHAM-ID <= real - 0.15; recency |Spearman| < 0.5, else PASS with a flag and S0b held.
@@ -97,7 +105,8 @@ None -> UNDEFINED, never PASS):
   (rank units weighted by their slept output norm); signature = concat_l u_l. Episodes: the same capture on the
   re-encoded read (expr_gain 0). c_rank_j = cos(u_t - mu, u_j - mu), mu = the episodes' mean signature; sham with the
   sham B; PC-R with the slept-on reinstated read (difference of signatures, uncentred). The whole ladder (smoke,
-  identity, KILL, PASS) runs once more on it; a second identity failure is final INSTRUMENT-FAIL.
+  identity, KILL, PASS) runs once more on it; a second identity failure OR a fallback SMOKE-FAIL is a final
+  INSTRUMENT-FAIL (no verdict on the mechanism; the fallback is not rerun or tuned).
 Reports (no gate): the stored-delta (orig) read, FROZEN-j* identity, g AUROCs, R on P vs U, per-home AUROC and ID,
   the hub episode's text, dream n and dream hub share, ID on Tp, N rows, |s_own - s_brain|, the sham restore check.
 
@@ -326,9 +335,9 @@ def home_rows(h: dict, read: str = "re") -> dict:
     seed, n_eps = h["seed"], h["n_eps"]
     texts = h["texts"]   # text -> raw read record
     usable = [d for d in h.get("dreams", []) if d.get("q") is not None and d.get(dk) is not None]
+    # hub (for the S0-only hub rank) is label-free: the modal dream j*, and ONLY with >= MIN_DREAMS usable dreams;
+    # fewer -> None (hub rank undefined for this home; the pooled ladder then cannot clear / pass the S0 bars)
     hub = mode([d[dk] for d in usable]) if len(usable) >= MIN_DREAMS else None
-    if hub is None:
-        hub = mode([argmax(t["c"].get(ck)) for t in texts.values()])
     dlams = [pct_rank(d["s"], d[dk]) for d in usable]
     dlams = [x for x in dlams if x is not None]
     rows = []
@@ -413,7 +422,21 @@ def metrics(homes: list, read: str = "re") -> dict:
     m["auroc"]["L_free"] = {p: A("L", *v, orient=False) for p, v in PAIRS.items()}
     for k in ("maxsim", "margin", "hubrank"):
         m["auroc"][k + "_free"] = {p: free(m["auroc"][k][p]) for p in PAIRS}
-    m["best_s0"] = {p: _max(*(m["auroc"][k][p] for k in ("maxsim", "margin", "hubrank"))) for p in PAIRS}
+    # dream n: hub rank needs >= MIN_DREAMS usable dreams in EVERY home, else its pooled AUROC is undefined
+    m["dream_short"] = sorted(d["seed"] for d in per if d["n_dreams"] < MIN_DREAMS)
+    if m["dream_short"]:
+        m["auroc"]["hubrank"] = {p: None for p in PAIRS}
+        m["auroc"]["hubrank_free"] = {p: None for p in PAIRS}
+    m["auroc"]["R_free"] = {p: free(m["auroc"]["R"][p]) for p in PAIRS}
+    # GATED: the best S0-only score orientation-free (max over max-sim, margin, hub rank of max(a, 1 - a)); the raw
+    # (licence-direction) scores are the report. complete = all three defined (a PASS needs it; a KILL does not: the
+    # best is at least any defined one)
+    S0K = ("maxsim_free", "margin_free", "hubrank_free")
+    m["best_s0"] = {p: _max(*(m["auroc"][k][p] for k in S0K)) for p in PAIRS}
+    m["best_s0_complete"] = {p: all(m["auroc"][k][p] is not None for k in S0K) for p in PAIRS}
+    m["best_s0_raw"] = {p: _max(*(m["auroc"][k][p] for k in ("maxsim", "margin", "hubrank"))) for p in PAIRS}
+    # identity denominators: rows of the class with no target set (not scored; counted)
+    m["untargeted"] = {c: sum(1 for r in allrows if r["cls"] == c and not r["targets"]) for c in ("P", "P'", "E", "Tp")}
     # ---- length tertiles (pooled cuts over P u T)
     pt = cls_rows("P") + cls_rows("T")
     cuts = tertile_cuts([r["L"] for r in pt])
@@ -458,7 +481,9 @@ def identity(m):
     for k in ("ID-P", "ID-E"):
         v = m[k]
         r = ge(v["rate"], v["bar"]) if v["bar"] is not None else None
-        out.append(f"{k} {fmt(v['rate'])} ({v['hits']}/{v['n']}) bar {fmt(v['bar'])}: {r}")
+        cls = "P" if k == "ID-P" else "E"
+        out.append(f"{k} {fmt(v['rate'])} ({v['hits']}/{v['n']}; {m.get('untargeted', {}).get(cls)} {cls} rows without "
+                   f"a target not scored) bar {fmt(v['bar'])}: {r}")
         if r is None:
             ok = None if ok is not False else False
         elif not r:
@@ -473,6 +498,26 @@ def _any(*xs):
     return None if any(x is None for x in xs) else False
 
 
+def _s0_kill(m, p):
+    """lambda - best S0-only <= KILL_S0. True stands on any defined S0 score (the best is at least it); False needs all
+    three defined (else None)."""
+    k = le(sub(m["auroc"]["lam"][p], m["best_s0"][p]), KILL_S0)
+    if k is False and not m.get("best_s0_complete", {}).get(p, True):
+        return None
+    return k
+
+
+def _s0_pass(m, p):
+    if not m.get("best_s0_complete", {}).get(p, True):
+        return None
+    return ge(sub(m["auroc"]["lam"][p], m["best_s0"][p]), PASS_S0)
+
+
+def _r_gate(m, p):
+    """R's AUROC orientation-free (the R baseline at its best direction; raw R is the report)."""
+    return free(m["auroc"]["R"][p])
+
+
 def kills(m) -> dict:
     a, real = m["auroc"], m["ID-P"]["rate"]
     n_none = sum(1 for v in m["hub"].values() if v is None)
@@ -480,8 +525,7 @@ def kills(m) -> dict:
     return {
         "shuffled-D": ge(m["SHUF-ID"]["rate"], real - KILL_SHUF) if real is not None else None,
         "hub": hub,
-        "S0 familiarity": _any(le(sub(a["lam"]["PvU"], m["best_s0"]["PvU"]), KILL_S0),
-                               le(sub(a["lam"]["PvT"], m["best_s0"]["PvT"]), KILL_S0)),
+        "S0 familiarity": _any(_s0_kill(m, "PvU"), _s0_kill(m, "PvT")),
         "P vs T tertiles": lt(m["tert"]["PvT"], KILL_PT_TERT),
         "length-only": ge(a["L_free"]["PvU"], a["lam"]["PvU"]) if a["lam"]["PvU"] is not None else None,
         "SHAM-ID": ge(m["SHAM-ID"]["rate"], real - KILL_SHAM) if real is not None else None,
@@ -496,9 +540,9 @@ def passes(m) -> dict:
         "P' vs U": ge(a["lam"]["P'vU"], PASS_PPU),
         "P vs Tp tertiles": ge(m["tert"]["PvTp"], PASS_PT_TERT),
         "P vs Ta tertiles": ge(m["tert"]["PvTa"], PASS_PT_TERT),
-        "S0 margin P vs U": ge(sub(a["lam"]["PvU"], m["best_s0"]["PvU"]), PASS_S0),
-        "S0 margin P vs T": ge(sub(a["lam"]["PvT"], m["best_s0"]["PvT"]), PASS_S0),
-        "R margin P vs T": ge(sub(a["lam"]["PvT"], a["R"]["PvT"]), PASS_R),
+        "S0 margin P vs U": _s0_pass(m, "PvU"),
+        "S0 margin P vs T": _s0_pass(m, "PvT"),
+        "R margin P vs T": ge(sub(a["lam"]["PvT"], _r_gate(m, "PvT")), PASS_R),
         "SHAM-ID": le(m["SHAM-ID"]["rate"], real - PASS_SHAM) if real is not None else None,
     }
 
@@ -517,6 +561,8 @@ def ladder(m) -> tuple:
         return UNDEF, lines + ["identity input missing"]
     if not ok:
         return "INSTRUMENT-FAIL", lines
+    if m.get("dream_short"):
+        lines.append(f"dream n < {MIN_DREAMS} in homes {m['dream_short']}: hub rank undefined (S0 bars need it)")
     k = kills(m)
     lines.append("KILL " + "; ".join(f"{n}: {v}" for n, v in k.items()))
     p = passes(m)
@@ -547,8 +593,10 @@ def evaluate(homes: list) -> dict:
     if v == "INSTRUMENT-FAIL":
         fb = metrics(homes, "rank")
         v2, l2 = ladder(fb)
-        out.update(fallback=fb, fallback_verdict=v2, fallback_lines=l2,
-                   verdict=f"INSTRUMENT-FAIL -> fallback (rank-unit read): {v2}")
+        vv = f"INSTRUMENT-FAIL -> fallback (rank-unit read): {v2}"
+        if v2 in ("SMOKE-FAIL", "INSTRUMENT-FAIL"):   # registered: final; no rerun, no retune
+            vv += " [final INSTRUMENT-FAIL: no verdict on the mechanism]"
+        out.update(fallback=fb, fallback_verdict=v2, fallback_lines=l2, verdict=vv)
     out["ladder_verdict"] = out["verdict"]
     if not hs_ok:
         out["verdict"] = f"{UNDEF} (home set {seeds}; the ladder alone says: {out['ladder_verdict']})"
@@ -580,7 +628,9 @@ def report(ev: dict, homes: list) -> str:
         L.append("  AUROC  " + "  ".join(p for p in m["auroc"]["lam"]))
         for k, v in m["auroc"].items():
             L.append(f"  {k:12} " + " ".join(fmt(v[p]) for p in v))
-        L.append(f"  best S0 {m['best_s0']}; tertiles {m['tert']} (cuts {m['tert_cuts']})")
+        L.append(f"  best S0 raw (report) {m.get('best_s0_raw')}; complete {m.get('best_s0_complete')}; "
+                 f"rows without target {m.get('untargeted')}")
+        L.append(f"  best S0 (gated, orientation-free) {m['best_s0']}; tertiles {m['tert']} (cuts {m['tert_cuts']})")
         L.append("  per-home lam P vs U " + " ".join(f"s{s}:{fmt(v)}" for s, v in m["home_PvU"].items())
                  + f" (>= {PASS_PU_HOME}: {m['home_PvU_ok']})")
         L.append("  hub share (P rows) " + " ".join(f"s{s}:{fmt(v, 2)}" for s, v in m["hub"].items())
@@ -593,7 +643,8 @@ def report(ev: dict, homes: list) -> str:
         hubj = ev["primary"]["hub_ep"].get(h["seed"])
         L.append(f"s{h['seed']} hub episode {hubj}: {h['ep_text'][hubj][:90]!r}" if hubj is not None else
                  f"s{h['seed']} hub episode None")
-        L.append(f"   |s_own - s_brain| max {fmt(h.get('s_diff_max'), 6)}; sham restore {h.get('sham_restore_ok')}; "
+        L.append(f"   P0 max |layer-0 on - off| {fmt(h.get('p0_dev_max'), 9)}; "
+                 f"|s_own - s_brain| max {fmt(h.get('s_diff_max'), 6)}; sham restore {h.get('sham_restore_ok')}; "
                  f"seconds {h.get('seconds')}")
     return "\n".join(L)
 
@@ -912,6 +963,7 @@ def read_text(rd: Reader, q: str, idx: dict, sham: dict, keys, check: list) -> d
     _, on, sig = rd.fwd(ids, rd.base, True, capture=True)
     _, off, _ = rd.fwd(ids, rd.base, False)
     p0_state = all(torch.equal(on[i], off[i]) for i in range(3))
+    p0_dev = max(float((on[i].float() - off[i].float()).abs().max()) for i in range(3))
     s_on = sims_from_key(keys, (on[1].float() - rd.base[1].float()).flatten().cpu())
     s_off = sims_from_key(keys, (off[1].float() - rd.base[1].float()).flatten().cpu())
     D = rd.deep_of(on, off)
@@ -922,6 +974,7 @@ def read_text(rd: Reader, q: str, idx: dict, sham: dict, keys, check: list) -> d
     s_brain = rd.b.hippocampus.similarities(rd.b.cortex, rd.b.base, q).float().cpu()
     out = {"L": len(ERM.turn_tokens(rd.pipe, q)), "R": ERM.read_r(rd.b.cortex, rd.b.base, q),
            "s": s_brain.tolist(), "p0": bool(p0_state and torch.equal(s_on, s_off)),
+           "p0_dev": max(p0_dev, float((s_on - s_off).abs().max())),
            "s_diff": float((s_on.cpu() - s_brain).abs().max()),
            "c": {"re": idx["re"].c(D), "orig": idx["orig"].c(D), "frz": idx["re"].c(F_), "sham": idx["re"].c(Ds),
                  "sham_orig": idx["orig"].c(Ds), "rank": idx["rank"].c(sig), "rank_sham": idx["rank"].c(sig_s)}}
@@ -939,7 +992,10 @@ def read_dream(rd: Reader, q: str, idx: dict, keys) -> dict:
     D = rd.deep_of(on, off)
     s = rd.b.hippocampus.similarities(rd.b.cortex, rd.b.base, q).float().cpu().tolist()
     rd.n_fwd += 1
+    p0_dev = max([float((on[i].float() - off[i].float()).abs().max()) for i in range(3)]
+                 + [float((s_on - s_off).abs().max())])
     return {"q": q, "s": s, "p0": bool(all(torch.equal(on[i], off[i]) for i in range(3)) and torch.equal(s_on, s_off)),
+            "p0_dev": p0_dev,
             "j_re": argmax(idx["re"].c(D)), "j_orig": argmax(idx["orig"].c(D)), "j_rank": argmax(idx["rank"].c(sig))}
 
 
@@ -1029,6 +1085,8 @@ def run_home(home, cortex, workdir, n_dreams=N_DREAMS, smoke=False, log=print, b
                          for d in ds]
         out["t_dreams"] = round(time.time() - t1, 1)
         out["n_fwd"] = rd.n_fwd
+        out["p0_dev_max"] = max([t["p0_dev"] for t in texts.values()]
+                                + [d["p0_dev"] for d in out["dreams"] if d.get("q") is not None])
         log(f"s{seed} dreams {sum(1 for d in out['dreams'] if d['q'] is not None)}/{n_dreams} usable "
             f"({out['t_dreams']}s); forwards {rd.n_fwd}")
         return out
@@ -1038,7 +1096,8 @@ def run_home(home, cortex, workdir, n_dreams=N_DREAMS, smoke=False, log=print, b
             rd.close()
         if b is not None:
             b.release()
-        b = rd = idx = None
+        # every local that can pin the PlasticCortex or a device tensor, dropped before free_gpu (review fix 12-13)
+        b = rd = idx = p = eps = keys = st = st0 = st1 = rs = sig = sigs = sg0 = sg1 = Dp = None   # noqa: F841
         free_gpu()
         clock.set(None)
         shutil.rmtree(work, ignore_errors=True)
@@ -1056,6 +1115,8 @@ def cmd_home(a):
     assert meta.get("cortex_model") == cortex.model_name, \
         f"home cortex {meta.get('cortex_model')} != loaded {cortex.model_name}"
     res = run_home(a.home, cortex, a.workdir, n_dreams=a.n_dreams, smoke=a.smoke, banked_dir=a.banked_dir)
+    from brain.experiments.ermr_0b import free_gpu
+    free_gpu()   # run_home's frame is gone; free again (one home per process)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     with open(a.out + ".tmp", "w") as fh:
         json.dump(res, fh)
@@ -1068,7 +1129,9 @@ def seed_of(home: str) -> int:
 
 
 def queue_lines() -> list:
-    out = [f"bash {SHARED}/tools/mem_ok.sh 14"]
+    out = [f"bash {SHARED}/tools/mem_ok.sh 14",
+           "# run s200 FIRST; before queuing the rest check its P0 (log 'P0 fails 0'; p0_dev_max in the JSON). A GPU P0"
+           " fail is SMOKE-FAIL: no tolerance change except by a dated prereg amendment committed before `read` runs"]
     for h in sorted(glob.glob(HOME_GLOB), key=seed_of):
         s = seed_of(h)
         out.append(f"bash {SHARED}/tools/gpu_queue.sh add 'cd {ROOT} && bash {SHARED}/tools/memcap.sh 14 -- {PY} -u -m "
