@@ -2,8 +2,9 @@
 # Record: brain/research/2026-12-13-erm-r-plumbing-0b-prereg.md (Step 0b ladder)
 # Expected-fail: none (pure scoring and the registered ladder of brain/experiments/ermr_0b.py on synthetic rows)
 """The erm_r Step 0b reader: the per-battery counts (CEX frozen matcher, fox told name, content by a mark function, new
-empty replies, invented never answers), the control counts, the lift match and every branch of the ladder (home set ->
-VOID -> UNDEFINED -> PASS-0b all -> KILL-0b any -> between) with the 6- and 12-home margins and the bar edges."""
+empty replies, invented never answers), the control counts (prereg Amendment A1: C1-C4), the lift match and every
+branch of the ladder (home set -> VOID -> definite KILL -> UNDEFINED -> PASS-0b all -> KILL-0b any -> between) with the
+6- and 12-home margins and the bar edges."""
 import json
 
 import pytest
@@ -96,11 +97,16 @@ def _m(content, intr, fox=False, new_empty=0, inv=3):
             "ci": content - intr}
 
 
-def home(seed, ctrl=(20, 20), **arms):
+CAL_OK = {"lengths": 30, "max_abs_diff": 3e-6, "night_seed": 5, "night_seed_ok": True}
+
+
+def home(seed, ctrl=(20, 20, 20), calib=CAL_OK, **arms):
     base = {"INTACT": _m(6, 3), "A0": _m(2, 0), "erm_r": _m(6, 0), "shuf": _m(5, 2), "damp:0.25": _m(3, 0),
             "damp:0.5": _m(4, 1), "damp:0.75": _m(5, 2), "lift": _m(4, 1), "damp:1.0": _m(6, 3), "damp:0.0": _m(2, 0)}
     base.update(arms)
-    return {"seed": seed, "arms": base, "ctrl_intact": ctrl[0], "ctrl_a0": ctrl[1], "n_rows": 20, "a0_open": (7, 7)}
+    return {"seed": seed, "arms": base, "ctrl_intact": ctrl[0], "ctrl_a0": ctrl[1], "ctrl_ref": ctrl[2], "n_rows": 20,
+            "a0_open": (7, 7), "d1_banked": 20, "d0_banked_a0": 11, "calib": calib, "calib_ok": R.calib_ok(calib),
+            "stopped": None}
 
 
 def six(**kw):
@@ -124,6 +130,35 @@ def test_void_first_even_when_a_kill_fires():
     per = six()
     per[0]["ctrl_a0"] = None
     assert R.ladder(per)[0] == "VOID"
+    per = six()
+    per[4]["ctrl_ref"] = 17                         # C3: on-device unset vs banked INTACT
+    v, lines = R.ladder(per)
+    assert v == "VOID" and "s204" in lines[-1]
+    for bad in (None, {**CAL_OK, "max_abs_diff": 2e-4}, {**CAL_OK, "night_seed_ok": False}, {**CAL_OK, "lengths": 0},
+                {**CAL_OK, "max_abs_diff": None}):
+        per = six()
+        per[1]["calib"], per[1]["calib_ok"] = bad, R.calib_ok(bad)
+        v, lines = R.ladder(per)
+        assert v == "VOID" and "s201" in lines[-1], bad
+    assert R.calib_ok({**CAL_OK, "max_abs_diff": 1e-4})
+    per = six()                                     # 18/20 is the edge that passes
+    per[0]["ctrl_intact"] = per[0]["ctrl_a0"] = per[0]["ctrl_ref"] = 18
+    assert R.ladder(per)[0] == "PASS-0b"
+
+
+def test_a_definite_kill_is_not_hidden_by_undefined():
+    per = six(INTACT=_m(2, 3), erm_r=_m(6, 3))      # K undefined (INTACT content == A0) but K1 fires: 18 > 10.8
+    v, lines = R.ladder(per)
+    assert v == "KILL-0b" and "K1" in lines[-1] and "K" in lines[-1].split("undefined inputs:")[1]
+    per = six(**{"damp:0.75": _m(6, 0)})            # a frontier arm missing; another is within 1 of erm_r (36 vs 36)
+    for p in per:
+        del p["arms"]["damp:0.25"]
+    v, lines = R.ladder(per)
+    assert v == "KILL-0b" and "K3" in lines[-1] and "best frontier" in lines[-1]
+    per = six()                                     # shuf missing, no definite kill: UNDEFINED
+    del per[0]["arms"]["shuf"]
+    v, lines = R.ladder(per)
+    assert v == R.UNDEF and any(x.startswith("K4 undef") for x in lines)
 
 
 @pytest.mark.parametrize("seeds", [R.SEEDS6[:5], R.SEEDS6[:5] + (206,), R.SEEDS12[:11], R.SEEDS6 + R.SEEDS6[:1]])
@@ -246,18 +281,36 @@ def test_missing_arm_undefined():
 def _file(seed, smoke=False):
     intact, a0 = battery(echo_opens=3, content=6, invented=3), battery(content=2, invented=3)
     arms = {a: {"rows": battery(content=6, invented=3)} for a in R.ARMS}
+    arms["unset"] = {"rows": [dict(r) for r in intact]}
     arms["damp:1.0"] = {"rows": [dict(r) for r in intact]}
+    arms["damp:1.0"]["rows"][19]["brain"] = "changed"
     arms["damp:0.0"] = {"rows": [dict(r) for r in a0]}
     arms["damp:0.0"]["rows"][0]["brain"] = "changed"
+    arms["damp:0.0"]["rows"][12]["brain"] = "changed"
+    arms["off@site"] = {"rows": [dict(r) for r in arms["damp:0.0"]["rows"]]}
+    arms["off@site"]["rows"][12]["brain"] = "other"
     return {"seed": seed, "smoke": smoke, "material": MAT, "banked_rows": {"INTACT": intact, "A0": a0}, "arms": arms,
-            "split": "dev"}
+            "split": "dev", "calib_vs_erm_s0": CAL_OK}
 
 
 def test_home_metrics_controls_and_counts():
     p = R.home_metrics(_file(200), mark=mark, invented=invented)
-    assert p["ctrl_intact"] == 20 and p["ctrl_a0"] == 19 and p["a0_open"] == (6, 7)
+    assert p["ctrl_intact"] == 19 and p["ctrl_a0"] == 19 and p["ctrl_ref"] == 20 and p["calib_ok"]
+    assert p["d1_banked"] == 19 and p["d0_banked_a0"] == 18 and p["a0_open"] == (6, 7)
     assert p["arms"]["INTACT"]["intrusions"] == 3 and p["arms"]["A0"]["intrusions"] == 0
     assert p["arms"]["erm_r"]["content"] == 6
+    h = _file(201)                                   # a home stopped early: controls missing -> VOID
+    h["arms"] = {k: v for k, v in h["arms"].items() if k in ("unset", "damp:1.0")}
+    h["stopped"] = "controls"
+    p = R.home_metrics(h, mark=mark, invented=invented)
+    assert p["ctrl_a0"] is None and not R.controls_ok(p) and p["stopped"] == "controls"
+
+
+def test_arm_modes_and_order():
+    assert R.ARMS[:4] == R.CONTROLS and R.ARMS.index("erm_r") < R.ARMS.index("shuf") < R.ARMS.index("lift")
+    assert R.arm_mode("unset") is None and R.arm_mode("off@site") is None
+    assert R.arm_mode("lift", 0.35) == "damp:0.35" and R.arm_mode("damp:0.5") == "damp:0.5"
+    assert set(R.FRONTIER) <= set(R.TESTED) and not set(R.CONTROLS) & set(R.FRONTIER)
 
 
 def test_cmd_read_skips_smoke(tmp_path, monkeypatch, capsys):

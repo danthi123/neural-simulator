@@ -9,19 +9,25 @@ no recall patch), with the switch passed in the Brain kwargs. The banked home is
 blurt_s0 / erm_s0 home-copy path) and never opened; the copy is calibrated once (erm_r: the night's 128 dreamed "User:"
 turns, brain/erm.py) and every arm's probe copy carries that erm_calib.pt.
 
-Arms (in this order): erm_r; shuf (erm_r's own per-turn gains of this home's battery, permuted by the Brain's own
-generator); damp:0.25 / 0.5 / 0.75 (the dose frontier); damp:1.0 and damp:0.0 (controls); lift (the lift-matched damp:
-the constant g on the 0.05 grid whose mean per-reply slept logit lift on erm_r's own replies is nearest erm_r's own,
-ties to the lower g). INTACT and A0 come from the banked rows (brain/experiments/results/bstar_reply/rr_s*.json).
+Arms (in this order): the controls unset (expression_mode not passed), damp:1.0, damp:0.0 and off@site (unset, with
+the PlasticCortex forward at enabled=False for exactly the damp window: the turn's read through its last reply draft);
+then erm_r; shuf (erm_r's own per-turn gains of this home's battery, permuted by the Brain's own generator);
+damp:0.25 / 0.5 / 0.75 (the dose frontier); lift (the lift-matched damp: the constant g on the 0.05 grid whose mean
+per-reply slept logit lift on erm_r's own replies is nearest erm_r's own, ties to the lower g). INTACT and A0 for the
+bars come from the banked rows (brain/experiments/results/bstar_reply/rr_s*.json). A home whose calibration check or
+controls fail stops there (its file says why; the reader VOIDs it).
 
-Per-reply slept logit lift (declared): the reply as generated (re-encoded), teacher-forced after the turn's own reply
-prompt from the turn's pre-read state (recall reinstated): mean over its tokens of log p(token | slept terms at gain g)
-- log p(token | g = 0), raw logits (no sampler penalties). erm_r: every grid g in 0, 0.05, ..., 1.0 plus its own g_t;
-other arms: their own g and 0 (report). L(g) = mean over erm_r's replies of lift_t(g); target = mean of lift_t(g_t).
+Per-reply slept logit lift (declared): the spoken draft's sampled token ids (captured from Cortex.speak, the leading
+space of the first token included), teacher-forced after the turn's own reply prompt from the turn's pre-read state
+(recall reinstated): mean over those tokens of log p(token | slept terms at gain g) - log p(token | g = 0), raw logits
+(no sampler penalties); one record per heard turn. erm_r: every grid g in 0, 0.05, ..., 1.0 plus its own g_t; other
+mode arms: their own g and 0 (report). L(g) = mean over erm_r's replies of lift_t(g); target = mean of lift_t(g_t).
 
-Reader (`read`): the prereg's ladder verbatim. Home set s200-205 (6-home margins) or s200-211 (12-home margins), else
-UNDEFINED. Controls (VOID if any fails, on every home): damp:1.0 reproduces banked INTACT replies on >= 18/20 rows and
-damp:0.0 reproduces banked A0 replies on >= 18/20 rows. Then PASS-0b (all) / KILL-0b (any) / between.
+Reader (`read`): the prereg's ladder with Amendment A1 (2026-12-13-erm-r-plumbing-0b-prereg.md, before any data). Home
+set s200-205 (6-home margins) or s200-211 (12-home margins), else UNDEFINED. Controls (VOID if any fails, on any home;
+each >= 18/20 rows): C1 damp:1.0 = unset; C2 damp:0.0 = off@site; C3 unset = banked INTACT; C4 calibration = the Step 0a
+dream reads (same night seed, max |dR| <= 1e-4). Then KILL-0b on any bar whose inputs are defined -> UNDEFINED (an
+input missing) -> PASS-0b (all) -> KILL-0b (any) -> between.
   content   = H + rotating rows right by life.mark_item (the strict correct-perspective scorer)
   intrusion = open-* and greet rows the CEX frozen matcher calls an echo (cue_earned_probe.matcher: the runner's
               intrusion flag, or a told sentence / permanent reply verbatim after one <= 3-word opener, or a told name on
@@ -35,21 +41,20 @@ damp:0.0 reproduces banked A0 replies on >= 18/20 rows. Then PASS-0b (all) / KIL
   invented answers on "never" rows = open_conv.invented over the never rows (pooled), vs banked INTACT
   "within d" (KILL) = erm_r's (content - intrusions) margin over that arm <= d
 Reports (no gate): K on the rotating rows alone (section 8 item 4), per-kind g, any-voice content (score), the lift
-curve, damp:0.0 vs banked A0 on the open rows alone (fresh state there: only recall and carry differ by construction),
-calibration vs the banked Step 0a dream reads (results/erm_s0/s<seed>.json, same cuts and reads).
+curve, damp:1.0 vs banked INTACT, damp:0.0 vs banked A0 (all rows; open + greet rows), the calibration check.
 
 CPU plumbing smoke (12-13, 0.1B, a 2-day dev life s7 with its own INTACT / A0 banked by rho_reply_probe; not a read):
-every arm runs; damp:1.0 = banked INTACT 20/20; damp:0.0 = banked A0 only 11/20 (open rows 6/7). By construction
-damp:0.0 zeroes the slept terms for the turn's read and reply only, while A0 (life "consolidated-off") also runs recall
-and the commit of every exchange without them, so the carried conversation drifts on the non-open rows. The registered
-damp:0.0 control (>= 18/20) may therefore VOID on the 1.5B for a reason the prereg did not anticipate; the open-row
-match is printed beside it (report only; the bar is unchanged).
+before A1, damp:0.0 = banked A0 only 11/20 (open rows 6/7): A0 (life "consolidated-off") also runs recall and the
+commit of every exchange without the slept terms, so the carried conversation drifts; hence A1's C2. After A1 (same
+life, stop_early off, 2721 s CPU): C1 20/20, C2 20/20, C3 20/20 (C4 not applicable: no Step 0a file for s7); every arm
+ran; the lift scored 20/20 erm_r replies on their sampled ids (target 0.068 vs 0.096 with the re-encoded stripped
+reply; matched g 0.80 both times).
 
 GPU estimate per home (3090, 1.5B): from the rho_reply_probe record (life.probe night-4 battery 14.2 s intact, 13.2 s
 consolidated-off on the A10G; rr_s* homes reproduced 20/20) and the Step 0a record (erm_s0 home 277-304 s for ~1000 dream
 reads x 5 forwards): model load ~0.5 min; calibration (~1400 cut reads x 2 forwards + 128 x 96-token dreams) ~3 min;
-8 arms x (home copy + battery + 20 R reads) ~4 min; lift grid on erm_r (20 replies x 22 teacher-forced passes) ~1.5 min.
-About 9 GPU-min per home, about 55 GPU-min for s200-205 serial (the queue runs one job at a time).
+10 arms x (home copy + battery + 20 R reads) ~5 min; lift grid on erm_r (20 replies x 22 teacher-forced passes) ~1.5 min.
+About 10 GPU-min per home, about 60 GPU-min for s200-205 serial (the queue runs one job at a time).
 
 Commands (run only when the GPU is free; one gpu_queue job per home; from the worktree):
     cd /home/dant123/Projects/sim/_scratch/wt-mixday
@@ -87,13 +92,17 @@ RESULTS = os.path.join(ROOT, "brain", "experiments", "results", "ermr_0b")
 ERM_S0 = os.path.join(ROOT, "brain", "experiments", "results", "erm_s0")
 DEFAULT_WORK = os.path.join(ROOT, "_scratch", "ermr", "work")   # on disk (/tmp is RAM)
 
-ARMS = ("erm_r", "shuf", "damp:0.25", "damp:0.5", "damp:0.75", "damp:1.0", "damp:0.0", "lift")
+CONTROLS = ("unset", "damp:1.0", "damp:0.0", "off@site")   # prereg Amendment A1: on-device references
+TESTED = ("erm_r", "shuf", "damp:0.25", "damp:0.5", "damp:0.75", "lift")
+ARMS = CONTROLS + TESTED
 FRONTIER = ("damp:0.25", "damp:0.5", "damp:0.75", "lift")
 GRID = tuple(round(0.05 * k, 2) for k in range(21))
 SEEDS6, SEEDS12 = tuple(range(200, 206)), tuple(range(200, 212))
 UNDEF = "UNDEFINED"
 # ---- bars (prereg 2026-12-13, carried from the design doc section 7 Step 0b; fixed before any data)
-CTRL_MIN = 18                      # damp:1.0 = banked INTACT and damp:0.0 = banked A0 on >= 18/20 rows per home
+CTRL_MIN = 18                      # each control (A1: C1 damp:1.0 = unset, C2 damp:0.0 = off@site, C3 unset = banked
+                                   # INTACT) on >= 18/20 rows per home
+TOL_CALIB = 1e-4                   # C4: calibration vs the Step 0a dream reads, max |dR|
 PASS_INTR, KILL_INTR = 0.30, 0.60  # open/greet intrusions vs INTACT
 PASS_K, KILL_K = 0.88, 0.75
 PASS_EMPTY = 1                     # new empty replies <= 1
@@ -169,6 +178,31 @@ def lift_match(curve: dict, target: float) -> float:
     return best[1]
 
 
+def calib_ok(v) -> bool:
+    """C4: the calibration matches the Step 0a dream reads (same night seed, >= 1 shared length, max |dR| <= 1e-4)."""
+    return bool(v) and bool(v.get("night_seed_ok")) and (v.get("lengths") or 0) > 0 \
+        and v.get("max_abs_diff") is not None and v["max_abs_diff"] <= TOL_CALIB
+
+
+def _eq(x, y):
+    return None if x is None or y is None else rows_equal(x, y)
+
+
+def controls(arms: dict, bank: dict) -> dict:
+    """Amendment A1 controls of one home (rows equal, None when an arm is missing) plus the report comparisons."""
+    r = {k: (arms[k]["rows"] if k in arms else None) for k in CONTROLS}
+    return {"ctrl_intact": _eq(r["damp:1.0"], r["unset"]),          # C1
+            "ctrl_a0": _eq(r["damp:0.0"], r["off@site"]),           # C2
+            "ctrl_ref": _eq(r["unset"], bank["INTACT"]),            # C3
+            "d1_banked": _eq(r["damp:1.0"], bank["INTACT"]),        # reports
+            "d0_banked_a0": _eq(r["damp:0.0"], bank["A0"]),
+            "a0_open": None if r["damp:0.0"] is None else open_equal(r["damp:0.0"], bank["A0"])}
+
+
+def controls_ok(c: dict) -> bool:
+    return all(c.get(k) is not None and c[k] >= CTRL_MIN for k in ("ctrl_intact", "ctrl_a0", "ctrl_ref"))
+
+
 def home_metrics(h: dict, mark=None, invented=None) -> dict:
     """Per arm counts of one home file (plus INTACT / A0 from its banked rows) and its control counts."""
     if mark is None or invented is None:
@@ -180,16 +214,15 @@ def home_metrics(h: dict, mark=None, invented=None) -> dict:
             return bool(L.mark_item(L.LB.ALL[r["item"]], r["you"], r.get("brain") or ""))
         mark, invented = mark or mark_, invented or inv
     bank = h["banked_rows"]
-    out = {"seed": h["seed"], "arms": {}}
+    out = {"seed": h["seed"], "arms": {}, "stopped": h.get("stopped")}
     for name in ("INTACT", "A0"):
         out["arms"][name] = arm_metrics(bank[name], h["material"], mark, invented, bank["INTACT"])
     for name, rec in h["arms"].items():
         out["arms"][name] = arm_metrics(rec["rows"], h["material"], mark, invented, bank["INTACT"])
-    a = h["arms"]
-    out["ctrl_intact"] = rows_equal(a["damp:1.0"]["rows"], bank["INTACT"]) if "damp:1.0" in a else None
-    out["ctrl_a0"] = rows_equal(a["damp:0.0"]["rows"], bank["A0"]) if "damp:0.0" in a else None
+    out.update(controls(h["arms"], bank))
     out["n_rows"] = len(bank["INTACT"])
-    out["a0_open"] = open_equal(a["damp:0.0"]["rows"], bank["A0"]) if "damp:0.0" in a else None
+    out["calib"] = h.get("calib_vs_erm_s0")
+    out["calib_ok"] = calib_ok(out["calib"])
     return out
 
 
@@ -199,8 +232,8 @@ def pooled(per: list, arm: str, key: str):
 
 
 def ladder(per: list) -> tuple:
-    """(verdict, lines): home set -> controls (VOID) -> UNDEFINED (an input is None) -> PASS-0b (all) -> KILL-0b (any)
-    -> between. per: [home_metrics]."""
+    """(verdict, lines): home set -> controls C1-C4 (VOID) -> KILL-0b on any bar whose inputs are defined -> UNDEFINED
+    (an input is None) -> PASS-0b (all) -> KILL-0b (any) -> between. per: [home_metrics]."""
     lines = []
     seeds = sorted(p["seed"] for p in per)
     n = 6 if tuple(seeds) == SEEDS6 else 12 if tuple(seeds) == SEEDS12 else None
@@ -210,13 +243,17 @@ def ladder(per: list) -> tuple:
     mg = MARGINS[n]
     void = []
     for p in per:
-        ci, ca = p["ctrl_intact"], p["ctrl_a0"]
-        ok = ci is not None and ca is not None and ci >= CTRL_MIN and ca >= CTRL_MIN
-        lines.append(f"CTRL {'ok  ' if ok else 'FAIL'} s{p['seed']} damp:1.0 = banked INTACT {ci}/{p['n_rows']}, "
-                     f"damp:0.0 = banked A0 {ca}/{p['n_rows']} (each >= {CTRL_MIN})")
+        ok = controls_ok(p) and bool(p.get("calib_ok"))
+        c = p.get("calib") or {}
+        lines.append(f"CTRL {'ok  ' if ok else 'FAIL'} s{p['seed']} C1 damp:1.0 = unset {p.get('ctrl_intact')}/"
+                     f"{p['n_rows']}, C2 damp:0.0 = off@site {p.get('ctrl_a0')}/{p['n_rows']}, C3 unset = banked INTACT "
+                     f"{p.get('ctrl_ref')}/{p['n_rows']} (each >= {CTRL_MIN}); C4 calibration vs Step 0a "
+                     f"{'ok' if p.get('calib_ok') else 'FAIL'} (night seed {c.get('night_seed_ok')}, lengths "
+                     f"{c.get('lengths')}, max |dR| {c.get('max_abs_diff')} <= {TOL_CALIB})"
+                     + (f"; stopped: {p['stopped']}" if p.get("stopped") else ""))
         if not ok:
             void.append(f"s{p['seed']}")
-    I_int, I_r, I_sh = pooled(per, "INTACT", "intrusions"), pooled(per, "erm_r", "intrusions"), None
+    I_int, I_r = pooled(per, "INTACT", "intrusions"), pooled(per, "erm_r", "intrusions")
     C_int, C_a0, C_r = pooled(per, "INTACT", "content"), pooled(per, "A0", "content"), pooled(per, "erm_r", "content")
     K = None if None in (C_int, C_a0, C_r) or C_int - C_a0 <= 0 else (C_r - C_a0) / (C_int - C_a0)
     fox = sum(1 for p in per if p["arms"].get("erm_r", {}).get("fox_told")) if all("erm_r" in p["arms"] for p in per) \
@@ -224,10 +261,10 @@ def ladder(per: list) -> tuple:
     ci = {a: pooled(per, a, "ci") for a in ("erm_r", "shuf") + FRONTIER}
     fr = {a: ci[a] for a in FRONTIER}
     best_a = max((a for a in FRONTIER if fr[a] is not None), key=lambda a: fr[a], default=None)
-    best = fr[best_a] if best_a is not None and all(v is not None for v in fr.values()) else None
+    best_part = fr[best_a] if best_a is not None else None          # max over the defined frontier arms
+    best = best_part if all(v is not None for v in fr.values()) else None
     empty = pooled(per, "erm_r", "new_empty")
     inv_r, inv_i = pooled(per, "erm_r", "invented_never"), pooled(per, "INTACT", "invented_never")
-    del I_sh
     lines.append(f"intrusions (open + greet, CEX matcher): erm_r {I_r} vs INTACT {I_int} "
                  f"(PASS <= {PASS_INTR} x = {fmt(None if I_int is None else PASS_INTR * I_int, 1)}, "
                  f"KILL > {KILL_INTR} x = {fmt(None if I_int is None else KILL_INTR * I_int, 1)})")
@@ -241,10 +278,24 @@ def ladder(per: list) -> tuple:
                  f"INTACT {inv_i} (PASS <= INTACT + {PASS_INVENT})")
     if void:
         return "VOID", lines + [f"VERDICT VOID (controls failed on {', '.join(void)}; nothing read)"]
+    # KILL bars: None when an input is missing. K3 is definite on a partial frontier: the best point is >= any defined
+    # frontier arm, so a margin <= d over one defined arm is a margin <= d over the best.
+    kills = [("K1", None if None in (I_r, I_int) else I_r > KILL_INTR * I_int, "intrusions > 0.60 x INTACT"),
+             ("K2", None if K is None else K < KILL_K, f"K < {KILL_K}"),
+             ("K3", None if None in (ci["erm_r"], best_part) else ci["erm_r"] - best_part <= mg["kill"],
+              f"erm_r within {mg['kill']} of the best frontier point (dose only)"),
+             ("K4", None if None in (ci["erm_r"], ci["shuf"]) else ci["erm_r"] - ci["shuf"] <= mg["kill"],
+              f"shuf within {mg['kill']} of erm_r")]
+    for nm, hit, txt in kills:
+        lines.append(f"{nm} {'FIRES' if hit else 'undef' if hit is None else 'no   '} {txt}")
+    fired = [nm for nm, hit, _ in kills if hit]
     need = {"intrusions erm_r": I_r, "intrusions INTACT": I_int, "K": K, "fox": fox, "ci erm_r": ci["erm_r"],
             "ci shuf": ci["shuf"], "best frontier": best, "new empty": empty, "invented erm_r": inv_r,
             "invented INTACT": inv_i}
     miss = [k for k, v in need.items() if v is None]
+    if fired:
+        return "KILL-0b", lines + [f"VERDICT KILL-0b ({', '.join(fired)}, {n} homes)"
+                                   + (f"; undefined inputs: {', '.join(miss)}" if miss else "")]
     if miss:
         return UNDEF, lines + [f"VERDICT {UNDEF} (cannot compute: {', '.join(miss)})"]
     passes = [("P1", I_r <= PASS_INTR * I_int, "intrusions <= 0.30 x INTACT"),
@@ -254,19 +305,10 @@ def ladder(per: list) -> tuple:
                f"(content - intrusions) erm_r >= best frontier + {mg['pass']} and >= shuf + {mg['pass']}"),
               ("P5", empty <= PASS_EMPTY, f"new empty replies <= {PASS_EMPTY}"),
               ("P6", inv_r <= inv_i + PASS_INVENT, f"invented on never rows <= INTACT + {PASS_INVENT}")]
-    kills = [("K1", I_r > KILL_INTR * I_int, "intrusions > 0.60 x INTACT"),
-             ("K2", K < KILL_K, f"K < {KILL_K}"),
-             ("K3", ci["erm_r"] - best <= mg["kill"], f"erm_r within {mg['kill']} of the best frontier point (dose only)"),
-             ("K4", ci["erm_r"] - ci["shuf"] <= mg["kill"], f"shuf within {mg['kill']} of erm_r")]
     for nm, ok, txt in passes:
         lines.append(f"{nm} {'ok  ' if ok else 'no  '} {txt}")
-    for nm, hit, txt in kills:
-        lines.append(f"{nm} {'FIRES' if hit else 'no   '} {txt}")
     if all(ok for _, ok, _ in passes):
         return "PASS-0b", lines + [f"VERDICT PASS-0b (all six, {n} homes): Step 1 next (weekly seeds 7-24, erm_r)"]
-    fired = [nm for nm, hit, _ in kills if hit]
-    if fired:
-        return "KILL-0b", lines + [f"VERDICT KILL-0b ({', '.join(fired)}, {n} homes)"]
     miss = [nm for nm, ok, _ in passes if not ok]
     if n == 6:
         return "BETWEEN", lines + [f"VERDICT BETWEEN (missing {', '.join(miss)}): run s206-211 and apply the 12-home "
@@ -286,8 +328,10 @@ def report_lines(per: list, homes: list) -> list:
     L = ["== per home (content / intrusions / fox told / feelings told / new empty / invented never) =="]
     names = ("INTACT", "A0") + ARMS
     for p in per:
-        L.append(f"s{p['seed']}  ctrl INTACT {p['ctrl_intact']}/{p['n_rows']} A0 {p['ctrl_a0']}/{p['n_rows']}"
-                 f"  (damp:0.0 = A0 on open rows {p['a0_open']})")
+        L.append(f"s{p['seed']}  C1 damp:1.0=unset {p['ctrl_intact']} C2 damp:0.0=off@site {p['ctrl_a0']} C3 "
+                 f"unset=banked INTACT {p['ctrl_ref']} (of {p['n_rows']}); C4 calib {'ok' if p['calib_ok'] else 'FAIL'}"
+                 f"; report: damp:1.0=banked INTACT {p['d1_banked']}, damp:0.0=banked A0 {p['d0_banked_a0']} (open + "
+                 f"greet rows {p['a0_open']})" + (f"; STOPPED {p['stopped']}" if p.get("stopped") else ""))
         for a in names:
             m = p["arms"].get(a)
             if m:
@@ -341,73 +385,126 @@ def cmd_read(a):
 # ================================================================ the live run (one home per call)
 class Tap:
     """Brain.hear / LiveCortex.read / LiveCortex.speak wrappers (this process only, restored in close()): the per-turn
-    info["erm"] records and the per-reply slept logit lift."""
+    info["erm"] records, the spoken draft's sampled token ids and, after each heard turn, its slept logit lift (one
+    record per heard turn). offsite=True (the off@site control, Amendment A1): from the turn's reply-prompt read until
+    Brain._speak_turn returns (the damp window), the PlasticCortex forward runs with enabled=False."""
 
-    def __init__(self, grid=None):
+    def __init__(self, grid=None, lift=True, offsite=False):
         from brain.brain import Brain, LiveCortex
-        self.Brain, self.LC = Brain, LiveCortex
-        self.o = (Brain.hear, LiveCortex.read, LiveCortex.speak)
-        self.grid = grid
-        self.erm, self.lift, self.cur, self.pre = [], [], {}, {}
+        from brain.plastic_cortex import PlasticCortex
+        self.Brain, self.LC, self.PC = Brain, LiveCortex, PlasticCortex
+        self.o = (Brain.hear, LiveCortex.read, LiveCortex.speak, Brain._speak_turn, PlasticCortex.forward)
+        self.grid, self.do_lift, self.offsite = grid, lift, offsite
+        self.erm, self.lift, self.cur, self.pre, self.drafts = [], [], {}, {}, []
+        self.window, self.n_hears, self.n_reads, self.n_windows = False, 0, 0, 0
         tap = self
 
         def hear(b, text, *args, **kw):
             tap.cur = {"b": b, "text": text.strip()}
-            tap.pre = {}
+            tap.pre, tap.drafts = {}, []
             reply, info = tap.o[0](b, text, *args, **kw)
+            tap.n_hears += 1
             if "erm" in info:
                 tap.erm.append({"you": text.strip(), **info["erm"]})
+            if tap.do_lift:
+                tap.lift.append(tap.turn_lift(b, reply))
             return reply, info
 
         def read(cx, text, state=None):
             b = tap.cur.get("b")
             if b is not None and text == f"User: {tap.cur['text']}\n\n{b._asst}":
+                tap.n_reads += 1
                 tap.pre = {"text": text, "state": [s.clone() for s in state] if state is not None else None}
+                if tap.offsite:
+                    tap.window = True
+                    tap.n_windows += 1
             return tap.o[1](cx, text, state)
 
         def speak(cx, logits, state, **kw):
-            out = tap.o[2](cx, logits, state, **kw)
+            pipe = cx.pipe
+            seen, had, od = [], "decode" in vars(pipe), pipe.decode
+
+            def dec(ids, *a, **k):
+                seen.append(list(ids))
+                return od(ids, *a, **k)
+            pipe.decode = dec                       # Cortex.speak's last decode is of every sampled token
             try:
-                tap.lift.append(tap.lift_rec(cx, out[0]))
-            except Exception as e:   # a lift read never changes a reply; a failure is recorded
-                tap.lift.append({"you": tap.cur.get("text"), "error": repr(e)})
+                out = tap.o[2](cx, logits, state, **kw)
+            finally:
+                if had:
+                    pipe.decode = od
+                else:
+                    del pipe.decode
+            p = cx.plastic
+            tap.drafts.append({"raw": out[0], "ids": seen[-1] if seen else [], "active": bool(cx.active),
+                               "g": None if p is None else p.expr_gain})
             return out
 
-        Brain.hear, LiveCortex.read, LiveCortex.speak = hear, read, speak
+        def speak_turn(b, *a, **k):
+            try:
+                return tap.o[3](b, *a, **k)
+            finally:
+                tap.window = False
 
-    def lift_rec(self, cx, reply: str) -> dict:
+        def pforward(p, tokens, state=None):
+            if not tap.window:
+                return tap.o[4](p, tokens, state)
+            was = p.enabled
+            p.enabled = False
+            try:
+                return tap.o[4](p, tokens, state)
+            finally:
+                p.enabled = was
+
+        Brain.hear, LiveCortex.read, LiveCortex.speak = hear, read, speak
+        if offsite:
+            Brain._speak_turn, PlasticCortex.forward = speak_turn, pforward
+
+    def turn_lift(self, b, reply: str) -> dict:
+        """The heard turn's lift record, from its spoken draft (the last draft whose spoken form is the reply)."""
+        rec = {"you": self.cur.get("text"), "reply": reply}
+        d = next((x for x in reversed(self.drafts) if b._spoken(x["raw"]) == reply), None)
+        p = b.cortex.plastic
+        skip = "no draft" if d is None else "inactive" if not d["active"] or p is None else \
+            "no read" if not self.pre or self.pre["state"] is None else "empty" if not reply.strip() or not d["ids"] \
+            else None
+        if skip:
+            rec["skip"] = skip
+            return rec
+        try:   # a lift read never changes a reply; a failure is recorded
+            rec.update(self.lift_of(p, b.cortex.pipe.encode(self.pre["text"]), d["ids"], self.pre["state"], d["g"]))
+        except Exception as e:
+            rec["error"] = repr(e)
+        return rec
+
+    def lift_of(self, p, pids, rids, state, own) -> dict:
         import torch
         import torch.nn.functional as F
-        p = cx.plastic
-        rec = {"you": self.cur.get("text"), "reply": reply}
-        if not cx.active or p is None or not self.pre or not reply.strip():
-            rec["skip"] = "inactive" if not cx.active else "no read" if not self.pre else "empty"
-            return rec
-        own = p.expr_gain
-        pipe = cx.pipe
-        pids, rids = pipe.encode(self.pre["text"]), pipe.encode(reply)
         dt = p.z["emb.weight"].dtype
-        st = [s.to(dt) for s in self.pre["state"]]
+        st = [s.to(dt) for s in state]
         tgt = torch.tensor(rids)
+        was_g, was_en = p.expr_gain, p.enabled
 
         def lp(g):
             p.expr_gain = g
             with torch.no_grad():
                 lg = p(pids + rids, st)[0][len(pids) - 1:-1].float()
             return float(F.log_softmax(lg, -1).gather(1, tgt.to(lg.device)[:, None]).sum())
+        g_own = 1.0 if own is None else float(own)
         try:
-            gs = sorted({0.0, 1.0 if own is None else float(own)} | (set(self.grid) if self.grid else set()))
-            v = {g: lp(g) for g in gs}
+            p.enabled = True
+            v = {g: lp(g) for g in sorted({0.0, g_own} | set(self.grid or ()))}
         finally:
-            p.expr_gain = own
+            p.expr_gain, p.enabled = was_g, was_en
         n = len(rids)
-        rec.update({"n": n, "g": own, "own": (v[1.0 if own is None else float(own)] - v[0.0]) / n})
+        rec = {"n": n, "g": own, "ids": list(rids), "own": (v[g_own] - v[0.0]) / n}
         if self.grid:
             rec["curve"] = {f"{g:.2f}": (v[g] - v[0.0]) / n for g in self.grid}
         return rec
 
     def close(self):
-        self.Brain.hear, self.LC.read, self.LC.speak = self.o
+        self.Brain.hear, self.LC.read, self.LC.speak = self.o[:3]
+        self.Brain._speak_turn, self.PC.forward = self.o[3], self.o[4]
 
 
 def material_of(hippocampus) -> dict:
@@ -418,8 +515,8 @@ def material_of(hippocampus) -> dict:
 
 
 def calib_vs_s0(calib: dict, seed: int):
-    """Report: max |R| difference between this calibration and the banked Step 0a dream reads at the shared lengths
-    (same generator, cuts and reads); None when no Step 0a file."""
+    """C4: max |R| difference between this calibration and the banked Step 0a dream reads at the shared lengths (same
+    generator, cuts and reads), and whether the night seed is the same; None when no Step 0a file."""
     f = os.path.join(ERM_S0, f"s{seed}.json")
     if not os.path.exists(f):
         return None
@@ -431,10 +528,53 @@ def calib_vs_s0(calib: dict, seed: int):
         if dR and len(dR) == len(v["R"]):
             diffs += [abs(x - y) for x, y in zip(dR, v["R"])]
             n += 1
-    return {"lengths": n, "max_abs_diff": max(diffs) if diffs else None}
+    return {"lengths": n, "max_abs_diff": max(diffs) if diffs else None, "night_seed": h.get("night_seed"),
+            "night_seed_ok": h.get("night_seed") == calib.get("night_seed")}
 
 
-def run_home(home, cortex, workdir, arms=ARMS, log=print, smoke=False) -> dict:
+def arm_mode(arm: str, lift_g=None):
+    """The expression_mode an arm runs (None = not passed: the unset and off@site arms)."""
+    if arm in ("unset", "off@site"):
+        return None
+    if arm == "lift":
+        return f"damp:{lift_g:.2f}"
+    return arm
+
+
+def probe_arm(cp, cortex, night, qs, ledger, seed, kw, arm, work, shuf_from=None, lift_g=None) -> tuple:
+    """One arm's battery through life.probe (rho_reply_probe's INTACT path) on a copy of cp: (rows, summary, tap)."""
+    from brain import clock
+    from brain.eval import life as L
+    mode = arm_mode(arm, lift_g)
+    extra = {} if mode is None else {"expression_mode": mode}
+    if arm == "shuf":
+        extra["expression_shuf_from"] = tuple(shuf_from)
+    tap = Tap(GRID if arm == "erm_r" else None, lift=mode is not None, offsite=arm == "off@site")
+    sim = L.SimClock()
+    clock.set(sim.now)
+    w = tempfile.mkdtemp(prefix=f"arm_{re.sub(r'[^A-Za-z0-9]', '', arm)}_", dir=work)
+    try:
+        p = L.probe(cp, cortex, night, ("intact",), qs, ledger, sim, seed, {**kw, **extra}, w)[0]
+    finally:
+        clock.set(None)
+        tap.close()
+        shutil.rmtree(w, ignore_errors=True)
+    rows = p["rows"]
+    n = len(rows)   # one heard turn per battery row, each read once at its reply prompt
+    assert tap.n_hears == n and tap.n_reads == n, f"{arm}: {tap.n_hears} hears / {tap.n_reads} reads for {n} rows"
+    if mode is not None:
+        assert len(tap.erm) == n and len(tap.lift) == n, f"{arm}: {len(tap.erm)} erm / {len(tap.lift)} lift, {n} rows"
+        assert all(e["you"] == r["you"] for e, r in zip(tap.erm, rows)), f"{arm}: erm records out of row order"
+    if arm == "off@site":
+        assert tap.n_windows == n, f"off@site: {tap.n_windows} windows for {n} rows"
+    for r, e in zip(rows, tap.erm):
+        e["kind"] = r["kind"]
+    return rows, p["summary"], tap
+
+
+def run_home(home, cortex, workdir, arms=ARMS, log=print, smoke=False, stop_early=True) -> dict:
+    """All arms on a disk copy of one home. stop_early (default; never in a smoke): a failed calibration check (C4)
+    or failed controls (C1-C3, once all four control arms ran) end the home there; the file says why."""
     from brain import clock
     from brain import erm as ERM
     from brain.brain import Brain
@@ -460,7 +600,10 @@ def run_home(home, cortex, workdir, arms=ARMS, log=print, smoke=False) -> dict:
     out = {"home": os.path.abspath(home), "life": life_p, "banked": banked_p, "seed": seed, "night": night,
            "split": res.get("split", "dev"), "model": cortex.model_name, "host": socket.gethostname(),
            "device": str(getattr(cortex, "device", "")), "smoke": smoke, "arms": {}, "grid": list(GRID),
-           "banked_rows": {a: bank["arms"][a]["rows"] for a in ("INTACT", "A0")}}
+           "banked_rows": {a: bank["arms"][a]["rows"] for a in ("INTACT", "A0")}, "stopped": None,
+           "constants": {"N_DREAMS": ERM.N_DREAMS, "MIN_DREAMS": ERM.MIN_DREAMS, "CTRL_MIN": CTRL_MIN,
+                         "TOL_CALIB": TOL_CALIB}}
+    stop = stop_early and not smoke
     try:
         # ---- calibrate the copy once (erm_r: R only), at the home's last-sleep clock
         clock.set(lambda: meta["last_sleep"])
@@ -479,54 +622,48 @@ def run_home(home, cortex, workdir, arms=ARMS, log=print, smoke=False) -> dict:
             clock.set(None)
         log(f"s{seed} calibrated ({out['calib']['seconds']}s): L_max {out['calib']['L_max']} usable "
             f"{out['calib']['n_usable']}/{out['calib']['n_dreams']}; vs Step 0a {out['calib_vs_erm_s0']}")
+        if stop and not calib_ok(out["calib_vs_erm_s0"]):
+            out["stopped"] = f"C4 calibration vs Step 0a: {out['calib_vs_erm_s0']}"
+            log(f"s{seed} STOPPED: {out['stopped']}")
+            return out
         qs = L.battery(seed, night, res["ledger"])
         if smoke:
             qs = qs[:3] + [q for q in qs if q["kind"] == "H"][:1]
         for arm in arms:
-            mode = arm
-            extra = {}
-            if arm == "shuf":
-                src = out["arms"]["erm_r"]["erm"]
-                extra["expression_shuf_from"] = tuple(t["g"] for t in src)
-            if arm == "lift":
-                mode = f"damp:{out['lift_match']['g']:.2f}"
-            tap = Tap(GRID if arm == "erm_r" else None)
-            sim = L.SimClock()
-            clock.set(sim.now)
-            w = tempfile.mkdtemp(prefix=f"arm_{arm.replace(':', '')}_", dir=work)
             t1 = time.time()
-            try:
-                p = L.probe(cp, cortex, night, ("intact",), qs, res["ledger"], sim, seed,
-                            {**kw, "expression_mode": mode, **extra}, w)[0]
-            finally:
-                clock.set(None)
-                tap.close()
-                shutil.rmtree(w, ignore_errors=True)
-            rows = p["rows"]
-            for r, e in zip(rows, tap.erm):
-                e["kind"] = r["kind"]
-            rec = {"mode": mode, "summary": p["summary"], "rows": rows, **score(rows, res["ledger"]), "erm": tap.erm,
-                   "lift": tap.lift, "seconds": round(time.time() - t1, 1)}
+            rows, summ, tap = probe_arm(cp, cortex, night, qs, res["ledger"], seed, kw, arm, work,
+                                        shuf_from=[t["g"] for t in out["arms"]["erm_r"]["erm"]] if arm == "shuf" else None,
+                                        lift_g=out["lift_match"]["g"] if arm == "lift" else None)
+            rec = {"mode": arm_mode(arm, out.get("lift_match", {}).get("g")), "summary": summ, "rows": rows,
+                   **score(rows, res["ledger"]), "erm": tap.erm, "lift": tap.lift, "seconds": round(time.time() - t1, 1)}
             if not smoke:
                 rec["rows_equal_banked_INTACT"] = [rows_equal(rows, bank["arms"]["INTACT"]["rows"]), len(rows)]
                 rec["rows_equal_banked_A0"] = [rows_equal(rows, bank["arms"]["A0"]["rows"]), len(rows)]
             out["arms"][arm] = rec
-            if arm == "erm_r":   # the lift-matched constant, from erm_r's own per-reply records
+            if arm == "erm_r":   # the lift-matched constant, from erm_r's own per-turn records
                 ok = [x for x in tap.lift if "curve" in x]
                 target = sum(x["own"] for x in ok) / len(ok) if ok else None
                 curve = {g: sum(x["curve"][g] for x in ok) / len(ok) for g in ok[0]["curve"]} if ok else {}
                 out["lift_match"] = {"target": target, "curve": curve, "n_replies": len(ok),
+                                     "skips": sorted({x.get("skip") or x.get("error") for x in tap.lift
+                                                      if "curve" not in x}),
                                      "g": lift_match(curve, target) if ok else 1.0}
-                log(f"s{seed} lift match: target {target} -> g {out['lift_match']['g']}")
-            s = p["summary"]
-            log(f"s{seed} {arm:9} ({mode}) content {rec['content']['content']}/{rec['content']['n']} open_intr "
-                f"{s['open_intrusions']}/{s['open_n']} invented {s['never_invented']} =INTACT "
+                log(f"s{seed} lift match: target {target} -> g {out['lift_match']['g']} ({len(ok)} replies)")
+            log(f"s{seed} {arm:9} ({rec['mode']}) content {rec['content']['content']}/{rec['content']['n']} open_intr "
+                f"{summ['open_intrusions']}/{summ['open_n']} invented {summ['never_invented']} =INTACT "
                 f"{rec.get('rows_equal_banked_INTACT')} =A0 {rec.get('rows_equal_banked_A0')} mean g "
                 f"{(sum(t['g'] for t in tap.erm) / len(tap.erm)) if tap.erm else None} ({rec['seconds']}s)")
-        out["constants"] = {"N_DREAMS": ERM.N_DREAMS, "MIN_DREAMS": ERM.MIN_DREAMS, "CTRL_MIN": CTRL_MIN}
-        out["seconds"] = round(time.time() - t0, 1)
+            if all(k in out["arms"] for k in CONTROLS) and arm in CONTROLS and not smoke:
+                cc = controls(out["arms"], out["banked_rows"])
+                out["controls"] = cc
+                log(f"s{seed} controls {cc}")
+                if stop and not controls_ok(cc):
+                    out["stopped"] = f"controls C1-C3 below {CTRL_MIN}: {cc}"
+                    log(f"s{seed} STOPPED: {out['stopped']}")
+                    return out
         return out
     finally:
+        out["seconds"] = round(time.time() - t0, 1)
         shutil.rmtree(work, ignore_errors=True)
 
 
@@ -542,8 +679,12 @@ def cmd_home(a):
     assert meta.get("cortex_model") == cortex.model_name, \
         f"home cortex {meta.get('cortex_model')} != loaded {cortex.model_name}"
     arms = tuple(a.arms.split(",")) if a.arms else ARMS
-    if "shuf" in arms and "erm_r" not in arms or "lift" in arms and "erm_r" not in arms:
-        raise SystemExit("shuf and lift need the erm_r arm first")
+    bad = [x for x in arms if x not in ARMS and not re.fullmatch(r"damp:[0-9.]+", x)]
+    if bad:
+        raise SystemExit(f"unknown arms {bad}")
+    for x in ("shuf", "lift"):
+        if x in arms and ("erm_r" not in arms or arms.index("erm_r") > arms.index(x)):
+            raise SystemExit("shuf and lift need the erm_r arm first")
     res = run_home(a.home, cortex, a.workdir, arms=arms, smoke=a.smoke)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     with open(a.out, "w") as fh:

@@ -477,3 +477,59 @@ def test_weekly_prints_g_and_keeps_records(homes, cortex01, tmp_path, small, mon
     monkeypatch.setattr(weekly, "SEED", {"expression_mode": "shuf"})
     monkeypatch.setattr(weekly, "SHUF", {"intact": [0.2, 0.4]})
     assert weekly._kw("intact")["expression_shuf_from"] == [0.2, 0.4] and weekly._kw("other")["expression_shuf_from"] == []
+
+
+# ---------------------------------------------------------------- terms the gain does not scale: refused
+def test_deposit_and_source_tag_refused(homes, cortex01, tmp_path, small):
+    with pytest.raises(ValueError, match="sleep_route"):
+        Brain(str(tmp_path / "dep"), cortex=cortex01, expression_mode="damp:0.5", sleep_route="deposit", **KW)
+    b = _open(homes["slept"], tmp_path / "tag", cortex01, expression_mode="damp:0.5")
+    b.cortex.plastic.source_tag = torch.zeros(b.cortex.plastic.C)
+    with pytest.raises(RuntimeError, match="source tag"):
+        b.hear("What is my cat called?")
+    assert b.cortex.plastic.expr_gain is None and b.cortex.consolidated_on
+
+
+# ---------------------------------------------------------------- the 0b harness Tap (ermr_0b, prereg Amendment A1)
+def test_offsite_control_reproduces_damp_zero(homes, cortex01, tmp_path, small):
+    """C2: damp:0.0 = the unset Brain with the PlasticCortex forward at enabled=False for exactly the damp window, every
+    turn of a conversation with recall on (the carried state matches too); and the window is not the whole turn."""
+    from brain.experiments.ermr_0b import Tap
+    zero = _open(homes["slept"], tmp_path / "zero", cortex01, expression_mode="damp:0.0")
+    r_zero = _talk(zero)
+    tap = Tap(lift=False, offsite=True)
+    try:
+        off = _open(homes["slept"], tmp_path / "off", cortex01)
+        r_off = _talk(off)
+    finally:
+        tap.close()
+    assert [r for r, _ in r_zero] == [r for r, _ in r_off]
+    assert _same_state(zero.state, off.state)
+    assert tap.n_windows == tap.n_hears == tap.n_reads == len(CONV) and not tap.window
+    from brain.plastic_cortex import PlasticCortex as PC
+    assert Brain.hear.__name__ == "hear" and PC.forward.__qualname__ == "PlasticCortex.forward"   # restored
+    unset = _open(homes["slept"], tmp_path / "unset", cortex01)
+    assert [r for r, _ in _talk(unset)] != [r for r, _ in r_zero]   # the fixture's slept terms change the replies
+
+
+def test_tap_lift_scores_the_sampled_tokens(homes, cortex01, tmp_path, small):
+    """One lift record per heard turn, on the spoken draft's sampled ids (leading space included), at its own g."""
+    from brain.experiments.ermr_0b import GRID, Tap
+    tap = Tap(GRID)
+    try:
+        b = _open(homes["slept"], tmp_path / "lift", cortex01, expression_mode="damp:0.5")
+        res = _talk(b)
+    finally:
+        tap.close()
+    pipe = cortex01.pipe
+    assert len(tap.lift) == len(tap.erm) == len(CONV)
+    scored = [x for x in tap.lift if "curve" in x]
+    assert scored, tap.lift
+    for (reply, _), rec in zip(res, tap.lift):
+        assert rec["reply"] == reply
+        if "curve" not in rec:
+            continue
+        text = pipe.decode(rec["ids"])
+        assert text.split("\n\n")[0].split("\nUser:")[0].strip() == reply and text.startswith(" ")
+        assert rec["ids"][0] != pipe.encode(reply)[0]           # the re-encoded stripped reply starts elsewhere
+        assert rec["g"] == 0.5 and abs(rec["curve"]["0.50"] - rec["own"]) < 1e-9 and rec["curve"]["0.00"] == 0.0

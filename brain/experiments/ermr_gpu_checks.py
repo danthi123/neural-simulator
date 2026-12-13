@@ -3,18 +3,23 @@
 #   brain/research/2026-12-13-erm-r-plumbing-0b-prereg.md
 # Expected-fail: none (identity checks of the switch on the real 1.5B; GPU only, NOT run on the CPU)
 """The 1.5B identity checks of Brain(expression_mode) that the CPU tests (brain/tests/test_expression_mode.py, 0.1B)
-cannot make. Run BEFORE the 0b homes; any FAIL stops 0b.
+cannot make. Run BEFORE the 0b homes; any FAIL stops 0b. Plumbing checks compare two arms run in THIS job on THIS device;
+"vs banked" checks compare to files banked earlier (same host, dant123-wk) and test the unset path against the code that
+banked them (design section 6 test 1; a FAIL there is either a code or a device difference and stops 0b too, since the
+0b control C3 would VOID every home).
 
-  weekly  s9 weekly (--shared-sleep --seed 9, the 12-08 OFF command) with the switch unset: the transcript equals the
-          banked brain/eval/transcripts/2026-12-08-1.5b-cuda-s9-off.md byte for byte below its date line. With
-          --mode damp:1.0 also: the same transcript once the " _[g 1.000]_" turn notes and the header's "; expression
-          mode damp:1.0" are removed (session 2 runs with the gain multiply at 1.0).
-  rr      banked rr_s200 INTACT rows: life.probe (rho_reply_probe's INTACT path) on a disk copy of the s200 home with the
-          switch unset, then with damp:1.0: each reproduces the banked INTACT replies 20/20, and the two are equal.
+  weekly  s9 weekly (--shared-sleep --seed 9, the 12-08 OFF command): (1) unset vs the banked
+          brain/eval/transcripts/2026-12-08-1.5b-cuda-s9-off.md byte for byte below its date line; (2) plumbing:
+          --mode (default damp:1.0) vs the on-device unset transcript once the " _[g 1.000]_" turn notes and the
+          header's "; expression mode damp:1.0" are removed (session 2 runs with the gain multiply at 1.0); its match
+          to the banked file is reported.
+  rr      the s200 home's battery through ermr_0b.probe_arm (rho_reply_probe's INTACT path) on a disk copy, arms unset,
+          damp:1.0, damp:0.0 and off@site: (1) plumbing: damp:1.0 = unset and damp:0.0 = off@site, 20/20 each (the 0b
+          controls C1 and C2); (2) unset = banked rr_s200 INTACT 20/20 (C3).
   calib   erm_r calibration of a disk copy of the s200 home vs the banked Step 0a dream reads
-          (brain/experiments/results/erm_s0/s200.json; same generator, cuts and cue_response): max |dR| <= 1e-4.
+          (brain/experiments/results/erm_s0/s200.json; same night seed, cuts and cue_response): max |dR| <= 1e-4 (C4).
 
-Commands (GPU free; from the worktree; ~6 GPU-min weekly, ~2 rr, ~4 calib):
+Commands (GPU free; from the worktree; ~10 GPU-min weekly, ~3 rr, ~4 calib):
     cd /home/dant123/Projects/sim/_scratch/wt-mixday
     bash /home/dant123/Projects/sim/tools/gpu_queue.sh add 'cd /home/dant123/Projects/sim/_scratch/wt-mixday && \
       /home/dant123/Projects/sim/tools/memcap.sh 14 -- /home/dant123/Projects/sim/.venv/bin/python -u -m \
@@ -35,7 +40,6 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 WORK = os.path.join(ROOT, "_scratch", "ermr", "gpu_checks")    # on disk (/tmp is RAM)
 BANKED_S9 = os.path.join(ROOT, "brain", "eval", "transcripts", "2026-12-08-1.5b-cuda-s9-off.md")
-TOL_CALIB = 1e-4
 
 
 def _body(text: str, mode: str | None) -> str:
@@ -47,7 +51,7 @@ def _body(text: str, mode: str | None) -> str:
     return out
 
 
-def check_weekly(cortex, mode=None) -> dict:
+def _weekly(cortex, mode=None) -> str:
     from brain.eval import weekly
     os.makedirs(WORK, exist_ok=True)
     tag = "none" if mode is None else mode.replace(":", "")
@@ -60,11 +64,24 @@ def check_weekly(cortex, mode=None) -> dict:
         weekly.main(argv, cortex=cortex)
     finally:
         shutil.rmtree(homes, ignore_errors=True)
-    got, want = _body(open(out).read(), mode), _body(open(BANKED_S9).read(), None)
+    return out
+
+
+def _cmp(got: str, want: str) -> dict:
     diff = [i for i, (x, y) in enumerate(zip(got.split("\n"), want.split("\n"))) if x != y]
-    ok = got == want
-    return {"check": f"weekly s9 {mode or 'unset'}", "ok": ok, "out": out, "first_diff_lines": diff[:5],
-            "lines": [len(got.split("\n")), len(want.split("\n"))]}
+    return {"ok": got == want, "first_diff_lines": diff[:5], "lines": [len(got.split("\n")), len(want.split("\n"))]}
+
+
+def check_weekly(cortex, mode="damp:1.0") -> list:
+    """[unset vs banked, mode vs on-device unset (plumbing; its banked match reported)]."""
+    f_un = _weekly(cortex, None)
+    un, banked = _body(open(f_un).read(), None), _body(open(BANKED_S9).read(), None)
+    recs = [{"check": "weekly s9 unset vs banked (test 1)", "out": f_un, **_cmp(un, banked)}]
+    f_m = _weekly(cortex, mode)
+    got = _body(open(f_m).read(), mode)
+    recs.append({"check": f"weekly s9 {mode} vs on-device unset (plumbing)", "out": f_m, **_cmp(got, un),
+                 "vs_banked_report": _cmp(got, banked)["ok"]})
+    return recs
 
 
 def _s200():
@@ -74,11 +91,10 @@ def _s200():
     return hs[0]
 
 
-def check_rr(cortex) -> dict:
-    from brain import clock
+def check_rr(cortex) -> list:
     from brain.eval import life as L
     from brain.experiments.erm_s0 import paths_for
-    from brain.experiments.ermr_0b import rows_equal
+    from brain.experiments.ermr_0b import probe_arm, rows_equal
     home = _s200()
     life_p, banked_p = paths_for(home)
     res = json.load(open(life_p))
@@ -93,28 +109,23 @@ def check_rr(cortex) -> dict:
     qs = L.battery(res["seed"], night, res["ledger"])
     rows = {}
     try:
-        for tag, extra in (("unset", {}), ("damp:1.0", {"expression_mode": "damp:1.0"})):
-            sim = L.SimClock()
-            clock.set(sim.now)
-            w = tempfile.mkdtemp(prefix="arm_", dir=work)
-            try:
-                rows[tag] = L.probe(cp, cortex, night, ("intact",), qs, res["ledger"], sim, res["seed"],
-                                    {**kw, **extra}, w)[0]["rows"]
-            finally:
-                clock.set(None)
+        for arm in ("unset", "damp:1.0", "damp:0.0", "off@site"):
+            rows[arm] = probe_arm(cp, cortex, night, qs, res["ledger"], res["seed"], kw, arm, work)[0]
     finally:
         shutil.rmtree(work, ignore_errors=True)
-    eq = {t: rows_equal(r, bank) for t, r in rows.items()}
-    same = rows_equal(rows["unset"], rows["damp:1.0"])
-    return {"check": "rr_s200 INTACT", "ok": all(v == len(bank) for v in eq.values()) and same == len(bank),
-            "equal_banked": eq, "unset_vs_damp1": same, "n": len(bank)}
+    n = len(bank)
+    c1, c2 = rows_equal(rows["damp:1.0"], rows["unset"]), rows_equal(rows["damp:0.0"], rows["off@site"])
+    c3 = rows_equal(rows["unset"], bank)
+    return [{"check": "rr_s200 plumbing: damp:1.0 = unset, damp:0.0 = off@site (C1, C2)", "ok": c1 == n and c2 == n,
+             "c1": c1, "c2": c2, "n": n, "damp1_vs_banked_report": rows_equal(rows["damp:1.0"], bank)},
+            {"check": "rr_s200 unset = banked INTACT (C3, test 1)", "ok": c3 == n, "c3": c3, "n": n}]
 
 
 def check_calib(cortex) -> dict:
     from brain import clock
     from brain.brain import Brain
     from brain.experiments.erm_s0 import paths_for
-    from brain.experiments.ermr_0b import calib_vs_s0
+    from brain.experiments.ermr_0b import calib_ok, calib_vs_s0
     home = _s200()
     life_p, _ = paths_for(home)
     res = json.load(open(life_p))
@@ -133,25 +144,24 @@ def check_calib(cortex) -> dict:
         clock.set(None)
         shutil.rmtree(work, ignore_errors=True)
     v = calib_vs_s0(c, res["seed"])
-    ok = v is not None and v["lengths"] > 0 and v["max_abs_diff"] is not None and v["max_abs_diff"] <= TOL_CALIB
-    return {"check": "calib s200 vs Step 0a", "ok": ok, **(v or {}), "L_max": c["L_max"], "n_usable": c["n_usable"]}
+    ok = calib_ok(v)
+    return {"check": "calib s200 vs Step 0a (C4)", "ok": ok, **(v or {}), "L_max": c["L_max"], "n_usable": c["n_usable"]}
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("which", choices=("weekly", "rr", "calib", "all"))
-    ap.add_argument("--mode", default=None, help="weekly only: an expression mode to compare against OFF (damp:1.0)")
+    ap.add_argument("--mode", default=None, help="weekly only: the mode compared against the on-device unset run "
+                    "(default damp:1.0)")
     ap.add_argument("--out", default=None, help="JSON with every check's record")
     a = ap.parse_args(argv)
     from brain.cortex import Cortex, resolve_model
     cortex = Cortex(model_path=resolve_model("1.5b"), device="cuda")
     recs = []
     if a.which in ("weekly", "all"):
-        recs.append(check_weekly(cortex, a.mode))
-        if a.which == "all":
-            recs.append(check_weekly(cortex, "damp:1.0"))
+        recs += check_weekly(cortex, a.mode or "damp:1.0")
     if a.which in ("rr", "all"):
-        recs.append(check_rr(cortex))
+        recs += check_rr(cortex)
     if a.which in ("calib", "all"):
         recs.append(check_calib(cortex))
     for r in recs:

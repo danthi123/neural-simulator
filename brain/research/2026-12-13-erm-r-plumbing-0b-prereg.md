@@ -38,3 +38,25 @@ told name; told fact in the feelings reply.
 
 PASS-0b leads to Step 1 (weekly seeds 7-24, bars in section 9 of the design doc with erm -> erm_r), then Step 2 (six-seed confirm
 under land-result) and the flip. Honest prior: PASS-0b about 35% (expected-fail list section 8: items 4, 5, 6 and 8 apply unchanged).
+
+## Amendment A1 (12-13, BEFORE any 1.5B data; Claude under the same owner delegation; review of a89a95c84)
+The damp:0.0 control as registered cannot pass by construction: banked A0 runs the whole battery consolidated-off (recall
+keys, `commit_exchange`, carried state), while damp:0.0 zeroes the slept terms only for the turn's read and reply (the
+registered mechanism: commit and recall at full gain). The 0.1B CPU smoke gave 11/20 (open rows 6/7). A control that
+VOIDs every home by design tests nothing, so the controls are restated to test what they are for (the switch's
+plumbing), each against an ON-DEVICE reference run in the same job (no cross-device or cross-code comparison gates a
+home). VOID if any fails on any home (bar unchanged, >= 18/20 rows):
+- C1 (gain 1 is the switch off): damp:1.0 = an on-device `unset` arm (expression_mode not passed) per row.
+- C2 (gain 0 removes every slept term at the gain site): damp:0.0 = an on-device `off@site` arm: expression_mode unset,
+  and for exactly the damp window (the turn's read through its last reply draft) the PlasticCortex forward runs with
+  `enabled=False` (pretrained path, the slept adapters, live blocks, CDS deposit and source tag all off); recall and
+  commit at full gain as in damp:0.0.
+- C3 (the banked rows describe this code on this device): `unset` = banked INTACT per row. Banked INTACT and A0 stay the
+  bars' references exactly as registered (K, intrusions, invented).
+- C4 (calibration = the Step 0a dream reads): the home's erm_r calibration matches `results/erm_s0/s<seed>.json` (same
+  night seed; max |dR| <= 1e-4 over the shared lengths, at least one length).
+Reports only: damp:1.0 vs banked INTACT; damp:0.0 vs banked A0 (all rows and open + greet rows).
+Also fixed before data: the lift-matched damp scores the reply's sampled token ids (the leading-space first token
+included; previously the stripped reply was re-encoded); one lift record per heard turn (the spoken draft); a turn-count
+assertion per arm; and the ladder evaluates any KILL bar whose inputs are defined before UNDEFINED (a definite KILL is
+never hidden by an undefined input). Nothing else changes: arms, bars, margins and the home sets are as registered.

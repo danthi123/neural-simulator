@@ -515,7 +515,8 @@ class Brain:
         frozen cortex's own dreamed "User:" turns, calibrated after each night (mode on only) into <home>/erm_calib.pt
         (an existing slept home without a fitting file is calibrated once at load); damp:<g> is a constant; shuf applies
         expression_shuf_from (the erm_r gains of the same conversation, given by the harness) permuted by its own
-        generator. info["erm"] = {R, E, S, g, ...} per spoken turn. With recollection_boundary="selfmon" it raises.
+        generator. info["erm"] = {R, E, S, g, ...} per spoken turn. With recollection_boundary="selfmon" or sleep_route it
+        raises, and a turn raises on a cortex with a CDS deposit or a source tag (terms the gain does not scale).
         brain/research/2026-12-11-next-arc-design-round.md section 6; 2026-12-13-erm-r-plumbing-0b-prereg.md. Not saved."""
         self.home = home
         self.expression_mode = expression_mode
@@ -526,6 +527,9 @@ class Brain:
             if recollection_boundary == "selfmon":
                 raise ValueError("expression_mode with recollection_boundary='selfmon': that path speaks the draft twice "
                                  "and bypasses the gain site (design section 6)")
+            if sleep_route is not None:
+                raise ValueError("expression_mode with sleep_route: the CDS deposit path (A_d B_d) is not scaled by the "
+                                 "gain, so part of the slept store would stay open")
             if (self._erm_kind == "shuf") != (expression_shuf_from is not None):
                 raise ValueError("expression_shuf_from (the erm_r gains of the same conversation) is given with "
                                  "expression_mode='shuf' and only then")
@@ -938,7 +942,11 @@ class Brain:
             if erm is not None:   # expression mode: this turn's read and reply at gain g
                 info["erm"] = erm
                 if self.cortex.plastic is not None:
-                    self.cortex.plastic.expr_gain = erm["g"]
+                    p_ = self.cortex.plastic
+                    if getattr(p_, "A_d", None) is not None or getattr(p_, "source_tag", None) is not None:
+                        raise RuntimeError("expression_mode: this cortex has a CDS deposit or source tag, which the gain "
+                                           "does not scale (only the _cmix slept terms are)")
+                    p_.expr_gain = erm["g"]
             if self.arousal_gain is None:
                 logits, st = self.cortex.read(f"User: {text}\n\n{self._asst}", active)
             else:   # heard turn read split, with the cortex's own prediction error; its write at the arousal gain
