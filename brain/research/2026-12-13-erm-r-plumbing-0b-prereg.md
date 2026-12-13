@@ -76,3 +76,15 @@ Step 0a's at shared L. Consequence: erm_r runs are not byte-reproducible across 
 once per night and saves `erm_calib.pt`, so a home is self-consistent; a rerun draws a fresh dream set from the same
 frozen sampler. Gate: `ermr_gpu_checks gate` (weekly, rr, A2 calib PASS, stamped with the code's sha256). Arms, bars,
 margins and home sets are unchanged.
+
+**Amendment A3 (12-13, before any 0b outcome data; only identity checks and diagnostics ran).** The A2 calib check FAILED
+on (iii) alone: same night seed, identical usable index sets at all 13 lengths (903 entries), max |dR| 0.0153
+(`results/ermr_0b/GPU_CHECKS_A2.json`; it ran after the weekly and rr checks, i.e. on a later Brain of its process).
+Diagnostic (`a2_evidence/c4_noise.py`, `.json`, `.log`): the FIRST Brain of a fresh process re-reads Step 0a bit-exactly
+(903/903 dR = 0); a second Brain on the same cortex, with the switch unset or erm_r alike, differs by median 1.8e-3, max
+0.015, mean signed 1e-4 (no shift). Cause: rwkv turns TF32 on process-wide (rwkv/model.py 11-12, 179-180), and later
+allocations can select other matmul kernels. The code is identical. A3 changes only WHERE the C4 re-read runs: on the
+process's first Brain (switch unset), before anything else, in every 0b home and in `ermr_gpu_checks` (calib now runs
+first). Rule (i)-(iii), the 1e-3 tolerance and the VOID consequence are unchanged. Arms, bars, margins and home sets are
+unchanged. Noted for every later read: within one process, arms after the first carry ~1e-3 relative read noise; replies
+were unaffected in C1-C3.

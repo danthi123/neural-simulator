@@ -571,6 +571,29 @@ def c4_compare(h: dict, reread: dict, calib: dict) -> dict:
             "report_live_vs_s0": rep, "live_per_L": {str(k): len(v) for k, v in sorted(live.items())}}
 
 
+def reread_s0(cx, base, seed: int, s0_dir: str | None = None):
+    """Amendment A3: Step 0a's stored dream texts re-read by erm.read_cuts at every length Step 0a read, as (h, reread);
+    None when there is no Step 0a file. Run it on the FIRST Brain of the process, before anything else touches the
+    GPU: rwkv turns TF32 on process-wide and later allocations can pick other matmul kernels (~1e-3 relative), while
+    the first Brain re-reads Step 0a bit-exactly (results/ermr_0b/a2_evidence/c4_noise.json: 903/903 dR = 0)."""
+    from brain import erm as ERM
+    f = os.path.join(ERM_S0 if s0_dir is None else s0_dir, f"s{seed}.json")
+    if not os.path.exists(f):
+        return None
+    h = json.load(open(f))
+    return h, ERM.read_cuts(cx, base, [d.get("q") for d in h["dreams"]], need_e=False, Ls=s0_lengths(h))
+
+
+def c4_from(pre, calib: dict):
+    """C4 from a reread_s0 result and this home's live calibration (None when there is no Step 0a file)."""
+    if pre is None:
+        return None
+    h, r = pre
+    out = c4_compare(h, r, calib)
+    out["drops"] = r["drops"]
+    return out
+
+
 def calib_vs_s0(cx, base, calib: dict, seed: int, s0_dir: str | None = None):
     """C4 (Amendment A2): Step 0a's STORED dream texts (results/erm_s0/s<seed>.json dreams[].q) cut, re-encoded and
     read here by erm.read_cuts at every length Step 0a read, against Step 0a's banked reads. GPU fp16 dream sampling
@@ -660,8 +683,14 @@ def run_home(home, cortex, workdir, arms=ARMS, log=print, smoke=False, stop_earl
                          "TOL_CALIB": TOL_CALIB}}
     stop = stop_early and not smoke
     try:
-        # ---- calibrate the copy once (erm_r: R only), at the home's last-sleep clock
+        # ---- Amendment A3: C4's re-read of Step 0a's stored dreams on the process's FIRST Brain (switch unset)
         clock.set(lambda: meta["last_sleep"])
+        b0 = Brain(cp, cortex=cortex, sleep_on_restart=False, lock=False, **kw)
+        try:
+            pre = reread_s0(b0.cortex, b0.base, seed)
+        finally:
+            b0.release()
+        # ---- calibrate the copy once (erm_r: R only), at the home's last-sleep clock
         t1 = time.time()
         b = Brain(cp, cortex=cortex, sleep_on_restart=False, lock=False, expression_mode="erm_r", **kw)
         try:
@@ -670,7 +699,7 @@ def run_home(home, cortex, workdir, arms=ARMS, log=print, smoke=False, stop_earl
             out["calib"] = {"L_max": c["L_max"], "n_usable": c["n_usable"], "n_dreams": c["n_dreams"],
                             "night_seed": c["night_seed"], "drops": c["drops"], "seconds": round(time.time() - t1, 1),
                             "per_L": {str(k): len(v["R"]) for k, v in c["by_L"].items()}}
-            out["calib_vs_erm_s0"] = calib_vs_s0(b.cortex, b.base, c, seed)
+            out["calib_vs_erm_s0"] = c4_from(pre, c)
             out["material"] = material_of(b.hippocampus)
         finally:
             b.release()

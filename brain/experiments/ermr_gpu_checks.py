@@ -16,7 +16,7 @@ banked them (design section 6 test 1; a FAIL there is either a code or a device 
   rr      the s200 home's battery through ermr_0b.probe_arm (rho_reply_probe's INTACT path) on a disk copy, arms unset,
           damp:1.0, damp:0.0 and off@site: (1) plumbing: damp:1.0 = unset and damp:0.0 = off@site, 20/20 each (the 0b
           controls C1 and C2); (2) unset = banked rr_s200 INTACT 20/20 (C3).
-  calib   C4 (prereg Amendment A2) on a disk copy of the s200 home calibrated in erm_r mode: Step 0a's STORED dream
+  calib   C4 (prereg Amendments A2 + A3; runs FIRST, its re-read on the process's first Brain) on a disk copy of the s200 home calibrated in erm_r mode: Step 0a's STORED dream
           texts (brain/experiments/results/erm_s0/s200.json dreams[].q) cut, re-encoded and read here at every length
           Step 0a read: same night seed, identical usable dream indices per length, max |dR| <= 1e-3 over the shared
           entries (ermr_0b.calib_vs_s0). The live calibration's per-L counts and F_R quantiles are reports only (GPU
@@ -137,7 +137,7 @@ def check_calib(cortex) -> dict:
     from brain import clock
     from brain.brain import Brain
     from brain.experiments.erm_s0 import paths_for
-    from brain.experiments.ermr_0b import calib_ok, calib_vs_s0
+    from brain.experiments.ermr_0b import c4_from, calib_ok, reread_s0
     home = _s200()
     life_p, _ = paths_for(home)
     res = json.load(open(life_p))
@@ -149,15 +149,20 @@ def check_calib(cortex) -> dict:
     shutil.copytree(home, cp)
     clock.set(lambda: meta["last_sleep"])
     try:
+        b0 = Brain(cp, cortex=cortex, sleep_on_restart=False, lock=False, **kw)   # A3: the process's first Brain
+        try:
+            pre = reread_s0(b0.cortex, b0.base, res["seed"])
+        finally:
+            b0.release()
         b = Brain(cp, cortex=cortex, sleep_on_restart=False, lock=False, expression_mode="erm_r", **kw)
         c = b._erm
-        v = calib_vs_s0(b.cortex, b.base, c, res["seed"])
+        v = c4_from(pre, c)
         b.release()
     finally:
         clock.set(None)
         shutil.rmtree(work, ignore_errors=True)
     ok = calib_ok(v)
-    return {"check": "calib s200: Step 0a stored dream texts re-read (C4, Amendment A2)", "ok": ok, **(v or {}),
+    return {"check": "calib s200: Step 0a stored dream texts re-read (C4, Amendments A2 + A3)", "ok": ok, **(v or {}),
             "L_max": c["L_max"], "n_usable": c["n_usable"], "live_drops": c["drops"]}
 
 
@@ -234,12 +239,12 @@ def main(argv=None):
     from brain.cortex import Cortex, resolve_model
     cortex = Cortex(model_path=resolve_model("1.5b"), device="cuda")
     recs = []
+    if a.which in ("calib", "all"):   # Amendment A3: first, so its re-read runs on the process's first Brain
+        recs.append(check_calib(cortex))
     if a.which in ("weekly", "all"):
         recs += check_weekly(cortex, a.mode or "damp:1.0")
     if a.which in ("rr", "all"):
         recs += check_rr(cortex)
-    if a.which in ("calib", "all"):
-        recs.append(check_calib(cortex))
     stamp = code_stamp()
     for r in recs:
         r["code"] = stamp
