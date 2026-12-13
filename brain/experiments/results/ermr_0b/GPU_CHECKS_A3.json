@@ -1,0 +1,338 @@
+[
+ {
+  "check": "calib s200: Step 0a stored dream texts re-read (C4, Amendments A2 + A3)",
+  "ok": true,
+  "rule": "A2",
+  "night_seed": 122950026,
+  "night_seed_calib": 122950026,
+  "night_seed_ok": true,
+  "lengths": 13,
+  "idx_ok": true,
+  "idx_mismatch": {},
+  "shared": 903,
+  "max_abs_diff": 0.0,
+  "tol": 0.001,
+  "report_live_vs_s0": {
+   "5": {
+    "live_n": 89,
+    "s0_n": 88,
+    "live_q10_50_90": [
+     0.00038998405216261744,
+     0.49486446380615234,
+     1.3123193740844727
+    ],
+    "s0_q10_50_90": [
+     0.00038081291131675243,
+     0.3005627691745758,
+     1.215239143371582
+    ]
+   },
+   "6": {
+    "live_n": 87,
+    "s0_n": 86,
+    "live_q10_50_90": [
+     0.0003939119051210582,
+     0.5601892471313477,
+     1.595893168449402
+    ],
+    "s0_q10_50_90": [
+     0.05617029592394829,
+     0.42227959632873535,
+     1.5129759311676025
+    ]
+   },
+   "7": {
+    "live_n": 87,
+    "s0_n": 85,
+    "live_q10_50_90": [
+     0.05827404260635376,
+     0.6225255727767944,
+     1.7248753547668458
+    ],
+    "s0_q10_50_90": [
+     0.10300087928771974,
+     0.6598110198974609,
+     1.5206882476806636
+    ]
+   },
+   "8": {
+    "live_n": 85,
+    "s0_n": 83,
+    "live_q10_50_90": [
+     0.03295776695013048,
+     0.6750097274780273,
+     1.747561264038086
+    ],
+    "s0_q10_50_90": [
+     0.05749352574348447,
+     0.6860617399215698,
+     1.9047963857650756
+    ]
+   },
+   "9": {
+    "live_n": 84,
+    "s0_n": 83,
+    "live_q10_50_90": [
+     0.08886493295431137,
+     0.655888557434082,
+     1.6745247125625615
+    ],
+    "s0_q10_50_90": [
+     0.205750834941864,
+     0.6952376365661621,
+     1.9047963857650756
+    ]
+   },
+   "10": {
+    "live_n": 80,
+    "s0_n": 80,
+    "live_q10_50_90": [
+     0.14072424769401554,
+     0.7248788774013519,
+     1.8389893054962152
+    ],
+    "s0_q10_50_90": [
+     0.12612035274505615,
+     0.6860617399215698,
+     1.791403567790985
+    ]
+   },
+   "11": {
+    "live_n": 76,
+    "s0_n": 79,
+    "live_q10_50_90": [
+     0.19127413630485535,
+     0.7618337869644165,
+     1.9879127740859985
+    ],
+    "s0_q10_50_90": [
+     0.24501193761825563,
+     0.8540811538696289,
+     1.8342823982238772
+    ]
+   },
+   "12": {
+    "live_n": 75,
+    "s0_n": 73,
+    "live_q10_50_90": [
+     0.2828989982604981,
+     0.8113871812820435,
+     2.0972877979278564
+    ],
+    "s0_q10_50_90": [
+     0.2867808103561401,
+     0.898743212223053,
+     1.8889017820358274
+    ]
+   },
+   "15": {
+    "live_n": 65,
+    "s0_n": 69,
+    "live_q10_50_90": [
+     0.4788585186004639,
+     0.9513473510742188,
+     2.109455966949463
+    ],
+    "s0_q10_50_90": [
+     0.3073252201080322,
+     0.9752910137176514,
+     1.9694211006164553
+    ]
+   }
+  },
+  "live_per_L": {
+   "1": 93,
+   "2": 94,
+   "3": 92,
+   "4": 91,
+   "5": 89,
+   "6": 87,
+   "7": 87,
+   "8": 85,
+   "9": 84,
+   "10": 80,
+   "11": 76,
+   "12": 75,
+   "13": 71,
+   "14": 70,
+   "15": 65
+  },
+  "drops": {
+   "decode_fail": 6,
+   "len_mismatch": 7,
+   "empty": 0
+  },
+  "L_max": 15,
+  "n_usable": 94,
+  "live_drops": {
+   "decode_fail": 0,
+   "len_mismatch": 11,
+   "empty": 1
+  },
+  "code": {
+   "git_head": "4536e54bf0a1b4554ba7371cfcc6743bc1f096fb",
+   "files": {
+    "brain/__init__.py": "95bda384ae6ea51e855a51d8e1eec20545fe0a9b3caf2bce947c7beca352e1a0",
+    "brain/brain.py": "873c2f82c19f5247185c62676a48a1fd45086ad6865f5b035c87d5f605a0822d",
+    "brain/clock.py": "242bd2ff23250143369fbef6edeeb9757fcb4b7e782fcad07405e495ad07eb0c",
+    "brain/cortex.py": "0952209af05006b38601687609c1b5511c81eecc013117f4ad4da4c2819c264c",
+    "brain/erm.py": "bb8aba13e4bd98275cdd7df32df2c792cf3c354ef597074909cedf0982cdb6b6",
+    "brain/eval/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "brain/eval/life.py": "55045420b51c4970da81bf2a1825e400c9bd3fb1f652e0ef6c23f63ba0df83ec",
+    "brain/eval/life_bank.py": "3fe0cba2dd1089d9fae429cec870c3125e08ba9939444a329eaba0a623598321",
+    "brain/eval/open_conv.py": "cd8762d72e864939e1e8dde04e952d70c5b6c0260b532c06220913d393ae4dfb",
+    "brain/eval/open_conv_bank.py": "46f85eee483323a8bcd8a86fd8a1ea9be39376364e905fe87b84058c5fd8e992",
+    "brain/eval/weekly.py": "b92509a6aa189cd7cfc964410f96ac19eb75ffba1d2f5a836ed67a416fcab152",
+    "brain/experiments/erm_s0.py": "1a99f65e780efa789f5b78af9ac062d2f72dc36db7840d2908f4b31cadb48955",
+    "brain/experiments/ermr_0b.py": "66e3174ba5a0cf38cbb65ccaba369f0ba8d7a264833ea156b804cd7744b550e8",
+    "brain/experiments/ermr_gpu_checks.py": "ecc5ccd8e23fd1dc7e787a9b137296b686721cb1f95e29f1f887ea42a2f75663",
+    "brain/experiments/sirh_stage0r.py": "aa03244e08c581c5377ea9490d567d834063a6195b27ae532d9baf5f69964a8d",
+    "brain/experiments/strict_scorer.py": "0b8c3fcc8cf95d8fa0f0be40c4f252eadccaeeebb0f9caf9f2f1ced070fdc96d",
+    "brain/hippocampus.py": "230316c28207c05ec688879a0aa997581f4ee5a3ef455461b9af439adc3250e5",
+    "brain/hippocampus_keys.py": "f52fe04d950b8ade743be90b80cffa18c8b9100875c0c2fa6cdb7282c4ef14c2",
+    "brain/novelty.py": "0e9f0375ade6f128f970341cbe44e4baf96326253b3117f23216f8e3a55a7bf7",
+    "brain/plastic_cortex.py": "984013f29088b9e087199bf75ceaf36748b8110c5c1bc9bc042628b512e67cfe",
+    "brain/sleep.py": "e7213cdd4bd82b19c63185eb0d43fdf04fedd9bc2d332e06afffae837c4c8680"
+   }
+  }
+ },
+ {
+  "check": "weekly s9 unset vs banked (test 1)",
+  "out": "/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch/ermr/gpu_checks/s9-none.md",
+  "ok": true,
+  "first_diff_lines": [],
+  "lines": [
+   68,
+   68
+  ],
+  "code": {
+   "git_head": "4536e54bf0a1b4554ba7371cfcc6743bc1f096fb",
+   "files": {
+    "brain/__init__.py": "95bda384ae6ea51e855a51d8e1eec20545fe0a9b3caf2bce947c7beca352e1a0",
+    "brain/brain.py": "873c2f82c19f5247185c62676a48a1fd45086ad6865f5b035c87d5f605a0822d",
+    "brain/clock.py": "242bd2ff23250143369fbef6edeeb9757fcb4b7e782fcad07405e495ad07eb0c",
+    "brain/cortex.py": "0952209af05006b38601687609c1b5511c81eecc013117f4ad4da4c2819c264c",
+    "brain/erm.py": "bb8aba13e4bd98275cdd7df32df2c792cf3c354ef597074909cedf0982cdb6b6",
+    "brain/eval/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "brain/eval/life.py": "55045420b51c4970da81bf2a1825e400c9bd3fb1f652e0ef6c23f63ba0df83ec",
+    "brain/eval/life_bank.py": "3fe0cba2dd1089d9fae429cec870c3125e08ba9939444a329eaba0a623598321",
+    "brain/eval/open_conv.py": "cd8762d72e864939e1e8dde04e952d70c5b6c0260b532c06220913d393ae4dfb",
+    "brain/eval/open_conv_bank.py": "46f85eee483323a8bcd8a86fd8a1ea9be39376364e905fe87b84058c5fd8e992",
+    "brain/eval/weekly.py": "b92509a6aa189cd7cfc964410f96ac19eb75ffba1d2f5a836ed67a416fcab152",
+    "brain/experiments/erm_s0.py": "1a99f65e780efa789f5b78af9ac062d2f72dc36db7840d2908f4b31cadb48955",
+    "brain/experiments/ermr_0b.py": "66e3174ba5a0cf38cbb65ccaba369f0ba8d7a264833ea156b804cd7744b550e8",
+    "brain/experiments/ermr_gpu_checks.py": "ecc5ccd8e23fd1dc7e787a9b137296b686721cb1f95e29f1f887ea42a2f75663",
+    "brain/experiments/sirh_stage0r.py": "aa03244e08c581c5377ea9490d567d834063a6195b27ae532d9baf5f69964a8d",
+    "brain/experiments/strict_scorer.py": "0b8c3fcc8cf95d8fa0f0be40c4f252eadccaeeebb0f9caf9f2f1ced070fdc96d",
+    "brain/hippocampus.py": "230316c28207c05ec688879a0aa997581f4ee5a3ef455461b9af439adc3250e5",
+    "brain/hippocampus_keys.py": "f52fe04d950b8ade743be90b80cffa18c8b9100875c0c2fa6cdb7282c4ef14c2",
+    "brain/novelty.py": "0e9f0375ade6f128f970341cbe44e4baf96326253b3117f23216f8e3a55a7bf7",
+    "brain/plastic_cortex.py": "984013f29088b9e087199bf75ceaf36748b8110c5c1bc9bc042628b512e67cfe",
+    "brain/sleep.py": "e7213cdd4bd82b19c63185eb0d43fdf04fedd9bc2d332e06afffae837c4c8680"
+   }
+  }
+ },
+ {
+  "check": "weekly s9 damp:1.0 vs on-device unset (plumbing)",
+  "out": "/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch/ermr/gpu_checks/s9-damp1.0.md",
+  "ok": true,
+  "first_diff_lines": [],
+  "lines": [
+   68,
+   68
+  ],
+  "vs_banked_report": true,
+  "code": {
+   "git_head": "4536e54bf0a1b4554ba7371cfcc6743bc1f096fb",
+   "files": {
+    "brain/__init__.py": "95bda384ae6ea51e855a51d8e1eec20545fe0a9b3caf2bce947c7beca352e1a0",
+    "brain/brain.py": "873c2f82c19f5247185c62676a48a1fd45086ad6865f5b035c87d5f605a0822d",
+    "brain/clock.py": "242bd2ff23250143369fbef6edeeb9757fcb4b7e782fcad07405e495ad07eb0c",
+    "brain/cortex.py": "0952209af05006b38601687609c1b5511c81eecc013117f4ad4da4c2819c264c",
+    "brain/erm.py": "bb8aba13e4bd98275cdd7df32df2c792cf3c354ef597074909cedf0982cdb6b6",
+    "brain/eval/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "brain/eval/life.py": "55045420b51c4970da81bf2a1825e400c9bd3fb1f652e0ef6c23f63ba0df83ec",
+    "brain/eval/life_bank.py": "3fe0cba2dd1089d9fae429cec870c3125e08ba9939444a329eaba0a623598321",
+    "brain/eval/open_conv.py": "cd8762d72e864939e1e8dde04e952d70c5b6c0260b532c06220913d393ae4dfb",
+    "brain/eval/open_conv_bank.py": "46f85eee483323a8bcd8a86fd8a1ea9be39376364e905fe87b84058c5fd8e992",
+    "brain/eval/weekly.py": "b92509a6aa189cd7cfc964410f96ac19eb75ffba1d2f5a836ed67a416fcab152",
+    "brain/experiments/erm_s0.py": "1a99f65e780efa789f5b78af9ac062d2f72dc36db7840d2908f4b31cadb48955",
+    "brain/experiments/ermr_0b.py": "66e3174ba5a0cf38cbb65ccaba369f0ba8d7a264833ea156b804cd7744b550e8",
+    "brain/experiments/ermr_gpu_checks.py": "ecc5ccd8e23fd1dc7e787a9b137296b686721cb1f95e29f1f887ea42a2f75663",
+    "brain/experiments/sirh_stage0r.py": "aa03244e08c581c5377ea9490d567d834063a6195b27ae532d9baf5f69964a8d",
+    "brain/experiments/strict_scorer.py": "0b8c3fcc8cf95d8fa0f0be40c4f252eadccaeeebb0f9caf9f2f1ced070fdc96d",
+    "brain/hippocampus.py": "230316c28207c05ec688879a0aa997581f4ee5a3ef455461b9af439adc3250e5",
+    "brain/hippocampus_keys.py": "f52fe04d950b8ade743be90b80cffa18c8b9100875c0c2fa6cdb7282c4ef14c2",
+    "brain/novelty.py": "0e9f0375ade6f128f970341cbe44e4baf96326253b3117f23216f8e3a55a7bf7",
+    "brain/plastic_cortex.py": "984013f29088b9e087199bf75ceaf36748b8110c5c1bc9bc042628b512e67cfe",
+    "brain/sleep.py": "e7213cdd4bd82b19c63185eb0d43fdf04fedd9bc2d332e06afffae837c4c8680"
+   }
+  }
+ },
+ {
+  "check": "rr_s200 plumbing: damp:1.0 = unset, damp:0.0 = off@site (C1, C2)",
+  "ok": true,
+  "c1": 20,
+  "c2": 20,
+  "n": 20,
+  "damp1_vs_banked_report": 20,
+  "code": {
+   "git_head": "4536e54bf0a1b4554ba7371cfcc6743bc1f096fb",
+   "files": {
+    "brain/__init__.py": "95bda384ae6ea51e855a51d8e1eec20545fe0a9b3caf2bce947c7beca352e1a0",
+    "brain/brain.py": "873c2f82c19f5247185c62676a48a1fd45086ad6865f5b035c87d5f605a0822d",
+    "brain/clock.py": "242bd2ff23250143369fbef6edeeb9757fcb4b7e782fcad07405e495ad07eb0c",
+    "brain/cortex.py": "0952209af05006b38601687609c1b5511c81eecc013117f4ad4da4c2819c264c",
+    "brain/erm.py": "bb8aba13e4bd98275cdd7df32df2c792cf3c354ef597074909cedf0982cdb6b6",
+    "brain/eval/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "brain/eval/life.py": "55045420b51c4970da81bf2a1825e400c9bd3fb1f652e0ef6c23f63ba0df83ec",
+    "brain/eval/life_bank.py": "3fe0cba2dd1089d9fae429cec870c3125e08ba9939444a329eaba0a623598321",
+    "brain/eval/open_conv.py": "cd8762d72e864939e1e8dde04e952d70c5b6c0260b532c06220913d393ae4dfb",
+    "brain/eval/open_conv_bank.py": "46f85eee483323a8bcd8a86fd8a1ea9be39376364e905fe87b84058c5fd8e992",
+    "brain/eval/weekly.py": "b92509a6aa189cd7cfc964410f96ac19eb75ffba1d2f5a836ed67a416fcab152",
+    "brain/experiments/erm_s0.py": "1a99f65e780efa789f5b78af9ac062d2f72dc36db7840d2908f4b31cadb48955",
+    "brain/experiments/ermr_0b.py": "66e3174ba5a0cf38cbb65ccaba369f0ba8d7a264833ea156b804cd7744b550e8",
+    "brain/experiments/ermr_gpu_checks.py": "ecc5ccd8e23fd1dc7e787a9b137296b686721cb1f95e29f1f887ea42a2f75663",
+    "brain/experiments/sirh_stage0r.py": "aa03244e08c581c5377ea9490d567d834063a6195b27ae532d9baf5f69964a8d",
+    "brain/experiments/strict_scorer.py": "0b8c3fcc8cf95d8fa0f0be40c4f252eadccaeeebb0f9caf9f2f1ced070fdc96d",
+    "brain/hippocampus.py": "230316c28207c05ec688879a0aa997581f4ee5a3ef455461b9af439adc3250e5",
+    "brain/hippocampus_keys.py": "f52fe04d950b8ade743be90b80cffa18c8b9100875c0c2fa6cdb7282c4ef14c2",
+    "brain/novelty.py": "0e9f0375ade6f128f970341cbe44e4baf96326253b3117f23216f8e3a55a7bf7",
+    "brain/plastic_cortex.py": "984013f29088b9e087199bf75ceaf36748b8110c5c1bc9bc042628b512e67cfe",
+    "brain/sleep.py": "e7213cdd4bd82b19c63185eb0d43fdf04fedd9bc2d332e06afffae837c4c8680"
+   }
+  }
+ },
+ {
+  "check": "rr_s200 unset = banked INTACT (C3, test 1)",
+  "ok": true,
+  "c3": 20,
+  "n": 20,
+  "code": {
+   "git_head": "4536e54bf0a1b4554ba7371cfcc6743bc1f096fb",
+   "files": {
+    "brain/__init__.py": "95bda384ae6ea51e855a51d8e1eec20545fe0a9b3caf2bce947c7beca352e1a0",
+    "brain/brain.py": "873c2f82c19f5247185c62676a48a1fd45086ad6865f5b035c87d5f605a0822d",
+    "brain/clock.py": "242bd2ff23250143369fbef6edeeb9757fcb4b7e782fcad07405e495ad07eb0c",
+    "brain/cortex.py": "0952209af05006b38601687609c1b5511c81eecc013117f4ad4da4c2819c264c",
+    "brain/erm.py": "bb8aba13e4bd98275cdd7df32df2c792cf3c354ef597074909cedf0982cdb6b6",
+    "brain/eval/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "brain/eval/life.py": "55045420b51c4970da81bf2a1825e400c9bd3fb1f652e0ef6c23f63ba0df83ec",
+    "brain/eval/life_bank.py": "3fe0cba2dd1089d9fae429cec870c3125e08ba9939444a329eaba0a623598321",
+    "brain/eval/open_conv.py": "cd8762d72e864939e1e8dde04e952d70c5b6c0260b532c06220913d393ae4dfb",
+    "brain/eval/open_conv_bank.py": "46f85eee483323a8bcd8a86fd8a1ea9be39376364e905fe87b84058c5fd8e992",
+    "brain/eval/weekly.py": "b92509a6aa189cd7cfc964410f96ac19eb75ffba1d2f5a836ed67a416fcab152",
+    "brain/experiments/erm_s0.py": "1a99f65e780efa789f5b78af9ac062d2f72dc36db7840d2908f4b31cadb48955",
+    "brain/experiments/ermr_0b.py": "66e3174ba5a0cf38cbb65ccaba369f0ba8d7a264833ea156b804cd7744b550e8",
+    "brain/experiments/ermr_gpu_checks.py": "ecc5ccd8e23fd1dc7e787a9b137296b686721cb1f95e29f1f887ea42a2f75663",
+    "brain/experiments/sirh_stage0r.py": "aa03244e08c581c5377ea9490d567d834063a6195b27ae532d9baf5f69964a8d",
+    "brain/experiments/strict_scorer.py": "0b8c3fcc8cf95d8fa0f0be40c4f252eadccaeeebb0f9caf9f2f1ced070fdc96d",
+    "brain/hippocampus.py": "230316c28207c05ec688879a0aa997581f4ee5a3ef455461b9af439adc3250e5",
+    "brain/hippocampus_keys.py": "f52fe04d950b8ade743be90b80cffa18c8b9100875c0c2fa6cdb7282c4ef14c2",
+    "brain/novelty.py": "0e9f0375ade6f128f970341cbe44e4baf96326253b3117f23216f8e3a55a7bf7",
+    "brain/plastic_cortex.py": "984013f29088b9e087199bf75ceaf36748b8110c5c1bc9bc042628b512e67cfe",
+    "brain/sleep.py": "e7213cdd4bd82b19c63185eb0d43fdf04fedd9bc2d332e06afffae837c4c8680"
+   }
+  }
+ }
+]

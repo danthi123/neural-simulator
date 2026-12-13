@@ -610,6 +610,19 @@ def calib_vs_s0(cx, base, calib: dict, seed: int, s0_dir: str | None = None):
     return out
 
 
+def free_gpu():
+    """Drop unreachable Brains now (reference cycles hold each Brain's PlasticCortex: an fp32 copy of the 1.5B weights,
+    ~6 GB) and return the cached blocks, so arm k's Brain is gone before arm k+1's is built (12-13: OOM at the first arm)."""
+    import gc
+    gc.collect()
+    try:
+        import torch
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+    except Exception:
+        pass
+
+
 def arm_mode(arm: str, lift_g=None):
     """The expression_mode an arm runs (None = not passed: the unset and off@site arms)."""
     if arm in ("unset", "off@site"):
@@ -647,6 +660,8 @@ def probe_arm(cp, cortex, night, qs, ledger, seed, kw, arm, work, shuf_from=None
         assert tap.n_windows == n, f"off@site: {tap.n_windows} windows for {n} rows"
     for r, e in zip(rows, tap.erm):
         e["kind"] = r["kind"]
+    tap.cur, tap.pre, tap.drafts = {}, {}, []   # the arm's Brain and its states: not carried into the next arm
+    free_gpu()
     return rows, p["summary"], tap
 
 
@@ -690,6 +705,8 @@ def run_home(home, cortex, workdir, arms=ARMS, log=print, smoke=False, stop_earl
             pre = reread_s0(b0.cortex, b0.base, seed)
         finally:
             b0.release()
+            del b0
+            free_gpu()
         # ---- calibrate the copy once (erm_r: R only), at the home's last-sleep clock
         t1 = time.time()
         b = Brain(cp, cortex=cortex, sleep_on_restart=False, lock=False, expression_mode="erm_r", **kw)
@@ -703,6 +720,8 @@ def run_home(home, cortex, workdir, arms=ARMS, log=print, smoke=False, stop_earl
             out["material"] = material_of(b.hippocampus)
         finally:
             b.release()
+            del b
+            free_gpu()
             clock.set(None)
         log(f"s{seed} calibrated ({out['calib']['seconds']}s): L_max {out['calib']['L_max']} usable "
             f"{out['calib']['n_usable']}/{out['calib']['n_dreams']}; vs Step 0a {out['calib_vs_erm_s0']}")

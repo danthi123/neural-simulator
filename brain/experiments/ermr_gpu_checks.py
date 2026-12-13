@@ -137,7 +137,7 @@ def check_calib(cortex) -> dict:
     from brain import clock
     from brain.brain import Brain
     from brain.experiments.erm_s0 import paths_for
-    from brain.experiments.ermr_0b import c4_from, calib_ok, reread_s0
+    from brain.experiments.ermr_0b import c4_from, calib_ok, free_gpu, reread_s0
     home = _s200()
     life_p, _ = paths_for(home)
     res = json.load(open(life_p))
@@ -154,10 +154,14 @@ def check_calib(cortex) -> dict:
             pre = reread_s0(b0.cortex, b0.base, res["seed"])
         finally:
             b0.release()
+            del b0
+            free_gpu()
         b = Brain(cp, cortex=cortex, sleep_on_restart=False, lock=False, expression_mode="erm_r", **kw)
         c = b._erm
         v = c4_from(pre, c)
         b.release()
+        del b
+        free_gpu()
     finally:
         clock.set(None)
         shutil.rmtree(work, ignore_errors=True)
