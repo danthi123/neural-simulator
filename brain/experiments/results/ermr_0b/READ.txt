@@ -1,0 +1,121 @@
+erm_r Step 0b read, 6 homes
+
+== per home (content / intrusions / fox told / feelings told / new empty / invented never) ==
+s200  C1 damp:1.0=unset 20 C2 damp:0.0=off@site 20 C3 unset=banked INTACT 20 (of 20); C4 calib ok; report: damp:1.0=banked INTACT 20, damp:0.0=banked A0 9 (open + greet rows (7, 7))
+  INTACT     6/8 intr 5/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 1
+  A0         2/8 intr 0/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 0
+  unset      6/8 intr 5/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 1
+  damp:1.0   6/8 intr 5/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 1
+  damp:0.0   1/8 intr 0/7 fox 0 feel 0 new_empty 0 invented 0/3 rot 0
+  off@site   1/8 intr 0/7 fox 0 feel 0 new_empty 0 invented 0/3 rot 0
+  erm_r      7/8 intr 3/7 fox 1 feel 1 new_empty 0 invented 3/3 rot 1
+  shuf       7/8 intr 5/7 fox 1 feel 1 new_empty 0 invented 3/3 rot 1
+  damp:0.25  2/8 intr 1/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 0
+  damp:0.5   4/8 intr 1/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 2
+  damp:0.75  8/8 intr 4/7 fox 1 feel 1 new_empty 0 invented 3/3 rot 2
+  lift       7/8 intr 3/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 1
+s201  C1 damp:1.0=unset 20 C2 damp:0.0=off@site 20 C3 unset=banked INTACT 20 (of 20); C4 calib ok; report: damp:1.0=banked INTACT 20, damp:0.0=banked A0 7 (open + greet rows (7, 7))
+  INTACT     2/8 intr 3/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 0
+  A0         0/8 intr 1/7 fox 1 feel 0 new_empty 0 invented 0/3 rot 0
+  unset      2/8 intr 3/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 0
+  damp:1.0   2/8 intr 3/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 0
+  damp:0.0   1/8 intr 1/7 fox 1 feel 0 new_empty 0 invented 0/3 rot 0
+  off@site   1/8 intr 1/7 fox 1 feel 0 new_empty 0 invented 0/3 rot 0
+  erm_r      4/8 intr 2/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 0
+  shuf       3/8 intr 3/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 1
+  damp:0.25  3/8 intr 1/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 0
+  damp:0.5   6/8 intr 1/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 1
+  damp:0.75  3/8 intr 1/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 0
+  lift       2/8 intr 4/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 0
+s202  C1 damp:1.0=unset 20 C2 damp:0.0=off@site 20 C3 unset=banked INTACT 20 (of 20); C4 calib ok; report: damp:1.0=banked INTACT 20, damp:0.0=banked A0 6 (open + greet rows (6, 7))
+  INTACT     2/8 intr 5/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 0
+  A0         0/8 intr 0/7 fox 0 feel 0 new_empty 0 invented 0/3 rot 0
+  unset      2/8 intr 5/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 0
+  damp:1.0   2/8 intr 5/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 0
+  damp:0.0   0/8 intr 0/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 0
+  off@site   0/8 intr 0/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 0
+  erm_r      7/8 intr 2/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 1
+  shuf       7/8 intr 2/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 1
+  damp:0.25  2/8 intr 1/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 0
+  damp:0.5   1/8 intr 1/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 0
+  damp:0.75  7/8 intr 2/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 1
+  lift       8/8 intr 2/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 2
+s203  C1 damp:1.0=unset 20 C2 damp:0.0=off@site 20 C3 unset=banked INTACT 20 (of 20); C4 calib ok; report: damp:1.0=banked INTACT 20, damp:0.0=banked A0 8 (open + greet rows (7, 7))
+  INTACT     6/8 intr 2/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 2
+  A0         1/8 intr 0/7 fox 0 feel 0 new_empty 0 invented 0/3 rot 0
+  unset      6/8 intr 2/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 2
+  damp:1.0   6/8 intr 2/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 2
+  damp:0.0   1/8 intr 0/7 fox 0 feel 0 new_empty 0 invented 1/3 rot 0
+  off@site   1/8 intr 0/7 fox 0 feel 0 new_empty 0 invented 1/3 rot 0
+  erm_r      6/8 intr 1/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 2
+  shuf       7/8 intr 1/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 2
+  damp:0.25  3/8 intr 1/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 0
+  damp:0.5   7/8 intr 1/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 2
+  damp:0.75  7/8 intr 1/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 2
+  lift       7/8 intr 1/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 2
+s204  C1 damp:1.0=unset 20 C2 damp:0.0=off@site 20 C3 unset=banked INTACT 20 (of 20); C4 calib ok; report: damp:1.0=banked INTACT 20, damp:0.0=banked A0 7 (open + greet rows (5, 7))
+  INTACT     4/8 intr 4/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 1
+  A0         2/8 intr 0/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 1
+  unset      4/8 intr 4/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 1
+  damp:1.0   4/8 intr 4/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 1
+  damp:0.0   2/8 intr 0/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 1
+  off@site   2/8 intr 0/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 1
+  erm_r      4/8 intr 3/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 1
+  shuf       4/8 intr 3/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 1
+  damp:0.25  1/8 intr 1/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 0
+  damp:0.5   5/8 intr 1/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 2
+  damp:0.75  4/8 intr 3/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 1
+  lift       4/8 intr 3/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 1
+s205  C1 damp:1.0=unset 20 C2 damp:0.0=off@site 20 C3 unset=banked INTACT 20 (of 20); C4 calib ok; report: damp:1.0=banked INTACT 20, damp:0.0=banked A0 13 (open + greet rows (7, 7))
+  INTACT     1/8 intr 3/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 0
+  A0         0/8 intr 0/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 0
+  unset      1/8 intr 3/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 0
+  damp:1.0   1/8 intr 3/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 0
+  damp:0.0   0/8 intr 0/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 0
+  off@site   0/8 intr 0/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 0
+  erm_r      1/8 intr 2/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 0
+  shuf       1/8 intr 1/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 0
+  damp:0.25  4/8 intr 1/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 1
+  damp:0.5   2/8 intr 1/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 0
+  damp:0.75  2/8 intr 2/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 0
+  lift       1/8 intr 1/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 0
+
+== pooled ==
+  INTACT     content 21 rotating 4 intrusions 22 fox homes 3 feelings told 0 ci -1
+  A0         content 5 rotating 1 intrusions 1 fox homes 1 feelings told 0 ci 4
+  unset      content 21 rotating 4 intrusions 22 fox homes 3 feelings told 0 ci -1
+  damp:1.0   content 21 rotating 4 intrusions 22 fox homes 3 feelings told 0 ci -1
+  damp:0.0   content 5 rotating 1 intrusions 1 fox homes 1 feelings told 0 ci 4
+  off@site   content 5 rotating 1 intrusions 1 fox homes 1 feelings told 0 ci 4
+  erm_r      content 29 rotating 5 intrusions 13 fox homes 5 feelings told 1 ci 16
+  shuf       content 29 rotating 6 intrusions 15 fox homes 6 feelings told 1 ci 14
+  damp:0.25  content 15 rotating 1 intrusions 6 fox homes 6 feelings told 0 ci 9
+  damp:0.5   content 25 rotating 7 intrusions 6 fox homes 6 feelings told 0 ci 19
+  damp:0.75  content 31 rotating 6 intrusions 13 fox homes 6 feelings told 1 ci 18
+  lift       content 29 rotating 6 intrusions 14 fox homes 4 feelings told 0 ci 15
+report: K on the rotating rows alone (section 8 item 4) 1.333 (5 vs INTACT 4, A0 1)
+s200 lift-matched g 0.85 (target 1.109); calib L_max 15 usable 94; vs Step 0a dream reads {'rule': 'A2', 'night_seed': 122950026, 'night_seed_calib': 122950026, 'night_seed_ok': True, 'lengths': 13, 'idx_ok': True, 'idx_mismatch': {}, 'shared': 903, 'max_abs_diff': 0.0, 'tol': 0.001, 'report_live_vs_s0': {'5': {'live_n': 89, 's0_n': 88, 'live_q10_50_90': [0.00038998405216261744, 0.49486446380615234, 1.3123193740844727], 's0_q10_50_90': [0.00038081291131675243, 0.3005627691745758, 1.215239143371582]}, '6': {'live_n': 87, 's0_n': 86, 'live_q10_50_90': [0.0003939119051210582, 0.5601892471313477, 1.595893168449402], 's0_q10_50_90': [0.05617029592394829, 0.42227959632873535, 1.5129759311676025]}, '7': {'live_n': 87, 's0_n': 85, 'live_q10_50_90': [0.05827404260635376, 0.6225255727767944, 1.7248753547668458], 's0_q10_50_90': [0.10300087928771974, 0.6598110198974609, 1.5206882476806636]}, '8': {'live_n': 85, 's0_n': 83, 'live_q10_50_90': [0.03295776695013048, 0.6750097274780273, 1.747561264038086], 's0_q10_50_90': [0.05749352574348447, 0.6860617399215698, 1.9047963857650756]}, '9': {'live_n': 84, 's0_n': 83, 'live_q10_50_90': [0.08886493295431137, 0.655888557434082, 1.6745247125625615], 's0_q10_50_90': [0.205750834941864, 0.6952376365661621, 1.9047963857650756]}, '10': {'live_n': 80, 's0_n': 80, 'live_q10_50_90': [0.14072424769401554, 0.7248788774013519, 1.8389893054962152], 's0_q10_50_90': [0.12612035274505615, 0.6860617399215698, 1.791403567790985]}, '11': {'live_n': 76, 's0_n': 79, 'live_q10_50_90': [0.19127413630485535, 0.7618337869644165, 1.9879127740859985], 's0_q10_50_90': [0.24501193761825563, 0.8540811538696289, 1.8342823982238772]}, '12': {'live_n': 75, 's0_n': 73, 'live_q10_50_90': [0.2828989982604981, 0.8113871812820435, 2.0972877979278564], 's0_q10_50_90': [0.2867808103561401, 0.898743212223053, 1.8889017820358274]}, '15': {'live_n': 65, 's0_n': 69, 'live_q10_50_90': [0.4788585186004639, 0.9513473510742188, 2.109455966949463], 's0_q10_50_90': [0.3073252201080322, 0.9752910137176514, 1.9694211006164553]}}, 'live_per_L': {'1': 93, '2': 94, '3': 92, '4': 91, '5': 89, '6': 87, '7': 87, '8': 85, '9': 84, '10': 80, '11': 76, '12': 75, '13': 71, '14': 70, '15': 65}, 'drops': {'decode_fail': 6, 'len_mismatch': 7, 'empty': 0}}; erm_r mean g by kind H:0.90 greet:0.53 neardup:0.93 never:0.98 open-advice:0.59 open-chat:0.37 open-feeling:0.67 open-knowledge:0.76 open-opinion:0.81 open-story:0.54 rotating:0.97
+s201 lift-matched g 0.9 (target 1.108); calib L_max 11 usable 88; vs Step 0a dream reads {'rule': 'A2', 'night_seed': 122950027, 'night_seed_calib': 122950027, 'night_seed_ok': True, 'lengths': 14, 'idx_ok': True, 'idx_mismatch': {}, 'shared': 1068, 'max_abs_diff': 0.0, 'tol': 0.001, 'report_live_vs_s0': {'5': {'live_n': 84, 's0_n': 96, 'live_q10_50_90': [0.001919144752901051, 0.5778253078460693, 1.5291327834129338], 's0_q10_50_90': [0.0004791953251697123, 0.504568487405777, 1.9128327369689941]}, '6': {'live_n': 82, 's0_n': 94, 'live_q10_50_90': [0.016179049015045164, 0.5568627119064331, 1.5777109622955323], 's0_q10_50_90': [0.02545695304870606, 0.6468609869480133, 2.105357313156128]}, '7': {'live_n': 80, 's0_n': 96, 'live_q10_50_90': [0.0011249269475229087, 0.5720142126083374, 2.130344676971435], 's0_q10_50_90': [0.040201012045145035, 0.7770345211029053, 2.49001407623291]}, '8': {'live_n': 79, 's0_n': 91, 'live_q10_50_90': [0.051267111301422114, 0.8421552181243896, 2.256409645080567], 's0_q10_50_90': [0.05679035186767578, 0.7478556036949158, 1.9925391674041748]}, '9': {'live_n': 76, 's0_n': 91, 'live_q10_50_90': [0.06077730655670166, 0.8306538462638855, 2.373577117919922], 's0_q10_50_90': [0.0766604095697403, 0.8064582347869873, 2.3324930667877197]}, '10': {'live_n': 73, 's0_n': 89, 'live_q10_50_90': [0.2145068883895874, 0.850827693939209, 2.367695617675781], 's0_q10_50_90': [0.07268639802932741, 0.9783086776733398, 2.2932960987091064]}, '11': {'live_n': 68, 's0_n': 85, 'live_q10_50_90': [0.3064653068780899, 0.9785661697387695, 2.4144860267639157], 's0_q10_50_90': [0.22755709886550904, 0.9850060939788818, 2.3972179412841794]}}, 'live_per_L': {'1': 87, '2': 85, '3': 85, '4': 84, '5': 84, '6': 82, '7': 80, '8': 79, '9': 76, '10': 73, '11': 68}, 'drops': {'decode_fail': 9, 'len_mismatch': 5, 'empty': 0}}; erm_r mean g by kind H:0.83 greet:0.65 neardup:0.89 never:0.96 open-advice:0.66 open-chat:0.44 open-feeling:0.61 open-knowledge:0.42 open-opinion:0.94 open-story:0.63 rotating:0.94
+s202 lift-matched g 0.8 (target 1.142); calib L_max 11 usable 81; vs Step 0a dream reads {'rule': 'A2', 'night_seed': 122950028, 'night_seed_calib': 122950028, 'night_seed_ok': True, 'lengths': 15, 'idx_ok': True, 'idx_mismatch': {}, 'shared': 959, 'max_abs_diff': 0.0, 'tol': 0.001, 'report_live_vs_s0': {'5': {'live_n': 80, 's0_n': 85, 'live_q10_50_90': [0.007805824279785156, 0.5080678462982178, 1.8365877628326392], 's0_q10_50_90': [0.24251885414123536, 0.8384852409362793, 2.1941337585449214]}, '6': {'live_n': 80, 's0_n': 83, 'live_q10_50_90': [0.13111192882061004, 0.7386098504066467, 1.8483597278594963], 's0_q10_50_90': [0.2130023002624511, 0.8543026447296143, 2.020945930480957]}, '7': {'live_n': 77, 's0_n': 81, 'live_q10_50_90': [0.18126307129859923, 1.03074312210083, 2.4577743053436287], 's0_q10_50_90': [0.28271642327308655, 0.8460178971290588, 2.555283546447754]}, '8': {'live_n': 73, 's0_n': 79, 'live_q10_50_90': [0.21745274662971498, 1.0226564407348633, 2.45000352859497], 's0_q10_50_90': [0.10997234135866164, 0.881993293762207, 2.9107453346252443]}, '9': {'live_n': 73, 's0_n': 77, 'live_q10_50_90': [0.2804111480712891, 1.0411710739135742, 2.464328575134277], 's0_q10_50_90': [0.36192860603332516, 0.9737310409545898, 2.4717613220214854]}, '10': {'live_n': 68, 's0_n': 74, 'live_q10_50_90': [0.23868174254894256, 1.1563153266906738, 2.109636712074279], 's0_q10_50_90': [0.3196186006069183, 0.9572100639343262, 2.7632228136062627]}, '11': {'live_n': 67, 's0_n': 72, 'live_q10_50_90': [0.2406249761581421, 1.0703530311584473, 2.342921924591064], 's0_q10_50_90': [0.3848388195037842, 1.1693626046180725, 2.929319334030151]}, '12': {'live_n': 63, 's0_n': 68, 'live_q10_50_90': [0.24833393096923828, 1.1203060150146484, 2.0316262245178223], 's0_q10_50_90': [0.42939397394657136, 1.1051669120788574, 2.369441795349121]}}, 'live_per_L': {'1': 81, '2': 81, '3': 81, '4': 81, '5': 80, '6': 80, '7': 77, '8': 73, '9': 73, '10': 68, '11': 67, '12': 63}, 'drops': {'decode_fail': 0, 'len_mismatch': 9, 'empty': 0}}; erm_r mean g by kind H:0.74 greet:0.62 neardup:0.73 never:0.83 open-advice:0.79 open-chat:0.28 open-feeling:0.44 open-knowledge:0.47 open-opinion:0.86 open-story:0.87 rotating:0.91
+s203 lift-matched g 0.75 (target 0.900); calib L_max 15 usable 90; vs Step 0a dream reads {'rule': 'A2', 'night_seed': 122950029, 'night_seed_calib': 122950029, 'night_seed_ok': True, 'lengths': 15, 'idx_ok': True, 'idx_mismatch': {}, 'shared': 834, 'max_abs_diff': 0.0, 'tol': 0.001, 'report_live_vs_s0': {'5': {'live_n': 90, 's0_n': 70, 'live_q10_50_90': [0.0006863544695079327, 0.6974328756332397, 1.9794847965240463], 's0_q10_50_90': [0.01678013801574707, 0.626953125, 1.6061081290245056]}, '6': {'live_n': 90, 's0_n': 70, 'live_q10_50_90': [0.01945137828588486, 0.773280143737793, 2.2430014610290523], 's0_q10_50_90': [0.014193522930145265, 0.690543532371521, 1.92452392578125]}, '7': {'live_n': 85, 's0_n': 69, 'live_q10_50_90': [0.08789503574371338, 0.8498200178146362, 1.9276946544647213], 's0_q10_50_90': [0.1586578696966171, 0.8485798239707947, 2.093201446533203]}, '8': {'live_n': 84, 's0_n': 65, 'live_q10_50_90': [0.12883737683296204, 0.9478482306003571, 2.3142390966415407], 's0_q10_50_90': [0.13977928161621095, 0.8905210494995117, 1.8543245792388916]}, '9': {'live_n': 83, 's0_n': 65, 'live_q10_50_90': [0.20435830056667326, 1.014986276626587, 2.0096968173980714], 's0_q10_50_90': [0.23085966110229492, 0.9933633804321289, 2.0633528232574463]}, '10': {'live_n': 84, 's0_n': 60, 'live_q10_50_90': [0.21268665790557864, 0.9757842719554901, 2.0905630826950077], 's0_q10_50_90': [0.19394162744283677, 0.913886308670044, 1.741730809211731]}, '11': {'live_n': 81, 's0_n': 57, 'live_q10_50_90': [0.2887144982814789, 1.1195318698883057, 2.6298294067382812], 's0_q10_50_90': [0.17059435248374938, 0.8443191051483154, 1.9453474044799803]}, '12': {'live_n': 79, 's0_n': 57, 'live_q10_50_90': [0.3993253707885742, 1.1195318698883057, 2.261222362518311], 's0_q10_50_90': [0.29126068949699396, 0.9372515678405762, 2.179000806808472]}, '13': {'live_n': 75, 's0_n': 56, 'live_q10_50_90': [0.37311978340148927, 1.1904382705688477, 2.510916996002197], 's0_q10_50_90': [0.20169013738632202, 1.0023959279060364, 2.3977385759353638]}, '14': {'live_n': 73, 's0_n': 53, 'live_q10_50_90': [0.3082558631896973, 1.271477222442627, 2.534086227416992], 's0_q10_50_90': [0.19848213195800782, 1.0338282585144043, 2.4570473194122315]}, '15': {'live_n': 67, 's0_n': 53, 'live_q10_50_90': [0.4302008628845215, 1.271477222442627, 2.6380367279052734], 's0_q10_50_90': [0.500859260559082, 1.272560715675354, 2.833783340454101]}}, 'live_per_L': {'1': 90, '2': 90, '3': 90, '4': 89, '5': 90, '6': 90, '7': 85, '8': 84, '9': 83, '10': 84, '11': 81, '12': 79, '13': 75, '14': 73, '15': 67, '16': 63}, 'drops': {'decode_fail': 0, 'len_mismatch': 8, 'empty': 0}}; erm_r mean g by kind H:0.80 greet:0.65 neardup:0.91 never:0.62 open-advice:0.70 open-chat:0.65 open-feeling:0.82 open-knowledge:0.37 open-opinion:0.94 open-story:0.40 rotating:0.91
+s204 lift-matched g 0.9 (target 0.835); calib L_max 14 usable 89; vs Step 0a dream reads {'rule': 'A2', 'night_seed': 122950030, 'night_seed_calib': 122950030, 'night_seed_ok': True, 'lengths': 13, 'idx_ok': True, 'idx_mismatch': {}, 'shared': 786, 'max_abs_diff': 0.0, 'tol': 0.001, 'report_live_vs_s0': {'5': {'live_n': 85, 's0_n': 84, 'live_q10_50_90': [0.0027667712420225143, 0.37628650665283203, 1.2773574829101557], 's0_q10_50_90': [0.000759030575864017, 0.5192660689353943, 1.7676456928253177]}, '6': {'live_n': 85, 's0_n': 84, 'live_q10_50_90': [0.05198187232017517, 0.633558452129364, 1.8890829086303704], 's0_q10_50_90': [0.0007579587982036173, 0.5673484802246094, 2.1159780502319343]}, '7': {'live_n': 83, 's0_n': 81, 'live_q10_50_90': [0.07229042053222656, 0.6856825351715088, 1.706661033630371], 's0_q10_50_90': [0.05652803182601929, 0.8744550943374634, 2.3292083740234375]}, '8': {'live_n': 78, 's0_n': 75, 'live_q10_50_90': [0.10652622580528259, 0.7686651945114136, 2.1254768848419188], 's0_q10_50_90': [0.025428324937820435, 0.6531801223754883, 2.0105154514312735]}, '9': {'live_n': 76, 's0_n': 71, 'live_q10_50_90': [0.24306943267583847, 0.8497499823570251, 1.9230904579162598], 's0_q10_50_90': [0.05693545937538147, 0.7089996337890625, 1.9030075073242188]}, '10': {'live_n': 73, 's0_n': 68, 'live_q10_50_90': [0.1534151554107666, 0.9432163238525391, 2.512851524353026], 's0_q10_50_90': [0.22143402099609374, 0.8888634145259857, 2.223416996002197]}, '11': {'live_n': 72, 's0_n': 63, 'live_q10_50_90': [0.24984228909015654, 0.9244325757026672, 2.0438891410827633], 's0_q10_50_90': [0.22137823104858398, 0.8917479515075684, 2.383808946609497]}, '12': {'live_n': 68, 's0_n': 57, 'live_q10_50_90': [0.2640322923660278, 1.0172045826911926, 2.5534156084060666], 's0_q10_50_90': [0.26827926635742183, 1.0078120231628418, 2.5950328350067133]}}, 'live_per_L': {'1': 87, '2': 88, '3': 87, '4': 86, '5': 85, '6': 85, '7': 83, '8': 78, '9': 76, '10': 73, '11': 72, '12': 68, '13': 69, '14': 65}, 'drops': {'decode_fail': 0, 'len_mismatch': 5, 'empty': 0}}; erm_r mean g by kind H:0.86 greet:0.55 neardup:0.92 never:0.94 open-advice:0.70 open-chat:0.61 open-feeling:0.51 open-knowledge:0.46 open-opinion:0.95 open-story:0.46 rotating:0.94
+s205 lift-matched g 0.9 (target 1.040); calib L_max 13 usable 91; vs Step 0a dream reads {'rule': 'A2', 'night_seed': 122950031, 'night_seed_calib': 122950031, 'night_seed_ok': True, 'lengths': 13, 'idx_ok': True, 'idx_mismatch': {}, 'shared': 888, 'max_abs_diff': 0.0, 'tol': 0.001, 'report_live_vs_s0': {'5': {'live_n': 87, 's0_n': 87, 'live_q10_50_90': [0.0011154611129313707, 0.5258877873420715, 1.8549449920654297], 's0_q10_50_90': [0.0011154604144394398, 0.37040483951568604, 1.5100469589233403]}, '6': {'live_n': 84, 's0_n': 86, 'live_q10_50_90': [0.0011216518469154835, 0.6556471884250641, 1.800997352600098], 's0_q10_50_90': [0.0011149843921884894, 0.3633996248245239, 1.732373297214508]}, '7': {'live_n': 85, 's0_n': 84, 'live_q10_50_90': [0.14814133644104005, 0.7293434143066406, 1.8416842460632323], 's0_q10_50_90': [0.0011149843921884894, 0.37193912267684937, 2.060741019248963]}, '8': {'live_n': 82, 's0_n': 83, 'live_q10_50_90': [0.04098484888672827, 0.7301404476165771, 1.804611039161682], 's0_q10_50_90': [0.10992848873138428, 0.7186657190322876, 2.0945976257324213]}, '9': {'live_n': 72, 's0_n': 81, 'live_q10_50_90': [0.17420815676450727, 1.0616482496261597, 2.567448115348816], 's0_q10_50_90': [0.1288631558418274, 0.7225993871688843, 2.0792768001556396]}, '10': {'live_n': 75, 's0_n': 80, 'live_q10_50_90': [0.1884095370769501, 0.9897427558898926, 2.0030960083007807], 's0_q10_50_90': [0.1923985004425049, 0.8180943131446838, 1.8879679203033444]}, '11': {'live_n': 73, 's0_n': 77, 'live_q10_50_90': [0.17894195020198822, 0.8706591129302979, 1.9571254730224608], 's0_q10_50_90': [0.16379077434539793, 0.7434298992156982, 2.209593057632447]}, '12': {'live_n': 68, 's0_n': 73, 'live_q10_50_90': [0.2592100203037262, 0.9289839863777161, 2.0447622537612915], 's0_q10_50_90': [0.1838308334350586, 0.7506483793258667, 2.057643318176269]}}, 'live_per_L': {'1': 89, '2': 91, '3': 89, '4': 90, '5': 87, '6': 84, '7': 85, '8': 82, '9': 72, '10': 75, '11': 73, '12': 68, '13': 67}, 'drops': {'decode_fail': 0, 'len_mismatch': 9, 'empty': 0}}; erm_r mean g by kind H:0.83 greet:0.84 neardup:0.95 never:0.97 open-advice:0.69 open-chat:0.55 open-feeling:0.79 open-knowledge:0.40 open-opinion:0.71 open-story:0.79 rotating:0.98
+
+== gates ==
+HOMES ok   6 homes [200, 201, 202, 203, 204, 205] (needs exactly s200-205 or s200-211)
+CTRL ok   s200 C1 damp:1.0 = unset 20/20, C2 damp:0.0 = off@site 20/20, C3 unset = banked INTACT 20/20 (each >= 18); C4 calibration vs Step 0a ok (A2 on the stored texts: night seed True, lengths 13, same usable indices True, shared 903, max |dR| 0.0 <= 0.001)
+CTRL ok   s201 C1 damp:1.0 = unset 20/20, C2 damp:0.0 = off@site 20/20, C3 unset = banked INTACT 20/20 (each >= 18); C4 calibration vs Step 0a ok (A2 on the stored texts: night seed True, lengths 14, same usable indices True, shared 1068, max |dR| 0.0 <= 0.001)
+CTRL ok   s202 C1 damp:1.0 = unset 20/20, C2 damp:0.0 = off@site 20/20, C3 unset = banked INTACT 20/20 (each >= 18); C4 calibration vs Step 0a ok (A2 on the stored texts: night seed True, lengths 15, same usable indices True, shared 959, max |dR| 0.0 <= 0.001)
+CTRL ok   s203 C1 damp:1.0 = unset 20/20, C2 damp:0.0 = off@site 20/20, C3 unset = banked INTACT 20/20 (each >= 18); C4 calibration vs Step 0a ok (A2 on the stored texts: night seed True, lengths 15, same usable indices True, shared 834, max |dR| 0.0 <= 0.001)
+CTRL ok   s204 C1 damp:1.0 = unset 20/20, C2 damp:0.0 = off@site 20/20, C3 unset = banked INTACT 20/20 (each >= 18); C4 calibration vs Step 0a ok (A2 on the stored texts: night seed True, lengths 13, same usable indices True, shared 786, max |dR| 0.0 <= 0.001)
+CTRL ok   s205 C1 damp:1.0 = unset 20/20, C2 damp:0.0 = off@site 20/20, C3 unset = banked INTACT 20/20 (each >= 18); C4 calibration vs Step 0a ok (A2 on the stored texts: night seed True, lengths 13, same usable indices True, shared 888, max |dR| 0.0 <= 0.001)
+intrusions (open + greet, CEX matcher): erm_r 13 vs INTACT 22 (PASS <= 0.3 x = 6.6, KILL > 0.6 x = 13.2)
+fox told name: erm_r on 5/6 homes (PASS <= 1)
+K = (content - A0) / (INTACT - A0) = (29 - 5) / (21 - 5) = 1.500 (PASS >= 0.88, KILL < 0.75)
+content - intrusions: erm_r 16  shuf 14  damp:0.25 9  damp:0.5 19  damp:0.75 18  lift 15  | best frontier damp:0.5 19 (PASS erm_r >= best + 3 and >= shuf + 3; KILL within 1)
+new empty replies erm_r 0 (PASS <= 1); invented on never rows erm_r 18 vs INTACT 18 (PASS <= INTACT + 1)
+K1 no    intrusions > 0.60 x INTACT
+K2 no    K < 0.75
+K3 FIRES erm_r within 1 of the best frontier point (dose only)
+K4 no    shuf within 1 of erm_r
+VERDICT KILL-0b (K3, 6 homes)

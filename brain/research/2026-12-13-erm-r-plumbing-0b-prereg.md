@@ -88,3 +88,12 @@ process's first Brain (switch unset), before anything else, in every 0b home and
 first). Rule (i)-(iii), the 1e-3 tolerance and the VOID consequence are unchanged. Arms, bars, margins and home sets are
 unchanged. Noted for every later read: within one process, arms after the first carry ~1e-3 relative read noise; replies
 were unaffected in C1-C3.
+
+## Result (12-13, s200-205, W 3090, `results/ermr_0b/READ.txt`)
+**Registered: KILL-0b (K3).** Controls C1-C4 pass on all 6 homes (20/20 each; C4 dR 0.0). erm_r content - intrusions 16
+vs the best fixed-damp point damp:0.5 19 (K3: within 1 of, here below, the frontier): its benefit is dose, not cue
+gating. Other lines: intrusions 13 vs INTACT 22 (PASS needs <= 6.6); K 1.50; fox told name 5/6 homes (INTACT 3/6, PASS
+<= 1); shuf 14; no new empty replies; never-row inventions 18 = INTACT. erm_r CLOSED; blurting levers 15.
+**Post-hoc (labelled, not a verdict):** every partial damp raises the fox told name to 6/6 homes (INTACT 3/6, A0 1/6);
+damp:0.5 alone gives content 25 / intrusions 6 (K 1.25). Weak slept terms name the fox from told content more often than
+full or zero gain. Next per `2026-12-13-blurting-research-round-2.md` section 4 (KILL branch): CRL S0a (queued).
