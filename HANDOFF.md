@@ -29,8 +29,13 @@
   graded gate on the slept terms, `Brain(expression_mode=...)`, default None) built + reviewed, CPU 89 tests; prereg
   `2026-12-13-erm-r-plumbing-0b-prereg.md` + Amendment A1 (on-device controls C1-C4, before data), branch @ 5f7d6efe pushed.
   COIN read-only screen (`2026-12-13-echo-attractor-design-round.md`, `brain/experiments/coin_s0.py`) built. BSH (sleep-side,
-  2nd slot) flagged for the owner, not taken. GPU QUEUE ORDER once LGG hands back: `ermr_gpu_checks all` -> `ermr_0b home` s200-205
-  -> read -> COIN 16 homes (`coin_s0 find --commands`) -> weekly Mon 12-14 (with erm_r if PASS-0b).
+  2nd slot) flagged for the owner, not taken. 12-13 Amendment A2 (commits 793b133c5 + A2 review): C4 now re-reads Step 0a's STORED
+  dream texts (GPU fp16 dream sampling is not reproducible; A1-era `results/ermr_0b/GPU_CHECKS.json` = C1-C3 PASS, C4
+  FAIL, unstamped, code since changed -> never gates). GPU QUEUE ORDER once LGG hands back: `ermr_gpu_checks all --out
+  results/ermr_0b/GPU_CHECKS_A2.json` (~18 GPU-min; records stamped with code sha256) -> record its calib max |dR| (tol
+  1e-3, unmeasured) in the prereg -> `ermr_0b home` s200-205, each job gated by `ermr_gpu_checks gate --checks
+  .../GPU_CHECKS_A2.json` (commands: `ermr_0b.py` docstring) -> read -> COIN 16 homes (`coin_s0 find --commands`) ->
+  weekly Mon 12-14 (with erm_r if PASS-0b). Any brain/ code edit after the checks re-requires them (gate FAILs stale).
 - **12-12 GATE: MISSED, called early 12-02** (owner delegated 12-02: "Follow your best judgement on all those").
   Recorded in ARCHITECTURE section 4; gradient sleep stays the scaffold; early-2027-01 row dropped; board #287 -> 2027-03-31.
 - **LATER:** K-P in-conversation refusal lock (fresh-state probe `results/2026-11-28-fresh-refusal-probe/`): needs a causal

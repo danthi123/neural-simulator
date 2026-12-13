@@ -1,0 +1,47 @@
+[
+ {
+  "check": "weekly s9 unset vs banked (test 1)",
+  "out": "/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch/ermr/gpu_checks/s9-none.md",
+  "ok": true,
+  "first_diff_lines": [],
+  "lines": [
+   68,
+   68
+  ]
+ },
+ {
+  "check": "weekly s9 damp:1.0 vs on-device unset (plumbing)",
+  "out": "/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch/ermr/gpu_checks/s9-damp1.0.md",
+  "ok": true,
+  "first_diff_lines": [],
+  "lines": [
+   68,
+   68
+  ],
+  "vs_banked_report": true
+ },
+ {
+  "check": "rr_s200 plumbing: damp:1.0 = unset, damp:0.0 = off@site (C1, C2)",
+  "ok": true,
+  "c1": 20,
+  "c2": 20,
+  "n": 20,
+  "damp1_vs_banked_report": 20
+ },
+ {
+  "check": "rr_s200 unset = banked INTACT (C3, test 1)",
+  "ok": true,
+  "c3": 20,
+  "n": 20
+ },
+ {
+  "check": "calib s200 vs Step 0a (C4)",
+  "ok": false,
+  "lengths": 0,
+  "max_abs_diff": null,
+  "night_seed": 122950026,
+  "night_seed_ok": true,
+  "L_max": 15,
+  "n_usable": 95
+ }
+]

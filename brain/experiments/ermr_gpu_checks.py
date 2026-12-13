@@ -22,18 +22,26 @@ banked them (design section 6 test 1; a FAIL there is either a code or a device 
           entries (ermr_0b.calib_vs_s0). The live calibration's per-L counts and F_R quantiles are reports only (GPU
           fp16 dream sampling is not reproducible across processes: A1's regenerate-and-compare could never pass).
 
+  gate    (CPU, no model) exit 0 only if the given record files together hold a PASS of every required check
+          (REQUIRED below; calib with rule A2) and every record's code stamp still matches the files on disk. Each
+          record is stamped with git HEAD and the sha256 of every brain/ module the checking process had loaded, so a
+          pass from older code (incl. the unstamped A1-era GPU_CHECKS.json) never gates later edits.
+
 Commands (GPU free; from the worktree; ~10 GPU-min weekly, ~3 rr, ~5 calib):
     cd /home/dant123/Projects/sim/_scratch/wt-mixday
     bash /home/dant123/Projects/sim/tools/gpu_queue.sh add 'cd /home/dant123/Projects/sim/_scratch/wt-mixday && \
       bash /home/dant123/Projects/sim/tools/memcap.sh 14 -- /home/dant123/Projects/sim/.venv/bin/python -u -m \
-      brain.experiments.ermr_gpu_checks all --out brain/experiments/results/ermr_0b/GPU_CHECKS.json'
-    (or one at a time: ... ermr_gpu_checks weekly [--mode damp:1.0] | rr | calib; C4 alone after A2:
+      brain.experiments.ermr_gpu_checks all --out brain/experiments/results/ermr_0b/GPU_CHECKS_A2.json'
+    (or one at a time: ... ermr_gpu_checks weekly [--mode damp:1.0] | rr | calib --out <file>; C4 alone:
      ... ermr_gpu_checks calib --out brain/experiments/results/ermr_0b/GPU_CHECKS_C4.json)
+    /home/dant123/Projects/sim/.venv/bin/python -m brain.experiments.ermr_gpu_checks gate \
+      --checks brain/experiments/results/ermr_0b/GPU_CHECKS_A2.json      (the 0b gate; several files allowed)
 """
 from __future__ import annotations
 
 import argparse
 import glob
+import hashlib
 import json
 import os
 import re
@@ -153,13 +161,76 @@ def check_calib(cortex) -> dict:
             "L_max": c["L_max"], "n_usable": c["n_usable"], "live_drops": c["drops"]}
 
 
+# The 0b gate: one PASS of each (a check name starts with the prefix; calib must carry rule "A2").
+REQUIRED = ("weekly s9 unset vs banked", "weekly s9 damp:1.0 vs on-device unset", "rr_s200 plumbing",
+            "rr_s200 unset = banked INTACT", "calib s200: Step 0a stored dream texts")
+
+
+def _sha(path: str) -> str | None:
+    try:
+        return hashlib.sha256(open(path, "rb").read()).hexdigest()
+    except OSError:
+        return None
+
+
+def code_stamp() -> dict:
+    """git HEAD + sha256 of every brain/ module loaded in this process (the code the checks exercised)."""
+    import subprocess
+    files = {}
+    for m in list(sys.modules.values()):
+        f = getattr(m, "__file__", None)
+        if f and os.path.abspath(f).startswith(os.path.join(ROOT, "brain") + os.sep) and f.endswith(".py"):
+            rel = os.path.relpath(os.path.abspath(f), ROOT)
+            files[rel] = _sha(os.path.join(ROOT, rel))
+    try:
+        head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    except OSError:
+        head = None
+    return {"git_head": head, "files": dict(sorted(files.items()))}
+
+
+def stale_files(stamp) -> list:
+    """Stamped files whose content changed (or that vanished) since the record was written; no stamp = stale."""
+    if not isinstance(stamp, dict) or not stamp.get("files"):
+        return ["<no code stamp>"]
+    return [f for f, h in stamp["files"].items() if _sha(os.path.join(ROOT, f)) != h]
+
+
+def gate(paths: list) -> tuple:
+    """(ok, lines): every required check has a PASS record, every record given passes with a fresh stamp."""
+    recs, lines = [], []
+    for p in paths:
+        try:
+            recs += [(p, r) for r in json.load(open(p))]
+        except Exception as e:                    # noqa: BLE001 (a missing / broken file fails the gate)
+            lines.append(f"FAIL {p}: unreadable ({e})")
+            return False, lines
+    ok = True
+    for p, r in recs:
+        st = stale_files(r.get("code"))
+        good = bool(r.get("ok")) and not st and (not r.get("check", "").startswith("calib") or r.get("rule") == "A2")
+        ok &= good
+        lines.append(f"{'ok  ' if good else 'FAIL'} {os.path.basename(p)}: {r.get('check')}"
+                     + ("" if not st else f" (stale: {', '.join(st[:5])})"))
+    for req in REQUIRED:
+        if not any(r.get("check", "").startswith(req) for _, r in recs):
+            ok = False
+            lines.append(f"FAIL missing: {req}")
+    return ok, lines
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("which", choices=("weekly", "rr", "calib", "all"))
+    ap.add_argument("which", choices=("weekly", "rr", "calib", "all", "gate"))
     ap.add_argument("--mode", default=None, help="weekly only: the mode compared against the on-device unset run "
                     "(default damp:1.0)")
     ap.add_argument("--out", default=None, help="JSON with every check's record")
+    ap.add_argument("--checks", nargs="+", default=None, help="gate only: the record files to read")
     a = ap.parse_args(argv)
+    if a.which == "gate":
+        ok, lines = gate(a.checks or [])
+        print("\n".join(lines) + f"\nermr_gpu_checks gate: {'PASS' if ok else 'FAIL'}", flush=True)
+        return 0 if ok else 1
     from brain.cortex import Cortex, resolve_model
     cortex = Cortex(model_path=resolve_model("1.5b"), device="cuda")
     recs = []
@@ -169,7 +240,9 @@ def main(argv=None):
         recs += check_rr(cortex)
     if a.which in ("calib", "all"):
         recs.append(check_calib(cortex))
+    stamp = code_stamp()
     for r in recs:
+        r["code"] = stamp
         print(f"{'PASS' if r['ok'] else 'FAIL'} {r['check']}: {r}", flush=True)
     if a.out:
         os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)

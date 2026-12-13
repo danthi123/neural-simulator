@@ -65,14 +65,16 @@ Commands (run only when the GPU is free; one gpu_queue job per home; from the wo
     bash -c 'for H in /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch/brainv2/aws/20261204-0*/work/bstarB_s20[0-5]/trunk; do
       S=$(basename $(dirname $H)); S=${S#bstarB_}
       bash /home/dant123/Projects/sim/tools/gpu_queue.sh add "cd /home/dant123/Projects/sim/_scratch/wt-mixday && \
+        /home/dant123/Projects/sim/.venv/bin/python -m brain.experiments.ermr_gpu_checks gate \
+        --checks brain/experiments/results/ermr_0b/GPU_CHECKS_A2.json && \
         bash /home/dant123/Projects/sim/tools/memcap.sh 14 -- /home/dant123/Projects/sim/.venv/bin/python -u -m \
         brain.experiments.ermr_0b home --home $H --out brain/experiments/results/ermr_0b/$S.json \
         --workdir /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch/ermr/work"; done'
     /home/dant123/Projects/sim/.venv/bin/python -m brain.experiments.ermr_0b read \
         --glob 'brain/experiments/results/ermr_0b/s*.json' --out brain/experiments/results/ermr_0b/READ
-  Before them, the 1.5B identity checks: brain/experiments/ermr_gpu_checks.py (its docstring has the commands); after
-  Amendment A2 the homes need weekly + rr PASS in GPU_CHECKS.json (its A1 calib record ignored) and the A2 C4 PASS in
-  GPU_CHECKS_C4.json (`ermr_gpu_checks calib --out .../GPU_CHECKS_C4.json`).
+  Before them, the 1.5B identity checks: brain/experiments/ermr_gpu_checks.py (its docstring has the commands). After
+  Amendment A2 the homes are gated by `ermr_gpu_checks gate`: a stamped PASS of weekly, rr and the A2 calib on the
+  code now on disk (the A1-era GPU_CHECKS.json is unstamped and predates later brain/ commits, so it never gates).
 
     python -m brain.experiments.ermr_0b home --home <.../bstarB_sN/trunk> --out brain/experiments/results/ermr_0b/sN.json
         [--model 1.5b] [--device cuda] [--workdir DIR] [--arms erm_r,shuf,...] [--smoke]

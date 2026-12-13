@@ -6,6 +6,7 @@ empty replies, invented never answers), the control counts (prereg Amendment A1:
 branch of the ladder (home set -> VOID -> definite KILL -> UNDEFINED -> PASS-0b all -> KILL-0b any -> between) with the
 6- and 12-home margins and the bar edges."""
 import json
+import os
 
 import pytest
 
@@ -374,3 +375,47 @@ def test_c4_compare_pure():
     assert not R.calib_ok(v) and v["idx_mismatch"] == {"2": {"s0_only": [2], "here_only": []}}
     assert not R.calib_ok(R.c4_compare(h, _reread(h), {**live, "night_seed": 12}))   # a wrong night seed
     assert not R.calib_ok(R.c4_compare({**h, "night_seed": None}, _reread(h), {**live, "night_seed": None}))
+
+
+def test_gpu_checks_gate_stamped(tmp_path):
+    """The 0b gate (A2 review): every required check PASSes with a code stamp that still matches the files on disk;
+    unstamped (A1-era), stale, non-A2 calib, failing, missing or unreadable records all fail it. Pure, no model."""
+    from brain.experiments import ermr_gpu_checks as G
+    stamp = G.code_stamp()
+    assert "brain/experiments/ermr_gpu_checks.py" in stamp["files"] and not G.stale_files(stamp)
+
+    def recs(**over):
+        rs = [{"check": "weekly s9 unset vs banked (test 1)", "ok": True},
+              {"check": "weekly s9 damp:1.0 vs on-device unset (plumbing)", "ok": True},
+              {"check": "rr_s200 plumbing: damp:1.0 = unset, damp:0.0 = off@site (C1, C2)", "ok": True},
+              {"check": "rr_s200 unset = banked INTACT (C3, test 1)", "ok": True},
+              {"check": "calib s200: Step 0a stored dream texts re-read (C4, Amendment A2)", "ok": True, "rule": "A2"}]
+        for r in rs:
+            r["code"] = stamp
+        for i, kv in over.items():
+            rs[int(i[1:])].update(kv)
+        return rs
+
+    def run(rs, split=False):
+        if split:                                    # weekly+rr in one file, calib alone in another
+            a, b = tmp_path / "a.json", tmp_path / "b.json"
+            a.write_text(json.dumps(rs[:4])), b.write_text(json.dumps(rs[4:]))
+            return G.gate([str(a), str(b)])[0]
+        p = tmp_path / "all.json"
+        p.write_text(json.dumps(rs))
+        return G.gate([str(p)])[0]
+
+    assert run(recs()) and run(recs(), split=True)
+    stale = dict(stamp, files=dict(stamp["files"], **{"brain/experiments/ermr_gpu_checks.py": "0" * 64}))
+    assert not run(recs(r0={"code": stale}))                       # code changed since the check ran
+    assert not run(recs(r2={"code": None}))                        # unstamped (A1-era record)
+    assert not run(recs(r4={"rule": None}))                        # calib not under A2
+    assert not run(recs(r3={"ok": False}))                         # a failing record
+    assert not run(recs()[:4])                                     # calib missing
+    assert not run([r for r in recs() if not r["check"].startswith("weekly s9 damp")])
+    assert not G.gate([str(tmp_path / "nope.json")])[0]            # unreadable file
+    assert not G.gate([])[0]
+    # the A1-era record file (unstamped, old calib name) never gates
+    old = os.path.join(G.ROOT, "brain/experiments/results/ermr_0b/GPU_CHECKS.json")
+    if os.path.exists(old):
+        assert not G.gate([old])[0]
