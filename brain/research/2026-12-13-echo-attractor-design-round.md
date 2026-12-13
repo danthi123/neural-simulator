@@ -150,3 +150,11 @@ with P >= 0.5.
    slept trace unchanged and does not reopen savings. No owner decision is requested.
 3. **CMEG (CLU follow-on).** A per-unit gain gate chosen from sleep-time ownership statistics is borderline under the 12-13
    ruling. Not pursued; owner-visible should it ever come up.
+
+## 6. Result: COIN Step 0 (12-13, 16 homes, W 3090, `results/coin_s0/POOLED_READ.txt`)
+**Registered: VOID** (coverage >= 30 of 32 usable dreams fails on every home; min 19). All other VOID checks pass.
+**Post-hoc (labelled, not a verdict):** every KILL family would trip as well. PC-OWN right half 0.516 (< 0.75);
+BLOCK(W) 0.222 (< 0.30); BLOCK(I u T) 0.250 (< 0.40); J(COIN) 0.241 below J(FROZEN-FAN) 0.414 (plumbing line); AUROC
+0.713 vs length-only 0.747. KEPT(R) 1.000; relocation 0/21; STOP checks pass. Selfmon J 0.391 for reference.
+**COIN CLOSED** (no rerun at larger K: the post-hoc read is far from every PASS bar). Blurting-family screens: 14.
+Per section 4 the BSH meter-only read now runs (read-only, no slot).

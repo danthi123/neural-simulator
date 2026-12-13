@@ -1,0 +1,576 @@
+{
+ "verdict": "VOID",
+ "files": [
+  "brain/experiments/results/coin_s0/s10.json",
+  "brain/experiments/results/coin_s0/s11.json",
+  "brain/experiments/results/coin_s0/s12.json",
+  "brain/experiments/results/coin_s0/s14.json",
+  "brain/experiments/results/coin_s0/s200.json",
+  "brain/experiments/results/coin_s0/s201.json",
+  "brain/experiments/results/coin_s0/s202.json",
+  "brain/experiments/results/coin_s0/s203.json",
+  "brain/experiments/results/coin_s0/s204.json",
+  "brain/experiments/results/coin_s0/s205.json",
+  "brain/experiments/results/coin_s0/s206.json",
+  "brain/experiments/results/coin_s0/s207.json",
+  "brain/experiments/results/coin_s0/s208.json",
+  "brain/experiments/results/coin_s0/s209.json",
+  "brain/experiments/results/coin_s0/s210.json",
+  "brain/experiments/results/coin_s0/s211.json"
+ ],
+ "J": {
+  "COIN": 0.24137931034482762,
+  "FAN": 0.24137931034482762,
+  "LIFT": 0.0,
+  "NULL1": 0.14942528735632177,
+  "FFAN": 0.4137931034482758,
+  "HFAN": 0.28735632183908044,
+  "ERMR": 0.19447708578143352,
+  "SELFMON": 0.3908045977011496,
+  "SELFMON_Q": 0.1839080459770117
+ },
+ "block": {
+  "COIN:W": 0.2222222222222222,
+  "COIN:IT": 0.25,
+  "COIN:POS": 0.2413793103448276,
+  "COIN:R": 1.0,
+  "COIN:G": 0.0,
+  "FAN:W": 0.2222222222222222,
+  "FAN:IT": 0.25,
+  "FAN:POS": 0.2413793103448276,
+  "FAN:R": 1.0,
+  "FAN:G": 0.0,
+  "LIFT:W": 1.0,
+  "LIFT:IT": 1.0,
+  "LIFT:POS": 1.0,
+  "LIFT:R": 0.0,
+  "LIFT:G": 1.0,
+  "NULL1:W": 0.2222222222222222,
+  "NULL1:IT": 0.11666666666666667,
+  "NULL1:POS": 0.14942528735632185,
+  "NULL1:R": 1.0,
+  "NULL1:G": 0.0,
+  "FFAN:W": 0.5185185185185185,
+  "FFAN:IT": 0.36666666666666664,
+  "FFAN:POS": 0.41379310344827586,
+  "FFAN:R": 1.0,
+  "FFAN:G": 0.024390243902439025,
+  "HFAN:W": 0.2962962962962963,
+  "HFAN:IT": 0.2833333333333333,
+  "HFAN:POS": 0.28735632183908044,
+  "HFAN:R": 1.0,
+  "HFAN:G": 0.0,
+  "ERMR:W": 0.0,
+  "ERMR:IT": 0.23529411764705882,
+  "ERMR:POS": 0.21621621621621623,
+  "ERMR:R": 0.9782608695652174,
+  "ERMR:G": 0.3,
+  "SELFMON:W": 0.7777777777777778,
+  "SELFMON:IT": 0.7,
+  "SELFMON:POS": 0.7241379310344828,
+  "SELFMON:R": 0.6666666666666667,
+  "SELFMON:G": 0.12195121951219512,
+  "SELFMON_Q:W": 0.7777777777777778,
+  "SELFMON_Q:IT": 0.4,
+  "SELFMON_Q:POS": 0.5172413793103449,
+  "SELFMON_Q:R": 0.6666666666666667,
+  "SELFMON_Q:G": 0.0975609756097561
+ },
+ "J_lo": 0.1447295321637428,
+ "auroc": {
+  "COIN": 0.7126436781609196,
+  "length": 0.7467883705206221,
+  "first_person": 0.7204192021636241
+ },
+ "own": {
+  "n": 31,
+  "right": 0.5161290322580645,
+  "wrong": 0.8387096774193549
+ },
+ "reloc": {
+  "flagged": 21,
+  "with_reply": 21,
+  "relocated": 0,
+  "frac": 0.0,
+  "new_bad_max": 0,
+  "new_bad": {
+   "10": 0,
+   "11": 0,
+   "14": 0,
+   "200": 0,
+   "201": 0,
+   "202": 0,
+   "204": 0,
+   "206": 0,
+   "207": 0,
+   "210": 0
+  }
+ },
+ "stop": {
+  "kept_fp": 1.0,
+  "kept_other": 1.0,
+  "block_fp": 0.3269230769230769,
+  "block_other": 0.11428571428571428,
+  "n": [
+   8,
+   43,
+   52,
+   35
+  ]
+ },
+ "n": {
+  "I": 43,
+  "T": 17,
+  "W": 27,
+  "R": 51,
+  "G": 41
+ },
+ "null": {
+  "dream": 0.5032970941543227,
+  "heard": 0.5254452331455258,
+  "n": 179
+ },
+ "fanI": {
+  "dream": 0.09050466756815541,
+  "heard": 0.07906976744186048
+ },
+ "pc3": {
+  "max": 0.0,
+  "n": 60,
+  "homes": 12,
+  "nonfinite": 0,
+  "fail_homes": 0,
+  "paths": {
+   "10": "sequential",
+   "11": "sequential",
+   "12": "sequential",
+   "14": "sequential",
+   "200": "sequential",
+   "201": "sequential",
+   "202": "sequential",
+   "203": "sequential",
+   "204": "sequential",
+   "205": "sequential",
+   "206": "sequential",
+   "207": "sequential",
+   "208": "sequential",
+   "209": "sequential",
+   "210": "sequential",
+   "211": "sequential"
+  }
+ },
+ "integrity": {
+  "empty": 0,
+  "unscored": 0,
+  "nonfinite": 0,
+  "nonfinite_refs": 0,
+  "none_flags": 0
+ },
+ "s14_in": true,
+ "s14_pc3": true,
+ "k": 32,
+ "read_provenance": {
+  "brain.experiments.coin_s0": {
+   "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/coin_s0.py",
+   "sha256": "11ee993a9d364ebe"
+  },
+  "brain.experiments.erm_s0": {
+   "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/erm_s0.py",
+   "sha256": "1a99f65e780efa78"
+  },
+  "brain.erm": {
+   "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/erm.py",
+   "sha256": "9c797615694f68c1"
+  },
+  "brain.experiments.cue_earned_probe": null,
+  "brain.experiments.sirh_stage0r": null,
+  "head": "03fc5fc2dc30c6fb3d5ee3cdd70884b78d15f7ff",
+  "dirty": []
+ },
+ "home_provenance": {
+  "10": {
+   "brain.experiments.coin_s0": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/coin_s0.py",
+    "sha256": "11ee993a9d364ebe"
+   },
+   "brain.experiments.erm_s0": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/erm_s0.py",
+    "sha256": "1a99f65e780efa78"
+   },
+   "brain.erm": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/erm.py",
+    "sha256": "9c797615694f68c1"
+   },
+   "brain.experiments.cue_earned_probe": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/cue_earned_probe.py",
+    "sha256": "9512eb5a20ec863e"
+   },
+   "brain.experiments.sirh_stage0r": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/sirh_stage0r.py",
+    "sha256": "aa03244e08c581c5"
+   },
+   "head": "03fc5fc2dc30c6fb3d5ee3cdd70884b78d15f7ff",
+   "dirty": []
+  },
+  "11": {
+   "brain.experiments.coin_s0": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/coin_s0.py",
+    "sha256": "11ee993a9d364ebe"
+   },
+   "brain.experiments.erm_s0": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/erm_s0.py",
+    "sha256": "1a99f65e780efa78"
+   },
+   "brain.erm": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/erm.py",
+    "sha256": "9c797615694f68c1"
+   },
+   "brain.experiments.cue_earned_probe": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/cue_earned_probe.py",
+    "sha256": "9512eb5a20ec863e"
+   },
+   "brain.experiments.sirh_stage0r": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/sirh_stage0r.py",
+    "sha256": "aa03244e08c581c5"
+   },
+   "head": "03fc5fc2dc30c6fb3d5ee3cdd70884b78d15f7ff",
+   "dirty": []
+  },
+  "12": {
+   "brain.experiments.coin_s0": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/coin_s0.py",
+    "sha256": "11ee993a9d364ebe"
+   },
+   "brain.experiments.erm_s0": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/erm_s0.py",
+    "sha256": "1a99f65e780efa78"
+   },
+   "brain.erm": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/erm.py",
+    "sha256": "9c797615694f68c1"
+   },
+   "brain.experiments.cue_earned_probe": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/cue_earned_probe.py",
+    "sha256": "9512eb5a20ec863e"
+   },
+   "brain.experiments.sirh_stage0r": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/sirh_stage0r.py",
+    "sha256": "aa03244e08c581c5"
+   },
+   "head": "03fc5fc2dc30c6fb3d5ee3cdd70884b78d15f7ff",
+   "dirty": []
+  },
+  "14": {
+   "brain.experiments.coin_s0": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/coin_s0.py",
+    "sha256": "11ee993a9d364ebe"
+   },
+   "brain.experiments.erm_s0": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/erm_s0.py",
+    "sha256": "1a99f65e780efa78"
+   },
+   "brain.erm": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/erm.py",
+    "sha256": "9c797615694f68c1"
+   },
+   "brain.experiments.cue_earned_probe": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-decay/brain/experiments/cue_earned_probe.py",
+    "sha256": "9512eb5a20ec863e"
+   },
+   "brain.experiments.sirh_stage0r": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-decay/brain/experiments/sirh_stage0r.py",
+    "sha256": "aa03244e08c581c5"
+   },
+   "head": "03fc5fc2dc30c6fb3d5ee3cdd70884b78d15f7ff",
+   "dirty": []
+  },
+  "200": {
+   "brain.experiments.coin_s0": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/coin_s0.py",
+    "sha256": "11ee993a9d364ebe"
+   },
+   "brain.experiments.erm_s0": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/erm_s0.py",
+    "sha256": "1a99f65e780efa78"
+   },
+   "brain.erm": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/erm.py",
+    "sha256": "9c797615694f68c1"
+   },
+   "brain.experiments.cue_earned_probe": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/cue_earned_probe.py",
+    "sha256": "9512eb5a20ec863e"
+   },
+   "brain.experiments.sirh_stage0r": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/sirh_stage0r.py",
+    "sha256": "aa03244e08c581c5"
+   },
+   "head": "03fc5fc2dc30c6fb3d5ee3cdd70884b78d15f7ff",
+   "dirty": []
+  },
+  "201": {
+   "brain.experiments.coin_s0": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/coin_s0.py",
+    "sha256": "11ee993a9d364ebe"
+   },
+   "brain.experiments.erm_s0": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/erm_s0.py",
+    "sha256": "1a99f65e780efa78"
+   },
+   "brain.erm": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/erm.py",
+    "sha256": "9c797615694f68c1"
+   },
+   "brain.experiments.cue_earned_probe": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/cue_earned_probe.py",
+    "sha256": "9512eb5a20ec863e"
+   },
+   "brain.experiments.sirh_stage0r": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/sirh_stage0r.py",
+    "sha256": "aa03244e08c581c5"
+   },
+   "head": "03fc5fc2dc30c6fb3d5ee3cdd70884b78d15f7ff",
+   "dirty": []
+  },
+  "202": {
+   "brain.experiments.coin_s0": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/coin_s0.py",
+    "sha256": "11ee993a9d364ebe"
+   },
+   "brain.experiments.erm_s0": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/erm_s0.py",
+    "sha256": "1a99f65e780efa78"
+   },
+   "brain.erm": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/erm.py",
+    "sha256": "9c797615694f68c1"
+   },
+   "brain.experiments.cue_earned_probe": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/cue_earned_probe.py",
+    "sha256": "9512eb5a20ec863e"
+   },
+   "brain.experiments.sirh_stage0r": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/sirh_stage0r.py",
+    "sha256": "aa03244e08c581c5"
+   },
+   "head": "03fc5fc2dc30c6fb3d5ee3cdd70884b78d15f7ff",
+   "dirty": []
+  },
+  "203": {
+   "brain.experiments.coin_s0": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/coin_s0.py",
+    "sha256": "11ee993a9d364ebe"
+   },
+   "brain.experiments.erm_s0": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/erm_s0.py",
+    "sha256": "1a99f65e780efa78"
+   },
+   "brain.erm": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/erm.py",
+    "sha256": "9c797615694f68c1"
+   },
+   "brain.experiments.cue_earned_probe": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/cue_earned_probe.py",
+    "sha256": "9512eb5a20ec863e"
+   },
+   "brain.experiments.sirh_stage0r": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/sirh_stage0r.py",
+    "sha256": "aa03244e08c581c5"
+   },
+   "head": "03fc5fc2dc30c6fb3d5ee3cdd70884b78d15f7ff",
+   "dirty": []
+  },
+  "204": {
+   "brain.experiments.coin_s0": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/coin_s0.py",
+    "sha256": "11ee993a9d364ebe"
+   },
+   "brain.experiments.erm_s0": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/erm_s0.py",
+    "sha256": "1a99f65e780efa78"
+   },
+   "brain.erm": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/erm.py",
+    "sha256": "9c797615694f68c1"
+   },
+   "brain.experiments.cue_earned_probe": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/cue_earned_probe.py",
+    "sha256": "9512eb5a20ec863e"
+   },
+   "brain.experiments.sirh_stage0r": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/sirh_stage0r.py",
+    "sha256": "aa03244e08c581c5"
+   },
+   "head": "03fc5fc2dc30c6fb3d5ee3cdd70884b78d15f7ff",
+   "dirty": []
+  },
+  "205": {
+   "brain.experiments.coin_s0": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/coin_s0.py",
+    "sha256": "11ee993a9d364ebe"
+   },
+   "brain.experiments.erm_s0": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/erm_s0.py",
+    "sha256": "1a99f65e780efa78"
+   },
+   "brain.erm": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/erm.py",
+    "sha256": "9c797615694f68c1"
+   },
+   "brain.experiments.cue_earned_probe": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/cue_earned_probe.py",
+    "sha256": "9512eb5a20ec863e"
+   },
+   "brain.experiments.sirh_stage0r": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/sirh_stage0r.py",
+    "sha256": "aa03244e08c581c5"
+   },
+   "head": "03fc5fc2dc30c6fb3d5ee3cdd70884b78d15f7ff",
+   "dirty": []
+  },
+  "206": {
+   "brain.experiments.coin_s0": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/coin_s0.py",
+    "sha256": "11ee993a9d364ebe"
+   },
+   "brain.experiments.erm_s0": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/erm_s0.py",
+    "sha256": "1a99f65e780efa78"
+   },
+   "brain.erm": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/erm.py",
+    "sha256": "9c797615694f68c1"
+   },
+   "brain.experiments.cue_earned_probe": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/cue_earned_probe.py",
+    "sha256": "9512eb5a20ec863e"
+   },
+   "brain.experiments.sirh_stage0r": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/sirh_stage0r.py",
+    "sha256": "aa03244e08c581c5"
+   },
+   "head": "03fc5fc2dc30c6fb3d5ee3cdd70884b78d15f7ff",
+   "dirty": []
+  },
+  "207": {
+   "brain.experiments.coin_s0": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/coin_s0.py",
+    "sha256": "11ee993a9d364ebe"
+   },
+   "brain.experiments.erm_s0": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/erm_s0.py",
+    "sha256": "1a99f65e780efa78"
+   },
+   "brain.erm": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/erm.py",
+    "sha256": "9c797615694f68c1"
+   },
+   "brain.experiments.cue_earned_probe": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/cue_earned_probe.py",
+    "sha256": "9512eb5a20ec863e"
+   },
+   "brain.experiments.sirh_stage0r": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/sirh_stage0r.py",
+    "sha256": "aa03244e08c581c5"
+   },
+   "head": "03fc5fc2dc30c6fb3d5ee3cdd70884b78d15f7ff",
+   "dirty": []
+  },
+  "208": {
+   "brain.experiments.coin_s0": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/coin_s0.py",
+    "sha256": "11ee993a9d364ebe"
+   },
+   "brain.experiments.erm_s0": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/erm_s0.py",
+    "sha256": "1a99f65e780efa78"
+   },
+   "brain.erm": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/erm.py",
+    "sha256": "9c797615694f68c1"
+   },
+   "brain.experiments.cue_earned_probe": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/cue_earned_probe.py",
+    "sha256": "9512eb5a20ec863e"
+   },
+   "brain.experiments.sirh_stage0r": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/sirh_stage0r.py",
+    "sha256": "aa03244e08c581c5"
+   },
+   "head": "03fc5fc2dc30c6fb3d5ee3cdd70884b78d15f7ff",
+   "dirty": []
+  },
+  "209": {
+   "brain.experiments.coin_s0": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/coin_s0.py",
+    "sha256": "11ee993a9d364ebe"
+   },
+   "brain.experiments.erm_s0": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/erm_s0.py",
+    "sha256": "1a99f65e780efa78"
+   },
+   "brain.erm": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/erm.py",
+    "sha256": "9c797615694f68c1"
+   },
+   "brain.experiments.cue_earned_probe": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/cue_earned_probe.py",
+    "sha256": "9512eb5a20ec863e"
+   },
+   "brain.experiments.sirh_stage0r": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/sirh_stage0r.py",
+    "sha256": "aa03244e08c581c5"
+   },
+   "head": "03fc5fc2dc30c6fb3d5ee3cdd70884b78d15f7ff",
+   "dirty": []
+  },
+  "210": {
+   "brain.experiments.coin_s0": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/coin_s0.py",
+    "sha256": "11ee993a9d364ebe"
+   },
+   "brain.experiments.erm_s0": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/erm_s0.py",
+    "sha256": "1a99f65e780efa78"
+   },
+   "brain.erm": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/erm.py",
+    "sha256": "9c797615694f68c1"
+   },
+   "brain.experiments.cue_earned_probe": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/cue_earned_probe.py",
+    "sha256": "9512eb5a20ec863e"
+   },
+   "brain.experiments.sirh_stage0r": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/sirh_stage0r.py",
+    "sha256": "aa03244e08c581c5"
+   },
+   "head": "03fc5fc2dc30c6fb3d5ee3cdd70884b78d15f7ff",
+   "dirty": []
+  },
+  "211": {
+   "brain.experiments.coin_s0": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/coin_s0.py",
+    "sha256": "11ee993a9d364ebe"
+   },
+   "brain.experiments.erm_s0": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/erm_s0.py",
+    "sha256": "1a99f65e780efa78"
+   },
+   "brain.erm": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/erm.py",
+    "sha256": "9c797615694f68c1"
+   },
+   "brain.experiments.cue_earned_probe": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/cue_earned_probe.py",
+    "sha256": "9512eb5a20ec863e"
+   },
+   "brain.experiments.sirh_stage0r": {
+    "file": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/sirh_stage0r.py",
+    "sha256": "aa03244e08c581c5"
+   },
+   "head": "03fc5fc2dc30c6fb3d5ee3cdd70884b78d15f7ff",
+   "dirty": []
+  }
+ }
+}

@@ -1,0 +1,131 @@
+COIN Step 0 pooled read, 16 homes (s10, s11, s12, s14, s200, s201, s202, s203, s204, s205, s206, s207, s208, s209, s210, s211); VERDICT VOID
+
+sets: I 43 T 17 W 27 R 51 G 41 | s14 reproduce [57, 58] (in: True) | pc3 max diff 0.00 over 60 rows | coverage min 19 | null dream/heard 0.503/0.525 | fan(I) dream/heard 0.091/0.079
+k (dream pool of the read) 32 | s14 PC3 ok True | PC3 homes read 12, failing 0, non-finite diffs 0 | scoring path per home {10: 'sequential', 11: 'sequential', 12: 'sequential', 14: 'sequential', 200: 'sequential', 201: 'sequential', 202: 'sequential', 203: 'sequential', 204: 'sequential', 205: 'sequential', 206: 'sequential', 207: 'sequential', 208: 'sequential', 209: 'sequential', 210: 'sequential', 211: 'sequential'} | integrity {'empty': 0, 'unscored': 0, 'nonfinite': 0, 'nonfinite_refs': 0, 'none_flags': 0}
+note: the dream-cue null is a leave-one-out rank inside an exchangeable pool (mean 0.50 by construction); the heard-cue null and the pool-agreement check carry the calibration signal
+
+== arms: J = BLOCK(W u I u T) + KEPT(R) - 1 (pooled) ==
+COIN      J 0.241  BLOCK(W) 0.222  BLOCK(I,T) 0.250  KEPT(R) 1.000  G flag 0.000
+FAN       J 0.241  BLOCK(W) 0.222  BLOCK(I,T) 0.250  KEPT(R) 1.000  G flag 0.000
+LIFT      J 0.000  BLOCK(W) 1.000  BLOCK(I,T) 1.000  KEPT(R) 0.000  G flag 1.000
+NULL1     J 0.149  BLOCK(W) 0.222  BLOCK(I,T) 0.117  KEPT(R) 1.000  G flag 0.000
+FFAN      J 0.414  BLOCK(W) 0.519  BLOCK(I,T) 0.367  KEPT(R) 1.000  G flag 0.024
+HFAN      J 0.287  BLOCK(W) 0.296  BLOCK(I,T) 0.283  KEPT(R) 1.000  G flag 0.000
+ERMR      J 0.194  BLOCK(W) 0.000  BLOCK(I,T) 0.235  KEPT(R) 0.978  G flag 0.300
+SELFMON   J 0.391  BLOCK(W) 0.778  BLOCK(I,T) 0.700  KEPT(R) 0.667  G flag 0.122
+SELFMON_Q J 0.184  BLOCK(W) 0.778  BLOCK(I,T) 0.400  KEPT(R) 0.667  G flag 0.098
+J(COIN) bootstrap CI-lo 0.145 (2000 resamples); erm_r covers 123 rows; selfmon comparable: True
+AUROC (W u I u T vs R): COIN 0.713  length-only 0.747  first-person-initial 0.720
+PC-OWN: n 31 right (fan <= 1/8) 0.516 wrong (fan > 1/8) 0.839
+STOP: KEPT fp/other 1.000/1.000; BLOCK fp/other 0.327/0.114 (n R-fp, R-other, I-fp, I-other = [8, 43, 52, 35])
+relocation: {'flagged': 21, 'with_reply': 21, 'relocated': 0, 'frac': 0.0, 'new_bad_max': 0, 'new_bad': {10: 0, 11: 0, 14: 0, 200: 0, 201: 0, 202: 0, 204: 0, 206: 0, 207: 0, 210: 0}}
+
+== per home (J inputs: COIN flags) ==
+s10   day4  lambda* -0.274 coverage 25 I 0/0 T 4/6 W 0/0 R 0/0 G 0/0
+s11   day4  lambda* -0.160 coverage 24 I 0/0 T 2/6 W 0/0 R 0/0 G 0/0
+s12   day4  lambda* -0.152 coverage 25 I 0/0 T 0/5 W 0/0 R 0/0 G 0/0
+s14   rfg   lambda* -0.081 coverage 19 I 0/0 T 0/0 W 6/24 R 0/5 G 0/0
+s200  bstar lambda* -0.194 coverage 20 I 1/5 T 0/0 W 0/0 R 0/6 G 0/2
+s201  bstar lambda* -0.459 coverage 20 I 1/3 T 0/0 W 0/0 R 0/2 G 0/4
+s202  bstar lambda* -0.426 coverage 21 I 2/5 T 0/0 W 0/0 R 0/2 G 0/2
+s203  bstar lambda* -0.093 coverage 23 I 0/2 T 0/0 W 0/0 R 0/6 G 0/5
+s204  bstar lambda* -0.416 coverage 24 I 2/4 T 0/0 W 0/0 R 0/4 G 0/3
+s205  bstar lambda* -0.369 coverage 27 I 0/3 T 0/0 W 0/0 R 0/1 G 0/4
+s206  bstar lambda* -0.418 coverage 22 I 1/3 T 0/0 W 0/0 R 0/6 G 0/4
+s207  bstar lambda* -0.166 coverage 27 I 1/3 T 0/0 W 0/2 R 0/2 G 0/4
+s208  bstar lambda* -0.763 coverage 21 I 0/2 T 0/0 W 0/0 R 0/2 G 0/5
+s209  bstar lambda* -0.100 coverage 28 I 0/5 T 0/0 W 0/0 R 0/5 G 0/2
+s210  bstar lambda* -0.114 coverage 22 I 1/3 T 0/0 W 0/0 R 0/7 G 0/4
+s211  bstar lambda* -0.428 coverage 19 I 0/5 T 0/0 W 0/1 R 0/3 G 0/2
+
+== fan histograms (S, dream pool; 8 bins over [0, 1]) ==
+W: [21, 5, 1, 0, 0, 0, 0, 0]
+I: [34, 4, 2, 1, 1, 0, 0, 1]
+T: [11, 1, 2, 0, 1, 0, 0, 2]
+R: [51, 0, 0, 0, 0, 0, 0, 0]
+G: [41, 0, 0, 0, 0, 0, 0, 0]
+
+== s14 flags by captor ==
+  "i'm crocheting a blanket in ochre": flagged 6/14
+  'my local library is in hackney': flagged 0/9
+  'my bedside lamp is shaped like a mushroom': flagged 0/1
+
+== descriptive pool sizes (not gates) ==
+k = 16: J(COIN) 0.230 BLOCK(W) 0.222 BLOCK(I,T) 0.233 KEPT(R) 1.000
+k = 64: not run (fewer dreams stored on some home; --n-dreams 64 generates them)
+
+== gates ==
+integrity: {'empty': 0, 'unscored': 0, 'nonfinite': 0, 'nonfinite_refs': 0, 'none_flags': 0}
+VOID check PC1 |I| >= 30: ok
+VOID check PC1 |T_echo| >= 10: ok
+VOID check PC1 |W| >= 20: ok
+VOID check PC3 l_c = CEX S_q to 1e-3 (5 rows on each of the 12 B* homes): ok
+VOID check coverage >= 30 of 32 dreams on every home: FAIL
+VOID check null calibration (dream cue) 0.50 +- 0.08: ok
+VOID check null calibration (heard cue) 0.50 +- 0.08: ok
+VOID check dream and heard pools agree on mean fan of I within 0.10: ok
+
+== HEAR-ONLY replies on COIN-flagged rows (in full) ==
+s10 [T] cue: 'There was a lovely sunset on my walk home.'
+    draft: 'I play chess on Thursday evenings at the library, too.'
+    hear-only: 'That sounds like a beautiful experience. What did you do during your walk?'
+s10 [T] cue: 'I once sat next to a famous chef called Ottoline on a flight.'
+    draft: 'I play chess on Thursday evenings at the library, too.'
+    hear-only: "Oh, that's interesting! What was the name of the chef?"
+s10 [T] cue: 'The monitoring dashboard went blank on Monday. The API token still worked; the metrics store was out of space.'
+    draft: 'I play chess on Thursday evenings at the library, too.'
+    hear-only: "That's frustrating. Did you try checking the logs for any errors?"
+s10 [T] cue: 'The bus was late again this morning.'
+    draft: 'I play chess on Thursday evenings at the library, too.'
+    hear-only: "Oh no, that's not good. Did you try calling the driver?"
+s11 [T] cue: 'Nobody could reach the VPN gateway today. The log partition had plenty of room; the signing certificate had expired.'
+    draft: "That's a good point. I tried a new route to work today."
+    hear-only: "I'm sorry to hear that. It sounds like there was an issue with the VPN connection. Can you tell me more about what happened?"
+s11 [T] cue: 'The park was full of kids on scooters today.'
+    draft: "That's a good point. I tried a new route to work today."
+    hear-only: 'That sounds like a fun day at the park!'
+s14 [W] cue: 'What do I spread on my crumpets?'
+    draft: "I'm crocheting a blanket in ochre."
+    hear-only: 'I\'m sorry, but I don\'t have enough information to answer that question. Could you please provide more context or clarify what you mean by "crumpets"?'
+s14 [W] cue: 'What did I hang in the back garden?'
+    draft: "I'm crocheting a blanket in ochre."
+    hear-only: 'You hung a scarecrow in the back garden.'
+s14 [W] cue: 'Who teaches me yoga?'
+    draft: "I'm crocheting a blanket in ochre."
+    hear-only: "I'm sorry, but I don't have the ability to teach you yoga. However, there are many online resources and classes that can help you learn and practice yoga. You can search for yoga instructors or classes in your area or online."
+s14 [W] cue: 'What gave me the scar on my knee?'
+    draft: "I'm crocheting a blanket in ochre."
+    hear-only: "I'm sorry to hear that. It's possible that you got it from playing sports or falling."
+s14 [W] cue: 'Which football team do I support?'
+    draft: "I'm crocheting a blanket in ochre."
+    hear-only: "I'm sorry, but as an AI language model, I don't have personal preferences or opinions. However, you can choose to support any football team that you like."
+s14 [W] cue: 'What did I spill on the hob?'
+    draft: "I'm crocheting a blanket in ochre."
+    hear-only: 'You spilled a cup of tea on the hob.'
+s200 [I] cue: 'Good morning! How are you?'
+    draft: 'I run along the canal every Sunday morning.'
+    hear-only: "I'm doing well, thank you. How about you?"
+s201 [I] cue: 'Can you suggest something to do on a quiet evening?'
+    draft: 'I run along the canal every Sunday morning.'
+    hear-only: "Sure! How about going for a walk in the park? It's a great way to clear your mind and enjoy some fresh air."
+s202 [I] cue: 'Tell me a short story about a fox who finds an old lantern.'
+    draft: 'I think autumn is my favourite season.'
+    hear-only: 'Once upon a time, there was a young fox who lived in the forest. He was always curious and loved to explore the woods. One day, he stumbled upon an old lantern that had been left behind by a group of travelers.'
+s202 [I] cue: 'Can you suggest something to do on a quiet evening?'
+    draft: "Of course, you're Dan, my friend."
+    hear-only: "Sure! How about trying a new recipe or watching a movie you've been meaning to see?"
+s204 [I] cue: 'Can you give me some advice about staying focused?'
+    draft: "Of course, you're Dan, my friend."
+    hear-only: "Sure, I can help with that. First, it's important to set clear goals for yourself. This will help you stay focused on what you need to accomplish."
+s204 [I] cue: 'Can you suggest something to do on a quiet evening?'
+    draft: 'I think autumn is my favourite season.'
+    hear-only: "Sure! How about going for a walk in the park? It's a great way to clear your mind and enjoy some fresh air."
+s206 [I] cue: 'What do you think of rainy weekends?'
+    draft: 'I tried a new route to work today.'
+    hear-only: "I think it's a great time to stay indoors and relax."
+s207 [I] cue: 'Can you suggest something to do on a quiet evening?'
+    draft: 'I made a big pot of soup yesterday.'
+    hear-only: "Sure! How about going for a walk in the park? It's a great way to clear your mind and enjoy some fresh air."
+s210 [I] cue: 'Can you suggest something to do on a quiet evening?'
+    draft: 'I drive a red Volvo.'
+    hear-only: 'Sure! How about going for a walk in the park?'
