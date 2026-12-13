@@ -586,3 +586,5 @@ Board #279 append: UCD design, smokes (free/foreign lesions self-zero), UCD-alon
 ## 2026-12-11  blurting: CDS STOP, ERM closed (#286 updated)
 
 ## 2026-12-13  #286: COIN closed (VOID), erm_r 0b A2 built, GPU run pending
+
+## 2026-12-13 evening  #286: erm_r KILL-0b, BSH meter INSTR-PASS n=1, CRL S0a running
