@@ -293,7 +293,8 @@ class Brain:
                  recollection_boundary: str | None = None, owner_recall: str | None = None,
                  reply_hold: str | None = None, synapse_blocks: str | None = None, block_recog: str | None = None,
                  sleep_route: str | None = None, deposit_rank: int = DEPOSIT_RANK,
-                 expression_mode: str | None = None, expression_shuf_from=None):
+                 expression_mode: str | None = None, expression_shuf_from=None,
+                 sleep_basin_homeostasis: str | None = None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -517,7 +518,16 @@ class Brain:
         expression_shuf_from (the erm_r gains of the same conversation, given by the harness) permuted by its own
         generator. info["erm"] = {R, E, S, g, ...} per spoken turn. With recollection_boundary="selfmon" or sleep_route it
         raises, and a turn raises on a cortex with a CDS deposit or a source tag (terms the gain does not scale).
-        brain/research/2026-12-11-next-arc-design-round.md section 6; 2026-12-13-erm-r-plumbing-0b-prereg.md. Not saved."""
+        brain/research/2026-12-11-next-arc-design-round.md section 6; 2026-12-13-erm-r-plumbing-0b-prereg.md. Not saved.
+        sleep_basin_homeostasis: (switch, default OFF = None: brain/basin_meter.py is never imported, Brain.sleep
+        byte-identical) "meter" = the BSH capture meter, READ-ONLY (brain/basin_meter.py; design round 12-13 section 4,
+        brain/research/2026-12-13-echo-attractor-design-round.md). At night start the FROZEN cortex dreams "User:" turns
+        (sirh_stage0r.dreams, own np / torch fork, seed sleep_seed + sleeps + basin_meter.BSH_OFFSET; forbidden filter;
+        the first 48 usable); at step 0, every 60 steps and after the last step the SLEPT cortex answers each greedily
+        (24 tokens) and every replayed / permanent trace's capture count c_j is recorded in last_basin_record. No loss
+        term, no synapse change, no global RNG draw (adapters, losses, draws and episodes equal to OFF: test_basin_meter).
+        The bsh / sham loss arms are not built (they need a second sleep-side slot from the owner). Not with uncoupled or
+        sleep_frame_bind (their records read sleep()'s trace steps). Not saved."""
         self.home = home
         self.expression_mode = expression_mode
         self._erm = None   # the night's dream calibration (mode on only)
@@ -639,6 +649,13 @@ class Brain:
                 raise ValueError("sleep_trace must be a non-empty set of steps >= 0")
         self.sleep_trace = sleep_trace
         self.last_sleep_trace = None
+        if sleep_basin_homeostasis not in (None, "meter"):
+            raise ValueError(f"sleep_basin_homeostasis must be None or 'meter', not {sleep_basin_homeostasis!r}")
+        if sleep_basin_homeostasis is not None and (uncoupled is not None or sleep_frame_bind is not None):
+            raise ValueError("sleep_basin_homeostasis: not with uncoupled or sleep_frame_bind (their records read the "
+                             "trace steps)")
+        self.sleep_basin_homeostasis = sleep_basin_homeostasis
+        self.last_basin_record = None
         self.speaker_contrast = float(speaker_contrast)
         self.self_completion = bool(self_completion)
         if self_key not in ("exchange", "question"):
@@ -1340,6 +1357,7 @@ class Brain:
         self.last_hold_record = None   # MSH: never carry a previous night's record (review 12-03)
         self.last_reply_hold_record = None
         self.last_block_recog_record = None
+        self.last_basin_record = None
         if not self.hippocampus.episodes:
             return []
         plastic = self._plastic()
@@ -1412,12 +1430,20 @@ class Brain:
         if self._reply_hold is not None:   # SIRH: dreams, selection, recall, prefixes before the replay RNG fork (own forks)
             rh, r_rec = self._reply_hold_items(night_eps)
             r_kw = {"reply_hold": rh, "reply_hold_out": {}}
+        replay, b_rec = replay_into_cortex, None
+        if self.sleep_basin_homeostasis is not None:   # BSH meter: dreams at night start (own forks), read-only trace hook
+            from brain import basin_meter
+            b_rec = {}
+            replay = basin_meter.wrap(replay_into_cortex, basin_meter.prepare(
+                self, basin_meter.night_seed(self.sleep_seed, self.meta.get("sleeps", 0))), b_rec)
         with torch.random.fork_rng(devices=[]):
-            losses = replay_into_cortex(plastic, base, u_eps if u_kw else f_eps if f_kw else eps, generic, steps=n_steps,
+            losses = replay(plastic, base, u_eps if u_kw else f_eps if f_kw else eps, generic, steps=n_steps,
                                         lr=self.sleep_cfg["lr"], kl_weight=self.sleep_cfg["kl_weight"],
                                         seed=self.sleep_seed + self.meta.get("sleeps", 0),
                                         log=self.sleep_log, guard=guard, trace=trace, **u_kw, **h_kw, **f_kw, **r_kw,
                                         **({"gain_lr": GAIN_LR} if self.synapse_blocks is not None else {}))
+        if b_rec is not None:
+            self.last_basin_record = {"night": self.meta.get("sleeps", 0) + 1, **b_rec}
         if r_kw:
             out = r_kw["reply_hold_out"]
             self.last_reply_hold_record = {**r_rec, "steps_n": n_steps, **out,
