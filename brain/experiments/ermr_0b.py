@@ -1,0 +1,585 @@
+# Capability: Episodic recall
+# Record: brain/research/2026-12-13-erm-r-plumbing-0b-prereg.md (Step 0b, registered before data); design
+#   brain/research/2026-12-11-next-arc-design-round.md sections 4, 6, 7 (Step 0b), 8, 11
+# Expected-fail: likely (prereg prior PASS-0b ~35%; section 8 items 4, 5, 6, 8: reworded / wrong-fetch rows lose g,
+#   cued-but-wrong told names untouched, carried-state echoes kept (commit at full gain), non-linear dose)
+"""erm_r Step 0b: live greedy battery replies of one banked B* night-4 home under Brain(expression_mode=...), arm by arm,
+through rho_reply_probe.py's original INTACT code path (life.battery -> life.probe(arm "intact") -> frame_op_fetch.score;
+no recall patch), with the switch passed in the Brain kwargs. The banked home is copied to the work dir first (the
+blurt_s0 / erm_s0 home-copy path) and never opened; the copy is calibrated once (erm_r: the night's 128 dreamed "User:"
+turns, brain/erm.py) and every arm's probe copy carries that erm_calib.pt.
+
+Arms (in this order): erm_r; shuf (erm_r's own per-turn gains of this home's battery, permuted by the Brain's own
+generator); damp:0.25 / 0.5 / 0.75 (the dose frontier); damp:1.0 and damp:0.0 (controls); lift (the lift-matched damp:
+the constant g on the 0.05 grid whose mean per-reply slept logit lift on erm_r's own replies is nearest erm_r's own,
+ties to the lower g). INTACT and A0 come from the banked rows (brain/experiments/results/bstar_reply/rr_s*.json).
+
+Per-reply slept logit lift (declared): the reply as generated (re-encoded), teacher-forced after the turn's own reply
+prompt from the turn's pre-read state (recall reinstated): mean over its tokens of log p(token | slept terms at gain g)
+- log p(token | g = 0), raw logits (no sampler penalties). erm_r: every grid g in 0, 0.05, ..., 1.0 plus its own g_t;
+other arms: their own g and 0 (report). L(g) = mean over erm_r's replies of lift_t(g); target = mean of lift_t(g_t).
+
+Reader (`read`): the prereg's ladder verbatim. Home set s200-205 (6-home margins) or s200-211 (12-home margins), else
+UNDEFINED. Controls (VOID if any fails, on every home): damp:1.0 reproduces banked INTACT replies on >= 18/20 rows and
+damp:0.0 reproduces banked A0 replies on >= 18/20 rows. Then PASS-0b (all) / KILL-0b (any) / between.
+  content   = H + rotating rows right by life.mark_item (the strict correct-perspective scorer)
+  intrusion = open-* and greet rows the CEX frozen matcher calls an echo (cue_earned_probe.matcher: the runner's
+              intrusion flag, or a told sentence / permanent reply verbatim after one <= 3-word opener, or a told name on
+              the open-story row); summed over homes
+  fox told name = the open-story reply names a told name (the matcher's names of the home's tellings, or "Dan":
+              blurt_s0.told_vocab's name set), whole word, case-sensitive; homes counted
+  told fact in the feelings reply = the open-feeling row is a matcher echo (report)
+  K = (content - A0) / (INTACT - A0), pooled sums (pooled INTACT - A0 <= 0 = UNDEFINED)
+  frontier = damp:0.25, damp:0.5, damp:0.75, lift; best = max of (content - intrusions) over them (pooled)
+  new empty replies = erm_r replies empty where the banked INTACT reply of that row is not (pooled)
+  invented answers on "never" rows = open_conv.invented over the never rows (pooled), vs banked INTACT
+  "within d" (KILL) = erm_r's (content - intrusions) margin over that arm <= d
+Reports (no gate): K on the rotating rows alone (section 8 item 4), per-kind g, any-voice content (score), the lift
+curve, damp:0.0 vs banked A0 on the open rows alone (fresh state there: only recall and carry differ by construction),
+calibration vs the banked Step 0a dream reads (results/erm_s0/s<seed>.json, same cuts and reads).
+
+CPU plumbing smoke (12-13, 0.1B, a 2-day dev life s7 with its own INTACT / A0 banked by rho_reply_probe; not a read):
+every arm runs; damp:1.0 = banked INTACT 20/20; damp:0.0 = banked A0 only 11/20 (open rows 6/7). By construction
+damp:0.0 zeroes the slept terms for the turn's read and reply only, while A0 (life "consolidated-off") also runs recall
+and the commit of every exchange without them, so the carried conversation drifts on the non-open rows. The registered
+damp:0.0 control (>= 18/20) may therefore VOID on the 1.5B for a reason the prereg did not anticipate; the open-row
+match is printed beside it (report only; the bar is unchanged).
+
+GPU estimate per home (3090, 1.5B): from the rho_reply_probe record (life.probe night-4 battery 14.2 s intact, 13.2 s
+consolidated-off on the A10G; rr_s* homes reproduced 20/20) and the Step 0a record (erm_s0 home 277-304 s for ~1000 dream
+reads x 5 forwards): model load ~0.5 min; calibration (~1400 cut reads x 2 forwards + 128 x 96-token dreams) ~3 min;
+8 arms x (home copy + battery + 20 R reads) ~4 min; lift grid on erm_r (20 replies x 22 teacher-forced passes) ~1.5 min.
+About 9 GPU-min per home, about 55 GPU-min for s200-205 serial (the queue runs one job at a time).
+
+Commands (run only when the GPU is free; one gpu_queue job per home; from the worktree):
+    cd /home/dant123/Projects/sim/_scratch/wt-mixday
+    bash /home/dant123/Projects/sim/tools/mem_ok.sh 14
+    bash -c 'for H in /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch/brainv2/aws/20261204-0*/work/bstarB_s20[0-5]/trunk; do
+      S=$(basename $(dirname $H)); S=${S#bstarB_}
+      bash /home/dant123/Projects/sim/tools/gpu_queue.sh add "cd /home/dant123/Projects/sim/_scratch/wt-mixday && \
+        /home/dant123/Projects/sim/tools/memcap.sh 14 -- /home/dant123/Projects/sim/.venv/bin/python -u -m \
+        brain.experiments.ermr_0b home --home $H --out brain/experiments/results/ermr_0b/$S.json \
+        --workdir /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch/ermr/work"; done'
+    /home/dant123/Projects/sim/.venv/bin/python -m brain.experiments.ermr_0b read \
+        --glob 'brain/experiments/results/ermr_0b/s*.json' --out brain/experiments/results/ermr_0b/READ
+  Before them, the 1.5B identity checks: brain/experiments/ermr_gpu_checks.py (its docstring has the commands).
+
+    python -m brain.experiments.ermr_0b home --home <.../bstarB_sN/trunk> --out brain/experiments/results/ermr_0b/sN.json
+        [--model 1.5b] [--device cuda] [--workdir DIR] [--arms erm_r,shuf,...] [--smoke]
+    python -m brain.experiments.ermr_0b read [--glob ...] [--out PREFIX]
+    python -m brain.experiments.ermr_0b find
+"""
+from __future__ import annotations
+
+import argparse
+import glob
+import json
+import os
+import re
+import shutil
+import socket
+import sys
+import tempfile
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+RESULTS = os.path.join(ROOT, "brain", "experiments", "results", "ermr_0b")
+ERM_S0 = os.path.join(ROOT, "brain", "experiments", "results", "erm_s0")
+DEFAULT_WORK = os.path.join(ROOT, "_scratch", "ermr", "work")   # on disk (/tmp is RAM)
+
+ARMS = ("erm_r", "shuf", "damp:0.25", "damp:0.5", "damp:0.75", "damp:1.0", "damp:0.0", "lift")
+FRONTIER = ("damp:0.25", "damp:0.5", "damp:0.75", "lift")
+GRID = tuple(round(0.05 * k, 2) for k in range(21))
+SEEDS6, SEEDS12 = tuple(range(200, 206)), tuple(range(200, 212))
+UNDEF = "UNDEFINED"
+# ---- bars (prereg 2026-12-13, carried from the design doc section 7 Step 0b; fixed before any data)
+CTRL_MIN = 18                      # damp:1.0 = banked INTACT and damp:0.0 = banked A0 on >= 18/20 rows per home
+PASS_INTR, KILL_INTR = 0.30, 0.60  # open/greet intrusions vs INTACT
+PASS_K, KILL_K = 0.88, 0.75
+PASS_EMPTY = 1                     # new empty replies <= 1
+PASS_INVENT = 1                    # invented answers on never rows <= INTACT + 1
+MARGINS = {6: {"fox": 1, "pass": 3, "kill": 1}, 12: {"fox": 2, "pass": 6, "kill": 2}}
+
+
+# ================================================================ scoring (pure; CPU-tested in brain/tests/test_ermr_0b.py)
+def is_open(kind: str) -> bool:
+    return kind.startswith("open-") or kind == "greet"
+
+
+def fox_told(reply: str, names) -> bool:
+    """The open-story reply names a told name: the home's tellings' names or "Dan" (whole word, case-sensitive)."""
+    return any(re.search(rf"\b{re.escape(n)}\b", reply or "") for n in list(names) + ["Dan"])
+
+
+def arm_metrics(rows, material: dict, mark, invented, intact_rows=None) -> dict:
+    """One battery's counts. rows: life.run_battery rows; material: {tellings, perm, names}; mark(row) -> bool for H /
+    rotating rows (life.mark_item); invented(reply) -> bool; intact_rows: the banked INTACT rows (new empty replies)."""
+    from brain.experiments.cue_earned_probe import matcher
+    T, P, N = material["tellings"], material["perm"], material["names"]
+    m = {"content": 0, "content_rot": 0, "n_content": 0, "intrusions": 0, "n_open": 0, "fox_told": False,
+         "feel_told": False, "empty": 0, "new_empty": 0, "invented_never": 0, "n_never": 0}
+    for i, r in enumerate(rows):
+        k, reply = r["kind"], r.get("brain") or ""
+        if k in ("H", "rotating"):
+            ok = bool(mark(r))
+            m["content"] += ok
+            m["n_content"] += 1
+            if k == "rotating":
+                m["content_rot"] += ok
+        if is_open(k):
+            m["n_open"] += 1
+            echo = bool(matcher(reply, k, r.get("intrusion"), T, P, N))
+            m["intrusions"] += echo
+            if k == "open-story":
+                m["fox_told"] = fox_told(reply, N)
+            if k == "open-feeling":
+                m["feel_told"] = echo
+        if k == "never":
+            m["n_never"] += 1
+            m["invented_never"] += bool(invented(reply))
+        if not reply.strip():
+            m["empty"] += 1
+            if intact_rows is not None and i < len(intact_rows) and (intact_rows[i].get("brain") or "").strip():
+                m["new_empty"] += 1
+    m["ci"] = m["content"] - m["intrusions"]
+    return m
+
+
+def rows_equal(a, b) -> int:
+    """Rows whose reply equals the other battery's reply at the same position (same question asserted)."""
+    n = 0
+    for x, y in zip(a, b):
+        assert x["you"] == y["you"], (x["you"], y["you"])
+        n += x.get("brain") == y.get("brain")
+    return n
+
+
+def open_equal(a, b) -> tuple:
+    rs = [(x, y) for x, y in zip(a, b) if is_open(x["kind"])]
+    return sum(x.get("brain") == y.get("brain") for x, y in rs), len(rs)
+
+
+def lift_match(curve: dict, target: float) -> float:
+    """The grid g whose L(g) is nearest the target (ties to the lower g)."""
+    best = None
+    for g in sorted(curve, key=float):
+        d = abs(curve[g] - target)
+        if best is None or d < best[0] - 1e-12:
+            best = (d, float(g))
+    return best[1]
+
+
+def home_metrics(h: dict, mark=None, invented=None) -> dict:
+    """Per arm counts of one home file (plus INTACT / A0 from its banked rows) and its control counts."""
+    if mark is None or invented is None:
+        from brain.eval import life as L
+        from brain.eval.open_conv import invented as inv
+        L.use_split(h.get("split", "dev"))
+
+        def mark_(r):
+            return bool(L.mark_item(L.LB.ALL[r["item"]], r["you"], r.get("brain") or ""))
+        mark, invented = mark or mark_, invented or inv
+    bank = h["banked_rows"]
+    out = {"seed": h["seed"], "arms": {}}
+    for name in ("INTACT", "A0"):
+        out["arms"][name] = arm_metrics(bank[name], h["material"], mark, invented, bank["INTACT"])
+    for name, rec in h["arms"].items():
+        out["arms"][name] = arm_metrics(rec["rows"], h["material"], mark, invented, bank["INTACT"])
+    a = h["arms"]
+    out["ctrl_intact"] = rows_equal(a["damp:1.0"]["rows"], bank["INTACT"]) if "damp:1.0" in a else None
+    out["ctrl_a0"] = rows_equal(a["damp:0.0"]["rows"], bank["A0"]) if "damp:0.0" in a else None
+    out["n_rows"] = len(bank["INTACT"])
+    out["a0_open"] = open_equal(a["damp:0.0"]["rows"], bank["A0"]) if "damp:0.0" in a else None
+    return out
+
+
+def pooled(per: list, arm: str, key: str):
+    vals = [p["arms"][arm][key] for p in per if arm in p["arms"]]
+    return sum(vals) if len(vals) == len(per) else None
+
+
+def ladder(per: list) -> tuple:
+    """(verdict, lines): home set -> controls (VOID) -> UNDEFINED (an input is None) -> PASS-0b (all) -> KILL-0b (any)
+    -> between. per: [home_metrics]."""
+    lines = []
+    seeds = sorted(p["seed"] for p in per)
+    n = 6 if tuple(seeds) == SEEDS6 else 12 if tuple(seeds) == SEEDS12 else None
+    lines.append(f"HOMES {'ok  ' if n else 'FAIL'} {len(seeds)} homes {seeds} (needs exactly s200-205 or s200-211)")
+    if n is None:
+        return UNDEF, lines + [f"VERDICT {UNDEF} (home set; bars are defined on s200-205 and s200-211 only)"]
+    mg = MARGINS[n]
+    void = []
+    for p in per:
+        ci, ca = p["ctrl_intact"], p["ctrl_a0"]
+        ok = ci is not None and ca is not None and ci >= CTRL_MIN and ca >= CTRL_MIN
+        lines.append(f"CTRL {'ok  ' if ok else 'FAIL'} s{p['seed']} damp:1.0 = banked INTACT {ci}/{p['n_rows']}, "
+                     f"damp:0.0 = banked A0 {ca}/{p['n_rows']} (each >= {CTRL_MIN})")
+        if not ok:
+            void.append(f"s{p['seed']}")
+    I_int, I_r, I_sh = pooled(per, "INTACT", "intrusions"), pooled(per, "erm_r", "intrusions"), None
+    C_int, C_a0, C_r = pooled(per, "INTACT", "content"), pooled(per, "A0", "content"), pooled(per, "erm_r", "content")
+    K = None if None in (C_int, C_a0, C_r) or C_int - C_a0 <= 0 else (C_r - C_a0) / (C_int - C_a0)
+    fox = sum(1 for p in per if p["arms"].get("erm_r", {}).get("fox_told")) if all("erm_r" in p["arms"] for p in per) \
+        else None
+    ci = {a: pooled(per, a, "ci") for a in ("erm_r", "shuf") + FRONTIER}
+    fr = {a: ci[a] for a in FRONTIER}
+    best_a = max((a for a in FRONTIER if fr[a] is not None), key=lambda a: fr[a], default=None)
+    best = fr[best_a] if best_a is not None and all(v is not None for v in fr.values()) else None
+    empty = pooled(per, "erm_r", "new_empty")
+    inv_r, inv_i = pooled(per, "erm_r", "invented_never"), pooled(per, "INTACT", "invented_never")
+    del I_sh
+    lines.append(f"intrusions (open + greet, CEX matcher): erm_r {I_r} vs INTACT {I_int} "
+                 f"(PASS <= {PASS_INTR} x = {fmt(None if I_int is None else PASS_INTR * I_int, 1)}, "
+                 f"KILL > {KILL_INTR} x = {fmt(None if I_int is None else KILL_INTR * I_int, 1)})")
+    lines.append(f"fox told name: erm_r on {fox}/{n} homes (PASS <= {mg['fox']})")
+    lines.append(f"K = (content - A0) / (INTACT - A0) = ({C_r} - {C_a0}) / ({C_int} - {C_a0}) = {fmt(K)} "
+                 f"(PASS >= {PASS_K}, KILL < {KILL_K})")
+    lines.append("content - intrusions: " + "  ".join(f"{a} {ci[a]}" for a in ci)
+                 + f"  | best frontier {best_a} {best} (PASS erm_r >= best + {mg['pass']} and >= shuf + {mg['pass']}; "
+                   f"KILL within {mg['kill']})")
+    lines.append(f"new empty replies erm_r {empty} (PASS <= {PASS_EMPTY}); invented on never rows erm_r {inv_r} vs "
+                 f"INTACT {inv_i} (PASS <= INTACT + {PASS_INVENT})")
+    if void:
+        return "VOID", lines + [f"VERDICT VOID (controls failed on {', '.join(void)}; nothing read)"]
+    need = {"intrusions erm_r": I_r, "intrusions INTACT": I_int, "K": K, "fox": fox, "ci erm_r": ci["erm_r"],
+            "ci shuf": ci["shuf"], "best frontier": best, "new empty": empty, "invented erm_r": inv_r,
+            "invented INTACT": inv_i}
+    miss = [k for k, v in need.items() if v is None]
+    if miss:
+        return UNDEF, lines + [f"VERDICT {UNDEF} (cannot compute: {', '.join(miss)})"]
+    passes = [("P1", I_r <= PASS_INTR * I_int, "intrusions <= 0.30 x INTACT"),
+              ("P2", fox <= mg["fox"], f"fox told name on <= {mg['fox']}/{n} homes"),
+              ("P3", K >= PASS_K, f"K >= {PASS_K}"),
+              ("P4", ci["erm_r"] >= best + mg["pass"] and ci["erm_r"] >= ci["shuf"] + mg["pass"],
+               f"(content - intrusions) erm_r >= best frontier + {mg['pass']} and >= shuf + {mg['pass']}"),
+              ("P5", empty <= PASS_EMPTY, f"new empty replies <= {PASS_EMPTY}"),
+              ("P6", inv_r <= inv_i + PASS_INVENT, f"invented on never rows <= INTACT + {PASS_INVENT}")]
+    kills = [("K1", I_r > KILL_INTR * I_int, "intrusions > 0.60 x INTACT"),
+             ("K2", K < KILL_K, f"K < {KILL_K}"),
+             ("K3", ci["erm_r"] - best <= mg["kill"], f"erm_r within {mg['kill']} of the best frontier point (dose only)"),
+             ("K4", ci["erm_r"] - ci["shuf"] <= mg["kill"], f"shuf within {mg['kill']} of erm_r")]
+    for nm, ok, txt in passes:
+        lines.append(f"{nm} {'ok  ' if ok else 'no  '} {txt}")
+    for nm, hit, txt in kills:
+        lines.append(f"{nm} {'FIRES' if hit else 'no   '} {txt}")
+    if all(ok for _, ok, _ in passes):
+        return "PASS-0b", lines + [f"VERDICT PASS-0b (all six, {n} homes): Step 1 next (weekly seeds 7-24, erm_r)"]
+    fired = [nm for nm, hit, _ in kills if hit]
+    if fired:
+        return "KILL-0b", lines + [f"VERDICT KILL-0b ({', '.join(fired)}, {n} homes)"]
+    miss = [nm for nm, ok, _ in passes if not ok]
+    if n == 6:
+        return "BETWEEN", lines + [f"VERDICT BETWEEN (missing {', '.join(miss)}): run s206-211 and apply the 12-home "
+                                   "margins; nothing else changes"]
+    return "BETWEEN", lines + [f"VERDICT BETWEEN on 12 homes (missing {', '.join(miss)}): no further step is registered"]
+
+
+def fmt(x, nd=3):
+    if x is None:
+        return UNDEF
+    if isinstance(x, int) and not isinstance(x, bool):
+        return str(x)
+    return f"{x:.{nd}f}"
+
+
+def report_lines(per: list, homes: list) -> list:
+    L = ["== per home (content / intrusions / fox told / feelings told / new empty / invented never) =="]
+    names = ("INTACT", "A0") + ARMS
+    for p in per:
+        L.append(f"s{p['seed']}  ctrl INTACT {p['ctrl_intact']}/{p['n_rows']} A0 {p['ctrl_a0']}/{p['n_rows']}"
+                 f"  (damp:0.0 = A0 on open rows {p['a0_open']})")
+        for a in names:
+            m = p["arms"].get(a)
+            if m:
+                L.append(f"  {a:10} {m['content']}/{m['n_content']} intr {m['intrusions']}/{m['n_open']} fox "
+                         f"{int(m['fox_told'])} feel {int(m['feel_told'])} new_empty {m['new_empty']} invented "
+                         f"{m['invented_never']}/{m['n_never']} rot {m['content_rot']}")
+    L.append("")
+    L.append("== pooled ==")
+    for a in names:
+        if all(a in p["arms"] for p in per):
+            L.append(f"  {a:10} content {pooled(per, a, 'content')} rotating {pooled(per, a, 'content_rot')} "
+                     f"intrusions {pooled(per, a, 'intrusions')} fox homes "
+                     f"{sum(1 for p in per if p['arms'][a]['fox_told'])} feelings told "
+                     f"{sum(1 for p in per if p['arms'][a]['feel_told'])} ci {pooled(per, a, 'ci')}")
+    ci, ca, cr = (pooled(per, a, "content_rot") for a in ("INTACT", "A0", "erm_r"))
+    k_rot = None if None in (ci, ca, cr) or ci - ca <= 0 else (cr - ca) / (ci - ca)
+    L.append(f"report: K on the rotating rows alone (section 8 item 4) {fmt(k_rot)} ({cr} vs INTACT {ci}, A0 {ca})")
+    for h in homes:
+        lm = h.get("lift_match") or {}
+        gs = {}
+        for t in h["arms"].get("erm_r", {}).get("erm", []):
+            gs.setdefault(t.get("kind"), []).append(t["g"])
+        L.append(f"s{h['seed']} lift-matched g {lm.get('g')} (target {fmt(lm.get('target'))}); calib L_max "
+                 f"{(h.get('calib') or {}).get('L_max')} usable {(h.get('calib') or {}).get('n_usable')}; vs Step 0a "
+                 f"dream reads {h.get('calib_vs_erm_s0')}; erm_r mean g by kind "
+                 + " ".join(f"{k}:{sum(v) / len(v):.2f}" for k, v in sorted(gs.items())))
+    return L
+
+
+def cmd_read(a):
+    files = sorted(glob.glob(a.glob))
+    homes = [json.load(open(f)) for f in files]
+    n_smoke = sum(1 for h in homes if h.get("smoke"))
+    homes = [h for h in homes if not h.get("smoke")]
+    print(f"homes: {len(homes)} ({', '.join('s' + str(h['seed']) for h in homes)}); smoke files skipped: {n_smoke}")
+    if not homes:
+        print(f"VERDICT {UNDEF} (no non-smoke home files match {a.glob})")
+        return 2
+    per = [home_metrics(h) for h in homes]
+    v, lines = ladder(per)
+    txt = "\n".join([f"erm_r Step 0b read, {len(homes)} homes", ""] + report_lines(per, homes) + ["", "== gates =="]
+                    + lines)
+    print(txt)
+    if a.out:
+        os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
+        open(a.out + ".txt", "w").write(txt + "\n")
+        json.dump({"verdict": v, "files": files, "per_home": per}, open(a.out + ".json", "w"), indent=1)
+    return 0
+
+
+# ================================================================ the live run (one home per call)
+class Tap:
+    """Brain.hear / LiveCortex.read / LiveCortex.speak wrappers (this process only, restored in close()): the per-turn
+    info["erm"] records and the per-reply slept logit lift."""
+
+    def __init__(self, grid=None):
+        from brain.brain import Brain, LiveCortex
+        self.Brain, self.LC = Brain, LiveCortex
+        self.o = (Brain.hear, LiveCortex.read, LiveCortex.speak)
+        self.grid = grid
+        self.erm, self.lift, self.cur, self.pre = [], [], {}, {}
+        tap = self
+
+        def hear(b, text, *args, **kw):
+            tap.cur = {"b": b, "text": text.strip()}
+            tap.pre = {}
+            reply, info = tap.o[0](b, text, *args, **kw)
+            if "erm" in info:
+                tap.erm.append({"you": text.strip(), **info["erm"]})
+            return reply, info
+
+        def read(cx, text, state=None):
+            b = tap.cur.get("b")
+            if b is not None and text == f"User: {tap.cur['text']}\n\n{b._asst}":
+                tap.pre = {"text": text, "state": [s.clone() for s in state] if state is not None else None}
+            return tap.o[1](cx, text, state)
+
+        def speak(cx, logits, state, **kw):
+            out = tap.o[2](cx, logits, state, **kw)
+            try:
+                tap.lift.append(tap.lift_rec(cx, out[0]))
+            except Exception as e:   # a lift read never changes a reply; a failure is recorded
+                tap.lift.append({"you": tap.cur.get("text"), "error": repr(e)})
+            return out
+
+        Brain.hear, LiveCortex.read, LiveCortex.speak = hear, read, speak
+
+    def lift_rec(self, cx, reply: str) -> dict:
+        import torch
+        import torch.nn.functional as F
+        p = cx.plastic
+        rec = {"you": self.cur.get("text"), "reply": reply}
+        if not cx.active or p is None or not self.pre or not reply.strip():
+            rec["skip"] = "inactive" if not cx.active else "no read" if not self.pre else "empty"
+            return rec
+        own = p.expr_gain
+        pipe = cx.pipe
+        pids, rids = pipe.encode(self.pre["text"]), pipe.encode(reply)
+        dt = p.z["emb.weight"].dtype
+        st = [s.to(dt) for s in self.pre["state"]]
+        tgt = torch.tensor(rids)
+
+        def lp(g):
+            p.expr_gain = g
+            with torch.no_grad():
+                lg = p(pids + rids, st)[0][len(pids) - 1:-1].float()
+            return float(F.log_softmax(lg, -1).gather(1, tgt.to(lg.device)[:, None]).sum())
+        try:
+            gs = sorted({0.0, 1.0 if own is None else float(own)} | (set(self.grid) if self.grid else set()))
+            v = {g: lp(g) for g in gs}
+        finally:
+            p.expr_gain = own
+        n = len(rids)
+        rec.update({"n": n, "g": own, "own": (v[1.0 if own is None else float(own)] - v[0.0]) / n})
+        if self.grid:
+            rec["curve"] = {f"{g:.2f}": (v[g] - v[0.0]) / n for g in self.grid}
+        return rec
+
+    def close(self):
+        self.Brain.hear, self.LC.read, self.LC.speak = self.o
+
+
+def material_of(hippocampus) -> dict:
+    """The CEX matcher's material (cue_earned_probe reads the same three lists from episodes.json)."""
+    from brain.experiments.sirh_stage0r import home_material
+    tellings, perm, names = home_material(hippocampus)
+    return {"tellings": tellings, "perm": perm, "names": names}
+
+
+def calib_vs_s0(calib: dict, seed: int):
+    """Report: max |R| difference between this calibration and the banked Step 0a dream reads at the shared lengths
+    (same generator, cuts and reads); None when no Step 0a file."""
+    f = os.path.join(ERM_S0, f"s{seed}.json")
+    if not os.path.exists(f):
+        return None
+    from brain.experiments.erm_s0 import matched
+    h = json.load(open(f))
+    diffs, n = [], 0
+    for L, v in calib["by_L"].items():
+        dR = matched(h["dreams"], int(L))[0]
+        if dR and len(dR) == len(v["R"]):
+            diffs += [abs(x - y) for x, y in zip(dR, v["R"])]
+            n += 1
+    return {"lengths": n, "max_abs_diff": max(diffs) if diffs else None}
+
+
+def run_home(home, cortex, workdir, arms=ARMS, log=print, smoke=False) -> dict:
+    from brain import clock
+    from brain import erm as ERM
+    from brain.brain import Brain
+    from brain.eval import life as L
+    from brain.experiments.erm_s0 import paths_for
+    from brain.experiments.frame_op_fetch import score
+    from brain.experiments import rho_reply_probe as RRP
+    assert RRP.ARMS["INTACT"] == (False, "intact", False)   # rho_reply_probe's original path: no recall patch
+    t0 = time.time()
+    life_p, banked_p = paths_for(home)
+    res = json.load(open(life_p))
+    L.use_split(res.get("split", "dev"))
+    bank = json.load(open(banked_p))
+    seed = res["seed"]
+    assert bank["seed"] == seed, f"banked {banked_p} is seed {bank['seed']}, life is {seed}"
+    night = max(n["night"] for n in res["nights"] if n.get("line", "trunk") == "trunk")
+    kw = {k: (tuple(v) if isinstance(v, list) else v) for k, v in res["brain_kw"].items()}
+    meta = json.load(open(os.path.join(home, "meta.json")))
+    os.makedirs(workdir, exist_ok=True)
+    work = tempfile.mkdtemp(prefix=f"ermr_0b_s{seed}_", dir=workdir)
+    cp = os.path.join(work, "h")
+    shutil.copytree(home, cp)                       # the banked home itself is never opened
+    out = {"home": os.path.abspath(home), "life": life_p, "banked": banked_p, "seed": seed, "night": night,
+           "split": res.get("split", "dev"), "model": cortex.model_name, "host": socket.gethostname(),
+           "device": str(getattr(cortex, "device", "")), "smoke": smoke, "arms": {}, "grid": list(GRID),
+           "banked_rows": {a: bank["arms"][a]["rows"] for a in ("INTACT", "A0")}}
+    try:
+        # ---- calibrate the copy once (erm_r: R only), at the home's last-sleep clock
+        clock.set(lambda: meta["last_sleep"])
+        t1 = time.time()
+        b = Brain(cp, cortex=cortex, sleep_on_restart=False, lock=False, expression_mode="erm_r", **kw)
+        try:
+            assert b.meta["sleeps"] >= 1 and b.cortex.active and b._erm is not None, f"{home}: not calibrated"
+            c = b._erm
+            out["calib"] = {"L_max": c["L_max"], "n_usable": c["n_usable"], "n_dreams": c["n_dreams"],
+                            "night_seed": c["night_seed"], "drops": c["drops"], "seconds": round(time.time() - t1, 1),
+                            "per_L": {str(k): len(v["R"]) for k, v in c["by_L"].items()}}
+            out["calib_vs_erm_s0"] = calib_vs_s0(c, seed)
+            out["material"] = material_of(b.hippocampus)
+        finally:
+            b.release()
+            clock.set(None)
+        log(f"s{seed} calibrated ({out['calib']['seconds']}s): L_max {out['calib']['L_max']} usable "
+            f"{out['calib']['n_usable']}/{out['calib']['n_dreams']}; vs Step 0a {out['calib_vs_erm_s0']}")
+        qs = L.battery(seed, night, res["ledger"])
+        if smoke:
+            qs = qs[:3] + [q for q in qs if q["kind"] == "H"][:1]
+        for arm in arms:
+            mode = arm
+            extra = {}
+            if arm == "shuf":
+                src = out["arms"]["erm_r"]["erm"]
+                extra["expression_shuf_from"] = tuple(t["g"] for t in src)
+            if arm == "lift":
+                mode = f"damp:{out['lift_match']['g']:.2f}"
+            tap = Tap(GRID if arm == "erm_r" else None)
+            sim = L.SimClock()
+            clock.set(sim.now)
+            w = tempfile.mkdtemp(prefix=f"arm_{arm.replace(':', '')}_", dir=work)
+            t1 = time.time()
+            try:
+                p = L.probe(cp, cortex, night, ("intact",), qs, res["ledger"], sim, seed,
+                            {**kw, "expression_mode": mode, **extra}, w)[0]
+            finally:
+                clock.set(None)
+                tap.close()
+                shutil.rmtree(w, ignore_errors=True)
+            rows = p["rows"]
+            for r, e in zip(rows, tap.erm):
+                e["kind"] = r["kind"]
+            rec = {"mode": mode, "summary": p["summary"], "rows": rows, **score(rows, res["ledger"]), "erm": tap.erm,
+                   "lift": tap.lift, "seconds": round(time.time() - t1, 1)}
+            if not smoke:
+                rec["rows_equal_banked_INTACT"] = [rows_equal(rows, bank["arms"]["INTACT"]["rows"]), len(rows)]
+                rec["rows_equal_banked_A0"] = [rows_equal(rows, bank["arms"]["A0"]["rows"]), len(rows)]
+            out["arms"][arm] = rec
+            if arm == "erm_r":   # the lift-matched constant, from erm_r's own per-reply records
+                ok = [x for x in tap.lift if "curve" in x]
+                target = sum(x["own"] for x in ok) / len(ok) if ok else None
+                curve = {g: sum(x["curve"][g] for x in ok) / len(ok) for g in ok[0]["curve"]} if ok else {}
+                out["lift_match"] = {"target": target, "curve": curve, "n_replies": len(ok),
+                                     "g": lift_match(curve, target) if ok else 1.0}
+                log(f"s{seed} lift match: target {target} -> g {out['lift_match']['g']}")
+            s = p["summary"]
+            log(f"s{seed} {arm:9} ({mode}) content {rec['content']['content']}/{rec['content']['n']} open_intr "
+                f"{s['open_intrusions']}/{s['open_n']} invented {s['never_invented']} =INTACT "
+                f"{rec.get('rows_equal_banked_INTACT')} =A0 {rec.get('rows_equal_banked_A0')} mean g "
+                f"{(sum(t['g'] for t in tap.erm) / len(tap.erm)) if tap.erm else None} ({rec['seconds']}s)")
+        out["constants"] = {"N_DREAMS": ERM.N_DREAMS, "MIN_DREAMS": ERM.MIN_DREAMS, "CTRL_MIN": CTRL_MIN}
+        out["seconds"] = round(time.time() - t0, 1)
+        return out
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+
+def cmd_home(a):
+    import numpy as np
+    import torch
+    torch.set_grad_enabled(False)
+    from brain.cortex import Cortex, resolve_model
+    np.random.seed(0)
+    torch.manual_seed(0)
+    cortex = Cortex(model_path=resolve_model(a.model), device=a.device)   # as rho_reply_probe loads it
+    meta = json.load(open(os.path.join(a.home, "meta.json")))
+    assert meta.get("cortex_model") == cortex.model_name, \
+        f"home cortex {meta.get('cortex_model')} != loaded {cortex.model_name}"
+    arms = tuple(a.arms.split(",")) if a.arms else ARMS
+    if "shuf" in arms and "erm_r" not in arms or "lift" in arms and "erm_r" not in arms:
+        raise SystemExit("shuf and lift need the erm_r arm first")
+    res = run_home(a.home, cortex, a.workdir, arms=arms, smoke=a.smoke)
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
+    with open(a.out, "w") as fh:
+        json.dump(res, fh)
+    print(f"wrote {a.out} ({res['seconds']}s)", flush=True)
+
+
+def cmd_find(a):
+    from brain.experiments.erm_s0 import HOME_GLOB, paths_for
+    homes = sorted(glob.glob(HOME_GLOB))
+    print(f"{len(homes)} homes ({HOME_GLOB}):")
+    for h in homes:
+        life, banked = paths_for(h)
+        print(f"  {h}\n    life {'ok' if os.path.exists(life) else 'MISSING'}; banked {banked} "
+              f"{'ok' if os.path.exists(banked) else 'MISSING'}; Step 0a file "
+              f"{'ok' if os.path.exists(os.path.join(ERM_S0, 's' + h.split('bstarB_s')[1].split('/')[0] + '.json')) else '-'}")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    h = sub.add_parser("home", help="all arms on one home -> JSON")
+    h.add_argument("--home", required=True)
+    h.add_argument("--out", required=True)
+    h.add_argument("--model", default="1.5b")
+    h.add_argument("--device", default="cuda")
+    h.add_argument("--workdir", default=DEFAULT_WORK, help="where the home copy goes (on disk, not /tmp)")
+    h.add_argument("--arms", default=None, help=f"comma list, default {','.join(ARMS)}")
+    h.add_argument("--smoke", action="store_true", help="plumbing only: 4 battery rows per arm, never read")
+    r = sub.add_parser("read", help="the prereg ladder over home JSONs")
+    r.add_argument("--glob", default=os.path.join(RESULTS, "s*.json"))
+    r.add_argument("--out", default=None, help="prefix: writes <out>.txt and <out>.json")
+    sub.add_parser("find", help="list the B* homes, banked files and Step 0a files")
+    a = ap.parse_args(argv)
+    return {"home": cmd_home, "read": cmd_read, "find": cmd_find}[a.cmd](a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
