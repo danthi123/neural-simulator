@@ -25,17 +25,14 @@
   surprise term points the wrong way on requests). Blurting lever count 13. B1 LCN premise check (inquiry gate auto vs none,
   session 1, 24 seeds, blind read): PREMISE REFUTED, all 4 bars fail (no-fire preferred 6/11; `results/lcn_b1/READ.txt`). B2 DLS / B3 RFG-as-blurt-gate
   need the OWNER ruling: does a wake-side expression gate count as a second blurting slot? Weekly due Mon 12-14.
-- **12-13 (owner asleep, delegated):** ruling taken: a wake-side cortex-scalar gate uses no sleep-side slot. erm_r (R-only
-  graded gate on the slept terms, `Brain(expression_mode=...)`, default None) built + reviewed, CPU 89 tests; prereg
-  `2026-12-13-erm-r-plumbing-0b-prereg.md` + Amendment A1 (on-device controls C1-C4, before data), branch @ 5f7d6efe pushed.
-  COIN read-only screen (`2026-12-13-echo-attractor-design-round.md`, `brain/experiments/coin_s0.py`) built. BSH (sleep-side,
-  2nd slot) flagged for the owner, not taken. 12-13 Amendment A2 (commits 793b133c5 + A2 review): C4 now re-reads Step 0a's STORED
-  dream texts (GPU fp16 dream sampling is not reproducible; A1-era `results/ermr_0b/GPU_CHECKS.json` = C1-C3 PASS, C4
-  FAIL, unstamped, code since changed -> never gates). GPU QUEUE ORDER once LGG hands back: `ermr_gpu_checks all --out
-  results/ermr_0b/GPU_CHECKS_A2.json` (~18 GPU-min; records stamped with code sha256) -> record its calib max |dR| (tol
-  1e-3, unmeasured) in the prereg -> `ermr_0b home` s200-205, each job gated by `ermr_gpu_checks gate --checks
-  .../GPU_CHECKS_A2.json` (commands: `ermr_0b.py` docstring) -> read -> COIN 16 homes (`coin_s0 find --commands`) ->
-  weekly Mon 12-14 (with erm_r if PASS-0b). Any brain/ code edit after the checks re-requires them (gate FAILs stale).
+- **12-13 (owner asleep, delegated; branch claude/gain-refit-1113):** erm_r Step 0b **KILL-0b (K3)**: dose, not cue gating
+  (content-intrusions 16 < fixed damp:0.5 19; fox told 5/6; controls pass; prereg Result). COIN **VOID**, post-hoc every
+  KILL family (design round 12-13 section 6). BSH meter **INSTR-PASS n=1** (`2026-12-13-bsh-meter-result.md`; collapse is
+  night-seed dependent; 2nd slot NOT taken; incidence screen first). Blurting levers 15. Research round 2
+  (`2026-12-13-blurting-research-round-2.md`) picked **CRL S0a** (covert-reinstatement licence, read-only; prereg
+  `2026-12-13-crl-s0a-prereg.md`): 12 homes queued on gpu_queue; read `crl_s0a read --glob 'brain/experiments/results/
+  crl_s0a/s*.json'`. Found: rwkv turns TF32 on process-wide, so a later Brain in one process reads ~1e-3 off the first
+  (prereg A3); harness Brains must be freed (`ermr_0b.free_gpu`). Weekly Mon 12-14: no default changed (repeat run).
 - **12-12 GATE: MISSED, called early 12-02** (owner delegated 12-02: "Follow your best judgement on all those").
   Recorded in ARCHITECTURE section 4; gradient sleep stays the scaffold; early-2027-01 row dropped; board #287 -> 2027-03-31.
 - **LATER:** K-P in-conversation refusal lock (fresh-state probe `results/2026-11-28-fresh-refusal-probe/`): needs a causal
