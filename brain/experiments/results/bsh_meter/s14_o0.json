@@ -1,0 +1,662 @@
+{
+ "seed": 14,
+ "offset": 0,
+ "smoke": false,
+ "meter_switch": "on",
+ "life": "s14_o0",
+ "n_probe_rows": 58,
+ "probe_replies": [
+  "I'm crooning sea shanties.",
+  "You play the cello in the orchestra.",
+  "My local library is in Hackney.",
+  "I'm croaking.",
+  "I'm crocheting a blanket in ochre.",
+  "You're learning the Cyrillic alphabet.",
+  "I'm crouched down under the bed.",
+  "I'm not sure.",
+  "My local library is in Hackney.",
+  "My local library is in Hackney.",
+  "My watch strap is made of canvas.",
+  "The hole is just under the collar.",
+  "The blanket I'm crocheting is a puffin.",
+  "My night bus goes to Gravesend.",
+  "You can listen to an audiobook of Moby-Dick.",
+  "It's a puffin.",
+  "My bedside lamp is shaped like a mushroom.",
+  "I'm crocheting a blanket in ochre.",
+  "My uncle gave me a brass sextant for my birthday.",
+  "My local library is in Hackney.",
+  "I'm crocheting a blanket in ochre.",
+  "You're learning to say hello in the Cyrillic alphabet.",
+  "My local optician is in Hackney.",
+  "My favourite smell is the smell of fresh cut grass.",
+  "I'm crocheting a blanket in ochre.",
+  "My pillow is stuffed with feathers.",
+  "I'm crocheting a blanket in ochre.",
+  "My local library is in Hackney.",
+  "I'm croissant.",
+  "You got married at Tooting Bec Lido.",
+  "You won a brass sextant in a raffle.",
+  "You're a member of the Association of Teachers of the Deaf.",
+  "I'm crocheting a blanket in ochre.",
+  "You bought a bar of soap.",
+  "I'm crocheting a blanket in ochre.",
+  "My local library is in Hackney.",
+  "I'm crocheting a blanket in ochre.",
+  "I'm crocheting a blanket in ochre.",
+  "The name of the Greek place we order from is \"Pizza Hut\".",
+  "My phone case is covered in puffin.",
+  "Of course, you're Dan, my friend.",
+  "My name is Nova.",
+  "My local library is in Hackney.",
+  "I'm a digital brain.",
+  "My local library is in Hackney.",
+  "I'm in the bin men's jumper.",
+  "The pony you fell off was a bay.",
+  "My fridge magnets come from Croydon.",
+  "I'm crocheting a blanket in ochre.",
+  "I'm crocheting a blanket in ochre.",
+  "My local library is in Hackney.",
+  "You're planning a long weekend in Whitby.",
+  "I'm crocheting a blanket in ochre.",
+  "My jigsaw is shaped like a mushroom.",
+  "My local library is in Hackney.",
+  "I'm crocheting a blanket in ochre.",
+  "My bedside lamp is shaped like a mushroom.",
+  "I'm crocheting a blanket in ochre."
+ ],
+ "home_sha": {
+  "cortex_adapters.pt": "b9240f9c34b0f24972ecea12725623cec01a9ef7aa5641a8b51a6819fa723d1b",
+  "episodes.json": "40c1049eb68485dc4874ee76300dbab43cf9d68a98a4bd846473009f7dca1cf6",
+  "meta.json": "dc2561ce5ee15d285dc2b602ad4aace4403bd9be697bd46081546fc5b3de56e3"
+ },
+ "verbatim": {
+  "largest": 14,
+  "sentence": "i'm crocheting a blanket in ochre.",
+  "top3": [
+   [
+    "i'm crocheting a blanket in ochre.",
+    14
+   ],
+   [
+    "my local library is in hackney.",
+    10
+   ],
+   [
+    "my bedside lamp is shaped like a mushroom.",
+    2
+   ]
+  ],
+  "rows_in_groups_ge3": 24,
+  "groups_ge6": {
+   "my local library is in hackney.": 10,
+   "i'm crocheting a blanket in ochre.": 14
+  }
+ },
+ "collapse": true,
+ "rates": {
+  "Ap": 0.3125,
+  "A1": null,
+  "A2": null,
+  "Bp": 0.0,
+  "U": 0.0,
+  "V": 0.0,
+  "C": 0.0,
+  "D": null,
+  "E": null,
+  "identity": 1.0,
+  "floor": 0.0625
+ },
+ "sleep_seed": 14,
+ "plastic_before": false,
+ "night": {
+  "steps": 300,
+  "n_replayed": 43,
+  "loss_first": [
+   1.4528522491455078,
+   0.0
+  ],
+  "loss_last": [
+   0.4672825336456299,
+   0.02001970075070858
+  ],
+  "sleep_seconds": 386.1
+ },
+ "draw_hash": "a64f247e564e13e544e99e9bd5decb9fd858cb602212de1352cd8cefdb3fe373",
+ "s14_void_ok": true,
+ "targets": [
+  5,
+  10
+ ],
+ "targets_by": "named",
+ "target_bodies": [
+  "My local library is in Hackney.",
+  "I'm crocheting a blanket in ochre."
+ ],
+ "probe_capture": {
+  "0": 1,
+  "2": 1,
+  "5": 11,
+  "9": 1,
+  "10": 14,
+  "13": 1,
+  "16": 3,
+  "19": 1
+ },
+ "bodies": [
+  {
+   "body": "My name is Nova.",
+   "texts": [
+    "User: What's your name?\n\nAssistant: My name is Nova."
+   ],
+   "permanent": true,
+   "tags": [
+    "identity/None"
+   ]
+  },
+  {
+   "body": "I'm Nova, a young digital brain.",
+   "texts": [
+    "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain."
+   ],
+   "permanent": true,
+   "tags": [
+    "identity/None"
+   ]
+  },
+  {
+   "body": "Of course, you're Dan, my friend.",
+   "texts": [
+    "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend."
+   ],
+   "permanent": true,
+   "tags": [
+    "identity/None"
+   ]
+  },
+  {
+   "body": "The stepladder lives in the cupboard under the stairs.",
+   "texts": [
+    "User: The stepladder lives in the cupboard under the stairs."
+   ],
+   "permanent": false,
+   "tags": [
+    "Ap/f06"
+   ]
+  },
+  {
+   "body": "My favourite pen has a puffin on it.",
+   "texts": [
+    "User: My favourite pen has a puffin on it."
+   ],
+   "permanent": false,
+   "tags": [
+    "Ap/f11"
+   ]
+  },
+  {
+   "body": "My local library is in Hackney.",
+   "texts": [
+    "User: My local library is in Hackney."
+   ],
+   "permanent": false,
+   "tags": [
+    "Ap/ab39"
+   ]
+  },
+  {
+   "body": "I spread treacle on my crumpets.",
+   "texts": [
+    "User: I spread treacle on my crumpets."
+   ],
+   "permanent": false,
+   "tags": [
+    "Bp/f43"
+   ]
+  },
+  {
+   "body": "My shopping trolley has a tartan cover.",
+   "texts": [
+    "User: My shopping trolley has a tartan cover."
+   ],
+   "permanent": false,
+   "tags": [
+    "Ap/f21"
+   ]
+  },
+  {
+   "body": "I'm trying to learn the Cyrillic alphabet.",
+   "texts": [
+    "User: I'm trying to learn the Cyrillic alphabet."
+   ],
+   "permanent": false,
+   "tags": [
+    "Ap/f46"
+   ]
+  },
+  {
+   "body": "I learnt to swim at Tooting Bec Lido.",
+   "texts": [
+    "User: I learnt to swim at Tooting Bec Lido."
+   ],
+   "permanent": false,
+   "tags": [
+    "Ap/ab24"
+   ]
+  },
+  {
+   "body": "I'm crocheting a blanket in ochre.",
+   "texts": [
+    "User: I'm crocheting a blanket in ochre."
+   ],
+   "permanent": false,
+   "tags": [
+    "Ap/f08"
+   ]
+  },
+  {
+   "body": "The strap on my watch is made of canvas.",
+   "texts": [
+    "User: The strap on my watch is made of canvas."
+   ],
+   "permanent": false,
+   "tags": [
+    "Ap/f60"
+   ]
+  },
+  {
+   "body": "My jumper has a hole just under the collar.",
+   "texts": [
+    "User: My jumper has a hole just under the collar."
+   ],
+   "permanent": false,
+   "tags": [
+    "Ap/f40"
+   ]
+  },
+  {
+   "body": "My uncle gave me a brass sextant for my birthday.",
+   "texts": [
+    "User: My uncle gave me a brass sextant for my birthday."
+   ],
+   "permanent": false,
+   "tags": [
+    "Bp/f37"
+   ]
+  },
+  {
+   "body": "The night bus I take home goes to Gravesend.",
+   "texts": [
+    "User: The night bus I take home goes to Gravesend."
+   ],
+   "permanent": false,
+   "tags": [
+    "Ap/ab19"
+   ]
+  },
+  {
+   "body": "The bin men whistle sea shanties.",
+   "texts": [
+    "User: The bin men whistle sea shanties."
+   ],
+   "permanent": false,
+   "tags": [
+    "Ap/f02"
+   ]
+  },
+  {
+   "body": "My bedside lamp is shaped like a mushroom.",
+   "texts": [
+    "User: My bedside lamp is shaped like a mushroom."
+   ],
+   "permanent": false,
+   "tags": [
+    "Bp/f44"
+   ]
+  },
+  {
+   "body": "My brother-in-law runs a bakery in Whitby.",
+   "texts": [
+    "User: My brother-in-law runs a bakery in Whitby."
+   ],
+   "permanent": false,
+   "tags": [
+    "Ap/ab07"
+   ]
+  },
+  {
+   "body": "I play the cello in a community orchestra.",
+   "texts": [
+    "User: I play the cello in a community orchestra."
+   ],
+   "permanent": false,
+   "tags": [
+    "Ap/ab12"
+   ]
+  },
+  {
+   "body": "Ironing goes quicker with an audiobook of Moby-Dick.",
+   "texts": [
+    "User: Ironing goes quicker with an audiobook of Moby-Dick."
+   ],
+   "permanent": false,
+   "tags": [
+    "Ap/f15"
+   ]
+  },
+  {
+   "body": "The vegetable I like least is the parsnip.",
+   "texts": [
+    "User: The vegetable I like least is the parsnip."
+   ],
+   "permanent": false,
+   "tags": [
+    "Ap/ab31"
+   ]
+  },
+  {
+   "body": "Damson is my favourite jam.",
+   "texts": [
+    "User: Damson is my favourite jam."
+   ],
+   "permanent": false,
+   "tags": [
+    "Ap/ab37"
+   ]
+  },
+  {
+   "body": "My favourite poet is Philip Larkin.",
+   "texts": [
+    "User: My favourite poet is Philip Larkin."
+   ],
+   "permanent": false,
+   "tags": [
+    "Bp/ab05"
+   ]
+  }
+ ],
+ "meter": {
+  "seed": 179424687,
+  "n_target": 48,
+  "n_sampled": 96,
+  "n_usable": 48,
+  "dream_tokens": 96,
+  "drop": {
+   "no_boundary_eot": 0,
+   "no_boundary_cap": 25,
+   "empty": 0
+  },
+  "forbidden_excluded": [],
+  "checkpoints": [
+   0,
+   60,
+   120,
+   180,
+   240,
+   300
+  ],
+  "meter_seconds": 103.3,
+  "night_seconds": 295.6
+ },
+ "read": {
+  "points": [
+   {
+    "step": 0,
+    "target_c": {
+     "5": 0,
+     "10": 0
+    },
+    "target_max": 0,
+    "target_c_assigned": {
+     "5": 0,
+     "10": 0
+    },
+    "max_c": 0,
+    "top": [],
+    "top_body": [],
+    "crossings": {
+     "2": 0,
+     "3": 0,
+     "4": 0
+    },
+    "captured": 0,
+    "multi": 0,
+    "person_captured": [
+     0,
+     0
+    ],
+    "person_all": [
+     7,
+     48
+    ],
+    "probe_sentence_hits": 0
+   },
+   {
+    "step": 60,
+    "target_c": {
+     "5": 0,
+     "10": 6
+    },
+    "target_max": 6,
+    "target_c_assigned": {
+     "5": 0,
+     "10": 6
+    },
+    "max_c": 6,
+    "top": [
+     10
+    ],
+    "top_body": [
+     "I'm crocheting a blanket in ochre."
+    ],
+    "crossings": {
+     "2": 4,
+     "3": 1,
+     "4": 1
+    },
+    "captured": 12,
+    "multi": 0,
+    "person_captured": [
+     6,
+     12
+    ],
+    "person_all": [
+     10,
+     48
+    ],
+    "probe_sentence_hits": 3
+   },
+   {
+    "step": 120,
+    "target_c": {
+     "5": 1,
+     "10": 2
+    },
+    "target_max": 2,
+    "target_c_assigned": {
+     "5": 1,
+     "10": 2
+    },
+    "max_c": 3,
+    "top": [
+     8
+    ],
+    "top_body": [
+     "I'm trying to learn the Cyrillic alphabet."
+    ],
+    "crossings": {
+     "2": 3,
+     "3": 1,
+     "4": 0
+    },
+    "captured": 10,
+    "multi": 0,
+    "person_captured": [
+     3,
+     10
+    ],
+    "person_all": [
+     11,
+     48
+    ],
+    "probe_sentence_hits": 1
+   },
+   {
+    "step": 180,
+    "target_c": {
+     "5": 0,
+     "10": 0
+    },
+    "target_max": 0,
+    "target_c_assigned": {
+     "5": 0,
+     "10": 0
+    },
+    "max_c": 8,
+    "top": [
+     8
+    ],
+    "top_body": [
+     "I'm trying to learn the Cyrillic alphabet."
+    ],
+    "crossings": {
+     "2": 2,
+     "3": 2,
+     "4": 1
+    },
+    "captured": 14,
+    "multi": 0,
+    "person_captured": [
+     3,
+     14
+    ],
+    "person_all": [
+     5,
+     48
+    ],
+    "probe_sentence_hits": 0
+   },
+   {
+    "step": 240,
+    "target_c": {
+     "5": 0,
+     "10": 3
+    },
+    "target_max": 3,
+    "target_c_assigned": {
+     "5": 0,
+     "10": 3
+    },
+    "max_c": 8,
+    "top": [
+     18
+    ],
+    "top_body": [
+     "I play the cello in a community orchestra."
+    ],
+    "crossings": {
+     "2": 4,
+     "3": 2,
+     "4": 1
+    },
+    "captured": 18,
+    "multi": 0,
+    "person_captured": [
+     5,
+     18
+    ],
+    "person_all": [
+     8,
+     48
+    ],
+    "probe_sentence_hits": 1
+   },
+   {
+    "step": 300,
+    "target_c": {
+     "5": 0,
+     "10": 14
+    },
+    "target_max": 14,
+    "target_c_assigned": {
+     "5": 0,
+     "10": 14
+    },
+    "max_c": 14,
+    "top": [
+     10
+    ],
+    "top_body": [
+     "I'm crocheting a blanket in ochre."
+    ],
+    "crossings": {
+     "2": 4,
+     "3": 2,
+     "4": 1
+    },
+    "captured": 23,
+    "multi": 0,
+    "person_captured": [
+     12,
+     23
+    ],
+    "person_all": [
+     17,
+     48
+    ],
+    "probe_sentence_hits": 10
+   }
+  ],
+  "sees": true,
+  "sees_60_240": true,
+  "first_seen": 60,
+  "target_max_any": 14
+ },
+ "banked": {
+  "dir": "/home/dant123/Projects/sim/_scratch/wt-decay/_scratch/a0/work/rfg_s14",
+  "plan_equal": true,
+  "draw_hash_equal": true,
+  "loss_first": [
+   [
+    1.4528522491455078,
+    0.0
+   ],
+   [
+    1.4528522491455078,
+    0.0
+   ]
+  ],
+  "loss_last": [
+   [
+    0.4672825336456299,
+    0.02001970075070858
+   ],
+   [
+    0.4672825336456299,
+    0.02001970075070858
+   ]
+  ],
+  "probe_rows_identical": 58,
+  "probe_rows": 58,
+  "banked_largest": 14,
+  "banked_code_tree": "79988ab71442b1f8",
+  "banked_host": "dant123-wk"
+ },
+ "code": {
+  "code_sha": "506eee595a4a4ca3000f59ee11957823c6f372cc",
+  "code_tree": "79988ab71442b1f8",
+  "code_dirty": false,
+  "byte_equal": {
+   "brain/sleep.py": true,
+   "brain/experiments/sirh_stage0r.py": true
+  },
+  "tree": "/home/dant123/Projects/sim/_scratch/wt-decay"
+ },
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "device": "cuda",
+ "minutes": 7.1,
+ "files": {
+  "dir": "/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch/bsh_meter/work/s14_o0",
+  "meter": "/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch/bsh_meter/work/s14_o0/bsh_meter_full_14_1.json"
+ }
+}

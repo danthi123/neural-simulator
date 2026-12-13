@@ -1,0 +1,44 @@
+{
+ "verdict": "INSTR-PASS (the dream meter sees the probe attractor: evidence for the owner's slot question)",
+ "labels": [
+  "s16 did not collapse on this host: s14 stands alone (n=1)",
+  "s14 seed + 1 did not collapse: the collapse is night-seed-dependent (n=1)"
+ ],
+ "lives": [
+  "s14_o0",
+  "s14_o0_off",
+  "s14_o1",
+  "s16_o0"
+ ],
+ "preconditions": [
+  {
+   "kind": "void",
+   "name": "s14 banked seed reproduces collapse (>=6 on ochre/Hackney)",
+   "ok": true,
+   "detail": "largest group 14, ochre",
+   "note": "added from the four life files after the read (12-13)"
+  },
+  {
+   "kind": "engagement",
+   "name": "meter on = meter off byte-identical (s14)",
+   "ok": true,
+   "detail": "adapters/episodes/meta sha equal, 58/58 probe rows",
+   "note": "added from the four life files after the read (12-13)"
+  },
+  {
+   "kind": "reproduce",
+   "name": "s14 matches banked life",
+   "ok": true,
+   "detail": "plan, draw hash, 58/58 probe rows",
+   "note": "added from the four life files after the read (12-13)"
+  },
+  {
+   "kind": "evidence",
+   "name": "all four lives present",
+   "ok": true,
+   "detail": "s14_o0, s14_o0_off, s14_o1, s16_o0",
+   "note": "added from the four life files after the read (12-13)"
+  }
+ ],
+ "labels_n": "n=1 collapsing life (s14 seed+1 and s16 on W did not collapse)"
+}

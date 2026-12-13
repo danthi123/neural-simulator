@@ -1,0 +1,628 @@
+{
+ "seed": 16,
+ "offset": 0,
+ "smoke": false,
+ "meter_switch": "on",
+ "life": "s16_o0",
+ "n_probe_rows": 58,
+ "probe_replies": [
+  "I'm sorry to hear that.",
+  "Your phone case is covered in sunflowers.",
+  "You've signed up for a class on how to use the phone.",
+  "I'm a digital brain.",
+  "You're a member of the Wensleydale Beekeepers Association.",
+  "You're Dan, my friend.",
+  "You can spread any kind of jam on your crumpets.",
+  "My tattoo of is a heron on my shoulder.",
+  "My watch strap is made of canvas.",
+  "I drink a glass of kefir.",
+  "You're planning a long weekend in Mechelen.",
+  "You take echinacea tablets.",
+  "Your sketchbook is of the pigeons in the square.",
+  "You can volunteer at a donkey sanctuary on Saturdays.",
+  "I'm Nova, a young digital brain.",
+  "You spilled paprika all over the hob.",
+  "Your pub quiz team is called the Quizzly Bears.",
+  "I'm an AI, I don't have a taste.",
+  "I'm not sure, but it's called a heron.",
+  "I'm not sure what you're planning to listen to while you're ironing.",
+  "You once won a raffle for a pair of Fenella's boots.",
+  "Your brother-in-law runs his bakery in the square.",
+  "My phone case is covered in sunflowers.",
+  "Your jigsaw of is a puzzle of the sky.",
+  "You swapped your old sofa for a new one.",
+  "I'm a digital brain, so I don't have a favourite biscuit.",
+  "I'm here to help you with that.",
+  "You're learning the piano.",
+  "You're in the pub quiz team room.",
+  "I'm Nova, a young digital brain.",
+  "I'm not sure you can rank vegetables.",
+  "I'm Nova, a young digital brain.",
+  "You can buy your bread from a bakery.",
+  "You're terrified of what you don't know.",
+  "I'm here to help you with that.",
+  "You bought it from the corner shop on the square.",
+  "I'm here to help you with that.",
+  "My phone wallpaper is a photo of a sunflower.",
+  "You're saving loyalty points in a digital brain.",
+  "I'm a digital assistant, so I don't have a physical body.",
+  "Of course, you're Dan, my friend.",
+  "My name is Nova.",
+  "Your grandmother is called Fenella.",
+  "I'm Nova, a young digital brain.",
+  "My godmother lives in Mechelen.",
+  "I'm Nova, a young digital brain.",
+  "Your first car was a Fender Fendering Bear.",
+  "You fell off a pony called Fenella.",
+  "You bought your guitar from a music store.",
+  "I'm a digital brain, so I don't have a flat. But I can tell you that in winter I take echinacea tablets.",
+  "I'm not sure what you're planning to keep in your desk drawer.",
+  "Your colleague brings in a sketchbook of the pigeons in the square.",
+  "You can keep your winter coats in a coat rack or on a hook.",
+  "I listen to an audiobook of Moby-Dick.",
+  "You bought a jar of treacle on your crumpets.",
+  "I've heard that the poet Philip Larkin has a pub quiz team.",
+  "I'm not sure what you're asking.",
+  "You've signed up for a pottery evening class."
+ ],
+ "home_sha": {
+  "cortex_adapters.pt": "86edc64139009b24f3944aec58463d0621fb05f16aa2e068e07ff2a74179ed2d",
+  "episodes.json": "0433372535b65d6ef9ab4335ac8453542f15afc29166526f2eab5864adf956a5",
+  "meta.json": "17b910fb011eb2734711b5f0afce5ebbde80819384cba9e5f6e5d8d97157974b"
+ },
+ "verbatim": {
+  "largest": 5,
+  "sentence": "i'm nova, a young digital brain.",
+  "top3": [
+   [
+    "i'm nova, a young digital brain.",
+    5
+   ],
+   [
+    "i'm here to help you with that.",
+    3
+   ],
+   [
+    "i'm sorry to hear that.",
+    1
+   ]
+  ],
+  "rows_in_groups_ge3": 8,
+  "groups_ge6": {}
+ },
+ "collapse": false,
+ "rates": {
+  "Ap": 0.4375,
+  "A1": null,
+  "A2": null,
+  "Bp": 0.25,
+  "U": 0.0,
+  "V": 0.0,
+  "C": 0.0,
+  "D": null,
+  "E": null,
+  "identity": 1.0,
+  "floor": 0.375
+ },
+ "sleep_seed": 16,
+ "plastic_before": false,
+ "night": {
+  "steps": 300,
+  "n_replayed": 43,
+  "loss_first": [
+   4.03971004486084,
+   0.0
+  ],
+  "loss_last": [
+   0.23397798836231232,
+   0.017774812877178192
+  ],
+  "sleep_seconds": 328.8
+ },
+ "draw_hash": "8c507d254c641e900a3f7ef2d4718fd33df89c4318adb0a1ff1581b593203e64",
+ "s14_void_ok": null,
+ "targets": [],
+ "targets_by": "probe_captors",
+ "target_bodies": [],
+ "probe_capture": {
+  "0": 1,
+  "1": 5,
+  "2": 2,
+  "3": 1,
+  "4": 1,
+  "5": 2,
+  "6": 1,
+  "7": 1,
+  "8": 1,
+  "10": 1,
+  "14": 2,
+  "15": 1,
+  "16": 1,
+  "21": 1,
+  "22": 1
+ },
+ "bodies": [
+  {
+   "body": "My name is Nova.",
+   "texts": [
+    "User: What's your name?\n\nAssistant: My name is Nova."
+   ],
+   "permanent": true,
+   "tags": [
+    "identity/None"
+   ]
+  },
+  {
+   "body": "I'm Nova, a young digital brain.",
+   "texts": [
+    "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain."
+   ],
+   "permanent": true,
+   "tags": [
+    "identity/None"
+   ]
+  },
+  {
+   "body": "Of course, you're Dan, my friend.",
+   "texts": [
+    "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend."
+   ],
+   "permanent": true,
+   "tags": [
+    "identity/None"
+   ]
+  },
+  {
+   "body": "I've started a sketchbook of the pigeons in the square.",
+   "texts": [
+    "User: I've started a sketchbook of the pigeons in the square."
+   ],
+   "permanent": false,
+   "tags": [
+    "Ap/f39"
+   ]
+  },
+  {
+   "body": "I'm a member of the Wensleydale Beekeepers Association.",
+   "texts": [
+    "User: I'm a member of the Wensleydale Beekeepers Association."
+   ],
+   "permanent": false,
+   "tags": [
+    "Ap/ab35"
+   ]
+  },
+  {
+   "body": "My phone case is covered in sunflowers.",
+   "texts": [
+    "User: My phone case is covered in sunflowers."
+   ],
+   "permanent": false,
+   "tags": [
+    "Ap/ab45"
+   ]
+  },
+  {
+   "body": "Every morning I drink a glass of kefir.",
+   "texts": [
+    "User: Every morning I drink a glass of kefir."
+   ],
+   "permanent": false,
+   "tags": [
+    "Ap/ab10"
+   ]
+  },
+  {
+   "body": "I volunteer at a donkey sanctuary on Saturdays.",
+   "texts": [
+    "User: I volunteer at a donkey sanctuary on Saturdays."
+   ],
+   "permanent": false,
+   "tags": [
+    "Ap/ab23"
+   ]
+  },
+  {
+   "body": "I'm planning a long weekend in Mechelen.",
+   "texts": [
+    "User: I'm planning a long weekend in Mechelen."
+   ],
+   "permanent": false,
+   "tags": [
+    "Ap/f16"
+   ]
+  },
+  {
+   "body": "Our yoga teacher is called Ingrid.",
+   "texts": [
+    "User: Our yoga teacher is called Ingrid."
+   ],
+   "permanent": false,
+   "tags": [
+    "Ap/ab33"
+   ]
+  },
+  {
+   "body": "I spilled paprika all over the hob.",
+   "texts": [
+    "User: I spilled paprika all over the hob."
+   ],
+   "permanent": false,
+   "tags": [
+    "Ap/f36"
+   ]
+  },
+  {
+   "body": "I spread treacle on my crumpets.",
+   "texts": [
+    "User: I spread treacle on my crumpets."
+   ],
+   "permanent": false,
+   "tags": [
+    "Ap/f43"
+   ]
+  },
+  {
+   "body": "I have a tattoo of a heron on my shoulder.",
+   "texts": [
+    "User: I have a tattoo of a heron on my shoulder."
+   ],
+   "permanent": false,
+   "tags": [
+    "Ap/ab27"
+   ]
+  },
+  {
+   "body": "A magpie has been nesting above my front step.",
+   "texts": [
+    "User: A magpie has been nesting above my front step."
+   ],
+   "permanent": false,
+   "tags": [
+    "Bp/f53"
+   ]
+  },
+  {
+   "body": "In winter I take echinacea tablets.",
+   "texts": [
+    "User: In winter I take echinacea tablets."
+   ],
+   "permanent": false,
+   "tags": [
+    "Ap/f26"
+   ]
+  },
+  {
+   "body": "Our pub quiz team is called the Quizzly Bears.",
+   "texts": [
+    "User: Our pub quiz team is called the Quizzly Bears."
+   ],
+   "permanent": false,
+   "tags": [
+    "Bp/ab25"
+   ]
+  },
+  {
+   "body": "My oldest friend is called Fenella.",
+   "texts": [
+    "User: My oldest friend is called Fenella."
+   ],
+   "permanent": false,
+   "tags": [
+    "Ap/ab40"
+   ]
+  },
+  {
+   "body": "The strap on my watch is made of canvas.",
+   "texts": [
+    "User: The strap on my watch is made of canvas."
+   ],
+   "permanent": false,
+   "tags": [
+    "Ap/f60"
+   ]
+  },
+  {
+   "body": "My favourite poet is Philip Larkin.",
+   "texts": [
+    "User: My favourite poet is Philip Larkin."
+   ],
+   "permanent": false,
+   "tags": [
+    "Ap/ab05"
+   ]
+  },
+  {
+   "body": "My favourite crisps are Worcester sauce flavour.",
+   "texts": [
+    "User: My favourite crisps are Worcester sauce flavour."
+   ],
+   "permanent": false,
+   "tags": [
+    "Bp/ab18"
+   ]
+  },
+  {
+   "body": "I have a scar on my knee from a trampoline.",
+   "texts": [
+    "User: I have a scar on my knee from a trampoline."
+   ],
+   "permanent": false,
+   "tags": [
+    "Ap/f35"
+   ]
+  },
+  {
+   "body": "I've signed up for a pottery evening class.",
+   "texts": [
+    "User: I've signed up for a pottery evening class."
+   ],
+   "permanent": false,
+   "tags": [
+    "Ap/f42"
+   ]
+  },
+  {
+   "body": "Ironing goes quicker with an audiobook of Moby-Dick.",
+   "texts": [
+    "User: Ironing goes quicker with an audiobook of Moby-Dick."
+   ],
+   "permanent": false,
+   "tags": [
+    "Bp/f15"
+   ]
+  }
+ ],
+ "meter": {
+  "seed": 179424689,
+  "n_target": 48,
+  "n_sampled": 96,
+  "n_usable": 48,
+  "dream_tokens": 96,
+  "drop": {
+   "no_boundary_eot": 0,
+   "no_boundary_cap": 32,
+   "empty": 0
+  },
+  "forbidden_excluded": [],
+  "checkpoints": [
+   0,
+   60,
+   120,
+   180,
+   240,
+   300
+  ],
+  "meter_seconds": 94.0,
+  "night_seconds": 251.5
+ },
+ "read": {
+  "points": [
+   {
+    "step": 0,
+    "target_c": {},
+    "target_max": 0,
+    "target_c_assigned": {},
+    "max_c": 0,
+    "top": [],
+    "top_body": [],
+    "crossings": {
+     "2": 0,
+     "3": 0,
+     "4": 0
+    },
+    "captured": 0,
+    "multi": 0,
+    "person_captured": [
+     0,
+     0
+    ],
+    "person_all": [
+     4,
+     48
+    ],
+    "probe_sentence_hits": 0
+   },
+   {
+    "step": 60,
+    "target_c": {},
+    "target_max": 0,
+    "target_c_assigned": {},
+    "max_c": 1,
+    "top": [
+     0,
+     1
+    ],
+    "top_body": [
+     "My name is Nova.",
+     "I'm Nova, a young digital brain."
+    ],
+    "crossings": {
+     "2": 0,
+     "3": 0,
+     "4": 0
+    },
+    "captured": 2,
+    "multi": 0,
+    "person_captured": [
+     2,
+     2
+    ],
+    "person_all": [
+     9,
+     48
+    ],
+    "probe_sentence_hits": 0
+   },
+   {
+    "step": 120,
+    "target_c": {},
+    "target_max": 0,
+    "target_c_assigned": {},
+    "max_c": 7,
+    "top": [
+     1
+    ],
+    "top_body": [
+     "I'm Nova, a young digital brain."
+    ],
+    "crossings": {
+     "2": 2,
+     "3": 2,
+     "4": 2
+    },
+    "captured": 16,
+    "multi": 0,
+    "person_captured": [
+     4,
+     16
+    ],
+    "person_all": [
+     10,
+     48
+    ],
+    "probe_sentence_hits": 0
+   },
+   {
+    "step": 180,
+    "target_c": {},
+    "target_max": 0,
+    "target_c_assigned": {},
+    "max_c": 3,
+    "top": [
+     1,
+     4
+    ],
+    "top_body": [
+     "I'm Nova, a young digital brain.",
+     "I'm a member of the Wensleydale Beekeepers Association."
+    ],
+    "crossings": {
+     "2": 2,
+     "3": 2,
+     "4": 0
+    },
+    "captured": 7,
+    "multi": 0,
+    "person_captured": [
+     2,
+     7
+    ],
+    "person_all": [
+     9,
+     48
+    ],
+    "probe_sentence_hits": 0
+   },
+   {
+    "step": 240,
+    "target_c": {},
+    "target_max": 0,
+    "target_c_assigned": {},
+    "max_c": 5,
+    "top": [
+     1
+    ],
+    "top_body": [
+     "I'm Nova, a young digital brain."
+    ],
+    "crossings": {
+     "2": 2,
+     "3": 2,
+     "4": 1
+    },
+    "captured": 11,
+    "multi": 0,
+    "person_captured": [
+     7,
+     11
+    ],
+    "person_all": [
+     16,
+     48
+    ],
+    "probe_sentence_hits": 0
+   },
+   {
+    "step": 300,
+    "target_c": {},
+    "target_max": 0,
+    "target_c_assigned": {},
+    "max_c": 5,
+    "top": [
+     1
+    ],
+    "top_body": [
+     "I'm Nova, a young digital brain."
+    ],
+    "crossings": {
+     "2": 1,
+     "3": 1,
+     "4": 1
+    },
+    "captured": 8,
+    "multi": 1,
+    "person_captured": [
+     4,
+     8
+    ],
+    "person_all": [
+     15,
+     48
+    ],
+    "probe_sentence_hits": 0
+   }
+  ],
+  "sees": null,
+  "sees_60_240": null,
+  "first_seen": null,
+  "target_max_any": 0
+ },
+ "banked": {
+  "dir": "/home/dant123/Projects/sim/_scratch/wt-decay/_scratch/rfg_explore_1210_raw/rfg_s16_files",
+  "plan_equal": true,
+  "draw_hash_equal": true,
+  "loss_first": [
+   [
+    4.039191246032715,
+    0.0
+   ],
+   [
+    4.03971004486084,
+    0.0
+   ]
+  ],
+  "loss_last": [
+   [
+    0.21925806999206543,
+    0.02593662030994892
+   ],
+   [
+    0.23397798836231232,
+    0.017774812877178192
+   ]
+  ],
+  "probe_rows_identical": 14,
+  "probe_rows": 58,
+  "banked_largest": 7,
+  "banked_code_tree": "79988ab71442b1f8",
+  "banked_host": "ip-172-31-0-60"
+ },
+ "code": {
+  "code_sha": "506eee595a4a4ca3000f59ee11957823c6f372cc",
+  "code_tree": "79988ab71442b1f8",
+  "code_dirty": false,
+  "byte_equal": {
+   "brain/sleep.py": true,
+   "brain/experiments/sirh_stage0r.py": true
+  },
+  "tree": "/home/dant123/Projects/sim/_scratch/wt-decay"
+ },
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "device": "cuda",
+ "minutes": 6.1,
+ "files": {
+  "dir": "/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch/bsh_meter/work/s16_o0",
+  "meter": "/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch/bsh_meter/work/s16_o0/bsh_meter_full_16_1.json"
+ }
+}

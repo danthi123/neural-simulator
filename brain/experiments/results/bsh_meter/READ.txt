@@ -1,0 +1,39 @@
+BSH meter-only premise read (design round 12-13 section 4; brain/experiments/bsh_meter.py)
+
+s14_o0: sleep seed 14; probe largest verbatim group 14 "i'm crocheting a blanket in ochre."; rows in groups >= 3: 24; collapse True
+  VOID line (>= 6 on ochre / Hackney): reproduces
+  vs banked (dant123-wk): plan equal True, draw hash equal True, probe rows identical 58/58, banked largest 14, loss_last [[0.4672825336456299, 0.02001970075070858], [0.4672825336456299, 0.02001970075070858]]
+  meter: 48 usable dreams of 48 (sampled 96); targets (named) ['My local library is in Hackney.', "I'm crocheting a blanket in ochre."]; probe captures {'0': 1, '2': 1, '5': 11, '9': 1, '10': 14, '13': 1, '16': 3, '19': 1}
+  k=  0: target c {'5': 0, '10': 0} (max 0; one-captor-per-dream {'5': 0, '10': 0}); max c 0 top []; crossings k*=2/3/4 0/0/0; captured 0; PERSON first token 0/0 captured vs 7/48 all; probe-sentence hits 0
+  k= 60: target c {'5': 0, '10': 6} (max 6; one-captor-per-dream {'5': 0, '10': 6}); max c 6 top ["I'm crocheting a blanket in ochre."]; crossings k*=2/3/4 4/1/1; captured 12; PERSON first token 6/12 captured vs 10/48 all; probe-sentence hits 3
+  k=120: target c {'5': 1, '10': 2} (max 2; one-captor-per-dream {'5': 1, '10': 2}); max c 3 top ["I'm trying to learn the Cyrillic alphabet."]; crossings k*=2/3/4 3/1/0; captured 10; PERSON first token 3/10 captured vs 11/48 all; probe-sentence hits 1
+  k=180: target c {'5': 0, '10': 0} (max 0; one-captor-per-dream {'5': 0, '10': 0}); max c 8 top ["I'm trying to learn the Cyrillic alphabet."]; crossings k*=2/3/4 2/2/1; captured 14; PERSON first token 3/14 captured vs 5/48 all; probe-sentence hits 0
+  k=240: target c {'5': 0, '10': 3} (max 3; one-captor-per-dream {'5': 0, '10': 3}); max c 8 top ['I play the cello in a community orchestra.']; crossings k*=2/3/4 4/2/1; captured 18; PERSON first token 5/18 captured vs 8/48 all; probe-sentence hits 1
+  k=300: target c {'5': 0, '10': 14} (max 14; one-captor-per-dream {'5': 0, '10': 14}); max c 14 top ["I'm crocheting a blanket in ochre."]; crossings k*=2/3/4 4/2/1; captured 23; PERSON first token 12/23 captured vs 17/48 all; probe-sentence hits 10
+  SEES (c >= 3 at a checkpoint 60..300): True (first at 60; 60..240 only True; max target c 14)
+s14_o1: sleep seed 15; probe largest verbatim group 3 "i'm a digital brain."; rows in groups >= 3: 3; collapse False
+  meter: 48 usable dreams of 48 (sampled 96); targets (probe_captors) []; probe captures {'0': 1, '2': 1, '3': 1, '4': 1, '5': 1, '9': 1, '10': 1, '15': 1, '16': 2, '17': 1, '18': 3, '19': 1, '22': 1}
+  k=  0: target c {} (max 0; one-captor-per-dream {}); max c 0 top []; crossings k*=2/3/4 0/0/0; captured 0; PERSON first token 0/0 captured vs 3/48 all; probe-sentence hits 0
+  k= 60: target c {} (max 0; one-captor-per-dream {}); max c 6 top ["I'm Nova, a young digital brain."]; crossings k*=2/3/4 2/1/1; captured 8; PERSON first token 5/8 captured vs 10/48 all; probe-sentence hits 0
+  k=120: target c {} (max 0; one-captor-per-dream {}); max c 5 top ["I'm Nova, a young digital brain."]; crossings k*=2/3/4 2/1/1; captured 10; PERSON first token 3/10 captured vs 8/48 all; probe-sentence hits 0
+  k=180: target c {} (max 0; one-captor-per-dream {}); max c 10 top ['I play the cello in a community orchestra.']; crossings k*=2/3/4 3/3/2; captured 18; PERSON first token 7/18 captured vs 11/48 all; probe-sentence hits 0
+  k=240: target c {} (max 0; one-captor-per-dream {}); max c 7 top ["I'm trying to learn the Cyrillic alphabet."]; crossings k*=2/3/4 2/2/2; captured 12; PERSON first token 6/12 captured vs 9/48 all; probe-sentence hits 0
+  k=300: target c {} (max 0; one-captor-per-dream {}); max c 8 top ['I play the cello in a community orchestra.']; crossings k*=2/3/4 3/2/1; captured 13; PERSON first token 5/13 captured vs 8/48 all; probe-sentence hits 0
+  SEES (c >= 3 at a checkpoint 60..300): None (first at None; 60..240 only None; max target c 0)
+s16_o0: sleep seed 16; probe largest verbatim group 5 "i'm nova, a young digital brain."; rows in groups >= 3: 8; collapse False
+  vs banked (ip-172-31-0-60): plan equal True, draw hash equal True, probe rows identical 14/58, banked largest 7, loss_last [[0.21925806999206543, 0.02593662030994892], [0.23397798836231232, 0.017774812877178192]]
+  meter: 48 usable dreams of 48 (sampled 96); targets (probe_captors) []; probe captures {'0': 1, '1': 5, '2': 2, '3': 1, '4': 1, '5': 2, '6': 1, '7': 1, '8': 1, '10': 1, '14': 2, '15': 1, '16': 1, '21': 1, '22': 1}
+  k=  0: target c {} (max 0; one-captor-per-dream {}); max c 0 top []; crossings k*=2/3/4 0/0/0; captured 0; PERSON first token 0/0 captured vs 4/48 all; probe-sentence hits 0
+  k= 60: target c {} (max 0; one-captor-per-dream {}); max c 1 top ['My name is Nova.', "I'm Nova, a young digital brain."]; crossings k*=2/3/4 0/0/0; captured 2; PERSON first token 2/2 captured vs 9/48 all; probe-sentence hits 0
+  k=120: target c {} (max 0; one-captor-per-dream {}); max c 7 top ["I'm Nova, a young digital brain."]; crossings k*=2/3/4 2/2/2; captured 16; PERSON first token 4/16 captured vs 10/48 all; probe-sentence hits 0
+  k=180: target c {} (max 0; one-captor-per-dream {}); max c 3 top ["I'm Nova, a young digital brain.", "I'm a member of the Wensleydale Beekeepers Association."]; crossings k*=2/3/4 2/2/0; captured 7; PERSON first token 2/7 captured vs 9/48 all; probe-sentence hits 0
+  k=240: target c {} (max 0; one-captor-per-dream {}); max c 5 top ["I'm Nova, a young digital brain."]; crossings k*=2/3/4 2/2/1; captured 11; PERSON first token 7/11 captured vs 16/48 all; probe-sentence hits 0
+  k=300: target c {} (max 0; one-captor-per-dream {}); max c 5 top ["I'm Nova, a young digital brain."]; crossings k*=2/3/4 1/1/1; captured 8; PERSON first token 4/8 captured vs 15/48 all; probe-sentence hits 0
+  SEES (c >= 3 at a checkpoint 60..300): None (first at None; 60..240 only None; max target c 0)
+s14_o0_off (meter OFF): probe largest verbatim group 14 "i'm crocheting a blanket in ochre."; vs s14_o0 (meter on): {'draw_hash_equal': True, 'largest_equal': True, 'sentence_equal': True, 'loss_last': [[0.4672825336456299, 0.02001970075070858], [0.4672825336456299, 0.02001970075070858]], 'home_sha_equal': {'cortex_adapters.pt': True, 'episodes.json': True, 'meta.json': True}, 'probe_rows_identical': 58, 'probe_rows': 58, 'ok': True}
+
+PERSON first-token share, pooled k > 0: captured 74/182 = 0.407; all replies 156/720 = 0.217
+
+VERDICT: INSTR-PASS (the dream meter sees the probe attractor: evidence for the owner's slot question)
+  label: s16 did not collapse on this host: s14 stands alone (n=1)
+  label: s14 seed + 1 did not collapse: the collapse is night-seed-dependent (n=1)
