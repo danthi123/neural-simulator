@@ -292,7 +292,8 @@ class Brain:
                  uncoupled: str | None = None, sleep_hold: str | None = None, sleep_frame_bind: str | None = None,
                  recollection_boundary: str | None = None, owner_recall: str | None = None,
                  reply_hold: str | None = None, synapse_blocks: str | None = None, block_recog: str | None = None,
-                 sleep_route: str | None = None, deposit_rank: int = DEPOSIT_RANK):
+                 sleep_route: str | None = None, deposit_rank: int = DEPOSIT_RANK,
+                 expression_mode: str | None = None, expression_shuf_from=None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -505,8 +506,34 @@ class Brain:
         "Assistant: <think></think" (the cortex continues ">" + reply; the ">" is not spoken), and the exchange enters the
         conversation state in that form (rwkv7-g1 model card: "Fake think prompt (great result, highly recommended)").
         A format choice of the body's interface, not a brain process; brain/research/2026-11-16-fake-think-1.5b.md.
-        Not saved."""
+        Not saved.
+        expression_mode: (switch, default OFF = None: brain/erm.py is never imported, PlasticCortex.expr_gain stays None
+        and every output is byte-identical) "erm" | "erm_r" | "erm_e" | "damp:<g>" | "shuf". A gain g in [0, 1] on every
+        slept low-rank term of the cortex for one heard turn's read and its reply only (set and restored where
+        consolidated_on is); recall, commit_exchange and sleep run at full gain. erm / erm_r / erm_e / shuf read the
+        heard turn's R (cue_response) and E (frozen surprisal) from the birth base against length-matched CDFs of the
+        frozen cortex's own dreamed "User:" turns, calibrated after each night (mode on only) into <home>/erm_calib.pt
+        (an existing slept home without a fitting file is calibrated once at load); damp:<g> is a constant; shuf applies
+        expression_shuf_from (the erm_r gains of the same conversation, given by the harness) permuted by its own
+        generator. info["erm"] = {R, E, S, g, ...} per spoken turn. With recollection_boundary="selfmon" it raises.
+        brain/research/2026-12-11-next-arc-design-round.md section 6; 2026-12-13-erm-r-plumbing-0b-prereg.md. Not saved."""
         self.home = home
+        self.expression_mode = expression_mode
+        self._erm = None   # the night's dream calibration (mode on only)
+        if expression_mode is not None:
+            from brain import erm as _erm
+            self._erm_kind, self._erm_const = _erm.parse_mode(expression_mode)
+            if recollection_boundary == "selfmon":
+                raise ValueError("expression_mode with recollection_boundary='selfmon': that path speaks the draft twice "
+                                 "and bypasses the gain site (design section 6)")
+            if (self._erm_kind == "shuf") != (expression_shuf_from is not None):
+                raise ValueError("expression_shuf_from (the erm_r gains of the same conversation) is given with "
+                                 "expression_mode='shuf' and only then")
+            self._erm_shuf_src = None if expression_shuf_from is None else [float(x) for x in expression_shuf_from]
+            self._erm_shuf = None
+            self._erm_turn = 0
+        elif expression_shuf_from is not None:
+            raise ValueError("expression_shuf_from needs expression_mode='shuf'")
         self._key_arg = key
         if use_gate not in (None, "raw_win"):
             raise ValueError(f"use_gate must be None or 'raw_win', not {use_gate!r}")
@@ -734,6 +761,8 @@ class Brain:
             elif self.sleep_on_restart and self.pending():
                 self.sleep()  # restart = a night: consolidate what was lived since the last sleep, once
                 self.save()
+            if self.expression_mode is not None:
+                self._erm_load()
         except BaseException:
             self.release()   # a failed start must not keep the home locked
             raise
@@ -903,8 +932,13 @@ class Brain:
         # consolidated (they hold what was lived). What it then says is the cortex's own continuation; no reply text
         # exists in the host (a fixed "not known" line read before answering was tried on the fitting set and dropped).
         retrieval = self.cortex.consolidated_on
+        erm = self._erm_read(text) if self.expression_mode is not None else None   # full gain, before the switch moves
         self.cortex.consolidated_on = retrieval and known and not boundary
         try:
+            if erm is not None:   # expression mode: this turn's read and reply at gain g
+                info["erm"] = erm
+                if self.cortex.plastic is not None:
+                    self.cortex.plastic.expr_gain = erm["g"]
             if self.arousal_gain is None:
                 logits, st = self.cortex.read(f"User: {text}\n\n{self._asst}", active)
             else:   # heard turn read split, with the cortex's own prediction error; its write at the arousal gain
@@ -927,7 +961,55 @@ class Brain:
                 info["withheld"] = withheld
         finally:
             self.cortex.consolidated_on = retrieval
+            if erm is not None and self.cortex.plastic is not None:
+                self.cortex.plastic.expr_gain = None
         return reply, ep, carried
+
+    # ---- expression mode (switch, default OFF; brain/erm.py) ----
+    def _erm_load(self):
+        """Mode on: the night's calibration from <home>/erm_calib.pt if it fits this night; else, on a slept home,
+        calibrate once now (an existing home: the banked B* homes) and save it."""
+        from brain import erm as E
+        if self._erm_kind not in E.CALIB_KINDS:
+            return
+        c = E.load_calib(self.home)
+        sl = self.meta.get("sleeps", 0)
+        if E.calib_fits(c, sl, E.needs_e(self._erm_kind)):
+            self._erm = c
+        elif sl >= 1 and self.cortex.plastic is not None:
+            self.erm_calibrate()
+
+    def erm_calibrate(self) -> dict:
+        """Calibrate the expression gain on this night's dreams (frozen cortex, birth base, own RNG fork) and save it."""
+        from brain import erm as E
+        self._erm = E.calibrate(self, need_e=E.needs_e(self._erm_kind))
+        E.save_calib(self.home, self._erm)
+        return self._erm
+
+    def _erm_read(self, text: str) -> dict:
+        """{mode, R, E, S, g, L, ...} of one heard turn, read at full gain (no state, no RNG, no synapse touched)."""
+        from brain import erm as E
+        kind = self._erm_kind
+        rec = {"mode": self.expression_mode, "R": None, "E": None, "S": None, "g": None}
+        if kind == "damp":
+            rec["g"] = self._erm_const
+            return rec
+        rec["L"] = len(E.turn_tokens(self.cortex.pipe, text))
+        rec["R"] = E.read_r(self.cortex, self.base, text)
+        if E.needs_e(kind):
+            rec["E"] = E.read_e(self.cortex, self.base, text)[0]
+        rec.update(E.turn_gain(self._erm, kind, rec["R"], rec["E"], rec["L"]))
+        if kind == "shuf":
+            if self._erm_shuf is None:
+                self._erm_shuf = E.shuf_order(self._erm_shuf_src,
+                                              self.sleep_seed + E.SHUF_OFFSET + self.meta.get("sleeps", 0))
+            if self._erm_turn >= len(self._erm_shuf):
+                raise RuntimeError(f"expression_mode='shuf': turn {self._erm_turn + 1} but expression_shuf_from holds "
+                                   f"{len(self._erm_shuf)} gains (one per heard turn of the conversation)")
+            rec["g_r"] = rec["g"]
+            rec["g"] = self._erm_shuf[self._erm_turn]
+        self._erm_turn = getattr(self, "_erm_turn", 0) + 1
+        return rec
 
     def _selfmon_turn(self, text: str, info0: dict):
         """recollection_boundary="selfmon" on a heard question (brain/research/2026-12-08-selfmon-gate-prereg.md): the
@@ -1385,6 +1467,10 @@ class Brain:
                                         **deposit_map(plastic, base, [e[0] for e in eps], keep_texts)}
         self._adapters_dirty = True
         self.cortex.refresh()
+        if self.expression_mode is not None:
+            from brain.erm import CALIB_KINDS
+            if self._erm_kind in CALIB_KINDS:
+                self.erm_calibrate()   # the night's criterion: the frozen cortex's own dreams (own RNG fork, no synapse)
         return losses
 
     def _recognise_blocks(self, plastic, night_eps) -> dict:

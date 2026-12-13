@@ -62,6 +62,9 @@ import sys
 import tempfile
 import time
 
+from brain.erm import (_continues, cut_text, cut_tokens, ecdf, gains, piece, s_score, top2,  # noqa: F401 (moved
+                       turn_split)                                                          # helpers, re-exported)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RESULTS = os.path.join(ROOT, "brain", "experiments", "results", "erm_s0")
 BANKED_DIR = os.path.join(ROOT, "brain", "experiments", "results", "bstar_reply")
@@ -105,44 +108,7 @@ RONLY_PU, RONLY_PU_LO, RONLY_G = 0.85, 0.75, 0.80
 
 
 # ================================================================ pure math (CPU-tested in brain/tests/test_erm_s0.py)
-def ecdf(sample, x) -> float | None:
-    """Empirical CDF: share of `sample` <= x. None on an empty sample."""
-    sample = list(sample)
-    if not sample:
-        return None
-    return sum(1 for s in sample if s <= x) / len(sample)
-
-
-def s_score(arm: str, fr: float, fe: float) -> float:
-    """The arm's score from F_R(R) and F_E(E)."""
-    if arm == "erm":
-        return fr * (1.0 - fe)
-    if arm == "erm_r":
-        return fr
-    if arm == "erm_e":
-        return 1.0 - fe
-    raise ValueError(arm)
-
-
-def gains(R, E, dR, dE, fe_sample=None, arms=ARMS) -> dict:
-    """g per arm for one turn (R, E) against its length-matched dreams (dR, dE: paired lists). F_R from dR; F_E from dE,
-    or from fe_sample when given (the fallback: the home's tellings); F_S over the dreams' own S. None if no dreams."""
-    dR, dE = list(dR), list(dE)
-    assert len(dR) == len(dE)
-    if not dR:
-        return {a: None for a in arms}
-    feS = list(fe_sample) if fe_sample is not None else dE
-    fr, fe = ecdf(dR, R), ecdf(feS, E)
-    d_fr = [ecdf(dR, r) for r in dR]
-    d_fe = [ecdf(feS, e) for e in dE]
-    out = {}
-    for a in arms:
-        dS = [s_score(a, x, y) for x, y in zip(d_fr, d_fe)]
-        out[a] = ecdf(dS, s_score(a, fr, fe))
-    out["F_R"], out["F_E"] = fr, fe
-    return out
-
-
+# (ecdf, s_score, gains, cut_tokens, top2, _continues: brain/erm.py, shared with Brain(expression_mode))
 def auroc(pos, neg):
     """P(pos > neg) + 0.5 P(tie) (Mann-Whitney, midranks; equals the pairwise count). None if a class is empty."""
     pos, neg = list(pos), list(neg)
@@ -181,11 +147,6 @@ def median(xs):
     return percentile(xs, 50)
 
 
-def cut_tokens(turn_ids, L):
-    """The length-matched cut: the first L turn tokens, None when the dream is shorter than L."""
-    return list(turn_ids[:L]) if len(turn_ids) >= L else None
-
-
 def matched(dreams, L, key_r="R", key_e="E"):
     """(dR, dE) of the dreams usable at length L (by_L holds an entry iff the dream had >= L turn tokens). An entry whose
     re-encoded length Lr differs from L is not an L-token sample and is never used."""
@@ -206,11 +167,6 @@ def person_tok(piece: str) -> bool:
     return piece.strip().lower() in PERSON   # cds_step0.person_bin's rule (decoded, stripped, lower)
 
 
-def _continues(piece: str) -> bool:
-    """The piece continues the word before it (no leading space; starts with a letter, digit or apostrophe)."""
-    return bool(piece) and (piece[0].isalnum() or piece[0] in "'\u2019")
-
-
 def person_at(pieces, i) -> bool:
     """pieces[i] is a WHOLE-WORD PERSON token: it starts a word (leading whitespace), is in PERSON once stripped, and the
     next piece does not continue the word (" my" + "self", " I" + "'m" are not PERSON; "my" inside "Tommy" is not)."""
@@ -218,11 +174,6 @@ def person_at(pieces, i) -> bool:
     if not p or not p[0].isspace() or not person_tok(p):
         return False
     return not (i + 1 < len(pieces) and _continues(pieces[i + 1]))
-
-
-def top2(vals):
-    v = sorted((float(x) for x in vals), reverse=True)[:2]
-    return sum(v) / len(v) if v else 0.0   # == affect.top2_mean (test checks)
 
 
 def bootstrap_lo(groups, stat, n=BOOT_N, seed=BOOT_SEED, q=BOOT_Q):
@@ -489,16 +440,7 @@ def fmt(x, nd=3, sci=False):
 
 
 # ================================================================ home material (no model)
-def turn_split(pipe, text: str) -> tuple:
-    """(ids, n_pre, n_suf) of a heard frame "User:" + " ..." + "\\n\\n". n_pre = len(encode("User:")) when the frame
-    keeps that prefix, n_suf = 1 when the last token is "\\n\\n"."""
-    ids = pipe.encode(text)
-    pre = pipe.encode("User:")
-    n_pre = len(pre) if ids[:len(pre)] == pre else 1
-    n_suf = 1 if ids and piece(pipe, ids[-1]) == "\n\n" else 0
-    return ids, n_pre, n_suf
-
-
+# (turn_split: brain/erm.py)
 def turn_classes(res: dict, bank: dict, LB, weekly_s2) -> list:
     """[(cls, kind, text)]: P (banked H + rotating), U (banked open-* + greet, weekly fox + feelings), T (day-<night>
     non-question turns of the home's schedule, echo_cue_auc lines 88-95), T' (N_TPRIME life_bank tellings not in
@@ -536,20 +478,7 @@ def paths_for(home: str) -> tuple:
 
 
 # ================================================================ model reads
-def piece(pipe, t) -> str:
-    """One token's text (the rwkv tokenizer returns U+FFFD for a partial UTF-8 sequence; never PERSON)."""
-    return pipe.decode([t])
-
-
-def cut_text(pipe, ids):
-    """The text of a token cut, stripped; None when the cut ends inside a UTF-8 sequence (the rwkv decode would
-    silently return U+FFFD for the WHOLE text)."""
-    try:
-        return pipe.tokenizer.decodeBytes(ids).decode("utf-8").strip()
-    except UnicodeDecodeError:
-        return None
-
-
+# (piece, cut_text, read_r, read_e: brain/erm.py)
 def gain_vector(cx, text, base):
     """echo_cue_auc.cue_detail's math with the per-target vector kept: [(gain, target piece, whole-word PERSON)] over
     ids[1:]. Used ONLY for the PERSON-excluded R; its max is checked against LiveCortex.cue_response on every read."""
@@ -576,9 +505,9 @@ def read_text(cx, base, q: str, gv: dict | None = None, mid: bool = False) -> di
     """R, R_px, E, E_px of a heard turn q (frame "User: {q}\\n\\n"), all from the birth base. R is cue_response.
     A gain_vector max that differs from R by more than GV_TOL drops R_px (None) for this read and is counted in `gv`
     (never an abort). mid=True (a dream cut ending inside a word) adds E_trim: E without the partial last word."""
-    from brain.novelty import word_surprisal
+    from brain.erm import read_e, read_r
     text = f"User: {q}\n\n"
-    R = float(cx.cue_response(text, base))
+    R = read_r(cx, base, q)
     vec = gain_vector(cx, text, base)
     vmax = max(v for v, _, _ in vec)
     ok = abs(vmax - R) <= GV_TOL
@@ -588,9 +517,8 @@ def read_text(cx, base, q: str, gv: dict | None = None, mid: bool = False) -> di
         if not ok:
             gv["fail"] = gv.get("fail", 0) + 1
     px = [v for v, _, isp in vec if not isp]
-    w = word_surprisal(cx, base, q)
+    E, w = read_e(cx, base, q)
     rest = w[1:]
-    E = top2([n for _, n in rest])
     return {"R": R, "R_px": (max(px) if px else None) if ok else None, "gv_ok": ok,
             "R_tok": vec[max(range(len(vec)), key=lambda i: vec[i][0])][1],
             "E": E, "E_px": top2([n for wd, n in rest if not person_word(wd)]),

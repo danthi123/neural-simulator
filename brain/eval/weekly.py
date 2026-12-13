@@ -53,21 +53,35 @@ def mark_for(turn: str, reply: str):
     return None if key is None else correct_answer(reply, key, turn, TOLD[key])
 
 
-def _session(b: Brain, turns: list, lines: list):
+def _session(b: Brain, turns: list, lines: list, tag: str | None = None):
     for t in turns:
         reply, info = b.hear(t)
+        if "erm" in info:   # --expression-mode only (switch off: no info["erm"], the line is unchanged)
+            ERM.setdefault(tag, []).append({"you": t, **{k: v for k, v in info["erm"].items()}})
         ok = mark_for(t, reply)
         mark = "" if ok is None else (" ✅" if ok else " ❌")
         rec = f" _(recalled: {info['recalled']})_" if info["recalled"] else ""
         # per-turn route record, only when a routing switch acted (switches off: the line is unchanged)
         route = {k: info[k] for k in ("owner_recall", "self_boundary", "boundary", "recollection", "selfmon") if k in info}
         rec += f" _[route: {route}]_" if route else ""
+        if "erm" in info:
+            g = info["erm"]["g"]
+            rec += f" _[g {g:.3f}]_" if g is not None else " _[g -]_"
         lines.append(f"- **you:** {t}\n  **brain:** {reply}{mark}{rec}")
     b.save()
 
 
 SEED = {}  # --seed N -> {"sleep_seed": N}: the night's replay order (and torch/numpy) per seed; unset = Brain's default
 NIGHTS: list = []   # --reply-hold: one entry per night slept in this run (Brain.last_reply_hold_record + the arm); else empty
+ERM: dict = {}      # --expression-mode: conversation tag -> per-turn info["erm"] records; written to <out>.erm.json
+SHUF: dict = {}     # --expression-shuf-from: conversation tag -> the erm_r gains (an earlier run's <out>.erm.json)
+
+
+def _kw(tag: str) -> dict:
+    """SEED for the Brain of conversation `tag`; with --expression-mode shuf plus that conversation's erm_r gains."""
+    if SEED.get("expression_mode") != "shuf":
+        return SEED
+    return {**SEED, "expression_shuf_from": SHUF.get(tag, [])}
 
 
 def _note(b: Brain, arm: str) -> Brain:
@@ -94,11 +108,12 @@ def run(home: str, cortex: Cortex, lesion: bool, lines: list):
         # session 1 are replayed into the cortex's slow synapses when session 2 starts. Both arms live session 1 and
         # sleep identically (same seed, same stored episodes); the lesion is applied AFTER that, only while answering
         # in session 2 (hippocampus off = no recall, no storing). So intact vs lesion differ only by the hippocampus.
-        b = _note(Brain(home, cortex=cortex, **SEED), f"{os.path.basename(home)} {s}")
+        tag = f"{os.path.basename(home)} {s}"
+        b = _note(Brain(home, cortex=cortex, **_kw(tag)), tag)
         if lesion and s != "session 1":
             b.set_lesions(hippocampus_off=True)
         lines.append(f"\n### {s}\n")
-        _session(b, turns, lines)
+        _session(b, turns, lines, tag)
 
 
 def run_shared(homes: dict, cortex: Cortex, lines: list, sleep_lesion: bool = False):
@@ -107,19 +122,19 @@ def run_shared(homes: dict, cortex: Cortex, lines: list, sleep_lesion: bool = Fa
     cost (one night instead of two) at 1.5B. Session 1 appears once in the transcript."""
     intact, lesion = homes["intact"], homes["lesion"]
     lines.append("\n## session 1 (shared by both arms)\n")
-    _session(_note(Brain(intact, cortex=cortex, **SEED), "session 1"), SESSION_1, lines)
-    _note(Brain(intact, cortex=cortex, **SEED), "shared night").save()      # restart = the one night
+    _session(_note(Brain(intact, cortex=cortex, **_kw("session 1")), "session 1"), SESSION_1, lines, "session 1")
+    _note(Brain(intact, cortex=cortex, **_kw("shared night")), "shared night").save()      # restart = the one night
     shutil.copytree(intact, lesion)
     arms = [("intact", intact, False, False), ("lesion: hippocampus off", lesion, True, False)]
     if sleep_lesion:   # --sleep-lesion: also switch off what the night learned (the pretrained synapses speak)
         shutil.copytree(intact, homes["sleep_lesion"])
         arms.append(("lesion: hippocampus off + sleep's synapses off", homes["sleep_lesion"], True, True))
     for name, home, off, cons_off in arms:
-        b = _note(Brain(home, cortex=cortex, **SEED), name)       # nothing pending: no second night
+        b = _note(Brain(home, cortex=cortex, **_kw(name)), name)       # nothing pending: no second night
         assert b.meta["sleeps"] >= 1 and not b.pending()
         b.set_lesions(hippocampus_off=off, consolidated_off=cons_off)
         lines.append(f"\n## {name}\n\n### session 2 (after restart)\n")
-        _session(b, SESSION_2, lines)
+        _session(b, SESSION_2, lines, name)
 
 
 def main(argv=None, cortex: Cortex | None = None):
@@ -155,9 +170,26 @@ def main(argv=None, cortex: Cortex | None = None):
                          "OFF replicate of SIRH Stage 1, fresh skeptic 12-08 change 5: same conversation, another night "
                          "seed). Unset = byte-identical")
     ap.add_argument("--inquiry", default=None, help="novelty gate (Brain(inquiry=...)): auto | none (off, the lesion) | a bar in nats; unset = the Brain default (auto since 11-19)")
+    ap.add_argument("--expression-mode", default=None,
+                    help="switch (default OFF): Brain(expression_mode=...) erm | erm_r | erm_e | damp:<g> | shuf; the "
+                         "transcript shows g per turn and <out>.erm.json keeps the per-turn records")
+    ap.add_argument("--expression-shuf-from", default=None,
+                    help="with --expression-mode shuf: an earlier erm_r run's <out>.erm.json (per conversation, the "
+                         "gains that shuf permutes)")
     a = ap.parse_args(argv)
     SEED.clear()
     NIGHTS.clear()
+    ERM.clear()
+    SHUF.clear()
+    if a.expression_mode is not None:
+        SEED["expression_mode"] = a.expression_mode
+        if a.expression_mode == "shuf":
+            if not a.expression_shuf_from:
+                ap.error("--expression-mode shuf needs --expression-shuf-from <erm_r run>.erm.json")
+            with open(a.expression_shuf_from) as fh:
+                SHUF.update({k: [r["g"] for r in v] for k, v in json.load(fh).items()})
+    elif a.expression_shuf_from:
+        ap.error("--expression-shuf-from needs --expression-mode shuf")
     if a.seed is not None:
         import numpy as np
         import torch
@@ -198,7 +230,8 @@ def main(argv=None, cortex: Cortex | None = None):
                      f"{'' if a.seed is None else f'; seed {a.seed}'}{'' if a.inquiry is None else f'; inquiry {a.inquiry}'}"
                      f"{'; self episodes store their completion' if sc_on else ''}{'; self episodes keyed by their question' if a.self_key == 'question' else ''}{key_note}"
                      f"{'' if a.reply_hold is None else f'; reply hold {a.reply_hold}'}"
-                     f"{'' if a.night_seed is None else f'; night seed {a.night_seed}'}_")
+                     f"{'' if a.night_seed is None else f'; night seed {a.night_seed}'}"
+                     f"{'' if a.expression_mode is None else f'; expression mode {a.expression_mode}'}_")
     homes = {k: os.path.join(a.homes, f"_weekly_{k}") for k in ("intact", "lesion", "sleep_lesion")}
     for h in homes.values():
         shutil.rmtree(h, ignore_errors=True)
@@ -212,6 +245,9 @@ def main(argv=None, cortex: Cortex | None = None):
     with open(a.out, "w") as fh:
         fh.write("\n".join(lines) + "\n")
     write_nights(a.out)
+    if ERM:
+        with open(a.out + ".erm.json", "w") as fh:
+            json.dump(ERM, fh, indent=1)
     hits = {k: sum(1 for l in lines if "✅" in l) for k in ("all",)}
     print("\n".join(lines))
     print(f"\nwrote {a.out}; ✅ total {hits['all']}")

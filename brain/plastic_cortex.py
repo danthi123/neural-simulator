@@ -84,6 +84,10 @@ class PlasticCortex(torch.nn.Module):
     # dv (x) k per head. Read-only instrument for the CDS attachment map (deposit_map below).
     dv_tap = None
     _live = None   # the forward's live blocks, set for one forward call (None = compute in _cmix)
+    # Expression gain (Brain(expression_mode), switch, default None = _cmix runs its lines verbatim): a float g that
+    # multiplies every slept low-rank term of _cmix (A_k B_k, A_v B_v and each live block's terms). Set by Brain only
+    # around one heard turn's read and reply (brain/erm.py); commit, recall and sleep see None.
+    expr_gain = None
 
     def __init__(self, cortex, rank: int = 8, layers=None, dtype=torch.float32, deposit_rank: int | None = None,
                  deposit_seed: int | None = None, deposit_mode: str = "deposit"):
@@ -208,6 +212,8 @@ class PlasticCortex(torch.nn.Module):
         s = str(i)
         if self.enabled and s in self.A_k:
             live = (self._live if self._live is not None else self._live_blocks()) if len(self.blocks) else ()
+            if self.expr_gain is not None:
+                return self._cmix_expr(s, k_in, K, V, live, self.expr_gain), x[-1, :]
             if not live:
                 h = torch.relu(k_in @ K + (k_in @ self.A_k[s]) @ self.B_k[s]) ** 2
                 return h @ V + (h @ self.A_v[s]) @ self.B_v[s], x[-1, :]
@@ -221,6 +227,18 @@ class PlasticCortex(torch.nn.Module):
                 out = out + ((h @ b.factor("A_v", s)) * b.gv[s]) @ b.factor("B_v", s)
             return out, x[-1, :]
         return (torch.relu(k_in @ K) ** 2) @ V, x[-1, :]
+
+    def _cmix_expr(self, s, k_in, K, V, live, g):
+        """_cmix's slept path with every slept low-rank term scaled by the expression gain g (g = 1.0 is _cmix exactly:
+        x * 1.0 == x in IEEE floats; g = 0.0 leaves the pretrained terms alone)."""
+        pre = k_in @ K + ((k_in @ self.A_k[s]) @ self.B_k[s]) * g
+        for b in live:
+            pre = pre + (((k_in @ b.factor("A_k", s)) * b.gk[s]) @ b.factor("B_k", s)) * g
+        h = torch.relu(pre) ** 2
+        out = h @ V + ((h @ self.A_v[s]) @ self.B_v[s]) * g
+        for b in live:
+            out = out + (((h @ b.factor("A_v", s)) * b.gv[s]) @ b.factor("B_v", s)) * g
+        return out
 
     def _live_blocks(self) -> list:
         """The blocks the forward runs: not held, and (under no_grad) not all gains exactly 0. Skipping is exact."""

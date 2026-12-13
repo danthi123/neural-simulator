@@ -1,0 +1,271 @@
+# Capability: Episodic recall (expression of the slept synapses)
+# Record: brain/research/2026-12-11-next-arc-design-round.md (sections 4, 6) and
+#   brain/research/2026-12-13-erm-r-plumbing-0b-prereg.md (the R-only gate run as plumbing)
+# Expected-fail: likely (prereg: PASS-0b about 35%); encoding vs retrieval mode is MISSING (PREREQUISITES item 5)
+"""Expression mode: a wake-side gain g in [0, 1] on every slept low-rank term of the cortex (PlasticCortex.expr_gain),
+for one heard turn's read and its reply only (Brain(expression_mode=...), switch, default None = this module is never
+imported). Commit and sleep run at full gain; recall runs at full gain (it sits before the gain site).
+
+Per heard turn t (frame "User: {t}\\n\\n", every read from the birth base Brain.base, no recall reinstated):
+  R = LiveCortex.cue_response (slept synapses on minus off, max per-token log-prob gain of the turn's own tokens)
+  E = top-2 mean of novelty.word_surprisal (first word excluded), frozen cortex
+  L = the turn's own token count (between "User:" and "\\n\\n")
+Criterion: after each night (mode on only) the frozen cortex dreams N_DREAMS "User:" turns from the birth state
+(sirh_stage0r.dreams at night_seed(sleep_seed, sleeps - 1), the ERM Step 0a generator); for every L from 1 up to the
+largest L with >= MIN_DREAMS dreams of >= L tokens, each such dream is cut to its first L tokens (usable only if the cut
+decodes and re-encodes to exactly L tokens, erm_s0's rule) and read the same way. Stored in <home>/erm_calib.pt.
+Gain per mode (CDFs over the length-matched dreams, F(x) = share of the sample <= x; erm_s0.gains):
+  erm    S = F_R(R) x (1 - F_E(E)), g = F_S(S)       erm_r  S = F_R(R), g = F_S(S)      erm_e  S = 1 - F_E(E), g = F_S(S)
+  damp:<c>  g = c (constant; no read, no calibration)
+  shuf   g = the conversation's erm_r gains (expression_shuf_from, given by the harness) permuted by an own
+         random.Random(sleep_seed + SHUF_OFFSET + sleeps); one per heard turn, in order; g_r is still read and logged
+Length rule (declared): a turn longer than L_max (the largest L with >= MIN_DREAMS usable dreams) uses the CDF at L_max
+(R grows with L, so g errs toward open = today's behaviour); a turn at L <= L_max whose own L has < MIN_DREAMS usable
+dreams uses the nearest shorter L that has them (else L_max). No calibrated L at all: g = 1.0 (open), flagged.
+"""
+from __future__ import annotations
+
+import math
+import os
+import random
+
+CALIB_FILE = "erm_calib.pt"
+CALIB_VERSION = 1
+N_DREAMS = 128           # == erm_s0.N_DREAMS (test checks)
+MIN_DREAMS = 64          # == erm_s0.MIN_DREAMS (test checks)
+ARMS = ("erm", "erm_r", "erm_e")
+CALIB_KINDS = ("erm", "erm_r", "erm_e", "shuf")   # modes that read R (and E) against the dream CDFs
+SHUF_OFFSET = 15485863   # prime; the shuf permutation seed = sleep_seed + SHUF_OFFSET + sleeps
+
+
+# ================================================================ the switch value
+def parse_mode(mode) -> tuple:
+    """(kind, constant): None -> (None, None); "erm" | "erm_r" | "erm_e" | "shuf" -> (kind, None);
+    "damp:<g>" with 0 <= g <= 1 -> ("damp", g). Anything else raises ValueError."""
+    if mode is None:
+        return None, None
+    if isinstance(mode, str):
+        if mode in ARMS or mode == "shuf":
+            return mode, None
+        if mode.startswith("damp:"):
+            try:
+                g = float(mode[5:])
+            except ValueError:
+                g = float("nan")
+            if not math.isnan(g) and 0.0 <= g <= 1.0:
+                return "damp", g
+    raise ValueError(f"expression_mode: None, 'erm', 'erm_r', 'erm_e', 'damp:<g>' (0 <= g <= 1) or 'shuf', not {mode!r}")
+
+
+def needs_e(kind) -> bool:
+    return kind in ("erm", "erm_e")
+
+
+def arm_of(kind) -> str:
+    """The gain formula a kind reads (shuf permutes erm_r gains, prereg)."""
+    return "erm_r" if kind == "shuf" else kind
+
+
+# ================================================================ pure math (moved from brain/experiments/erm_s0.py)
+def ecdf(sample, x) -> float | None:
+    """Empirical CDF: share of `sample` <= x. None on an empty sample."""
+    sample = list(sample)
+    if not sample:
+        return None
+    return sum(1 for s in sample if s <= x) / len(sample)
+
+
+def s_score(arm: str, fr: float, fe: float) -> float:
+    """The arm's score from F_R(R) and F_E(E)."""
+    if arm == "erm":
+        return fr * (1.0 - fe)
+    if arm == "erm_r":
+        return fr
+    if arm == "erm_e":
+        return 1.0 - fe
+    raise ValueError(arm)
+
+
+def gains(R, E, dR, dE, fe_sample=None, arms=ARMS) -> dict:
+    """g per arm for one turn (R, E) against its length-matched dreams (dR, dE: paired lists). F_R from dR; F_E from dE,
+    or from fe_sample when given (the fallback: the home's tellings); F_S over the dreams' own S. None if no dreams."""
+    dR, dE = list(dR), list(dE)
+    assert len(dR) == len(dE)
+    if not dR:
+        return {a: None for a in arms}
+    feS = list(fe_sample) if fe_sample is not None else dE
+    fr, fe = ecdf(dR, R), ecdf(feS, E)
+    d_fr = [ecdf(dR, r) for r in dR]
+    d_fe = [ecdf(feS, e) for e in dE]
+    out = {}
+    for a in arms:
+        dS = [s_score(a, x, y) for x, y in zip(d_fr, d_fe)]
+        out[a] = ecdf(dS, s_score(a, fr, fe))
+    out["F_R"], out["F_E"] = fr, fe
+    return out
+
+
+def cut_tokens(turn_ids, L):
+    """The length-matched cut: the first L turn tokens, None when the dream is shorter than L."""
+    return list(turn_ids[:L]) if len(turn_ids) >= L else None
+
+
+def top2(vals):
+    v = sorted((float(x) for x in vals), reverse=True)[:2]
+    return sum(v) / len(v) if v else 0.0   # == affect.top2_mean (test checks)
+
+
+def _continues(piece: str) -> bool:
+    """The piece continues the word before it (no leading space; starts with a letter, digit or apostrophe)."""
+    return bool(piece) and (piece[0].isalnum() or piece[0] in "'’")
+
+
+# ================================================================ tokenizer helpers (moved from erm_s0.py)
+def piece(pipe, t) -> str:
+    """One token's text (the rwkv tokenizer returns U+FFFD for a partial UTF-8 sequence; never PERSON)."""
+    return pipe.decode([t])
+
+
+def cut_text(pipe, ids):
+    """The text of a token cut, stripped; None when the cut ends inside a UTF-8 sequence (the rwkv decode would
+    silently return U+FFFD for the WHOLE text)."""
+    try:
+        dec = pipe.tokenizer.decodeBytes(ids) if hasattr(pipe, "tokenizer") else None
+        return (dec.decode("utf-8") if dec is not None else pipe.decode(ids)).strip()
+    except UnicodeDecodeError:
+        return None
+
+
+def turn_split(pipe, text: str) -> tuple:
+    """(ids, n_pre, n_suf) of a heard frame "User:" + " ..." + "\\n\\n". n_pre = len(encode("User:")) when the frame
+    keeps that prefix, n_suf = 1 when the last token is "\\n\\n"."""
+    ids = pipe.encode(text)
+    pre = pipe.encode("User:")
+    n_pre = len(pre) if ids[:len(pre)] == pre else 1
+    n_suf = 1 if ids and piece(pipe, ids[-1]) == "\n\n" else 0
+    return ids, n_pre, n_suf
+
+
+def turn_tokens(pipe, q: str) -> list:
+    """The heard turn's own tokens (between "User:" and "\\n\\n") in the frame "User: {q}\\n\\n"."""
+    ids, n_pre, n_suf = turn_split(pipe, f"User: {q}\n\n")
+    return ids[n_pre:len(ids) - n_suf]
+
+
+# ================================================================ reads (the cortex)
+def read_r(cx, base, q: str) -> float:
+    """R: LiveCortex.cue_response of the heard frame "User: {q}\\n\\n" from `base` (the KILL-A signal)."""
+    return float(cx.cue_response(f"User: {q}\n\n", base))
+
+
+def read_e(cx, base, q: str) -> tuple:
+    """(E, words): E = top-2 mean of novelty.word_surprisal with the first word excluded, frozen cortex, from `base`."""
+    from brain.novelty import word_surprisal
+    w = word_surprisal(cx, base, q)
+    return top2([n for _, n in w[1:]]), w
+
+
+# ================================================================ calibration (after each night, mode on only)
+def calibrate(b, need_e: bool, n: int | None = None, min_dreams: int | None = None) -> dict:
+    """The dream CDF material of Brain b's current night: n dreams (sirh_stage0r.dreams at
+    night_seed(b.sleep_seed, sleeps - 1)), every L from 1 to the cap, R (and E when need_e) per usable cut.
+    Read-only: draws no global RNG (_sample_prior forks np and torch), writes no synapse and no state."""
+    from brain.experiments import sirh_stage0r as S
+    n = N_DREAMS if n is None else int(n)
+    m = MIN_DREAMS if min_dreams is None else int(min_dreams)
+    cx, base = b.cortex, b.base
+    pipe = cx.pipe
+    s = S.night_seed(b.sleep_seed, b.meta["sleeps"] - 1)
+    ds = S.dreams(b, s, n)
+    tids = [turn_tokens(pipe, d["q"]) if d["q"] is not None else None for d in ds]
+    lens = [len(t) for t in tids if t]
+    by_L, drops = {}, {"decode_fail": 0, "len_mismatch": 0, "empty": 0}
+    L = 1
+    while sum(1 for x in lens if x >= L) >= m:
+        R, E = [], []
+        for t in tids:
+            c = cut_tokens(t, L) if t else None
+            if c is None:
+                continue
+            qc = cut_text(pipe, c)
+            if qc is None:
+                drops["decode_fail"] += 1
+                continue
+            if not qc:
+                drops["empty"] += 1
+                continue
+            if len(turn_tokens(pipe, qc)) != L:   # the decode / strip / re-encode round trip changed the length
+                drops["len_mismatch"] += 1
+                continue
+            R.append(read_r(cx, base, qc))
+            if need_e:
+                E.append(read_e(cx, base, qc)[0])
+        by_L[L] = {"R": R, "E": E if need_e else None}
+        L += 1
+    ok = [k for k, v in by_L.items() if len(v["R"]) >= m]
+    return {"version": CALIB_VERSION, "night_seed": s, "sleeps": int(b.meta["sleeps"]), "n_dreams": n, "min_dreams": m,
+            "need_e": bool(need_e), "cortex_model": getattr(b, "cortex_model", None),
+            "dreams": [{"q": d["q"], "drop": d["drop"], "tokens": d["tokens"]} for d in ds],
+            "n_usable": len(lens), "drops": drops, "by_L": by_L, "L_max": max(ok) if ok else None}
+
+
+def save_calib(home: str, calib: dict):
+    import torch
+    path = os.path.join(home, CALIB_FILE)
+    torch.save(calib, path + ".tmp")
+    os.replace(path + ".tmp", path)
+
+
+def load_calib(home: str):
+    import torch
+    path = os.path.join(home, CALIB_FILE)
+    if not os.path.exists(path):
+        return None
+    return torch.load(path, weights_only=True)
+
+
+def calib_fits(calib, sleeps: int, need_e: bool, n: int | None = None, min_dreams: int | None = None) -> bool:
+    """The stored calibration belongs to this night, carries E if needed and used the current N / MIN."""
+    return (calib is not None and calib.get("version") == CALIB_VERSION and calib.get("sleeps") == sleeps
+            and (calib.get("need_e") or not need_e)
+            and calib.get("n_dreams") == (N_DREAMS if n is None else n)
+            and calib.get("min_dreams") == (MIN_DREAMS if min_dreams is None else min_dreams))
+
+
+# ================================================================ the per-turn gain
+def pick_L(calib: dict, L: int):
+    """The dream length whose CDF a turn of L tokens uses (the declared length rule; None = no calibrated L)."""
+    m, lmax = calib["min_dreams"], calib["L_max"]
+    if lmax is None:
+        return None
+    if L >= lmax:
+        return lmax
+    for k in range(L, 0, -1):
+        v = calib["by_L"].get(k)
+        if v is not None and len(v["R"]) >= m:
+            return k
+    return lmax
+
+
+def turn_gain(calib, kind: str, R: float, E, L: int) -> dict:
+    """{g, S, F_R, F_E, L_used} of one heard turn for a calibrated kind (erm / erm_r / erm_e / shuf -> erm_r)."""
+    arm = arm_of(kind)
+    if calib is None:
+        return {"g": 1.0, "S": None, "F_R": None, "F_E": None, "L_used": None, "open": "uncalibrated"}
+    Lu = pick_L(calib, L)
+    if Lu is None:
+        return {"g": 1.0, "S": None, "F_R": None, "F_E": None, "L_used": None, "open": "no calibrated length"}
+    v = calib["by_L"][Lu]
+    dR = v["R"]
+    dE = v["E"] if (needs_e(arm) and v["E"] is not None) else [0.0] * len(dR)
+    out = gains(R, 0.0 if E is None else E, dR, dE, arms=(arm,))
+    fe = out["F_E"] if needs_e(arm) else None
+    return {"g": out[arm], "S": s_score(arm, out["F_R"], out["F_E"] if fe is not None else 0.0), "F_R": out["F_R"],
+            "F_E": fe, "L_used": Lu}
+
+
+def shuf_order(source, seed: int) -> list:
+    """The conversation's erm_r gains permuted by an own generator (never the global streams)."""
+    out = [float(x) for x in source]
+    random.Random(seed).shuffle(out)
+    return out
