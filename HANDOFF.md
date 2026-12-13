@@ -25,6 +25,12 @@
   surprise term points the wrong way on requests). Blurting lever count 13. B1 LCN premise check (inquiry gate auto vs none,
   session 1, 24 seeds, blind read): PREMISE REFUTED, all 4 bars fail (no-fire preferred 6/11; `results/lcn_b1/READ.txt`). B2 DLS / B3 RFG-as-blurt-gate
   need the OWNER ruling: does a wake-side expression gate count as a second blurting slot? Weekly due Mon 12-14.
+- **12-13 (owner asleep, delegated):** ruling taken: a wake-side cortex-scalar gate uses no sleep-side slot. erm_r (R-only
+  graded gate on the slept terms, `Brain(expression_mode=...)`, default None) built + reviewed, CPU 89 tests; prereg
+  `2026-12-13-erm-r-plumbing-0b-prereg.md` + Amendment A1 (on-device controls C1-C4, before data), branch @ 5f7d6efe pushed.
+  COIN read-only screen (`2026-12-13-echo-attractor-design-round.md`, `brain/experiments/coin_s0.py`) built. BSH (sleep-side,
+  2nd slot) flagged for the owner, not taken. GPU QUEUE ORDER once LGG hands back: `ermr_gpu_checks all` -> `ermr_0b home` s200-205
+  -> read -> COIN 16 homes (`coin_s0 find --commands`) -> weekly Mon 12-14 (with erm_r if PASS-0b).
 - **12-12 GATE: MISSED, called early 12-02** (owner delegated 12-02: "Follow your best judgement on all those").
   Recorded in ARCHITECTURE section 4; gradient sleep stays the scaffold; early-2027-01 row dropped; board #287 -> 2027-03-31.
 - **LATER:** K-P in-conversation refusal lock (fresh-state probe `results/2026-11-28-fresh-refusal-probe/`): needs a causal
