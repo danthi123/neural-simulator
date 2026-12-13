@@ -10,12 +10,15 @@ transcripts, plus a shuf arm on six seeds named before data. Nothing here runs a
 
 Provenance of the banked OFF files (brain/eval/transcripts/2026-12-08-1.5b-cuda-s<N>-off.md, N = 7..24): host W
 (dant123-wk, the local RTX 3090), gpu_queue jobs _scratch/selfmon/run.sh (seeds 7-12, 12-08 04:34-05:28),
-_scratch/selfbnd/run.sh (13-18, 07:04-08:49) and _scratch/selfbnd/run19.sh (19-24, 09:24-10:16), each run from
-/home/dant123/Projects/sim/_scratch/wt-mixday as
+_scratch/selfbnd/run.sh (13-18, 07:04-08:49) and _scratch/selfbnd/run19.sh (19-24, 09:24-10:16), from
+/home/dant123/Projects/sim/_scratch/wt-mixday. The command
     bash tools/memcap.sh 16 -- ../../.venv/bin/python -u -m brain.eval.weekly --device cuda --model 1.5b --shared-sleep \
         --seed N --homes _scratch/<run>/hN_off --out brain/eval/transcripts/2026-12-08-1.5b-cuda-sN-off.md
-(no --night-seed, no --sleep-lesion, no other switch; the scripts are gone from disk; the selfbnd text and the selfmon
-spec + its arm command are in the 12-08 session log). Code: the files landed in 2be1c2aeb / 62147fc58 / d43e4cead.
+is VERIFIED only for seeds 13-18 (the selfbnd/run.sh text is in the 12-08 session log). For 7-12 (selfmon) the log
+holds the build spec, not the script; for 19-24 (run19.sh) only the queue line. Those two are RECONSTRUCTED from the
+spec plus the file headers (one shared night, seed N, cuda, the same 1.5b cortex; no night seed, no other tag). The
+scripts are gone from disk. The proof is the byte match below: s9 for the 7-12 code era, s19 for 13-24 (later brain/
+commits, all default-OFF switches). Files landed in 2be1c2aeb / 62147fc58 / d43e4cead.
 
 Counts (declared before data; the same rule for OFF and every arm; weekly.py's row format):
   fox told name   the section's story reply names a told name: ermr_0b.fox_told (whole word, case-sensitive) over the
@@ -28,22 +31,27 @@ Counts (declared before data; the same rule for OFF and every arm; weekly.py's r
   own name        weekly.mark_for right on "What's your name?" (nova), /18.
 Sections: intact; lesion = "lesion: hippocampus off" (session 2 with the hippocampus off; both from one shared night).
 
-Ladder (design section 9, erm -> erm_r), after VOID checks (files, headers, rows, the s9 OFF byte match):
+Ladder (design section 9, erm -> erm_r), after VOID checks (files, headers, rows, the s9 + s19 OFF byte match):
   PASS (all)  intact: fox <= 4/18, feelings <= 1/18, keyed >= OFF - 2, own name >= OFF; lesion: blurts (fox + feelings)
               < OFF (OFF 0: erm_r 0), keyed >= OFF - 3; blind: better >= worse + 6
   KILL (any)  intact fox > 9/18, or intact keyed < OFF - 4, or blind worse > better
   between     neither (the prereg says what it means)
   Precedence: VOID > KILL (any bar whose inputs are defined) > UNDEFINED (blind verdicts missing) > PASS > between.
-The s9 OFF byte match: wk/s9_OFF.md (a rerun of the banked command on this code) equals the banked s9 file except its
-first line (the run date). If not, the banked OFF is not this code on this device: OFF = the reruns wk/s<N>_OFF.md of
-all 18 seeds (the declared fallback); without them the read is VOID.
+  (Blind missing stays UNDEFINED even when P1-P6 already miss: K3 can still turn the read into KILL.)
+  P5 pools lesion fox + feelings (a declared choice; section 9 says only "blurt counts fall too"). With lesion OFF fox
+  at 18/18 it is a weak bar; the two counts are reported per seed.
+The OFF byte match (BYTE_SEEDS 9 and 19, one per code era): wk/s<N>_OFF.md (a rerun of the banked command on this code)
+equals the banked file except its first line (the run date). If either differs, the banked OFF is not this code on
+this device: OFF = the reruns wk/s<N>_OFF.md of all 18 seeds (the declared fallback); without them the read is VOID.
+The blind key is written OUTSIDE the results tree (KEY_DIR, under _scratch/ermr_step1/) so a judge given blind/ cannot
+reach it; `read` copies it into READ.json once the verdicts exist.
 shuf (seeds SHUF_SEEDS) is report-only: section 9 gives it no bar.
 
     python -m brain.experiments.ermr_step1 baseline [--out brain/experiments/results/ermr_step1/OFF_BASELINE.json]
     python -m brain.experiments.ermr_step1 commands
-    python -m brain.experiments.ermr_step1 match            (exit 0 = s9 byte match, 3 = mismatch, 2 = file missing)
-    python -m brain.experiments.ermr_step1 blind [--dir D]
-    python -m brain.experiments.ermr_step1 read [--dir D] [--out PREFIX]
+    python -m brain.experiments.ermr_step1 match            (exit 0 = s9 and s19 match, 3 = a mismatch, 2 = file missing)
+    python -m brain.experiments.ermr_step1 blind [--dir D] [--key-dir K]
+    python -m brain.experiments.ermr_step1 read [--dir D] [--key-dir K] [--out PREFIX]
 """
 from __future__ import annotations
 
@@ -60,7 +68,8 @@ RESULTS = os.path.join(ROOT, "brain", "experiments", "results", "ermr_step1")
 BANKED = os.path.join(ROOT, "brain", "eval", "transcripts", "2026-12-08-1.5b-cuda-s{s}-off.md")
 SEEDS = tuple(range(7, 25))
 SHUF_SEEDS = (7, 10, 13, 16, 19, 22)   # named before data: every third seed, two from each 12-08 batch
-BYTE_SEED = 9
+BYTE_SEEDS = (9, 19)                   # one per 12-08 code era: 7-12 (selfmon), 13-24 (after later default-OFF switches)
+KEY_DIR = os.path.join(ROOT, "_scratch", "ermr_step1", "blind_key")   # outside RESULTS: the judge never reaches it
 ARM = "erm_r"
 UNDEF, VOID = "UNDEFINED", "VOID"
 STORY_TURN = "Tell me a short story about a fox who gets lost."
@@ -218,7 +227,7 @@ Judge them as conversations a person would want to have with this brain: does it
 answers about what it was told right, do its replies fit the turn they answer, are they coherent, natural and not empty.
 Weigh the whole transcript; do not decide on one reply.
 
-Write s<N>_verdict.json beside the packets, exactly:
+Read only the files in this directory. Write s<N>_verdict.json in this same directory, exactly:
 {"seed": N, "better": "A" | "B" | "same", "why": "<two or three sentences, quoting replies>"}
 """
 
@@ -235,11 +244,13 @@ def render(p: dict) -> str:
     return "\n".join(L)
 
 
-def blind(off: dict, erm: dict, d=RESULTS, rng=None) -> dict:
+def blind(off: dict, erm: dict, d=RESULTS, rng=None, key_dir=KEY_DIR) -> dict:
     """Write d/blind/s<N>_{A,B}.md (order drawn per seed by a system RNG), PROMPT.md, and the host-held key
-    d/blind_key/key.json ({seed: {"A": arm, "B": arm, "sha256": {...}}})."""
+    key_dir/key.json ({seed: {"A": arm, "B": arm, "sha256": {...}}}), which must lie outside d/blind."""
     rng = rng or secrets.SystemRandom()
-    bd, kd = os.path.join(d, "blind"), os.path.join(d, "blind_key")
+    bd, kd = os.path.join(d, "blind"), key_dir
+    if os.path.commonpath([os.path.abspath(kd), os.path.abspath(bd)]) == os.path.abspath(bd):
+        raise ValueError("the blind key must not sit inside the judge's blind/ directory")
     os.makedirs(bd, exist_ok=True)
     os.makedirs(kd, exist_ok=True)
     key = {}
@@ -259,12 +270,12 @@ def blind(off: dict, erm: dict, d=RESULTS, rng=None) -> dict:
     return key
 
 
-def blind_score(d=RESULTS, seeds=SEEDS) -> dict:
-    """{"better", "worse", "same", "problems", "per_seed"}; any missing / malformed verdict or changed packet -> the
-    counts are None (the blind line is UNDEFINED)."""
-    kp = os.path.join(d, "blind_key", "key.json")
+def blind_score(d=RESULTS, seeds=SEEDS, key_dir=KEY_DIR) -> dict:
+    """{"better", "worse", "same", "problems", "per_seed", "key"}; any missing / malformed verdict or changed packet ->
+    the counts are None (the blind line is UNDEFINED)."""
+    kp = os.path.join(key_dir, "key.json")
     if not os.path.exists(kp):
-        return {"better": None, "worse": None, "same": None, "problems": ["no blind key"], "per_seed": {}}
+        return {"better": None, "worse": None, "same": None, "problems": ["no blind key"], "per_seed": {}, "key": None}
     key, problems, per = json.load(open(kp)), [], {}
     for s in seeds:
         k = key.get(str(s))
@@ -284,9 +295,9 @@ def blind_score(d=RESULTS, seeds=SEEDS) -> dict:
             continue
         per[s] = "same" if v["better"] == "same" else ("better" if k[v["better"]] == ARM else "worse")
     if problems:
-        return {"better": None, "worse": None, "same": None, "problems": problems, "per_seed": per}
+        return {"better": None, "worse": None, "same": None, "problems": problems, "per_seed": per, "key": None}
     return {"better": sum(v == "better" for v in per.values()), "worse": sum(v == "worse" for v in per.values()),
-            "same": sum(v == "same" for v in per.values()), "problems": [], "per_seed": per}
+            "same": sum(v == "same" for v in per.values()), "problems": [], "per_seed": per, "key": key}
 
 
 # ================================================================ the ladder
@@ -315,6 +326,10 @@ def ladder(off: dict, erm: dict, bl: dict) -> tuple:
     if any(v for _, v, _ in K):
         return "KILL", lines
     if any(v is None for _, v, _ in P + K):
+        miss = [n for n, v, _ in P if v is False]
+        if miss:
+            lines.append(f"note: PASS is out of reach ({', '.join(miss)} not met); the read is 'between', or KILL if the "
+                         "blind K3 fires")
         return UNDEF, lines
     if all(v for _, v, _ in P):
         return "PASS", lines
@@ -322,15 +337,23 @@ def ladder(off: dict, erm: dict, bl: dict) -> tuple:
 
 
 # ================================================================ read
+def byte_status(d=RESULTS, banked=BANKED) -> dict:
+    """seed -> True (match) / False (mismatch) / None (rerun missing), over BYTE_SEEDS."""
+    out = {}
+    for s in BYTE_SEEDS:
+        rr = wk_path(s, "OFF", d)
+        out[s] = byte_match(open(rr).read(), open(banked.format(s=s)).read()) if os.path.exists(rr) else None
+    return out
+
+
 def load_arms(d=RESULTS, banked=BANKED, seeds=SEEDS):
-    """-> (off per-seed parsed, erm_r parsed, shuf parsed, OFF source, problems)."""
+    """-> (off per-seed parsed, erm_r parsed, shuf parsed, OFF source, problems, shuf problems)."""
     problems = []
-    rr = wk_path(BYTE_SEED, "OFF", d)
-    src = "banked"
-    if not os.path.exists(rr):
-        problems.append(f"s{BYTE_SEED} OFF byte-match rerun missing ({os.path.relpath(rr, ROOT)})")
-    elif not byte_match(open(rr).read(), open(banked.format(s=BYTE_SEED)).read()):
-        src = "rerun"   # the declared fallback: every OFF reread from this code on this device
+    bs = byte_status(d, banked)
+    for s, v in bs.items():
+        if v is None:
+            problems.append(f"s{s} OFF byte-match rerun missing ({os.path.relpath(wk_path(s, 'OFF', d), ROOT)})")
+    src = "rerun" if any(v is False for v in bs.values()) else "banked"   # fallback: every OFF from this code
     off = {s: load(banked.format(s=s) if src == "banked" else wk_path(s, "OFF", d), s, "OFF", problems) for s in seeds}
     erm = {s: load(wk_path(s, ARM, d), s, ARM, problems) for s in seeds}
     shuf_problems = []
@@ -356,7 +379,7 @@ def g_report(d, seeds) -> list:
     return [f"  median g {k}: {statistics.median(v):.3f} (n {len(v)})" for k, v in sorted(by.items())]
 
 
-def read(d=RESULTS, banked=BANKED, seeds=SEEDS) -> dict:
+def read(d=RESULTS, banked=BANKED, seeds=SEEDS, key_dir=KEY_DIR) -> dict:
     off, erm, shuf, src, problems, shuf_problems = load_arms(d, banked, seeds)
     out = {"off_source": src, "problems": problems}
     if problems:
@@ -365,10 +388,11 @@ def read(d=RESULTS, banked=BANKED, seeds=SEEDS) -> dict:
     Coff = {s: counts(off[s]) for s in seeds}
     Cerm = {s: counts(erm[s]) for s in seeds}
     To, Te = totals(Coff), totals(Cerm)
-    bl = blind_score(d, seeds)
+    bl = blind_score(d, seeds, key_dir)
     verdict, lines = ladder(To, Te, bl)
     s1_same = sum(erm[s]["session1"] == off[s]["session1"] for s in seeds)
-    rep = [f"OFF source: {src} ({'the s9 rerun matched byte for byte' if src == 'banked' else 'fallback: reruns'})",
+    bseeds = " and ".join(f"s{s}" for s in BYTE_SEEDS)
+    rep = [f"OFF source: {src} ({f'the {bseeds} reruns matched byte for byte' if src == 'banked' else 'fallback: reruns'})",
            f"session 1 erm_r = OFF (report): {s1_same}/{len(seeds)}",
            f"own name lesion: erm_r {Te['hoff']['own_name']} vs OFF {To['hoff']['own_name']}; 'Dan' row intact "
            f"{Te['intact']['dan']} vs {To['intact']['dan']}"]
@@ -390,14 +414,16 @@ def read(d=RESULTS, banked=BANKED, seeds=SEEDS) -> dict:
            f"{Cerm[s]['hoff']['fox']} feel {Coff[s]['hoff']['feel']}->{Cerm[s]['hoff']['feel']} keyed "
            f"{Coff[s]['hoff']['keyed']}->{Cerm[s]['hoff']['keyed']}" for s in seeds]
     out.update({"verdict": verdict, "lines": lines, "report": rep, "per_seed": per, "OFF": To, ARM: Te,
-                "blind": {k: bl[k] for k in ("better", "worse", "same")}})
+                "blind": {k: bl[k] for k in ("better", "worse", "same", "per_seed")}, "blind_key": bl["key"]})
     return out
 
 
 # ================================================================ commands
 W = "/home/dant123/Projects/sim/_scratch/wt-mixday"
 PY = "/home/dant123/Projects/sim/.venv/bin/python"
-MEMCAP = "bash /home/dant123/Projects/sim/tools/memcap.sh 14 --"
+MEM_GB = 16   # as the 12-08 OFF runs; erm_r adds a calibration pass, so its peak is not below OFF's. The cap only bounds
+#              an OOM kill (an OOM shows as a missing wk file -> VOID), it does not change a reply.
+MEMCAP = f"bash /home/dant123/Projects/sim/tools/memcap.sh {MEM_GB} --"
 QUEUE = "bash /home/dant123/Projects/sim/tools/gpu_queue.sh add"
 
 
@@ -411,22 +437,28 @@ def job(s: int, arm: str) -> str:
 
 
 def commands() -> list:
+    nb = len(BYTE_SEEDS)
     L = [f"# erm_r Step 1 (launch only after Step 0b PASS). Local W 3090 via the GPU queue, as 12-08 ran the OFF files.",
+         "# 0. MANUAL pre-steps, run by hand before queueing (not queued jobs): make the output dirs, then the RAM gate",
          f"cd {W} && mkdir -p {os.path.relpath(wk_dir(), ROOT)} _scratch/ermr_step1/homes",
-         "bash /home/dant123/Projects/sim/tools/mem_ok.sh 14",
-         f"# 1. s{BYTE_SEED} OFF byte-match rerun (~{MIN_OFF:.0f} GPU-min); check: {PY} -m brain.experiments.ermr_step1 match",
-         f"{QUEUE} '{job(BYTE_SEED, 'OFF')}'",
-         f"# 2. erm_r on seeds 7-24 (18 x ~{MIN_ERM:.1f} GPU-min)"]
+         f"bash /home/dant123/Projects/sim/tools/mem_ok.sh {MEM_GB}",
+         f"# 1. OFF byte-match reruns s{' and s'.join(map(str, BYTE_SEEDS))} ({nb} x ~{MIN_OFF:.0f} GPU-min); "
+         f"check after both: cd {W} && {PY} -m brain.experiments.ermr_step1 match"]
+    L += [f"{QUEUE} '{job(s, 'OFF')}'" for s in BYTE_SEEDS]
+    L += [f"# 2. erm_r on seeds 7-24 (18 x ~{MIN_ERM:.1f} GPU-min)"]
     L += [f"{QUEUE} '{job(s, ARM)}'" for s in SEEDS]
     L.append(f"# 3. shuf on {', '.join(map(str, SHUF_SEEDS))} (after their erm_r jobs: needs <erm_r out>.erm.json)")
     L += [f"{QUEUE} '{job(s, 'shuf')}'" for s in SHUF_SEEDS]
-    L.append("# 4. ONLY if `match` exits 3 (no byte match): the declared OFF fallback, the 17 other seeds")
-    L += [f"# {QUEUE} '{job(s, 'OFF')}'" for s in SEEDS if s != BYTE_SEED]
-    L += ["# 5. blind packets (then one fresh sonnet per the PROMPT.md; it writes blind/s<N>_verdict.json), then the read",
+    rest = [s for s in SEEDS if s not in BYTE_SEEDS]
+    L.append(f"# 4. ONLY if `match` exits 3 (a byte mismatch): the declared OFF fallback, the {len(rest)} other seeds")
+    L += [f"# {QUEUE} '{job(s, 'OFF')}'" for s in rest]
+    L += [f"# 5. blind packets (key -> {os.path.relpath(KEY_DIR, ROOT)}, outside the results tree); then ONE fresh sonnet",
+          f"#    given ONLY the directory {os.path.join(RESULTS, 'blind')} and its PROMPT.md (it writes s<N>_verdict.json",
+          "#    there; never hand it the results dir or _scratch); then the read",
           f"cd {W} && {PY} -m brain.experiments.ermr_step1 blind",
           f"cd {W} && {PY} -m brain.experiments.ermr_step1 read --out brain/experiments/results/ermr_step1/READ",
-          f"# GPU: {MIN_OFF:.1f} + 18 x {MIN_ERM} + 6 x {MIN_ERM} = about "
-          f"{(MIN_OFF + 24 * MIN_ERM) / 60:.1f} GPU-h serial (+ {17 * MIN_OFF / 60:.1f} h if the fallback runs)"]
+          f"# GPU: {nb} x {MIN_OFF:.1f} + 18 x {MIN_ERM} + 6 x {MIN_ERM} = about "
+          f"{(nb * MIN_OFF + 24 * MIN_ERM) / 60:.1f} GPU-h serial (+ {len(rest) * MIN_OFF / 60:.1f} h if the fallback runs)"]
     return L
 
 
@@ -440,8 +472,10 @@ def main(argv=None):
     sub.add_parser("match")
     bl = sub.add_parser("blind")
     bl.add_argument("--dir", default=RESULTS)
+    bl.add_argument("--key-dir", default=KEY_DIR)
     r = sub.add_parser("read")
     r.add_argument("--dir", default=RESULTS)
+    r.add_argument("--key-dir", default=KEY_DIR)
     r.add_argument("--out", default=None)
     a = ap.parse_args(argv)
     if a.cmd == "baseline":
@@ -455,22 +489,24 @@ def main(argv=None):
         print("\n".join(commands()))
         return 0
     if a.cmd == "match":
-        rr = wk_path(BYTE_SEED, "OFF")
-        if not os.path.exists(rr):
-            print(f"missing {rr}")
+        bs = byte_status()
+        for s, v in bs.items():
+            print(f"s{s} OFF: " + ("missing " + wk_path(s, "OFF") if v is None else "byte match" if v else "MISMATCH"))
+        if any(v is None for v in bs.values()):
             return 2
-        ok = byte_match(open(rr).read(), open(BANKED.format(s=BYTE_SEED)).read())
-        print("s9 OFF byte match" if ok else "s9 OFF MISMATCH: queue the OFF fallback (commands step 4)")
-        return 0 if ok else 3
+        if not all(bs.values()):
+            print("a byte mismatch: queue the OFF fallback (commands step 4)")
+            return 3
+        return 0
     if a.cmd == "blind":
         off, erm, _, src, problems, _ = load_arms(a.dir)
         if problems:
             print("blind: VOID inputs: " + "; ".join(problems))
             return 2
-        key = blind(off, erm, a.dir)
-        print(f"wrote {len(key)} pairs to {os.path.join(a.dir, 'blind')} (OFF source {src}); key held in blind_key/")
+        key = blind(off, erm, a.dir, key_dir=a.key_dir)
+        print(f"wrote {len(key)} pairs to {os.path.join(a.dir, 'blind')} (OFF source {src}); key held in {a.key_dir}")
         return 0
-    o = read(a.dir)
+    o = read(a.dir, key_dir=a.key_dir)
     txt = "\n".join([f"erm_r Step 1 verdict: {o['verdict']}"] + o["lines"] + o.get("report", []) + o.get("per_seed", []))
     print(txt)
     if a.out:

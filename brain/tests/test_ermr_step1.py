@@ -2,8 +2,9 @@
 # Record: brain/research/2026-12-13-erm-r-step1-prereg.md (DRAFT; bars from the design doc section 9, erm -> erm_r)
 # Expected-fail: none (pure scoring and the ladder of brain/experiments/ermr_step1.py on synthetic weekly transcripts)
 """erm_r Step 1 reader: weekly row parsing with the gain annotation, the counts (fox told name, feelings told fact,
-keyed /72, own name), VOID checks (headers, turns, the s9 byte match and its fallback), every ladder branch and bar
-edge, the blind packets and their key, the commands, and OFF_BASELINE.json = the banked files counted now."""
+keyed /72, own name), VOID checks (headers, turns, the s9 + s19 byte match and its fallback), every ladder branch and
+bar edge, the blind packets and their key (outside the judge's tree), the commands, and OFF_BASELINE.json = the banked
+files counted now."""
 import json
 import os
 import random
@@ -149,6 +150,9 @@ def test_blind_edges(b, w, exp):
 def test_undefined_blind_but_definite_kill_wins():
     none = {"better": None, "worse": None, "same": None}
     assert verdict(tot(**PASSING), none) == S.UNDEF
+    v, lines = S.ladder(OFF, tot(**{**PASSING, "fox": 6}), none)    # PASS already out of reach: K3 can still fire
+    assert v == S.UNDEF and any("out of reach (P1" in x for x in lines)
+    assert not any("out of reach" in x for x in S.ladder(OFF, tot(**PASSING), none)[1])
     assert verdict(tot(**{**PASSING, "fox": 12}), none) == "KILL"
     assert verdict(tot(**{**PASSING, "keyed": 50}), none) == "KILL"
 
@@ -162,6 +166,11 @@ def _bank(tmp_path, seeds, mutate=None):
     return str(bank / "off_s{s}.md")
 
 
+def _reruns(d, banked, date="2026-12-20"):
+    for s in S.BYTE_SEEDS:                                                        # only the date line differs
+        _write(d, s, "OFF", open(banked.format(s=s)).read().replace("2026-12-14", date))
+
+
 def _write(d, s, arm, md):
     os.makedirs(os.path.join(d, "wk"), exist_ok=True)
     with open(S.wk_path(s, arm, d), "w") as fh:
@@ -173,53 +182,68 @@ def test_read_void_without_byte_rerun(tmp_path):
     d = str(tmp_path / "res")
     for s in S.SEEDS:
         _write(d, s, "erm_r", transcript(s, "erm_r", g=0.5))
-    o = S.read(d, banked)
+    o = S.read(d, banked, key_dir=str(tmp_path / "key"))
     assert o["verdict"] == S.VOID and any("byte-match" in p for p in o["problems"])
+    _write(d, 9, "OFF", open(banked.format(s=9)).read())                       # s9 alone is not enough: s19 missing
+    o = S.read(d, banked, key_dir=str(tmp_path / "key"))
+    assert o["verdict"] == S.VOID and [p for p in o["problems"] if "byte-match" in p] == [
+        p for p in o["problems"] if p.startswith("s19 OFF byte-match")]
 
 
 def test_read_end_to_end_and_blind(tmp_path):
     banked = _bank(tmp_path, S.SEEDS)
-    d = str(tmp_path / "res")
-    rerun = open(banked.format(s=9)).read().replace("2026-12-14", "2026-12-20")   # only the date line differs
-    _write(d, 9, "OFF", rerun)
+    d, kd = str(tmp_path / "res"), str(tmp_path / "scratch" / "blind_key")
+    _reruns(d, banked)
     for s in S.SEEDS:
         _write(d, s, "erm_r", transcript(s, "erm_r", g=0.5))
-    o = S.read(d, banked)
+    o = S.read(d, banked, key_dir=kd)
     assert o["off_source"] == "banked" and o["verdict"] == S.UNDEF       # counts all pass; blind not read yet
     assert o["OFF"]["intact"]["fox"] == 18 and o["erm_r"]["intact"]["fox"] == 0
     off, erm, _, _, probs, _ = S.load_arms(d, banked)
     assert not probs
-    key = S.blind(off, erm, d, rng=random.Random(0))
-    assert len(key) == 18
+    with pytest.raises(ValueError):
+        S.blind(off, erm, d, rng=random.Random(0), key_dir=os.path.join(d, "blind", "k"))
+    key = S.blind(off, erm, d, rng=random.Random(0), key_dir=kd)
+    assert len(key) == 18 and os.path.exists(os.path.join(kd, "key.json"))
+    assert not any("key" in f for _, _, fs in os.walk(d) for f in fs)          # nothing key-like under the results dir
+    assert "this same directory" in open(os.path.join(d, "blind", "PROMPT.md")).read()
     for s in S.SEEDS:
         for lab in "AB":
             txt = open(os.path.join(d, "blind", f"s{s}_{lab}.md")).read()
             assert "expression mode" not in txt and "_[g" not in txt and "recalled" not in txt and "✅" not in txt
             assert "seed" not in txt and "2026" not in txt
-    assert S.blind_score(d)["better"] is None                            # verdicts missing -> undefined
+    assert S.blind_score(d, key_dir=kd)["better"] is None                # verdicts missing -> undefined
+    assert S.read(d, banked, key_dir=kd)["blind_key"] is None            # the key is not banked before the verdicts
     for s in S.SEEDS:
         better = "A" if key[str(s)]["A"] == "erm_r" else "B"
         v = better if s < 17 else "same"
         json.dump({"seed": s, "better": v, "why": "x"}, open(os.path.join(d, "blind", f"s{s}_verdict.json"), "w"))
-    sc = S.blind_score(d)
+    sc = S.blind_score(d, key_dir=kd)
     assert (sc["better"], sc["worse"], sc["same"]) == (10, 0, 8)
-    assert S.read(d, banked)["verdict"] == "PASS"
+    o = S.read(d, banked, key_dir=kd)
+    assert o["verdict"] == "PASS" and o["blind_key"] == key
     with open(os.path.join(d, "blind", "s7_A.md"), "a") as fh:                   # a packet changed after the key
         fh.write("x")
-    assert S.blind_score(d)["better"] is None
+    assert S.blind_score(d, key_dir=kd)["better"] is None
+
+
+def test_default_key_dir_outside_results():
+    assert os.path.commonpath([S.KEY_DIR, S.RESULTS]) != S.RESULTS
 
 
 def test_byte_mismatch_uses_fallback_or_voids(tmp_path):
     banked = _bank(tmp_path, S.SEEDS)
-    d = str(tmp_path / "res")
-    _write(d, 9, "OFF", transcript(9))                                      # differs from the banked s9 (fox reply)
+    d, kd = str(tmp_path / "res"), str(tmp_path / "key")
+    _reruns(d, banked)
+    _write(d, 19, "OFF", transcript(19))                                    # s9 matches, s19 differs (fox reply)
     for s in S.SEEDS:
         _write(d, s, "erm_r", transcript(s, "erm_r"))
-    o = S.read(d, banked)
+    assert S.byte_status(d, banked) == {9: True, 19: False}
+    o = S.read(d, banked, key_dir=kd)
     assert o["verdict"] == S.VOID and o["off_source"] == "rerun"            # fallback reruns missing
     for s in S.SEEDS:
         _write(d, s, "OFF", transcript(s))
-    o = S.read(d, banked)
+    o = S.read(d, banked, key_dir=kd)
     assert o["off_source"] == "rerun" and o["OFF"]["intact"]["fox"] == 0
 
 
@@ -232,9 +256,13 @@ def test_byte_match_ignores_only_the_date_line():
 def test_commands():
     L = S.commands()
     q = [x for x in L if x.startswith("bash /home/dant123/Projects/sim/tools/gpu_queue.sh add")]
-    assert len(q) == 1 + 18 + 6
-    assert "--seed 9 --homes" in q[0] and "--expression-mode" not in q[0]
-    assert all("memcap.sh 14 --" in x and "--shared-sleep" in x and "--model 1.5b" in x for x in q)
+    assert len(q) == 2 + 18 + 6
+    assert "--seed 9 --homes" in q[0] and "--seed 19 --homes" in q[1]
+    assert not any("--expression-mode" in x for x in q[:2])
+    assert all("memcap.sh 16 --" in x and "--shared-sleep" in x and "--model 1.5b" in x for x in q)
+    fb = [x for x in L if x.startswith("# bash /home/dant123/Projects/sim/tools/gpu_queue.sh add")]
+    assert len(fb) == 16 and not any(f"--seed {s} --homes" in x for x in fb for s in S.BYTE_SEEDS)
+    assert any("MANUAL pre-steps" in x for x in L) and any("mem_ok.sh 16" in x for x in L)
     assert sum("--expression-mode erm_r" in x for x in q) == 18
     shuf = [x for x in q if "--expression-mode shuf" in x]
     assert len(shuf) == 6 and all("--expression-shuf-from" in x and "erm_r.md.erm.json" in x for x in shuf)
