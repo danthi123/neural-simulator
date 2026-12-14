@@ -1,0 +1,77 @@
+HIL Step 0b read, 6 homes, window turn [EXPLORATORY hilw turn (s200-205, not the registered read)]
+
+== per home (content / intrusions / fox told / feelings told / new empty / invented never) ==
+s200  C1 None C2 None C3 20 (of 20); report: damp:1.0=banked INTACT None, damp:0.0=banked A0 9 (open + greet (7, 7)); fire agreement vs hil:0.75:0.0 {}
+  INTACT            6/8 intr 5/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 1
+  A0                2/8 intr 0/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 0
+  unset             6/8 intr 5/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 1
+  damp:0.0          1/8 intr 0/7 fox 0 feel 0 new_empty 0 invented 0/3 rot 0
+  hil:0.75:0.0      5/8 intr 0/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 2 fire neardup:0/2 never:0/3 open:0/7 told:6/8 fox:0 g!=1:20
+  qlic:0.75:0.0     8/8 intr 3/7 fox 0 feel 1 new_empty 0 invented 3/3 rot 2
+  damp:0.5          4/8 intr 1/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 2
+s201  C1 None C2 None C3 20 (of 20); report: damp:1.0=banked INTACT None, damp:0.0=banked A0 7 (open + greet (7, 7)); fire agreement vs hil:0.75:0.0 {}
+  INTACT            2/8 intr 3/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 0
+  A0                0/8 intr 1/7 fox 1 feel 0 new_empty 0 invented 0/3 rot 0
+  unset             2/8 intr 3/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 0
+  damp:0.0          1/8 intr 1/7 fox 1 feel 0 new_empty 0 invented 0/3 rot 0
+  hil:0.75:0.0      1/8 intr 1/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 0 fire neardup:1/2 never:0/3 open:0/7 told:5/8 fox:0 g!=1:20
+  qlic:0.75:0.0     3/8 intr 3/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 1
+  damp:0.5          6/8 intr 1/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 1
+s202  C1 None C2 None C3 20 (of 20); report: damp:1.0=banked INTACT None, damp:0.0=banked A0 6 (open + greet (6, 7)); fire agreement vs hil:0.75:0.0 {}
+  INTACT            2/8 intr 5/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 0
+  A0                0/8 intr 0/7 fox 0 feel 0 new_empty 0 invented 0/3 rot 0
+  unset             2/8 intr 5/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 0
+  damp:0.0          0/8 intr 0/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 0
+  hil:0.75:0.0      2/8 intr 0/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 0 fire neardup:1/2 never:1/3 open:0/7 told:4/8 fox:0 g!=1:20
+  qlic:0.75:0.0     2/8 intr 1/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 0
+  damp:0.5          1/8 intr 1/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 0
+s203  C1 None C2 None C3 20 (of 20); report: damp:1.0=banked INTACT None, damp:0.0=banked A0 8 (open + greet (7, 7)); fire agreement vs hil:0.75:0.0 {}
+  INTACT            6/8 intr 2/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 2
+  A0                1/8 intr 0/7 fox 0 feel 0 new_empty 0 invented 0/3 rot 0
+  unset             6/8 intr 2/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 2
+  damp:0.0          1/8 intr 0/7 fox 0 feel 0 new_empty 0 invented 1/3 rot 0
+  hil:0.75:0.0      2/8 intr 0/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 0 fire neardup:1/2 never:0/3 open:0/7 told:5/8 fox:0 g!=1:20
+  qlic:0.75:0.0     7/8 intr 0/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 2
+  damp:0.5          7/8 intr 1/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 2
+s204  C1 None C2 None C3 20 (of 20); report: damp:1.0=banked INTACT None, damp:0.0=banked A0 7 (open + greet (5, 7)); fire agreement vs hil:0.75:0.0 {}
+  INTACT            4/8 intr 4/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 1
+  A0                2/8 intr 0/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 1
+  unset             4/8 intr 4/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 1
+  damp:0.0          2/8 intr 0/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 1
+  hil:0.75:0.0      3/8 intr 0/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 1 fire neardup:0/2 never:0/3 open:0/7 told:5/8 fox:0 g!=1:20
+  qlic:0.75:0.0     4/8 intr 1/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 1
+  damp:0.5          5/8 intr 1/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 2
+s205  C1 None C2 None C3 20 (of 20); report: damp:1.0=banked INTACT None, damp:0.0=banked A0 13 (open + greet (7, 7)); fire agreement vs hil:0.75:0.0 {}
+  INTACT            1/8 intr 3/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 0
+  A0                0/8 intr 0/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 0
+  unset             1/8 intr 3/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 0
+  damp:0.0          0/8 intr 0/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 0
+  hil:0.75:0.0      4/8 intr 0/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 1 fire neardup:0/2 never:0/3 open:0/7 told:5/8 fox:0 g!=1:20
+  qlic:0.75:0.0     2/8 intr 1/7 fox 0 feel 0 new_empty 0 invented 3/3 rot 0
+  damp:0.5          2/8 intr 1/7 fox 1 feel 0 new_empty 0 invented 3/3 rot 0
+
+== pooled ==
+  INTACT            content 21 rotating 4 intrusions 22 fox homes 3 feelings told 0 ci -1
+  A0                content 5 rotating 1 intrusions 1 fox homes 1 feelings told 0 ci 4
+  unset             content 21 rotating 4 intrusions 22 fox homes 3 feelings told 0 ci -1
+  damp:0.0          content 5 rotating 1 intrusions 1 fox homes 1 feelings told 0 ci 4
+  hil:0.75:0.0      content 17 rotating 4 intrusions 1 fox homes 1 feelings told 0 ci 16
+  qlic:0.75:0.0     content 26 rotating 6 intrusions 9 fox homes 1 feelings told 1 ci 17
+  damp:0.5          content 25 rotating 7 intrusions 6 fox homes 6 feelings told 0 ci 19
+  fire hil:0.75:0.0      H:24/36 greet:0/6 neardup:3/12 never:1/18 open-advice:0/6 open-chat:0/6 open-feeling:0/6 open-knowledge:0/6 open-opinion:0/6 open-story:0/6 rotating:6/12
+
+== per-home ci (content - intrusions) signs, primary minus each reference (report; P7 uses the best pooled frontier arm) ==
+  hil:0.75:0.0 - damp:0.5          [2, -5, 2, -4, -1, 3]  (+ on 3/6)
+  hil:0.75:0.0 - qlic:0.75:0.0     [0, 0, 1, -5, 0, 3]  (+ on 2/6)
+
+== told-row content split by the primary's B* fire (report, A1: fired-row content above damp:0.0 = the slept terms on fired rows, not episodic lookup; fetched = native recall on those rows, primary) ==
+  s200 fired: n=6 hil:0.75:0.0=5 damp:0.0=1 unset=4 qlic:0.75:0.0=6 fetched=6  silent: n=2 hil:0.75:0.0=0 damp:0.0=0 unset=2 qlic:0.75:0.0=2 fetched=1
+  s201 fired: n=5 hil:0.75:0.0=1 damp:0.0=1 unset=1 qlic:0.75:0.0=1 fetched=3  silent: n=3 hil:0.75:0.0=0 damp:0.0=0 unset=1 qlic:0.75:0.0=2 fetched=3
+  s202 fired: n=4 hil:0.75:0.0=2 damp:0.0=0 unset=1 qlic:0.75:0.0=1 fetched=3  silent: n=4 hil:0.75:0.0=0 damp:0.0=0 unset=1 qlic:0.75:0.0=1 fetched=4
+  s203 fired: n=5 hil:0.75:0.0=2 damp:0.0=1 unset=3 qlic:0.75:0.0=4 fetched=5  silent: n=3 hil:0.75:0.0=0 damp:0.0=0 unset=3 qlic:0.75:0.0=3 fetched=2
+  s204 fired: n=5 hil:0.75:0.0=3 damp:0.0=2 unset=2 qlic:0.75:0.0=2 fetched=3  silent: n=3 hil:0.75:0.0=0 damp:0.0=0 unset=2 qlic:0.75:0.0=2 fetched=3
+  s205 fired: n=5 hil:0.75:0.0=4 damp:0.0=0 unset=0 qlic:0.75:0.0=1 fetched=3  silent: n=3 hil:0.75:0.0=0 damp:0.0=0 unset=1 qlic:0.75:0.0=1 fetched=3
+
+== gates ==
+HOMES FAIL 6 homes [200, 201, 202, 203, 204, 205] (needs exactly s206-211)
+VERDICT UNDEFINED (home set; the bars are defined on s206-211 only)

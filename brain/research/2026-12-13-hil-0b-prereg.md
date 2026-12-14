@@ -92,3 +92,11 @@ HIL CLOSED; blurting levers 17.
 intrusions 1: large headroom for a selector that finds told questions. On the SAME fired rows HIL answers fewer than
 qlic (e.g. s208 2/6 vs 6/6): turns spoken at g = 0 change the carried state for the next turn (carry-over again, as in
 SWITCH 12-04). Any per-turn licence on this substrate needs the state carried across a g = 0 turn to stay equivalent.
+
+## Exploratory addendum (12-14, s200-205, W 3090, `results/hilw_explore/READ_turn.txt`, `READ_reply.txt`; NOT registered)
+Question: does the fired-row content loss come from carry-over? `Brain(expression_window="reply")` (heard turn read at
+full gain, gain only on the reply; commit 7eabc3091). Answer: no. Reply window is worse: hil ci 11 vs 16 (turn), qlic 14
+vs 17. On these homes hil does NOT lose on fired told rows (17 vs qlic 15); the whole gap is the 18 told rows where B*
+does not fire (hil 0 vs qlic 11, unset 10). Corrected reading of the 12-14 post-hoc: the binding limit is the hippocampal
+recognition coverage of told questions (B* 30/48 here, 33/48 on s206-211), not carry-over. A licence needs a selector
+that covers told questions as well as "?" does while staying off uncued turns as B* does.
