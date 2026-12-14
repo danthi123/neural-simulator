@@ -519,8 +519,11 @@ class Brain:
         generator. "hil:<g_fire>:<g_nofire>" (HIL, hippocampal-index licensing; 2026-12-13-hil-0b-prereg.md): g = g_fire
         when B* (the recollection path's call and size bar, brain/recollection.py) fires on the heard question, else
         g_nofire; no dream read, no calibration; "hilshuf:..." applies the same gains to expression_shuf_from (the hil
-        arm's fire flags of the same conversation) permuted by the shuf generator, B* still read and logged.
-        info["erm"] = {R, E, S, g, ...} per spoken turn (hil: + fire, j, rho; hilshuf: + fire_shuf). With
+        arm's fire flags of the same conversation) permuted by the shuf generator, B* still read and logged;
+        "hilfix:..." applies the same gains to licence flags given verbatim (expression_shuf_from, one per heard turn; no
+        B* read: the 0b licence controls). hil / hilshuf / hilfix raise with abstain on (B* is read on every heard
+        question; the recollection path reads it only when known).
+        info["erm"] = {R, E, S, g, ...} per spoken turn (hil: + fire, j, rho; hilshuf: + fire_shuf; hilfix: fire_fix). With
         recollection_boundary="selfmon" or sleep_route it raises, and a turn raises on a cortex with a CDS deposit or a source tag (terms the gain does not scale).
         brain/research/2026-12-11-next-arc-design-round.md section 6; 2026-12-13-erm-r-plumbing-0b-prereg.md. Not saved.
         sleep_basin_homeostasis: (switch, default OFF = None: brain/basin_meter.py is never imported, Brain.sleep
@@ -546,14 +549,18 @@ class Brain:
                 raise ValueError("expression_mode with sleep_route: the CDS deposit path (A_d B_d) is not scaled by the "
                                  "gain, so part of the slept store would stay open")
             if (self._erm_kind in _erm.SHUF_KINDS) != (expression_shuf_from is not None):
-                raise ValueError("expression_shuf_from (the erm_r gains, or for hilshuf the hil fire flags, of the same "
-                                 "conversation) is given with expression_mode='shuf' or 'hilshuf:...' and only then")
+                raise ValueError("expression_shuf_from (the erm_r gains, or for hilshuf / hilfix the licence flags, of the "
+                                 "same conversation) is given with expression_mode='shuf', 'hilshuf:...' or 'hilfix:...' "
+                                 "and only then")
+            if self._erm_kind in _erm.HIL_KINDS and abstain:
+                raise ValueError("expression_mode hil / hilshuf / hilfix with abstain: the recollection path reads B* only "
+                                 "on known turns, HIL on every heard question (2026-12-13-hil-0b-prereg.md A1)")
             self._erm_shuf_src = None if expression_shuf_from is None else [float(x) for x in expression_shuf_from]
             self._erm_shuf = None
             self._erm_turn = 0
             self._hil_bar = None   # hil / hilshuf: B*'s size bar (recollection.BAR_BY_SIZE), set with the cortex
         elif expression_shuf_from is not None:
-            raise ValueError("expression_shuf_from needs expression_mode='shuf' or 'hilshuf:...'")
+            raise ValueError("expression_shuf_from needs expression_mode='shuf', 'hilshuf:...' or 'hilfix:...'")
         self._key_arg = key
         if use_gate not in (None, "raw_win"):
             raise ValueError(f"use_gate must be None or 'raw_win', not {use_gate!r}")
@@ -757,6 +764,7 @@ class Brain:
                 if self.recollection_boundary in ("owner", "selfmon"):   # no fitted owner probe for this cortex = an error
                     recollection.owner_check(self.raw_cortex)
             if expression_mode is not None and self._erm_kind in ("hil", "hilshuf"):   # B*'s size bar; no row = an error
+                #                                                     (hilfix reads no B*: its flags are given)
                 from brain import recollection
                 size = model_size(self.cortex_model) if self.cortex_model else None
                 if size not in recollection.BAR_BY_SIZE:
@@ -1033,6 +1041,15 @@ class Brain:
             rec["g"] = self._erm_const
             return rec
         if kind in E.HIL_KINDS:   # hippocampal-index licensing: B* on the heard turn sets g (no dream read)
+            if kind == "hilfix":   # 0b licence control: the given flag of this turn, verbatim; no B* read
+                if self._erm_turn >= len(self._erm_shuf_src):
+                    raise RuntimeError(f"expression_mode={self.expression_mode!r}: turn {self._erm_turn + 1} but "
+                                       f"expression_shuf_from holds {len(self._erm_shuf_src)} licence flags")
+                lic = bool(self._erm_shuf_src[self._erm_turn])
+                rec.update({"fire": None, "j": None, "rho": None, "bstar": "not read", "fire_fix": lic})
+                rec["g"] = E.hil_gain(self._erm_const, lic)
+                self._erm_turn += 1
+                return rec
             rec.update(self._hil_read(text))
             lic = rec["fire"]
             if kind == "hilshuf":

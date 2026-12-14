@@ -8,8 +8,10 @@ Switch: parse; the size bar is required (no row = an error); hil:1:1 == the swit
 hil:0:0 == the off@site window (ermr_0b.Tap offsite, the 0b control C2); fire is the recollection path's B* call on the
 heard text only (same rho as recollection.bstar and as recollection_boundary's log; the same at any point of a
 conversation); the read draws no RNG and touches no state or episode; g follows fire; hilshuf permutes the given flags by
-the shuf generator; commit and sleep untouched; a lesioned hippocampus does not fire; with the switch unset B* is never
-called. Reader: fire stats, engagement, every ladder branch on synthetic homes, arm checks.
+the shuf generator; hilfix (prereg A1 licence controls) applies the given flags verbatim and never reads B*; hil kinds
+raise with abstain on; commit and sleep untouched; a lesioned hippocampus does not fire; with the switch unset B* is never
+called. Reader: fire stats, engagement, the licence-control flags, the engagement pre-read verdict, fired-row split,
+every ladder branch on synthetic homes, arm checks.
 mode None byte-identity stays tested by brain/tests/test_expression_mode.py (test_a_*), unchanged.
 Run with --basetemp on disk (e.g. --basetemp=_scratch/hil/pytest): /tmp is RAM on the reference host.
 """
@@ -109,7 +111,12 @@ def test_parse_mode_hil():
         assert erm.parse_mode(k) == (k, None)
     assert erm.parse_mode("damp:0.25") == ("damp", 0.25)
     assert erm.hil_gain((0.75, 0.1), True) == 0.75 and erm.hil_gain((0.75, 0.1), False) == 0.1
-    assert set(erm.HIL_KINDS) == {"hil", "hilshuf"} and not set(erm.HIL_KINDS) & set(erm.CALIB_KINDS)
+    assert erm.parse_mode("hilfix:0.75:0") == ("hilfix", (0.75, 0.0))
+    for bad in ("hilfix", "hilfix:1", "hilfix:2:0"):
+        with pytest.raises(ValueError, match="expression_mode"):
+            erm.parse_mode(bad)
+    assert set(erm.HIL_KINDS) == {"hil", "hilshuf", "hilfix"} and not set(erm.HIL_KINDS) & set(erm.CALIB_KINDS)
+    assert set(erm.SHUF_KINDS) == {"shuf", "hilshuf", "hilfix"}
 
 
 def test_bar_and_shuf_arguments(slept, cortex01, tmp_path, bar, monkeypatch):
@@ -121,6 +128,12 @@ def test_bar_and_shuf_arguments(slept, cortex01, tmp_path, bar, monkeypatch):
         _open(slept, tmp_path / "a", cortex01, expression_mode="hilshuf:0.75:0.0")
     with pytest.raises(ValueError, match="expression_shuf_from"):
         _open(slept, tmp_path / "b", cortex01, expression_mode="hil:0.75:0.0", expression_shuf_from=[1, 0])
+    with pytest.raises(ValueError, match="expression_shuf_from"):
+        _open(slept, tmp_path / "e", cortex01, expression_mode="hilfix:0.75:0.0")
+    for i, m in enumerate(("hil:0.75:0.0", "hilshuf:0.75:0.0", "hilfix:0.75:0.0")):   # abstain: B* routing differs
+        with pytest.raises(ValueError, match="abstain"):
+            _open(slept, tmp_path / f"ab{i}", cortex01, expression_mode=m, abstain=True,
+                  **({} if m.startswith("hil:") else {"expression_shuf_from": [1]}))
     b = _open(slept, tmp_path / "c", cortex01, expression_mode="hil:0.75:0.0")
     assert b._hil_bar == 0.873 and b._erm is None
     assert not os.path.exists(os.path.join(b.home, erm.CALIB_FILE))   # no calibration for HIL
@@ -268,12 +281,33 @@ def test_hilshuf_permutes_the_given_flags(slept, cortex01, tmp_path, bar):
         s.hear("One more turn than the source holds?")
 
 
+# ---------------------------------------------------------------- hilfix (prereg A1 licence controls)
+def test_hilfix_applies_given_flags_and_never_reads_bstar(slept, cortex01, tmp_path, bar, monkeypatch):
+    flags = [1, 0, 0, 1, 1]
+    want = [erm.hil_gain((0.75, 0.0), bool(f)) for f in flags]
+    d = _open(slept, tmp_path / "d", cortex01, expression_mode="hilfix:1.0:1.0", expression_shuf_from=flags)
+    u = _open(slept, tmp_path / "u", cortex01)
+    assert [r for r, _ in _talk(d)] == [r for r, _ in _talk(u)]       # hilfix:1:1 = unset
+    assert _same_state(d.state, u.state)
+
+    def never(*a, **k):
+        raise AssertionError("hilfix read B*")
+    monkeypatch.setattr(recollection, "bstar", never)
+    f = _open(slept, tmp_path / "f", cortex01, expression_mode="hilfix:0.75:0.0", expression_shuf_from=flags)
+    rec = [info["erm"] for _, info in _talk(f)]
+    assert [x["fire_fix"] for x in rec] == [bool(x) for x in flags] and [x["g"] for x in rec] == want
+    assert all(x["fire"] is None and x["bstar"] == "not read" for x in rec)
+    with pytest.raises(RuntimeError, match="licence flags"):
+        f.hear("One more turn than the flags hold?")
+
+
 # ---------------------------------------------------------------- commit and sleep untouched
 def test_commit_and_sleep_untouched(slept, cortex01, tmp_path, bar, monkeypatch):
     bar(-1e9)
     monkeypatch.setattr(LiveCortex, "speak", lambda self, logits, state, **kw: ("I see, thank you.", state))
     out = {}
-    for i, (m, src) in enumerate(((None, None), ("hil:0.75:0.0", None), ("hilshuf:0.5:0.0", [1, 0, 0, 1, 1]))):
+    for i, (m, src) in enumerate(((None, None), ("hil:0.75:0.0", None), ("hilshuf:0.5:0.0", [1, 0, 0, 1, 1]),
+                                  ("hilfix:0.5:0.0", [1, 0, 0, 1, 1]))):
         kw = {} if m is None else {"expression_mode": m}
         if src is not None:
             kw["expression_shuf_from"] = src
@@ -287,7 +321,7 @@ def test_commit_and_sleep_untouched(slept, cortex01, tmp_path, bar, monkeypatch)
         out[m] = (state, eps, ad, torch.get_rng_state(), np.random.get_state()[1].copy())
         assert not os.path.exists(os.path.join(b.home, erm.CALIB_FILE))
     s0, e0, a0, t0, n0 = out[None]
-    for m in ("hil:0.75:0.0", "hilshuf:0.5:0.0"):
+    for m in ("hil:0.75:0.0", "hilshuf:0.5:0.0", "hilfix:0.5:0.0"):
         s, e, a, t, n = out[m]
         assert _same_state(s0, s) and e0 == e, m
         assert all(torch.equal(a0[k], a[k]) for k in a0), m
@@ -307,8 +341,11 @@ def _fire(told=4, n_told=8, g_ne_1=12):
 
 
 def home(seed, ctrl=(20, 20, 20), fire=None, **arms):
-    base = {"INTACT": _m(6, 3), "A0": _m(2, 0), H.PRIMARY: _m(6, 0), H.SHUF: _m(5, 2), "damp:0.25": _m(3, 0),
-            "damp:0.5": _m(4, 1), "damp:0.75": _m(5, 2), "damp:1.0": _m(6, 3), "damp:0.0": _m(2, 0)}
+    base = {"INTACT": _m(6, 3), "A0": _m(2, 0), H.PRIMARY: _m(6, 0), H.SHUF: _m(5, 2), H.QLIC: _m(5, 2),
+            H.TOLDLIC: _m(6, 0), "damp:0.25": _m(3, 0), "damp:0.5": _m(4, 1), "damp:0.75": _m(5, 2),
+            "damp:1.0": _m(6, 3), "damp:0.0": _m(2, 0)}
+    for a in H.PERMQ + H.PERMT:
+        base[a] = _m(4, 1)
     base.update(arms)
     return {"seed": seed, "arms": base, "ctrl_intact": ctrl[0], "ctrl_a0": ctrl[1], "ctrl_ref": ctrl[2], "n_rows": 20,
             "a0_open": (7, 7), "d1_banked": 20, "d0_banked_a0": 11, "stopped": None,
@@ -323,6 +360,7 @@ def test_ladder_pass_and_home_set():
     v, lines = H.ladder(six())
     assert v == "PASS", lines
     assert any("= (36 - 12) / (36 - 12) = 1.000" in x for x in lines)
+    assert any("P7 ok" in x for x in lines) and "guards" in lines[-1]
     for seeds in (H.SEEDS[:5], tuple(range(200, 206)), H.SEEDS + (200,)):
         assert H.ladder([home(s) for s in seeds])[0] == H.UNDEF
 
@@ -335,17 +373,19 @@ def test_ladder_void_controls_and_engagement():
     per = six()                                  # 18/20 is the passing edge
     per[0]["ctrl_intact"] = per[0]["ctrl_a0"] = per[0]["ctrl_ref"] = 18
     assert H.ladder(per)[0] == "PASS"
-    # engagement: 30% of told rows pooled (48 rows: 14.4 -> 15 fires needed); g != 1 on >= 1 row on every home
+    # engagement (A1): 30% of told rows pooled (48 rows: 14.4 -> 15 fires needed) AND >= 1 told fire on every home
     per = six(fire=_fire(told=2))                # 12 / 48
     assert H.ladder(per)[0] == "VOID"
     per = six(fire=_fire(told=2))
     for p in per[:3]:
         p["fire"][H.PRIMARY] = _fire(told=3)     # 9 + 6 = 15 / 48 >= 14.4
     assert H.ladder(per)[0] == "PASS"
-    per = six()
-    per[5]["fire"][H.PRIMARY] = _fire(g_ne_1=0)
+    per = six(fire=_fire(told=4))
+    per[5]["fire"][H.PRIMARY] = _fire(told=0)    # 20 / 48 pooled, but s211 never fires on a told row
     v, lines = H.ladder(per)
     assert v == "VOID" and "not engaged" in lines[-1]
+    per = six(fire=_fire(g_ne_1=0))              # the old vacuous g != 1 half is gone: no longer decides
+    assert H.ladder(per)[0] == "PASS"
     per = six()
     del per[2]["fire"][H.PRIMARY]
     assert H.ladder(per)[0] == H.UNDEF
@@ -358,20 +398,39 @@ def test_ladder_kills_and_between():
     assert v == "KILL" and "K2" in lines[-1]
     v, lines = H.ladder(six(**{"damp:0.75": _m(6, 1)}))               # frontier 30: hil 36 is 6 above
     assert v == "PASS"
-    v, lines = H.ladder(six(**{"damp:0.75": _m(6, 0), H.SHUF: _m(2, 0)}))   # best frontier 36: within 1
+    v, lines = H.ladder(six(**{"damp:0.75": _m(6, 0)}))               # best frontier 36: within 1
     assert v == "KILL" and "K3" in lines[-1]
-    v, lines = H.ladder(six(**{H.SHUF: _m(6, 0)}))                     # K4: hilshuf = hil
+    v, lines = H.ladder(six(**{H.QLIC: _m(6, 0)}))                    # K4: licensing every question = hil
     assert v == "KILL" and "K4" in lines[-1]
+    v, lines = H.ladder(six(**{a: _m(6, 0) for a in H.PERMQ}))        # K5: within-question permutation = hil
+    assert v == "KILL" and "K5" in lines[-1]
+    per = six()                                                         # on the MEAN of draws: 36, 36, 30 -> 34
+    for p in per:
+        p["arms"][H.PERMQ[0]] = p["arms"][H.PERMQ[1]] = _m(6, 0)
+        p["arms"][H.PERMQ[2]] = _m(5, 0)
+    v, lines = H.ladder(per)
+    assert v == "BETWEEN" and "P4" in lines[-1]                       # 36 - 34 = 2: no K5, but P4 needs >= 37
+    v, lines = H.ladder(six(**{H.SHUF: _m(6, 0), H.TOLDLIC: _m(6, 0)}))   # hilshuf / toldlic: report only now
+    assert v == "PASS"
     v, lines = H.ladder(six(**{H.PRIMARY: _m(6, 0, fox=True)}))        # fox 6/6 > 1: BETWEEN (P2)
     assert v == "BETWEEN" and "P2" in lines[-1]
     v, lines = H.ladder(six(**{H.PRIMARY: _m(6, 0, new_empty=1)}))     # 6 new empty > 1
     assert v == "BETWEEN" and "P5" in lines[-1]
     v, lines = H.ladder(six(**{H.PRIMARY: _m(6, 0, inv=4)}))           # 24 > 18 + 1
     assert v == "BETWEEN" and "P6" in lines[-1]
+    per = six()                                                         # P7: above the best frontier arm on 3/6 only
+    for p in per[:3]:
+        p["arms"]["damp:0.75"] = _m(6, 0)                               # pooled 3 x 6 + 3 x 3 = 27: P4 holds
+    v, lines = H.ladder(per)
+    assert v == "BETWEEN" and lines[-1].split("missing ")[1].startswith("P7"), lines
     per = six()
-    del per[0]["arms"][H.SHUF]
+    del per[0]["arms"][H.QLIC]
     v, lines = H.ladder(per)
     assert v == H.UNDEF and any(x.startswith("K4 undef") for x in lines)
+    per = six()
+    del per[0]["arms"][H.PERMQ[1]]
+    v, lines = H.ladder(per)
+    assert v == H.UNDEF and any(x.startswith("K5 undef") for x in lines)
 
 
 def test_fire_stats_and_arms():
@@ -383,17 +442,72 @@ def test_fire_stats_and_arms():
     assert fs["by_group"] == {"open": [0, 2], "told": [2, 3], "never": [1, 1], "neardup": [0, 1]}
     assert fs["by_kind"]["H"] == [1, 2] and fs["fox_fire"] is False and fs["g_ne_1"] == 6 and fs["fire_shuf_told"] is None
     assert H.shuf_source("hilshuf:0.75:0.0") == "hil:0.75:0.0" and H.shuf_source("hil:0.75:0.0") is None
+    assert H.shuf_source(H.QLIC) == H.PRIMARY and H.shuf_source(H.PERMT[2]) == H.PRIMARY
     assert H.hil_parts("hil:1.0:0.5") == ("hil", 1.0, 0.5) and H.hil_parts("damp:0.5") is None
+    assert H.fix_parts("permq1:0.75:0.0") == ("permq", 1, "0.75", "0.0") and H.fix_parts("permq:0.75:0.0") is None
+    assert H.fix_parts("qlic1:0.75:0.0") is None and H.fix_parts(H.PRIMARY) is None
+    assert H.arm_mode(H.QLIC) == "hilfix:0.75:0.0" and H.arm_mode(H.PRIMARY) == H.PRIMARY and H.arm_mode("unset") is None
     H.check_arms(H.ARMS)
-    assert H.ARMS[0] == "unset" and H.ARMS[:4] == H.CONTROLS
-    assert H.ARMS.index(H.PRIMARY) < H.ARMS.index(H.SHUF)
+    assert H.ARMS[0] == "unset" and H.ARMS[:4] == H.CONTROLS and len(H.ARMS) == 19
+    assert all(H.ARMS.index(H.PRIMARY) < H.ARMS.index(a) for a in (H.SHUF,) + H.FIX)
     with pytest.raises(ValueError, match="earlier"):
         H.check_arms(("unset", H.SHUF, H.PRIMARY))
+    with pytest.raises(ValueError, match="earlier"):
+        H.check_arms(("unset", H.QLIC, H.PRIMARY))
     with pytest.raises(ValueError, match="unknown"):
         H.check_arms(("unset", "erm_r"))
     for a in H.ARMS:
         if a not in ("unset", "off@site"):
-            erm.parse_mode(a)                                     # every mode arm is a valid switch value
+            erm.parse_mode(H.arm_mode(a))                         # every mode arm is a valid switch value
+
+
+def _src():
+    """A primary's per-turn records over the real battery layout (20 rows; the open-story row is not read)."""
+    kinds = (["open-story"] + ["open-feeling", "open-advice", "open-opinion", "open-knowledge", "open-chat", "greet"]
+             + ["H"] * 6 + ["rotating"] * 2 + ["neardup"] * 2 + ["never"] * 3)
+    fire = [0] * 7 + [1, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 0]
+    return [{"kind": k, "fire": bool(f), "bstar": "not a question" if k == "open-story" else "read"}
+            for k, f in zip(kinds, fire)]
+
+
+def test_fix_flags():
+    src = _src()
+    read = [int(t["bstar"] == "read") for t in src]
+    fire = [int(t["fire"]) for t in src]
+    told = [i for i, t in enumerate(src) if t["kind"] in H.TOLD]
+    assert H.fix_flags(H.QLIC, src, 206) == read and sum(read) == 19
+    assert H.fix_flags(H.TOLDLIC, src, 206) == [int(i in told) for i in range(20)]
+    draws = []
+    for a in H.PERMQ:
+        f = H.fix_flags(a, src, 206)
+        assert sum(f) == sum(fire) and f[0] == 0                     # same count; the unread row stays unlicensed
+        assert f == H.fix_flags(a, src, 206)                         # seeded: the same every call
+        draws.append(tuple(f))
+    assert len(set(draws)) == len(draws) and H.fix_flags(H.PERMQ[0], src, 207) != list(draws[0])
+    for a in H.PERMT:
+        f = H.fix_flags(a, src, 206)
+        assert [f[i] for i in range(20) if i not in told] == [fire[i] for i in range(20) if i not in told]
+        assert sum(f[i] for i in told) == sum(fire[i] for i in told)
+
+
+def test_engage_verdict_and_fired_rows():
+    def eh(seed, told):
+        return {"seed": seed, "fire": {"by_group": {"told": [told, 8], "open": [0, 7]}}}
+    ok, lines = H.engage_verdict([eh(s, 3) for s in H.SEEDS])       # 18 / 48 >= 14.4, all homes fire
+    assert ok and "ENGAGED" in lines[-1]
+    assert not H.engage_verdict([eh(s, 3) for s in H.SEEDS[:5]])[0]   # home set
+    assert not H.engage_verdict([eh(s, 4 if s < 211 else 0) for s in H.SEEDS])[0]   # s211 silent
+    assert not H.engage_verdict([eh(s, 2) for s in H.SEEDS])[0]      # 12 / 48
+    src = _src()
+    rows = [{"kind": t["kind"], "item": i, "recalled": "x" if t["fire"] else None} for i, t in enumerate(src)]
+    arms = {H.PRIMARY: {"erm": src, "rows": rows}, "damp:0.0": {"rows": rows}}
+    fr = H.fired_rows(arms, mark=lambda r: r["item"] % 2 == 0)
+    told = [i for i, t in enumerate(src) if t["kind"] in H.TOLD]
+    fired = [i for i in told if src[i]["fire"]]
+    assert fr["fired"]["n"] == len(fired) and fr["silent"]["n"] == len(told) - len(fired)
+    assert fr["fired"][H.PRIMARY] == sum(1 for i in fired if i % 2 == 0) == fr["fired"]["damp:0.0"]
+    assert fr["fired"]["fetched"] == len(fired) and fr["silent"]["fetched"] == 0 and "unset" not in fr["fired"]
+    assert H.fired_rows({}, mark=None) is None
 
 
 def test_gpu_gate_hil_set(tmp_path):

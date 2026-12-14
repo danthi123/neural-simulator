@@ -26,6 +26,9 @@ Gain per mode (CDFs over the length-matched dreams, F(x) = share of the sample <
          does not fire), else g_nofire. No dream read, no calibration.
   hilshuf:<g_fire>:<g_nofire>  the same gains with the home's fire flags (expression_shuf_from, the hil arm's per-turn
          flags given by the harness) permuted by the shuf generator; B* is still read and logged (fire_read)
+  hilfix:<g_fire>:<g_nofire>  the same gains on licence flags given verbatim by the harness (expression_shuf_from, one per
+         heard turn, no permutation, B* NOT read): the HIL 0b licence controls (every question, told rows only,
+         within-class permutations of the hil flags; brain/experiments/hil_0b.py, prereg Amendment A1)
 Length rule (declared): a turn longer than L_max (the largest L with >= MIN_DREAMS usable dreams) uses the CDF at L_max
 (R grows with L, so g errs toward open = today's behaviour); a turn at L <= L_max whose own L has < MIN_DREAMS usable
 dreams uses the nearest shorter L that has them (else L_max). No calibrated L at all: g = 1.0 (open), flagged.
@@ -43,8 +46,9 @@ MIN_DREAMS = 64          # == erm_s0.MIN_DREAMS (test checks)
 ARMS = ("erm", "erm_r", "erm_e")
 CALIB_KINDS = ("erm", "erm_r", "erm_e", "shuf")   # modes that read R (and E) against the dream CDFs
 SHUF_OFFSET = 15485863   # prime; the shuf permutation seed = sleep_seed + SHUF_OFFSET + sleeps
-HIL_KINDS = ("hil", "hilshuf")   # B*-licensed gains (no calibration); hilshuf permutes the given fire flags
-SHUF_KINDS = ("shuf", "hilshuf")  # the modes that take expression_shuf_from
+HIL_KINDS = ("hil", "hilshuf", "hilfix")   # licensed gains (no calibration); hilshuf permutes the given fire flags,
+#                                            hilfix applies given licence flags verbatim (no B* read)
+SHUF_KINDS = ("shuf", "hilshuf", "hilfix")  # the modes that take expression_shuf_from
 
 
 # ================================================================ the switch value
@@ -59,7 +63,7 @@ def _unit(x: str):
 
 def parse_mode(mode) -> tuple:
     """(kind, constant): None -> (None, None); "erm" | "erm_r" | "erm_e" | "shuf" -> (kind, None);
-    "damp:<g>" with 0 <= g <= 1 -> ("damp", g); "hil:<g_fire>:<g_nofire>" | "hilshuf:<g_fire>:<g_nofire>" (each in
+    "damp:<g>" with 0 <= g <= 1 -> ("damp", g); "hil" | "hilshuf" | "hilfix" + ":<g_fire>:<g_nofire>" (each in
     [0, 1]) -> (kind, (g_fire, g_nofire)). Anything else raises ValueError."""
     if mode is None:
         return None, None
@@ -76,7 +80,8 @@ def parse_mode(mode) -> tuple:
             if gf is not None and gn is not None:
                 return kind, (gf, gn)
     raise ValueError(f"expression_mode: None, 'erm', 'erm_r', 'erm_e', 'damp:<g>' (0 <= g <= 1), 'shuf', "
-                     f"'hil:<g_fire>:<g_nofire>' or 'hilshuf:<g_fire>:<g_nofire>', not {mode!r}")
+                     f"'hil:<g_fire>:<g_nofire>', 'hilshuf:<g_fire>:<g_nofire>' or 'hilfix:<g_fire>:<g_nofire>', "
+                     f"not {mode!r}")
 
 
 def hil_gain(consts: tuple, fire: bool) -> float:

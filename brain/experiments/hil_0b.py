@@ -11,34 +11,51 @@ fox told name, life.mark_item content, new empty, invented never) and the same A
 no dreams, so no C4 and no erm_calib.pt).
 
 Arms (in this order; the FIRST Brain of the process is the unset arm, prereg): unset, damp:1.0, damp:0.0, off@site
-(controls C1-C3, >= 18/20 rows each), hil:0.75:0.0 (primary), hilshuf:0.75:0.0 (the primary's own per-turn fire flags
-of this home permuted by the Brain's shuf generator), hil:1.0:0.0 and hil:1.0:0.5 (report only), damp:0.25 / 0.5 /
-0.75 (the dose frontier). Each hil / hilshuf turn records info["erm"] = {fire, j, rho, g, ...} (hilshuf: + fire_shuf).
+(controls C1-C3, >= 18/20 rows each), hil:0.75:0.0 (primary), hilshuf:0.75:0.0 (report since A1: the primary's flags
+permuted across ALL turns by the Brain's shuf generator), the licence controls of prereg Amendment A1, each run as
+Brain(expression_mode="hilfix:0.75:0.0") on flags built here from the primary's own per-turn records (fix_flags):
+qlic (every row B* was read on = every question), permq0-2 (the primary's fire flags permuted among those question rows,
+3 seeded draws), toldlic and permt0-2 (report: every told row; flags permuted among the told rows only); then
+hil:1.0:0.0 and hil:1.0:0.5 (report only), damp:0.25 / 0.5 / 0.75 (the dose frontier). 19 arms. Each hil / hilshuf
+turn records info["erm"] = {fire, j, rho, g, ...} (hilshuf: + fire_shuf; hilfix: fire_fix, no B* read).
 
-Reader (`read`): the prereg ladder. Home set exactly s206-s211 (6-home margins), else UNDEFINED. VOID if any home's
-controls fail or the primary is not ENGAGED (B* fires on >= 30% of told rows pooled, told = H + rotating; and the
-primary's g differs from 1 on >= 1 row of every home). Then KILL on any bar whose inputs are defined -> UNDEFINED ->
-PASS (all) -> KILL (any) -> BETWEEN (report). Bars: as erm_r 0b with erm_r -> hil:0.75:0.0, shuf -> hilshuf:0.75:0.0,
-frontier = damp:0.25 / 0.5 / 0.75 (no lift arm). INTACT and A0 (K, intrusions, invented) are the banked rr rows.
-Reports: fire rate by kind per hil arm (told H / rotating, open + greet, the fox story row, neardup, never), fire
-agreement across hil arms (B* is read on each arm's own Brain: ~1e-3 TF32 noise after the first Brain can flip a rho
-at the bar), the report-only arms' counts.
+Reader (`read`): the prereg ladder (with A1). Home set exactly s206-s211, else UNDEFINED. VOID if any home's controls
+fail or the primary is not ENGAGED (B* fires on >= 30% of told rows pooled, told = H + rotating, AND on >= 1 told row
+of every home). Then KILL on any bar whose inputs are defined -> UNDEFINED -> PASS (all) -> KILL (any) -> BETWEEN.
+KILL: K1 intrusions > 0.60 x INTACT, K2 K < 0.75, K3 within 1 of the best frontier point, K4 within 1 of qlic, K5
+within 1 of the permq mean. PASS: guards P1 P2 P5 P6 (met by construction: non-firing rows run at g 0 = A0) and the
+evidence P3 K >= 0.88, P4 ci >= best frontier, qlic and permq mean + 3 each, P7 ci above the best frontier arm on
+>= 4/6 homes. INTACT and A0 (K, intrusions, invented) are the banked rr rows.
+Reports: fire rate by kind per hil arm, fire agreement across hil arms (~1e-3 TF32 noise after the first Brain can
+flip a rho at the bar), per-home ci differences vs every reference, told-row content split by the primary's fire
+(primary / damp:0.0 / damp:0.75 / unset / qlic, native recall fetch), the report-only arms' counts.
+`engage` (A1): a GPU-saving pre-read of B* on the battery texts of all six homes against the store before the battery
+(no replies); the home jobs refuse to run (--require-engaged) unless it is ENGAGED on the registered bars. The
+registered engagement is still read on the primary's own run.
 
 CPU plumbing smoke (12-14, 0.1B, the 2-day dev life s7 of the erm_r smoke, scratch-only B* bar 0.3; NOT a read;
-_scratch/hil/smoke_hil0b.log): all 11 arms ran, 717 s CPU; C1-C3 20/20; fire agreement across the 4 hil arms 20/20;
-hilshuf applied the primary's flags permuted; the open-story row (no "?") never fires (g 0).
+_scratch/hil/smoke_hil0b_a1.log): all 19 arms + engage ran, 972 s CPU; C1-C3 20/20; fire agreement across the hil arms
+20/20; every licence control applied exactly its fix_flags; the engage pre-read's fires equal the run's 20/20; the
+open-story row (no "?") never fires (g 0). (At bar 0.3 nearly every question fires, so the permutations are trivial
+there; their construction is tested in test_hil.test_fix_flags.)
 
-GPU estimate per home (3090, 1.5B): 11 arms x (home copy + 20-row battery ~15 s + per-reply lift 2 passes) ~5 min;
-B* on the 4 hil arms: <= 13 questions x K=8 candidates x (12-token greedy + 12-token teacher-forced) ~ 2.5k forwards
-per arm, ~1 min each; model load 0.5 min. About 10 GPU-min per home, ~60 GPU-min for s206-211 serial; the identity
-checks (ermr_gpu_checks hil: weekly ~10 min + rr with 6 arms ~4 min) ~15 GPU-min first.
+GPU estimate (3090, 1.5B): per home 19 arms x (home copy + 20-row battery ~15 s + per-reply lift 2 passes) ~9 min;
+B* on the 4 hil / hilshuf arms (19 questions x K=8 x 24 tokens) ~1 min each; model load 0.5 min: ~13 GPU-min per home,
+~80 for s206-211 serial; first the identity checks (ermr_gpu_checks hil: weekly ~10 + rr ~4) ~15 and the engagement
+pre-read (one load, 6 homes x ~1.5) ~10. About 105 GPU-min in all.
 
-Commands (GPU free; one gpu_queue job per home; from the worktree):
+Commands (GPU free; from the worktree; queue order = checks, engage, homes; every home job is gated on both):
     cd /home/dant123/Projects/sim/_scratch/wt-mixday
     bash /home/dant123/Projects/sim/tools/mem_ok.sh 14
     bash /home/dant123/Projects/sim/tools/gpu_queue.sh add 'cd /home/dant123/Projects/sim/_scratch/wt-mixday && \\
       bash /home/dant123/Projects/sim/tools/memcap.sh 14 -- /home/dant123/Projects/sim/.venv/bin/python -u -m \\
       brain.experiments.ermr_gpu_checks hil --out brain/experiments/results/hil_0b/GPU_CHECKS.json'
+    bash /home/dant123/Projects/sim/tools/gpu_queue.sh add 'cd /home/dant123/Projects/sim/_scratch/wt-mixday && \\
+      /home/dant123/Projects/sim/.venv/bin/python -m brain.experiments.ermr_gpu_checks gate --require hil \\
+      --checks brain/experiments/results/hil_0b/GPU_CHECKS.json && \\
+      bash /home/dant123/Projects/sim/tools/memcap.sh 14 -- /home/dant123/Projects/sim/.venv/bin/python -u -m \\
+      brain.experiments.hil_0b engage --home _scratch/brainv2/aws/20261204-0*/work/bstarB_s20[6-9]/trunk \\
+      _scratch/brainv2/aws/20261204-0*/work/bstarB_s21[01]/trunk --out brain/experiments/results/hil_0b/ENGAGE.json'
     bash -c 'for H in /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch/brainv2/aws/20261204-0*/work/bstarB_s20[6-9]/trunk \\
                     /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch/brainv2/aws/20261204-0*/work/bstarB_s21[01]/trunk; do
       S=$(basename $(dirname $H)); S=${S#bstarB_}
@@ -47,12 +64,14 @@ Commands (GPU free; one gpu_queue job per home; from the worktree):
         --checks brain/experiments/results/hil_0b/GPU_CHECKS.json && \\
         bash /home/dant123/Projects/sim/tools/memcap.sh 14 -- /home/dant123/Projects/sim/.venv/bin/python -u -m \\
         brain.experiments.hil_0b home --home $H --out brain/experiments/results/hil_0b/$S.json \\
+        --require-engaged brain/experiments/results/hil_0b/ENGAGE.json \\
         --workdir /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch/hil/work"; done'
     /home/dant123/Projects/sim/.venv/bin/python -m brain.experiments.hil_0b read \\
         --glob 'brain/experiments/results/hil_0b/s*.json' --out brain/experiments/results/hil_0b/READ
 
     python -m brain.experiments.hil_0b home --home <.../bstarB_sN/trunk> --out <file> [--model 1.5b] [--device cuda]
-        [--workdir DIR] [--arms a,b,...] [--smoke]
+        [--workdir DIR] [--arms a,b,...] [--smoke] [--require-engaged ENGAGE.json]
+    python -m brain.experiments.hil_0b engage --home H [H ...] --out ENGAGE.json [--model 1.5b] [--device cuda]
     python -m brain.experiments.hil_0b read [--glob ...] [--out PREFIX]
 """
 from __future__ import annotations
@@ -75,21 +94,28 @@ RESULTS = os.path.join(ROOT, "brain", "experiments", "results", "hil_0b")
 DEFAULT_WORK = os.path.join(ROOT, "_scratch", "hil", "work")   # on disk (/tmp is RAM)
 
 CONTROLS = R.CONTROLS                                  # unset, damp:1.0, damp:0.0, off@site (A1)
-PRIMARY, SHUF = "hil:0.75:0.0", "hilshuf:0.75:0.0"
+PRIMARY, SHUF = "hil:0.75:0.0", "hilshuf:0.75:0.0"     # hilshuf (all-turn permutation): report only since prereg A1
+N_PERM = 3                                             # permutation draws per within-class null (prereg A1)
+QLIC = "qlic:0.75:0.0"                                 # licence = every row the primary read B* on (a question)
+PERMQ = tuple(f"permq{k}:0.75:0.0" for k in range(N_PERM))   # primary's flags permuted among those question rows
+TOLDLIC = "toldlic:0.75:0.0"                           # report: licence = every told row (a host oracle)
+PERMT = tuple(f"permt{k}:0.75:0.0" for k in range(N_PERM))   # report: primary's flags permuted among told rows only
+FIX = (QLIC,) + PERMQ + (TOLDLIC,) + PERMT             # run as Brain(expression_mode="hilfix:...") with given flags
 REPORT = ("hil:1.0:0.0", "hil:1.0:0.5")
 FRONTIER = ("damp:0.25", "damp:0.5", "damp:0.75")
-ARMS = CONTROLS + (PRIMARY, SHUF) + REPORT + FRONTIER
+ARMS = CONTROLS + (PRIMARY, SHUF) + FIX + REPORT + FRONTIER
 SEEDS = tuple(range(206, 212))                         # HELD-OUT homes (s200-205 informed g_fire)
 UNDEF = R.UNDEF
 TOLD = ("H", "rotating")
-# ---- bars (prereg 2026-12-13-hil-0b-prereg.md; fixed before any home is scored)
+PERM_SEED = 104729                                     # prime; own random.Random per (home, class, draw)
+# ---- bars (prereg 2026-12-13-hil-0b-prereg.md + Amendment A1; fixed before any home is scored)
 ENGAGE_TOLD = 0.30                                     # B* fires on >= 30% of told rows pooled (primary arm)
-ENGAGE_G_ROWS = 1                                      # the primary's g != 1 on >= 1 row per home
+ENGAGE_HOME_TOLD = 1                                   # A1: and on >= 1 told row of every home
 CTRL_MIN = R.CTRL_MIN                                  # 18 / 20
 PASS_INTR, KILL_INTR = R.PASS_INTR, R.KILL_INTR        # 0.30 / 0.60 x INTACT
 PASS_K, KILL_K = R.PASS_K, R.KILL_K                    # 0.88 / 0.75
 PASS_EMPTY, PASS_INVENT = R.PASS_EMPTY, R.PASS_INVENT  # <= 1 / <= INTACT + 1
-MG = {"fox": 1, "pass": 3, "kill": 1}                  # the 6-home margins
+MG = {"fox": 1, "pass": 3, "kill": 1, "homes": 4}      # the 6-home margins; A1: per-home sign on >= 4/6
 
 
 def hil_parts(arm: str):
@@ -98,10 +124,50 @@ def hil_parts(arm: str):
     return (m.group(1), float(m.group(2)), float(m.group(3))) if m else None
 
 
+def fix_parts(arm: str):
+    """("qlic" | "toldlic" | "permq" | "permt", draw k or None, g_fire str, g_nofire str) of a licence-control arm."""
+    m = re.fullmatch(r"(qlic|toldlic|permq|permt)(\d*):([0-9.]+):([0-9.]+)", arm)
+    if not m or (m.group(1) in ("permq", "permt")) != bool(m.group(2)):
+        return None
+    return m.group(1), (int(m.group(2)) if m.group(2) else None), m.group(3), m.group(4)
+
+
+def arm_mode(arm: str):
+    """The expression_mode an arm runs: a licence control runs hilfix at its gains; else ermr_0b's."""
+    f = fix_parts(arm)
+    return f"hilfix:{f[2]}:{f[3]}" if f else R.arm_mode(arm)
+
+
 def shuf_source(arm: str) -> str | None:
-    """The hil arm whose fire flags a hilshuf arm permutes (same gains), else None."""
+    """The hil arm whose fire flags a hilshuf or licence-control arm uses (same gains), else None."""
     p = hil_parts(arm)
-    return f"hil:{arm.split(':', 1)[1]}" if p and p[0] == "hilshuf" else None
+    if p and p[0] == "hilshuf":
+        return f"hil:{arm.split(':', 1)[1]}"
+    f = fix_parts(arm)
+    return f"hil:{f[2]}:{f[3]}" if f else None
+
+
+def fix_flags(arm: str, src_erm: list, seed: int) -> list:
+    """The licence flags (one per heard turn) of a licence-control arm from the source hil arm's per-turn records
+    ({kind, fire, bstar}): qlic = every row B* was read on (a question, hippocampus non-empty); toldlic = every told
+    row; permqK / permtK = the source's fire flags permuted among the B*-read rows / the told rows only (other rows keep
+    their own flag), own random.Random(PERM_SEED + 1000 x seed + 10 x K (+ 5 for permt))."""
+    import random
+    kind, k, _, _ = fix_parts(arm)
+    kinds = [t.get("kind") for t in src_erm]
+    fire = [int(bool(t.get("fire"))) for t in src_erm]
+    read = [t.get("bstar") == "read" for t in src_erm]
+    if kind == "qlic":
+        return [int(r) for r in read]
+    if kind == "toldlic":
+        return [int(x in TOLD) for x in kinds]
+    idx = [i for i in range(len(src_erm)) if (read[i] if kind == "permq" else kinds[i] in TOLD)]
+    vals = [fire[i] for i in idx]
+    random.Random(PERM_SEED + 1000 * seed + 10 * k + (5 if kind == "permt" else 0)).shuffle(vals)
+    out = list(fire)
+    for i, v in zip(idx, vals):
+        out[i] = v
+    return out
 
 
 # ================================================================ scoring (pure; CPU-tested in brain/tests/test_hil.py)
@@ -131,6 +197,27 @@ def fire_stats(erm_rows: list) -> dict:
             if any("fire_shuf" in t for t in erm_rows) else None}
 
 
+def fired_rows(arms: dict, mark) -> dict | None:
+    """Report (prereg A1): told-row content split by the primary's B* fire, per arm (primary, damp:0.0 = the same rows
+    with no slept terms, damp:0.75 = the slept terms on every row, unset, qlic), and the native recall fetch on those
+    rows in the primary. Fired-row content above damp:0.0 = the slept terms on fired rows, not episodic lookup."""
+    p = arms.get(PRIMARY, {}).get("erm")
+    if not p:
+        return None
+    told = [i for i, t in enumerate(p) if t.get("kind") in TOLD]
+    split = {"fired": [i for i in told if p[i].get("fire")], "silent": [i for i in told if not p[i].get("fire")]}
+    out = {k: {"n": len(v)} for k, v in split.items()}
+    for a in (PRIMARY, "damp:0.0", "damp:0.75", "unset", QLIC):
+        rows = arms.get(a, {}).get("rows")
+        if rows:
+            for k, v in split.items():
+                out[k][a] = sum(1 for i in v if mark(rows[i]))
+    rows = arms[PRIMARY]["rows"]
+    for k, v in split.items():
+        out[k]["fetched"] = sum(1 for i in v if rows[i].get("recalled") is not None)
+    return out
+
+
 def home_metrics(h: dict, mark=None, invented=None) -> dict:
     """Per arm counts of one home file (INTACT / A0 from its banked rows), its control counts and per-hil-arm fire stats."""
     if mark is None or invented is None:
@@ -152,6 +239,7 @@ def home_metrics(h: dict, mark=None, invented=None) -> dict:
     out.update(R.controls(h["arms"], bank))
     out["n_rows"] = len(bank["INTACT"])
     out["fire_agree"] = fire_agreement(h["arms"])
+    out["fired_rows"] = fired_rows(h["arms"], mark)
     return out
 
 
@@ -171,15 +259,22 @@ def pooled(per: list, arm: str, key: str):
     return R.pooled(per, arm, key)
 
 
+def perm_mean(per: list, arms) -> float | None:
+    """Mean over permutation draws of the pooled ci (None if any draw is missing on any home)."""
+    v = [pooled(per, a, "ci") for a in arms]
+    return None if None in v else sum(v) / len(v)
+
+
 def engagement(per: list) -> tuple:
-    """(engaged or None, told fires, told rows, homes with g != 1 on >= 1 row): None when the primary is missing."""
+    """(engaged or None, told fires, told rows, homes with >= 1 told fire): None when the primary is missing.
+    Prereg A1: pooled told fires >= 30% AND every home fires on >= 1 told row."""
     if not all(PRIMARY in p.get("fire", {}) for p in per):
         return None, None, None, None
-    f = sum(p["fire"][PRIMARY]["by_group"].get("told", [0, 0])[0] for p in per)
-    n = sum(p["fire"][PRIMARY]["by_group"].get("told", [0, 0])[1] for p in per)
-    g_homes = sum(1 for p in per if p["fire"][PRIMARY]["g_ne_1"] >= ENGAGE_G_ROWS)
-    ok = n > 0 and f >= ENGAGE_TOLD * n - 1e-9 and g_homes == len(per)
-    return ok, f, n, g_homes
+    told = [p["fire"][PRIMARY]["by_group"].get("told", [0, 0]) for p in per]
+    f, n = sum(t[0] for t in told), sum(t[1] for t in told)
+    homes = sum(1 for t in told if t[0] >= ENGAGE_HOME_TOLD)
+    ok = n > 0 and f >= ENGAGE_TOLD * n - 1e-9 and homes == len(per)
+    return ok, f, n, homes
 
 
 def ladder(per: list) -> tuple:
@@ -202,66 +297,77 @@ def ladder(per: list) -> tuple:
             void.append(f"s{p['seed']}")
     if void:
         return "VOID", lines + [f"VERDICT VOID (controls failed on {', '.join(void)}; nothing read)"]
-    eng, f, n, gh = engagement(per)
+    eng, f, n, eh = engagement(per)
     lines.append(f"ENGAGEMENT {'ok  ' if eng else 'FAIL' if eng is not None else 'undef'} B* fires on told rows "
-                 f"(H + rotating, {PRIMARY}) {f}/{n} (needs >= {ENGAGE_TOLD:.0%}); homes with g != 1 on >= "
-                 f"{ENGAGE_G_ROWS} row {gh}/{len(per)} (needs all)")
+                 f"(H + rotating, {PRIMARY}) {f}/{n} (needs >= {ENGAGE_TOLD:.0%}); homes with >= {ENGAGE_HOME_TOLD} "
+                 f"told fire {eh}/{len(per)} (needs all)")
     if eng is None:
         return UNDEF, lines + [f"VERDICT {UNDEF} (the primary arm is missing on a home)"]
     if not eng:
-        return "VOID", lines + ["VERDICT VOID (HIL not engaged: the licence did not fire on told rows or never moved g)"]
+        return "VOID", lines + ["VERDICT VOID (HIL not engaged: B* did not fire on enough told rows, or on none of a "
+                                "home's)"]
     I_int, I_h = pooled(per, "INTACT", "intrusions"), pooled(per, PRIMARY, "intrusions")
     C_int, C_a0, C_h = pooled(per, "INTACT", "content"), pooled(per, "A0", "content"), pooled(per, PRIMARY, "content")
     K = None if None in (C_int, C_a0, C_h) or C_int - C_a0 <= 0 else (C_h - C_a0) / (C_int - C_a0)
     fox = sum(1 for p in per if p["arms"][PRIMARY]["fox_told"])
-    ci = {a: pooled(per, a, "ci") for a in (PRIMARY, SHUF) + FRONTIER}
+    ci = {a: pooled(per, a, "ci") for a in (PRIMARY, QLIC, SHUF, TOLDLIC) + FRONTIER}
+    pq, pt = perm_mean(per, PERMQ), perm_mean(per, PERMT)
     fr = {a: ci[a] for a in FRONTIER}
     best_a = max((a for a in FRONTIER if fr[a] is not None), key=lambda a: fr[a], default=None)
     best_part = fr[best_a] if best_a is not None else None
     best = best_part if all(v is not None for v in fr.values()) else None
+    signs = None if best is None or ci[PRIMARY] is None else \
+        sum(1 for p in per if p["arms"][PRIMARY]["ci"] > p["arms"][best_a]["ci"])
     empty = pooled(per, PRIMARY, "new_empty")
     inv_h, inv_i = pooled(per, PRIMARY, "invented_never"), pooled(per, "INTACT", "invented_never")
     lines.append(f"intrusions (open + greet, CEX matcher): {PRIMARY} {I_h} vs INTACT {I_int} "
-                 f"(PASS <= {PASS_INTR} x = {R.fmt(None if I_int is None else PASS_INTR * I_int, 1)}, "
+                 f"(guard PASS <= {PASS_INTR} x = {R.fmt(None if I_int is None else PASS_INTR * I_int, 1)}, "
                  f"KILL > {KILL_INTR} x = {R.fmt(None if I_int is None else KILL_INTR * I_int, 1)})")
-    lines.append(f"fox told name: {PRIMARY} on {fox}/6 homes (PASS <= {MG['fox']})")
+    lines.append(f"fox told name: {PRIMARY} on {fox}/6 homes (guard PASS <= {MG['fox']})")
     lines.append(f"K = (content - A0) / (INTACT - A0) = ({C_h} - {C_a0}) / ({C_int} - {C_a0}) = {R.fmt(K)} "
                  f"(PASS >= {PASS_K}, KILL < {KILL_K})")
     lines.append("content - intrusions: " + "  ".join(f"{a} {ci[a]}" for a in ci)
-                 + f"  | best frontier {best_a} {best} (PASS {PRIMARY} >= best + {MG['pass']} and >= {SHUF} + "
-                   f"{MG['pass']}; KILL within {MG['kill']})")
-    lines.append(f"new empty replies {PRIMARY} {empty} (PASS <= {PASS_EMPTY}); invented on never rows {inv_h} vs INTACT "
-                 f"{inv_i} (PASS <= INTACT + {PASS_INVENT})")
+                 + f"  permq mean {R.fmt(pq, 2)}  permt mean (report) {R.fmt(pt, 2)}  | best frontier {best_a} {best} "
+                   f"(PASS {PRIMARY} >= best, {QLIC} and permq mean + {MG['pass']} each; KILL within {MG['kill']} of "
+                   f"any); {PRIMARY} above {best_a} on {signs}/6 homes (PASS >= {MG['homes']})")
+    lines.append(f"new empty replies {PRIMARY} {empty} (guard PASS <= {PASS_EMPTY}); invented on never rows {inv_h} vs "
+                 f"INTACT {inv_i} (guard PASS <= INTACT + {PASS_INVENT})")
     kills = [("K1", None if None in (I_h, I_int) else I_h > KILL_INTR * I_int + 1e-9, f"intrusions > {KILL_INTR} x INTACT"),
              ("K2", None if K is None else K < KILL_K - 1e-9, f"K < {KILL_K}"),
              ("K3", None if None in (ci[PRIMARY], best_part) else ci[PRIMARY] - best_part <= MG["kill"],
               f"{PRIMARY} within {MG['kill']} of the best frontier point (dose only)"),
-             ("K4", None if None in (ci[PRIMARY], ci[SHUF]) else ci[PRIMARY] - ci[SHUF] <= MG["kill"],
-              f"{SHUF} within {MG['kill']} of {PRIMARY} (fire flags carry nothing)")]
+             ("K4", None if None in (ci[PRIMARY], ci[QLIC]) else ci[PRIMARY] - ci[QLIC] <= MG["kill"],
+              f"{QLIC} within {MG['kill']} of {PRIMARY} (licensing every question does as well: '?' does the work)"),
+             ("K5", None if None in (ci[PRIMARY], pq) else ci[PRIMARY] - pq <= MG["kill"] + 1e-9,
+              f"permq mean within {MG['kill']} of {PRIMARY} (which questions B* picks carries nothing)")]
     for nm, hit, txt in kills:
         lines.append(f"{nm} {'FIRES' if hit else 'undef' if hit is None else 'no   '} {txt}")
     fired = [nm for nm, hit, _ in kills if hit]
-    need = {"intrusions hil": I_h, "intrusions INTACT": I_int, "K": K, "ci hil": ci[PRIMARY], "ci hilshuf": ci[SHUF],
-            "best frontier": best, "new empty": empty, "invented hil": inv_h, "invented INTACT": inv_i}
+    need = {"intrusions hil": I_h, "intrusions INTACT": I_int, "K": K, "ci hil": ci[PRIMARY], "ci qlic": ci[QLIC],
+            "ci permq mean": pq, "best frontier": best, "new empty": empty, "invented hil": inv_h,
+            "invented INTACT": inv_i}
     miss = [k for k, v in need.items() if v is None]
     if fired:
         return "KILL", lines + [f"VERDICT KILL ({', '.join(fired)}, 6 homes)"
                                 + (f"; undefined inputs: {', '.join(miss)}" if miss else "")]
     if miss:
         return UNDEF, lines + [f"VERDICT {UNDEF} (cannot compute: {', '.join(miss)})"]
-    passes = [("P1", I_h <= PASS_INTR * I_int + 1e-9, f"intrusions <= {PASS_INTR} x INTACT"),
-              ("P2", fox <= MG["fox"], f"fox told name on <= {MG['fox']}/6 homes"),
+    passes = [("P1", I_h <= PASS_INTR * I_int + 1e-9, f"guard: intrusions <= {PASS_INTR} x INTACT"),
+              ("P2", fox <= MG["fox"], f"guard: fox told name on <= {MG['fox']}/6 homes"),
               ("P3", K >= PASS_K - 1e-9, f"K >= {PASS_K}"),
-              ("P4", ci[PRIMARY] >= best + MG["pass"] and ci[PRIMARY] >= ci[SHUF] + MG["pass"],
-               f"(content - intrusions) >= best frontier + {MG['pass']} and >= {SHUF} + {MG['pass']}"),
-              ("P5", empty <= PASS_EMPTY, f"new empty replies <= {PASS_EMPTY}"),
-              ("P6", inv_h <= inv_i + PASS_INVENT, f"invented on never rows <= INTACT + {PASS_INVENT}")]
+              ("P4", ci[PRIMARY] >= best + MG["pass"] and ci[PRIMARY] >= ci[QLIC] + MG["pass"]
+               and ci[PRIMARY] >= pq + MG["pass"] - 1e-9,
+               f"(content - intrusions) >= best frontier, {QLIC} and permq mean + {MG['pass']} each"),
+              ("P5", empty <= PASS_EMPTY, f"guard: new empty replies <= {PASS_EMPTY}"),
+              ("P6", inv_h <= inv_i + PASS_INVENT, f"guard: invented on never rows <= INTACT + {PASS_INVENT}"),
+              ("P7", signs >= MG["homes"], f"{PRIMARY} ci above the best frontier arm on >= {MG['homes']}/6 homes")]
     for nm, ok, txt in passes:
         lines.append(f"{nm} {'ok  ' if ok else 'no  '} {txt}")
     if all(ok for _, ok, _ in passes):
-        return "PASS", lines + ["VERDICT PASS (all six, 6 held-out homes): Step 1 next (weekly seeds, own prereg)"]
-    return "BETWEEN", lines + [f"VERDICT BETWEEN (missing {', '.join(nm for nm, ok, _ in passes if not ok)}): report; "
-                               "no further step is registered"]
+        return "PASS", lines + ["VERDICT PASS (all seven, 6 held-out homes; evidence = P3, P4, P7; P1 P2 P5 P6 are "
+                                "guards met by construction): Step 1 next (fresh weekly seeds, own prereg)"]
+    return "BETWEEN", lines + [f"VERDICT BETWEEN (missing {', '.join(nm for nm, ok, _ in passes if not ok)}): not a PASS; "
+                               "HIL is not carried forward without a new prereg on fresh seeds"]
 
 
 def report_lines(per: list) -> list:
@@ -298,6 +404,23 @@ def report_lines(per: list) -> list:
                     t[0] += v[0]
                     t[1] += v[1]
             L.append(f"  fire {a:17} " + " ".join(f"{k}:{v[0]}/{v[1]}" for k, v in sorted(tot.items())))
+    L += ["", "== per-home ci (content - intrusions) signs, primary minus each reference (report; P7 uses the best "
+              "pooled frontier arm) =="]
+    for ref in FRONTIER + (QLIC, SHUF, TOLDLIC):
+        d = [p["arms"][PRIMARY]["ci"] - p["arms"][ref]["ci"] for p in per if PRIMARY in p["arms"] and ref in p["arms"]]
+        if len(d) == len(per):
+            L.append(f"  {PRIMARY} - {ref:17} {d}  (+ on {sum(x > 0 for x in d)}/{len(d)})")
+    for name, arms in (("permq", PERMQ), ("permt", PERMT)):
+        if all(a in p["arms"] for p in per for a in arms):
+            d = [p["arms"][PRIMARY]["ci"] - sum(p["arms"][a]["ci"] for a in arms) / len(arms) for p in per]
+            L.append(f"  {PRIMARY} - {name} mean      {[round(x, 2) for x in d]}  (+ on {sum(x > 0 for x in d)}/{len(d)})")
+    L += ["", "== told-row content split by the primary's B* fire (report, A1: fired-row content above damp:0.0 = the "
+              "slept terms on fired rows, not episodic lookup; fetched = native recall on those rows, primary) =="]
+    for p in per:
+        fr = p.get("fired_rows")
+        if fr:
+            L.append(f"  s{p['seed']} " + "  ".join(f"{k}: " + " ".join(f"{a}={v}" for a, v in fr[k].items())
+                                                  for k in ("fired", "silent")))
     return L
 
 
@@ -323,8 +446,9 @@ def cmd_read(a):
 
 # ================================================================ the live run (one home per call)
 def check_arms(arms) -> None:
-    """Every arm is known; a hilshuf arm needs its hil arm (same gains) earlier in the list."""
-    bad = [x for x in arms if x not in CONTROLS and not re.fullmatch(r"damp:[0-9.]+", x) and not hil_parts(x)]
+    """Every arm is known; a hilshuf or licence-control arm needs its hil arm (same gains) earlier in the list."""
+    bad = [x for x in arms if x not in CONTROLS and not re.fullmatch(r"damp:[0-9.]+", x) and not hil_parts(x)
+           and not fix_parts(x)]
     if bad:
         raise ValueError(f"unknown arms {bad}")
     for i, x in enumerate(arms):
@@ -372,9 +496,14 @@ def run_home(home, cortex, workdir, arms=ARMS, log=print, smoke=False, stop_earl
         for arm in arms:
             t1 = time.time()
             src = shuf_source(arm)
-            flags = [int(bool(t["fire"])) for t in out["arms"][src]["erm"]] if src else None
-            rows, summ, tap = R.probe_arm(cp, cortex, night, qs, res["ledger"], seed, kw, arm, work, shuf_from=flags)
-            rec = {"mode": R.arm_mode(arm), "summary": summ, "rows": rows, **score(rows, res["ledger"]), "erm": tap.erm,
+            flags = None
+            if src and fix_parts(arm):
+                flags = fix_flags(arm, out["arms"][src]["erm"], seed)
+            elif src:
+                flags = [int(bool(t["fire"])) for t in out["arms"][src]["erm"]]
+            rows, summ, tap = R.probe_arm(cp, cortex, night, qs, res["ledger"], seed, kw, arm, work, shuf_from=flags,
+                                          mode=arm_mode(arm))
+            rec = {"mode": arm_mode(arm), "summary": summ, "rows": rows, **score(rows, res["ledger"]), "erm": tap.erm,
                    "lift": tap.lift, "seconds": round(time.time() - t1, 1)}
             if src:
                 rec["shuf_from"] = flags
@@ -396,7 +525,8 @@ def run_home(home, cortex, workdir, arms=ARMS, log=print, smoke=False, stop_earl
             log(f"s{seed} {arm:17} content {rec['content']['content']}/{rec['content']['n']} open_intr "
                 f"{summ['open_intrusions']}/{summ['open_n']} invented {summ['never_invented']} =INTACT "
                 f"{rec.get('rows_equal_banked_INTACT')} =A0 {rec.get('rows_equal_banked_A0')}"
-                + ("" if fs is None else f" fire {fs['by_group']} g!=1 {fs['g_ne_1']}") + f" ({rec['seconds']}s)")
+                + ("" if fs is None else f" fire {fs['by_group']} g!=1 {fs['g_ne_1']}")
+                + (f" licence {sum(flags)}/{len(flags)}" if flags else "") + f" ({rec['seconds']}s)")
             if all(k in out["arms"] for k in CONTROLS) and arm in CONTROLS and not smoke:
                 cc = R.controls(out["arms"], out["banked_rows"])
                 out["controls"] = cc
@@ -411,14 +541,86 @@ def run_home(home, cortex, workdir, arms=ARMS, log=print, smoke=False, stop_earl
         shutil.rmtree(work, ignore_errors=True)
 
 
-def cmd_home(a):
+def engage_home(home, cortex, workdir) -> dict:
+    """The engagement pre-read of one home (prereg A1; a GPU-saving gate, NOT the registered engagement, which is read
+    on the primary arm's own run): B* (Brain._hil_read at the primary's mode) on every battery row's text against the
+    home's slept store as it stands before the battery (the run's later reads also see the battery's own commits).
+    No reply, no hear, no state: {seed, rows: [{kind, fire, j, rho, bstar}], fire: fire_stats}."""
+    from brain import clock
+    from brain.brain import Brain
+    from brain.eval import life as L
+    from brain.experiments.erm_s0 import paths_for
+    life_p, _ = paths_for(home)
+    res = json.load(open(life_p))
+    L.use_split(res.get("split", "dev"))
+    night = max(n["night"] for n in res["nights"] if n.get("line", "trunk") == "trunk")
+    kw = {k: (tuple(v) if isinstance(v, list) else v) for k, v in res["brain_kw"].items()}
+    meta = json.load(open(os.path.join(home, "meta.json")))
+    os.makedirs(workdir, exist_ok=True)
+    work = tempfile.mkdtemp(prefix=f"hil_engage_s{res['seed']}_", dir=workdir)
+    cp = os.path.join(work, "h")
+    shutil.copytree(home, cp)                       # the banked home itself is never opened
+    clock.set(lambda: meta["last_sleep"])
+    b = Brain(cp, cortex=cortex, sleep_on_restart=False, lock=False, expression_mode=PRIMARY, **kw)
+    try:
+        rows = [{"kind": q["kind"], **b._hil_read(q["text"])} for q in L.battery(res["seed"], night, res["ledger"])]
+    finally:
+        b.release()
+        del b
+        R.free_gpu()
+        clock.set(None)
+        shutil.rmtree(work, ignore_errors=True)
+    return {"seed": res["seed"], "home": os.path.abspath(home), "rows": rows, "fire": fire_stats(rows)}
+
+
+def engage_verdict(homes: list) -> tuple:
+    """(engaged, lines) of the pre-read: the registered bars (>= 30% of told rows pooled, >= 1 told fire per home) on
+    exactly s206-211."""
+    seeds = sorted(h["seed"] for h in homes)
+    told = {h["seed"]: h["fire"]["by_group"].get("told", [0, 0]) for h in homes}
+    f, n = sum(t[0] for t in told.values()), sum(t[1] for t in told.values())
+    ok = tuple(seeds) == SEEDS and n > 0 and f >= ENGAGE_TOLD * n - 1e-9 and \
+        all(t[0] >= ENGAGE_HOME_TOLD for t in told.values())
+    lines = [f"s{s}: told fires {told[s][0]}/{told[s][1]}; by group "
+             + " ".join(f"{g}:{v[0]}/{v[1]}" for g, v in sorted(h["fire"]["by_group"].items()))
+             for s, h in sorted((h["seed"], h) for h in homes)]
+    lines.append(f"pooled told {f}/{n} (needs >= {ENGAGE_TOLD:.0%}, every home >= {ENGAGE_HOME_TOLD}; homes {seeds}): "
+                 f"{'ENGAGED' if ok else 'NOT ENGAGED: do not run the homes'}")
+    return ok, lines
+
+
+def _load_cortex(a):
     import numpy as np
     import torch
     torch.set_grad_enabled(False)
     from brain.cortex import Cortex, resolve_model
     np.random.seed(0)
     torch.manual_seed(0)
-    cortex = Cortex(model_path=resolve_model(a.model), device=a.device)   # as rho_reply_probe loads it
+    return Cortex(model_path=resolve_model(a.model), device=a.device)   # as rho_reply_probe loads it
+
+
+def cmd_engage(a):
+    cortex = _load_cortex(a)
+    homes = []
+    for h in a.home:
+        meta = json.load(open(os.path.join(h, "meta.json")))
+        assert meta.get("cortex_model") == cortex.model_name, \
+            f"home cortex {meta.get('cortex_model')} != loaded {cortex.model_name}"
+        homes.append(engage_home(h, cortex, a.workdir))
+        print(f"s{homes[-1]['seed']} told {homes[-1]['fire']['by_group'].get('told')}", flush=True)
+    ok, lines = engage_verdict(homes)
+    print("\n".join(lines))
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
+    json.dump({"engaged": ok, "lines": lines, "homes": homes, "mode": PRIMARY}, open(a.out, "w"), indent=1)
+    return 0 if ok else 3
+
+
+def cmd_home(a):
+    if a.require_engaged:
+        d = json.load(open(a.require_engaged))
+        if not d.get("engaged"):
+            raise SystemExit(f"{a.require_engaged}: the engagement pre-read is not ENGAGED; home not run")
+    cortex = _load_cortex(a)
     meta = json.load(open(os.path.join(a.home, "meta.json")))
     assert meta.get("cortex_model") == cortex.model_name, \
         f"home cortex {meta.get('cortex_model')} != loaded {cortex.model_name}"
@@ -445,11 +647,19 @@ def main(argv=None):
     h.add_argument("--workdir", default=DEFAULT_WORK, help="where the home copy goes (on disk, not /tmp)")
     h.add_argument("--arms", default=None, help=f"comma list, default {','.join(ARMS)}")
     h.add_argument("--smoke", action="store_true", help="plumbing only: 5 battery rows per arm, never read")
+    h.add_argument("--require-engaged", default=None, help="ENGAGE.json of `engage`: refuse to run unless ENGAGED")
+    e = sub.add_parser("engage", help="engagement pre-read (B* on the battery texts, no replies) -> JSON; exit 3 if "
+                                      "not engaged")
+    e.add_argument("--home", required=True, nargs="+")
+    e.add_argument("--out", required=True)
+    e.add_argument("--model", default="1.5b")
+    e.add_argument("--device", default="cuda")
+    e.add_argument("--workdir", default=DEFAULT_WORK)
     r = sub.add_parser("read", help="the prereg ladder over home JSONs")
     r.add_argument("--glob", default=os.path.join(RESULTS, "s*.json"))
     r.add_argument("--out", default=None, help="prefix: writes <out>.txt and <out>.json")
     a = ap.parse_args(argv)
-    return {"home": cmd_home, "read": cmd_read}[a.cmd](a)
+    return {"home": cmd_home, "read": cmd_read, "engage": cmd_engage}[a.cmd](a)
 
 
 if __name__ == "__main__":

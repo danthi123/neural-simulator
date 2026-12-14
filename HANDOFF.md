@@ -34,12 +34,14 @@
   crl_s0a/s*.json'`. Found: rwkv turns TF32 on process-wide, so a later Brain in one process reads ~1e-3 off the first
   (prereg A3); harness Brains must be freed (`ermr_0b.free_gpu`). Weekly Mon 12-14: no default changed (repeat run).
   CRL S0a **INSTRUMENT-FAIL** (final): slept on-off covert state points at the asked episode 5/96 vs frozen cortex 57/96:
-  the slept contribution is not cue-addressed (prereg Result). Levers 16. **NEXT (interrupted by owner reboot 12-13 ~17:00):
-  build HIL** (hippocampal-index licensing: slept terms at g_fire when B* fires on the heard turn, else g_nofire; mode
-  `hil:0.75:0.0` primary, hilshuf control, held-out homes s206-211, 0b bars; prior ~0.25). Full spec = the workflow script
-  `~/.claude/projects/-home-dant123-Projects-sim/87891831-e642-4a2f-abeb-50ea0867609b/workflows/scripts/hil-0b-build-wf_a1d6e855-ed9.js`
-  (re-run it); partial erm.py edit saved as `_scratch/hil/partial_erm_hil.patch` (not applied). gpu_queue PAUSED for gaming:
-  resume only after the owner says gaming is done.
+  the slept contribution is not cue-addressed (prereg Result). Levers 16. **HIL BUILT 12-14** (hippocampal-index
+  licensing, `Brain(expression_mode="hil:<g_fire>:<g_nofire>")` default None; build f768c19e6, review fixes = prereg
+  Amendment A1 in the next commit: licence controls qlic / permq0-2 (+ report toldlic / permt0-2) via `hilfix:`,
+  hilshuf report-only, engagement >= 1 told fire per home, per-home sign bar, fired-row split, `hil_0b engage` GPU
+  pre-read gating the homes, hil kinds raise with abstain). Prereg `brain/research/2026-12-13-hil-0b-prereg.md` (prior
+  ~0.2), runner `brain/experiments/hil_0b.py` (its docstring holds the GPU commands: checks -> engage -> 6 homes s206-211
+  -> read; ~105 GPU-min). **NOTHING RUN ON THE GPU YET; no home scored.** Owner 12-14: "Back from gaming, continue
+  autonomously" (gpu_queue was PAUSED for gaming; resume it before queueing).
 - **12-12 GATE: MISSED, called early 12-02** (owner delegated 12-02: "Follow your best judgement on all those").
   Recorded in ARCHITECTURE section 4; gradient sleep stays the scaffold; early-2027-01 row dropped; board #287 -> 2027-03-31.
 - **LATER:** K-P in-conversation refusal lock (fresh-state probe `results/2026-11-28-fresh-refusal-probe/`): needs a causal

@@ -175,8 +175,11 @@ def test_h_selfmon_raises(tmp_path, cortex01):
 def test_a_none_is_byte_identical_to_ref(homes, cortex01, tmp_path, monkeypatch, small):
     def never(*a, **k):
         raise AssertionError("mode None touched brain/erm.py")
-    for name in ("parse_mode", "calibrate", "load_calib", "save_calib", "read_r", "read_e", "turn_gain", "turn_tokens"):
+    for name in ("parse_mode", "calibrate", "load_calib", "save_calib", "read_r", "read_e", "turn_gain", "turn_tokens",
+                 "hil_gain", "shuf_order"):
         monkeypatch.setattr(erm, name, never)
+    monkeypatch.setattr(Brain, "_hil_read", never)                    # HIL (2026-12-13-hil-0b-prereg.md): never read
+    monkeypatch.setattr(Brain, "_erm_read", never)
     ref_p = _ref_module("brain/plastic_cortex.py", "plastic")
     ref_b = _ref_module("brain/brain.py", "brain")
     ref_b.PlasticCortex = ref_p.PlasticCortex           # the whole REF build: its Brain on its PlasticCortex
