@@ -81,3 +81,14 @@ the host "?" feature does the work; by K5 = which questions get the slept terms 
 a verdict on B*-licensed expression at 1.5B on this battery, judged against the missing cue-addressed slept store (CRL
 S0a) and the missing encoding / retrieval mode (PREREQUISITES item 5). PASS -> Step 1 (fresh weekly seeds, own prereg,
 the same licence arms), then six-seed confirm under land-result.
+
+## Result (12-14, s206-211, W 3090, `results/hil_0b/READ.txt`)
+**Registered: KILL (K2, K3, K4).** Controls C1-C3 20/20 on 6/6 homes; engagement ok (B* fires on 33/48 told rows, 0/42
+open + greet + fox rows). Guards hold: intrusions 1 vs INTACT 21; fox told name 1/6 homes (INTACT 5/6); no new empty
+replies; never-row inventions 18 = INTACT. But K = (19-4)/(25-4) = 0.714 (< 0.75); ci 18 vs best frontier damp:0.5 24
+(K3); qlic (licence every question) ci 24 (K4: "?" does the work); permq mean 9.3 (B* beats random question licences).
+HIL CLOSED; blurting levers 17.
+**Post-hoc (labelled):** the oracle toldlic (licence exactly the told rows, uses labels) gives ci 35, content 36,
+intrusions 1: large headroom for a selector that finds told questions. On the SAME fired rows HIL answers fewer than
+qlic (e.g. s208 2/6 vs 6/6): turns spoken at g = 0 change the carried state for the next turn (carry-over again, as in
+SWITCH 12-04). Any per-turn licence on this substrate needs the state carried across a g = 0 turn to stay equivalent.
