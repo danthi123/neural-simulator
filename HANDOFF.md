@@ -38,8 +38,10 @@
 - **12-14 HIL (hippocampal-index licensing) KILL** (K2 K 0.71, K3 below damp:0.5, K4 licence-every-question does as
   well; s206-211, `2026-12-13-hil-0b-prereg.md` Result). Guards: intrusions 1 vs 21, fox told 1/6 vs 5/6. Post-hoc: oracle
   told-row licence ci 35 vs INTACT 4 (headroom); fired-row content lost to carry-over (g = 0 turns change the carried
-  state). Levers 17. EXPLORE in progress: `Brain(expression_window="reply")` (read at full gain, gain only on the reply)
-  on s200-205 to test the carry-over account; exploratory, not registered. Weekly 12-14 committed (no default changed).
+  state). Levers 17. EXPLORE done (s200-205, `Brain(expression_window="reply")`, prereg addendum): reply window worse;
+  the gap is B* MISSING told questions (0 vs 11 of 18), not carry-over. NEXT ARC (design round after the 12-15 usage
+  reset): a brain-native told-question selector with "?"-level coverage and B*-level silence on uncued turns (oracle
+  told-row licence ci 35 vs INTACT 4). Weekly 12-14 committed (no default changed).
 - **12-12 GATE: MISSED, called early 12-02** (owner delegated 12-02: "Follow your best judgement on all those").
   Recorded in ARCHITECTURE section 4; gradient sleep stays the scaffold; early-2027-01 row dropped; board #287 -> 2027-03-31.
 - **LATER:** K-P in-conversation refusal lock (fresh-state probe `results/2026-11-28-fresh-refusal-probe/`): needs a causal
