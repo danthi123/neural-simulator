@@ -516,8 +516,12 @@ class Brain:
         frozen cortex's own dreamed "User:" turns, calibrated after each night (mode on only) into <home>/erm_calib.pt
         (an existing slept home without a fitting file is calibrated once at load); damp:<g> is a constant; shuf applies
         expression_shuf_from (the erm_r gains of the same conversation, given by the harness) permuted by its own
-        generator. info["erm"] = {R, E, S, g, ...} per spoken turn. With recollection_boundary="selfmon" or sleep_route it
-        raises, and a turn raises on a cortex with a CDS deposit or a source tag (terms the gain does not scale).
+        generator. "hil:<g_fire>:<g_nofire>" (HIL, hippocampal-index licensing; 2026-12-13-hil-0b-prereg.md): g = g_fire
+        when B* (the recollection path's call and size bar, brain/recollection.py) fires on the heard question, else
+        g_nofire; no dream read, no calibration; "hilshuf:..." applies the same gains to expression_shuf_from (the hil
+        arm's fire flags of the same conversation) permuted by the shuf generator, B* still read and logged.
+        info["erm"] = {R, E, S, g, ...} per spoken turn (hil: + fire, j, rho; hilshuf: + fire_shuf). With
+        recollection_boundary="selfmon" or sleep_route it raises, and a turn raises on a cortex with a CDS deposit or a source tag (terms the gain does not scale).
         brain/research/2026-12-11-next-arc-design-round.md section 6; 2026-12-13-erm-r-plumbing-0b-prereg.md. Not saved.
         sleep_basin_homeostasis: (switch, default OFF = None: brain/basin_meter.py is never imported, Brain.sleep
         byte-identical) "meter" = the BSH capture meter, READ-ONLY (brain/basin_meter.py; design round 12-13 section 4,
@@ -541,14 +545,15 @@ class Brain:
             if sleep_route is not None:
                 raise ValueError("expression_mode with sleep_route: the CDS deposit path (A_d B_d) is not scaled by the "
                                  "gain, so part of the slept store would stay open")
-            if (self._erm_kind == "shuf") != (expression_shuf_from is not None):
-                raise ValueError("expression_shuf_from (the erm_r gains of the same conversation) is given with "
-                                 "expression_mode='shuf' and only then")
+            if (self._erm_kind in _erm.SHUF_KINDS) != (expression_shuf_from is not None):
+                raise ValueError("expression_shuf_from (the erm_r gains, or for hilshuf the hil fire flags, of the same "
+                                 "conversation) is given with expression_mode='shuf' or 'hilshuf:...' and only then")
             self._erm_shuf_src = None if expression_shuf_from is None else [float(x) for x in expression_shuf_from]
             self._erm_shuf = None
             self._erm_turn = 0
+            self._hil_bar = None   # hil / hilshuf: B*'s size bar (recollection.BAR_BY_SIZE), set with the cortex
         elif expression_shuf_from is not None:
-            raise ValueError("expression_shuf_from needs expression_mode='shuf'")
+            raise ValueError("expression_shuf_from needs expression_mode='shuf' or 'hilshuf:...'")
         self._key_arg = key
         if use_gate not in (None, "raw_win"):
             raise ValueError(f"use_gate must be None or 'raw_win', not {use_gate!r}")
@@ -751,6 +756,13 @@ class Brain:
                 self.recollection_bar = recollection.BAR_BY_SIZE[size]
                 if self.recollection_boundary in ("owner", "selfmon"):   # no fitted owner probe for this cortex = an error
                     recollection.owner_check(self.raw_cortex)
+            if expression_mode is not None and self._erm_kind in ("hil", "hilshuf"):   # B*'s size bar; no row = an error
+                from brain import recollection
+                size = model_size(self.cortex_model) if self.cortex_model else None
+                if size not in recollection.BAR_BY_SIZE:
+                    raise ValueError(f"expression_mode={expression_mode!r}: no B* bar for cortex size {size!r} "
+                                     f"(brain.recollection.BAR_BY_SIZE)")
+                self._hil_bar = recollection.BAR_BY_SIZE[size]
             if self._reply_hold is not None:
                 self._reply_hold_bar()   # B*'s bar is fitted per cortex size; no row = an error (unless the test flag)
             if self.owner_recall is not None:   # the owner probe must exist and match this cortex
@@ -1020,6 +1032,21 @@ class Brain:
         if kind == "damp":
             rec["g"] = self._erm_const
             return rec
+        if kind in E.HIL_KINDS:   # hippocampal-index licensing: B* on the heard turn sets g (no dream read)
+            rec.update(self._hil_read(text))
+            lic = rec["fire"]
+            if kind == "hilshuf":
+                if self._erm_shuf is None:
+                    self._erm_shuf = E.shuf_order(self._erm_shuf_src,
+                                                  self.sleep_seed + E.SHUF_OFFSET + self.meta.get("sleeps", 0))
+                if self._erm_turn >= len(self._erm_shuf):
+                    raise RuntimeError(f"expression_mode={self.expression_mode!r}: turn {self._erm_turn + 1} but "
+                                       f"expression_shuf_from holds {len(self._erm_shuf)} fire flags (one per heard turn)")
+                lic = bool(self._erm_shuf[self._erm_turn])
+                rec["fire_shuf"] = lic
+            rec["g"] = E.hil_gain(self._erm_const, lic)
+            self._erm_turn += 1
+            return rec
         rec["L"] = len(E.turn_tokens(self.cortex.pipe, text))
         rec["R"] = E.read_r(self.cortex, self.base, text)
         if E.needs_e(kind):
@@ -1036,6 +1063,22 @@ class Brain:
             rec["g"] = self._erm_shuf[self._erm_turn]
         self._erm_turn = getattr(self, "_erm_turn", 0) + 1
         return rec
+
+    def _hil_read(self, text: str) -> dict:
+        """{fire, j, rho, bstar} of one heard turn for expression_mode hil / hilshuf: the recollection path's B* call
+        (recollection.bstar, its size bar, the same skip as _speak_turn: permanent episodes only under
+        recall_skip_permanent) on the heard text from the birth base. Only a question ("?") with an enabled, non-empty
+        hippocampus is read; anything else does not fire. Read-only: greedy reads, no RNG, no state, no episode touched."""
+        h = self.hippocampus
+        if not text.endswith("?"):
+            return {"fire": False, "j": None, "rho": None, "bstar": "not a question"}
+        if not h.enabled or not h.episodes:
+            return {"fire": False, "j": None, "rho": None, "bstar": "no hippocampus"}
+        from brain import recollection
+        skip = tuple(i for i, e in enumerate(h.episodes) if e.permanent) if self.recall_skip_permanent else ()
+        j, rho, fire = recollection.bstar(h, self.cortex, self.raw_cortex, self.base, text, self._hil_bar, skip)
+        return {"fire": bool(fire), "j": j, "rho": None if rho == float("-inf") else float(rho),
+                "bstar": "read"}
 
     def _selfmon_turn(self, text: str, info0: dict):
         """recollection_boundary="selfmon" on a heard question (brain/research/2026-12-08-selfmon-gate-prereg.md): the

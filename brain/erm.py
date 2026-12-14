@@ -1,6 +1,7 @@
 # Capability: Episodic recall (expression of the slept synapses)
-# Record: brain/research/2026-12-11-next-arc-design-round.md (sections 4, 6) and
-#   brain/research/2026-12-13-erm-r-plumbing-0b-prereg.md (the R-only gate run as plumbing)
+# Record: brain/research/2026-12-11-next-arc-design-round.md (sections 4, 6),
+#   brain/research/2026-12-13-erm-r-plumbing-0b-prereg.md (the R-only gate run as plumbing) and
+#   brain/research/2026-12-13-hil-0b-prereg.md (hil / hilshuf: B*-licensed gains)
 # Expected-fail: likely (prereg: PASS-0b about 35%); encoding vs retrieval mode is MISSING (PREREQUISITES item 5)
 """Expression mode: a wake-side gain g in [0, 1] on every slept low-rank term of the cortex (PlasticCortex.expr_gain),
 for one heard turn's read and its reply only (Brain(expression_mode=...), switch, default None = this module is never
@@ -19,6 +20,12 @@ Gain per mode (CDFs over the length-matched dreams, F(x) = share of the sample <
   damp:<c>  g = c (constant; no read, no calibration)
   shuf   g = the conversation's erm_r gains (expression_shuf_from, given by the harness) permuted by an own
          random.Random(sleep_seed + SHUF_OFFSET + sleeps); one per heard turn, in order; g_r is still read and logged
+  hil:<g_fire>:<g_nofire>  HIL, hippocampal-index licensing (brain/research/2026-12-13-hil-0b-prereg.md): g = g_fire when
+         B* fires on the heard turn (brain/recollection.py: the same bstar call and size bar as the recollection path,
+         read from the birth base before the reply; a turn that is not a question, or an empty / lesioned hippocampus,
+         does not fire), else g_nofire. No dream read, no calibration.
+  hilshuf:<g_fire>:<g_nofire>  the same gains with the home's fire flags (expression_shuf_from, the hil arm's per-turn
+         flags given by the harness) permuted by the shuf generator; B* is still read and logged (fire_read)
 Length rule (declared): a turn longer than L_max (the largest L with >= MIN_DREAMS usable dreams) uses the CDF at L_max
 (R grows with L, so g errs toward open = today's behaviour); a turn at L <= L_max whose own L has < MIN_DREAMS usable
 dreams uses the nearest shorter L that has them (else L_max). No calibrated L at all: g = 1.0 (open), flagged.
@@ -36,25 +43,45 @@ MIN_DREAMS = 64          # == erm_s0.MIN_DREAMS (test checks)
 ARMS = ("erm", "erm_r", "erm_e")
 CALIB_KINDS = ("erm", "erm_r", "erm_e", "shuf")   # modes that read R (and E) against the dream CDFs
 SHUF_OFFSET = 15485863   # prime; the shuf permutation seed = sleep_seed + SHUF_OFFSET + sleeps
+HIL_KINDS = ("hil", "hilshuf")   # B*-licensed gains (no calibration); hilshuf permutes the given fire flags
+SHUF_KINDS = ("shuf", "hilshuf")  # the modes that take expression_shuf_from
 
 
 # ================================================================ the switch value
+def _unit(x: str):
+    """float(x) if it is a number in [0, 1], else None."""
+    try:
+        g = float(x)
+    except ValueError:
+        return None
+    return g if not math.isnan(g) and 0.0 <= g <= 1.0 else None
+
+
 def parse_mode(mode) -> tuple:
     """(kind, constant): None -> (None, None); "erm" | "erm_r" | "erm_e" | "shuf" -> (kind, None);
-    "damp:<g>" with 0 <= g <= 1 -> ("damp", g). Anything else raises ValueError."""
+    "damp:<g>" with 0 <= g <= 1 -> ("damp", g); "hil:<g_fire>:<g_nofire>" | "hilshuf:<g_fire>:<g_nofire>" (each in
+    [0, 1]) -> (kind, (g_fire, g_nofire)). Anything else raises ValueError."""
     if mode is None:
         return None, None
     if isinstance(mode, str):
         if mode in ARMS or mode == "shuf":
             return mode, None
         if mode.startswith("damp:"):
-            try:
-                g = float(mode[5:])
-            except ValueError:
-                g = float("nan")
-            if not math.isnan(g) and 0.0 <= g <= 1.0:
+            g = _unit(mode[5:])
+            if g is not None:
                 return "damp", g
-    raise ValueError(f"expression_mode: None, 'erm', 'erm_r', 'erm_e', 'damp:<g>' (0 <= g <= 1) or 'shuf', not {mode!r}")
+        kind, _, rest = mode.partition(":")
+        if kind in HIL_KINDS and rest.count(":") == 1:
+            gf, gn = (_unit(x) for x in rest.split(":"))
+            if gf is not None and gn is not None:
+                return kind, (gf, gn)
+    raise ValueError(f"expression_mode: None, 'erm', 'erm_r', 'erm_e', 'damp:<g>' (0 <= g <= 1), 'shuf', "
+                     f"'hil:<g_fire>:<g_nofire>' or 'hilshuf:<g_fire>:<g_nofire>', not {mode!r}")
+
+
+def hil_gain(consts: tuple, fire: bool) -> float:
+    """HIL's gain for one heard turn: g_fire when B* fired, else g_nofire."""
+    return float(consts[0] if fire else consts[1])
 
 
 def needs_e(kind) -> bool:
@@ -287,7 +314,8 @@ def turn_gain(calib, kind: str, R: float, E, L: int) -> dict:
 
 
 def shuf_order(source, seed: int) -> list:
-    """The conversation's erm_r gains permuted by an own generator (never the global streams)."""
+    """The conversation's erm_r gains (hilshuf: fire flags as 0 / 1) permuted by an own generator (never the global
+    streams)."""
     out = [float(x) for x in source]
     random.Random(seed).shuffle(out)
     return out

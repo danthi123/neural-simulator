@@ -638,7 +638,7 @@ def probe_arm(cp, cortex, night, qs, ledger, seed, kw, arm, work, shuf_from=None
     from brain.eval import life as L
     mode = arm_mode(arm, lift_g)
     extra = {} if mode is None else {"expression_mode": mode}
-    if arm == "shuf":
+    if arm == "shuf" or arm.startswith("hilshuf:"):   # hilshuf (brain/experiments/hil_0b.py): the hil arm's fire flags
         extra["expression_shuf_from"] = tuple(shuf_from)
     tap = Tap(GRID if arm == "erm_r" else None, lift=mode is not None, offsite=arm == "off@site")
     sim = L.SimClock()

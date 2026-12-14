@@ -22,6 +22,8 @@ banked them (design section 6 test 1; a FAIL there is either a code or a device 
           entries (ermr_0b.calib_vs_s0). The live calibration's per-L counts and F_R quantiles are reports only (GPU
           fp16 dream sampling is not reproducible across processes: A1's regenerate-and-compare could never pass).
 
+  hil     (HIL 0b, 2026-12-13-hil-0b-prereg.md; no calib) weekly, then rr with two more arms hil:1.0:1.0 and
+          hil:0.0:0.0: hil:1.0:1.0 = unset and hil:0.0:0.0 = off@site, 20/20 each ("rr_s200 hil plumbing").
   gate    (CPU, no model) exit 0 only if the given record files together hold a PASS of every required check
           (REQUIRED below; calib with rule A2) and every record's code stamp still matches the files on disk. Each
           record is stamped with git HEAD and the sha256 of every brain/ module the checking process had loaded, so a
@@ -36,6 +38,8 @@ Commands (GPU free; from the worktree; ~10 GPU-min weekly, ~3 rr, ~5 calib):
      ... ermr_gpu_checks calib --out brain/experiments/results/ermr_0b/GPU_CHECKS_C4.json)
     /home/dant123/Projects/sim/.venv/bin/python -m brain.experiments.ermr_gpu_checks gate \
       --checks brain/experiments/results/ermr_0b/GPU_CHECKS_A2.json      (the 0b gate; several files allowed)
+    HIL 0b: ... ermr_gpu_checks hil --out brain/experiments/results/hil_0b/GPU_CHECKS.json, then
+      ... ermr_gpu_checks gate --require hil --checks brain/experiments/results/hil_0b/GPU_CHECKS.json
 """
 from __future__ import annotations
 
@@ -103,7 +107,7 @@ def _s200():
     return hs[0]
 
 
-def check_rr(cortex) -> list:
+def check_rr(cortex, hil: bool = False) -> list:
     from brain.eval import life as L
     from brain.experiments.erm_s0 import paths_for
     from brain.experiments.ermr_0b import probe_arm, rows_equal
@@ -121,16 +125,24 @@ def check_rr(cortex) -> list:
     qs = L.battery(res["seed"], night, res["ledger"])
     rows = {}
     try:
-        for arm in ("unset", "damp:1.0", "damp:0.0", "off@site"):
+        for arm in ("unset", "damp:1.0", "damp:0.0", "off@site") + (HIL_ARMS if hil else ()):
             rows[arm] = probe_arm(cp, cortex, night, qs, res["ledger"], res["seed"], kw, arm, work)[0]
     finally:
         shutil.rmtree(work, ignore_errors=True)
     n = len(bank)
     c1, c2 = rows_equal(rows["damp:1.0"], rows["unset"]), rows_equal(rows["damp:0.0"], rows["off@site"])
     c3 = rows_equal(rows["unset"], bank)
-    return [{"check": "rr_s200 plumbing: damp:1.0 = unset, damp:0.0 = off@site (C1, C2)", "ok": c1 == n and c2 == n,
-             "c1": c1, "c2": c2, "n": n, "damp1_vs_banked_report": rows_equal(rows["damp:1.0"], bank)},
-            {"check": "rr_s200 unset = banked INTACT (C3, test 1)", "ok": c3 == n, "c3": c3, "n": n}]
+    out = [{"check": "rr_s200 plumbing: damp:1.0 = unset, damp:0.0 = off@site (C1, C2)", "ok": c1 == n and c2 == n,
+            "c1": c1, "c2": c2, "n": n, "damp1_vs_banked_report": rows_equal(rows["damp:1.0"], bank)},
+           {"check": "rr_s200 unset = banked INTACT (C3, test 1)", "ok": c3 == n, "c3": c3, "n": n}]
+    if hil:   # HIL (2026-12-13-hil-0b-prereg.md): gain 1 on both branches is the switch off; gain 0 is off@site
+        h1, h0 = rows_equal(rows[HIL_ARMS[0]], rows["unset"]), rows_equal(rows[HIL_ARMS[1]], rows["off@site"])
+        out.append({"check": "rr_s200 hil plumbing: hil:1.0:1.0 = unset, hil:0.0:0.0 = off@site", "ok": h1 == n and h0 == n,
+                    "h1": h1, "h0": h0, "n": n})
+    return out
+
+
+HIL_ARMS = ("hil:1.0:1.0", "hil:0.0:0.0")
 
 
 def check_calib(cortex) -> dict:
@@ -173,6 +185,9 @@ def check_calib(cortex) -> dict:
 # The 0b gate: one PASS of each (a check name starts with the prefix; calib must carry rule "A2").
 REQUIRED = ("weekly s9 unset vs banked", "weekly s9 damp:1.0 vs on-device unset", "rr_s200 plumbing",
             "rr_s200 unset = banked INTACT", "calib s200: Step 0a stored dream texts")
+# The HIL 0b gate (2026-12-13-hil-0b-prereg.md): no calibration (C4 not needed), plus the hil plumbing check.
+REQUIRED_HIL = ("weekly s9 unset vs banked", "weekly s9 damp:1.0 vs on-device unset", "rr_s200 plumbing",
+                "rr_s200 unset = banked INTACT", "rr_s200 hil plumbing")
 
 
 def _sha(path: str) -> str | None:
@@ -205,7 +220,7 @@ def stale_files(stamp) -> list:
     return [f for f, h in stamp["files"].items() if _sha(os.path.join(ROOT, f)) != h]
 
 
-def gate(paths: list) -> tuple:
+def gate(paths: list, required=REQUIRED) -> tuple:
     """(ok, lines): every required check has a PASS record, every record given passes with a fresh stamp."""
     recs, lines = [], []
     for p in paths:
@@ -221,7 +236,7 @@ def gate(paths: list) -> tuple:
         ok &= good
         lines.append(f"{'ok  ' if good else 'FAIL'} {os.path.basename(p)}: {r.get('check')}"
                      + ("" if not st else f" (stale: {', '.join(st[:5])})"))
-    for req in REQUIRED:
+    for req in required:
         if not any(r.get("check", "").startswith(req) for _, r in recs):
             ok = False
             lines.append(f"FAIL missing: {req}")
@@ -230,14 +245,16 @@ def gate(paths: list) -> tuple:
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("which", choices=("weekly", "rr", "calib", "all", "gate"))
+    ap.add_argument("which", choices=("weekly", "rr", "calib", "all", "hil", "gate"))
+    ap.add_argument("--require", choices=("ermr", "hil"), default="ermr", help="gate only: the check set (ermr = "
+                    "REQUIRED, the erm_r 0b gate; hil = REQUIRED_HIL, the HIL 0b gate)")
     ap.add_argument("--mode", default=None, help="weekly only: the mode compared against the on-device unset run "
                     "(default damp:1.0)")
     ap.add_argument("--out", default=None, help="JSON with every check's record")
     ap.add_argument("--checks", nargs="+", default=None, help="gate only: the record files to read")
     a = ap.parse_args(argv)
     if a.which == "gate":
-        ok, lines = gate(a.checks or [])
+        ok, lines = gate(a.checks or [], REQUIRED_HIL if a.require == "hil" else REQUIRED)
         print("\n".join(lines) + f"\nermr_gpu_checks gate: {'PASS' if ok else 'FAIL'}", flush=True)
         return 0 if ok else 1
     from brain.cortex import Cortex, resolve_model
@@ -245,10 +262,10 @@ def main(argv=None):
     recs = []
     if a.which in ("calib", "all"):   # Amendment A3: first, so its re-read runs on the process's first Brain
         recs.append(check_calib(cortex))
-    if a.which in ("weekly", "all"):
+    if a.which in ("weekly", "all", "hil"):
         recs += check_weekly(cortex, a.mode or "damp:1.0")
-    if a.which in ("rr", "all"):
-        recs += check_rr(cortex)
+    if a.which in ("rr", "all", "hil"):
+        recs += check_rr(cortex, hil=a.which == "hil")
     stamp = code_stamp()
     for r in recs:
         r["code"] = stamp
