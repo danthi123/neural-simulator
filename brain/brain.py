@@ -294,7 +294,7 @@ class Brain:
                  reply_hold: str | None = None, synapse_blocks: str | None = None, block_recog: str | None = None,
                  sleep_route: str | None = None, deposit_rank: int = DEPOSIT_RANK,
                  expression_mode: str | None = None, expression_shuf_from=None,
-                 sleep_basin_homeostasis: str | None = None):
+                 sleep_basin_homeostasis: str | None = None, expression_window: str = "turn"):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -526,6 +526,11 @@ class Brain:
         info["erm"] = {R, E, S, g, ...} per spoken turn (hil: + fire, j, rho; hilshuf: + fire_shuf; hilfix: fire_fix). With
         recollection_boundary="selfmon" or sleep_route it raises, and a turn raises on a cortex with a CDS deposit or a source tag (terms the gain does not scale).
         brain/research/2026-12-11-next-arc-design-round.md section 6; 2026-12-13-erm-r-plumbing-0b-prereg.md. Not saved.
+        expression_window: (switch, default "turn" = the expression gain's window as above, byte-identical) "reply": the
+        heard turn is read at full gain (expr_gain None, as with the mode unset) and g is set only while the reply is
+        spoken (Cortex.speak, incl. reply_monitor re-drafts); the reply is then committed / read back at full gain as
+        always. info["erm"]["window"] = "reply" is then logged. Needs expression_mode (raises without it). After the
+        HIL 0b KILL (carry-over: turns read at g=0 change the carried state; 2026-12-13-hil-0b-prereg.md Result). Not saved.
         sleep_basin_homeostasis: (switch, default OFF = None: brain/basin_meter.py is never imported, Brain.sleep
         byte-identical) "meter" = the BSH capture meter, READ-ONLY (brain/basin_meter.py; design round 12-13 section 4,
         brain/research/2026-12-13-echo-attractor-design-round.md). At night start the FROZEN cortex dreams "User:" turns
@@ -538,6 +543,11 @@ class Brain:
         sleep_frame_bind (their records read sleep()'s trace steps). The switch itself is not saved."""
         self.home = home
         self.expression_mode = expression_mode
+        if expression_window not in ("turn", "reply"):
+            raise ValueError(f"expression_window must be 'turn' or 'reply', not {expression_window!r}")
+        if expression_window == "reply" and expression_mode is None:
+            raise ValueError("expression_window='reply' needs expression_mode (with the mode unset there is no gain)")
+        self.expression_window = expression_window
         self._erm = None   # the night's dream calibration (mode on only)
         if expression_mode is not None:
             from brain import erm as _erm
@@ -977,14 +987,17 @@ class Brain:
         erm = self._erm_read(text) if self.expression_mode is not None else None   # full gain, before the switch moves
         self.cortex.consolidated_on = retrieval and known and not boundary
         try:
-            if erm is not None:   # expression mode: this turn's read and reply at gain g
+            if erm is not None:   # expression mode: this turn's read and reply at gain g (window "reply": the reply only)
                 info["erm"] = erm
+                if self.expression_window == "reply":
+                    erm["window"] = "reply"
                 if self.cortex.plastic is not None:
                     p_ = self.cortex.plastic
                     if getattr(p_, "A_d", None) is not None or getattr(p_, "source_tag", None) is not None:
                         raise RuntimeError("expression_mode: this cortex has a CDS deposit or source tag, which the gain "
                                            "does not scale (only the _cmix slept terms are)")
-                    p_.expr_gain = erm["g"]
+                    if self.expression_window == "turn":
+                        p_.expr_gain = erm["g"]
             if self.arousal_gain is None:
                 logits, st = self.cortex.read(f"User: {text}\n\n{self._asst}", active)
             else:   # heard turn read split, with the cortex's own prediction error; its write at the arousal gain
@@ -994,6 +1007,8 @@ class Brain:
                 g = self._next_gain()
                 logits, st = self.cortex.read(self._asst, self._write_gain(active, su, g))
                 self._turn_gain = g
+            if erm is not None and self.expression_window == "reply" and self.cortex.plastic is not None:
+                self.cortex.plastic.expr_gain = erm["g"]   # window "reply": the heard turn was read at full gain
             blk = self.raw_cortex.ngram_block(self._recent_replies[-self.habituation:] + [text]) \
                 if self.habituation else None
             kw = {**({"block": blk} if blk is not None else {}), **({"carry": self._occ} if self.carry_penalty else {})}

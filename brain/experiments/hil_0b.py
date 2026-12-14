@@ -70,9 +70,15 @@ Commands (GPU free; from the worktree; queue order = checks, engage, homes; ever
         --glob 'brain/experiments/results/hil_0b/s*.json' --out brain/experiments/results/hil_0b/READ
 
     python -m brain.experiments.hil_0b home --home <.../bstarB_sN/trunk> --out <file> [--model 1.5b] [--device cuda]
-        [--workdir DIR] [--arms a,b,...] [--smoke] [--require-engaged ENGAGE.json]
+        [--workdir DIR] [--arms a,b,...] [--smoke] [--require-engaged ENGAGE.json] [--window turn|reply]
     python -m brain.experiments.hil_0b engage --home H [H ...] --out ENGAGE.json [--model 1.5b] [--device cuda]
-    python -m brain.experiments.hil_0b read [--glob ...] [--out PREFIX]
+    python -m brain.experiments.hil_0b read [--glob ...] [--out PREFIX] [--label TEXT]
+
+--window (after the 0b KILL, exploratory; default "turn" = the registered run): Brain(expression_window=...) for every
+non-control arm (CONTROLS run as registered); "reply" reads each heard turn at full gain and applies g only while the
+reply is spoken (brain/brain.py expression_window). Recorded as the file's "window" and each arm's "window". The Tap's
+per-reply lift is still the turn-window lift (prompt + reply at g from the pre-read state; a report only). Read one
+window per glob (the arm names are the same in both): `read --glob '.../s*_reply.json' --label "EXPLORATORY reply"`.
 """
 from __future__ import annotations
 
@@ -435,12 +441,18 @@ def cmd_read(a):
         return 2
     per = [home_metrics(h) for h in homes]
     v, lines = ladder(per)
-    txt = "\n".join([f"HIL Step 0b read, {len(homes)} homes", ""] + report_lines(per) + ["", "== gates =="] + lines)
+    wins = sorted({h.get("window", "turn") for h in homes})
+    label = getattr(a, "label", None)
+    head = f"HIL Step 0b read, {len(homes)} homes, window {'/'.join(wins)}" + (f" [{label}]" if label else "")
+    if len(wins) > 1:
+        head += " (WARNING: windows mixed in one glob; arm names collide)"
+    txt = "\n".join([head, ""] + report_lines(per) + ["", "== gates =="] + lines)
     print(txt)
     if a.out:
         os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
         open(a.out + ".txt", "w").write(txt + "\n")
-        json.dump({"verdict": v, "files": files, "per_home": per}, open(a.out + ".json", "w"), indent=1)
+        json.dump({"verdict": v, "files": files, "per_home": per, "windows": wins, "label": label},
+                  open(a.out + ".json", "w"), indent=1)
     return 0
 
 
@@ -457,9 +469,10 @@ def check_arms(arms) -> None:
             raise ValueError(f"{x} needs {src} earlier in the arm list (its fire flags)")
 
 
-def run_home(home, cortex, workdir, arms=ARMS, log=print, smoke=False, stop_early=True) -> dict:
+def run_home(home, cortex, workdir, arms=ARMS, log=print, smoke=False, stop_early=True, window="turn") -> dict:
     """All arms on a disk copy of one home; the unset arm's Brain is the process's first. stop_early (never in a smoke):
-    failed controls (C1-C3, once all four control arms ran) end the home there; the file says why."""
+    failed controls (C1-C3, once all four control arms ran) end the home there; the file says why. window: the
+    Brain(expression_window) of every non-control arm (CONTROLS always run at the default "turn")."""
     from brain import clock
     from brain.brain import Brain
     from brain.eval import life as L
@@ -469,6 +482,8 @@ def run_home(home, cortex, workdir, arms=ARMS, log=print, smoke=False, stop_earl
     assert RRP.ARMS["INTACT"] == (False, "intact", False)   # rho_reply_probe's original path: no recall patch
     arms = tuple(arms)
     check_arms(arms)
+    if window not in ("turn", "reply"):
+        raise ValueError(f"window must be 'turn' or 'reply', not {window!r}")
     t0 = time.time()
     life_p, banked_p = paths_for(home)
     res = json.load(open(life_p))
@@ -486,7 +501,7 @@ def run_home(home, cortex, workdir, arms=ARMS, log=print, smoke=False, stop_earl
     out = {"home": os.path.abspath(home), "life": life_p, "banked": banked_p, "seed": seed, "night": night,
            "split": res.get("split", "dev"), "model": cortex.model_name, "host": socket.gethostname(),
            "device": str(getattr(cortex, "device", "")), "smoke": smoke, "arms": {}, "arm_order": list(arms),
-           "banked_rows": {a: bank["arms"][a]["rows"] for a in ("INTACT", "A0")}, "stopped": None,
+           "window": window, "banked_rows": {a: bank["arms"][a]["rows"] for a in ("INTACT", "A0")}, "stopped": None,
            "constants": {"CTRL_MIN": CTRL_MIN, "ENGAGE_TOLD": ENGAGE_TOLD}}
     stop = stop_early and not smoke
     try:
@@ -501,10 +516,12 @@ def run_home(home, cortex, workdir, arms=ARMS, log=print, smoke=False, stop_earl
                 flags = fix_flags(arm, out["arms"][src]["erm"], seed)
             elif src:
                 flags = [int(bool(t["fire"])) for t in out["arms"][src]["erm"]]
-            rows, summ, tap = R.probe_arm(cp, cortex, night, qs, res["ledger"], seed, kw, arm, work, shuf_from=flags,
+            win = "turn" if arm in CONTROLS else window
+            kw_a = kw if win == "turn" else {**kw, "expression_window": win}   # "turn": kwargs exactly as registered
+            rows, summ, tap = R.probe_arm(cp, cortex, night, qs, res["ledger"], seed, kw_a, arm, work, shuf_from=flags,
                                           mode=arm_mode(arm))
-            rec = {"mode": arm_mode(arm), "summary": summ, "rows": rows, **score(rows, res["ledger"]), "erm": tap.erm,
-                   "lift": tap.lift, "seconds": round(time.time() - t1, 1)}
+            rec = {"mode": arm_mode(arm), "window": win, "summary": summ, "rows": rows, **score(rows, res["ledger"]),
+                   "erm": tap.erm, "lift": tap.lift, "seconds": round(time.time() - t1, 1)}
             if src:
                 rec["shuf_from"] = flags
             if not smoke:
@@ -522,7 +539,7 @@ def run_home(home, cortex, workdir, arms=ARMS, log=print, smoke=False, stop_earl
                     R.free_gpu()
                     clock.set(None)
             fs = fire_stats([{**t} for t in tap.erm]) if hil_parts(arm) else None
-            log(f"s{seed} {arm:17} content {rec['content']['content']}/{rec['content']['n']} open_intr "
+            log(f"s{seed} {arm:17} {win:5} content {rec['content']['content']}/{rec['content']['n']} open_intr "
                 f"{summ['open_intrusions']}/{summ['open_n']} invented {summ['never_invented']} =INTACT "
                 f"{rec.get('rows_equal_banked_INTACT')} =A0 {rec.get('rows_equal_banked_A0')}"
                 + ("" if fs is None else f" fire {fs['by_group']} g!=1 {fs['g_ne_1']}")
@@ -629,7 +646,7 @@ def cmd_home(a):
         check_arms(arms)
     except ValueError as e:
         raise SystemExit(str(e))
-    res = run_home(a.home, cortex, a.workdir, arms=arms, smoke=a.smoke)
+    res = run_home(a.home, cortex, a.workdir, arms=arms, smoke=a.smoke, window=a.window)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     with open(a.out, "w") as fh:
         json.dump(res, fh)
@@ -648,6 +665,8 @@ def main(argv=None):
     h.add_argument("--arms", default=None, help=f"comma list, default {','.join(ARMS)}")
     h.add_argument("--smoke", action="store_true", help="plumbing only: 5 battery rows per arm, never read")
     h.add_argument("--require-engaged", default=None, help="ENGAGE.json of `engage`: refuse to run unless ENGAGED")
+    h.add_argument("--window", choices=("turn", "reply"), default="turn",
+                   help="Brain(expression_window) of every non-control arm (default turn = the registered run)")
     e = sub.add_parser("engage", help="engagement pre-read (B* on the battery texts, no replies) -> JSON; exit 3 if "
                                       "not engaged")
     e.add_argument("--home", required=True, nargs="+")
@@ -658,6 +677,7 @@ def main(argv=None):
     r = sub.add_parser("read", help="the prereg ladder over home JSONs")
     r.add_argument("--glob", default=os.path.join(RESULTS, "s*.json"))
     r.add_argument("--out", default=None, help="prefix: writes <out>.txt and <out>.json")
+    r.add_argument("--label", default=None, help="printed in the header, e.g. EXPLORATORY (not the registered read)")
     a = ap.parse_args(argv)
     return {"home": cmd_home, "read": cmd_read, "engage": cmd_engage}[a.cmd](a)
 
