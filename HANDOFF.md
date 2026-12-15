@@ -48,7 +48,10 @@
   (`2026-12-15-told-question-selector-round.md`): only B* rho works offline, gain = 2 fixed questions; RMR Step 0a' reads
   gate built (`brain/experiments/rmr_reads.py`, prereg `2026-12-15-rmr-gate-0a-prereg.md`), queued scripts
   `_scratch/rmr_queue_stage1.sh` (12 homes + weekly s7) then `_stage2.sh` (weekly s8-24) when the GPU is free (owner gaming;
-  LGG DC0a waits first).
+  LGG DC0a waits first). Allocation round (`2026-12-15-sleep-allocation-design-round.md`) picked CKG (per-fact cue-key
+  groups); Step 0a gate-only reads built (`brain/experiments/ckg_0a.py`, prereg `2026-12-15-ckg-0a-prereg.md`, prior ~0.12):
+  GPU `states` x12 = `_scratch/ckg_queue.sh` (~30 GPU-min), then CPU `fit` (~60 min, nice) and `read` (once).
+  GPU ORDER when the game closes: LGG DC0a -> rmr stage1 -> ckg states -> rmr stage2 (if weekly s7 reproduces).
 - **12-12 GATE: MISSED, called early 12-02** (owner delegated 12-02: "Follow your best judgement on all those").
   Recorded in ARCHITECTURE section 4; gradient sleep stays the scaffold; early-2027-01 row dropped; board #287 -> 2027-03-31.
 - **LATER:** K-P in-conversation refusal lock (fresh-state probe `results/2026-11-28-fresh-refusal-probe/`): needs a causal
