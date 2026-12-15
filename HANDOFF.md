@@ -42,6 +42,13 @@
   the gap is B* MISSING told questions (0 vs 11 of 18), not carry-over. NEXT ARC (design round after the 12-15 usage
   reset): a brain-native told-question selector with "?"-level coverage and B*-level silence on uncued turns (oracle
   told-row licence ci 35 vs INTACT 4). Weekly 12-14 committed (no default changed).
+- **OWNER 12-15 (verbatim): "Approved, take the second sleep slot for that"** = the 2nd sleep-side blurting slot is
+  granted for ACTIVITY-DEPENDENT ALLOCATION AT SLEEP (each told fact gets its own small cue-wired synapse group, grown at
+  sleep; priors: synapse_blocks="night", RFG, engram allocation, NDP arXiv:2307.08197). Told-question selector round
+  (`2026-12-15-told-question-selector-round.md`): only B* rho works offline, gain = 2 fixed questions; RMR Step 0a' reads
+  gate built (`brain/experiments/rmr_reads.py`, prereg `2026-12-15-rmr-gate-0a-prereg.md`), queued scripts
+  `_scratch/rmr_queue_stage1.sh` (12 homes + weekly s7) then `_stage2.sh` (weekly s8-24) when the GPU is free (owner gaming;
+  LGG DC0a waits first).
 - **12-12 GATE: MISSED, called early 12-02** (owner delegated 12-02: "Follow your best judgement on all those").
   Recorded in ARCHITECTURE section 4; gradient sleep stays the scaffold; early-2027-01 row dropped; board #287 -> 2027-03-31.
 - **LATER:** K-P in-conversation refusal lock (fresh-state probe `results/2026-11-28-fresh-refusal-probe/`): needs a causal
