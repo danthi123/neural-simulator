@@ -590,3 +590,6 @@ Board #279 append: UCD design, smokes (free/foreign lesions self-zero), UCD-alon
 ## 2026-12-13 evening  #286: erm_r KILL-0b, BSH meter INSTR-PASS n=1, CRL S0a running
 
 ## 2026-12-14  #286: CRL instrument-fail diagnostic, HIL KILL with headroom
+
+## 2026-12-15  CKG 0a KILL + RMR gate CLOSE
+#286 description updated (allocation slot first method closed; rho3 licence closed; next = cue->fact addressing design round).
