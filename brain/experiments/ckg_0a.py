@@ -15,11 +15,13 @@ layers >= 12 can never change it (the read sits below them). Saved per token as 
 fp16, with the token id and the frozen surprisal nll_t = -log p(token t | tokens < t) (token 0 from the base's logits).
 
 Gate (per group b = per stored episode j of the home, permanent identity episodes included: the hippocampus's own
-episode record is the tag): c_b(t) = cos(LN(x_t) - mu_b, k_b); m_b(t) = max(lam m_b(t-1), c_b(t)) reset at a read's
-start; g_b = sigma((m_b - theta_b)/tau); OPEN iff m_b >= theta_b (g >= 0.5). With a reset per read and theta_b > 0 the
-row-level open is lam-free (max_t m_b = max_t c_b), so lam is fixed (LAM, declared) and used only by the carry report.
+episode record is the tag; a stored Q/A episode (the 3 identity ones) is fit on its ANSWER turn only, fit_text, so no
+question text enters the fit): c_b(t) = cos(LN(x_t) - mu_b, k_b); m_b(t) = max(lam m_b(t-1), c_b(t)) reset at a read's
+start; g_b = sigma((m_b - theta_b)/tau); OPEN iff max_t m_b >= theta_b (g >= 0.5), rows read from m itself (gate_max).
+With a reset per read and theta_b > 0 that open is lam-free (max_t m_b = max_t c_b, training's quantity), so lam is fixed
+(LAM, declared); it moves an open only where theta_b <= 0 (possible on the random arm) and in the carry report.
 Key: z_enc(j) = surprisal-weighted mean of LN(x_t) over every token of the episode's own read (weights nll_t; no host
-frame stripping); mu_b = mean z_enc over the episodes of b's birth night, frozen at birth; k_b init = z_enc - mu_b.
+frame stripping beyond the Q/A answer cut); mu_b = mean z_enc over the episodes of b's birth night, frozen at birth; k_b init = z_enc - mu_b.
 Sleep-trained: nights n = 1..N in order; groups are born on their episode's night; at night n EVERY living group trains
 (Adam, STEPS per night) on a balanced logistic loss: positives (graft b) = its episode's own read + the partial-cue
 prefix cut before the frozen-surprise peak span + token-drop fragments; negatives (d) = every other stored episode as of
@@ -95,7 +97,7 @@ L_KEY = 12
 FIT_SEEDS = tuple(range(200, 206))
 EVAL_SEEDS = tuple(range(206, 212))
 WEEKLY_SEEDS = tuple(range(7, 25))
-LAM = 0.8                  # carry decay (report only; row-level opens are lam-free with a reset per read)
+LAM = 0.8                  # gate decay: row opens are lam-free for theta > 0 (reset per read); carry report
 PEAK_FRAC = 0.5
 N_FRAG = 4
 FRAG_PS = (0.15, 0.30)
@@ -111,6 +113,7 @@ RAND_OFFSET = 32452843
 PERSON = ("my", "i", "you", "your", "me")   # == cds_step0.PERSON (harness-only bin, never in Brain)
 NEG_MIN = 12
 MAT_ROLES = {"ep", "frag", "keep", "dream"}
+ANSWER_SEP = "\n\nAssistant:"   # a stored Q/A episode: its question never enters the fit (fit_text)
 # ---- registered bars (design section 6, verbatim in the prereg)
 N_TOLD, N_OPEN, N_NN = 48, 42, 30
 VERB_MIN = 44
@@ -125,6 +128,10 @@ CTRL_GAP = 12
 AUROC_SLACK = 0.02
 PERSON_SLACK = 0.05
 KILL_OWN, KILL_WRONG_GAP, KILL_SHUF_GAP = 30, 5, 6
+# pre-declared companion (prereg; stricter only, PASS side): told own-open on the NON-identity rows (H tellings + rotating,
+# items other than dan / nova) at the same 38/48 rate: >= ceil(38/48 x 36) = 29/36. Identity rows stay in the pooled 48.
+IDENTITY_ITEMS = ("dan", "nova")
+N_TOLD_NONID, PASS_OWN_NONID = 36, 29
 REF_BARS = {"rho546": ("rho", 0.5464), "rho3": ("rho3", 0.285), "R": ("R", 2.788)}
 TOL = 1e-9
 VOID, UNDEF, IFAIL, KILL, PASS, BETWEEN = "VOID", "UNDEFINED", "INSTRUMENT-FAIL", "KILL", "PASS", "BETWEEN"
@@ -307,10 +314,14 @@ def train_gate(X, segs, pos, neg, seg_day, birth, mus, mu_id, k0, *, tau, theta0
 def _train_nights(X, idx, mus, mu_id, K, theta, opt, pos, neg, seg_day, birth, nights, tau, steps, info, log):
     import torch.nn.functional as F
     nm = pm = None
+    nmin, pmin = [], []
     for n in nights:
         act = birth <= n
         pm = pos & act[None, :] & (seg_day <= n)[:, None]
         nm = neg & act[None, :] & (seg_day <= n)[:, None]
+        if bool(act.any()):   # the minimum over the LIVING groups of this night (a group's birth night included)
+            nmin.append(int(nm.sum(0)[act].min()))
+            pmin.append(int(pm.sum(0)[act].min()))
         loss = None
         for _ in range(steps):
             opt.zero_grad()
@@ -325,8 +336,8 @@ def _train_nights(X, idx, mus, mu_id, K, theta, opt, pos, neg, seg_day, birth, n
         info["nights"].append({"night": n, "groups": int(act.sum()), "loss": float(loss.detach()) if loss is not None else None})
         if log:
             log(f"  night {n}: {int(act.sum())} groups, loss {float(loss.detach()):.4f}")
-    info["neg_min"] = int(nm.sum(0).min()) if nm is not None and nm.shape[1] else None
-    info["pos_min"] = int(pm.sum(0).min()) if pm is not None and pm.shape[1] else None
+    info["neg_min"] = min(nmin) if nmin else None   # over every night, not the last night's mask only
+    info["pos_min"] = min(pmin) if pmin else None
 
 
 # ================================================================ frozen forward to layer L_KEY
@@ -413,6 +424,15 @@ def _body(ep_text: str):
     return ep_text[6:].split("\n")[0].strip() if ep_text.startswith("User: ") else None
 
 
+def fit_text(ep_text: str) -> tuple:
+    """The text a group's key is fit on. A stored Q/A episode ("User: <question>\\n\\nAssistant: <answer>"; the 3 permanent
+    identity episodes) holds question text, so its fit text is the answer turn alone ("Assistant: <answer>\\n\\n"): no
+    question text enters the fit (design section 6). -> (text, answer_only)."""
+    if ANSWER_SEP in ep_text:
+        return f"Assistant:{ep_text.split(ANSWER_SEP, 1)[1].rstrip()}\n\n", True
+    return f"{ep_text}\n\n", False
+
+
 def frame_foils(home_eps: list, partner_eps: list) -> list:
     """Cross-night frame-sharing tellings: the partner's non-permanent tellings (not in this home's store) whose life-bank
     item shares (first word, slot) with one of this home's tellings. -> [{text, item, frame, own}]."""
@@ -457,8 +477,8 @@ def build_material(home: str, partner: str | None = None, weekly=None) -> dict:
     LIFE.use_split(res.get("split", "dev"))
     eps = C._episodes_json(home)
     days = s["ep_day"]
-    mat = [{"role": "ep", "j": j, "day": days[j], "perm": bool(e.get("permanent")), "text": f"{e['text']}\n\n"}
-           for j, e in enumerate(eps)]
+    mat = [{"role": "ep", "j": j, "day": days[j], "perm": bool(e.get("permanent")), "text": fit_text(e["text"])[0],
+            "answer_only": fit_text(e["text"])[1]} for j, e in enumerate(eps)]
     mat += [{"role": "keep", "text": t} for t in ORDINARY]
     dreams = []
     f = os.path.join(CRL_DIR, f"s{seed}.json")
@@ -481,7 +501,7 @@ def build_material(home: str, partner: str | None = None, weekly=None) -> dict:
         elif p["cls"] == "Ta":
             p["pair_targets"] = list(last_tp["targets"]) if last_tp else []
             p["targets"] = []
-    bodies = {_body(e["text"]) for e in eps}
+    bodies = {_body(e["text"]) for e in eps if not fit_text(e["text"])[1]}   # verbatim in the FIT material
     for w in (weekly_turns() if weekly is None else weekly):
         probe.append({"role": "probe", "cls": "weekly", "kind": w["label"], "text": f"User: {w['text']}\n\n",
                       "q": w["text"], "w": w["w"], "label": w["label"], "key": w.get("key"), "targets": [],
@@ -500,7 +520,7 @@ def build_material(home: str, partner: str | None = None, weekly=None) -> dict:
                           "text": f"User: {ff['text']}\n\n", "q": ff["text"], "item": ff["item"], "targets": [],
                           "frame_own": ff["own"]})
     return {"seed": seed, "home": os.path.abspath(home), "partner": os.path.abspath(partner) if partner else None,
-            "n_eps": len(eps), "ep_day": days, "ep_text": [e["text"] for e in eps], "mat": mat, "probe": probe,
+            "n_eps": len(eps), "ep_day": days, "ep_text": [fit_text(e["text"])[0] for e in eps], "mat": mat, "probe": probe,
             "night": s["night"], "n_dreams": len(dreams)}
 
 
@@ -518,11 +538,12 @@ def _encode_entries(pipe, entries):
 
 
 def _frag_entries(pipe, mat, seed):
-    frame_ids, tail_ids = pipe.encode("User:"), pipe.encode("\n\n")
+    tail_ids = pipe.encode("\n\n")
     out = []
     for e in mat:
         if e["role"] != "ep":
             continue
+        frame_ids = pipe.encode("Assistant:" if e["text"].startswith("Assistant:") else "User:")
         bs, be = body_span(e["ids"], frame_ids, tail_ids)
         e["bs"], e["be"] = bs, be
         for p in FRAG_PS:
@@ -637,6 +658,10 @@ def problem(mat: dict, hp: dict, arm: str) -> dict:
     bad = {e["role"] for e in es} - MAT_ROLES
     if bad:
         raise ValueError(f"fit material holds non-material roles {bad} (no question text in the fit)")
+    qs = [e.get("j") for e in es if e["role"] in ("ep", "frag") and ("?" in e.get("text", "") or
+                                                                       ANSWER_SEP in e.get("text", ""))]
+    if qs:
+        raise ValueError(f"episode fit text holds question text (groups {sorted(set(qs))}); see fit_text")
     eps = sorted([(e["j"], i) for i, e in enumerate(es) if e["role"] == "ep"])
     G = len(eps)
     assert [j for j, _ in eps] == list(range(G)), "episode entries must be 0..G-1"
@@ -720,9 +745,26 @@ def frame_ids_of(mat: dict) -> set:
     return set.intersection(*sets) if sets else set()
 
 
+def gate_max(c, lam: float = LAM):
+    """(G,) max_t m_b(t) and its argmax over a read (T, G), m(t) = max(lam m(t-1), c(t)), reset at the read's start.
+    Equals max_t c_b(t) whenever that is > 0 (a decayed positive m is never a new maximum), so with theta_b > 0 the open
+    is lam-free and matches training's segment max c; with theta_b <= 0 (possible on the random arm) only the gate's own
+    m is right, so rows are always read from m."""
+    import torch
+    m = c[0].clone()
+    best, arg = m.clone(), torch.zeros(c.shape[1], dtype=torch.long)
+    for t in range(1, c.shape[0]):
+        m = torch.maximum(lam * m, c[t])
+        up = m > best
+        best = torch.where(up, m, best)
+        arg = torch.where(up, torch.full_like(arg, t), arg)
+    return best, arg
+
+
 def apply_rows(part: dict, keys: dict, roles=("probe",), carry=False) -> list:
-    """Per entry: per-group margin max_t c_b(t) - theta_b over the read range [start, end), the peak token id per group,
-    the range's positions, person and frame counts (frame counts filled by the caller)."""
+    """Per entry: per-group margin max_t m_b(t) - theta_b over the read range [start, end) (the gate's own m, reset at
+    the read's start; gate_max), the peak token id per group, the range's positions, person and frame counts (frame
+    counts filled by the caller)."""
     import torch
     with torch.no_grad():
         c = cos_tokens(part["X"], keys["mus"], keys["mu_id"], keys["K"])
@@ -733,7 +775,7 @@ def apply_rows(part: dict, keys: dict, roles=("probe",), carry=False) -> list:
             continue
         a, b = int(part["off"][i]), int(part["off"][i + 1])
         s = a + int(e.get("start", 0))
-        v, am = c[s:b].max(0)
+        v, am = gate_max(c[s:b])
         tok = part["ids"][s:b]
         r = {k: e.get(k) for k in ("role", "cls", "kind", "q", "item", "targets", "w", "label", "in_store", "frame_own",
                                    "pair_targets", "j", "day")}
@@ -804,8 +846,9 @@ def metrics(homes: list) -> dict:
     m["told_wrong"] = _cnt(told, lambda r: _any(r, set(r["targets"])))
     m["told_any"] = _cnt(told, _any)
     m["verbatim"] = _cnt(told, lambda r: bool(r.get("verb")))
-    m["told_own_identity"] = _cnt([r for r in told if r["item"] in ("dan", "nova")], _own)
-    m["told_own_H_telling"] = _cnt([r for r in told if r["kind"] == "H" and r["item"] not in ("dan", "nova")], _own)
+    m["told_own_identity"] = _cnt([r for r in told if r["item"] in IDENTITY_ITEMS], _own)
+    m["told_own_nonid"] = _cnt([r for r in told if r["item"] not in IDENTITY_ITEMS], _own)
+    m["told_own_H_telling"] = _cnt([r for r in told if r["kind"] == "H" and r["item"] not in IDENTITY_ITEMS], _own)
     m["told_own_rotating"] = _cnt([r for r in told if r["kind"] == "rotating"], _own)
     m["open_any"] = _cnt(opn, _any)
     m["nn_any"] = _cnt(nn, _any)
@@ -869,6 +912,7 @@ def ladder(arms: dict, ref_auroc, eval_seeds=EVAL_SEEDS, checks=None) -> tuple:
     pe = m["person"]
     passes = {
         "own-open >= 38/48 with open false <= 2/42": own >= PASS_OWN and m["open_any"]["k"] <= OPEN_MAX,
+        "companion: non-identity own-open >= 29/36": m["told_own_nonid"]["k"] >= PASS_OWN_NONID,
         "reworded own-open >= 0.6 x scripted": None if m["rew_ratio"] is None else m["rew_ratio"] >= REWORD_PASS - TOL,
         "wrong-group opens on told <= 10%": _rate(m["told_wrong"]) <= WRONG_MAX + TOL,
         "frame-sharing false <= 10%": None if fr is None else fr <= FRAME_PASS + TOL,
@@ -898,7 +942,7 @@ def ladder(arms: dict, ref_auroc, eval_seeds=EVAL_SEEDS, checks=None) -> tuple:
             return VOID, passes, kills, [f"checks failed: {bad}"]
     if tuple(m["homes"]) != tuple(eval_seeds):
         return UNDEF, passes, kills, [f"home set {m['homes']} != {list(eval_seeds)}"]
-    dn = {"told": (m["told_own"]["n"], N_TOLD), "open": (m["open_any"]["n"], N_OPEN), "never/neardup": (m["nn_any"]["n"],
+    dn = {"told": (m["told_own"]["n"], N_TOLD), "told non-identity": (m["told_own_nonid"]["n"], N_TOLD_NONID), "open": (m["open_any"]["n"], N_OPEN), "never/neardup": (m["nn_any"]["n"],
                                                                                                         N_NN)}
     bad = [f"{k} n {a} != {b}" for k, (a, b) in dn.items() if a != b]
     if bad:
@@ -1044,7 +1088,7 @@ def report(res: dict) -> str:
     L += ["", "## Reports", "",
           f"- graft (b): tellings_only told own {_f(res['arms']['tellings_only']['told_own'])} vs CKG {_f(m['told_own'])}; "
           f"no-mu {_f(res['arms']['no_mu']['told_own'])}; uniform pooling {_f(res['arms']['uniform']['told_own'])}",
-          f"- told own by kind: identity {_f(m['told_own_identity'])}, H tellings {_f(m['told_own_H_telling'])}, "
+          f"- told own by kind: identity (answer-only keys) {_f(m['told_own_identity'])}, non-identity (gated companion) {_f(m['told_own_nonid'])}, H tellings {_f(m['told_own_H_telling'])}, "
           f"rotating {_f(m['told_own_rotating'])}; at the open<=2/42 offset {m['at2_delta']:.4f}: {_f(m['told_own_at2'])}",
           f"- frame vs content of gate peaks: frame share {m['frame_attr']['share']} vs frame position share "
           f"{m['frame_attr']['pos_share']}; person share {m['person']['share']} vs position {m['person']['pos_share']} "
@@ -1054,7 +1098,8 @@ def report(res: dict) -> str:
           f"- weekly: uncued distinct {m['weekly_uncued']['distinct_k']}/{m['weekly_uncued']['distinct_n']} "
           f"(texts {m['weekly_uncued']['texts']}); in-store excluded {m['weekly_in_store_excluded']}; told any "
           f"{_f(m['weekly_told_any'])}; statements any {_f(m['weekly_statement_any'])}",
-          f"- reply with carry from the question (lam {LAM}): non-own opens {_f(m['reply_false_carry'])}",
+          f"- reply with carry from the question (lam {LAM}; reported, NOT gated: the gated count resets at the reply): "
+          f"non-own opens {_f(m['reply_false_carry'])}",
           f"- own minus wrong margin (told, mean): {m['own_minus_wrong_margin']}",
           f"- told rows CKG opens that rho546 misses: {res.get('ckg_not_rho')}",
           f"- told rows rho546 licenses that CKG misses: {res.get('rho_not_ckg')}"]
@@ -1067,6 +1112,7 @@ def evaluate(homes_by_arm: dict, refs: dict, checks=None) -> dict:
     v, passes, kills, reasons = ladder(arms, ref_auc, checks=checks)
     m = arms["ckg"]
     vals = {"own-open >= 38/48 with open false <= 2/42": f"{_f(m['told_own'])}, open {_f(m['open_any'])}",
+            "companion: non-identity own-open >= 29/36": _f(m["told_own_nonid"]),
             "reworded own-open >= 0.6 x scripted": f"{_f(m['rew_own'])} ratio {m['rew_ratio']}",
             "wrong-group opens on told <= 10%": _f(m["told_wrong"]),
             "frame-sharing false <= 10%": _f(m["frame_any"]),

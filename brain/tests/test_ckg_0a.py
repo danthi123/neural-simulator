@@ -73,6 +73,39 @@ def test_gate_trace_and_lam_free_rows():
     for lam in (0.0, 0.5, 0.9):   # row-level open (max_t m >= theta) is lam-free for theta > 0
         mm, _ = K.gate_trace(c, lam, 0.5, 0.05)
         assert max(mm) == max(c)
+    # rows are read from the gate's own m (gate_max): equal to gate_trace, and to max c when that is > 0
+    ct = torch.tensor([c, [-0.5, -0.9, -0.95, -0.6, -0.99]]).T   # (T, 2): group 1 never positive
+    best, arg = K.gate_max(ct, 0.8)
+    for g in range(2):
+        mm, _ = K.gate_trace(ct[:, g].tolist(), 0.8, 0.0, 1.0)
+        assert float(best[g]) == pytest.approx(max(mm)) and int(arg[g]) == mm.index(max(mm))
+    assert float(best[0]) == pytest.approx(0.6) and int(arg[0]) == 1
+    # theta <= 0 (random arm): decay lifts m above every c, so max c would misread the gate
+    assert float(best[1]) == pytest.approx(-0.5 * 0.8 ** 4) and float(best[1]) > max(ct[:, 1].tolist())
+    keys = {"mus": torch.zeros(1, 2), "mu_id": torch.tensor([0]), "K": torch.tensor([[1.0, 0.0]]),
+            "theta": torch.tensor([-0.45])}
+    X = torch.tensor([[-0.5, 0.8660254], [-0.9, 0.4358899]])  # cos with k: -0.5, -0.9
+    part = {"X": X, "off": np.array([0, 2]), "ids": np.array([5, 6]), "entries": [{"role": "probe", "cls": "U"}]}
+    monkey = K.is_person
+    try:
+        K.is_person = lambda t: False
+        r = K.apply_rows(part, keys)[0]
+    finally:
+        K.is_person = monkey
+    assert r["margin"][0] == pytest.approx(-0.5 - -0.45 + 0.1, abs=1e-6)   # max m = max(-0.5, 0.8 x -0.5 = -0.4) - theta
+    assert r["margin"][0] >= 0 and r["peak"] == [6]                         # opens through the gate's m, not max c
+
+
+def test_fit_text_strips_question_turns():
+    t, a = K.fit_text("User: What's your name?\n\nAssistant: My name is Nova.")
+    assert t == "Assistant: My name is Nova.\n\n" and a and "?" not in t and "What" not in t
+    t, a = K.fit_text("User: My cat is called Pixel.")
+    assert t == "User: My cat is called Pixel.\n\n" and not a
+    mat, _ = _synthetic()
+    bad = dict(mat, entries=[dict(e, text="User: What's your name?\n\nAssistant: Nova.") if e["role"] == "ep" and
+                             e["j"] == 0 else e for e in mat["entries"]])
+    with pytest.raises(ValueError):
+        K.problem(bad, HP, "ckg")                            # question text in an episode's fit text is refused
 
 
 def test_auroc_and_pooled_key():
@@ -192,6 +225,12 @@ def test_train_gate_learns_own_keys_and_controls():
     assert own == 6 and wrong == 0
     assert [n["night"] for n in ck["info"]["nights"]] == [1, 2] and [n["groups"] for n in ck["info"]["nights"]] == [3, 6]
     assert ck["info"]["neg_min"] >= K.NEG_MIN
+    # the minimum is over EVERY night (night 1: 3 living groups, fewer negatives than at night 2)
+    pr = K.problem(mat, HP, "ckg")
+    sd, bt = torch.tensor(pr["sday"]), torch.tensor(pr["birth"])
+    n1 = int((pr["neg"] & (sd <= 1)[:, None])[:, bt <= 1].sum(0).min())
+    n2 = int(pr["neg"].sum(0).min())
+    assert n1 < n2 and ck["info"]["neg_min"] == min(n1, n2)
     rd = K.fit_home(mat, HP, "random")
     assert torch.equal(rd["K"], K.problem(mat, HP, "random")["k0"])                     # random key fixed
     assert not torch.allclose(rd["theta"], torch.full_like(rd["theta"], HP["theta0"]))  # theta learned identically
@@ -235,7 +274,7 @@ def _home(seed, own=8, wrong=0, opn=0, nn=0, rew=8, frame=0, weekly=0, reply=0, 
     for i in range(8):
         t = i % G
         op = ([t] if i < own else []) + ([(t + 1) % G] if i < wrong else [])
-        rows.append(_row("P", [t], op, verb=i < verb))
+        rows.append(_row("P", [t], op, verb=i < verb, item=("dan", "nova", "x")[min(i, 2)]))   # 2 identity rows
         rows.append(_row("P'", [t], [t] if i < rew else []))
     for i in range(7):
         rows.append(_row("U", [], [0] if i < opn else [], kind="open-chat"))
@@ -272,6 +311,7 @@ def test_ladder_pass():
     assert r["verdict"] == K.PASS, (r["passes"], r["kills"], r["reasons"])
     m = r["arms"]["ckg"]
     assert m["told_own"] == {"k": 48, "n": 48} and m["open_any"]["n"] == 42 and m["nn_any"]["n"] == 30
+    assert m["told_own_nonid"] == {"k": 36, "n": 36} and m["told_own_identity"] == {"k": 12, "n": 12}
     assert m["weekly_uncued"]["n"] == 60                                  # the in-store row is excluded
     assert m["auroc_told_open"] == 1.0
 
@@ -317,6 +357,27 @@ def test_ladder_between(ckg, bar):
         arms = _arms(ckg={"own": 8, "opn": 1, "lower_open": True})   # 6/42 open false > 2/42, own 48/48, no KILL
     r = _verdict(arms)
     assert r["verdict"] == K.BETWEEN and r["passes"][bar] is False, (r["passes"], r["kills"])
+
+
+def test_ladder_companion_non_identity():
+    # pooled 40/48 >= 38 but only 28/36 non-identity rows open (all 12 identity rows open): the pre-declared companion
+    # fails, so the identity rows alone cannot carry a PASS
+    arms = _arms()
+    for n, h in enumerate(arms["ckg"]):
+        told = [x for x in h["rows"] if x["cls"] == "P"]
+        for x in told[7:] + (told[6:7] if n < 2 else []):
+            x["margin"] = [-0.5] * G
+    r = _verdict(arms)
+    m = r["arms"]["ckg"]
+    assert m["told_own"]["k"] == 40 and m["told_own_nonid"] == {"k": 28, "n": 36}
+    assert r["passes"]["own-open >= 38/48 with open false <= 2/42"] is True
+    assert r["passes"]["companion: non-identity own-open >= 29/36"] is False and r["verdict"] == K.BETWEEN
+    arms = _arms()
+    for h in arms["ckg"]:
+        for x in h["rows"]:
+            if x["cls"] == "P" and x["item"] == "x":
+                x["item"] = "dan"                                # denominators: identity must be 12, non-identity 36
+    assert _verdict(arms)["verdict"] == K.UNDEF
 
 
 def test_ladder_controls_auroc_person_and_structure():
@@ -425,6 +486,11 @@ def test_states_smoke_no_home_mutation(cortex01, tmp_path, monkeypatch):
         assert p["X"].shape == (int(p["off"][-1]), cortex01.model.n_embd) and len(p["nll"]) == p["X"].shape[0]
     eps = [e for e in mat["entries"] if e["role"] == "ep"]
     assert all(e["cut"] is None or e["bs"] < e["cut"] < e["be"] for e in eps)
+    # the 3 identity Q/A episodes are fit on their answer turn only: no question text anywhere in the fit material
+    ident = [e for e in eps if e["j"] < 3]
+    assert ident and all(e["answer_only"] and e["text"].startswith("Assistant:") and e["bs"] > 0 for e in ident)
+    assert not any("?" in e.get("text", "") for e in mat["entries"] if e["role"] in ("ep", "frag"))
+    assert not any("?" in t for t in mat["cat"]["ep_text"])
     rep = [e for e in probe["entries"] if e["cls"] == "reply"]
     assert rep and all(e["start"] > 0 for e in rep)
     # end to end on the smoke states: fit, rows, metrics (plumbing only)
@@ -463,7 +529,8 @@ def _fake_states(d, seed, G=6, C=16):
         px.append(x)
     for i in range(8):
         j = i % G
-        add({"cls": "P", "kind": "H" if i < 6 else "rotating", "targets": [j]}, ep_x(j, 4))
+        add({"cls": "P", "kind": "H" if i < 6 else "rotating", "targets": [j], "item": ("dan", "nova", "x")[min(i, 2)]},
+            ep_x(j, 4))
         add({"cls": "P'", "kind": "reworded", "targets": [j]}, ep_x(j, 4))
     for i in range(7):
         add({"cls": "U", "kind": "open-chat"}, noise())
