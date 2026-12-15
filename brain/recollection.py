@@ -6,9 +6,14 @@ per-token log-likelihood gain of that answer with the trace vs the bare birth st
 trace). Fire iff the best rho >= the size's bar. Read-only: no episode is changed (no use boost).
 
 The boundary itself lives in Brain.hear (brain/research/2026-12-04-recollection-boundary-confirm-prereg.md).
+
+sb_read (SBL, brain/research/2026-12-15-sbl-0b-prereg.md; Brain(expression_mode="hilsb:...")): the S_all top-1 candidate
+of a heard question (a KeyedHippocampus S_all view of the SAME episodes, same skip) with its S_all similarity and its own
+rho (B*'s arithmetic, unchanged). Read-only as bstar.
 """
 from __future__ import annotations
 
+import copy
 import math
 import os
 
@@ -18,6 +23,10 @@ import torch.nn.functional as F
 K = 8
 A_TOKENS = 12
 BAR_BY_SIZE = {"1.5b": 0.873}   # fitted 12-04 on the B night-4 dev lives s10-12; confirmed on s200-211 (told-aware read)
+# SBL (SB_SIM, SB_RHO) per cortex size: the S_all top-1 candidate licenses when its S_all similarity >= SB_SIM and its rho
+# >= SB_RHO. DECLARED SCAFFOLD (brain/SCAFFOLDS.md): chosen 12-15 on the dev homes s200-205 (sb_explore_read), not fitted
+# further; no other size has a row (= an error)
+SB_BY_SIZE = {"1.5b": (0.1, 0.3)}
 
 
 def _greedy(cx, state, q):
@@ -65,6 +74,37 @@ def bstar(hippocampus, live_cortex, raw_cortex, base, cue, bar, exclude=()):
     best, jbest = max(rs)   # ties: the higher index, as the probe's sort did
     fire = best >= bar
     return (jbest if fire else None), best, fire
+
+
+def _sall_view(hippocampus):
+    """A shallow copy of `hippocampus` keyed by S_all (same episodes list object, same GAIN); the original is untouched
+    (exactly brain/experiments/sb_explore.sall_view)."""
+    from brain.hippocampus_keys import KeyedHippocampus
+    v = copy.copy(hippocampus)
+    v.__class__ = KeyedHippocampus
+    v.key_name, v.plastic, v.learned = "S_all", None, None
+    return v
+
+
+@torch.no_grad()
+def sb_read(hippocampus, live_cortex, raw_cortex, base, cue, skip=()):
+    """SBL's read: (j, S_all similarity, rho) of the S_all top-1 candidate not in `skip` (similarities read on the live
+    cortex from the S_all view of the same episodes; rho on the pretrained cortex, bstar's per-candidate arithmetic), or
+    (None, None, None) when there is no candidate. Read-only: no episode, state or RNG touched."""
+    if not hippocampus.episodes:
+        return None, None, None
+    v = _sall_view(hippocampus)
+    sims = v.similarities(live_cortex, base, cue)
+    ex = set(skip)
+    cand = [j for j in torch.argsort(sims, descending=True).tolist() if j not in ex][:1]
+    if not cand:
+        return None, None, None
+    j = cand[0]
+    st = raw_cortex.add_delta(base, v.episodes[j].delta, v.GAIN)
+    ids, lp = _greedy(raw_cortex, st, cue)
+    lpq = lp / len(ids) if ids else -math.inf   # bstar's arithmetic, kept exactly
+    rho = (lpq * len(ids) - _lp(raw_cortex, base, f"User: {cue}\n\nAssistant:", ids)) / len(ids) if ids else -math.inf
+    return j, float(sims[j]), rho
 
 
 @torch.no_grad()

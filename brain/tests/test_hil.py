@@ -115,7 +115,7 @@ def test_parse_mode_hil():
     for bad in ("hilfix", "hilfix:1", "hilfix:2:0"):
         with pytest.raises(ValueError, match="expression_mode"):
             erm.parse_mode(bad)
-    assert set(erm.HIL_KINDS) == {"hil", "hilshuf", "hilfix"} and not set(erm.HIL_KINDS) & set(erm.CALIB_KINDS)
+    assert set(erm.HIL_KINDS) == {"hil", "hilshuf", "hilfix", "hilsb"} and not set(erm.HIL_KINDS) & set(erm.CALIB_KINDS)
     assert set(erm.SHUF_KINDS) == {"shuf", "hilshuf", "hilfix"}
 
 

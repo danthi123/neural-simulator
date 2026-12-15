@@ -521,9 +521,14 @@ class Brain:
         g_nofire; no dream read, no calibration; "hilshuf:..." applies the same gains to expression_shuf_from (the hil
         arm's fire flags of the same conversation) permuted by the shuf generator, B* still read and logged;
         "hilfix:..." applies the same gains to licence flags given verbatim (expression_shuf_from, one per heard turn; no
-        B* read: the 0b licence controls). hil / hilshuf / hilfix raise with abstain on (B* is read on every heard
-        question; the recollection path reads it only when known).
-        info["erm"] = {R, E, S, g, ...} per spoken turn (hil: + fire, j, rho; hilshuf: + fire_shuf; hilfix: fire_fix). With
+        B* read: the 0b licence controls). "hilsb:<g_fire>:<g_nofire>" (SBL, semantic-recollection licensing;
+        2026-12-15-sbl-0b-prereg.md): as hil, but the licence fires on a heard question when B* fires OR the S_all top-1
+        candidate (recollection.sb_read: a KeyedHippocampus S_all view of the same episodes, same skip; the Brain's
+        hippocampus is never changed) has S_all similarity >= SB_SIM and its own B* rho >= SB_RHO (recollection.SB_BY_SIZE
+        per cortex size, a declared scaffold; no row = an error). hil / hilshuf / hilfix / hilsb raise with abstain on (B*
+        is read on every heard question; the recollection path reads it only when known).
+        info["erm"] = {R, E, S, g, ...} per spoken turn (hil: + fire, j, rho; hilshuf: + fire_shuf; hilfix: fire_fix;
+        hilsb: fire = the OR, j / rho = B*'s, + fire_bstar, fire_sb, j_sb, sim_sb, rho_sb). With
         recollection_boundary="selfmon" or sleep_route it raises, and a turn raises on a cortex with a CDS deposit or a source tag (terms the gain does not scale).
         brain/research/2026-12-11-next-arc-design-round.md section 6; 2026-12-13-erm-r-plumbing-0b-prereg.md. Not saved.
         expression_window: (switch, default "turn" = the expression gain's window as above, byte-identical) "reply": the
@@ -563,12 +568,13 @@ class Brain:
                                  "same conversation) is given with expression_mode='shuf', 'hilshuf:...' or 'hilfix:...' "
                                  "and only then")
             if self._erm_kind in _erm.HIL_KINDS and abstain:
-                raise ValueError("expression_mode hil / hilshuf / hilfix with abstain: the recollection path reads B* only "
-                                 "on known turns, HIL on every heard question (2026-12-13-hil-0b-prereg.md A1)")
+                raise ValueError("expression_mode hil / hilshuf / hilfix / hilsb with abstain: the recollection path reads "
+                                 "B* only on known turns, HIL on every heard question (2026-12-13-hil-0b-prereg.md A1)")
             self._erm_shuf_src = None if expression_shuf_from is None else [float(x) for x in expression_shuf_from]
             self._erm_shuf = None
             self._erm_turn = 0
-            self._hil_bar = None   # hil / hilshuf: B*'s size bar (recollection.BAR_BY_SIZE), set with the cortex
+            self._hil_bar = None   # hil / hilshuf / hilsb: B*'s size bar (recollection.BAR_BY_SIZE), set with the cortex
+            self._sb_consts = None   # hilsb: (SB_SIM, SB_RHO) (recollection.SB_BY_SIZE), set with the cortex
         elif expression_shuf_from is not None:
             raise ValueError("expression_shuf_from needs expression_mode='shuf', 'hilshuf:...' or 'hilfix:...'")
         self._key_arg = key
@@ -773,14 +779,19 @@ class Brain:
                 self.recollection_bar = recollection.BAR_BY_SIZE[size]
                 if self.recollection_boundary in ("owner", "selfmon"):   # no fitted owner probe for this cortex = an error
                     recollection.owner_check(self.raw_cortex)
-            if expression_mode is not None and self._erm_kind in ("hil", "hilshuf"):   # B*'s size bar; no row = an error
-                #                                                     (hilfix reads no B*: its flags are given)
+            if expression_mode is not None and self._erm_kind in ("hil", "hilshuf", "hilsb"):   # B*'s size bar; no row
+                #                                                     = an error (hilfix reads no B*: its flags are given)
                 from brain import recollection
                 size = model_size(self.cortex_model) if self.cortex_model else None
                 if size not in recollection.BAR_BY_SIZE:
                     raise ValueError(f"expression_mode={expression_mode!r}: no B* bar for cortex size {size!r} "
                                      f"(brain.recollection.BAR_BY_SIZE)")
                 self._hil_bar = recollection.BAR_BY_SIZE[size]
+                if self._erm_kind == "hilsb":   # SBL's S_all constants per size; no row = an error
+                    if size not in recollection.SB_BY_SIZE:
+                        raise ValueError(f"expression_mode={expression_mode!r}: no SBL constants for cortex size "
+                                         f"{size!r} (brain.recollection.SB_BY_SIZE)")
+                    self._sb_consts = tuple(recollection.SB_BY_SIZE[size])
             if self._reply_hold is not None:
                 self._reply_hold_bar()   # B*'s bar is fitted per cortex size; no row = an error (unless the test flag)
             if self.owner_recall is not None:   # the owner probe must exist and match this cortex
@@ -1097,20 +1108,30 @@ class Brain:
         return rec
 
     def _hil_read(self, text: str) -> dict:
-        """{fire, j, rho, bstar} of one heard turn for expression_mode hil / hilshuf: the recollection path's B* call
-        (recollection.bstar, its size bar, the same skip as _speak_turn: permanent episodes only under
+        """{fire, j, rho, bstar} of one heard turn for expression_mode hil / hilshuf / hilsb: the recollection path's B*
+        call (recollection.bstar, its size bar, the same skip as _speak_turn: permanent episodes only under
         recall_skip_permanent) on the heard text from the birth base. Only a question ("?") with an enabled, non-empty
-        hippocampus is read; anything else does not fire. Read-only: greedy reads, no RNG, no state, no episode touched."""
+        hippocampus is read; anything else does not fire. Read-only: greedy reads, no RNG, no state, no episode touched.
+        hilsb (SBL) also reads recollection.sb_read (the S_all top-1 candidate, same skip): fire_sb = its S_all similarity
+        >= SB_SIM and its rho >= SB_RHO; fire = fire_bstar OR fire_sb; j / rho stay B*'s; + j_sb, sim_sb, rho_sb."""
         h = self.hippocampus
+        sb = self._erm_kind == "hilsb"
+        none_sb = {"fire_bstar": False, "fire_sb": False, "j_sb": None, "sim_sb": None, "rho_sb": None} if sb else {}
         if not text.endswith("?"):
-            return {"fire": False, "j": None, "rho": None, "bstar": "not a question"}
+            return {"fire": False, "j": None, "rho": None, "bstar": "not a question", **none_sb}
         if not h.enabled or not h.episodes:
-            return {"fire": False, "j": None, "rho": None, "bstar": "no hippocampus"}
+            return {"fire": False, "j": None, "rho": None, "bstar": "no hippocampus", **none_sb}
         from brain import recollection
         skip = tuple(i for i, e in enumerate(h.episodes) if e.permanent) if self.recall_skip_permanent else ()
         j, rho, fire = recollection.bstar(h, self.cortex, self.raw_cortex, self.base, text, self._hil_bar, skip)
-        return {"fire": bool(fire), "j": j, "rho": None if rho == float("-inf") else float(rho),
-                "bstar": "read"}
+        rec = {"fire": bool(fire), "j": j, "rho": None if rho == float("-inf") else float(rho), "bstar": "read"}
+        if sb:
+            sim_bar, rho_bar = self._sb_consts
+            js, sim, rs = recollection.sb_read(h, self.cortex, self.raw_cortex, self.base, text, skip)
+            fsb = js is not None and sim >= sim_bar and rs >= rho_bar
+            rec.update({"fire": bool(fire) or bool(fsb), "fire_bstar": bool(fire), "fire_sb": bool(fsb), "j_sb": js,
+                        "sim_sb": sim, "rho_sb": None if rs is None or rs == float("-inf") else float(rs)})
+        return rec
 
     def _selfmon_turn(self, text: str, info0: dict):
         """recollection_boundary="selfmon" on a heard question (brain/research/2026-12-08-selfmon-gate-prereg.md): the

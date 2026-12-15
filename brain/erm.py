@@ -1,7 +1,8 @@
 # Capability: Episodic recall (expression of the slept synapses)
 # Record: brain/research/2026-12-11-next-arc-design-round.md (sections 4, 6),
-#   brain/research/2026-12-13-erm-r-plumbing-0b-prereg.md (the R-only gate run as plumbing) and
-#   brain/research/2026-12-13-hil-0b-prereg.md (hil / hilshuf: B*-licensed gains)
+#   brain/research/2026-12-13-erm-r-plumbing-0b-prereg.md (the R-only gate run as plumbing),
+#   brain/research/2026-12-13-hil-0b-prereg.md (hil / hilshuf: B*-licensed gains) and
+#   brain/research/2026-12-15-sbl-0b-prereg.md (hilsb: B* OR the S_all top-1 candidate's rho)
 # Expected-fail: likely (prereg: PASS-0b about 35%); encoding vs retrieval mode is MISSING (PREREQUISITES item 5)
 """Expression mode: a wake-side gain g in [0, 1] on every slept low-rank term of the cortex (PlasticCortex.expr_gain),
 for one heard turn's read and its reply only (Brain(expression_mode=...), switch, default None = this module is never
@@ -29,6 +30,10 @@ Gain per mode (CDFs over the length-matched dreams, F(x) = share of the sample <
   hilfix:<g_fire>:<g_nofire>  the same gains on licence flags given verbatim by the harness (expression_shuf_from, one per
          heard turn, no permutation, B* NOT read): the HIL 0b licence controls (every question, told rows only,
          within-class permutations of the hil flags; brain/experiments/hil_0b.py, prereg Amendment A1)
+  hilsb:<g_fire>:<g_nofire>  SBL, semantic-recollection licensing (brain/research/2026-12-15-sbl-0b-prereg.md): as hil,
+         but the licence fires when B* fires OR the S_all top-1 candidate (recollection.sb_read: a KeyedHippocampus
+         S_all view of the same episodes, same skip) has S_all similarity >= SB_SIM and its own B* rho >= SB_RHO
+         (recollection.SB_BY_SIZE, declared scaffold)
 Length rule (declared): a turn longer than L_max (the largest L with >= MIN_DREAMS usable dreams) uses the CDF at L_max
 (R grows with L, so g errs toward open = today's behaviour); a turn at L <= L_max whose own L has < MIN_DREAMS usable
 dreams uses the nearest shorter L that has them (else L_max). No calibrated L at all: g = 1.0 (open), flagged.
@@ -46,8 +51,9 @@ MIN_DREAMS = 64          # == erm_s0.MIN_DREAMS (test checks)
 ARMS = ("erm", "erm_r", "erm_e")
 CALIB_KINDS = ("erm", "erm_r", "erm_e", "shuf")   # modes that read R (and E) against the dream CDFs
 SHUF_OFFSET = 15485863   # prime; the shuf permutation seed = sleep_seed + SHUF_OFFSET + sleeps
-HIL_KINDS = ("hil", "hilshuf", "hilfix")   # licensed gains (no calibration); hilshuf permutes the given fire flags,
-#                                            hilfix applies given licence flags verbatim (no B* read)
+HIL_KINDS = ("hil", "hilshuf", "hilfix", "hilsb")   # licensed gains (no calibration); hilshuf permutes the given fire
+#                                            flags, hilfix applies given licence flags verbatim (no B* read), hilsb
+#                                            licenses on B* OR the S_all top-1 candidate's rho (SBL, 12-15 prereg)
 SHUF_KINDS = ("shuf", "hilshuf", "hilfix")  # the modes that take expression_shuf_from
 
 
@@ -63,8 +69,8 @@ def _unit(x: str):
 
 def parse_mode(mode) -> tuple:
     """(kind, constant): None -> (None, None); "erm" | "erm_r" | "erm_e" | "shuf" -> (kind, None);
-    "damp:<g>" with 0 <= g <= 1 -> ("damp", g); "hil" | "hilshuf" | "hilfix" + ":<g_fire>:<g_nofire>" (each in
-    [0, 1]) -> (kind, (g_fire, g_nofire)). Anything else raises ValueError."""
+    "damp:<g>" with 0 <= g <= 1 -> ("damp", g); "hil" | "hilshuf" | "hilfix" | "hilsb" + ":<g_fire>:<g_nofire>" (each
+    in [0, 1]) -> (kind, (g_fire, g_nofire)). Anything else raises ValueError."""
     if mode is None:
         return None, None
     if isinstance(mode, str):
@@ -80,8 +86,8 @@ def parse_mode(mode) -> tuple:
             if gf is not None and gn is not None:
                 return kind, (gf, gn)
     raise ValueError(f"expression_mode: None, 'erm', 'erm_r', 'erm_e', 'damp:<g>' (0 <= g <= 1), 'shuf', "
-                     f"'hil:<g_fire>:<g_nofire>', 'hilshuf:<g_fire>:<g_nofire>' or 'hilfix:<g_fire>:<g_nofire>', "
-                     f"not {mode!r}")
+                     f"'hil:<g_fire>:<g_nofire>', 'hilshuf:<g_fire>:<g_nofire>', 'hilfix:<g_fire>:<g_nofire>' or "
+                     f"'hilsb:<g_fire>:<g_nofire>', not {mode!r}")
 
 
 def hil_gain(consts: tuple, fire: bool) -> float:

@@ -125,8 +125,8 @@ MG = {"fox": 1, "pass": 3, "kill": 1, "homes": 4}      # the 6-home margins; A1:
 
 
 def hil_parts(arm: str):
-    """("hil" | "hilshuf", g_fire, g_nofire) of a hil arm name, else None."""
-    m = re.fullmatch(r"(hil|hilshuf):([0-9.]+):([0-9.]+)", arm)
+    """("hil" | "hilshuf" | "hilsb", g_fire, g_nofire) of a B*-reading arm name, else None (hilsb: SBL, sbl_0b.py)."""
+    m = re.fullmatch(r"(hil|hilshuf|hilsb):([0-9.]+):([0-9.]+)", arm)
     return (m.group(1), float(m.group(2)), float(m.group(3))) if m else None
 
 
@@ -203,29 +203,31 @@ def fire_stats(erm_rows: list) -> dict:
             if any("fire_shuf" in t for t in erm_rows) else None}
 
 
-def fired_rows(arms: dict, mark) -> dict | None:
+def fired_rows(arms: dict, mark, primary: str = PRIMARY) -> dict | None:
     """Report (prereg A1): told-row content split by the primary's B* fire, per arm (primary, damp:0.0 = the same rows
     with no slept terms, damp:0.75 = the slept terms on every row, unset, qlic), and the native recall fetch on those
-    rows in the primary. Fired-row content above damp:0.0 = the slept terms on fired rows, not episodic lookup."""
-    p = arms.get(PRIMARY, {}).get("erm")
+    rows in the primary. Fired-row content above damp:0.0 = the slept terms on fired rows, not episodic lookup.
+    primary: the licensed arm whose fires split the rows (sbl_0b.py passes its hilsb arm)."""
+    p = arms.get(primary, {}).get("erm")
     if not p:
         return None
     told = [i for i, t in enumerate(p) if t.get("kind") in TOLD]
     split = {"fired": [i for i in told if p[i].get("fire")], "silent": [i for i in told if not p[i].get("fire")]}
     out = {k: {"n": len(v)} for k, v in split.items()}
-    for a in (PRIMARY, "damp:0.0", "damp:0.75", "unset", QLIC):
+    for a in (primary, "damp:0.0", "damp:0.75", "unset", QLIC):
         rows = arms.get(a, {}).get("rows")
         if rows:
             for k, v in split.items():
                 out[k][a] = sum(1 for i in v if mark(rows[i]))
-    rows = arms[PRIMARY]["rows"]
+    rows = arms[primary]["rows"]
     for k, v in split.items():
         out[k]["fetched"] = sum(1 for i in v if rows[i].get("recalled") is not None)
     return out
 
 
-def home_metrics(h: dict, mark=None, invented=None) -> dict:
-    """Per arm counts of one home file (INTACT / A0 from its banked rows), its control counts and per-hil-arm fire stats."""
+def home_metrics(h: dict, mark=None, invented=None, primary: str = PRIMARY) -> dict:
+    """Per arm counts of one home file (INTACT / A0 from its banked rows), its control counts and per-hil-arm fire stats.
+    primary: the licensed arm of the fire agreement and fired-row reports (sbl_0b.py passes its hilsb arm)."""
     if mark is None or invented is None:
         from brain.eval import life as L
         from brain.eval.open_conv import invented as inv
@@ -244,19 +246,19 @@ def home_metrics(h: dict, mark=None, invented=None) -> dict:
             out["fire"][name] = fire_stats(rec.get("erm") or [])
     out.update(R.controls(h["arms"], bank))
     out["n_rows"] = len(bank["INTACT"])
-    out["fire_agree"] = fire_agreement(h["arms"])
-    out["fired_rows"] = fired_rows(h["arms"], mark)
+    out["fire_agree"] = fire_agreement(h["arms"], primary)
+    out["fired_rows"] = fired_rows(h["arms"], mark, primary)
     return out
 
 
-def fire_agreement(arms: dict) -> dict:
+def fire_agreement(arms: dict, primary: str = PRIMARY) -> dict:
     """Rows whose B* fire equals the primary's, per other hil / hilshuf arm (report: per-Brain read noise at the bar)."""
-    p = arms.get(PRIMARY, {}).get("erm")
+    p = arms.get(primary, {}).get("erm")
     if not p:
         return {}
     out = {}
     for name, rec in arms.items():
-        if name != PRIMARY and hil_parts(name) and rec.get("erm"):
+        if name != primary and hil_parts(name) and rec.get("erm"):
             out[name] = [sum(bool(a.get("fire")) == bool(b.get("fire")) for a, b in zip(p, rec["erm"])), len(p)]
     return out
 
@@ -271,12 +273,12 @@ def perm_mean(per: list, arms) -> float | None:
     return None if None in v else sum(v) / len(v)
 
 
-def engagement(per: list) -> tuple:
+def engagement(per: list, primary: str = PRIMARY) -> tuple:
     """(engaged or None, told fires, told rows, homes with >= 1 told fire): None when the primary is missing.
-    Prereg A1: pooled told fires >= 30% AND every home fires on >= 1 told row."""
-    if not all(PRIMARY in p.get("fire", {}) for p in per):
+    Prereg A1: pooled told fires >= 30% AND every home fires on >= 1 told row. primary: sbl_0b.py passes its hilsb arm."""
+    if not all(primary in p.get("fire", {}) for p in per):
         return None, None, None, None
-    told = [p["fire"][PRIMARY]["by_group"].get("told", [0, 0]) for p in per]
+    told = [p["fire"][primary]["by_group"].get("told", [0, 0]) for p in per]
     f, n = sum(t[0] for t in told), sum(t[1] for t in told)
     homes = sum(1 for t in told if t[0] >= ENGAGE_HOME_TOLD)
     ok = n > 0 and f >= ENGAGE_TOLD * n - 1e-9 and homes == len(per)
@@ -457,22 +459,31 @@ def cmd_read(a):
 
 
 # ================================================================ the live run (one home per call)
-def check_arms(arms) -> None:
-    """Every arm is known; a hilshuf or licence-control arm needs its hil arm (same gains) earlier in the list."""
+def flag_source(arm: str, licence_src: str | None = None) -> str | None:
+    """The arm whose per-turn records a hilshuf / licence-control arm reads: licence_src (sbl_0b.py: its hilsb arm) for
+    a licence control when given, else shuf_source (hil:<g_fire>:<g_nofire>, this runner's registered rule)."""
+    return licence_src if licence_src is not None and fix_parts(arm) else shuf_source(arm)
+
+
+def check_arms(arms, licence_src: str | None = None) -> None:
+    """Every arm is known; a hilshuf or licence-control arm needs its source arm (flag_source) earlier in the list."""
     bad = [x for x in arms if x not in CONTROLS and not re.fullmatch(r"damp:[0-9.]+", x) and not hil_parts(x)
            and not fix_parts(x)]
     if bad:
         raise ValueError(f"unknown arms {bad}")
     for i, x in enumerate(arms):
-        src = shuf_source(x)
+        src = flag_source(x, licence_src)
         if src is not None and src not in arms[:i]:
             raise ValueError(f"{x} needs {src} earlier in the arm list (its fire flags)")
 
 
-def run_home(home, cortex, workdir, arms=ARMS, log=print, smoke=False, stop_early=True, window="turn") -> dict:
+def run_home(home, cortex, workdir, arms=ARMS, log=print, smoke=False, stop_early=True, window="turn",
+             licence_src=None) -> dict:
     """All arms on a disk copy of one home; the unset arm's Brain is the process's first. stop_early (never in a smoke):
     failed controls (C1-C3, once all four control arms ran) end the home there; the file says why. window: the
-    Brain(expression_window) of every non-control arm (CONTROLS always run at the default "turn")."""
+    Brain(expression_window) of every non-control arm (CONTROLS always run at the default "turn"). licence_src (default
+    None = this runner's rule, hil:<g_fire>:<g_nofire>): the arm whose records the licence controls are built from
+    (sbl_0b.py: its hilsb primary)."""
     from brain import clock
     from brain.brain import Brain
     from brain.eval import life as L
@@ -481,7 +492,7 @@ def run_home(home, cortex, workdir, arms=ARMS, log=print, smoke=False, stop_earl
     from brain.experiments import rho_reply_probe as RRP
     assert RRP.ARMS["INTACT"] == (False, "intact", False)   # rho_reply_probe's original path: no recall patch
     arms = tuple(arms)
-    check_arms(arms)
+    check_arms(arms, licence_src)
     if window not in ("turn", "reply"):
         raise ValueError(f"window must be 'turn' or 'reply', not {window!r}")
     t0 = time.time()
@@ -510,7 +521,7 @@ def run_home(home, cortex, workdir, arms=ARMS, log=print, smoke=False, stop_earl
             qs = qs[:3] + [q for q in qs if q["kind"] in TOLD][:2]
         for arm in arms:
             t1 = time.time()
-            src = shuf_source(arm)
+            src = flag_source(arm, licence_src)
             flags = None
             if src and fix_parts(arm):
                 flags = fix_flags(arm, out["arms"][src]["erm"], seed)
