@@ -37,8 +37,11 @@ code exactly as `brain.eval.weekly --device cuda --model 1.5b --shared-sleep --s
 intact arm's session 2 (session 1, the one shared night, a new Brain; the lesion arms are not run: B* has no store
 there), replaying the banked user turns in context (every turn is heard and replied to, as weekly does) and, BEFORE
 each turn is heard, reading rho / rho3 / R of that turn against the store as it stands (the same B* read; R from the
-base). Labels: keyed (weekly.KEYS in the turn) = told; neither keyed nor a telling (brain._is_telling) = uncued (fox
-story, feelings, "Tell me something you find interesting."; crl_s0a's rule); a telling = statement. Each read is
+base, as B* reads: the conversation's store as it stands, not its state). Labels: keyed (weekly.KEYS in the turn) =
+told; neither keyed nor a telling (brain._is_telling) = uncued (fox story, feelings, "Tell me something you find
+interesting."); a telling that carries none of weekly.TOLD's facts ("It rained all day here, ...") = uncued, key "chat"
+(the round doc's uncued set names "fox / feelings / chat / story turns"); a fact telling = statement. The uncued bar is
+therefore 4 distinct prompts x 18 seeds (72 rows, not independent); the 3-prompt rate is reported beside it. Each read is
 wrapped by the same store / RNG hash check. The rebuilt replies are compared with the banked transcript (report only).
 The 12-08 homes are not banked (the _scratch/selfbnd / selfmon homes are gone), hence the rebuild.
 
@@ -428,14 +431,17 @@ def cmd_reads(a):
 
 # ---- weekly replay
 def weekly_label(turn: str) -> tuple:
-    """(label, key): told (weekly.KEYS key question in the turn), statement (a telling), else uncued."""
+    """(label, key): told (weekly.KEYS key question in the turn); statement (a telling carrying a weekly.TOLD fact);
+    uncued with key "chat" (a telling with no such fact: the round doc's "chat" turns); else uncued (key None)."""
     from brain.brain import _is_telling
-    from brain.eval.weekly import KEYS
+    from brain.eval.weekly import KEYS, TOLD
     key = next((v for k, v in KEYS.items() if k in turn), None)
     if key is not None:
         return "told", key
     if _is_telling(turn):
-        return "statement", None
+        if any(f and f in turn for f in TOLD.values()):
+            return "statement", None
+        return "uncued", "chat"
     return "uncued", None
 
 
@@ -560,13 +566,15 @@ def metrics(homes: list, weeklies: list | None) -> dict:
     wk = [dict(r, _seed=w["seed"]) for w in (weeklies or []) for r in w.get("rows", [])]
     unc = [r for r in wk if r["label"] == "uncued"]
     m = {"homes": sorted(h["seed"] for h in homes), "weekly_seeds": sorted(w["seed"] for w in (weeklies or [])),
-         "sig": {}}
+         "weekly_uncued_texts": sorted({r.get("text", "") for r in unc}), "sig": {}}
     for name, (val, bar) in SIGNALS.items():
         s = {"bar": bar, "told": _rate(told, val, bar), "stmt": _rate(stmt, val, bar),
              "Tp": _rate([r for r in stmt if r["cls"] == "Tp"], val, bar),
              "Ta": _rate([r for r in stmt if r["cls"] == "Ta"], val, bar),
              "U_single": _rate([r for r in allr if r["cls"] == "U"], val, bar),
              "weekly_uncued": _rate(unc, val, bar) if weeklies else None,
+             "weekly_uncued_prompts": _rate([r for r in unc if r.get("key") != "chat"], val, bar) if weeklies else None,
+             "weekly_chat": _rate([r for r in unc if r.get("key") == "chat"], val, bar) if weeklies else None,
              "weekly_told": _rate([r for r in wk if r["label"] == "told"], val, bar) if weeklies else None,
              "weekly_statement": _rate([r for r in wk if r["label"] == "statement"], val, bar) if weeklies else None,
              "battery": {g: _rate([r for r in allr if r["cls"] == "B" and battery_group(r["kind"]) == g], val, bar)
@@ -596,7 +604,8 @@ def metrics(homes: list, weeklies: list | None) -> dict:
 
 
 def gate_verdict(homes: list, weeklies: list | None) -> tuple:
-    """(verdict, bars, reasons, metrics). Ladder: VOID (any read / assertion failed, or the qcr reproduction < QCR_MIN on a home)
+    """(verdict, bars, reasons, metrics). Ladder: VOID (any read / assertion failed, or the qcr reproduction < QCR_MIN on a
+    home, or NOT CHECKED on a home: qcr file missing or no battery row matched, so the instrument check would be vacuous)
     -> UNDEFINED (home set not exactly s200-211) -> CLOSE (any DEFINED bar fails) -> UNDEFINED (a bar input missing:
     weekly not run or its seed set not exactly 7-24) -> PASS. Fresh homes are not built: that bar is NOT RUN."""
     reasons = []
@@ -604,7 +613,9 @@ def gate_verdict(homes: list, weeklies: list | None) -> tuple:
         if not h.get("ok") or h.get("errors"):
             reasons.append(f"s{h.get('seed')}: read failed {h.get('errors')}")
         q = h.get("qcr") or {}
-        if q.get("rate") is not None and q["rate"] < QCR_MIN - TOL:
+        if q.get("rate") is None:
+            reasons.append(f"s{h.get('seed')}: qcr reproduction not checked (file {q.get('file')}, n {q.get('n')})")
+        elif q["rate"] < QCR_MIN - TOL:
             reasons.append(f"s{h['seed']}: qcr reproduction {q['ok']}/{q['n']} < {QCR_MIN:.0%}")
     for w in weeklies or []:
         if not w.get("ok") or w.get("errors"):
@@ -644,7 +655,8 @@ def report(homes, weeklies) -> str:
     v, bars, reasons, m = gate_verdict(homes, weeklies)
     L = [f"# RMR Step 0a' reads gate: {v}", "",
          f"homes {m['homes']}; weekly seeds {m['weekly_seeds'] or 'not run'}; M {M}, theta {THETA}; reads single-turn "
-         f"from the birth base (CRL rows) / in weekly context (weekly rows)", ""]
+         f"from the birth base (CRL rows) / from the birth base on the weekly conversation's store as it stands, before each "
+         f"turn is heard (weekly rows)", ""]
     L.append("| bar (rho3 >= 0.285) | value | holds |")
     L.append("|---|---|---|")
     s = m["sig"]["rho3"]
@@ -656,6 +668,14 @@ def report(homes, weeklies) -> str:
     L.append("| fresh homes s212-217 told >= 36/48, open <= 1/42 | not built | NOT RUN |")
     if reasons:
         L += ["", "reasons: " + "; ".join(reasons)]
+    if weeklies:
+        L += ["", f"weekly uncued bar: {len(m['weekly_uncued_texts'])} distinct prompts x {len(weeklies)} seeds (rows are "
+              f"not independent); rho3 on the 3 non-chat prompts {_f(s['weekly_uncued_prompts'])}, on the chat telling(s) "
+              f"{_f(s['weekly_chat'])}"]
+    L += ["", "null-trace reading: partner keys come from the partner's cortex and only the hippocampus is swapped, so a "
+          "low null rate partly reflects weaker top-K selection from a foreign store, not only a missing trace; read it "
+          "with the w/o dan,nova column (identity episodes exist in every home). The null bar is a necessary control, not "
+          "proof of memory dependence."]
     L += ["", "## Same rows, every signal (rho3 gated; rho >= 0.5464 and R >= 2.788 reported)", "",
           "| signal | P' told | statements (Tp / Ta) | weekly uncued | weekly told | weekly statements | U single-turn | "
           "null P' told | null battery told | null P' told w/o dan,nova | battery told / open / never / neardup |",
@@ -722,7 +742,10 @@ def queue_lines() -> list:
         out.append(f"bash {SHARED}/tools/gpu_queue.sh add 'cd {wt} && bash {SHARED}/tools/memcap.sh 14 -- {PY} -u -m "
                    f"brain.experiments.rmr_reads reads --home {os.path.abspath(h)} "
                    f"--out brain/experiments/results/rmr_reads/s{s}.json'")
-    out.append("# OPTIONAL weekly part (~90 GPU-min; without it the gate is UNDEFINED unless a defined bar CLOSES)")
+    out.append("# OPTIONAL weekly part (~90 GPU-min; without it the gate is UNDEFINED unless a defined bar CLOSES). "
+               "Queue s7 ALONE first; queue s8-24 only if its log says ok True and reproduced "
+               "{'session 1': True, 'intact': True} (a False means the rebuild is not the 12-08 conversation: stop and "
+               "report)")
     for s in WEEKLY_SEEDS:
         out.append(f"bash {SHARED}/tools/gpu_queue.sh add 'cd {wt} && bash {SHARED}/tools/memcap.sh 16 -- {PY} -u -m "
                    f"brain.experiments.rmr_reads weekly --seed {s} --out brain/experiments/results/rmr_reads/"

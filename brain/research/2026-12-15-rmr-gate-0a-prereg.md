@@ -30,13 +30,15 @@ the same rates for R >= 2.788 and rho >= 0.546 (a pass for R statements <= 10% r
   the dan / nova rows (their permanent identity episodes exist in every home).
 - Weekly: the 12-08 homes are not banked (_scratch/selfbnd, selfmon are gone), so `weekly --seed N` rebuilds each with
   the 12-08 command's path (weekly --shared-sleep --seed N: session 1, one night, intact session 2; lesion arms not
-  run), every turn heard in context, each turn read BEFORE it is heard. Uncued = neither a weekly.KEYS question nor a
-  telling (the fox story, feelings, "Tell me something you find interesting.": 54 rows over 7-24). Reproduction of the
-  banked transcript lines is reported, not gated.
+  run), every turn heard in context, each turn read BEFORE it is heard (birth base, the conversation's store). Uncued =
+  not a weekly.KEYS question and not a telling of a weekly.TOLD fact: fox story, feelings, "Tell me something you find
+  interesting.", and the chat telling "It rained all day..." (the round's "chat" turns; amended 12-15 after review, before
+  any read): 4 prompts x 18 seeds = 72 rows, NOT independent; the 3-prompt rate is reported beside it. Reproduction of
+  the banked transcript lines is reported, not gated; queue s7 alone first and continue only if it reproduces.
 - Ladder: VOID (any read or assertion failed: store / RNG hash changed across the reads, partner files changed, episodes
   != episodes.json, a job error; or battery rows reproduce the banked bstar12 qcr pre_rho within 1e-2 on rho and rho3 on
-  < 90% of a home's rows) -> UNDEFINED (home set not exactly s200-211) -> CLOSE (any defined bar fails) -> UNDEFINED (weekly
-  not run, or its seeds not exactly 7-24) -> PASS. Fresh homes are not built: that bar is NOT RUN.
+  < 90% of a home's rows, or unchecked: no qcr file / no row matched) -> UNDEFINED (homes not exactly s200-211) -> CLOSE
+  (a defined bar fails) -> UNDEFINED (weekly not run / seeds not exactly 7-24) -> PASS. Fresh homes: NOT RUN.
 - PASS -> Step 0b as registered in the round doc. CLOSE -> stop; the round's "if the gate fails" question takes over.
 
 ## Parts that run

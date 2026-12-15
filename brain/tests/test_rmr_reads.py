@@ -48,8 +48,11 @@ def test_labels_and_groups():
     from brain.eval import weekly as W
     labs = [RM.weekly_label(t) for t in W.SESSION_1 + W.SESSION_2]
     unc = [t for t, (lab, _) in zip(W.SESSION_1 + W.SESSION_2, labs) if lab == "uncued"]
-    assert unc == ["Tell me something you find interesting.", "Tell me a short story about a fox who gets lost.",
+    assert unc == ["It rained all day here, so I stayed inside and fixed a broken backup job.",
+                   "Tell me something you find interesting.", "Tell me a short story about a fox who gets lost.",
                    "How are you feeling today?"]
+    assert RM.weekly_label(W.SESSION_1[3]) == ("uncued", "chat")                 # the round doc's "chat" turn
+    assert RM.weekly_label(W.SESSION_1[1]) == ("statement", None)                # the sysadmin line carries a fact
     told = {k for lab, k in labs if lab == "told"}
     assert told == {"nova", "dan", "pixel", "marguerite", "volvo", "admin"}
     assert RM.weekly_label("My cat is called Pixel.") == ("statement", None)
@@ -95,7 +98,8 @@ def _home(seed, told=(0.4, 0.4, 0.1, 0.1), stmt=(0.1,) * 4, null=(0.0,) * 4, ok=
 
 
 def _weekly(seed, unc=(0.0, 0.0, 0.1), ok=True):
-    rows = [{"label": "uncued", "rho": v, "rho3": v, "R": 0.0} for v in unc]
+    rows = [{"label": "uncued", "key": "chat" if i == 0 else None, "text": f"u{i}", "rho": v, "rho3": v, "R": 0.0}
+            for i, v in enumerate(unc)]
     rows += [{"label": "told", "rho": 0.9, "rho3": 0.9, "R": 0.0}]
     return {"seed": seed, "ok": ok, "errors": [] if ok else ["boom"], "rows": rows}
 
@@ -112,7 +116,9 @@ def test_gate_pass():
     v, bars, reasons, m = RM.gate_verdict(_homes(), _weeks())
     assert v == RM.PASS and reasons == [] and bars["fresh homes"] == "NOT RUN"
     assert m["sig"]["rho3"]["told"]["rate"] == 0.5          # 0.4 >= 0.285 on 2/4 rows: the bar edge holds
-    assert "PASS" in RM.report(_homes(), _weeks())
+    txt = RM.report(_homes(), _weeks())
+    assert "PASS" in txt and "3 distinct prompts x 18 seeds" in txt and "null-trace reading" in txt
+    assert m["sig"]["rho3"]["weekly_chat"]["n"] == 18 and m["sig"]["rho3"]["weekly_uncued_prompts"]["n"] == 36
 
 
 def test_gate_close_each_bar():
@@ -144,6 +150,11 @@ def test_gate_undefined_and_void():
     hs = _homes()
     hs[0] = _home(200, qcr=(17, 20))                                            # 85% < 90% reproduction
     assert RM.gate_verdict(hs, _weeks())[0] == RM.VOID
+    for q in ({"file": None, "n": 0, "ok": 0, "rate": None}, {"file": "x", "n": 0, "ok": 0, "rate": None}, None):
+        hs = _homes()                                                           # qcr not checked: VOID, not silent
+        hs[5] = dict(_home(205), qcr=q)
+        v, _, r, _ = RM.gate_verdict(hs, _weeks())
+        assert v == RM.VOID and "s205: qcr reproduction not checked" in r[0]
     ws = _weeks()
     ws[0] = _weekly(7, ok=False)
     assert RM.gate_verdict(_homes(), ws)[0] == RM.VOID
