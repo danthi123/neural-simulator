@@ -1,0 +1,2272 @@
+{
+ "kind": "ckg_0a_fit",
+ "code_sha": "b1d184fb612432309ed5aa0234ad5031d47a9dd7412fa874bee27989ac90a567",
+ "hp": {
+  "tau": 0.02,
+  "theta0": 0.4,
+  "frag_p": 0.15
+ },
+ "grid": [
+  {
+   "i": 0,
+   "hp": {
+    "tau": 0.02,
+    "theta0": 0.2,
+    "frag_p": 0.15
+   },
+   "told_own": 26,
+   "open_any": 5,
+   "rew_own": 15,
+   "nn_any": 14,
+   "verbatim": 48,
+   "auroc": 0.7286706349206349
+  },
+  {
+   "i": 1,
+   "hp": {
+    "tau": 0.02,
+    "theta0": 0.2,
+    "frag_p": 0.3
+   },
+   "told_own": 26,
+   "open_any": 5,
+   "rew_own": 19,
+   "nn_any": 15,
+   "verbatim": 48,
+   "auroc": 0.7296626984126984
+  },
+  {
+   "i": 2,
+   "hp": {
+    "tau": 0.02,
+    "theta0": 0.4,
+    "frag_p": 0.15
+   },
+   "told_own": 22,
+   "open_any": 4,
+   "rew_own": 16,
+   "nn_any": 13,
+   "verbatim": 48,
+   "auroc": 0.6879960317460317
+  },
+  {
+   "i": 3,
+   "hp": {
+    "tau": 0.02,
+    "theta0": 0.4,
+    "frag_p": 0.3
+   },
+   "told_own": 23,
+   "open_any": 5,
+   "rew_own": 16,
+   "nn_any": 13,
+   "verbatim": 48,
+   "auroc": 0.6882440476190477
+  },
+  {
+   "i": 4,
+   "hp": {
+    "tau": 0.05,
+    "theta0": 0.2,
+    "frag_p": 0.15
+   },
+   "told_own": 20,
+   "open_any": 4,
+   "rew_own": 15,
+   "nn_any": 11,
+   "verbatim": 48,
+   "auroc": 0.6750992063492064
+  },
+  {
+   "i": 5,
+   "hp": {
+    "tau": 0.05,
+    "theta0": 0.2,
+    "frag_p": 0.3
+   },
+   "told_own": 20,
+   "open_any": 6,
+   "rew_own": 15,
+   "nn_any": 13,
+   "verbatim": 48,
+   "auroc": 0.6579861111111112
+  },
+  {
+   "i": 6,
+   "hp": {
+    "tau": 0.05,
+    "theta0": 0.4,
+    "frag_p": 0.15
+   },
+   "told_own": 20,
+   "open_any": 5,
+   "rew_own": 16,
+   "nn_any": 10,
+   "verbatim": 48,
+   "auroc": 0.6815476190476191
+  },
+  {
+   "i": 7,
+   "hp": {
+    "tau": 0.05,
+    "theta0": 0.4,
+    "frag_p": 0.3
+   },
+   "told_own": 22,
+   "open_any": 4,
+   "rew_own": 15,
+   "nn_any": 16,
+   "verbatim": 48,
+   "auroc": 0.6986607142857143
+  }
+ ],
+ "lam": 0.8,
+ "steps": 120,
+ "lr": [
+  0.02,
+  0.01
+ ],
+ "arms": [
+  "ckg",
+  "shuffled",
+  "random",
+  "no_mu",
+  "tellings_only",
+  "uniform"
+ ],
+ "infos": {
+  "s200:ckg": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.0341283418238163
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.11775188148021698
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.12974077463150024
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.13482701778411865
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s200:shuffled": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.0341283455491066
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.11775190383195877
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.12974075973033905
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.13482700288295746
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s200:random": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 1.516039490699768
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 1.4574172496795654
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 1.488903284072876
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 1.4698151350021362
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s200:no_mu": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.038163647055625916
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.09597770124673843
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.10518026351928711
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.11001906543970108
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s200:tellings_only": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 5.061816773377359e-05
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 1.2615425475814845e-05
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 2.7689660782925785e-05
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 1.8108630683855154e-05
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 1
+   },
+   "n_segs": 239
+  },
+  "s200:uniform": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.09312461316585541
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.12520277500152588
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.13648362457752228
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.14537204802036285
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s201:ckg": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.07211852073669434
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.11389428377151489
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.10952639579772949
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.09562556445598602
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s201:shuffled": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.07211852073669434
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.1138942614197731
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.10952639579772949
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.09562555700540543
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s201:random": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 1.4836711883544922
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 1.4222816228866577
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 1.4229620695114136
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 1.4222650527954102
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s201:no_mu": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.0550793893635273
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.0900256484746933
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.09185024350881577
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.08074397593736649
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s201:tellings_only": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 4.2023231799248606e-05
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 1.2997125850233715e-05
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 8.391970368393231e-06
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 6.181496701174183e-06
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 1
+   },
+   "n_segs": 239
+  },
+  "s201:uniform": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.03663550317287445
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.09886063635349274
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.10570988804101944
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.09381414949893951
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s202:ckg": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.06854657083749771
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.08330490440130234
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.09674086421728134
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.09774774312973022
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s202:shuffled": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.06854661554098129
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.08330489695072174
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.09674084931612015
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.09774774312973022
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s202:random": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 1.6285852193832397
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 1.5736658573150635
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 1.522361397743225
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 1.4898170232772827
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s202:no_mu": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.036832474172115326
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.08133813738822937
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.09624963998794556
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.09753116220235825
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s202:tellings_only": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 6.664961256319657e-05
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 1.999243613681756e-05
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 1.2357356354186777e-05
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 9.739582310430706e-06
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 1
+   },
+   "n_segs": 239
+  },
+  "s202:uniform": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.01263751182705164
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.07858917117118835
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.09747476875782013
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.10687676817178726
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s203:ckg": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.04298149794340134
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.103959821164608
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.13247434794902802
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.11916594207286835
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s203:shuffled": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.04298151284456253
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.1039598137140274
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.13247434794902802
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.11916594207286835
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s203:random": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 1.5181474685668945
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 1.5520750284194946
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 1.5256388187408447
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 1.506048321723938
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s203:no_mu": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.03663390874862671
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.07773217558860779
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.10843241959810257
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.09858381003141403
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s203:tellings_only": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 3.388636469026096e-05
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 1.039650942402659e-05
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 4.1308016079710796e-05
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 2.5261631890316494e-05
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 1
+   },
+   "n_segs": 239
+  },
+  "s203:uniform": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.01508486270904541
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.08343058824539185
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.12148678302764893
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.11835112422704697
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s204:ckg": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.09385606646537781
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.12106098234653473
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.1067415252327919
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.1072566881775856
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s204:shuffled": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.09385605156421661
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.12106098234653473
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.1067415252327919
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.10725666582584381
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s204:random": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 1.7501038312911987
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 1.5925050973892212
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 1.5472036600112915
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 1.4890120029449463
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s204:no_mu": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.061080366373062134
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.10160690546035767
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.09426423162221909
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.09447094798088074
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s204:tellings_only": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 8.141360740410164e-05
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 2.370066249568481e-05
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 7.726229523541406e-05
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 4.483044904191047e-05
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 1
+   },
+   "n_segs": 239
+  },
+  "s204:uniform": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.012733377516269684
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.06746631860733032
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.06973885744810104
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.08453363180160522
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s205:ckg": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.037789758294820786
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.13080106675624847
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.16931673884391785
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.1601683497428894
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s205:shuffled": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.037789762020111084
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.13080105185508728
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.16931675374507904
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.1601683646440506
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s205:random": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 1.4519596099853516
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 1.4584606885910034
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 1.4674595594406128
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 1.4823620319366455
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s205:no_mu": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.044841744005680084
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.0946069210767746
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.11816532164812088
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.1157299056649208
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s205:tellings_only": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 6.41365404590033e-05
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 1.5788940800121054e-05
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 1.241274549101945e-05
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 9.17630131880287e-06
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 1
+   },
+   "n_segs": 239
+  },
+  "s205:uniform": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.009727446362376213
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.11904363334178925
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.1510143131017685
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.14611279964447021
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s206:ckg": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.037758298218250275
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.08745469152927399
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.08678524941205978
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.10496052354574203
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s206:shuffled": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.037758298218250275
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.08745468407869339
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.0867852196097374
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.10496052354574203
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s206:random": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 1.6204888820648193
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 1.496543288230896
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 1.5029962062835693
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 1.50002121925354
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s206:no_mu": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.03993988037109375
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.06802517175674438
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.06644586473703384
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.07873130589723587
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s206:tellings_only": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 6.829934136476368e-05
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 1.88604935829062e-05
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 6.125491199782118e-05
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 3.7515274016186595e-05
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 1
+   },
+   "n_segs": 239
+  },
+  "s206:uniform": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.009684067219495773
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.07200015336275101
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.07976414263248444
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.10170720517635345
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s207:ckg": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.05623076483607292
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.10906170308589935
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.09874548763036728
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.11192652583122253
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s207:shuffled": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.05623076111078262
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.10906168073415756
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.09874548763036728
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.11192650347948074
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s207:random": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 1.4946410655975342
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 1.5762808322906494
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 1.5552054643630981
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 1.5453141927719116
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s207:no_mu": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.029544103890657425
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.08373673260211945
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.07843314856290817
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.09143003076314926
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s207:tellings_only": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 5.604534817393869e-05
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 1.4509716493193991e-05
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 9.80889490165282e-06
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 7.248718247865327e-06
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 1
+   },
+   "n_segs": 239
+  },
+  "s207:uniform": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.02809160202741623
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.09298364073038101
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.08406468480825424
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.0973377451300621
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s208:ckg": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.03755766153335571
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.09987124055624008
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.1224251464009285
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.12801311910152435
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s208:shuffled": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.03755766153335571
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.09987124055624008
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.1224251389503479
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.12801313400268555
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s208:random": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 1.5967411994934082
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 1.518562912940979
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 1.5284614562988281
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 1.4729464054107666
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s208:no_mu": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.028951290994882584
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.08473099768161774
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.11224637180566788
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.11765958368778229
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s208:tellings_only": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 7.497520709875971e-05
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 1.8642613213160075e-05
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 1.2472169146349188e-05
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 9.318846423411742e-06
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 1
+   },
+   "n_segs": 239
+  },
+  "s208:uniform": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.009604774415493011
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.10040096938610077
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.13141895830631256
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.143501415848732
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s209:ckg": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.07514074444770813
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.0806625634431839
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.09334046393632889
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.09846222400665283
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s209:shuffled": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.07514072954654694
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.0806625708937645
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.09334046393632889
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.09846221655607224
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s209:random": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 1.622862458229065
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 1.5909701585769653
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 1.5785548686981201
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 1.5591083765029907
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s209:no_mu": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.04674205183982849
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.07599958777427673
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.09113351255655289
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.09726178646087646
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s209:tellings_only": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 7.761365850456059e-05
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 2.1656629542121664e-05
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 1.3782400856143795e-05
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 1.0428561836306471e-05
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 1
+   },
+   "n_segs": 239
+  },
+  "s209:uniform": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.05738978832960129
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.08935036510229111
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.10912700742483139
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.12015760689973831
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s210:ckg": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.040692105889320374
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.14787109196186066
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.13523802161216736
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.13789790868759155
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s210:shuffled": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.04069209471344948
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.14787112176418304
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.13523803651332855
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.13789792358875275
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s210:random": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 1.5878068208694458
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 1.5702414512634277
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 1.5470224618911743
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 1.5416032075881958
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s210:no_mu": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.04957183077931404
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.09093090146780014
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.08709120005369186
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.08960363268852234
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s210:tellings_only": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 7.689254562137648e-05
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 1.917229383252561e-05
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 1.2662798326346092e-05
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 9.21179434953956e-06
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 1
+   },
+   "n_segs": 239
+  },
+  "s210:uniform": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.012664154171943665
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.1147020235657692
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.10885091125965118
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.11656561493873596
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s211:ckg": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.08618083596229553
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.14043423533439636
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.11797285079956055
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.1192707046866417
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s211:shuffled": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.08618082851171494
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.14043422043323517
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.11797285079956055
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.1192706897854805
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s211:random": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 1.6349663734436035
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 1.481338381767273
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 1.4893255233764648
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 1.5041985511779785
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s211:no_mu": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.03795237839221954
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.09775382280349731
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.0871497392654419
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.08929570019245148
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  },
+  "s211:tellings_only": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 6.604687951039523e-05
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 1.892562249850016e-05
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 1.1862143765029032e-05
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 8.409937436226755e-06
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 1
+   },
+   "n_segs": 239
+  },
+  "s211:uniform": {
+   "info": {
+    "nights": [
+     {
+      "night": 1,
+      "groups": 8,
+      "loss": 0.009740338660776615
+     },
+     {
+      "night": 2,
+      "groups": 21,
+      "loss": 0.09958478063344955
+     },
+     {
+      "night": 3,
+      "groups": 28,
+      "loss": 0.09114944189786911
+     },
+     {
+      "night": 4,
+      "groups": 34,
+      "loss": 0.09975050389766693
+     }
+    ],
+    "neg_min": 77,
+    "pos_min": 6
+   },
+   "n_segs": 239
+  }
+ },
+ "eval_probe_sha": {
+  "206": "8f9c35c9c634c5b7bd1813a8e17569ca299fb9a9e0861fa7fc74c1e365ae0407",
+  "207": "a77d5211a6ed952aa7f402e6f9dbc99dcff6a0a554c749f3ced42196d363b930",
+  "208": "f59b22d527137b3f7fd9f637d6dcc84fe909acf1ffa8a3c359da819e98d990a2",
+  "209": "5c2decfa578737d09910fdf64feee5f3b6202848363d1c4504c2b1f16f7b5f34",
+  "210": "0e967e57cc709ea95ff05843e6cf0ca92a47d40e50c33d2dc91d15c3f5c0e085",
+  "211": "8470a2a8263e6a9b43fd251921ac10adb08ad2fd166ab18b21d02601ba46dec4"
+ },
+ "mat_sha": {
+  "200": "be7cea2437708164a5cccb43dab0df4805f0120bcb6d5a0c296f98eb684a1d47",
+  "201": "9d0d48959036fd5cb25067a659f1fd76a110a6674a8f4e707e7b87ae671126e2",
+  "202": "fea1caf1087ad25555817ddb727d487d61698e0475d00a92630a3a54b7902407",
+  "203": "85496c9c0816be3769e5add8f51f53cf67b695adb23b605ff8a040161e6100a4",
+  "204": "13ddd00d51866de06d6db0d06e28fd68664fbedab867bc257991637291652512",
+  "205": "9662a5180dc907152b4536eafab4ed9f69555f3a257fffcd11a27670fd90e6df",
+  "206": "2eef4cdfc602c1268880958413e6e82d8317f25fc7fc6b2d85c03f0df9341c17",
+  "207": "175b012850cc3425cb9136bc699b6fe38c6efcae9b89946420bf1c18a93e7c70",
+  "208": "14e473da24c63b290d71241d164d6280386af256d77094a013d68552937fa2c6",
+  "209": "4a0290e37d9ea01ccb971712f4d24530fcec7813e2e424cb0474bcb3f7711cc5",
+  "210": "5b24ed637489c46b23f37ac2e461b6cbd36e6a48332a023dc82fe156284df53b",
+  "211": "f83ec8176217a451de27495414dbc82244247eccc696734191782c82f7af2cb4"
+ },
+ "fit_probe_sha": {
+  "200": "3d7b7eced3959203c19b3ec38bc063364dbd86a7747624e98d6d98337d8b6067",
+  "201": "1b707bf8166b2314effb0b895eb91ed441227d9a085bb6f5f6e692a4bd032998",
+  "202": "92ab195111f84f2ecbcda68e6aa371161f0abd4dc547825173dd828d1e5b8292",
+  "203": "6a5a3250c33adfe5fc52c124c86eddf9c749ffebaa36bf68c952b37cbb5d0d54",
+  "204": "7d60f205d8d3855d6b2d83959117a337cbeb4bc31fa7a2071ab8af52b75a07db",
+  "205": "d10f745f9c82470984b22ba1ea9addc76f6504963d7f39c4f8a7429f1b5c27ae"
+ },
+ "keys_sha": {
+  "200": "4567bb25cf75a34d412904cdf3eee9e5c619e78cb9688abaa80dfeabae62921e",
+  "201": "bae323e58226e64dbc9cc65d4fd797b7ea4b61ce5cc784d852426a568ab275d6",
+  "202": "60631247c6e1b67763810dbc8ac20f4796100f8a50d125c82ef7febcd4929035",
+  "203": "e1f3e4524d7a105568f44e4bb71b7d6fbf3b576936361b35718b76f5d67bcff8",
+  "204": "46a4a1df9770da76273ef3a9f9f4fca77708cb6e6a349b5ca97ff9f71873525f",
+  "205": "5df626f01761f834a6db199ac867186563334aae0ac58d5e807450a4e2d8e9a4",
+  "206": "34945b1326581494742e47ca4b6fabd0a6cbe5f47a5f8bfe3cbbcab4ae313889",
+  "207": "ed6dc31b669cb49cb2f0445f71bfee845962c208eb7679b2e84c8811baa11c89",
+  "208": "c0f972987b1b8bba7ffce9ef5584e6529358287586ce024ee2a220dc14bd3362",
+  "209": "8c678ddcb71b17cb8b613a679c8d2eee5eec26d0aae0aa90c9b1b20934183d2d",
+  "210": "778446b7a922a2572a9527ce686f539371caf471696c30e5e95e37f35be9975c",
+  "211": "d034c093a3a6c3f424a09bc89e476979938cfc4bd1ff8559a35a9224c285407d"
+ },
+ "seconds": 2669.5
+}
