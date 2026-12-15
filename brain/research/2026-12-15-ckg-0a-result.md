@@ -42,10 +42,12 @@ The companion bar (non-identity own-open >= 29/36) read 22/36 (61%).
 
 - Training keys against dream/ordinary negatives raises told recall (22 vs 13) at the cost of frame-sharing
   (49% vs 12%). no_mu and uniform pooling both give 22/48, so the sharing comes from the negative set, not mu.
-- The hippocampal B* match already selects the told questions far better than any cortical key here;
-  rho546 licenses 19 told rows CKG misses (mostly identity, car, sourdough). The cue address exists in the
-  hippocampal index, not in a frozen layer-12 readout of the cortex. That is the RMR gate's question
-  (`brain/research/2026-12-15-rmr-gate-0a-prereg.md`), running now.
+- On these rows the hippocampal B* signal separates told from open far better than any cortical key here;
+  rho546 licenses 19 told rows CKG misses (mostly identity, car, sourdough).
+- **CORRECTED the same day by the RMR gate** (`2026-12-15-rmr-gate-0a-result.md`): that separation is NOT a fact
+  address. With another home's store, rho3 licenses told questions at the same rate (60/96 vs 62/96), and still
+  licenses 25/39 non-identity reworded questions whose fact is absent from the candidates. The earlier sentence
+  "the cue address is in the hippocampal index" was wrong; neither readout addresses the asked fact.
 
 ## Lenses run (land-result)
 

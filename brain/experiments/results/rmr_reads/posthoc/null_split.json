@@ -1,0 +1,21 @@
+{
+ "own": {
+  "n": 96,
+  "fact_in_top8": 47,
+  "n_lacks": 49,
+  "lic_lacks": 23,
+  "lic": 62,
+  "lic_top_rho_right": 32
+ },
+ "null": {
+  "n_lacks": 59,
+  "n_has": 37,
+  "lic_has": 33,
+  "lic_top_rho_right_has": 28,
+  "lic_lacks": 27,
+  "lic_top_rho_right_lacks": 0,
+  "n_lacks_noid": 39,
+  "lic_lacks_noid": 25
+ },
+ "theta": 0.285
+}

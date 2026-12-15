@@ -52,9 +52,14 @@
   groups); Step 0a gate-only reads built (`brain/experiments/ckg_0a.py`, prereg `2026-12-15-ckg-0a-prereg.md`, prior ~0.12):
   GPU `states` x12 = `_scratch/ckg_queue.sh` (~30 GPU-min), then CPU `fit` (~60 min, nice) and `read` (once).
   **CKG Step 0a KILL 12-15** (`2026-12-15-ckg-0a-result.md`, commit 3b1113942): own-open 22/48 (needs 38), frame/any-group
-  sharing 25/51 (kill > 25%), verbatim control 48/48; B* rho3 44/48 / rho546 40/48 at 0/42 open on the same rows: the cue
-  address is in the hippocampal index, not a layer-12 key. Skeptics SURVIVES + NARROWED. Allocation slot stays open (next method
-  after the RMR gate). LGG DC0a done 12-15 (0.134 GPU-h). RMR stage1 reads s200-211 done; weekly s7 running; stage2 if it reproduces.
+  sharing 25/51 (kill > 25%), verbatim control 48/48; skeptics SURVIVES + NARROWED. (Its 'cue address is in the hippocampal
+  index' line was CORRECTED by the RMR gate below.) Allocation slot stays open (next method
+  after the RMR gate). LGG DC0a done 12-15 (0.134 GPU-h).
+  **RMR gate CLOSE 12-15** (`2026-12-15-rmr-gate-0a-result.md`): null-trace told 60/96 vs own 62/96 (bar 0.5x). Post-hoc:
+  B*'s top-8 holds the asked fact on only 47/96 REWORDED questions; fact-absent licences are item-specific (job, cat) and
+  partly slot-level. Weekly s9-24 cancelled (cannot change a CLOSE). Lever count 19 (CKG, RMR). NEW WALL: cue -> fact
+  addressing across rewording (no readout tested addresses the asked fact). NEXT: design round on that wall for the
+  owner's allocation slot (record check + PREREQUISITES first).
 - **12-12 GATE: MISSED, called early 12-02** (owner delegated 12-02: "Follow your best judgement on all those").
   Recorded in ARCHITECTURE section 4; gradient sleep stays the scaffold; early-2027-01 row dropped; board #287 -> 2027-03-31.
 - **LATER:** K-P in-conversation refusal lock (fresh-state probe `results/2026-11-28-fresh-refusal-probe/`): needs a causal
