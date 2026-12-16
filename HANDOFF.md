@@ -58,8 +58,13 @@
   **RMR gate CLOSE 12-15** (`2026-12-15-rmr-gate-0a-result.md`): null-trace told 60/96 vs own 62/96 (bar 0.5x). Post-hoc:
   B*'s top-8 holds the asked fact on only 47/96 REWORDED questions; fact-absent licences are item-specific (job, cat) and
   partly slot-level. Weekly s9-24 cancelled (cannot change a CLOSE). Lever count 19 (CKG, RMR). NEW WALL: cue -> fact
-  addressing across rewording (no readout tested addresses the asked fact). NEXT: design round on that wall for the
-  owner's allocation slot (record check + PREREQUISITES first).
+  addressing across rewording. Record check found the missing half: S_all (all-layer key) candidates.
+  **SBL Step 0b PASS 12-15** (`2026-12-15-sbl-0b-prereg.md` Result, commit dfa65be5e; switch
+  `Brain(expression_mode="hilsb:0.75:0.0")`, default OFF): licence = B* fires OR S_all top-1 (sim >= 0.1, its rho >= 0.3).
+  Held-out s206-211: ci 35 = oracle (INTACT 4, qlic 24, damp:0.5 24, HIL 18), intrusions 1 vs 21, fox 1/6 vs 5/6.
+  Skeptics NARROWED x4: a told-vs-open classifier, not a right-row selector; open replies at g=0 lose the brain's voice
+  (generic pretrained text; 2/36 leak <think>); inventions unchanged. NEXT: Step 1 weekly gate (seeds 7-24, blind read,
+  `2026-12-15-sbl-step1-prereg.md`, registered); a default flip needs its own prereg after a Step 1 PASS.
 - **12-12 GATE: MISSED, called early 12-02** (owner delegated 12-02: "Follow your best judgement on all those").
   Recorded in ARCHITECTURE section 4; gradient sleep stays the scaffold; early-2027-01 row dropped; board #287 -> 2027-03-31.
 - **LATER:** K-P in-conversation refusal lock (fresh-state probe `results/2026-11-28-fresh-refusal-probe/`): needs a causal
