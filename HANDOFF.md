@@ -70,8 +70,19 @@
   reworded told question "What do I do for work?" (15/16 items): no licence (S_all top-1 = Volvo row, rho 0.06), g = 0,
   bare cortex guesses. Lesion section (report-only): SBL shuts all slept knowledge (keyed 0 vs 65). Skeptic STANDS.
   Dev g_nofire sweep: 0.25 brings the fox back 6/6. No flip; `hilsb` stays opt-in. Blurting levers 20.
-  **NEXT:** design round on the two named walls (reworded-question addressing; consolidated knowledge must survive
-  hippocampus off) before any 21st lever.
+  **12-16 night (owner asleep, delegated):** design round 3 (`2026-12-16-blurt-licence-design-round-3.md`: RSM rejected
+  on banked data, OAL picked, DNE fallback). **OAL E0 STOP** (KEPT 0.125/0.188 < 0.60; positive control: told key in
+  the top 1% even at its own spoken position only 5/37: the slept lift is a cue-independent prior; skeptic NARROWED).
+  **DNE step 0 STOP** (reads only; ENGAGE 0/28 at the slot; skeptic NARROWED: LEAK length-confounded; post-hoc lead:
+  q99 onset read own group 13/28 told vs any group 3/42 open, not fact-exclusive). Stocktake
+  (`2026-12-16-blurting-stocktake.md`, section 6 corrections): its Rank 1 SCR = soft form of the failed HFC "mask";
+  2.9B blurts MORE (onset 30/72 vs 10/72, 11-16): scale is not the lever. **BLURTING ARC PARKED** at this architecture
+  (22 levers); `hilsb` opt-in kept. Reopen only with an architectural change of the slept store (stocktake Rank 2) or
+  the owner's answer to its section-5 question (may sleep replay the brain's own lived Q/A turns with loss on its own
+  answer, the qkey2 q_own form refused 12-10?). Savings arc stays blocked by it (its probe is hippocampus-off, so
+  `hilsb` cannot help there). **OWNER DECISION NEEDED:** (1) the section-5 question; (2) next arc: Rank 2 conjunctive
+  store (allocation slot, prior ~0.15) vs start the 2027 Q1 spiking-substrate move early vs another milestone.
+  Infra: `tools/where_ran.py` now falls back to a result JSON's own "host" field (skeptic lens c read "unknown" 3x).
 - **12-12 GATE: MISSED, called early 12-02** (owner delegated 12-02: "Follow your best judgement on all those").
   Recorded in ARCHITECTURE section 4; gradient sleep stays the scaffold; early-2027-01 row dropped; board #287 -> 2027-03-31.
 - **LATER:** K-P in-conversation refusal lock (fresh-state probe `results/2026-11-28-fresh-refusal-probe/`): needs a causal

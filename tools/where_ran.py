@@ -132,6 +132,13 @@ def where(path, runs):
         if alt and alt.get("host"):
             rec = dict(rec, host=alt["host"], started=rec.get("started") or alt.get("started"))
             src = "sidecar+runs.jsonl"
+    if rec is None or not rec.get("host"):
+        # Fallback (12-16): many brain/ runners write the host into the result JSON itself ("host": nodename). Used only
+        # when no sidecar or runs.jsonl record names a host; the source column says so.
+        own = _load_json(path)
+        if isinstance(own, dict) and isinstance(own.get("host"), str) and own["host"].strip():
+            rec = dict(rec or {}, host=own["host"])
+            src = (src + "+" if rec.get("run_id") else "") + "result-json(host)"
     if rec is None:
         return row
     argv = rec.get("argv") or []

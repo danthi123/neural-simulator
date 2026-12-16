@@ -93,3 +93,16 @@ def test_expect_exit_codes(tmp_path, capsys):
     assert W.main([a, "--json", "--runs", none]) == 0
     doc = json.loads(capsys.readouterr().out)
     assert doc["summary"]["by_class"] == {"pool": 1} and doc["files"][0]["host"] == "node-x"
+
+
+def test_result_json_host_field_is_the_last_fallback(tmp_path):
+    p = os.path.join(str(tmp_path), "r.json")
+    json.dump({"host": "dant123-wk", "rows": []}, open(p, "w"))
+    q = _result(tmp_path, "q.json")                              # no host anywhere
+    runs = W.RunsIndex(_runs(tmp_path, []))
+    r = W.where(p, runs)
+    assert r["host"] == "dant123-wk" and r["class"] == "workstation" and r["source"].endswith("result-json(host)")
+    assert W.where(q, runs)["class"] == "unknown"
+    s = _result(tmp_path, "s.json", {"host": "node-dl4g243"})   # a sidecar host wins over the file's own field
+    json.dump({"host": "dant123-wk"}, open(s, "w"))
+    assert W.where(s, runs)["host"] == "node-dl4g243"
