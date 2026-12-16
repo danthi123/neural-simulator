@@ -65,6 +65,10 @@
   Skeptics NARROWED x4: a told-vs-open classifier, not a right-row selector; open replies at g=0 lose the brain's voice
   (generic pretrained text; 2/36 leak <think>); inventions unchanged. NEXT: Step 1 weekly gate (seeds 7-24, blind read,
   `2026-12-15-sbl-step1-prereg.md`, registered); a default flip needs its own prereg after a Step 1 PASS.
+  STATE at usage cut-off 12-15 ~19:40: s9/s19 OFF byte-match reruns QUEUED (erm_r Step 1 paths; check with
+  `python -m brain.experiments.ermr_step1 match`). The Step 1 harness build (sbl_step1.py over ermr_step1) was STOPPED
+  mid-run: discard any uncommitted sbl_step1 / test_sbl_step1 files and rebuild per the prereg (workflow script in the
+  12-15 session: build + 2 reviews + fix).
 - **12-12 GATE: MISSED, called early 12-02** (owner delegated 12-02: "Follow your best judgement on all those").
   Recorded in ARCHITECTURE section 4; gradient sleep stays the scaffold; early-2027-01 row dropped; board #287 -> 2027-03-31.
 - **LATER:** K-P in-conversation refusal lock (fresh-state probe `results/2026-11-28-fresh-refusal-probe/`): needs a causal
