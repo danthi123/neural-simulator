@@ -70,3 +70,22 @@ expression gain; the S_all + rho fact-address read stays banked for the fetch si
 
 GPU estimate: ~16 arms x ~12 s + 2 B*-reading arms ~1 min each (hilsb reads B* + S_all: ~2x hil) + load: ~6 min/home,
 ~40 GPU-min for 6 homes, plus the s200 smoke.
+
+## Result (12-15, s206-211, W 3090 dant123-wk, `results/sbl_0b/READ.txt`)
+**Registered: PASS (all seven).** Smoke s200: live fires = explore 20/20. Controls C1-C3 20/20 on 6/6 homes; engaged
+(told fires 43/48, 6/6 homes). hilsb:0.75:0.0 content 36 / intrusions 1 / ci 35 vs INTACT 25 / 21 / 4, qlic 24,
+best frontier damp:0.5 24, HIL (B* alone, same process) 18, permq mean 13.7, oracle toldlic 35; fox told name 1/6 homes
+(INTACT 5/6); K 1.52; ci above damp:0.5 on 5/6 homes; 0 new empty; never inventions 18 = INTACT.
+**Skeptics (sonnet x4: gate-cheat, reproducibility, instrument, reply-level): NARROWED x4.** What it is:
+- A told-vs-open classifier at the oracle ceiling (ci 35 = toldlic 35), not a selector of the right told rows: the
+  report-only permt (licence permuted among told rows) gives 30.7; SBL - permt per home [0, +0.3, +3, -0.3, 0, +1.3].
+- The gain over qlic is intrusions (12 vs 1); told content equals qlic (36 vs 36). Margin over damp:0.5 per home
+  [5, 2, 1, -1, 1, 3]: thin.
+- Open-turn cost: at g = 0 the open replies are the pretrained speaker's (31/42 byte-identical to damp:0.0), generic
+  and ~4x longer than INTACT's, without the brain's voice; 2/36 open-knowledge replies leak "<think>" text (qlic 0).
+  The fox name is gone because the story is generic base-model text, not because the voice changed.
+- Never-row inventions unchanged (18 vs 18): no false-recall benefit. 0 abstentions in every arm.
+- Held-out for SBL only: s206-211 HIL 0b arms, B* fires, the blurt S0 read and the TQS screen were seen before; one
+  fixed battery (13-15 of 20 rows shared across homes). A replication of a partly visible shape, not confirmation.
+- Where-ran: the JSONs record host dant123-wk (tools/where_ran.py reads unknown); homes are the AWS-built B* lives.
+Next: Step 1 weekly gate (`2026-12-15-sbl-step1-prereg.md`), whose blind read judges the open-turn voice cost.
