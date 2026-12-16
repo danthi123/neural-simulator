@@ -483,8 +483,8 @@ def test_frame_override_only_replay_forward(tmp_path, cortex01, monkeypatch):
     calls = []
     orig = p.forward
 
-    def fwd(tokens, state=None):
-        calls.append((p.gate_override is not None, tuple(tokens)))
+    def fwd(tokens, state=None):   # engagement reads run with gate_tap set: not replay forwards
+        calls.append((p.gate_override is not None and p.gate_tap is None, tuple(tokens)))
         return orig(tokens, state)
     p.forward = fwd
     b.sleep(steps=12)   # permanent episodes (strength 3) win most draws: enough steps for non-permanent replays
@@ -501,6 +501,8 @@ def test_frame_override_only_replay_forward(tmp_path, cortex01, monkeypatch):
     assert over and all(t in rep for t in over)                                          # only replay forwards
     assert rec["override_forwards"] == len(over) == rec["nonpermanent_replay_forwards"] > 0
     assert rec["engagement"]["frame_override"] is True
+    assert all("replay_own_input" in r for r in rec["reads"])                            # D read with the donor input
+    assert rec["grad_norm"][str(12 - 1)]["q"] > 0
     b.release()
     clock.set(None)
 
@@ -586,3 +588,78 @@ def test_offsets_collide_with_no_live_offset():
     assert BRAIN.GATE_LR == 1e-3 and BRAIN.LIVED_FILE == "lived_turns.json" and BRAIN.UNG2_SEED_OFFSET == 1000
     assert SLEPT_GATE_MODES == ("ungated", "wkv", "wkv_frame", "hist", "bow", "hid") and GATE_B0 == 4.0
     assert GATE_FEATURE == {"wkv": "wkv", "wkv_frame": "wkv", "hist": "hist", "bow": "bow", "hid": "hid"}
+
+
+# ================================================================ review fixes (amendment 1, section 14)
+def test_off_sleep_with_guard_identical_to_ref(cortex01, refs):
+    """The guard path with the switch off (strings, pairs, triples) is byte-identical to the pre-build code."""
+    ids, st = _io(cortex01)
+    eps = [(f"User: {t}\n\n", 1.0) for t in TELL]
+    guard = ["User: Hello.\n\n", ("User:", " How are you today?"), ("User:", " Hi.", "User: Earlier.\n\n")]
+    out = []
+    for mod in (refs["sleep"], SL):
+        torch.manual_seed(3)
+        p = PlasticCortex(cortex01, rank=8)
+        losses = mod.sleep(p, st, eps, GEN, steps=3, lr=5e-3, seed=11, guard=list(guard))
+        out.append((losses, {k: v.clone() for k, v in p.state_dict().items()}, torch.get_rng_state()))
+    (la, sa, ra), (lb, sb, rb) = out
+    assert la == lb and all(torch.equal(sa[k], sb[k]) for k in sa) and torch.equal(ra, rb)
+
+
+def _kl_rows(monkeypatch, cortex, mode, guard):
+    rows = []
+    real = SL.F.kl_div
+    monkeypatch.setattr(SL.F, "kl_div", lambda a, b, **kw: (rows.append(tuple(a.shape)), real(a, b, **kw))[1])
+    _sleep_mode(cortex, mode, steps=1, guard=guard)
+    monkeypatch.setattr(SL.F, "kl_div", real)
+    return rows
+
+
+def test_negative_hold_covers_only_the_heard_text_predictions(cortex01, monkeypatch):
+    heard = " Why is the sky blue today?"
+    T = len(SL._ids(cortex01, "User:" + heard))
+    n_heard = T - len(SL._ids(cortex01, "User:"))
+    guard = [("User:", heard)]
+    on = _kl_rows(monkeypatch, cortex01, "ungated", guard)
+    off = _kl_rows(monkeypatch, cortex01, None, guard)
+    assert on[-1][0] == n_heard and off[-1][0] == n_heard + 1     # the guard term is the last kl_div of the step
+    with pytest.raises(ValueError):                                # a gated night takes negative pairs only
+        _sleep_mode(cortex01, "ungated", steps=1, guard=["User: a string guard\n\n"])
+
+
+def test_frame_donor_input_trains_q_only(cortex01):
+    ids, st = _io(cortex01)
+    d_ids = cortex01.pipe.encode("User: I drive a red Volvo.\n\n")
+    p = _slept(cortex01)
+    sg = p.attach_gate("wkv", 5)
+    ov = SL._frame_donor_override(p, st, ids, d_ids, grad=True)
+    assert set(ov) == set(p.layers) and all(u.shape[0] == len(ids) for u in ov.values())
+    adapters = [q for d in (p.A_k, p.B_k, p.A_v, p.B_v) for q in d.values()]
+    u = ov[p.layers[1]]
+    gs = torch.autograd.grad(u.sum(), adapters + [sg.q[str(p.layers[1])]], allow_unused=True)
+    assert all(g is None for g in gs[:-1]) and float(gs[-1].abs().sum()) > 0
+    assert not any(u.requires_grad for u in SL._frame_donor_override(p, st, ids, d_ids, grad=False).values())
+    assert p.gate_u_grad is False and p.gate_u_keep is False and p.last_gate_u is None
+    with torch.no_grad():   # same values with and without the graph
+        a = SL._frame_donor_override(p, st, ids, d_ids, grad=True)
+        b = SL._frame_donor_override(p, st, ids, d_ids, grad=False)
+    assert all(torch.equal(a[k], b[k]) for k in a)
+
+
+def test_frame_donors_skip_sleep_extra_and_refuse_misalignment(tmp_path, cortex01, monkeypatch):
+    b = _gated_night(tmp_path, cortex01, monkeypatch, "wkv_frame")
+    b.sleep_extra = [("User: an extra replay text.\n\n", 1.0)]
+    b.sleep(steps=2)
+    donors = b.last_slept_gate_record["donors"]
+    n_ep = len(b._night_episodes())
+    assert len(donors) == n_ep + 1 and donors[-1] is None and n_ep not in donors
+    b.release()
+    clock.set(None)
+    b = _gated_night(tmp_path, cortex01, monkeypatch, "wkv_frame", name="h2")
+    b._replay_priority = "loss"
+    monkeypatch.setattr(BRAIN.Brain, "_prioritised_replay",
+                        lambda self, pl, eps, now: [(f"{e.text}\n\n", 1.0) for e in reversed(eps)])
+    with pytest.raises(RuntimeError):
+        b.sleep(steps=2)
+    b.release()
+    clock.set(None)

@@ -323,27 +323,55 @@ def _reply_hold_prepare(c, rh):
     return rh
 
 
-def _gate_positions_mean(plastic, base_state, ids, first=0) -> list:
-    """ACS-2 engagement read: the per-position gate value (mean over layers and the 2 x rank units) of one no-grad
-    forward of `ids` from `base_state` with the adapters on, for positions >= first. No RNG."""
-    was_tap, was_en = plastic.gate_tap, plastic.enabled
-    plastic.gate_tap, plastic.enabled = [], True
+def _frame_donor_override(plastic, base_state, ids, d_ids, grad: bool) -> dict:
+    """ACS-2 FRAME: the per-layer gate input of the donor telling d_ids (one forward from base_state under no_grad, so
+    nothing reaches the cortex or the adapters), mapped by relative position onto the T_i positions of ids
+    (idx_t = min(T_d - 1, floor(t T_d / T_i))). grad=True (the replay positive): u = S_t @ q keeps its graph to q only
+    (plastic.gate_u_grad; S_t detached), so q trains through the replay positive exactly as in GATE. No RNG."""
+    plastic.gate_u_keep, plastic.gate_u_grad = True, bool(grad)
     try:
+        with torch.no_grad():
+            plastic(d_ids, base_state)
+        d_u = plastic.last_gate_u
+    finally:
+        plastic.gate_u_keep, plastic.gate_u_grad, plastic.last_gate_u = False, False, None
+    Ti, Td = len(ids), len(d_ids)
+    idx = torch.tensor([min(Td - 1, (t * Td) // Ti) for t in range(Ti)], dtype=torch.long)
+    return {k: u[idx.to(u.device)] for k, u in d_u.items()}
+
+
+def _gate_positions_mean(plastic, base_state, ids, first=0, donor_ids=None) -> list:
+    """ACS-2 engagement read: the per-position gate value (mean over layers and the 2 x rank units) of one no-grad
+    forward of `ids` from `base_state` with the adapters on, for positions >= first. donor_ids (FRAME's replay texts):
+    the gate input comes from that donor telling, as at training (_frame_donor_override); the override counter is
+    restored (a read is not a replay forward). No RNG."""
+    was_tap, was_en, was_cnt = plastic.gate_tap, plastic.enabled, plastic.gate_override_count
+    plastic.enabled = True
+    try:
+        if donor_ids is not None:
+            plastic.gate_override = _frame_donor_override(plastic, base_state, ids, donor_ids, grad=False)
+        plastic.gate_tap = []
         with torch.no_grad():
             plastic(ids, base_state)
         tap = plastic.gate_tap
     finally:
-        plastic.gate_tap, plastic.enabled = was_tap, was_en
+        plastic.gate_tap, plastic.enabled, plastic.gate_override = was_tap, was_en, None
+        plastic.gate_override_count = was_cnt
     if not tap:
         return []
     g = torch.stack([torch.cat([gk, gv], -1).float().mean(-1) for _, gk, gv in tap]).mean(0)   # (T,)
     return g[first:].cpu().tolist()
 
 
-def _gate_engagement_read(plastic, base_state, rep_ids, neg, gen_ids) -> dict:
+def _gate_engagement_read(plastic, base_state, rep_ids, neg, gen_ids, rep_donor_ids=None) -> dict:
     """ACS-2 engagement read at one step (no grad, no RNG): gate mean and std over the positions of the night's replay
-    texts, of the negatives' heard-text (continuation) positions and of `generic`; std over all of them pooled."""
-    sets = {"replay": [v for ids in rep_ids for v in _gate_positions_mean(plastic, base_state, ids)],
+    texts, of the negatives' heard-text (continuation) positions and of `generic`; std over all of them pooled.
+    rep_donor_ids (FRAME only; one donor ids list or None per replay text): "replay" is read with the donor gate input
+    the replay positive trains on (the training discrimination D), and "replay_own_input" (report only, not pooled into
+    all_std) with the text's own input."""
+    don = rep_donor_ids if rep_donor_ids is not None else [None] * len(rep_ids)
+    sets = {"replay": [v for ids, d in zip(rep_ids, don) for v in _gate_positions_mean(plastic, base_state, ids,
+                                                                                        donor_ids=d)],
             "negatives": [v for ids, k in neg for v in _gate_positions_mean(plastic, base_state, ids, k)],
             "ordinary": [v for ids in gen_ids for v in _gate_positions_mean(plastic, base_state, ids)]}
     out = {}
@@ -352,6 +380,10 @@ def _gate_engagement_read(plastic, base_state, rep_ids, neg, gen_ids) -> dict:
                      "std": statistics.pstdev(v) if len(v) > 1 else None}
     allv = [x for v in sets.values() for x in v]
     out["all_std"] = statistics.pstdev(allv) if len(allv) > 1 else None
+    if rep_donor_ids is not None:
+        v = [v for ids in rep_ids for v in _gate_positions_mean(plastic, base_state, ids)]
+        out["replay_own_input"] = {"n": len(v), "mean": statistics.fmean(v) if v else None,
+                                   "std": statistics.pstdev(v) if len(v) > 1 else None}
     return out
 
 
@@ -424,8 +456,12 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
     the adapters at lr and the gate at gate_lr (required then). "wkv_frame": before the replay forward of episode i with
     donors[i] not None, a no-grad donor forward (gate_u_keep) of episode donors[i]; its per-layer gate input is mapped
     by relative position (idx_t = min(T_d - 1, floor(t T_d / T_i))) into plastic.gate_override for the replay forward
-    only, then cleared. Engagement reads at steps {0, steps // 2, steps - 1} (no grad, no RNG; _gate_engagement_read) on
-    the replay texts, the guard items' continuation positions (the lived negatives) and `generic`; the gate gradient
+    only, then cleared (u = S_t @ q keeps its graph to q, S_t detached: q trains through the replay positive as in GATE;
+    _frame_donor_override). Every guard item must then be a (prefix, heard text) pair, held on the positions that
+    predict the heard text's own tokens only (the last logit, which predicts what follows, is not held). Engagement
+    reads at steps {0, steps // 2, steps - 1} (no grad, no RNG; _gate_engagement_read) on the replay texts (FRAME: with
+    the donor input, as trained; the own-input read is reported), the guard items' continuation positions (the lived
+    negatives) and `generic`; the gate gradient
     norms (W, q) at step 0 and the last step, read after backward and before the optimiser step. slept_gate_out
     receives the per-step guard KL, the guard-pair count, the reads, the grad norms and FRAME's override counts. Not
     combinable with reply_hold, uncoupled, frame_bind, hold or trainable block gains.
@@ -458,6 +494,8 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
                 raise ValueError("slept_gate 'wkv_frame' needs the 'wkv' gate feature")
         elif sg_donors is not None:
             raise ValueError("slept_gate donors are given with mode 'wkv_frame' only")
+        if any(isinstance(g, str) or len(g) != 2 for g in guard):
+            raise ValueError("slept_gate: every guard item must be a lived negative pair (prefix, heard text)")
     elif gate_ps:
         raise ValueError("a slept gate is attached: sleep needs slept_gate (Brain passes it)")
     if gate_ps:   # ACS-2: adapters at lr, the gate at gate_lr
@@ -490,7 +528,10 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
             if isinstance(g, str) or len(g) == 2:
                 ids = _ids(c, g if isinstance(g, str) else g[0] + g[1])
                 k = 0 if isinstance(g, str) else max(len(_ids(c, g[0])) - 1, 0)
-                g_ref.append(F.log_softmax(plastic(ids, base_state)[0], -1)[k:])
+                if slept_gate is not None:   # ACS-2: only the positions that predict the heard text's own tokens
+                    g_ref.append(F.log_softmax(plastic(ids, base_state)[0], -1)[k:-1])
+                else:
+                    g_ref.append(F.log_softmax(plastic(ids, base_state)[0], -1)[k:])
             else:   # (prefix, reply, context): the teacher reads the context first
                 pi, ri, ci = _ids(c, g[0]), _ids(c, g[1]), _ids(c, g[2])
                 ids, k = pi + ri, max(len(pi) - 1, 0)
@@ -513,6 +554,13 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
         sg_w = [p for n, p in sg.named_parameters() if n.startswith("W.")] if sg is not None else []
         sg_q = [p for n, p in sg.named_parameters() if n.startswith("q.")] if sg is not None else []
         sg_ep_ids = [_ids(c, e[0]) for e in episodes] if slept_gate["mode"] == "wkv_frame" else None
+        sg_rep_donor = None
+        if sg_ep_ids is not None:   # FRAME: each replay text's donor (its first episode index), as at training
+            first = {}
+            for k, e in enumerate(episodes):
+                first.setdefault(e[0], k)
+            sg_rep_donor = [None if slept_gate["donors"][first[t]] is None else sg_ep_ids[slept_gate["donors"][first[t]]]
+                            for t in dict.fromkeys(e[0] for e in episodes)]
     if trace is not None:
         t_at, t_fn, t_out = set(trace[0]), trace[1], trace[2]
         t_out.setdefault("points", [])
@@ -612,7 +660,8 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
                     for k_old in [k for k in h_saved if k < h_reads[-1][0] - 2 * HOLD_EVERY]:
                         del h_saved[k_old]   # only the last three reads can still become k*
         if slept_gate is not None and sg is not None and step in sg_read_at:   # ACS-2 engagement read (no RNG)
-            sg_reads.append({"step": step, **_gate_engagement_read(plastic, base_state, sg_rep_ids, sg_neg, gen_ids)})
+            sg_reads.append({"step": step, **_gate_engagement_read(plastic, base_state, sg_rep_ids, sg_neg, gen_ids,
+                                                                   sg_rep_donor)})
             plastic.enabled = True
         i_ep = rng.choices(range(len(episodes)), weights=weights)[0]   # same draw as choices(episodes, ...)
         text = episodes[i_ep][0]
@@ -621,16 +670,7 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
             # FRAME: the gate input of this replay forward comes from the donor telling (no-grad read, same base)
             sg_nonperm += 1
             d_ids = sg_ep_ids[slept_gate["donors"][i_ep]]
-            plastic.gate_u_keep = True
-            try:
-                with torch.no_grad():
-                    plastic(d_ids, base_state)
-                d_u = plastic.last_gate_u
-            finally:
-                plastic.gate_u_keep, plastic.last_gate_u = False, None
-            Ti, Td = len(ids), len(d_ids)
-            idx = torch.tensor([min(Td - 1, (t * Td) // Ti) for t in range(Ti)], dtype=torch.long)
-            plastic.gate_override = {k: u[idx.to(u.device)] for k, u in d_u.items()}
+            plastic.gate_override = _frame_donor_override(plastic, base_state, ids, d_ids, grad=True)
             try:
                 logits, _ = plastic(ids, base_state)
             finally:
@@ -661,7 +701,12 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
         if g_ids:
             m = grng.randrange(len(g_ids))   # own RNG: the replay sequence is the same as with no guard
             n_logits, _ = plastic(g_ids[m], base_state)
-            near = F.kl_div(F.log_softmax(n_logits[g_from[m]:], -1), g_ref[m], log_target=True, reduction="batchmean")
+            if slept_gate is None:
+                near = F.kl_div(F.log_softmax(n_logits[g_from[m]:], -1), g_ref[m], log_target=True,
+                                reduction="batchmean")
+            else:   # ACS-2: the last logit predicts what follows the heard text (not held)
+                near = F.kl_div(F.log_softmax(n_logits[g_from[m]:-1], -1), g_ref[m], log_target=True,
+                                reduction="batchmean")
             loss = loss + gw * near
             if slept_gate is not None:
                 sg_near.append(float(near.detach()))

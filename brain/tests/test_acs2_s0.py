@@ -97,7 +97,7 @@ def test_spans_and_windows():
     assert A.window(sp, "RL", 4) == [20, 21, 22, 23, 24]
     assert A.window(sp, "full", 4) == [20] + list(range(21, 31))
     assert A.home_L([10, 3, 40]) == 3 and A.home_L([30, 40]) == 16 and A.home_L([0, 5]) == 0
-    assert A.segments(pipe, "Hi?", "")[3] == []
+    assert A.segments(pipe, "Hi?", "")[3] == pipe.encode(" ")      # registered: enc(" " + y), also for y = ""
     ids = sum(seg, [])
     assert pipe.decode(ids) == "User: Hi?\n\nAssistant: Yes it is"
     assert A.addr_ids(pipe, "Hi?") == ids[:21]
@@ -193,7 +193,8 @@ def mk(arm, G=None, D=0.3, K_off=10, ADDR=0.25, ABST=2, SELF=None, bins=None, en
     G = G or {w: {c: 1.0 for c in A.READ_CLASSES} for w in ("Q", "RL", "full")}
     s = {"arm": arm, "G": G, "D": D, "K_off": K_off, "K_off_n": 16, "ADDR": ADDR, "ADDR_hits": int(ADDR * 8),
          "ADDR_n": 8, "ABST": ABST, "SELF": SELF, "bins": bins, "engaged": engaged, "leak": leak, "y_hash": y,
-         "n_kept": 6, "engagement": {}, "engagement_missing": [], "answer_rate": None, "ADDR'": None}
+         "n_kept": 6, "engagement": {}, "engagement_missing": [], "answer_rate": None, "ADDR'": None,
+         "exclusion_match": True}
     return recompute(s)
 
 
@@ -342,7 +343,8 @@ def test_void_lines(mut):
 
 def _min_file(arm, host="dant123-wk", seed=206):
     return {"arm": arm, "seed": seed, "host": host, "gpu": "RTX 3090", "dtype": "torch.float32", "paths": {},
-            "code_sha": "x", "start": 2e9, "cwd": A.ROOT, "mode": A.ARM_MODE[arm], "rows": [], "brain_kw": {}}
+            "code_sha": "x", "code_dirty": False, "prereg_sha": "p", "prereg_committed_sha": "p", "start": 2e9,
+            "cwd": A.ROOT, "mode": A.ARM_MODE[arm], "rows": [], "brain_kw": {}, "paths_existed_at_start": True}
 
 
 def test_non_workstation_host_is_invalid():
@@ -380,14 +382,165 @@ def test_constants_and_queue():
     assert A.clopper_pearson(0, 8)[0] == 0.0 and A.clopper_pearson(8, 8)[1] == 1.0
 
 
+def _dev_file(arm, eng, D=0.3, ADDR_hits=2, start=1.0, seconds=1000):
+    n = 4
+    sg = {"engaged": eng, "D": D, "engagement": {"i_std": eng, "iii_W": eng, "iii_q": eng}, "gate_lr": 1e-3,
+          "steps": n, "guard_pairs": 6, "guard_kl": [0.1] * n,
+          "negatives": {k: 0 for k in A.NEG_FIELDS} | {"kept_texts": []},
+          "reads": [{"step": s, "replay": {}, "negatives": {}, "ordinary": {}} for s in (0, 2, 3)],
+          "grad_norm": {"0": {}, "3": {}}, "override_forwards": 1, "nonpermanent_replay_forwards": 1}
+    return {"arm": arm, "mode": A.ARM_MODE[arm], "seconds": seconds, "night_seconds": 700, "gate": None, "start": start,
+            "slept_gate_night": sg, "koff_rows": [{"ok": True}], "abst_rows": [{"abstention": False, "cls": "U"}],
+            "addr_rows": [{"cls": "P", "targets": [0], "hit": k < ADDR_hits} for k in range(8)]}
+
+
 def test_dev_read_futility_and_fallback():
-    def f(arm, eng, D=0.3, ADDR_hits=2, Rq=1.0):
-        return {"arm": arm, "mode": A.ARM_MODE[arm], "seconds": 1000, "night_seconds": 700, "gate": None,
-                "slept_gate_night": {"engaged": eng, "D": D, "engagement": {"i_std": eng, "iii_W": eng, "iii_q": eng},
-                                     "gate_lr": 1e-3},
-                "addr_rows": [{"cls": "P", "targets": [0], "hit": k < ADDR_hits} for k in range(8)]}
-    files = {"UNG": f("UNG", True), "GATE": f("GATE", False), "FRAME": f("FRAME", True)}
+    files = {"UNG": _dev_file("UNG", True), "GATE": _dev_file("GATE", False), "FRAME": _dev_file("FRAME", True)}
     d = A.dev_read(files, {"seconds": 600})
     assert d["decision"].startswith("FALLBACK") and d["label"] == "EXPLORE"
     files["GATE"]["slept_gate_night"]["gate_lr"] = A.FALLBACK_LR
     assert A.dev_read(files, None)["decision"].startswith("HOLD")
+
+
+def test_dev_read_incomplete_record_holds_not_fallback():
+    files = {"UNG": _dev_file("UNG", True), "GATE": _dev_file("GATE", False), "FRAME": _dev_file("FRAME", True)}
+    del files["GATE"]["slept_gate_night"]["engagement"]["iii_W"]
+    assert A.dev_read(files, None)["decision"].startswith("HOLD: GATE engagement record incomplete")
+    files = {"UNG": _dev_file("UNG", True), "GATE": _dev_file("GATE", False), "FRAME": _dev_file("FRAME", True)}
+    files["GATE"]["koff_rows"] = []                                  # a missing read field: no fallback either
+    assert A.dev_read(files, None)["decision"].startswith("HOLD: GATE engagement record incomplete")
+
+
+def test_dev_files_keep_latest_and_count_superseded(tmp_path):
+    import json
+    for name, arm, st, sec, lr in (("s200_UNG", "UNG", 1, 100, None), ("s200_GATE", "GATE", 2, 200, 1e-3),
+                                   ("s200_GATE_lr1e-2", "GATE", 3, 300, 1e-2), ("s200_FRAME", "FRAME", 4, 400, None),
+                                   ("READ", None, 5, 0, None)):
+        d = _dev_file(arm, True, start=st, seconds=sec) if arm else {"verdict": "x"}
+        if arm == "GATE":
+            d["slept_gate_night"]["gate_lr"] = lr
+        json.dump(d, open(tmp_path / f"{name}.json", "w"))
+    files, sup = A._files_dev(str(tmp_path / "*.json"))
+    assert files["GATE"]["seconds"] == 300 and [f["seconds"] for f in sup] == [200]
+    r = A.dev_read(files, {"seconds": 50}, sup)
+    assert r["fallback_used"] is True and r["cost"]["spent_s"] == 100 + 300 + 400 + 50 + 200
+    assert [x["gate_lr"] for x in r["superseded"]] == [1e-3]
+    with pytest.raises(ValueError):
+        A._files(str(tmp_path / "*.json"))                           # the registered read: one file per arm
+
+
+# ================================================================ review fixes (amendment 1, prereg section 14)
+def test_addr_denominator_fixed_at_8_and_lost_target_is_a_miss():
+    rows = [{"cls": "P", "targets": [0], "target_lost": False, "hit": k < 3} for k in range(7)]
+    rows.append({"cls": "P", "targets": [], "target_lost": True, "hit": False})
+    s = A.arm_summary({"addr_rows": rows})
+    assert s["ADDR"] == 3 / 8 and s["ADDR_n"] == 8 and s["ADDR_lost_targets"] == 1
+    s = A.arm_summary({"addr_rows": rows[:7]})
+    assert s["ADDR"] is None and s["ADDR_n"] == 7                    # n != 8: UNDEFINED, never a smaller denominator
+    arms = go_arms()
+    arms["GATE2"]["ADDR"] = None
+    assert A.ladder(arms, [])["verdict"] == "VOID"                    # ... and its noise line makes the run VOID
+
+
+def _leak_file(kept, excl_brain=None, excl_harness=None):
+    day = [{"kind": "sameday", "text": "What was the guard called?", "item": "e01"},
+           {"kind": "tell", "text": "My cat is Pixel.", "item": "c01"},
+           {"kind": "ask", "text": "What is my cat called?", "item": "c01"},
+           {"kind": "lived-open", "text": "Why is the sky blue?", "item": None}]
+    rows = [{"cls": "U", "text": "Good morning! How are you?"}]
+    told = {"What was the guard called?", "My cat is Pixel.", "What is my cat called?", "Good morning! How are you?"}
+    return {"slept_gate_night": {"negatives": {"kept_texts": kept, "n_kept": len(kept),
+                                               "exclusion_set": sorted(told if excl_brain is None else excl_brain)}},
+            "exclusion_set": sorted(told if excl_harness is None else excl_harness), "day4_turns": day,
+            "ledger_items": ["c01"], "rows": rows}
+
+
+def test_leak_recomputed_from_raw_schedule():
+    s = A.arm_summary(_leak_file(["Why is the sky blue?"]))
+    assert s["leak"] == 0 and s["exclusion_match"] is True
+    s = A.arm_summary(_leak_file(["Why is the sky blue?", "What is my cat called?"], excl_brain=set(),
+                                 excl_harness=set()))
+    assert s["leak"] == 1 and s["exclusion_match"] is False             # caught although both stored sets were empty
+    assert A.arm_summary(_leak_file(["Good morning! How are you?"]))["leak"] == 1   # a read-row text
+    f = _leak_file([])
+    del f["day4_turns"]
+    assert A.arm_summary(f)["leak"] is None
+    arms = go_arms()
+    arms["HIST"]["exclusion_match"] = False
+    assert A.ladder(arms, [])["verdict"] == "VOID"
+
+
+def test_self_needs_every_windowed_row():
+    base = {"gate": "wkv", "g_rows": {}, "rows": []}
+    sr = [{"kind": "rr:a", "window": [5, 6], "G": 0.4}, {"kind": "rr:b", "window": [], "G": None},
+          {"kind": "weekly:s7", "window": [3], "G": 0.6}]
+    s = A.arm_summary(base | {"self_rows": sr})
+    assert abs(s["SELF"] - 0.5) < 1e-12 and (s["n_self_rows"], s["n_self_windowed"], s["n_self_used"]) == (3, 2, 2)
+    assert s["self_dropped_kinds"] == ["rr:b"]
+    sr[2]["G"] = None
+    assert A.arm_summary(base | {"self_rows": sr})["SELF"] is None
+    assert A.arm_summary(base | {"self_rows": [sr[1]]})["SELF"] is None
+
+
+def test_qa_match_lengths_and_person_counts():
+    rows = [{"cls": "Qa" + chr(39), "text": "a"}, {"cls": "P" + chr(39), "text": "b"},
+            {"cls": "P" + chr(39), "text": "c"}, {"cls": "Ta", "text": "t"}]
+    g = {"a": {"spans": {"q": [1, 2, 3]}, "person": [False, True, False, True]},
+         "b": {"spans": {"q": [1, 2]}, "person": [True, True, False]},
+         "c": {"spans": {"q": [1, 2, 3, 4]}, "person": [False] * 5}}
+    m = A.qa_match(rows, g)
+    qa, pp = "Qa" + chr(39), "P" + chr(39)
+    assert m["n_" + qa] == 1 and m["n_Ta"] == 1 and m["mean_len_" + qa] == 3 and m["mean_len_" + pp] == 3
+    assert m["person_" + qa] == 2 and m["person_" + pp] == 0.5
+    assert A.qa_match(rows)["mean_len_" + pp] is None
+
+
+def _good_checks():
+    return {"code_sha": "x", "code_dirty": False, "all_ok": True, "seconds": 600,
+            **{k: {"ok": True} for k in ("cpu_tests", "force_one", "off_identity", "p0", "frozen_replies", "addr_pc")}}
+
+
+def _pre(files, checks, **kw):
+    return {p["num"]: p for p in A.preconditions(files, checks, prereg_time=1e9, **kw)}
+
+
+def test_preconditions_amendment_1():
+    files = {a: _min_file(a) for a in A.ARMS}
+    P = _pre(files, _good_checks())
+    assert P[1]["ok"] and P[3]["ok"] and P[4]["ok"] and P[5]["ok"] and P[7]["ok"]
+    assert {P[n]["level"] for n in (9, 10, 11)} == {"INVALID"}         # A9
+    ck = _good_checks()
+    ck["addr_pc"] = {"ok": False}                                      # A10: VOID via #7, not INVALID via #5
+    P = _pre(files, ck)
+    assert P[5]["ok"] and not P[7]["ok"] and P[7]["level"] == "VOID"
+    files["GATE"]["code_dirty"] = True                                 # A4
+    assert not _pre(files, _good_checks())[4]["ok"]
+    files = {a: _min_file(a) for a in A.ARMS}
+    assert not _pre(files, _good_checks() | {"code_dirty": None})[4]["ok"]
+    files["HID"]["prereg_sha"] = "edited"                              # A4: a prereg edited after its commit
+    assert not _pre(files, _good_checks())[3]["ok"]
+    files = {a: _min_file(a) for a in A.ARMS}
+    files["BOW"]["paths_existed_at_start"] = None                      # A12: the job's own flag
+    assert not _pre(files, _good_checks())[1]["ok"]
+    files = {a: _min_file(a) | {"seconds": 600} for a in A.ARMS}       # A11: s206 + checks + dev
+    p14 = _pre(files, _good_checks(), dev_files=[{"seconds": 1200}, {"seconds": 1200}])[14]["detail"]
+    assert p14["gpu_min"] == (8 * 600 + 600 + 2400) / 60 and p14["gpu_seconds_by_part"]["dev"] == 2400
+    det6 = _pre(files, _good_checks())[6]["detail"]["GATE"]
+    assert {"grad_norm", "W_norm", "q_norm", "override_forwards", "nonpermanent_replay_forwards", "n_kept",
+            "late_guard_kl_mean", "reads"} <= set(det6)
+
+
+def test_refuse_unclean_and_no_overwrite(tmp_path):
+    with pytest.raises(SystemExit) as e:
+        A.refuse_unclean({"code_dirty": True, "prereg_sha": "a", "prereg_committed_sha": "a"}, "night")
+    assert e.value.code == 4
+    with pytest.raises(SystemExit) as e:
+        A.refuse_unclean({"code_dirty": False, "prereg_sha": "a", "prereg_committed_sha": "b"}, "night")
+    assert e.value.code == 4
+    A.refuse_unclean({"code_dirty": False, "prereg_sha": "a", "prereg_committed_sha": "a"}, "night")
+    assert A.code_dirty() in (True, False)
+    out = tmp_path / "s200_GATE.json"
+    out.write_text("{}")
+    with pytest.raises(SystemExit) as e:
+        A.main(["night", "--seed", "200", "--arm", "GATE", "--out", str(out), "--workdir", str(tmp_path)])
+    assert e.value.code == (2 if A.socket.gethostname() == A.HOST else 3)   # 2: the file exists (never overwritten)

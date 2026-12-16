@@ -143,11 +143,14 @@ class PlasticCortex(torch.nn.Module):
     # class attribute). gate_feature: "wkv" | "hist" | "bow" | "hid" once attached. _gate_u: {layer: U (T, C)} for one
     # forward. gate_override: {layer: U} replacing _gate_u in _cmix (FRAME's donor input; set by sleep() around one
     # forward). gate_u_keep: store the forward's U in last_gate_u. gate_tap: a list; every gated _cmix appends
-    # (layer, g_k, g_v) detached. gate_override_count: forwards that used an override.
+    # (layer, g_k, g_v) detached. gate_override_count: forwards that used an override. gate_u_grad (FRAME's donor read,
+    # set by sleep() only): u_t = S_t @ q_l keeps its graph to q (S_t detached, the rest of the forward under no_grad),
+    # so the replay positive trains q through the donor input as GATE's does through its own.
     gate_feature = None
     _gate_u = None
     gate_override = None
     gate_u_keep = False
+    gate_u_grad = False
     last_gate_u = None
     gate_tap = None
     gate_override_count = 0
@@ -158,7 +161,7 @@ class PlasticCortex(torch.nn.Module):
         super().__init__()
         self.slept_gate = None   # ACS-2 (default OFF): no parameter, no state_dict key, no RNG draw until attach_gate
         self.gate_feature = self._gate_u = self.gate_override = self.last_gate_u = self.gate_tap = None
-        self.gate_u_keep, self.gate_override_count = False, 0
+        self.gate_u_keep, self.gate_u_grad, self.gate_override_count = False, False, 0
         self.cortex = cortex
         self.z = {k: v.to(dtype) for k, v in cortex.model.z.items()}  # frozen copy in a trainable dtype
         self.H, self.N = cortex.model.n_head, cortex.model.head_size
@@ -258,13 +261,22 @@ class PlasticCortex(torch.nn.Module):
             # the default loop verbatim, plus u_t = S_t @ q_l after each token's state update (S_t detached)
             q = sg.q[str(i)]
             us = []
+            gu = bool(self.gate_u_grad)   # FRAME's donor read: u keeps its graph to q under an outer no_grad
             for t in range(T):
                 vk = v[t].view(H, N, 1) @ k[t].view(H, 1, N)
                 ab = (-kk[t]).view(H, N, 1) @ (kk[t] * a[t]).view(H, 1, N)
                 state = state * w[t].view(H, 1, N) + state @ ab.float() + vk.float()
-                us.append((state.detach() @ q.view(H, N, 1).float()).view(H * N))
+                if gu:
+                    with torch.enable_grad():
+                        us.append((state.detach() @ q.view(H, N, 1).float()).view(H * N))
+                else:
+                    us.append((state.detach() @ q.view(H, N, 1).float()).view(H * N))
                 outs.append((state.to(dtype=x.dtype) @ r[t].view(H, N, 1)).view(H * N))
-            self._gate_u[i] = torch.stack(us).to(x.dtype)
+            if gu:
+                with torch.enable_grad():
+                    self._gate_u[i] = torch.stack(us).to(x.dtype)
+            else:
+                self._gate_u[i] = torch.stack(us).to(x.dtype)
         elif dv is None:
             for t in range(T):
                 vk = v[t].view(H, N, 1) @ k[t].view(H, 1, N)
@@ -347,7 +359,7 @@ class PlasticCortex(torch.nn.Module):
             try:
                 out = self._forward(tokens, state)
                 if self.gate_u_keep:
-                    self.last_gate_u = {k: u.detach() for k, u in self._gate_u.items()}
+                    self.last_gate_u = {k: (u if self.gate_u_grad else u.detach()) for k, u in self._gate_u.items()}
                 if self._gate_override_used:
                     self.gate_override_count += 1
                 return out

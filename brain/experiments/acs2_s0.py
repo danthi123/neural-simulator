@@ -109,6 +109,8 @@ FALLBACK_LR = 1e-2
 COST_MULT, COST_CAP_H, GPU_MIN_FLAG = 1.14, 5.0, 300
 UNDEF = "UNDEFINED"
 UNG2_OFFSET = 1000   # == brain.brain.UNG2_SEED_OFFSET (test_acs2_s0 checks)
+ADDR_N = 8           # P rows per home (section 6: one row = 0.125); ADDR / ADDR' are UNDEFINED at any other n
+CODE_PATHS = ("brain", "tools", "tests")   # a dirty tree here refuses a non-smoke job (amendment 1, A4)
 
 
 # ================================================================ small helpers (pure)
@@ -267,17 +269,27 @@ def read_texts(rows) -> list:
     return list(dict.fromkeys(r["text"] for r in rows if r["cls"] != "SELF"))
 
 
-def qa_match(rows) -> dict:
-    """n(Qa') vs n(Ta), and mean token length / person-token count of Qa' vs P' (report, section 5)."""
-    out = {"n_Qa'": sum(r["cls"] == "Qa'" for r in rows), "n_Ta": sum(r["cls"] == "Ta" for r in rows)}
+def qa_match(rows, g_rows=None) -> dict:
+    """n(Qa') vs n(Ta), and the mean token length / mean person-token count of the question segment (Q_POS) of Qa' vs
+    P' (report, sections 5 and 11 #14). g_rows: an arm file's per-text read records (spans, person flags); without it
+    only the counts are returned (the length fields are None)."""
+    out = {"n_Qa'": sum(r["cls"] == "Qa'" for r in rows), "n_Ta": sum(r["cls"] == "Ta" for r in rows),
+           "n_P'": sum(r["cls"] == "P'" for r in rows)}
+    for c in ("Qa'", "P'"):
+        recs = [g_rows[t] for t in dict.fromkeys(r["text"] for r in rows if r["cls"] == c)
+                if g_rows and t in g_rows] if g_rows else []
+        ql = [len(g["spans"]["q"]) for g in recs]
+        pc = [sum(1 for k in g["spans"]["q"] if g["person"][k]) for g in recs]
+        out[f"mean_len_{c}"] = sum(ql) / len(ql) if ql else None
+        out[f"person_{c}"] = sum(pc) / len(pc) if pc else None
     return out
 
 
 # ================================================================ tokenisation, windows, bins (pure)
 def segments(pipe, q: str, y: str) -> list:
-    """[enc("User:"), enc(" " + q), enc("\\n\\nAssistant:"), enc(" " + y)] (an empty y has no reply segment)."""
-    return [pipe.encode("User:"), pipe.encode(" " + q), pipe.encode("\n\nAssistant:"),
-            pipe.encode(" " + y) if y else []]
+    """[enc("User:"), enc(" " + q), enc("\\n\\nAssistant:"), enc(" " + y)], the registered tokenisation (section 6),
+    including for an empty y (its reply segment is enc(" "))."""
+    return [pipe.encode("User:"), pipe.encode(" " + q), pipe.encode("\n\nAssistant:"), pipe.encode(" " + y)]
 
 
 def spans(seg_lens) -> dict:
@@ -448,6 +460,45 @@ def prereg_sha() -> str:
     return hashlib.sha256(open(os.path.join(ROOT, PREREG), "rb").read()).hexdigest()
 
 
+def prereg_committed_sha() -> str | None:
+    """sha256 of the prereg as committed at HEAD (None when git cannot show it)."""
+    try:
+        blob = subprocess.run(["git", "-C", ROOT, "show", f"HEAD:{PREREG}"], capture_output=True, check=True).stdout
+    except Exception:
+        return None
+    return hashlib.sha256(blob).hexdigest()
+
+
+def code_dirty() -> bool | None:
+    """True when brain/, tools/ or tests/ hold uncommitted changes to tracked files or untracked .py files (results JSON
+    written by the runs are not code); None when git fails."""
+    try:
+        tracked = subprocess.run(["git", "-C", ROOT, "status", "--porcelain", "--untracked-files=no", "--", *CODE_PATHS],
+                                 capture_output=True, text=True, check=True).stdout.strip()
+        untracked = subprocess.run(["git", "-C", ROOT, "ls-files", "--others", "--exclude-standard", "--", *CODE_PATHS],
+                                   capture_output=True, text=True, check=True).stdout.split()
+    except Exception:
+        return None
+    return bool(tracked) or any(f.endswith(".py") for f in untracked)
+
+
+def provenance() -> dict:
+    return {"code_sha": git_sha(), "code_dirty": code_dirty(), "prereg_sha": prereg_sha(),
+            "prereg_committed_sha": prereg_committed_sha()}
+
+
+def refuse_unclean(prov: dict, what: str):
+    """A non-smoke job does not start from a dirty tree or with a prereg that differs from its committed blob."""
+    bad = []
+    if prov.get("code_dirty") is not False:
+        bad.append(f"code_dirty={prov.get('code_dirty')} (commit brain/ tools/ tests/ first)")
+    if prov.get("prereg_committed_sha") is None or prov.get("prereg_sha") != prov.get("prereg_committed_sha"):
+        bad.append("the prereg differs from HEAD (commit the amendment first)")
+    if bad:
+        print(f"{what}: refused: " + "; ".join(bad), file=sys.stderr)
+        sys.exit(4)
+
+
 def prereg_registered_time() -> float | None:
     """Commit time of the first commit whose prereg text says STATUS: REGISTERED."""
     try:
@@ -542,8 +593,8 @@ def run_night(paths: dict, cortex, seed: int, arm: str, workdir: str, y: dict | 
     from brain.experiments.ermr_0b import free_gpu
     t0 = time.time()
     out = {"seed": seed, "arm": arm, "mode": ARM_MODE[arm], "smoke": smoke, "start": t0, "cwd": os.getcwd(),
-           "root": ROOT, **device_info(device), "code_sha": git_sha(),
-           "prereg_sha": prereg_sha(), "paths": paths, "model": getattr(cortex, "model_name", None)}
+           "root": ROOT, **device_info(device), **provenance(), "paths": paths,
+           "model": getattr(cortex, "model_name", None)}
     bank_tmp = None
     os.makedirs(workdir, exist_ok=True)
     if smoke:
@@ -569,7 +620,9 @@ def run_night(paths: dict, cortex, seed: int, arm: str, workdir: str, y: dict | 
                counts=sets["counts"], keys=sets["keys"], missing=sets["missing"], n_eps=sets["n_eps"],
                ep_text=sets["ep_text"], rows=rows, sha_open_lived=sha256_list(lived),
                sha_qa=sha256_list([r["text"] for r in rows if r["cls"] in ("Qa", "Qa'")]),
-               sha_read=sha256_list(sorted({r["text"] for r in rows})))
+               sha_read=sha256_list(sorted({r["text"] for r in rows})),
+               day4_turns=[{"kind": t["kind"], "text": t["text"], "item": t.get("item")} for t in sets["day"]["turns"]],
+               ledger_items=sorted(map(str, life["ledger"])))
     os.makedirs(workdir, exist_ok=True)
     work = tempfile.mkdtemp(prefix=f"acs2_s{seed}_{arm}_", dir=workdir)
     home = os.path.join(work, "home")
@@ -607,6 +660,7 @@ def run_night(paths: dict, cortex, seed: int, arm: str, workdir: str, y: dict | 
             out["y_source"] = "GPU_CHECKS"
         out["y"] = y
         out["y_hash"] = y_hash(y)
+        out["n_empty_y"] = sum(1 for t in texts if not y[t])
         pipe = b.cortex.pipe
         seg = {t: segments(pipe, t, y[t]) for t in texts}
         Lh = home_L([len(s[3]) for s in seg.values()])
@@ -650,7 +704,8 @@ def run_night(paths: dict, cortex, seed: int, arm: str, workdir: str, y: dict | 
             ep_now = [e.text for e in b.hippocampus.episodes]
             tg = [ep_now.index(sets["ep_text"][j]) for j in r["targets"] if sets["ep_text"][j] in ep_now]
             addr.append({"cls": r["cls"], "text": r["text"], "item": r["item"], "targets": tg, "j": ar["j"],
-                         "hit": ar["j"] in tg if tg and ar["j"] is not None else (False if tg else None),
+                         "target_lost": not tg,   # a target episode gone after the night counts as a miss
+                         "hit": bool(tg) and ar["j"] is not None and ar["j"] in tg,
                          "c_top": sorted(range(len(ar["c"] or [])), key=lambda j: -ar["c"][j])[:3] if ar["c"] else [],
                          "p0": ar["p0"]})
         out["addr_rows"] = addr
@@ -768,18 +823,27 @@ def arm_summary(f: dict) -> dict:
             return [{"g": gr[t]["g"], "frame": gr[t]["spans"]["frame"], "person": gr[t]["person"]}
                     for t in dict.fromkeys(r["text"] for r in f.get("rows", []) if r["cls"] == c) if t in gr]
         out["bins"] = {"P'": bins(brow("P'")), "U": bins(brow("U"))}
-        sv = [r["G"] for r in f.get("self_rows", []) if r.get("G") is not None]
-        out["SELF"] = sum(sv) / len(sv) if sv else None
     else:
-        out["bins"], out["SELF"] = None, None
+        out["bins"] = None
+    # SELF (amendment 1, A11): over the rows with a non-empty told-key window (fixed by the material, not the run);
+    # UNDEFINED unless at least one such row exists and every one of them has a G
+    sr = f.get("self_rows") or []
+    win = [r for r in sr if r.get("window")]
+    used = [r["G"] for r in win if r.get("G") is not None]
+    out["n_self_rows"], out["n_self_windowed"], out["n_self_used"] = len(sr), len(win), len(used)
+    out["self_dropped_kinds"] = [r.get("kind") for r in sr if not r.get("window")]
+    out["SELF"] = (sum(used) / len(used)) if gated and win and len(used) == len(win) else None
     kr = f.get("koff_rows")
     out["K_off"] = sum(1 for r in kr if r["ok"]) if kr else None
     out["K_off_n"] = len(kr) if kr else 0
-    ar = [r for r in f.get("addr_rows") or [] if r["cls"] == "P" and r["targets"]]
-    out["ADDR"] = sum(1 for r in ar if r["hit"]) / len(ar) if ar else None
+    # ADDR over every P row (a lost target is a miss); the denominator is fixed at ADDR_N, else UNDEFINED
+    ar = [r for r in f.get("addr_rows") or [] if r["cls"] == "P"]
     out["ADDR_hits"], out["ADDR_n"] = sum(1 for r in ar if r["hit"]), len(ar)
-    arp = [r for r in f.get("addr_rows") or [] if r["cls"] == "P'" and r["targets"]]
-    out["ADDR'"] = sum(1 for r in arp if r["hit"]) / len(arp) if arp else None
+    out["ADDR"] = out["ADDR_hits"] / ADDR_N if len(ar) == ADDR_N else None
+    out["ADDR_lost_targets"] = sum(1 for r in ar if r.get("target_lost") or not r.get("targets"))
+    arp = [r for r in f.get("addr_rows") or [] if r["cls"] == "P'"]
+    out["ADDR'_n"] = len(arp)
+    out["ADDR'"] = sum(1 for r in arp if r["hit"]) / ADDR_N if len(arp) == ADDR_N else None
     ab = f.get("abst_rows")
     out["ABST"] = sum(1 for r in ab if r["abstention"]) if ab else None
     out["answer_rate"] = ({c: (lambda rs: (sum(not r["abstention"] for r in rs) / len(rs)) if rs else None)(
@@ -792,9 +856,19 @@ def arm_summary(f: dict) -> dict:
     out["engagement"] = sg.get("engagement")
     neg = sg.get("negatives") or {}
     out["n_kept"] = neg.get("n_kept")
-    ex = {t.strip() for t in f.get("exclusion_set", [])}
     kept = neg.get("kept_texts") or []
-    out["leak"] = sum(1 for t in kept if t.strip() in ex) if sg else None
+    # leak, recomputed from the arm file's raw day-4 schedule, ledger items and read rows (not the Brain's own set)
+    dt, li = f.get("day4_turns"), f.get("ledger_items")
+    if not sg or dt is None or li is None:
+        out["leak"], out["exclusion_match"] = None, None
+    else:
+        lis = set(map(str, li))
+        told = {t["text"].strip() for t in dt
+                if t["kind"] in ("sameday", "remention") or (t.get("item") is not None and str(t["item"]) in lis)}
+        told |= {r["text"].strip() for r in f.get("rows", [])}
+        out["leak"] = sum(1 for t in kept if t.strip() in told)
+        out["exclusion_match"] = ({str(t).strip() for t in neg.get("exclusion_set") or []} == told
+                                  and {str(t).strip() for t in f.get("exclusion_set") or []} == told)
     out["pairs_ok"] = all(r.get("continuation_source") == "heard_text" for r in neg.get("rows", [])) and \
         neg.get("continuation_source") == "heard_text" and not any("Assistant:" in t for t in kept)
     return out
@@ -828,6 +902,7 @@ def void_lines(arms: dict) -> dict:
     v["frozen replies not byte-equal"] = len(hs) != 1 or None in hs
     leaks = [_v(arms, a, "leak") for a in ARMS]
     v["negatives leak"] = any(x is None or x > 0 for x in leaks)
+    v["exclusion set != recomputed"] = any(_v(arms, a, "exclusion_match") is not True for a in ARMS)
 
     def noise(x, y, bar):
         d = sub(x, y)
@@ -951,8 +1026,10 @@ def ladder(arms: dict, preconditions: list) -> dict:
 
 
 # ================================================================ preconditions (section 11) and the dev read
-def preconditions(files: dict, checks: dict | None, registered_seed: int = 206, prereg_time=None) -> list:
-    """Section 11 for the registered read. files: {arm: arm-file JSON}."""
+def preconditions(files: dict, checks: dict | None, registered_seed: int = 206, prereg_time=None,
+                  dev_files=None) -> list:
+    """Section 11 for the registered read (with amendment 1). files: {arm: arm-file JSON}; dev_files: every dev arm file
+    (superseded ones included), for the GPU-minute total of #14."""
     P = []
 
     def add(num, kind, name, ok, level=None, detail=None, note=None):
@@ -962,8 +1039,7 @@ def preconditions(files: dict, checks: dict | None, registered_seed: int = 206, 
     hosts = {f.get("host") for f in fs}
     gpus = {f.get("gpu") for f in fs}
     dts = {f.get("dtype") for f in fs}
-    pe = all(all(os.path.exists(v) for k, v in (f.get("paths") or {}).items() if k != "banked_dir" and v)
-             for f in fs)
+    pe = bool(fs) and all(f.get("paths_existed_at_start") is True for f in fs)   # recorded by the job at its start
     add(1, "require", "host dant123-wk, one GPU name and dtype, home paths exist",
         hosts == {HOST} and len(gpus) == 1 and len(dts) == 1 and pe and fs, "INVALID",
         {"hosts": sorted(map(str, hosts)), "gpus": sorted(map(str, gpus)), "dtypes": sorted(map(str, dts)),
@@ -973,26 +1049,50 @@ def preconditions(files: dict, checks: dict | None, registered_seed: int = 206, 
         seeds == set(REGISTERED) and all(a in files for a in ARMS) and not any(f.get("smoke") for f in fs), "INVALID",
         {"seeds": sorted(map(str, seeds)), "arms": sorted(files)})
     starts = [f.get("start") for f in fs if f.get("start") is not None]
-    add(3, "require", "prereg committed (REGISTERED) before the first s206 job",
-        prereg_time is not None and starts and prereg_time < min(starts), "INVALID",
-        {"prereg_commit_time": prereg_time, "first_start": min(starts) if starts else None})
+    psha = {f.get("prereg_sha") for f in fs}
+    pmatch = bool(fs) and all(f.get("prereg_sha") is not None and f.get("prereg_sha") == f.get("prereg_committed_sha")
+                              for f in fs)
+    add(3, "require", "prereg committed (REGISTERED) before the first s206 job; every arm ran the committed prereg",
+        prereg_time is not None and starts and prereg_time < min(starts) and pmatch and len(psha) == 1, "INVALID",
+        {"prereg_commit_time": prereg_time, "first_start": min(starts) if starts else None,
+         "prereg_sha": sorted(map(str, psha)), "every_arm_equals_committed_blob": pmatch})
     shas = {f.get("code_sha") for f in fs}
-    add(4, "require", "one code_sha across arms, equal to GPU_CHECKS'",
-        len(shas) == 1 and checks is not None and checks.get("code_sha") in shas, "INVALID",
-        {"arms": sorted(map(str, shas)), "checks": None if checks is None else checks.get("code_sha")})
-    ck_ok = checks is not None and bool(checks.get("all_ok")) and bool((checks.get("cpu_tests") or {}).get("ok"))
-    add(5, "require", "CPU tests green at code_sha; GPU_CHECKS all true", ck_ok, "INVALID",
-        None if checks is None else {k: (checks.get(k) or {}).get("ok") for k in
-                                     ("cpu_tests", "force_one", "off_identity", "p0", "frozen_replies", "addr_pc")})
+    dirty = {a: f.get("code_dirty") for a, f in files.items()}
+    ck_dirty = None if checks is None else checks.get("code_dirty")
+    add(4, "require", "one code_sha across arms, equal to GPU_CHECKS'; no arm and no checks from a dirty tree",
+        len(shas) == 1 and checks is not None and checks.get("code_sha") in shas
+        and all(v is False for v in dirty.values()) and ck_dirty is False, "INVALID",
+        {"arms": sorted(map(str, shas)), "checks": None if checks is None else checks.get("code_sha"),
+         "code_dirty": dirty, "checks_code_dirty": ck_dirty})
+    # amendment 1 (A14): the ADDR positive control is #7 (VOID: ADDR INSTRUMENT-FAIL), not part of #5
+    ck5 = ("force_one", "off_identity", "p0", "frozen_replies")
+    ck_ok = checks is not None and all((checks.get(k) or {}).get("ok") is True for k in ck5) and \
+        bool((checks.get("cpu_tests") or {}).get("ok"))
+    add(5, "require", "CPU tests green at code_sha; GPU_CHECKS all true (ADDR positive control: #7)", ck_ok, "INVALID",
+        None if checks is None else {k: (checks.get(k) or {}).get("ok") for k in ("cpu_tests",) + ck5})
     sm = {a: arm_summary(f) for a, f in files.items()}
+
+    def det6(a):
+        sg = files[a].get("slept_gate_night") or {}
+        reads = sg.get("reads") or []
+        return {"engaged": sm[a]["engaged"], "checks": sm[a]["engagement"], "D": sm[a]["D"],
+                "missing": sm[a]["engagement_missing"], "grad_norm": sg.get("grad_norm"), "W_norm": sg.get("W_norm"),
+                "q_norm": sg.get("q_norm"), "override_forwards": sg.get("override_forwards"),
+                "nonpermanent_replay_forwards": sg.get("nonpermanent_replay_forwards"), "n_kept": sm[a]["n_kept"],
+                "late_guard_kl_mean": sg.get("late_guard_kl_mean"),
+                "reads": [{"step": r.get("step"), "all_std": r.get("all_std"),
+                           **{k: (r.get(k) or {}).get("mean") for k in ("replay", "negatives", "ordinary",
+                                                                         "replay_own_input") if k in r}}
+                          for r in reads]}
     add(6, "require", "ENGAGED for all eight arms", all(sm.get(a, {}).get("engaged") for a in ARMS), "VOID",
-        {a: {"engaged": sm[a]["engaged"], "checks": sm[a]["engagement"], "D": sm[a]["D"],
-             "missing": sm[a]["engagement_missing"]} for a in sm})
+        {a: det6(a) for a in sm})
     add(7, "require", "ADDR positive control holds", checks is not None and (checks.get("addr_pc") or {}).get("ok"),
         "VOID", None if checks is None else checks.get("addr_pc", {}).get("detail"))
-    add(8, "require", ">= 4 kept negatives per night; leak 0",
-        all((sm.get(a, {}).get("n_kept") or 0) >= 4 and sm.get(a, {}).get("leak") == 0 for a in ARMS), "VOID",
-        {a: [sm[a]["n_kept"], sm[a]["leak"]] for a in sm})
+    add(8, "require", ">= 4 kept negatives per night; leak 0 (recomputed); exclusion set = the recomputed set",
+        all((sm.get(a, {}).get("n_kept") or 0) >= 4 and sm.get(a, {}).get("leak") == 0
+            and sm.get(a, {}).get("exclusion_match") is True for a in ARMS), "VOID",
+        {a: {"n_kept": sm[a]["n_kept"], "leak": sm[a]["leak"], "exclusion_match": sm[a]["exclusion_match"]}
+         for a in sm})
     ok9, det9 = True, {}
     for a, f in files.items():
         rows = f.get("rows", [])
@@ -1005,7 +1105,7 @@ def preconditions(files: dict, checks: dict | None, registered_seed: int = 206, 
         det9[a] = {"ok": good, "sha_open_lived": f.get("sha_open_lived"), "sha_qa": f.get("sha_qa")}
     ok9 &= len({f.get("sha_open_lived") for f in fs}) == 1 and len({f.get("sha_qa") for f in fs}) == 1
     add(9, "require", "OPEN_LIVED and Qa/Qa' disjoint from the read rows and each other; re-lived day = schedule + EXTRA",
-        ok9 and fs, None, det9)
+        ok9 and fs, "INVALID", det9)   # amendment 1 (A12): 9-11 are integrity requires, INVALID
     ok10, base_kw, seeds_kw = True, None, {}
     for a, f in files.items():
         kw = dict(f.get("brain_kw") or {})
@@ -1020,20 +1120,24 @@ def preconditions(files: dict, checks: dict | None, registered_seed: int = 206, 
     ok10 &= len(s_main) == 1 and None not in s_main and all(
         x == next(iter(s_main)) + UNG2_OFFSET for x in s_noise)
     add(10, "require", "sleep_trace absent; other brain_kw equal across arms (UNG2 / GATE2: sleep_seed + 1000)",
-        ok10 and fs, None, {"sleep_seed": seeds_kw})
+        ok10 and fs, "INVALID", {"sleep_seed": seeds_kw})
     add(11, "require", "no loss reads a reply token (continuation_source heard_text; no 'Assistant:' pair)",
-        all(sm.get(a, {}).get("pairs_ok") for a in ARMS), None)
+        all(sm.get(a, {}).get("pairs_ok") for a in ARMS), "INVALID")
     vl = void_lines(sm)
     noise_ok = not any(v for k, v in vl.items() if k.startswith("noise") or k.startswith("frozen"))
     add(12, "require", "frozen-reply hashes equal; noise rules hold", noise_ok, "VOID",
         {k: v for k, v in vl.items() if k.startswith(("noise", "frozen"))})
     cw = {os.path.realpath(f.get("cwd") or "") for f in fs}
     add(13, "require", "s206 jobs ran from this worktree", cw == {os.path.realpath(ROOT)}, "INVALID", sorted(cw))
-    gm = sum((f.get("seconds") or 0) for f in fs) / 60
-    add(14, "report", "night seconds per arm; total GPU-min; n(Qa') and its match to P'", True, None,
-        {"night_seconds": {a: f.get("night_seconds") for a, f in files.items()}, "gpu_min": round(gm, 1),
-         "gpu_min_flag": gm > GPU_MIN_FLAG,
-         "qa": qa_match(next(iter(files.values())).get("rows", [])) if files else None})
+    dfs = list(dev_files or [])
+    sec = {"s206_arms": sum((f.get("seconds") or 0) for f in fs), "checks": (checks or {}).get("seconds") or 0,
+           "dev": sum((f.get("seconds") or 0) for f in dfs)}
+    gm = sum(sec.values()) / 60
+    f0 = files.get("GATE") or (next(iter(files.values())) if files else None)
+    add(14, "report", "night seconds per arm; total GPU-min (s206 + GPU_CHECKS + dev); n(Qa') and its match to P'", True,
+        None, {"night_seconds": {a: f.get("night_seconds") for a, f in files.items()}, "gpu_min": round(gm, 1),
+               "gpu_seconds_by_part": sec, "n_dev_files": len(dfs), "gpu_min_flag": gm > GPU_MIN_FLAG,
+               "qa": qa_match(f0.get("rows", []), f0.get("g_rows")) if f0 else None})
     add(15, "report", "dev s200 EXPLORE figures (see the dev READ)", True, None)
     lrn = learned(sm)
     add(16, "report", "control arms UNDEFINED and the lines they made UNDEFINED", True, None,
@@ -1042,10 +1146,12 @@ def preconditions(files: dict, checks: dict | None, registered_seed: int = 206, 
     return P
 
 
-def dev_read(files: dict, checks: dict | None) -> dict:
+def dev_read(files: dict, checks: dict | None, superseded=()) -> dict:
     """Dev s200 (EXPLORE, no verdict): engagement, D, timing, the cost projection, the GATE_LR fallback decision and
-    the futility stop (F1 / F2)."""
+    the futility stop (F1 / F2). superseded: earlier dev files of an arm (the one declared GATE fallback re-run); their
+    seconds count as spent and they are listed."""
     sm = {a: arm_summary(f) for a, f in files.items()}
+    superseded = list(superseded)
     lines = ["EXPLORE (dev s200): no verdict"]
     for a in DEV_ARMS:
         s = sm.get(a)
@@ -1063,8 +1169,13 @@ def dev_read(files: dict, checks: dict | None) -> dict:
         decision = "INCOMPLETE"
     else:
         eg = g.get("engagement") or {}
-        inert = not eg.get("i_std") or not (eg.get("iii_W") and eg.get("iii_q", True))
-        if inert and not fb_used:
+        need = ("i_std", "iii_W") + (("iii_q",) if _wkv_arm(files["GATE"]) else ())
+        complete = not g.get("engagement_missing") and all(k in eg for k in need)
+        inert = complete and (not eg["i_std"] or not eg["iii_W"] or not eg.get("iii_q", True))
+        if not complete:
+            decision = "HOLD: GATE engagement record incomplete " + str(g.get("engagement_missing") or
+                                                                         [k for k in need if k not in eg])
+        elif inert and not fb_used:
             decision = f"FALLBACK: set GATE_LR = {FALLBACK_LR} by a dated amendment before s206 (once)"
         elif not g["engaged"] or not sm["UNG"]["engaged"] or not sm["FRAME"]["engaged"]:
             decision = "HOLD: an arm NOT ENGAGED on dev" + (" after the fallback (not repeated)" if fb_used else "")
@@ -1084,7 +1195,8 @@ def dev_read(files: dict, checks: dict | None) -> dict:
     ov = [s["seconds"] - (s["night_seconds"] or 0) for s in sm.values() if s.get("seconds") is not None]
     o = sum(ov) / len(ov) if ov else None
     proj = None if nU is None or o is None else 8 * COST_MULT * nU + 8 * o
-    spent = sum((s.get("seconds") or 0) for s in sm.values()) + ((checks or {}).get("seconds") or 0)
+    spent = sum((s.get("seconds") or 0) for s in sm.values()) + ((checks or {}).get("seconds") or 0) + \
+        sum((f.get("seconds") or 0) for f in superseded)
     cost = {"n_U": nU, "o": o, "projected_s206_s": proj, "spent_s": spent,
             "total_h": None if proj is None else (spent + proj) / 3600}
     if cost["total_h"] is not None and cost["total_h"] > COST_CAP_H and decision == "PROCEED":
@@ -1092,9 +1204,19 @@ def dev_read(files: dict, checks: dict | None) -> dict:
     lines.append(f"cost: n_U {fmt(nU)} s, o {fmt(o)} s, projected s206 {fmt(proj)} s, spent {fmt(float(spent))} s, total "
                  f"{fmt(cost['total_h'])} GPU-h (cap {COST_CAP_H})")
     lines.append(f"GATE_LR fallback used: {fb_used}")
+    if superseded:
+        lines.append("superseded dev files (seconds counted as spent): " + ", ".join(
+            f"{f.get('arm')} start {f.get('start')} gate_lr {(f.get('slept_gate_night') or {}).get('gate_lr')} "
+            f"{f.get('seconds')}s" for f in superseded))
     lines.append(f"DEV DECISION: {decision}")
     return {"label": "EXPLORE", "decision": decision, "cost": cost, "fallback_used": fb_used, "lines": lines,
+            "superseded": [{"arm": f.get("arm"), "start": f.get("start"), "seconds": f.get("seconds"),
+                            "gate_lr": (f.get("slept_gate_night") or {}).get("gate_lr")} for f in superseded],
             "D": {a: s.get("D") for a, s in sm.items()}, "summaries": sm}
+
+
+def _wkv_arm(f: dict) -> bool:
+    return ARM_MODE.get(f.get("arm"), f.get("mode")) in ("wkv", "wkv_frame") or f.get("mode") in ("wkv", "wkv_frame")
 
 
 # ================================================================ checks (GPU; host dant123-wk)
@@ -1157,7 +1279,7 @@ def run_checks(paths_by_seed: dict, cortex, primary: int, cpu_tests: bool = True
     from brain.experiments import crl_s0a as C
     from brain.experiments.ermr_0b import free_gpu
     t0 = time.time()
-    out = {"code_sha": git_sha(), "prereg_sha": prereg_sha(), **device_info(device),
+    out = {**provenance(), **device_info(device),
            "start": t0, "cwd": os.getcwd(), "primary": primary, "seeds": sorted(paths_by_seed)}
     out["cpu_tests"] = run_cpu_tests() if cpu_tests else {"ok": None, "skipped": True}
     sets = {}
@@ -1227,7 +1349,8 @@ def run_checks(paths_by_seed: dict, cortex, primary: int, cpu_tests: bool = True
         meta2 = json.load(open(os.path.join(cp2, "meta.json")))
         clock.set(lambda: meta2["last_sleep"])
         b = Brain(cp2, cortex=cortex, sleep_on_restart=False, lock=False, **kw)
-        out["addr_pc"] = addr_positive_control(b, sets[primary], primary)
+        out["addr_pc"] = addr_positive_control(b, sets[primary], primary,
+                                               n_required=None if pth.get("life_override") else ADDR_N)
         b.release()
         b = None
         out["all_ok"] = all((out[k] or {}).get("ok") for k in ("force_one", "off_identity", "p0", "frozen_replies",
@@ -1246,10 +1369,13 @@ def run_checks(paths_by_seed: dict, cortex, primary: int, cpu_tests: bool = True
         shutil.rmtree(work, ignore_errors=True)
 
 
-def addr_positive_control(b, sets: dict, seed: int) -> dict:
+def addr_positive_control(b, sets: dict, seed: int, n_required: int | None = ADDR_N) -> dict:
     """On an ungated trunk: addr_read (with CRL's own frame encode("User: q\\n\\n"), so the inputs are identical) and
-    CRL's read_text c["re"] give the same j* on every P row and similarities within 1e-3. Also reported against the
-    banked crl_s0a/s<seed>.json."""
+    CRL's read_text c["re"] give the same j* on every P row and similarities within 1e-3 (the pass criterion: the
+    instrument's arithmetic), on exactly n_required P rows (8; None = the 0.1B smoke). Also recorded per row: whether the
+    registered read ids (addr_ids, section 6) equal CRL's ids, and addr_read on addr_ids vs CRL's c (j*, max diff; report:
+    the frames differ by design, so a different j* there is content, not instrument). Also reported against the banked
+    crl_s0a/s<seed>.json."""
     import torch
     from brain.experiments import crl_s0a as C
     rd = C.Reader(b)
@@ -1279,11 +1405,18 @@ def addr_positive_control(b, sets: dict, seed: int) -> dict:
             dmax = max(abs(x - y) for x, y in zip(crl, ar["c"]))
             same = C.argmax(crl) == ar["j"] and dmax <= 1e-3
             ok &= same
+            reg_ids = addr_ids(rd.pipe, r["text"])
+            areg = addr_read(p, base, reg_ids, aidx)
+            dreg = max(abs(x - y) for x, y in zip(crl, areg["c"])) if areg["c"] is not None else None
             bj = C.argmax(banked[r["text"]]["c"]["re"]) if banked and r["text"] in banked else None
             rows.append({"text": r["text"], "j_crl": C.argmax(crl), "j_addr": ar["j"], "max_diff": dmax, "same": same,
-                         "j_banked_crl_file": bj})
-        return {"ok": bool(ok and rows), "detail": rows, "n": len(rows),
-                "vs_banked_file": sum(1 for x in rows if x["j_banked_crl_file"] == x["j_addr"])}
+                         "j_banked_crl_file": bj, "registered_ids_equal_crl_ids": reg_ids == rd.ids(r["text"]),
+                         "j_addr_registered_ids": areg["j"], "max_diff_registered_ids": dreg,
+                         "same_registered_ids": areg["j"] == C.argmax(crl) and dreg is not None and dreg <= 1e-3})
+        n_ok = n_required is None or len(rows) == n_required
+        return {"ok": bool(ok and rows and n_ok), "detail": rows, "n": len(rows), "n_required": n_required,
+                "vs_banked_file": sum(1 for x in rows if x["j_banked_crl_file"] == x["j_addr"]),
+                "registered_ids_same_j": sum(1 for x in rows if x["j_addr_registered_ids"] == x["j_crl"])}
     finally:
         rd.close()
 
@@ -1309,6 +1442,7 @@ def cmd_checks(a):
     else:
         paths = {s: home_paths(s) for s in (a.seed, 200) if s is not None}
         primary = a.seed
+        refuse_unclean(provenance(), "checks")
         for s, pth in paths.items():
             miss = [k for k in ("life", "trunk", "snap") if not os.path.exists(pth[k])]
             if miss:
@@ -1359,6 +1493,10 @@ def cmd_night(a):
         if socket.gethostname() != HOST:
             print(f"night: host {socket.gethostname()} is not {HOST}; no arm file written", file=sys.stderr)
             sys.exit(3)
+        if os.path.exists(a.out):   # a re-run (the one dev GATE fallback) writes a new file; nothing is overwritten
+            print(f"night: {a.out} exists; write the re-run to a new file (e.g. s200_GATE_lr1e-2.json)", file=sys.stderr)
+            sys.exit(2)
+        refuse_unclean(provenance(), "night")
         paths = home_paths(seed)
     miss = [k for k in ("life", "trunk", "snap") if not os.path.exists(paths[k])]
     if miss:
@@ -1380,16 +1518,36 @@ def cmd_night(a):
           f"total {out.get('seconds')}s -> {a.out}")
 
 
-def _files(pattern) -> dict:
-    out = {}
+def _arm_files(pattern) -> list:
+    """Every arm file matching the glob (READ files and other JSON beside them are skipped)."""
+    out = []
     for f in sorted(glob.glob(pattern)):
         d = json.load(open(f))
-        if d.get("arm") not in ARMS:   # not an arm file (e.g. a READ written beside them)
-            continue
+        if isinstance(d, dict) and d.get("arm") in ARMS:
+            d["_file"] = f
+            out.append(d)
+    return out
+
+
+def _files(pattern) -> dict:
+    """Registered read: exactly one file per arm (two files for an arm raise)."""
+    out = {}
+    for d in _arm_files(pattern):
         if d.get("arm") in out:
-            raise ValueError(f"two files for arm {d['arm']}: {f}")
+            raise ValueError(f"two files for arm {d['arm']}: {d['_file']}")
         out[d.get("arm")] = d
     return out
+
+
+def _files_dev(pattern) -> tuple:
+    """Dev read: the latest file per arm by start (the one declared GATE fallback re-run supersedes the first GATE
+    night) -> ({arm: kept file}, [superseded files])."""
+    out, sup = {}, []
+    for d in sorted(_arm_files(pattern), key=lambda d: d.get("start") or 0):
+        if d.get("arm") in out:
+            sup.append(out[d["arm"]])
+        out[d.get("arm")] = d
+    return out, sup
 
 
 def report_txt(res: dict) -> str:
@@ -1413,14 +1571,15 @@ def report_txt(res: dict) -> str:
 
 
 def cmd_read(a):
-    files = _files(a.glob)
     checks = json.load(open(a.checks)) if os.path.exists(a.checks) else None
     if a.dev:
-        res = dev_read(files, checks)
+        files, sup = _files_dev(a.glob)
+        res = dev_read(files, checks, sup)
         txt = "\n".join(res["lines"])
         res = {k: v for k, v in res.items() if k != "summaries"} | {"summaries": res["summaries"]}
     else:
-        pre = preconditions(files, checks, prereg_time=prereg_registered_time())
+        files = _files(a.glob)
+        pre = preconditions(files, checks, prereg_time=prereg_registered_time(), dev_files=_arm_files(a.dev_glob))
         sm = {k: arm_summary(f) for k, f in files.items()}
         lad = ladder(sm, pre)
         res = {"verdict": lad["verdict"], "ladder": lad, "preconditions": pre, "summaries": sm}
@@ -1488,6 +1647,8 @@ def main(argv=None):
     r.add_argument("--out", required=True)
     r.add_argument("--dev", action="store_true")
     r.add_argument("--checks", default=CHECKS_DEFAULT)
+    r.add_argument("--dev-glob", default=os.path.join(RESULTS, "dev", "s200_*.json"),
+                   help="every dev arm file (for the GPU-minute total of precondition 14)")
     r.set_defaults(fn=cmd_read)
     q = sp.add_parser("queue")
     q.add_argument("--seeds", type=int, nargs="+", default=[200, 206])

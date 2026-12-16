@@ -1581,8 +1581,14 @@ class Brain:
                 plastic.attach_gate(GATE_FEATURE[mode], self.sleep_seed + GATE_SEED_OFFSET)
             donors = None
             if mode == "wkv_frame":   # the fixed derangement: the next non-permanent episode in the list, cyclically
-                perm = [bool(night_eps[k].permanent) if k < len(night_eps) else False for k in range(len(eps))]
-                nonp = [k for k in range(len(eps)) if not perm[k]]
+                # eps[k] must be night_eps[k]'s replay text (permanence is read by index); sleep_extra entries are not
+                # episodes: they neither donate nor receive a donor
+                n_ep = len(night_eps)
+                if len(eps) - len(self.sleep_extra) != n_ep or any(
+                        eps[k][0] != f"{night_eps[k].text}\n\n" for k in range(n_ep)):
+                    raise RuntimeError("slept_gate='wkv_frame': the replay list is not aligned with the night's episodes")
+                perm = [bool(night_eps[k].permanent) for k in range(n_ep)]
+                nonp = [k for k in range(n_ep) if not perm[k]]
                 if len(nonp) < 2:
                     raise ValueError("slept_gate='wkv_frame' needs at least two non-permanent episodes (a donor that "
                                      "is not the episode itself)")

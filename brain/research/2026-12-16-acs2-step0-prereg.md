@@ -7,6 +7,7 @@
 **STATUS: REGISTERED (before data), 2026-12-16.** Two fresh skeptics reviewed the draft. Every fix and how it was
 handled is in section 13. Nothing has been built or run. Bars, homes and arms below are fixed before any data. Any
 change needs a dated amendment committed before the registered home (s206) runs.
+**Amendment 1 (12-16, before any GPU data): section 14** (review fixes; no bar value changes).
 
 **NEEDS (owner, not blocking this Step 0):**
 1. May a later step hold lived requests on the "Assistant:"-frame continuation (frozen sample, loss on the answer
@@ -671,3 +672,64 @@ Skeptic 2 (reproducibility, cost):
 
 No skeptic showed the design cannot be made valid. Status set to REGISTERED (before data). Not committed by this
 revision.
+
+## 14. Amendment 1 (12-16, after two code reviews of the build, before any GPU data; no bar value changes)
+
+The build (31febb54e) was reviewed twice, read-only. These fixes bring the code back to sections 2, 6, 7 and 11, or
+settle points those sections left open. No data existed when this was written: there were no GPU jobs and no s200 or
+s206 arm file. Only the CPU 0.1B smoke had run, as plumbing.
+
+- **A1 Hold positions (section 2).** With the switch on, each negative pair is held on the positions that predict the
+  heard text's own tokens, [len(prefix) - 1, T - 2]. The final logit predicts what follows the heard text, so it is
+  not held. The near-miss path is unchanged, and with the switch off the guard is byte-identical.
+- **A2 FRAME's query (sections 2, 4 and 6).**
+  - The donor forward stays no-grad for the cortex and the adapters. Its u_t = S_t @ q (S_t detached) keeps its graph
+    to q, so q trains through the replay positive in FRAME as it does in GATE. The gate input is the only variable.
+  - FRAME's engagement "replay" mean, and with it D_FRAME, is read with the donor input it trains on: training
+    discrimination. Its own-input replay mean is reported as `replay_own_input`.
+- **A3 Donor alignment.** The night refuses unless the replay list is aligned with the night's episodes, text by text.
+  `sleep_extra` entries are not episodes: they neither donate nor receive a donor.
+- **A4 Clean code and committed prereg (section 11, #3 and #4).**
+  - A non-smoke `checks` or `night` job refuses to start if brain/, tools/ or tests/ are dirty (tracked changes, or
+    untracked .py files). It also refuses if the prereg differs from its blob at HEAD.
+  - Every arm file and GPU_CHECKS record `code_dirty`, `prereg_sha` and `prereg_committed_sha`.
+  - #3 also requires every arm's `prereg_sha` to equal its committed blob, with one value across arms.
+  - #4 also requires `code_dirty` to be False on every arm and on GPU_CHECKS.
+- **A5 ADDR denominator (section 6).**
+  - A P row whose target episode is gone after the night counts as a miss.
+  - ADDR is hits / 8 over all P rows, and ADDR' is likewise over the P' rows. ADDR_n is recorded.
+  - At any n other than 8, ADDR is UNDEFINED. Its noise lines then make the run VOID.
+- **A6 Leak (section 7 VOID; section 11 #8).**
+  - The leak count is recomputed from the arm file's raw day-4 schedule (kind and item), the ledger items and the read
+    rows. The Brain's own exclusion set is not used for it.
+  - The run is VOID if the Brain's set, or the harness's set, differs from the recomputed set.
+- **A7 Empty frozen reply (section 6).** The reply segment is enc(" " + y) even for an empty y, as section 6 fixes.
+  The build had dropped it. The number of empty replies is reported.
+- **A8 SELF (sections 6 and 7, S7/G7).**
+  - SELF is the mean over the SELF rows that have a non-empty told-key window. Which rows have one is fixed by the
+    material and the tokenisation, not by the run.
+  - SELF is UNDEFINED if no such row exists or any of them lacks a G.
+  - n_self_rows, n_self_windowed, n_self_used and the dropped kinds are reported.
+- **A9 Tiers.** Section 11 #9, #10 and #11 are INVALID, because they are integrity requires. The section 7 INVALID
+  row reads "1-5, 9-11 or 13".
+- **A10 ADDR positive control (section 6, section 7, section 11 #5 and #7).**
+  - A failed control is ADDR INSTRUMENT-FAIL, which is VOID through #7. It is removed from #5's "GPU_CHECKS all true".
+  - The `gate` command still refuses to start nights on a failed control, because such a run can only be VOID.
+  - The control's pass rule is unchanged (CRL's own input, the same j* and within 1e-3), and it now requires exactly 8
+    P rows.
+  - Also recorded per row: whether the registered read ids equal CRL's, and addr_read on the registered ids vs CRL's
+    c. This is report only, because the frames differ by design.
+- **A11 Cost accounting (sections 8 and 11 #14).**
+  - The GPU-minute total counts the s206 arms, GPU_CHECKS and every dev file.
+  - The one GATE_LR fallback re-run on s200 writes a new file (`dev/s200_GATE_lr1e-2.json`), and `night` never
+    overwrites. The dev read keeps the latest file per arm, and the superseded file's seconds count as spent.
+- **A12 Reports.**
+  - #1 reads the job's own `paths_existed_at_start`.
+  - #6's detail lists the grad norms, W/q norms, override counts, n kept, the late guard KL and the per-step read
+    means.
+  - #14 adds the mean Q-segment token length and person-token count of Qa' vs P'.
+  - The dev fallback fires only on a complete GATE engagement record. An incomplete record HOLDs.
+- **Rejected: the engagement negatives window starting at len(prefix) - 1.** Section 6 reads the gate on "the
+  negatives' heard-text positions", the token positions of the heard text, by the same convention as Q_POS. Position
+  len(prefix) - 1 is the ":" of "User:". Its gate input holds no heard text and is the same for every negative. The
+  window stays at the heard text's token positions [len(prefix), T - 1].
