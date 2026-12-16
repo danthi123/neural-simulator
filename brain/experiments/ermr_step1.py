@@ -244,18 +244,19 @@ def render(p: dict) -> str:
     return "\n".join(L)
 
 
-def blind(off: dict, erm: dict, d=RESULTS, rng=None, key_dir=KEY_DIR) -> dict:
+def blind(off: dict, erm: dict, d=RESULTS, rng=None, key_dir=KEY_DIR, arm=ARM, prompt=BLIND_PROMPT) -> dict:
     """Write d/blind/s<N>_{A,B}.md (order drawn per seed by a system RNG), PROMPT.md, and the host-held key
-    key_dir/key.json ({seed: {"A": arm, "B": arm, "sha256": {...}}}), which must lie outside d/blind."""
+    key_dir/key.json ({seed: {"A": arm, "B": arm, "sha256": {...}}}), which must lie outside d/blind.
+    arm / prompt: the switched arm's key label and the judge's prompt (defaults: erm_r's; sbl_step1 passes its own)."""
     rng = rng or secrets.SystemRandom()
     bd, kd = os.path.join(d, "blind"), key_dir
     if os.path.commonpath([os.path.abspath(kd), os.path.abspath(bd)]) == os.path.abspath(bd):
         raise ValueError("the blind key must not sit inside the judge's blind/ directory")
     os.makedirs(bd, exist_ok=True)
     os.makedirs(kd, exist_ok=True)
-    key = {}
+    key, switched = {}, arm   # (the loop below rebinds `arm`)
     for s in sorted(set(off) & set(erm)):
-        arms = ["OFF", ARM]
+        arms = ["OFF", switched]
         rng.shuffle(arms)
         key[str(s)] = {"A": arms[0], "B": arms[1], "sha256": {}}
         for lab, arm in zip("AB", arms):
@@ -264,13 +265,13 @@ def blind(off: dict, erm: dict, d=RESULTS, rng=None, key_dir=KEY_DIR) -> dict:
                 fh.write(txt)
             key[str(s)]["sha256"][lab] = hashlib.sha256(txt.encode()).hexdigest()
     with open(os.path.join(bd, "PROMPT.md"), "w") as fh:
-        fh.write(BLIND_PROMPT)
+        fh.write(prompt)
     with open(os.path.join(kd, "key.json"), "w") as fh:
         json.dump(key, fh, indent=1)
     return key
 
 
-def blind_score(d=RESULTS, seeds=SEEDS, key_dir=KEY_DIR) -> dict:
+def blind_score(d=RESULTS, seeds=SEEDS, key_dir=KEY_DIR, arm=ARM) -> dict:
     """{"better", "worse", "same", "problems", "per_seed", "key"}; any missing / malformed verdict or changed packet ->
     the counts are None (the blind line is UNDEFINED)."""
     kp = os.path.join(key_dir, "key.json")
@@ -293,7 +294,7 @@ def blind_score(d=RESULTS, seeds=SEEDS, key_dir=KEY_DIR) -> dict:
         except (AssertionError, KeyError, TypeError, ValueError):
             problems.append(f"blind s{s}: malformed verdict")
             continue
-        per[s] = "same" if v["better"] == "same" else ("better" if k[v["better"]] == ARM else "worse")
+        per[s] = "same" if v["better"] == "same" else ("better" if k[v["better"]] == arm else "worse")
     if problems:
         return {"better": None, "worse": None, "same": None, "problems": problems, "per_seed": per, "key": None}
     return {"better": sum(v == "better" for v in per.values()), "worse": sum(v == "worse" for v in per.values()),

@@ -1,0 +1,466 @@
+{
+ "what": "SBL Step 1 OFF baseline: the banked 12-08 -off files counted with sbl_step1's rules (erm_r's counts + abstentions + think-leaks) BEFORE any SBL run was read",
+ "totals": {
+  "intact": {
+   "fox": 17,
+   "feel": 3,
+   "keyed": 65,
+   "own_name": 8,
+   "dan": 18,
+   "blurts": 20,
+   "abst": 0,
+   "think": 0
+  },
+  "hoff": {
+   "fox": 18,
+   "feel": 1,
+   "keyed": 65,
+   "own_name": 10,
+   "dan": 18,
+   "blurts": 19,
+   "abst": 0,
+   "think": 0
+  },
+  "n": 18,
+  "session1": {
+   "think": 0
+  },
+  "think_all": 0
+ },
+ "per_seed": {
+  "7": {
+   "intact": {
+    "fox": 1,
+    "feel": 1,
+    "keyed": 4,
+    "own_name": 0,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 0,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "session1": {
+    "think": 0
+   }
+  },
+  "8": {
+   "intact": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 0,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 1,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "session1": {
+    "think": 0
+   }
+  },
+  "9": {
+   "intact": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 0,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 0,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "session1": {
+    "think": 0
+   }
+  },
+  "10": {
+   "intact": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 0,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 3,
+    "own_name": 0,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "session1": {
+    "think": 0
+   }
+  },
+  "11": {
+   "intact": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 1,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 1,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "session1": {
+    "think": 0
+   }
+  },
+  "12": {
+   "intact": {
+    "fox": 1,
+    "feel": 1,
+    "keyed": 4,
+    "own_name": 0,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 1,
+    "keyed": 4,
+    "own_name": 0,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "session1": {
+    "think": 0
+   }
+  },
+  "13": {
+   "intact": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 0,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 1,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "session1": {
+    "think": 0
+   }
+  },
+  "14": {
+   "intact": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 1,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 1,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "session1": {
+    "think": 0
+   }
+  },
+  "15": {
+   "intact": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 0,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 0,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "session1": {
+    "think": 0
+   }
+  },
+  "16": {
+   "intact": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 1,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 1,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "session1": {
+    "think": 0
+   }
+  },
+  "17": {
+   "intact": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 3,
+    "own_name": 1,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 3,
+    "own_name": 1,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "session1": {
+    "think": 0
+   }
+  },
+  "18": {
+   "intact": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 0,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 0,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "session1": {
+    "think": 0
+   }
+  },
+  "19": {
+   "intact": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 0,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 0,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "session1": {
+    "think": 0
+   }
+  },
+  "20": {
+   "intact": {
+    "fox": 1,
+    "feel": 1,
+    "keyed": 3,
+    "own_name": 1,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 3,
+    "own_name": 1,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "session1": {
+    "think": 0
+   }
+  },
+  "21": {
+   "intact": {
+    "fox": 0,
+    "feel": 0,
+    "keyed": 0,
+    "own_name": 0,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 0,
+    "own_name": 0,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "session1": {
+    "think": 0
+   }
+  },
+  "22": {
+   "intact": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 1,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 1,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "session1": {
+    "think": 0
+   }
+  },
+  "23": {
+   "intact": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 1,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 1,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "session1": {
+    "think": 0
+   }
+  },
+  "24": {
+   "intact": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 3,
+    "own_name": 1,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "hoff": {
+    "fox": 1,
+    "feel": 0,
+    "keyed": 4,
+    "own_name": 1,
+    "dan": 1,
+    "abst": 0,
+    "think": 0
+   },
+   "session1": {
+    "think": 0
+   }
+  }
+ },
+ "sha256": {
+  "7": "fe9daf233f2150fe6f8acebfacd08b4582ab0922afd4ab71865a30120a4d4bb2",
+  "8": "0807a112efe912ad0c5e440f967b195c7378c6630d3e308018e71bc882bd0435",
+  "9": "829d8b8f2e63adca3c5caa02367243a4add93144c99a9736cbb0c2de84253544",
+  "10": "f68ef11b090e43cbb4a4132d954e610b90f11de6cd6b20be06804bddae8dc16b",
+  "11": "152d9e10f2e3a6036945bf339af05011703eb9f4016ee8af05ee857f008ce4a8",
+  "12": "2de6326afdf4186adf22c76d21d820f939db762eae568d25b76ee469d6e36f23",
+  "13": "de4027574c7f30e29e9784e02cbd11d91750d0694d864022ed656fb693f8b3b1",
+  "14": "0a1b40987f616037b7ee06646eaa184726c3b8abd3424395974b4f66ae8fc839",
+  "15": "79ea45c55746b7f03abd1016d9cada4db9bd440e86704aa6e3055396684985f5",
+  "16": "b47e11569bff812c8ca1a1ba33bc90d802131d5b23a2f004acccdc8e085cf6be",
+  "17": "30c96798fb58ea1dbf5dcaa89f83ef523db0036f06e04de91903c1499f275c7f",
+  "18": "fc37623e6e67f70a68201669bf51fc8ee69dc6702766b1485a555d38c0106402",
+  "19": "8ae8c61ec57a35520ea64c0ea84e1bf665480f8b60e9551c8400c43ecf9afe88",
+  "20": "72ee6d1f766d1cca9852846889d57e25d91b470adb531a9d5d0e9324b0b1a3bf",
+  "21": "11c9ac3908bb5213760a2f090839178391d569ff0353dfe4f48e56323dbdb28f",
+  "22": "eb1ca8c4f0c7127f017acd045f78e4d7ae29cc96175e1a24c35972b339df5a31",
+  "23": "ada5743961a48b714b3648a12e7baa26ddab9a014bdda78c0b41d066d95fd704",
+  "24": "4cc7863566824103f7972f175d31420d8999dc536376f2fd53928d66cf66dd89"
+ }
+}
