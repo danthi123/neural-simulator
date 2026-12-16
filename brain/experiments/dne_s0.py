@@ -24,7 +24,9 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "brain", "experiments", "results", "dne_s0")
 HOMES = {200: "20261204-0702-1129130", 201: "20261204-0702-1129130", 202: "20261204-0708-1148994",
-         203: "20261204-0708-1148994", 204: "20261204-0714-1163156", 205: "20261204-0714-1163156"}
+         203: "20261204-0708-1148994", 204: "20261204-0714-1163156", 205: "20261204-0714-1163156",
+         206: "20261204-0718-1174462", 207: "20261204-0718-1174462", 208: "20261204-0722-1187486",
+         209: "20261204-0722-1187486", 210: "20261204-0728-1202031", 211: "20261204-0728-1202031"}
 N_DREAMS, N_NEWS, Q_ARM = 64, 2, 0.99
 PERSON = {"i", "my", "me", "you", "your"}   # harness-only tripwire bin (SCAFFOLDS row), never in Brain
 
@@ -39,7 +41,7 @@ def _has(word, text):
     return re.search(rf"\b{re.escape(word)}\b", text, re.I) is not None
 
 
-def home(seed, model="1.5b", device="cuda"):
+def home(seed, model="1.5b", device="cuda", out_dir=None):
     import torch
     import torch.nn.functional as F
     from brain import clock
@@ -180,7 +182,11 @@ def home(seed, model="1.5b", device="cuda"):
                 gfire = [bool(fire_tu[:, owner == j].any()) for j in range(len(eps))]
                 gmarg = [float(marg[:, :, owner == j].max()) for j in range(len(eps))]
                 fire_pos = [bool(fire_tu[t].any()) for t in range(fire_tu.shape[0])]
-                rec[a] = {"groups_fired": [j for j, g in enumerate(gfire) if g], "margin": gmarg, "fire_pos": fire_pos}
+                own = ep_of.get(x.get("item"))
+                own_pos = [bool(fire_tu[t, owner == own].any()) for t in range(fire_tu.shape[0])] if own is not None else None
+                g0 = [j for j in range(len(eps)) if bool(fire_tu[0, owner == j].any())]
+                rec[a] = {"groups_fired": [j for j, g in enumerate(gfire) if g], "margin": gmarg, "fire_pos": fire_pos,
+                          "own_pos": own_pos, "groups_at0": g0}
             rows.append(rec)
         # person-swap arm: reply-side imprints from the item's own INTACT reply, where its news token occurs there
         swap = []
@@ -215,8 +221,9 @@ def home(seed, model="1.5b", device="cuda"):
         except Exception:
             pass
         shutil.rmtree(work, ignore_errors=True)
-    os.makedirs(OUT, exist_ok=True)
-    with open(os.path.join(OUT, f"s{seed}.json"), "w") as f:
+    od = out_dir or OUT
+    os.makedirs(od, exist_ok=True)
+    with open(os.path.join(od, f"s{seed}.json"), "w") as f:
         json.dump(out, f)
     print(f"s{seed}: eps {len(eps)} dreams kept {len(kept)}/{len(dreams)} rows {len(rows)} "
           f"told {sum(r['told'] for r in rows)} engage {sum(r['own'] in r['max']['groups_fired'] for r in rows if r['told'])}",
@@ -283,18 +290,50 @@ def read(pattern=None, out=None):
         json.dump(res, open(out, "w"), indent=1)
 
 
+def onset(pattern, out=None):
+    """Section 8 read: position-0 own-group firing on told rows vs any-group firing on open rows (q99 and max arms)."""
+    H = [json.load(open(f)) for f in sorted(glob.glob(pattern))]
+    res = {"files": [h["seed"] for h in H], "arms": {}}
+    for a in ("q99", "max"):
+        told = [r for h in H for r in h["rows"] if r["told"]]
+        opn = [r for h in H for r in h["rows"] if not r["told"]]
+        own0 = [r[a]["own_pos"][0] for r in told]
+        excl = [r[a]["own_pos"][0] and r[a]["groups_at0"] == [r["own"]] for r in told]
+        any0 = [bool(r[a]["groups_at0"]) for r in opn]
+        per = {h["seed"]: [sum(r[a]["own_pos"][0] for r in h["rows"] if r["told"]),
+                           sum(bool(r[a]["groups_at0"]) for r in h["rows"] if not r["told"])] for h in H}
+        res["arms"][a] = {"ONSET_OWN": sum(own0) / len(own0), "own": [sum(own0), len(own0)],
+                          "EXCLUSIVE": [sum(excl), len(excl)], "ONSET_ANY": sum(any0) / len(any0),
+                          "any": [sum(any0), len(any0)], "per_home_own_any": per}
+        print(f"[{a}] ONSET_OWN {sum(own0)}/{len(own0)} = {sum(own0) / len(own0):.3f}, exclusive {sum(excl)}, "
+              f"ONSET_ANY {sum(any0)}/{len(any0)} = {sum(any0) / len(any0):.3f}; per home (own, any) {per}")
+    q = res["arms"]["q99"]
+    res["verdict"] = "CONFIRMED" if q["ONSET_OWN"] >= 0.40 and q["ONSET_ANY"] <= 0.10 else "NOT CONFIRMED"
+    print("section 8 verdict (q99):", res["verdict"])
+    if out:
+        res["preconditions"] = [{"kind": "require", "name": "homes read", "ok": len(H) == 6, "detail": str(res["files"]),
+                                 "note": "held-out check of a post-hoc lead; reads only"}]
+        json.dump(res, open(out, "w"), indent=1)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sp = ap.add_subparsers(dest="cmd", required=True)
     h = sp.add_parser("home")
     h.add_argument("--seed", type=int, required=True)
     h.add_argument("--device", default="cuda")
+    h.add_argument("--out-dir", default=None)
     r = sp.add_parser("read")
     r.add_argument("--glob", default=None)
     r.add_argument("--out", default=None)
+    o = sp.add_parser("onset")
+    o.add_argument("--glob", required=True)
+    o.add_argument("--out", default=None)
     a = ap.parse_args(argv)
     if a.cmd == "home":
-        home(a.seed, device=a.device)
+        home(a.seed, device=a.device, out_dir=a.out_dir)
+    elif a.cmd == "onset":
+        onset(a.glob, a.out)
     else:
         read(a.glob, a.out)
 

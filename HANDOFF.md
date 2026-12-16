@@ -74,7 +74,7 @@
   on banked data, OAL picked, DNE fallback). **OAL E0 STOP** (KEPT 0.125/0.188 < 0.60; positive control: told key in
   the top 1% even at its own spoken position only 5/37: the slept lift is a cue-independent prior; skeptic NARROWED).
   **DNE step 0 STOP** (reads only; ENGAGE 0/28 at the slot; skeptic NARROWED: LEAK length-confounded; post-hoc lead:
-  q99 onset read own group 13/28 told vs any group 3/42 open, not fact-exclusive). Stocktake
+  q99 onset read; held-out check NOT CONFIRMED 13/36: two fixed name-slot items only). Stocktake
   (`2026-12-16-blurting-stocktake.md`, section 6 corrections): its Rank 1 SCR = soft form of the failed HFC "mask";
   2.9B blurts MORE (onset 30/72 vs 10/72, 11-16): scale is not the lever. **BLURTING ARC PARKED** at this architecture
   (22 levers); `hilsb` opt-in kept. Reopen only with an architectural change of the slept store (stocktake Rank 2) or

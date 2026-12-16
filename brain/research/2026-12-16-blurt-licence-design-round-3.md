@@ -365,3 +365,27 @@ failure (state similarity at a relation slot is not fact identity). The broader 
 an onset-position, looser-threshold read separates told from open rows non-exclusively (13/28 vs 3/42), recorded as a
 lead for the next design. Nothing built. The owner's 12-15 allocation slot has no live candidate. Blurting
 lever count 22.
+
+## 8. Held-out check of the DNE onset lead (pre-stated 12-16 before any s206-211 data; reads only; no Brain change)
+
+The lead (section 7, post hoc on dev): under the q99 threshold, at reply position 0, the own group fired on 13/28 told
+rows, and any group fired on 3/42 open rows. Check it on the held-out B* homes s206-211 (banked trunks and rr files,
+same code as section 6 plus a per-position record of own-group firing; dev homes re-run with the same code as the
+reference).
+- Told rows: all H/rotating rows whose item has an episode (all spans, position 0 only).
+  ONSET_OWN = share with the own group firing at position 0.
+- Open rows: open-* and greet. ONSET_ANY = share with any group firing at position 0.
+- Report also: exclusive (own fires, no other group) at position 0, the max arm, per home.
+- **CONFIRMED** (a lead worth a design, never a build licence by itself): held-out ONSET_OWN >= 0.40 AND ONSET_ANY
+  <= 0.10. Otherwise **NOT CONFIRMED**, and the lead is closed.
+
+**Section 8 result (12-16, W 3090 via gpu_queue, 12 reads-only jobs): NOT CONFIRMED; lead closed.**
+`python -m brain.experiments.dne_s0 onset` (files `results/dne_s0/heldout/` and `devv2/`, ONSET.json each).
+| homes | ONSET_OWN (q99, position 0) | exclusive | ONSET_ANY (open) | max arm |
+|---|---|---|---|---|
+| held-out s206-211 | 13/36 = 0.361 (bar >= 0.40) | 4 | 1/42 = 0.024 | 0/36, 0/42 |
+| dev s200-205 (same code, all told rows) | 13/36 = 0.361 | 3 | 3/42 = 0.071 | 0/36, 0/42 |
+By item (both sets identical): pixel 6/6, marguerite 6/6, admin 0/6, volvo 0/6, rotating 1/12. The "signal" is two fixed
+session-1 name-slot items ("My cat is called Pixel", "My sister's name is Marguerite"; same telling and question in
+every home), not a told-vs-open recognition. (The section 7 "13/28" counted T = 1 rows only; on all told rows the dev
+value is 13/36.)
