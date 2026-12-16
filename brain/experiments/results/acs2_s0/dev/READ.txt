@@ -1,0 +1,8 @@
+EXPLORE (dev s200): no verdict
+UNG: engaged True {'kept_ge_4': True, 'late_guard_kl_pos': True} missing []; D None; R_Q 1.000 R_RL 1.000 K_Q 1.000 K_RL 1.000; ADDR 0.375 (3/8); night 348.9s total 375.1s
+GATE: engaged True {'i_std': True, 'ii_gap': True, 'iii_W': True, 'iii_q': True} missing []; D 0.208; R_Q 1.103 R_RL 1.167 K_Q 0.905 K_RL 0.993; ADDR 0.250 (2/8); night 392.4s total 425.3s
+FRAME: engaged True {'i_std': True, 'ii_gap': True, 'iii_W': True, 'iii_q': True, 'frame_override': True} missing []; D 0.216; R_Q 1.185 R_RL 1.246 K_Q 0.905 K_RL 0.970; ADDR 0.500 (4/8); night 428.0s total 464.9s
+futility F1 (R <= 1.5 both windows): True; F2 (ADDR not above max(UNG, FRAME) by >= 1 row): True
+cost: n_U 348.900 s, o 32.000 s, projected s206 3437.968 s, spent 1609.800 s, total 1.402 GPU-h (cap 5.0)
+GATE_LR fallback used: False
+DEV DECISION: STOP-BY-PREDICTION (s206 not run)

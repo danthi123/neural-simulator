@@ -733,3 +733,22 @@ s206 arm file. Only the CPU 0.1B smoke had run, as plumbing.
   negatives' heard-text positions", the token positions of the heard text, by the same convention as Q_POS. Position
   len(prefix) - 1 is the ":" of "User:". Its gate input holds no heard text and is the same for every negative. The
   window stays at the heard text's token positions [len(prefix), T - 1].
+
+## Result (12-16, dev s200; registered s206 NOT run): STOP-BY-PREDICTION
+
+- Read: `brain/experiments/results/acs2_s0/dev/READ.{txt,json}` (EXPLORE, no registered verdict); GPU_CHECKS all_ok;
+  code ede69bc24, prereg blob committed before data; host dant123-wk (where_ran: workstation=4). 1.40 GPU-h in all.
+- All three arms ENGAGED (GATE: i_std, ii_gap, iii_W, iii_q; replay gate 0.384 vs negatives 0.176 at the last step;
+  12 of 15 lived negatives kept, heard-text hold; GATE_LR fallback not used).
+- GATE: R_Q 1.103, R_RL 1.167 (futility F1 fires: <= 1.5 on both windows; GO bar 2.0); K_Q 0.905, K_RL 0.993 (told
+  questions vs never-told questions: no separation); ADDR 2/8 vs UNG 3/8, FRAME 4/8 (F2 fires; single-row resolution,
+  F1 is the load-bearing line). FRAME (scrambled-content positives) R 1.185 / 1.246, D 0.216: at least as good as GATE.
+- What the gate learned: sentence FORM. Gate on told statements (Tp, Ta) ~0.40 vs ~0.20 on every question class (P, P',
+  U, N); SELF 0.399. That is the S1k / S4 pattern: statement vs question, not told vs untold content. ABST 0, answer
+  rate 1.0 in every arm.
+- Skeptic (fresh, sonnet, read-only, lenses a/b/c): **STANDS** (rule committed before data and applied as written; gate
+  live at read time; no read bug; F2 alone would be weak, F1 carries it).
+- Verdict on THIS method (WKV-read sigmoid gate on the rank-8 adapter, trained jointly in one retrofit night, heard-text
+  hold, 1.5B, one dev home). The capability stays open. Blurting stays PARKED (stocktake section 6): Rank 2 was the
+  allowed architectural reopening and it reproduces the CKG/DNE finding that the frozen cortex's state at these
+  positions carries frame and form, not content. Blurting levers 23. Switch `Brain(slept_gate=...)` stays default OFF.

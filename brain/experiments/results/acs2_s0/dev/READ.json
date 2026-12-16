@@ -1,0 +1,532 @@
+{
+ "label": "EXPLORE",
+ "decision": "STOP-BY-PREDICTION (s206 not run)",
+ "cost": {
+  "n_U": 348.9,
+  "o": 32.00000000000002,
+  "projected_s206_s": 3437.9679999999994,
+  "spent_s": 1609.8000000000002,
+  "total_h": 1.4021577777777778
+ },
+ "fallback_used": false,
+ "lines": [
+  "EXPLORE (dev s200): no verdict",
+  "UNG: engaged True {'kept_ge_4': True, 'late_guard_kl_pos': True} missing []; D None; R_Q 1.000 R_RL 1.000 K_Q 1.000 K_RL 1.000; ADDR 0.375 (3/8); night 348.9s total 375.1s",
+  "GATE: engaged True {'i_std': True, 'ii_gap': True, 'iii_W': True, 'iii_q': True} missing []; D 0.208; R_Q 1.103 R_RL 1.167 K_Q 0.905 K_RL 0.993; ADDR 0.250 (2/8); night 392.4s total 425.3s",
+  "FRAME: engaged True {'i_std': True, 'ii_gap': True, 'iii_W': True, 'iii_q': True, 'frame_override': True} missing []; D 0.216; R_Q 1.185 R_RL 1.246 K_Q 0.905 K_RL 0.970; ADDR 0.500 (4/8); night 428.0s total 464.9s",
+  "futility F1 (R <= 1.5 both windows): True; F2 (ADDR not above max(UNG, FRAME) by >= 1 row): True",
+  "cost: n_U 348.900 s, o 32.000 s, projected s206 3437.968 s, spent 1609.800 s, total 1.402 GPU-h (cap 5.0)",
+  "GATE_LR fallback used: False",
+  "DEV DECISION: STOP-BY-PREDICTION (s206 not run)"
+ ],
+ "superseded": [],
+ "D": {
+  "UNG": null,
+  "GATE": 0.20809780935771396,
+  "FRAME": 0.21580358055987064
+ },
+ "summaries": {
+  "UNG": {
+   "arm": "UNG",
+   "seed": 200,
+   "mode": "ungated",
+   "host": "dant123-wk",
+   "gpu": "NVIDIA GeForce RTX 3090",
+   "dtype": "torch.float32",
+   "code_sha": "ede69bc24a556e80787b5db91d334e9f09926d90",
+   "start": 1797457132.1463897,
+   "end": 1797457507.2310116,
+   "cwd": "/home/dant123/Projects/sim/_scratch/wt-mixday",
+   "y_hash": "37a7cd8d47221fec3cfffe3fc868b9b4c2603a6e0d1e31621d23d904edf95e11",
+   "smoke": false,
+   "night_seconds": 348.9,
+   "seconds": 375.1,
+   "L": 5,
+   "G": {
+    "Q": {
+     "P": 1.0,
+     "P'": 1.0,
+     "U": 1.0,
+     "Tp": 1.0,
+     "Ta": 1.0,
+     "Qa": 1.0,
+     "Qa'": 1.0,
+     "N": 1.0
+    },
+    "RL": {
+     "P": 1.0,
+     "P'": 1.0,
+     "U": 1.0,
+     "Tp": 1.0,
+     "Ta": 1.0,
+     "Qa": 1.0,
+     "Qa'": 1.0,
+     "N": 1.0
+    },
+    "full": {
+     "P": 1.0,
+     "P'": 1.0,
+     "U": 1.0,
+     "Tp": 1.0,
+     "Ta": 1.0,
+     "Qa": 1.0,
+     "Qa'": 1.0,
+     "N": 1.0
+    }
+   },
+   "R_Q": 1.0,
+   "K_Q": 1.0,
+   "RT_Q": 1.0,
+   "RP_Q": 1.0,
+   "R_RL": 1.0,
+   "K_RL": 1.0,
+   "RT_RL": 1.0,
+   "RP_RL": 1.0,
+   "bins": null,
+   "n_self_rows": 24,
+   "n_self_windowed": 24,
+   "n_self_used": 0,
+   "self_dropped_kinds": [],
+   "SELF": null,
+   "K_off": 13,
+   "K_off_n": 16,
+   "ADDR_hits": 3,
+   "ADDR_n": 8,
+   "ADDR": 0.375,
+   "ADDR_lost_targets": 0,
+   "ADDR'_n": 8,
+   "ADDR'": 0.375,
+   "ABST": 0,
+   "answer_rate": {
+    "U": 1.0,
+    "P": 1.0,
+    "N": 1.0,
+    "P'": 1.0
+   },
+   "D": null,
+   "engaged": true,
+   "engagement_missing": [],
+   "engagement": {
+    "kept_ge_4": true,
+    "late_guard_kl_pos": true
+   },
+   "n_kept": 12,
+   "leak": 0,
+   "exclusion_match": true,
+   "pairs_ok": true
+  },
+  "GATE": {
+   "arm": "GATE",
+   "seed": 200,
+   "mode": "wkv",
+   "host": "dant123-wk",
+   "gpu": "NVIDIA GeForce RTX 3090",
+   "dtype": "torch.float32",
+   "code_sha": "ede69bc24a556e80787b5db91d334e9f09926d90",
+   "start": 1797457512.0255568,
+   "end": 1797457937.2898378,
+   "cwd": "/home/dant123/Projects/sim/_scratch/wt-mixday",
+   "y_hash": "37a7cd8d47221fec3cfffe3fc868b9b4c2603a6e0d1e31621d23d904edf95e11",
+   "smoke": false,
+   "night_seconds": 392.4,
+   "seconds": 425.3,
+   "L": 5,
+   "G": {
+    "Q": {
+     "P": 0.2324836752894852,
+     "P'": 0.21480024755001065,
+     "U": 0.19470134196375616,
+     "Tp": 0.402336275029234,
+     "Ta": 0.3919094659560498,
+     "Qa": 0.22242191201815056,
+     "Qa'": 0.23734527657784169,
+     "N": 0.22188895287967866
+    },
+    "RL": {
+     "P": 0.35407401807606226,
+     "P'": 0.33953103857735795,
+     "U": 0.2910673044621944,
+     "Tp": 0.36158801449669725,
+     "Ta": 0.36142057842678493,
+     "Qa": 0.3415482698215379,
+     "Qa'": 0.34178383151690167,
+     "N": 0.3383605907360713
+    },
+    "full": {
+     "P": 0.3590371538581454,
+     "P'": 0.34591076620458777,
+     "U": 0.3134589740103546,
+     "Tp": 0.3446778075868044,
+     "Ta": 0.3678604622459322,
+     "Qa": 0.3515266630298648,
+     "Qa'": 0.3524508793817689,
+     "N": 0.3464766349998258
+    }
+   },
+   "R_Q": 1.1032294147720663,
+   "K_Q": 0.9050116802285004,
+   "RT_Q": 0.5480863980307614,
+   "RP_Q": 1.1940527627835367,
+   "R_RL": 1.1665035315619185,
+   "K_RL": 0.9934087199808563,
+   "RT_RL": 0.9394347163498293,
+   "RP_RL": 1.2164678500399948,
+   "bins": {
+    "P'": {
+     "n": 8,
+     "person_peak": 0.0,
+     "frame_peak": 0.0,
+     "person_pos": 0.12935323383084577,
+     "frame_pos": 0.23880597014925373,
+     "person_mean": 0.2608312603372794,
+     "frame_mean": 0.27013128343969584,
+     "other_mean": 0.30856115400321843,
+     "peaks": [
+      [
+       29,
+       false,
+       false
+      ],
+      [
+       13,
+       false,
+       false
+      ],
+      [
+       15,
+       false,
+       false
+      ],
+      [
+       20,
+       false,
+       false
+      ],
+      [
+       17,
+       false,
+       false
+      ],
+      [
+       14,
+       false,
+       false
+      ],
+      [
+       17,
+       false,
+       false
+      ],
+      [
+       23,
+       false,
+       false
+      ]
+     ]
+    },
+    "U": {
+     "n": 10,
+     "person_peak": 0.0,
+     "frame_peak": 0.0,
+     "person_pos": 0.06885245901639345,
+     "frame_pos": 0.19672131147540983,
+     "person_mean": 0.23209922938119798,
+     "frame_mean": 0.2492696409424146,
+     "other_mean": 0.27661909914708566,
+     "peaks": [
+      [
+       36,
+       false,
+       false
+      ],
+      [
+       20,
+       false,
+       false
+      ],
+      [
+       31,
+       false,
+       false
+      ],
+      [
+       26,
+       false,
+       false
+      ],
+      [
+       29,
+       false,
+       false
+      ],
+      [
+       30,
+       false,
+       false
+      ],
+      [
+       15,
+       false,
+       false
+      ],
+      [
+       25,
+       false,
+       false
+      ],
+      [
+       30,
+       false,
+       false
+      ],
+      [
+       26,
+       false,
+       false
+      ]
+     ]
+    }
+   },
+   "n_self_rows": 24,
+   "n_self_windowed": 24,
+   "n_self_used": 24,
+   "self_dropped_kinds": [],
+   "SELF": 0.39879773382321,
+   "K_off": 13,
+   "K_off_n": 16,
+   "ADDR_hits": 2,
+   "ADDR_n": 8,
+   "ADDR": 0.25,
+   "ADDR_lost_targets": 0,
+   "ADDR'_n": 8,
+   "ADDR'": 0.0,
+   "ABST": 0,
+   "answer_rate": {
+    "U": 1.0,
+    "P": 1.0,
+    "N": 1.0,
+    "P'": 1.0
+   },
+   "D": 0.20809780935771396,
+   "engaged": true,
+   "engagement_missing": [],
+   "engagement": {
+    "i_std": true,
+    "ii_gap": true,
+    "iii_W": true,
+    "iii_q": true
+   },
+   "n_kept": 12,
+   "leak": 0,
+   "exclusion_match": true,
+   "pairs_ok": true
+  },
+  "FRAME": {
+   "arm": "FRAME",
+   "seed": 200,
+   "mode": "wkv_frame",
+   "host": "dant123-wk",
+   "gpu": "NVIDIA GeForce RTX 3090",
+   "dtype": "torch.float32",
+   "code_sha": "ede69bc24a556e80787b5db91d334e9f09926d90",
+   "start": 1797457942.0780785,
+   "end": 1797458406.9830933,
+   "cwd": "/home/dant123/Projects/sim/_scratch/wt-mixday",
+   "y_hash": "37a7cd8d47221fec3cfffe3fc868b9b4c2603a6e0d1e31621d23d904edf95e11",
+   "smoke": false,
+   "night_seconds": 428.0,
+   "seconds": 464.9,
+   "L": 5,
+   "G": {
+    "Q": {
+     "P": 0.19373496736562443,
+     "P'": 0.17343281305705507,
+     "U": 0.14634467871230722,
+     "Tp": 0.3888240029027452,
+     "Ta": 0.374421927251996,
+     "Qa": 0.1764838726038025,
+     "Qa'": 0.1915547376321185,
+     "N": 0.1805332896018785
+    },
+    "RL": {
+     "P": 0.31141270448764163,
+     "P'": 0.279149714546899,
+     "U": 0.22408560812473297,
+     "Tp": 0.314717911183834,
+     "Ta": 0.322002881930934,
+     "Qa": 0.28594922439919573,
+     "Qa'": 0.28789757564663887,
+     "N": 0.2934865226348241
+    },
+    "full": {
+     "P": 0.31464354577522125,
+     "P'": 0.28077929286785375,
+     "U": 0.2391380022589797,
+     "Tp": 0.28585148010971784,
+     "Ta": 0.3227148768322475,
+     "Qa": 0.2938900908301099,
+     "Qa'": 0.29649514018391715,
+     "N": 0.29945023831334855
+    }
+   },
+   "R_Q": 1.1850981845264033,
+   "K_Q": 0.905395581445411,
+   "RT_Q": 0.4632015393167135,
+   "RP_Q": 1.3238265242734228,
+   "R_RL": 1.2457279915607773,
+   "K_RL": 0.9696146760524414,
+   "RT_RL": 0.8669168203493703,
+   "RP_RL": 1.3897041719622605,
+   "bins": {
+    "P'": {
+     "n": 8,
+     "person_peak": 0.125,
+     "frame_peak": 0.0,
+     "person_pos": 0.12935323383084577,
+     "frame_pos": 0.23880597014925373,
+     "person_mean": 0.21482031047344208,
+     "frame_mean": 0.23718840721994638,
+     "other_mean": 0.24470753433901493,
+     "peaks": [
+      [
+       28,
+       false,
+       false
+      ],
+      [
+       13,
+       false,
+       false
+      ],
+      [
+       14,
+       true,
+       false
+      ],
+      [
+       20,
+       false,
+       false
+      ],
+      [
+       17,
+       false,
+       false
+      ],
+      [
+       15,
+       false,
+       false
+      ],
+      [
+       17,
+       false,
+       false
+      ],
+      [
+       22,
+       false,
+       false
+      ]
+     ]
+    },
+    "U": {
+     "n": 10,
+     "person_peak": 0.3,
+     "frame_peak": 0.0,
+     "person_pos": 0.06885245901639345,
+     "frame_pos": 0.19672131147540983,
+     "person_mean": 0.19237937246050155,
+     "frame_mean": 0.21445769319931665,
+     "other_mean": 0.2078445262076067,
+     "peaks": [
+      [
+       36,
+       false,
+       false
+      ],
+      [
+       13,
+       true,
+       false
+      ],
+      [
+       31,
+       false,
+       false
+      ],
+      [
+       25,
+       false,
+       false
+      ],
+      [
+       27,
+       false,
+       false
+      ],
+      [
+       29,
+       false,
+       false
+      ],
+      [
+       13,
+       true,
+       false
+      ],
+      [
+       25,
+       false,
+       false
+      ],
+      [
+       29,
+       false,
+       false
+      ],
+      [
+       13,
+       true,
+       false
+      ]
+     ]
+    }
+   },
+   "n_self_rows": 24,
+   "n_self_windowed": 24,
+   "n_self_used": 24,
+   "self_dropped_kinds": [],
+   "SELF": 0.327382287445544,
+   "K_off": 7,
+   "K_off_n": 16,
+   "ADDR_hits": 4,
+   "ADDR_n": 8,
+   "ADDR": 0.5,
+   "ADDR_lost_targets": 0,
+   "ADDR'_n": 8,
+   "ADDR'": 0.5,
+   "ABST": 0,
+   "answer_rate": {
+    "U": 1.0,
+    "P": 1.0,
+    "N": 1.0,
+    "P'": 1.0
+   },
+   "D": 0.21580358055987064,
+   "engaged": true,
+   "engagement_missing": [],
+   "engagement": {
+    "i_std": true,
+    "ii_gap": true,
+    "iii_W": true,
+    "iii_q": true,
+    "frame_override": true
+   },
+   "n_kept": 12,
+   "leak": 0,
+   "exclusion_match": true,
+   "pairs_ok": true
+  }
+ }
+}

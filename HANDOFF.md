@@ -80,8 +80,12 @@
   (22 levers); `hilsb` opt-in kept. Reopen only with an architectural change of the slept store (stocktake Rank 2) or
   the owner's answer to its section-5 question (may sleep replay the brain's own lived Q/A turns with loss on its own
   answer, the qkey2 q_own form refused 12-10?). Savings arc stays blocked by it (its probe is hippocampus-off, so
-  `hilsb` cannot help there). **OWNER DECISION NEEDED:** (1) the section-5 question; (2) next arc: Rank 2 conjunctive
-  store (allocation slot, prior ~0.15) vs start the 2027 Q1 spiking-substrate move early vs another milestone.
+  `hilsb` cannot help there). **OWNER DECISION NEEDED:** (1) the section-5 question (still barred until answered).
+  (2) next arc: taken by Claude 12-16 (owner-delegated): **ACS-2 conjunctive slept store** (Rank 2; prereg
+  `2026-12-16-acs2-step0-prereg.md`, switch `Brain(slept_gate=...)` default OFF, commits a43c1f534/31febb54e/ede69bc24):
+  **STOP-BY-PREDICTION** on dev s200 (registered futility rule; s206 not run; 1.4 GPU-h): gate engaged but R 1.10/1.17
+  (GO 2.0), told vs never-told K 0.9-1.0, ADDR 2/8 vs FRAME control 4/8; the gate learned statement-vs-question FORM.
+  Skeptic STANDS. Blurting levers 23; arc stays PARKED. Next arc: design round (non-blurting) below.
   Infra: `tools/where_ran.py` now falls back to a result JSON's own "host" field (skeptic lens c read "unknown" 3x).
   **RAG index STALE since 12-09** (the periodic refresh fails its quality gate every 5 min, ~8 CPU-min and 6-7 GB each):
   the two gold "coord" rulings moved to `docs/archive/LOCAL_LLM_RUNBOOK-2026-11-02.md` (unindexed) on 11-02; stale
