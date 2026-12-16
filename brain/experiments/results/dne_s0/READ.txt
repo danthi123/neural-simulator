@@ -1,0 +1,4 @@
+[max] ENGAGE 0.111 WRONG 0.000 LEAK 0.452 FOX_homes 1 work_homes [] PERSON_excess -0.054 AUROC_vs_open_median 0.000 AUROC_vs_dreams_median 0.000 n_told 36 n_open 42
+[q99] ENGAGE 0.556 WRONG 0.028 LEAK 1.000 FOX_homes 6 work_homes [200, 201] PERSON_excess -0.038 AUROC_vs_open_median 0.357 AUROC_vs_dreams_median 0.398 n_told 36 n_open 42
+person-swap (reply-side imprint): available 27/36, fires on own A0 row 24; dreams excluded per home [0, 0, 1, 0, 0, 0]
+DNE step 0 verdict (rho = 0 arm): STOP

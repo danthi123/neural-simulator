@@ -331,3 +331,37 @@ Per dev home s200-205 (banked B* night-4 trunks, a disk copy opened with sleep_o
   - STOP is a method verdict on DNE's imprint premise at 1.5B; the allocation slot then has no live candidate and
     the blurting arc is parked (HANDOFF KEEP/KILL).
 - GPU: about 3 min per home (64 dreams of 64 tokens plus ~40 reads); one job per home via gpu_queue under memcap 14.
+
+## 7. DNE step 0 result (12-16, dev s200-205, W 3090 via gpu_queue): **STOP**
+
+`python -m brain.experiments.dne_s0 read` (files `brain/experiments/results/dne_s0/READ.{txt,json}`, s200-205.json).
+31 tellings per home, 63-64 of 64 dreams kept (one excluded for a told key), 36 told rows, 42 open rows.
+
+| arm | ENGAGE (own group fires, told rows) | WRONG | LEAK (any group, open rows) | FOX homes | work homes | PERSON excess | AUROC own vs open / vs dreams |
+|---|---|---|---|---|---|---|---|
+| theta = max (registered) | **0.111** (4/36) | 0.000 | 0.452 | 1 | none | -0.054 | 0.000 / 0.000 |
+| theta = 0.99 quantile (reported) | 0.556 | 0.028 | 1.000 | 6 | 200, 201 | -0.038 | 0.357 / 0.398 |
+
+Person-swap arm (imprint from the reply side of the item's own INTACT reply): available on 27/36 items, fires on the
+own A0 row 24/27. That imprint shares the question frame with its test text, so it does not show a fact signal and does
+not touch open rows (descriptive only).
+
+Rule: ENGAGE < 0.30 -> **STOP** (stands).
+
+**Skeptic (fresh sonnet, lenses a/b/c): NARROWED.** Capture, imprint position, mu and theta (own episode excluded) match
+the spec. But the test spans are mismatched: 28/36 told rows have T = 1 (only the state before the first reply token),
+while open rows run up to 120 positions. So LEAK 0.452 and the AUROCs (0.000) are length artefacts: at the max threshold,
+open-row LEAK on the first 1-2 positions is 0/42, rising with span to 0.452. The max arm is still dead at the slot
+(ENGAGE 0/28 on the T = 1 rows; the 4 firing told rows fire at position 2, where open-opinion rows also fire).
+**Post-hoc lead (not pre-registered, not a build licence):** under the q99 threshold, at position 0 only, the own group
+fires on 13/28 T = 1 told rows, while any group fires on only 3/42 open rows. That pattern holds across homes. It is not
+fact-exclusive: other groups co-fire on 10 of the 13. This would be a hippocampus-free told-vs-open signal at reply
+onset, the property SBL's licence lacked. Person-swap arm: undefined (no matched control). (c) where_ran: host field
+dant123-wk in every JSON (the tool reports unknown).
+
+**Verdict on the METHOD (narrowed):** under the fixed max-of-null rule, per-telling imprints of the frozen cortex's
+channel-mix input do not engage on told-question reply states at 1.5B (0/28 at the slot), repeating CKG 0a's premise
+failure (state similarity at a relation slot is not fact identity). The broader claim "no separation" is NOT supported:
+an onset-position, looser-threshold read separates told from open rows non-exclusively (13/28 vs 3/42), recorded as a
+lead for the next design. Nothing built. The owner's 12-15 allocation slot has no live candidate. Blurting
+lever count 22.

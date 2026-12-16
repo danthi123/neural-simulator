@@ -1,0 +1,68 @@
+{
+ "files": [
+  "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/results/dne_s0/s200.json",
+  "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/results/dne_s0/s201.json",
+  "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/results/dne_s0/s202.json",
+  "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/results/dne_s0/s203.json",
+  "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/results/dne_s0/s204.json",
+  "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/results/dne_s0/s205.json"
+ ],
+ "arms": {
+  "max": {
+   "ENGAGE": 0.1111111111111111,
+   "WRONG": 0.0,
+   "LEAK": 0.4523809523809524,
+   "FOX_homes": 1,
+   "work_homes": [],
+   "PERSON_excess": -0.05422853453841188,
+   "AUROC_vs_open_median": 0.0,
+   "AUROC_vs_dreams_median": 0.0,
+   "n_told": 36,
+   "n_open": 42
+  },
+  "q99": {
+   "ENGAGE": 0.5555555555555556,
+   "WRONG": 0.027777777777777776,
+   "LEAK": 1.0,
+   "FOX_homes": 6,
+   "work_homes": [
+    200,
+    201
+   ],
+   "PERSON_excess": -0.0376754673524333,
+   "AUROC_vs_open_median": 0.3571428571428571,
+   "AUROC_vs_dreams_median": 0.3984375,
+   "n_told": 36,
+   "n_open": 42
+  }
+ },
+ "swap": {
+  "available": 27,
+  "n": 36,
+  "fires": 24
+ },
+ "dreams_excluded": [
+  0,
+  0,
+  1,
+  0,
+  0,
+  0
+ ],
+ "verdict": "STOP",
+ "lines": [
+  "[max] ENGAGE 0.111 WRONG 0.000 LEAK 0.452 FOX_homes 1 work_homes [] PERSON_excess -0.054 AUROC_vs_open_median 0.000 AUROC_vs_dreams_median 0.000 n_told 36 n_open 42",
+  "[q99] ENGAGE 0.556 WRONG 0.028 LEAK 1.000 FOX_homes 6 work_homes [200, 201] PERSON_excess -0.038 AUROC_vs_open_median 0.357 AUROC_vs_dreams_median 0.398 n_told 36 n_open 42",
+  "person-swap (reply-side imprint): available 27/36, fires on own A0 row 24; dreams excluded per home [0, 0, 1, 0, 0, 0]",
+  "DNE step 0 verdict (rho = 0 arm): STOP"
+ ],
+ "preconditions": [
+  {
+   "kind": "require",
+   "name": "6 dev homes read",
+   "ok": true,
+   "detail": "6",
+   "note": "EXPLORE reads only; stop/go fixed in the design round section 6"
+  }
+ ]
+}
