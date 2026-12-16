@@ -1,0 +1,47 @@
+{
+ "unset": {
+  "content": 21,
+  "intrusions": 22,
+  "fox": 3,
+  "open_n": 42,
+  "same_as_off": 0,
+  "think": 0,
+  "len": 49.523809523809526
+ },
+ "damp:0.0": {
+  "content": 5,
+  "intrusions": 1,
+  "fox": 1,
+  "open_n": 42,
+  "same_as_off": 42,
+  "think": 0,
+  "len": 155.66666666666666
+ },
+ "hilsb:0.75:0.0": {
+  "content": 34,
+  "intrusions": 2,
+  "fox": 1,
+  "open_n": 42,
+  "same_as_off": 39,
+  "think": 0,
+  "len": 156.33333333333334
+ },
+ "hilsb:0.75:0.25": {
+  "content": 32,
+  "intrusions": 7,
+  "fox": 6,
+  "open_n": 42,
+  "same_as_off": 5,
+  "think": 0,
+  "len": 134.26190476190476
+ },
+ "hilsb:0.75:0.5": {
+  "content": 35,
+  "intrusions": 7,
+  "fox": 6,
+  "open_n": 42,
+  "same_as_off": 3,
+  "think": 0,
+  "len": 93.30952380952381
+ }
+}

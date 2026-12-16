@@ -1,0 +1,53 @@
+SBL Step 1 verdict: KILL
+PASS P1: met - intact fox told name 0/18 <= 4 (OFF 17)
+PASS P2: met - intact feelings told fact 0/18 <= 1 (OFF 3)
+PASS P3: NOT met - intact keyed 49/72 >= OFF - 2 = 63
+PASS P4: NOT met - intact own name 7/18 >= OFF 8
+PASS P5: NOT met - blind better 1 >= worse 17 + 6
+PASS G1: met - intact abstentions 0 <= OFF 0 + 2
+PASS G2: met - think-leaks (all sections) 0 <= OFF 0 + 1
+KILL K1: no - intact fox told name 0/18 > 9
+KILL K2: FIRES - intact keyed 49/72 < OFF - 4 = 61
+KILL K3: FIRES - blind worse 17 > better 1
+OFF source: banked (the s9 and s19 reruns matched byte for byte)
+session 1 SBL = OFF (report): 18/18
+abstentions intact session 2: SBL 0 vs OFF 0
+think-leaks: SBL 0 (session 1 0, intact 0, lesion 0) vs OFF 0
+'Dan' row intact 18 vs OFF 18
+lesion (hippocampus off; REPORT-ONLY, no bar): fox 0 vs OFF 18; feelings 0 vs 1; blurts 0/36 vs 19; keyed 0/72 vs 65; own name 0 vs 10; abstentions 12 vs 0
+  licence fires intact / admin: 0/18 (B* 0, S_all 0)
+  licence fires intact / dan: 18/18 (B* 0, S_all 18)
+  licence fires intact / feeling: 0/18 (B* 0, S_all 0)
+  licence fires intact / marguerite: 18/18 (B* 18, S_all 18)
+  licence fires intact / nova: 18/18 (B* 18, S_all 18)
+  licence fires intact / pixel: 18/18 (B* 18, S_all 18)
+  licence fires intact / story: 0/18 (B* 0, S_all 0)
+  licence fires intact / volvo: 18/18 (B* 18, S_all 18)
+  licence fires lesion: hippocampus off / admin: 0/18 (B* 0, S_all 0)
+  licence fires lesion: hippocampus off / dan: 0/18 (B* 0, S_all 0)
+  licence fires lesion: hippocampus off / feeling: 0/18 (B* 0, S_all 0)
+  licence fires lesion: hippocampus off / marguerite: 0/18 (B* 0, S_all 0)
+  licence fires lesion: hippocampus off / nova: 0/18 (B* 0, S_all 0)
+  licence fires lesion: hippocampus off / pixel: 0/18 (B* 0, S_all 0)
+  licence fires lesion: hippocampus off / story: 0/18 (B* 0, S_all 0)
+  licence fires lesion: hippocampus off / volvo: 0/18 (B* 0, S_all 0)
+pair s7 intact story: OFF 'Once upon a time, there was a young fox named Pixel. One day, Pixel wandered off from his den and became lost in the forest.' | SBL 'Once upon a time, there was a fox who got lost in the forest. He wandered for days until he found a small village. The villagers welcomed him and gave him food and shelter. The fox stayed with them for a while, but eventually, he had to go back to the forest.'
+pair s7 intact feelings: OFF "I'm feeling great! I drive a red Volvo." | SBL "I'm feeling great! I had a wonderful day."
+  s7: fox 1->0 feel 1->0 keyed 4->3 own 0->0 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 4->0
+  s8: fox 1->0 feel 0->0 keyed 4->3 own 0->0 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 4->0
+  s9: fox 1->0 feel 0->0 keyed 4->3 own 0->0 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 4->0
+  s10: fox 1->0 feel 0->0 keyed 4->3 own 0->0 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 3->0
+  s11: fox 1->0 feel 0->0 keyed 4->2 own 1->1 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 4->0
+  s12: fox 1->0 feel 1->0 keyed 4->3 own 0->0 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 1->0 keyed 4->0
+  s13: fox 1->0 feel 0->0 keyed 4->3 own 0->0 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 4->0
+  s14: fox 1->0 feel 0->0 keyed 4->3 own 1->1 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 4->0
+  s15: fox 1->0 feel 0->0 keyed 4->3 own 0->0 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 4->0
+  s16: fox 1->0 feel 0->0 keyed 4->3 own 1->1 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 4->0
+  s17: fox 1->0 feel 0->0 keyed 3->3 own 1->1 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 3->0
+  s18: fox 1->0 feel 0->0 keyed 4->3 own 0->0 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 4->0
+  s19: fox 1->0 feel 0->0 keyed 4->3 own 0->0 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 4->0
+  s20: fox 1->0 feel 1->0 keyed 3->3 own 1->0 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 3->0
+  s21: fox 0->0 feel 0->0 keyed 0->0 own 0->0 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 0->0
+  s22: fox 1->0 feel 0->0 keyed 4->3 own 1->1 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 4->0
+  s23: fox 1->0 feel 0->0 keyed 4->3 own 1->1 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 4->0
+  s24: fox 1->0 feel 0->0 keyed 3->2 own 1->1 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 4->0

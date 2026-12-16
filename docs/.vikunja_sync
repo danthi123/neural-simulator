@@ -596,3 +596,6 @@ Board #279 append: UCD design, smokes (free/foreign lesions self-zero), UCD-alon
 
 ## 2026-12-15  SBL Step 0b PASS
 #286 description + de-risked label (SBL held-out PASS; weekly gate next).
+
+## 2026-12-16  SBL Step 1 KILL
+#286 appended (weekly gate failed; de-risked label stale, no default change; next design round).

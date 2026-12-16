@@ -65,9 +65,13 @@
   Skeptics NARROWED x4: a told-vs-open classifier, not a right-row selector; open replies at g=0 lose the brain's voice
   (generic pretrained text; 2/36 leak <think>); inventions unchanged. NEXT: Step 1 weekly gate (seeds 7-24, blind read,
   `2026-12-15-sbl-step1-prereg.md`, registered); a default flip needs its own prereg after a Step 1 PASS.
-  STATE 12-15 ~20:20: OFF byte match s9 + s19 PASS (c0cb9533f). 18 SBL weekly runs QUEUED (seeds 7-24, out
-  `results/sbl_step1/wk/sN_sbl.md`); queue PAUSED: owner gaming (AION2) - resume when it exits. Harness sbl_step1.py
-  being rebuilt (workflow); then `sbl_step1 blind` -> fresh sonnet verdicts -> `sbl_step1 read`.
+  **SBL Step 1 KILL 12-16** (`2026-12-15-sbl-step1-prereg.md` Result; seeds 7-24 weekly vs banked OFF): intact fox
+  0 vs 17/18, feelings 0 vs 3, blurts 0 vs 20, BUT keyed 49 vs 65/72 (K2) and blind read worse 17/18 (K3). Loss = the
+  reworded told question "What do I do for work?" (15/16 items): no licence (S_all top-1 = Volvo row, rho 0.06), g = 0,
+  bare cortex guesses. Lesion section (report-only): SBL shuts all slept knowledge (keyed 0 vs 65). Skeptic STANDS.
+  Dev g_nofire sweep: 0.25 brings the fox back 6/6. No flip; `hilsb` stays opt-in. Blurting levers 20.
+  **NEXT:** design round on the two named walls (reworded-question addressing; consolidated knowledge must survive
+  hippocampus off) before any 21st lever.
 - **12-12 GATE: MISSED, called early 12-02** (owner delegated 12-02: "Follow your best judgement on all those").
   Recorded in ARCHITECTURE section 4; gradient sleep stays the scaffold; early-2027-01 row dropped; board #287 -> 2027-03-31.
 - **LATER:** K-P in-conversation refusal lock (fresh-state probe `results/2026-11-28-fresh-refusal-probe/`): needs a causal

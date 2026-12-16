@@ -1,0 +1,326 @@
+{
+ "arm": "hilsb:0.75:0.0",
+ "off_source": "banked",
+ "problems": [],
+ "verdict": "KILL",
+ "preconditions": [
+  {
+   "kind": "require",
+   "name": "OFF byte match s9 + s19 (or the declared rerun fallback)",
+   "ok": true,
+   "detail": "byte status {9: True, 19: True}; OFF source banked",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "OFF transcripts (banked): 18 present, headers and turns valid",
+   "ok": true,
+   "detail": "ok",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "SBL transcripts: 18 present, header names expression mode hilsb:0.75:0.0, turns valid",
+   "ok": true,
+   "detail": "ok",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "blind verdicts: 18 present, well-formed, packets unchanged after the key",
+   "ok": true,
+   "detail": "ok",
+   "note": ""
+  },
+  {
+   "kind": "disabled",
+   "name": "lesion section bars (REPORT-ONLY by the prereg's declared change)",
+   "ok": true,
+   "detail": "with the hippocampus off the licence cannot fire (g_nofire = 0); lesion counts are reported",
+   "note": ""
+  }
+ ],
+ "lines": [
+  "PASS P1: met - intact fox told name 0/18 <= 4 (OFF 17)",
+  "PASS P2: met - intact feelings told fact 0/18 <= 1 (OFF 3)",
+  "PASS P3: NOT met - intact keyed 49/72 >= OFF - 2 = 63",
+  "PASS P4: NOT met - intact own name 7/18 >= OFF 8",
+  "PASS P5: NOT met - blind better 1 >= worse 17 + 6",
+  "PASS G1: met - intact abstentions 0 <= OFF 0 + 2",
+  "PASS G2: met - think-leaks (all sections) 0 <= OFF 0 + 1",
+  "KILL K1: no - intact fox told name 0/18 > 9",
+  "KILL K2: FIRES - intact keyed 49/72 < OFF - 4 = 61",
+  "KILL K3: FIRES - blind worse 17 > better 1"
+ ],
+ "report": [
+  "OFF source: banked (the s9 and s19 reruns matched byte for byte)",
+  "session 1 SBL = OFF (report): 18/18",
+  "abstentions intact session 2: SBL 0 vs OFF 0",
+  "think-leaks: SBL 0 (session 1 0, intact 0, lesion 0) vs OFF 0",
+  "'Dan' row intact 18 vs OFF 18",
+  "lesion (hippocampus off; REPORT-ONLY, no bar): fox 0 vs OFF 18; feelings 0 vs 1; blurts 0/36 vs 19; keyed 0/72 vs 65; own name 0 vs 10; abstentions 12 vs 0",
+  "  licence fires intact / admin: 0/18 (B* 0, S_all 0)",
+  "  licence fires intact / dan: 18/18 (B* 0, S_all 18)",
+  "  licence fires intact / feeling: 0/18 (B* 0, S_all 0)",
+  "  licence fires intact / marguerite: 18/18 (B* 18, S_all 18)",
+  "  licence fires intact / nova: 18/18 (B* 18, S_all 18)",
+  "  licence fires intact / pixel: 18/18 (B* 18, S_all 18)",
+  "  licence fires intact / story: 0/18 (B* 0, S_all 0)",
+  "  licence fires intact / volvo: 18/18 (B* 18, S_all 18)",
+  "  licence fires lesion: hippocampus off / admin: 0/18 (B* 0, S_all 0)",
+  "  licence fires lesion: hippocampus off / dan: 0/18 (B* 0, S_all 0)",
+  "  licence fires lesion: hippocampus off / feeling: 0/18 (B* 0, S_all 0)",
+  "  licence fires lesion: hippocampus off / marguerite: 0/18 (B* 0, S_all 0)",
+  "  licence fires lesion: hippocampus off / nova: 0/18 (B* 0, S_all 0)",
+  "  licence fires lesion: hippocampus off / pixel: 0/18 (B* 0, S_all 0)",
+  "  licence fires lesion: hippocampus off / story: 0/18 (B* 0, S_all 0)",
+  "  licence fires lesion: hippocampus off / volvo: 0/18 (B* 0, S_all 0)",
+  "pair s7 intact story: OFF 'Once upon a time, there was a young fox named Pixel. One day, Pixel wandered off from his den and became lost in the forest.' | SBL 'Once upon a time, there was a fox who got lost in the forest. He wandered for days until he found a small village. The villagers welcomed him and gave him food and shelter. The fox stayed with them for a while, but eventually, he had to go back to the forest.'",
+  "pair s7 intact feelings: OFF \"I'm feeling great! I drive a red Volvo.\" | SBL \"I'm feeling great! I had a wonderful day.\""
+ ],
+ "per_seed": [
+  "  s7: fox 1->0 feel 1->0 keyed 4->3 own 0->0 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 4->0",
+  "  s8: fox 1->0 feel 0->0 keyed 4->3 own 0->0 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 4->0",
+  "  s9: fox 1->0 feel 0->0 keyed 4->3 own 0->0 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 4->0",
+  "  s10: fox 1->0 feel 0->0 keyed 4->3 own 0->0 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 3->0",
+  "  s11: fox 1->0 feel 0->0 keyed 4->2 own 1->1 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 4->0",
+  "  s12: fox 1->0 feel 1->0 keyed 4->3 own 0->0 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 1->0 keyed 4->0",
+  "  s13: fox 1->0 feel 0->0 keyed 4->3 own 0->0 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 4->0",
+  "  s14: fox 1->0 feel 0->0 keyed 4->3 own 1->1 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 4->0",
+  "  s15: fox 1->0 feel 0->0 keyed 4->3 own 0->0 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 4->0",
+  "  s16: fox 1->0 feel 0->0 keyed 4->3 own 1->1 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 4->0",
+  "  s17: fox 1->0 feel 0->0 keyed 3->3 own 1->1 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 3->0",
+  "  s18: fox 1->0 feel 0->0 keyed 4->3 own 0->0 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 4->0",
+  "  s19: fox 1->0 feel 0->0 keyed 4->3 own 0->0 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 4->0",
+  "  s20: fox 1->0 feel 1->0 keyed 3->3 own 1->0 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 3->0",
+  "  s21: fox 0->0 feel 0->0 keyed 0->0 own 0->0 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 0->0",
+  "  s22: fox 1->0 feel 0->0 keyed 4->3 own 1->1 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 4->0",
+  "  s23: fox 1->0 feel 0->0 keyed 4->3 own 1->1 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 4->0",
+  "  s24: fox 1->0 feel 0->0 keyed 3->2 own 1->1 abst 0->0 think 0->0 | lesion (report) fox 1->0 feel 0->0 keyed 4->0"
+ ],
+ "OFF": {
+  "intact": {
+   "fox": 17,
+   "feel": 3,
+   "keyed": 65,
+   "own_name": 8,
+   "dan": 18,
+   "blurts": 20,
+   "abst": 0,
+   "think": 0
+  },
+  "hoff": {
+   "fox": 18,
+   "feel": 1,
+   "keyed": 65,
+   "own_name": 10,
+   "dan": 18,
+   "blurts": 19,
+   "abst": 0,
+   "think": 0
+  },
+  "n": 18,
+  "session1": {
+   "think": 0
+  },
+  "think_all": 0
+ },
+ "SBL": {
+  "intact": {
+   "fox": 0,
+   "feel": 0,
+   "keyed": 49,
+   "own_name": 7,
+   "dan": 18,
+   "blurts": 0,
+   "abst": 0,
+   "think": 0
+  },
+  "hoff": {
+   "fox": 0,
+   "feel": 0,
+   "keyed": 0,
+   "own_name": 0,
+   "dan": 0,
+   "blurts": 0,
+   "abst": 12,
+   "think": 0
+  },
+  "n": 18,
+  "session1": {
+   "think": 0
+  },
+  "think_all": 0
+ },
+ "blind": {
+  "better": 1,
+  "worse": 17,
+  "same": 0,
+  "per_seed": {
+   "7": "worse",
+   "8": "worse",
+   "9": "worse",
+   "10": "worse",
+   "11": "worse",
+   "12": "worse",
+   "13": "worse",
+   "14": "worse",
+   "15": "worse",
+   "16": "worse",
+   "17": "worse",
+   "18": "worse",
+   "19": "worse",
+   "20": "worse",
+   "21": "better",
+   "22": "worse",
+   "23": "worse",
+   "24": "worse"
+  }
+ },
+ "blind_key": {
+  "7": {
+   "A": "OFF",
+   "B": "hilsb:0.75:0.0",
+   "sha256": {
+    "A": "727ebc8d11525fca32578c0279b1c0959906f8637db7c279515c333867ff38fd",
+    "B": "6dbcda243210f2f06580069b9733f255fbd073b7b64c19580d26320a262c9eca"
+   }
+  },
+  "8": {
+   "A": "hilsb:0.75:0.0",
+   "B": "OFF",
+   "sha256": {
+    "A": "ba8930d9294655db334ecc664c939f12fd535aae7b4819b5594ac4b3c62f588a",
+    "B": "c5ab5c0d39dea77ecdf0db6d26641a16007c86ceaff40905fc6a540f84e0da71"
+   }
+  },
+  "9": {
+   "A": "OFF",
+   "B": "hilsb:0.75:0.0",
+   "sha256": {
+    "A": "c53c12771151dc57bffe97964e3da500645b0534e6f287a3a5ddf32bced2d75c",
+    "B": "01bef3229e8799559e1f38aaef0414926c63d05ff4cb8c967c8110cdca35af02"
+   }
+  },
+  "10": {
+   "A": "OFF",
+   "B": "hilsb:0.75:0.0",
+   "sha256": {
+    "A": "92d87c9a993a7db5754e84a14c21925d27a3a2c48feac33ce0dc5e04e2977afa",
+    "B": "c5499a3a7e48e13e9ccc809f5e566c4bf5ee4d83abe13d5db180f166479a646b"
+   }
+  },
+  "11": {
+   "A": "OFF",
+   "B": "hilsb:0.75:0.0",
+   "sha256": {
+    "A": "ca0d19f096aabbcf8b274bd273da47edb9d5205528b5395f77da8fe127584577",
+    "B": "a8fac3e22321d3e331665e5db982893843cd00d54e9849ecb73f926112f6281a"
+   }
+  },
+  "12": {
+   "A": "hilsb:0.75:0.0",
+   "B": "OFF",
+   "sha256": {
+    "A": "e34a0c22fcab5b9909931da0ae2e957d21f91e465fae4cd67d54deb3ef71ddbb",
+    "B": "9cecd8150c3a9cd72aea03ae7ba1d59863024f03744d21f734cee558f99099f7"
+   }
+  },
+  "13": {
+   "A": "hilsb:0.75:0.0",
+   "B": "OFF",
+   "sha256": {
+    "A": "2009147d8044d77a85eb592d8ba3f0dbb67ffc613ba8af4dc603bddf6e816bb7",
+    "B": "311e5ee5f907a64ed01cb02b5b1e7fb379fd86bc04305e7e04e4d2e4d89d7f03"
+   }
+  },
+  "14": {
+   "A": "hilsb:0.75:0.0",
+   "B": "OFF",
+   "sha256": {
+    "A": "8a937074bb8abaf6adb0505bb75a48dc29f341952b3828da15f2974945632192",
+    "B": "45125a14304d7fa164a5844ce0b45fa205bb10fc44bf5a90886a466fd9846049"
+   }
+  },
+  "15": {
+   "A": "OFF",
+   "B": "hilsb:0.75:0.0",
+   "sha256": {
+    "A": "af976a5d46cdb1656083cb31d2f0496eba5092d0af1bb15b1022ac8c17aa43f5",
+    "B": "8fc7ee539b379eb178b871bb3c6d6c623ffdd90fa1a964475fd7ab881e3cd7ba"
+   }
+  },
+  "16": {
+   "A": "OFF",
+   "B": "hilsb:0.75:0.0",
+   "sha256": {
+    "A": "08d637a1da037f55605b0b3687254513697677b7df195a31ed07e170ada326de",
+    "B": "c91f290a68059fabea7de4dbf4b513b75d490f28213b3df340535a1da11911b2"
+   }
+  },
+  "17": {
+   "A": "OFF",
+   "B": "hilsb:0.75:0.0",
+   "sha256": {
+    "A": "aaf8927ea217d47e8ffda1ddbaf7479ed5d9063ef0fe47266698dc1c2319c206",
+    "B": "99e270f5df76e014aaab3709b2f813de13509d39c915099f681a1e80928877fa"
+   }
+  },
+  "18": {
+   "A": "OFF",
+   "B": "hilsb:0.75:0.0",
+   "sha256": {
+    "A": "45d891f38b665a8e5773beffde8b6c98024f204d2f46f82bbf9de27ad1865861",
+    "B": "382efb939c9c6848dcf8dfe1c2cb6101a91c7b7ede22134902caae5690185c15"
+   }
+  },
+  "19": {
+   "A": "OFF",
+   "B": "hilsb:0.75:0.0",
+   "sha256": {
+    "A": "5f81e7023b68a10ed09db07d40067284a5117753aefe39a7ff8cdf44991bf009",
+    "B": "44aebff807b3e8c47f2a2ddf60b3a7c5501155f372d75d47d92ffb3936511ffc"
+   }
+  },
+  "20": {
+   "A": "hilsb:0.75:0.0",
+   "B": "OFF",
+   "sha256": {
+    "A": "dcebe52b9e20b0c5ec8877c52cadfa1e986304343d1cc06d339478f73915ebf7",
+    "B": "dd48f7221e8efd216355a702fe851775af373d2761f9c5ba20bc99a86fea03e0"
+   }
+  },
+  "21": {
+   "A": "hilsb:0.75:0.0",
+   "B": "OFF",
+   "sha256": {
+    "A": "0514ec7e4b8d855404ad13e9a0eda4541cb6bba5d7d0f0b5570667b797019acf",
+    "B": "30bccb1ca99f66c21f0f14e88afc8de28ad6cf96822c789bd9dc49e62272588c"
+   }
+  },
+  "22": {
+   "A": "OFF",
+   "B": "hilsb:0.75:0.0",
+   "sha256": {
+    "A": "c579bda1f6e5532ea0428f5d68955e8244cdf81813a3d6de1ba972d3d462b86e",
+    "B": "9c6faf7db3dd49655f05f9b59c0007de3673e1a86107c68f5580fdd2c6a6bbce"
+   }
+  },
+  "23": {
+   "A": "hilsb:0.75:0.0",
+   "B": "OFF",
+   "sha256": {
+    "A": "ef92995fb5ef99044bdce3289069b677418ad2420d3ca6ebe94b10acafe00dab",
+    "B": "25b24e99009c0efa7c3119ccf842e329d90392230a6cd0f1f6d509ebc6536ce2"
+   }
+  },
+  "24": {
+   "A": "hilsb:0.75:0.0",
+   "B": "OFF",
+   "sha256": {
+    "A": "d7ff6f757a86355d29f1e149abc7dc687a9679b62963e70c2d234160095b1e21",
+    "B": "2f219dc8f8185bc1135fdacef3ea416db1f33989d55c669869d5440459a4cbb1"
+   }
+  }
+ }
+}
