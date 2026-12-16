@@ -50,6 +50,7 @@ PROJECT_PROSE_PATHS = [
     "README.md",
     "GAP_CLOSURE_MISSION.md",
     ":(glob)research/coordination/*.md",
+    ":(glob)docs/archive/LOCAL_LLM_RUNBOOK*.md",
     ":(glob)docs/drafts/**/*.md",
 ]
 

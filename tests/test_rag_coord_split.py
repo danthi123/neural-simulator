@@ -93,14 +93,16 @@ def _source_block(path: Path) -> str:
 
 def test_every_source_list_names_the_coordination_and_draft_corpora():
     builder = _source_block(REPO / "tools" / "rag" / "build_llamaindex_full.py")
-    assert '("coord",   [os.path.join(SIM, "research", "coordination", "*.md")])' in builder
+    assert '("coord",   [os.path.join(SIM, "research", "coordination", "*.md"),' in builder
+    assert 'os.path.join(SIM, "docs", "archive", "LOCAL_LLM_RUNBOOK*.md")])' in builder
     assert '("draft",   [os.path.join(SIM, "docs", "drafts", "**", "*.md")])' in builder
     assert '"live_state.md"' in builder
     status = dict(index_status._patterns(REPO, REPO / "catalog"))
-    assert status["coord"] == [str(REPO / "research/coordination/*.md")]
+    assert status["coord"] == [str(REPO / "research/coordination/*.md"), str(REPO / "docs/archive/LOCAL_LLM_RUNBOOK*.md")]
     assert status["draft"] == [str(REPO / "docs/drafts/**/*.md")]
     assert "live_state.md" in index_status.EXCLUDE_BASENAMES
     updater = _source_block(REPO / "tools" / "rag" / "update_indexes.py")
+    assert '":(glob)docs/archive/LOCAL_LLM_RUNBOOK*.md"' in updater
     assert '":(glob)research/coordination/*.md"' in updater and '":(glob)docs/drafts/**/*.md"' in updater
     search = _source_block(REPO / "tools" / "rag" / "rag_search.py")
     assert '"coord", "draft"}' in search
@@ -147,3 +149,28 @@ def test_a_ruling_counts_as_named_only_when_the_query_spells_its_whole_key():
     assert _source_intent(named, _hit("LOCAL_LLM_RUNBOOK.md § [deixis-271-s0]", "coord")) == 0
     # other corpora keep the word-level named-source prior
     assert _source_intent("the word-role parse finding", _hit("2026-10-06-word-role-parse-GO.md", "finding")) >= 2
+
+
+def test_archived_runbook_is_split_like_the_live_one():
+    import importlib.util as iu
+    import os as _os
+    import sys as _sys
+    import types
+    root = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+    _sys.path.insert(0, _os.path.join(root, "tools", "rag"))
+    stub = types.ModuleType("stub")
+    for name in ("llama_index", "llama_index.core", "llama_index.core.node_parser", "llama_index.embeddings",
+                 "llama_index.embeddings.huggingface"):
+        _sys.modules.setdefault(name, stub)
+    for attr in ("Document", "Settings", "VectorStoreIndex", "StorageContext", "load_index_from_storage",
+                 "HuggingFaceEmbedding", "SentenceSplitter"):
+        setattr(stub, attr, object)
+    spec = iu.spec_from_file_location("blf_test", _os.path.join(root, "tools", "rag", "build_llamaindex_full.py"))
+    B = iu.module_from_spec(spec)
+    spec.loader.exec_module(B)
+    assert B.is_runbook("/x/research/coordination/LOCAL_LLM_RUNBOOK.md")
+    assert B.is_runbook("/x/docs/archive/LOCAL_LLM_RUNBOOK-2026-11-02.md")
+    assert not B.is_runbook("/x/research/coordination/deixis-271-s1-PACKET.md")
+    assert not B.is_runbook("/x/docs/LOCAL_LLM_RUNBOOK_notes.txt")
+    srcs = [p for st, ps in B.SOURCES if st == "coord" for p in ps]
+    assert any(p.endswith(_os.path.join("docs", "archive", "LOCAL_LLM_RUNBOOK*.md")) for p in srcs)

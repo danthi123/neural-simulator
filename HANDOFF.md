@@ -83,6 +83,11 @@
   `hilsb` cannot help there). **OWNER DECISION NEEDED:** (1) the section-5 question; (2) next arc: Rank 2 conjunctive
   store (allocation slot, prior ~0.15) vs start the 2027 Q1 spiking-substrate move early vs another milestone.
   Infra: `tools/where_ran.py` now falls back to a result JSON's own "host" field (skeptic lens c read "unknown" 3x).
+  **RAG index STALE since 12-09** (the periodic refresh fails its quality gate every 5 min, ~8 CPU-min and 6-7 GB each):
+  the two gold "coord" rulings moved to `docs/archive/LOCAL_LLM_RUNBOOK-2026-11-02.md` (unindexed) on 11-02; stale
+  fragments hid it until the 12-09 refresh dropped them. FIX on this branch (index the archived runbook split per
+  ruling; 888 fragments incl. both; 165 RAG tests pass). It takes effect only when this branch is LANDED to main
+  (the timer runs main's tools/rag); until then the timer keeps failing.
 - **12-12 GATE: MISSED, called early 12-02** (owner delegated 12-02: "Follow your best judgement on all those").
   Recorded in ARCHITECTURE section 4; gradient sleep stays the scaffold; early-2027-01 row dropped; board #287 -> 2027-03-31.
 - **LATER:** K-P in-conversation refusal lock (fresh-state probe `results/2026-11-28-fresh-refusal-probe/`): needs a causal

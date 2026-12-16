@@ -35,7 +35,7 @@ def _patterns(repo: Path, catalog: Path) -> list[tuple[str, list[str]]]:
         ),
         ("catalog", [str(catalog / "*.md")]),
         ("paper", [str(catalog / "textbooks/*/*.txt")]),
-        ("coord", [str(repo / "research/coordination/*.md")]),
+        ("coord", [str(repo / "research/coordination/*.md"), str(repo / "docs/archive/LOCAL_LLM_RUNBOOK*.md")]),
         ("draft", [str(repo / "docs/drafts/**/*.md")]),
     ]
 
