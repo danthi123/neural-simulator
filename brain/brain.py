@@ -20,7 +20,7 @@ from brain import clock
 from brain.cortex import END_OF_TEXT, Cortex, model_size, resolve_model
 from brain.hippocampus import Episode, Hippocampus
 from brain.hippocampus_keys import KeyedHippocampus
-from brain.plastic_cortex import PlasticCortex, deposit_map
+from brain.plastic_cortex import GATE_FEATURE, SLEPT_GATE_MODES, PlasticCortex, deposit_map
 from brain.sleep import REPLY_HOLD_MODES, REPLY_HOLD_N, REPLY_HOLD_OFFSET, REPLY_HOLD_TOKENS
 from brain.sleep import sleep as replay_into_cortex
 
@@ -151,6 +151,16 @@ TEST_SLEEP_ROUTES = ("deposit_bonus",)
 DEPOSIT_RANK = 32
 DEPOSIT_SEED_OFFSET = 130363
 _ALLOW_TEST_ROUTES = False
+# ACS-2 slept gate (switch Brain(slept_gate=...), default OFF = None; prereg brain/research/2026-12-16-acs2-step0-prereg.md;
+# SCAFFOLDS.md rows "slept gate", "lived-turn day buffer", "negative selection and hold", "control modes"). GATE_LR: the
+# gate's Adam lr (second group; the adapters keep the night's lr). GATE_SEED_OFFSET: the gate's own generator seed is
+# sleep_seed + GATE_SEED_OFFSET (the 10,000,000th prime; equal to basin_meter.BSH_OFFSET, so slept_gate refuses
+# sleep_basin_homeostasis). LIVED_FILE: the day's heard non-telling turns (heard text only), written only when on.
+# UNG2_SEED_OFFSET: the noise-floor arms' sleep_seed shift (harness only).
+GATE_LR = 1e-3
+GATE_SEED_OFFSET = 179424673
+LIVED_FILE = "lived_turns.json"
+UNG2_SEED_OFFSET = 1000
 
 
 def _sample_full(logits, temperature: float = 1.0) -> int:
@@ -294,7 +304,8 @@ class Brain:
                  reply_hold: str | None = None, synapse_blocks: str | None = None, block_recog: str | None = None,
                  sleep_route: str | None = None, deposit_rank: int = DEPOSIT_RANK,
                  expression_mode: str | None = None, expression_shuf_from=None,
-                 sleep_basin_homeostasis: str | None = None, expression_window: str = "turn"):
+                 sleep_basin_homeostasis: str | None = None, expression_window: str = "turn",
+                 slept_gate: str | None = None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -545,7 +556,23 @@ class Brain:
         term, no synapse change, no global RNG draw (adapters, losses, draws and episodes equal to OFF: test_basin_meter).
         The night's record is also written to <home>/basin_meter_night<N>.json (read-out only, never loaded). The bsh /
         sham loss arms are not built (they need a second sleep-side slot from the owner). Not with uncoupled or
-        sleep_frame_bind (their records read sleep()'s trace steps). The switch itself is not saved."""
+        sleep_frame_bind (their records read sleep()'s trace steps). The switch itself is not saved.
+        slept_gate: (switch, default OFF = None: no gate parameter, no state_dict key, no lived_turns.json, no RNG draw;
+        hear(), Brain.sleep, the forward and every saved file byte-identical) ACS-2, a conjunctive slept store
+        (brain/research/2026-12-16-acs2-step0-prereg.md, section 2). One of plastic_cortex.SLEPT_GATE_MODES. hear() keeps
+        the heard text of every non-telling turn (_is_telling False) in a day buffer (<home>/lived_turns.json). At night
+        start, before the replay RNG fork, _slept_gate_negatives drops the turns B* fires on or whose weighted winner is
+        permanent (sirh_stage0r.select, B*'s 1.5B bar) and the texts in the host exclusion set slept_gate_exclude (a
+        teacher label: told-item questions and read rows, set by the harness; class attribute, default empty); each kept
+        turn t is a guard pair ("User:", " " + t) held at kl_weight on its own heard-text positions (no "Assistant:"
+        frame, no reply token). "ungated": the negatives only. "wkv" / "wkv_frame" / "hist" / "bow" / "hid": also the
+        SleptGate on every slept low-rank term (attached at the night, seed sleep_seed + GATE_SEED_OFFSET), trained
+        jointly in a second Adam group at GATE_LR; "wkv_frame" feeds each replay positive the gate input of a donor
+        telling (the next non-permanent episode in the night's episode list, cyclically). The night's record is in
+        last_slept_gate_record and <home>/slept_gate_night<N>.json. May be switched on in a home that already slept (the
+        gate starts at the next night); once a gated night is saved, changing it or turning it off is refused. Not with
+        synapse_blocks, sleep_route, expression_mode, reply_hold, near_miss, sleep_rehearse, sleep_hold, uncoupled,
+        sleep_frame_bind, replay_release, sleep_downscale or sleep_basin_homeostasis."""
         self.home = home
         self.expression_mode = expression_mode
         if expression_window not in ("turn", "reply"):
@@ -685,6 +712,21 @@ class Brain:
                              "trace steps)")
         self.sleep_basin_homeostasis = sleep_basin_homeostasis
         self.last_basin_record = None
+        if slept_gate is not None and slept_gate not in SLEPT_GATE_MODES:
+            raise ValueError(f"slept_gate must be None or one of {SLEPT_GATE_MODES}, not {slept_gate!r}")
+        if slept_gate is not None:
+            clash = {"synapse_blocks": synapse_blocks is not None, "sleep_route": sleep_route is not None,
+                     "expression_mode": expression_mode is not None, "reply_hold": reply_hold is not None,
+                     "near_miss": bool(near_miss), "sleep_rehearse": bool(sleep_rehearse),
+                     "sleep_hold": sleep_hold is not None, "uncoupled": uncoupled is not None,
+                     "sleep_frame_bind": sleep_frame_bind is not None, "replay_release": replay_release is not None,
+                     "sleep_downscale": sleep_downscale is not None,
+                     "sleep_basin_homeostasis": sleep_basin_homeostasis is not None}
+            if any(clash.values()):
+                raise ValueError(f"slept_gate is a separate condition: not with {[k for k, v in clash.items() if v]}")
+        self.slept_gate = slept_gate
+        self._lived_turns = []            # ACS-2 day buffer (heard text only; used and saved only with the switch on)
+        self.last_slept_gate_record = None
         self.speaker_contrast = float(speaker_contrast)
         self.self_completion = bool(self_completion)
         if self_key not in ("exchange", "question"):
@@ -935,6 +977,8 @@ class Brain:
                 and reply.strip() and not _is_copy(reply, [ep.text, text]):
             self.hippocampus.store(self.cortex, self.base, f"{text}\n\nAssistant: {reply.strip()}", speaker="User")
             info["stored"] = "answer"
+        if self.slept_gate is not None and not _is_telling(text):   # ACS-2 day buffer: the heard text only
+            self._lived_turns.append(text)
         self.meta["turns"] += 1
         if self.arousal is not None:
             info["arousal"] = self.arousal.readout()
@@ -1527,6 +1571,25 @@ class Brain:
         if self._reply_hold is not None:   # SIRH: dreams, selection, recall, prefixes before the replay RNG fork (own forks)
             rh, r_rec = self._reply_hold_items(night_eps)
             r_kw = {"reply_hold": rh, "reply_hold_out": {}}
+        g_kw = {}
+        if self.slept_gate is not None:   # ACS-2: negatives selected before the replay RNG fork (no RNG drawn)
+            self.last_slept_gate_record = None
+            pairs, neg_rec = self._slept_gate_negatives(night_eps)
+            guard = list(guard) + pairs
+            mode = self.slept_gate
+            if mode != "ungated" and plastic.slept_gate is None:
+                plastic.attach_gate(GATE_FEATURE[mode], self.sleep_seed + GATE_SEED_OFFSET)
+            donors = None
+            if mode == "wkv_frame":   # the fixed derangement: the next non-permanent episode in the list, cyclically
+                perm = [bool(night_eps[k].permanent) if k < len(night_eps) else False for k in range(len(eps))]
+                nonp = [k for k in range(len(eps)) if not perm[k]]
+                if len(nonp) < 2:
+                    raise ValueError("slept_gate='wkv_frame' needs at least two non-permanent episodes (a donor that "
+                                     "is not the episode itself)")
+                donors = [None] * len(eps)
+                for a, k in enumerate(nonp):
+                    donors[k] = nonp[(a + 1) % len(nonp)]
+            g_kw = {"slept_gate": {"mode": mode, "donors": donors}, "gate_lr": GATE_LR, "slept_gate_out": {}}
         replay, b_rec = replay_into_cortex, None
         if self.sleep_basin_homeostasis is not None:   # BSH meter: dreams at night start (own forks), read-only trace hook
             from brain import basin_meter
@@ -1538,7 +1601,11 @@ class Brain:
                                         lr=self.sleep_cfg["lr"], kl_weight=self.sleep_cfg["kl_weight"],
                                         seed=self.sleep_seed + self.meta.get("sleeps", 0),
                                         log=self.sleep_log, guard=guard, trace=trace, **u_kw, **h_kw, **f_kw, **r_kw,
-                                        **({"gain_lr": GAIN_LR} if self.synapse_blocks is not None else {}))
+                                        **({"gain_lr": GAIN_LR} if self.synapse_blocks is not None else {}), **g_kw)
+        if g_kw:   # ACS-2: the night's record (read-out file, never loaded); the day buffer is consumed
+            self.last_slept_gate_record = self._slept_gate_record(neg_rec, g_kw["slept_gate_out"], n_steps)
+            self._write_json(f"slept_gate_night{self.last_slept_gate_record['night']}.json", self.last_slept_gate_record)
+            self._lived_turns = []
         if b_rec is not None:   # kept in memory and written beside the night (a read-out file; nothing reads it back)
             self.last_basin_record = {"night": self.meta.get("sleeps", 0) + 1, **b_rec}
             self._write_json(f"basin_meter_night{self.last_basin_record['night']}.json", self.last_basin_record)
@@ -1680,6 +1747,91 @@ class Brain:
             texts, _ = self._sample_prior(frame, base_seed + k, 1)
             out.append((frame, texts[0][len(frame):]))
         return out
+
+    # ---- ACS-2 slept gate (switch, default OFF) ----
+    # Host exclusion set (declared scaffold: a teacher label, SCAFFOLDS.md "negative selection and hold"): stripped texts
+    # of told-item questions and read rows that may never become a negative. Set by the harness before the day (a class
+    # attribute, so life.live_day's own Brain sees it); default empty; ignored when the switch is off.
+    slept_gate_exclude = frozenset()
+    # ACS-2 test seam (0.1B tests only, as _reply_hold_select_all): B* and the permanent-winner guard are not read; only the
+    # host exclusion applies. Never set in a run.
+    _slept_gate_select_all = False
+    # ENGAGED thresholds (prereg section 6, lens a)
+    SLEPT_GATE_STD_MIN = 0.02
+    SLEPT_GATE_GAP_MIN = 0.05
+    SLEPT_GATE_MIN_KEPT = 4
+
+    def _slept_gate_negatives(self, night_eps) -> tuple:
+        """ACS-2 negatives, once per night at night start (prereg section 2): each buffered heard turn is dropped when B*
+        fires on it or its strength-weighted winner is permanent (sirh_stage0r.select, the SIRH U selection, B*'s 1.5B
+        bar, use counters restored), or when its stripped text is in slept_gate_exclude; each kept turn t becomes the
+        guard pair ("User:", " " + t). -> (pairs, record). No RNG is drawn. night_eps is accepted for the record only."""
+        from brain import recollection
+        excl = {str(t).strip() for t in self.slept_gate_exclude}
+        bar = None if self._slept_gate_select_all else recollection.BAR_BY_SIZE["1.5b"]
+        rows, pairs = [], []
+        if bar is not None:
+            from brain.experiments import sirh_stage0r as S0R
+        for t in self._lived_turns:
+            row = {"text": t, "continuation_source": "heard_text", "host_excluded": t.strip() in excl}
+            if bar is None:
+                row.update({"bstar_fire": None, "rho": None, "pwin": None})
+            else:
+                sel = S0R.select(self, t, bar)
+                row.update({"bstar_fire": sel["fire"], "rho": sel["rho"], "pwin": sel["pwin"]})
+            if row["bstar_fire"]:
+                row["reason"] = "bstar"
+            elif row["pwin"]:
+                row["reason"] = "permanent"
+            elif row["host_excluded"]:
+                row["reason"] = "host"
+            else:
+                row["reason"] = "kept"
+                pairs.append(("User:", " " + t))
+            row["kept"] = row["reason"] == "kept"
+            rows.append(row)
+        rec = {"selection": "host exclusion only (0.1B test seam)" if bar is None else f"B* bar {bar} + permanent winner",
+               "n_lived": len(rows), "n_bstar_excluded": sum(r["reason"] == "bstar" for r in rows),
+               "n_permanent_excluded": sum(r["reason"] == "permanent" for r in rows),
+               "n_host_excluded": sum(r["reason"] == "host" for r in rows), "n_kept": len(pairs),
+               "kept_texts": [r["text"] for r in rows if r["kept"]], "rows": rows,
+               "exclusion_set": sorted(excl), "continuation_source": "heard_text", "n_night_episodes": len(night_eps)}
+        return pairs, rec
+
+    def _slept_gate_record(self, neg_rec: dict, out: dict, n_steps: int) -> dict:
+        """ACS-2 night record with the ENGAGED read (prereg section 6, lens a)."""
+        mode = self.slept_gate
+        rec = {"night": self.meta.get("sleeps", 0) + 1, "mode": mode, "steps_n": n_steps,
+               "sleep_seed": self.sleep_seed + self.meta.get("sleeps", 0), "negatives": neg_rec, **out}
+        kl = [v for v in out.get("guard_kl", [])]
+        late = [v for v in kl[len(kl) // 2:] if v is not None]
+        rec["late_guard_kl_mean"] = (sum(late) / len(late)) if late else None
+        reads = out.get("reads") or []
+        last = reads[-1] if reads else None
+        D = None
+        checks = {}
+        if mode == "ungated":
+            checks = {"kept_ge_4": neg_rec["n_kept"] >= self.SLEPT_GATE_MIN_KEPT,
+                      "late_guard_kl_pos": rec["late_guard_kl_mean"] is not None and rec["late_guard_kl_mean"] > 0}
+        else:
+            rm = last["replay"]["mean"] if last else None
+            nm = last["negatives"]["mean"] if last else None
+            D = None if rm is None or nm is None else rm - nm
+            gn = out.get("grad_norm", {})
+            g0, gl = gn.get("0") or {}, gn.get(str(n_steps - 1)) or {}
+            checks = {"i_std": last is not None and last.get("all_std") is not None
+                      and last["all_std"] >= self.SLEPT_GATE_STD_MIN,
+                      "ii_gap": D is not None and nm <= rm - self.SLEPT_GATE_GAP_MIN + 1e-9,
+                      "iii_W": (out.get("W_norm") or 0) > 0 and (g0.get("W") or 0) > 0 and (gl.get("W") or 0) > 0}
+            if GATE_FEATURE[mode] == "wkv":   # q's gradient is exactly 0 at step 0 (W = 0): read at the last step
+                checks["iii_q"] = (out.get("q_norm") or 0) > 0 and (gl.get("q") or 0) > 0
+            if mode == "wkv_frame":
+                checks["frame_override"] = (out.get("override_forwards", 0) > 0
+                                            and out.get("override_forwards") == out.get("nonpermanent_replay_forwards"))
+        rec["D"] = D
+        rec["engagement"] = checks
+        rec["engaged"] = bool(checks) and all(checks.values())
+        return rec
 
     # SIRH test seam (0.1B tests only): every cut dream enters U, B* and the permanent-winner guard are not read (no bar
     # exists below 1.5B). Never set in a run.
@@ -2236,7 +2388,13 @@ class Brain:
         else:
             meta.pop("sleep_route", None)
             meta.pop("deposit_rank", None)
+        if self.slept_gate is not None:   # ACS-2: the value only when set (an OFF home is written without the key)
+            meta["slept_gate"] = self.slept_gate
+        else:
+            meta.pop("slept_gate", None)
         self._write_json("meta.json", meta)
+        if self.slept_gate is not None:   # ACS-2 day buffer (heard text only); never written with the switch off
+            self._write_json(LIVED_FILE, list(self._lived_turns))
         p = self.cortex.plastic
         if p is not None and (self._adapters_dirty or not os.path.exists(os.path.join(self.home, ADAPTERS))):
             tmp = os.path.join(self.home, ADAPTERS + ".tmp")
@@ -2247,6 +2405,8 @@ class Brain:
             if getattr(p, "A_d", None) is not None:   # CDS: the deposit factors are rebuilt from this before loading
                 blob["deposit_rank"] = p.deposit_rank
                 blob["deposit_mode"] = p.deposit_mode
+            if getattr(p, "slept_gate", None) is not None:   # ACS-2: the gate is attached from this before loading
+                blob["slept_gate"] = p.gate_feature
             torch.save(blob, tmp)
             os.replace(tmp, os.path.join(self.home, ADAPTERS))
             self._adapters_dirty = False
@@ -2383,6 +2543,28 @@ class Brain:
                                              or self.replay_release is not None or self._replay_priority is not None):
             raise ValueError("reply_hold is a separate condition: not with sleep_rehearse, near_miss, sleep_hold, "
                              "uncoupled, sleep_frame_bind, replay_release or replay_priority")
+        sgm = meta.pop("slept_gate", None)   # ACS-2
+        if sgm is not None and sgm not in SLEPT_GATE_MODES:
+            raise ValueError(f"slept_gate in {self.home}/meta.json must be one of {SLEPT_GATE_MODES}, not {sgm!r}")
+        a_path = os.path.join(self.home, ADAPTERS)
+        blob_gate = None
+        if (sgm is not None or self.slept_gate is not None) and os.path.exists(a_path):
+            blob_gate = torch.load(a_path, weights_only=False).get("slept_gate")
+        gated_saved = blob_gate is not None or (sgm is not None and any(
+            f.startswith("slept_gate_night") and f.endswith(".json") for f in os.listdir(self.home)))
+        if gated_saved and self.slept_gate != sgm:
+            raise ValueError(f"resume: {self.home} slept a night with slept_gate={sgm!r}; changing it or turning it off "
+                             f"(slept_gate={self.slept_gate!r}) is refused")
+        if self.slept_gate is not None:
+            clash = {"synapse_blocks": self.synapse_blocks is not None, "sleep_route": self.sleep_route is not None,
+                     "reply_hold": self._reply_hold is not None, "uncoupled": self._uncoupled is not None,
+                     "sleep_frame_bind": self._frame_bind is not None}
+            if any(clash.values()):
+                raise ValueError(f"slept_gate is a separate condition: {self.home} holds {[k for k, v in clash.items() if v]}")
+            lf = os.path.join(self.home, LIVED_FILE)
+            if os.path.exists(lf):
+                with open(lf) as fh:
+                    self._lived_turns = [str(t) for t in json.load(fh)]
         if key != self.key:
             enabled = self.hippocampus.enabled
             self.hippocampus = self._make_hippocampus(key)
@@ -2430,6 +2612,14 @@ class Brain:
                 if self.synapse_blocks is None:
                     raise ValueError(f"{self.home} holds synapse blocks; open it with synapse_blocks='night'")
                 p.load_blocks_state(blob["blocks"])
+            if "slept_gate" in blob:   # ACS-2: attach the gate (its own generator; values come from the state_dict)
+                if self.slept_gate is None:
+                    raise ValueError(f"{self.home} holds a slept gate ({blob['slept_gate']!r}); open it with slept_gate")
+                if self.slept_gate == "ungated" or GATE_FEATURE[self.slept_gate] != blob["slept_gate"]:
+                    raise ValueError(f"{self.home} holds a slept gate on {blob['slept_gate']!r}; "
+                                     f"slept_gate={self.slept_gate!r} refused")
+                if p.slept_gate is None:
+                    p.attach_gate(blob["slept_gate"], self.sleep_seed + GATE_SEED_OFFSET)
             p.load_state_dict({k: v.to(dev) for k, v in blob["adapters"].items()})
             self.cortex.refresh()
         return True

@@ -6,6 +6,9 @@ writes, so autograd can flow. The pretrained weights stay frozen; learning goes 
 channel-mix (feed-forward) key and value weights: the cortex's slow store. With the adapters at zero the output equals
 the package's (tests/test_plastic_cortex.py). With Brain(sleep_route="deposit") (CDS, default OFF) sleep instead trains
 low-rank deposit factors on the time-mix value write into the recurrent state (DEPOSIT_MODES; brain/tests/test_cds.py).
+With Brain(slept_gate=...) (ACS-2, default OFF) every slept low-rank term of the channel mix is multiplied by a learned
+sigmoid gate per rank unit read in-forward from the layer's own WKV matrix state (SleptGate, attach_gate;
+brain/research/2026-12-16-acs2-step0-prereg.md; brain/tests/test_slept_gate.py).
 
 Scaffold note (SCAFFOLDS.md): the adapter update is gradient descent, the declared pretraining-style trade, applied
 during sleep only; what is replayed and how often is the hippocampus's job (brain/sleep.py, next).
@@ -24,6 +27,13 @@ FACTORS = ("A_k", "B_k", "A_v", "B_v")
 # test-only measurement control) = the same factors on the full v (v_first, the value-residual mix and the same-token
 # bonus included: the known "value LoRA").
 DEPOSIT_MODES = ("deposit", "bonus")
+# ACS-2 slept gate (Brain(slept_gate=...), default OFF = None; prereg brain/research/2026-12-16-acs2-step0-prereg.md
+# sections 2 and 9): a sigmoid gate per rank unit on every slept low-rank term of _cmix, computed in-forward from the
+# layer's own WKV matrix state S_t ("wkv", "wkv_frame") or from a control input ("hist", "bow", "hid"). "ungated" = the
+# lived negatives with no gate module (g = 1 exactly). GATE_B0: the initial bias (sigmoid(4.0) = 0.982 with W = 0).
+SLEPT_GATE_MODES = ("ungated", "wkv", "wkv_frame", "hist", "bow", "hid")
+GATE_FEATURE = {"wkv": "wkv", "wkv_frame": "wkv", "hist": "hist", "bow": "bow", "hid": "hid"}
+GATE_B0 = 4.0
 
 
 class FrozenBlock(torch.nn.Module):
@@ -74,6 +84,47 @@ class FrozenBlock(torch.nn.Module):
         return {"held": self.held, "trainable": self.trainable, "label": self.label}
 
 
+class SleptGate(torch.nn.Module):
+    """ACS-2 slept gate (declared scaffold, brain/SCAFFOLDS.md): per layer l a learned query q_l (H, N) (feature "wkv"
+    only; drawn from `generator` at scale 1/sqrt(N), layer order), W_l (C, 2 rank) = 0 and b_l (2 rank,) = GATE_B0.
+    gate(s, U) = sigmoid(layer_norm(U) @ W_l + b_l) split rank + rank -> (g_k, g_v), each (T, rank). For "hist", lam_l is
+    a 0-d buffer per layer (the layer's static WKV decay, channel mean). force_one (test seam): exact ones."""
+
+    def __init__(self, layers, C, H, N, rank, feature, generator, device, dtype, lam=None):
+        super().__init__()
+        if feature not in ("wkv", "hist", "bow", "hid"):
+            raise ValueError(f"SleptGate feature must be 'wkv', 'hist', 'bow' or 'hid', not {feature!r}")
+        self.layers = [str(i) for i in layers]
+        self.C, self.H, self.N, self.rank, self.feature = C, H, N, rank, feature
+        self.q = torch.nn.ParameterDict()
+        if feature == "wkv":
+            for s in self.layers:
+                q = torch.randn(H, N, generator=generator, dtype=torch.float32) / N ** 0.5
+                self.q[s] = torch.nn.Parameter(q.to(device, dtype))
+        self.W = torch.nn.ParameterDict({s: torch.nn.Parameter(torch.zeros(C, 2 * rank, device=device, dtype=dtype))
+                                         for s in self.layers})
+        self.b = torch.nn.ParameterDict({s: torch.nn.Parameter(torch.full((2 * rank,), GATE_B0, device=device,
+                                                                          dtype=dtype)) for s in self.layers})
+        if feature == "hist":
+            if lam is None:
+                raise ValueError("SleptGate 'hist' needs lam (one scalar per layer)")
+            for s in self.layers:
+                self.register_buffer(f"lam_{s}", torch.tensor(float(lam[s]), device=device, dtype=torch.float32))
+        self.force_one = False
+
+    def lam(self, s: str) -> torch.Tensor:
+        return getattr(self, f"lam_{s}")
+
+    def gate(self, s: str, U: torch.Tensor):
+        T = U.shape[0]
+        if self.force_one:
+            one = torch.ones(T, self.rank, device=U.device, dtype=self.W[s].dtype)
+            return one, one.clone()
+        z = F.layer_norm(U, (self.C,)) @ self.W[s] + self.b[s]
+        g = torch.sigmoid(z)
+        return g[:, :self.rank], g[:, self.rank:]
+
+
 class PlasticCortex(torch.nn.Module):
     # Receptance tap (default None = off, outputs byte-identical): a list; every forward then appends (layer, r) for
     # each layer, r the receptance query (T, H, N) the time-mix reads its matrix state with (state @ r[t]) for every
@@ -88,10 +139,26 @@ class PlasticCortex(torch.nn.Module):
     # multiplies every slept low-rank term of _cmix (A_k B_k, A_v B_v and each live block's terms). Set by Brain only
     # around one heard turn's read and reply (brain/erm.py); commit, recall and sleep see None.
     expr_gain = None
+    # ACS-2 slept gate (default OFF: slept_gate None, set per instance in __init__; a Module attribute must not be a
+    # class attribute). gate_feature: "wkv" | "hist" | "bow" | "hid" once attached. _gate_u: {layer: U (T, C)} for one
+    # forward. gate_override: {layer: U} replacing _gate_u in _cmix (FRAME's donor input; set by sleep() around one
+    # forward). gate_u_keep: store the forward's U in last_gate_u. gate_tap: a list; every gated _cmix appends
+    # (layer, g_k, g_v) detached. gate_override_count: forwards that used an override.
+    gate_feature = None
+    _gate_u = None
+    gate_override = None
+    gate_u_keep = False
+    last_gate_u = None
+    gate_tap = None
+    gate_override_count = 0
+    _gate_override_used = False
 
     def __init__(self, cortex, rank: int = 8, layers=None, dtype=torch.float32, deposit_rank: int | None = None,
                  deposit_seed: int | None = None, deposit_mode: str = "deposit"):
         super().__init__()
+        self.slept_gate = None   # ACS-2 (default OFF): no parameter, no state_dict key, no RNG draw until attach_gate
+        self.gate_feature = self._gate_u = self.gate_override = self.last_gate_u = self.gate_tap = None
+        self.gate_u_keep, self.gate_override_count = False, 0
         self.cortex = cortex
         self.z = {k: v.to(dtype) for k, v in cortex.model.z.items()}  # frozen copy in a trainable dtype
         self.H, self.N = cortex.model.n_head, cortex.model.head_size
@@ -186,7 +253,19 @@ class PlasticCortex(torch.nn.Module):
             v = v + (v_first - v) * torch.sigmoid(z[a_ + "v0"] + (xv @ z[a_ + "v1"]) @ z[a_ + "v2"])
         w = torch.exp(-0.606531 * torch.sigmoid((z[a_ + "w0"] + w).float()))
         outs = []
-        if dv is None:
+        sg = getattr(self, "slept_gate", None)
+        if sg is not None and self.enabled and self.gate_feature == "wkv":   # ACS-2 (default OFF: never entered)
+            # the default loop verbatim, plus u_t = S_t @ q_l after each token's state update (S_t detached)
+            q = sg.q[str(i)]
+            us = []
+            for t in range(T):
+                vk = v[t].view(H, N, 1) @ k[t].view(H, 1, N)
+                ab = (-kk[t]).view(H, N, 1) @ (kk[t] * a[t]).view(H, 1, N)
+                state = state * w[t].view(H, 1, N) + state @ ab.float() + vk.float()
+                us.append((state.detach() @ q.view(H, N, 1).float()).view(H * N))
+                outs.append((state.to(dtype=x.dtype) @ r[t].view(H, N, 1)).view(H * N))
+            self._gate_u[i] = torch.stack(us).to(x.dtype)
+        elif dv is None:
             for t in range(T):
                 vk = v[t].view(H, N, 1) @ k[t].view(H, 1, N)
                 ab = (-kk[t]).view(H, N, 1) @ (kk[t] * a[t]).view(H, 1, N)
@@ -211,6 +290,22 @@ class PlasticCortex(torch.nn.Module):
         K, V = self.z[f + "key.weight"], self.z[f + "value.weight"]
         s = str(i)
         if self.enabled and s in self.A_k:
+            sg = getattr(self, "slept_gate", None)
+            if sg is not None:   # ACS-2 slept gate (default OFF: never entered): every slept low-rank term gated
+                if self.gate_feature == "hid":
+                    U = x.detach()
+                elif self.gate_override is not None:
+                    U = self.gate_override[i]
+                    self._gate_override_used = True
+                else:
+                    U = self._gate_u[i]
+                gk, gv = sg.gate(s, U)
+                pre = k_in @ K + ((k_in @ self.A_k[s]) * gk) @ self.B_k[s]
+                h = torch.relu(pre) ** 2
+                out = h @ V + ((h @ self.A_v[s]) * gv) @ self.B_v[s]
+                if self.gate_tap is not None:
+                    self.gate_tap.append((i, gk.detach(), gv.detach()))
+                return out, x[-1, :]
             live = (self._live if self._live is not None else self._live_blocks()) if len(self.blocks) else ()
             if self.expr_gain is not None:
                 return self._cmix_expr(s, k_in, K, V, live, self.expr_gain), x[-1, :]
@@ -247,6 +342,17 @@ class PlasticCortex(torch.nn.Module):
 
     def forward(self, tokens, state=None):
         """Logits for every position (T, vocab) and the new state. Gradients flow into the adapters only."""
+        if getattr(self, "slept_gate", None) is not None:   # ACS-2 (default OFF: never entered)
+            self._gate_u, self._gate_override_used = {}, False
+            try:
+                out = self._forward(tokens, state)
+                if self.gate_u_keep:
+                    self.last_gate_u = {k: u.detach() for k, u in self._gate_u.items()}
+                if self._gate_override_used:
+                    self.gate_override_count += 1
+                return out
+            finally:
+                self._gate_u, self._gate_override_used = None, False
         if len(self.blocks):
             self._live = self._live_blocks() if self.enabled else []
             try:
@@ -266,6 +372,9 @@ class PlasticCortex(torch.nn.Module):
             ids = tokens.tolist() if torch.is_tensor(tokens) else list(tokens)
             mask_fn = self.tag_mask_fn or user_mask
             tag_add = torch.tensor(mask_fn(self.cortex.pipe, ids), dtype=x.dtype, device=x.device)[:, None] * tag
+        sg = getattr(self, "slept_gate", None)
+        if sg is not None and self.enabled and self.gate_feature in ("hist", "bow"):   # ACS-2 (default OFF)
+            self._gate_input_from_embeddings(x.detach())
         for i in range(self.L):
             b = f"blocks.{i}."
             xx = F.layer_norm(x, (self.C,), weight=z[b + "ln1.weight"], bias=z[b + "ln1.bias"])
@@ -278,6 +387,57 @@ class PlasticCortex(torch.nn.Module):
                 x = x + tag_add
         x = F.layer_norm(x, (self.C,), weight=z["ln_out.weight"], bias=z["ln_out.bias"])
         return x @ z["head.weight"], state
+
+    # ---------------------------------------------------------------- ACS-2 slept gate (default OFF)
+    def _gate_input_from_embeddings(self, e: torch.Tensor):
+        """HIST / BOW gate input from the token embeddings e (T, C), detached, restarting at this forward call.
+        BOW: u_t = mean of e_s over s <= t. HIST: u_t = sum over s <= t of lam^(t-s) (1 - lam) e_s (lam = the layer's
+        scalar static WKV decay). Sets _gate_u[i] for every layer."""
+        T = e.shape[0]
+        ef = e.float()
+        if self.gate_feature == "bow":
+            u = ef.cumsum(0) / torch.arange(1, T + 1, device=e.device, dtype=torch.float32)[:, None]
+            for i in self.layers:
+                self._gate_u[i] = u.to(e.dtype)
+            return
+        t = torch.arange(T, device=e.device)
+        d = (t[:, None] - t[None, :]).float()
+        low = d >= 0
+        for i in self.layers:
+            lam = float(self.slept_gate.lam(str(i)))
+            M = torch.where(low, lam ** d.clamp_min(0) * (1.0 - lam), torch.zeros_like(d))
+            self._gate_u[i] = (M @ ef).to(e.dtype)
+
+    def attach_gate(self, feature: str, seed: int):
+        """ACS-2: build the slept gate (SleptGate) for `feature` from torch.Generator().manual_seed(seed) (the global RNG
+        is untouched). For "hist", lam_l = the channel mean of exp(-0.606531 * sigmoid(z[att.w0])) per layer. Refuses a
+        cortex with synapse blocks, CDS deposit factors, a source tag or an expression gain."""
+        if feature not in ("wkv", "hist", "bow", "hid"):
+            raise ValueError(f"attach_gate: feature must be 'wkv', 'hist', 'bow' or 'hid', not {feature!r}")
+        if getattr(self, "slept_gate", None) is not None:
+            raise RuntimeError("attach_gate: a slept gate is already attached")
+        if len(self.blocks):
+            raise ValueError("attach_gate: not with synapse blocks")
+        if getattr(self, "A_d", None) is not None:
+            raise ValueError("attach_gate: not with CDS deposit factors")
+        if self.source_tag is not None:
+            raise ValueError("attach_gate: not with a source tag")
+        if self.expr_gain is not None:
+            raise ValueError("attach_gate: not with an expression gain")
+        lam = None
+        if feature == "hist":
+            lam = {str(i): float(torch.exp(-0.606531 * torch.sigmoid(self.z[f"blocks.{i}.att.w0"].float())).mean())
+                   for i in self.layers}
+        gen = torch.Generator().manual_seed(int(seed))
+        dev, dt = self.z["emb.weight"].device, self.A_k[str(self.layers[0])].dtype
+        self.slept_gate = SleptGate(self.layers, self.C, self.H, self.N, self.rank, feature, gen, dev, dt, lam=lam)
+        self.gate_feature = feature
+        return self.slept_gate
+
+    def gate_params(self) -> list:
+        """The slept gate's trainable parameters ([] when no gate is attached)."""
+        sg = getattr(self, "slept_gate", None)
+        return [] if sg is None else [p for p in sg.parameters() if p.requires_grad]
 
     def adapter_norm(self) -> float:
         """sum over layers of ||A_k B_k|| + ||A_v B_v|| (+ ||A_d B_d|| with CDS deposit factors): the trainable adapters

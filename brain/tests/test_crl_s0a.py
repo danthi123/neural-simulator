@@ -426,9 +426,11 @@ def cortex01():
     if not _have_01b():
         pytest.skip("0.1B model or the s7 smoke home not on disk")
     import torch
+    was = torch.is_grad_enabled()
     torch.set_grad_enabled(False)
     from brain.cortex import Cortex
-    return Cortex("0.1b", device="cpu")
+    yield Cortex("0.1b", device="cpu")
+    torch.set_grad_enabled(was)   # restored: a later module (tests/test_plastic_cortex.py) needs autograd on
 
 
 def test_reader_p0_sham_and_wrapper_on_01b(cortex01):
