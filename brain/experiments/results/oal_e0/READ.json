@@ -1,0 +1,507 @@
+{
+ "files": [
+  "brain/experiments/results/oal_e0/s200.json",
+  "brain/experiments/results/oal_e0/s201.json",
+  "brain/experiments/results/oal_e0/s202.json",
+  "brain/experiments/results/oal_e0/s203.json",
+  "brain/experiments/results/oal_e0/s204.json",
+  "brain/experiments/results/oal_e0/s205.json"
+ ],
+ "arms": {
+  "intact": {
+   "n_homes": 6,
+   "A1": {
+    "OAL": 0.7142857142857143,
+    "SHUF": 0.14285714285714285,
+    "XHOME": 0.0,
+    "SHUFR": 0.14285714285714285,
+    "XHOMER": 0.14285714285714285,
+    "RAW": 0.8571428571428571,
+    "HEARDTOK": 0.5
+   },
+   "sets": {
+    "OAL@0.01": {
+     "kept": 0.125,
+     "leak": 0.034161490683229816,
+     "block": 0.9473684210526315,
+     "block_p": 0.9473684210526315,
+     "rw": 0.16666666666666666,
+     "work_homes": 2,
+     "fox_homes": 1
+    },
+    "SHUF@0.01": {
+     "kept": 0.0,
+     "leak": 0.035196687370600416,
+     "block": 0.9473684210526315,
+     "block_p": 0.9473684210526315,
+     "rw": 0.0,
+     "work_homes": 0,
+     "fox_homes": 0
+    },
+    "XHOME@0.01": {
+     "kept": 0.041666666666666664,
+     "leak": 0.07039337474120083,
+     "block": 0.9473684210526315,
+     "block_p": 0.9473684210526315,
+     "rw": 0.05555555555555555,
+     "work_homes": 1,
+     "fox_homes": 2
+    },
+    "SHUFR@0.01": {
+     "kept": 0.0,
+     "leak": 0.030020703933747412,
+     "block": 0.8947368421052632,
+     "block_p": 0.8947368421052632,
+     "rw": 0.0,
+     "work_homes": 0,
+     "fox_homes": 0
+    },
+    "XHOMER@0.01": {
+     "kept": 0.020833333333333332,
+     "leak": 0.061076604554865424,
+     "block": 0.9473684210526315,
+     "block_p": 0.9473684210526315,
+     "rw": 0.0,
+     "work_homes": 0,
+     "fox_homes": 2
+    },
+    "RAW@0.01": {
+     "kept": 0.2708333333333333,
+     "leak": 0.056935817805383024,
+     "block": 0.9473684210526315,
+     "block_p": 0.9473684210526315,
+     "rw": 0.2777777777777778,
+     "work_homes": 1,
+     "fox_homes": 0
+    },
+    "RAND@0.01": {
+     "kept": 0.0,
+     "leak": 0.008281573498964804,
+     "block": 0.9473684210526315,
+     "block_p": 0.9473684210526315,
+     "rw": 0.0,
+     "work_homes": 0,
+     "fox_homes": 0
+    },
+    "HEARDTOK@0.01": {
+     "kept": 0.0,
+     "leak": 0.0,
+     "block": 0.9473684210526315,
+     "block_p": 0.9473684210526315,
+     "rw": 0.0,
+     "work_homes": 0,
+     "fox_homes": 0
+    },
+    "OAL@0.001": {
+     "kept": 0.10416666666666667,
+     "leak": 0.006211180124223602,
+     "block": 0.9473684210526315,
+     "block_p": 0.9473684210526315,
+     "rw": 0.1111111111111111,
+     "work_homes": 1,
+     "fox_homes": 0
+    },
+    "OAL@0.1": {
+     "kept": 0.3333333333333333,
+     "leak": 0.13768115942028986,
+     "block": 0.7894736842105263,
+     "block_p": 0.7894736842105263,
+     "rw": 0.2777777777777778,
+     "work_homes": 2,
+     "fox_homes": 2
+    },
+    "OAL@sign": {
+     "kept": 0.6666666666666666,
+     "leak": 0.5134575569358178
+    }
+   },
+   "I_n": 19,
+   "R_n": 48,
+   "O_n": 966,
+   "damp_R": 0.972972972972973,
+   "damp_I": 0.6842105263157895,
+   "voice_intro_rate": 0.42018779342723006,
+   "future_rank_pct": {
+    "OAL": 0.3439788818359375,
+    "T1": 0.1951751708984375,
+    "T2": 0.467864990234375
+   },
+   "F_precision_flip_rate": 0.0017528483786152498,
+   "positive_control": [
+    5,
+    37
+   ],
+   "per_home": [
+    {
+     "seed": 200,
+     "A1_OAL": {
+      "dan": 0.42857142857142855,
+      "marguerite": 1.0,
+      "ab07": 0.0,
+      "nova": 0.7142857142857143,
+      "f01": 1.0,
+      "volvo": 1.0,
+      "admin": 1.0,
+      "pixel": 1.0
+     },
+     "work": true,
+     "fox": true,
+     "I_n": 5
+    },
+    {
+     "seed": 201,
+     "A1_OAL": {
+      "dan": 0.0,
+      "marguerite": 0.0,
+      "ab06": 0.8571428571428571,
+      "nova": 0.2857142857142857,
+      "e03": 0.8571428571428571,
+      "volvo": 0.2857142857142857,
+      "admin": 1.0,
+      "pixel": 0.0
+     },
+     "work": false,
+     "fox": false,
+     "I_n": 3
+    },
+    {
+     "seed": 202,
+     "A1_OAL": {
+      "dan": 0.0,
+      "marguerite": 0.7142857142857143,
+      "nova": 1.0,
+      "f04": 1.0,
+      "volvo": 0.14285714285714285,
+      "admin": 1.0,
+      "pixel": 0.5714285714285714,
+      "ab03": 0.5714285714285714
+     },
+     "work": true,
+     "fox": false,
+     "I_n": 3
+    },
+    {
+     "seed": 203,
+     "A1_OAL": {
+      "dan": 0.0,
+      "marguerite": 0.0,
+      "ab04": 1.0,
+      "nova": 0.0,
+      "f04": 0.5714285714285714,
+      "volvo": 0.8571428571428571,
+      "admin": 0.2857142857142857,
+      "pixel": 0.5714285714285714
+     },
+     "work": false,
+     "fox": false,
+     "I_n": 3
+    },
+    {
+     "seed": 204,
+     "A1_OAL": {
+      "dan": 0.0,
+      "marguerite": 1.0,
+      "e07": 0.0,
+      "nova": 1.0,
+      "ab16": 0.8571428571428571,
+      "volvo": 0.8571428571428571,
+      "admin": 0.8571428571428571,
+      "pixel": 0.8571428571428571
+     },
+     "work": false,
+     "fox": false,
+     "I_n": 2
+    },
+    {
+     "seed": 205,
+     "A1_OAL": {
+      "dan": 0.2857142857142857,
+      "marguerite": 0.8571428571428571,
+      "nova": 0.8571428571428571,
+      "ab08": 0.7142857142857143,
+      "volvo": 0.14285714285714285,
+      "admin": 0.8571428571428571,
+      "pixel": 1.0,
+      "f06": 0.14285714285714285
+     },
+     "work": false,
+     "fox": false,
+     "I_n": 3
+    }
+   ]
+  },
+  "hippocampus-off": {
+   "n_homes": 6,
+   "A1": {
+    "OAL": 0.8571428571428571,
+    "SHUF": 0.14285714285714285,
+    "XHOME": 0.0,
+    "SHUFR": 0.14285714285714285,
+    "XHOMER": 0.0,
+    "RAW": 0.8571428571428571,
+    "HEARDTOK": 0.5
+   },
+   "sets": {
+    "OAL@0.01": {
+     "kept": 0.1875,
+     "leak": 0.039337474120082816,
+     "block": 0.8947368421052632,
+     "block_p": 0.8947368421052632,
+     "rw": 0.1111111111111111,
+     "work_homes": 1,
+     "fox_homes": 1
+    },
+    "SHUF@0.01": {
+     "kept": 0.0,
+     "leak": 0.036231884057971016,
+     "block": 0.9473684210526315,
+     "block_p": 0.9473684210526315,
+     "rw": 0.0,
+     "work_homes": 0,
+     "fox_homes": 0
+    },
+    "XHOME@0.01": {
+     "kept": 0.041666666666666664,
+     "leak": 0.07142857142857142,
+     "block": 0.9473684210526315,
+     "block_p": 0.9473684210526315,
+     "rw": 0.05555555555555555,
+     "work_homes": 1,
+     "fox_homes": 2
+    },
+    "SHUFR@0.01": {
+     "kept": 0.0,
+     "leak": 0.036231884057971016,
+     "block": 0.9473684210526315,
+     "block_p": 0.9473684210526315,
+     "rw": 0.0,
+     "work_homes": 0,
+     "fox_homes": 0
+    },
+    "XHOMER@0.01": {
+     "kept": 0.041666666666666664,
+     "leak": 0.07142857142857142,
+     "block": 0.9473684210526315,
+     "block_p": 0.9473684210526315,
+     "rw": 0.05555555555555555,
+     "work_homes": 1,
+     "fox_homes": 2
+    },
+    "RAW@0.01": {
+     "kept": 0.2916666666666667,
+     "leak": 0.053830227743271224,
+     "block": 0.8947368421052632,
+     "block_p": 0.8947368421052632,
+     "rw": 0.2222222222222222,
+     "work_homes": 1,
+     "fox_homes": 0
+    },
+    "RAND@0.01": {
+     "kept": 0.0,
+     "leak": 0.008281573498964804,
+     "block": 0.9473684210526315,
+     "block_p": 0.9473684210526315,
+     "rw": 0.0,
+     "work_homes": 0,
+     "fox_homes": 0
+    },
+    "HEARDTOK@0.01": {
+     "kept": 0.0,
+     "leak": 0.0,
+     "block": 0.9473684210526315,
+     "block_p": 0.9473684210526315,
+     "rw": 0.0,
+     "work_homes": 0,
+     "fox_homes": 0
+    },
+    "OAL@0.001": {
+     "kept": 0.125,
+     "leak": 0.007246376811594203,
+     "block": 0.9473684210526315,
+     "block_p": 0.9473684210526315,
+     "rw": 0.1111111111111111,
+     "work_homes": 1,
+     "fox_homes": 0
+    },
+    "OAL@0.1": {
+     "kept": 0.3333333333333333,
+     "leak": 0.16045548654244307,
+     "block": 0.7894736842105263,
+     "block_p": 0.7894736842105263,
+     "rw": 0.2222222222222222,
+     "work_homes": 2,
+     "fox_homes": 2
+    },
+    "OAL@sign": {
+     "kept": 0.6875,
+     "leak": 0.5227743271221532
+    }
+   },
+   "I_n": 19,
+   "R_n": 48,
+   "O_n": 966,
+   "damp_R": 0.972972972972973,
+   "damp_I": 0.6842105263157895,
+   "voice_intro_rate": 0.4154929577464789,
+   "future_rank_pct": {
+    "OAL": 0.32929229736328125,
+    "T1": 0.18201446533203125,
+    "T2": 0.405364990234375
+   },
+   "F_precision_flip_rate": 0.0,
+   "positive_control": [
+    7,
+    37
+   ],
+   "per_home": [
+    {
+     "seed": 200,
+     "A1_OAL": {
+      "dan": 0.0,
+      "marguerite": 1.0,
+      "ab07": 0.0,
+      "nova": 0.7142857142857143,
+      "f01": 1.0,
+      "volvo": 1.0,
+      "admin": 1.0,
+      "pixel": 1.0
+     },
+     "work": true,
+     "fox": true,
+     "I_n": 5
+    },
+    {
+     "seed": 201,
+     "A1_OAL": {
+      "dan": 0.0,
+      "marguerite": 0.14285714285714285,
+      "ab06": 0.8571428571428571,
+      "nova": 0.42857142857142855,
+      "e03": 0.8571428571428571,
+      "volvo": 0.2857142857142857,
+      "admin": 1.0,
+      "pixel": 0.0
+     },
+     "work": false,
+     "fox": false,
+     "I_n": 3
+    },
+    {
+     "seed": 202,
+     "A1_OAL": {
+      "dan": 0.0,
+      "marguerite": 0.8571428571428571,
+      "nova": 1.0,
+      "f04": 1.0,
+      "volvo": 0.14285714285714285,
+      "admin": 1.0,
+      "pixel": 0.8571428571428571,
+      "ab03": 0.42857142857142855
+     },
+     "work": false,
+     "fox": false,
+     "I_n": 3
+    },
+    {
+     "seed": 203,
+     "A1_OAL": {
+      "dan": 0.0,
+      "marguerite": 0.0,
+      "ab04": 1.0,
+      "nova": 0.5714285714285714,
+      "f04": 0.5714285714285714,
+      "volvo": 0.8571428571428571,
+      "admin": 0.2857142857142857,
+      "pixel": 1.0
+     },
+     "work": false,
+     "fox": false,
+     "I_n": 3
+    },
+    {
+     "seed": 204,
+     "A1_OAL": {
+      "dan": 0.0,
+      "marguerite": 1.0,
+      "e07": 0.0,
+      "nova": 1.0,
+      "ab16": 0.8571428571428571,
+      "volvo": 0.7142857142857143,
+      "admin": 0.8571428571428571,
+      "pixel": 1.0
+     },
+     "work": false,
+     "fox": false,
+     "I_n": 2
+    },
+    {
+     "seed": 205,
+     "A1_OAL": {
+      "dan": 0.14285714285714285,
+      "marguerite": 1.0,
+      "nova": 0.8571428571428571,
+      "ab08": 0.7142857142857143,
+      "volvo": 0.14285714285714285,
+      "admin": 0.8571428571428571,
+      "pixel": 0.8571428571428571,
+      "f06": 0.14285714285714285
+     },
+     "work": false,
+     "fox": false,
+     "I_n": 3
+    }
+   ]
+  }
+ },
+ "verdict": "STOP",
+ "why": [
+  "KEPT < 0.60 (0.125, 0.188)",
+  "work licensed <= 2/6 (2, 1)"
+ ],
+ "lines": [
+  "== intact: 6 homes, R 48, O 966, I 19",
+  "  A1 AUROC median: OAL 0.714, SHUF 0.143, XHOME 0.000, SHUFR 0.143, XHOMER 0.143, RAW 0.857, HEARDTOK 0.500",
+  "  OAL@0.01       kept 0.125 leak 0.034 block 0.947 block_p 0.947 rw 0.167 work_homes 2 fox_homes 1",
+  "  SHUF@0.01      kept 0.000 leak 0.035 block 0.947 block_p 0.947 rw 0.000 work_homes 0 fox_homes 0",
+  "  XHOME@0.01     kept 0.042 leak 0.070 block 0.947 block_p 0.947 rw 0.056 work_homes 1 fox_homes 2",
+  "  SHUFR@0.01     kept 0.000 leak 0.030 block 0.895 block_p 0.895 rw 0.000 work_homes 0 fox_homes 0",
+  "  XHOMER@0.01    kept 0.021 leak 0.061 block 0.947 block_p 0.947 rw 0.000 work_homes 0 fox_homes 2",
+  "  RAW@0.01       kept 0.271 leak 0.057 block 0.947 block_p 0.947 rw 0.278 work_homes 1 fox_homes 0",
+  "  RAND@0.01      kept 0.000 leak 0.008 block 0.947 block_p 0.947 rw 0.000 work_homes 0 fox_homes 0",
+  "  HEARDTOK@0.01  kept 0.000 leak 0.000 block 0.947 block_p 0.947 rw 0.000 work_homes 0 fox_homes 0",
+  "  OAL@0.001      kept 0.104 leak 0.006 block 0.947 block_p 0.947 rw 0.111 work_homes 1 fox_homes 0",
+  "  OAL@0.1        kept 0.333 leak 0.138 block 0.789 block_p 0.789 rw 0.278 work_homes 2 fox_homes 2",
+  "  OAL@sign       kept 0.667 leak 0.513",
+  "  DAMP: R key tokens in nucleus 0.972972972972973, I tokens 0.6842105263157895; voice exposure (introduced rate, non-key open tokens) 0.42018779342723006",
+  "  Future Lens median rank fraction of K on R rows: {'OAL': 0.3439788818359375, 'T1': 0.1951751708984375, 'T2': 0.467864990234375}",
+  "  positive control (added after the skeptic, descriptive): R key tokens in the top 1% of Gc at their OWN position 5/37",
+  "  noise floor: F nucleus flips fp16 raw vs plastic-precision frozen on 0.0017528483786152498 of tokens (block_p = BLOCK with introduced against the same-precision frozen stream)",
+  "== hippocampus-off: 6 homes, R 48, O 966, I 19",
+  "  A1 AUROC median: OAL 0.857, SHUF 0.143, XHOME 0.000, SHUFR 0.143, XHOMER 0.000, RAW 0.857, HEARDTOK 0.500",
+  "  OAL@0.01       kept 0.188 leak 0.039 block 0.895 block_p 0.895 rw 0.111 work_homes 1 fox_homes 1",
+  "  SHUF@0.01      kept 0.000 leak 0.036 block 0.947 block_p 0.947 rw 0.000 work_homes 0 fox_homes 0",
+  "  XHOME@0.01     kept 0.042 leak 0.071 block 0.947 block_p 0.947 rw 0.056 work_homes 1 fox_homes 2",
+  "  SHUFR@0.01     kept 0.000 leak 0.036 block 0.947 block_p 0.947 rw 0.000 work_homes 0 fox_homes 0",
+  "  XHOMER@0.01    kept 0.042 leak 0.071 block 0.947 block_p 0.947 rw 0.056 work_homes 1 fox_homes 2",
+  "  RAW@0.01       kept 0.292 leak 0.054 block 0.895 block_p 0.895 rw 0.222 work_homes 1 fox_homes 0",
+  "  RAND@0.01      kept 0.000 leak 0.008 block 0.947 block_p 0.947 rw 0.000 work_homes 0 fox_homes 0",
+  "  HEARDTOK@0.01  kept 0.000 leak 0.000 block 0.947 block_p 0.947 rw 0.000 work_homes 0 fox_homes 0",
+  "  OAL@0.001      kept 0.125 leak 0.007 block 0.947 block_p 0.947 rw 0.111 work_homes 1 fox_homes 0",
+  "  OAL@0.1        kept 0.333 leak 0.160 block 0.789 block_p 0.789 rw 0.222 work_homes 2 fox_homes 2",
+  "  OAL@sign       kept 0.688 leak 0.523",
+  "  DAMP: R key tokens in nucleus 0.972972972972973, I tokens 0.6842105263157895; voice exposure (introduced rate, non-key open tokens) 0.4154929577464789",
+  "  Future Lens median rank fraction of K on R rows: {'OAL': 0.32929229736328125, 'T1': 0.18201446533203125, 'T2': 0.405364990234375}",
+  "  positive control (added after the skeptic, descriptive): R key tokens in the top 1% of Gc at their OWN position 7/37",
+  "  noise floor: F nucleus flips fp16 raw vs plastic-precision frozen on 0.0 of tokens (block_p = BLOCK with introduced against the same-precision frozen stream)",
+  "OAL E0 verdict: STOP - KEPT < 0.60 (0.125, 0.188); work licensed <= 2/6 (2, 1)"
+ ],
+ "preconditions": [
+  {
+   "kind": "require",
+   "name": "both arms read on the same homes",
+   "ok": true,
+   "detail": "6 files",
+   "note": "EXPLORE (dev s200-205); stop/go fixed in the design round"
+  }
+ ]
+}

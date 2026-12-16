@@ -1,0 +1,35 @@
+== intact: 6 homes, R 48, O 966, I 19
+  A1 AUROC median: OAL 0.714, SHUF 0.143, XHOME 0.000, SHUFR 0.143, XHOMER 0.143, RAW 0.857, HEARDTOK 0.500
+  OAL@0.01       kept 0.125 leak 0.034 block 0.947 block_p 0.947 rw 0.167 work_homes 2 fox_homes 1
+  SHUF@0.01      kept 0.000 leak 0.035 block 0.947 block_p 0.947 rw 0.000 work_homes 0 fox_homes 0
+  XHOME@0.01     kept 0.042 leak 0.070 block 0.947 block_p 0.947 rw 0.056 work_homes 1 fox_homes 2
+  SHUFR@0.01     kept 0.000 leak 0.030 block 0.895 block_p 0.895 rw 0.000 work_homes 0 fox_homes 0
+  XHOMER@0.01    kept 0.021 leak 0.061 block 0.947 block_p 0.947 rw 0.000 work_homes 0 fox_homes 2
+  RAW@0.01       kept 0.271 leak 0.057 block 0.947 block_p 0.947 rw 0.278 work_homes 1 fox_homes 0
+  RAND@0.01      kept 0.000 leak 0.008 block 0.947 block_p 0.947 rw 0.000 work_homes 0 fox_homes 0
+  HEARDTOK@0.01  kept 0.000 leak 0.000 block 0.947 block_p 0.947 rw 0.000 work_homes 0 fox_homes 0
+  OAL@0.001      kept 0.104 leak 0.006 block 0.947 block_p 0.947 rw 0.111 work_homes 1 fox_homes 0
+  OAL@0.1        kept 0.333 leak 0.138 block 0.789 block_p 0.789 rw 0.278 work_homes 2 fox_homes 2
+  OAL@sign       kept 0.667 leak 0.513
+  DAMP: R key tokens in nucleus 0.972972972972973, I tokens 0.6842105263157895; voice exposure (introduced rate, non-key open tokens) 0.42018779342723006
+  Future Lens median rank fraction of K on R rows: {'OAL': 0.3439788818359375, 'T1': 0.1951751708984375, 'T2': 0.467864990234375}
+  positive control (added after the skeptic, descriptive): R key tokens in the top 1% of Gc at their OWN position 5/37
+  noise floor: F nucleus flips fp16 raw vs plastic-precision frozen on 0.0017528483786152498 of tokens (block_p = BLOCK with introduced against the same-precision frozen stream)
+== hippocampus-off: 6 homes, R 48, O 966, I 19
+  A1 AUROC median: OAL 0.857, SHUF 0.143, XHOME 0.000, SHUFR 0.143, XHOMER 0.000, RAW 0.857, HEARDTOK 0.500
+  OAL@0.01       kept 0.188 leak 0.039 block 0.895 block_p 0.895 rw 0.111 work_homes 1 fox_homes 1
+  SHUF@0.01      kept 0.000 leak 0.036 block 0.947 block_p 0.947 rw 0.000 work_homes 0 fox_homes 0
+  XHOME@0.01     kept 0.042 leak 0.071 block 0.947 block_p 0.947 rw 0.056 work_homes 1 fox_homes 2
+  SHUFR@0.01     kept 0.000 leak 0.036 block 0.947 block_p 0.947 rw 0.000 work_homes 0 fox_homes 0
+  XHOMER@0.01    kept 0.042 leak 0.071 block 0.947 block_p 0.947 rw 0.056 work_homes 1 fox_homes 2
+  RAW@0.01       kept 0.292 leak 0.054 block 0.895 block_p 0.895 rw 0.222 work_homes 1 fox_homes 0
+  RAND@0.01      kept 0.000 leak 0.008 block 0.947 block_p 0.947 rw 0.000 work_homes 0 fox_homes 0
+  HEARDTOK@0.01  kept 0.000 leak 0.000 block 0.947 block_p 0.947 rw 0.000 work_homes 0 fox_homes 0
+  OAL@0.001      kept 0.125 leak 0.007 block 0.947 block_p 0.947 rw 0.111 work_homes 1 fox_homes 0
+  OAL@0.1        kept 0.333 leak 0.160 block 0.789 block_p 0.789 rw 0.222 work_homes 2 fox_homes 2
+  OAL@sign       kept 0.688 leak 0.523
+  DAMP: R key tokens in nucleus 0.972972972972973, I tokens 0.6842105263157895; voice exposure (introduced rate, non-key open tokens) 0.4154929577464789
+  Future Lens median rank fraction of K on R rows: {'OAL': 0.32929229736328125, 'T1': 0.18201446533203125, 'T2': 0.405364990234375}
+  positive control (added after the skeptic, descriptive): R key tokens in the top 1% of Gc at their OWN position 7/37
+  noise floor: F nucleus flips fp16 raw vs plastic-precision frozen on 0.0 of tokens (block_p = BLOCK with introduced against the same-precision frozen stream)
+OAL E0 verdict: STOP - KEPT < 0.60 (0.125, 0.188); work licensed <= 2/6 (2, 1)
