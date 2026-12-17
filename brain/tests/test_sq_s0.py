@@ -117,7 +117,13 @@ def test_s_q_and_summary_on_synthetic_numbers():
     assert S.s_q(1.0, 0.0) is None and S.s_q(1.0, -2.0) is None and S.s_q(None, 1.0) is None
     assert S.s_q(-0.5, 2.0) == -0.25
     s2 = S.summarise_rows([_row("own_q", 1.0), _row("sib_q", 1.0, None, None, None)])
-    assert s2["M"]["n"] == 0 and s2["M"]["n_undefined"] == 1 and s2["M"]["share_after_ge_min"] is None
+    assert s2["M"]["n"] == 0 and s2["M"]["n_undefined"] == 1 and s2["M"]["share_after_ge_min"] == 0.0
+    assert s2["M"]["share_after_ge_min_defined"] is None
+    # an undefined M row stays in T3's denominator and counts as failing
+    s3 = S.summarise_rows([_row("sib_q", 1.0, 0.5, 6.0, 4.0), _row("sib_q", 1.0, 0.5, 6.0, 5.0),
+                           _row("sib_q", 1.0, 0.5, None, None)])
+    assert abs(s3["M"]["share_after_ge_min"] - 2 / 3) < 1e-12 and s3["M"]["share_after_ge_min_defined"] == 1.0
+    assert S.summarise_rows([_row("own_q", 1.0)])["M"]["share_after_ge_min"] is None
 
 
 # ---------------------------------------------------------------- rules (synthetic)
@@ -144,7 +150,11 @@ def test_arms_rules_branches():
     # CENTRE-ENT-SGD alone cutting is not R1 (only ENT-SGD / CENTRE-SGD), and it breaks R2
     assert S.arms_rules(_seeds(hi, hi, _a(0.1, 0.9)))["verdict"] == "MIXED"
     v = S.arms_rules(_seeds(_a(0.8, 1.0), _a(0.75, 1.0), _a(2.0, 1.0)))
-    assert v["verdict"] == "KEY-WALL" and v["R2_holds"] and "Method 1" in v["next"]
+    assert v["verdict"] == "KEY-WALL" and v["R2_holds"] and "Method 1" in v["next"] and v["low_own_q"] == []
+    # an SGD arm that barely learned still counts toward R2 (as specified) but is flagged, report-only
+    v = S.arms_rules(_seeds(_a(0.8, 1.0), _a(0.9, 0.1), hi))
+    assert v["verdict"] == "KEY-WALL" and v["low_own_q"] == ["s42 CENTRE-SGD", "s43 CENTRE-SGD"]
+    assert "per arm" in v["rules"]["R1"]
     # R1 on one seed only -> MIXED
     per = _seeds(hi, hi, hi)
     per["42"] = {**per["42"], "ENT-SGD": _a(0.2, 0.9)}

@@ -55,14 +55,15 @@ judged). Ratios are per seed, arm / U-SGD.
   T1 EARLY-PHASE if U's S_Q at the last trajectory step <= 0.5 on both seeds
   T2 PERSISTENT if U's S_Q >= 0.8 at the last step on both seeds and U-LOWLR's too
   T3 MARGIN-OK if, at the last step of U, >= 80% of the sib_q rows have M >= +3 nats (so the median M >= +3) on both
-     seeds (then later gates use M)
+     seeds (then later gates use M); the share is over ALL sib_q rows, a row with no defined M (the sibling's and the
+     new value's first tokens coincide) counts as not passing, and the undefined count is printed beside the flag
 Two seeds: a Step-0 read, no generalisation claim. Nothing here changes a Brain default.
 
     python -m brain.experiments.sq_s0 --stage arms --seeds 42 43 --model 1.5b --device cuda --out brain/experiments/results/sq_s0/
     python -m brain.experiments.sq_s0 --stage traj --seeds 42 43 --model 1.5b --device cuda --out brain/experiments/results/sq_s0/
 GPU (1.5B fp16 cortex, fp32 plastic; ELW measured ~15 s per 30-step night, ~0.5 s per step): arms per seed one bank
-open, one lived read (~19 short forwards), 13 nights of 30 steps (U, 7 grid, PLAIN-SGD, 4 arms) -> ~8-10 min both seeds;
-traj per seed 3 nights of 480 steps + 5 reads each -> ~25-30 min both seeds. Run as a module. The traj stage reads the
+open, one lived read (~19 short forwards), 13 nights of 30 steps (U, 7 grid, PLAIN-SGD, 4 arms) -> ~12-15 min both seeds;
+traj per seed 3 nights of 480 steps + 5 reads each -> ~30-35 min both seeds. Run as a module. The traj stage reads the
 SGD lr from <out>/sq_s0.json (the arms stage) unless --sgd-lr is given, and merges into the same files.
 """
 from __future__ import annotations
@@ -209,7 +210,9 @@ def summarise_rows(rows: list) -> dict:
     defined = [m for m in ma if m is not None]
     out["M"] = {"median_before": _median(mb), "median_after": _median(ma),
                 "median_change": _median(r.get("dM") for r in by["sib_q"]),
-                "share_after_ge_min": (sum(m >= T3_M_MIN for m in defined) / len(defined)) if defined else None,
+                # T3's share: over ALL sib_q rows, an undefined M (no exclusive first token) counts as not passing
+                "share_after_ge_min": (sum(m >= T3_M_MIN for m in defined) / len(ma)) if ma else None,
+                "share_after_ge_min_defined": (sum(m >= T3_M_MIN for m in defined) / len(defined)) if defined else None,
                 "n": len(defined), "n_undefined": len(ma) - len(defined), "min_nats": T3_M_MIN}
     return out
 
@@ -253,7 +256,8 @@ def arms_rules(per_seed: dict, void: dict | None = None, min_seeds: int = 2) -> 
     """per_seed {seed: {arm: {"own_q", "S_Q", ...}}} (arms U-SGD, ENT-SGD, CENTRE-SGD, CENTRE-ENT-SGD); void {arm:
     [reasons]}. -> ADAM-ARTIFACT / KEY-WALL / MIXED / UNDEFINED / INCOMPLETE / VOID, with the per-seed ratios."""
     rules = {"R1": f"ADAM-ARTIFACT if S_Q(ENT-SGD) or S_Q(CENTRE-SGD) <= {R1_SQ_MAX} x S_Q(U-SGD) on both seeds, with "
-                   f"that arm's OWN-Q >= {R1_OWNQ_MIN} x U-SGD's",
+                   f"that arm's OWN-Q >= {R1_OWNQ_MIN} x U-SGD's (read per arm: the SAME arm must pass on both seeds; "
+                   "ENT on one seed and CENTRE on the other does not count)",
              "R2": f"KEY-WALL if {', '.join(SGD_ARMS)} all have S_Q >= {R2_SQ_MIN} x S_Q(U-SGD) on both seeds",
              "else": "MIXED", "UNDEFINED": "U-SGD's OWN-Q or S_Q <= 0 (or not defined) on a seed",
              "VOID": f"{', '.join(VERDICT_ARMS)} failed engagement", "INCOMPLETE": f"an arm not read, or < {min_seeds} seeds",
@@ -294,8 +298,12 @@ def arms_rules(per_seed: dict, void: dict | None = None, min_seeds: int = 2) -> 
         v = "KEY-WALL"
     else:
         v = "MIXED"
+    # report-only: an SGD arm that barely learned its own answer (OWN-Q < R1_OWNQ_MIN x U-SGD's) can still read
+    # S_Q >= 0.75 x and count toward R2 (no OWN-Q floor there, as specified); flagged, the verdict logic unchanged
+    low_own_q = sorted(f"s{s} {a}" for s in ratios for a in SGD_ARMS
+                       if ratios[s][a]["own_q_vs_U_SGD"] is not None and ratios[s][a]["own_q_vs_U_SGD"] < R1_OWNQ_MIN)
     out = {**base, "R1": r1, "R2": r2, "R1_holds": any(r1.values()), "R2_holds": all(r2.values()),
-           "R1_arms": [a for a, x in r1.items() if x], "reversal": reversal, "next": NEXT[v]}
+           "R1_arms": [a for a, x in r1.items() if x], "reversal": reversal, "low_own_q": low_own_q, "next": NEXT[v]}
     if len(per_seed) < min_seeds:
         return {"verdict": "INCOMPLETE", "provisional": v, **out,
                 "why": f"{len(per_seed)} seed(s) < {min_seeds}: the rules need both seeds"}
@@ -323,12 +331,14 @@ def traj_rules(per_seed: dict, min_seeds: int = 2) -> dict:
     elif any(sq(s, "U") is not None and sq(s, "U") < T2_SQ_MIN for s in seeds):
         t2 = False
     sh = {s: (per_seed[s]["U"].get("M") or {}).get("share_after_ge_min") for s in seeds}
+    und = {s: (per_seed[s]["U"].get("M") or {}).get("n_undefined") for s in seeds}
     med = {s: (per_seed[s]["U"].get("M") or {}).get("median_after") for s in seeds}
     t3 = None if any(v is None for v in sh.values()) else all(sh[s] >= T3_SHARE_MIN for s in seeds)
     out = {"rules": rules, "T1": t1, "T2": t2, "T3": t3, "n_seeds": len(seeds),
            "S_Q": {str(s): {a: sq(s, a) for a in TRAJ_ARMS} for s in seeds},
            "S_Q_logit": {str(s): {a: (per_seed[s].get(a) or {}).get("S_Q_logit") for a in TRAJ_ARMS} for s in seeds},
            "M_share_U": {str(s): sh[s] for s in seeds}, "M_median_U": {str(s): med[s] for s in seeds},
+           "M_n_undefined_U": {str(s): und[s] for s in seeds},
            "next": [NEXT[k] for k, f in (("T1", t1), ("T2", t2), ("T3", t3)) if f]}
     if len(seeds) < min_seeds:
         out["why"] = f"{len(seeds)} seed(s) < {min_seeds}: the flags need both seeds (provisional)"
@@ -750,7 +760,8 @@ def render_md(res: dict) -> str:
                                          + (f" ({x.get('provisional')})" if x.get("provisional") else "")
                                          for s, x in (v.get("per_seed") or {}).items()),
               f"\nR1 per arm {json.dumps(v.get('R1'))}; R2 per arm {json.dumps(v.get('R2'))}; reversal "
-              f"{v.get('reversal')}" + (f"; caveat: {v['caveat']}" if v.get("caveat") else ""),
+              f"{v.get('reversal')}; SGD arms with OWN-Q < {R1_OWNQ_MIN} x U-SGD's (they still count toward R2) "
+              f"{v.get('low_own_q')}" + (f"; caveat: {v['caveat']}" if v.get("caveat") else ""),
               "\n### Rules (fixed before data)\n"]
         L += [f"- {k}: {t}" for k, t in v.get("rules", {}).items()]
         L += [f"\nSGD lr pick: {_fmt(pick.get('lr'))} (|log ratio| {_fmt(pick.get('log_mismatch'))}, matched "
@@ -806,7 +817,9 @@ def render_md(res: dict) -> str:
               f"{_fmt(tr['constants']['sgd_lr'])}; low lr {_fmt(tr['constants']['low_lr'])}; commit {tr.get('code_commit')}; "
               f"{tr.get('seconds')} s)\n",
               f"**T1 EARLY-PHASE {v.get('T1')}, T2 PERSISTENT {v.get('T2')}, T3 MARGIN-OK {v.get('T3')}** (at step "
-              f"{v.get('at_step')})" + (f"; {v['why']}" if v.get("why") else ""),
+              f"{v.get('at_step')}; M share over all sib_q rows, undefined M counted as failing: share "
+              f"{json.dumps(v.get('M_share_U'))}, undefined rows {json.dumps(v.get('M_n_undefined_U'))})"
+              + (f"; {v['why']}" if v.get("why") else ""),
               f"\nNext: {v.get('next')}", "\n### Rules (fixed before data)\n"]
         L += [f"- {k}: {t}" for k, t in v.get("rules", {}).items()]
         if tr.get("note"):
