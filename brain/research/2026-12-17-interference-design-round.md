@@ -303,3 +303,14 @@ Expected outcome, per the record: CACR ≈ TIED. That is why it ranks second.
   - A-2 can pass and fails on s43 independently. So the STOP stands: in the adapters' raw input space, an update pair (old vs new value of one slot) is as close as a sibling pair (cat vs goldfish).
   - A competitor projection chosen by raw input similarity would therefore cut the update's credit as much as the sibling's.
 - S0a' and S0b were not run (stop per doc). Lever count on the interference wall: 3 (replay priority, capacity, AEW), all stopped. A report-only centred / DG-coded geometry read (`--stage geo`) is queued, to measure where in the input separation is possible before the next method is chosen.
+- **Centred / DG geometry read (report-only, `aew_s0_geo.md`):** each value row is centred on its layer's pool mean; the read takes the direct cosine and a fixed sparse-expansion k-WTA overlap (2%).
+  - Unrelated value-row pairs fall to cos ≈ 0.09-0.12 and dg ≈ 0.09, which is chance. So centring works as an instrument.
+  - Same-frame siblings stay at cos 0.89-0.98 and dg 0.66-0.85 on both seeds, at EVERY layer:
+    - cat/goldfish "is called": 0.93 and 0.98
+    - sister/cousin "name is": 0.97 and 0.92
+  - Update pairs (same slot, new value) sit LOWER, at 0.61-0.84, because the update tellings are worded differently.
+  - The s43 sibling median (0.48) is low only because two of its "siblings" are cross-frame (Volvo / bike, 0.16-0.19).
+- **Reading:** at the token that predicts a value, the cortex input carries the FRAME and almost none of the ENTITY. A per-token write keyed on that input cannot bind cat→Pixel apart from goldfish→Oswin, at any rank and with any credit projection.
+  - A fixed random sparse expansion (DG as a fixed map) keeps that order, as the `dg_separation.py` header predicts.
+  - This locates the wall: the KEY of the slept write, not its capacity, its replay order or its credit.
+  - The next method must give the write a key that carries the entity (conjunctive with the earlier tokens), not a better write on the frame key.
