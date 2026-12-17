@@ -522,8 +522,10 @@ class CreditHook:
     night is the plain night, byte for byte). "ca" | "cab" | "shuf": the replay forward of a bank episode (grad on, the
     token ids equal a spec key) runs a _cmix whose forward is the plain path's ops and whose weight credit is centred.
     specs {ids tuple: {layer: {"k": (idx (T, K) long, w (T, K)), "v": (...)}}}; shuf: the same with random idx;
-    pools {layer: {"k": (N, C), "v": (N, hidden)}} on the plastic's device (idx index the pool rows)."""
-    MODES = ("off", "ca", "cab", "shuf")
+    pools {layer: {"k": (N, C), "v": (N, hidden)}} on the plastic's device (idx index the pool rows).
+    "mask" (ELW, brain/experiments/elw_s0.py): specs {ids tuple: {layer: {"k": m, "v": m}}}, m (T,) a 0/1 row mask; the
+    A credit is x * m and the B credit (x A) * m (pools unused, pass {}); rows_projected counts the kept rows."""
+    MODES = ("off", "ca", "cab", "shuf", "mask")
 
     def __init__(self, plastic, mode: str, specs: dict, pools: dict | None = None, shuf: dict | None = None):
         if mode not in self.MODES:
@@ -580,6 +582,12 @@ class CreditHook:
 
     # -- one path's credits at layer i (all detached; the forward never sees them)
     def credits(self, key, i, path, x, A):
+        if self.mode == "mask":
+            m = self.specs[key][i][path].to(x.device, x.dtype)
+            kept = int((m != 0).sum())
+            self.rec["rows_projected"][path] += kept
+            self.rec.setdefault("rows_masked", {"k": 0, "v": 0})[path] += int(m.numel()) - kept
+            return x * m[:, None], (x @ A) * m[:, None]
         idx, w = self.specs[key][i][path]
         dev = x.device
         idx, w = idx.to(dev), w.to(dev, x.dtype)
