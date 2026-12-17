@@ -47,18 +47,57 @@ def _check_supersede(v):
 
 IR_TURNS = ("all", "questions")      # Brain(inner_recollection): which heard turns take the two passes
 IR_SPEAKERS = ("carried", "fresh")  # ... and the state pass 2 speaks from (the carried conversation, or the birth state)
+IR_GATES = ("bstar",)               # Brain(inner_recollection={"mode": "blend"}): the gate that decides a blend turn
+BLEND_DEFAULTS = {"lam": 1.0, "gain": 0.5, "gate": "bstar", "speaker": "carried"}   # the B*-gated Step 0 primary
+
+
+def _ir_number(v, key: str) -> float:
+    x = v[key]
+    if isinstance(x, bool) or not isinstance(x, (int, float)):
+        raise ValueError(f"inner_recollection {key} must be a number, not {x!r}")
+    x = float(x)
+    if not (x >= 0.0 and x != float("inf")):
+        raise ValueError(f"inner_recollection {key} must be finite and >= 0, not {v[key]!r}")
+    return x
+
+
+def _check_blend(v: dict) -> dict:
+    """{"mode": "blend", "lam": L, "gain": g, "gate": "bstar", "speaker": ...[, "bar": b]} -> the full dict (lam, gain
+    finite >= 0, defaults BLEND_DEFAULTS; speaker in IR_SPEAKERS; "bar" only when given: a fixed B* bar in place of the
+    cortex size's recollection.BAR_BY_SIZE row)."""
+    extra = set(v) - {"mode", "lam", "gain", "gate", "speaker", "bar"}
+    if extra:
+        raise ValueError(f"inner_recollection blend takes mode, lam, gain, gate, speaker, bar; not {sorted(extra)}")
+    v = {**BLEND_DEFAULTS, **v}
+    out = {"mode": "blend", "lam": _ir_number(v, "lam"), "gain": _ir_number(v, "gain")}
+    if v["gate"] not in IR_GATES:
+        raise ValueError(f"inner_recollection gate must be one of {IR_GATES}, not {v['gate']!r}")
+    if v["speaker"] not in IR_SPEAKERS:
+        raise ValueError(f"inner_recollection speaker must be one of {IR_SPEAKERS}, not {v['speaker']!r}")
+    out.update(gate=v["gate"], speaker=v["speaker"])
+    if "bar" in v:
+        if isinstance(v["bar"], bool) or not isinstance(v["bar"], (int, float)) or v["bar"] != v["bar"]:
+            raise ValueError(f"inner_recollection bar must be a number, not {v['bar']!r}")
+        out["bar"] = float(v["bar"])
+    return out
 
 
 def _check_inner_recollection(v):
-    """Brain(inner_recollection=...): None / False (off) or {"gain": g, "turns": ..., "speaker": ...}; a bare number is
-    the gain. -> None or the full dict (g finite and >= 0; turns in IR_TURNS, default "all"; speaker in IR_SPEAKERS,
-    default "carried")."""
+    """Brain(inner_recollection=...): None / False (off); IR mode {"gain": g, "turns": ..., "speaker": ...} (a bare
+    number is the gain; "mode": "ir" may be given and is dropped) -> the full dict (g finite and >= 0; turns in IR_TURNS,
+    default "all"; speaker in IR_SPEAKERS, default "carried"); or BLEND mode {"mode": "blend", ...} -> _check_blend."""
     if v is None or v is False:
         return None
     if isinstance(v, bool) or isinstance(v, str):
         raise ValueError(f"inner_recollection must be None, a gain or {{'gain': g}}, not {v!r}")
     if isinstance(v, (int, float)):
         v = {"gain": v}
+    if isinstance(v, dict) and "mode" in v:
+        if v["mode"] == "blend":
+            return _check_blend(v)
+        if v["mode"] != "ir":
+            raise ValueError(f"inner_recollection mode must be 'ir' or 'blend', not {v['mode']!r}")
+        v = {k: x for k, x in v.items() if k != "mode"}
     if not isinstance(v, dict) or "gain" not in v or set(v) - {"gain", "turns", "speaker"}:
         raise ValueError(f"inner_recollection must be None, a gain or {{'gain': g[, 'turns': ..., 'speaker': ...]}}, "
                          f"not {v!r}")
@@ -664,7 +703,27 @@ class Brain:
         "recalled" / "similarity" / "fetch" are the pass-1 fetch's), also appended to inner_recollection_log.
         Saved in meta.json when set; a reopened home keeps it unless a value is given (False = explicitly off). Not with
         abstain, recollection_boundary, owner_recall, expression_mode or arousal_gain (each changes the pass-1 path or
-        reads per-turn state pass 1 would consume). EXPLORE only: --brain-kw '{"inner_recollection": 1.0}'."""
+        reads per-turn state pass 1 would consume). EXPLORE only: --brain-kw '{"inner_recollection": 1.0}'.
+        BLEND mode (declared scaffold, SCAFFOLDS.md; round doc 'B*-gated blend Step 0', brain/experiments/
+        voice_blend_gated.py PASS at lam 1.0 / g 0.5): {"mode": "blend", "lam": 1.0, "gain": 0.5, "gate": "bstar",
+        "speaker": "carried" | "fresh"[, "bar": b]} (those are the defaults; "bar" default = recollection.BAR_BY_SIZE of
+        the cortex size, 1.5B 0.873). Per heard turn: (1) GATE: B* read-only on the heard text (_blend_gate: the probe's
+        crm_s0.bstar_read; B* reads the birth base, not the conversation state, so "carried" and "fresh" gate alike; a
+        non-question is not read and does not fire); the global RNG is put back after it. (2) NOT FIRED: the turn is
+        EXACTLY the switch-off turn (same reply, state, RNG, store; info carries the record). (3) FIRED: PASS 1 = the
+        native turn spoken silently = the DRAFT, nothing committed (as IR pass 1: state, reply history, monitor record,
+        carry counts and RNG put back; the one fetch's use update kept). PASS 2 = the same speaking state pass 1 spoke
+        from (its recall, slept synapses as configured; no second recall) read and spoken by brain/blend.py: per token,
+        slept logits + lam * [log p_frozen(birth + the unlabelled draft's read at gain g; heard turn) - log p_frozen(birth;
+        heard turn)], through the brain's own sampler, penalties, habituation, carry counts, reply monitor and stop
+        rules (the probes' code, shared). "carried" (default, live chat) = pass 1 and 2 speak from the carried
+        conversation; "fresh" = both from the birth state with no reply history (the probe geometry; life_weekly's probe
+        resets to birth before every question, so there both are voice_blend_gated's GATED@lam/g row for row). Then the
+        exchange is committed to the CARRIED state as usual. info["inner_recollection"] = {mode, gate, bar, read, fired,
+        j, rho, lam, gain, speaker, draft (None unless fired), applied, and on a fired turn speak_calls, flips / steps
+        (tokens where the blend changed the argmax, all speak calls), reply_flips / reply_steps / first_flips (the spoken
+        reply's), delta_norm[, draft_withheld]} on every heard turn, also appended to inner_recollection_log. EXPLORE only:
+        --brain-kw '{"inner_recollection": {"mode": "blend", "lam": 1.0, "gain": 0.5, "gate": "bstar"}}'."""
         self.home = home
         self.inner_recollection = _check_inner_recollection(inner_recollection)
         self._ir_arg = inner_recollection   # None = what the home stored; False = off even if stored
@@ -1069,6 +1128,8 @@ class Brain:
             and bool(self.hippocampus.episodes)
         if routed and self.recollection_boundary == "selfmon":
             reply, info, ep, carried = self._selfmon_turn(text, info)
+        elif self.inner_recollection is not None and self.inner_recollection.get("mode") == "blend":
+            reply, ep, carried = self._blend_turn(text, info)
         elif self.inner_recollection is not None and (self.inner_recollection["turns"] == "all" or text.endswith("?")):
             reply, ep, carried = self._ir_turn(text, info)
         else:
@@ -1101,10 +1162,11 @@ class Brain:
             info["arousal"] = self.arousal.readout()
         return reply, info
 
-    def _speak_turn(self, text: str, info: dict, known: bool, route, o=None):
+    def _speak_turn(self, text: str, info: dict, known: bool, route, o=None, keep: dict | None = None):
         """Recall and speak one heard turn WITHOUT committing it: (reply, episode or None, carried or None). route: None
         = today's native recall; else a recollection_boundary value for _recollect. A boundary turn swaps in the birth
-        state (self.state / self._recent_replies) and returns the carried pair; hear() commits into it."""
+        state (self.state / self._recent_replies) and returns the carried pair; hear() commits into it. keep (blend mode
+        only; None = unchanged): receives the speaking state and synapse setting handed to _say ("active", "on")."""
         boundary, carried, self_event = False, None, False
         gated = self.hippocampus.USE_GATE is not None or self.hippocampus.FREEZE_USE or self.hippocampus.RANK_ON_RAW
         if gated:
@@ -1157,6 +1219,8 @@ class Brain:
         # exists in the host (a fixed "not known" line read before answering was tried on the fitting set and dropped).
         retrieval = self.cortex.consolidated_on
         erm = self._erm_read(text) if self.expression_mode is not None else None   # full gain, before the switch moves
+        if keep is not None:   # blend mode: pass 2 continues this exact speaking state (no second recall)
+            keep["active"], keep["on"] = active, retrieval and known and not boundary
         return self._say(text, info, active, retrieval and known and not boundary, erm), ep, carried
 
     def _say(self, text: str, info: dict, active, on: bool, erm=None) -> str:
@@ -1257,6 +1321,97 @@ class Brain:
         rec = {"draft": draft, "gain": g, "applied": delta is not None, "speaker": ir["speaker"],
                "delta_norm": None if delta is None else
                round(float(sum(float(d.float().pow(2).sum()) for d in delta if d is not None) ** 0.5), 4)}
+        if draft_withheld is not None:
+            rec["draft_withheld"] = draft_withheld
+        info["inner_recollection"] = rec
+        self.inner_recollection_log.append({"q": text, **rec, "reply": reply})
+        return reply, ep, None
+
+    # ---- inner recollection, BLEND mode (Brain(inner_recollection={"mode": "blend", ...}); brain/blend.py) ----
+    def _blend_bar(self) -> float:
+        """The B* bar of the blend gate: the given "bar", else the cortex size's recollection.BAR_BY_SIZE row (the
+        recollection-boundary bar; 1.5B 0.873). No row and no bar = an error."""
+        ir = self.inner_recollection
+        if "bar" in ir:
+            return ir["bar"]
+        from brain import recollection
+        size = model_size(self.cortex_model) if self.cortex_model else None
+        if size not in recollection.BAR_BY_SIZE:
+            raise ValueError(f"inner_recollection blend: no B* bar for cortex size {size!r} "
+                             f"(brain.recollection.BAR_BY_SIZE); give 'bar'")
+        return recollection.BAR_BY_SIZE[size]
+
+    def _blend_gate(self, text: str, bar: float) -> dict:
+        """B* on the heard text, read-only (exactly the probe's crm_s0.bstar_read / Brain._hil_read: recollection.bstar,
+        raw-S0 top K, rho on the frozen cortex, the same permanent-episode skip as _speak_turn, from the birth base).
+        Only a question ("?") with an enabled, non-empty hippocampus is read; anything else does not fire. B* reads the
+        birth base, never self.state, so the gate is the same in the carried and the fresh geometry."""
+        h = self.hippocampus
+        if not text.endswith("?") or not h.enabled or not h.episodes:
+            return {"read": False, "fired": False, "j": None, "rho": None}
+        from brain import recollection
+        skip = tuple(i for i, e in enumerate(h.episodes) if e.permanent) if self.recall_skip_permanent else ()
+        j, rho, fire = recollection.bstar(h, self.cortex, self.raw_cortex, self.base, text, bar, skip)
+        return {"read": True, "fired": bool(fire), "j": j,
+                "rho": None if rho == float("-inf") else round(float(rho), 4)}
+
+    def _blend_turn(self, text: str, info: dict):
+        """Brain(inner_recollection) BLEND mode on one heard turn: (reply, episode or None, carried or None). See
+        __init__. Not fired = the switch-off turn exactly; fired = the silent draft, then the per-token blend reply."""
+        import copy
+        from brain import blend as BL
+        self._check_ir_clash()
+        ir = self.inner_recollection
+        lam, g = ir["lam"], ir["gain"]
+        bar = self._blend_bar()
+        rng = _rng_get()
+        gate = self._blend_gate(text, bar)
+        _rng_set(rng)   # the gate draws nothing (greedy reads); put back anyway, so a not-fired turn is the OFF turn
+        rec = {"mode": "blend", "gate": ir["gate"], "bar": bar, **gate, "lam": lam, "gain": g,
+               "speaker": ir["speaker"], "draft": None, "applied": False}
+        if not gate["fired"]:   # the turn exactly as with the switch off
+            reply, ep, carried = self._speak_turn(text, info, True, None)
+            info["inner_recollection"] = rec
+            self.inner_recollection_log.append({"q": text, **rec, "reply": reply})
+            return reply, ep, carried
+        keep = {"state": self.state, "recent": self._recent_replies, "monitor": len(self.monitor_log),
+                "occ": copy.deepcopy(self._occ)}
+        fresh = ir["speaker"] == "fresh"
+        if fresh:   # the probe geometry: the draft and the reply spoken from the birth state, no reply history
+            self.state, self._recent_replies = [x.clone() for x in self.base], []
+        # PASS 1: the native turn spoken silently (the draft); nothing below is committed
+        cap = {}
+        try:
+            draft, ep, carried = self._speak_turn(text, info, True, None, keep=cap)
+        finally:
+            self.state, self._recent_replies = keep["state"], keep["recent"]
+        assert carried is None, "inner_recollection blend: pass 1 opened a recollection boundary"
+        draft_withheld = info.pop("withheld", None)
+        del self.monitor_log[keep["monitor"]:]
+        self._occ.clear()
+        self._occ.update(keep["occ"])
+        _rng_set(rng)   # pass 2 draws the numbers a single-pass turn would (the same until the logits differ)
+        # the frozen streams: the unlabelled draft's read (frozen cortex, birth state) at gain g, and nothing
+        delta = self._ir_read(draft) if g > 0 else None
+        fu, f0 = BL.frozen_streams(self, text, delta, g)
+        # PASS 2: the same speaking state pass 1 spoke from (its recall, slept synapses as configured), blended per token
+        self._recent_replies = [] if fresh else keep["recent"]
+        info2 = {}
+        try:
+            with BL.Blend(self, fu, f0, lam) as bl:
+                reply = self._say(text, info2, cap["active"], cap["on"])
+        finally:
+            self._recent_replies = keep["recent"]
+        if "withheld" in info2:
+            info["withheld"] = info2["withheld"]
+        calls = bl.stats.get("calls", [])
+        last = calls[-1] if calls else {"steps": 0, "flips": []}
+        rec.update(draft=draft, applied=delta is not None, speak_calls=len(calls),
+                   flips=sum(len(c["flips"]) for c in calls), steps=sum(c["steps"] for c in calls),
+                   reply_flips=len(last["flips"]), reply_steps=last["steps"],
+                   first_flips=[list(f) for f in last["flips"][:8]],
+                   delta_norm=None if delta is None else
+                   round(float(sum(float(d.float().pow(2).sum()) for d in delta if d is not None) ** 0.5), 4))
         if draft_withheld is not None:
             rec["draft_withheld"] = draft_withheld
         info["inner_recollection"] = rec

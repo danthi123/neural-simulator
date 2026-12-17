@@ -68,7 +68,6 @@ after tools/mem_ok.sh allows:
 from __future__ import annotations
 
 import argparse
-import copy
 import json
 import os
 import shutil
@@ -76,12 +75,9 @@ import socket
 import tempfile
 import time
 
-import torch
-import torch.nn.functional as F
-
+from brain import blend as BL
 from brain import clock
 from brain.brain import Brain
-from brain.cortex import END_OF_TEXT
 from brain.eval import life
 from brain.eval import life_weekly as LW
 from brain.experiments import voice_ir_step0 as V
@@ -114,101 +110,8 @@ def arm_name(lam, g, sham=False) -> str:
 
 
 # ---------------------------------------------------------------- the blend (pure, stub-testable)
-def contrast(lu, l0) -> torch.Tensor:
-    """What the reinstated draft adds for the frozen cortex at this step: log p(+draft) - log p(none), fp32."""
-    return F.log_softmax(lu.float(), -1) - F.log_softmax(l0.float(), -1)
-
-
-@torch.no_grad()
-def blend_speak(slept, frozen, logits, state, fu: tuple, f0: tuple, lam: float, max_tokens: int = 120,
-                temperature: float = 1.0, top_p: float = 0.3, presence: float = 0.4, frequency: float = 0.4,
-                block: dict | None = None, block_n: int = 4, carry: dict | None = None, decay: float = 0.996,
-                stats: dict | None = None):
-    """Cortex.speak with the frozen contrast added at every step. slept: the cortex whose forward continues `state`
-    (Brain.cortex, a LiveCortex); frozen: Brain.raw_cortex; fu / f0: (logits, state) of the frozen streams after the
-    same prompt read, with / without the draft reinstated. lam == 0 is Cortex.speak exactly (no contrast is added; the
-    frozen streams still advance, so the sync is the same). Returns (text, slept state)."""
-    pipe = slept.pipe
-    st = copy.deepcopy(state)
-    lu, su = fu[0].clone(), copy.deepcopy(fu[1])
-    l0, s0 = f0[0].clone(), copy.deepcopy(f0[1])
-    out = []
-    counts = carry if carry is not None else {}
-    logits = logits.clone()
-    flips = []
-    for step in range(max_tokens):
-        if lam:
-            base_lg = logits
-            logits = logits.float() + lam * contrast(lu, l0).to(logits.device)
-        for t, c in counts.items():
-            logits[t] -= presence + c * frequency
-        if block and len(out) >= block_n - 1:
-            for t in block.get(tuple(out[-(block_n - 1):]), ()):
-                logits[t] = float("-inf")
-        if lam and stats is not None:   # report only: where the blend changed the argmax (never used to decide)
-            ref = base_lg.float().clone()
-            for t, c in counts.items():
-                ref[t] -= presence + c * frequency
-            if block and len(out) >= block_n - 1:
-                for t in block.get(tuple(out[-(block_n - 1):]), ()):
-                    ref[t] = float("-inf")
-            a, b = int(torch.argmax(ref)), int(torch.argmax(logits))
-            if a != b:
-                flips.append((step, pipe.decode([a]), pipe.decode([b])))
-        tok = int(torch.argmax(logits)) if temperature <= 0 else \
-            pipe.sample_logits(logits, temperature=temperature, top_p=top_p)
-        if tok == END_OF_TEXT:
-            break
-        out.append(tok)
-        if carry is not None:
-            for t in counts:
-                counts[t] *= decay
-        counts[tok] = counts.get(tok, 0) + 1
-        text = pipe.decode(out)
-        if "\n\n" in text or "\nUser:" in text:
-            break
-        logits, st = slept.forward([tok], st)        # the same token into all three streams
-        lu, su = frozen.forward([tok], su)
-        l0, s0 = frozen.forward([tok], s0)
-    if stats is not None:
-        stats.setdefault("calls", []).append({"steps": len(out), "flips": flips})
-    text = pipe.decode(out).split("\n\n")[0].split("\nUser:")[0].strip()
-    return text, st
-
-
-def frozen_streams(b, text: str, delta, g: float) -> tuple:
-    """(fu, f0): the frozen cortex's (logits, state) after the turn's read from the birth state with / without the draft
-    delta at gain g (the read Brain._say makes: "User: <text>\\n\\n" + the speaking frame)."""
-    prompt = f"User: {text.strip()}\n\n{b._asst}"
-    raw = b.raw_cortex
-    f0 = raw.read(prompt, b.base)
-    fu = raw.read(prompt, raw.add_delta(b.base, delta, g)) if delta is not None else (f0[0].clone(),
-                                                                                       copy.deepcopy(f0[1]))
-    return fu, f0
-
-
-class _Blend:
-    """Replaces Brain.cortex.speak for one turn by blend_speak (instance attribute; removed on exit). Every call (the
-    reply and any reply-monitor re-speak) restarts the frozen streams from their post-read state."""
-
-    def __init__(self, b, fu, f0, lam):
-        self.b, self.fu, self.f0, self.lam, self.stats = b, fu, f0, lam, {}
-
-    def speak(self, logits, state, **kw):
-        return blend_speak(self.b.cortex, self.b.raw_cortex, logits, state, self.fu, self.f0, self.lam,
-                           stats=self.stats, **kw)
-
-    def __enter__(self):
-        self.b.cortex.speak = self.speak
-        return self
-
-    def __exit__(self, *exc):
-        self.b.cortex.__dict__.pop("speak", None)
-        return False
-
-    @property
-    def calls(self) -> int:
-        return len(self.stats.get("calls", []))
+# One implementation, shared with the live switch Brain(inner_recollection={"mode": "blend"}): brain/blend.py.
+contrast, blend_speak, frozen_streams, _Blend = BL.contrast, BL.blend_speak, BL.frozen_streams, BL.Blend
 
 
 def flip_summary(calls: list) -> dict:

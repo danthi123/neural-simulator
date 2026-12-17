@@ -5,7 +5,8 @@ python -m brain.eval.weekly [--out brain/eval/transcripts/<date>.md] [--device c
     (on the GPU: bash tools/brain_gpu.sh weekly --model 1.5b --shared-sleep)
 With --reply-hold, every night's Brain.last_reply_hold_record is written to <out>.reply_hold.json (a list, one entry per
 night, with the arm); with the switch off no such file is written and the transcript is unchanged.
-With --inner-recollection G (or a JSON object), every Brain of the run has Brain(inner_recollection=...) on; each turn's
+With --inner-recollection G (or a JSON object, e.g. the B*-gated blend '{"mode": "blend", "lam": 1.0, "gain": 0.5,
+"gate": "bstar"}'), every Brain of the run has Brain(inner_recollection=...) on; each turn's
 line also shows the silent draft, and <out>.ir.json keeps the per-turn records (switch off: neither).
 """
 from __future__ import annotations
@@ -72,7 +73,11 @@ def _session(b: Brain, turns: list, lines: list, tag: str | None = None):
         if "inner_recollection" in info:   # --inner-recollection only: the silent pass-1 draft (switch off: unchanged)
             ir = info["inner_recollection"]
             IR.setdefault(tag, []).append({"you": t, "reply": reply, **ir})
-            rec += f" _[draft: {ir['draft']}; g {ir['gain']}{'' if ir['applied'] else ', not applied'}]_"
+            if ir.get("mode") == "blend":   # blend mode: B*, and on a fired turn the draft and the flips
+                from brain.blend import note
+                rec += note(ir)
+            else:
+                rec += f" _[draft: {ir['draft']}; g {ir['gain']}{'' if ir['applied'] else ', not applied'}]_"
         lines.append(f"- **you:** {t}\n  **brain:** {reply}{mark}{rec}")
     b.save()
 
@@ -185,9 +190,10 @@ def main(argv=None, cortex: Cortex | None = None):
                          "gains that shuf permutes)")
     ap.add_argument("--inner-recollection", default=None,
                     help="switch (default OFF): Brain(inner_recollection=...), a gain (e.g. 1.0) or a JSON object "
-                         "'{\"gain\": 1.0, \"speaker\": \"fresh\"}'; every Brain of the run (both arms, the carried "
-                         "conversation). The transcript shows each turn's draft and <out>.ir.json keeps the records. "
-                         "Unset = byte-identical")
+                         "'{\"gain\": 1.0, \"speaker\": \"fresh\"}', or the B*-gated blend mode "
+                         "'{\"mode\": \"blend\", \"lam\": 1.0, \"gain\": 0.5, \"gate\": \"bstar\"}'; every Brain of the "
+                         "run (both arms, the carried conversation). The transcript shows each turn's draft (blend: B* "
+                         "rho, fired, draft, flips) and <out>.ir.json keeps the records. Unset = byte-identical")
     a = ap.parse_args(argv)
     SEED.clear()
     NIGHTS.clear()

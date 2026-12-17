@@ -581,7 +581,11 @@ def _row_md(r: dict) -> str:
     tag = f"[{r['kind']}{'/' + r['wall'] if r.get('wall') else ''}] " if "pos" in r else ""
     if r.get("inner_recollection"):   # switch on only: the silent draft pass 2 spoke from (switch off: line unchanged)
         ir = r["inner_recollection"]
-        rec += f" _[draft: {ir['draft']}; g {ir['gain']}{'' if ir['applied'] else ', not applied'}]_"
+        if ir.get("mode") == "blend":   # blend mode: B*, and on a fired turn the draft and the flips
+            from brain.blend import note
+            rec += note(ir)
+        else:
+            rec += f" _[draft: {ir['draft']}; g {ir['gain']}{'' if ir['applied'] else ', not applied'}]_"
     return f"- {tag}**you:** {r['you']}\n  **brain:** {r['brain']}{_tags(r)}{rec}"
 
 
