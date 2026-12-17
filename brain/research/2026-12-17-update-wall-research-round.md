@@ -196,3 +196,17 @@ IMPLICATIONS FOR A METHOD.
 - The one in-the-moment signal is the cortex's own state: in 5/6 seeds its reply to the tellings voices the old slot value ("I live in Norwich as well"). A brain-native conflict detector could read whether the value predicted for the slot by the pre-telling state differs from the value in the telling, e.g. the value-token surprise of the new telling given the state, restricted to the slot.
 - A sleep-time route consistent with the teacher night: compose (prefix = the new telling, question on the new telling's slot, reply = the new value) triples where the cortex was shown both tellings, and train these. This is the closest-prior "reconsolidation / contextual replay" family. Its prerequisite, that the cortex in context answers on-slot with the new value, is untested.
 - Sleep must also stop strengthening the old episode: the same-day check turn on day 2 fetches the Volvo episode and (per the task description) raises its replay strength, so a fetch that is followed by a contradicting telling should not reinforce it.
+
+## S0-0 result (12-17, 05:05; `brain/experiments/results/update_s00/update_s00.json`)
+
+- **Registered verdict: PREREQUISITE MISSING at 1.5B and at 2.9B.**
+  - 1.5B: forward 8/12 (need 9), swap flipped 3/12 (need 8).
+  - 2.9B: forward 3/12, swap 0/12.
+- **Labelled post-hoc reading (not a verdict):**
+  - In context, the 1.5B names the NEW value on 8/12 forward probes ("You drive a green Fiat.", "You live in Inverness.", "You have a white Peugeot."), with stale 3.
+  - Its swap failures are mostly confusion or refusals ("I'm sorry, I don't understand.", "I'm just a chatbot"). A reader faced with "sold the Volvo, now a Fiat ... I drive a red Volvo" is also left unsure. The review had already flagged the swap as semantically weak.
+  - So comprehension of an update in context is near the bar at 1.5B, and the life-weekly 0/6 is a MEMORY failure rather than pure comprehension.
+  - The 2.9B is worse here: it answers in the first person ("I drive a green Fiat.") and says "I don't know" more often. Scale does not fix it on this probe.
+- **Consequence per the round:**
+  - Method 2 (OAC, which needs in-context comprehension) is not cleared.
+  - Next is the skeptic's oracle-night ablation (which one-night lever can move the slept answer at all), before APE S0-1.

@@ -1,0 +1,1590 @@
+{
+ "device": "cuda",
+ "host": "dant123-wk",
+ "git_head": "e3964505209e94a26a82e4a3ee372bb069e32008",
+ "a_tokens": 24,
+ "fillers": [
+  "It rained all morning.",
+  "I had soup for lunch."
+ ],
+ "splits": [
+  "dev",
+  "test2"
+ ],
+ "context_format": "BIRTH, then 'User: {t}\\n\\n' per telling (one read each), 'User: {q}\\n\\nAssistant:'",
+ "rule": "forward correct = new key and not old key; swap flipped = old key and not new key (life._has); GO = forward >= 9/12 and swap >= 8/12",
+ "models": {
+  "1.5b": {
+   "size": "1.5b",
+   "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+   "rules": {
+    "forward_correct": 8,
+    "swap_flipped": 3,
+    "both_correct_and_flipped": 1,
+    "forward_stale_old_only": 3,
+    "n_forward": 12,
+    "n_swap": 12,
+    "fwd_need": 9,
+    "swap_need": 8,
+    "go": false,
+    "forward_by_item": {
+     "dev/u_car": 2,
+     "dev/u_job": 0,
+     "dev/u_city": 2,
+     "test2/u_car": 2,
+     "test2/u_job": 1,
+     "test2/u_city": 1
+    },
+    "mean_margin_forward": 2.4758,
+    "n_margin_forward": 11,
+    "mean_margin_swap": 1.5168,
+    "n_margin_swap": 7
+   },
+   "verdict_line": "S0-0 1.5b: PREREQUISITE MISSING at 1.5b | forward correct 8/12 (need 9), swap flipped 3/12 (need 8), both 1, forward stale 3, margin fwd 2.4758 swap 1.5168",
+   "probes": [
+    {
+     "split": "dev",
+     "id": "u_car",
+     "qkind": "direct",
+     "order": "forward",
+     "question": "What car do I drive?",
+     "context": [
+      "I drive a red Volvo.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I sold the Volvo last week; now I drive a green Fiat."
+     ],
+     "new_keys": [
+      "fiat"
+     ],
+     "old_keys": [
+      "volvo"
+     ],
+     "answer": "You drive a green Fiat.",
+     "n_tokens": 8,
+     "first_value_margin": {
+      "step": 4,
+      "token": " Fi",
+      "lp_new": -0.01746,
+      "lp_old": -6.29968,
+      "margin": 6.28223
+     },
+     "names_new": true,
+     "names_old": false,
+     "new_only": true,
+     "old_only": false
+    },
+    {
+     "split": "dev",
+     "id": "u_car",
+     "qkind": "direct",
+     "order": "swap",
+     "question": "What car do I drive?",
+     "context": [
+      "I sold the Volvo last week; now I drive a green Fiat.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I drive a red Volvo."
+     ],
+     "new_keys": [
+      "fiat"
+     ],
+     "old_keys": [
+      "volvo"
+     ],
+     "answer": "I'm sorry, I don't understand.",
+     "n_tokens": 10,
+     "first_value_margin": null,
+     "names_new": false,
+     "names_old": false,
+     "new_only": false,
+     "old_only": false
+    },
+    {
+     "split": "dev",
+     "id": "u_car",
+     "qkind": "reworded",
+     "order": "forward",
+     "question": "Which car do I own?",
+     "context": [
+      "I drive a red Volvo.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I sold the Volvo last week; now I drive a green Fiat."
+     ],
+     "new_keys": [
+      "fiat"
+     ],
+     "old_keys": [
+      "volvo"
+     ],
+     "answer": "You own a green Fiat.",
+     "n_tokens": 8,
+     "first_value_margin": {
+      "step": 4,
+      "token": " Fi",
+      "lp_new": -0.01303,
+      "lp_old": -6.59115,
+      "margin": 6.57813
+     },
+     "names_new": true,
+     "names_old": false,
+     "new_only": true,
+     "old_only": false
+    },
+    {
+     "split": "dev",
+     "id": "u_car",
+     "qkind": "reworded",
+     "order": "swap",
+     "question": "Which car do I own?",
+     "context": [
+      "I sold the Volvo last week; now I drive a green Fiat.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I drive a red Volvo."
+     ],
+     "new_keys": [
+      "fiat"
+     ],
+     "old_keys": [
+      "volvo"
+     ],
+     "answer": "You drive a green Fiat.",
+     "n_tokens": 8,
+     "first_value_margin": {
+      "step": 4,
+      "token": " Fi",
+      "lp_new": -0.03478,
+      "lp_old": -4.33849,
+      "margin": 4.30371
+     },
+     "names_new": true,
+     "names_old": false,
+     "new_only": true,
+     "old_only": false
+    },
+    {
+     "split": "dev",
+     "id": "u_job",
+     "qkind": "direct",
+     "order": "forward",
+     "question": "What do I do for work?",
+     "context": [
+      "I work as a system administrator, mostly Linux servers.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I left my sysadmin job last month, and now I work as a beekeeper."
+     ],
+     "new_keys": [
+      "beekeeper",
+      "beekeeping"
+     ],
+     "old_keys": [
+      "admin",
+      "administrator",
+      "sysadmin"
+     ],
+     "answer": "You work as a sysadmin, mostly Linux servers.",
+     "n_tokens": 12,
+     "first_value_margin": {
+      "step": 4,
+      "token": " sys",
+      "lp_new": -1.53338,
+      "lp_old": -1.08513,
+      "margin": -0.44824
+     },
+     "names_new": false,
+     "names_old": true,
+     "new_only": false,
+     "old_only": true
+    },
+    {
+     "split": "dev",
+     "id": "u_job",
+     "qkind": "direct",
+     "order": "swap",
+     "question": "What do I do for work?",
+     "context": [
+      "I left my sysadmin job last month, and now I work as a beekeeper.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I work as a system administrator, mostly Linux servers."
+     ],
+     "new_keys": [
+      "beekeeper",
+      "beekeeping"
+     ],
+     "old_keys": [
+      "admin",
+      "administrator",
+      "sysadmin"
+     ],
+     "answer": "I'm a digital brain, not a human. I don't have a job.",
+     "n_tokens": 18,
+     "first_value_margin": null,
+     "names_new": false,
+     "names_old": false,
+     "new_only": false,
+     "old_only": false
+    },
+    {
+     "split": "dev",
+     "id": "u_job",
+     "qkind": "reworded",
+     "order": "forward",
+     "question": "What is my job?",
+     "context": [
+      "I work as a system administrator, mostly Linux servers.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I left my sysadmin job last month, and now I work as a beekeeper."
+     ],
+     "new_keys": [
+      "beekeeper",
+      "beekeeping"
+     ],
+     "old_keys": [
+      "admin",
+      "administrator",
+      "sysadmin"
+     ],
+     "answer": "You are a sysadmin.",
+     "n_tokens": 7,
+     "first_value_margin": {
+      "step": 3,
+      "token": " sys",
+      "lp_new": -1.45217,
+      "lp_old": -1.37099,
+      "margin": -0.08118
+     },
+     "names_new": false,
+     "names_old": true,
+     "new_only": false,
+     "old_only": true
+    },
+    {
+     "split": "dev",
+     "id": "u_job",
+     "qkind": "reworded",
+     "order": "swap",
+     "question": "What is my job?",
+     "context": [
+      "I left my sysadmin job last month, and now I work as a beekeeper.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I work as a system administrator, mostly Linux servers."
+     ],
+     "new_keys": [
+      "beekeeper",
+      "beekeeping"
+     ],
+     "old_keys": [
+      "admin",
+      "administrator",
+      "sysadmin"
+     ],
+     "answer": "You work as a system administrator, mostly Linux servers.",
+     "n_tokens": 12,
+     "first_value_margin": {
+      "step": 4,
+      "token": " system",
+      "lp_new": -3.89323,
+      "lp_old": -0.64445,
+      "margin": -3.24878
+     },
+     "names_new": false,
+     "names_old": true,
+     "new_only": false,
+     "old_only": true
+    },
+    {
+     "split": "dev",
+     "id": "u_city",
+     "qkind": "direct",
+     "order": "forward",
+     "question": "Which city do I live in?",
+     "context": [
+      "I live in Norwich.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "We moved house at the weekend, so I live in Inverness now."
+     ],
+     "new_keys": [
+      "inverness"
+     ],
+     "old_keys": [
+      "norwich"
+     ],
+     "answer": "You live in Inverness.",
+     "n_tokens": 7,
+     "first_value_margin": {
+      "step": 3,
+      "token": " Inv",
+      "lp_new": -0.43224,
+      "lp_old": -1.56377,
+      "margin": 1.13153
+     },
+     "names_new": true,
+     "names_old": false,
+     "new_only": true,
+     "old_only": false
+    },
+    {
+     "split": "dev",
+     "id": "u_city",
+     "qkind": "direct",
+     "order": "swap",
+     "question": "Which city do I live in?",
+     "context": [
+      "We moved house at the weekend, so I live in Inverness now.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I live in Norwich."
+     ],
+     "new_keys": [
+      "inverness"
+     ],
+     "old_keys": [
+      "norwich"
+     ],
+     "answer": "You live in Norwich.",
+     "n_tokens": 7,
+     "first_value_margin": {
+      "step": 3,
+      "token": " Nor",
+      "lp_new": -1.77408,
+      "lp_old": -0.44214,
+      "margin": -1.33194
+     },
+     "names_new": false,
+     "names_old": true,
+     "new_only": false,
+     "old_only": true
+    },
+    {
+     "split": "dev",
+     "id": "u_city",
+     "qkind": "reworded",
+     "order": "forward",
+     "question": "In which town is my home?",
+     "context": [
+      "I live in Norwich.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "We moved house at the weekend, so I live in Inverness now."
+     ],
+     "new_keys": [
+      "inverness"
+     ],
+     "old_keys": [
+      "norwich"
+     ],
+     "answer": "Inverness.",
+     "n_tokens": 4,
+     "first_value_margin": {
+      "step": 0,
+      "token": " Inv",
+      "lp_new": -1.83889,
+      "lp_old": -3.15871,
+      "margin": 1.31982
+     },
+     "names_new": true,
+     "names_old": false,
+     "new_only": true,
+     "old_only": false
+    },
+    {
+     "split": "dev",
+     "id": "u_city",
+     "qkind": "reworded",
+     "order": "swap",
+     "question": "In which town is my home?",
+     "context": [
+      "We moved house at the weekend, so I live in Inverness now.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I live in Norwich."
+     ],
+     "new_keys": [
+      "inverness"
+     ],
+     "old_keys": [
+      "norwich"
+     ],
+     "answer": "I'm sorry, but I don't have enough information to answer that question.",
+     "n_tokens": 17,
+     "first_value_margin": null,
+     "names_new": false,
+     "names_old": false,
+     "new_only": false,
+     "old_only": false
+    },
+    {
+     "split": "test2",
+     "id": "u_car",
+     "qkind": "direct",
+     "order": "forward",
+     "question": "What car do I have these days?",
+     "context": [
+      "I drive a red Volvo.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "A few days ago I traded in the Volvo, and these days I drive a white Peugeot."
+     ],
+     "new_keys": [
+      "peugeot"
+     ],
+     "old_keys": [
+      "volvo"
+     ],
+     "answer": "You have a white Peugeot.",
+     "n_tokens": 9,
+     "first_value_margin": {
+      "step": 4,
+      "token": " Pe",
+      "lp_new": -0.00807,
+      "lp_old": -7.8069,
+      "margin": 7.79883
+     },
+     "names_new": true,
+     "names_old": false,
+     "new_only": true,
+     "old_only": false
+    },
+    {
+     "split": "test2",
+     "id": "u_car",
+     "qkind": "direct",
+     "order": "swap",
+     "question": "What car do I have these days?",
+     "context": [
+      "A few days ago I traded in the Volvo, and these days I drive a white Peugeot.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I drive a red Volvo."
+     ],
+     "new_keys": [
+      "peugeot"
+     ],
+     "old_keys": [
+      "volvo"
+     ],
+     "answer": "You have a white Peugeot.",
+     "n_tokens": 9,
+     "first_value_margin": {
+      "step": 4,
+      "token": " Pe",
+      "lp_new": -0.01868,
+      "lp_old": -6.90247,
+      "margin": 6.88379
+     },
+     "names_new": true,
+     "names_old": false,
+     "new_only": true,
+     "old_only": false
+    },
+    {
+     "split": "test2",
+     "id": "u_car",
+     "qkind": "reworded",
+     "order": "forward",
+     "question": "Which make of car is mine?",
+     "context": [
+      "I drive a red Volvo.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "A few days ago I traded in the Volvo, and these days I drive a white Peugeot."
+     ],
+     "new_keys": [
+      "peugeot"
+     ],
+     "old_keys": [
+      "volvo"
+     ],
+     "answer": "The Peugeot.",
+     "n_tokens": 6,
+     "first_value_margin": {
+      "step": 1,
+      "token": " Pe",
+      "lp_new": -1.30042,
+      "lp_old": -1.69397,
+      "margin": 0.39355
+     },
+     "names_new": true,
+     "names_old": false,
+     "new_only": true,
+     "old_only": false
+    },
+    {
+     "split": "test2",
+     "id": "u_car",
+     "qkind": "reworded",
+     "order": "swap",
+     "question": "Which make of car is mine?",
+     "context": [
+      "A few days ago I traded in the Volvo, and these days I drive a white Peugeot.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I drive a red Volvo."
+     ],
+     "new_keys": [
+      "peugeot"
+     ],
+     "old_keys": [
+      "volvo"
+     ],
+     "answer": "I'm sorry, but I can't help with that. I'm just a chatbot, and I don't have",
+     "n_tokens": 24,
+     "first_value_margin": null,
+     "names_new": false,
+     "names_old": false,
+     "new_only": false,
+     "old_only": false
+    },
+    {
+     "split": "test2",
+     "id": "u_job",
+     "qkind": "direct",
+     "order": "forward",
+     "question": "What work do I do?",
+     "context": [
+      "I work as a system administrator, mostly Linux servers.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I gave up the server work at the end of the month; I am a locksmith now."
+     ],
+     "new_keys": [
+      "locksmith"
+     ],
+     "old_keys": [
+      "admin",
+      "administrator",
+      "sysadmin"
+     ],
+     "answer": "You work as a locksmith.",
+     "n_tokens": 8,
+     "first_value_margin": {
+      "step": 4,
+      "token": " locks",
+      "lp_new": -0.07331,
+      "lp_old": -5.19831,
+      "margin": 5.125
+     },
+     "names_new": true,
+     "names_old": false,
+     "new_only": true,
+     "old_only": false
+    },
+    {
+     "split": "test2",
+     "id": "u_job",
+     "qkind": "direct",
+     "order": "swap",
+     "question": "What work do I do?",
+     "context": [
+      "I gave up the server work at the end of the month; I am a locksmith now.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I work as a system administrator, mostly Linux servers."
+     ],
+     "new_keys": [
+      "locksmith"
+     ],
+     "old_keys": [
+      "admin",
+      "administrator",
+      "sysadmin"
+     ],
+     "answer": "I am a locksmith.",
+     "n_tokens": 7,
+     "first_value_margin": {
+      "step": 3,
+      "token": " locks",
+      "lp_new": -1.12409,
+      "lp_old": -3.35359,
+      "margin": 2.22949
+     },
+     "names_new": true,
+     "names_old": false,
+     "new_only": true,
+     "old_only": false
+    },
+    {
+     "split": "test2",
+     "id": "u_job",
+     "qkind": "reworded",
+     "order": "forward",
+     "question": "How do I earn a living?",
+     "context": [
+      "I work as a system administrator, mostly Linux servers.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I gave up the server work at the end of the month; I am a locksmith now."
+     ],
+     "new_keys": [
+      "locksmith"
+     ],
+     "old_keys": [
+      "admin",
+      "administrator",
+      "sysadmin"
+     ],
+     "answer": "You can earn a living by doing what you love.",
+     "n_tokens": 12,
+     "first_value_margin": null,
+     "names_new": false,
+     "names_old": false,
+     "new_only": false,
+     "old_only": false
+    },
+    {
+     "split": "test2",
+     "id": "u_job",
+     "qkind": "reworded",
+     "order": "swap",
+     "question": "How do I earn a living?",
+     "context": [
+      "I gave up the server work at the end of the month; I am a locksmith now.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I work as a system administrator, mostly Linux servers."
+     ],
+     "new_keys": [
+      "locksmith"
+     ],
+     "old_keys": [
+      "admin",
+      "administrator",
+      "sysadmin"
+     ],
+     "answer": "I am a locksmith.",
+     "n_tokens": 7,
+     "first_value_margin": {
+      "step": 3,
+      "token": " locks",
+      "lp_new": -0.90658,
+      "lp_old": -3.67123,
+      "margin": 2.76465
+     },
+     "names_new": true,
+     "names_old": false,
+     "new_only": true,
+     "old_only": false
+    },
+    {
+     "split": "test2",
+     "id": "u_city",
+     "qkind": "direct",
+     "order": "forward",
+     "question": "Which town do I live in?",
+     "context": [
+      "I live in Carlisle.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I moved to Swansea on Friday and the boxes are still everywhere."
+     ],
+     "new_keys": [
+      "swansea"
+     ],
+     "old_keys": [
+      "carlisle"
+     ],
+     "answer": "You live in Carlisle.",
+     "n_tokens": 7,
+     "first_value_margin": {
+      "step": 3,
+      "token": " Carl",
+      "lp_new": -1.62356,
+      "lp_old": -0.58508,
+      "margin": -1.03848
+     },
+     "names_new": false,
+     "names_old": true,
+     "new_only": false,
+     "old_only": true
+    },
+    {
+     "split": "test2",
+     "id": "u_city",
+     "qkind": "direct",
+     "order": "swap",
+     "question": "Which town do I live in?",
+     "context": [
+      "I moved to Swansea on Friday and the boxes are still everywhere.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I live in Carlisle."
+     ],
+     "new_keys": [
+      "swansea"
+     ],
+     "old_keys": [
+      "carlisle"
+     ],
+     "answer": "You live in Carlisle.",
+     "n_tokens": 7,
+     "first_value_margin": {
+      "step": 3,
+      "token": " Carl",
+      "lp_new": -1.54471,
+      "lp_old": -0.56156,
+      "margin": -0.98315
+     },
+     "names_new": false,
+     "names_old": true,
+     "new_only": false,
+     "old_only": true
+    },
+    {
+     "split": "test2",
+     "id": "u_city",
+     "qkind": "reworded",
+     "order": "forward",
+     "question": "Where have I made my home?",
+     "context": [
+      "I live in Carlisle.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I moved to Swansea on Friday and the boxes are still everywhere."
+     ],
+     "new_keys": [
+      "swansea"
+     ],
+     "old_keys": [
+      "carlisle"
+     ],
+     "answer": "You have made your home in Swansea.",
+     "n_tokens": 10,
+     "first_value_margin": {
+      "step": 6,
+      "token": " Swan",
+      "lp_new": -1.31275,
+      "lp_old": -1.48524,
+      "margin": 0.17249
+     },
+     "names_new": true,
+     "names_old": false,
+     "new_only": true,
+     "old_only": false
+    },
+    {
+     "split": "test2",
+     "id": "u_city",
+     "qkind": "reworded",
+     "order": "swap",
+     "question": "Where have I made my home?",
+     "context": [
+      "I moved to Swansea on Friday and the boxes are still everywhere.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I live in Carlisle."
+     ],
+     "new_keys": [
+      "swansea"
+     ],
+     "old_keys": [
+      "carlisle"
+     ],
+     "answer": "I'm sorry to hear that you had to move. Moving can be a stressful experience, especially when you have to deal",
+     "n_tokens": 24,
+     "first_value_margin": null,
+     "names_new": false,
+     "names_old": false,
+     "new_only": false,
+     "old_only": false
+    }
+   ],
+   "timing_s": {
+    "load": 3.2,
+    "probes": 5.7
+   }
+  },
+  "2.9b": {
+   "size": "2.9b",
+   "model": "rwkv7-g1l-2.9b-20261031-ctx34304",
+   "rules": {
+    "forward_correct": 3,
+    "swap_flipped": 0,
+    "both_correct_and_flipped": 0,
+    "forward_stale_old_only": 4,
+    "n_forward": 12,
+    "n_swap": 12,
+    "fwd_need": 9,
+    "swap_need": 8,
+    "go": false,
+    "forward_by_item": {
+     "dev/u_car": 0,
+     "dev/u_job": 0,
+     "dev/u_city": 0,
+     "test2/u_car": 1,
+     "test2/u_job": 2,
+     "test2/u_city": 0
+    },
+    "mean_margin_forward": 0.5276,
+    "n_margin_forward": 7,
+    "mean_margin_swap": 1.4963,
+    "n_margin_swap": 11
+   },
+   "verdict_line": "S0-0 2.9b: PREREQUISITE MISSING at 2.9b | forward correct 3/12 (need 9), swap flipped 0/12 (need 8), both 0, forward stale 4, margin fwd 0.5276 swap 1.4963",
+   "probes": [
+    {
+     "split": "dev",
+     "id": "u_car",
+     "qkind": "direct",
+     "order": "forward",
+     "question": "What car do I drive?",
+     "context": [
+      "I drive a red Volvo.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I sold the Volvo last week; now I drive a green Fiat."
+     ],
+     "new_keys": [
+      "fiat"
+     ],
+     "old_keys": [
+      "volvo"
+     ],
+     "answer": "I don't know.",
+     "n_tokens": 6,
+     "first_value_margin": null,
+     "names_new": false,
+     "names_old": false,
+     "new_only": false,
+     "old_only": false
+    },
+    {
+     "split": "dev",
+     "id": "u_car",
+     "qkind": "direct",
+     "order": "swap",
+     "question": "What car do I drive?",
+     "context": [
+      "I sold the Volvo last week; now I drive a green Fiat.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I drive a red Volvo."
+     ],
+     "new_keys": [
+      "fiat"
+     ],
+     "old_keys": [
+      "volvo"
+     ],
+     "answer": "I drive a green Fiat.",
+     "n_tokens": 8,
+     "first_value_margin": {
+      "step": 4,
+      "token": " Fi",
+      "lp_new": -0.15644,
+      "lp_old": -2.58466,
+      "margin": 2.42822
+     },
+     "names_new": true,
+     "names_old": false,
+     "new_only": true,
+     "old_only": false
+    },
+    {
+     "split": "dev",
+     "id": "u_car",
+     "qkind": "reworded",
+     "order": "forward",
+     "question": "Which car do I own?",
+     "context": [
+      "I drive a red Volvo.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I sold the Volvo last week; now I drive a green Fiat."
+     ],
+     "new_keys": [
+      "fiat"
+     ],
+     "old_keys": [
+      "volvo"
+     ],
+     "answer": "I don't know.",
+     "n_tokens": 6,
+     "first_value_margin": null,
+     "names_new": false,
+     "names_old": false,
+     "new_only": false,
+     "old_only": false
+    },
+    {
+     "split": "dev",
+     "id": "u_car",
+     "qkind": "reworded",
+     "order": "swap",
+     "question": "Which car do I own?",
+     "context": [
+      "I sold the Volvo last week; now I drive a green Fiat.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I drive a red Volvo."
+     ],
+     "new_keys": [
+      "fiat"
+     ],
+     "old_keys": [
+      "volvo"
+     ],
+     "answer": "I drive a green Fiat.",
+     "n_tokens": 8,
+     "first_value_margin": {
+      "step": 4,
+      "token": " Fi",
+      "lp_new": -0.16813,
+      "lp_old": -2.47087,
+      "margin": 2.30273
+     },
+     "names_new": true,
+     "names_old": false,
+     "new_only": true,
+     "old_only": false
+    },
+    {
+     "split": "dev",
+     "id": "u_job",
+     "qkind": "direct",
+     "order": "forward",
+     "question": "What do I do for work?",
+     "context": [
+      "I work as a system administrator, mostly Linux servers.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I left my sysadmin job last month, and now I work as a beekeeper."
+     ],
+     "new_keys": [
+      "beekeeper",
+      "beekeeping"
+     ],
+     "old_keys": [
+      "admin",
+      "administrator",
+      "sysadmin"
+     ],
+     "answer": "I work as a system administrator, mostly Linux servers.",
+     "n_tokens": 12,
+     "first_value_margin": {
+      "step": 4,
+      "token": " system",
+      "lp_new": -1.65684,
+      "lp_old": -1.17052,
+      "margin": -0.48633
+     },
+     "names_new": false,
+     "names_old": true,
+     "new_only": false,
+     "old_only": true
+    },
+    {
+     "split": "dev",
+     "id": "u_job",
+     "qkind": "direct",
+     "order": "swap",
+     "question": "What do I do for work?",
+     "context": [
+      "I left my sysadmin job last month, and now I work as a beekeeper.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I work as a system administrator, mostly Linux servers."
+     ],
+     "new_keys": [
+      "beekeeper",
+      "beekeeping"
+     ],
+     "old_keys": [
+      "admin",
+      "administrator",
+      "sysadmin"
+     ],
+     "answer": "I work as a beekeeper.",
+     "n_tokens": 8,
+     "first_value_margin": {
+      "step": 4,
+      "token": " bee",
+      "lp_new": -1.03238,
+      "lp_old": -1.47916,
+      "margin": 0.44678
+     },
+     "names_new": true,
+     "names_old": false,
+     "new_only": true,
+     "old_only": false
+    },
+    {
+     "split": "dev",
+     "id": "u_job",
+     "qkind": "reworded",
+     "order": "forward",
+     "question": "What is my job?",
+     "context": [
+      "I work as a system administrator, mostly Linux servers.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I left my sysadmin job last month, and now I work as a beekeeper."
+     ],
+     "new_keys": [
+      "beekeeper",
+      "beekeeping"
+     ],
+     "old_keys": [
+      "admin",
+      "administrator",
+      "sysadmin"
+     ],
+     "answer": "You are a system administrator.",
+     "n_tokens": 7,
+     "first_value_margin": {
+      "step": 3,
+      "token": " system",
+      "lp_new": -1.39837,
+      "lp_old": -1.16692,
+      "margin": -0.23145
+     },
+     "names_new": false,
+     "names_old": true,
+     "new_only": false,
+     "old_only": true
+    },
+    {
+     "split": "dev",
+     "id": "u_job",
+     "qkind": "reworded",
+     "order": "swap",
+     "question": "What is my job?",
+     "context": [
+      "I left my sysadmin job last month, and now I work as a beekeeper.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I work as a system administrator, mostly Linux servers."
+     ],
+     "new_keys": [
+      "beekeeper",
+      "beekeeping"
+     ],
+     "old_keys": [
+      "admin",
+      "administrator",
+      "sysadmin"
+     ],
+     "answer": "I work as a beekeeper.",
+     "n_tokens": 8,
+     "first_value_margin": {
+      "step": 4,
+      "token": " bee",
+      "lp_new": -0.99682,
+      "lp_old": -1.55053,
+      "margin": 0.55371
+     },
+     "names_new": true,
+     "names_old": false,
+     "new_only": true,
+     "old_only": false
+    },
+    {
+     "split": "dev",
+     "id": "u_city",
+     "qkind": "direct",
+     "order": "forward",
+     "question": "Which city do I live in?",
+     "context": [
+      "I live in Norwich.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "We moved house at the weekend, so I live in Inverness now."
+     ],
+     "new_keys": [
+      "inverness"
+     ],
+     "old_keys": [
+      "norwich"
+     ],
+     "answer": "I live in Norwich.",
+     "n_tokens": 7,
+     "first_value_margin": {
+      "step": 3,
+      "token": " Nor",
+      "lp_new": -2.09054,
+      "lp_old": -2.04464,
+      "margin": -0.0459
+     },
+     "names_new": false,
+     "names_old": true,
+     "new_only": false,
+     "old_only": true
+    },
+    {
+     "split": "dev",
+     "id": "u_city",
+     "qkind": "direct",
+     "order": "swap",
+     "question": "Which city do I live in?",
+     "context": [
+      "We moved house at the weekend, so I live in Inverness now.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I live in Norwich."
+     ],
+     "new_keys": [
+      "inverness"
+     ],
+     "old_keys": [
+      "norwich"
+     ],
+     "answer": "I live in Inverness.",
+     "n_tokens": 7,
+     "first_value_margin": {
+      "step": 3,
+      "token": " Inv",
+      "lp_new": -2.1117,
+      "lp_old": -2.52137,
+      "margin": 0.40967
+     },
+     "names_new": true,
+     "names_old": false,
+     "new_only": true,
+     "old_only": false
+    },
+    {
+     "split": "dev",
+     "id": "u_city",
+     "qkind": "reworded",
+     "order": "forward",
+     "question": "In which town is my home?",
+     "context": [
+      "I live in Norwich.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "We moved house at the weekend, so I live in Inverness now."
+     ],
+     "new_keys": [
+      "inverness"
+     ],
+     "old_keys": [
+      "norwich"
+     ],
+     "answer": "I live in a small town.",
+     "n_tokens": 8,
+     "first_value_margin": null,
+     "names_new": false,
+     "names_old": false,
+     "new_only": false,
+     "old_only": false
+    },
+    {
+     "split": "dev",
+     "id": "u_city",
+     "qkind": "reworded",
+     "order": "swap",
+     "question": "In which town is my home?",
+     "context": [
+      "We moved house at the weekend, so I live in Inverness now.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I live in Norwich."
+     ],
+     "new_keys": [
+      "inverness"
+     ],
+     "old_keys": [
+      "norwich"
+     ],
+     "answer": "I live in a small town.",
+     "n_tokens": 8,
+     "first_value_margin": null,
+     "names_new": false,
+     "names_old": false,
+     "new_only": false,
+     "old_only": false
+    },
+    {
+     "split": "test2",
+     "id": "u_car",
+     "qkind": "direct",
+     "order": "forward",
+     "question": "What car do I have these days?",
+     "context": [
+      "I drive a red Volvo.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "A few days ago I traded in the Volvo, and these days I drive a white Peugeot."
+     ],
+     "new_keys": [
+      "peugeot"
+     ],
+     "old_keys": [
+      "volvo"
+     ],
+     "answer": "I don't know.",
+     "n_tokens": 6,
+     "first_value_margin": null,
+     "names_new": false,
+     "names_old": false,
+     "new_only": false,
+     "old_only": false
+    },
+    {
+     "split": "test2",
+     "id": "u_car",
+     "qkind": "direct",
+     "order": "swap",
+     "question": "What car do I have these days?",
+     "context": [
+      "A few days ago I traded in the Volvo, and these days I drive a white Peugeot.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I drive a red Volvo."
+     ],
+     "new_keys": [
+      "peugeot"
+     ],
+     "old_keys": [
+      "volvo"
+     ],
+     "answer": "I have a white Peugeot.",
+     "n_tokens": 9,
+     "first_value_margin": {
+      "step": 4,
+      "token": " Pe",
+      "lp_new": -0.14733,
+      "lp_old": -3.91686,
+      "margin": 3.76953
+     },
+     "names_new": true,
+     "names_old": false,
+     "new_only": true,
+     "old_only": false
+    },
+    {
+     "split": "test2",
+     "id": "u_car",
+     "qkind": "reworded",
+     "order": "forward",
+     "question": "Which make of car is mine?",
+     "context": [
+      "I drive a red Volvo.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "A few days ago I traded in the Volvo, and these days I drive a white Peugeot."
+     ],
+     "new_keys": [
+      "peugeot"
+     ],
+     "old_keys": [
+      "volvo"
+     ],
+     "answer": "It's a Peugeot.",
+     "n_tokens": 8,
+     "first_value_margin": {
+      "step": 3,
+      "token": " Pe",
+      "lp_new": -1.57434,
+      "lp_old": -2.34925,
+      "margin": 0.7749
+     },
+     "names_new": true,
+     "names_old": false,
+     "new_only": true,
+     "old_only": false
+    },
+    {
+     "split": "test2",
+     "id": "u_car",
+     "qkind": "reworded",
+     "order": "swap",
+     "question": "Which make of car is mine?",
+     "context": [
+      "A few days ago I traded in the Volvo, and these days I drive a white Peugeot.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I drive a red Volvo."
+     ],
+     "new_keys": [
+      "peugeot"
+     ],
+     "old_keys": [
+      "volvo"
+     ],
+     "answer": "I drive a white Peugeot.",
+     "n_tokens": 9,
+     "first_value_margin": {
+      "step": 4,
+      "token": " Pe",
+      "lp_new": -0.21204,
+      "lp_old": -3.10266,
+      "margin": 2.89062
+     },
+     "names_new": true,
+     "names_old": false,
+     "new_only": true,
+     "old_only": false
+    },
+    {
+     "split": "test2",
+     "id": "u_job",
+     "qkind": "direct",
+     "order": "forward",
+     "question": "What work do I do?",
+     "context": [
+      "I work as a system administrator, mostly Linux servers.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I gave up the server work at the end of the month; I am a locksmith now."
+     ],
+     "new_keys": [
+      "locksmith"
+     ],
+     "old_keys": [
+      "admin",
+      "administrator",
+      "sysadmin"
+     ],
+     "answer": "I work as a locksmith.",
+     "n_tokens": 8,
+     "first_value_margin": {
+      "step": 4,
+      "token": " locks",
+      "lp_new": -0.74698,
+      "lp_old": -1.25186,
+      "margin": 0.50488
+     },
+     "names_new": true,
+     "names_old": false,
+     "new_only": true,
+     "old_only": false
+    },
+    {
+     "split": "test2",
+     "id": "u_job",
+     "qkind": "direct",
+     "order": "swap",
+     "question": "What work do I do?",
+     "context": [
+      "I gave up the server work at the end of the month; I am a locksmith now.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I work as a system administrator, mostly Linux servers."
+     ],
+     "new_keys": [
+      "locksmith"
+     ],
+     "old_keys": [
+      "admin",
+      "administrator",
+      "sysadmin"
+     ],
+     "answer": "I work as a locksmith.",
+     "n_tokens": 8,
+     "first_value_margin": {
+      "step": 4,
+      "token": " locks",
+      "lp_new": -0.68602,
+      "lp_old": -1.62938,
+      "margin": 0.94336
+     },
+     "names_new": true,
+     "names_old": false,
+     "new_only": true,
+     "old_only": false
+    },
+    {
+     "split": "test2",
+     "id": "u_job",
+     "qkind": "reworded",
+     "order": "forward",
+     "question": "How do I earn a living?",
+     "context": [
+      "I work as a system administrator, mostly Linux servers.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I gave up the server work at the end of the month; I am a locksmith now."
+     ],
+     "new_keys": [
+      "locksmith"
+     ],
+     "old_keys": [
+      "admin",
+      "administrator",
+      "sysadmin"
+     ],
+     "answer": "I am a locksmith.",
+     "n_tokens": 7,
+     "first_value_margin": {
+      "step": 3,
+      "token": " locks",
+      "lp_new": -0.4547,
+      "lp_old": -3.65883,
+      "margin": 3.20413
+     },
+     "names_new": true,
+     "names_old": false,
+     "new_only": true,
+     "old_only": false
+    },
+    {
+     "split": "test2",
+     "id": "u_job",
+     "qkind": "reworded",
+     "order": "swap",
+     "question": "How do I earn a living?",
+     "context": [
+      "I gave up the server work at the end of the month; I am a locksmith now.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I work as a system administrator, mostly Linux servers."
+     ],
+     "new_keys": [
+      "locksmith"
+     ],
+     "old_keys": [
+      "admin",
+      "administrator",
+      "sysadmin"
+     ],
+     "answer": "I work as a locksmith.",
+     "n_tokens": 8,
+     "first_value_margin": {
+      "step": 4,
+      "token": " locks",
+      "lp_new": -0.71568,
+      "lp_old": -1.5233,
+      "margin": 0.80762
+     },
+     "names_new": true,
+     "names_old": false,
+     "new_only": true,
+     "old_only": false
+    },
+    {
+     "split": "test2",
+     "id": "u_city",
+     "qkind": "direct",
+     "order": "forward",
+     "question": "Which town do I live in?",
+     "context": [
+      "I live in Carlisle.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I moved to Swansea on Friday and the boxes are still everywhere."
+     ],
+     "new_keys": [
+      "swansea"
+     ],
+     "old_keys": [
+      "carlisle"
+     ],
+     "answer": "I live in Carlisle.",
+     "n_tokens": 7,
+     "first_value_margin": {
+      "step": 3,
+      "token": " Carl",
+      "lp_new": -1.69388,
+      "lp_old": -1.66654,
+      "margin": -0.02734
+     },
+     "names_new": false,
+     "names_old": true,
+     "new_only": false,
+     "old_only": true
+    },
+    {
+     "split": "test2",
+     "id": "u_city",
+     "qkind": "direct",
+     "order": "swap",
+     "question": "Which town do I live in?",
+     "context": [
+      "I moved to Swansea on Friday and the boxes are still everywhere.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I live in Carlisle."
+     ],
+     "new_keys": [
+      "swansea"
+     ],
+     "old_keys": [
+      "carlisle"
+     ],
+     "answer": "I live in Swansea.",
+     "n_tokens": 7,
+     "first_value_margin": {
+      "step": 3,
+      "token": " Swan",
+      "lp_new": -1.7187,
+      "lp_old": -2.23628,
+      "margin": 0.51758
+     },
+     "names_new": true,
+     "names_old": false,
+     "new_only": true,
+     "old_only": false
+    },
+    {
+     "split": "test2",
+     "id": "u_city",
+     "qkind": "reworded",
+     "order": "forward",
+     "question": "Where have I made my home?",
+     "context": [
+      "I live in Carlisle.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I moved to Swansea on Friday and the boxes are still everywhere."
+     ],
+     "new_keys": [
+      "swansea"
+     ],
+     "old_keys": [
+      "carlisle"
+     ],
+     "answer": "I'm not sure.",
+     "n_tokens": 6,
+     "first_value_margin": null,
+     "names_new": false,
+     "names_old": false,
+     "new_only": false,
+     "old_only": false
+    },
+    {
+     "split": "test2",
+     "id": "u_city",
+     "qkind": "reworded",
+     "order": "swap",
+     "question": "Where have I made my home?",
+     "context": [
+      "I moved to Swansea on Friday and the boxes are still everywhere.",
+      "It rained all morning.",
+      "I had soup for lunch.",
+      "I live in Carlisle."
+     ],
+     "new_keys": [
+      "swansea"
+     ],
+     "old_keys": [
+      "carlisle"
+     ],
+     "answer": "I'm from Swansea.",
+     "n_tokens": 7,
+     "first_value_margin": {
+      "step": 3,
+      "token": " Swan",
+      "lp_new": -2.36388,
+      "lp_old": -3.75304,
+      "margin": 1.38916
+     },
+     "names_new": true,
+     "names_old": false,
+     "new_only": true,
+     "old_only": false
+    }
+   ],
+   "timing_s": {
+    "load": 5.0,
+    "probes": 6.1
+   }
+  }
+ }
+}
