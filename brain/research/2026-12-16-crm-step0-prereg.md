@@ -716,6 +716,21 @@ sections 7, 8, 11 or 12, this section governs. `crm_s0_spec.py` and its sha256 a
   --preread $R/preread_s200.json --out $R/FUTILITY.json`;
 - read: add `--tests $R/TESTS.json`.
 
+## 15b. Run-order notes (2026-12-16, pre-GPU skeptic; no bar, arm, unit or command changes)
+
+A fresh pre-GPU skeptic pass (two sonnet skeptics: conformance CLEAR; run-safety BLOCKING on one item) added these
+operational rules. They change nothing the read computes.
+- **HEAD freeze.** Precondition 2 needs one `code_sha` (repo HEAD) across TESTS, T0, the pre-read and every arm file.
+  No commit of any kind (results, HANDOFF, board stamp) lands on `claude/gain-refit-1113` from `crm_s0 tests` until
+  `crm_s0 read` has written READ.json, or until a gate STOP ends the chain. Results are committed after.
+- **A gate STOP is reported from its own file.** After a P or F STOP, `read` cannot see six full homes and would say
+  INVALID; the verdict is then taken from PREREAD.json or FUTILITY.json by hand, as section 15 A3 intends.
+- **Plumbing checks gate the arms by hand.** `checks.ok` in PREREAD.json must be true before the futility block is
+  queued, although `preread-verdict` does not fold it into PROCEED/STOP.
+- **Extractor rows carry the model.** The dispatcher adds `"model": "claude-sonnet-5-5"` to each `{unit, claims}` row
+  it collects from the chunk agents, so A8 can check it.
+- **T0 runs only on an idle GPU** (no game, empty queue), recorded in the T0 note, so contention cannot inflate F4.
+
 ## Appendix A. Blind untold-attribute topics (M1 hard class; written 12-16 from the tellings only, re-audited 12-16, before any CRM data)
 
 sha256 of `json.dumps(ATTR_TOPICS, sort_keys=True, ensure_ascii=False)` =
