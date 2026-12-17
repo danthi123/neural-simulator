@@ -255,3 +255,20 @@ SKEPTIC VERDICT: #1 is not a refuted lever, but it is closer to class E and the 
 - OWN-NIGHT is class C and stays unranked, as stated.
 
 **Order:** run the A0-harness draft-as-trace probe, with IR-NONE and IR-SHAM, before building the two-pass runtime. Build #1 only if IR-U clearly beats IR-NONE on voice.
+
+## Step 0 result (12-17, 05:15; `brain/experiments/results/voice_ir_step0/voice_ir_step0.json`)
+
+- **Primary gain g=0.5: STOP** (S1: 4 of 13 voice misses converted, need 5; S2: R 9/30 vs INTACT 7, need +4).
+- **g=1.0 passes S1-S4 alone**, which the pre-registered rule allows ("no promotion of IR-H or another gain unless that gain alone meets S1-S4"):
+  - 6/13 voice misses converted, all with the told key in the draft;
+  - IR-NONE 0 and IR-SHAM 0 on the same rows;
+  - R 12/30 vs INTACT 7;
+  - open intrusions 2/14 vs INTACT 4.
+- g=0.25: 1 conversion, R 1.
+- S5 determinism: 0 of 60 rows differ. IR-H@0.5 (diagnostic only): 3/13.
+- **Reading:** an EXPLORE lead (2 seeds, 13 voice items), not a result.
+  - The draft content drives the conversion (sham and none 0). The dose goes 1 -> 4 -> 6.
+  - Next: build `Brain(inner_recollection=...)` default OFF at g=1.0.
+  - Then life_weekly s42/s43, then six seeds.
+  - The carried weekly read is MANDATORY before any flip (switch history: 15/74 carried vs 37/74 fresh).
+  - Then land-result (skeptic, lesion, answer-rate lens).
