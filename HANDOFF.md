@@ -23,7 +23,8 @@
     So the slept write's KEY carries the frame, not the entity. Record: `2026-12-17-interference-design-round.md` section 4.
   - WRB keyread: STOP-A (the time-mix readout is frame-dominated too; the ENTITY token's k_in separates siblings, s42 WIN 0.87). `2026-12-17-entity-key-design-round.md` section 10.
   - ELW (credit only at the entity token): KILL. In every arm, sibling transfer >= own gain, whatever the locus (section 11). Lever count 5.
-  - LIVE: research round (record + ML + neuroscience sweeps; `_scratch_research/interference-research-round.md`), then the ranked method's Step 0 on the elw/aew mini-night.
+  - Research round + SQ read (`2026-12-17-interference-research-round.md`, tail): transfer is the KEY, not Adam (U-SGD S_Q 1.27). A full night does not undo it on s42.
+    A slower write (lr 1.25e-4) keeps the sibling's own value ahead (s42 M +4.8 vs −1.8). LIVE: life_weekly EXPLORE sleep_lr 1.25e-4, s42/s43.
 - **PARKED:** blurting (23 levers; `2026-12-16-blurting-stocktake.md`).
   - Its owner question stays barred: may sleep replay the brain's own Q/A turns (q_own)?
   - CRM honest self-report: pre-read STOP 12-16 (prereg section 16). Next method M-B, recorded.
