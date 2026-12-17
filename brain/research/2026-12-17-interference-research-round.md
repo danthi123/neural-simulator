@@ -425,3 +425,16 @@ Read: `brain/sleep.py` (loop 640-770), `brain/plastic_cortex.py` (`__init__` 160
    finding.
 3. Method 2 Step 0a on the self-generated questions (3 GPU-min). A KILL there is likely, given the 11-17 record.
 4. Method 3 only with the usage-scaled plasticity change. Otherwise drop it.
+
+## Result: SQ Step 0 (`brain/experiments/results/sq_s0/sq_s0.md`; harness fb26f1581; s42/s43, 1.5B)
+- **Arms (30 steps): MIXED** (s42 MIXED, s43 KEY-WALL). Fact (4) is NOT an Adam artifact.
+  - Pooled S_Q (sibling question gain / own question gain): U-SGD 1.27, CENTRE-SGD 1.30 (centring on the lived mean changes nothing), ENT-SGD 1.06.
+  - ENT-SGD also loses about 60% of the own gain (OWN-Q 0.39x).
+  - Engagement is bit-exact: U-SGD equals the plain SGD night, and every arm has the same draws.
+- **Absolute capture is now measured.** M = the sibling's own value minus the new value, at the sibling's question prefix. Before the night it is +22.6 (s42) and +17.9 (s43) nats.
+  - After 30 Adam steps: −5.3 on s42 (the new name now WINS at the sibling's question) and +8.0 on s43.
+- **Trajectory (480 steps): T1, T2 and T3 all false.**
+  - Adam, s42: capture persists all night (S_Q 1.41, M −1.8 at step 480).
+  - Adam, s43: separates late (S_Q 0.93 → 0.43, M +13.8 at step 480).
+  - Plain SGD and Adam at lr 1.25e-4 keep the sibling's own value ahead on s42 (M +4.1 / +4.8 at 480, share M ≥ 3 at 0.7 / 0.6, sibling lp about −7 to −8 against −3.5 under Adam), with the same own-question gain (14.3-14.7 vs 15.3).
+- **Reading:** the key is the wall, and a full night does not reliably undo it. A slower write lowers ABSOLUTE capture on s42 at no own-question cost. That is a zero-code operating point, worth one life_weekly EXPLORE before the next method: `sleep_lr` 1.25e-4, plain priority, s42/s43.
