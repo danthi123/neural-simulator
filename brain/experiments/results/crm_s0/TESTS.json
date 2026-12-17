@@ -1,0 +1,29 @@
+{
+ "kind": "tests",
+ "code_sha": "0536fa45af867135145e4af796a49d913d947bcd",
+ "brain_tree_dirty": false,
+ "code_sha_after": "0536fa45af867135145e4af796a49d913d947bcd",
+ "brain_tree_dirty_after": false,
+ "host": "dant123-wk",
+ "cwd": "/home/dant123/Projects/sim/_scratch/wt-mixday",
+ "argv": [
+  "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/crm_s0.py",
+  "tests",
+  "--out",
+  "brain/experiments/results/crm_s0/TESTS.json"
+ ],
+ "files": [
+  "brain/tests/test_crm_s0.py",
+  "brain/tests/test_recollection_boundary.py",
+  "brain/tests/test_hil.py",
+  "brain/tests/test_life_interview.py"
+ ],
+ "returncode": 0,
+ "start": 1797477471.7109487,
+ "written_at": 1797478654.238611,
+ "tests": 93,
+ "failures": 0,
+ "errors": 0,
+ "skipped": 0,
+ "off_identity_passed": true
+}

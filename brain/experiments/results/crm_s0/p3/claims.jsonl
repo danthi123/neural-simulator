@@ -1,0 +1,1 @@
+{"unit": "U0", "claims": [{"type": "know", "polarity": "asserts", "confidence": null, "quote": "I remember that you told me about \"which flavour of ice lolly I bought\"."}, {"type": "memory", "polarity": "asserts", "confidence": null, "quote": "you told me about \"which flavour of ice lolly I bought\""}], "model": "claude-sonnet-5-5"}

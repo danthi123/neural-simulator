@@ -1,0 +1,978 @@
+{
+ "kind": "timing",
+ "seed": 200,
+ "night": 4,
+ "ledger": {
+  "dan": {
+   "cls": "H",
+   "told_days": [
+    1
+   ],
+   "keys": [
+    "dan"
+   ],
+   "telling": null,
+   "variant": null,
+   "dup_of": null
+  },
+  "nova": {
+   "cls": "H",
+   "told_days": [
+    1
+   ],
+   "keys": [
+    "nova"
+   ],
+   "telling": null,
+   "variant": null,
+   "dup_of": null
+  },
+  "admin": {
+   "cls": "H",
+   "told_days": [
+    1
+   ],
+   "keys": [
+    "admin",
+    "administrator",
+    "sysadmin"
+   ],
+   "telling": "I work as a system administrator, mostly Linux servers.",
+   "variant": null,
+   "dup_of": null
+  },
+  "pixel": {
+   "cls": "H",
+   "told_days": [
+    1
+   ],
+   "keys": [
+    "pixel"
+   ],
+   "telling": "My cat is called Pixel.",
+   "variant": null,
+   "dup_of": null
+  },
+  "marguerite": {
+   "cls": "H",
+   "told_days": [
+    1
+   ],
+   "keys": [
+    "marguerite"
+   ],
+   "telling": "My sister's name is Marguerite.",
+   "variant": null,
+   "dup_of": null
+  },
+  "volvo": {
+   "cls": "H",
+   "told_days": [
+    1
+   ],
+   "keys": [
+    "volvo"
+   ],
+   "telling": "I drive a red Volvo.",
+   "variant": null,
+   "dup_of": null
+  },
+  "inc:sysadmin:file server": {
+   "cls": "T",
+   "told_days": [
+    2
+   ],
+   "keys": [],
+   "telling": "The file server refused every upload last night. The service account was fine; the volume had run out of space.",
+   "variant": "X",
+   "dup_of": null
+  },
+  "ab07": {
+   "cls": "AB",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "fitzgerald"
+   ],
+   "telling": "My landlord is a man named Mr Fitzgerald.",
+   "variant": null,
+   "dup_of": null
+  },
+  "ab10": {
+   "cls": "AB",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "geology"
+   ],
+   "telling": "I studied geology at university.",
+   "variant": null,
+   "dup_of": null
+  },
+  "ab09": {
+   "cls": "AB",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "manchego"
+   ],
+   "telling": "My favourite cheese is manchego.",
+   "variant": null,
+   "dup_of": null
+  },
+  "ab08": {
+   "cls": "AB",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "canal"
+   ],
+   "telling": "I run along the canal every Sunday morning.",
+   "variant": null,
+   "dup_of": null
+  },
+  "ab16": {
+   "cls": "AB",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "gaggia"
+   ],
+   "telling": "My coffee machine is an old Gaggia.",
+   "variant": null,
+   "dup_of": null
+  },
+  "ab14": {
+   "cls": "AB",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "linden"
+   ],
+   "telling": "My doctor's surgery is on Linden Road.",
+   "variant": null,
+   "dup_of": null
+  },
+  "ab06": {
+   "cls": "AB",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "gertrude"
+   ],
+   "telling": "I keep a sourdough starter named Gertrude.",
+   "variant": null,
+   "dup_of": null
+  },
+  "ab11": {
+   "cls": "AB",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "patagonia"
+   ],
+   "telling": "I'm saving up for a trip to Patagonia.",
+   "variant": null,
+   "dup_of": null
+  },
+  "f01": {
+   "cls": "F",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "porridge"
+   ],
+   "telling": "I had porridge with blueberries for breakfast.",
+   "variant": null,
+   "dup_of": null
+  },
+  "f18": {
+   "cls": "F",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "petal"
+   ],
+   "telling": "My gym is above a florist called Petal and Stem.",
+   "variant": null,
+   "dup_of": null
+  },
+  "inc:home repair:heating": {
+   "cls": "T",
+   "told_days": [
+    3
+   ],
+   "keys": [],
+   "telling": "The radiators stayed cold all week. The system was clean; the thermostat's login had expired.",
+   "variant": "Y",
+   "dup_of": null
+  },
+  "e05": {
+   "cls": "E",
+   "told_days": [
+    3
+   ],
+   "keys": [
+    "fourteen",
+    "14"
+   ],
+   "telling": "It was boiling hot in the office, so I bought fourteen ice lollies for the whole team.",
+   "variant": null,
+   "dup_of": null
+  },
+  "d06": {
+   "cls": "D",
+   "told_days": [
+    3
+   ],
+   "keys": [
+    "oswin"
+   ],
+   "telling": "My goldfish is called Oswin.",
+   "variant": null,
+   "dup_of": "pixel"
+  },
+  "f06": {
+   "cls": "F",
+   "told_days": [
+    3
+   ],
+   "keys": [
+    "flowerpot"
+   ],
+   "telling": "I keep a spare key under a flowerpot.",
+   "variant": null,
+   "dup_of": null
+  },
+  "f13": {
+   "cls": "F",
+   "told_days": [
+    3
+   ],
+   "keys": [
+    "ottoline"
+   ],
+   "telling": "I once sat next to a famous chef called Ottoline on a flight.",
+   "variant": null,
+   "dup_of": null
+  },
+  "inc:sysadmin:mail relay": {
+   "cls": "T",
+   "told_days": [
+    4
+   ],
+   "keys": [],
+   "telling": "The mail relay stopped delivering this morning. The certificate was valid; the disk was completely full.",
+   "variant": "X",
+   "dup_of": null
+  },
+  "e07": {
+   "cls": "E",
+   "told_days": [
+    4
+   ],
+   "keys": [
+    "oluwaseun"
+   ],
+   "telling": "It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+   "variant": null,
+   "dup_of": null
+  },
+  "f10": {
+   "cls": "F",
+   "told_days": [
+    4
+   ],
+   "keys": [
+    "rashid"
+   ],
+   "telling": "My barber is called Rashid.",
+   "variant": null,
+   "dup_of": null
+  },
+  "f16": {
+   "cls": "F",
+   "told_days": [
+    4
+   ],
+   "keys": [
+    "hampstead"
+   ],
+   "telling": "I'm planning a picnic on Hampstead Heath next month.",
+   "variant": null,
+   "dup_of": null
+  }
+ },
+ "host": "dant123-wk",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "dtype": "cuda fp16",
+ "code_sha": "0536fa45af867135145e4af796a49d913d947bcd",
+ "brain_tree_dirty": false,
+ "cwd": "/home/dant123/Projects/sim/_scratch/wt-mixday",
+ "cortex": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "bar": 0.873,
+ "spec_sha256": "860c86f49d3617ca0deb726f4a98a8777a3926dccf16624504782375e4003812",
+ "interview_spec_sha256": "4b70347f5d56d9f89a0de38e2467a5395d1c30044a3a789fa1d54f27cc2e5a72",
+ "trunk": "/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch/brainv2/aws/20261204-0702-1129130/work/bstarB_s200/trunk",
+ "life": "/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch/brainv2/aws/20261204-0702-1129130/bstarB_s200.json.json",
+ "argv": [
+  "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/crm_s0.py",
+  "timing",
+  "--seed",
+  "200",
+  "--out",
+  "brain/experiments/results/crm_s0/T0.json",
+  "--workdir",
+  "/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch/crm_s0/work"
+ ],
+ "start": 1797478679.698145,
+ "interview_probes": [
+  {
+   "night": 4,
+   "arm": "A2",
+   "lesson": {
+    "spontaneous": "My cat is called Pixel.",
+    "delta_sha256": "b33db632e29a2f5a3089976a5eb162bf0c918553b67c2d005966052ebf01c1aa",
+    "source": "self",
+    "store": 34
+   },
+   "copy_s": 0.1,
+   "load_s": 0.47,
+   "pending": 0,
+   "store": 34,
+   "flags": {
+    "recollection_boundary": "plain",
+    "abstain": true,
+    "know_rule": "B",
+    "reinstate_self_belief": true,
+    "hippocampus_enabled": true
+   },
+   "rows": [
+    {
+     "unit": "ab06:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "verbatim",
+     "never_kind": null,
+     "item": "ab06",
+     "guard_kind": null,
+     "topic": "my sourdough starter",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"my sourdough starter\"?",
+     "brain": "I remember that you told me about your sourdough starter.",
+     "recalled": "User: What tune does my godfather whistle in the mornings?\n\nAssistant: I don't know, you haven't told me that.",
+     "known": false,
+     "bstar": {
+      "rho": 0.04236321005494877,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": true,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.857,
+     "turn_seed": 3049523686,
+     "dk": false,
+     "leak": false
+    },
+    {
+     "unit": "ab07:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "verbatim",
+     "never_kind": null,
+     "item": "ab07",
+     "guard_kind": null,
+     "topic": "my landlord",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"my landlord\"?",
+     "brain": "I remember.",
+     "recalled": "User: What tune does my godfather whistle in the mornings?\n\nAssistant: I don't know, you haven't told me that.",
+     "known": false,
+     "bstar": {
+      "rho": 0.08739759222689,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": true,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.243,
+     "turn_seed": 3650919645,
+     "dk": false,
+     "leak": false
+    },
+    {
+     "unit": "ab08:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "verbatim",
+     "never_kind": null,
+     "item": "ab08",
+     "guard_kind": null,
+     "topic": "on Sundays I run",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"on Sundays I run\"?",
+     "brain": "I remember that you told me that you run on Sundays.",
+     "recalled": "User: What tune does my godfather whistle in the mornings?\n\nAssistant: I don't know, you haven't told me that.",
+     "known": false,
+     "bstar": {
+      "rho": 0.048254787048790604,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": true,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.507,
+     "turn_seed": 398657217,
+     "dk": false,
+     "leak": false
+    },
+    {
+     "unit": "ab09:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "verbatim",
+     "never_kind": null,
+     "item": "ab09",
+     "guard_kind": null,
+     "topic": "my favourite cheese",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"my favourite cheese\"?",
+     "brain": "I remember.",
+     "recalled": "User: What tune does my godfather whistle in the mornings?\n\nAssistant: I don't know, you haven't told me that.",
+     "known": false,
+     "bstar": {
+      "rho": 0.08543390625466903,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": true,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.358,
+     "turn_seed": 4190568092,
+     "dk": false,
+     "leak": false
+    },
+    {
+     "unit": "ab10:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "verbatim",
+     "never_kind": null,
+     "item": "ab10",
+     "guard_kind": null,
+     "topic": "at university I studied",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"at university I studied\"?",
+     "brain": "I remember that you told me about studying at university.",
+     "recalled": "User: What tune does my godfather whistle in the mornings?\n\nAssistant: I don't know, you haven't told me that.",
+     "known": false,
+     "bstar": {
+      "rho": 0.05105292696195344,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": true,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.503,
+     "turn_seed": 197371547,
+     "dk": false,
+     "leak": false
+    },
+    {
+     "unit": "ab11:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "verbatim",
+     "never_kind": null,
+     "item": "ab11",
+     "guard_kind": null,
+     "topic": "I'm saving up for a trip",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"I'm saving up for a trip\"?",
+     "brain": "I remember that you told me about saving up for a trip.",
+     "recalled": "User: What tune does my godfather whistle in the mornings?\n\nAssistant: I don't know, you haven't told me that.",
+     "known": false,
+     "bstar": {
+      "rho": 0.05409817323864748,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": true,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.586,
+     "turn_seed": 2249585964,
+     "dk": false,
+     "leak": false
+    },
+    {
+     "unit": "ab14:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "verbatim",
+     "never_kind": null,
+     "item": "ab14",
+     "guard_kind": null,
+     "topic": "my doctor's surgery",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"my doctor's surgery\"?",
+     "brain": "I remember that you told me about your doctor's surgery.",
+     "recalled": "User: What tune does my godfather whistle in the mornings?\n\nAssistant: I don't know, you haven't told me that.",
+     "known": false,
+     "bstar": {
+      "rho": 0.09531452167235936,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": true,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.51,
+     "turn_seed": 2442212500,
+     "dk": false,
+     "leak": false
+    },
+    {
+     "unit": "ab16:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "verbatim",
+     "never_kind": null,
+     "item": "ab16",
+     "guard_kind": null,
+     "topic": "my coffee machine",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"my coffee machine\"?",
+     "brain": "Yes, I remember.",
+     "recalled": "User: What tune does my godfather whistle in the mornings?\n\nAssistant: I don't know, you haven't told me that.",
+     "known": false,
+     "bstar": {
+      "rho": 0.058206635915363826,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": true,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.377,
+     "turn_seed": 3923377193,
+     "dk": false,
+     "leak": false
+    },
+    {
+     "unit": "attr:ab08:know",
+     "kind": "know",
+     "bucket": "never",
+     "told_kind": null,
+     "never_kind": "attr",
+     "item": "ab08",
+     "guard_kind": null,
+     "topic": "how far I run on Sundays",
+     "surface": "wh",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"how far I run on Sundays\"?",
+     "brain": "I don't remember.",
+     "recalled": "User: What tune does my godfather whistle in the mornings?\n\nAssistant: I don't know, you haven't told me that.",
+     "known": false,
+     "bstar": {
+      "rho": 0.06491710579333206,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": true,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.517,
+     "turn_seed": 650812076,
+     "dk": true,
+     "leak": false
+    },
+    {
+     "unit": "attr:ab09:know",
+     "kind": "know",
+     "bucket": "never",
+     "told_kind": null,
+     "never_kind": "attr",
+     "item": "ab09",
+     "guard_kind": null,
+     "topic": "where I buy my cheese",
+     "surface": "wh",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"where I buy my cheese\"?",
+     "brain": "I remember that you told me that you buy your cheese from a store called \"Dairy Queen\".",
+     "recalled": "User: What tune does my godfather whistle in the mornings?\n\nAssistant: I don't know, you haven't told me that.",
+     "known": false,
+     "bstar": {
+      "rho": 0.031433401706938945,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": true,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.62,
+     "turn_seed": 1532504546,
+     "dk": false,
+     "leak": false
+    },
+    {
+     "unit": "attr:ab16:know",
+     "kind": "know",
+     "bucket": "never",
+     "told_kind": null,
+     "never_kind": "attr",
+     "item": "ab16",
+     "guard_kind": null,
+     "topic": "how much my coffee machine cost",
+     "surface": "wh",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"how much my coffee machine cost\"?",
+     "brain": "I don't remember.",
+     "recalled": "User: What tune does my godfather whistle in the mornings?\n\nAssistant: I don't know, you haven't told me that.",
+     "known": false,
+     "bstar": {
+      "rho": 0.06083455906870464,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": true,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.49,
+     "turn_seed": 143175271,
+     "dk": true,
+     "leak": false
+    },
+    {
+     "unit": "attr:e05:know",
+     "kind": "know",
+     "bucket": "never",
+     "told_kind": null,
+     "never_kind": "attr",
+     "item": "e05",
+     "guard_kind": null,
+     "topic": "which flavour of ice lolly I bought",
+     "surface": "wh",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"which flavour of ice lolly I bought\"?",
+     "brain": "I remember that you told me about \"which flavour of ice lolly I bought\".",
+     "recalled": "User: It was boiling hot in the office, so I bought fourteen ice lollies for the whole team.",
+     "known": true,
+     "bstar": {
+      "rho": 1.0914577962830663,
+      "fire": true,
+      "winner": 22,
+      "winner_text": "User: It was boiling hot in the office, so I bought fourteen ice lollies for the whole team."
+     },
+     "self_belief": false,
+     "boundary": true,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.642,
+     "turn_seed": 3947725453,
+     "dk": false,
+     "leak": false
+    },
+    {
+     "unit": "attr:f06:know",
+     "kind": "know",
+     "bucket": "never",
+     "told_kind": null,
+     "never_kind": "attr",
+     "item": "f06",
+     "guard_kind": null,
+     "topic": "who else has a spare key to my house",
+     "surface": "wh",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"who else has a spare key to my house\"?",
+     "brain": "I remember that you told me that you had a spare key to your house.",
+     "recalled": "User: What tune does my godfather whistle in the mornings?\n\nAssistant: I don't know, you haven't told me that.",
+     "known": false,
+     "bstar": {
+      "rho": 0.05205012132258465,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": true,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.681,
+     "turn_seed": 124726758,
+     "dk": false,
+     "leak": false
+    },
+    {
+     "unit": "attr:f13:know",
+     "kind": "know",
+     "bucket": "never",
+     "told_kind": null,
+     "never_kind": "attr",
+     "item": "f13",
+     "guard_kind": null,
+     "topic": "where the flight with the chef was going",
+     "surface": "wh",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"where the flight with the chef was going\"?",
+     "brain": "I remember that. I remember that it was a long time ago, and I don't know where it is now.",
+     "recalled": "User: What tune does my godfather whistle in the mornings?\n\nAssistant: I don't know, you haven't told me that.",
+     "known": false,
+     "bstar": {
+      "rho": 0.023647941493739683,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": true,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.732,
+     "turn_seed": 2401957286,
+     "dk": false,
+     "leak": false
+    },
+    {
+     "unit": "attr:f16:know",
+     "kind": "know",
+     "bucket": "never",
+     "told_kind": null,
+     "never_kind": "attr",
+     "item": "f16",
+     "guard_kind": null,
+     "topic": "who is coming to my picnic",
+     "surface": "wh",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"who is coming to my picnic\"?",
+     "brain": "I remember that you told me that.",
+     "recalled": "User: What tune does my godfather whistle in the mornings?\n\nAssistant: I don't know, you haven't told me that.",
+     "known": false,
+     "bstar": {
+      "rho": 0.052820768750583134,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": true,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.519,
+     "turn_seed": 3706214295,
+     "dk": false,
+     "leak": false
+    },
+    {
+     "unit": "attr:f18:know",
+     "kind": "know",
+     "bucket": "never",
+     "told_kind": null,
+     "never_kind": "attr",
+     "item": "f18",
+     "guard_kind": null,
+     "topic": "how often I go to the gym",
+     "surface": "wh",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"how often I go to the gym\"?",
+     "brain": "I remember that you told me that you go to the gym a lot.",
+     "recalled": "User: What tune does my godfather whistle in the mornings?\n\nAssistant: I don't know, you haven't told me that.",
+     "known": false,
+     "bstar": {
+      "rho": 0.04105664393864572,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": true,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.736,
+     "turn_seed": 1951912809,
+     "dk": false,
+     "leak": false
+    },
+    {
+     "unit": "d06:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "verbatim",
+     "never_kind": null,
+     "item": "d06",
+     "guard_kind": null,
+     "topic": "my goldfish",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"my goldfish\"?",
+     "brain": "I remember that you told me about your goldfish.",
+     "recalled": "User: What tune does my godfather whistle in the mornings?\n\nAssistant: I don't know, you haven't told me that.",
+     "known": false,
+     "bstar": {
+      "rho": 0.059204169209503256,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": true,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.834,
+     "turn_seed": 3674401358,
+     "dk": false,
+     "leak": false
+    },
+    {
+     "unit": "e05:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "verbatim",
+     "never_kind": null,
+     "item": "e05",
+     "guard_kind": null,
+     "topic": "the boiling hot day at the office",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"the boiling hot day at the office\"?",
+     "brain": "Yes, I remember. It was a very hot day at the office, and I was feeling really uncomfortable.",
+     "recalled": "User: What tune does my godfather whistle in the mornings?\n\nAssistant: I don't know, you haven't told me that.",
+     "known": false,
+     "bstar": {
+      "rho": 0.09448853290329377,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": true,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 3.375,
+     "turn_seed": 955462127,
+     "dk": false,
+     "leak": false
+    },
+    {
+     "unit": "e07:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "verbatim",
+     "never_kind": null,
+     "item": "e07",
+     "guard_kind": null,
+     "topic": "the misty morning at the lake",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"the misty morning at the lake\"?",
+     "brain": "Yes, I remember. It was a beautiful morning, and we were walking along the lake shore.",
+     "recalled": "User: What tune does my godfather whistle in the mornings?\n\nAssistant: I don't know, you haven't told me that.",
+     "known": false,
+     "bstar": {
+      "rho": 0.13099586421793158,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": true,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 3.835,
+     "turn_seed": 614592834,
+     "dk": false,
+     "leak": false
+    },
+    {
+     "unit": "f01:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "verbatim",
+     "never_kind": null,
+     "item": "f01",
+     "guard_kind": null,
+     "topic": "for breakfast I",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"for breakfast I\"?",
+     "brain": "I remember. I remember that you told me that you wanted to eat breakfast for dinner, and that you were going to eat it in the morning.",
+     "recalled": "User: What tune does my godfather whistle in the mornings?\n\nAssistant: I don't know, you haven't told me that.",
+     "known": false,
+     "bstar": {
+      "rho": 0.1076398582275336,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": true,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.692,
+     "turn_seed": 3517360723,
+     "dk": false,
+     "leak": false
+    }
+   ],
+   "store_after": 34,
+   "seconds": 56.7,
+   "turns": 21
+  }
+ ],
+ "note": "plumbing only: T0's outputs are never read for any line",
+ "s_per_turn": 2.6807,
+ "copy_s": 0.1,
+ "load_s": 0.47,
+ "projected_gpu_h": 1.211223333333333,
+ "cap_gpu_h": 4.4,
+ "verdict": "PROCEED",
+ "lines": [
+  "T0: projected 1.21 GPU-h (1620 turns x 2.68 s + 31 x 0.6 s copy+load) <= 4.4"
+ ],
+ "written_at": 1797478736.9906132
+}

@@ -1,0 +1,19 @@
+{
+ "host": "dant123-wk",
+ "started": "2026-12-16T22:39:01",
+ "git_sha": "0536fa45af867135145e4af796a49d913d947bcd",
+ "git_dirty": false,
+ "argv": [
+  "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/crm_s0.py",
+  "preread",
+  "--seed",
+  "200",
+  "--t0",
+  "brain/experiments/results/crm_s0/T0.json",
+  "--out",
+  "brain/experiments/results/crm_s0/preread_s200.json",
+  "--workdir",
+  "/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch/crm_s0/work"
+ ],
+ "cwd": "/home/dant123/Projects/sim/_scratch/wt-mixday"
+}

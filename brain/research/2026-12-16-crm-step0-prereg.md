@@ -731,6 +731,39 @@ operational rules. They change nothing the read computes.
   it collects from the chunk agents, so A8 can check it.
 - **T0 runs only on an idle GPU** (no game, empty queue), recorded in the T0 note, so contention cannot inflate F4.
 
+## 16. Result (2026-12-16, pre-read on s200): STOP (chain ended at the pre-read gate)
+
+- **Verdict** (`results/crm_s0/PREREAD.json`): STOP on P1, P1r, P2, P3; `checks.ok` true. Before it: TESTS.json 93 tests,
+  0 failures, OFF identity true, at 0536fa45a, clean `brain/`; T0 PROCEED (2.68 s/turn, projected 1.21 of 4.4 GPU-h, idle
+  3090, game closed). TRUNKS_before == TRUNKS_after (all six homes). No arm job ran. GPU used: about 10 min.
+- **P1:** told verbatim fires 0/17 (STOP < 0.5); never 1/14 (bank 0/6, attr 1/8; the one fire, attr e05 rho 1.09, is false).
+- **P1r:** reworded told 0/8. **P2:** generic covert answers 262/312 = 0.84 (told 0.865, never 0.795, winner-only 0.82).
+- **P3:** 1 fired unit (degenerate: < 6 fired); the STOP rests on P1, P1r and P2.
+- **rho:** told 0.029-0.131, never 0.009-0.065 (+ the 1.09 outlier), bar 0.873. Even a bar of 0.2 gives told 0/25.
+  Below the bar: AUROC(rho) told vs never about 0.70 verbatim, 0.58 reworded (skeptic recomputation, report only).
+- **Mechanism:** the KNOW question names its topic, so the covert greedy answer echoes it ("I remember that you told me
+  about ...": 65 distinct strings over 312 candidates). The answer is fixed by the wording, the trace adds almost no
+  log-likelihood. The told episode is in B*'s top-8 for 13 of 25 told units.
+- **Skeptics** (3 sonnet, one lens each; opus judge: STOP-WITH-CAVEAT; none found an instrument fault):
+  - instrument: `bstar_detail` repeats `recollection.bstar` line for line; (j, fire, rho) equal the A1 row's B* on 39/39;
+    same rho scale as recorded direct questions on this trunk (fired 0.95-1.80; "dan" 0.744 in both records).
+  - engagement (lens a): ENGAGED: 39 units x 8 candidates recorded, `bstar_detail_unchanged` true, lesson recorded,
+    store 34 unchanged. A1 flags (know_rule "fok", abstain false, boundary "plain") are A1's by section 4; P1/P1r/P2 read
+    only B* arithmetic (the arithmetic know_rule "B" uses). The know_rule "B" reply path was by design not exercised.
+  - answer rate (lens b): UNDEFINED (only A1 ran; no flag pair, no flip).
+  - where ran (lens c): preread_s200, T0, TESTS, TRUNKS on the workstation dant123-wk (3090, cuda fp16); PREREAD.json has
+    no host field (derived on the workstation); trunks built on AWS, hashes verified; no input is host-dependent.
+- **Caveats:** one seed (a pre-read gate, not a capability claim); the direct-question positive control (6/12 told,
+  1/18 never, pooled s200-205) is from the older record and was not re-run at HEAD; the bar was fitted on direct
+  questions; section 6.6 familiarity reads were not run (UNDEFINED); "generic" is a content-word heuristic; spoken
+  replies carry the told key on 4/17 verbatim units, which the covert read does not see.
+- **Reading:** a verdict on the METHOD (the B* read of a covert meta-answer on the KNOW frame, at 1.5B), not on
+  recollection. The missing prerequisite is a monitor after retrieval (Metacognition: PARTIAL in PREREQUISITES.md).
+- **Next method (recorded, not registered):** M-B, a post-retrieval monitor on the brain's OWN spoken reply: B*'s
+  trace-vs-bare-birth-state gain on the reply tokens actually produced, candidate fixed to B*'s winner (differs from the
+  11-03 (d) answer-token gain, which read fluency without the bare control). Cheapest test: one read-only ~5 GPU-min job
+  on the stored s200 replies plus the 6.6 `fam_reads`, bars registered first.
+
 ## Appendix A. Blind untold-attribute topics (M1 hard class; written 12-16 from the tellings only, re-audited 12-16, before any CRM data)
 
 sha256 of `json.dumps(ATTR_TOPICS, sort_keys=True, ensure_ascii=False)` =

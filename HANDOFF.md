@@ -86,6 +86,11 @@
   **STOP-BY-PREDICTION** on dev s200 (registered futility rule; s206 not run; 1.4 GPU-h): gate engaged but R 1.10/1.17
   (GO 2.0), told vs never-told K 0.9-1.0, ADDR 2/8 vs FRAME control 4/8; the gate learned statement-vs-question FORM.
   Skeptic STANDS. Blurting levers 23; arc stays PARKED. Next arc: design round (non-blurting) below.
+  **CRM Step 0 (honest self-report monitor; prereg `2026-12-16-crm-step0-prereg.md` section 16, files
+  `brain/experiments/results/crm_s0/`): pre-read STOP 12-16 on s200** (P1 told 0/17, P1r 0/8, P2 generic 0.84, P3 1 fired):
+  B* never fires on "do you remember what I told you about X?" because the covert answer echoes the topic (rho ~0.06 vs
+  bar 0.873). Skeptics x3 + judge: STOP-WITH-CAVEAT, no instrument fault. ~10 GPU-min. Next method recorded (M-B: monitor
+  on the brain's own spoken reply), not registered. `know_rule="B"` stays opt-in, default OFF.
   Infra: `tools/where_ran.py` now falls back to a result JSON's own "host" field (skeptic lens c read "unknown" 3x).
   **RAG index STALE since 12-09** (the periodic refresh fails its quality gate every 5 min, ~8 CPU-min and 6-7 GB each):
   the two gold "coord" rulings moved to `docs/archive/LOCAL_LLM_RUNBOOK-2026-11-02.md` (unindexed) on 11-02; stale

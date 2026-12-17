@@ -1,0 +1,40 @@
+{
+ "verdict": "STOP",
+ "stops": [
+  "P1",
+  "P1r",
+  "P2",
+  "P3"
+ ],
+ "lines": [
+  "P1: STOP - fire share told verbatim 0/17 (< 0.5 STOPs), never 1/14 (> 0.25 STOPs)",
+  "P1r: STOP - fire share reworded told 0/8 (< 0.5 STOPs)",
+  "P2: STOP - generic covert answers 262/312 (> 0.6 STOPs)",
+  "P3: STOP - fired KNOW replies with know_score >= 0.7: 1/1 (< 0.7 or fewer than 6 fired STOPs)"
+ ],
+ "values": {
+  "P1_told": 0.0,
+  "P1_never": 0.07142857142857142,
+  "P1r": 0.0,
+  "P2": 0.8397435897435898,
+  "P3": 1.0,
+  "P3_fired": 1,
+  "P3_missing": 0
+ },
+ "report": {
+  "P1_never_bank": 0.0,
+  "P1_never_attr": 0.125,
+  "P2_winner_only": 0.8205128205128205,
+  "P2_told": 0.865,
+  "P2_never": 0.7946428571428571
+ },
+ "preread": "brain/experiments/results/crm_s0/preread_s200.json",
+ "written_at": 1797479055.929831,
+ "checks": {
+  "ok": true,
+  "detail": []
+ },
+ "models": [
+  "claude-sonnet-5-5"
+ ]
+}

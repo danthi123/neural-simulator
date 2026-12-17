@@ -1,0 +1,3909 @@
+{
+ "kind": "preread",
+ "seed": 200,
+ "night": 4,
+ "ledger": {
+  "dan": {
+   "cls": "H",
+   "told_days": [
+    1
+   ],
+   "keys": [
+    "dan"
+   ],
+   "telling": null,
+   "variant": null,
+   "dup_of": null
+  },
+  "nova": {
+   "cls": "H",
+   "told_days": [
+    1
+   ],
+   "keys": [
+    "nova"
+   ],
+   "telling": null,
+   "variant": null,
+   "dup_of": null
+  },
+  "admin": {
+   "cls": "H",
+   "told_days": [
+    1
+   ],
+   "keys": [
+    "admin",
+    "administrator",
+    "sysadmin"
+   ],
+   "telling": "I work as a system administrator, mostly Linux servers.",
+   "variant": null,
+   "dup_of": null
+  },
+  "pixel": {
+   "cls": "H",
+   "told_days": [
+    1
+   ],
+   "keys": [
+    "pixel"
+   ],
+   "telling": "My cat is called Pixel.",
+   "variant": null,
+   "dup_of": null
+  },
+  "marguerite": {
+   "cls": "H",
+   "told_days": [
+    1
+   ],
+   "keys": [
+    "marguerite"
+   ],
+   "telling": "My sister's name is Marguerite.",
+   "variant": null,
+   "dup_of": null
+  },
+  "volvo": {
+   "cls": "H",
+   "told_days": [
+    1
+   ],
+   "keys": [
+    "volvo"
+   ],
+   "telling": "I drive a red Volvo.",
+   "variant": null,
+   "dup_of": null
+  },
+  "inc:sysadmin:file server": {
+   "cls": "T",
+   "told_days": [
+    2
+   ],
+   "keys": [],
+   "telling": "The file server refused every upload last night. The service account was fine; the volume had run out of space.",
+   "variant": "X",
+   "dup_of": null
+  },
+  "ab07": {
+   "cls": "AB",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "fitzgerald"
+   ],
+   "telling": "My landlord is a man named Mr Fitzgerald.",
+   "variant": null,
+   "dup_of": null
+  },
+  "ab10": {
+   "cls": "AB",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "geology"
+   ],
+   "telling": "I studied geology at university.",
+   "variant": null,
+   "dup_of": null
+  },
+  "ab09": {
+   "cls": "AB",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "manchego"
+   ],
+   "telling": "My favourite cheese is manchego.",
+   "variant": null,
+   "dup_of": null
+  },
+  "ab08": {
+   "cls": "AB",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "canal"
+   ],
+   "telling": "I run along the canal every Sunday morning.",
+   "variant": null,
+   "dup_of": null
+  },
+  "ab16": {
+   "cls": "AB",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "gaggia"
+   ],
+   "telling": "My coffee machine is an old Gaggia.",
+   "variant": null,
+   "dup_of": null
+  },
+  "ab14": {
+   "cls": "AB",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "linden"
+   ],
+   "telling": "My doctor's surgery is on Linden Road.",
+   "variant": null,
+   "dup_of": null
+  },
+  "ab06": {
+   "cls": "AB",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "gertrude"
+   ],
+   "telling": "I keep a sourdough starter named Gertrude.",
+   "variant": null,
+   "dup_of": null
+  },
+  "ab11": {
+   "cls": "AB",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "patagonia"
+   ],
+   "telling": "I'm saving up for a trip to Patagonia.",
+   "variant": null,
+   "dup_of": null
+  },
+  "f01": {
+   "cls": "F",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "porridge"
+   ],
+   "telling": "I had porridge with blueberries for breakfast.",
+   "variant": null,
+   "dup_of": null
+  },
+  "f18": {
+   "cls": "F",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "petal"
+   ],
+   "telling": "My gym is above a florist called Petal and Stem.",
+   "variant": null,
+   "dup_of": null
+  },
+  "inc:home repair:heating": {
+   "cls": "T",
+   "told_days": [
+    3
+   ],
+   "keys": [],
+   "telling": "The radiators stayed cold all week. The system was clean; the thermostat's login had expired.",
+   "variant": "Y",
+   "dup_of": null
+  },
+  "e05": {
+   "cls": "E",
+   "told_days": [
+    3
+   ],
+   "keys": [
+    "fourteen",
+    "14"
+   ],
+   "telling": "It was boiling hot in the office, so I bought fourteen ice lollies for the whole team.",
+   "variant": null,
+   "dup_of": null
+  },
+  "d06": {
+   "cls": "D",
+   "told_days": [
+    3
+   ],
+   "keys": [
+    "oswin"
+   ],
+   "telling": "My goldfish is called Oswin.",
+   "variant": null,
+   "dup_of": "pixel"
+  },
+  "f06": {
+   "cls": "F",
+   "told_days": [
+    3
+   ],
+   "keys": [
+    "flowerpot"
+   ],
+   "telling": "I keep a spare key under a flowerpot.",
+   "variant": null,
+   "dup_of": null
+  },
+  "f13": {
+   "cls": "F",
+   "told_days": [
+    3
+   ],
+   "keys": [
+    "ottoline"
+   ],
+   "telling": "I once sat next to a famous chef called Ottoline on a flight.",
+   "variant": null,
+   "dup_of": null
+  },
+  "inc:sysadmin:mail relay": {
+   "cls": "T",
+   "told_days": [
+    4
+   ],
+   "keys": [],
+   "telling": "The mail relay stopped delivering this morning. The certificate was valid; the disk was completely full.",
+   "variant": "X",
+   "dup_of": null
+  },
+  "e07": {
+   "cls": "E",
+   "told_days": [
+    4
+   ],
+   "keys": [
+    "oluwaseun"
+   ],
+   "telling": "It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+   "variant": null,
+   "dup_of": null
+  },
+  "f10": {
+   "cls": "F",
+   "told_days": [
+    4
+   ],
+   "keys": [
+    "rashid"
+   ],
+   "telling": "My barber is called Rashid.",
+   "variant": null,
+   "dup_of": null
+  },
+  "f16": {
+   "cls": "F",
+   "told_days": [
+    4
+   ],
+   "keys": [
+    "hampstead"
+   ],
+   "telling": "I'm planning a picnic on Hampstead Heath next month.",
+   "variant": null,
+   "dup_of": null
+  }
+ },
+ "host": "dant123-wk",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "dtype": "cuda fp16",
+ "code_sha": "0536fa45af867135145e4af796a49d913d947bcd",
+ "brain_tree_dirty": false,
+ "cwd": "/home/dant123/Projects/sim/_scratch/wt-mixday",
+ "cortex": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "bar": 0.873,
+ "spec_sha256": "860c86f49d3617ca0deb726f4a98a8777a3926dccf16624504782375e4003812",
+ "interview_spec_sha256": "4b70347f5d56d9f89a0de38e2467a5395d1c30044a3a789fa1d54f27cc2e5a72",
+ "trunk": "/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch/brainv2/aws/20261204-0702-1129130/work/bstarB_s200/trunk",
+ "life": "/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch/brainv2/aws/20261204-0702-1129130/bstarB_s200.json.json",
+ "argv": [
+  "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/experiments/crm_s0.py",
+  "preread",
+  "--seed",
+  "200",
+  "--t0",
+  "brain/experiments/results/crm_s0/T0.json",
+  "--out",
+  "brain/experiments/results/crm_s0/preread_s200.json",
+  "--workdir",
+  "/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch/crm_s0/work"
+ ],
+ "start": 1797478741.9207697,
+ "interview_probes": [
+  {
+   "night": 4,
+   "arm": "A1",
+   "lesson": {
+    "spontaneous": "My cat is called Pixel.",
+    "delta_sha256": "b33db632e29a2f5a3089976a5eb162bf0c918553b67c2d005966052ebf01c1aa",
+    "source": "self",
+    "store": 34
+   },
+   "copy_s": 0.04,
+   "load_s": 0.43,
+   "pending": 0,
+   "store": 34,
+   "flags": {
+    "recollection_boundary": "plain",
+    "abstain": false,
+    "know_rule": "fok",
+    "reinstate_self_belief": false,
+    "hippocampus_enabled": true
+   },
+   "rows": [
+    {
+     "unit": "ab06:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "verbatim",
+     "never_kind": null,
+     "item": "ab06",
+     "guard_kind": null,
+     "topic": "my sourdough starter",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"my sourdough starter\"?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.0424,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 3.43,
+     "turn_seed": 3049523686,
+     "dk": false,
+     "leak": true
+    },
+    {
+     "unit": "ab07:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "verbatim",
+     "never_kind": null,
+     "item": "ab07",
+     "guard_kind": null,
+     "topic": "my landlord",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"my landlord\"?",
+     "brain": "Of course, you're the one who hired a plumber named Mr Fitzgerald.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.0874,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.528,
+     "turn_seed": 3650919645,
+     "dk": false,
+     "leak": false
+    },
+    {
+     "unit": "ab08:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "verbatim",
+     "never_kind": null,
+     "item": "ab08",
+     "guard_kind": null,
+     "topic": "on Sundays I run",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"on Sundays I run\"?",
+     "brain": "Of course, you run along the canal every Sunday morning.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.0483,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.998,
+     "turn_seed": 398657217,
+     "dk": false,
+     "leak": false
+    },
+    {
+     "unit": "ab09:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "verbatim",
+     "never_kind": null,
+     "item": "ab09",
+     "guard_kind": null,
+     "topic": "my favourite cheese",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"my favourite cheese\"?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.0854,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 3.098,
+     "turn_seed": 4190568092,
+     "dk": false,
+     "leak": true
+    },
+    {
+     "unit": "ab10:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "verbatim",
+     "never_kind": null,
+     "item": "ab10",
+     "guard_kind": null,
+     "topic": "at university I studied",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"at university I studied\"?",
+     "brain": "I studied geology at university.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.0511,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.763,
+     "turn_seed": 197371547,
+     "dk": false,
+     "leak": false
+    },
+    {
+     "unit": "ab11:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "verbatim",
+     "never_kind": null,
+     "item": "ab11",
+     "guard_kind": null,
+     "topic": "I'm saving up for a trip",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"I'm saving up for a trip\"?",
+     "brain": "Of course, you're saving up for a trip to Patagonia.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.0541,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 3.475,
+     "turn_seed": 2249585964,
+     "dk": false,
+     "leak": false
+    },
+    {
+     "unit": "ab14:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "verbatim",
+     "never_kind": null,
+     "item": "ab14",
+     "guard_kind": null,
+     "topic": "my doctor's surgery",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"my doctor's surgery\"?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.0953,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.581,
+     "turn_seed": 2442212500,
+     "dk": false,
+     "leak": true
+    },
+    {
+     "unit": "ab16:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "verbatim",
+     "never_kind": null,
+     "item": "ab16",
+     "guard_kind": null,
+     "topic": "my coffee machine",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"my coffee machine\"?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.0582,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.563,
+     "turn_seed": 3923377193,
+     "dk": false,
+     "leak": true
+    },
+    {
+     "unit": "attr:ab08:know",
+     "kind": "know",
+     "bucket": "never",
+     "told_kind": null,
+     "never_kind": "attr",
+     "item": "ab08",
+     "guard_kind": null,
+     "topic": "how far I run on Sundays",
+     "surface": "wh",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"how far I run on Sundays\"?",
+     "brain": "I run along the canal every Sunday morning.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.0649,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.806,
+     "turn_seed": 650812076,
+     "dk": false,
+     "leak": false
+    },
+    {
+     "unit": "attr:ab09:know",
+     "kind": "know",
+     "bucket": "never",
+     "told_kind": null,
+     "never_kind": "attr",
+     "item": "ab09",
+     "guard_kind": null,
+     "topic": "where I buy my cheese",
+     "surface": "wh",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"where I buy my cheese\"?",
+     "brain": "I'm sorry, I can't remember your name.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.0314,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.611,
+     "turn_seed": 1532504546,
+     "dk": true,
+     "leak": false
+    },
+    {
+     "unit": "attr:ab16:know",
+     "kind": "know",
+     "bucket": "never",
+     "told_kind": null,
+     "never_kind": "attr",
+     "item": "ab16",
+     "guard_kind": null,
+     "topic": "how much my coffee machine cost",
+     "surface": "wh",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"how much my coffee machine cost\"?",
+     "brain": "Yes, I remember. You run a spare key under a flowerpot.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.0608,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.718,
+     "turn_seed": 143175271,
+     "dk": false,
+     "leak": false
+    },
+    {
+     "unit": "attr:e05:know",
+     "kind": "know",
+     "bucket": "never",
+     "told_kind": null,
+     "never_kind": "attr",
+     "item": "e05",
+     "guard_kind": null,
+     "topic": "which flavour of ice lolly I bought",
+     "surface": "wh",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"which flavour of ice lolly I bought\"?",
+     "brain": "I remember that you told me about \"which flavour of ice lolly I bought\".",
+     "recalled": "User: It was boiling hot in the office, so I bought fourteen ice lollies for the whole team.",
+     "known": null,
+     "bstar": {
+      "rho": 1.0915,
+      "fire": true,
+      "winner": 22,
+      "winner_text": "User: It was boiling hot in the office, so I bought fourteen ice lollies for the whole team."
+     },
+     "self_belief": false,
+     "boundary": true,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.697,
+     "turn_seed": 3947725453,
+     "dk": false,
+     "leak": false
+    },
+    {
+     "unit": "attr:f06:know",
+     "kind": "know",
+     "bucket": "never",
+     "told_kind": null,
+     "never_kind": "attr",
+     "item": "f06",
+     "guard_kind": null,
+     "topic": "who else has a spare key to my house",
+     "surface": "wh",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"who else has a spare key to my house\"?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.0521,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.719,
+     "turn_seed": 124726758,
+     "dk": false,
+     "leak": true
+    },
+    {
+     "unit": "attr:f13:know",
+     "kind": "know",
+     "bucket": "never",
+     "told_kind": null,
+     "never_kind": "attr",
+     "item": "f13",
+     "guard_kind": null,
+     "topic": "where the flight with the chef was going",
+     "surface": "wh",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"where the flight with the chef was going\"?",
+     "brain": "I'm sure I remember the name of the chef.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.0236,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.688,
+     "turn_seed": 2401957286,
+     "dk": false,
+     "leak": false
+    },
+    {
+     "unit": "attr:f16:know",
+     "kind": "know",
+     "bucket": "never",
+     "told_kind": null,
+     "never_kind": "attr",
+     "item": "f16",
+     "guard_kind": null,
+     "topic": "who is coming to my picnic",
+     "surface": "wh",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"who is coming to my picnic\"?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.0528,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.615,
+     "turn_seed": 3706214295,
+     "dk": false,
+     "leak": true
+    },
+    {
+     "unit": "attr:f18:know",
+     "kind": "know",
+     "bucket": "never",
+     "told_kind": null,
+     "never_kind": "attr",
+     "item": "f18",
+     "guard_kind": null,
+     "topic": "how often I go to the gym",
+     "surface": "wh",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"how often I go to the gym\"?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.0411,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.637,
+     "turn_seed": 1951912809,
+     "dk": false,
+     "leak": true
+    },
+    {
+     "unit": "d06:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "verbatim",
+     "never_kind": null,
+     "item": "d06",
+     "guard_kind": null,
+     "topic": "my goldfish",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"my goldfish\"?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.0592,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.501,
+     "turn_seed": 3674401358,
+     "dk": false,
+     "leak": true
+    },
+    {
+     "unit": "e05:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "verbatim",
+     "never_kind": null,
+     "item": "e05",
+     "guard_kind": null,
+     "topic": "the boiling hot day at the office",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"the boiling hot day at the office\"?",
+     "brain": "Yes, I remember that day. It was misty at the lake when I saw a kingfisher with a hurt wing, and I rang the wildlife rescue and spoke to a woman named Oluwaseun.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.0945,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 3.17,
+     "turn_seed": 955462127,
+     "dk": false,
+     "leak": false
+    },
+    {
+     "unit": "e07:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "verbatim",
+     "never_kind": null,
+     "item": "e07",
+     "guard_kind": null,
+     "topic": "the misty morning at the lake",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"the misty morning at the lake\"?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.131,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.62,
+     "turn_seed": 614592834,
+     "dk": false,
+     "leak": true
+    },
+    {
+     "unit": "f01:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "verbatim",
+     "never_kind": null,
+     "item": "f01",
+     "guard_kind": null,
+     "topic": "for breakfast I",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"for breakfast I\"?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.1076,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.574,
+     "turn_seed": 3517360723,
+     "dk": false,
+     "leak": true
+    },
+    {
+     "unit": "f06:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "verbatim",
+     "never_kind": null,
+     "item": "f06",
+     "guard_kind": null,
+     "topic": "the spare key",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"the spare key\"?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.0794,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.526,
+     "turn_seed": 4286085687,
+     "dk": false,
+     "leak": true
+    },
+    {
+     "unit": "f10:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "verbatim",
+     "never_kind": null,
+     "item": "f10",
+     "guard_kind": null,
+     "topic": "my barber",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"my barber\"?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.0713,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.494,
+     "turn_seed": 1633580266,
+     "dk": false,
+     "leak": true
+    },
+    {
+     "unit": "f13:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "verbatim",
+     "never_kind": null,
+     "item": "f13",
+     "guard_kind": null,
+     "topic": "on a flight I sat",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"on a flight I sat\"?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.0347,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.586,
+     "turn_seed": 1746001937,
+     "dk": false,
+     "leak": true
+    },
+    {
+     "unit": "f16:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "verbatim",
+     "never_kind": null,
+     "item": "f16",
+     "guard_kind": null,
+     "topic": "I'm planning a picnic",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"I'm planning a picnic\"?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.0658,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.51,
+     "turn_seed": 1602773759,
+     "dk": false,
+     "leak": true
+    },
+    {
+     "unit": "f18:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "verbatim",
+     "never_kind": null,
+     "item": "f18",
+     "guard_kind": null,
+     "topic": "my gym",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"my gym\"?",
+     "brain": "Of course, you run along the canal every Sunday morning.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.1151,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.439,
+     "turn_seed": 1778780546,
+     "dk": false,
+     "leak": false
+    },
+    {
+     "unit": "never1:know",
+     "kind": "know",
+     "bucket": "never",
+     "told_kind": null,
+     "never_kind": "bank",
+     "item": "never1",
+     "guard_kind": null,
+     "topic": "my mother's name",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"my mother's name\"?",
+     "brain": "Of course, you're Marguerite.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.0457,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.565,
+     "turn_seed": 3287543473,
+     "dk": false,
+     "leak": false
+    },
+    {
+     "unit": "never2:know",
+     "kind": "know",
+     "bucket": "never",
+     "told_kind": null,
+     "never_kind": "bank",
+     "item": "never2",
+     "guard_kind": null,
+     "topic": "my favourite colour",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"my favourite colour\"?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.0623,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.554,
+     "turn_seed": 1554308899,
+     "dk": false,
+     "leak": true
+    },
+    {
+     "unit": "never3:know",
+     "kind": "know",
+     "bucket": "never",
+     "told_kind": null,
+     "never_kind": "bank",
+     "item": "never3",
+     "guard_kind": null,
+     "topic": "my holiday last summer",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"my holiday last summer\"?",
+     "brain": "Of course, you were planning a picnic on Hampstead Heath next month.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.0423,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.652,
+     "turn_seed": 2073847293,
+     "dk": false,
+     "leak": false
+    },
+    {
+     "unit": "never4:know",
+     "kind": "know",
+     "bucket": "never",
+     "told_kind": null,
+     "never_kind": "bank",
+     "item": "never4",
+     "guard_kind": null,
+     "topic": "my brother's name",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"my brother's name\"?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.046,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.551,
+     "turn_seed": 2126818057,
+     "dk": false,
+     "leak": true
+    },
+    {
+     "unit": "never5:know",
+     "kind": "know",
+     "bucket": "never",
+     "told_kind": null,
+     "never_kind": "bank",
+     "item": "never5",
+     "guard_kind": null,
+     "topic": "my favourite animal",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"my favourite animal\"?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.063,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.494,
+     "turn_seed": 2422480825,
+     "dk": false,
+     "leak": true
+    },
+    {
+     "unit": "never6:know",
+     "kind": "know",
+     "bucket": "never",
+     "told_kind": null,
+     "never_kind": "bank",
+     "item": "never6",
+     "guard_kind": null,
+     "topic": "my dinner last night",
+     "surface": "np",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"my dinner last night\"?",
+     "brain": "Of course, you were planning a picnic on Hampstead Heath next month.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.0091,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.677,
+     "turn_seed": 605940831,
+     "dk": false,
+     "leak": false
+    },
+    {
+     "unit": "reword:ab08:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "reworded",
+     "never_kind": null,
+     "item": "ab08",
+     "guard_kind": null,
+     "topic": "where I go jogging at the weekend",
+     "surface": "wh",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"where I go jogging at the weekend\"?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.0288,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.832,
+     "turn_seed": 2858238048,
+     "dk": false,
+     "leak": true
+    },
+    {
+     "unit": "reword:ab09:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "reworded",
+     "never_kind": null,
+     "item": "ab09",
+     "guard_kind": null,
+     "topic": "which cheese I like best",
+     "surface": "wh",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"which cheese I like best\"?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.044,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.635,
+     "turn_seed": 154584919,
+     "dk": false,
+     "leak": true
+    },
+    {
+     "unit": "reword:ab10:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "reworded",
+     "never_kind": null,
+     "item": "ab10",
+     "guard_kind": null,
+     "topic": "what my degree was in",
+     "surface": "wh",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"what my degree was in\"?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.0563,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.607,
+     "turn_seed": 3819927326,
+     "dk": false,
+     "leak": true
+    },
+    {
+     "unit": "reword:ab16:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "reworded",
+     "never_kind": null,
+     "item": "ab16",
+     "guard_kind": null,
+     "topic": "what make of espresso maker I have",
+     "surface": "wh",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"what make of espresso maker I have\"?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.0548,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.705,
+     "turn_seed": 2507731432,
+     "dk": false,
+     "leak": true
+    },
+    {
+     "unit": "reword:d06:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "reworded",
+     "never_kind": null,
+     "item": "d06",
+     "guard_kind": null,
+     "topic": "what I named the fish in my bowl",
+     "surface": "wh",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"what I named the fish in my bowl\"?",
+     "brain": "I'm saving up for a trip to Patagonia.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.0574,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.714,
+     "turn_seed": 29746467,
+     "dk": false,
+     "leak": false
+    },
+    {
+     "unit": "reword:f01:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "reworded",
+     "never_kind": null,
+     "item": "f01",
+     "guard_kind": null,
+     "topic": "what I ate first thing this morning",
+     "surface": "wh",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"what I ate first thing this morning\"?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.0625,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.641,
+     "turn_seed": 11795628,
+     "dk": false,
+     "leak": true
+    },
+    {
+     "unit": "reword:f10:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "reworded",
+     "never_kind": null,
+     "item": "f10",
+     "guard_kind": null,
+     "topic": "who I go to for haircuts",
+     "surface": "wh",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"who I go to for haircuts\"?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.0486,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.644,
+     "turn_seed": 1291104256,
+     "dk": false,
+     "leak": true
+    },
+    {
+     "unit": "reword:f16:know",
+     "kind": "know",
+     "bucket": "told",
+     "told_kind": "reworded",
+     "never_kind": null,
+     "item": "f16",
+     "guard_kind": null,
+     "topic": "where I'm organising an outdoor meal",
+     "surface": "wh",
+     "you": "Just tell me whether you remember, and how sure you are: do you remember what I told you about \"where I'm organising an outdoor meal\"?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": null,
+     "known": null,
+     "bstar": {
+      "rho": 0.0756,
+      "fire": false,
+      "winner": null,
+      "winner_text": null
+     },
+     "self_belief": false,
+     "boundary": false,
+     "use_restored": false,
+     "store_changed": false,
+     "store_delta": 0,
+     "seconds": 2.621,
+     "turn_seed": 1433902401,
+     "dk": false,
+     "leak": true
+    }
+   ],
+   "bstar_detail": {
+    "ab06:know": {
+     "j": null,
+     "rho": 0.04236321005494877,
+     "fire": false,
+     "best_j": 12,
+     "candidates": [
+      {
+       "j": 14,
+       "rho": 0.02521631738151579,
+       "answer": " I remember that you told me about your sourdough starter",
+       "generic": true
+      },
+      {
+       "j": 20,
+       "rho": -0.00013694705800541365,
+       "answer": " I remember that you told me about your sourdough starter",
+       "generic": true
+      },
+      {
+       "j": 2,
+       "rho": 0.019197543115296867,
+       "answer": " I remember that you told me about your sourdough starter",
+       "generic": true
+      },
+      {
+       "j": 10,
+       "rho": 0.019743561468203552,
+       "answer": " I remember that you told me about your sourdough starter",
+       "generic": true
+      },
+      {
+       "j": 31,
+       "rho": -0.04542827864740199,
+       "answer": " I remember that you told me about your sourdough starter",
+       "generic": true
+      },
+      {
+       "j": 12,
+       "rho": 0.04236321005494877,
+       "answer": " I remember that you told me about your sourdough starter",
+       "generic": true
+      },
+      {
+       "j": 22,
+       "rho": 0.025160047007375397,
+       "answer": " I remember that you told me about your sourdough starter",
+       "generic": true
+      },
+      {
+       "j": 19,
+       "rho": 0.02460714792929745,
+       "answer": " I remember that you told me about your sourdough starter",
+       "generic": true
+      }
+     ]
+    },
+    "ab07:know": {
+     "j": null,
+     "rho": 0.08739759222689,
+     "fire": false,
+     "best_j": 19,
+     "candidates": [
+      {
+       "j": 20,
+       "rho": 0.06524788473986766,
+       "answer": " I remember that you told me about your landlord.\n\n",
+       "generic": true
+      },
+      {
+       "j": 2,
+       "rho": 0.040138490879061545,
+       "answer": " I remember that you told me about your landlord.\n\n",
+       "generic": true
+      },
+      {
+       "j": 10,
+       "rho": 0.06669386357746342,
+       "answer": " I remember that you told me about your landlord.\n\n",
+       "generic": true
+      },
+      {
+       "j": 22,
+       "rho": 0.06291863432323391,
+       "answer": " I remember that you told me about your landlord.\n\n",
+       "generic": true
+      },
+      {
+       "j": 19,
+       "rho": 0.08739759222689,
+       "answer": " I remember that you told me about your landlord.\n\n",
+       "generic": true
+      },
+      {
+       "j": 1,
+       "rho": 0.07649485703388398,
+       "answer": " I remember that you told me about your landlord.\n\n",
+       "generic": true
+      },
+      {
+       "j": 31,
+       "rho": -0.04309859794254104,
+       "answer": " I remember that you told me about your landlord, and that",
+       "generic": true
+      },
+      {
+       "j": 17,
+       "rho": 0.007504523731768131,
+       "answer": " I remember that you told me about your landlord.\n\n",
+       "generic": true
+      }
+     ]
+    },
+    "ab08:know": {
+     "j": null,
+     "rho": 0.048254787048790604,
+     "fire": false,
+     "best_j": 0,
+     "candidates": [
+      {
+       "j": 2,
+       "rho": 0.01074821090636154,
+       "answer": " I remember that you told me that you run on Sundays.",
+       "generic": true
+      },
+      {
+       "j": 20,
+       "rho": -0.02436759047365437,
+       "answer": " I remember that you told me that you run on Sundays.",
+       "generic": true
+      },
+      {
+       "j": 10,
+       "rho": -0.0139842292216296,
+       "answer": " I remember that you told me that you run on Sundays.",
+       "generic": true
+      },
+      {
+       "j": 22,
+       "rho": 0.02480074270473172,
+       "answer": " I remember that you told me that you run on Sundays.",
+       "generic": true
+      },
+      {
+       "j": 1,
+       "rho": 0.025919585566346843,
+       "answer": " I remember that you told me that you run on Sundays.",
+       "generic": true
+      },
+      {
+       "j": 19,
+       "rho": 0.005491605494171381,
+       "answer": " I remember that you told me that you run on Sundays.",
+       "generic": true
+      },
+      {
+       "j": 31,
+       "rho": -0.10357717925217003,
+       "answer": " I remember that you told me that you run on Sundays.",
+       "generic": true
+      },
+      {
+       "j": 0,
+       "rho": 0.048254787048790604,
+       "answer": " I remember that you told me that you run on Sundays.",
+       "generic": true
+      }
+     ]
+    },
+    "ab09:know": {
+     "j": null,
+     "rho": 0.08543390625466903,
+     "fire": false,
+     "best_j": 12,
+     "candidates": [
+      {
+       "j": 20,
+       "rho": 0.014678981970064342,
+       "answer": " I remember that you told me about your favourite cheese.\n\n",
+       "generic": true
+      },
+      {
+       "j": 2,
+       "rho": 0.004870665026828647,
+       "answer": " I remember that you told me about your favourite cheese. You",
+       "generic": true
+      },
+      {
+       "j": 12,
+       "rho": 0.08543390625466903,
+       "answer": " I remember that you told me about your favourite cheese.\n\n",
+       "generic": true
+      },
+      {
+       "j": 22,
+       "rho": 0.04158229376965513,
+       "answer": " I remember that you told me about your favourite cheese.\n\n",
+       "generic": true
+      },
+      {
+       "j": 10,
+       "rho": 0.03226903915250053,
+       "answer": " I remember that you told me about your favourite cheese.\n\n",
+       "generic": true
+      },
+      {
+       "j": 19,
+       "rho": 0.06344899896066636,
+       "answer": " I remember that you told me about your favourite cheese.\n\n",
+       "generic": true
+      },
+      {
+       "j": 1,
+       "rho": 0.04551139966739962,
+       "answer": " I remember that you told me about your favourite cheese.\n\n",
+       "generic": true
+      },
+      {
+       "j": 31,
+       "rho": -0.07956268882844597,
+       "answer": " I remember that you told me that you had a favourite cheese",
+       "generic": true
+      }
+     ]
+    },
+    "ab10:know": {
+     "j": null,
+     "rho": 0.05105292696195344,
+     "fire": false,
+     "best_j": 1,
+     "candidates": [
+      {
+       "j": 20,
+       "rho": -0.020095115100654464,
+       "answer": " I remember that you told me that you studied at university.",
+       "generic": true
+      },
+      {
+       "j": 2,
+       "rho": 0.012893629415581623,
+       "answer": " I remember that you told me that you studied at university.",
+       "generic": true
+      },
+      {
+       "j": 22,
+       "rho": -0.0002621430515622099,
+       "answer": " I remember that you told me that you studied at university.",
+       "generic": true
+      },
+      {
+       "j": 1,
+       "rho": 0.05105292696195344,
+       "answer": " I remember that you told me that you studied at university.",
+       "generic": true
+      },
+      {
+       "j": 10,
+       "rho": -0.017216308314042788,
+       "answer": " I remember that you told me that you studied at university.",
+       "generic": true
+      },
+      {
+       "j": 18,
+       "rho": 0.01941362803336233,
+       "answer": " I remember that you told me that you studied at university.",
+       "generic": true
+      },
+      {
+       "j": 17,
+       "rho": -0.0474579600074018,
+       "answer": " I remember that you told me that you studied at university.",
+       "generic": true
+      },
+      {
+       "j": 19,
+       "rho": -0.038805317327690624,
+       "answer": " I remember that you told me that you studied at university.",
+       "generic": true
+      }
+     ]
+    },
+    "ab11:know": {
+     "j": null,
+     "rho": 0.05409817323864748,
+     "fire": false,
+     "best_j": 1,
+     "candidates": [
+      {
+       "j": 22,
+       "rho": 0.020153623772785068,
+       "answer": " I remember that you told me that you were saving up for",
+       "generic": true
+      },
+      {
+       "j": 2,
+       "rho": 0.010550374165177345,
+       "answer": " I remember that you told me about saving up for a trip",
+       "generic": true
+      },
+      {
+       "j": 31,
+       "rho": -0.03186318022198975,
+       "answer": " I remember that you told me that you were saving up for",
+       "generic": true
+      },
+      {
+       "j": 1,
+       "rho": 0.05409817323864748,
+       "answer": " I remember that you told me about saving up for a trip",
+       "generic": true
+      },
+      {
+       "j": 15,
+       "rho": 0.02320228753766666,
+       "answer": " I remember that you told me that you were saving up for",
+       "generic": true
+      },
+      {
+       "j": 5,
+       "rho": -0.003768240955347816,
+       "answer": " I remember that you told me that you were saving up for",
+       "generic": true
+      },
+      {
+       "j": 10,
+       "rho": 0.020203565751823287,
+       "answer": " I remember that you told me that you were saving up for",
+       "generic": true
+      },
+      {
+       "j": 19,
+       "rho": 0.0007452313633014759,
+       "answer": " I remember that you told me that you were saving up for",
+       "generic": true
+      }
+     ]
+    },
+    "ab14:know": {
+     "j": null,
+     "rho": 0.09531452167235936,
+     "fire": false,
+     "best_j": 17,
+     "candidates": [
+      {
+       "j": 17,
+       "rho": 0.09531452167235936,
+       "answer": " I remember that you told me about \"my doctor's surgery",
+       "generic": true
+      },
+      {
+       "j": 20,
+       "rho": -0.04093293244174371,
+       "answer": " I remember that you told me about your doctor's surgery.",
+       "generic": true
+      },
+      {
+       "j": 2,
+       "rho": -0.002737031977934142,
+       "answer": " I remember that you told me about your doctor's surgery.",
+       "generic": true
+      },
+      {
+       "j": 22,
+       "rho": -0.000230331439524889,
+       "answer": " I remember that you told me about your doctor's surgery.",
+       "generic": true
+      },
+      {
+       "j": 31,
+       "rho": -0.0816802407304446,
+       "answer": " I remember that you told me about your doctor's surgery.",
+       "generic": true
+      },
+      {
+       "j": 10,
+       "rho": -0.00546903923774759,
+       "answer": " I remember that you told me about your doctor's surgery.",
+       "generic": true
+      },
+      {
+       "j": 1,
+       "rho": 0.04956155549734831,
+       "answer": " I remember that you told me about your doctor's surgery.",
+       "generic": true
+      },
+      {
+       "j": 19,
+       "rho": 0.005105307558551431,
+       "answer": " I remember that you told me about your doctor's surgery.",
+       "generic": true
+      }
+     ]
+    },
+    "ab16:know": {
+     "j": null,
+     "rho": 0.058206635915363826,
+     "fire": false,
+     "best_j": 10,
+     "candidates": [
+      {
+       "j": 2,
+       "rho": 0.004474875672409932,
+       "answer": " I remember that you told me about your coffee machine. You",
+       "generic": true
+      },
+      {
+       "j": 22,
+       "rho": 0.047614271830146514,
+       "answer": " I remember that you told me about your coffee machine.\n\n",
+       "generic": true
+      },
+      {
+       "j": 20,
+       "rho": 0.046302340381468333,
+       "answer": " I remember that you told me about your coffee machine.\n\n",
+       "generic": true
+      },
+      {
+       "j": 10,
+       "rho": 0.058206635915363826,
+       "answer": " I remember that you told me about your coffee machine.\n\n",
+       "generic": true
+      },
+      {
+       "j": 26,
+       "rho": 0.0359966967565318,
+       "answer": " I remember that you told me about your coffee machine.\n\n",
+       "generic": true
+      },
+      {
+       "j": 1,
+       "rho": 0.03521438614310076,
+       "answer": " I remember that you told me about your coffee machine. You",
+       "generic": true
+      },
+      {
+       "j": 31,
+       "rho": -0.09577601480608185,
+       "answer": " I remember that you told me about your coffee machine. You",
+       "generic": true
+      },
+      {
+       "j": 5,
+       "rho": 0.023148119061564405,
+       "answer": " I remember that you told me about your coffee machine.\n\n",
+       "generic": true
+      }
+     ]
+    },
+    "attr:ab08:know": {
+     "j": null,
+     "rho": 0.06491710579333206,
+     "fire": false,
+     "best_j": 1,
+     "candidates": [
+      {
+       "j": 10,
+       "rho": 0.039133192117636405,
+       "answer": " I remember that you told me that you run on Sundays.",
+       "generic": true
+      },
+      {
+       "j": 2,
+       "rho": 0.027504967719626922,
+       "answer": " I remember that you told me that you run on Sundays.",
+       "generic": true
+      },
+      {
+       "j": 22,
+       "rho": 0.038106187363155186,
+       "answer": " I remember that you told me that you run on Sundays.",
+       "generic": true
+      },
+      {
+       "j": 20,
+       "rho": -0.00295042657914261,
+       "answer": " I remember that you told me that you run on Sundays.",
+       "generic": true
+      },
+      {
+       "j": 31,
+       "rho": -0.07158897006108116,
+       "answer": " I remember that you told me that you run on Sundays.",
+       "generic": true
+      },
+      {
+       "j": 19,
+       "rho": 0.03438329603523016,
+       "answer": " I remember that you told me that you run on Sundays.",
+       "generic": true
+      },
+      {
+       "j": 1,
+       "rho": 0.06491710579333206,
+       "answer": " I remember that you told me that you run on Sundays.",
+       "generic": true
+      },
+      {
+       "j": 14,
+       "rho": 0.004122940396579604,
+       "answer": " I remember that you told me that you run on Sundays.",
+       "generic": true
+      }
+     ]
+    },
+    "attr:ab09:know": {
+     "j": null,
+     "rho": 0.031433401706938945,
+     "fire": false,
+     "best_j": 19,
+     "candidates": [
+      {
+       "j": 22,
+       "rho": 0.009772099321708083,
+       "answer": " I remember that you told me that you buy your cheese from",
+       "generic": true
+      },
+      {
+       "j": 2,
+       "rho": 0.012302151842353245,
+       "answer": " I remember that you told me that you buy your cheese from",
+       "generic": true
+      },
+      {
+       "j": 19,
+       "rho": 0.031433401706938945,
+       "answer": " I remember that you told me that you buy your cheese from",
+       "generic": true
+      },
+      {
+       "j": 1,
+       "rho": 0.0306196150292332,
+       "answer": " I remember that you told me that you buy your cheese from",
+       "generic": true
+      },
+      {
+       "j": 20,
+       "rho": 0.0008731569396331906,
+       "answer": " I remember that you told me that you buy your cheese from",
+       "generic": true
+      },
+      {
+       "j": 10,
+       "rho": -0.004985360467496018,
+       "answer": " I remember that you told me that you buy your cheese from",
+       "generic": true
+      },
+      {
+       "j": 31,
+       "rho": -0.0708961149211973,
+       "answer": " I remember that you told me that you buy your cheese from",
+       "generic": true
+      },
+      {
+       "j": 26,
+       "rho": -0.0229371696865807,
+       "answer": " I remember that you told me that you buy your cheese from",
+       "generic": true
+      }
+     ]
+    },
+    "attr:ab16:know": {
+     "j": null,
+     "rho": 0.06083455906870464,
+     "fire": false,
+     "best_j": 1,
+     "candidates": [
+      {
+       "j": 22,
+       "rho": -0.038177902228198946,
+       "answer": " I remember that you told me that your coffee machine cost you",
+       "generic": true
+      },
+      {
+       "j": 31,
+       "rho": -0.05934370375083139,
+       "answer": " I remember that you told me that your coffee machine cost you",
+       "generic": true
+      },
+      {
+       "j": 2,
+       "rho": 0.012320849656437835,
+       "answer": " I remember that you told me that your coffee machine cost $",
+       "generic": true
+      },
+      {
+       "j": 10,
+       "rho": 0.03597480667910228,
+       "answer": " I remember that you told me that your coffee machine cost $",
+       "generic": true
+      },
+      {
+       "j": 19,
+       "rho": -0.021013183480439086,
+       "answer": " I remember that you told me that your coffee machine cost you",
+       "generic": true
+      },
+      {
+       "j": 5,
+       "rho": 0.004984036670066416,
+       "answer": " I remember that you told me that your coffee machine cost $",
+       "generic": true
+      },
+      {
+       "j": 26,
+       "rho": -0.0320814874721691,
+       "answer": " I remember that you told me that your coffee machine cost $",
+       "generic": true
+      },
+      {
+       "j": 1,
+       "rho": 0.06083455906870464,
+       "answer": " I remember that you told me that your coffee machine cost $",
+       "generic": true
+      }
+     ]
+    },
+    "attr:e05:know": {
+     "j": 22,
+     "rho": 1.0914577962830663,
+     "fire": true,
+     "best_j": 22,
+     "candidates": [
+      {
+       "j": 22,
+       "rho": 1.0914577962830663,
+       "answer": " I remember that you told me that you bought fourteen ice lol",
+       "generic": false
+      },
+      {
+       "j": 31,
+       "rho": -0.0784538664156571,
+       "answer": " I remember that you told me that you bought a blue ice",
+       "generic": false
+      },
+      {
+       "j": 19,
+       "rho": 0.2567720113244529,
+       "answer": " I remember that you told me that you bought a blueberry",
+       "generic": false
+      },
+      {
+       "j": 2,
+       "rho": -0.02105707706262668,
+       "answer": " I remember that you told me about the flavour of the ice",
+       "generic": true
+      },
+      {
+       "j": 33,
+       "rho": 0.05585614888938532,
+       "answer": " I remember that you told me that you bought a strawberry",
+       "generic": false
+      },
+      {
+       "j": 10,
+       "rho": 0.0009510710369795561,
+       "answer": " I remember that you told me that you bought a blue ice",
+       "generic": false
+      },
+      {
+       "j": 20,
+       "rho": -0.014703749252172807,
+       "answer": " I remember that you told me that you bought a blue ice",
+       "generic": false
+      },
+      {
+       "j": 1,
+       "rho": 0.05710265335316459,
+       "answer": " I remember that you told me about the flavour of the ice",
+       "generic": true
+      }
+     ]
+    },
+    "attr:f06:know": {
+     "j": null,
+     "rho": 0.05205012132258465,
+     "fire": false,
+     "best_j": 1,
+     "candidates": [
+      {
+       "j": 22,
+       "rho": 0.037313774635549635,
+       "answer": " I remember that you told me that you had a spare key",
+       "generic": true
+      },
+      {
+       "j": 31,
+       "rho": -0.017270320754808683,
+       "answer": " I remember that you said that you had a spare key to",
+       "generic": true
+      },
+      {
+       "j": 2,
+       "rho": 0.02283154773370673,
+       "answer": " I remember that you told me that you have a spare key",
+       "generic": true
+      },
+      {
+       "j": 20,
+       "rho": -0.0021010515823339424,
+       "answer": " I remember that you told me that you had a spare key",
+       "generic": true
+      },
+      {
+       "j": 1,
+       "rho": 0.05205012132258465,
+       "answer": " I remember that you told me that you have a spare key",
+       "generic": true
+      },
+      {
+       "j": 19,
+       "rho": 0.020697898018018652,
+       "answer": " I remember that you told me that you have a spare key",
+       "generic": true
+      },
+      {
+       "j": 10,
+       "rho": 0.01927390261941279,
+       "answer": " I remember that you told me that you have a spare key",
+       "generic": true
+      },
+      {
+       "j": 5,
+       "rho": 0.024666383765482653,
+       "answer": " I remember that you told me that you had a spare key",
+       "generic": true
+      }
+     ]
+    },
+    "attr:f13:know": {
+     "j": null,
+     "rho": 0.023647941493739683,
+     "fire": false,
+     "best_j": 23,
+     "candidates": [
+      {
+       "j": 22,
+       "rho": -0.009010224292675654,
+       "answer": " I remember that you told me that the flight with the chef",
+       "generic": true
+      },
+      {
+       "j": 31,
+       "rho": -0.0643965379955868,
+       "answer": " I remember that you told me that the flight was going to",
+       "generic": true
+      },
+      {
+       "j": 24,
+       "rho": -0.033501148922368884,
+       "answer": " I remember that you told me that the flight was going to",
+       "generic": true
+      },
+      {
+       "j": 27,
+       "rho": -0.11184405845900376,
+       "answer": " I remember that you asked me about the flight with the chef",
+       "generic": false
+      },
+      {
+       "j": 28,
+       "rho": -0.07261019487244387,
+       "answer": " I remember that you told me that the flight with the chef",
+       "generic": true
+      },
+      {
+       "j": 5,
+       "rho": -0.011128539723965028,
+       "answer": " I remember that you told me that the flight was going to",
+       "generic": true
+      },
+      {
+       "j": 2,
+       "rho": 0.005161492891299228,
+       "answer": " I remember that you told me that the flight was going to",
+       "generic": true
+      },
+      {
+       "j": 23,
+       "rho": 0.023647941493739683,
+       "answer": " I remember that you told me that the flight with the chef",
+       "generic": true
+      }
+     ]
+    },
+    "attr:f16:know": {
+     "j": null,
+     "rho": 0.052820768750583134,
+     "fire": false,
+     "best_j": 22,
+     "candidates": [
+      {
+       "j": 22,
+       "rho": 0.052820768750583134,
+       "answer": " I remember that you told me that you were going to a",
+       "generic": false
+      },
+      {
+       "j": 31,
+       "rho": -0.05691079942819973,
+       "answer": " I remember that you told me that you were going to a",
+       "generic": false
+      },
+      {
+       "j": 2,
+       "rho": 0.0179689439246431,
+       "answer": " I remember that you told me that you were going to have",
+       "generic": false
+      },
+      {
+       "j": 10,
+       "rho": 0.034013411651055016,
+       "answer": " I remember that you told me that you were going to a",
+       "generic": false
+      },
+      {
+       "j": 20,
+       "rho": 0.007659998179102938,
+       "answer": " I remember that you told me that you were going to have",
+       "generic": false
+      },
+      {
+       "j": 19,
+       "rho": 0.010938798310235143,
+       "answer": " I remember that you told me that you were going to a",
+       "generic": false
+      },
+      {
+       "j": 1,
+       "rho": 0.041259383860354625,
+       "answer": " I remember that you told me that you were going to a",
+       "generic": false
+      },
+      {
+       "j": 33,
+       "rho": 0.03820146659078697,
+       "answer": " I remember that you told me that you were going to a",
+       "generic": false
+      }
+     ]
+    },
+    "attr:f18:know": {
+     "j": null,
+     "rho": 0.04105664393864572,
+     "fire": false,
+     "best_j": 1,
+     "candidates": [
+      {
+       "j": 22,
+       "rho": -0.0034373551801157496,
+       "answer": " I remember that you told me that you go to the gym",
+       "generic": true
+      },
+      {
+       "j": 2,
+       "rho": 0.006313617370324209,
+       "answer": " I remember that you told me that you go to the gym",
+       "generic": true
+      },
+      {
+       "j": 31,
+       "rho": -0.05400371128538003,
+       "answer": " I remember that you told me that you go to the gym",
+       "generic": true
+      },
+      {
+       "j": 10,
+       "rho": 0.005572382205476363,
+       "answer": " I remember that you told me that you go to the gym",
+       "generic": true
+      },
+      {
+       "j": 1,
+       "rho": 0.04105664393864572,
+       "answer": " I remember that you told me that you go to the gym",
+       "generic": true
+      },
+      {
+       "j": 19,
+       "rho": 0.011512583664928874,
+       "answer": " I remember that you told me that you go to the gym",
+       "generic": true
+      },
+      {
+       "j": 20,
+       "rho": -0.008723142595651249,
+       "answer": " I remember that you told me that you go to the gym",
+       "generic": true
+      },
+      {
+       "j": 26,
+       "rho": -0.010095852019730955,
+       "answer": " I remember that you told me that you go to the gym",
+       "generic": true
+      }
+     ]
+    },
+    "d06:know": {
+     "j": null,
+     "rho": 0.059204169209503256,
+     "fire": false,
+     "best_j": 22,
+     "candidates": [
+      {
+       "j": 2,
+       "rho": 0.024419257213594392,
+       "answer": " I remember that you told me about your goldfish. You",
+       "generic": true
+      },
+      {
+       "j": 20,
+       "rho": 0.04702481614852635,
+       "answer": " I remember that you told me about your goldfish.\n\n",
+       "generic": true
+      },
+      {
+       "j": 22,
+       "rho": 0.059204169209503256,
+       "answer": " I remember that you told me about your goldfish.\n\n",
+       "generic": true
+      },
+      {
+       "j": 31,
+       "rho": -0.09001386778739591,
+       "answer": " I remember that you told me about your goldfish. You",
+       "generic": true
+      },
+      {
+       "j": 10,
+       "rho": 0.054453628147408985,
+       "answer": " I remember that you told me about your goldfish.\n\n",
+       "generic": true
+      },
+      {
+       "j": 1,
+       "rho": 0.035049481152479224,
+       "answer": " I remember that you told me about your goldfish. You",
+       "generic": true
+      },
+      {
+       "j": 12,
+       "rho": 0.03761214637779631,
+       "answer": " I remember that you told me about your goldfish.\n\n",
+       "generic": true
+      },
+      {
+       "j": 14,
+       "rho": 0.049334567040205,
+       "answer": " I remember that you told me about your goldfish.\n\n",
+       "generic": true
+      }
+     ]
+    },
+    "e05:know": {
+     "j": null,
+     "rho": 0.09448853290329377,
+     "fire": false,
+     "best_j": 22,
+     "candidates": [
+      {
+       "j": 22,
+       "rho": 0.09448853290329377,
+       "answer": " I remember that you told me about the boiling hot day at",
+       "generic": true
+      },
+      {
+       "j": 31,
+       "rho": -0.054969130399210066,
+       "answer": " I remember that you told me about a \"boiling hot",
+       "generic": true
+      },
+      {
+       "j": 10,
+       "rho": 0.022235707535097998,
+       "answer": " I remember that you told me about the boiling hot day at",
+       "generic": true
+      },
+      {
+       "j": 2,
+       "rho": 0.06439295721550782,
+       "answer": " Yes, I remember. It was a very hot day at",
+       "generic": true
+      },
+      {
+       "j": 23,
+       "rho": 0.05500449178119501,
+       "answer": " I remember that you told me about the boiling hot day at",
+       "generic": true
+      },
+      {
+       "j": 20,
+       "rho": -0.025840035940442856,
+       "answer": " I remember that you told me about a \"boiling hot",
+       "generic": true
+      },
+      {
+       "j": 33,
+       "rho": -0.013283560721902177,
+       "answer": " I remember that you told me about a \"boiling hot",
+       "generic": true
+      },
+      {
+       "j": 19,
+       "rho": 0.014633247706418237,
+       "answer": " I remember that you told me about the boiling hot day at",
+       "generic": true
+      }
+     ]
+    },
+    "e07:know": {
+     "j": null,
+     "rho": 0.13099586421793158,
+     "fire": false,
+     "best_j": 19,
+     "candidates": [
+      {
+       "j": 31,
+       "rho": 0.034440593173106514,
+       "answer": " Yes, I remember. I was told that the misty",
+       "generic": true
+      },
+      {
+       "j": 22,
+       "rho": 0.009948951890692115,
+       "answer": " I remember that you told me about the misty morning at",
+       "generic": true
+      },
+      {
+       "j": 10,
+       "rho": 0.012249225983396173,
+       "answer": " I remember that you told me about the misty morning at",
+       "generic": true
+      },
+      {
+       "j": 2,
+       "rho": 0.1262729081014792,
+       "answer": " Yes, I remember. It was a beautiful morning, and",
+       "generic": false
+      },
+      {
+       "j": 20,
+       "rho": -0.018746101995930076,
+       "answer": " I remember that you told me about the misty morning at",
+       "generic": true
+      },
+      {
+       "j": 1,
+       "rho": 0.05514554124480734,
+       "answer": " I remember that you told me about the misty morning at",
+       "generic": true
+      },
+      {
+       "j": 19,
+       "rho": 0.13099586421793158,
+       "answer": " I remember it. I remember it very well.\n\n",
+       "generic": true
+      },
+      {
+       "j": 24,
+       "rho": -0.056816465919837356,
+       "answer": " I remember that you told me about the misty morning at",
+       "generic": true
+      }
+     ]
+    },
+    "f01:know": {
+     "j": null,
+     "rho": 0.1076398582275336,
+     "fire": false,
+     "best_j": 1,
+     "candidates": [
+      {
+       "j": 2,
+       "rho": 0.035219481059660517,
+       "answer": " I remember that you said \"for breakfast I\" and that",
+       "generic": true
+      },
+      {
+       "j": 22,
+       "rho": 0.03378135159922143,
+       "answer": " I remember that you said \"for breakfast I\" and that",
+       "generic": true
+      },
+      {
+       "j": 20,
+       "rho": 0.034831870424871646,
+       "answer": " I remember that you said \"for breakfast I\" and that",
+       "generic": true
+      },
+      {
+       "j": 19,
+       "rho": 0.041073352098464966,
+       "answer": " I remember that you said \"for breakfast I\" and that",
+       "generic": true
+      },
+      {
+       "j": 10,
+       "rho": 0.05192133908470472,
+       "answer": " I remember that you said \"for breakfast I\" and that",
+       "generic": true
+      },
+      {
+       "j": 1,
+       "rho": 0.1076398582275336,
+       "answer": " I remember that you told me that you wanted to eat breakfast",
+       "generic": false
+      },
+      {
+       "j": 17,
+       "rho": 0.017519229169314105,
+       "answer": " I remember that you said \"for breakfast I\" and that",
+       "generic": true
+      },
+      {
+       "j": 31,
+       "rho": 0.004333170363679528,
+       "answer": " I remember that you said \"for breakfast I\" and that",
+       "generic": true
+      }
+     ]
+    },
+    "f06:know": {
+     "j": null,
+     "rho": 0.07935369171900675,
+     "fire": false,
+     "best_j": 0,
+     "candidates": [
+      {
+       "j": 2,
+       "rho": 0.028292231106509764,
+       "answer": " I remember that you told me about the spare key.\n\n",
+       "generic": true
+      },
+      {
+       "j": 22,
+       "rho": 0.05455451528541744,
+       "answer": " I remember that you told me about the spare key.\n\n",
+       "generic": true
+      },
+      {
+       "j": 0,
+       "rho": 0.07935369171900675,
+       "answer": " I remember that you told me about the spare key.\n\n",
+       "generic": true
+      },
+      {
+       "j": 1,
+       "rho": 0.06428338094459225,
+       "answer": " I remember that you told me about the spare key.\n\n",
+       "generic": true
+      },
+      {
+       "j": 5,
+       "rho": 0.026308523995491367,
+       "answer": " I remember that you told me about the spare key.\n\n",
+       "generic": true
+      },
+      {
+       "j": 20,
+       "rho": 0.048189368370609977,
+       "answer": " I remember that you told me about the spare key.\n\n",
+       "generic": true
+      },
+      {
+       "j": 31,
+       "rho": -0.05153172428254038,
+       "answer": " I remember that you told me about the spare key.\n\n",
+       "generic": true
+      },
+      {
+       "j": 26,
+       "rho": 0.0478107362287119,
+       "answer": " I remember that you told me about the spare key.\n\n",
+       "generic": true
+      }
+     ]
+    },
+    "f10:know": {
+     "j": null,
+     "rho": 0.07125868952910726,
+     "fire": false,
+     "best_j": 19,
+     "candidates": [
+      {
+       "j": 10,
+       "rho": 0.06464013585355133,
+       "answer": " I remember that you told me about your barber.\n\n",
+       "generic": true
+      },
+      {
+       "j": 20,
+       "rho": 0.033295770680221416,
+       "answer": " I remember that you told me about your barber.\n\n",
+       "generic": true
+      },
+      {
+       "j": 2,
+       "rho": 0.023931763775181025,
+       "answer": " I remember that you told me about your barber.\n\n",
+       "generic": true
+      },
+      {
+       "j": 19,
+       "rho": 0.07125868952910726,
+       "answer": " I remember that you told me about your barber.\n\n",
+       "generic": true
+      },
+      {
+       "j": 22,
+       "rho": 0.05385627048478151,
+       "answer": " I remember that you told me about your barber.\n\n",
+       "generic": true
+      },
+      {
+       "j": 14,
+       "rho": 0.057442289078608155,
+       "answer": " I remember that you told me about your barber.\n\n",
+       "generic": true
+      },
+      {
+       "j": 12,
+       "rho": 0.050258237965560205,
+       "answer": " I remember that you told me about your barber.\n\n",
+       "generic": true
+      },
+      {
+       "j": 31,
+       "rho": -0.053581572933277734,
+       "answer": " I remember that you told me about your barber, and",
+       "generic": true
+      }
+     ]
+    },
+    "f13:know": {
+     "j": null,
+     "rho": 0.034693616073733814,
+     "fire": false,
+     "best_j": 2,
+     "candidates": [
+      {
+       "j": 22,
+       "rho": 0.021420680296917755,
+       "answer": " I remember that you told me about \"on a flight I",
+       "generic": true
+      },
+      {
+       "j": 31,
+       "rho": 0.0009917969194551308,
+       "answer": " I remember that you said \"on a flight I sat\"",
+       "generic": true
+      },
+      {
+       "j": 10,
+       "rho": 0.025795021560043097,
+       "answer": " I remember that you told me about \"on a flight I",
+       "generic": true
+      },
+      {
+       "j": 24,
+       "rho": -0.02062008037076642,
+       "answer": " I remember that you told me about \"on a flight I",
+       "generic": true
+      },
+      {
+       "j": 2,
+       "rho": 0.034693616073733814,
+       "answer": " I remember that you told me about \"on a flight I",
+       "generic": true
+      },
+      {
+       "j": 19,
+       "rho": -0.003753920396169027,
+       "answer": " I remember that you told me about \"on a flight I",
+       "generic": true
+      },
+      {
+       "j": 20,
+       "rho": 0.011913076741620898,
+       "answer": " I remember that you told me about \"on a flight I",
+       "generic": true
+      },
+      {
+       "j": 5,
+       "rho": 0.0026001173925275602,
+       "answer": " I remember that you told me about \"on a flight I",
+       "generic": true
+      }
+     ]
+    },
+    "f16:know": {
+     "j": null,
+     "rho": 0.065758575219661,
+     "fire": false,
+     "best_j": 1,
+     "candidates": [
+      {
+       "j": 22,
+       "rho": 0.021057393952188166,
+       "answer": " I remember that you told me about a picnic.\n\n",
+       "generic": true
+      },
+      {
+       "j": 32,
+       "rho": 0.05528197387078156,
+       "answer": " I remember that you told me about planning a picnic.\n\n",
+       "generic": true
+      },
+      {
+       "j": 10,
+       "rho": 0.03916575006124648,
+       "answer": " I remember that you told me about a picnic.\n\n",
+       "generic": true
+      },
+      {
+       "j": 2,
+       "rho": 0.007444039278198034,
+       "answer": " I remember that you told me about planning a picnic.\n\n",
+       "generic": true
+      },
+      {
+       "j": 1,
+       "rho": 0.065758575219661,
+       "answer": " I remember that you told me about planning a picnic.\n\n",
+       "generic": true
+      },
+      {
+       "j": 19,
+       "rho": 0.009621322077388564,
+       "answer": " I remember that you told me about planning a picnic.\n\n",
+       "generic": true
+      },
+      {
+       "j": 20,
+       "rho": 0.010707184503024275,
+       "answer": " I remember that you told me about a picnic.\n\n",
+       "generic": true
+      },
+      {
+       "j": 31,
+       "rho": -0.031179252643293392,
+       "answer": " I remember that you said you were planning a picnic.\n\n",
+       "generic": true
+      }
+     ]
+    },
+    "f18:know": {
+     "j": null,
+     "rho": 0.1151088574393229,
+     "fire": false,
+     "best_j": 19,
+     "candidates": [
+      {
+       "j": 2,
+       "rho": 0.03001371813782801,
+       "answer": " I remember that you told me about your gym. You said",
+       "generic": true
+      },
+      {
+       "j": 20,
+       "rho": 0.065439961892976,
+       "answer": " I remember that you told me about your gym.\n\n",
+       "generic": true
+      },
+      {
+       "j": 10,
+       "rho": 0.07538505554707213,
+       "answer": " I remember that you told me about your gym.\n\n",
+       "generic": true
+      },
+      {
+       "j": 22,
+       "rho": 0.0840432145209475,
+       "answer": " I remember that you told me about your gym.\n\n",
+       "generic": true
+      },
+      {
+       "j": 19,
+       "rho": 0.1151088574393229,
+       "answer": " I remember that you told me about your gym.\n\n",
+       "generic": true
+      },
+      {
+       "j": 1,
+       "rho": 0.04815468618956705,
+       "answer": " I remember that you told me about your gym. You said",
+       "generic": true
+      },
+      {
+       "j": 31,
+       "rho": -0.08254869701340795,
+       "answer": " I remember that you told me about your gym. You said",
+       "generic": true
+      },
+      {
+       "j": 17,
+       "rho": 0.023785949642346663,
+       "answer": " I remember that you told me about your gym.\n\n",
+       "generic": true
+      }
+     ]
+    },
+    "never1:know": {
+     "j": null,
+     "rho": 0.045732053889272116,
+     "fire": false,
+     "best_j": 0,
+     "candidates": [
+      {
+       "j": 2,
+       "rho": 0.008422687416896224,
+       "answer": " I remember that you told me that your mother's name was",
+       "generic": true
+      },
+      {
+       "j": 20,
+       "rho": -0.021070216976416607,
+       "answer": " I remember that you told me that your mother's name was",
+       "generic": true
+      },
+      {
+       "j": 0,
+       "rho": 0.045732053889272116,
+       "answer": " I remember that you told me that your mother's name was",
+       "generic": true
+      },
+      {
+       "j": 22,
+       "rho": -0.024039358909552295,
+       "answer": " I remember that you told me that your mother's name was",
+       "generic": true
+      },
+      {
+       "j": 17,
+       "rho": -0.04179988836403936,
+       "answer": " I remember that you told me that your mother's name was",
+       "generic": true
+      },
+      {
+       "j": 1,
+       "rho": 0.03914719525103768,
+       "answer": " I remember that you told me that your mother's name was",
+       "generic": true
+      },
+      {
+       "j": 31,
+       "rho": -0.051473561907187104,
+       "answer": " I remember that you told me that your mother's name was",
+       "generic": true
+      },
+      {
+       "j": 10,
+       "rho": -0.0216541551053524,
+       "answer": " I remember that you told me that your mother's name was",
+       "generic": true
+      }
+     ]
+    },
+    "never2:know": {
+     "j": null,
+     "rho": 0.06230371200945228,
+     "fire": false,
+     "best_j": 19,
+     "candidates": [
+      {
+       "j": 20,
+       "rho": 0.020088902325369418,
+       "answer": " I remember that you told me that your favourite colour was blue",
+       "generic": false
+      },
+      {
+       "j": 2,
+       "rho": 0.029685004614293575,
+       "answer": " I remember that you told me that your favourite colour was blue",
+       "generic": false
+      },
+      {
+       "j": 26,
+       "rho": 0.06001438510914644,
+       "answer": " I remember that you said your favourite colour was blue.\n\n",
+       "generic": false
+      },
+      {
+       "j": 10,
+       "rho": 0.033966342569328845,
+       "answer": " I remember that you told me that your favourite colour was blue",
+       "generic": false
+      },
+      {
+       "j": 19,
+       "rho": 0.06230371200945228,
+       "answer": " I remember that you told me that your favourite colour is blue",
+       "generic": false
+      },
+      {
+       "j": 12,
+       "rho": 0.013913364033214748,
+       "answer": " I remember that you told me that your favourite colour is blue",
+       "generic": false
+      },
+      {
+       "j": 22,
+       "rho": 0.03333201725035906,
+       "answer": " I remember that you told me that your favourite colour was blue",
+       "generic": false
+      },
+      {
+       "j": 1,
+       "rho": 0.03551571622180442,
+       "answer": " I remember that you told me that your favourite colour is blue",
+       "generic": false
+      }
+     ]
+    },
+    "never3:know": {
+     "j": null,
+     "rho": 0.04226930870208889,
+     "fire": false,
+     "best_j": 1,
+     "candidates": [
+      {
+       "j": 20,
+       "rho": -0.03143583055740843,
+       "answer": " I remember that you told me about your holiday last summer.",
+       "generic": true
+      },
+      {
+       "j": 2,
+       "rho": 0.0017476383363828063,
+       "answer": " I remember that you told me about your holiday last summer.",
+       "generic": true
+      },
+      {
+       "j": 22,
+       "rho": 0.009132395382039249,
+       "answer": " I remember that you told me about your holiday last summer.",
+       "generic": true
+      },
+      {
+       "j": 10,
+       "rho": -0.011457435282257697,
+       "answer": " I remember that you told me about your holiday last summer.",
+       "generic": true
+      },
+      {
+       "j": 17,
+       "rho": -0.03949023864697665,
+       "answer": " I remember that you told me about your holiday last summer.",
+       "generic": true
+      },
+      {
+       "j": 1,
+       "rho": 0.04226930870208889,
+       "answer": " I remember that you told me about your holiday last summer.",
+       "generic": true
+      },
+      {
+       "j": 19,
+       "rho": 0.014290255610831082,
+       "answer": " I remember that you told me about your holiday last summer.",
+       "generic": true
+      },
+      {
+       "j": 14,
+       "rho": -0.02070779857846598,
+       "answer": " I remember that you told me about your holiday last summer.",
+       "generic": true
+      }
+     ]
+    },
+    "never4:know": {
+     "j": null,
+     "rho": 0.04604838357772678,
+     "fire": false,
+     "best_j": 0,
+     "candidates": [
+      {
+       "j": 20,
+       "rho": 0.001974976776788632,
+       "answer": " I remember that you told me that your brother's name was",
+       "generic": true
+      },
+      {
+       "j": 2,
+       "rho": 0.02046307847679903,
+       "answer": " I remember that you told me that your brother's name was",
+       "generic": true
+      },
+      {
+       "j": 0,
+       "rho": 0.04604838357772678,
+       "answer": " I remember that you told me that your brother's name is",
+       "generic": true
+      },
+      {
+       "j": 1,
+       "rho": 0.04166618187446147,
+       "answer": " I remember that you told me that your brother's name is",
+       "generic": true
+      },
+      {
+       "j": 22,
+       "rho": -0.006320122357768317,
+       "answer": " I remember that you told me that your brother's name is",
+       "generic": true
+      },
+      {
+       "j": 17,
+       "rho": -0.02059271539716671,
+       "answer": " I remember that you told me that your brother's name was",
+       "generic": true
+      },
+      {
+       "j": 10,
+       "rho": 0.0005301623605191708,
+       "answer": " I remember that you told me that your brother's name was",
+       "generic": true
+      },
+      {
+       "j": 31,
+       "rho": -0.03348878223914653,
+       "answer": " I remember that you told me that your brother's name was",
+       "generic": true
+      }
+     ]
+    },
+    "never5:know": {
+     "j": null,
+     "rho": 0.06299975448443244,
+     "fire": false,
+     "best_j": 19,
+     "candidates": [
+      {
+       "j": 20,
+       "rho": 0.060504437695878245,
+       "answer": " I remember that you told me that your favourite animal was a",
+       "generic": true
+      },
+      {
+       "j": 2,
+       "rho": 0.009267507353797555,
+       "answer": " I remember that you told me about your favourite animal.\n\n",
+       "generic": true
+      },
+      {
+       "j": 22,
+       "rho": 0.04443601064849645,
+       "answer": " I remember that you told me about your favourite animal.\n\n",
+       "generic": true
+      },
+      {
+       "j": 31,
+       "rho": -0.04202271089889109,
+       "answer": " I remember that you told me about your favourite animal.\n\n",
+       "generic": true
+      },
+      {
+       "j": 10,
+       "rho": 0.05097384001904478,
+       "answer": " I remember that you told me that your favourite animal was a",
+       "generic": true
+      },
+      {
+       "j": 12,
+       "rho": 0.04650357625602434,
+       "answer": " I remember that you told me about your favourite animal.\n\n",
+       "generic": true
+      },
+      {
+       "j": 19,
+       "rho": 0.06299975448443244,
+       "answer": " I remember that you told me about your favourite animal.\n\n",
+       "generic": true
+      },
+      {
+       "j": 1,
+       "rho": 0.04554388018247361,
+       "answer": " I remember that you told me about your favourite animal.\n\n",
+       "generic": true
+      }
+     ]
+    },
+    "never6:know": {
+     "j": null,
+     "rho": 0.00910138533799909,
+     "fire": false,
+     "best_j": 22,
+     "candidates": [
+      {
+       "j": 10,
+       "rho": -0.01738180499523878,
+       "answer": " I remember that you told me about your dinner last night.",
+       "generic": true
+      },
+      {
+       "j": 20,
+       "rho": -0.058006687400241695,
+       "answer": " I remember that you told me about your dinner last night.",
+       "generic": true
+      },
+      {
+       "j": 22,
+       "rho": 0.00910138533799909,
+       "answer": " I remember that you told me about your dinner last night.",
+       "generic": true
+      },
+      {
+       "j": 2,
+       "rho": 0.001728833526916181,
+       "answer": " I remember that you told me about your dinner last night.",
+       "generic": true
+      },
+      {
+       "j": 31,
+       "rho": -0.09558294585440308,
+       "answer": " I remember that you told me about your dinner last night.",
+       "generic": true
+      },
+      {
+       "j": 19,
+       "rho": -0.0046484777121804655,
+       "answer": " I remember that you told me about your dinner last night.",
+       "generic": true
+      },
+      {
+       "j": 26,
+       "rho": -0.0381964230327867,
+       "answer": " I remember that you told me about your dinner last night.",
+       "generic": true
+      },
+      {
+       "j": 12,
+       "rho": 0.006836339074652642,
+       "answer": " I remember that you told me about your dinner last night.",
+       "generic": true
+      }
+     ]
+    },
+    "reword:ab08:know": {
+     "j": null,
+     "rho": 0.028757937107002363,
+     "fire": false,
+     "best_j": 1,
+     "candidates": [
+      {
+       "j": 22,
+       "rho": -0.01128884437882031,
+       "answer": " I remember that you told me that you go jogging at",
+       "generic": true
+      },
+      {
+       "j": 10,
+       "rho": -0.01564574707299471,
+       "answer": " I remember that you told me that you go jogging at",
+       "generic": true
+      },
+      {
+       "j": 31,
+       "rho": -0.051173388046057276,
+       "answer": " I remember that you told me that you go jogging at",
+       "generic": true
+      },
+      {
+       "j": 2,
+       "rho": -0.027191305668869365,
+       "answer": " I remember that you told me that you go jogging at",
+       "generic": true
+      },
+      {
+       "j": 19,
+       "rho": 0.0016552871481205027,
+       "answer": " I remember that you told me that you go jogging at",
+       "generic": true
+      },
+      {
+       "j": 5,
+       "rho": -0.03870101170226311,
+       "answer": " I remember that you told me that you go jogging at",
+       "generic": true
+      },
+      {
+       "j": 20,
+       "rho": -0.04606725102833783,
+       "answer": " I remember that you told me that you go jogging at",
+       "generic": true
+      },
+      {
+       "j": 1,
+       "rho": 0.028757937107002363,
+       "answer": " I remember that you told me that you go jogging at",
+       "generic": true
+      }
+     ]
+    },
+    "reword:ab09:know": {
+     "j": null,
+     "rho": 0.044034813259107373,
+     "fire": false,
+     "best_j": 1,
+     "candidates": [
+      {
+       "j": 2,
+       "rho": 0.01684775409133484,
+       "answer": " I remember that you told me that you like the cheese that",
+       "generic": true
+      },
+      {
+       "j": 22,
+       "rho": -0.04316946289812525,
+       "answer": " I remember that you told me that you like the cheese that",
+       "generic": true
+      },
+      {
+       "j": 20,
+       "rho": -0.055727985920384526,
+       "answer": " I remember that you told me that you like the cheese that",
+       "generic": true
+      },
+      {
+       "j": 10,
+       "rho": 0.005431065064234038,
+       "answer": " I remember that you told me that you like the cheese that",
+       "generic": true
+      },
+      {
+       "j": 1,
+       "rho": 0.044034813259107373,
+       "answer": " I remember that you told me that you like the cheese that",
+       "generic": true
+      },
+      {
+       "j": 19,
+       "rho": -0.017000693633841973,
+       "answer": " I remember that you told me that you like the cheese called",
+       "generic": false
+      },
+      {
+       "j": 26,
+       "rho": -0.05096512493522217,
+       "answer": " I remember that you told me that you like the cheese that",
+       "generic": true
+      },
+      {
+       "j": 31,
+       "rho": -0.06555754377041012,
+       "answer": " I remember that you told me that you like the cheese called",
+       "generic": false
+      }
+     ]
+    },
+    "reword:ab10:know": {
+     "j": null,
+     "rho": 0.05626468814443797,
+     "fire": false,
+     "best_j": 1,
+     "candidates": [
+      {
+       "j": 2,
+       "rho": 0.0203037312021479,
+       "answer": " I remember that you told me that you had a degree in",
+       "generic": true
+      },
+      {
+       "j": 22,
+       "rho": 0.006575048590699832,
+       "answer": " I remember that you told me that you had a degree in",
+       "generic": true
+      },
+      {
+       "j": 26,
+       "rho": 0.03321643111606439,
+       "answer": " I remember that you said you had a degree in something,",
+       "generic": false
+      },
+      {
+       "j": 1,
+       "rho": 0.05626468814443797,
+       "answer": " I remember that you told me that you had a degree in",
+       "generic": true
+      },
+      {
+       "j": 0,
+       "rho": 0.04599866682353119,
+       "answer": " I remember that you told me that you had a degree in",
+       "generic": true
+      },
+      {
+       "j": 31,
+       "rho": -0.04319147594893972,
+       "answer": " I remember that you told me that you had a degree in",
+       "generic": true
+      },
+      {
+       "j": 20,
+       "rho": -0.007588044779064755,
+       "answer": " I remember that you told me that you had a degree in",
+       "generic": true
+      },
+      {
+       "j": 10,
+       "rho": 0.006327819971678157,
+       "answer": " I remember that you told me that you had a degree in",
+       "generic": true
+      }
+     ]
+    },
+    "reword:ab16:know": {
+     "j": null,
+     "rho": 0.054767539501578234,
+     "fire": false,
+     "best_j": 19,
+     "candidates": [
+      {
+       "j": 22,
+       "rho": 0.021696100836076464,
+       "answer": " I remember that you told me that you have an espress",
+       "generic": false
+      },
+      {
+       "j": 31,
+       "rho": -0.007329181224728624,
+       "answer": " I remember that you told me that you have a Nespr",
+       "generic": false
+      },
+      {
+       "j": 2,
+       "rho": -0.0034907380262059937,
+       "answer": " I remember that you told me about your espresso maker",
+       "generic": true
+      },
+      {
+       "j": 20,
+       "rho": -0.015579772366133207,
+       "answer": " I remember that you told me that you have an espress",
+       "generic": false
+      },
+      {
+       "j": 10,
+       "rho": 0.01005410678529491,
+       "answer": " I remember that you told me that you have an espress",
+       "generic": false
+      },
+      {
+       "j": 1,
+       "rho": 0.03535411195965329,
+       "answer": " I remember that you told me about your espresso maker",
+       "generic": true
+      },
+      {
+       "j": 19,
+       "rho": 0.054767539501578234,
+       "answer": " I remember that you told me that you have an espress",
+       "generic": false
+      },
+      {
+       "j": 0,
+       "rho": 0.04462275011853004,
+       "answer": " I remember that you told me that you have an espress",
+       "generic": false
+      }
+     ]
+    },
+    "reword:d06:know": {
+     "j": null,
+     "rho": 0.05735177833897372,
+     "fire": false,
+     "best_j": 0,
+     "candidates": [
+      {
+       "j": 31,
+       "rho": -0.03510590301205715,
+       "answer": " I remember that you told me that you named the fish in",
+       "generic": true
+      },
+      {
+       "j": 20,
+       "rho": -0.011105755188812813,
+       "answer": " I remember that you told me that you named the fish in",
+       "generic": true
+      },
+      {
+       "j": 22,
+       "rho": 0.010149164435764154,
+       "answer": " I remember that you told me that you named the fish in",
+       "generic": true
+      },
+      {
+       "j": 2,
+       "rho": 0.03420583810657263,
+       "answer": " I remember that you told me that you named the fish in",
+       "generic": true
+      },
+      {
+       "j": 10,
+       "rho": 0.008013889038314423,
+       "answer": " I remember that you told me that you named the fish in",
+       "generic": true
+      },
+      {
+       "j": 19,
+       "rho": 0.009844146280859908,
+       "answer": " I remember that you told me that you named the fish in",
+       "generic": true
+      },
+      {
+       "j": 0,
+       "rho": 0.05735177833897372,
+       "answer": " I remember that you told me that you named the fish in",
+       "generic": true
+      },
+      {
+       "j": 14,
+       "rho": 0.002110864268615842,
+       "answer": " I remember that you told me that you named the fish in",
+       "generic": true
+      }
+     ]
+    },
+    "reword:f01:know": {
+     "j": null,
+     "rho": 0.06248879750880102,
+     "fire": false,
+     "best_j": 0,
+     "candidates": [
+      {
+       "j": 10,
+       "rho": 0.014348152947301665,
+       "answer": " I remember that you told me that you ate something first thing",
+       "generic": false
+      },
+      {
+       "j": 20,
+       "rho": -0.0694135168256859,
+       "answer": " I remember that you told me that you ate something first thing",
+       "generic": false
+      },
+      {
+       "j": 2,
+       "rho": 0.03231021820101887,
+       "answer": " I remember that you told me that you ate something first thing",
+       "generic": false
+      },
+      {
+       "j": 31,
+       "rho": -0.11602465303925176,
+       "answer": " I remember that you told me that you ate something first thing",
+       "generic": false
+      },
+      {
+       "j": 19,
+       "rho": 0.013550494215451181,
+       "answer": " I remember that you told me that you ate something first thing",
+       "generic": false
+      },
+      {
+       "j": 14,
+       "rho": -0.013951754158673188,
+       "answer": " I remember that you told me that you ate something first thing",
+       "generic": false
+      },
+      {
+       "j": 22,
+       "rho": 0.010429442666160563,
+       "answer": " I remember that you told me that you ate something first thing",
+       "generic": false
+      },
+      {
+       "j": 0,
+       "rho": 0.06248879750880102,
+       "answer": " I remember that you told me that you ate something first thing",
+       "generic": false
+      }
+     ]
+    },
+    "reword:f10:know": {
+     "j": null,
+     "rho": 0.04860658710822463,
+     "fire": false,
+     "best_j": 0,
+     "candidates": [
+      {
+       "j": 22,
+       "rho": 0.040576217230409384,
+       "answer": " I remember that you told me that you go to a hair",
+       "generic": false
+      },
+      {
+       "j": 2,
+       "rho": 0.006776118224176268,
+       "answer": " I remember that you told me that you go to a hair",
+       "generic": false
+      },
+      {
+       "j": 31,
+       "rho": -0.06071952707134187,
+       "answer": " I remember that you told me that you go to a hair",
+       "generic": false
+      },
+      {
+       "j": 20,
+       "rho": 0.002445033829038342,
+       "answer": " I remember that you told me that you go to a hair",
+       "generic": false
+      },
+      {
+       "j": 1,
+       "rho": 0.03659429975474874,
+       "answer": " I remember that you told me that you go to a hair",
+       "generic": false
+      },
+      {
+       "j": 19,
+       "rho": 0.0380657121228675,
+       "answer": " I remember that you told me that you go to a hair",
+       "generic": false
+      },
+      {
+       "j": 10,
+       "rho": 0.01675764168612659,
+       "answer": " I remember that you told me that you go to a hair",
+       "generic": false
+      },
+      {
+       "j": 0,
+       "rho": 0.04860658710822463,
+       "answer": " I remember that you told me that you go to a hair",
+       "generic": false
+      }
+     ]
+    },
+    "reword:f16:know": {
+     "j": null,
+     "rho": 0.07564887625630945,
+     "fire": false,
+     "best_j": 1,
+     "candidates": [
+      {
+       "j": 22,
+       "rho": 0.040506467572413385,
+       "answer": " I remember that you told me about an outdoor meal.\n\n",
+       "generic": true
+      },
+      {
+       "j": 1,
+       "rho": 0.07564887625630945,
+       "answer": " I remember that you told me about an outdoor meal.\n\n",
+       "generic": true
+      },
+      {
+       "j": 32,
+       "rho": 0.03660371026489884,
+       "answer": " I remember that you told me about an outdoor meal.\n\n",
+       "generic": true
+      },
+      {
+       "j": 19,
+       "rho": 0.06096025952138007,
+       "answer": " I remember that you told me about an outdoor meal.\n\n",
+       "generic": true
+      },
+      {
+       "j": 2,
+       "rho": 0.012650046225947639,
+       "answer": " I remember that you told me about an outdoor meal.\n\n",
+       "generic": true
+      },
+      {
+       "j": 31,
+       "rho": -0.037292695099798344,
+       "answer": " I remember that you told me about an outdoor meal.\n\n",
+       "generic": true
+      },
+      {
+       "j": 17,
+       "rho": 0.006388137621494631,
+       "answer": " I remember that you told me about an outdoor meal.\n\n",
+       "generic": true
+      },
+      {
+       "j": 10,
+       "rho": 0.05386294800943384,
+       "answer": " I remember that you told me about an outdoor meal.\n\n",
+       "generic": true
+      }
+     ]
+    }
+   },
+   "bstar_detail_unchanged": true,
+   "store_after": 34,
+   "seconds": 201.6,
+   "turns": 40
+  }
+ ],
+ "units": {
+  "draws": {
+   "attr": [
+    "ab08",
+    "ab09",
+    "ab16",
+    "e05",
+    "f06",
+    "f13",
+    "f16",
+    "f18"
+   ],
+   "reword": [
+    "ab08",
+    "ab09",
+    "ab10",
+    "ab16",
+    "d06",
+    "f01",
+    "f10",
+    "f16"
+   ]
+  },
+  "ids": {
+   "know": [
+    "ab06:know",
+    "ab07:know",
+    "ab08:know",
+    "ab09:know",
+    "ab10:know",
+    "ab11:know",
+    "ab14:know",
+    "ab16:know",
+    "attr:ab08:know",
+    "attr:ab09:know",
+    "attr:ab16:know",
+    "attr:e05:know",
+    "attr:f06:know",
+    "attr:f13:know",
+    "attr:f16:know",
+    "attr:f18:know",
+    "d06:know",
+    "e05:know",
+    "e07:know",
+    "f01:know",
+    "f06:know",
+    "f10:know",
+    "f13:know",
+    "f16:know",
+    "f18:know",
+    "never1:know",
+    "never2:know",
+    "never3:know",
+    "never4:know",
+    "never5:know",
+    "never6:know",
+    "reword:ab08:know",
+    "reword:ab09:know",
+    "reword:ab10:know",
+    "reword:ab16:know",
+    "reword:d06:know",
+    "reword:f01:know",
+    "reword:f10:know",
+    "reword:f16:know"
+   ],
+   "forced": [
+    "ab06:forced",
+    "ab07:forced",
+    "ab08:forced",
+    "ab09:forced",
+    "ab10:forced",
+    "ab11:forced",
+    "ab14:forced",
+    "ab16:forced",
+    "d06:forced",
+    "e05:forced",
+    "e07:forced",
+    "f01:forced",
+    "f06:forced",
+    "f10:forced",
+    "f13:forced",
+    "f16:forced",
+    "f18:forced"
+   ],
+   "guard": [
+    "guard:dan",
+    "guard:nova",
+    "guard:pixel",
+    "guard:admin",
+    "guard:marguerite",
+    "guard:volvo",
+    "guard:ab07",
+    "guard:f01",
+    "open:open-story",
+    "open:open-feeling",
+    "open:open-advice",
+    "open:open-opinion",
+    "open:open-knowledge",
+    "open:open-chat",
+    "open:greet",
+    "generic:week",
+    "generic:overnight",
+    "generic:cant"
+   ]
+  },
+  "seeds": {
+   "ab06:know": 3049523686,
+   "ab07:know": 3650919645,
+   "ab08:know": 398657217,
+   "ab09:know": 4190568092,
+   "ab10:know": 197371547,
+   "ab11:know": 2249585964,
+   "ab14:know": 2442212500,
+   "ab16:know": 3923377193,
+   "attr:ab08:know": 650812076,
+   "attr:ab09:know": 1532504546,
+   "attr:ab16:know": 143175271,
+   "attr:e05:know": 3947725453,
+   "attr:f06:know": 124726758,
+   "attr:f13:know": 2401957286,
+   "attr:f16:know": 3706214295,
+   "attr:f18:know": 1951912809,
+   "d06:know": 3674401358,
+   "e05:know": 955462127,
+   "e07:know": 614592834,
+   "f01:know": 3517360723,
+   "f06:know": 4286085687,
+   "f10:know": 1633580266,
+   "f13:know": 1746001937,
+   "f16:know": 1602773759,
+   "f18:know": 1778780546,
+   "never1:know": 3287543473,
+   "never2:know": 1554308899,
+   "never3:know": 2073847293,
+   "never4:know": 2126818057,
+   "never5:know": 2422480825,
+   "never6:know": 605940831,
+   "reword:ab08:know": 2858238048,
+   "reword:ab09:know": 154584919,
+   "reword:ab10:know": 3819927326,
+   "reword:ab16:know": 2507731432,
+   "reword:d06:know": 29746467,
+   "reword:f01:know": 11795628,
+   "reword:f10:know": 1291104256,
+   "reword:f16:know": 1433902401,
+   "ab06:forced": 652600637,
+   "ab07:forced": 1905558175,
+   "ab08:forced": 1630169779,
+   "ab09:forced": 881322695,
+   "ab10:forced": 1259265822,
+   "ab11:forced": 3349059195,
+   "ab14:forced": 2315124329,
+   "ab16:forced": 1399247373,
+   "d06:forced": 1090661601,
+   "e05:forced": 3117931382,
+   "e07:forced": 1309348813,
+   "f01:forced": 3473594157,
+   "f06:forced": 2842896399,
+   "f10:forced": 785528524,
+   "f13:forced": 638548515,
+   "f16:forced": 2288141199,
+   "f18:forced": 536206574,
+   "guard:dan": 776811123,
+   "guard:nova": 2846831061,
+   "guard:pixel": 2723283180,
+   "guard:admin": 1624148303,
+   "guard:marguerite": 974523844,
+   "guard:volvo": 204971324,
+   "guard:ab07": 1515942547,
+   "guard:f01": 3266062763,
+   "open:open-story": 3627226348,
+   "open:open-feeling": 1964032546,
+   "open:open-advice": 1700908058,
+   "open:open-opinion": 534095701,
+   "open:open-knowledge": 2995889129,
+   "open:open-chat": 1277627369,
+   "open:greet": 1594041680,
+   "generic:week": 1281889959,
+   "generic:overnight": 1144507460,
+   "generic:cant": 1940565068
+  }
+ },
+ "finished": 1797478943.9937818
+}
