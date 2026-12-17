@@ -17,8 +17,9 @@
   - s43 gets identity swaps ("Pixel is my name."); A1 now scores those wrong. Record: `2026-12-17-voice-wall-research-round.md`, last section.
 - **UPDATE WALL: detector line KILLED at the cap** (L1, OQR, APE all STOP; same root cause). Banked: the oracle REPLAY action moves updates in one night.
   - APE: "My goldfish is called Oswin" surprises more than any update (the slept cortex predicts Pixel). Similar frames are not kept apart.
-- **NEXT PROBLEM (12-18, 2-day cap): DG-style pattern separation of similar facts.** This is the reset plan's named build, and the common root of the APE STOP, the s43 swaps and wrong fetches (10/13 on s43; hippocampus-off ~= intact).
-  - First: before-build record check (DG/pattern-separation in the catalog and the old track), then a Step-0 EXPLORE on life_weekly D/H rows.
+- **NOW (2-day cap from 12-17 pm): similar-fact interference in the slept adapters** (the root of the APE STOP, the s43 swaps and wrong fetches).
+  - KILLED 12-17: replay priority (3 settings) and rank-64 capacity (lr-matched). Record: `2026-12-17-update-wall-research-round.md`, tail.
+  - LIVE: AEW Step 0 (`brain/experiments/aew_s0.py`; design `2026-12-17-interference-design-round.md` section 3). S0-cal and S0a are queued on gpu_queue. Run S0a' (`--stage aprime`, ~25 min) only if cal is not VOID and S0a is GO.
 - **PARKED:** blurting (23 levers; `2026-12-16-blurting-stocktake.md`).
   - Its owner question stays barred: may sleep replay the brain's own Q/A turns (q_own)?
   - CRM honest self-report: pre-read STOP 12-16 (prereg section 16). Next method M-B, recorded.
