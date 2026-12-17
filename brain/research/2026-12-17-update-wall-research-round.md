@@ -210,3 +210,28 @@ IMPLICATIONS FOR A METHOD.
 - **Consequence per the round:**
   - Method 2 (OAC, which needs in-context comprehension) is not cleared.
   - Next is the skeptic's oracle-night ablation (which one-night lever can move the slept answer at all), before APE S0-1.
+
+## Oracle-night ablation result (12-17, 07:54; `brain/experiments/results/update_oracle_night/`; s42, s43)
+
+- **Reading (fixed rules): R5.** Moved: replay, teach_oracle, teach_oracle_ce. No VOID: NONE reproduced LW-EXACT exactly on both seeds.
+- **Update ok, intact, direct + reworded (out of 6), per seed (s42 / s43):**
+
+  | arm | update ok | R | note |
+  |---|---|---|---|
+  | NONE | 0 / 0 | | |
+  | UL-TOLD | 0 / 0 | down (6 / 3) | |
+  | UL-QUESTION | 0 / 0 | 4 / 3 | stale falls to 1-2: the old value is removed but nothing replaces it |
+  | **REPLAY** (old episode silent + new x3, oracle choice) | **2 / 6** | **9 / 9** | |
+  | TEACH-ORACLE | 4 / 5 | | |
+  | TEACH-ORACLE-CE | 6 / 6 | 13 / 12 | |
+
+- **Slot reads (adapters on, birth state):**
+  - After a plain night 2, the TOLD prefix predicts the new value (car p_new 0.997).
+  - The QUESTION prefix still predicts the old value (p_old about 1.0). Night 2 learns the update as a sentence, not as the answer.
+  - REPLAY moves the question slot to the new value (car p_new 0.71 / 0.83; city 0.71 / 0.97) in ONE night.
+- **Consequences:**
+  1. A brain-native one-night action exists: replay selection (which episodes sleep replays), with no host text. This contradicts the skeptic's 3-night expectation.
+  2. Unlikelihood alone (either site) removes the old answer without installing the new one.
+  3. The missing piece is the DETECTOR: which old episode a telling supersedes.
+  4. A detector signal is visible in the slot read BEFORE night 2: at the told prefix the adapters predict the OLD value at p 0.97-0.998 while the telling says otherwise. That is the APE signal of research Method 1.
+- **Next:** APE S0-1 with the skeptic's null floors (day-1 tellings, held-out neutral sentences, random adapters), with near-duplicate pairs as the competitor set. The action is REPLAY.
