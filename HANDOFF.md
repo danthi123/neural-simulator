@@ -21,8 +21,7 @@
   - KILLED 12-17: replay priority (3 settings) and rank-64 capacity (lr-matched). Record: `2026-12-17-update-wall-research-round.md`, tail.
   - AEW Step 0: S0-cal PASS, S0a STOP-a. Geometry read: at the value token, same-frame siblings stay at centred cos 0.89-0.98 at every layer (unrelated 0.1).
     So the slept write's KEY carries the frame, not the entity. Record: `2026-12-17-interference-design-round.md` section 4.
-  - WRB keyread (entity-key round pick): STOP-A. The value token's time-mix readout is frame-dominated too. At the ENTITY token, k_in separates siblings (s42 WIN 0.87).
-    Record: `2026-12-17-entity-key-design-round.md` section 10. Lever count 4.
+  - WRB keyread: STOP-A (the time-mix readout is frame-dominated too; the ENTITY token's k_in separates siblings, s42 WIN 0.87). `2026-12-17-entity-key-design-round.md` section 10.
   - ELW (credit only at the entity token): KILL. In every arm, sibling transfer >= own gain, whatever the locus (section 11). Lever count 5.
   - LIVE: research round (record + ML + neuroscience sweeps; `_scratch_research/interference-research-round.md`), then the ranked method's Step 0 on the elw/aew mini-night.
 - **PARKED:** blurting (23 levers; `2026-12-16-blurting-stocktake.md`).
