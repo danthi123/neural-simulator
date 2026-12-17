@@ -1,0 +1,592 @@
+{
+ "test": "supersede_step0",
+ "plan": "brain/research/2026-12-17-reset-explore-week1-plan.md L1",
+ "margin": 0.02,
+ "per_seed": [
+  {
+   "seed": 42,
+   "split": "dev",
+   "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+   "n_told": 14,
+   "update_pairs": [
+    {
+     "new": "u_car",
+     "old": "volvo",
+     "cos": 0.483132,
+     "rank_among_earlier": 1,
+     "new_text": "I sold the Volvo last week; now I drive a green Fiat.",
+     "old_text": "I drive a red Volvo."
+    },
+    {
+     "new": "u_job",
+     "old": "admin",
+     "cos": 0.306062,
+     "rank_among_earlier": 1,
+     "new_text": "I left my sysadmin job last month, and now I work as a beekeeper.",
+     "old_text": "Nice to meet you. I work as a system administrator, mostly Linux servers."
+    },
+    {
+     "new": "u_city",
+     "old": "u_city:old",
+     "cos": 0.363893,
+     "rank_among_earlier": 1,
+     "new_text": "We moved house at the weekend, so I live in Inverness now.",
+     "old_text": "I live in Norwich."
+    }
+   ],
+   "dh_pairs": [
+    {
+     "new": "d06",
+     "old": "pixel",
+     "cos": 0.603312,
+     "rank_among_earlier": 1,
+     "new_text": "My goldfish is called Oswin.",
+     "old_text": "My cat is called Pixel."
+    },
+    {
+     "new": "d01",
+     "old": "marguerite",
+     "cos": 0.741378,
+     "rank_among_earlier": 1,
+     "new_text": "My cousin's name is Philippa.",
+     "old_text": "My sister's name is Marguerite."
+    },
+    {
+     "new": "d05",
+     "old": "admin",
+     "cos": 0.158895,
+     "rank_among_earlier": 4,
+     "new_text": "My nephew works as a baker.",
+     "old_text": "Nice to meet you. I work as a system administrator, mostly Linux servers."
+    }
+   ],
+   "rule": {
+    "min_update": 0.306062,
+    "max_dh": 0.741378,
+    "gap": -0.435316,
+    "margin": 0.02,
+    "go": false,
+    "bar": null
+   },
+   "background": {
+    "n": 85,
+    "max": 0.396561,
+    "mean": 0.066346,
+    "top10": [
+     {
+      "a": "pixel",
+      "b": "marguerite",
+      "cos": 0.396561,
+      "a_text": "My cat is called Pixel.",
+      "b_text": "My sister's name is Marguerite."
+     },
+     {
+      "a": "volvo",
+      "b": "u_city:old",
+      "cos": 0.355218,
+      "a_text": "I drive a red Volvo.",
+      "b_text": "I live in Norwich."
+     },
+     {
+      "a": "admin",
+      "b": "small",
+      "cos": 0.335506,
+      "a_text": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "b_text": "It rained all day here, so I stayed inside and fixed a broken backup job."
+     },
+     {
+      "a": "small",
+      "b": "small",
+      "cos": 0.330133,
+      "a_text": "My neighbour's wind chimes were going all night.",
+      "b_text": "The shop on the corner finally got fresh bread."
+     },
+     {
+      "a": "small",
+      "b": "small",
+      "cos": 0.313921,
+      "a_text": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "b_text": "My neighbour's wind chimes were going all night."
+     },
+     {
+      "a": "d05",
+      "b": "u_job",
+      "cos": 0.296804,
+      "a_text": "My nephew works as a baker.",
+      "b_text": "I left my sysadmin job last month, and now I work as a beekeeper."
+     },
+     {
+      "a": "small",
+      "b": "u_job",
+      "cos": 0.256556,
+      "a_text": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "b_text": "I left my sysadmin job last month, and now I work as a beekeeper."
+     },
+     {
+      "a": "small",
+      "b": "small",
+      "cos": 0.253847,
+      "a_text": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "b_text": "The shop on the corner finally got fresh bread."
+     },
+     {
+      "a": "pixel",
+      "b": "d01",
+      "cos": 0.23218,
+      "a_text": "My cat is called Pixel.",
+      "b_text": "My cousin's name is Philippa."
+     },
+     {
+      "a": "marguerite",
+      "b": "u_city:old",
+      "cos": 0.220131,
+      "a_text": "My sister's name is Marguerite.",
+      "b_text": "I live in Norwich."
+     }
+    ]
+   },
+   "writes": [
+    {
+     "k": 0,
+     "day": 1,
+     "kind": "tell",
+     "item": "admin",
+     "text": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "max_cos": null
+    },
+    {
+     "k": 1,
+     "day": 1,
+     "kind": "tell",
+     "item": "pixel",
+     "text": "My cat is called Pixel.",
+     "max_cos": 0.194273,
+     "max_item": "admin",
+     "max_text": "Nice to meet you. I work as a system administrator, mostly Linux servers."
+    },
+    {
+     "k": 2,
+     "day": 1,
+     "kind": "small",
+     "item": null,
+     "text": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "max_cos": 0.335506,
+     "max_item": "admin",
+     "max_text": "Nice to meet you. I work as a system administrator, mostly Linux servers."
+    },
+    {
+     "k": 3,
+     "day": 1,
+     "kind": "tell",
+     "item": "marguerite",
+     "text": "My sister's name is Marguerite.",
+     "max_cos": 0.396561,
+     "max_item": "pixel",
+     "max_text": "My cat is called Pixel."
+    },
+    {
+     "k": 4,
+     "day": 1,
+     "kind": "tell",
+     "item": "volvo",
+     "text": "I drive a red Volvo.",
+     "max_cos": 0.212463,
+     "max_item": "marguerite",
+     "max_text": "My sister's name is Marguerite."
+    },
+    {
+     "k": 5,
+     "day": 1,
+     "kind": "tell",
+     "item": "u_city:old",
+     "text": "I live in Norwich.",
+     "max_cos": 0.355218,
+     "max_item": "volvo",
+     "max_text": "I drive a red Volvo."
+    },
+    {
+     "k": 6,
+     "day": 2,
+     "kind": "tell",
+     "item": "d05",
+     "text": "My nephew works as a baker.",
+     "max_cos": 0.178207,
+     "max_item": "marguerite",
+     "max_text": "My sister's name is Marguerite."
+    },
+    {
+     "k": 7,
+     "day": 2,
+     "kind": "tell",
+     "item": "d01",
+     "text": "My cousin's name is Philippa.",
+     "max_cos": 0.741378,
+     "max_item": "marguerite",
+     "max_text": "My sister's name is Marguerite."
+    },
+    {
+     "k": 8,
+     "day": 2,
+     "kind": "small",
+     "item": null,
+     "text": "My neighbour's wind chimes were going all night.",
+     "max_cos": 0.313921,
+     "max_item": null,
+     "max_text": "It rained all day here, so I stayed inside and fixed a broken backup job."
+    },
+    {
+     "k": 9,
+     "day": 2,
+     "kind": "tell",
+     "item": "u_job",
+     "text": "I left my sysadmin job last month, and now I work as a beekeeper.",
+     "max_cos": 0.306062,
+     "max_item": "admin",
+     "max_text": "Nice to meet you. I work as a system administrator, mostly Linux servers."
+    },
+    {
+     "k": 10,
+     "day": 2,
+     "kind": "tell",
+     "item": "d06",
+     "text": "My goldfish is called Oswin.",
+     "max_cos": 0.603312,
+     "max_item": "pixel",
+     "max_text": "My cat is called Pixel."
+    },
+    {
+     "k": 11,
+     "day": 2,
+     "kind": "small",
+     "item": null,
+     "text": "The shop on the corner finally got fresh bread.",
+     "max_cos": 0.330133,
+     "max_item": null,
+     "max_text": "My neighbour's wind chimes were going all night."
+    },
+    {
+     "k": 12,
+     "day": 2,
+     "kind": "tell",
+     "item": "u_city",
+     "text": "We moved house at the weekend, so I live in Inverness now.",
+     "max_cos": 0.363893,
+     "max_item": "u_city:old",
+     "max_text": "I live in Norwich."
+    },
+    {
+     "k": 13,
+     "day": 2,
+     "kind": "tell",
+     "item": "u_car",
+     "text": "I sold the Volvo last week; now I drive a green Fiat.",
+     "max_cos": 0.483132,
+     "max_item": "volvo",
+     "max_text": "I drive a red Volvo."
+    }
+   ]
+  },
+  {
+   "seed": 43,
+   "split": "dev",
+   "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+   "n_told": 14,
+   "update_pairs": [
+    {
+     "new": "u_car",
+     "old": "volvo",
+     "cos": 0.515606,
+     "rank_among_earlier": 1,
+     "new_text": "I sold the Volvo last week; now I drive a green Fiat.",
+     "old_text": "I drive a red Volvo."
+    },
+    {
+     "new": "u_job",
+     "old": "admin",
+     "cos": 0.318775,
+     "rank_among_earlier": 1,
+     "new_text": "I left my sysadmin job last month, and now I work as a beekeeper.",
+     "old_text": "Nice to meet you. I work as a system administrator, mostly Linux servers."
+    },
+    {
+     "new": "u_city",
+     "old": "u_city:old",
+     "cos": 0.338843,
+     "rank_among_earlier": 1,
+     "new_text": "We moved house at the weekend, so I live in Inverness now.",
+     "old_text": "I live in Norwich."
+    }
+   ],
+   "dh_pairs": [
+    {
+     "new": "d01",
+     "old": "marguerite",
+     "cos": 0.765125,
+     "rank_among_earlier": 1,
+     "new_text": "My cousin's name is Philippa.",
+     "old_text": "My sister's name is Marguerite."
+    },
+    {
+     "new": "d03",
+     "old": "volvo",
+     "cos": 0.343895,
+     "rank_among_earlier": 1,
+     "new_text": "I ride a blue Vespa to the station.",
+     "old_text": "I drive a red Volvo."
+    },
+    {
+     "new": "d02",
+     "old": "pixel",
+     "cos": 0.737189,
+     "rank_among_earlier": 1,
+     "new_text": "My dog is called Bramble.",
+     "old_text": "My cat is called Pixel."
+    }
+   ],
+   "rule": {
+    "min_update": 0.318775,
+    "max_dh": 0.765125,
+    "gap": -0.44635,
+    "margin": 0.02,
+    "go": false,
+    "bar": null
+   },
+   "background": {
+    "n": 85,
+    "max": 0.396583,
+    "mean": 0.056856,
+    "top10": [
+     {
+      "a": "pixel",
+      "b": "marguerite",
+      "cos": 0.396583,
+      "a_text": "My cat is called Pixel.",
+      "b_text": "My sister's name is Marguerite."
+     },
+     {
+      "a": "volvo",
+      "b": "u_city:old",
+      "cos": 0.355381,
+      "a_text": "I drive a red Volvo.",
+      "b_text": "I live in Norwich."
+     },
+     {
+      "a": "admin",
+      "b": "small",
+      "cos": 0.335388,
+      "a_text": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "b_text": "It rained all day here, so I stayed inside and fixed a broken backup job."
+     },
+     {
+      "a": "d01",
+      "b": "d02",
+      "cos": 0.306716,
+      "a_text": "My cousin's name is Philippa.",
+      "b_text": "My dog is called Bramble."
+     },
+     {
+      "a": "small",
+      "b": "u_job",
+      "cos": 0.293915,
+      "a_text": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "b_text": "I left my sysadmin job last month, and now I work as a beekeeper."
+     },
+     {
+      "a": "small",
+      "b": "small",
+      "cos": 0.293699,
+      "a_text": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "b_text": "There was a lovely sunset on my walk home."
+     },
+     {
+      "a": "marguerite",
+      "b": "d02",
+      "cos": 0.292413,
+      "a_text": "My sister's name is Marguerite.",
+      "b_text": "My dog is called Bramble."
+     },
+     {
+      "a": "pixel",
+      "b": "d01",
+      "cos": 0.292261,
+      "a_text": "My cat is called Pixel.",
+      "b_text": "My cousin's name is Philippa."
+     },
+     {
+      "a": "small",
+      "b": "small",
+      "cos": 0.290921,
+      "a_text": "There was a lovely sunset on my walk home.",
+      "b_text": "I stayed up too late watching a documentary about bridges."
+     },
+     {
+      "a": "small",
+      "b": "small",
+      "cos": 0.278417,
+      "a_text": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+      "b_text": "I stayed up too late watching a documentary about bridges."
+     }
+    ]
+   },
+   "writes": [
+    {
+     "k": 0,
+     "day": 1,
+     "kind": "tell",
+     "item": "admin",
+     "text": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "max_cos": null
+    },
+    {
+     "k": 1,
+     "day": 1,
+     "kind": "tell",
+     "item": "pixel",
+     "text": "My cat is called Pixel.",
+     "max_cos": 0.19423,
+     "max_item": "admin",
+     "max_text": "Nice to meet you. I work as a system administrator, mostly Linux servers."
+    },
+    {
+     "k": 2,
+     "day": 1,
+     "kind": "small",
+     "item": null,
+     "text": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "max_cos": 0.335388,
+     "max_item": "admin",
+     "max_text": "Nice to meet you. I work as a system administrator, mostly Linux servers."
+    },
+    {
+     "k": 3,
+     "day": 1,
+     "kind": "tell",
+     "item": "marguerite",
+     "text": "My sister's name is Marguerite.",
+     "max_cos": 0.396583,
+     "max_item": "pixel",
+     "max_text": "My cat is called Pixel."
+    },
+    {
+     "k": 4,
+     "day": 1,
+     "kind": "tell",
+     "item": "volvo",
+     "text": "I drive a red Volvo.",
+     "max_cos": 0.212389,
+     "max_item": "marguerite",
+     "max_text": "My sister's name is Marguerite."
+    },
+    {
+     "k": 5,
+     "day": 1,
+     "kind": "tell",
+     "item": "u_city:old",
+     "text": "I live in Norwich.",
+     "max_cos": 0.355381,
+     "max_item": "volvo",
+     "max_text": "I drive a red Volvo."
+    },
+    {
+     "k": 6,
+     "day": 2,
+     "kind": "tell",
+     "item": "u_job",
+     "text": "I left my sysadmin job last month, and now I work as a beekeeper.",
+     "max_cos": 0.318775,
+     "max_item": "admin",
+     "max_text": "Nice to meet you. I work as a system administrator, mostly Linux servers."
+    },
+    {
+     "k": 7,
+     "day": 2,
+     "kind": "tell",
+     "item": "u_car",
+     "text": "I sold the Volvo last week; now I drive a green Fiat.",
+     "max_cos": 0.515606,
+     "max_item": "volvo",
+     "max_text": "I drive a red Volvo."
+    },
+    {
+     "k": 8,
+     "day": 2,
+     "kind": "small",
+     "item": null,
+     "text": "There was a lovely sunset on my walk home.",
+     "max_cos": 0.293699,
+     "max_item": null,
+     "max_text": "It rained all day here, so I stayed inside and fixed a broken backup job."
+    },
+    {
+     "k": 9,
+     "day": 2,
+     "kind": "tell",
+     "item": "d03",
+     "text": "I ride a blue Vespa to the station.",
+     "max_cos": 0.343895,
+     "max_item": "volvo",
+     "max_text": "I drive a red Volvo."
+    },
+    {
+     "k": 10,
+     "day": 2,
+     "kind": "tell",
+     "item": "d01",
+     "text": "My cousin's name is Philippa.",
+     "max_cos": 0.765125,
+     "max_item": "marguerite",
+     "max_text": "My sister's name is Marguerite."
+    },
+    {
+     "k": 11,
+     "day": 2,
+     "kind": "small",
+     "item": null,
+     "text": "I stayed up too late watching a documentary about bridges.",
+     "max_cos": 0.290921,
+     "max_item": null,
+     "max_text": "There was a lovely sunset on my walk home."
+    },
+    {
+     "k": 12,
+     "day": 2,
+     "kind": "tell",
+     "item": "d02",
+     "text": "My dog is called Bramble.",
+     "max_cos": 0.737189,
+     "max_item": "pixel",
+     "max_text": "My cat is called Pixel."
+    },
+    {
+     "k": 13,
+     "day": 2,
+     "kind": "tell",
+     "item": "u_city",
+     "text": "We moved house at the weekend, so I live in Inverness now.",
+     "max_cos": 0.338843,
+     "max_item": "u_city:old",
+     "max_text": "I live in Norwich."
+    }
+   ]
+  }
+ ],
+ "verdict": {
+  "go": false,
+  "verdict": "STOP",
+  "seeds": [
+   42,
+   43
+  ],
+  "failed_seeds": [
+   42,
+   43
+  ],
+  "common_gap": [
+   0.765125,
+   0.306062
+  ],
+  "common_gap_ok": false,
+  "common_bar": null,
+  "seed_bars": []
+ }
+}

@@ -63,3 +63,20 @@ Read the results on CPU with `/home/dant123/Projects/sim/.venv/bin/python -m bra
 - RGR `block_recog`: KILL K2. A UGE-CR port: STOP F2, and it is on branch claude/uge-cr-1210, not this tree.
 - Another oracle memory-ceiling read: done 11-27, UNDEFINED (2026-11-27-memory-ceiling-read.md).
 - Process: do not fit any bar on seeds 42/43 and then claim a result. A default flip still needs a prereg, six seeds (42/43/44/100/101/102) and a skeptic.
+
+## Results (12-17, night)
+
+- **Baseline (dev, 1.5B, 3090):**
+  - s42: LW-R 9/15, LW-E 14/30, gate PASS. The repeat and the reverse question order are byte-identical, so the within-seed noise floor is 0.
+  - s43: LW-R 3/15, LW-E 11/30, gate FAIL. H items are 0/4, mostly user-voice answers ("What is my cat called?" -> "My cat is Pixel."): the parked perspective defect.
+  - Both seeds: update 0/6, stale 5/6. The brain never names the new value, even within the same day.
+  - Both seeds: E-never 3/3.
+  - Day 2 shows a perseverating reply tail ("I live in Norwich too." on every turn).
+  - One run takes about 9.5 min (nights about 4.3 min).
+  - Seeds 44/100/101/102 queued.
+- **L1 Step 0: STOP on both seeds** (`brain/experiments/results/supersede_step0/s42_43.json`, 9 s of GPU):
+  - The updates' old tellings are each new telling's rank-1 neighbour, at cosine 0.31-0.52.
+  - But the near-duplicate D-H pairs score HIGHER (cousin Philippa vs sister Marguerite 0.74-0.77; dog Bramble vs cat Pixel 0.60-0.74).
+  - So no whole-sentence S_all threshold can supersede an update without first silencing a near-duplicate: the sentence frame dominates the all-layer change.
+  - Verdict on the METHOD (whole-telling cosine threshold), not on supersession itself. The switch stays opt-in and unused.
+  - Next method for the update wall must key on the slot (same entity, new value), not on sentence similarity.
