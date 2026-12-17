@@ -291,3 +291,17 @@ SKEPTIC VERDICT: #1 is not a refuted lever, but it is closer to class E and the 
 - **Next (same class):** a per-token blend.
   - The slept stream keeps the content; the frozen-plus-draft stream contributes only what the draft delta changes for it (round #2, with the draft delta in place of a B* fetch, so it is fetch-free).
   - A Step 0 probe on the same six trunks, with STOP rules fixed before data.
+
+## Blend Step 0 result (12-17, about 06:40; `brain/experiments/results/voice_blend_step0/`; six seeds)
+
+- **Registered verdict: STOP (S4).** Every blend arm fails ONLY S4 (open intrusions > INTACT).
+  - Primary BLEND lambda 1.0 / g 1.0: conv 10/19 (S1 ok); R 43/90 vs INTACT 33 with no seed losing > 1 (S2 ok); SHAM conv 6 (S3 ok); intrusions 14/42 vs 12.
+  - lambda 1.0 / g 0.5: conv 10/19, R 44/90 (+11, 0 rows lost), SHAM conv 2 with R 34; intrusions 13 vs 12.
+  - lambda 0.5 / g 1.0: conv 8, R 42, intrusions 13.
+  - No arm is promotable.
+- **Labelled post-hoc reading (not a verdict):**
+  - The recall gain is large and the control is clean (sham ~ intact).
+  - Part of the "voice" gain is the blend answering with the bare name ("Marguerite.") instead of a voiced sentence ('You'-ok rows drop 20 -> 5-12). That is correct but voice-avoiding.
+  - The extra intrusions come from the DRAFT: on open turns the slept draft already blurts a told fact, and the blend re-amplifies it (s44 "How are you feeling today?" -> "I'm feeling great. I live in Norwich."; s102 "I drive a red Volvo." -> "How about going for a drive in my red Volvo?").
+  - So the S4 failure is the parked blurting wall flowing through the draft, not a new error.
+- **Next:** a variant must remove the draft's blurt on open turns without host keying, or be paired with a blurting fix. No promotion of this configuration.
