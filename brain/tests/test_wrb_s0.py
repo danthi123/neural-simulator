@@ -1,5 +1,5 @@
 # Capability: Lifelong learning
-# Scope: WRB-S0 keyread harness (brain/experiments/wrb_s0.py): the _tmix copy equals PlasticCortex._tmix bit for bit, the tap leaves the forward unchanged and uninstalls, the deployed code (k-WTA 4 of 128, fan-in 16), the metrics and the label null on synthetic rows, every fixed verdict branch of Stage A and Stage B, the entity positions, l_c* persisted and read back, and no write to a source home
+# Scope: WRB-S0 keyread harness (brain/experiments/wrb_s0.py): the _tmix copy equals PlasticCortex._tmix bit for bit, the tap leaves the forward unchanged and uninstalls, the deployed code (k-WTA 4 of 128, fan-in 16), the metrics and the label null on synthetic rows, every fixed verdict branch of Stage A and Stage B, the entity positions, l_c* (median OWN - CAP over sibling pairs) persisted and read back, condition W pinned to Brain._speak_turn bit for bit from a non-base state, and no write to a source home or to what --work held
 # Record: brain/research/2026-12-17-entity-key-design-round.md (sections 4 Stage A/B, 5, 6, 8)
 # Expected-fail: none (mechanics only; whether the time-mix readout carries the entity at 1.5B is measured on the GPU, not here)
 """CPU only, no model weights: the random tiny RWKV-7-shaped PlasticCortex of test_aew_s0, the stub Brain lives of
@@ -126,15 +126,29 @@ def test_overlap_metrics_separating_and_tied_rows():
     # siblings with the SAME told vector: every row ties its sibling -> ties lose, WIN 0
     t2 = {"a": told["a"], "b": told["a"].clone(), "c": told["c"], "d": told["c"].clone()}
     m2 = W.overlap_metrics(t2, q, d, sib, None)
-    assert m2["win"] == 0.0 and m2["margin_med"] == 0.0
+    assert m2["win"] == 0.0 and m2["margin_med"] == 0.0 and m2["pair_margin_med"] == 0.0
     # a D row identical to a told row is a FALSE capture
     m3 = W.overlap_metrics(told, q, [("u", "direct", told["c"].clone())], sib, None)
     assert m3["false"] == 1.0
     # rows without their own TOLD or any sibling TOLD do not count
     m4 = W.overlap_metrics({"a": told["a"]}, q, [], sib, None)
-    assert m4["n_rows"] == 0 and m4["win"] is None
+    assert m4["n_rows"] == 0 and m4["win"] is None and m4["pair_margin_med"] is None
     sw, n = W.subset_win(m, [0, 1, 2])
     assert n == 3 and sw == 1.0
+
+
+def test_l_c_statistic_is_the_pairwise_own_minus_cap_median(monkeypatch):
+    """The doc's l_c* rule is median(OWN - CAP) with CAP per sibling Y: the median runs over (row, sibling) pairs. With 3
+    siblings (one close, two far) it differs from median(OWN - max CAP) and from median(OWN - mean CAP)."""
+    monkeypatch.setattr(W, "phi", lambda X, s: X)       # hand-made codes: pin the metric arithmetic
+    v = lambda *on: torch.tensor([1.0 if k in on else 0.0 for k in range(12)])   # noqa: E731
+    told = {"a": v(0, 1, 2, 3), "b": v(0, 1, 2, 4), "c": v(4, 5, 6, 7), "d": v(8, 9, 10, 11)}
+    m = W.overlap_metrics(told, [("a", "direct", told["a"])], [], {"a": ["b", "c", "d"]}, None, code_seeds=(0,))
+    assert m["own_med"] == 1.0 and m["cap_med"] == 0.0
+    assert m["pair_margin_med"] == 1.0              # median(1 - 0.75, 1 - 0, 1 - 0)
+    assert m["margin_med"] == 0.25                  # 1 - max CAP
+    assert m["meancap_margin_med"] == 0.75          # 1 - mean CAP
+    assert "pair" in W.A_RULES["l_c*"] and "per Y" in W.A_RULES["l_c*"]
 
 
 def test_label_null_passes_on_separation_and_fails_on_noise():
@@ -302,15 +316,24 @@ def test_end_to_end_stage_a_and_b_on_a_tiny_life(tmp_path, small, monkeypatch):
         _live_tiny(root, s, False)
     hashes = {d: _tree_hash(os.path.join(root, d)) for d in os.listdir(root)}
     out, work = str(tmp_path / "out"), str(tmp_path / "work")
+    os.makedirs(work)
+    with open(os.path.join(work, "keep.txt"), "w") as fh:       # what --work already held survives the cleanup
+        fh.write("x")
     bkw = json.dumps({k: v for k, v in KW.items() if k != "sleep_on_restart"})
     v = W.main(["--stage", "AB", "--seeds", "42", "43", "--data-root", root, "--work", work, "--out", out,
                 "--no-gate", "--brain-kw", bkw], cortex=SampStub(), log=lambda *x: None)
     assert set(v) == {"A", "B"}
     assert {d: _tree_hash(os.path.join(root, d)) for d in os.listdir(root)} == hashes   # sources byte-unchanged
-    assert not os.path.exists(work)
+    assert os.listdir(work) == ["keep.txt"]                    # only the run's own fresh subdirectory is removed
     a = json.load(open(os.path.join(out, "wrb_s0_a.json")))
     assert a["l_c*"] in (0, 1) and a["verdict"]["verdict"] in ("VOID", "STOP-A", "UNSTABLE", "GO-A")
     assert a["verdict"]["l_c*"] == a["l_c*"] and set(a["l_c_scores"]) == {"0", "1"}
+    sel = {l: a["seeds"]["42"]["layers"][l]["C1"]["birth_mu"] for l in ("0", "1")}
+    assert a["l_c_scores"] == {l: m["pair_margin_med"] for l, m in sel.items()}
+    assert a["l_c_scores_max_cap"] == {l: m["margin_med"] for l, m in sel.items()}
+    assert a["l_c_scores_mean_cap"] == {l: m["meancap_margin_med"] for l, m in sel.items()}
+    best = max(a["l_c_scores"].values())
+    assert a["l_c*"] == min(int(l) for l, x in a["l_c_scores"].items() if x == best)
     for s, n in (("42", 14), ("43", 8)):
         e = a["engaged"]["seeds"][s]["R"]
         assert e["q_rows_requested"] == n and e["sibling_q_rows_resolved"] == n and e["value_row_failures"] == []
@@ -330,7 +353,55 @@ def test_end_to_end_stage_a_and_b_on_a_tiny_life(tmp_path, small, monkeypatch):
         e = b["engaged"]["seeds"][s]
         assert e["W"]["rows_requested"] == n and len(e["W"]["rows"]) == n and e["N"]["rows_requested"] == n
         assert sum(e["W"]["classes"].values()) == n and e["W"]["state_is_base"] is True
+        assert e["W"]["known_gate"].startswith("bypassed") and e["W"]["adapters_read"].startswith("ON")
+        assert isinstance(e["W"]["cortex_changed"], bool) and isinstance(e["W"]["cortex_active"], bool)
         assert all(r["reinstated"] == (r["class"] != "none") for r in e["W"]["rows"])
         assert {"own_med", "win", "sib_win", "n_sib"} <= set(b["seeds"][s]["W_summary"])
     for f in ("wrb_s0_a.md", "wrb_s0_b.md"):
         assert "**Verdict:" in open(os.path.join(out, f)).read()
+    assert "cortex_active" in open(os.path.join(out, "wrb_s0_b.md")).read()
+    assert "(row, sibling) pairs" in open(os.path.join(out, "wrb_s0_a.md")).read()
+
+
+def test_condition_w_matches_speak_turn_bit_for_bit_from_a_non_base_state(tmp_path, small, monkeypatch):
+    """Pins condition W to Brain._speak_turn: per row, the state _speak_turn hands to _say ("active", with known=True and
+    no route) equals the state W reads, from a speaking state that differs from base; _say's `on` is recorded."""
+    import brain.experiments.aew_s0 as A
+    from brain.brain import Brain
+    monkeypatch.setattr(Brain, "_plastic", _stub_plastic_of)
+    root = str(tmp_path / "brain_data")
+    _live_tiny(root, 42, False)
+    bkw = {k: v for k, v in KW.items() if k != "sleep_on_restart"}
+    w = A.build_world(42)
+    items = W.ITEMS[42]
+    df, sib = W.catalog_df(w), W.sibling_map(w, items)
+    cm, _ = W._open(SampStub(), 42, root, str(tmp_path / "work"), "t", bkw)
+    with cm as b:
+        _, b.state = b.cortex.read("User: I had a long walk by the river today.\n\nAssistant:", b.state)
+        assert not all(torch.equal(x, y) for x, y in zip(b.state, b.base))
+        state_before = [x.clone() for x in b.state]
+        seen = []
+        real = W.read_texts
+        monkeypatch.setattr(W, "read_texts", lambda pl, st, *a, **k: seen.append([x.clone() for x in st]) or
+                            real(pl, st, *a, **k))
+        _, rows, rec = W.wake_rows(b, w, items, sib, df, 1, W.c2_queries(b._plastic(), [1]))
+        monkeypatch.setattr(W, "read_texts", real)
+        assert rec["state_is_base"] is False and len(seen) == len(rows) == len(items) * 2
+        assert all(torch.equal(x, y) for x, y in zip(b.state, state_before))       # W leaves the speaking state alone
+        assert any(r["reinstated"] for r in rec["rows"])
+        h = b.hippocampus
+        got = []
+        b._say = lambda text, info, active, on, erm=None: got.append(([x.clone() for x in active], on)) or ""
+        try:
+            for r in W.q_rows(b.raw_cortex.pipe, w, items, df, b._asst):
+                snap = [(e.uses, e.strength, e.last_used) for e in h.episodes]
+                lf = getattr(h, "last_fetch", None)
+                b._speak_turn(r["q"].strip(), {}, True, None)
+                for e, (u, st, lu) in zip(h.episodes, snap):
+                    e.uses, e.strength, e.last_used = u, st, lu
+                h.last_fetch = lf
+        finally:
+            del b._say
+    assert len(got) == len(seen)
+    for (act, on), wst in zip(got, seen):
+        assert on is True and all(torch.equal(x, y) for x, y in zip(act, wst))

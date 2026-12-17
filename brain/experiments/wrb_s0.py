@@ -28,8 +28,10 @@ ROWS: items fixed by the doc (same-frame siblings, cross-frame Volvo/bike pairs 
   episode (aew_s0.value_row), from base_state, adapters ON. Q = aew_s0.question_prefixes (direct, reworded; + the host
   answer frame), last position. D = the never-told D items' question prefixes.
   OWN = ov(Q(X), TOLD(X)); CAP = ov(Q(X), TOLD(Y)); WIN = share of Q rows with OWN > max_Y CAP (ties lose); FALSE = share
-  of D rows whose max ov with any told item's TOLD >= median OWN; margin = OWN - max_Y CAP.
-STAGE A (condition R). l_c* = argmax over LAYER_GRID of median margin, s42, C1 (ties -> the lower layer); judged at l_c*.
+  of D rows whose max ov with any told item's TOLD >= median OWN; margin = OWN - max_Y CAP (report).
+STAGE A (condition R). l_c* = argmax over LAYER_GRID of median(OWN - CAP), s42, C1 (ties -> the lower layer); judged at
+  l_c*. The doc defines CAP per sibling Y, so the median runs over every (Q row, sibling Y) pair (pair_margin_med; the
+  same reading as A2's median CAP). Report-only beside it: median(OWN - max_Y CAP) and median(OWN - mean_Y CAP).
   VOID rows (< 8 resolved sibling Q rows on a seed), VOID instrument (s43 C0 sibling told/told centred cos < 0.80),
   VOID easy rows (C0 passes A1-A3 on s43); STOP-A if s43 fails any of A1 OWN >= 0.40, A2 CAP <= 0.15, A3 WIN >= 0.75,
   A4 FALSE <= 0.25, or its label null (1000 seeded within-seed permutations of the told labels; WIN must exceed the
@@ -39,7 +41,9 @@ STAGE B (only on GO-A; l_c* read back from the Stage A json). W: from the opened
   first reply position. TOLD from condition R. GO-B iff on each seed W median OWN >= 0.30, W WIN >= 0.65, W WIN on
   sibling-recalled rows >= 0.50 (if >= 3 such rows), N WIN >= 0.60; else STOP-B. NOTE: a home does not persist the
   conversation state, so the opened b.state is the birth base (recorded as state_is_base); W then differs from the
-  base by the reinstated episode only.
+  base by the reinstated episode only. W bypasses the familiarity/FOK gate (known = True: every row recalls) and reads
+  adapters ON as the doc says; the live _say speaks adapters ON only when the cortex is active (a changed synapse and
+  consolidated_on): both recorded per seed (known_gate, cortex_changed, cortex_active).
 Two seeds: a Step-0 gate, no generalisation claim. Nothing here changes a Brain default.
 
     python -m brain.experiments.wrb_s0 --stage AB --seeds 42 43 --model 1.5b --device cuda \\
@@ -57,6 +61,7 @@ import os
 import re
 import shutil
 import statistics
+import tempfile
 import time
 import types
 
@@ -271,7 +276,7 @@ def overlap_metrics(told: dict, q: list, d: list, sib: dict, mu, code_seeds=CODE
     out = {"n_rows": len(rows), "n_q": len(q), "n_d": len(d), "cols": cols, "code_seeds": list(code_seeds)}
     if not rows:
         return {**out, "own_med": None, "cap_med": None, "win": None, "false": None, "margin_med": None,
-                "active_ok": None, "rows": [], "_O": None}
+                "pair_margin_med": None, "meancap_margin_med": None, "active_ok": None, "rows": [], "_O": None}
     c = (lambda v: v - mu) if mu is not None else (lambda v: v)
     T = torch.stack([c(told[i]) for i in cols])
     Q = torch.stack([c(v) for _, _, v in rows])
@@ -282,12 +287,14 @@ def overlap_metrics(told: dict, q: list, d: list, sib: dict, mu, code_seeds=CODE
         active.append(bool((ct.sum(1) == K_ACT).all() and (cq.sum(1) == K_ACT).all()))
         O = cq @ ct.t() / K_ACT                                         # (rows, cols)
         Os.append(O)
-        own, caps, mx = [], [], []
+        own, caps, mx, mn, pair = [], [], [], [], []
         for r, (x, _, _) in enumerate(rows):
             own.append(float(O[r, cols.index(x)]))
             cs = [float(O[r, cols.index(y)]) for y in sib[x] if y in told]
             caps += cs
+            pair += [own[-1] - c for c in cs]
             mx.append(max(cs))
+            mn.append(sum(cs) / len(cs))
         wins = [o > m for o, m in zip(own, mx)]
         om = statistics.median(own)
         fl = None
@@ -297,11 +304,13 @@ def overlap_metrics(told: dict, q: list, d: list, sib: dict, mu, code_seeds=CODE
             best = (cd @ ct.t() / K_ACT).max(1).values
             fl = float((best >= om).float().mean())
         per.append({"own_med": om, "cap_med": statistics.median(caps), "win": sum(wins) / len(wins), "false": fl,
-                    "margin_med": statistics.median([o - m for o, m in zip(own, mx)])})
+                    "margin_med": statistics.median([o - m for o, m in zip(own, mx)]),
+                    "pair_margin_med": statistics.median(pair),
+                    "meancap_margin_med": statistics.median([o - m for o, m in zip(own, mn)])})
         win_rows.append(wins)
         own_rows.append(own)
         cap_rows.append(mx)
-    for k in ("own_med", "cap_med", "win", "false", "margin_med"):
+    for k in ("own_med", "cap_med", "win", "false", "margin_med", "pair_margin_med", "meancap_margin_med"):
         vals = [p[k] for p in per]
         out[k] = statistics.fmean(vals) if all(v is not None for v in vals) else None
     n = len(code_seeds)
@@ -379,7 +388,10 @@ A_RULES = {"rows": f"VOID if fewer than {MIN_ROWS} same-frame sibling Q rows res
            "A4": f"FALSE <= {A4_FALSE}",
            "GO-A": f"A1-A4 hold on s{JUDGE_SEED} and on s{SELECT_SEED} (else UNSTABLE, a STOP), and on each seed WIN > the "
                    f"label null's {PERM_Q:.0%} percentile ({N_PERM} draws), else STOP-A",
-           "l_c*": f"argmax over {list(LAYER_GRID)} of median(OWN - max CAP), s{SELECT_SEED}, C1, condition R"}
+           "l_c*": f"argmax over {list(LAYER_GRID)} of median(OWN - CAP) over every (sibling Q row, same-frame sibling Y) "
+                   f"pair (the doc's CAP is per Y, as in A2's median CAP), s{SELECT_SEED}, C1, condition R, mean over code "
+                   f"seeds; ties -> the lower layer. Report-only: the max-sibling-CAP margin and the mean-sibling-CAP "
+                   f"margin per layer (l_c_scores_max_cap / l_c_scores_mean_cap)"}
 
 
 def stage_a_verdict(lc, c1: dict, c0_judge: dict | None, c0_sib_cos, n_rows: dict, null: dict) -> dict:
@@ -669,10 +681,13 @@ def run_a(cortex, seeds, root, work, log=print, bkw=None, layers=None) -> dict:
             f"L{l} C1 margin {_r(sd['layers'][l]['C1']['birth_mu']['margin_med'])} WIN "
             f"{_r(sd['layers'][l]['C1']['birth_mu']['win'])}" for l in layers))
     eng["mu_equal_across_seeds"] = len(set(eng["mu_hash"].values())) <= 1
-    # l_c*: argmax median margin on s42, C1, condition R (ties -> the lower layer)
+    # l_c*: argmax of median(OWN - CAP) over (row, sibling) pairs on s42, C1, condition R (ties -> the lower layer)
     lc = None
     if SELECT_SEED in per:
-        sc = {l: per[SELECT_SEED]["layers"][l]["C1"]["birth_mu"]["margin_med"] for l in layers}
+        sel = {l: per[SELECT_SEED]["layers"][l]["C1"]["birth_mu"] for l in layers}
+        sc = {l: m["pair_margin_med"] for l, m in sel.items()}
+        res["l_c_scores_max_cap"] = {l: m["margin_med"] for l, m in sel.items()}
+        res["l_c_scores_mean_cap"] = {l: m["meancap_margin_med"] for l, m in sel.items()}
         ok = {l: v for l, v in sc.items() if v is not None}
         if ok:
             best = max(ok.values())
@@ -732,7 +747,14 @@ def wake_rows(b, w, items, sib, df, lc, qs):
     h = b.hippocampus
     state0 = [s.clone() for s in b.state]
     rec = {"state_is_base": all(torch.equal(a, c) for a, c in zip(b.state, b.base)), "state_hash": tensor_hash(b.state),
-           "rows": [], "consolidated_on": b.cortex.consolidated_on}
+           "rows": [], "consolidated_on": b.cortex.consolidated_on,
+           "cortex_changed": bool(getattr(b.cortex, "_changed", False)),
+           "cortex_active": bool(getattr(b.cortex, "active", False)),
+           "adapters_read": "ON (forced, as the doc's condition W says; the live _say gate is "
+                            "on = consolidated_on and known and not boundary, and the live cortex speaks adapters ON "
+                            "only when cortex_active)",
+           "known_gate": "bypassed (known=True): every row recalls and reinstates; the live _speak_turn recalls only "
+                         "when the familiarity/FOK gate says known"}
     reads, rows = {}, []
     for r in q_rows(pipe, w, items, df, b._asst):
         snap = [(e.uses, e.strength, e.last_used) for e in h.episodes]
@@ -822,10 +844,14 @@ def render_md(res: dict) -> str:
          f"\nCentring mu source: {CALIB_SOURCE}. Code: k-WTA {K_ACT} of {N_UNITS} units, fan-in {FAN_IN}, mean over code "
          f"seeds {list(CODE_SEEDS)}; chance overlap {K_ACT / N_UNITS:.4g}.\n"]
     if res["stage"] == "A":
-        L.append(f"l_c* scores (s{SELECT_SEED} C1 median OWN - max CAP): {json.dumps(res.get('l_c_scores'))}\n")
+        L.append(f"l_c* scores (s{SELECT_SEED} C1 median over (row, sibling) pairs of OWN - CAP; the doc's rule read "
+                 f"verbatim, CAP per sibling Y): {json.dumps(res.get('l_c_scores'))}\n")
+        L.append(f"Report-only alternatives, not used for selection: median(OWN - max sibling CAP) "
+                 f"{json.dumps(res.get('l_c_scores_max_cap'))}; median(OWN - mean sibling CAP) "
+                 f"{json.dumps(res.get('l_c_scores_mean_cap'))}\n")
         L.append(f"Label null: {json.dumps(_strip(res.get('label_null')), default=str)}\n")
-        L += ["| seed | layer | signal | mu | rows | OWN med | CAP med | WIN | FALSE | margin | sib cos | upd cos | unrel cos |",
-              "|---" * 13 + "|"]
+        L += ["| seed | layer | signal | mu | rows | OWN med | CAP med | WIN | FALSE | OWN-CAP (pairs) | OWN-max CAP | "
+              "sib cos | upd cos | unrel cos |", "|---" * 14 + "|"]
         for s, sd in res["seeds"].items():
             for l, d in sd["layers"].items():
                 for sig, rec in d.items():
@@ -836,7 +862,8 @@ def render_md(res: dict) -> str:
                         cc = rec.get("centred_cos" if mk == "birth_mu" else "centred_cos_pool") or {}
                         cs = lambda k: _fmt((cc.get(k) or {}).get("median"))   # noqa: E731
                         L.append(f"| {s} | {l} | {sig} | {mk.split('_')[0]} | {m['n_rows']} | {_fmt(m['own_med'])} | "
-                                 f"{_fmt(m['cap_med'])} | {_fmt(m['win'])} | {_fmt(m['false'])} | {_fmt(m['margin_med'])} | "
+                                 f"{_fmt(m['cap_med'])} | {_fmt(m['win'])} | {_fmt(m['false'])} | {_fmt(m['pair_margin_med'])} | "
+                                 f"{_fmt(m['margin_med'])} | "
                                  f"{cs('sibling')} | {cs('update')} | {cs('unrelated')} |")
     else:
         L += ["| seed | cond | signal | rows | OWN med | CAP med | WIN | margin |", "|---" * 8 + "|"]
@@ -848,6 +875,12 @@ def render_md(res: dict) -> str:
             L.append(f"\ns{s} W summary {json.dumps(sd['W_summary'])}; N {json.dumps(sd['N_summary'])}\n")
         L.append("Note: a home does not persist the conversation state; W starts from the opened b.state (see "
                  "engaged.seeds.*.W.state_is_base).\n")
+        L.append("Live-path match of W: the familiarity/FOK gate is bypassed (known=True, every row recalls) and adapters "
+                 "are read ON (the doc's condition W); the live brain speaks adapters ON only when the cortex is active. "
+                 "Per seed: " + "; ".join(
+                     f"s{s} consolidated_on {e['W'].get('consolidated_on')} cortex_changed {e['W'].get('cortex_changed')} "
+                     f"cortex_active {e['W'].get('cortex_active')}"
+                     for s, e in (res.get("engaged") or {}).get("seeds", {}).items()) + "\n")
     L.append(f"\n## Engaged\n\n```\n{json.dumps(_strip(res.get('engaged')), default=str)[:8000]}\n```")
     return "\n".join(L) + "\n"
 
@@ -897,6 +930,8 @@ def main(argv=None, cortex=None, log=print):
     work = os.path.abspath(a.work)
     for s in a.seeds:
         A.check_disjoint(os.path.join(root, A.PRE_FMT.format(seed=s)), work)
+    os.makedirs(work, exist_ok=True)
+    work = tempfile.mkdtemp(prefix="wrb_", dir=work)   # a fresh run dir: cleanup never touches what --work held
     t0 = time.time()
     if cortex is None:
         from brain.cortex import Cortex, resolve_model
