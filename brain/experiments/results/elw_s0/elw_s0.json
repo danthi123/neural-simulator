@@ -1,0 +1,7172 @@
+{
+ "stage": "ELW-S0",
+ "seeds": {
+  "42": {
+   "metrics": {
+    "U": {
+     "own_told": 16.93783299655964,
+     "own_q": 16.507211024407297,
+     "transfer_sib": 23.577096791154084,
+     "transfer_id": 14.525633421260864,
+     "transfer": 18.00696548660441,
+     "n_transfer": 39,
+     "cos_update_vs_U": 1.000098466873169,
+     "update_norm_ratio": 1.0,
+     "items": {
+      "d05": {
+       "own_told": 22.781830817461014,
+       "own_q": 16.641801230609417,
+       "transfer_sib": 21.504587220028043,
+       "transfer_id": 9.639253616333008,
+       "siblings": [
+        "admin",
+        "u_job"
+       ]
+      },
+      "d01": {
+       "own_told": 18.883896013721824,
+       "own_q": 18.026013277471066,
+       "transfer_sib": 28.261507830698974,
+       "transfer_id": 25.438489477150142,
+       "siblings": [
+        "marguerite"
+       ]
+      },
+      "u_job": {
+       "own_told": 13.89793348312378,
+       "own_q": 16.795283555984497,
+       "transfer_sib": 13.622382322947184,
+       "transfer_id": 11.363973379135132,
+       "siblings": [
+        "d05"
+       ],
+       "old_q": -3.6735743136814563
+      },
+      "d06": {
+       "own_told": 27.93531733751297,
+       "own_q": 20.82838762458414,
+       "transfer_sib": 32.992419362068176,
+       "transfer_id": 17.104058504104614,
+       "siblings": [
+        "pixel"
+       ]
+      },
+      "u_city": {
+       "own_told": 10.603534173220396,
+       "own_q": 15.42965317517519,
+       "transfer_sib": null,
+       "transfer_id": 11.497702360153198,
+       "siblings": [],
+       "old_q": -1.7021879499661736
+      },
+      "u_car": {
+       "own_told": 7.524486154317856,
+       "own_q": 11.322127282619476,
+       "transfer_sib": null,
+       "transfer_id": 12.110323190689087,
+       "siblings": [],
+       "old_q": -1.0443796690087765
+      }
+     }
+    },
+    "ONES": {
+     "own_told": 16.93783299655964,
+     "own_q": 16.507211024407297,
+     "transfer_sib": 23.577096791154084,
+     "transfer_id": 14.525633421260864,
+     "transfer": 18.00696548660441,
+     "n_transfer": 39,
+     "cos_update_vs_U": 1.000098466873169,
+     "update_norm_ratio": 1.0,
+     "items": {
+      "d05": {
+       "own_told": 22.781830817461014,
+       "own_q": 16.641801230609417,
+       "transfer_sib": 21.504587220028043,
+       "transfer_id": 9.639253616333008,
+       "siblings": [
+        "admin",
+        "u_job"
+       ]
+      },
+      "d01": {
+       "own_told": 18.883896013721824,
+       "own_q": 18.026013277471066,
+       "transfer_sib": 28.261507830698974,
+       "transfer_id": 25.438489477150142,
+       "siblings": [
+        "marguerite"
+       ]
+      },
+      "u_job": {
+       "own_told": 13.89793348312378,
+       "own_q": 16.795283555984497,
+       "transfer_sib": 13.622382322947184,
+       "transfer_id": 11.363973379135132,
+       "siblings": [
+        "d05"
+       ],
+       "old_q": -3.6735743136814563
+      },
+      "d06": {
+       "own_told": 27.93531733751297,
+       "own_q": 20.82838762458414,
+       "transfer_sib": 32.992419362068176,
+       "transfer_id": 17.104058504104614,
+       "siblings": [
+        "pixel"
+       ]
+      },
+      "u_city": {
+       "own_told": 10.603534173220396,
+       "own_q": 15.42965317517519,
+       "transfer_sib": null,
+       "transfer_id": 11.497702360153198,
+       "siblings": [],
+       "old_q": -1.7021879499661736
+      },
+      "u_car": {
+       "own_told": 7.524486154317856,
+       "own_q": 11.322127282619476,
+       "transfer_sib": null,
+       "transfer_id": 12.110323190689087,
+       "siblings": [],
+       "old_q": -1.0443796690087765
+      }
+     }
+    },
+    "ENT": {
+     "own_told": 10.62242365690569,
+     "own_q": 9.811475304886699,
+     "transfer_sib": 15.31763900121053,
+     "transfer_id": 2.656172792116801,
+     "transfer": 7.525967487922082,
+     "n_transfer": 39,
+     "cos_update_vs_U": 0.5434549450874329,
+     "update_norm_ratio": 0.9551455974578857,
+     "items": {
+      "d05": {
+       "own_told": 17.21781826019287,
+       "own_q": 10.966551065444946,
+       "transfer_sib": 13.911643584569296,
+       "transfer_id": 0.9798436164855957,
+       "siblings": [
+        "admin",
+        "u_job"
+       ]
+      },
+      "d01": {
+       "own_told": 8.404647827148438,
+       "own_q": 7.5725626945495605,
+       "transfer_sib": 15.018415768941244,
+       "transfer_id": 4.9655046463012695,
+       "siblings": [
+        "marguerite"
+       ]
+      },
+      "u_job": {
+       "own_told": 6.096519470214844,
+       "own_q": 11.551231861114502,
+       "transfer_sib": 10.813286781311035,
+       "transfer_id": 2.1354358196258545,
+       "siblings": [
+        "d05"
+       ],
+       "old_q": -0.5240478666237323
+      },
+      "d06": {
+       "own_told": 27.924825001507998,
+       "own_q": 20.77935640886426,
+       "transfer_sib": 22.933205286661785,
+       "transfer_id": 3.651447057723999,
+       "siblings": [
+        "pixel"
+       ]
+      },
+      "u_city": {
+       "own_told": -0.4761209487915039,
+       "own_q": 1.8690643310546875,
+       "transfer_sib": null,
+       "transfer_id": 0.0751185417175293,
+       "siblings": [],
+       "old_q": -0.0015983660996425897
+      },
+      "u_car": {
+       "own_told": 4.566852331161499,
+       "own_q": 6.130085468292236,
+       "transfer_sib": null,
+       "transfer_id": 4.129687070846558,
+       "siblings": [],
+       "old_q": -0.040383371291682124
+      }
+     }
+    },
+    "VAL": {
+     "own_told": 16.84544015507466,
+     "own_q": 16.620560743765964,
+     "transfer_sib": 23.679159777114787,
+     "transfer_id": 15.07035480501751,
+     "transfer": 18.381433640439543,
+     "n_transfer": 39,
+     "cos_update_vs_U": 0.5948822498321533,
+     "update_norm_ratio": 0.9411896467208862,
+     "items": {
+      "d05": {
+       "own_told": 22.801589369773865,
+       "own_q": 16.807928282767534,
+       "transfer_sib": 21.79003315543135,
+       "transfer_id": 9.92606806755066,
+       "siblings": [
+        "admin",
+        "u_job"
+       ]
+      },
+      "d01": {
+       "own_told": 18.871986739337444,
+       "own_q": 17.847173020243645,
+       "transfer_sib": 28.094372644399602,
+       "transfer_id": 25.02960631623864,
+       "siblings": [
+        "marguerite"
+       ]
+      },
+      "u_job": {
+       "own_told": 13.31300687789917,
+       "own_q": 16.971137523651123,
+       "transfer_sib": 12.622642834981283,
+       "transfer_id": 12.366711854934692,
+       "siblings": [
+        "d05"
+       ],
+       "old_q": -4.6584030242374865
+      },
+      "d06": {
+       "own_told": 27.95009793076315,
+       "own_q": 20.844681920003495,
+       "transfer_sib": 34.09871709533036,
+       "transfer_id": 18.25220662355423,
+       "siblings": [
+        "pixel"
+       ]
+      },
+      "u_city": {
+       "own_told": 10.637630574405193,
+       "own_q": 15.263875484466553,
+       "transfer_sib": null,
+       "transfer_id": 11.922917485237122,
+       "siblings": [],
+       "old_q": -1.7693004181492142
+      },
+      "u_car": {
+       "own_told": 7.498329438269138,
+       "own_q": 11.988568231463432,
+       "transfer_sib": null,
+       "transfer_id": 12.924618482589722,
+       "siblings": [],
+       "old_q": -2.4516672666650265
+      }
+     }
+    },
+    "RAND-1": {
+     "own_told": 6.419597069422404,
+     "own_q": 6.633077263832092,
+     "transfer_sib": 10.803506851196289,
+     "transfer_id": 2.147653897603353,
+     "transfer": 5.476828110523713,
+     "n_transfer": 39,
+     "cos_update_vs_U": 0.5610755681991577,
+     "update_norm_ratio": 0.92513108253479,
+     "items": {
+      "d05": {
+       "own_told": 16.640902042388916,
+       "own_q": 9.599285364151001,
+       "transfer_sib": 11.538978576660156,
+       "transfer_id": 0.9464762210845947,
+       "siblings": [
+        "admin",
+        "u_job"
+       ]
+      },
+      "d01": {
+       "own_told": 4.141415596008301,
+       "own_q": 3.420351028442383,
+       "transfer_sib": 10.298034032185873,
+       "transfer_id": 2.6723508834838867,
+       "siblings": [
+        "marguerite"
+       ]
+      },
+      "u_job": {
+       "own_told": 4.206514358520508,
+       "own_q": 10.599802017211914,
+       "transfer_sib": 10.265402475992838,
+       "transfer_id": 3.0408926010131836,
+       "siblings": [
+        "d05"
+       ],
+       "old_q": -0.25690166668209713
+      },
+      "d06": {
+       "own_told": 11.955251693725586,
+       "own_q": 10.355233192443848,
+       "transfer_sib": 10.376140594482422,
+       "transfer_id": 1.638368844985962,
+       "siblings": [
+        "pixel"
+       ]
+      },
+      "u_city": {
+       "own_told": -1.0762701034545898,
+       "own_q": 0.8298091888427734,
+       "transfer_sib": null,
+       "transfer_id": 0.13341283798217773,
+       "siblings": [],
+       "old_q": -0.0005781024228781462
+      },
+      "u_car": {
+       "own_told": 2.649768829345703,
+       "own_q": 4.993982791900635,
+       "transfer_sib": null,
+       "transfer_id": 4.4544219970703125,
+       "siblings": [],
+       "old_q": -0.02910843095742166
+      }
+     }
+    },
+    "RAND-2": {
+     "own_told": 7.230122725168864,
+     "own_q": 5.013700882593791,
+     "transfer_sib": 10.435355695088704,
+     "transfer_id": 4.03106963634491,
+     "transfer": 6.4942565820156,
+     "n_transfer": 39,
+     "cos_update_vs_U": 0.5170916318893433,
+     "update_norm_ratio": 0.9578127861022949,
+     "items": {
+      "d05": {
+       "own_told": 15.147521018981934,
+       "own_q": 7.217611312866211,
+       "transfer_sib": 11.04806629816691,
+       "transfer_id": 2.264577865600586,
+       "siblings": [
+        "admin",
+        "u_job"
+       ]
+      },
+      "d01": {
+       "own_told": 7.882543563842773,
+       "own_q": 3.778703212738037,
+       "transfer_sib": 8.484088261922201,
+       "transfer_id": 5.993022918701172,
+       "siblings": [
+        "marguerite"
+       ]
+      },
+      "u_job": {
+       "own_told": 3.3342161178588867,
+       "own_q": 9.703193664550781,
+       "transfer_sib": 8.274628321329752,
+       "transfer_id": 4.613428592681885,
+       "siblings": [
+        "d05"
+       ],
+       "old_q": -0.10525316761049908
+      },
+      "d06": {
+       "own_told": 19.831985473632812,
+       "own_q": 10.40818166732788,
+       "transfer_sib": 13.321929295857748,
+       "transfer_id": 3.92000675201416,
+       "siblings": [
+        "pixel"
+       ]
+      },
+      "u_city": {
+       "own_told": -3.567641258239746,
+       "own_q": -3.005805492401123,
+       "transfer_sib": null,
+       "transfer_id": 3.014465093612671,
+       "siblings": [],
+       "old_q": 0.003243512375775026
+      },
+      "u_car": {
+       "own_told": 0.7521114349365234,
+       "own_q": 1.980320930480957,
+       "transfer_sib": null,
+       "transfer_id": 4.380916595458984,
+       "siblings": [],
+       "old_q": -0.0031181463273242116
+      }
+     }
+    },
+    "RAND-3": {
+     "own_told": 7.508101383845012,
+     "own_q": 7.548665881156921,
+     "transfer_sib": 11.653342056274415,
+     "transfer_id": 2.2834338744481406,
+     "transfer": 5.887244713612092,
+     "n_transfer": 39,
+     "cos_update_vs_U": 0.5462408661842346,
+     "update_norm_ratio": 0.9250329732894897,
+     "items": {
+      "d05": {
+       "own_told": 16.859891891479492,
+       "own_q": 10.377461910247803,
+       "transfer_sib": 12.26468006769816,
+       "transfer_id": 0.5757241249084473,
+       "siblings": [
+        "admin",
+        "u_job"
+       ]
+      },
+      "d01": {
+       "own_told": 5.656186103820801,
+       "own_q": 4.802049160003662,
+       "transfer_sib": 10.018027623494467,
+       "transfer_id": 3.922846794128418,
+       "siblings": [
+        "marguerite"
+       ]
+      },
+      "u_job": {
+       "own_told": 6.357561111450195,
+       "own_q": 11.205799102783203,
+       "transfer_sib": 10.744449297587076,
+       "transfer_id": 1.2378427982330322,
+       "siblings": [
+        "d05"
+       ],
+       "old_q": -0.4333473445585696
+      },
+      "d06": {
+       "own_told": 14.340680122375488,
+       "own_q": 11.823021411895752,
+       "transfer_sib": 12.974873224894205,
+       "transfer_id": 1.8029282093048096,
+       "siblings": [
+        "pixel"
+       ]
+      },
+      "u_city": {
+       "own_told": -0.9658536911010742,
+       "own_q": 1.8893241882324219,
+       "transfer_sib": null,
+       "transfer_id": 0.8238039016723633,
+       "siblings": [],
+       "old_q": -0.0034320821869187057
+      },
+      "u_car": {
+       "own_told": 2.800142765045166,
+       "own_q": 5.1943395137786865,
+       "transfer_sib": null,
+       "transfer_id": 5.3374574184417725,
+       "siblings": [],
+       "old_q": -0.030354420421645045
+      }
+     }
+    },
+    "ENT-RAND": {
+     "own_told": 7.05260705947876,
+     "own_q": 6.398481342527602,
+     "transfer_sib": 10.964068200853136,
+     "transfer_id": 2.820719136132135,
+     "transfer": 5.952776468717135,
+     "n_draws": 3
+    }
+   },
+   "engaged": {
+    "U": {
+     "mode": "off",
+     "steps_run": 30,
+     "n_draws": 30,
+     "centred_forwards": 0,
+     "rows_kept": {
+      "k": 0,
+      "v": 0
+     },
+     "rows_masked": null,
+     "expected": null,
+     "draws_equal_U": true,
+     "before_max_diff_vs_U": 0.0,
+     "void": []
+    },
+    "ONES": {
+     "mode": "mask",
+     "steps_run": 30,
+     "n_draws": 30,
+     "centred_forwards": 30,
+     "rows_kept": {
+      "k": 9816,
+      "v": 9816
+     },
+     "rows_masked": {
+      "k": 0,
+      "v": 0
+     },
+     "expected": {
+      "kept": 9816,
+      "masked": 0
+     },
+     "draws_equal_U": true,
+     "before_max_diff_vs_U": 0.0,
+     "void": []
+    },
+    "ENT": {
+     "mode": "mask",
+     "steps_run": 30,
+     "n_draws": 30,
+     "centred_forwards": 30,
+     "rows_kept": {
+      "k": 3312,
+      "v": 3312
+     },
+     "rows_masked": {
+      "k": 6504,
+      "v": 6504
+     },
+     "expected": {
+      "kept": 3312,
+      "masked": 6504
+     },
+     "draws_equal_U": true,
+     "before_max_diff_vs_U": 0.0,
+     "void": []
+    },
+    "VAL": {
+     "mode": "mask",
+     "steps_run": 30,
+     "n_draws": 30,
+     "centred_forwards": 30,
+     "rows_kept": {
+      "k": 3312,
+      "v": 3312
+     },
+     "rows_masked": {
+      "k": 6504,
+      "v": 6504
+     },
+     "expected": {
+      "kept": 3312,
+      "masked": 6504
+     },
+     "draws_equal_U": true,
+     "before_max_diff_vs_U": 0.0,
+     "void": []
+    },
+    "RAND-1": {
+     "mode": "mask",
+     "steps_run": 30,
+     "n_draws": 30,
+     "centred_forwards": 30,
+     "rows_kept": {
+      "k": 3312,
+      "v": 3312
+     },
+     "rows_masked": {
+      "k": 6504,
+      "v": 6504
+     },
+     "expected": {
+      "kept": 3312,
+      "masked": 6504
+     },
+     "draws_equal_U": true,
+     "before_max_diff_vs_U": 0.0,
+     "void": []
+    },
+    "RAND-2": {
+     "mode": "mask",
+     "steps_run": 30,
+     "n_draws": 30,
+     "centred_forwards": 30,
+     "rows_kept": {
+      "k": 3312,
+      "v": 3312
+     },
+     "rows_masked": {
+      "k": 6504,
+      "v": 6504
+     },
+     "expected": {
+      "kept": 3312,
+      "masked": 6504
+     },
+     "draws_equal_U": true,
+     "before_max_diff_vs_U": 0.0,
+     "void": []
+    },
+    "RAND-3": {
+     "mode": "mask",
+     "steps_run": 30,
+     "n_draws": 30,
+     "centred_forwards": 30,
+     "rows_kept": {
+      "k": 3312,
+      "v": 3312
+     },
+     "rows_masked": {
+      "k": 6504,
+      "v": 6504
+     },
+     "expected": {
+      "kept": 3312,
+      "masked": 6504
+     },
+     "draws_equal_U": true,
+     "before_max_diff_vs_U": 0.0,
+     "void": []
+    }
+   },
+   "void": {},
+   "bit_exact": {
+    "U_vs_PLAIN_max_abs": 0.0,
+    "U_equals_PLAIN": true,
+    "U_first_last_loss_equal_PLAIN": true,
+    "PLAIN_steps_run": 30,
+    "ONES_vs_U_max_abs": 0.0,
+    "ONES_equals_U": true
+   },
+   "episodes": [
+    {
+     "i": 0,
+     "text": "User: What's your name?\n\nAssistant: My name is Nova.\n\n",
+     "T": 17,
+     "told": false,
+     "located": [],
+     "unlocated": [],
+     "entity_words": {},
+     "ent_rows": [],
+     "val_rows": [],
+     "rand_rows": [
+      [],
+      [],
+      []
+     ],
+     "ent_tokens": [],
+     "val_tokens": [],
+     "kept": {
+      "ONES": 17,
+      "ENT": 17,
+      "VAL": 17,
+      "RAND-1": 17,
+      "RAND-2": 17,
+      "RAND-3": 17
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 0,
+      "VAL": 0,
+      "RAND-1": 0,
+      "RAND-2": 0,
+      "RAND-3": 0
+     }
+    },
+    {
+     "i": 1,
+     "text": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.\n\n",
+     "T": 20,
+     "told": false,
+     "located": [],
+     "unlocated": [],
+     "entity_words": {},
+     "ent_rows": [],
+     "val_rows": [],
+     "rand_rows": [
+      [],
+      [],
+      []
+     ],
+     "ent_tokens": [],
+     "val_tokens": [],
+     "kept": {
+      "ONES": 20,
+      "ENT": 20,
+      "VAL": 20,
+      "RAND-1": 20,
+      "RAND-2": 20,
+      "RAND-3": 20
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 0,
+      "VAL": 0,
+      "RAND-1": 0,
+      "RAND-2": 0,
+      "RAND-3": 0
+     }
+    },
+    {
+     "i": 2,
+     "text": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.\n\n",
+     "T": 23,
+     "told": false,
+     "located": [],
+     "unlocated": [],
+     "entity_words": {},
+     "ent_rows": [],
+     "val_rows": [],
+     "rand_rows": [
+      [],
+      [],
+      []
+     ],
+     "ent_tokens": [],
+     "val_tokens": [],
+     "kept": {
+      "ONES": 23,
+      "ENT": 23,
+      "VAL": 23,
+      "RAND-1": 23,
+      "RAND-2": 23,
+      "RAND-3": 23
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 0,
+      "VAL": 0,
+      "RAND-1": 0,
+      "RAND-2": 0,
+      "RAND-3": 0
+     }
+    },
+    {
+     "i": 3,
+     "text": "User: Nice to meet you. I work as a system administrator, mostly Linux servers.\n\n",
+     "T": 19,
+     "told": true,
+     "located": [
+      "admin"
+     ],
+     "unlocated": [],
+     "entity_words": {
+      "admin": "work"
+     },
+     "ent_rows": [
+      8
+     ],
+     "val_rows": [
+      10
+     ],
+     "rand_rows": [
+      [
+       5
+      ],
+      [
+       15
+      ],
+      [
+       3
+      ]
+     ],
+     "ent_tokens": [
+      " work"
+     ],
+     "val_tokens": [
+      " a"
+     ],
+     "kept": {
+      "ONES": 19,
+      "ENT": 1,
+      "VAL": 1,
+      "RAND-1": 1,
+      "RAND-2": 1,
+      "RAND-3": 1
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 18,
+      "VAL": 18,
+      "RAND-1": 18,
+      "RAND-2": 18,
+      "RAND-3": 18
+     }
+    },
+    {
+     "i": 4,
+     "text": "User: My cat is called Pixel.\n\n",
+     "T": 9,
+     "told": true,
+     "located": [
+      "pixel"
+     ],
+     "unlocated": [],
+     "entity_words": {
+      "pixel": "cat"
+     },
+     "ent_rows": [
+      3
+     ],
+     "val_rows": [
+      5
+     ],
+     "rand_rows": [
+      [
+       0
+      ],
+      [
+       4
+      ],
+      [
+       4
+      ]
+     ],
+     "ent_tokens": [
+      " cat"
+     ],
+     "val_tokens": [
+      " called"
+     ],
+     "kept": {
+      "ONES": 9,
+      "ENT": 1,
+      "VAL": 1,
+      "RAND-1": 1,
+      "RAND-2": 1,
+      "RAND-3": 1
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 8,
+      "VAL": 8,
+      "RAND-1": 8,
+      "RAND-2": 8,
+      "RAND-3": 8
+     }
+    },
+    {
+     "i": 5,
+     "text": "User: It rained all day here, so I stayed inside and fixed a broken backup job.\n\n",
+     "T": 21,
+     "told": false,
+     "located": [],
+     "unlocated": [],
+     "entity_words": {},
+     "ent_rows": [],
+     "val_rows": [],
+     "rand_rows": [
+      [],
+      [],
+      []
+     ],
+     "ent_tokens": [],
+     "val_tokens": [],
+     "kept": {
+      "ONES": 21,
+      "ENT": 21,
+      "VAL": 21,
+      "RAND-1": 21,
+      "RAND-2": 21,
+      "RAND-3": 21
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 0,
+      "VAL": 0,
+      "RAND-1": 0,
+      "RAND-2": 0,
+      "RAND-3": 0
+     }
+    },
+    {
+     "i": 6,
+     "text": "User: My sister's name is Marguerite.\n\n",
+     "T": 12,
+     "told": true,
+     "located": [
+      "marguerite"
+     ],
+     "unlocated": [],
+     "entity_words": {
+      "marguerite": "sister"
+     },
+     "ent_rows": [
+      3
+     ],
+     "val_rows": [
+      6
+     ],
+     "rand_rows": [
+      [
+       10
+      ],
+      [
+       2
+      ],
+      [
+       10
+      ]
+     ],
+     "ent_tokens": [
+      " sister"
+     ],
+     "val_tokens": [
+      " is"
+     ],
+     "kept": {
+      "ONES": 12,
+      "ENT": 1,
+      "VAL": 1,
+      "RAND-1": 1,
+      "RAND-2": 1,
+      "RAND-3": 1
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 11,
+      "VAL": 11,
+      "RAND-1": 11,
+      "RAND-2": 11,
+      "RAND-3": 11
+     }
+    },
+    {
+     "i": 7,
+     "text": "User: I drive a red Volvo.\n\n",
+     "T": 10,
+     "told": true,
+     "located": [
+      "volvo"
+     ],
+     "unlocated": [],
+     "entity_words": {
+      "volvo": "drive"
+     },
+     "ent_rows": [
+      3
+     ],
+     "val_rows": [
+      4
+     ],
+     "rand_rows": [
+      [
+       2
+      ],
+      [
+       1
+      ],
+      [
+       7
+      ]
+     ],
+     "ent_tokens": [
+      " drive"
+     ],
+     "val_tokens": [
+      " a"
+     ],
+     "kept": {
+      "ONES": 10,
+      "ENT": 1,
+      "VAL": 1,
+      "RAND-1": 1,
+      "RAND-2": 1,
+      "RAND-3": 1
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 9,
+      "VAL": 9,
+      "RAND-1": 9,
+      "RAND-2": 9,
+      "RAND-3": 9
+     }
+    },
+    {
+     "i": 8,
+     "text": "User: I live in Norwich.\n\n",
+     "T": 9,
+     "told": false,
+     "located": [],
+     "unlocated": [
+      "u_city:old"
+     ],
+     "entity_words": {
+      "u_city:old": null
+     },
+     "ent_rows": [],
+     "val_rows": [],
+     "rand_rows": [
+      [],
+      [],
+      []
+     ],
+     "ent_tokens": [],
+     "val_tokens": [],
+     "kept": {
+      "ONES": 9,
+      "ENT": 9,
+      "VAL": 9,
+      "RAND-1": 9,
+      "RAND-2": 9,
+      "RAND-3": 9
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 0,
+      "VAL": 0,
+      "RAND-1": 0,
+      "RAND-2": 0,
+      "RAND-3": 0
+     }
+    },
+    {
+     "i": 9,
+     "text": "User: My nephew works as a baker.\n\n",
+     "T": 11,
+     "told": true,
+     "located": [
+      "d05"
+     ],
+     "unlocated": [],
+     "entity_words": {
+      "d05": "nephew"
+     },
+     "ent_rows": [
+      3
+     ],
+     "val_rows": [
+      6
+     ],
+     "rand_rows": [
+      [
+       7
+      ],
+      [
+       0
+      ],
+      [
+       7
+      ]
+     ],
+     "ent_tokens": [
+      " nephew"
+     ],
+     "val_tokens": [
+      " a"
+     ],
+     "kept": {
+      "ONES": 11,
+      "ENT": 1,
+      "VAL": 1,
+      "RAND-1": 1,
+      "RAND-2": 1,
+      "RAND-3": 1
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 10,
+      "VAL": 10,
+      "RAND-1": 10,
+      "RAND-2": 10,
+      "RAND-3": 10
+     }
+    },
+    {
+     "i": 10,
+     "text": "User: My cousin's name is Philippa.\n\n",
+     "T": 11,
+     "told": true,
+     "located": [
+      "d01"
+     ],
+     "unlocated": [],
+     "entity_words": {
+      "d01": "cousin"
+     },
+     "ent_rows": [
+      3
+     ],
+     "val_rows": [
+      6
+     ],
+     "rand_rows": [
+      [
+       7
+      ],
+      [
+       2
+      ],
+      [
+       8
+      ]
+     ],
+     "ent_tokens": [
+      " cousin"
+     ],
+     "val_tokens": [
+      " is"
+     ],
+     "kept": {
+      "ONES": 11,
+      "ENT": 1,
+      "VAL": 1,
+      "RAND-1": 1,
+      "RAND-2": 1,
+      "RAND-3": 1
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 10,
+      "VAL": 10,
+      "RAND-1": 10,
+      "RAND-2": 10,
+      "RAND-3": 10
+     }
+    },
+    {
+     "i": 11,
+     "text": "User: My neighbour's wind chimes were going all night.\n\n",
+     "T": 14,
+     "told": false,
+     "located": [],
+     "unlocated": [],
+     "entity_words": {},
+     "ent_rows": [],
+     "val_rows": [],
+     "rand_rows": [
+      [],
+      [],
+      []
+     ],
+     "ent_tokens": [],
+     "val_tokens": [],
+     "kept": {
+      "ONES": 14,
+      "ENT": 14,
+      "VAL": 14,
+      "RAND-1": 14,
+      "RAND-2": 14,
+      "RAND-3": 14
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 0,
+      "VAL": 0,
+      "RAND-1": 0,
+      "RAND-2": 0,
+      "RAND-3": 0
+     }
+    },
+    {
+     "i": 12,
+     "text": "User: I left my sysadmin job last month, and now I work as a beekeeper.\n\n",
+     "T": 21,
+     "told": true,
+     "located": [
+      "u_job"
+     ],
+     "unlocated": [],
+     "entity_words": {
+      "u_job": "work"
+     },
+     "ent_rows": [
+      14
+     ],
+     "val_rows": [
+      16
+     ],
+     "rand_rows": [
+      [
+       13
+      ],
+      [
+       19
+      ],
+      [
+       3
+      ]
+     ],
+     "ent_tokens": [
+      " work"
+     ],
+     "val_tokens": [
+      " a"
+     ],
+     "kept": {
+      "ONES": 21,
+      "ENT": 1,
+      "VAL": 1,
+      "RAND-1": 1,
+      "RAND-2": 1,
+      "RAND-3": 1
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 20,
+      "VAL": 20,
+      "RAND-1": 20,
+      "RAND-2": 20,
+      "RAND-3": 20
+     }
+    },
+    {
+     "i": 13,
+     "text": "User: My goldfish is called Oswin.\n\n",
+     "T": 11,
+     "told": true,
+     "located": [
+      "d06"
+     ],
+     "unlocated": [],
+     "entity_words": {
+      "d06": "goldfish"
+     },
+     "ent_rows": [
+      4
+     ],
+     "val_rows": [
+      6
+     ],
+     "rand_rows": [
+      [
+       8
+      ],
+      [
+       2
+      ],
+      [
+       7
+      ]
+     ],
+     "ent_tokens": [
+      "fish"
+     ],
+     "val_tokens": [
+      " called"
+     ],
+     "kept": {
+      "ONES": 11,
+      "ENT": 1,
+      "VAL": 1,
+      "RAND-1": 1,
+      "RAND-2": 1,
+      "RAND-3": 1
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 10,
+      "VAL": 10,
+      "RAND-1": 10,
+      "RAND-2": 10,
+      "RAND-3": 10
+     }
+    },
+    {
+     "i": 14,
+     "text": "User: The shop on the corner finally got fresh bread.\n\n",
+     "T": 13,
+     "told": false,
+     "located": [],
+     "unlocated": [],
+     "entity_words": {},
+     "ent_rows": [],
+     "val_rows": [],
+     "rand_rows": [
+      [],
+      [],
+      []
+     ],
+     "ent_tokens": [],
+     "val_tokens": [],
+     "kept": {
+      "ONES": 13,
+      "ENT": 13,
+      "VAL": 13,
+      "RAND-1": 13,
+      "RAND-2": 13,
+      "RAND-3": 13
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 0,
+      "VAL": 0,
+      "RAND-1": 0,
+      "RAND-2": 0,
+      "RAND-3": 0
+     }
+    },
+    {
+     "i": 15,
+     "text": "User: We moved house at the weekend, so I live in Inverness now.\n\n",
+     "T": 18,
+     "told": true,
+     "located": [
+      "u_city"
+     ],
+     "unlocated": [],
+     "entity_words": {
+      "u_city": "live"
+     },
+     "ent_rows": [
+      11
+     ],
+     "val_rows": [
+      12
+     ],
+     "rand_rows": [
+      [
+       10
+      ],
+      [
+       7
+      ],
+      [
+       8
+      ]
+     ],
+     "ent_tokens": [
+      " live"
+     ],
+     "val_tokens": [
+      " in"
+     ],
+     "kept": {
+      "ONES": 18,
+      "ENT": 1,
+      "VAL": 1,
+      "RAND-1": 1,
+      "RAND-2": 1,
+      "RAND-3": 1
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 17,
+      "VAL": 17,
+      "RAND-1": 17,
+      "RAND-2": 17,
+      "RAND-3": 17
+     }
+    },
+    {
+     "i": 16,
+     "text": "User: I sold the Volvo last week; now I drive a green Fiat.\n\n",
+     "T": 19,
+     "told": true,
+     "located": [
+      "u_car"
+     ],
+     "unlocated": [],
+     "entity_words": {
+      "u_car": "drive"
+     },
+     "ent_rows": [
+      12
+     ],
+     "val_rows": [
+      13
+     ],
+     "rand_rows": [
+      [
+       11
+      ],
+      [
+       16
+      ],
+      [
+       10
+      ]
+     ],
+     "ent_tokens": [
+      " drive"
+     ],
+     "val_tokens": [
+      " a"
+     ],
+     "kept": {
+      "ONES": 19,
+      "ENT": 1,
+      "VAL": 1,
+      "RAND-1": 1,
+      "RAND-2": 1,
+      "RAND-3": 1
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 18,
+      "VAL": 18,
+      "RAND-1": 18,
+      "RAND-2": 18,
+      "RAND-3": 18
+     }
+    }
+   ],
+   "day2": [
+    "d05",
+    "d01",
+    "u_job",
+    "d06",
+    "u_city",
+    "u_car"
+   ],
+   "siblings": {
+    "d05": [
+     "admin",
+     "u_job"
+    ],
+    "d01": [
+     "marguerite"
+    ],
+    "u_job": [
+     "d05"
+    ],
+    "d06": [
+     "pixel"
+    ],
+    "u_city": [],
+    "u_car": []
+   },
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "replay_texts": 17,
+   "unique_episodes": 17,
+   "told_episodes": 10,
+   "arms": {
+    "PLAIN": {
+     "arm": "PLAIN",
+     "steps_run": 30,
+     "losses": [
+      [
+       1.2035934925079346,
+       0.014481236226856709
+      ],
+      [
+       4.003025531768799,
+       0.023678530007600784
+      ],
+      [
+       3.69209885597229,
+       0.026069369167089462
+      ],
+      [
+       2.0415470600128174,
+       0.02830878272652626
+      ],
+      [
+       3.897075653076172,
+       0.025890959426760674
+      ],
+      [
+       0.39626356959342957,
+       0.03550456836819649
+      ],
+      [
+       1.4976972341537476,
+       0.02821977250277996
+      ],
+      [
+       2.295883893966675,
+       0.026851871982216835
+      ],
+      [
+       3.3592846393585205,
+       0.03311598300933838
+      ],
+      [
+       1.4679715633392334,
+       0.03730987012386322
+      ],
+      [
+       1.554388403892517,
+       0.027990197762846947
+      ],
+      [
+       1.1233210563659668,
+       0.022514929994940758
+      ],
+      [
+       2.451988697052002,
+       0.0477951318025589
+      ],
+      [
+       0.5081360340118408,
+       0.04458903521299362
+      ],
+      [
+       0.6438753008842468,
+       0.04634645953774452
+      ],
+      [
+       2.5148746967315674,
+       0.057050831615924835
+      ],
+      [
+       0.33071011304855347,
+       0.045094285160303116
+      ],
+      [
+       0.4429934620857239,
+       0.03472760319709778
+      ],
+      [
+       1.3395224809646606,
+       0.03345843032002449
+      ],
+      [
+       1.205019235610962,
+       0.034989792853593826
+      ],
+      [
+       2.500728130340576,
+       0.0395556204020977
+      ],
+      [
+       0.660058319568634,
+       0.05485645681619644
+      ],
+      [
+       0.20989541709423065,
+       0.04297591373324394
+      ],
+      [
+       0.19378826022148132,
+       0.03825285658240318
+      ],
+      [
+       0.5896733403205872,
+       0.08780186623334885
+      ],
+      [
+       0.8515710830688477,
+       0.023895693942904472
+      ],
+      [
+       0.6031305193901062,
+       0.021549709141254425
+      ],
+      [
+       0.21356327831745148,
+       0.04539497196674347
+      ],
+      [
+       1.2138755321502686,
+       0.030532117933034897
+      ],
+      [
+       0.4987122118473053,
+       0.02800663374364376
+      ]
+     ]
+    },
+    "U": {
+     "arm": "U",
+     "mode": "off",
+     "sgd_lr": null,
+     "shuf_perm": null,
+     "steps": 30,
+     "seconds": 14.8,
+     "steps_run": 30,
+     "loss_first_last": [
+      [
+       1.2035934925079346,
+       0.014481236226856709
+      ],
+      [
+       0.4987122118473053,
+       0.02800663374364376
+      ]
+     ],
+     "replay_weights": [
+      {
+       "text": "User: What's your name?\n\nAssistant: My name is Nova.",
+       "weight": 0.3408548831939697
+      },
+      {
+       "text": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+       "weight": 0.12459415942430496
+      },
+      {
+       "text": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+       "weight": 0.13682961463928223
+      },
+      {
+       "text": "User: Nice to meet you. I work as a system administrator, mostly Linux servers.",
+       "weight": 0.28698575496673584
+      },
+      {
+       "text": "User: My cat is called Pixel.",
+       "weight": 1.2035934925079346
+      },
+      {
+       "text": "User: It rained all day here, so I stayed inside and fixed a broken backup job.",
+       "weight": 0.20186474919319153
+      },
+      {
+       "text": "User: My sister's name is Marguerite.",
+       "weight": 0.2650587856769562
+      },
+      {
+       "text": "User: I drive a red Volvo.",
+       "weight": 2.0882277488708496
+      },
+      {
+       "text": "User: I live in Norwich.",
+       "weight": 0.23694299161434174
+      },
+      {
+       "text": "User: My nephew works as a baker.",
+       "weight": 4.9583563804626465
+      },
+      {
+       "text": "User: My cousin's name is Philippa.",
+       "weight": 3.7619338035583496
+      },
+      {
+       "text": "User: My neighbour's wind chimes were going all night.",
+       "weight": 4.425307750701904
+      },
+      {
+       "text": "User: I left my sysadmin job last month, and now I work as a beekeeper.",
+       "weight": 3.096647262573242
+      },
+      {
+       "text": "User: My goldfish is called Oswin.",
+       "weight": 5.118809700012207
+      },
+      {
+       "text": "User: The shop on the corner finally got fresh bread.",
+       "weight": 3.9338932037353516
+      },
+      {
+       "text": "User: We moved house at the weekend, so I live in Inverness now.",
+       "weight": 2.4413487911224365
+      },
+      {
+       "text": "User: I sold the Volvo last week; now I drive a green Fiat.",
+       "weight": 4.54477071762085
+      }
+     ],
+     "engaged": {
+      "mode": "off",
+      "centred_forwards": 0,
+      "rows_projected": {
+       "k": 0,
+       "v": 0
+      },
+      "competitors": {
+       "k": 0,
+       "v": 0
+      },
+      "removed_frac_sum": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "b_removed_frac_sum": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "a_resid_max": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "b_resid_max": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "shuf_zero_dir_rows": 0,
+      "draws": [
+       4,
+       14,
+       11,
+       14,
+       13,
+       3,
+       13,
+       15,
+       16,
+       11,
+       15,
+       11,
+       9,
+       8,
+       13,
+       10,
+       11,
+       13,
+       16,
+       10,
+       12,
+       16,
+       13,
+       13,
+       15,
+       14,
+       10,
+       13,
+       9,
+       14
+      ],
+      "n_draws": 30,
+      "sgd_swaps": 0
+     },
+     "metrics": {
+      "own_told": 16.93783299655964,
+      "own_q": 16.507211024407297,
+      "transfer": 18.00696548660441,
+      "transfer_sib": 23.577096791154084,
+      "transfer_id": 14.525633421260864,
+      "n_transfer": 39,
+      "items": {
+       "d05": {
+        "own_told": 22.781830817461014,
+        "own_q": 16.641801230609417,
+        "transfer_sib": 21.504587220028043,
+        "transfer_id": 9.639253616333008,
+        "siblings": [
+         "admin",
+         "u_job"
+        ]
+       },
+       "d01": {
+        "own_told": 18.883896013721824,
+        "own_q": 18.026013277471066,
+        "transfer_sib": 28.261507830698974,
+        "transfer_id": 25.438489477150142,
+        "siblings": [
+         "marguerite"
+        ]
+       },
+       "u_job": {
+        "own_told": 13.89793348312378,
+        "own_q": 16.795283555984497,
+        "transfer_sib": 13.622382322947184,
+        "transfer_id": 11.363973379135132,
+        "siblings": [
+         "d05"
+        ],
+        "old_q": -3.6735743136814563
+       },
+       "d06": {
+        "own_told": 27.93531733751297,
+        "own_q": 20.82838762458414,
+        "transfer_sib": 32.992419362068176,
+        "transfer_id": 17.104058504104614,
+        "siblings": [
+         "pixel"
+        ]
+       },
+       "u_city": {
+        "own_told": 10.603534173220396,
+        "own_q": 15.42965317517519,
+        "transfer_sib": null,
+        "transfer_id": 11.497702360153198,
+        "siblings": [],
+        "old_q": -1.7021879499661736
+       },
+       "u_car": {
+        "own_told": 7.524486154317856,
+        "own_q": 11.322127282619476,
+        "transfer_sib": null,
+        "transfer_id": 12.110323190689087,
+        "siblings": [],
+        "old_q": -1.0443796690087765
+       }
+      }
+     },
+     "update_norm": 5.633292198181152
+    },
+    "ONES": {
+     "arm": "ONES",
+     "mode": "mask",
+     "sgd_lr": null,
+     "shuf_perm": null,
+     "steps": 30,
+     "seconds": 15.0,
+     "steps_run": 30,
+     "loss_first_last": [
+      [
+       1.2035934925079346,
+       0.014481236226856709
+      ],
+      [
+       0.4987122118473053,
+       0.02800663374364376
+      ]
+     ],
+     "replay_weights": [
+      {
+       "text": "User: What's your name?\n\nAssistant: My name is Nova.",
+       "weight": 0.3408548831939697
+      },
+      {
+       "text": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+       "weight": 0.12459415942430496
+      },
+      {
+       "text": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+       "weight": 0.13682961463928223
+      },
+      {
+       "text": "User: Nice to meet you. I work as a system administrator, mostly Linux servers.",
+       "weight": 0.28698575496673584
+      },
+      {
+       "text": "User: My cat is called Pixel.",
+       "weight": 1.2035934925079346
+      },
+      {
+       "text": "User: It rained all day here, so I stayed inside and fixed a broken backup job.",
+       "weight": 0.20186474919319153
+      },
+      {
+       "text": "User: My sister's name is Marguerite.",
+       "weight": 0.2650587856769562
+      },
+      {
+       "text": "User: I drive a red Volvo.",
+       "weight": 2.0882277488708496
+      },
+      {
+       "text": "User: I live in Norwich.",
+       "weight": 0.23694299161434174
+      },
+      {
+       "text": "User: My nephew works as a baker.",
+       "weight": 4.9583563804626465
+      },
+      {
+       "text": "User: My cousin's name is Philippa.",
+       "weight": 3.7619338035583496
+      },
+      {
+       "text": "User: My neighbour's wind chimes were going all night.",
+       "weight": 4.425307750701904
+      },
+      {
+       "text": "User: I left my sysadmin job last month, and now I work as a beekeeper.",
+       "weight": 3.096647262573242
+      },
+      {
+       "text": "User: My goldfish is called Oswin.",
+       "weight": 5.118809700012207
+      },
+      {
+       "text": "User: The shop on the corner finally got fresh bread.",
+       "weight": 3.9338932037353516
+      },
+      {
+       "text": "User: We moved house at the weekend, so I live in Inverness now.",
+       "weight": 2.4413487911224365
+      },
+      {
+       "text": "User: I sold the Volvo last week; now I drive a green Fiat.",
+       "weight": 4.54477071762085
+      }
+     ],
+     "engaged": {
+      "mode": "mask",
+      "centred_forwards": 30,
+      "rows_projected": {
+       "k": 9816,
+       "v": 9816
+      },
+      "competitors": {
+       "k": 0,
+       "v": 0
+      },
+      "removed_frac_sum": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "b_removed_frac_sum": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "a_resid_max": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "b_resid_max": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "first": {
+       "a_kept": {
+        "median": null,
+        "max": null,
+        "n": 0
+       },
+       "b_kept": {
+        "median": null,
+        "max": null,
+        "n": 0
+       },
+       "kcA_term": {
+        "median": null,
+        "max": null,
+        "n": 0
+       }
+      },
+      "shuf_zero_dir_rows": 0,
+      "rows_masked": {
+       "k": 0,
+       "v": 0
+      },
+      "draws": [
+       4,
+       14,
+       11,
+       14,
+       13,
+       3,
+       13,
+       15,
+       16,
+       11,
+       15,
+       11,
+       9,
+       8,
+       13,
+       10,
+       11,
+       13,
+       16,
+       10,
+       12,
+       16,
+       13,
+       13,
+       15,
+       14,
+       10,
+       13,
+       9,
+       14
+      ],
+      "n_draws": 30,
+      "sgd_swaps": 0
+     },
+     "metrics": {
+      "own_told": 16.93783299655964,
+      "own_q": 16.507211024407297,
+      "transfer": 18.00696548660441,
+      "transfer_sib": 23.577096791154084,
+      "transfer_id": 14.525633421260864,
+      "n_transfer": 39,
+      "items": {
+       "d05": {
+        "own_told": 22.781830817461014,
+        "own_q": 16.641801230609417,
+        "transfer_sib": 21.504587220028043,
+        "transfer_id": 9.639253616333008,
+        "siblings": [
+         "admin",
+         "u_job"
+        ]
+       },
+       "d01": {
+        "own_told": 18.883896013721824,
+        "own_q": 18.026013277471066,
+        "transfer_sib": 28.261507830698974,
+        "transfer_id": 25.438489477150142,
+        "siblings": [
+         "marguerite"
+        ]
+       },
+       "u_job": {
+        "own_told": 13.89793348312378,
+        "own_q": 16.795283555984497,
+        "transfer_sib": 13.622382322947184,
+        "transfer_id": 11.363973379135132,
+        "siblings": [
+         "d05"
+        ],
+        "old_q": -3.6735743136814563
+       },
+       "d06": {
+        "own_told": 27.93531733751297,
+        "own_q": 20.82838762458414,
+        "transfer_sib": 32.992419362068176,
+        "transfer_id": 17.104058504104614,
+        "siblings": [
+         "pixel"
+        ]
+       },
+       "u_city": {
+        "own_told": 10.603534173220396,
+        "own_q": 15.42965317517519,
+        "transfer_sib": null,
+        "transfer_id": 11.497702360153198,
+        "siblings": [],
+        "old_q": -1.7021879499661736
+       },
+       "u_car": {
+        "own_told": 7.524486154317856,
+        "own_q": 11.322127282619476,
+        "transfer_sib": null,
+        "transfer_id": 12.110323190689087,
+        "siblings": [],
+        "old_q": -1.0443796690087765
+       }
+      }
+     },
+     "update_norm": 5.633292198181152
+    },
+    "ENT": {
+     "arm": "ENT",
+     "mode": "mask",
+     "sgd_lr": null,
+     "shuf_perm": null,
+     "steps": 30,
+     "seconds": 15.0,
+     "steps_run": 30,
+     "loss_first_last": [
+      [
+       1.2035934925079346,
+       0.014481236226856709
+      ],
+      [
+       0.29969361424446106,
+       0.013432922773063183
+      ]
+     ],
+     "replay_weights": [
+      {
+       "text": "User: What's your name?\n\nAssistant: My name is Nova.",
+       "weight": 0.3408548831939697
+      },
+      {
+       "text": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+       "weight": 0.12459415942430496
+      },
+      {
+       "text": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+       "weight": 0.13682961463928223
+      },
+      {
+       "text": "User: Nice to meet you. I work as a system administrator, mostly Linux servers.",
+       "weight": 0.28698575496673584
+      },
+      {
+       "text": "User: My cat is called Pixel.",
+       "weight": 1.2035934925079346
+      },
+      {
+       "text": "User: It rained all day here, so I stayed inside and fixed a broken backup job.",
+       "weight": 0.20186474919319153
+      },
+      {
+       "text": "User: My sister's name is Marguerite.",
+       "weight": 0.2650587856769562
+      },
+      {
+       "text": "User: I drive a red Volvo.",
+       "weight": 2.0882277488708496
+      },
+      {
+       "text": "User: I live in Norwich.",
+       "weight": 0.23694299161434174
+      },
+      {
+       "text": "User: My nephew works as a baker.",
+       "weight": 4.9583563804626465
+      },
+      {
+       "text": "User: My cousin's name is Philippa.",
+       "weight": 3.7619338035583496
+      },
+      {
+       "text": "User: My neighbour's wind chimes were going all night.",
+       "weight": 4.425307750701904
+      },
+      {
+       "text": "User: I left my sysadmin job last month, and now I work as a beekeeper.",
+       "weight": 3.096647262573242
+      },
+      {
+       "text": "User: My goldfish is called Oswin.",
+       "weight": 5.118809700012207
+      },
+      {
+       "text": "User: The shop on the corner finally got fresh bread.",
+       "weight": 3.9338932037353516
+      },
+      {
+       "text": "User: We moved house at the weekend, so I live in Inverness now.",
+       "weight": 2.4413487911224365
+      },
+      {
+       "text": "User: I sold the Volvo last week; now I drive a green Fiat.",
+       "weight": 4.54477071762085
+      }
+     ],
+     "engaged": {
+      "mode": "mask",
+      "centred_forwards": 30,
+      "rows_projected": {
+       "k": 3312,
+       "v": 3312
+      },
+      "competitors": {
+       "k": 0,
+       "v": 0
+      },
+      "removed_frac_sum": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "b_removed_frac_sum": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "a_resid_max": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "b_resid_max": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "first": {
+       "a_kept": {
+        "median": null,
+        "max": null,
+        "n": 0
+       },
+       "b_kept": {
+        "median": null,
+        "max": null,
+        "n": 0
+       },
+       "kcA_term": {
+        "median": null,
+        "max": null,
+        "n": 0
+       }
+      },
+      "shuf_zero_dir_rows": 0,
+      "rows_masked": {
+       "k": 6504,
+       "v": 6504
+      },
+      "draws": [
+       4,
+       14,
+       11,
+       14,
+       13,
+       3,
+       13,
+       15,
+       16,
+       11,
+       15,
+       11,
+       9,
+       8,
+       13,
+       10,
+       11,
+       13,
+       16,
+       10,
+       12,
+       16,
+       13,
+       13,
+       15,
+       14,
+       10,
+       13,
+       9,
+       14
+      ],
+      "n_draws": 30,
+      "sgd_swaps": 0
+     },
+     "metrics": {
+      "own_told": 10.62242365690569,
+      "own_q": 9.811475304886699,
+      "transfer": 7.525967487922082,
+      "transfer_sib": 15.31763900121053,
+      "transfer_id": 2.656172792116801,
+      "n_transfer": 39,
+      "items": {
+       "d05": {
+        "own_told": 17.21781826019287,
+        "own_q": 10.966551065444946,
+        "transfer_sib": 13.911643584569296,
+        "transfer_id": 0.9798436164855957,
+        "siblings": [
+         "admin",
+         "u_job"
+        ]
+       },
+       "d01": {
+        "own_told": 8.404647827148438,
+        "own_q": 7.5725626945495605,
+        "transfer_sib": 15.018415768941244,
+        "transfer_id": 4.9655046463012695,
+        "siblings": [
+         "marguerite"
+        ]
+       },
+       "u_job": {
+        "own_told": 6.096519470214844,
+        "own_q": 11.551231861114502,
+        "transfer_sib": 10.813286781311035,
+        "transfer_id": 2.1354358196258545,
+        "siblings": [
+         "d05"
+        ],
+        "old_q": -0.5240478666237323
+       },
+       "d06": {
+        "own_told": 27.924825001507998,
+        "own_q": 20.77935640886426,
+        "transfer_sib": 22.933205286661785,
+        "transfer_id": 3.651447057723999,
+        "siblings": [
+         "pixel"
+        ]
+       },
+       "u_city": {
+        "own_told": -0.4761209487915039,
+        "own_q": 1.8690643310546875,
+        "transfer_sib": null,
+        "transfer_id": 0.0751185417175293,
+        "siblings": [],
+        "old_q": -0.0015983660996425897
+       },
+       "u_car": {
+        "own_told": 4.566852331161499,
+        "own_q": 6.130085468292236,
+        "transfer_sib": null,
+        "transfer_id": 4.129687070846558,
+        "siblings": [],
+        "old_q": -0.040383371291682124
+       }
+      }
+     },
+     "update_norm": 5.380614280700684
+    },
+    "VAL": {
+     "arm": "VAL",
+     "mode": "mask",
+     "sgd_lr": null,
+     "shuf_perm": null,
+     "steps": 30,
+     "seconds": 15.0,
+     "steps_run": 30,
+     "loss_first_last": [
+      [
+       1.2035934925079346,
+       0.014481236226856709
+      ],
+      [
+       0.30716922879219055,
+       0.015946270897984505
+      ]
+     ],
+     "replay_weights": [
+      {
+       "text": "User: What's your name?\n\nAssistant: My name is Nova.",
+       "weight": 0.3408548831939697
+      },
+      {
+       "text": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+       "weight": 0.12459415942430496
+      },
+      {
+       "text": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+       "weight": 0.13682961463928223
+      },
+      {
+       "text": "User: Nice to meet you. I work as a system administrator, mostly Linux servers.",
+       "weight": 0.28698575496673584
+      },
+      {
+       "text": "User: My cat is called Pixel.",
+       "weight": 1.2035934925079346
+      },
+      {
+       "text": "User: It rained all day here, so I stayed inside and fixed a broken backup job.",
+       "weight": 0.20186474919319153
+      },
+      {
+       "text": "User: My sister's name is Marguerite.",
+       "weight": 0.2650587856769562
+      },
+      {
+       "text": "User: I drive a red Volvo.",
+       "weight": 2.0882277488708496
+      },
+      {
+       "text": "User: I live in Norwich.",
+       "weight": 0.23694299161434174
+      },
+      {
+       "text": "User: My nephew works as a baker.",
+       "weight": 4.9583563804626465
+      },
+      {
+       "text": "User: My cousin's name is Philippa.",
+       "weight": 3.7619338035583496
+      },
+      {
+       "text": "User: My neighbour's wind chimes were going all night.",
+       "weight": 4.425307750701904
+      },
+      {
+       "text": "User: I left my sysadmin job last month, and now I work as a beekeeper.",
+       "weight": 3.096647262573242
+      },
+      {
+       "text": "User: My goldfish is called Oswin.",
+       "weight": 5.118809700012207
+      },
+      {
+       "text": "User: The shop on the corner finally got fresh bread.",
+       "weight": 3.9338932037353516
+      },
+      {
+       "text": "User: We moved house at the weekend, so I live in Inverness now.",
+       "weight": 2.4413487911224365
+      },
+      {
+       "text": "User: I sold the Volvo last week; now I drive a green Fiat.",
+       "weight": 4.54477071762085
+      }
+     ],
+     "engaged": {
+      "mode": "mask",
+      "centred_forwards": 30,
+      "rows_projected": {
+       "k": 3312,
+       "v": 3312
+      },
+      "competitors": {
+       "k": 0,
+       "v": 0
+      },
+      "removed_frac_sum": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "b_removed_frac_sum": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "a_resid_max": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "b_resid_max": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "first": {
+       "a_kept": {
+        "median": null,
+        "max": null,
+        "n": 0
+       },
+       "b_kept": {
+        "median": null,
+        "max": null,
+        "n": 0
+       },
+       "kcA_term": {
+        "median": null,
+        "max": null,
+        "n": 0
+       }
+      },
+      "shuf_zero_dir_rows": 0,
+      "rows_masked": {
+       "k": 6504,
+       "v": 6504
+      },
+      "draws": [
+       4,
+       14,
+       11,
+       14,
+       13,
+       3,
+       13,
+       15,
+       16,
+       11,
+       15,
+       11,
+       9,
+       8,
+       13,
+       10,
+       11,
+       13,
+       16,
+       10,
+       12,
+       16,
+       13,
+       13,
+       15,
+       14,
+       10,
+       13,
+       9,
+       14
+      ],
+      "n_draws": 30,
+      "sgd_swaps": 0
+     },
+     "metrics": {
+      "own_told": 16.84544015507466,
+      "own_q": 16.620560743765964,
+      "transfer": 18.381433640439543,
+      "transfer_sib": 23.679159777114787,
+      "transfer_id": 15.07035480501751,
+      "n_transfer": 39,
+      "items": {
+       "d05": {
+        "own_told": 22.801589369773865,
+        "own_q": 16.807928282767534,
+        "transfer_sib": 21.79003315543135,
+        "transfer_id": 9.92606806755066,
+        "siblings": [
+         "admin",
+         "u_job"
+        ]
+       },
+       "d01": {
+        "own_told": 18.871986739337444,
+        "own_q": 17.847173020243645,
+        "transfer_sib": 28.094372644399602,
+        "transfer_id": 25.02960631623864,
+        "siblings": [
+         "marguerite"
+        ]
+       },
+       "u_job": {
+        "own_told": 13.31300687789917,
+        "own_q": 16.971137523651123,
+        "transfer_sib": 12.622642834981283,
+        "transfer_id": 12.366711854934692,
+        "siblings": [
+         "d05"
+        ],
+        "old_q": -4.6584030242374865
+       },
+       "d06": {
+        "own_told": 27.95009793076315,
+        "own_q": 20.844681920003495,
+        "transfer_sib": 34.09871709533036,
+        "transfer_id": 18.25220662355423,
+        "siblings": [
+         "pixel"
+        ]
+       },
+       "u_city": {
+        "own_told": 10.637630574405193,
+        "own_q": 15.263875484466553,
+        "transfer_sib": null,
+        "transfer_id": 11.922917485237122,
+        "siblings": [],
+        "old_q": -1.7693004181492142
+       },
+       "u_car": {
+        "own_told": 7.498329438269138,
+        "own_q": 11.988568231463432,
+        "transfer_sib": null,
+        "transfer_id": 12.924618482589722,
+        "siblings": [],
+        "old_q": -2.4516672666650265
+       }
+      }
+     },
+     "update_norm": 5.301996231079102
+    },
+    "RAND-1": {
+     "arm": "RAND-1",
+     "mode": "mask",
+     "sgd_lr": null,
+     "shuf_perm": null,
+     "steps": 30,
+     "seconds": 14.9,
+     "steps_run": 30,
+     "loss_first_last": [
+      [
+       1.2035934925079346,
+       0.014481236226856709
+      ],
+      [
+       0.3195643126964569,
+       0.015553797595202923
+      ]
+     ],
+     "replay_weights": [
+      {
+       "text": "User: What's your name?\n\nAssistant: My name is Nova.",
+       "weight": 0.3408548831939697
+      },
+      {
+       "text": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+       "weight": 0.12459415942430496
+      },
+      {
+       "text": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+       "weight": 0.13682961463928223
+      },
+      {
+       "text": "User: Nice to meet you. I work as a system administrator, mostly Linux servers.",
+       "weight": 0.28698575496673584
+      },
+      {
+       "text": "User: My cat is called Pixel.",
+       "weight": 1.2035934925079346
+      },
+      {
+       "text": "User: It rained all day here, so I stayed inside and fixed a broken backup job.",
+       "weight": 0.20186474919319153
+      },
+      {
+       "text": "User: My sister's name is Marguerite.",
+       "weight": 0.2650587856769562
+      },
+      {
+       "text": "User: I drive a red Volvo.",
+       "weight": 2.0882277488708496
+      },
+      {
+       "text": "User: I live in Norwich.",
+       "weight": 0.23694299161434174
+      },
+      {
+       "text": "User: My nephew works as a baker.",
+       "weight": 4.9583563804626465
+      },
+      {
+       "text": "User: My cousin's name is Philippa.",
+       "weight": 3.7619338035583496
+      },
+      {
+       "text": "User: My neighbour's wind chimes were going all night.",
+       "weight": 4.425307750701904
+      },
+      {
+       "text": "User: I left my sysadmin job last month, and now I work as a beekeeper.",
+       "weight": 3.096647262573242
+      },
+      {
+       "text": "User: My goldfish is called Oswin.",
+       "weight": 5.118809700012207
+      },
+      {
+       "text": "User: The shop on the corner finally got fresh bread.",
+       "weight": 3.9338932037353516
+      },
+      {
+       "text": "User: We moved house at the weekend, so I live in Inverness now.",
+       "weight": 2.4413487911224365
+      },
+      {
+       "text": "User: I sold the Volvo last week; now I drive a green Fiat.",
+       "weight": 4.54477071762085
+      }
+     ],
+     "engaged": {
+      "mode": "mask",
+      "centred_forwards": 30,
+      "rows_projected": {
+       "k": 3312,
+       "v": 3312
+      },
+      "competitors": {
+       "k": 0,
+       "v": 0
+      },
+      "removed_frac_sum": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "b_removed_frac_sum": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "a_resid_max": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "b_resid_max": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "first": {
+       "a_kept": {
+        "median": null,
+        "max": null,
+        "n": 0
+       },
+       "b_kept": {
+        "median": null,
+        "max": null,
+        "n": 0
+       },
+       "kcA_term": {
+        "median": null,
+        "max": null,
+        "n": 0
+       }
+      },
+      "shuf_zero_dir_rows": 0,
+      "rows_masked": {
+       "k": 6504,
+       "v": 6504
+      },
+      "draws": [
+       4,
+       14,
+       11,
+       14,
+       13,
+       3,
+       13,
+       15,
+       16,
+       11,
+       15,
+       11,
+       9,
+       8,
+       13,
+       10,
+       11,
+       13,
+       16,
+       10,
+       12,
+       16,
+       13,
+       13,
+       15,
+       14,
+       10,
+       13,
+       9,
+       14
+      ],
+      "n_draws": 30,
+      "sgd_swaps": 0
+     },
+     "metrics": {
+      "own_told": 6.419597069422404,
+      "own_q": 6.633077263832092,
+      "transfer": 5.476828110523713,
+      "transfer_sib": 10.803506851196289,
+      "transfer_id": 2.147653897603353,
+      "n_transfer": 39,
+      "items": {
+       "d05": {
+        "own_told": 16.640902042388916,
+        "own_q": 9.599285364151001,
+        "transfer_sib": 11.538978576660156,
+        "transfer_id": 0.9464762210845947,
+        "siblings": [
+         "admin",
+         "u_job"
+        ]
+       },
+       "d01": {
+        "own_told": 4.141415596008301,
+        "own_q": 3.420351028442383,
+        "transfer_sib": 10.298034032185873,
+        "transfer_id": 2.6723508834838867,
+        "siblings": [
+         "marguerite"
+        ]
+       },
+       "u_job": {
+        "own_told": 4.206514358520508,
+        "own_q": 10.599802017211914,
+        "transfer_sib": 10.265402475992838,
+        "transfer_id": 3.0408926010131836,
+        "siblings": [
+         "d05"
+        ],
+        "old_q": -0.25690166668209713
+       },
+       "d06": {
+        "own_told": 11.955251693725586,
+        "own_q": 10.355233192443848,
+        "transfer_sib": 10.376140594482422,
+        "transfer_id": 1.638368844985962,
+        "siblings": [
+         "pixel"
+        ]
+       },
+       "u_city": {
+        "own_told": -1.0762701034545898,
+        "own_q": 0.8298091888427734,
+        "transfer_sib": null,
+        "transfer_id": 0.13341283798217773,
+        "siblings": [],
+        "old_q": -0.0005781024228781462
+       },
+       "u_car": {
+        "own_told": 2.649768829345703,
+        "own_q": 4.993982791900635,
+        "transfer_sib": null,
+        "transfer_id": 4.4544219970703125,
+        "siblings": [],
+        "old_q": -0.02910843095742166
+       }
+      }
+     },
+     "update_norm": 5.211533546447754
+    },
+    "RAND-2": {
+     "arm": "RAND-2",
+     "mode": "mask",
+     "sgd_lr": null,
+     "shuf_perm": null,
+     "steps": 30,
+     "seconds": 15.0,
+     "steps_run": 30,
+     "loss_first_last": [
+      [
+       1.2035934925079346,
+       0.014481236226856709
+      ],
+      [
+       0.5295140743255615,
+       0.018577691167593002
+      ]
+     ],
+     "replay_weights": [
+      {
+       "text": "User: What's your name?\n\nAssistant: My name is Nova.",
+       "weight": 0.3408548831939697
+      },
+      {
+       "text": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+       "weight": 0.12459415942430496
+      },
+      {
+       "text": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+       "weight": 0.13682961463928223
+      },
+      {
+       "text": "User: Nice to meet you. I work as a system administrator, mostly Linux servers.",
+       "weight": 0.28698575496673584
+      },
+      {
+       "text": "User: My cat is called Pixel.",
+       "weight": 1.2035934925079346
+      },
+      {
+       "text": "User: It rained all day here, so I stayed inside and fixed a broken backup job.",
+       "weight": 0.20186474919319153
+      },
+      {
+       "text": "User: My sister's name is Marguerite.",
+       "weight": 0.2650587856769562
+      },
+      {
+       "text": "User: I drive a red Volvo.",
+       "weight": 2.0882277488708496
+      },
+      {
+       "text": "User: I live in Norwich.",
+       "weight": 0.23694299161434174
+      },
+      {
+       "text": "User: My nephew works as a baker.",
+       "weight": 4.9583563804626465
+      },
+      {
+       "text": "User: My cousin's name is Philippa.",
+       "weight": 3.7619338035583496
+      },
+      {
+       "text": "User: My neighbour's wind chimes were going all night.",
+       "weight": 4.425307750701904
+      },
+      {
+       "text": "User: I left my sysadmin job last month, and now I work as a beekeeper.",
+       "weight": 3.096647262573242
+      },
+      {
+       "text": "User: My goldfish is called Oswin.",
+       "weight": 5.118809700012207
+      },
+      {
+       "text": "User: The shop on the corner finally got fresh bread.",
+       "weight": 3.9338932037353516
+      },
+      {
+       "text": "User: We moved house at the weekend, so I live in Inverness now.",
+       "weight": 2.4413487911224365
+      },
+      {
+       "text": "User: I sold the Volvo last week; now I drive a green Fiat.",
+       "weight": 4.54477071762085
+      }
+     ],
+     "engaged": {
+      "mode": "mask",
+      "centred_forwards": 30,
+      "rows_projected": {
+       "k": 3312,
+       "v": 3312
+      },
+      "competitors": {
+       "k": 0,
+       "v": 0
+      },
+      "removed_frac_sum": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "b_removed_frac_sum": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "a_resid_max": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "b_resid_max": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "first": {
+       "a_kept": {
+        "median": null,
+        "max": null,
+        "n": 0
+       },
+       "b_kept": {
+        "median": null,
+        "max": null,
+        "n": 0
+       },
+       "kcA_term": {
+        "median": null,
+        "max": null,
+        "n": 0
+       }
+      },
+      "shuf_zero_dir_rows": 0,
+      "rows_masked": {
+       "k": 6504,
+       "v": 6504
+      },
+      "draws": [
+       4,
+       14,
+       11,
+       14,
+       13,
+       3,
+       13,
+       15,
+       16,
+       11,
+       15,
+       11,
+       9,
+       8,
+       13,
+       10,
+       11,
+       13,
+       16,
+       10,
+       12,
+       16,
+       13,
+       13,
+       15,
+       14,
+       10,
+       13,
+       9,
+       14
+      ],
+      "n_draws": 30,
+      "sgd_swaps": 0
+     },
+     "metrics": {
+      "own_told": 7.230122725168864,
+      "own_q": 5.013700882593791,
+      "transfer": 6.4942565820156,
+      "transfer_sib": 10.435355695088704,
+      "transfer_id": 4.03106963634491,
+      "n_transfer": 39,
+      "items": {
+       "d05": {
+        "own_told": 15.147521018981934,
+        "own_q": 7.217611312866211,
+        "transfer_sib": 11.04806629816691,
+        "transfer_id": 2.264577865600586,
+        "siblings": [
+         "admin",
+         "u_job"
+        ]
+       },
+       "d01": {
+        "own_told": 7.882543563842773,
+        "own_q": 3.778703212738037,
+        "transfer_sib": 8.484088261922201,
+        "transfer_id": 5.993022918701172,
+        "siblings": [
+         "marguerite"
+        ]
+       },
+       "u_job": {
+        "own_told": 3.3342161178588867,
+        "own_q": 9.703193664550781,
+        "transfer_sib": 8.274628321329752,
+        "transfer_id": 4.613428592681885,
+        "siblings": [
+         "d05"
+        ],
+        "old_q": -0.10525316761049908
+       },
+       "d06": {
+        "own_told": 19.831985473632812,
+        "own_q": 10.40818166732788,
+        "transfer_sib": 13.321929295857748,
+        "transfer_id": 3.92000675201416,
+        "siblings": [
+         "pixel"
+        ]
+       },
+       "u_city": {
+        "own_told": -3.567641258239746,
+        "own_q": -3.005805492401123,
+        "transfer_sib": null,
+        "transfer_id": 3.014465093612671,
+        "siblings": [],
+        "old_q": 0.003243512375775026
+       },
+       "u_car": {
+        "own_told": 0.7521114349365234,
+        "own_q": 1.980320930480957,
+        "transfer_sib": null,
+        "transfer_id": 4.380916595458984,
+        "siblings": [],
+        "old_q": -0.0031181463273242116
+       }
+      }
+     },
+     "update_norm": 5.395639419555664
+    },
+    "RAND-3": {
+     "arm": "RAND-3",
+     "mode": "mask",
+     "sgd_lr": null,
+     "shuf_perm": null,
+     "steps": 30,
+     "seconds": 15.1,
+     "steps_run": 30,
+     "loss_first_last": [
+      [
+       1.2035934925079346,
+       0.014481236226856709
+      ],
+      [
+       0.3204694092273712,
+       0.015602919273078442
+      ]
+     ],
+     "replay_weights": [
+      {
+       "text": "User: What's your name?\n\nAssistant: My name is Nova.",
+       "weight": 0.3408548831939697
+      },
+      {
+       "text": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+       "weight": 0.12459415942430496
+      },
+      {
+       "text": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+       "weight": 0.13682961463928223
+      },
+      {
+       "text": "User: Nice to meet you. I work as a system administrator, mostly Linux servers.",
+       "weight": 0.28698575496673584
+      },
+      {
+       "text": "User: My cat is called Pixel.",
+       "weight": 1.2035934925079346
+      },
+      {
+       "text": "User: It rained all day here, so I stayed inside and fixed a broken backup job.",
+       "weight": 0.20186474919319153
+      },
+      {
+       "text": "User: My sister's name is Marguerite.",
+       "weight": 0.2650587856769562
+      },
+      {
+       "text": "User: I drive a red Volvo.",
+       "weight": 2.0882277488708496
+      },
+      {
+       "text": "User: I live in Norwich.",
+       "weight": 0.23694299161434174
+      },
+      {
+       "text": "User: My nephew works as a baker.",
+       "weight": 4.9583563804626465
+      },
+      {
+       "text": "User: My cousin's name is Philippa.",
+       "weight": 3.7619338035583496
+      },
+      {
+       "text": "User: My neighbour's wind chimes were going all night.",
+       "weight": 4.425307750701904
+      },
+      {
+       "text": "User: I left my sysadmin job last month, and now I work as a beekeeper.",
+       "weight": 3.096647262573242
+      },
+      {
+       "text": "User: My goldfish is called Oswin.",
+       "weight": 5.118809700012207
+      },
+      {
+       "text": "User: The shop on the corner finally got fresh bread.",
+       "weight": 3.9338932037353516
+      },
+      {
+       "text": "User: We moved house at the weekend, so I live in Inverness now.",
+       "weight": 2.4413487911224365
+      },
+      {
+       "text": "User: I sold the Volvo last week; now I drive a green Fiat.",
+       "weight": 4.54477071762085
+      }
+     ],
+     "engaged": {
+      "mode": "mask",
+      "centred_forwards": 30,
+      "rows_projected": {
+       "k": 3312,
+       "v": 3312
+      },
+      "competitors": {
+       "k": 0,
+       "v": 0
+      },
+      "removed_frac_sum": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "b_removed_frac_sum": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "a_resid_max": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "b_resid_max": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "first": {
+       "a_kept": {
+        "median": null,
+        "max": null,
+        "n": 0
+       },
+       "b_kept": {
+        "median": null,
+        "max": null,
+        "n": 0
+       },
+       "kcA_term": {
+        "median": null,
+        "max": null,
+        "n": 0
+       }
+      },
+      "shuf_zero_dir_rows": 0,
+      "rows_masked": {
+       "k": 6504,
+       "v": 6504
+      },
+      "draws": [
+       4,
+       14,
+       11,
+       14,
+       13,
+       3,
+       13,
+       15,
+       16,
+       11,
+       15,
+       11,
+       9,
+       8,
+       13,
+       10,
+       11,
+       13,
+       16,
+       10,
+       12,
+       16,
+       13,
+       13,
+       15,
+       14,
+       10,
+       13,
+       9,
+       14
+      ],
+      "n_draws": 30,
+      "sgd_swaps": 0
+     },
+     "metrics": {
+      "own_told": 7.508101383845012,
+      "own_q": 7.548665881156921,
+      "transfer": 5.887244713612092,
+      "transfer_sib": 11.653342056274415,
+      "transfer_id": 2.2834338744481406,
+      "n_transfer": 39,
+      "items": {
+       "d05": {
+        "own_told": 16.859891891479492,
+        "own_q": 10.377461910247803,
+        "transfer_sib": 12.26468006769816,
+        "transfer_id": 0.5757241249084473,
+        "siblings": [
+         "admin",
+         "u_job"
+        ]
+       },
+       "d01": {
+        "own_told": 5.656186103820801,
+        "own_q": 4.802049160003662,
+        "transfer_sib": 10.018027623494467,
+        "transfer_id": 3.922846794128418,
+        "siblings": [
+         "marguerite"
+        ]
+       },
+       "u_job": {
+        "own_told": 6.357561111450195,
+        "own_q": 11.205799102783203,
+        "transfer_sib": 10.744449297587076,
+        "transfer_id": 1.2378427982330322,
+        "siblings": [
+         "d05"
+        ],
+        "old_q": -0.4333473445585696
+       },
+       "d06": {
+        "own_told": 14.340680122375488,
+        "own_q": 11.823021411895752,
+        "transfer_sib": 12.974873224894205,
+        "transfer_id": 1.8029282093048096,
+        "siblings": [
+         "pixel"
+        ]
+       },
+       "u_city": {
+        "own_told": -0.9658536911010742,
+        "own_q": 1.8893241882324219,
+        "transfer_sib": null,
+        "transfer_id": 0.8238039016723633,
+        "siblings": [],
+        "old_q": -0.0034320821869187057
+       },
+       "u_car": {
+        "own_told": 2.800142765045166,
+        "own_q": 5.1943395137786865,
+        "transfer_sib": null,
+        "transfer_id": 5.3374574184417725,
+        "siblings": [],
+        "old_q": -0.030354420421645045
+       }
+      }
+     },
+     "update_norm": 5.2109808921813965
+    }
+   },
+   "seconds": 138.1
+  },
+  "43": {
+   "metrics": {
+    "U": {
+     "own_told": 14.302500302121643,
+     "own_q": 15.49003457619195,
+     "transfer_sib": 14.537514675669293,
+     "transfer_id": 10.793569151418827,
+     "transfer": 12.233548199207467,
+     "n_transfer": 39,
+     "cos_update_vs_U": 1.0001012086868286,
+     "update_norm_ratio": 1.0,
+     "items": {
+      "u_job": {
+       "own_told": 20.752774107153527,
+       "own_q": 22.351428057067096,
+       "transfer_sib": null,
+       "transfer_id": 10.04441523551941,
+       "siblings": [],
+       "old_q": -7.575782612431794
+      },
+      "u_car": {
+       "own_told": 12.09462371468544,
+       "own_q": 11.025470733642578,
+       "transfer_sib": 1.471701939900716,
+       "transfer_id": 6.667577743530273,
+       "siblings": [
+        "d03"
+       ],
+       "old_q": -1.0623916189797455
+      },
+      "d03": {
+       "own_told": 8.424683967605233,
+       "own_q": 5.448358364403248,
+       "transfer_sib": 12.93043828010559,
+       "transfer_id": 6.62845778465271,
+       "siblings": [
+        "volvo",
+        "u_car"
+       ]
+      },
+      "d01": {
+       "own_told": 16.94547510155371,
+       "own_q": 16.417386951838125,
+       "transfer_sib": 27.465521693291368,
+       "transfer_id": 20.272991441830527,
+       "siblings": [
+        "marguerite"
+       ]
+      },
+      "d02": {
+       "own_told": 17.904588133096695,
+       "own_q": 17.62882536649704,
+       "transfer_sib": 17.8894731849432,
+       "transfer_id": 14.211196303367615,
+       "siblings": [
+        "pixel"
+       ]
+      },
+      "u_city": {
+       "own_told": 9.692856788635254,
+       "own_q": 20.068737983703613,
+       "transfer_sib": null,
+       "transfer_id": 6.936776399612427,
+       "siblings": [],
+       "old_q": -0.8530150353921044
+      }
+     }
+    },
+    "ONES": {
+     "own_told": 14.302500302121643,
+     "own_q": 15.49003457619195,
+     "transfer_sib": 14.537514675669293,
+     "transfer_id": 10.793569151418827,
+     "transfer": 12.233548199207467,
+     "n_transfer": 39,
+     "cos_update_vs_U": 1.0001012086868286,
+     "update_norm_ratio": 1.0,
+     "items": {
+      "u_job": {
+       "own_told": 20.752774107153527,
+       "own_q": 22.351428057067096,
+       "transfer_sib": null,
+       "transfer_id": 10.04441523551941,
+       "siblings": [],
+       "old_q": -7.575782612431794
+      },
+      "u_car": {
+       "own_told": 12.09462371468544,
+       "own_q": 11.025470733642578,
+       "transfer_sib": 1.471701939900716,
+       "transfer_id": 6.667577743530273,
+       "siblings": [
+        "d03"
+       ],
+       "old_q": -1.0623916189797455
+      },
+      "d03": {
+       "own_told": 8.424683967605233,
+       "own_q": 5.448358364403248,
+       "transfer_sib": 12.93043828010559,
+       "transfer_id": 6.62845778465271,
+       "siblings": [
+        "volvo",
+        "u_car"
+       ]
+      },
+      "d01": {
+       "own_told": 16.94547510155371,
+       "own_q": 16.417386951838125,
+       "transfer_sib": 27.465521693291368,
+       "transfer_id": 20.272991441830527,
+       "siblings": [
+        "marguerite"
+       ]
+      },
+      "d02": {
+       "own_told": 17.904588133096695,
+       "own_q": 17.62882536649704,
+       "transfer_sib": 17.8894731849432,
+       "transfer_id": 14.211196303367615,
+       "siblings": [
+        "pixel"
+       ]
+      },
+      "u_city": {
+       "own_told": 9.692856788635254,
+       "own_q": 20.068737983703613,
+       "transfer_sib": null,
+       "transfer_id": 6.936776399612427,
+       "siblings": [],
+       "old_q": -0.8530150353921044
+      }
+     }
+    },
+    "ENT": {
+     "own_told": 7.409548838933309,
+     "own_q": 6.1417414744695025,
+     "transfer_sib": 7.583959833780924,
+     "transfer_id": 3.1109947760899863,
+     "transfer": 4.831365952124963,
+     "n_transfer": 39,
+     "cos_update_vs_U": 0.49357056617736816,
+     "update_norm_ratio": 0.9170363545417786,
+     "items": {
+      "u_job": {
+       "own_told": 15.225968837738037,
+       "own_q": 11.803394317626953,
+       "transfer_sib": null,
+       "transfer_id": 2.223395586013794,
+       "siblings": [],
+       "old_q": -0.11194842727854848
+      },
+      "u_car": {
+       "own_told": 6.885676383972168,
+       "own_q": 5.327899217605591,
+       "transfer_sib": 1.212612469991048,
+       "transfer_id": 2.5541858673095703,
+       "siblings": [
+        "d03"
+       ],
+       "old_q": -0.016756850076490082
+      },
+      "d03": {
+       "own_told": 3.991347312927246,
+       "own_q": 1.6146941184997559,
+       "transfer_sib": 9.341816902160645,
+       "transfer_id": 2.5120203495025635,
+       "siblings": [
+        "volvo",
+        "u_car"
+       ]
+      },
+      "d01": {
+       "own_told": 3.666813850402832,
+       "own_q": 6.080026626586914,
+       "transfer_sib": 12.541565577189127,
+       "transfer_id": 4.649287462234497,
+       "siblings": [
+        "marguerite"
+       ]
+      },
+      "d02": {
+       "own_told": 6.2519683837890625,
+       "own_q": 6.28076696395874,
+       "transfer_sib": 5.481987317403157,
+       "transfer_id": 3.027651309967041,
+       "siblings": [
+        "pixel"
+       ]
+      },
+      "u_city": {
+       "own_told": 8.435518264770508,
+       "own_q": 5.7436676025390625,
+       "transfer_sib": null,
+       "transfer_id": 3.699428081512451,
+       "siblings": [],
+       "old_q": -7.491634949019499e-05
+      }
+     }
+    },
+    "VAL": {
+     "own_told": 15.238390378134682,
+     "own_q": 15.635853748838903,
+     "transfer_sib": 14.47328929191311,
+     "transfer_id": 2.8890093122549843,
+     "transfer": 7.344501612123494,
+     "n_transfer": 39,
+     "cos_update_vs_U": 0.6104571223258972,
+     "update_norm_ratio": 0.9250077605247498,
+     "items": {
+      "u_job": {
+       "own_told": 20.753098138506175,
+       "own_q": 22.364455924442154,
+       "transfer_sib": null,
+       "transfer_id": -0.4994173049926758,
+       "siblings": [],
+       "old_q": -15.76950652943924
+      },
+      "u_car": {
+       "own_told": 12.121031939983368,
+       "own_q": 10.810896277427673,
+       "transfer_sib": 1.7732774416605632,
+       "transfer_id": -4.149973392486572,
+       "siblings": [
+        "d03"
+       ],
+       "old_q": -0.3108496170170838
+      },
+      "d03": {
+       "own_told": 8.440296295681037,
+       "own_q": 5.959903607144952,
+       "transfer_sib": 12.478934129079184,
+       "transfer_id": -4.417214870452881,
+       "siblings": [
+        "volvo",
+        "u_car"
+       ]
+      },
+      "d01": {
+       "own_told": 16.94548797607422,
+       "own_q": 16.41745948791504,
+       "transfer_sib": 27.465532302856445,
+       "transfer_id": 25.088601800577635,
+       "siblings": [
+        "marguerite"
+       ]
+      },
+      "d02": {
+       "own_told": 18.093764424453184,
+       "own_q": 18.054526699124835,
+       "transfer_sib": 18.16976845689017,
+       "transfer_id": 7.367568254470825,
+       "siblings": [
+        "pixel"
+       ]
+      },
+      "u_city": {
+       "own_told": 15.076663494110107,
+       "own_q": 20.20788049697876,
+       "transfer_sib": null,
+       "transfer_id": -6.055508613586426,
+       "siblings": [],
+       "old_q": -2.2991652488721
+      }
+     }
+    },
+    "RAND-1": {
+     "own_told": 5.585898478825887,
+     "own_q": 4.275510211785634,
+     "transfer_sib": 5.82975918451945,
+     "transfer_id": 3.0363709529240928,
+     "transfer": 4.11075104199923,
+     "n_transfer": 39,
+     "cos_update_vs_U": 0.4824499785900116,
+     "update_norm_ratio": 0.9153153896331787,
+     "items": {
+      "u_job": {
+       "own_told": 9.038861274719238,
+       "own_q": 6.783563613891602,
+       "transfer_sib": null,
+       "transfer_id": 3.569385051727295,
+       "siblings": [],
+       "old_q": -0.023550077807158232
+      },
+      "u_car": {
+       "own_told": 8.521501302719116,
+       "own_q": 7.6167168617248535,
+       "transfer_sib": 3.206138769785563,
+       "transfer_id": 2.499701499938965,
+       "siblings": [
+        "d03"
+       ],
+       "old_q": -0.8465872209199006
+      },
+      "d03": {
+       "own_told": 5.98012900352478,
+       "own_q": 2.352761149406433,
+       "transfer_sib": 11.306127707163492,
+       "transfer_id": 1.6548609733581543,
+       "siblings": [
+        "volvo",
+        "u_car"
+       ]
+      },
+      "d01": {
+       "own_told": 2.905184745788574,
+       "own_q": 2.165562629699707,
+       "transfer_sib": 1.7366422017415364,
+       "transfer_id": 3.8150277137756348,
+       "siblings": [
+        "marguerite"
+       ]
+      },
+      "d02": {
+       "own_told": 2.3968420028686523,
+       "own_q": 1.3187952041625977,
+       "transfer_sib": 1.593759536743164,
+       "transfer_id": 3.710198163986206,
+       "siblings": [
+        "pixel"
+       ]
+      },
+      "u_city": {
+       "own_told": 4.672872543334961,
+       "own_q": 5.415661811828613,
+       "transfer_sib": null,
+       "transfer_id": 2.969052314758301,
+       "siblings": [],
+       "old_q": -4.3806157350445574e-05
+      }
+     }
+    },
+    "RAND-2": {
+     "own_told": 2.9667306741078696,
+     "own_q": 2.4679354429244995,
+     "transfer_sib": 4.280232493082682,
+     "transfer_id": 3.3155178229014077,
+     "transfer": 3.6865619268172827,
+     "n_transfer": 39,
+     "cos_update_vs_U": 0.5019618272781372,
+     "update_norm_ratio": 0.9460325837135315,
+     "items": {
+      "u_job": {
+       "own_told": 8.78406047821045,
+       "own_q": 4.056427001953125,
+       "transfer_sib": null,
+       "transfer_id": 4.175213575363159,
+       "siblings": [],
+       "old_q": 0.0017276513390243053
+      },
+      "u_car": {
+       "own_told": 4.915235996246338,
+       "own_q": 3.289900779724121,
+       "transfer_sib": 1.144671122233073,
+       "transfer_id": 2.1843037605285645,
+       "siblings": [
+        "d03"
+       ],
+       "old_q": -0.006732404479407705
+      },
+      "d03": {
+       "own_told": -3.026911735534668,
+       "own_q": -2.556783437728882,
+       "transfer_sib": 7.2857240041097,
+       "transfer_id": 0.87754225730896,
+       "siblings": [
+        "volvo",
+        "u_car"
+       ]
+      },
+      "d01": {
+       "own_told": 2.1428966522216797,
+       "own_q": 1.816086769104004,
+       "transfer_sib": 4.035011291503906,
+       "transfer_id": 4.977845668792725,
+       "siblings": [
+        "marguerite"
+       ]
+      },
+      "d02": {
+       "own_told": 0.3717842102050781,
+       "own_q": 1.522059440612793,
+       "transfer_sib": 1.6500320434570312,
+       "transfer_id": 3.7395873069763184,
+       "siblings": [
+        "pixel"
+       ]
+      },
+      "u_city": {
+       "own_told": 4.61331844329834,
+       "own_q": 6.679922103881836,
+       "transfer_sib": null,
+       "transfer_id": 3.9386143684387207,
+       "siblings": [],
+       "old_q": -0.0002775208353114067
+      }
+     }
+    },
+    "RAND-3": {
+     "own_told": 3.010392665863037,
+     "own_q": 0.9445410966873169,
+     "transfer_sib": 2.77213986714681,
+     "transfer_id": 0.20026878515879312,
+     "transfer": 1.1894499705387995,
+     "n_transfer": 39,
+     "cos_update_vs_U": 0.5257371068000793,
+     "update_norm_ratio": 0.917407214641571,
+     "items": {
+      "u_job": {
+       "own_told": 12.465614318847656,
+       "own_q": 7.054105758666992,
+       "transfer_sib": null,
+       "transfer_id": 1.309281349182129,
+       "siblings": [],
+       "old_q": -0.029121276456862688
+      },
+      "u_car": {
+       "own_told": 2.7236061096191406,
+       "own_q": 0.6093730926513672,
+       "transfer_sib": 0.5559590657552084,
+       "transfer_id": -0.16027069091796875,
+       "siblings": [
+        "d03"
+       ],
+       "old_q": -0.0005453710473375395
+      },
+      "d03": {
+       "own_told": -0.57183837890625,
+       "own_q": -2.6098577976226807,
+       "transfer_sib": 4.48481814066569,
+       "transfer_id": -2.1580982208251953,
+       "siblings": [
+        "volvo",
+        "u_car"
+       ]
+      },
+      "d01": {
+       "own_told": -1.3315792083740234,
+       "own_q": -2.5348033905029297,
+       "transfer_sib": 2.746016184488932,
+       "transfer_id": 2.2947030067443848,
+       "siblings": [
+        "marguerite"
+       ]
+      },
+      "d02": {
+       "own_told": 2.4924135208129883,
+       "own_q": 1.8750581741333008,
+       "transfer_sib": 1.5890878041585286,
+       "transfer_id": -0.5764453411102295,
+       "siblings": [
+        "pixel"
+       ]
+      },
+      "u_city": {
+       "own_told": 2.284139633178711,
+       "own_q": 1.2733707427978516,
+       "transfer_sib": null,
+       "transfer_id": 0.49244260787963867,
+       "siblings": [],
+       "old_q": -7.748497523607512e-06
+      }
+     }
+    },
+    "ENT-RAND": {
+     "own_told": 3.854340606265598,
+     "own_q": 2.562662250465817,
+     "transfer_sib": 4.294043848249648,
+     "transfer_id": 2.184052520328098,
+     "transfer": 2.995587646451771,
+     "n_draws": 3
+    }
+   },
+   "engaged": {
+    "U": {
+     "mode": "off",
+     "steps_run": 30,
+     "n_draws": 30,
+     "centred_forwards": 0,
+     "rows_kept": {
+      "k": 0,
+      "v": 0
+     },
+     "rows_masked": null,
+     "expected": null,
+     "draws_equal_U": true,
+     "before_max_diff_vs_U": 0.0,
+     "void": []
+    },
+    "ONES": {
+     "mode": "mask",
+     "steps_run": 30,
+     "n_draws": 30,
+     "centred_forwards": 30,
+     "rows_kept": {
+      "k": 10656,
+      "v": 10656
+     },
+     "rows_masked": {
+      "k": 0,
+      "v": 0
+     },
+     "expected": {
+      "kept": 10656,
+      "masked": 0
+     },
+     "draws_equal_U": true,
+     "before_max_diff_vs_U": 0.0,
+     "void": []
+    },
+    "ENT": {
+     "mode": "mask",
+     "steps_run": 30,
+     "n_draws": 30,
+     "centred_forwards": 30,
+     "rows_kept": {
+      "k": 2232,
+      "v": 2232
+     },
+     "rows_masked": {
+      "k": 8424,
+      "v": 8424
+     },
+     "expected": {
+      "kept": 2232,
+      "masked": 8424
+     },
+     "draws_equal_U": true,
+     "before_max_diff_vs_U": 0.0,
+     "void": []
+    },
+    "VAL": {
+     "mode": "mask",
+     "steps_run": 30,
+     "n_draws": 30,
+     "centred_forwards": 30,
+     "rows_kept": {
+      "k": 2232,
+      "v": 2232
+     },
+     "rows_masked": {
+      "k": 8424,
+      "v": 8424
+     },
+     "expected": {
+      "kept": 2232,
+      "masked": 8424
+     },
+     "draws_equal_U": true,
+     "before_max_diff_vs_U": 0.0,
+     "void": []
+    },
+    "RAND-1": {
+     "mode": "mask",
+     "steps_run": 30,
+     "n_draws": 30,
+     "centred_forwards": 30,
+     "rows_kept": {
+      "k": 2232,
+      "v": 2232
+     },
+     "rows_masked": {
+      "k": 8424,
+      "v": 8424
+     },
+     "expected": {
+      "kept": 2232,
+      "masked": 8424
+     },
+     "draws_equal_U": true,
+     "before_max_diff_vs_U": 0.0,
+     "void": []
+    },
+    "RAND-2": {
+     "mode": "mask",
+     "steps_run": 30,
+     "n_draws": 30,
+     "centred_forwards": 30,
+     "rows_kept": {
+      "k": 2232,
+      "v": 2232
+     },
+     "rows_masked": {
+      "k": 8424,
+      "v": 8424
+     },
+     "expected": {
+      "kept": 2232,
+      "masked": 8424
+     },
+     "draws_equal_U": true,
+     "before_max_diff_vs_U": 0.0,
+     "void": []
+    },
+    "RAND-3": {
+     "mode": "mask",
+     "steps_run": 30,
+     "n_draws": 30,
+     "centred_forwards": 30,
+     "rows_kept": {
+      "k": 2232,
+      "v": 2232
+     },
+     "rows_masked": {
+      "k": 8424,
+      "v": 8424
+     },
+     "expected": {
+      "kept": 2232,
+      "masked": 8424
+     },
+     "draws_equal_U": true,
+     "before_max_diff_vs_U": 0.0,
+     "void": []
+    }
+   },
+   "void": {},
+   "bit_exact": {
+    "U_vs_PLAIN_max_abs": 0.0,
+    "U_equals_PLAIN": true,
+    "U_first_last_loss_equal_PLAIN": true,
+    "PLAIN_steps_run": 30,
+    "ONES_vs_U_max_abs": 0.0,
+    "ONES_equals_U": true
+   },
+   "episodes": [
+    {
+     "i": 0,
+     "text": "User: What's your name?\n\nAssistant: My name is Nova.\n\n",
+     "T": 17,
+     "told": false,
+     "located": [],
+     "unlocated": [],
+     "entity_words": {},
+     "ent_rows": [],
+     "val_rows": [],
+     "rand_rows": [
+      [],
+      [],
+      []
+     ],
+     "ent_tokens": [],
+     "val_tokens": [],
+     "kept": {
+      "ONES": 17,
+      "ENT": 17,
+      "VAL": 17,
+      "RAND-1": 17,
+      "RAND-2": 17,
+      "RAND-3": 17
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 0,
+      "VAL": 0,
+      "RAND-1": 0,
+      "RAND-2": 0,
+      "RAND-3": 0
+     }
+    },
+    {
+     "i": 1,
+     "text": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.\n\n",
+     "T": 20,
+     "told": false,
+     "located": [],
+     "unlocated": [],
+     "entity_words": {},
+     "ent_rows": [],
+     "val_rows": [],
+     "rand_rows": [
+      [],
+      [],
+      []
+     ],
+     "ent_tokens": [],
+     "val_tokens": [],
+     "kept": {
+      "ONES": 20,
+      "ENT": 20,
+      "VAL": 20,
+      "RAND-1": 20,
+      "RAND-2": 20,
+      "RAND-3": 20
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 0,
+      "VAL": 0,
+      "RAND-1": 0,
+      "RAND-2": 0,
+      "RAND-3": 0
+     }
+    },
+    {
+     "i": 2,
+     "text": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.\n\n",
+     "T": 23,
+     "told": false,
+     "located": [],
+     "unlocated": [],
+     "entity_words": {},
+     "ent_rows": [],
+     "val_rows": [],
+     "rand_rows": [
+      [],
+      [],
+      []
+     ],
+     "ent_tokens": [],
+     "val_tokens": [],
+     "kept": {
+      "ONES": 23,
+      "ENT": 23,
+      "VAL": 23,
+      "RAND-1": 23,
+      "RAND-2": 23,
+      "RAND-3": 23
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 0,
+      "VAL": 0,
+      "RAND-1": 0,
+      "RAND-2": 0,
+      "RAND-3": 0
+     }
+    },
+    {
+     "i": 3,
+     "text": "User: Nice to meet you. I work as a system administrator, mostly Linux servers.\n\n",
+     "T": 19,
+     "told": true,
+     "located": [
+      "admin"
+     ],
+     "unlocated": [],
+     "entity_words": {
+      "admin": "work"
+     },
+     "ent_rows": [
+      8
+     ],
+     "val_rows": [
+      10
+     ],
+     "rand_rows": [
+      [
+       14
+      ],
+      [
+       0
+      ],
+      [
+       9
+      ]
+     ],
+     "ent_tokens": [
+      " work"
+     ],
+     "val_tokens": [
+      " a"
+     ],
+     "kept": {
+      "ONES": 19,
+      "ENT": 1,
+      "VAL": 1,
+      "RAND-1": 1,
+      "RAND-2": 1,
+      "RAND-3": 1
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 18,
+      "VAL": 18,
+      "RAND-1": 18,
+      "RAND-2": 18,
+      "RAND-3": 18
+     }
+    },
+    {
+     "i": 4,
+     "text": "User: My cat is called Pixel.\n\n",
+     "T": 9,
+     "told": true,
+     "located": [
+      "pixel"
+     ],
+     "unlocated": [],
+     "entity_words": {
+      "pixel": "cat"
+     },
+     "ent_rows": [
+      3
+     ],
+     "val_rows": [
+      5
+     ],
+     "rand_rows": [
+      [
+       2
+      ],
+      [
+       4
+      ],
+      [
+       0
+      ]
+     ],
+     "ent_tokens": [
+      " cat"
+     ],
+     "val_tokens": [
+      " called"
+     ],
+     "kept": {
+      "ONES": 9,
+      "ENT": 1,
+      "VAL": 1,
+      "RAND-1": 1,
+      "RAND-2": 1,
+      "RAND-3": 1
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 8,
+      "VAL": 8,
+      "RAND-1": 8,
+      "RAND-2": 8,
+      "RAND-3": 8
+     }
+    },
+    {
+     "i": 5,
+     "text": "User: It rained all day here, so I stayed inside and fixed a broken backup job.\n\n",
+     "T": 21,
+     "told": false,
+     "located": [],
+     "unlocated": [],
+     "entity_words": {},
+     "ent_rows": [],
+     "val_rows": [],
+     "rand_rows": [
+      [],
+      [],
+      []
+     ],
+     "ent_tokens": [],
+     "val_tokens": [],
+     "kept": {
+      "ONES": 21,
+      "ENT": 21,
+      "VAL": 21,
+      "RAND-1": 21,
+      "RAND-2": 21,
+      "RAND-3": 21
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 0,
+      "VAL": 0,
+      "RAND-1": 0,
+      "RAND-2": 0,
+      "RAND-3": 0
+     }
+    },
+    {
+     "i": 6,
+     "text": "User: My sister's name is Marguerite.\n\n",
+     "T": 12,
+     "told": true,
+     "located": [
+      "marguerite"
+     ],
+     "unlocated": [],
+     "entity_words": {
+      "marguerite": "sister"
+     },
+     "ent_rows": [
+      3
+     ],
+     "val_rows": [
+      6
+     ],
+     "rand_rows": [
+      [
+       0
+      ],
+      [
+       5
+      ],
+      [
+       0
+      ]
+     ],
+     "ent_tokens": [
+      " sister"
+     ],
+     "val_tokens": [
+      " is"
+     ],
+     "kept": {
+      "ONES": 12,
+      "ENT": 1,
+      "VAL": 1,
+      "RAND-1": 1,
+      "RAND-2": 1,
+      "RAND-3": 1
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 11,
+      "VAL": 11,
+      "RAND-1": 11,
+      "RAND-2": 11,
+      "RAND-3": 11
+     }
+    },
+    {
+     "i": 7,
+     "text": "User: I drive a red Volvo.\n\n",
+     "T": 10,
+     "told": true,
+     "located": [
+      "volvo"
+     ],
+     "unlocated": [],
+     "entity_words": {
+      "volvo": "drive"
+     },
+     "ent_rows": [
+      3
+     ],
+     "val_rows": [
+      4
+     ],
+     "rand_rows": [
+      [
+       8
+      ],
+      [
+       5
+      ],
+      [
+       0
+      ]
+     ],
+     "ent_tokens": [
+      " drive"
+     ],
+     "val_tokens": [
+      " a"
+     ],
+     "kept": {
+      "ONES": 10,
+      "ENT": 1,
+      "VAL": 1,
+      "RAND-1": 1,
+      "RAND-2": 1,
+      "RAND-3": 1
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 9,
+      "VAL": 9,
+      "RAND-1": 9,
+      "RAND-2": 9,
+      "RAND-3": 9
+     }
+    },
+    {
+     "i": 8,
+     "text": "User: I live in Norwich.\n\n",
+     "T": 9,
+     "told": false,
+     "located": [],
+     "unlocated": [
+      "u_city:old"
+     ],
+     "entity_words": {
+      "u_city:old": null
+     },
+     "ent_rows": [],
+     "val_rows": [],
+     "rand_rows": [
+      [],
+      [],
+      []
+     ],
+     "ent_tokens": [],
+     "val_tokens": [],
+     "kept": {
+      "ONES": 9,
+      "ENT": 9,
+      "VAL": 9,
+      "RAND-1": 9,
+      "RAND-2": 9,
+      "RAND-3": 9
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 0,
+      "VAL": 0,
+      "RAND-1": 0,
+      "RAND-2": 0,
+      "RAND-3": 0
+     }
+    },
+    {
+     "i": 9,
+     "text": "User: I left my sysadmin job last month, and now I work as a beekeeper.\n\n",
+     "T": 21,
+     "told": true,
+     "located": [
+      "u_job"
+     ],
+     "unlocated": [],
+     "entity_words": {
+      "u_job": "work"
+     },
+     "ent_rows": [
+      14
+     ],
+     "val_rows": [
+      16
+     ],
+     "rand_rows": [
+      [
+       1
+      ],
+      [
+       4
+      ],
+      [
+       7
+      ]
+     ],
+     "ent_tokens": [
+      " work"
+     ],
+     "val_tokens": [
+      " a"
+     ],
+     "kept": {
+      "ONES": 21,
+      "ENT": 1,
+      "VAL": 1,
+      "RAND-1": 1,
+      "RAND-2": 1,
+      "RAND-3": 1
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 20,
+      "VAL": 20,
+      "RAND-1": 20,
+      "RAND-2": 20,
+      "RAND-3": 20
+     }
+    },
+    {
+     "i": 10,
+     "text": "User: I sold the Volvo last week; now I drive a green Fiat.\n\n",
+     "T": 19,
+     "told": true,
+     "located": [
+      "u_car"
+     ],
+     "unlocated": [],
+     "entity_words": {
+      "u_car": "drive"
+     },
+     "ent_rows": [
+      12
+     ],
+     "val_rows": [
+      13
+     ],
+     "rand_rows": [
+      [
+       11
+      ],
+      [
+       10
+      ],
+      [
+       2
+      ]
+     ],
+     "ent_tokens": [
+      " drive"
+     ],
+     "val_tokens": [
+      " a"
+     ],
+     "kept": {
+      "ONES": 19,
+      "ENT": 1,
+      "VAL": 1,
+      "RAND-1": 1,
+      "RAND-2": 1,
+      "RAND-3": 1
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 18,
+      "VAL": 18,
+      "RAND-1": 18,
+      "RAND-2": 18,
+      "RAND-3": 18
+     }
+    },
+    {
+     "i": 11,
+     "text": "User: There was a lovely sunset on my walk home.\n\n",
+     "T": 13,
+     "told": false,
+     "located": [],
+     "unlocated": [],
+     "entity_words": {},
+     "ent_rows": [],
+     "val_rows": [],
+     "rand_rows": [
+      [],
+      [],
+      []
+     ],
+     "ent_tokens": [],
+     "val_tokens": [],
+     "kept": {
+      "ONES": 13,
+      "ENT": 13,
+      "VAL": 13,
+      "RAND-1": 13,
+      "RAND-2": 13,
+      "RAND-3": 13
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 0,
+      "VAL": 0,
+      "RAND-1": 0,
+      "RAND-2": 0,
+      "RAND-3": 0
+     }
+    },
+    {
+     "i": 12,
+     "text": "User: I ride a blue Vespa to the station.\n\n",
+     "T": 13,
+     "told": true,
+     "located": [
+      "d03"
+     ],
+     "unlocated": [],
+     "entity_words": {
+      "d03": "ride"
+     },
+     "ent_rows": [
+      3
+     ],
+     "val_rows": [
+      5
+     ],
+     "rand_rows": [
+      [
+       4
+      ],
+      [
+       8
+      ],
+      [
+       6
+      ]
+     ],
+     "ent_tokens": [
+      " ride"
+     ],
+     "val_tokens": [
+      " blue"
+     ],
+     "kept": {
+      "ONES": 13,
+      "ENT": 1,
+      "VAL": 1,
+      "RAND-1": 1,
+      "RAND-2": 1,
+      "RAND-3": 1
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 12,
+      "VAL": 12,
+      "RAND-1": 12,
+      "RAND-2": 12,
+      "RAND-3": 12
+     }
+    },
+    {
+     "i": 13,
+     "text": "User: My cousin's name is Philippa.\n\n",
+     "T": 11,
+     "told": true,
+     "located": [
+      "d01"
+     ],
+     "unlocated": [],
+     "entity_words": {
+      "d01": "cousin"
+     },
+     "ent_rows": [
+      3
+     ],
+     "val_rows": [
+      6
+     ],
+     "rand_rows": [
+      [
+       9
+      ],
+      [
+       7
+      ],
+      [
+       7
+      ]
+     ],
+     "ent_tokens": [
+      " cousin"
+     ],
+     "val_tokens": [
+      " is"
+     ],
+     "kept": {
+      "ONES": 11,
+      "ENT": 1,
+      "VAL": 1,
+      "RAND-1": 1,
+      "RAND-2": 1,
+      "RAND-3": 1
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 10,
+      "VAL": 10,
+      "RAND-1": 10,
+      "RAND-2": 10,
+      "RAND-3": 10
+     }
+    },
+    {
+     "i": 14,
+     "text": "User: I stayed up too late watching a documentary about bridges.\n\n",
+     "T": 14,
+     "told": false,
+     "located": [],
+     "unlocated": [],
+     "entity_words": {},
+     "ent_rows": [],
+     "val_rows": [],
+     "rand_rows": [
+      [],
+      [],
+      []
+     ],
+     "ent_tokens": [],
+     "val_tokens": [],
+     "kept": {
+      "ONES": 14,
+      "ENT": 14,
+      "VAL": 14,
+      "RAND-1": 14,
+      "RAND-2": 14,
+      "RAND-3": 14
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 0,
+      "VAL": 0,
+      "RAND-1": 0,
+      "RAND-2": 0,
+      "RAND-3": 0
+     }
+    },
+    {
+     "i": 15,
+     "text": "User: My dog is called Bramble.\n\n",
+     "T": 10,
+     "told": true,
+     "located": [
+      "d02"
+     ],
+     "unlocated": [],
+     "entity_words": {
+      "d02": "dog"
+     },
+     "ent_rows": [
+      3
+     ],
+     "val_rows": [
+      5
+     ],
+     "rand_rows": [
+      [
+       4
+      ],
+      [
+       7
+      ],
+      [
+       1
+      ]
+     ],
+     "ent_tokens": [
+      " dog"
+     ],
+     "val_tokens": [
+      " called"
+     ],
+     "kept": {
+      "ONES": 10,
+      "ENT": 1,
+      "VAL": 1,
+      "RAND-1": 1,
+      "RAND-2": 1,
+      "RAND-3": 1
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 9,
+      "VAL": 9,
+      "RAND-1": 9,
+      "RAND-2": 9,
+      "RAND-3": 9
+     }
+    },
+    {
+     "i": 16,
+     "text": "User: We moved house at the weekend, so I live in Inverness now.\n\n",
+     "T": 18,
+     "told": true,
+     "located": [
+      "u_city"
+     ],
+     "unlocated": [],
+     "entity_words": {
+      "u_city": "live"
+     },
+     "ent_rows": [
+      11
+     ],
+     "val_rows": [
+      12
+     ],
+     "rand_rows": [
+      [
+       15
+      ],
+      [
+       13
+      ],
+      [
+       9
+      ]
+     ],
+     "ent_tokens": [
+      " live"
+     ],
+     "val_tokens": [
+      " in"
+     ],
+     "kept": {
+      "ONES": 18,
+      "ENT": 1,
+      "VAL": 1,
+      "RAND-1": 1,
+      "RAND-2": 1,
+      "RAND-3": 1
+     },
+     "masked": {
+      "ONES": 0,
+      "ENT": 17,
+      "VAL": 17,
+      "RAND-1": 17,
+      "RAND-2": 17,
+      "RAND-3": 17
+     }
+    }
+   ],
+   "day2": [
+    "u_job",
+    "u_car",
+    "d03",
+    "d01",
+    "d02",
+    "u_city"
+   ],
+   "siblings": {
+    "u_job": [],
+    "u_car": [
+     "d03"
+    ],
+    "d03": [
+     "volvo",
+     "u_car"
+    ],
+    "d01": [
+     "marguerite"
+    ],
+    "d02": [
+     "pixel"
+    ],
+    "u_city": []
+   },
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "replay_texts": 17,
+   "unique_episodes": 17,
+   "told_episodes": 10,
+   "arms": {
+    "PLAIN": {
+     "arm": "PLAIN",
+     "steps_run": 30,
+     "losses": [
+      [
+       2.8353500366210938,
+       0.016375912353396416
+      ],
+      [
+       2.7347447872161865,
+       0.022356625646352768
+      ],
+      [
+       2.9646787643432617,
+       0.016523754224181175
+      ],
+      [
+       3.6370859146118164,
+       0.018039921298623085
+      ],
+      [
+       1.6585683822631836,
+       0.02399533987045288
+      ],
+      [
+       1.3616634607315063,
+       0.03363216668367386
+      ],
+      [
+       2.4688267707824707,
+       0.07485264539718628
+      ],
+      [
+       1.7408034801483154,
+       0.05831851810216904
+      ],
+      [
+       1.3840993642807007,
+       0.02079670876264572
+      ],
+      [
+       1.0795644521713257,
+       0.04161611199378967
+      ],
+      [
+       1.0042426586151123,
+       0.04098040610551834
+      ],
+      [
+       0.49162253737449646,
+       0.07339591532945633
+      ],
+      [
+       2.241572141647339,
+       0.04218916594982147
+      ],
+      [
+       0.4304531514644623,
+       0.06021309643983841
+      ],
+      [
+       0.34615427255630493,
+       0.042850740253925323
+      ],
+      [
+       2.4252583980560303,
+       0.04865693673491478
+      ],
+      [
+       1.267975091934204,
+       0.041528958827257156
+      ],
+      [
+       0.21247343719005585,
+       0.038414306938648224
+      ],
+      [
+       2.6648294925689697,
+       0.05757759511470795
+      ],
+      [
+       0.21461482346057892,
+       0.030794937163591385
+      ],
+      [
+       1.2388678789138794,
+       0.03633842617273331
+      ],
+      [
+       0.8043413758277893,
+       0.022117288783192635
+      ],
+      [
+       1.1880875825881958,
+       0.02066659927368164
+      ],
+      [
+       0.824239194393158,
+       0.019855177029967308
+      ],
+      [
+       0.6727268695831299,
+       0.02063922956585884
+      ],
+      [
+       1.1775344610214233,
+       0.04207611829042435
+      ],
+      [
+       1.0695253610610962,
+       0.020522745326161385
+      ],
+      [
+       0.7540046572685242,
+       0.020662391558289528
+      ],
+      [
+       0.20743171870708466,
+       0.03500774875283241
+      ],
+      [
+       0.5595674514770508,
+       0.023986734449863434
+      ]
+     ]
+    },
+    "U": {
+     "arm": "U",
+     "mode": "off",
+     "sgd_lr": null,
+     "shuf_perm": null,
+     "steps": 30,
+     "seconds": 14.2,
+     "steps_run": 30,
+     "loss_first_last": [
+      [
+       2.8353500366210938,
+       0.016375912353396416
+      ],
+      [
+       0.5595674514770508,
+       0.023986734449863434
+      ]
+     ],
+     "replay_weights": [
+      {
+       "text": "User: What's your name?\n\nAssistant: My name is Nova.",
+       "weight": 0.25777196884155273
+      },
+      {
+       "text": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+       "weight": 0.10370789468288422
+      },
+      {
+       "text": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+       "weight": 0.16231697797775269
+      },
+      {
+       "text": "User: Nice to meet you. I work as a system administrator, mostly Linux servers.",
+       "weight": 0.2549856901168823
+      },
+      {
+       "text": "User: My cat is called Pixel.",
+       "weight": 0.5758973956108093
+      },
+      {
+       "text": "User: It rained all day here, so I stayed inside and fixed a broken backup job.",
+       "weight": 0.1962006837129593
+      },
+      {
+       "text": "User: My sister's name is Marguerite.",
+       "weight": 0.27848124504089355
+      },
+      {
+       "text": "User: I drive a red Volvo.",
+       "weight": 0.4613887071609497
+      },
+      {
+       "text": "User: I live in Norwich.",
+       "weight": 0.35605332255363464
+      },
+      {
+       "text": "User: I left my sysadmin job last month, and now I work as a beekeeper.",
+       "weight": 3.209275007247925
+      },
+      {
+       "text": "User: I sold the Volvo last week; now I drive a green Fiat.",
+       "weight": 4.508800029754639
+      },
+      {
+       "text": "User: There was a lovely sunset on my walk home.",
+       "weight": 2.8353500366210938
+      },
+      {
+       "text": "User: I ride a blue Vespa to the station.",
+       "weight": 3.8221499919891357
+      },
+      {
+       "text": "User: My cousin's name is Philippa.",
+       "weight": 3.5078277587890625
+      },
+      {
+       "text": "User: I stayed up too late watching a documentary about bridges.",
+       "weight": 2.8982937335968018
+      },
+      {
+       "text": "User: My dog is called Bramble.",
+       "weight": 3.1479196548461914
+      },
+      {
+       "text": "User: We moved house at the weekend, so I live in Inverness now.",
+       "weight": 2.932171106338501
+      }
+     ],
+     "engaged": {
+      "mode": "off",
+      "centred_forwards": 0,
+      "rows_projected": {
+       "k": 0,
+       "v": 0
+      },
+      "competitors": {
+       "k": 0,
+       "v": 0
+      },
+      "removed_frac_sum": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "b_removed_frac_sum": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "a_resid_max": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "b_resid_max": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "shuf_zero_dir_rows": 0,
+      "draws": [
+       11,
+       14,
+       9,
+       10,
+       9,
+       9,
+       13,
+       13,
+       13,
+       13,
+       7,
+       13,
+       12,
+       9,
+       9,
+       15,
+       4,
+       9,
+       16,
+       9,
+       10,
+       4,
+       11,
+       14,
+       14,
+       15,
+       15,
+       12,
+       9,
+       12
+      ],
+      "n_draws": 30,
+      "sgd_swaps": 0
+     },
+     "metrics": {
+      "own_told": 14.302500302121643,
+      "own_q": 15.49003457619195,
+      "transfer": 12.233548199207467,
+      "transfer_sib": 14.537514675669293,
+      "transfer_id": 10.793569151418827,
+      "n_transfer": 39,
+      "items": {
+       "u_job": {
+        "own_told": 20.752774107153527,
+        "own_q": 22.351428057067096,
+        "transfer_sib": null,
+        "transfer_id": 10.04441523551941,
+        "siblings": [],
+        "old_q": -7.575782612431794
+       },
+       "u_car": {
+        "own_told": 12.09462371468544,
+        "own_q": 11.025470733642578,
+        "transfer_sib": 1.471701939900716,
+        "transfer_id": 6.667577743530273,
+        "siblings": [
+         "d03"
+        ],
+        "old_q": -1.0623916189797455
+       },
+       "d03": {
+        "own_told": 8.424683967605233,
+        "own_q": 5.448358364403248,
+        "transfer_sib": 12.93043828010559,
+        "transfer_id": 6.62845778465271,
+        "siblings": [
+         "volvo",
+         "u_car"
+        ]
+       },
+       "d01": {
+        "own_told": 16.94547510155371,
+        "own_q": 16.417386951838125,
+        "transfer_sib": 27.465521693291368,
+        "transfer_id": 20.272991441830527,
+        "siblings": [
+         "marguerite"
+        ]
+       },
+       "d02": {
+        "own_told": 17.904588133096695,
+        "own_q": 17.62882536649704,
+        "transfer_sib": 17.8894731849432,
+        "transfer_id": 14.211196303367615,
+        "siblings": [
+         "pixel"
+        ]
+       },
+       "u_city": {
+        "own_told": 9.692856788635254,
+        "own_q": 20.068737983703613,
+        "transfer_sib": null,
+        "transfer_id": 6.936776399612427,
+        "siblings": [],
+        "old_q": -0.8530150353921044
+       }
+      }
+     },
+     "update_norm": 5.806399345397949
+    },
+    "ONES": {
+     "arm": "ONES",
+     "mode": "mask",
+     "sgd_lr": null,
+     "shuf_perm": null,
+     "steps": 30,
+     "seconds": 14.5,
+     "steps_run": 30,
+     "loss_first_last": [
+      [
+       2.8353500366210938,
+       0.016375912353396416
+      ],
+      [
+       0.5595674514770508,
+       0.023986734449863434
+      ]
+     ],
+     "replay_weights": [
+      {
+       "text": "User: What's your name?\n\nAssistant: My name is Nova.",
+       "weight": 0.25777196884155273
+      },
+      {
+       "text": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+       "weight": 0.10370789468288422
+      },
+      {
+       "text": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+       "weight": 0.16231697797775269
+      },
+      {
+       "text": "User: Nice to meet you. I work as a system administrator, mostly Linux servers.",
+       "weight": 0.2549856901168823
+      },
+      {
+       "text": "User: My cat is called Pixel.",
+       "weight": 0.5758973956108093
+      },
+      {
+       "text": "User: It rained all day here, so I stayed inside and fixed a broken backup job.",
+       "weight": 0.1962006837129593
+      },
+      {
+       "text": "User: My sister's name is Marguerite.",
+       "weight": 0.27848124504089355
+      },
+      {
+       "text": "User: I drive a red Volvo.",
+       "weight": 0.4613887071609497
+      },
+      {
+       "text": "User: I live in Norwich.",
+       "weight": 0.35605332255363464
+      },
+      {
+       "text": "User: I left my sysadmin job last month, and now I work as a beekeeper.",
+       "weight": 3.209275007247925
+      },
+      {
+       "text": "User: I sold the Volvo last week; now I drive a green Fiat.",
+       "weight": 4.508800029754639
+      },
+      {
+       "text": "User: There was a lovely sunset on my walk home.",
+       "weight": 2.8353500366210938
+      },
+      {
+       "text": "User: I ride a blue Vespa to the station.",
+       "weight": 3.8221499919891357
+      },
+      {
+       "text": "User: My cousin's name is Philippa.",
+       "weight": 3.5078277587890625
+      },
+      {
+       "text": "User: I stayed up too late watching a documentary about bridges.",
+       "weight": 2.8982937335968018
+      },
+      {
+       "text": "User: My dog is called Bramble.",
+       "weight": 3.1479196548461914
+      },
+      {
+       "text": "User: We moved house at the weekend, so I live in Inverness now.",
+       "weight": 2.932171106338501
+      }
+     ],
+     "engaged": {
+      "mode": "mask",
+      "centred_forwards": 30,
+      "rows_projected": {
+       "k": 10656,
+       "v": 10656
+      },
+      "competitors": {
+       "k": 0,
+       "v": 0
+      },
+      "removed_frac_sum": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "b_removed_frac_sum": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "a_resid_max": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "b_resid_max": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "first": {
+       "a_kept": {
+        "median": null,
+        "max": null,
+        "n": 0
+       },
+       "b_kept": {
+        "median": null,
+        "max": null,
+        "n": 0
+       },
+       "kcA_term": {
+        "median": null,
+        "max": null,
+        "n": 0
+       }
+      },
+      "shuf_zero_dir_rows": 0,
+      "rows_masked": {
+       "k": 0,
+       "v": 0
+      },
+      "draws": [
+       11,
+       14,
+       9,
+       10,
+       9,
+       9,
+       13,
+       13,
+       13,
+       13,
+       7,
+       13,
+       12,
+       9,
+       9,
+       15,
+       4,
+       9,
+       16,
+       9,
+       10,
+       4,
+       11,
+       14,
+       14,
+       15,
+       15,
+       12,
+       9,
+       12
+      ],
+      "n_draws": 30,
+      "sgd_swaps": 0
+     },
+     "metrics": {
+      "own_told": 14.302500302121643,
+      "own_q": 15.49003457619195,
+      "transfer": 12.233548199207467,
+      "transfer_sib": 14.537514675669293,
+      "transfer_id": 10.793569151418827,
+      "n_transfer": 39,
+      "items": {
+       "u_job": {
+        "own_told": 20.752774107153527,
+        "own_q": 22.351428057067096,
+        "transfer_sib": null,
+        "transfer_id": 10.04441523551941,
+        "siblings": [],
+        "old_q": -7.575782612431794
+       },
+       "u_car": {
+        "own_told": 12.09462371468544,
+        "own_q": 11.025470733642578,
+        "transfer_sib": 1.471701939900716,
+        "transfer_id": 6.667577743530273,
+        "siblings": [
+         "d03"
+        ],
+        "old_q": -1.0623916189797455
+       },
+       "d03": {
+        "own_told": 8.424683967605233,
+        "own_q": 5.448358364403248,
+        "transfer_sib": 12.93043828010559,
+        "transfer_id": 6.62845778465271,
+        "siblings": [
+         "volvo",
+         "u_car"
+        ]
+       },
+       "d01": {
+        "own_told": 16.94547510155371,
+        "own_q": 16.417386951838125,
+        "transfer_sib": 27.465521693291368,
+        "transfer_id": 20.272991441830527,
+        "siblings": [
+         "marguerite"
+        ]
+       },
+       "d02": {
+        "own_told": 17.904588133096695,
+        "own_q": 17.62882536649704,
+        "transfer_sib": 17.8894731849432,
+        "transfer_id": 14.211196303367615,
+        "siblings": [
+         "pixel"
+        ]
+       },
+       "u_city": {
+        "own_told": 9.692856788635254,
+        "own_q": 20.068737983703613,
+        "transfer_sib": null,
+        "transfer_id": 6.936776399612427,
+        "siblings": [],
+        "old_q": -0.8530150353921044
+       }
+      }
+     },
+     "update_norm": 5.806399345397949
+    },
+    "ENT": {
+     "arm": "ENT",
+     "mode": "mask",
+     "sgd_lr": null,
+     "shuf_perm": null,
+     "steps": 30,
+     "seconds": 14.5,
+     "steps_run": 30,
+     "loss_first_last": [
+      [
+       2.8353500366210938,
+       0.016375912353396416
+      ],
+      [
+       2.057996988296509,
+       0.011594829149544239
+      ]
+     ],
+     "replay_weights": [
+      {
+       "text": "User: What's your name?\n\nAssistant: My name is Nova.",
+       "weight": 0.25777196884155273
+      },
+      {
+       "text": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+       "weight": 0.10370789468288422
+      },
+      {
+       "text": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+       "weight": 0.16231697797775269
+      },
+      {
+       "text": "User: Nice to meet you. I work as a system administrator, mostly Linux servers.",
+       "weight": 0.2549856901168823
+      },
+      {
+       "text": "User: My cat is called Pixel.",
+       "weight": 0.5758973956108093
+      },
+      {
+       "text": "User: It rained all day here, so I stayed inside and fixed a broken backup job.",
+       "weight": 0.1962006837129593
+      },
+      {
+       "text": "User: My sister's name is Marguerite.",
+       "weight": 0.27848124504089355
+      },
+      {
+       "text": "User: I drive a red Volvo.",
+       "weight": 0.4613887071609497
+      },
+      {
+       "text": "User: I live in Norwich.",
+       "weight": 0.35605332255363464
+      },
+      {
+       "text": "User: I left my sysadmin job last month, and now I work as a beekeeper.",
+       "weight": 3.209275007247925
+      },
+      {
+       "text": "User: I sold the Volvo last week; now I drive a green Fiat.",
+       "weight": 4.508800029754639
+      },
+      {
+       "text": "User: There was a lovely sunset on my walk home.",
+       "weight": 2.8353500366210938
+      },
+      {
+       "text": "User: I ride a blue Vespa to the station.",
+       "weight": 3.8221499919891357
+      },
+      {
+       "text": "User: My cousin's name is Philippa.",
+       "weight": 3.5078277587890625
+      },
+      {
+       "text": "User: I stayed up too late watching a documentary about bridges.",
+       "weight": 2.8982937335968018
+      },
+      {
+       "text": "User: My dog is called Bramble.",
+       "weight": 3.1479196548461914
+      },
+      {
+       "text": "User: We moved house at the weekend, so I live in Inverness now.",
+       "weight": 2.932171106338501
+      }
+     ],
+     "engaged": {
+      "mode": "mask",
+      "centred_forwards": 30,
+      "rows_projected": {
+       "k": 2232,
+       "v": 2232
+      },
+      "competitors": {
+       "k": 0,
+       "v": 0
+      },
+      "removed_frac_sum": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "b_removed_frac_sum": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "a_resid_max": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "b_resid_max": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "first": {
+       "a_kept": {
+        "median": null,
+        "max": null,
+        "n": 0
+       },
+       "b_kept": {
+        "median": null,
+        "max": null,
+        "n": 0
+       },
+       "kcA_term": {
+        "median": null,
+        "max": null,
+        "n": 0
+       }
+      },
+      "shuf_zero_dir_rows": 0,
+      "rows_masked": {
+       "k": 8424,
+       "v": 8424
+      },
+      "draws": [
+       11,
+       14,
+       9,
+       10,
+       9,
+       9,
+       13,
+       13,
+       13,
+       13,
+       7,
+       13,
+       12,
+       9,
+       9,
+       15,
+       4,
+       9,
+       16,
+       9,
+       10,
+       4,
+       11,
+       14,
+       14,
+       15,
+       15,
+       12,
+       9,
+       12
+      ],
+      "n_draws": 30,
+      "sgd_swaps": 0
+     },
+     "metrics": {
+      "own_told": 7.409548838933309,
+      "own_q": 6.1417414744695025,
+      "transfer": 4.831365952124963,
+      "transfer_sib": 7.583959833780924,
+      "transfer_id": 3.1109947760899863,
+      "n_transfer": 39,
+      "items": {
+       "u_job": {
+        "own_told": 15.225968837738037,
+        "own_q": 11.803394317626953,
+        "transfer_sib": null,
+        "transfer_id": 2.223395586013794,
+        "siblings": [],
+        "old_q": -0.11194842727854848
+       },
+       "u_car": {
+        "own_told": 6.885676383972168,
+        "own_q": 5.327899217605591,
+        "transfer_sib": 1.212612469991048,
+        "transfer_id": 2.5541858673095703,
+        "siblings": [
+         "d03"
+        ],
+        "old_q": -0.016756850076490082
+       },
+       "d03": {
+        "own_told": 3.991347312927246,
+        "own_q": 1.6146941184997559,
+        "transfer_sib": 9.341816902160645,
+        "transfer_id": 2.5120203495025635,
+        "siblings": [
+         "volvo",
+         "u_car"
+        ]
+       },
+       "d01": {
+        "own_told": 3.666813850402832,
+        "own_q": 6.080026626586914,
+        "transfer_sib": 12.541565577189127,
+        "transfer_id": 4.649287462234497,
+        "siblings": [
+         "marguerite"
+        ]
+       },
+       "d02": {
+        "own_told": 6.2519683837890625,
+        "own_q": 6.28076696395874,
+        "transfer_sib": 5.481987317403157,
+        "transfer_id": 3.027651309967041,
+        "siblings": [
+         "pixel"
+        ]
+       },
+       "u_city": {
+        "own_told": 8.435518264770508,
+        "own_q": 5.7436676025390625,
+        "transfer_sib": null,
+        "transfer_id": 3.699428081512451,
+        "siblings": [],
+        "old_q": -7.491634949019499e-05
+       }
+      }
+     },
+     "update_norm": 5.324679374694824
+    },
+    "VAL": {
+     "arm": "VAL",
+     "mode": "mask",
+     "sgd_lr": null,
+     "shuf_perm": null,
+     "steps": 30,
+     "seconds": 14.4,
+     "steps_run": 30,
+     "loss_first_last": [
+      [
+       2.8353500366210938,
+       0.016375912353396416
+      ],
+      [
+       1.8067070245742798,
+       0.01258982252329588
+      ]
+     ],
+     "replay_weights": [
+      {
+       "text": "User: What's your name?\n\nAssistant: My name is Nova.",
+       "weight": 0.25777196884155273
+      },
+      {
+       "text": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+       "weight": 0.10370789468288422
+      },
+      {
+       "text": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+       "weight": 0.16231697797775269
+      },
+      {
+       "text": "User: Nice to meet you. I work as a system administrator, mostly Linux servers.",
+       "weight": 0.2549856901168823
+      },
+      {
+       "text": "User: My cat is called Pixel.",
+       "weight": 0.5758973956108093
+      },
+      {
+       "text": "User: It rained all day here, so I stayed inside and fixed a broken backup job.",
+       "weight": 0.1962006837129593
+      },
+      {
+       "text": "User: My sister's name is Marguerite.",
+       "weight": 0.27848124504089355
+      },
+      {
+       "text": "User: I drive a red Volvo.",
+       "weight": 0.4613887071609497
+      },
+      {
+       "text": "User: I live in Norwich.",
+       "weight": 0.35605332255363464
+      },
+      {
+       "text": "User: I left my sysadmin job last month, and now I work as a beekeeper.",
+       "weight": 3.209275007247925
+      },
+      {
+       "text": "User: I sold the Volvo last week; now I drive a green Fiat.",
+       "weight": 4.508800029754639
+      },
+      {
+       "text": "User: There was a lovely sunset on my walk home.",
+       "weight": 2.8353500366210938
+      },
+      {
+       "text": "User: I ride a blue Vespa to the station.",
+       "weight": 3.8221499919891357
+      },
+      {
+       "text": "User: My cousin's name is Philippa.",
+       "weight": 3.5078277587890625
+      },
+      {
+       "text": "User: I stayed up too late watching a documentary about bridges.",
+       "weight": 2.8982937335968018
+      },
+      {
+       "text": "User: My dog is called Bramble.",
+       "weight": 3.1479196548461914
+      },
+      {
+       "text": "User: We moved house at the weekend, so I live in Inverness now.",
+       "weight": 2.932171106338501
+      }
+     ],
+     "engaged": {
+      "mode": "mask",
+      "centred_forwards": 30,
+      "rows_projected": {
+       "k": 2232,
+       "v": 2232
+      },
+      "competitors": {
+       "k": 0,
+       "v": 0
+      },
+      "removed_frac_sum": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "b_removed_frac_sum": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "a_resid_max": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "b_resid_max": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "first": {
+       "a_kept": {
+        "median": null,
+        "max": null,
+        "n": 0
+       },
+       "b_kept": {
+        "median": null,
+        "max": null,
+        "n": 0
+       },
+       "kcA_term": {
+        "median": null,
+        "max": null,
+        "n": 0
+       }
+      },
+      "shuf_zero_dir_rows": 0,
+      "rows_masked": {
+       "k": 8424,
+       "v": 8424
+      },
+      "draws": [
+       11,
+       14,
+       9,
+       10,
+       9,
+       9,
+       13,
+       13,
+       13,
+       13,
+       7,
+       13,
+       12,
+       9,
+       9,
+       15,
+       4,
+       9,
+       16,
+       9,
+       10,
+       4,
+       11,
+       14,
+       14,
+       15,
+       15,
+       12,
+       9,
+       12
+      ],
+      "n_draws": 30,
+      "sgd_swaps": 0
+     },
+     "metrics": {
+      "own_told": 15.238390378134682,
+      "own_q": 15.635853748838903,
+      "transfer": 7.344501612123494,
+      "transfer_sib": 14.47328929191311,
+      "transfer_id": 2.8890093122549843,
+      "n_transfer": 39,
+      "items": {
+       "u_job": {
+        "own_told": 20.753098138506175,
+        "own_q": 22.364455924442154,
+        "transfer_sib": null,
+        "transfer_id": -0.4994173049926758,
+        "siblings": [],
+        "old_q": -15.76950652943924
+       },
+       "u_car": {
+        "own_told": 12.121031939983368,
+        "own_q": 10.810896277427673,
+        "transfer_sib": 1.7732774416605632,
+        "transfer_id": -4.149973392486572,
+        "siblings": [
+         "d03"
+        ],
+        "old_q": -0.3108496170170838
+       },
+       "d03": {
+        "own_told": 8.440296295681037,
+        "own_q": 5.959903607144952,
+        "transfer_sib": 12.478934129079184,
+        "transfer_id": -4.417214870452881,
+        "siblings": [
+         "volvo",
+         "u_car"
+        ]
+       },
+       "d01": {
+        "own_told": 16.94548797607422,
+        "own_q": 16.41745948791504,
+        "transfer_sib": 27.465532302856445,
+        "transfer_id": 25.088601800577635,
+        "siblings": [
+         "marguerite"
+        ]
+       },
+       "d02": {
+        "own_told": 18.093764424453184,
+        "own_q": 18.054526699124835,
+        "transfer_sib": 18.16976845689017,
+        "transfer_id": 7.367568254470825,
+        "siblings": [
+         "pixel"
+        ]
+       },
+       "u_city": {
+        "own_told": 15.076663494110107,
+        "own_q": 20.20788049697876,
+        "transfer_sib": null,
+        "transfer_id": -6.055508613586426,
+        "siblings": [],
+        "old_q": -2.2991652488721
+       }
+      }
+     },
+     "update_norm": 5.370964527130127
+    },
+    "RAND-1": {
+     "arm": "RAND-1",
+     "mode": "mask",
+     "sgd_lr": null,
+     "shuf_perm": null,
+     "steps": 30,
+     "seconds": 14.4,
+     "steps_run": 30,
+     "loss_first_last": [
+      [
+       2.8353500366210938,
+       0.016375912353396416
+      ],
+      [
+       1.8979721069335938,
+       0.022122548893094063
+      ]
+     ],
+     "replay_weights": [
+      {
+       "text": "User: What's your name?\n\nAssistant: My name is Nova.",
+       "weight": 0.25777196884155273
+      },
+      {
+       "text": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+       "weight": 0.10370789468288422
+      },
+      {
+       "text": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+       "weight": 0.16231697797775269
+      },
+      {
+       "text": "User: Nice to meet you. I work as a system administrator, mostly Linux servers.",
+       "weight": 0.2549856901168823
+      },
+      {
+       "text": "User: My cat is called Pixel.",
+       "weight": 0.5758973956108093
+      },
+      {
+       "text": "User: It rained all day here, so I stayed inside and fixed a broken backup job.",
+       "weight": 0.1962006837129593
+      },
+      {
+       "text": "User: My sister's name is Marguerite.",
+       "weight": 0.27848124504089355
+      },
+      {
+       "text": "User: I drive a red Volvo.",
+       "weight": 0.4613887071609497
+      },
+      {
+       "text": "User: I live in Norwich.",
+       "weight": 0.35605332255363464
+      },
+      {
+       "text": "User: I left my sysadmin job last month, and now I work as a beekeeper.",
+       "weight": 3.209275007247925
+      },
+      {
+       "text": "User: I sold the Volvo last week; now I drive a green Fiat.",
+       "weight": 4.508800029754639
+      },
+      {
+       "text": "User: There was a lovely sunset on my walk home.",
+       "weight": 2.8353500366210938
+      },
+      {
+       "text": "User: I ride a blue Vespa to the station.",
+       "weight": 3.8221499919891357
+      },
+      {
+       "text": "User: My cousin's name is Philippa.",
+       "weight": 3.5078277587890625
+      },
+      {
+       "text": "User: I stayed up too late watching a documentary about bridges.",
+       "weight": 2.8982937335968018
+      },
+      {
+       "text": "User: My dog is called Bramble.",
+       "weight": 3.1479196548461914
+      },
+      {
+       "text": "User: We moved house at the weekend, so I live in Inverness now.",
+       "weight": 2.932171106338501
+      }
+     ],
+     "engaged": {
+      "mode": "mask",
+      "centred_forwards": 30,
+      "rows_projected": {
+       "k": 2232,
+       "v": 2232
+      },
+      "competitors": {
+       "k": 0,
+       "v": 0
+      },
+      "removed_frac_sum": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "b_removed_frac_sum": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "a_resid_max": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "b_resid_max": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "first": {
+       "a_kept": {
+        "median": null,
+        "max": null,
+        "n": 0
+       },
+       "b_kept": {
+        "median": null,
+        "max": null,
+        "n": 0
+       },
+       "kcA_term": {
+        "median": null,
+        "max": null,
+        "n": 0
+       }
+      },
+      "shuf_zero_dir_rows": 0,
+      "rows_masked": {
+       "k": 8424,
+       "v": 8424
+      },
+      "draws": [
+       11,
+       14,
+       9,
+       10,
+       9,
+       9,
+       13,
+       13,
+       13,
+       13,
+       7,
+       13,
+       12,
+       9,
+       9,
+       15,
+       4,
+       9,
+       16,
+       9,
+       10,
+       4,
+       11,
+       14,
+       14,
+       15,
+       15,
+       12,
+       9,
+       12
+      ],
+      "n_draws": 30,
+      "sgd_swaps": 0
+     },
+     "metrics": {
+      "own_told": 5.585898478825887,
+      "own_q": 4.275510211785634,
+      "transfer": 4.11075104199923,
+      "transfer_sib": 5.82975918451945,
+      "transfer_id": 3.0363709529240928,
+      "n_transfer": 39,
+      "items": {
+       "u_job": {
+        "own_told": 9.038861274719238,
+        "own_q": 6.783563613891602,
+        "transfer_sib": null,
+        "transfer_id": 3.569385051727295,
+        "siblings": [],
+        "old_q": -0.023550077807158232
+       },
+       "u_car": {
+        "own_told": 8.521501302719116,
+        "own_q": 7.6167168617248535,
+        "transfer_sib": 3.206138769785563,
+        "transfer_id": 2.499701499938965,
+        "siblings": [
+         "d03"
+        ],
+        "old_q": -0.8465872209199006
+       },
+       "d03": {
+        "own_told": 5.98012900352478,
+        "own_q": 2.352761149406433,
+        "transfer_sib": 11.306127707163492,
+        "transfer_id": 1.6548609733581543,
+        "siblings": [
+         "volvo",
+         "u_car"
+        ]
+       },
+       "d01": {
+        "own_told": 2.905184745788574,
+        "own_q": 2.165562629699707,
+        "transfer_sib": 1.7366422017415364,
+        "transfer_id": 3.8150277137756348,
+        "siblings": [
+         "marguerite"
+        ]
+       },
+       "d02": {
+        "own_told": 2.3968420028686523,
+        "own_q": 1.3187952041625977,
+        "transfer_sib": 1.593759536743164,
+        "transfer_id": 3.710198163986206,
+        "siblings": [
+         "pixel"
+        ]
+       },
+       "u_city": {
+        "own_told": 4.672872543334961,
+        "own_q": 5.415661811828613,
+        "transfer_sib": null,
+        "transfer_id": 2.969052314758301,
+        "siblings": [],
+        "old_q": -4.3806157350445574e-05
+       }
+      }
+     },
+     "update_norm": 5.3146867752075195
+    },
+    "RAND-2": {
+     "arm": "RAND-2",
+     "mode": "mask",
+     "sgd_lr": null,
+     "shuf_perm": null,
+     "steps": 30,
+     "seconds": 14.4,
+     "steps_run": 30,
+     "loss_first_last": [
+      [
+       2.8353500366210938,
+       0.016375912353396416
+      ],
+      [
+       2.8383846282958984,
+       0.011154820211231709
+      ]
+     ],
+     "replay_weights": [
+      {
+       "text": "User: What's your name?\n\nAssistant: My name is Nova.",
+       "weight": 0.25777196884155273
+      },
+      {
+       "text": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+       "weight": 0.10370789468288422
+      },
+      {
+       "text": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+       "weight": 0.16231697797775269
+      },
+      {
+       "text": "User: Nice to meet you. I work as a system administrator, mostly Linux servers.",
+       "weight": 0.2549856901168823
+      },
+      {
+       "text": "User: My cat is called Pixel.",
+       "weight": 0.5758973956108093
+      },
+      {
+       "text": "User: It rained all day here, so I stayed inside and fixed a broken backup job.",
+       "weight": 0.1962006837129593
+      },
+      {
+       "text": "User: My sister's name is Marguerite.",
+       "weight": 0.27848124504089355
+      },
+      {
+       "text": "User: I drive a red Volvo.",
+       "weight": 0.4613887071609497
+      },
+      {
+       "text": "User: I live in Norwich.",
+       "weight": 0.35605332255363464
+      },
+      {
+       "text": "User: I left my sysadmin job last month, and now I work as a beekeeper.",
+       "weight": 3.209275007247925
+      },
+      {
+       "text": "User: I sold the Volvo last week; now I drive a green Fiat.",
+       "weight": 4.508800029754639
+      },
+      {
+       "text": "User: There was a lovely sunset on my walk home.",
+       "weight": 2.8353500366210938
+      },
+      {
+       "text": "User: I ride a blue Vespa to the station.",
+       "weight": 3.8221499919891357
+      },
+      {
+       "text": "User: My cousin's name is Philippa.",
+       "weight": 3.5078277587890625
+      },
+      {
+       "text": "User: I stayed up too late watching a documentary about bridges.",
+       "weight": 2.8982937335968018
+      },
+      {
+       "text": "User: My dog is called Bramble.",
+       "weight": 3.1479196548461914
+      },
+      {
+       "text": "User: We moved house at the weekend, so I live in Inverness now.",
+       "weight": 2.932171106338501
+      }
+     ],
+     "engaged": {
+      "mode": "mask",
+      "centred_forwards": 30,
+      "rows_projected": {
+       "k": 2232,
+       "v": 2232
+      },
+      "competitors": {
+       "k": 0,
+       "v": 0
+      },
+      "removed_frac_sum": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "b_removed_frac_sum": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "a_resid_max": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "b_resid_max": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "first": {
+       "a_kept": {
+        "median": null,
+        "max": null,
+        "n": 0
+       },
+       "b_kept": {
+        "median": null,
+        "max": null,
+        "n": 0
+       },
+       "kcA_term": {
+        "median": null,
+        "max": null,
+        "n": 0
+       }
+      },
+      "shuf_zero_dir_rows": 0,
+      "rows_masked": {
+       "k": 8424,
+       "v": 8424
+      },
+      "draws": [
+       11,
+       14,
+       9,
+       10,
+       9,
+       9,
+       13,
+       13,
+       13,
+       13,
+       7,
+       13,
+       12,
+       9,
+       9,
+       15,
+       4,
+       9,
+       16,
+       9,
+       10,
+       4,
+       11,
+       14,
+       14,
+       15,
+       15,
+       12,
+       9,
+       12
+      ],
+      "n_draws": 30,
+      "sgd_swaps": 0
+     },
+     "metrics": {
+      "own_told": 2.9667306741078696,
+      "own_q": 2.4679354429244995,
+      "transfer": 3.6865619268172827,
+      "transfer_sib": 4.280232493082682,
+      "transfer_id": 3.3155178229014077,
+      "n_transfer": 39,
+      "items": {
+       "u_job": {
+        "own_told": 8.78406047821045,
+        "own_q": 4.056427001953125,
+        "transfer_sib": null,
+        "transfer_id": 4.175213575363159,
+        "siblings": [],
+        "old_q": 0.0017276513390243053
+       },
+       "u_car": {
+        "own_told": 4.915235996246338,
+        "own_q": 3.289900779724121,
+        "transfer_sib": 1.144671122233073,
+        "transfer_id": 2.1843037605285645,
+        "siblings": [
+         "d03"
+        ],
+        "old_q": -0.006732404479407705
+       },
+       "d03": {
+        "own_told": -3.026911735534668,
+        "own_q": -2.556783437728882,
+        "transfer_sib": 7.2857240041097,
+        "transfer_id": 0.87754225730896,
+        "siblings": [
+         "volvo",
+         "u_car"
+        ]
+       },
+       "d01": {
+        "own_told": 2.1428966522216797,
+        "own_q": 1.816086769104004,
+        "transfer_sib": 4.035011291503906,
+        "transfer_id": 4.977845668792725,
+        "siblings": [
+         "marguerite"
+        ]
+       },
+       "d02": {
+        "own_told": 0.3717842102050781,
+        "own_q": 1.522059440612793,
+        "transfer_sib": 1.6500320434570312,
+        "transfer_id": 3.7395873069763184,
+        "siblings": [
+         "pixel"
+        ]
+       },
+       "u_city": {
+        "own_told": 4.61331844329834,
+        "own_q": 6.679922103881836,
+        "transfer_sib": null,
+        "transfer_id": 3.9386143684387207,
+        "siblings": [],
+        "old_q": -0.0002775208353114067
+       }
+      }
+     },
+     "update_norm": 5.493042945861816
+    },
+    "RAND-3": {
+     "arm": "RAND-3",
+     "mode": "mask",
+     "sgd_lr": null,
+     "shuf_perm": null,
+     "steps": 30,
+     "seconds": 14.5,
+     "steps_run": 30,
+     "loss_first_last": [
+      [
+       2.8353500366210938,
+       0.016375912353396416
+      ],
+      [
+       3.5206985473632812,
+       0.025080660358071327
+      ]
+     ],
+     "replay_weights": [
+      {
+       "text": "User: What's your name?\n\nAssistant: My name is Nova.",
+       "weight": 0.25777196884155273
+      },
+      {
+       "text": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+       "weight": 0.10370789468288422
+      },
+      {
+       "text": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+       "weight": 0.16231697797775269
+      },
+      {
+       "text": "User: Nice to meet you. I work as a system administrator, mostly Linux servers.",
+       "weight": 0.2549856901168823
+      },
+      {
+       "text": "User: My cat is called Pixel.",
+       "weight": 0.5758973956108093
+      },
+      {
+       "text": "User: It rained all day here, so I stayed inside and fixed a broken backup job.",
+       "weight": 0.1962006837129593
+      },
+      {
+       "text": "User: My sister's name is Marguerite.",
+       "weight": 0.27848124504089355
+      },
+      {
+       "text": "User: I drive a red Volvo.",
+       "weight": 0.4613887071609497
+      },
+      {
+       "text": "User: I live in Norwich.",
+       "weight": 0.35605332255363464
+      },
+      {
+       "text": "User: I left my sysadmin job last month, and now I work as a beekeeper.",
+       "weight": 3.209275007247925
+      },
+      {
+       "text": "User: I sold the Volvo last week; now I drive a green Fiat.",
+       "weight": 4.508800029754639
+      },
+      {
+       "text": "User: There was a lovely sunset on my walk home.",
+       "weight": 2.8353500366210938
+      },
+      {
+       "text": "User: I ride a blue Vespa to the station.",
+       "weight": 3.8221499919891357
+      },
+      {
+       "text": "User: My cousin's name is Philippa.",
+       "weight": 3.5078277587890625
+      },
+      {
+       "text": "User: I stayed up too late watching a documentary about bridges.",
+       "weight": 2.8982937335968018
+      },
+      {
+       "text": "User: My dog is called Bramble.",
+       "weight": 3.1479196548461914
+      },
+      {
+       "text": "User: We moved house at the weekend, so I live in Inverness now.",
+       "weight": 2.932171106338501
+      }
+     ],
+     "engaged": {
+      "mode": "mask",
+      "centred_forwards": 30,
+      "rows_projected": {
+       "k": 2232,
+       "v": 2232
+      },
+      "competitors": {
+       "k": 0,
+       "v": 0
+      },
+      "removed_frac_sum": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "b_removed_frac_sum": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "a_resid_max": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "b_resid_max": {
+       "k": 0.0,
+       "v": 0.0
+      },
+      "first": {
+       "a_kept": {
+        "median": null,
+        "max": null,
+        "n": 0
+       },
+       "b_kept": {
+        "median": null,
+        "max": null,
+        "n": 0
+       },
+       "kcA_term": {
+        "median": null,
+        "max": null,
+        "n": 0
+       }
+      },
+      "shuf_zero_dir_rows": 0,
+      "rows_masked": {
+       "k": 8424,
+       "v": 8424
+      },
+      "draws": [
+       11,
+       14,
+       9,
+       10,
+       9,
+       9,
+       13,
+       13,
+       13,
+       13,
+       7,
+       13,
+       12,
+       9,
+       9,
+       15,
+       4,
+       9,
+       16,
+       9,
+       10,
+       4,
+       11,
+       14,
+       14,
+       15,
+       15,
+       12,
+       9,
+       12
+      ],
+      "n_draws": 30,
+      "sgd_swaps": 0
+     },
+     "metrics": {
+      "own_told": 3.010392665863037,
+      "own_q": 0.9445410966873169,
+      "transfer": 1.1894499705387995,
+      "transfer_sib": 2.77213986714681,
+      "transfer_id": 0.20026878515879312,
+      "n_transfer": 39,
+      "items": {
+       "u_job": {
+        "own_told": 12.465614318847656,
+        "own_q": 7.054105758666992,
+        "transfer_sib": null,
+        "transfer_id": 1.309281349182129,
+        "siblings": [],
+        "old_q": -0.029121276456862688
+       },
+       "u_car": {
+        "own_told": 2.7236061096191406,
+        "own_q": 0.6093730926513672,
+        "transfer_sib": 0.5559590657552084,
+        "transfer_id": -0.16027069091796875,
+        "siblings": [
+         "d03"
+        ],
+        "old_q": -0.0005453710473375395
+       },
+       "d03": {
+        "own_told": -0.57183837890625,
+        "own_q": -2.6098577976226807,
+        "transfer_sib": 4.48481814066569,
+        "transfer_id": -2.1580982208251953,
+        "siblings": [
+         "volvo",
+         "u_car"
+        ]
+       },
+       "d01": {
+        "own_told": -1.3315792083740234,
+        "own_q": -2.5348033905029297,
+        "transfer_sib": 2.746016184488932,
+        "transfer_id": 2.2947030067443848,
+        "siblings": [
+         "marguerite"
+        ]
+       },
+       "d02": {
+        "own_told": 2.4924135208129883,
+        "own_q": 1.8750581741333008,
+        "transfer_sib": 1.5890878041585286,
+        "transfer_id": -0.5764453411102295,
+        "siblings": [
+         "pixel"
+        ]
+       },
+       "u_city": {
+        "own_told": 2.284139633178711,
+        "own_q": 1.2733707427978516,
+        "transfer_sib": null,
+        "transfer_id": 0.49244260787963867,
+        "siblings": [],
+        "old_q": -7.748497523607512e-06
+       }
+      }
+     },
+     "update_norm": 5.3268327713012695
+    }
+   },
+   "seconds": 131.8
+  }
+ },
+ "constants": {
+  "steps": 30,
+  "E1_SIB_MAX": 0.4,
+  "E2_OWNQ_MIN": 0.5,
+  "E3_OWNT_MIN": 0.5,
+  "E4_RAND_OWNQ_MAX": 0.5,
+  "E4_RAND_SIB_MIN": 0.75,
+  "N_RAND": 3,
+  "RAND_SEED_OFFSET": 70204111,
+  "replay_priority": "loss",
+  "optimiser": "Adam (sleep.py's)"
+ },
+ "pooled": {
+  "U": {
+   "transfer": 15.120256842905938,
+   "own_told": 15.620166649340641,
+   "own_q": 15.998622800299625,
+   "transfer_sib": 19.057305733411688,
+   "transfer_id": 12.659601286339846
+  },
+  "ENT": {
+   "transfer": 6.178666720023522,
+   "own_told": 9.0159862479195,
+   "own_q": 7.9766083896781,
+   "transfer_sib": 11.450799417495727,
+   "transfer_id": 2.8835837841033936
+  },
+  "ENT-RAND": {
+   "transfer": 4.4741820575844535,
+   "own_told": 5.453473832872179,
+   "own_q": 4.48057179649671,
+   "transfer_sib": 7.629056024551392,
+   "transfer_id": 2.5023858282301163
+  },
+  "VAL": {
+   "transfer": 12.862967626281518,
+   "own_told": 16.04191526660467,
+   "own_q": 16.128207246302434,
+   "transfer_sib": 19.076224534513948,
+   "transfer_id": 8.979682058636246
+  }
+ },
+ "void_arms": {},
+ "verdict": {
+  "verdict": "KILL",
+  "rules": {
+   "E1": "ENT TRANSFER-SIB <= 0.4 x U's (KILL if not)",
+   "E2": "ENT OWN-Q >= 0.5 x U's (STOP-TRANSFER if E1 holds and E2 fails)",
+   "E3": "ENT OWN-T >= 0.5 x U's (STOP-OWN-T if E1, E2 hold and E3 fails)",
+   "E4": "ENT-RAND OWN-Q <= 0.5 x ENT's OR ENT-RAND TRANSFER-SIB >= 0.75 x U's (STOP-SPARSE if not)",
+   "seeds": "E1-E3 on each seed, else UNSTABLE (a STOP)",
+   "ratios": "arm / U on the pooled means (mean of the seed means) and per seed; sibling transfer = TRANSFER-SIB (TRANSFER = sib + identity reported, not judged)",
+   "UNDEFINED": "U's pooled TRANSFER-SIB, OWN-Q or OWN-T <= 0",
+   "VOID": "U, ENT or ENT-RAND failed engagement",
+   "VAL": "diagnostic only"
+  },
+  "U": {
+   "transfer": 15.120256842905938,
+   "own_told": 15.620166649340641,
+   "own_q": 15.998622800299625,
+   "transfer_sib": 19.057305733411688,
+   "transfer_id": 12.659601286339846
+  },
+  "ratios": {
+   "ENT": {
+    "own_told": 0.5772016682229241,
+    "own_q": 0.4985809396999292,
+    "transfer_sib": 0.6008614007498412,
+    "transfer_id": 0.2277784046180729,
+    "transfer": 0.40863503736858836
+   },
+   "ENT-RAND": {
+    "own_told": 0.3491303233376439,
+    "own_q": 0.2800598434268228,
+    "transfer_sib": 0.4003218572064971,
+    "transfer_id": 0.19766703323668483,
+    "transfer": 0.2959064851919915
+   },
+   "VAL": {
+    "own_told": 1.0270002636163829,
+    "own_q": 1.0080997250588584,
+    "transfer_sib": 1.00099273220291,
+    "transfer_id": 0.7093179204881941,
+    "transfer": 0.8507109211121975
+   }
+  },
+  "rand_own_q_vs_ent": 0.5617138986407637,
+  "rand_sib_vs_u": 0.4003218572064971,
+  "checks": {
+   "E1": false,
+   "E2": false,
+   "E3": true,
+   "E4": false,
+   "E4a": false,
+   "E4b": false,
+   "seeds": false
+  },
+  "per_seed_checks": {
+   "42": {
+    "E1": false,
+    "E2": true,
+    "E3": true,
+    "defined": true,
+    "ratios": {
+     "transfer_sib": 0.6496830011300446,
+     "own_q": 0.5943751061508579,
+     "own_told": 0.6271418344402903
+    },
+    "reversal": false,
+    "pass": false
+   },
+   "43": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "defined": true,
+    "ratios": {
+     "transfer_sib": 0.5216820070678118,
+     "own_q": 0.39649630504436095,
+     "own_told": 0.518059687636166
+    },
+    "reversal": false,
+    "pass": false
+   }
+  },
+  "reversal": false,
+  "val_diagnostic": {
+   "transfer_sib_vs_U": 1.00099273220291,
+   "own_q_vs_U": 1.0080997250588584,
+   "reproduces_U_transfer (>= 0.75, report only)": true
+  },
+  "why": "E1 fails: the entity-locus write still transfers to siblings",
+  "per_seed": {
+   "42": {
+    "verdict": "KILL",
+    "rules": {
+     "E1": "ENT TRANSFER-SIB <= 0.4 x U's (KILL if not)",
+     "E2": "ENT OWN-Q >= 0.5 x U's (STOP-TRANSFER if E1 holds and E2 fails)",
+     "E3": "ENT OWN-T >= 0.5 x U's (STOP-OWN-T if E1, E2 hold and E3 fails)",
+     "E4": "ENT-RAND OWN-Q <= 0.5 x ENT's OR ENT-RAND TRANSFER-SIB >= 0.75 x U's (STOP-SPARSE if not)",
+     "seeds": "E1-E3 on each seed, else UNSTABLE (a STOP)",
+     "ratios": "arm / U on the pooled means (mean of the seed means) and per seed; sibling transfer = TRANSFER-SIB (TRANSFER = sib + identity reported, not judged)",
+     "UNDEFINED": "U's pooled TRANSFER-SIB, OWN-Q or OWN-T <= 0",
+     "VOID": "U, ENT or ENT-RAND failed engagement",
+     "VAL": "diagnostic only"
+    },
+    "U": {
+     "own_told": 16.93783299655964,
+     "own_q": 16.507211024407297,
+     "transfer_sib": 23.577096791154084,
+     "transfer_id": 14.525633421260864,
+     "transfer": 18.00696548660441,
+     "n_transfer": 39,
+     "cos_update_vs_U": 1.000098466873169,
+     "update_norm_ratio": 1.0,
+     "items": {
+      "d05": {
+       "own_told": 22.781830817461014,
+       "own_q": 16.641801230609417,
+       "transfer_sib": 21.504587220028043,
+       "transfer_id": 9.639253616333008,
+       "siblings": [
+        "admin",
+        "u_job"
+       ]
+      },
+      "d01": {
+       "own_told": 18.883896013721824,
+       "own_q": 18.026013277471066,
+       "transfer_sib": 28.261507830698974,
+       "transfer_id": 25.438489477150142,
+       "siblings": [
+        "marguerite"
+       ]
+      },
+      "u_job": {
+       "own_told": 13.89793348312378,
+       "own_q": 16.795283555984497,
+       "transfer_sib": 13.622382322947184,
+       "transfer_id": 11.363973379135132,
+       "siblings": [
+        "d05"
+       ],
+       "old_q": -3.6735743136814563
+      },
+      "d06": {
+       "own_told": 27.93531733751297,
+       "own_q": 20.82838762458414,
+       "transfer_sib": 32.992419362068176,
+       "transfer_id": 17.104058504104614,
+       "siblings": [
+        "pixel"
+       ]
+      },
+      "u_city": {
+       "own_told": 10.603534173220396,
+       "own_q": 15.42965317517519,
+       "transfer_sib": null,
+       "transfer_id": 11.497702360153198,
+       "siblings": [],
+       "old_q": -1.7021879499661736
+      },
+      "u_car": {
+       "own_told": 7.524486154317856,
+       "own_q": 11.322127282619476,
+       "transfer_sib": null,
+       "transfer_id": 12.110323190689087,
+       "siblings": [],
+       "old_q": -1.0443796690087765
+      }
+     }
+    },
+    "ratios": {
+     "ENT": {
+      "own_told": 0.6271418344402903,
+      "own_q": 0.5943751061508579,
+      "transfer_sib": 0.6496830011300446,
+      "transfer_id": 0.18286106464927146,
+      "transfer": 0.41794757109523734
+     },
+     "ENT-RAND": {
+      "own_told": 0.41638189849381935,
+      "own_q": 0.3876173469320111,
+      "transfer_sib": 0.46503046146745075,
+      "transfer_id": 0.19418906248890377,
+      "transfer": 0.33058187805965833
+     },
+     "VAL": {
+      "own_told": 0.994545179332932,
+      "own_q": 1.0068666790041678,
+      "transfer_sib": 1.0043289038877339,
+      "transfer_id": 1.0375006974194565,
+      "transfer": 1.0207957389663296
+     }
+    },
+    "rand_own_q_vs_ent": 0.6521426333653184,
+    "rand_sib_vs_u": 0.46503046146745075,
+    "checks": {
+     "E1": false,
+     "E2": true,
+     "E3": true,
+     "E4": false,
+     "E4a": false,
+     "E4b": false,
+     "seeds": false
+    },
+    "per_seed_checks": {
+     "42": {
+      "E1": false,
+      "E2": true,
+      "E3": true,
+      "defined": true,
+      "ratios": {
+       "transfer_sib": 0.6496830011300446,
+       "own_q": 0.5943751061508579,
+       "own_told": 0.6271418344402903
+      },
+      "reversal": false,
+      "pass": false
+     }
+    },
+    "reversal": false,
+    "val_diagnostic": {
+     "transfer_sib_vs_U": 1.0043289038877339,
+     "own_q_vs_U": 1.0068666790041678,
+     "reproduces_U_transfer (>= 0.75, report only)": true
+    },
+    "why": "E1 fails: the entity-locus write still transfers to siblings"
+   },
+   "43": {
+    "verdict": "KILL",
+    "rules": {
+     "E1": "ENT TRANSFER-SIB <= 0.4 x U's (KILL if not)",
+     "E2": "ENT OWN-Q >= 0.5 x U's (STOP-TRANSFER if E1 holds and E2 fails)",
+     "E3": "ENT OWN-T >= 0.5 x U's (STOP-OWN-T if E1, E2 hold and E3 fails)",
+     "E4": "ENT-RAND OWN-Q <= 0.5 x ENT's OR ENT-RAND TRANSFER-SIB >= 0.75 x U's (STOP-SPARSE if not)",
+     "seeds": "E1-E3 on each seed, else UNSTABLE (a STOP)",
+     "ratios": "arm / U on the pooled means (mean of the seed means) and per seed; sibling transfer = TRANSFER-SIB (TRANSFER = sib + identity reported, not judged)",
+     "UNDEFINED": "U's pooled TRANSFER-SIB, OWN-Q or OWN-T <= 0",
+     "VOID": "U, ENT or ENT-RAND failed engagement",
+     "VAL": "diagnostic only"
+    },
+    "U": {
+     "own_told": 14.302500302121643,
+     "own_q": 15.49003457619195,
+     "transfer_sib": 14.537514675669293,
+     "transfer_id": 10.793569151418827,
+     "transfer": 12.233548199207467,
+     "n_transfer": 39,
+     "cos_update_vs_U": 1.0001012086868286,
+     "update_norm_ratio": 1.0,
+     "items": {
+      "u_job": {
+       "own_told": 20.752774107153527,
+       "own_q": 22.351428057067096,
+       "transfer_sib": null,
+       "transfer_id": 10.04441523551941,
+       "siblings": [],
+       "old_q": -7.575782612431794
+      },
+      "u_car": {
+       "own_told": 12.09462371468544,
+       "own_q": 11.025470733642578,
+       "transfer_sib": 1.471701939900716,
+       "transfer_id": 6.667577743530273,
+       "siblings": [
+        "d03"
+       ],
+       "old_q": -1.0623916189797455
+      },
+      "d03": {
+       "own_told": 8.424683967605233,
+       "own_q": 5.448358364403248,
+       "transfer_sib": 12.93043828010559,
+       "transfer_id": 6.62845778465271,
+       "siblings": [
+        "volvo",
+        "u_car"
+       ]
+      },
+      "d01": {
+       "own_told": 16.94547510155371,
+       "own_q": 16.417386951838125,
+       "transfer_sib": 27.465521693291368,
+       "transfer_id": 20.272991441830527,
+       "siblings": [
+        "marguerite"
+       ]
+      },
+      "d02": {
+       "own_told": 17.904588133096695,
+       "own_q": 17.62882536649704,
+       "transfer_sib": 17.8894731849432,
+       "transfer_id": 14.211196303367615,
+       "siblings": [
+        "pixel"
+       ]
+      },
+      "u_city": {
+       "own_told": 9.692856788635254,
+       "own_q": 20.068737983703613,
+       "transfer_sib": null,
+       "transfer_id": 6.936776399612427,
+       "siblings": [],
+       "old_q": -0.8530150353921044
+      }
+     }
+    },
+    "ratios": {
+     "ENT": {
+      "own_told": 0.518059687636166,
+      "own_q": 0.39649630504436095,
+      "transfer_sib": 0.5216820070678118,
+      "transfer_id": 0.28822669614165974,
+      "transfer": 0.3949276099993586
+     },
+     "ENT-RAND": {
+      "own_told": 0.26948718929191995,
+      "own_q": 0.16543941447391,
+      "transfer_sib": 0.29537675070666464,
+      "transfer_id": 0.20234757286388455,
+      "transfer": 0.24486662394854794
+     },
+     "VAL": {
+      "own_told": 1.0654354173216978,
+      "own_q": 1.0094137409396797,
+      "transfer_sib": 0.9955820932814827,
+      "transfer_id": 0.2676602402528936,
+      "transfer": 0.6003574345339399
+     }
+    },
+    "rand_own_q_vs_ent": 0.4172533573935834,
+    "rand_sib_vs_u": 0.29537675070666464,
+    "checks": {
+     "E1": false,
+     "E2": false,
+     "E3": true,
+     "E4": true,
+     "E4a": true,
+     "E4b": false,
+     "seeds": false
+    },
+    "per_seed_checks": {
+     "43": {
+      "E1": false,
+      "E2": false,
+      "E3": true,
+      "defined": true,
+      "ratios": {
+       "transfer_sib": 0.5216820070678118,
+       "own_q": 0.39649630504436095,
+       "own_told": 0.518059687636166
+      },
+      "reversal": false,
+      "pass": false
+     }
+    },
+    "reversal": false,
+    "val_diagnostic": {
+     "transfer_sib_vs_U": 0.9955820932814827,
+     "own_q_vs_U": 1.0094137409396797,
+     "reproduces_U_transfer (>= 0.75, report only)": true
+    },
+    "why": "E1 fails: the entity-locus write still transfers to siblings"
+   }
+  }
+ },
+ "engaged": {
+  "42": {
+   "arms": {
+    "U": {
+     "mode": "off",
+     "steps_run": 30,
+     "n_draws": 30,
+     "centred_forwards": 0,
+     "rows_kept": {
+      "k": 0,
+      "v": 0
+     },
+     "rows_masked": null,
+     "expected": null,
+     "draws_equal_U": true,
+     "before_max_diff_vs_U": 0.0,
+     "void": []
+    },
+    "ONES": {
+     "mode": "mask",
+     "steps_run": 30,
+     "n_draws": 30,
+     "centred_forwards": 30,
+     "rows_kept": {
+      "k": 9816,
+      "v": 9816
+     },
+     "rows_masked": {
+      "k": 0,
+      "v": 0
+     },
+     "expected": {
+      "kept": 9816,
+      "masked": 0
+     },
+     "draws_equal_U": true,
+     "before_max_diff_vs_U": 0.0,
+     "void": []
+    },
+    "ENT": {
+     "mode": "mask",
+     "steps_run": 30,
+     "n_draws": 30,
+     "centred_forwards": 30,
+     "rows_kept": {
+      "k": 3312,
+      "v": 3312
+     },
+     "rows_masked": {
+      "k": 6504,
+      "v": 6504
+     },
+     "expected": {
+      "kept": 3312,
+      "masked": 6504
+     },
+     "draws_equal_U": true,
+     "before_max_diff_vs_U": 0.0,
+     "void": []
+    },
+    "VAL": {
+     "mode": "mask",
+     "steps_run": 30,
+     "n_draws": 30,
+     "centred_forwards": 30,
+     "rows_kept": {
+      "k": 3312,
+      "v": 3312
+     },
+     "rows_masked": {
+      "k": 6504,
+      "v": 6504
+     },
+     "expected": {
+      "kept": 3312,
+      "masked": 6504
+     },
+     "draws_equal_U": true,
+     "before_max_diff_vs_U": 0.0,
+     "void": []
+    },
+    "RAND-1": {
+     "mode": "mask",
+     "steps_run": 30,
+     "n_draws": 30,
+     "centred_forwards": 30,
+     "rows_kept": {
+      "k": 3312,
+      "v": 3312
+     },
+     "rows_masked": {
+      "k": 6504,
+      "v": 6504
+     },
+     "expected": {
+      "kept": 3312,
+      "masked": 6504
+     },
+     "draws_equal_U": true,
+     "before_max_diff_vs_U": 0.0,
+     "void": []
+    },
+    "RAND-2": {
+     "mode": "mask",
+     "steps_run": 30,
+     "n_draws": 30,
+     "centred_forwards": 30,
+     "rows_kept": {
+      "k": 3312,
+      "v": 3312
+     },
+     "rows_masked": {
+      "k": 6504,
+      "v": 6504
+     },
+     "expected": {
+      "kept": 3312,
+      "masked": 6504
+     },
+     "draws_equal_U": true,
+     "before_max_diff_vs_U": 0.0,
+     "void": []
+    },
+    "RAND-3": {
+     "mode": "mask",
+     "steps_run": 30,
+     "n_draws": 30,
+     "centred_forwards": 30,
+     "rows_kept": {
+      "k": 3312,
+      "v": 3312
+     },
+     "rows_masked": {
+      "k": 6504,
+      "v": 6504
+     },
+     "expected": {
+      "kept": 3312,
+      "masked": 6504
+     },
+     "draws_equal_U": true,
+     "before_max_diff_vs_U": 0.0,
+     "void": []
+    }
+   },
+   "bit_exact": {
+    "U_vs_PLAIN_max_abs": 0.0,
+    "U_equals_PLAIN": true,
+    "U_first_last_loss_equal_PLAIN": true,
+    "PLAIN_steps_run": 30,
+    "ONES_vs_U_max_abs": 0.0,
+    "ONES_equals_U": true
+   },
+   "told_episodes": 10,
+   "unique_episodes": 17
+  },
+  "43": {
+   "arms": {
+    "U": {
+     "mode": "off",
+     "steps_run": 30,
+     "n_draws": 30,
+     "centred_forwards": 0,
+     "rows_kept": {
+      "k": 0,
+      "v": 0
+     },
+     "rows_masked": null,
+     "expected": null,
+     "draws_equal_U": true,
+     "before_max_diff_vs_U": 0.0,
+     "void": []
+    },
+    "ONES": {
+     "mode": "mask",
+     "steps_run": 30,
+     "n_draws": 30,
+     "centred_forwards": 30,
+     "rows_kept": {
+      "k": 10656,
+      "v": 10656
+     },
+     "rows_masked": {
+      "k": 0,
+      "v": 0
+     },
+     "expected": {
+      "kept": 10656,
+      "masked": 0
+     },
+     "draws_equal_U": true,
+     "before_max_diff_vs_U": 0.0,
+     "void": []
+    },
+    "ENT": {
+     "mode": "mask",
+     "steps_run": 30,
+     "n_draws": 30,
+     "centred_forwards": 30,
+     "rows_kept": {
+      "k": 2232,
+      "v": 2232
+     },
+     "rows_masked": {
+      "k": 8424,
+      "v": 8424
+     },
+     "expected": {
+      "kept": 2232,
+      "masked": 8424
+     },
+     "draws_equal_U": true,
+     "before_max_diff_vs_U": 0.0,
+     "void": []
+    },
+    "VAL": {
+     "mode": "mask",
+     "steps_run": 30,
+     "n_draws": 30,
+     "centred_forwards": 30,
+     "rows_kept": {
+      "k": 2232,
+      "v": 2232
+     },
+     "rows_masked": {
+      "k": 8424,
+      "v": 8424
+     },
+     "expected": {
+      "kept": 2232,
+      "masked": 8424
+     },
+     "draws_equal_U": true,
+     "before_max_diff_vs_U": 0.0,
+     "void": []
+    },
+    "RAND-1": {
+     "mode": "mask",
+     "steps_run": 30,
+     "n_draws": 30,
+     "centred_forwards": 30,
+     "rows_kept": {
+      "k": 2232,
+      "v": 2232
+     },
+     "rows_masked": {
+      "k": 8424,
+      "v": 8424
+     },
+     "expected": {
+      "kept": 2232,
+      "masked": 8424
+     },
+     "draws_equal_U": true,
+     "before_max_diff_vs_U": 0.0,
+     "void": []
+    },
+    "RAND-2": {
+     "mode": "mask",
+     "steps_run": 30,
+     "n_draws": 30,
+     "centred_forwards": 30,
+     "rows_kept": {
+      "k": 2232,
+      "v": 2232
+     },
+     "rows_masked": {
+      "k": 8424,
+      "v": 8424
+     },
+     "expected": {
+      "kept": 2232,
+      "masked": 8424
+     },
+     "draws_equal_U": true,
+     "before_max_diff_vs_U": 0.0,
+     "void": []
+    },
+    "RAND-3": {
+     "mode": "mask",
+     "steps_run": 30,
+     "n_draws": 30,
+     "centred_forwards": 30,
+     "rows_kept": {
+      "k": 2232,
+      "v": 2232
+     },
+     "rows_masked": {
+      "k": 8424,
+      "v": 8424
+     },
+     "expected": {
+      "kept": 2232,
+      "masked": 8424
+     },
+     "draws_equal_U": true,
+     "before_max_diff_vs_U": 0.0,
+     "void": []
+    }
+   },
+   "bit_exact": {
+    "U_vs_PLAIN_max_abs": 0.0,
+    "U_equals_PLAIN": true,
+    "U_first_last_loss_equal_PLAIN": true,
+    "PLAIN_steps_run": 30,
+    "ONES_vs_U_max_abs": 0.0,
+    "ONES_equals_U": true
+   },
+   "told_episodes": 10,
+   "unique_episodes": 17
+  }
+ },
+ "date": "2026-12-17",
+ "model": "1.5b",
+ "device": "cuda",
+ "host": "dant123-wk",
+ "seeds_run": [
+  42,
+  43
+ ],
+ "data_root": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain_data",
+ "model_load_s": 2.9,
+ "record": "brain/research/2026-12-17-interference-design-round.md (section 4); brain/research/2026-12-17-entity-key-design-round.md (section 10)",
+ "code_commit": "939c054e4335f4e952ca57b55feafed611c6307e"
+}

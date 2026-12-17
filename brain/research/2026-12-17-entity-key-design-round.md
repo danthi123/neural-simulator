@@ -178,3 +178,23 @@ The 6 GPU-min of reads come first and most likely decide it.
   - s43: OWN 0.675, CAP 0.375, WIN 0.70, FALSE 0.0. A2 and A3 just miss.
   - The entity is distinct where it is spoken and is lost by the value token: the frame's receptance reads the state back as frame.
 - Lever count on the interference wall: 4 (replay priority, capacity, AEW, WRB), all stopped. The locus has moved, as section 4 named: the next method writes or keys the fact at the ENTITY token, the "ROME locus" of fact storage, in a brain-native form, not at the value token.
+
+## 11. ELW mini-night (entity-locus write): KILL (`brain/experiments/results/elw_s0/elw_s0.md`; harness 939c054e4)
+- 30 steps on pre_night2, Adam, loss priority, s42/s43. The engagement checks are bit-exact: U equals the plain night, and the all-ones mask equals U.
+- Pooled ratios to U:
+
+| arm | own told | own question | sibling transfer |
+|---|---|---|---|
+| ENT | 0.58 | 0.50 | 0.60 |
+| ENT-RAND | 0.35 | 0.28 | 0.40 |
+| VAL | about 1.0 | about 1.0 | about 1.0 |
+
+- E1 fails on both seeds: KILL.
+- **The decisive pattern:** sibling transfer is about equal to or larger than own gain in EVERY arm, whatever the locus:
+  - nats of sibling transfer per nat of own question gain: U 1.19, ENT 1.44, VAL 1.18, RAND 1.70
+  - in absolute terms, U raises the new value at the SIBLING's prefix by 19 nats against 16 at its own question
+- The value-row write (VAL) alone reproduces U exactly. Where the credit lands does not change what is learned: a frame-wide boost of the new value.
+- ENT does cut identity transfer, to 0.2x U (2.9 vs 12.7 nats). Sibling transfer it does not cut.
+- **Reading:** the 30-step, lr 5e-4 Adam write on a shared low-rank store learns "this frame predicts the newest value", whatever the key, locus, rank or projection. Lever count 5 (replay priority, capacity, AEW, WRB, ELW).
+  - This is the fast-cortical-learning regime that complementary learning systems theory says produces catastrophic interference.
+  - Per the lever rule, a research round comes before a 6th method.
