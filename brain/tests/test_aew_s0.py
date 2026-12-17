@@ -279,8 +279,9 @@ def test_mini_verdict_branches():
     U = _m(1.0, 2.0, 1.0)
     assert A.mini_verdict({"U": U, "CAB": _m(0.3, 1.6, 0.8), "SHUF": _m(0.9, 1.9, 1.0)})["verdict"] == "GO"
     v = A.mini_verdict({"U": U, "CAB": _m(0.9, 2.0, 1.0), "CAB-SGD": _m(0.2, 1.5, 0.75), "SHUF": _m(0.9, 2, 1),
-                        "SHUF-SGD": _m(0.8, 2, 1)})
+                        "SHUF-SGD": _m(0.8, 2, 1), "U-SGD": U})
     assert v["verdict"] == "GO" and v["s0b_optimiser"] == "sgd"
+    assert v["ratios"]["CAB-SGD"]["denominator"] == "U-SGD" and "vs_adam_U" in v["ratios"]["CAB-SGD"]
     assert A.mini_verdict({"U": U, "CAB": _m(0.3, 1.6, 0.8), "SHUF": _m(0.5, 1.9, 1.0)})["verdict"] == "KILL"
     assert A.mini_verdict({"U": U, "CAB": _m(0.3, 1.6, 0.5), "SHUF": _m(0.9, 2, 1)})["verdict"] == "STOP-capacity"
     assert A.mini_verdict({"U": U, "CAB": _m(0.6, 1.9, 1.0), "SHUF": _m(0.9, 2, 1)})["verdict"] == "STOP"
@@ -290,11 +291,79 @@ def test_mini_verdict_branches():
     assert A.mini_verdict({"CAB": _m(0.3, 1.6, 0.8)})["verdict"] == "INCOMPLETE"
 
 
+def test_mini_verdict_sgd_arms_are_judged_against_u_sgd():
+    U = _m(1.0, 2.0, 1.0)
+    # the SGD optimiser alone halves transfer: CAB-SGD at 0.35 x Adam U is only 0.7 x U-SGD (no cut), and SHUF-SGD at
+    # 0.5 x Adam U is 1.0 x U-SGD (no shrinkage). Against Adam U this would read GO-or-KILL from the optimiser alone.
+    m = {"U": U, "CAB": _m(0.9, 2.0, 1.0), "SHUF": _m(0.9, 2, 1), "U-SGD": _m(0.5, 2.0, 1.0),
+         "CAB-SGD": _m(0.35, 2.0, 1.0), "SHUF-SGD": _m(0.5, 2.0, 1.0)}
+    v = A.mini_verdict(m)
+    assert v["verdict"] == "STOP"
+    r = v["ratios"]["CAB-SGD"]
+    assert abs(r["transfer"] - 0.7) < 1e-9 and abs(r["vs_adam_U"]["transfer"] - 0.35) < 1e-9 and not r["M-1"]
+    # a real separation under SGD with the SGD shrinkage control intact -> GO
+    m2 = {**m, "CAB-SGD": _m(0.1, 1.8, 0.9)}
+    assert A.mini_verdict(m2)["verdict"] == "GO"
+    # no U-SGD -> the SGD pair is not judged (CAB alone decides)
+    v3 = A.mini_verdict({k: x for k, x in m2.items() if k != "U-SGD"})
+    assert v3["verdict"] == "STOP" and "CAB-SGD" not in v3["ratios"] and "U-SGD" in v3["notes"]["CAB-SGD"]
+    # an unmatched SGD pick -> the SGD pair is not judged
+    v4 = A.mini_verdict(m2, sgd_unmatched="off by 0.9")
+    assert v4["verdict"] == "STOP" and "CAB-SGD" not in v4["ratios"]
+    # U-SGD's own gain <= 0 -> not judged
+    assert "CAB-SGD" not in A.mini_verdict({**m2, "U-SGD": _m(0.5, -0.1, 1.0)})["ratios"]
+
+
+def test_mini_verdict_negative_transfer_is_not_a_cut():
+    U = _m(1.0, 2.0, 1.0)
+    v = A.mini_verdict({"U": U, "CAB": _m(-0.8, 1.9, 1.0), "SHUF": _m(0.9, 2, 1)})
+    assert v["verdict"] == "STOP" and v["ratios"]["CAB"]["negative_transfer"] and not v["ratios"]["CAB"]["M-1"]
+    v = A.mini_verdict({"U": U, "CAB": _m(-0.2, 1.9, 1.0), "SHUF": _m(0.9, 2, 1)})
+    assert v["verdict"] == "GO" and v["ratios"]["CAB"]["negative_transfer"]
+
+
+def test_mini_verdict_void_arm_is_void_not_stop():
+    U = _m(1.0, 2.0, 1.0)
+    m = {"U": U, "CAB": _m(1.0, 2.0, 1.0), "SHUF": _m(1.0, 2, 1)}   # a dead hook reads like U: would be STOP
+    v = A.mini_verdict(m, void={"CAB": ["centred_forwards 0 != replay draws 30"]})
+    assert v["verdict"] == "VOID" and "CAB" in v["void_arms"]
+    assert A.mini_verdict(m, void={"CA": ["x"]})["verdict"] == "STOP"   # CA is diagnostic, not a verdict arm
+    assert A.mini_verdict(m, void={"CAB": []})["verdict"] == "STOP"
+
+
+def _eng(mode, n=30, cf=None, rk=100, rv=100, ak=1e-7, bk=1e-7, fk=0.3, fv=0.2):
+    first = None if mode == "off" else {"a_kept": {"median": ak}, "b_kept": {"median": bk}}
+    return {"steps_run": n, "n_draws": n, "centred_forwards": (0 if mode == "off" else n) if cf is None else cf,
+            "rows_projected": {"k": rk, "v": rv}, "first": first,
+            "removed_frac_sum": {"k": fk * rk, "v": fv * rv}}
+
+
+def test_engagement_void():
+    assert A.engagement_void(_eng("off"), "off", 30) == []
+    assert A.engagement_void(_eng("off", n=0), "off", 30)
+    assert A.engagement_void(_eng("cab"), "cab", 30) == []
+    assert A.engagement_void(_eng("cab", cf=0), "cab", 30)                 # hook never matched a replay forward
+    assert A.engagement_void(_eng("cab", rv=0), "cab", 30)                 # no v-path row projected
+    assert A.engagement_void(_eng("cab", ak=1.0), "cab", 30)               # projection did not zero the competitor
+    assert A.engagement_void(_eng("cab", bk=1.0), "cab", 30)
+    assert A.engagement_void(_eng("ca", bk=1.0), "ca", 30) == []           # CA keeps B plain by design
+    assert A.engagement_void(_eng("cab", n=29), "cab", 30)
+    ref = _eng("cab")
+    sh = _eng("shuf", ak=1.0, bk=1.0)                                      # SHUF does not zero the competitor
+    assert A.engagement_void(sh, "shuf", 30, ref) == []
+    assert A.engagement_void(_eng("shuf", fk=0.1), "shuf", 30, ref)        # removed norm far from CAB's
+    assert A.engagement_void(sh, "shuf", 30, None)
+
+
 def test_pick_sgd_lr():
     pk = A.pick_sgd_lr(1.0, {0.1: 0.2, 0.3: 0.9, 1.0: 3.0, 3.0: float("nan")})
     assert pk["lr"] == 0.3 and not pk["edge"]
     assert A.pick_sgd_lr(1.0, {0.1: -1.0, 0.3: None})["lr"] is None
     assert A.pick_sgd_lr(1.0, {0.1: 0.5, 0.3: 0.1})["edge"]
+    assert pk["matched"] and A.sgd_unmatched_reason(pk) is None              # |log 0.9| < log(1/0.7)
+    far = A.pick_sgd_lr(1.0, {0.1: 0.2, 0.3: 0.3})
+    assert far["lr"] == 0.3 and far["edge"] and not far["matched"] and "edge" in A.sgd_unmatched_reason(far)
+    assert A.sgd_unmatched_reason({"lr": None, "why": "none"}) == "none"
 
 
 # ---------------------------------------------------------------- the world (derived, not hand-typed)
@@ -460,7 +529,8 @@ def test_end_to_end_all_stages_on_a_tiny_life(tmp_path, small, monkeypatch):
     monkeypatch.setattr(A, "MINI_STEPS", 3)
     # the random tiny cortex may give no positive own-told gain; force the grid pick so the SGD arms run (the pure
     # picker is test_pick_sgd_lr)
-    monkeypatch.setattr(A, "pick_sgd_lr", lambda own_u, grid: {"lr": 0.1, "grid": grid, "forced_by_test": True})
+    monkeypatch.setattr(A, "pick_sgd_lr", lambda own_u, grid: {"lr": 0.1, "grid": grid, "forced_by_test": True,
+                                                               "matched": True, "log_mismatch": 0.0, "edge": False})
     root = str(tmp_path / "brain_data")
     for loss in (False, True):
         _live_tiny(root, 43, loss)
@@ -468,7 +538,7 @@ def test_end_to_end_all_stages_on_a_tiny_life(tmp_path, small, monkeypatch):
     out, work = str(tmp_path / "out"), str(tmp_path / "work")
     bkw = json.dumps({k: v for k, v in KW.items() if k != "sleep_on_restart"})
     v = A.main(["--stage", "all", "--seeds", "43", "--data-root", root, "--work", work, "--out", out,
-                "--sgd-grid", "0.1,1.0", "--brain-kw", bkw, "--lw-json", "nope_{seed}.json"], cortex=SampStub(),
+                "--sgd-grid", "0.1,1.0", "--no-gate", "--brain-kw", bkw, "--lw-json", "nope_{seed}.json"], cortex=SampStub(),
                log=lambda *x: None)
     assert set(v) == {"cal", "a", "aprime"}
     assert {d: _tree_hash(os.path.join(root, d)) for d in os.listdir(root)} == hashes   # sources untouched
@@ -480,7 +550,7 @@ def test_end_to_end_all_stages_on_a_tiny_life(tmp_path, small, monkeypatch):
     assert any(p["kind"] == "update" and p["a_val"] is not None for p in geo["seeds"]["43"]["pairs"])
     ap = json.load(open(os.path.join(out, "aew_s0_aprime.json")))
     m = ap["seeds"]["43"]["metrics"]
-    assert {"U", "CA", "CAB", "CAB-SGD", "SHUF", "SHUF-SGD", "SHUF-1", "SHUF-SGD-3"} <= set(m)
+    assert {"U", "CA", "CAB", "U-SGD", "CAB-SGD", "SHUF", "SHUF-SGD", "SHUF-1", "SHUF-SGD-3"} <= set(m)
     assert all(m[k]["draws_equal_U"] for k in m if k not in ("SHUF", "SHUF-SGD"))
     assert all(m[k]["before_max_diff_vs_U"] == 0.0 for k in m if k not in ("SHUF", "SHUF-SGD"))   # fresh copies
     eng = ap["engaged"]["43"]
@@ -489,7 +559,33 @@ def test_end_to_end_all_stages_on_a_tiny_life(tmp_path, small, monkeypatch):
     assert eng["CAB"]["a_resid_max"]["k"] < 1e-4 and eng["CAB"]["b_resid_max"]["k"] < 1e-4
     assert eng["CA"]["a_resid_max"]["k"] < 1e-4 and eng["CA"]["first_forward"]["b_kept"]["median"] > 0.99
     assert eng["CAB"]["first_forward"]["b_kept"]["max"] < 1e-3 and eng["CA"]["first_forward"]["kcA_term"]["max"] > 0
+    assert eng["U-SGD"]["steps_run"] == 3 and eng["U-SGD"]["centred_forwards"] == 0 and eng["U-SGD"]["n_draws"] == 3
+    assert ap["void_arms"] == {}, ap["void_arms"]                           # every arm engaged on the tiny life
     assert ap["sgd_pick"]["grid"] and ap["verdict"]["verdict"] in ("GO", "KILL", "STOP", "STOP-capacity", "UNDEFINED")
     assert abs(m["U"]["cos_update_vs_U"] - 1.0) < 1e-6
     for f in ("aew_s0_cal.md", "aew_s0_a.md", "aew_s0_aprime.md"):
         assert "**Verdict:" in open(os.path.join(out, f)).read()
+
+
+def test_stage_all_stops_per_doc_after_cal_void_or_a_not_go(tmp_path, monkeypatch):
+    calls = []
+    cal = {"stage": "S0-cal", "seeds": {}, "verdict": {"verdict": "VOID", "rules": {}}, "engaged": {}}
+    monkeypatch.setattr(A, "run_cal", lambda *a, **k: dict(cal))
+    monkeypatch.setattr(A, "build_seed_bank", lambda *a, **k: calls.append("bank") or ({"stats": {}}, {}))
+    monkeypatch.setattr(A, "run_a", lambda *a, **k: calls.append("a") or
+                        {"stage": "S0a", "seeds": {}, "verdict": {"verdict": "STOP-a", "rules": {}}, "engaged": {}})
+    monkeypatch.setattr(A, "run_aprime", lambda *a, **k: calls.append("aprime") or
+                        {"stage": "S0a'", "seeds": {}, "verdict": {"verdict": "STOP", "rules": {}}, "engaged": {}})
+    root = str(tmp_path / "bd")
+    base = ["--seeds", "43", "--data-root", root, "--work", str(tmp_path / "w"), "--out", str(tmp_path / "o")]
+    v = A.main(["--stage", "all", *base], cortex=object(), log=lambda *x: None)
+    assert v["cal"] == "VOID" and v["a"].startswith("SKIPPED") and v["aprime"].startswith("SKIPPED") and calls == []
+    cal["verdict"] = {"verdict": "PASS", "rules": {}}
+    v = A.main(["--stage", "all", *base], cortex=object(), log=lambda *x: None)
+    assert v["a"] == "STOP-a" and v["aprime"].startswith("SKIPPED") and "aprime" not in calls
+    calls.clear()
+    v = A.main(["--stage", "all", "--no-gate", *base], cortex=object(), log=lambda *x: None)
+    assert v["aprime"] == "STOP" and "aprime" in calls
+    calls.clear()
+    v = A.main(["--stage", "aprime", *base], cortex=object(), log=lambda *x: None)   # a single stage is never gated
+    assert v == {"aprime": "STOP"}

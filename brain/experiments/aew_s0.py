@@ -54,17 +54,22 @@ descending a:
   CAB      CA + B credit z_c = z centred against the orthonormalised images {u_j A} (recomputed every forward): the
            sibling read x_s A A^T k^T g of CA is removed (the refuters' fix)
   CAB-SGD  CAB under plain SGD; lr from the fixed grid SGD_GRID: the lr whose pooled own told-prefix gain is nearest U's
-           (|log ratio|); the whole grid is recorded
+           (|log ratio|); the whole grid is recorded; not judged (unmatched) if that |log ratio| > log(1/0.7)
+  U-SGD    U under SGD at the picked lr: the SGD arms' denominator (the optimiser change is not read as credit)
   SHUF-n   CAB's structure with N_SHUF permutations of RANDOM non-competitor rows (other episodes, same layer and path,
            not a competitor of that row), norm-matched: the removed credit has exactly CAB's removed norm per row
            (x_c = x - |r_CAB| r_shuf / |r_shuf|; A and B paths); under Adam (SHUF) and under SGD at the chosen lr (SHUF-SGD)
 Reads after 30 steps, minus the same reads before (pre_night2): dlog p of each day-2 NEW value's first tokens at (1) its
 own told prefix (OWN-T), (2) its own question prefixes (OWN-Q), (3) its siblings' told and question prefixes plus the
-identity prefixes (TRANSFER). Pooled = mean of the seed means. Ratios are arm / U.
-  GO (to S0b) iff CAB or CAB-SGD has TRANSFER <= 0.4 U, OWN-T >= 0.7 U and OWN-Q >= 0.7 U, AND its SHUF (same
-     optimiser) TRANSFER > 0.75 U; a passing arm whose SHUF falls too = KILL (shrinkage, not separation)
+identity prefixes (TRANSFER). Pooled = mean of the seed means. Ratios are arm / its optimiser's plain arm (CAB,
+SHUF / U; CAB-SGD, SHUF-SGD / U-SGD; the SGD arms' ratios to Adam U reported beside).
+  GO (to S0b) iff CAB or CAB-SGD has |TRANSFER| <= 0.4 U (a reversal below -0.4 U is flagged, not a cut), OWN-T >= 0.7 U
+     and OWN-Q >= 0.7 U, AND its SHUF (same optimiser) TRANSFER > 0.75 U; a passing arm whose SHUF falls too = KILL
+     (shrinkage, not separation)
   STOP-capacity: TRANSFER <= 0.4 U but OWN-Q < 0.7 U (the shared component carries question transfer)
   STOP otherwise; UNDEFINED if U's TRANSFER, OWN-T or OWN-Q is <= 0 (no ratio is defined)
+  VOID if a verdict arm failed engagement (engagement_void: steps and replay draws = MINI_STEPS, centred forwards =
+     draws, rows projected on both paths, CA/CAB first-forward kept share ~0, SHUF removed fraction within 25% of CAB's)
   Engagement: rows projected, competitors found, steps run, the replay draws equal U's, the cosine of each arm's
   adapter update with U's, the top-competitor zeroing residual |q_1.x_c|/|x| (A path) and |p_1.z_c|/|z| (B path,
   p_1 = the unit image u_1 A) max over the night, the first forward's kept shares |q_1.x_c|/|q_1.x| and
@@ -76,7 +81,9 @@ Two seeds: a Step-0 gate, no generalisation claim. Nothing here changes a Brain 
         --out brain/experiments/results/aew_s0/
 GPU (1.5B fp16 cortex, fp32 plastic; budget, unmeasured): S0-cal 4 Brain opens + ~250 short no-grad forwards (~2-3
 min); S0a one open + one forward per replay text (~1 min); S0a' per seed 3 + len(SGD_GRID) + 2 N_SHUF = 16 mini-nights
-of 30 steps (~30-45 s each incl. the copy and open) -> ~20-25 min both seeds. From the worktree, after tools/mem_ok.sh:
+of 30 steps + U-SGD (~30-45 s each incl. the copy and open) -> ~20-25 min both seeds. --stage all stops per the doc
+after S0-cal VOID or S0a not GO (--no-gate forces the later stages). Run as a module (python -m ...), not as a file path.
+From the worktree, after tools/mem_ok.sh:
     bash /home/dant123/Projects/sim/tools/gpu_queue.sh add 'cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash /home/dant123/Projects/sim/tools/memcap.sh 20 -- /home/dant123/Projects/sim/.venv/bin/python -u -m brain.experiments.aew_s0 --stage all --seeds 42 43 --model 1.5b --device cuda --out brain/experiments/results/aew_s0/'
 """
 from __future__ import annotations
@@ -381,12 +388,28 @@ def geometry_verdict(per_seed: dict) -> dict:
             "verdict": "GO" if all(g.values()) else "STOP-a", "failed": [k for k, v in g.items() if not v]}
 
 
-def mini_verdict(m: dict) -> dict:
-    """m {arm: {"transfer", "own_told", "own_q"}} pooled; arms U, CAB, CAB-SGD, SHUF, SHUF-SGD (SHUF* = the mean over
-    permutations). GO / KILL / STOP-capacity / STOP / UNDEFINED / INCOMPLETE."""
-    rules = {"M-1": f"TRANSFER <= {TRANSFER_MAX} x U", "M-2": f"OWN-T >= {OWN_MIN} x U",
-             "M-3": f"OWN-Q >= {OWN_MIN} x U", "M-4": f"its SHUF TRANSFER > {SHUF_MIN} x U (else KILL)",
-             "M-5": "STOP-capacity if M-1 holds and M-3 fails"}
+VERDICT_ARMS = ("U", "CAB", "SHUF", "U-SGD", "CAB-SGD", "SHUF-SGD")
+
+
+def mini_verdict(m: dict, void: dict | None = None, sgd_unmatched: str | None = None) -> dict:
+    """m {arm: {"transfer", "own_told", "own_q"}} pooled; arms U, CAB, SHUF (Adam) and U-SGD, CAB-SGD, SHUF-SGD (SGD at
+    the picked lr; SHUF* = the mean over permutations). Each centred arm is judged against the uncentred arm of ITS
+    optimiser (CAB and SHUF vs U; CAB-SGD and SHUF-SGD vs U-SGD), so the optimiser change is not read as a credit effect;
+    the SGD arms' ratios to Adam U (the doc's literal denominator) are reported beside, report only.
+    void {arm: [reasons]}: any verdict arm VOID (a dead or mis-engaged instrument) -> VOID, never a STOP or KILL.
+    sgd_unmatched (a reason or None): the SGD pick missed U's own told-prefix gain -> the SGD pair is not judged.
+    GO / KILL / STOP-capacity / STOP / UNDEFINED / INCOMPLETE / VOID."""
+    rules = {"M-1": f"|TRANSFER| <= {TRANSFER_MAX} x U (a reversal below -{TRANSFER_MAX} x U is not a cut; flagged)",
+             "M-2": f"OWN-T >= {OWN_MIN} x U", "M-3": f"OWN-Q >= {OWN_MIN} x U",
+             "M-4": f"its SHUF TRANSFER > {SHUF_MIN} x U (else KILL)",
+             "M-5": "STOP-capacity if M-1 holds and M-3 fails",
+             "denominators": "CAB, SHUF vs U (Adam); CAB-SGD, SHUF-SGD vs U-SGD (SGD, same lr)",
+             "VOID": "any verdict arm failed its engagement check",
+             "SGD-match": f"the SGD pair is judged only if |log(own-T(CAB-SGD) / own-T(U))| <= log(1/{OWN_MIN})"}
+    bad = {k: v for k, v in (void or {}).items() if v and k in VERDICT_ARMS}
+    if bad:
+        return {"verdict": "VOID", "rules": rules, "void_arms": bad,
+                "why": f"arm(s) {sorted(bad)} failed engagement: the instrument, not centred credit, is in question"}
     u = m.get("U")
     keys = ("transfer", "own_told", "own_q")
     if u is None or any(u.get(k) is None for k in keys):
@@ -394,15 +417,33 @@ def mini_verdict(m: dict) -> dict:
     if any(not (u[k] > 0) for k in keys):
         return {"verdict": "UNDEFINED", "rules": rules, "U": u,
                 "why": "U's TRANSFER, OWN-T or OWN-Q <= 0: no ratio is defined (nothing to cut or keep)"}
-    ratios, passing = {}, []
-    for c, sh in (("CAB", "SHUF"), ("CAB-SGD", "SHUF-SGD")):
+    ratios, passing, notes = {}, [], {}
+    for c, sh, den in (("CAB", "SHUF", "U"), ("CAB-SGD", "SHUF-SGD", "U-SGD")):
         if c not in m or any(m[c].get(k) is None for k in keys):
             continue
-        r = {k: m[c][k] / u[k] for k in keys}
-        r["M-1"], r["M-2"], r["M-3"] = r["transfer"] <= TRANSFER_MAX, r["own_told"] >= OWN_MIN, r["own_q"] >= OWN_MIN
+        if den == "U-SGD":
+            if sgd_unmatched:
+                notes[c] = f"not judged: {sgd_unmatched}"
+                continue
+            d = m.get("U-SGD")
+            if d is None or any(d.get(k) is None for k in keys):
+                notes[c] = "not judged: U-SGD not read"
+                continue
+            if any(not (d[k] > 0) for k in keys):
+                notes[c] = "not judged: U-SGD's TRANSFER, OWN-T or OWN-Q <= 0 (no ratio is defined)"
+                continue
+        else:
+            d = u
+        r = {k: m[c][k] / d[k] for k in keys}
+        r["denominator"] = den
+        if den != "U":
+            r["vs_adam_U"] = {k: m[c][k] / u[k] for k in keys}   # the doc's literal denominator, report only
+        r["negative_transfer"] = r["transfer"] < 0
+        r["M-1"] = abs(r["transfer"]) <= TRANSFER_MAX
+        r["M-2"], r["M-3"] = r["own_told"] >= OWN_MIN, r["own_q"] >= OWN_MIN
         r["pass"] = r["M-1"] and r["M-2"] and r["M-3"]
         if sh in m and m[sh].get("transfer") is not None:
-            r["shuf_transfer_ratio"] = m[sh]["transfer"] / u["transfer"]
+            r["shuf_transfer_ratio"] = m[sh]["transfer"] / d["transfer"]
             r["M-4"] = r["shuf_transfer_ratio"] > SHUF_MIN
         else:
             r["M-4"] = None
@@ -410,19 +451,20 @@ def mini_verdict(m: dict) -> dict:
         if r["pass"]:
             passing.append(c)
     if not ratios:
-        return {"verdict": "INCOMPLETE", "rules": rules, "U": u, "why": "neither CAB nor CAB-SGD read"}
+        return {"verdict": "INCOMPLETE", "rules": rules, "U": u, "notes": notes,
+                "why": "neither CAB nor CAB-SGD judged"}
+    base = {"rules": rules, "U": u, "U-SGD": m.get("U-SGD"), "ratios": ratios, "notes": notes}
     if passing:
         if any(ratios[c]["M-4"] is None for c in passing):
-            return {"verdict": "INCOMPLETE", "rules": rules, "U": u, "ratios": ratios, "why": "SHUF not read"}
+            return {"verdict": "INCOMPLETE", **base, "why": "SHUF not read"}
         ok = [c for c in passing if ratios[c]["M-4"]]
         if ok:
-            return {"verdict": "GO", "rules": rules, "U": u, "ratios": ratios, "go_arms": ok,
-                    "s0b_optimiser": "adam" if "CAB" in ok else "sgd"}
-        return {"verdict": "KILL", "rules": rules, "U": u, "ratios": ratios, "why": "SHUF cuts transfer too: shrinkage"}
+            return {"verdict": "GO", **base, "go_arms": ok, "s0b_optimiser": "adam" if "CAB" in ok else "sgd"}
+        return {"verdict": "KILL", **base, "why": "SHUF cuts transfer too: shrinkage"}
     if any(r["M-1"] and not r["M-3"] for r in ratios.values()):
-        return {"verdict": "STOP-capacity", "rules": rules, "U": u, "ratios": ratios,
+        return {"verdict": "STOP-capacity", **base,
                 "why": "transfer falls only with the question-prefix gain: rank-8 capacity evidence"}
-    return {"verdict": "STOP", "rules": rules, "U": u, "ratios": ratios}
+    return {"verdict": "STOP", **base}
 
 
 # ================================================================ credit hook (instance-level, removed on exit)
@@ -821,8 +863,12 @@ def geometry_read(pipe, w, bank) -> dict:
         vr_n += 1
         pos = any(b > 0 for b in best)
         vr_pos += pos
-        vr[i] = {"episode": e, "row": t, "max_a": max(best) if best else None, "has_pos": pos}
-    return {"pairs": pairs, "value_rows": vr,
+        # report-only margin (A-3 is near-vacuous: the A_v input h = relu(.)^2 is nonnegative, so its cosines are >= 0,
+        # and a max over many rows is almost always > 0): the best episode's a above the median episode's best a
+        vr[i] = {"episode": e, "row": t, "max_a": max(best) if best else None, "has_pos": pos,
+                 "margin": max(best) - statistics.median(best) if best else None}
+    margins = [v["margin"] for v in vr.values() if v is not None and v["margin"] is not None]
+    return {"pairs": pairs, "value_rows": vr, "value_row_margin_median": _median(margins),
             "sibling": [p["a_val"] for p in pairs if p["kind"] == "sibling"],
             "update": [p["a_val"] for p in pairs if p["kind"] == "update"],
             "value_rows_n": vr_n, "value_rows_pos": vr_pos}
@@ -926,7 +972,67 @@ def pick_sgd_lr(own_u: float, grid: dict) -> dict:
         return {"lr": None, "why": "no grid lr with a positive finite own told-prefix gain", "grid": grid}
     lr = min(scored, key=scored.get)
     lrs = sorted(grid)
-    return {"lr": lr, "log_mismatch": scored[lr], "grid": grid, "edge": lr in (lrs[0], lrs[-1])}
+    tol = math.log(1 / OWN_MIN)
+    out = {"lr": lr, "log_mismatch": scored[lr], "grid": grid, "edge": lr in (lrs[0], lrs[-1]),
+           "match_tol": tol, "matched": scored[lr] <= tol}
+    if not out["matched"]:
+        out["why"] = (f"own told-prefix gain at lr {lr} is off U's by |log ratio| {scored[lr]:.3f} > log(1/{OWN_MIN})"
+                      + (" (grid edge: widen SGD_GRID)" if out["edge"] else ""))
+    return out
+
+
+def sgd_unmatched_reason(pick: dict) -> str | None:
+    """None if the SGD pair may be judged, else why not (no lr, or the pick misses U's own told-prefix gain)."""
+    if pick.get("lr") is None:
+        return pick.get("why", "no SGD lr picked")
+    if pick.get("matched") is False:
+        return pick.get("why", "SGD pick not matched")
+    return None
+
+
+SHUF_NORM_TOL = 0.25      # SHUF's mean removed fraction per row must be within 25% of its CAB's (a gross dead-arm check)
+KEPT_MAX = 0.01           # CA/CAB first forward: median kept share along the top competitor (exact: ~1e-7)
+
+
+def engagement_void(rec: dict, mode: str, steps: int, ref: dict | None = None) -> list:
+    """Reasons an arm's run is VOID (empty = engaged). rec = mini_night's "engaged" dict (+ steps_run); ref = the CAB
+    arm of the same optimiser for a SHUF arm. A dead hook (no replay forward matched, wrong grad mode, swap not engaged)
+    would run the plain night and read as a STOP or KILL on centred credit; this makes it VOID instead."""
+    why = []
+    n = rec.get("n_draws", 0)
+    if rec.get("steps_run") != steps:
+        why.append(f"steps_run {rec.get('steps_run')} != {steps}")
+    if n != steps:
+        why.append(f"replay draws logged {n} != steps {steps} (the hook did not see every replay forward)")
+    if mode == "off":
+        if rec.get("centred_forwards", 0):
+            why.append("a plain arm ran centred forwards")
+        return why
+    if rec.get("centred_forwards") != n or not n:
+        why.append(f"centred_forwards {rec.get('centred_forwards')} != replay draws {n}")
+    rp = rec.get("rows_projected", {})
+    for p in ("k", "v"):
+        if not rp.get(p):
+            why.append(f"no row projected on the {p} path")
+    first = rec.get("first") or {}
+    if mode in ("ca", "cab"):
+        ak = (first.get("a_kept") or {}).get("median")
+        if ak is None or ak > KEPT_MAX:
+            why.append(f"first-forward A kept share {ak} > {KEPT_MAX} (the projection did not zero the top competitor)")
+    if mode == "cab":
+        bk = (first.get("b_kept") or {}).get("median")
+        if bk is None or bk > KEPT_MAX:
+            why.append(f"first-forward B kept share {bk} > {KEPT_MAX}")
+    if mode == "shuf":
+        if ref is None:
+            why.append("no CAB reference for the SHUF norm check")
+        else:
+            for p in ("k", "v"):
+                mine = rec.get("removed_frac_sum", {}).get(p, 0.0) / max(rp.get(p, 0), 1)
+                cab = ref.get("removed_frac_sum", {}).get(p, 0.0) / max(ref.get("rows_projected", {}).get(p, 0), 1)
+                if not cab or abs(mine / cab - 1) > SHUF_NORM_TOL:
+                    why.append(f"{p} path: SHUF mean removed fraction {mine:.4g} vs CAB {cab:.4g} (tol {SHUF_NORM_TOL})")
+    return why
 
 
 # ================================================================ Brain glue (disk copies only)
@@ -1152,14 +1258,49 @@ def run_aprime(cortex, seeds, root, work, banks, sgd_grid=SGD_GRID, n_shuf=N_SHU
     own_u = statistics.fmean(recs[s]["U"]["metrics"]["own_told"] for s in seeds)
     grid = {lr: statistics.fmean(recs[s][f"CAB-SGD@{lr}"]["metrics"]["own_told"] for s in seeds) for lr in sgd_grid}
     pick = pick_sgd_lr(own_u, grid)
+    sgd_bad = sgd_unmatched_reason(pick)
     res["sgd_pick"] = pick
     if pick["lr"] is not None:
         for s in seeds:
-            w, bank = worlds[s], banks[s][0]
             recs[s]["CAB-SGD"] = recs[s][f"CAB-SGD@{pick['lr']}"]
+    if sgd_bad is None:
+        # U-SGD: the uncentred night under the same SGD lr, the SGD arms' denominator (optimiser not confounded)
+        for s in seeds:
+            w, bank = worlds[s], banks[s][0]
+            recs[s]["U-SGD"] = mini_night(cortex, s, root, work, w, bank, "U-SGD", "off", sgd_lr=pick["lr"], log=log,
+                                          bkw=bkw)
             for n in range(n_shuf):
                 recs[s][f"SHUF-SGD-{n + 1}"] = mini_night(cortex, s, root, work, w, bank, f"SHUF-SGD-{n + 1}", "shuf",
                                                           sgd_lr=pick["lr"], shuf_i=n, log=log, bkw=bkw)
+        pick["u_sgd_own_told_vs_adam_U"] = statistics.fmean(recs[s]["U-SGD"]["metrics"]["own_told"] for s in seeds) / \
+            own_u if own_u else None
+    else:
+        log(f"[aew a'] SGD pair not run or judged: {sgd_bad}")
+    # engagement: an arm whose hook did not engage is VOID (never read as a negative on centred credit)
+    void = {}
+    for s in seeds:
+        r = recs[s]
+        for arm, a in r.items():
+            ref = None
+            if a["mode"] == "shuf":
+                ref = (r.get("CAB-SGD") if a["sgd_lr"] is not None else r.get("CAB"))
+                ref = ref["engaged"] if ref is not None else None
+            why = engagement_void({**a["engaged"], "steps_run": a["steps_run"]}, a["mode"], MINI_STEPS, ref)
+            if a["engaged"]["draws"] != r["U"]["engaged"]["draws"]:
+                why.append("replay draws differ from U's")
+            if why:
+                void.setdefault(str(s), {})[arm] = why
+            void_if(bool(why), f"s{s} {arm}: {'; '.join(why)}")
+    res["void_arms"] = void
+
+    def vmap(s_list):
+        """arm-level void for the verdict: SHUF / SHUF-SGD void if any permutation is."""
+        out = {}
+        for s in s_list:
+            for arm, why in void.get(str(s), {}).items():
+                tag = "SHUF-SGD" if arm.startswith("SHUF-SGD-") else "SHUF" if arm.startswith("SHUF-") else arm
+                out.setdefault(tag, []).extend(f"s{s}: {x}" for x in why)
+        return out
     # per seed: metrics, cosine with U's update, sibling / own value-row change ratios, draws equal U
     per_seed = {}
     for s in seeds:
@@ -1175,6 +1316,10 @@ def run_aprime(cortex, seeds, root, work, banks, sgd_grid=SGD_GRID, n_shuf=N_SHU
             du, da = u["_delta"], a["_delta"]
             m["cos_update_vs_U"] = float(du @ da / (du.norm() * da.norm())) if du.norm() > 0 and da.norm() > 0 else None
             m["update_norm_ratio"] = float(da.norm() / du.norm()) if du.norm() > 0 else None
+            if "U-SGD" in r and a["sgd_lr"] is not None:   # the SGD arms against their own optimiser's plain night
+                ds = r["U-SGD"]["_delta"]
+                m["cos_update_vs_U_SGD"] = float(ds @ da / (ds.norm() * da.norm())) \
+                    if ds.norm() > 0 and da.norm() > 0 else None
             ch = (row_change(*a["_snaps"], bank, sib_rows), row_change(*a["_snaps"], bank, own_rows))
             m["sibling_row_change_ratio"] = ch[0] / ch_u[0] if ch[0] is not None and ch_u[0] else None
             m["own_row_change_ratio"] = ch[1] / ch_u[1] if ch[1] is not None and ch_u[1] else None
@@ -1189,20 +1334,18 @@ def run_aprime(cortex, seeds, root, work, banks, sgd_grid=SGD_GRID, n_shuf=N_SHU
                             for k in ("transfer", "own_told", "own_q", "transfer_sib", "transfer_id")}
                 out[tag]["n_perm"] = len(sh)
         per_seed[str(s)] = out
-        void_if(not all(m.get("draws_equal_U", True) for k, m in out.items() if k not in ("SHUF", "SHUF-SGD")),
-                f"s{s}: an arm's replay draws differ from U's")
         res["seeds"][str(s)] = {"arms": {k: _strip(v) for k, v in r.items() if not k.startswith("CAB-SGD@")
                                          or k == f"CAB-SGD@{pick['lr']}"},
                                 "grid_arms": {k: {kk: vv for kk, vv in _strip(v).items() if kk not in ("before", "after")}
                                               for k, v in r.items() if k.startswith("CAB-SGD@")},
                                 "metrics": out}
-    pooled = {arm: pool_metrics(per_seed, arm) for arm in ("U", "CA", "CAB", "CAB-SGD", "SHUF", "SHUF-SGD")}
+    pooled = {arm: pool_metrics(per_seed, arm) for arm in ("U", "CA", "CAB", "SHUF", "U-SGD", "CAB-SGD", "SHUF-SGD")}
     res["pooled"] = pooled
     undefined_if_empty("S0a' transfer reads", sum(per_seed[str(s)]["U"]["n_transfer"] for s in seeds),
                        "n/a", "transfer reads")
-    res["verdict"] = mini_verdict({k: v for k, v in pooled.items() if v is not None})
+    res["verdict"] = mini_verdict({k: v for k, v in pooled.items() if v is not None}, vmap(seeds), sgd_bad)
     res["verdict"]["per_seed"] = {str(s): mini_verdict({k: v for k, v in per_seed[str(s)].items()
-                                                        if k in ("U", "CAB", "CAB-SGD", "SHUF", "SHUF-SGD")})
+                                                        if k in VERDICT_ARMS}, vmap([s]), sgd_bad)
                                   for s in seeds}
     res["engaged"] = {str(s): {arm: {"steps_run": recs[s][arm]["steps_run"],
                                      "rows_projected": recs[s][arm]["engaged"]["rows_projected"],
@@ -1248,13 +1391,23 @@ def render_md(res: dict) -> str:
         L.append(f"pooled median sibling a {_fmt(v.get('pooled_median_sibling'))}, update a "
                  f"{_fmt(v.get('pooled_median_update'))}; share of value rows with a > 0 competitor {_fmt(v.get('share_pos'))}")
         L.append(f"\nchecks {v.get('checks')}; per seed {json.dumps(v.get('per_seed'))}\n")
+        L.append("Note: A-3 is near-vacuous for these rows (the A_v input h = relu(.)^2 is nonnegative, so its cosines are "
+                 ">= 0, and a best-of-many-rows cosine is almost always > 0); kept as the doc's rule, not changed post hoc. "
+                 "Report-only margin (best episode a minus the median episode's best a), median per seed: "
+                 + json.dumps({s: _r(sd.get("value_row_margin_median")) for s, sd in res["seeds"].items()}) + "\n")
         L += ["| seed | pair | kind | a | a_k | a_v |", "|---|---|---|---|---|---|"]
         for s, sd in res["seeds"].items():
             for p in sd["pairs"]:
                 L.append(f"| {s} | {p['a']} / {p['b']} | {p['kind']} | {_fmt(p.get('a_val'))} | {_fmt(p.get('a_k'))} | "
                          f"{_fmt(p.get('a_v'))} |")
     else:
-        L.append(f"SGD pick: {res.get('sgd_pick')}\n")
+        pk = res.get("sgd_pick") or {}
+        L.append(f"SGD pick: lr {pk.get('lr')}, |log mismatch| {_fmt(pk.get('log_mismatch'))} (tol {_fmt(pk.get('match_tol'))}), "
+                 f"edge {pk.get('edge')}, matched {pk.get('matched')}; U-SGD own-T / U own-T "
+                 f"{_fmt(pk.get('u_sgd_own_told_vs_adam_U'))}; grid {pk.get('grid')}"
+                 + (f"; CAVEAT: {pk['why']}" if pk.get("why") else "") + "\n")
+        L.append("SGD arms are judged against U-SGD (same lr); their ratios to Adam U are under ratios.*.vs_adam_U.\n")
+        L.append(f"VOID arms (engagement): {json.dumps(res.get('void_arms') or {})}\n")
         L += ["| seed | arm | OWN-T | OWN-Q | TRANSFER | sib | id | cos(dW, dW_U) | sib row chg / U | own row chg / U |",
               "|---" * 10 + "|"]
         for s, sd in res["seeds"].items():
@@ -1302,6 +1455,8 @@ def parse_args(argv=None):
     ap.add_argument("--cuda-precision", choices=("fp16", "fp32"), default="fp16")
     ap.add_argument("--sgd-grid", default=",".join(str(x) for x in SGD_GRID))
     ap.add_argument("--n-shuf", type=int, default=N_SHUF)
+    ap.add_argument("--no-gate", action="store_true",
+                    help="--stage all: run every stage even after S0-cal VOID or S0a not GO (the doc stops there)")
     ap.add_argument("--brain-kw", default=None, help="JSON dict of extra Brain(...) args for every copy (tests / smoke)")
     a = ap.parse_args(argv)
     a.seeds = [int(x) for s in a.seeds for x in str(s).split(",") if x.strip()]
@@ -1324,13 +1479,25 @@ def main(argv=None, cortex=None, log=print):
         from brain.cortex import Cortex, resolve_model
         cortex = Cortex(model_path=resolve_model(a.model), device=a.device, cuda_precision=a.cuda_precision)
     load_s = round(time.time() - t0, 1)
-    stages = STAGES if a.stage == "all" else (a.stage,)
+    stages = list(STAGES if a.stage == "all" else (a.stage,))
+    gate = a.stage == "all" and not a.no_gate
     out = {}
+
+    def stop(after: str, why: str):
+        """Doc stop rule under --stage all: skip the later stages (--no-gate runs them anyway)."""
+        skipped = [st for st in stages if STAGES.index(st) > STAGES.index(after)]
+        for st in skipped:
+            out[st] = f"SKIPPED ({why}, stopped per doc)"
+            stages.remove(st)
+        if skipped:
+            log(f"stopped per doc after {after}: {why}; skipped {skipped} (--no-gate forces them)")
     if "cal" in stages:
         res = _header(run_cal(cortex, a.seeds, root, work, a.lw_json, log, a.brain_kw), a, root, load_s)
         p = write_stage(res, a.out, "aew_s0_cal")
         out["cal"] = res["verdict"]["verdict"]
         log(f"S0-cal: {out['cal']} -> {p}.json")
+        if gate and out["cal"] == "VOID":
+            stop("cal", "S0-cal CAL-1 VOID")
     banks = {}
     if "a" in stages or "aprime" in stages:
         for s in a.seeds:
@@ -1340,6 +1507,8 @@ def main(argv=None, cortex=None, log=print):
         p = write_stage(res, a.out, "aew_s0_a")
         out["a"] = res["verdict"]["verdict"]
         log(f"S0a: {out['a']} -> {p}.json")
+        if gate and out["a"] != "GO":
+            stop("a", f"S0a {out['a']}")
     if "aprime" in stages:
         res = _header(run_aprime(cortex, a.seeds, root, work, banks, a.sgd_grid, a.n_shuf, log, a.brain_kw), a, root,
                       load_s)
