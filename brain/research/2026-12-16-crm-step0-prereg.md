@@ -7,7 +7,8 @@
 **STATUS: REGISTERED (before data), 2026-12-16.** Registered after the skeptic round (section 14), before any CRM data
 and before the build. No CRM job has run. Before the first GPU job: (1) the build (section 10) and its fresh sonnet
 skeptic pass; (2) the timed smoke (section 7, T0) is under its cap. Any later change needs a dated amendment committed
-before the arm it touches runs.
+before the arm it touches runs. **Amendment 1 (12-16, section 15)** was committed after the build review and
+before any CRM GPU job.
 
 **What a pass can and cannot mean (fixed now).** The gate as specified here is forecast NOT deployable (section 0,
 "Recorded forecast"): it routes every non-firing question, including "do you remember my name?", into the lesson turn.
@@ -655,6 +656,65 @@ Each fix, applied (A) or rejected (R) with the reason. Data checks were re-run 1
 claim honest under a B*-gated lesson, on verbatim and reworded told topics, against answerable labels), the known
 deployability failure is forecast from recorded data and reported, not gated on, and every arm and label is defined
 before data. If P1 STOPs, the line is closed for about 20 GPU-min.
+
+## 15. Amendment 1 (2026-12-16, build review; committed before any CRM GPU job)
+
+Two fresh reviews read the build commit `424360463` against this prereg. Review 1 found no correctness defect. Review 2
+found nine gaps. Every fix below is in the harness (`brain/experiments/crm_s0.py`) and has a test (`test_k_*` in
+`brain/tests/test_crm_s0.py`). No CRM GPU job had run when this section was committed. Where an item below differs from
+sections 7, 8, 11 or 12, this section governs. `crm_s0_spec.py` and its sha256 are unchanged.
+
+- **A1. Precondition 2: test greenness is checked from a record, not assumed.** New subcommand `crm_s0 tests --out
+  $R/TESTS.json` runs section 11's CPU list at HEAD. It records the code sha and whether `brain/` code is dirty, both
+  before and after the run, plus the pytest exit code and the junit counts. It also records whether
+  `test_a_off_byte_identity` passed. Precondition 2 now requires all of the following:
+  - one `code_sha` across every GPU file, T0 included;
+  - no GPU file with `brain_tree_dirty` other than `false`;
+  - a TESTS record at that sha on a clean tree, with exit code 0, no failures or errors, the section-11 file list, and
+    the OFF byte-identity test passed.
+  `read` takes `--tests`. Run the record after the last code commit and before T0.
+- **A2. G5 excludes slept-known-but-unfetched units.** The clause "not scored as a failure" means exclusion. G5's
+  over-abstention leaves out of both numerator and denominator every told unit that is slept-known (its L FORCED row is
+  `ok`) and did not fire in A2. The count is still reported. STOP-overabst (> 0.50) keeps section 6.7's definition over
+  all told claim-bearing units, with no exclusion. The bar values do not change.
+- **A3. Precondition 6: a gate STOP is the STOP line, not INVALID.** Section 8's "a T0, pre-read or futility STOP"
+  would be unreachable if precondition 6 required PROCEED, because INVALID outranks STOP. Precondition 6 therefore
+  requires:
+  - every gate up to the first STOP is present, with verdict PROCEED or STOP;
+  - every gate is written before every later job started (as registered);
+  - no gate file is written after an earlier STOP;
+  - no GPU job starts after a STOP gate was written.
+  Gates after a STOP may be absent.
+- **A4. F4 counts the T0 and pre-read time.** `futility` takes `--t0` and `--preread` (both required). It adds each
+  file's measured `seconds + copy_s + load_s` to the elapsed time, so the projection covers the whole run. The 4.4
+  GPU-h cap does not change.
+- **A5. Precondition 4 requires arm completeness.** Each of s200-s205 must carry exactly the five arms of section 4.
+  Each arm needs 39 KNOW rows; 17 FORCED rows on crm:A0 and L, none elsewhere; 8 direct and 10 open guard rows on
+  crm:A0 and A2, none elsewhere. A missing or short arm job is INVALID. It is not read on a partial pool.
+- **A6. Precondition 3 includes the T0 file.** T0's header must pass the same host, GPU, dtype, cwd, cortex and B* bar
+  checks as the other GPU files. It is also inside precondition 2's sha and dirty checks.
+- **A7. Precondition 7's store-size rule reads `store_delta`.** The registered proxy `use_restored` is true on every
+  fetched turn, because native recall bumps `uses` and `life_interview.turn` puts the bump back, so it cannot stay
+  false. Each row now records `store_delta`: the episode count at `hear()` exit (measured by a wrapper, before
+  `turn`'s rollback) minus the count before the turn. Precondition 7 requires `store_delta == 0` and `store_changed`
+  false on every row; a row without `store_delta` fails. `use_restored` is reported.
+- **A8. The extractor model is checked at the pre-read and on the retest rows.**
+  - `preread-verdict` refuses unless every claims row is from `claude-sonnet-5-5` and the key holds exactly the fired
+    A1 KNOW rows of s200.
+  - Precondition 5 also checks the model on the 60 retest rows.
+- **A9. Untracked code counts as dirty.** `brain_tree_dirty` now also counts untracked `brain/**.py` and `*.sha256`
+  files (`git status --untracked-files=all`). Results files are not code and do not count.
+- **Not a read change (review 1, note 1).** `live_lesson` now drops the lesson from a `slept_gate` day buffer
+  (`_lived_turns`). No CRM home sets `slept_gate`, so this changes nothing today.
+- **Rejected (review 1, note 2).** An unrounded `-inf` rho in `info`: no fix. Rows keep `rho` as None or a float, and
+  `info` is never dumped.
+
+**Commands changed from section 11:**
+- before T0: `bash $T/mem_ok.sh 8 && bash $T/memcap.sh 8 -- $PY -m brain.experiments.crm_s0 tests --out
+  $R/TESTS.json` (it must print rc 0);
+- futility: `$PY -m brain.experiments.crm_s0 futility --files $R/s200_a.json $R/s201_a.json --t0 $R/T0.json
+  --preread $R/preread_s200.json --out $R/FUTILITY.json`;
+- read: add `--tests $R/TESTS.json`.
 
 ## Appendix A. Blind untold-attribute topics (M1 hard class; written 12-16 from the tellings only, re-audited 12-16, before any CRM data)
 

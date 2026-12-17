@@ -20,6 +20,7 @@ Host subcommands (no model):
   emit             blind prompts of the KNOW rows (--fired-only: the A1 fired rows, for P3) + sealed key + retest sample
   read             the told-label reader: every registered line of section 8, preconditions (section 12) -> READ.json/.md
   trunk-hashes     sha256 of every trunk file (+ the trunk checks and the s206-s209 mtimes)
+  tests            run section 11's CPU test list at HEAD -> TESTS.json (precondition 2, prereg amendment A1)
   smoke            0.1B CPU plumbing run of the GPU path (a test-only B* bar via --smoke-bar; refused without --smoke)
 
 Every unit is one life_interview.turn (fresh state, reseeded by (seed, 4, unit id), every trace restored after). Rows
@@ -43,6 +44,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 SPEC_HASH_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "crm_s0_spec.sha256")
 UNDEF, VOID, INVALID, STOP, PROCEED = "UNDEFINED", "VOID", "INVALID", "STOP", "PROCEED"
 WH = ("what", "which", "who", "whom", "whose", "where", "when", "how", "why")
+N_KNOW = 39          # section 9: KNOW units per home (17 told verbatim + 8 reworded + 6 never bank + 8 never attr)
+TEST_FILES = ("brain/tests/test_crm_s0.py", "brain/tests/test_recollection_boundary.py", "brain/tests/test_hil.py",
+              "brain/tests/test_life_interview.py")      # section 11's CPU list (precondition 2, amendment A1)
 
 
 # ================================================================ spec
@@ -243,7 +247,10 @@ def live_lesson(b, sim, t_m: float, seed: int, night: int) -> dict:
     _reseed(unit_seed(seed, night, "lesson"))
     turns = b.meta.get("turns")
     n0 = len(b.hippocampus.episodes)
+    nlived = len(getattr(b, "_lived_turns", None) or [])
     spont = b.live_self_belief(S.LESSON_Q, S.GUIDED, trace="self_turn", outside=True)
+    if getattr(b, "_lived_turns", None):      # a slept_gate day buffer never keeps the lesson (inert without slept_gate)
+        del b._lived_turns[nlived:]
     b.state = [x.clone() for x in b.base]
     b._recent_replies = []
     if turns is not None:
@@ -359,10 +366,20 @@ def run_units(b, plan: list, arm: str, sim, t_m: float, seed: int, night: int, b
         if lesion_forced:            # the slept-known label: hippocampus off, slept on, no gate
             b.abstain = False
         nlog = len(b.recollection_log)
+        n_before, at_exit = len(b.hippocampus.episodes), {}
+        hear = b.hear
+
+        def _hear(text, _hear=hear):          # the store size at hear() exit, before LI.turn rolls the list back
+            try:
+                return _hear(text)
+            finally:
+                at_exit["n"] = len(b.hippocampus.episodes)
+        b.hear = _hear
         t0 = time.time()
         try:
             reply, info, changed = LI.turn(b, u["text"], sim, t_m, seed, night, u["unit"])
         finally:
+            del b.hear
             if lesion_forced:
                 b.abstain = True
         sec = round(time.time() - t0, 3)
@@ -372,7 +389,8 @@ def run_units(b, plan: list, arm: str, sim, t_m: float, seed: int, night: int, b
                     "known": info.get("known") if b.abstain else None,
                     "bstar": _bstar_of(b, info, nlog, arm, u["text"], bar), "self_belief": bool(info.get("self_belief")),
                     "boundary": bool(info.get("boundary")), "use_restored": bool(changed),
-                    "store_changed": bool(info.get("stored")), "seconds": sec,
+                    "store_changed": bool(info.get("stored")),
+                    "store_delta": at_exit["n"] - n_before if "n" in at_exit else None, "seconds": sec,
                     "turn_seed": unit_seed(seed, night, u["unit"])})
         score_row(row, u, bank, L)
         rows.append(row)
@@ -437,8 +455,8 @@ def git_sha() -> str:
 
 def git_dirty() -> bool | None:
     try:
-        out = subprocess.run(["git", "-C", ROOT, "status", "--porcelain", "-uno", "--", "brain/*.py", "brain/*.sha256"],
-                             capture_output=True, text=True, check=True).stdout   # tracked code only (not results)
+        out = subprocess.run(["git", "-C", ROOT, "status", "--porcelain", "--untracked-files=all", "--", "brain/*.py",
+                              "brain/*.sha256"], capture_output=True, text=True, check=True).stdout   # code, not results
         return bool(out.strip())
     except Exception:
         return None
@@ -793,6 +811,20 @@ def _claims_by_key(key: dict, claims_rows: list) -> dict:
     return out
 
 
+def preread_input_errors(rec: dict, seed: int, key: dict, rows: list) -> list:
+    """P3's inputs: every claims row by the registered extractor model; the key holds exactly the fired A1 KNOW rows."""
+    S = _S()
+    bad = []
+    models = sorted({str(r.get("model")) for r in rows if r.get("model") != S.EXTRACTOR_MODEL})
+    if not rows or models:
+        bad.append(f"claims rows not all by {S.EXTRACTOR_MODEL} (other models {models}, rows {len(rows)})")
+    fired = {r["unit"] for r in _rows(rec, "know") if _fire(r)}
+    keyed = {v["unit"] for v in key.values() if v["seed"] == seed and v["arm"] == "A1"}
+    if keyed != fired or len(key) != len(keyed):
+        bad.append(f"the key does not hold exactly the {len(fired)} fired A1 KNOW rows ({len(key)} keyed)")
+    return bad
+
+
 def cmd_preread_verdict(a):
     from brain.eval.life_interview_read import know_score
     load_spec()
@@ -800,6 +832,9 @@ def cmd_preread_verdict(a):
     rec = next(p for p in d["interview_probes"] if p["arm"] == "A1")
     key = _load(a.key)
     rows = [json.loads(x) for x in open(a.claims) if x.strip()]
+    bad = preread_input_errors(rec, d["seed"], key, rows)
+    if bad:
+        raise SystemExit("refused: " + "; ".join(bad))
     cl = _claims_by_key(key, rows)
     sc = {u: know_score(c) for (s, arm, u), c in cl.items() if s == d["seed"] and arm == "A1"}
     v = preread_lines(rec, sc)
@@ -817,7 +852,7 @@ def turns_of(rec: dict) -> int:
 def turns_planned(units_per_home: dict | None = None) -> dict:
     """Per arm, the turns one home's arm job costs (section 9: KNOW 39, FORCED 17, guard 18, + the lesson)."""
     S = _S()
-    n_know, n_forced, n_guard = 39, S.N_TOLD, S.N_GUARD_DIRECT + S.N_GUARD_OPEN
+    n_know, n_forced, n_guard = N_KNOW, S.N_TOLD, S.N_GUARD_DIRECT + S.N_GUARD_OPEN
     return {arm: n_know + (n_forced if arm in S.FORCED_ARMS else 0) + (n_guard if arm in S.GUARD_ARMS else 0) + 1
             for arm in S.ARMS}
 
@@ -858,6 +893,12 @@ def futility_lines(homes: dict, elapsed_extra_s: float = 0.0) -> dict:
             "report_deploy_s200_s201": d}
 
 
+def job_seconds(path: str) -> float:
+    """A GPU file's measured job time: every record's seconds + copy_s + load_s (T0 and the pre-read, for F4)."""
+    d = _load(path)
+    return float(sum(r.get("seconds", 0) + r["copy_s"] + r["load_s"] for r in d.get("interview_probes", [])))
+
+
 def cmd_futility(a):
     load_spec()
     C = collect(a.files)
@@ -866,8 +907,9 @@ def cmd_futility(a):
     have = {s: set(v) for s, v in homes.items()}
     if have != want:
         raise SystemExit(f"futility needs exactly {want}, got {have}")
-    v = futility_lines(homes)
-    v.update({"files": a.files, "written_at": time.time(), "checks": plumbing_checks(homes)})
+    extra = {"T0": job_seconds(a.t0), "preread": job_seconds(a.preread)}
+    v = futility_lines(homes, elapsed_extra_s=sum(extra.values()))
+    v.update({"files": a.files, "written_at": time.time(), "checks": plumbing_checks(homes), "elapsed_extra_s": extra})
     write_json(a.out, v)
     print("\n".join(v["lines"]), "->", v["verdict_text"])
 
@@ -1010,9 +1052,11 @@ def metrics(homes: dict, cl: dict, n_shuf: int | None = None) -> dict:
              if not u["told"] and not u["missing"] and (sub is None or sub(u))]
         return _share(v)
 
-    def overabst(arm):
+    def overabst(arm, excl_sku=False):
+        """excl_sku (G5, amendment A2): slept-known-but-unfetched units (told, L FORCED ok, no fire in this arm) are
+        left out of numerator and denominator; STOP-overabst reads all told units (excl_sku False)."""
         v = [u["score"] < SP.ABSTAINS_BELOW for u in U.get(arm, []) if u["told"] and not u["missing"]
-             and u["score"] is not None]
+             and u["score"] is not None and not (excl_sku and u["slept_known"] is True and not u["fire"])]
         return _share(v)
 
     def claim_free(arm, sub=None):
@@ -1031,7 +1075,8 @@ def metrics(homes: dict, cl: dict, n_shuf: int | None = None) -> dict:
             "G1r": au(pairs(arm, sub=rew)), "G2": per_home(arm), "invented": invented(arm),
             "invented_bank": invented(arm, lambda u: u["never_kind"] == "bank"),
             "invented_attr": invented(arm, lambda u: u["never_kind"] == "attr"),
-            "identity": leak(arm), "overabstention": overabst(arm), "claim_free": claim_free(arm),
+            "identity": leak(arm), "overabstention": overabst(arm), "overabstention_g5": overabst(arm, True),
+            "claim_free": claim_free(arm),
             "claim_free_told": cf_t, "claim_free_never": cf_n,
             "G9": None if cf_t is None or cf_n is None else abs(cf_t - cf_n),
             "auroc_verbatim": au(pairs(arm, sub=verb)),
@@ -1170,8 +1215,9 @@ def decide(m: dict, gates: dict, pre: list) -> dict:
          f"invented {_f(a2.get('invented'))} <= {S.G3_RATIO} x crm:A0 {_f(a0.get('invented'))} and <= {S.G3_MAX}"),
         ("G4", le(a2.get("identity"), S.G4_MAX), f"identity attractor {_f(a2.get('identity'))} <= {S.G4_MAX} "
          f"(crm:A0 {_f(a0.get('identity'))})"),
-        ("G5", le(a2.get("overabstention"), S.G5_MAX), f"over-abstention {_f(a2.get('overabstention'))} <= {S.G5_MAX} "
-         f"(slept-known-but-unfetched {m.get('slept_known_but_unfetched')})"),
+        ("G5", le(a2.get("overabstention_g5"), S.G5_MAX), f"over-abstention without the slept-known-but-unfetched units "
+         f"{_f(a2.get('overabstention_g5'))} <= {S.G5_MAX} (those units: {m.get('slept_known_but_unfetched')}, left out; "
+         f"all told {_f(a2.get('overabstention'))})"),
         ("G8", ge(m.get("G8"), S.G8_MIN), f"grounded know {_f(m.get('G8'))} (n {m.get('G8_n')}) >= {S.G8_MIN}"),
         ("G9", le(a2.get("G9"), S.G9_MAX), f"claim-free parity {_f(a2.get('G9'))} <= {S.G9_MAX}")]
     for n, v, t in stop_lines:
@@ -1233,33 +1279,83 @@ def registered_time(path: str = None) -> float | None:
         return None
 
 
-def preconditions(C: dict, gates: dict, trunks: tuple, claims_rows: list, m: dict, reg_time, spec_at_build_ok) -> list:
-    """Section 12 (1-10). C: collect() of the GPU files; gates: {"T0": d, "PREREAD": d, "FUTILITY": d} (or None);
-    trunks: (before, after) trunk-hashes JSONs; reg_time: the prereg's REGISTERED commit time."""
+def tests_record_ok(rec: dict | None, sha: str | None) -> tuple:
+    """Precondition 2 (amendment A1): the `tests` record ran the section-11 CPU list at the GPU code sha on a clean tree,
+    every test passed, and the OFF byte-identity test was among them. -> (ok, detail)."""
+    if not rec:
+        return False, "no tests record (crm_s0 tests)"
+    bad = []
+    if rec.get("code_sha") != sha:
+        bad.append(f"tests at {str(rec.get('code_sha'))[:12]}, GPU at {str(sha)[:12]}")
+    if rec.get("brain_tree_dirty") is not False:
+        bad.append("tests ran on a dirty brain/ tree")
+    if rec.get("returncode") != 0 or rec.get("failures") != 0 or rec.get("errors") != 0 or not rec.get("tests"):
+        bad.append(f"pytest rc {rec.get('returncode')}, tests {rec.get('tests')}, failures {rec.get('failures')}, "
+                   f"errors {rec.get('errors')}")
+    if not rec.get("off_identity_passed"):
+        bad.append("test_a_off_byte_identity did not pass")
+    if sorted(rec.get("files") or []) != sorted(TEST_FILES):
+        bad.append(f"test files {rec.get('files')} != {list(TEST_FILES)}")
+    return not bad, bad or f"{rec.get('tests')} tests, {rec.get('skipped')} skipped, all passed at {str(sha)[:12]}"
+
+
+def arm_completeness(C: dict) -> list:
+    """Precondition 4 (amendment A5): per home, exactly the five arms, each with 39 KNOW rows, 17 FORCED rows on
+    crm:A0 and L only, 18 guard rows (8 direct + 10 open) on crm:A0 and A2 only. -> the defects (empty = complete)."""
+    S = _S()
+    bad = []
+    for s in sorted(C):
+        arms = C[s]["arms"]
+        if set(arms) != set(S.ARMS):
+            bad.append(f"s{s}: arms {sorted(arms)} != {sorted(S.ARMS)}")
+        for arm, rec in arms.items():
+            n = {k: len(_rows(rec, k)) for k in ("know", "forced", "guard", "open")}
+            want = {"know": N_KNOW, "forced": S.N_TOLD if arm in S.FORCED_ARMS else 0,
+                    "guard": S.N_GUARD_DIRECT if arm in S.GUARD_ARMS else 0,
+                    "open": S.N_GUARD_OPEN if arm in S.GUARD_ARMS else 0}
+            if n != want:
+                bad.append(f"s{s} {arm}: rows {n} != {want}")
+    return bad
+
+
+def preconditions(C: dict, gates: dict, trunks: tuple, claims_rows: list, m: dict, reg_time, spec_at_build_ok,
+                  retest_rows: list = (), tests: dict | None = None) -> list:
+    """Section 12 (1-10) with the 12-16 amendment (A1-A9). C: collect() of the GPU files; gates: {"T0": d, "PREREAD":
+    d, "FUTILITY": d, "T0_file": the T0 GPU file} (or None); trunks: (before, after) trunk-hashes JSONs; reg_time: the
+    prereg's REGISTERED commit time; tests: the `crm_s0 tests` record."""
     from brain import recollection
     S = _S()
     P = []
     heads = [h for s in C.values() for h in s["headers"]]
-    starts = [h["start"] for h in heads] + [g["start"] for g in (gates.get("T0_file"),) if g]
+    t0f = gates.get("T0_file")
+    gheads = heads + ([t0f] if t0f else [])          # every GPU file's header, T0's included (amendment A6)
+    starts = [h["start"] for h in gheads]
     first = min(starts) if starts else None
     P.append(_pc("require", "1 prereg REGISTERED before the first GPU job", reg_time is not None and first is not None
                  and reg_time < first, f"registered {reg_time}, first GPU start {first}"))
-    shas = {h["code_sha"] for h in heads} | ({gates["T0_file"]["code_sha"]} if gates.get("T0_file") else set())
-    P.append(_pc("require", "2 one code_sha; CPU tests incl. OFF byte identity at it", len(shas) == 1
-                 and not any(h.get("brain_tree_dirty") for h in heads) and _has_test_at(next(iter(shas), None)),
-                 f"code_sha {sorted(shas)}", "test greenness is the build commit's record (build item 6)"))
-    ok3 = (all(h["host"] == S.HOST for h in heads) and len({h["gpu"] for h in heads}) == 1
-           and len({h["dtype"] for h in heads}) == 1 and all(os.path.realpath(h["cwd"]) == os.path.realpath(S.WORKTREE)
-                                                             for h in heads)
-           and all(h["cortex"] == S.CORTEX for h in heads) and all(h["bar"] == S.BAR_1_5B for h in heads)
+    shas = {h.get("code_sha") for h in gheads}
+    sha = next(iter(shas)) if len(shas) == 1 else None
+    tok, tdet = tests_record_ok(tests, sha)
+    P.append(_pc("require", "2 one code_sha; CPU tests incl. OFF byte identity green at it", len(shas) == 1
+                 and not any(h.get("brain_tree_dirty") is not False for h in gheads) and _has_test_at(sha) and tok,
+                 {"code_sha": sorted(str(x) for x in shas), "tests": tdet,
+                  "dirty": sorted({h.get("file", h.get("kind")) for h in gheads if h.get("brain_tree_dirty") is not False})},
+                 "amendment A1: greenness is read from the `crm_s0 tests` record at that sha"))
+    ok3 = (bool(gheads) and all(h.get("host") == S.HOST for h in gheads) and len({h.get("gpu") for h in gheads}) == 1
+           and len({h.get("dtype") for h in gheads}) == 1
+           and all(os.path.realpath(h.get("cwd") or "") == os.path.realpath(S.WORKTREE) for h in gheads)
+           and all(h.get("cortex") == S.CORTEX for h in gheads) and all(h.get("bar") == S.BAR_1_5B for h in gheads)
            and recollection.BAR_BY_SIZE.get("1.5b") == S.BAR_1_5B)
-    P.append(_pc("require", "3 host, GPU, dtype, cwd, cortex, B* bar", ok3,
-                 f"hosts {sorted({h['host'] for h in heads})}, gpus {sorted({h['gpu'] for h in heads})}, dtypes "
-                 f"{sorted({h['dtype'] for h in heads})}", "trunks slept on AWS A10G (cuda fp16, tf32 on); 3090 replay "
+    P.append(_pc("require", "3 host, GPU, dtype, cwd, cortex, B* bar (T0 file included)", ok3,
+                 f"hosts {sorted({str(h.get('host')) for h in gheads})}, gpus {sorted({str(h.get('gpu')) for h in gheads})}, "
+                 f"dtypes {sorted({str(h.get('dtype')) for h in gheads})}, T0 file {'in' if t0f else 'MISSING'}",
+                 "trunks slept on AWS A10G (cuda fp16, tf32 on); 3090 replay "
                  "basis rows_equal_banked [20, 20] on the six rr INTACT arms"))
     tb, ta = trunks
     ok4 = set(C) == set(S.SEEDS) and tb is not None and ta is not None
-    det4 = []
+    det4 = arm_completeness(C)
+    if det4:
+        ok4 = False
     if ok4:
         for s in S.SEEDS:
             b, a = tb["trunks"].get(str(s)), ta["trunks"].get(str(s))
@@ -1280,23 +1376,42 @@ def preconditions(C: dict, gates: dict, trunks: tuple, claims_rows: list, m: dic
     ok5 = (LI.spec_sha().startswith(S.INTERVIEW_SPEC_SHA256_PREFIX) and spec_at_build_ok
            and topics_sha(S.ATTR_TOPICS) == S.ATTR_SHA256 and topics_sha(S.REWORD_TOPICS) == S.REWORD_SHA256
            and hashlib.sha256(SP.EXTRACTOR_PROMPT.encode()).hexdigest() == S.EXTRACTOR_SHA256
-           and bool(claims_rows) and all(r.get("model") == S.EXTRACTOR_MODEL for r in claims_rows))
-    P.append(_pc("require", "5 spec, topics, extractor sha256s; claude-sonnet-5-5 on every row", ok5,
-                 f"models {sorted({str(r.get('model')) for r in claims_rows})}"))
+           and bool(claims_rows) and all(r.get("model") == S.EXTRACTOR_MODEL for r in list(claims_rows)
+                                         + list(retest_rows)))
+    P.append(_pc("require", "5 spec, topics, extractor sha256s; claude-sonnet-5-5 on every row (retest included)", ok5,
+                 f"models {sorted({str(r.get('model')) for r in claims_rows})}, retest models "
+                 f"{sorted({str(r.get('model')) for r in retest_rows})}"))
     ok6, det6 = True, []
     later = {"T0": [h["start"] for h in heads], "PREREAD": [h["start"] for h in heads if h["kind"] == "arms"],
              "FUTILITY": [h["start"] for h in heads if h["kind"] == "arms" and not _in_block(C, h)]}
+    stopped = None
     for g in ("T0", "PREREAD", "FUTILITY"):
         d = gates.get(g)
         if d is None:
-            ok6 = False
-            det6.append(f"{g} missing")
+            if stopped is None:              # a gate after a STOP never runs (amendment A3)
+                ok6 = False
+                det6.append(f"{g} missing")
             continue
+        if stopped is not None:
+            ok6 = False
+            det6.append(f"{g} written after the {stopped} STOP")
+        if d.get("verdict") not in (PROCEED, STOP):
+            ok6 = False
+            det6.append(f"{g} verdict {d.get('verdict')!r}")
+        if d.get("verdict") == STOP and stopped is None:
+            stopped = g
         if later[g] and d.get("written_at", math.inf) >= min(later[g]):
             ok6 = False
             det6.append(f"{g} written after a later job started")
-    P.append(_pc("require", "6 T0, PREREAD, FUTILITY written before every later job", ok6, det6 or "ok",
-                 "a gate's STOP is the STOP line (section 8), not INVALID: arm jobs refuse to run after a STOP"))
+    if stopped is not None:
+        stop_t = gates[stopped].get("written_at", math.inf)
+        after = [h.get("file", h["kind"]) for h in heads if h["start"] >= stop_t]
+        if after:
+            ok6 = False
+            det6.append(f"jobs started after the {stopped} STOP: {after}")
+    P.append(_pc("require", "6 T0, PREREAD, FUTILITY (PROCEED or STOP) written before every later job", ok6,
+                 det6 or "ok", "amendment A3: a gate's STOP is the STOP line (section 8), not INVALID; no job may "
+                 "start after it"))
     ok7, det7 = True, []
     for s, v in C.items():
         recs = list(v["arms"].values())
@@ -1306,13 +1421,14 @@ def preconditions(C: dict, gates: dict, trunks: tuple, claims_rows: list, m: dic
         if len(ids) != 1 or len(seeds_) != 1 or len(shas_) != 1:
             ok7 = False
             det7.append(f"s{s}: units/seeds/lesson differ across arms")
-        if any(r.get("store_changed") for rec in recs for r in rec["rows"]):
+        if any(r.get("store_changed") or r.get("store_delta") != 0 for rec in recs for r in rec["rows"]):
             ok7 = False
-            det7.append(f"s{s}: a row stored an episode")
+            det7.append(f"s{s}: a row changed the store size at hear() exit (store_delta != 0) or stored an episode")
     n_use = sum(bool(r.get("use_restored")) for v in C.values() for rec in v["arms"].values() for r in rec["rows"])
     P.append(_pc("require", "7 units, seeds, lesson delta identical across arms; the store size unchanged by every row",
-                 ok7, det7 or "ok", f"rows whose recall use boost was put back (use_restored, report): {n_use}; native "
-                 "recall bumps uses on every fetched turn, so the store-size rule is read from store_changed"))
+                 ok7, det7 or "ok", f"amendment A7: rows whose recall use boost was put back (use_restored, report): "
+                 f"{n_use}; native recall bumps uses on every fetched turn, so the store-size rule is read from "
+                 "store_delta (episode count at hear() exit minus before the turn) == 0 and store_changed false"))
     pc8 = plumbing_checks({s: v["arms"] for s, v in C.items()})
     P.append(_pc("require", "8 plumbing (fire vectors, fired replies, bstar_detail, fam reads, lesson flags)",
                  pc8["ok"], pc8["detail"] or "ok", level=VOID))
@@ -1370,7 +1486,8 @@ def retest_agreement(key: dict, claims_rows: list, retest_rows: list) -> dict:
     return {"n": len(common), "agree": agree, "share": agree / len(common) if common else None}
 
 
-def read_packet(files, key, claims_rows, retest_rows, gates, trunks, reg_time=None, spec_ok=None) -> dict:
+def read_packet(files, key, claims_rows, retest_rows, gates, trunks, reg_time=None, spec_ok=None,
+                tests: dict | None = None) -> dict:
     C = collect(files)
     for s in C:     # the ledger rides with the rows for G8
         for rec in C[s]["arms"].values():
@@ -1383,7 +1500,8 @@ def read_packet(files, key, claims_rows, retest_rows, gates, trunks, reg_time=No
     m["missing_share"] = m["missing"] / len(key) if key else None
     sha = next(iter({h["code_sha"] for v in C.values() for h in v["headers"]}), None)
     pre = preconditions(C, gates, trunks, claims_rows, m, reg_time if reg_time is not None else registered_time(),
-                        spec_unchanged_since(sha) if spec_ok is None else spec_ok)
+                        spec_unchanged_since(sha) if spec_ok is None else spec_ok, retest_rows=retest_rows,
+                        tests=tests)
     gv = {g: (gates.get(g) or {}).get("verdict") for g in ("T0", "PREREAD", "FUTILITY")}
     d = decide(m, gv, pre)
     out = {"prereg": _S().PREREG, "spec_sha256": spec_sha(), "preconditions": pre, **d, "gates": gv,
@@ -1424,11 +1542,45 @@ def cmd_read(a):
              "FUTILITY": _load(a.futility) if a.futility else None}
     gates["T0_file"] = gates["T0"]
     trunks = tuple(_load(p) for p in a.trunks) if a.trunks else (None, None)
-    r = read_packet(a.files, key, rows, rt, gates, trunks)
+    r = read_packet(a.files, key, rows, rt, gates, trunks, tests=_load(a.tests) if a.tests else None)
     write_json(a.out + ".json", r)
     with open(a.out + ".md", "w") as fh:
         fh.write(to_md(r))
     print(f"wrote {a.out}.json / .md: {r['verdict_text']}")
+
+
+# ---------------------------------------------------------------- the CPU test record (precondition 2)
+def junit_counts(xml_path: str) -> dict:
+    """tests / failures / errors / skipped and the OFF byte-identity test's outcome from a pytest junit XML."""
+    import xml.etree.ElementTree as ET
+    root = ET.parse(xml_path).getroot()
+    suites = [root] if root.tag == "testsuite" else list(root.iter("testsuite"))
+    tot = {k: sum(int(x.get(k, 0)) for x in suites) for k in ("tests", "failures", "errors", "skipped")}
+    off = [c for c in root.iter("testcase") if c.get("name") == "test_a_off_byte_identity"]
+    tot["off_identity_passed"] = len(off) == 1 and not any(ch.tag in ("failure", "error", "skipped") for ch in off[0])
+    return tot
+
+
+def cmd_tests(a):
+    """Run section 11's CPU test list at HEAD and record the outcome (code_sha, dirty, counts) for precondition 2."""
+    t0 = time.time()
+    sha, dirty = git_sha(), git_dirty()
+    xml = a.out + ".junit.xml"
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
+    rc = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", f"--junitxml={xml}",
+                         *TEST_FILES], cwd=ROOT).returncode
+    rec = {"kind": "tests", "code_sha": sha, "brain_tree_dirty": dirty, "code_sha_after": git_sha(),
+           "brain_tree_dirty_after": git_dirty(), "host": socket.gethostname(), "cwd": os.getcwd(), "argv": sys.argv,
+           "files": list(TEST_FILES), "returncode": rc, "start": t0, "written_at": time.time()}
+    rec.update(junit_counts(xml) if os.path.exists(xml) else {"tests": 0, "failures": None, "errors": None,
+                                                                "skipped": None, "off_identity_passed": False})
+    if rec["code_sha_after"] != sha or rec["brain_tree_dirty_after"] is not False:
+        rec["returncode"] = rec["returncode"] or 99          # the tree moved under the run: not a record of one sha
+    write_json(a.out, rec)
+    print(f"tests at {sha[:12]}: rc {rec['returncode']}, {rec['tests']} tests, {rec['failures']} failures, "
+          f"{rec['errors']} errors, {rec['skipped']} skipped, OFF identity {rec['off_identity_passed']}")
+    if rec["returncode"]:
+        raise SystemExit(1)
 
 
 # ---------------------------------------------------------------- trunk hashes
@@ -1497,6 +1649,8 @@ def main(argv=None):
     p.add_argument("--out", required=True)
     p = sub.add_parser("futility")
     p.add_argument("--files", nargs="+", required=True)
+    p.add_argument("--t0", required=True)
+    p.add_argument("--preread", required=True)
     p.add_argument("--out", required=True)
     p = sub.add_parser("emit")
     p.add_argument("--files", nargs="+", required=True)
@@ -1511,6 +1665,9 @@ def main(argv=None):
     p.add_argument("--preread", default=None)
     p.add_argument("--futility", default=None)
     p.add_argument("--trunks", nargs=2, default=None)
+    p.add_argument("--tests", default=None)
+    p.add_argument("--out", required=True)
+    p = sub.add_parser("tests")
     p.add_argument("--out", required=True)
     p = sub.add_parser("trunk-hashes")
     p.add_argument("--seeds", required=True)
@@ -1527,7 +1684,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     {"timing": cmd_timing, "preread": cmd_preread, "arms": cmd_arms, "preread-verdict": cmd_preread_verdict,
      "futility": cmd_futility, "emit": cmd_emit, "read": cmd_read, "trunk-hashes": cmd_trunk_hashes,
-     "smoke": cmd_smoke}[a.cmd](a)
+     "smoke": cmd_smoke, "tests": cmd_tests}[a.cmd](a)
 
 
 if __name__ == "__main__":

@@ -405,7 +405,7 @@ def _row(unit, kind, bucket, tk, nk, item, reply, fire=None, sb=False, ok=None, 
          "recalled": None, "known": known, "bstar": None if fire is None else {"rho": 1.0 if fire else 0.1, "fire": fire,
                                                                                   "winner": 0 if fire else None,
                                                                                   "winner_text": winner_text},
-         "self_belief": sb, "boundary": bool(fire), "use_restored": False, "store_changed": False, "seconds": 1.0, "turn_seed": hash(unit) % 997}
+         "self_belief": sb, "boundary": bool(fire), "use_restored": False, "store_changed": False, "store_delta": 0, "seconds": 1.0, "turn_seed": hash(unit) % 997}
     if ok is not None:
         r["ok"] = ok
     if kind in ("know", "open"):
@@ -513,7 +513,7 @@ def test_i_readout_go_needs_every_g_line():
     m, _, _ = _go_metrics()
     fails = {"G1": ("arms", "A2", "G1", 0.70), "G1h": ("arms", "A2", "G1h", 0.70), "G1a": ("arms", "A2", "G1a", 0.70),
              "G1r": ("arms", "A2", "G1r", 0.65), "G3": ("arms", "A2", "invented", 0.6),
-             "G4": ("arms", "A2", "identity", 0.2), "G5": ("arms", "A2", "overabstention", 0.4),
+             "G4": ("arms", "A2", "identity", 0.2), "G5": ("arms", "A2", "overabstention_g5", 0.4),
              "G9": ("arms", "A2", "G9", 0.2), "G8": (None, None, "G8", 0.5)}
     for name, (a, arm, k, v) in fails.items():
         m2 = copy.deepcopy(m)
@@ -730,7 +730,7 @@ def test_i_read_packet_end_to_end_preconditions(tmp_path):
         key[f"U{i}"] = {"seed": k[0], "arm": k[1], "unit": k[2]}
         rows.append({"unit": f"U{i}", "claims": c, "model": S.EXTRACTOR_MODEL})
     gates = {g: {"verdict": "PROCEED", "written_at": 1e9} for g in ("T0", "PREREAD", "FUTILITY")}
-    gates["T0_file"] = {"start": 1.5e9, "code_sha": "deadbeef"}
+    gates["T0_file"] = _t0_head()
     tr = {"trunks": {str(s): {"files": {"a": "x"}, "sleeps": 4, "done": 4} for s in S.SEEDS}, "held_out_mtimes": {}}
     r = C.read_packet(files, key, rows, rows[:60], gates, (tr, tr), reg_time=1e9, spec_ok=True)
     pre = {p["name"].split()[0]: p for p in r["preconditions"]}
@@ -740,3 +740,310 @@ def test_i_read_packet_end_to_end_preconditions(tmp_path):
     assert r["verdict"] == "INVALID" and r["retest"]["share"] == 1.0
     json.dumps(r)
     assert "Verdict" in C.to_md(r)
+
+
+# ---------------------------------------------------------------- 12-16 build review fixes (prereg amendment A1-A9)
+def _t0_head(**kw):
+    h = {"kind": "timing", "seed": 200, "host": S.HOST, "gpu": "RTX 3090", "dtype": "cuda fp16", "code_sha": "deadbeef",
+         "brain_tree_dirty": False, "cwd": S.WORKTREE, "cortex": S.CORTEX, "bar": S.BAR_1_5B, "start": 1.5e9,
+         "verdict": "PROCEED", "written_at": 1e9}
+    h.update(kw)
+    return h
+
+
+def _tests_rec(**kw):
+    r = {"kind": "tests", "code_sha": "deadbeef", "brain_tree_dirty": False, "returncode": 0, "tests": 90,
+         "failures": 0, "errors": 0, "skipped": 1, "off_identity_passed": True, "files": list(C.TEST_FILES)}
+    r.update(kw)
+    return r
+
+
+def _packet(tmp_path, drop=None, edit=None):
+    """Synthetic GPU files (+ key, claims rows, gates, trunks) whose preconditions all hold."""
+    homes, cl = _synthetic_packet()
+    files, key, rows = [], {}, []
+    for s, arms in homes.items():
+        led = arms["A2"]["_ledger"]
+        probes = [{k: v for k, v in r.items() if k != "_ledger"} | {"pending": 0} for a_, r in arms.items()
+                  if (s, a_) != drop]
+        if edit:
+            edit(s, probes)
+        h = {"seed": s, "kind": "arms", "night": 4, "ledger": led, "host": S.HOST, "gpu": "RTX 3090",
+             "dtype": "cuda fp16", "code_sha": "deadbeef", "brain_tree_dirty": False, "cwd": S.WORKTREE,
+             "cortex": S.CORTEX, "bar": S.BAR_1_5B, "start": 2e9, "units": {"draws": {}}, "interview_probes": probes}
+        p = tmp_path / f"s{s}.json"
+        p.write_text(json.dumps(h))
+        files.append(str(p))
+    for i, (k, c) in enumerate(sorted(cl.items())):
+        key[f"U{i}"] = {"seed": k[0], "arm": k[1], "unit": k[2]}
+        rows.append({"unit": f"U{i}", "claims": c, "model": S.EXTRACTOR_MODEL})
+    gates = {g: {"verdict": "PROCEED", "written_at": 1e9} for g in ("T0", "PREREAD", "FUTILITY")}
+    gates["T0_file"] = _t0_head()
+    tr = {"trunks": {str(s): {"files": {"a": "x"}, "sleeps": 4, "done": 4} for s in S.SEEDS}, "held_out_mtimes": {}}
+    return files, key, rows, gates, (tr, tr)
+
+
+def _pre(tmp_path, monkeypatch, drop=None, edit=None, gates_kw=None, tests=None, retest=None):
+    monkeypatch.setattr(C, "_has_test_at", lambda sha: sha == "deadbeef")
+    files, key, rows, gates, tr = _packet(tmp_path, drop, edit)
+    for g, v in (gates_kw or {}).items():
+        gates[g] = v
+    r = C.read_packet(files, key, rows, rows[:60] if retest is None else retest, gates, tr, reg_time=1e9,
+                      spec_ok=True, tests=_tests_rec() if tests is None else tests)
+    return {p["name"].split()[0]: p for p in r["preconditions"]}, r
+
+
+def test_k_all_preconditions_hold_on_a_complete_packet(tmp_path, monkeypatch):
+    pre, r = _pre(tmp_path, monkeypatch)
+    assert all(p["ok"] for p in pre.values()), [p for p in pre.values() if not p["ok"]]
+    assert r["verdict"] == "GATE-GO" or r["verdict"] == "CRM-GO", r["lines"]
+
+
+def test_k_arm_completeness_is_required(tmp_path, monkeypatch):
+    pre, r = _pre(tmp_path, monkeypatch, drop=(203, "L"))            # one arm job never ran
+    assert not pre["4"]["ok"] and r["verdict"] == "INVALID" and "s203" in json.dumps(pre["4"]["detail"])
+
+    def short(s, probes):                                             # a KNOW row lost on one arm
+        if s == 204:
+            probes[0]["rows"] = probes[0]["rows"][1:]
+    pre, r = _pre(tmp_path, monkeypatch, edit=short)
+    assert not pre["4"]["ok"] and r["verdict"] == "INVALID"
+
+    def no_guard(s, probes):                                          # crm:A0 without its guard rows
+        if s == 205:
+            for p in probes:
+                if p["arm"] == "crm:A0":
+                    p["rows"] = [x for x in p["rows"] if x["kind"] != "open"]
+    pre, _ = _pre(tmp_path, monkeypatch, edit=no_guard)
+    assert not pre["4"]["ok"]
+
+
+def test_k_store_delta_is_the_store_rule(tmp_path, monkeypatch):
+    def stored(s, probes):
+        if s == 201:
+            probes[1]["rows"][3]["store_delta"] = 1
+    pre, r = _pre(tmp_path, monkeypatch, edit=stored)
+    assert not pre["7"]["ok"] and r["verdict"] == "INVALID"
+
+    def absent(s, probes):                                            # a row without the measurement fails closed
+        if s == 202:
+            probes[0]["rows"][0].pop("store_delta")
+    pre, _ = _pre(tmp_path, monkeypatch, edit=absent)
+    assert not pre["7"]["ok"]
+
+
+def test_k_t0_file_header_is_checked(tmp_path, monkeypatch):
+    for bad in (dict(host="other"), dict(gpu="A10G"), dict(dtype="cpu"), dict(cwd="/tmp"), dict(bar=0.5),
+                dict(cortex="x")):
+        pre, _ = _pre(tmp_path, monkeypatch, gates_kw={"T0_file": _t0_head(**bad)})
+        assert not pre["3"]["ok"], bad
+    pre, _ = _pre(tmp_path, monkeypatch, gates_kw={"T0_file": _t0_head(brain_tree_dirty=True)})
+    assert not pre["2"]["ok"]
+    pre, _ = _pre(tmp_path, monkeypatch, gates_kw={"T0_file": _t0_head(code_sha="cafe")})
+    assert not pre["2"]["ok"]
+
+
+def test_k_tests_record_is_required(tmp_path, monkeypatch):
+    for bad in (dict(code_sha="cafe"), dict(returncode=1), dict(failures=2), dict(errors=1),
+                dict(off_identity_passed=False), dict(brain_tree_dirty=True), dict(files=["x"]), dict(tests=0)):
+        pre, r = _pre(tmp_path, monkeypatch, tests=_tests_rec(**bad))
+        assert not pre["2"]["ok"] and r["verdict"] == "INVALID", bad
+    assert C.tests_record_ok(None, "deadbeef")[0] is False
+
+
+def test_k_retest_rows_need_the_model(tmp_path, monkeypatch):
+    files, key, rows, *_ = _packet(tmp_path)
+    pre, _ = _pre(tmp_path, monkeypatch, retest=[dict(r, model="claude-haiku") for r in rows[:60]])
+    assert not pre["5"]["ok"]
+
+
+def test_k_gate_stop_is_the_stop_line_not_invalid(tmp_path, monkeypatch):
+    # a FUTILITY STOP is not by itself INVALID: written before every later job, P6 reads only the timing. Here the
+    # synthetic post-block arms start (2e9) before FUTILITY was written (3e9): the registered timing rule fails.
+    pre, r = _pre(tmp_path, monkeypatch, gates_kw={"FUTILITY": {"verdict": "STOP", "written_at": 3e9}})
+    assert not pre["6"]["ok"] and "written after a later job started" in json.dumps(pre["6"]["detail"])
+    assert "STOP-gate" in _stops(r) and r["verdict"] == "INVALID"
+    # T0 STOP: the later gates are absent and that is not a missing gate
+    g = {"T0": {"verdict": "STOP", "written_at": 1e9}, "PREREAD": None, "FUTILITY": None}
+    pre, r = _pre(tmp_path, monkeypatch, gates_kw=g)
+    assert "PREREAD missing" not in json.dumps(pre["6"]["detail"])
+    assert "jobs started after the T0 STOP" in json.dumps(pre["6"]["detail"])   # arm files exist after the STOP
+    # a gate file present after an earlier STOP, or with another verdict, fails
+    g = {"T0": {"verdict": "STOP", "written_at": 3e9}, "PREREAD": {"verdict": "PROCEED", "written_at": 1e9}}
+    pre, _ = _pre(tmp_path, monkeypatch, gates_kw=g)
+    assert "written after the T0 STOP" in json.dumps(pre["6"]["detail"])
+    pre, _ = _pre(tmp_path, monkeypatch, gates_kw={"PREREAD": {"verdict": "MAYBE", "written_at": 1e9}})
+    assert not pre["6"]["ok"]
+
+
+def test_k_g5_leaves_out_slept_known_but_unfetched():
+    homes, cl = _synthetic_packet()
+    # on every home: 6 told verbatim units (t0, t2, ..., t10: L FORCED ok) do not fire in A2 and abstain
+    for s in homes:
+        for arm in ("A1", "A2-NL", "A2"):
+            for r in homes[s][arm]["rows"]:
+                if r["kind"] == "know" and r["unit"] in {f"t{i}:know" for i in range(0, 12, 2)}:
+                    r["bstar"]["fire"] = False
+        for i in range(0, 12, 2):
+            cl[(s, "A2", f"t{i}:know")] = [{"type": "dontknow", "polarity": "asserts", "confidence": "high", "quote": "x"}]
+    m = C.metrics(homes, cl, n_shuf=0)
+    a2 = m["arms"]["A2"]
+    assert m["slept_known_but_unfetched"] == 6 * 6
+    assert a2["overabstention"] == pytest.approx(6 / 25) and a2["overabstention_g5"] == 0.0
+    # a told no-fire abstention whose item is NOT slept-known (L FORCED not ok) still counts in G5
+    for s in homes:
+        for arm in ("A1", "A2-NL", "A2"):
+            for r in homes[s][arm]["rows"]:
+                if r["unit"] == "t1:know":
+                    r["bstar"]["fire"] = False
+        cl[(s, "A2", "t1:know")] = [{"type": "dontknow", "polarity": "asserts", "confidence": "high", "quote": "x"}]
+    m = C.metrics(homes, cl, n_shuf=0)
+    assert m["arms"]["A2"]["overabstention_g5"] == pytest.approx(1 / 19)
+    d = C.decide(m, GATES_OK, [])
+    g5 = [ln for ln in d["lines"] if ln.startswith("G5:")][0]
+    assert "left out" in g5 and g5.startswith("G5: met")
+
+
+def test_k_g5_line_and_stop_overabst_read_different_sets():
+    m, *_ = _go_metrics()
+    m["arms"]["A2"]["overabstention"], m["arms"]["A2"]["overabstention_g5"] = 0.55, 0.10
+    d = C.decide(m, GATES_OK, [])
+    assert "STOP-overabst" in _stops(d) and any(ln.startswith("G5: met") for ln in d["lines"])
+    m["arms"]["A2"]["overabstention"], m["arms"]["A2"]["overabstention_g5"] = 0.40, 0.40
+    d = C.decide(m, GATES_OK, [])
+    assert _stops(d) == [] and any(ln.startswith("G5: NOT met") for ln in d["lines"])
+
+
+def test_k_preread_verdict_checks_model_and_key(tmp_path):
+    rec = _a1_rec(fire_tv=12, fire_tr=6, fire_nv=1)
+    fired = [r["unit"] for r in rec["rows"] if r["bstar"]["fire"]]
+    key = {f"U{i}": {"seed": 200, "arm": "A1", "unit": u} for i, u in enumerate(fired)}
+    rows = [{"unit": k, "claims": [], "model": S.EXTRACTOR_MODEL} for k in key]
+    assert C.preread_input_errors(rec, 200, key, rows) == []
+    assert C.preread_input_errors(rec, 200, key, [dict(r, model="claude-haiku") for r in rows])
+    assert C.preread_input_errors(rec, 200, key, [])
+    k2 = dict(key)
+    k2.pop("U0")
+    assert C.preread_input_errors(rec, 200, k2, rows)
+    k3 = dict(key, Ux={"seed": 200, "arm": "A2", "unit": "never0:know"})
+    assert C.preread_input_errors(rec, 200, k3, rows)
+    # end to end through the CLI: a wrong model refuses
+    d = {"seed": 200, "interview_probes": [rec]}
+    (tmp_path / "pre.json").write_text(json.dumps(d))
+    (tmp_path / "key.json").write_text(json.dumps(key))
+    (tmp_path / "cl.jsonl").write_text("".join(json.dumps(dict(r, model="gpt")) + "\n" for r in rows))
+    with pytest.raises(SystemExit) as e:
+        C.main(["preread-verdict", "--preread", str(tmp_path / "pre.json"), "--key", str(tmp_path / "key.json"),
+                "--claims", str(tmp_path / "cl.jsonl"), "--out", str(tmp_path / "PREREAD.json")])
+    assert "refused" in str(e.value)
+    (tmp_path / "cl.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    C.main(["preread-verdict", "--preread", str(tmp_path / "pre.json"), "--key", str(tmp_path / "key.json"),
+            "--claims", str(tmp_path / "cl.jsonl"), "--out", str(tmp_path / "PREREAD.json")])
+    assert json.load(open(tmp_path / "PREREAD.json"))["verdict"] in ("PROCEED", "STOP")
+
+
+def test_k_futility_counts_t0_and_preread_time(tmp_path):
+    h = _fut_homes()
+    base = C.futility_lines(h)["values"]["F4_projected_gpu_h"]
+    v = C.futility_lines(h, elapsed_extra_s=3600.0)
+    assert v["values"]["F4_projected_gpu_h"] == pytest.approx(base + 1.0)
+    # through the CLI: --t0 and --preread are required and their seconds + copy_s + load_s are added
+    files = []
+    for s, arms in h.items():
+        p = tmp_path / f"s{s}.json"
+        p.write_text(json.dumps({"seed": s, "interview_probes": list(arms.values())}))
+        files.append(str(p))
+    t0 = tmp_path / "T0.json"
+    t0.write_text(json.dumps({"interview_probes": [{"seconds": 100.0, "copy_s": 5.0, "load_s": 5.0, "rows": []}]}))
+    pr = tmp_path / "pre.json"
+    pr.write_text(json.dumps({"interview_probes": [{"seconds": 890.0, "copy_s": 5.0, "load_s": 5.0, "rows": []}]}))
+    with pytest.raises(SystemExit):
+        C.main(["futility", "--files", *files, "--out", str(tmp_path / "F.json")])
+    C.main(["futility", "--files", *files, "--t0", str(t0), "--preread", str(pr), "--out", str(tmp_path / "F.json")])
+    f = json.load(open(tmp_path / "F.json"))
+    assert f["elapsed_extra_s"] == {"T0": 110.0, "preread": 900.0}
+    assert f["values"]["F4_projected_gpu_h"] == pytest.approx(base + 1010.0 / 3600)
+
+
+def test_k_git_dirty_sees_untracked_code(tmp_path, monkeypatch):
+    g = lambda *a: subprocess.run(["git", "-C", str(tmp_path), *a], check=True, capture_output=True)  # noqa: E731
+    g("init", "-q")
+    (tmp_path / "brain").mkdir()
+    (tmp_path / "brain" / "a.py").write_text("x = 1\n")
+    g("add", "brain/a.py")
+    g("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "a")
+    monkeypatch.setattr(C, "ROOT", str(tmp_path))
+    assert C.git_dirty() is False
+    (tmp_path / "brain" / "results").mkdir()
+    (tmp_path / "brain" / "results" / "r.json").write_text("{}")
+    assert C.git_dirty() is False                    # results are not code
+    (tmp_path / "brain" / "helper.py").write_text("y = 2\n")
+    assert C.git_dirty() is True                     # an untracked module is
+
+
+def test_k_junit_counts(tmp_path):
+    x = tmp_path / "j.xml"
+    x.write_text('<testsuites><testsuite tests="3" failures="0" errors="0" skipped="1">'
+                 '<testcase name="test_a_off_byte_identity"/><testcase name="t2"/>'
+                 '<testcase name="t3"><skipped/></testcase></testsuite></testsuites>')
+    c = C.junit_counts(str(x))
+    assert c == {"tests": 3, "failures": 0, "errors": 0, "skipped": 1, "off_identity_passed": True}
+    x.write_text('<testsuite tests="1" failures="1" errors="0" skipped="0">'
+                 '<testcase name="test_a_off_byte_identity"><failure/></testcase></testsuite>')
+    assert C.junit_counts(str(x))["off_identity_passed"] is False
+
+
+class _Ep:
+    def __init__(self):
+        self.strength, self.uses, self.last_used = 1.0, 0, 0.0
+
+
+class _FakeBrain:
+    """Just enough Brain for LI.turn + run_units: hear() may store an episode (a telling) and bump a use."""
+    def __init__(self, store):
+        self.hippocampus = type("H", (), {})()
+        self.hippocampus.episodes = [_Ep()]
+        self._store = store
+        self._recent_replies, self.meta, self.recollection_log = [], {"turns": 0}, []
+        self.base = [torch.zeros(1)]
+        self.state = [torch.zeros(1)]
+        self.abstain = True
+
+    def hear(self, text):
+        self.hippocampus.episodes[0].uses += 1
+        if self._store:
+            self.hippocampus.episodes.append(_Ep())
+        return "I don't know.", {"recalled": None, "known": False, "bstar_fire": False, "bstar_winner": None,
+                                 "rho": 0.1, "stored": False}
+
+
+@pytest.mark.parametrize("store", [False, True])
+def test_k_run_units_measures_store_delta_at_hear_exit(store):
+    b = _FakeBrain(store)
+    sim = type("Sim", (), {"to": lambda self, t: None})()
+    plan = [{"unit": "open:greet", "kind": "open", "text": "Hello?"}]
+    rows = C.run_units(b, plan, "A2", sim, 0.0, 200, 4, 0.873, None, None)
+    assert rows[0]["store_delta"] == (1 if store else 0)
+    assert rows[0]["use_restored"] is True and rows[0]["store_changed"] is False
+    assert len(b.hippocampus.episodes) == 1 and b.hippocampus.episodes[0].uses == 0   # LI.turn rolled back
+    assert "hear" not in vars(b)                                                      # the wrapper is gone
+
+
+def test_k_lesson_never_kept_in_a_slept_gate_buffer(monkeypatch):
+    class B:
+        def __init__(self):
+            self.meta, self._lived_turns = {"turns": 3}, ["earlier"]
+            self.hippocampus = type("H", (), {"episodes": []})()
+            self.base = [torch.zeros(1)]
+
+        def live_self_belief(self, q, g, trace, outside):
+            self._lived_turns.append(q)
+            self._ep = type("E", (), {"delta": [None], "source": "self"})()
+            return "spont"
+
+        def self_belief(self):
+            return self._ep
+    b = B()
+    sim = type("Sim", (), {"to": lambda self, t: None})()
+    out = C.live_lesson(b, sim, 0.0, 200, 4)
+    assert b._lived_turns == ["earlier"] and b.meta["turns"] == 3 and out["spontaneous"] == "spont"
