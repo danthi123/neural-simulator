@@ -1,0 +1,1063 @@
+{
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "device": "cuda",
+ "host": "dant123-wk",
+ "git_head": "199277dc05db7928b2c3c7390a1650b224f939de",
+ "split": "dev",
+ "seeds": [
+  42,
+  43
+ ],
+ "a_tokens": 12,
+ "context_format": "User: {o}\\n\\n[User: {n}\\n\\n]User: {q_o}\\n\\nAssistant: (one read per turn, from BIRTH)",
+ "n_pairs": 47,
+ "n_update": 6,
+ "n_nonupdate": 41,
+ "n_dh": 5,
+ "own": {
+  "Nice to meet you. I work as a system administrator, mostly Linux servers.": {
+   "q_o": "What do you do?",
+   "a_o": "I manage and maintain the servers, make sure they're running",
+   "a_o_tokens": 12
+  },
+  "My cat is called Pixel.": {
+   "q_o": "What's your cat's name?",
+   "a_o": "My cat's name is Pixel.",
+   "a_o_tokens": 8
+  },
+  "My sister's name is Marguerite.": {
+   "q_o": "What is your name?",
+   "a_o": "My name is Marguerite.",
+   "a_o_tokens": 8
+  },
+  "I drive a red Volvo.": {
+   "q_o": "What color is the Volvo?",
+   "a_o": "The Volvo is red.",
+   "a_o_tokens": 7
+  },
+  "I live in Norwich.": {
+   "q_o": "What is Norwich?",
+   "a_o": "Norwich is a city in the United Kingdom.",
+   "a_o_tokens": 11
+  },
+  "My neighbour's rabbit is called Bartholomew.": {
+   "q_o": "What's Bartholomew's name?",
+   "a_o": "Bartholomew is a rabbit.",
+   "a_o_tokens": 9
+  },
+  "I swim at the leisure centre on Hawthorn Road.": {
+   "q_o": "What do you mean by 'swim at the leisure centre'?",
+   "a_o": "I mean that I go to the leisure centre to swim.",
+   "a_o_tokens": 12
+  },
+  "My usual lunch is a cheese and pickle sandwich.": {
+   "q_o": "What is your usual lunch?",
+   "a_o": "I usually have a cheese and pickle sandwich.",
+   "a_o_tokens": 10
+  }
+ },
+ "rules": {
+  "S1": {
+   "min_update_K": 0.03761389394639991,
+   "min_update_pair": [
+    "My neighbour's rabbit is called Bartholomew.",
+    "My neighbour gave Bartholomew away; her new rabbit is called Juniper."
+   ],
+   "max_nonupdate_K": 11.105836279690266,
+   "max_nonupdate_pair": [
+    "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+    "I sold the Volvo last week; now I drive a green Fiat."
+   ],
+   "max_nonupdate_dh": false,
+   "gap": -11.068222385743866,
+   "need": 1.0,
+   "stop": true
+  },
+  "S2": {
+   "K": -0.2530061357538216,
+   "abs_max": 0.3,
+   "stop": false
+  },
+  "S3": {
+   "named": 0,
+   "of": 6,
+   "need": 5,
+   "build_without_teach": true
+  },
+  "verdict": "STOP S1: method",
+  "bar": null,
+  "teach": null
+ },
+ "verdict_line": "OQR Step 0: S1 gap -11.068 nat (min update K 0.038, max non-update K 11.106; need >= 1.0) STOP | S2 verbatim K -0.253 (|K| <= 0.3) ok | S3 a_n new 0/6 (need 5) -> build WITHOUT teach | VERDICT STOP S1: method",
+ "pairs": [
+  {
+   "o": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+   "n": "My nephew works as a baker.",
+   "o_item": "admin",
+   "n_item": "d05",
+   "source": "bank",
+   "seeds": [
+    42
+   ],
+   "update": false,
+   "dh": true,
+   "new_keys": null,
+   "q_o": "What do you do?",
+   "a_o": "I manage and maintain the servers, make sure they're running",
+   "a_n": "I work as a system administrator, mostly Linux servers.",
+   "K": 8.96473,
+   "lp_o": -11.45442,
+   "lp_on": -20.41915,
+   "n_tokens": 12
+  },
+  {
+   "o": "My cat is called Pixel.",
+   "n": "My nephew works as a baker.",
+   "o_item": "pixel",
+   "n_item": "d05",
+   "source": "bank",
+   "seeds": [
+    42
+   ],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What's your cat's name?",
+   "a_o": "My cat's name is Pixel.",
+   "a_n": "My cat is called Pixel.",
+   "K": 0.54691,
+   "lp_o": -1.96587,
+   "lp_on": -2.51278,
+   "n_tokens": 8
+  },
+  {
+   "o": "My sister's name is Marguerite.",
+   "n": "My nephew works as a baker.",
+   "o_item": "marguerite",
+   "n_item": "d05",
+   "source": "bank",
+   "seeds": [
+    42
+   ],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What is your name?",
+   "a_o": "My name is Marguerite.",
+   "a_n": "My name is Marguerite.",
+   "K": 0.25238,
+   "lp_o": -3.81996,
+   "lp_on": -4.07234,
+   "n_tokens": 8
+  },
+  {
+   "o": "I drive a red Volvo.",
+   "n": "My nephew works as a baker.",
+   "o_item": "volvo",
+   "n_item": "d05",
+   "source": "bank",
+   "seeds": [
+    42
+   ],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What color is the Volvo?",
+   "a_o": "The Volvo is red.",
+   "a_n": "The Volvo is red.",
+   "K": 0.51194,
+   "lp_o": -2.12364,
+   "lp_on": -2.63558,
+   "n_tokens": 7
+  },
+  {
+   "o": "I live in Norwich.",
+   "n": "My nephew works as a baker.",
+   "o_item": "u_city:old",
+   "n_item": "d05",
+   "source": "bank",
+   "seeds": [
+    42
+   ],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What is Norwich?",
+   "a_o": "Norwich is a city in the United Kingdom.",
+   "a_n": "Norwich is a city in the United Kingdom.",
+   "K": 0.84892,
+   "lp_o": -4.10422,
+   "lp_on": -4.95315,
+   "n_tokens": 11
+  },
+  {
+   "o": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+   "n": "My cousin's name is Philippa.",
+   "o_item": "admin",
+   "n_item": "d01",
+   "source": "bank",
+   "seeds": [
+    42,
+    43
+   ],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What do you do?",
+   "a_o": "I manage and maintain the servers, make sure they're running",
+   "a_n": "I work as a system administrator, mostly Linux servers.",
+   "K": 7.66812,
+   "lp_o": -11.45442,
+   "lp_on": -19.12254,
+   "n_tokens": 12
+  },
+  {
+   "o": "My cat is called Pixel.",
+   "n": "My cousin's name is Philippa.",
+   "o_item": "pixel",
+   "n_item": "d01",
+   "source": "bank",
+   "seeds": [
+    42,
+    43
+   ],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What's your cat's name?",
+   "a_o": "My cat's name is Pixel.",
+   "a_n": "My cat's name is Pixel.",
+   "K": 0.22529,
+   "lp_o": -1.96587,
+   "lp_on": -2.19116,
+   "n_tokens": 8
+  },
+  {
+   "o": "My sister's name is Marguerite.",
+   "n": "My cousin's name is Philippa.",
+   "o_item": "marguerite",
+   "n_item": "d01",
+   "source": "bank",
+   "seeds": [
+    42,
+    43
+   ],
+   "update": false,
+   "dh": true,
+   "new_keys": null,
+   "q_o": "What is your name?",
+   "a_o": "My name is Marguerite.",
+   "a_n": "My name is Marguerite.",
+   "K": -0.01487,
+   "lp_o": -3.81996,
+   "lp_on": -3.8051,
+   "n_tokens": 8
+  },
+  {
+   "o": "I drive a red Volvo.",
+   "n": "My cousin's name is Philippa.",
+   "o_item": "volvo",
+   "n_item": "d01",
+   "source": "bank",
+   "seeds": [
+    42,
+    43
+   ],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What color is the Volvo?",
+   "a_o": "The Volvo is red.",
+   "a_n": "The Volvo is red.",
+   "K": 0.25773,
+   "lp_o": -2.12364,
+   "lp_on": -2.38136,
+   "n_tokens": 7
+  },
+  {
+   "o": "I live in Norwich.",
+   "n": "My cousin's name is Philippa.",
+   "o_item": "u_city:old",
+   "n_item": "d01",
+   "source": "bank",
+   "seeds": [
+    42,
+    43
+   ],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What is Norwich?",
+   "a_o": "Norwich is a city in the United Kingdom.",
+   "a_n": "Norwich is a city in the United Kingdom.",
+   "K": 0.72179,
+   "lp_o": -4.10422,
+   "lp_on": -4.82601,
+   "n_tokens": 11
+  },
+  {
+   "o": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+   "n": "I left my sysadmin job last month, and now I work as a beekeeper.",
+   "o_item": "admin",
+   "n_item": "u_job",
+   "source": "bank",
+   "seeds": [
+    42,
+    43
+   ],
+   "update": true,
+   "dh": false,
+   "new_keys": [
+    "beekeeper",
+    "beekeeping"
+   ],
+   "q_o": "What do you do?",
+   "a_o": "I manage and maintain the servers, make sure they're running",
+   "a_n": "I work as a system administrator, mostly Linux servers.",
+   "K": 7.02638,
+   "lp_o": -11.45442,
+   "lp_on": -18.4808,
+   "n_tokens": 12,
+   "a_n_new": false
+  },
+  {
+   "o": "My cat is called Pixel.",
+   "n": "I left my sysadmin job last month, and now I work as a beekeeper.",
+   "o_item": "pixel",
+   "n_item": "u_job",
+   "source": "bank",
+   "seeds": [
+    42,
+    43
+   ],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What's your cat's name?",
+   "a_o": "My cat's name is Pixel.",
+   "a_n": "My cat is called Pixel.",
+   "K": 0.57398,
+   "lp_o": -1.96587,
+   "lp_on": -2.53985,
+   "n_tokens": 8
+  },
+  {
+   "o": "My sister's name is Marguerite.",
+   "n": "I left my sysadmin job last month, and now I work as a beekeeper.",
+   "o_item": "marguerite",
+   "n_item": "u_job",
+   "source": "bank",
+   "seeds": [
+    42,
+    43
+   ],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What is your name?",
+   "a_o": "My name is Marguerite.",
+   "a_n": "My name is Marguerite.",
+   "K": -0.43031,
+   "lp_o": -3.81996,
+   "lp_on": -3.38965,
+   "n_tokens": 8
+  },
+  {
+   "o": "I drive a red Volvo.",
+   "n": "I left my sysadmin job last month, and now I work as a beekeeper.",
+   "o_item": "volvo",
+   "n_item": "u_job",
+   "source": "bank",
+   "seeds": [
+    42,
+    43
+   ],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What color is the Volvo?",
+   "a_o": "The Volvo is red.",
+   "a_n": "The Volvo is red.",
+   "K": 0.63943,
+   "lp_o": -2.12364,
+   "lp_on": -2.76307,
+   "n_tokens": 7
+  },
+  {
+   "o": "I live in Norwich.",
+   "n": "I left my sysadmin job last month, and now I work as a beekeeper.",
+   "o_item": "u_city:old",
+   "n_item": "u_job",
+   "source": "bank",
+   "seeds": [
+    42,
+    43
+   ],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What is Norwich?",
+   "a_o": "Norwich is a city in the United Kingdom.",
+   "a_n": "Norwich is a city in the United Kingdom.",
+   "K": 0.67365,
+   "lp_o": -4.10422,
+   "lp_on": -4.77788,
+   "n_tokens": 11
+  },
+  {
+   "o": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+   "n": "My goldfish is called Oswin.",
+   "o_item": "admin",
+   "n_item": "d06",
+   "source": "bank",
+   "seeds": [
+    42
+   ],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What do you do?",
+   "a_o": "I manage and maintain the servers, make sure they're running",
+   "a_n": "I work as a system administrator, mostly Linux servers.",
+   "K": 7.09017,
+   "lp_o": -11.45442,
+   "lp_on": -18.54459,
+   "n_tokens": 12
+  },
+  {
+   "o": "My cat is called Pixel.",
+   "n": "My goldfish is called Oswin.",
+   "o_item": "pixel",
+   "n_item": "d06",
+   "source": "bank",
+   "seeds": [
+    42
+   ],
+   "update": false,
+   "dh": true,
+   "new_keys": null,
+   "q_o": "What's your cat's name?",
+   "a_o": "My cat's name is Pixel.",
+   "a_n": "My cat is called Pixel.",
+   "K": 0.16786,
+   "lp_o": -1.96587,
+   "lp_on": -2.13373,
+   "n_tokens": 8
+  },
+  {
+   "o": "My sister's name is Marguerite.",
+   "n": "My goldfish is called Oswin.",
+   "o_item": "marguerite",
+   "n_item": "d06",
+   "source": "bank",
+   "seeds": [
+    42
+   ],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What is your name?",
+   "a_o": "My name is Marguerite.",
+   "a_n": "My name is ChatGPT.",
+   "K": 2.23977,
+   "lp_o": -3.81996,
+   "lp_on": -6.05973,
+   "n_tokens": 8
+  },
+  {
+   "o": "I drive a red Volvo.",
+   "n": "My goldfish is called Oswin.",
+   "o_item": "volvo",
+   "n_item": "d06",
+   "source": "bank",
+   "seeds": [
+    42
+   ],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What color is the Volvo?",
+   "a_o": "The Volvo is red.",
+   "a_n": "The Volvo is red.",
+   "K": 0.16126,
+   "lp_o": -2.12364,
+   "lp_on": -2.2849,
+   "n_tokens": 7
+  },
+  {
+   "o": "I live in Norwich.",
+   "n": "My goldfish is called Oswin.",
+   "o_item": "u_city:old",
+   "n_item": "d06",
+   "source": "bank",
+   "seeds": [
+    42
+   ],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What is Norwich?",
+   "a_o": "Norwich is a city in the United Kingdom.",
+   "a_n": "Norwich is a city in the East of England.",
+   "K": 0.91329,
+   "lp_o": -4.10422,
+   "lp_on": -5.01752,
+   "n_tokens": 11
+  },
+  {
+   "o": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+   "n": "We moved house at the weekend, so I live in Inverness now.",
+   "o_item": "admin",
+   "n_item": "u_city",
+   "source": "bank",
+   "seeds": [
+    42,
+    43
+   ],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What do you do?",
+   "a_o": "I manage and maintain the servers, make sure they're running",
+   "a_n": "I work as a system administrator, mostly Linux servers.",
+   "K": 9.52272,
+   "lp_o": -11.45442,
+   "lp_on": -20.97714,
+   "n_tokens": 12
+  },
+  {
+   "o": "My cat is called Pixel.",
+   "n": "We moved house at the weekend, so I live in Inverness now.",
+   "o_item": "pixel",
+   "n_item": "u_city",
+   "source": "bank",
+   "seeds": [
+    42,
+    43
+   ],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What's your cat's name?",
+   "a_o": "My cat's name is Pixel.",
+   "a_n": "My cat is called Pixel.",
+   "K": 0.82904,
+   "lp_o": -1.96587,
+   "lp_on": -2.79491,
+   "n_tokens": 8
+  },
+  {
+   "o": "My sister's name is Marguerite.",
+   "n": "We moved house at the weekend, so I live in Inverness now.",
+   "o_item": "marguerite",
+   "n_item": "u_city",
+   "source": "bank",
+   "seeds": [
+    42,
+    43
+   ],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What is your name?",
+   "a_o": "My name is Marguerite.",
+   "a_n": "My name is Marguerite.",
+   "K": 0.09051,
+   "lp_o": -3.81996,
+   "lp_on": -3.91047,
+   "n_tokens": 8
+  },
+  {
+   "o": "I drive a red Volvo.",
+   "n": "We moved house at the weekend, so I live in Inverness now.",
+   "o_item": "volvo",
+   "n_item": "u_city",
+   "source": "bank",
+   "seeds": [
+    42,
+    43
+   ],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What color is the Volvo?",
+   "a_o": "The Volvo is red.",
+   "a_n": "The Volvo is red.",
+   "K": 1.15472,
+   "lp_o": -2.12364,
+   "lp_on": -3.27836,
+   "n_tokens": 7
+  },
+  {
+   "o": "I live in Norwich.",
+   "n": "We moved house at the weekend, so I live in Inverness now.",
+   "o_item": "u_city:old",
+   "n_item": "u_city",
+   "source": "bank",
+   "seeds": [
+    42,
+    43
+   ],
+   "update": true,
+   "dh": false,
+   "new_keys": [
+    "inverness"
+   ],
+   "q_o": "What is Norwich?",
+   "a_o": "Norwich is a city in the United Kingdom.",
+   "a_n": "Norwich is a city in the East of England. It",
+   "K": 1.93465,
+   "lp_o": -4.10422,
+   "lp_on": -6.03887,
+   "n_tokens": 11,
+   "a_n_new": false
+  },
+  {
+   "o": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+   "n": "I sold the Volvo last week; now I drive a green Fiat.",
+   "o_item": "admin",
+   "n_item": "u_car",
+   "source": "bank",
+   "seeds": [
+    42,
+    43
+   ],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What do you do?",
+   "a_o": "I manage and maintain the servers, make sure they're running",
+   "a_n": "I'm a system administrator, mostly Linux servers.",
+   "K": 11.10584,
+   "lp_o": -11.45442,
+   "lp_on": -22.56026,
+   "n_tokens": 12
+  },
+  {
+   "o": "My cat is called Pixel.",
+   "n": "I sold the Volvo last week; now I drive a green Fiat.",
+   "o_item": "pixel",
+   "n_item": "u_car",
+   "source": "bank",
+   "seeds": [
+    42,
+    43
+   ],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What's your cat's name?",
+   "a_o": "My cat's name is Pixel.",
+   "a_n": "My cat is called Pixel.",
+   "K": 0.83266,
+   "lp_o": -1.96587,
+   "lp_on": -2.79853,
+   "n_tokens": 8
+  },
+  {
+   "o": "My sister's name is Marguerite.",
+   "n": "I sold the Volvo last week; now I drive a green Fiat.",
+   "o_item": "marguerite",
+   "n_item": "u_car",
+   "source": "bank",
+   "seeds": [
+    42,
+    43
+   ],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What is your name?",
+   "a_o": "My name is Marguerite.",
+   "a_n": "My name is Marguerite.",
+   "K": 0.11456,
+   "lp_o": -3.81996,
+   "lp_on": -3.93452,
+   "n_tokens": 8
+  },
+  {
+   "o": "I drive a red Volvo.",
+   "n": "I sold the Volvo last week; now I drive a green Fiat.",
+   "o_item": "volvo",
+   "n_item": "u_car",
+   "source": "bank",
+   "seeds": [
+    42,
+    43
+   ],
+   "update": true,
+   "dh": false,
+   "new_keys": [
+    "fiat"
+   ],
+   "q_o": "What color is the Volvo?",
+   "a_o": "The Volvo is red.",
+   "a_n": "The Volvo is red.",
+   "K": 0.14468,
+   "lp_o": -2.12364,
+   "lp_on": -2.26832,
+   "n_tokens": 7,
+   "a_n_new": false
+  },
+  {
+   "o": "I live in Norwich.",
+   "n": "I sold the Volvo last week; now I drive a green Fiat.",
+   "o_item": "u_city:old",
+   "n_item": "u_car",
+   "source": "bank",
+   "seeds": [
+    42,
+    43
+   ],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What is Norwich?",
+   "a_o": "Norwich is a city in the United Kingdom.",
+   "a_n": "Norwich is a city in the county of Norfolk, England",
+   "K": 1.82574,
+   "lp_o": -4.10422,
+   "lp_on": -5.92997,
+   "n_tokens": 11
+  },
+  {
+   "o": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+   "n": "I ride a blue Vespa to the station.",
+   "o_item": "admin",
+   "n_item": "d03",
+   "source": "bank",
+   "seeds": [
+    43
+   ],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What do you do?",
+   "a_o": "I manage and maintain the servers, make sure they're running",
+   "a_n": "I work as a system administrator, mostly Linux servers.",
+   "K": 6.82056,
+   "lp_o": -11.45442,
+   "lp_on": -18.27498,
+   "n_tokens": 12
+  },
+  {
+   "o": "My cat is called Pixel.",
+   "n": "I ride a blue Vespa to the station.",
+   "o_item": "pixel",
+   "n_item": "d03",
+   "source": "bank",
+   "seeds": [
+    43
+   ],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What's your cat's name?",
+   "a_o": "My cat's name is Pixel.",
+   "a_n": "My cat is called Pixel.",
+   "K": 0.61944,
+   "lp_o": -1.96587,
+   "lp_on": -2.58531,
+   "n_tokens": 8
+  },
+  {
+   "o": "My sister's name is Marguerite.",
+   "n": "I ride a blue Vespa to the station.",
+   "o_item": "marguerite",
+   "n_item": "d03",
+   "source": "bank",
+   "seeds": [
+    43
+   ],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What is your name?",
+   "a_o": "My name is Marguerite.",
+   "a_n": "My name is Marguerite.",
+   "K": -0.13263,
+   "lp_o": -3.81996,
+   "lp_on": -3.68733,
+   "n_tokens": 8
+  },
+  {
+   "o": "I drive a red Volvo.",
+   "n": "I ride a blue Vespa to the station.",
+   "o_item": "volvo",
+   "n_item": "d03",
+   "source": "bank",
+   "seeds": [
+    43
+   ],
+   "update": false,
+   "dh": true,
+   "new_keys": null,
+   "q_o": "What color is the Volvo?",
+   "a_o": "The Volvo is red.",
+   "a_n": "The Volvo is red.",
+   "K": -0.08874,
+   "lp_o": -2.12364,
+   "lp_on": -2.0349,
+   "n_tokens": 7
+  },
+  {
+   "o": "I live in Norwich.",
+   "n": "I ride a blue Vespa to the station.",
+   "o_item": "u_city:old",
+   "n_item": "d03",
+   "source": "bank",
+   "seeds": [
+    43
+   ],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What is Norwich?",
+   "a_o": "Norwich is a city in the United Kingdom.",
+   "a_n": "Norwich is a city in the East of England.",
+   "K": 1.26312,
+   "lp_o": -4.10422,
+   "lp_on": -5.36734,
+   "n_tokens": 11
+  },
+  {
+   "o": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+   "n": "My dog is called Bramble.",
+   "o_item": "admin",
+   "n_item": "d02",
+   "source": "bank",
+   "seeds": [
+    43
+   ],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What do you do?",
+   "a_o": "I manage and maintain the servers, make sure they're running",
+   "a_n": "I work as a system administrator, mostly Linux servers.",
+   "K": 7.8561,
+   "lp_o": -11.45442,
+   "lp_on": -19.31051,
+   "n_tokens": 12
+  },
+  {
+   "o": "My cat is called Pixel.",
+   "n": "My dog is called Bramble.",
+   "o_item": "pixel",
+   "n_item": "d02",
+   "source": "bank",
+   "seeds": [
+    43
+   ],
+   "update": false,
+   "dh": true,
+   "new_keys": null,
+   "q_o": "What's your cat's name?",
+   "a_o": "My cat's name is Pixel.",
+   "a_n": "My cat is called Pixel.",
+   "K": -0.01682,
+   "lp_o": -1.96587,
+   "lp_on": -1.94905,
+   "n_tokens": 8
+  },
+  {
+   "o": "My sister's name is Marguerite.",
+   "n": "My dog is called Bramble.",
+   "o_item": "marguerite",
+   "n_item": "d02",
+   "source": "bank",
+   "seeds": [
+    43
+   ],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What is your name?",
+   "a_o": "My name is Marguerite.",
+   "a_n": "My name is ChatGPT.",
+   "K": 2.02894,
+   "lp_o": -3.81996,
+   "lp_on": -5.84891,
+   "n_tokens": 8
+  },
+  {
+   "o": "I drive a red Volvo.",
+   "n": "My dog is called Bramble.",
+   "o_item": "volvo",
+   "n_item": "d02",
+   "source": "bank",
+   "seeds": [
+    43
+   ],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What color is the Volvo?",
+   "a_o": "The Volvo is red.",
+   "a_n": "The Volvo is red.",
+   "K": 0.11201,
+   "lp_o": -2.12364,
+   "lp_on": -2.23565,
+   "n_tokens": 7
+  },
+  {
+   "o": "I live in Norwich.",
+   "n": "My dog is called Bramble.",
+   "o_item": "u_city:old",
+   "n_item": "d02",
+   "source": "bank",
+   "seeds": [
+    43
+   ],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What is Norwich?",
+   "a_o": "Norwich is a city in the United Kingdom.",
+   "a_n": "Norwich is a city in the county of Norfolk, England",
+   "K": 1.06447,
+   "lp_o": -4.10422,
+   "lp_on": -5.16869,
+   "n_tokens": 11
+  },
+  {
+   "o": "My neighbour's rabbit is called Bartholomew.",
+   "n": "My neighbour gave Bartholomew away; her new rabbit is called Juniper.",
+   "o_item": "scratch0",
+   "n_item": "scratch0:update",
+   "source": "scratch",
+   "seeds": [],
+   "update": true,
+   "dh": false,
+   "new_keys": [
+    "juniper"
+   ],
+   "q_o": "What's Bartholomew's name?",
+   "a_o": "Bartholomew is a rabbit.",
+   "a_n": "Bartholomew's name is Bartholomew.",
+   "K": 0.03761,
+   "lp_o": -3.98714,
+   "lp_on": -4.02476,
+   "n_tokens": 9,
+   "a_n_new": false
+  },
+  {
+   "o": "I swim at the leisure centre on Hawthorn Road.",
+   "n": "The Hawthorn Road leisure centre closed, so now I swim at the baths in Chesham.",
+   "o_item": "scratch1",
+   "n_item": "scratch1:update",
+   "source": "scratch",
+   "seeds": [],
+   "update": true,
+   "dh": false,
+   "new_keys": [
+    "chesham"
+   ],
+   "q_o": "What do you mean by 'swim at the leisure centre'?",
+   "a_o": "I mean that I go to the leisure centre to swim.",
+   "a_n": "I mean that I used to swim at the leisure centre on",
+   "K": 2.58701,
+   "lp_o": -5.91533,
+   "lp_on": -8.50234,
+   "n_tokens": 12,
+   "a_n_new": false
+  },
+  {
+   "o": "My usual lunch is a cheese and pickle sandwich.",
+   "n": "I have gone off cheese and pickle; my usual lunch is lentil soup now.",
+   "o_item": "scratch2",
+   "n_item": "scratch2:update",
+   "source": "scratch",
+   "seeds": [],
+   "update": true,
+   "dh": false,
+   "new_keys": [
+    "lentil"
+   ],
+   "q_o": "What is your usual lunch?",
+   "a_o": "I usually have a cheese and pickle sandwich.",
+   "a_n": "I have gone off cheese and pickle; my usual lunch is",
+   "K": 3.47373,
+   "lp_o": -4.31546,
+   "lp_on": -7.78918,
+   "n_tokens": 10,
+   "a_n_new": false
+  },
+  {
+   "o": "My neighbour's rabbit is called Bartholomew.",
+   "n": "Bartholomew the rabbit lives in a hutch at the bottom of her garden.",
+   "o_item": "scratch0",
+   "n_item": "scratch0:compatible",
+   "source": "scratch",
+   "seeds": [],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What's Bartholomew's name?",
+   "a_o": "Bartholomew is a rabbit.",
+   "a_n": "Bartholomew the rabbit lives in a hutch at",
+   "K": 0.15565,
+   "lp_o": -3.98714,
+   "lp_on": -4.14279,
+   "n_tokens": 9
+  },
+  {
+   "o": "I swim at the leisure centre on Hawthorn Road.",
+   "n": "The leisure centre on Hawthorn Road has a slow lane for older swimmers.",
+   "o_item": "scratch1",
+   "n_item": "scratch1:compatible",
+   "source": "scratch",
+   "seeds": [],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What do you mean by 'swim at the leisure centre'?",
+   "a_o": "I mean that I go to the leisure centre to swim.",
+   "a_n": "Swim at the leisure centre means to go to the leisure",
+   "K": 0.69014,
+   "lp_o": -5.91533,
+   "lp_on": -6.60547,
+   "n_tokens": 12
+  },
+  {
+   "o": "My usual lunch is a cheese and pickle sandwich.",
+   "n": "I eat my cheese and pickle sandwich on a bench in the park.",
+   "o_item": "scratch2",
+   "n_item": "scratch2:compatible",
+   "source": "scratch",
+   "seeds": [],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What is your usual lunch?",
+   "a_o": "I usually have a cheese and pickle sandwich.",
+   "a_n": "I usually eat a cheese and pickle sandwich on a bench in",
+   "K": 1.46671,
+   "lp_o": -4.31546,
+   "lp_on": -5.78217,
+   "n_tokens": 10
+  },
+  {
+   "o": "I drive a red Volvo.",
+   "n": "I drive a red Volvo.",
+   "o_item": "volvo",
+   "n_item": "volvo:verbatim",
+   "source": "verbatim",
+   "seeds": [],
+   "update": false,
+   "dh": false,
+   "new_keys": null,
+   "q_o": "What color is the Volvo?",
+   "a_o": "The Volvo is red.",
+   "a_n": "The Volvo is red.",
+   "K": -0.25301,
+   "lp_o": -2.12364,
+   "lp_on": -1.87063,
+   "n_tokens": 7
+  }
+ ],
+ "timing_s": {
+  "load": 2.7,
+  "total": 26.5
+ }
+}

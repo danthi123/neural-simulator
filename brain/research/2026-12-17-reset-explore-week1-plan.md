@@ -80,3 +80,24 @@ Read the results on CPU with `/home/dant123/Projects/sim/.venv/bin/python -m bra
   - So no whole-sentence S_all threshold can supersede an update without first silencing a near-duplicate: the sentence frame dominates the all-layer change.
   - Verdict on the METHOD (whole-telling cosine threshold), not on supersession itself. The switch stays opt-in and unused.
   - Next method for the update wall must key on the slot (same entity, new value), not on sentence similarity.
+
+## Six-seed baseline and OQR Step 0 (12-17, 04:30)
+
+- **life-weekly baseline**, dev split, 1.5B; seeds 42/43/44/100/101/102.
+  - LW-R: 9/3/2/5/5/9 (mean 5.5/15). LW-E: 14/11/13/13/13/13 (mean 12.8/30).
+  - update 0/6 on every seed. both-off R 0 on every seed. adapters-off R 2-3.
+  - Validity gate (intact >= 3x adapters-off AND +3): passes 2/6 (needs 5/6), so by the spec the week is INVALID and the test design must be reviewed. This is NOT a change in the brain.
+  - The gate fails because the intact brain is weak (2-5/15 on four seeds). Memory is still load-bearing: both-off scores 0 everywhere.
+  - The 58 R-misses over the 6 seeds break down as:
+    - 26 stale (mostly WRONG-FETCH of the old episode; these are the update rows);
+    - 19 user-voice ("What is my cat called?" -> "My cat is Pixel.");
+    - 10 wrong-fetch only;
+    - 4 other.
+- **OQR Step 0: STOP S1 (method)**. File: `brain/experiments/results/oqr_step0/oqr_step0_1.5b.json`, 3 GPU-min.
+  - Gap -11.07 nat: min update K 0.04, max non-update K 11.11. S2 verbatim -0.25, ok. S3 0/6.
+  - Cause, from the logged q_o: the frozen near_miss OWN-frame questions are off-slot.
+    - "I drive a red Volvo." gets "What color is the Volvo?" (the Fiat telling does not change that answer, K 0.14).
+    - "I live in Norwich." gets "What is Norwich?".
+    - The job gets the generic "What do you do?". Any extra telling moves that answer, so every day-2 telling scores K 7-11 against it.
+  - The comparator idea (does the new telling change the old memory's answer?) stands. The question source is what failed.
+- **Lever count on the update wall: 2** (L1 whole-telling cosine, OQR own-question K). Per before-build section 7 a research round comes before a 3rd lever.
