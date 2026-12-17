@@ -1,115 +1,41 @@
-# HANDOFF (overwrite each session; <= 40 lines). Older state: `git log -p HANDOFF.md` (last long version 1169924cf).
+# HANDOFF (overwrite each session; <= 40 lines). Long pre-reset version: `git show 1412c4159:HANDOFF.md`.
 
-- **OWNER DIRECTIVES (11-28..12-04):** iterate fast (EXPLORE in minutes, CONFIRM six seeds + prereg + skeptic); novel
-  mechanisms for walls (name the closest prior); NO Fable; no outside non-Claude review; AWS <= $50/UTC day.
-  12-04: "Done gaming, continue autonomously".
-- **CLOSED 12-01..12-03 (each note has a Result):** storage line (`2026-12-01-qkey-read.md`); drift arc (explore_release,
-  night_trace, UCD, MSH, P2 slot keys; `2026-12-03-*`); echo per-turn gating (`2026-12-03-echo-lesion-split.md`: the
-  told-fact echo needs the slept synapses, which also hold most told content in the user's voice); HFC
-  (`2026-12-03-heard-frame-consolidation.md`: the loop moves to another told sentence); RSE (`2026-12-03-resonant-state-engrams.md`).
-  **12-14 milestone PARTLY MET, called 12-03** (`2026-12-03-milestone-1214-call-prereg.md`; ARCHITECTURE section 4).
-- **VOICE + SELECTION (12-03..04, B night-4 homes s10-12 at `_scratch/brainv2/aws/20261203-08*/work/homesB_s1*/trunk`):**
-  forcing the RIGHT episode (native 1.5B gain 0.5) carries told content 6-8/8 (`2026-12-03-oracle-fetch-gain.md`); with the
-  slept synapses OFF and asked FRESH, the pretrained speaker answers in the listener voice ("You drive a red Volvo.")
-  (`2026-12-03-rvt-amendment-and-prereg.md` s4; `2026-12-04-raw-rank-pretrained-speaker.md` native-vs-forced); in sequence,
-  carry-over spoils slept-off answers. Native selection is the limit: fetch diagnostic HIT 4 / WEIGHT 6 / KEY 7 / GATE 1 of 18.
-  QCR (answer PMI vs null question) KILL. **rho = trace-dependence of each candidate's own answer (pretrained, fresh) is a
-  LEAD** (`2026-12-04-qcr-selection-diag.md` amendment R): right episode 14/15 in-set, 6 of 9 distinct items; skeptics PARTLY x3.
-  Exploratory reply preview on the dev homes: slept on, right fetches 6/3/3 vs 0/2/2, content kept, voice 0-2/7.
-- **rho OUT-OF-SAMPLE DONE (12-04, `2026-12-04-rho-confirm-prereg.md`, results `brain/experiments/results/rho6/`, six fresh lives s42-102, homes at `_scratch/brainv2/aws/20261204-02*/work/rho6B_s*/trunk`):** ANYTHING ELSE (rho HIT 19 vs weighted 13; needs 26). Skeptic PARTLY: raw-S0 top-1 alone is a source on 25/36 told rows vs rho 29/36 vs weighted 13/36: most of the gain is dropping the strength weighting; 15 distinct items. **B* CONFIRM DONE (12-04, `brain/research/2026-12-04-bstar-confirm-prereg.md`, results `brain/experiments/results/bstar12/`, 12 fresh lives s200-211):** FAIL by the registered letter (near-dup false fires 7/24) but the reader counted TOLD near-dup rows as false (skeptic PARTLY); told-aware post-hoc read (`read_bstar.py --told-aware`): every LEAD line holds: rotating told rows HIT 15 / WRONG 0 vs today 6 / 11, never 4/36 vs 28/36, near-dup 1/18 vs 15/18, open + greet 0/84 vs 55/84, 12/12 lives. **Reply-level EXPLORE DONE:** no REPLY-LEAD: with slept synapses on, B* moves the fetch (right 51 vs 20 of 96) but not the replies (content 68 vs 69, listener 23 vs 20, intrusions 29 vs 30); slept off + fresh: intrusions 0, inventions 3, listener 27, content 52; sequential slept-off collapses (13). Skeptic PARTLY (why not shown). **SELECTION LINE STOPPED 12-04 (decision).** **NEXT (pick one, record check first):** (1) the slept adapters as the speaker of told content (echo, user voice, intrusions); or (2) the slept-off speaker's carry-over across sequential turns. The weekly transcript only moves when one of these changes a default. Homes: `_scratch/brainv2/aws/20261204-0[67]*/work/bstarB_s2*/trunk`. Carry-over with the slept synapses off is a separate open defect. Weekly: no default changed since 11-26; run one when a default flips.
-- **SPEAKER ROUTING (12-04, 12 B* homes s200-211):** SWITCH (B*-fired turns spoken slept-off in the CARRIED conversation) KILL (`2026-12-04-speaker-switch-prereg.md`: content 41 vs 69, abstentions 19 vs 0; routed turns right 15/74 carried vs 37/74 fresh; skeptics plumbing SURVIVES, interpretation PARTLY). Carry-over is the binding defect for any frozen-speaker route. **recollection BOUNDARY: six-seed CONFIRMED 12-04** (`2026-12-04-recollection-boundary-confirm-prereg.md`, switch `Brain(recollection_boundary="guard")`, default OFF, commit 53125b175): B* recall; a fire speaks that reply from birth state + episode, slept off, then the exchange is read into the carried state; guard = permanent weighted winner takes the native path. Six seeds OFF vs GUARD: content 32 vs 39, listener 0 vs 24, own name 4 vs 4, abstentions 0/0, blind transcript read better 5-6/6; skeptics SURVIVES x2 (lesion is a whole-conversation arm; listener is surface form; content +7 substantive). Weekly pair (s42): OFF already 6/6 in the listener voice (one-night life has no voice defect); GUARD lost the own name ("My name is Pixel": guard did not engage) -> NO flip; **KEEP as confirmed opt-in** (own name needs the self/other tag). **INTRUSION ARC (12-04):** research round done (`brain/research/2026-12-04-intrusion-research-round.md`: hippocampus not the carrier, echo = slept prior on uncued turns, grows with sleep, verbatim short "I ..." tellings; levers ruled out listed). CEX (decode-time slept x cue interaction + licence) Step 0 **KILL-0** (dose, not interaction; `2026-12-04-cue-earned-expression-prereg.md`). Lever count 7. **IBC DRAFT REJECTED 12-08** by a fresh skeptic (perspective-adjacent; its hold misses the reply position where intrusions occur; see the DRAFT's skeptic section). **OWNER-VISIBLE NOTE:** both open conversational defects (user voice / own name, told-fact intrusions) now trace to the MISSING self/other tag (PREREQUISITES.md); the 11-27 stop line bars further perspective levers until that tag exists by a new method class. **NEXT ARC: the self/other (OWNER) tag** - research round done (`brain/research/2026-12-08-self-other-tag-research-round.md`): tag = owner (whose life the fact is about), not source. Rank 1 ROC (a fixed linear read of the frozen cortex's own my/your resolution, tested label x person crossed, owner = label XOR person); rank 2 FLR (own-frame vs heard-frame likelihood ratio); D3 owner-recall oracle. **D1-D3 DONE 12-08:** ROC PASS-WEAK (surface code, crossed transfer 0.000: prerequisite NOT met), FLR neither, owner-recall oracle WORTH (own name 6/6 fixed, cost 0). **12-08 ANSWER-ROUTING SERIES (all opt-in values of `recollection_boundary`, none default):** owner (battery PASS, weekly FAIL 28 vs 31/36); selfmon self-monitoring gate (`2026-12-08-selfmon-gate-prereg.md`: battery PASS, weekly PASS on unseen seeds 7-12 but equal 31 vs 31, blind read a wash 2/2/2, skeptic PARTLY: gate fires on open questions, weekly engagement unrecorded) -> no flip. Owner-filtered native recall (`Brain(owner_recall="on")`, 12-08): weekly identical to OFF on 12 seeds although the right identity episode is now fetched: **CORRECTED 12-08:** the own-name error is conversation CARRY-OVER (the prior turn "you're Dan, my friend"), not the slept synapses (slept prefers Nova by 14-29 nats from a fresh state; `results/name_shift/`). The owner stop-line decision request is WITHDRAWN. **SELF BOUNDARY: NOT FLIPPED** (`owner_recall="boundary"`, opt-in): 24 seeds own name 12 -> 24/24 but the five other recall questions 110 -> 106/120 (carry-over relocates); flip skeptics PARTLY + REFUTED (no held-out self question, no size gate; SCAFFOLDS row added 12-08, weekly route annotation added). **CARRY-OVER ARC:** research round (`2026-12-08-carryover-research-round.md`) -> MASK (read-time cue-addressed own-voice subtraction) Step 0 **KILL-0** (`2026-12-08-mask-step0-prereg.md`). Lever count on the carry-over of the brain's own last reply: 4. **VOICE / OWN-NAME / CARRY-OVER LINE STOPPED 12-08** (7 levers killed; EGOS-R learned-tag draft REJECTED by its skeptic: priors, not learning). Best opt-ins kept: recollection_boundary="guard"/"owner"/"selfmon", owner_recall="on"/"boundary". **NEXT ARC (OWNER DECIDED 12-08: (A) blurting + carve-out, `brain/research/2026-12-08-blurting-carveout-amendment.md`):** (A) told-fact BLURTING (the biggest weekly defect: fox named Pixel) needs ONE sleep-side context-gating lever; the 11-27 stop line was read to cover it (IBC skeptic: perspective-adjacent) -> needs an owner-visible amendment carving out levers that change no voice / speaker / frame; or (B) the 12-14 milestone capabilities (forgetting + savings on relearning, cued recall, transfer) with their missing prerequisites (content-specific store / near-duplicate separation, forgetting). Default if no owner answer: (B), record check + research round first. **SIRH, the owner-chosen blurting lever (12-08):** prereg `brain/research/2026-12-08-blurting-lever-prereg.md` (sleep-time reply hold: the frozen cortex dreams uncued "User:" turns, the slept reply is held to the frozen readout by reverse KL). Stage 0-R run 1 KILL-0 (breadth only); Amendment S1 (128 dreams, 96-token cut) run 2 **GO** 12/12 (commit c5376840a). Lever `Brain(reply_hold=None|sirh|sham|unsel|sham_onpol)` built BEFORE data, default OFF, test-prompt filter enforced. **Stage 0b (12-09): registered VOID** (OFF own-name lift sign flips with the night seed: no ratio); descriptive (labelled): closure 0.41 / 0.31 (PASS 0.5), retention ~1.0, but SHAM 0.36: SIRH beats SHAM by 0.05 (needs 0.2) -> **SIRH STOPPED by prediction** (no s311 repeat, no Stage 1; owner rule 11-28 + Pro plan 12-09). Blurting stays open; carve-out lever slot consumed. Banked: lever (default OFF), 0b + Stage 1 harnesses (Stage 1 deep review interrupted, not run), and the fact that ANY frozen-readout hold at reply positions removes ~1/3 of the told-fact lift with retention kept. **MILESTONE ABILITIES (owner 12-09: "go with the milestone abilities"):** research round `brain/research/2026-12-09-forgetting-research-round.md` (the life test's age drop is night-confounded: fresh items fall as far). Silent-replay Step 0 (`2026-12-09-silent-replay-step0-prereg.md`, `Episode.silent` scaffold default OFF): **registered KILL on savings** (0 / 0), but every forgetting line passes on both seeds: A taken out of replay goes 0.75/0.63 -> 0 in three nights, B held, fresh C learned (no night confound). Forgetting is now producible (by scaffold); the trace is overwritten, so no savings. Savings design round 12-09 (3 designers + 3 skeptics + opus synthesis, `_scratch/savings_design_synthesis.md`): re-tell reactivation (CRSE) and night snapshot (RGSS) REJECTED (dose / host checkpoint); **silent-synapse refill (SSR-2x2) picked**: prereg REGISTERED before data (`2026-12-09-silent-synapse-refill-step0-prereg.md`, commit b070225f3; `Brain(synapse_blocks="night")` default OFF). **SSR Step 0 DONE 12-10: registered VOID** (planning defect: item ab17's slot "job" has no same-slot foils, so no log-odds; set C enters no line). Labelled post-hoc read OTHERWISE (no KILL; G1 fails: dA1 T-X +0.59/+0.08; skeptic C1-C3 SURVIVE, C4 PARTLY), commit 00271fe28. No re-run. Exploratory addendum (commit 48c542459): block 1 at FORCED gain 1 restores A1 +1.34/+1.14 over X on both seeds (donor block does not): the trace survives, the gradient refill (~0.28) is too weak; and the silent block RECOGNISES its own content (verbatim telling +3.1/+3.4 nats/token, AUC 1.0 both seeds; question cues +0.67/+0.69). **RGR (recognition-gated reinstatement, 12-10, commit bf6218c5c):** `Brain(block_recog="onset")` default OFF - at sleep onset a frozen block that recognises the night's episodes (its own likelihood ratio) gets its gains raised (clip(r-1,0,1)). Dev read seeds 7/8 (exploratory): recognition fires only on the re-told facts (R 1.0, NR/FR 0); at s=80 strict A1 R 5/6 of 8 vs X 0/0, T 0/1, FR 0/0, A2 (never re-told) 3/3 vs 0; X catches up by s=240. Prereg REGISTERED (`brain/research/2026-12-10-recognition-gated-reinstatement-step0-prereg.md`, primary = savings in steps at s=80, harm at s=240). **RGR registered run seeds 9/10 DONE 12-10: KILL (K2 on s9**: trunk night-4 C 0.375 <= confabulation floor 0.4375 + 0.10; the floor grows with nights). Every RGR line passed on both seeds (reported, not a GO): strict A1 at s=80 R/X/T/FR 7/1/1/1 and 5/0/1/0, recognition only on R and only on the re-told tellings, A2 transfer 3 vs 0; caveats (3 skeptics PARTLY): 2 s9 hits wrong-perspective, s9 log-odds at s=240 favour X, s10 floor on the S5 bound, 2 seeds, hand-held forgetting. Result in the prereg; files `brain/experiments/results/recog_blocks_step0/`. RGR closed as a stand-alone step. **UGE-CR Step 0 DONE 12-10: registered STOP (F2) on seed 11**, seed 12 not run (prereg Result in `brain/research/2026-12-11-uge-cr-step0-prereg.md`, branch `claude/uge-cr-1210` @ eba3a2c7, files `brain/experiments/results/decay_blocks_step0/`). The brain's OWN rule now forgets: consolidation retirement took 32/32 A′ episodes out of replay at the first onset, A′ 0/16 at night 4 vs 5/16 with no rule (F1, F3 hold; retire-only ablation 2/16). Failure is the expression half: block 1 recognised a NEW frame-sharing telling ("Damson is my favourite jam." ~ "Leek and potato is my favourite soup.", u 2.07) and never decayed (skeptics x2 PARTLY: wording corrected). Exploratory screen: mean-token LR not selective when a block is scored alone; surprise-weighted lift is (+0.9-1.0 nat on 3 homes) but no fixed bar across block contexts. Recognition-scoring lever count 2 -> research round before a 3rd scoring method. Retirement-only probe DONE (exploratory, s11): no savings (A1 at s=80 R 1 / X 2 / FR 3 of 8): an expressed retired trace is overwritten by later blocks, so taking unused blocks OFF line is necessary and content-selective recognition is the critical path. All-blocks screen (s9/s10/s11): scored ALONE and surprise-weighted, own vs other separates in 15/15 blocks; per-block scale -> self-calibration. **Design round DONE 12-10** (`brain/research/2026-12-11-recognition-v2-design.md`, commit 47c5422fa on claude/uge-cr-1210): RFG = a block re-expresses only if a heard text FETCHES one of its consolidated episodes AND the block alone (surprise-weighted, / its own median) reads >= 0.5 of its own scale. **RFG offline screen DONE 12-10: FAIL on R2** (commit 4dc7a0876 on claude/uge-cr-1210, `brain/experiments/results/rfg_screen/`): R1 PASS 0 false raises of 1236 cues incl. hold-outs s7/s8 (fetch alone 9, cortex alone 56: the AND works); R3, R4 PASS; block 1 16/16 on all 5 homes; R2 fails because blocks 3-4 of the no-retirement SSR/RGR homes have replay-list median m_k < theta (unrecognisable), while the retirement home s11 recognises 12/12, 8/8, 16/16 (post hoc, one dev home). **NEXT:** declare (as a new step, not a pass of this screen) a Step-0 RFG test in the retirement regime on fresh seeds 13/14 with blocks 2-4 recall as a registered line; build `Brain(block_gate=...)` per the design doc first. Fix before any plan reuse: exclude items with < N_FOILS same-slot foils from log-odds sets.
-- **12-10..11 (this branch):** savings arc TIMEBOXED (RFG gate right 2/2 seeds, savings 1/2; branch claude/uge-cr-1210).
-  Blurting: CDS (`Brain(sleep_route="deposit")`) STOP on the pronoun tripwire (`results/cds_step0/READ.txt`; 0.1B has no
-  blurting, so screen at 1.5B only). Design round `brain/research/2026-12-11-next-arc-design-round.md` picked ERM (wake-side
-  encode/retrieve gain on the slept adapters): Step 0a registered VOID (T coverage), post-hoc CLOSED (P vs U 0.679 < 0.80; the
-  surprise term points the wrong way on requests). Blurting lever count 13. B1 LCN premise check (inquiry gate auto vs none,
-  session 1, 24 seeds, blind read): PREMISE REFUTED, all 4 bars fail (no-fire preferred 6/11; `results/lcn_b1/READ.txt`). B2 DLS / B3 RFG-as-blurt-gate
-  need the OWNER ruling: does a wake-side expression gate count as a second blurting slot? Weekly due Mon 12-14.
-- **12-13 (owner asleep, delegated; branch claude/gain-refit-1113):** erm_r Step 0b **KILL-0b (K3)**: dose, not cue gating
-  (content-intrusions 16 < fixed damp:0.5 19; fox told 5/6; controls pass; prereg Result). COIN **VOID**, post-hoc every
-  KILL family (design round 12-13 section 6). BSH meter **INSTR-PASS n=1** (`2026-12-13-bsh-meter-result.md`; collapse is
-  night-seed dependent; 2nd slot NOT taken; incidence screen first). Blurting levers 15. Research round 2
-  (`2026-12-13-blurting-research-round-2.md`) picked **CRL S0a** (covert-reinstatement licence, read-only; prereg
-  `2026-12-13-crl-s0a-prereg.md`): 12 homes queued on gpu_queue; read `crl_s0a read --glob 'brain/experiments/results/
-  crl_s0a/s*.json'`. Found: rwkv turns TF32 on process-wide, so a later Brain in one process reads ~1e-3 off the first
-  (prereg A3); harness Brains must be freed (`ermr_0b.free_gpu`). Weekly Mon 12-14: no default changed (repeat run).
-  CRL S0a **INSTRUMENT-FAIL** (final): slept on-off covert state points at the asked episode 5/96 vs frozen cortex 57/96:
-  the slept contribution is not cue-addressed (prereg Result). Levers 16.
-- **12-14 HIL (hippocampal-index licensing) KILL** (K2 K 0.71, K3 below damp:0.5, K4 licence-every-question does as
-  well; s206-211, `2026-12-13-hil-0b-prereg.md` Result). Guards: intrusions 1 vs 21, fox told 1/6 vs 5/6. Post-hoc: oracle
-  told-row licence ci 35 vs INTACT 4 (headroom); fired-row content lost to carry-over (g = 0 turns change the carried
-  state). Levers 17. EXPLORE done (s200-205, `Brain(expression_window="reply")`, prereg addendum): reply window worse;
-  the gap is B* MISSING told questions (0 vs 11 of 18), not carry-over. NEXT ARC (design round after the 12-15 usage
-  reset): a brain-native told-question selector with "?"-level coverage and B*-level silence on uncued turns (oracle
-  told-row licence ci 35 vs INTACT 4). Weekly 12-14 committed (no default changed).
-- **OWNER 12-15 (verbatim): "Approved, take the second sleep slot for that"** = the 2nd sleep-side blurting slot is
-  granted for ACTIVITY-DEPENDENT ALLOCATION AT SLEEP (each told fact gets its own small cue-wired synapse group, grown at
-  sleep; priors: synapse_blocks="night", RFG, engram allocation, NDP arXiv:2307.08197). Told-question selector round
-  (`2026-12-15-told-question-selector-round.md`): only B* rho works offline, gain = 2 fixed questions; RMR Step 0a' reads
-  gate built (`brain/experiments/rmr_reads.py`, prereg `2026-12-15-rmr-gate-0a-prereg.md`), queued scripts
-  `_scratch/rmr_queue_stage1.sh` (12 homes + weekly s7) then `_stage2.sh` (weekly s8-24) when the GPU is free (owner gaming;
-  LGG DC0a waits first). Allocation round (`2026-12-15-sleep-allocation-design-round.md`) picked CKG (per-fact cue-key
-  groups); Step 0a gate-only reads built (`brain/experiments/ckg_0a.py`, prereg `2026-12-15-ckg-0a-prereg.md`, prior ~0.12):
-  GPU `states` x12 = `_scratch/ckg_queue.sh` (~30 GPU-min), then CPU `fit` (~60 min, nice) and `read` (once).
-  **CKG Step 0a KILL 12-15** (`2026-12-15-ckg-0a-result.md`, commit 3b1113942): own-open 22/48 (needs 38), frame/any-group
-  sharing 25/51 (kill > 25%), verbatim control 48/48; skeptics SURVIVES + NARROWED. (Its 'cue address is in the hippocampal
-  index' line was CORRECTED by the RMR gate below.) Allocation slot stays open (next method
-  after the RMR gate). LGG DC0a done 12-15 (0.134 GPU-h).
-  **RMR gate CLOSE 12-15** (`2026-12-15-rmr-gate-0a-result.md`): null-trace told 60/96 vs own 62/96 (bar 0.5x). Post-hoc:
-  B*'s top-8 holds the asked fact on only 47/96 REWORDED questions; fact-absent licences are item-specific (job, cat) and
-  partly slot-level. Weekly s9-24 cancelled (cannot change a CLOSE). Lever count 19 (CKG, RMR). NEW WALL: cue -> fact
-  addressing across rewording. Record check found the missing half: S_all (all-layer key) candidates.
-  **SBL Step 0b PASS 12-15** (`2026-12-15-sbl-0b-prereg.md` Result, commit dfa65be5e; switch
-  `Brain(expression_mode="hilsb:0.75:0.0")`, default OFF): licence = B* fires OR S_all top-1 (sim >= 0.1, its rho >= 0.3).
-  Held-out s206-211: ci 35 = oracle (INTACT 4, qlic 24, damp:0.5 24, HIL 18), intrusions 1 vs 21, fox 1/6 vs 5/6.
-  Skeptics NARROWED x4: a told-vs-open classifier, not a right-row selector; open replies at g=0 lose the brain's voice
-  (generic pretrained text; 2/36 leak <think>); inventions unchanged. NEXT: Step 1 weekly gate (seeds 7-24, blind read,
-  `2026-12-15-sbl-step1-prereg.md`, registered); a default flip needs its own prereg after a Step 1 PASS.
-  **SBL Step 1 KILL 12-16** (`2026-12-15-sbl-step1-prereg.md` Result; seeds 7-24 weekly vs banked OFF): intact fox
-  0 vs 17/18, feelings 0 vs 3, blurts 0 vs 20, BUT keyed 49 vs 65/72 (K2) and blind read worse 17/18 (K3). Loss = the
-  reworded told question "What do I do for work?" (15/16 items): no licence (S_all top-1 = Volvo row, rho 0.06), g = 0,
-  bare cortex guesses. Lesion section (report-only): SBL shuts all slept knowledge (keyed 0 vs 65). Skeptic STANDS.
-  Dev g_nofire sweep: 0.25 brings the fox back 6/6. No flip; `hilsb` stays opt-in. Blurting levers 20.
-  **12-16 night (owner asleep, delegated):** design round 3 (`2026-12-16-blurt-licence-design-round-3.md`: RSM rejected
-  on banked data, OAL picked, DNE fallback). **OAL E0 STOP** (KEPT 0.125/0.188 < 0.60; positive control: told key in
-  the top 1% even at its own spoken position only 5/37: the slept lift is a cue-independent prior; skeptic NARROWED).
-  **DNE step 0 STOP** (reads only; ENGAGE 0/28 at the slot; skeptic NARROWED: LEAK length-confounded; post-hoc lead:
-  q99 onset read; held-out check NOT CONFIRMED 13/36: two fixed name-slot items only). Stocktake
-  (`2026-12-16-blurting-stocktake.md`, section 6 corrections): its Rank 1 SCR = soft form of the failed HFC "mask";
-  2.9B blurts MORE (onset 30/72 vs 10/72, 11-16): scale is not the lever. **BLURTING ARC PARKED** at this architecture
-  (22 levers); `hilsb` opt-in kept. Reopen only with an architectural change of the slept store (stocktake Rank 2) or
-  the owner's answer to its section-5 question (may sleep replay the brain's own lived Q/A turns with loss on its own
-  answer, the qkey2 q_own form refused 12-10?). Savings arc stays blocked by it (its probe is hippocampus-off, so
-  `hilsb` cannot help there). **OWNER DECISION NEEDED:** (1) the section-5 question (still barred until answered).
-  (2) next arc: taken by Claude 12-16 (owner-delegated): **ACS-2 conjunctive slept store** (Rank 2; prereg
-  `2026-12-16-acs2-step0-prereg.md`, switch `Brain(slept_gate=...)` default OFF, commits a43c1f534/31febb54e/ede69bc24):
-  **STOP-BY-PREDICTION** on dev s200 (registered futility rule; s206 not run; 1.4 GPU-h): gate engaged but R 1.10/1.17
-  (GO 2.0), told vs never-told K 0.9-1.0, ADDR 2/8 vs FRAME control 4/8; the gate learned statement-vs-question FORM.
-  Skeptic STANDS. Blurting levers 23; arc stays PARKED. Next arc: design round (non-blurting) below.
-  **CRM Step 0 (honest self-report monitor; prereg `2026-12-16-crm-step0-prereg.md` section 16, files
-  `brain/experiments/results/crm_s0/`): pre-read STOP 12-16 on s200** (P1 told 0/17, P1r 0/8, P2 generic 0.84, P3 1 fired):
-  B* never fires on "do you remember what I told you about X?" because the covert answer echoes the topic (rho ~0.06 vs
-  bar 0.873). Skeptics x3 + judge: STOP-WITH-CAVEAT, no instrument fault. ~10 GPU-min. Next method recorded (M-B: monitor
-  on the brain's own spoken reply), not registered. `know_rule="B"` stays opt-in, default OFF.
-  Infra: `tools/where_ran.py` now falls back to a result JSON's own "host" field (skeptic lens c read "unknown" 3x).
-  **RAG index STALE since 12-09** (the periodic refresh fails its quality gate every 5 min, ~8 CPU-min and 6-7 GB each):
-  the two gold "coord" rulings moved to `docs/archive/LOCAL_LLM_RUNBOOK-2026-11-02.md` (unindexed) on 11-02; stale
-  fragments hid it until the 12-09 refresh dropped them. FIX on this branch (index the archived runbook split per
-  ruling; 888 fragments incl. both; 165 RAG tests pass). It takes effect only when this branch is LANDED to main
-  (the timer runs main's tools/rag); until then the timer keeps failing.
-- **12-12 GATE: MISSED, called early 12-02** (owner delegated 12-02: "Follow your best judgement on all those").
-  Recorded in ARCHITECTURE section 4; gradient sleep stays the scaffold; early-2027-01 row dropped; board #287 -> 2027-03-31.
-- **LATER:** K-P in-conversation refusal lock (fresh-state probe `results/2026-11-28-fresh-refusal-probe/`): needs a causal
-  control (forced prior refusal / shuffled order) and an answer-rate NEEDS line before any K-P default.
-- **3090 / LGG:** 12-04: LGG D1b done (1.42 GPU-h); gpu_queue RESUMED for the B* chain; LGG asks before its next block. The rho6 chain (`_scratch/rho6/after.sh`, ~1 GPU-h) queues after the AWS pull (~05:45) and starts only when the queue is resumed: resume when LGG reports D1 done.
-- **AFTER A W REBOOT:** relaunch each engine driver from its OWN pinned worktree (never wt-mixday), no --reset:
-  `cd _scratch/wt-eng-<name> && PYTHONPATH=. setsid nohup nice ../../.venv/bin/python -u -m tools.engine <spec> --nodes pool40,pool41,pool42 >> ../engine_<name>.log 2>&1 &`;
-  re-arm `tools/attention_watch.py --loop` (silences in `~/Projects/sim-rev/watch/attention_state.json`).
-- **OPEN CHORES:** pool route_repo / flip_repo copies can go (routing arc closed, test2 read); RAG index stale;
-  `tools/where_ran.py` ignores the life JSON host field; sim-rag-autoupdate.service fails.
-- **OWNER WORDS (2026-11-02, verbatim):** "Do all, ensure Hermes and Pi also follow our new methodology. And one
-  caveat, I may not noticeably correct you so I don't want that as a benchmark of improvement. All I really care
-  about is us making meaningful progress on this project, which has stalled for way too long as I continue to spend
-  money on AI to drive it."
-- **OWNER (11-28, verbatim excerpt):** "We need to be effectively taking steps to achieve project goals and iterating
-  quickly, not spending weeks with multi-hour tests we just sit around and wait on completions for."
+- **OWNER 12-17 (verbatim): "Stay and reset. I want faster, more substantial progress in the coming weeks."**
+  Evidence review: `_scratch/era_comparison_2026-12-16.md`. Memory: project_2026_12_17_stay_and_reset.
+- **RESET RULES:**
+  - EXPLORE = 1-2 seeds, minutes, NO prereg.
+  - A default flip needs a prereg, six seeds (42/43/44/100/101/102), a skeptic and the land-result skill.
+  - 2 days per problem, hard.
+  - This file stays at 40 lines or fewer.
+  - Progress = default flips per week that improve life-weekly (target ~1/week). Reopen the strategy if fewer than 2 flips by ~2027-01-14.
+- **HEADLINE TEST (new 12-17):** `brain/eval/life_weekly.py`.
+  - Spec and as-built notes: `brain/research/2026-12-17-life-weekly-spec.md`.
+  - Scores: LW-R = told facts /15, including 3 updates and near-duplicates. LW-E = errors.
+  - The adapters-off validity gate applies.
+  - `weekly.py` stays as a regression smoke only (saturated 14/14).
+  - Commit 28e52fcb9. Not yet run on the GPU.
+- **NEXT (GPU, after the owner stops gaming):** `bash _scratch/lw_baseline_queue.sh`.
+  - Runs: s42 smoke + both-off, s42 order-reverse, s42 repeat (noise floor), s43.
+  - Then read on CPU: `python -m brain.eval.life_weekly order-diff ...` and `read`.
+  - Check night seconds (<= 8 min), the gate, saturation, and the sub-bars.
+- **WEEK-1 LEVERS** (`brain/research/2026-12-17-reset-explore-week1-plan.md`):
+  - L1 supersession at write (update wall): building 12-17 (`Brain(supersede=...)`, default OFF). Step 0 cosine read first.
+  - L2 write-side separation (near-duplicates).
+  - L3 SBL `hilsb` as a calibration.
+  - Do NOT re-run: read-side DG, S_all live selector, CKG, RMR, HIL, routing levers (list in the plan).
+- **PARKED:** blurting (23 levers; `2026-12-16-blurting-stocktake.md`).
+  - Its owner question stays barred: may sleep replay the brain's own Q/A turns (q_own)?
+  - CRM honest self-report: pre-read STOP 12-16 (prereg section 16). Next method M-B, recorded.
+- **INFRA (owner 12-17):**
+  - Pi container stopped.
+  - Hermes paid jobs paused: sim-driver (paid autonomous coding on the frozen old track) and sim-report (dropped).
+  - Hermes alert jobs keep running until the AI-free notification system replaces them. Plan: `_scratch/notifications_plan_2026-12-17.md`. Memory: project_2026_12_17_notifications_ai_free.
+  - Phase 0 is being prepared in server `~/apps`. Ask the owner before any sudo install or test push.
+  - OWNER TODO: `proton-drive auth login` on the server (offsite backup failing since 12-16 05:19).
+- **WORKSTATION:**
+  - sim-rag-autoupdate.timer was STOPPED 12-17 for gaming. Restart it (`systemctl --user start sim-rag-autoupdate.timer`) when the owner is done.
+  - It keeps failing until this branch lands on main (RAG fix 1a6947bbe).
+  - gpu_queue: one brain job at a time. LGG holds DID-0a until the owner is done gaming.
+- **AFTER A W REBOOT:** re-arm `tools/attention_watch.py --loop`.
+  - Ack chronic keys: minipc-idle-pool40/41/42, s-driver-silent, s-pool-empty, s-pi-silent (Pi retired).
+- **OWNER WORDS (2026-11-02, verbatim):** "All I really care about is us making meaningful progress on this project, which has stalled for way too long as I continue to spend money on AI to drive it."
