@@ -280,8 +280,10 @@ def capture_rows(pipe, w: dict, asst: str = "Assistant:") -> list:
 
 
 # ================================================================ reads (no grad, birth state)
-def last_logprobs(plastic, base, pipe, texts, on: bool = True) -> dict:
-    """{text: log_softmax of the last position, fp32 CPU}; plastic.enabled put back; no grad, no RNG."""
+def last_logprobs(plastic, base, pipe, texts, on: bool = True, logits: bool = False) -> dict:
+    """{text: log_softmax of the last position, fp32 CPU}; plastic.enabled put back; no grad, no RNG.
+    logits=True (opt-in, brain/experiments/sq_s0.py): {text: (log_softmax, the raw pre-softmax logits)}, the log_softmax
+    computed exactly as with logits=False (same bits)."""
     out = {}
     was = plastic.enabled
     dt = plastic.z["emb.weight"].dtype
@@ -291,7 +293,8 @@ def last_logprobs(plastic, base, pipe, texts, on: bool = True) -> dict:
             for t in dict.fromkeys(texts):
                 ids = pipe.encode(t)
                 lg = plastic(list(ids), [s.to(dt).clone() for s in base])[0]
-                out[t] = F.log_softmax(lg[len(ids) - 1].float(), -1).cpu()
+                lp = F.log_softmax(lg[len(ids) - 1].float(), -1).cpu()
+                out[t] = (lp, lg[len(ids) - 1].float().cpu()) if logits else lp
     finally:
         plastic.enabled = was
     return out
@@ -1251,8 +1254,14 @@ def _r(x, n=4):
 
 
 def mini_night(cortex, seed, root, work, w, bank, arm: str, mode: str, sgd_lr: float | None = None,
-               shuf_i: int | None = None, log=print, bkw: dict | None = None) -> dict:
-    """One arm: a fresh copy of pre_night2, Brain(replay_priority='loss'), MINI_STEPS of Brain.sleep() under the hook."""
+               shuf_i: int | None = None, log=print, bkw: dict | None = None, *, read=None, metrics=None,
+               make_hook=None, trace_at=None) -> dict:
+    """One arm: a fresh copy of pre_night2, Brain(replay_priority='loss'), MINI_STEPS of Brain.sleep() under the hook.
+    Opt-in (brain/experiments/sq_s0.py; all None = the night and the record unchanged): read(plastic, base, pipe, w,
+    asst) replaces mini_read and metrics(w, before, after) replaces mini_metrics; make_hook(plastic, device) builds the
+    CreditHook instead of the bank's; trace_at = steps at which sleep()'s own read-only trace hook runs `read` (plus the
+    final step): rec["trace"] = [{"step", "read"}], rec["trace_upd"] = every step's update norm."""
+    rd = read or mini_read
     from tools.lab import lever
     pre = os.path.join(root, PRE_FMT.format(seed=seed))
     rec = {"arm": arm, "mode": mode, "sgd_lr": sgd_lr, "shuf_perm": shuf_i, "steps": MINI_STEPS}
@@ -1263,18 +1272,24 @@ def mini_night(cortex, seed, root, work, w, bank, arm: str, mode: str, sgd_lr: f
         base = [s.float() for s in b.base]
         if _texts_of(b) != bank["texts"]:
             raise RuntimeError("the copy's replay texts differ from the bank's")
-        before = mini_read(plastic, base, pipe, w, b._asst)
+        before = rd(plastic, base, pipe, w, b._asst)
         snap0 = adapter_snapshot(plastic)
         dev = next(plastic.parameters()).device
         pools = {l: {p: t.to(dev) for p, t in d.items()} for l, d in bank["pools"].items()} if mode != "off" else None
         shuf = bank["shuf"][shuf_i] if mode == "shuf" else None
-        hook = CreditHook(plastic, mode, bank["specs"], pools, shuf)
+        hook = make_hook(plastic, dev) if make_hook is not None else CreditHook(plastic, mode, bank["specs"], pools, shuf)
         swap = {}
+        t_out = {}
+        asst = b._asst
 
         def wrap(fn):
             def night(pl, bs, eps, generic, **kw):
                 if [e[0] for e in eps] != bank["texts"]:
                     raise RuntimeError("the night's replay list differs from the bank's texts")
+                if trace_at is not None:
+                    if kw.get("trace") is not None:
+                        raise RuntimeError("Brain sleep_trace is on: the trajectory read needs sleep()'s trace slot")
+                    kw["trace"] = (tuple(int(k) for k in trace_at), lambda: {"read": rd(pl, bs, pipe, w, asst)}, t_out)
                 with hook, (sgd_swap(sgd_lr, swap) if sgd_lr is not None else contextlib.nullcontext()):
                     return fn(pl, bs, eps, generic, **kw)
             return night
@@ -1287,7 +1302,7 @@ def mini_night(cortex, seed, root, work, w, bank, arm: str, mode: str, sgd_lr: f
         rec["seconds"] = round(time.time() - t0, 1)
         rec["steps_run"] = len(losses)
         rec["loss_first_last"] = [losses[0], losses[-1]] if losses else None
-        after = mini_read(plastic, base, pipe, w, b._asst)
+        after = rd(plastic, base, pipe, w, b._asst)
         snap1 = adapter_snapshot(plastic)
         rec["replay_weights"] = [{"text": r["text"][:80], "weight": r["weight"]} for r in (b.last_replay_weights or [])]
     if sgd_lr is not None and swap.get("calls") != 1:
@@ -1299,7 +1314,10 @@ def mini_night(cortex, seed, root, work, w, bank, arm: str, mode: str, sgd_lr: f
         hook.rec["first"] = {k: {"median": _median(v), "max": max(v) if v else None, "n": len(v)} for k, v in f.items()}
     rec["engaged"] = {**hook.rec, "draws": hook.draws, "n_draws": len(hook.draws), "sgd_swaps": swap.get("calls", 0)}
     rec["before"], rec["after"] = before, after
-    rec["metrics"] = mini_metrics(w, before, after)
+    rec["metrics"] = (metrics or mini_metrics)(w, before, after)
+    if trace_at is not None:
+        rec["trace"] = [{"step": p["step"], "read": p["read"]} for p in t_out.get("points", [])]
+        rec["trace_upd"] = list(t_out.get("upd", []))
     d = flat_delta(snap0, snap1)
     rec["update_norm"] = float(d.norm())
     lever(f"s{seed} {arm} adapters", 0.0, round(rec["update_norm"], 6))
