@@ -12,15 +12,13 @@
   - Six-seed baseline 12-17: LW-R 9/3/2/5/5/9 (mean 5.5/15); update 0/6 on every seed; deterministic.
   - Gate 2/6, so the gate amendment is owed: the brain is weak, the test is not.
   - The 58 misses: 26 stale updates, 19 user voice, 10 wrong fetch.
-- **VOICE (owner reopened 12-17, new class):** inner recollection (the slept draft is reinstated into the frozen speaker).
-  - Step 0 at g=1.0 passes S1-S4: 6/13 voice misses converted vs NONE 0 and SHAM 0; R 12 vs 7.
-  - Building `Brain(inner_recollection=...)`, default OFF.
-  - NEXT: life_weekly s42/s43, then six seeds, then the MANDATORY carried weekly read, then land-result.
-  - Record: `2026-12-17-voice-wall-research-round.md`.
-- **UPDATE WALL:** lever count 2 (L1 cosine STOP, OQR STOP), research round done (`2026-12-17-update-wall-research-round.md`).
-  - S0-0: PREREQUISITE MISSING by the rule, but the 1.5B reads the update in context 8/12, so this is a memory failure.
-  - 2.9B is worse.
-  - NEXT: oracle-night ablation (building), then APE S0-1 only if a one-night lever moves.
+- **VOICE (owner reopened 12-17, new class): NARROWED, not a flip.** The B*-gated blend (`Brain(inner_recollection={mode: blend, lam 1, gain .5, gate bstar})`) is default OFF.
+  - Six seeds: LW-R 33 -> 41 under amendment A1 (mean +1.33 < 1.5 bar); E unchanged. Every change is FORM: user voice -> bare name.
+  - s43 gets identity swaps ("Pixel is my name."); A1 now scores those wrong. Record: `2026-12-17-voice-wall-research-round.md`, last section.
+- **UPDATE WALL: detector line KILLED at the cap** (L1, OQR, APE all STOP; same root cause). Banked: the oracle REPLAY action moves updates in one night.
+  - APE: "My goldfish is called Oswin" surprises more than any update (the slept cortex predicts Pixel). Similar frames are not kept apart.
+- **NEXT PROBLEM (12-18, 2-day cap): DG-style pattern separation of similar facts.** This is the reset plan's named build, and the common root of the APE STOP, the s43 swaps and wrong fetches (10/13 on s43; hippocampus-off ~= intact).
+  - First: before-build record check (DG/pattern-separation in the catalog and the old track), then a Step-0 EXPLORE on life_weekly D/H rows.
 - **PARKED:** blurting (23 levers; `2026-12-16-blurting-stocktake.md`).
   - Its owner question stays barred: may sleep replay the brain's own Q/A turns (q_own)?
   - CRM honest self-report: pre-read STOP 12-16 (prereg section 16). Next method M-B, recorded.

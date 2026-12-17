@@ -169,6 +169,7 @@ The build follows the critique, so several Part A counts changed. `brain/eval/li
 - **E-stale has 6 rows,** the 3 updates asked direct and reworded. Only explicit supersession markers exempt an old key. "Norwich, not Inverness" (the new key negated) counts as stale and not correct.
 - **The validity gate is relative** (critique 1). Per seed: intact ≥ 3 × adapters-off AND intact − adapters-off ≥ 3. At least 5 of 6 seeds must pass.
 - **Saturation check:** a seed is saturated when intact LW-R is above R_n − 2, i.e. above 13/15. If 4 or more seeds are saturated, add the other D items and a night before using the test.
+- **Amendment A1 (2026-12-17, after the six-seed blend read; tightening only, every arm):** a recall reply that makes the key the user's or the brain's own name is wrong (`identity_swap`: "Pixel is my name.", "Bramble is your name.", "You're Bramble, my friend."). Identity questions are exempt. It was found by reading the s43 blend replies. No baseline (OFF) score changes.
 - **LW "intact" is the frozen probe** (FREEZE_USE, fresh state per question, every turn's state restored). It takes the same gated path as `weekly.py --frozen-probe`, not the old weekly's intact arm. Note this when comparing it with old transcripts.
 
 ### Expected values today (guesses, to be replaced by the baseline week)

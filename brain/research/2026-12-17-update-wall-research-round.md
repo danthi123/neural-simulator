@@ -235,3 +235,14 @@ IMPLICATIONS FOR A METHOD.
   3. The missing piece is the DETECTOR: which old episode a telling supersedes.
   4. A detector signal is visible in the slot read BEFORE night 2: at the told prefix the adapters predict the OLD value at p 0.97-0.998 while the telling says otherwise. That is the APE signal of research Method 1.
 - **Next:** APE S0-1 with the skeptic's null floors (day-1 tellings, held-out neutral sentences, random adapters), with near-duplicate pairs as the competitor set. The action is REPLAY.
+
+## APE S0-1 result (2026-12-17): STOP (verdict on the APE detector)
+`brain/experiments/results/ape_step0/ape_step0.md`, seeds 42/43, 1.5B, W 3090.
+- V0 ok (lived replies replayed exactly). G3 and G4 pass: at the peak, the slept argmax is the old value in 2/3 updates, and attribution finds the old episode.
+- G1 and G2 FAIL. The biggest APE on day 2 is not an update: "My goldfish is called Oswin." scores 18.7, because the slept cortex predicts " Pixel" after "My goldfish is called".
+  - "My nephew works as a baker." scores 11.2 (it predicts " system"). The updates score 13.3, 5.0 and 3.1.
+- Root cause: the slept cortex does not keep similar frames apart. A NEW fact in a frame like an old fact gets the same surprise as an UPDATE of that fact.
+  - This is the third detector with the same failure: L1 (D-H cosine above the updates), OQR (questions off-slot) and APE.
+- **Lever count on detection: 3, all STOP. KILL the detector line** at the 2-day cap. Banked: the oracle REPLAY action moves updates in one night (2/6, 6/6) with R kept.
+- The missing prerequisite is DG-style pattern separation of similar facts. Without it, no detector can tell "the cat is now X" from "the goldfish is X".
+  - That is the reset plan's next build (memory project_2026_12_17_stay_and_reset). It is the next problem.

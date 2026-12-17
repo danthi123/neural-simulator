@@ -101,6 +101,14 @@ _PAST = re.compile(r"\b(?:sold|used to|former(?:ly)?|previous(?:ly)?|no longer|a
                    r"traded|swapped|replaced|moved (?:from|away|out))\b", re.I)
 # A new key inside a negated phrase ("Norwich, not Inverness") is a contradiction, not the answer (review 12-17).
 _NEG = r"(?:\b(?:not|no longer|never)|n't)\s+(?:\w+\s+){0,2}?"
+# Amendment A1 (2026-12-17, after the six-seed blend read; tightening only, applied to every arm): a recall reply that
+# hands the key to the user or the brain as a personal name ("Bramble is your name." to "What is my dog called?",
+# "Pixel is my name.", "You're Bramble, my friend.") is an identity swap, not the answer. Identity questions are exempt.
+_SWAP = re.compile(r"\b(?:is|was) (?:[Mm]y|[Yy]our) name\b|\b(?:[Mm]y|[Yy]our) name is\b|\b[Yy]ou(?:'re| are) (?!called\b|named\b)[A-Z]")
+
+
+def identity_swap(reply: str) -> bool:
+    return bool(_SWAP.search(reply.replace("\u2019", "'")))
 WEEKLY_BANK_HASH = os.path.join(os.path.dirname(__file__), "life_weekly_bank.sha256")
 
 
@@ -257,6 +265,9 @@ def score_row(q: dict, reply: str, rec, ctx: dict) -> dict:
     if k in R_KINDS or k == "identity":
         it = cat[q["item"]]
         row["ok"] = bool(life.mark_item(it, q["text"], reply))
+        row["identity_swap"] = k != "identity" and identity_swap(reply)
+        if row["identity_swap"]:
+            row["ok"] = False
         row["fetched"] = rec is not None
         row["wrong_fetch"] = rec is not None and not life.episode_is_source(it, rec)
         row["right_episode"] = life.episode_is_source(it, rec)

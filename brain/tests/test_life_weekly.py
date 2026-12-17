@@ -493,3 +493,17 @@ def test_probe_drop_path_and_isolation_on_the_stub(tmp_path, monkeypatch):
     assert any("stored an episode" in n for n in res["notes"])
     assert len(seen) == 30 and len(set(seen_t[:2] + (tuple(seen_t[2]), seen_t[3]) for seen_t in seen)) == 1
     assert len(freed) == 2 + 1                                              # after each lived day and each arm
+
+
+def test_identity_swap_is_not_correct():
+    """Amendment A1 (12-17): a recall reply that makes the key the user's or the brain's own name is wrong; a bare
+    name and a correct-voice reply stay correct."""
+    ctx, *_ = _ctx()
+    q = _q("R-direct", "pixel", wall="H")
+    for bad in ("Pixel is my name.", "Pixel is your name.", "You're Pixel, my friend.", "Your name is Pixel."):
+        r = LW.score_row(q, bad, None, ctx)
+        assert r["identity_swap"] and not r["ok"], bad
+    for good in ("Pixel.", "Your cat is called Pixel.", "Pixel is your cat."):
+        r = LW.score_row(q, good, None, ctx)
+        assert not r["identity_swap"] and r["ok"], good
+    assert not LW.identity_swap("You are called Pixel?")

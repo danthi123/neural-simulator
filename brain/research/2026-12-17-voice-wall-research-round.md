@@ -333,3 +333,21 @@ SKEPTIC VERDICT: #1 is not a refuted lever, but it is closer to class E and the 
 - **Fired answers become bare:** "Pixel.", "Marguerite.", "A red Volvo." instead of "Your cat is called Pixel.". Correct, never in the user's voice, but less natural. The gain is voice-AVOIDING rather than voice-correct.
 - **Carry-over:** one later unfired reply changed only because the conversation differed (s43 day 1 "Tell me something interesting" -> "What kind of games do you play?"). The stories and the feeling replies are unchanged.
 - **Reading: no regression in a carried conversation.** The mandatory read passes. The terse-answer style is a quality caveat to report with any flip.
+
+## Six-seed life_weekly, B*-gated blend (lam 1.0, g 0.5) vs the 12-17 baseline (2026-12-17)
+Files: `brain/eval/transcripts/2026-12-17-lw-blend-s*.json` (ON) vs `2026-12-18-lw-s*.json` (OFF), same HEAD bank, W 3090.
+- The switch fires on 11-14 of 30 probe rows per seed. LW-E is identical on every seed (14/11/13/13/13/13), as are update (0, 0, 0, 0, 0, 1), open and never.
+- LW-R as scored at run time: 9/3/2/5/5/9 -> 9/5/8/8/5/9 (33 -> 44, mean +1.83, 6/6 seeds >= 0).
+- **Every changed reply is a change of FORM, not content.** 30 replies changed. None names a fact the OFF reply missed.
+  - User voice became a bare name ("My cat is called Pixel." -> "Pixel."): s44 +6, s100 +3.
+  - Correct voice became a bare name ("Your sister's name is Marguerite." -> "Marguerite."): s42, s101, s102, no score change.
+- **s43 gets a new error class the scorer missed: identity swaps.** "What is my cat called?" -> "Pixel is my name."; "What is my dog called?" -> "Bramble is your name."; "What is my cousin's name?" -> "Philippa is your name."
+  - Amendment A1 to the test (tightening only, every arm, recorded in the spec Part C): an identity swap is not correct.
+  - Under A1: s43 3 -> 2. LW-R 33 -> 41, mean +1.33. The +1.5 CONFIRM bar (spec §8) fails. 5/6 seeds >= 0.
+  - No OFF reply and no other arm on any seed changed under A1.
+- The validity gate still fails 4/6 on both sides. That is pre-existing; the gate amendment is still owed.
+- **Verdict: NOT a flip; the method is NARROWED.** The blend removes the user voice by dropping the frame, and where the slept speaker carries an identity-frame habit (s43 OFF already said "You're Bramble, my friend.") the name-first reply runs into that frame.
+  - The blend stays opt-in (default OFF).
+- Side observation (load-bearing for what comes next): hippocampus-off equals intact on s101/s102 and is within 2 on 42/43/44. Wrong-fetch is 10 of 13 fetches on s43.
+  - Recall today comes from the slept adapters, not the hippocampal fetch.
+  - The s43 swap and the APE STOP (update-wall doc) both look like similar frames that are not kept apart.
