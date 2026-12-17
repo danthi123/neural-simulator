@@ -1151,6 +1151,77 @@ def build_seed_bank(cortex, seed, root, work, log=print, bkw: dict | None = None
     return bank, {"pipe": pipe}
 
 
+def centred_geometry(pipe, w, bank, expand: int = 4, frac: float = 0.02, seed: int = 0) -> dict:
+    """REPORT-ONLY (added after S0a STOP-a, 12-17; no rule). The S0a cosines are raw and sit at 0.7-0.99 for every
+    pair: the residual input to the adapters is dominated by a component shared by all rows. Here each value row is
+    centred on its layer's pool mean (feedforward inhibition against the mean trace) and the DIRECT cosine between the
+    two items' value rows is read per layer and path, for sibling pairs, update pairs and every other value-row pair
+    (unrelated baseline). A DG-style code is also read: a fixed random-sign sparse expansion (expand x d units, each
+    the signed sum of 8 input dims) of the centred row, k-WTA to the top frac, overlap / k (chance ~ frac).
+    Question: does centring / sparse coding put siblings FARTHER apart than update pairs (a key a separating write
+    could use), or are entity identity and slot equally mixed at every layer?"""
+    rows = {i: value_row(pipe, w, i, bank) for i in w["told"]}
+    kinds = {}
+    for pr in w["pairs"]:
+        kinds[frozenset((pr["a"], pr["b"]))] = pr["kind"]
+    items = [i for i, r in rows.items() if r is not None]
+    g = torch.Generator().manual_seed(seed)
+    out = {"layers": {}, "pairs": []}
+    acc = {}
+    for l in bank["layers"]:
+        out["layers"][l] = {}
+        for p in ("k", "v"):
+            P = bank["pools"][l][p].float()
+            mu = P.mean(0)
+            d = P.shape[1]
+            E = expand * d
+            fan = torch.randint(0, d, (E, 8), generator=g)
+            sg = torch.randint(0, 2, (E, 8), generator=g).float() * 2 - 1
+            kk = max(1, int(round(frac * E)))
+            def code(x):
+                h = (x.cpu()[fan] * sg).sum(-1)
+                c = torch.zeros(E)
+                c[h.topk(kk).indices] = 1.0
+                return c
+            vec = {i: (P[bank["flat"][rows[i]]] - mu).cpu() for i in items}
+            cod = {i: code(vec[i]) for i in items}
+            per = {"sibling": [], "update": [], "unrelated": []}
+            for x in range(len(items)):
+                for y in range(x + 1, len(items)):
+                    a, b = items[x], items[y]
+                    if rows[a][0] == rows[b][0]:
+                        continue
+                    kind = kinds.get(frozenset((a, b)), "unrelated")
+                    cc = float(F.cosine_similarity(vec[a], vec[b], dim=0))
+                    ov = float((cod[a] * cod[b]).sum() / kk)
+                    per[kind].append((cc, ov))
+                    acc.setdefault((a, b, kind), []).append((cc, ov))
+            out["layers"][l][p] = {k: {"cos_med": _median([c for c, _ in v]), "dg_med": _median([o for _, o in v]),
+                                       "n": len(v)} for k, v in per.items()}
+    for (a, b, kind), v in acc.items():
+        if kind != "unrelated":
+            out["pairs"].append({"a": a, "b": b, "kind": kind, "cos": statistics.fmean(c for c, _ in v),
+                                 "dg": statistics.fmean(o for _, o in v)})
+    summ = {}
+    for kind in ("sibling", "update", "unrelated"):
+        vals = [x for (a, b, k), v in acc.items() if k == kind for x in v]
+        summ[kind] = {"cos_med": _median([c for c, _ in vals]), "dg_med": _median([o for _, o in vals]), "n": len(vals)}
+    out["summary"] = summ
+    out["dg_chance"] = frac
+    return out
+
+
+def run_geo(cortex, seeds, root, work, banks, log=print) -> dict:
+    res = {"stage": "S0a-geo (report-only)", "seeds": {}}
+    for s in seeds:
+        w = build_world(s)
+        bank, aux = banks[s]
+        res["seeds"][str(s)] = centred_geometry(aux["pipe"], w, bank)
+        log(f"[aew geo s{s}] {res['seeds'][str(s)]['summary']}")
+    res["verdict"] = {"verdict": "REPORT-ONLY"}
+    return res
+
+
 def run_a(cortex, seeds, root, work, banks, log=print) -> dict:
     res = {"stage": "S0a", "seeds": {}}
     per = {}
@@ -1400,6 +1471,22 @@ def render_md(res: dict) -> str:
             for p in sd["pairs"]:
                 L.append(f"| {s} | {p['a']} / {p['b']} | {p['kind']} | {_fmt(p.get('a_val'))} | {_fmt(p.get('a_k'))} | "
                          f"{_fmt(p.get('a_v'))} |")
+    elif res["stage"].startswith("S0a-geo"):
+        L.append("Centred direct cosine (cos) and DG k-WTA overlap (dg, chance ~ frac) between two items' value rows, "
+                 "median over layers x paths x pairs. Separation a write could use = sibling cos/dg well BELOW update.\n")
+        L += ["| seed | kind | cos med | dg med | n |", "|---|---|---|---|---|"]
+        for s, sd in res["seeds"].items():
+            for k, m in sd["summary"].items():
+                L.append(f"| {s} | {k} | {_fmt(m['cos_med'])} | {_fmt(m['dg_med'])} | {m['n']} |")
+        L += ["\n| seed | pair | kind | cos | dg |", "|---|---|---|---|---|"]
+        for s, sd in res["seeds"].items():
+            for p in sd["pairs"]:
+                L.append(f"| {s} | {p['a']} / {p['b']} | {p['kind']} | {_fmt(p['cos'])} | {_fmt(p['dg'])} |")
+        L += ["\nPer layer (path k): sibling / update / unrelated cos med", ""]
+        for s, sd in res["seeds"].items():
+            L.append(f"s{s}: " + "; ".join(
+                f"L{l} {_fmt(d['k']['sibling']['cos_med'])}/{_fmt(d['k']['update']['cos_med'])}/"
+                f"{_fmt(d['k']['unrelated']['cos_med'])}" for l, d in sd["layers"].items()))
     else:
         pk = res.get("sgd_pick") or {}
         L.append(f"SGD pick: lr {pk.get('lr')}, |log mismatch| {_fmt(pk.get('log_mismatch'))} (tol {_fmt(pk.get('match_tol'))}), "
@@ -1444,7 +1531,7 @@ def _header(res, a, root, model_load_s):
 
 def parse_args(argv=None):
     ap = argparse.ArgumentParser(description="AEW Step 0: S0-cal, S0a, S0a' (report-only)")
-    ap.add_argument("--stage", choices=("cal", "a", "aprime", "all"), default="all")
+    ap.add_argument("--stage", choices=("cal", "a", "geo", "aprime", "all"), default="all")
     ap.add_argument("--seeds", nargs="+", default=["42", "43"], help="e.g. --seeds 42 43 (or 42,43)")
     ap.add_argument("--out", default=OUT_DEFAULT, help="output directory")
     ap.add_argument("--data-root", default=None, help="brain_data root (default: the worktree's, else the main checkout's)")
@@ -1499,7 +1586,7 @@ def main(argv=None, cortex=None, log=print):
         if gate and out["cal"] == "VOID":
             stop("cal", "S0-cal CAL-1 VOID")
     banks = {}
-    if "a" in stages or "aprime" in stages:
+    if "a" in stages or "aprime" in stages or "geo" in stages:
         for s in a.seeds:
             banks[s] = build_seed_bank(cortex, s, root, work, log, a.brain_kw)
     if "a" in stages:
@@ -1509,6 +1596,11 @@ def main(argv=None, cortex=None, log=print):
         log(f"S0a: {out['a']} -> {p}.json")
         if gate and out["a"] != "GO":
             stop("a", f"S0a {out['a']}")
+    if "geo" in stages:
+        res = _header(run_geo(cortex, a.seeds, root, work, banks, log), a, root, load_s)
+        p = write_stage(res, a.out, "aew_s0_geo")
+        out["geo"] = "REPORT-ONLY"
+        log(f"S0a-geo -> {p}.json")
     if "aprime" in stages:
         res = _header(run_aprime(cortex, a.seeds, root, work, banks, a.sgd_grid, a.n_shuf, log, a.brain_kw), a, root,
                       load_s)

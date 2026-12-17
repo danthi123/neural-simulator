@@ -589,3 +589,25 @@ def test_stage_all_stops_per_doc_after_cal_void_or_a_not_go(tmp_path, monkeypatc
     calls.clear()
     v = A.main(["--stage", "aprime", *base], cortex=object(), log=lambda *x: None)   # a single stage is never gated
     assert v == {"aprime": "STOP"}
+
+
+def test_geo_stage_is_report_only_and_reads_every_pair_kind(tmp_path, small, monkeypatch):
+    import json
+    from brain.brain import Brain
+    monkeypatch.setattr(Brain, "_plastic", _stub_plastic_of)
+    root = str(tmp_path / "brain_data")
+    for loss in (False, True):
+        _live_tiny(root, 43, loss)
+    hashes = {d: _tree_hash(os.path.join(root, d)) for d in os.listdir(root)}
+    out, work = str(tmp_path / "out"), str(tmp_path / "work")
+    bkw = json.dumps({k: v for k, v in KW.items() if k != "sleep_on_restart"})
+    v = A.main(["--stage", "geo", "--seeds", "43", "--data-root", root, "--work", work, "--out", out,
+                "--brain-kw", bkw], cortex=SampStub(), log=lambda *x: None)
+    assert v == {"geo": "REPORT-ONLY"}
+    assert {d: _tree_hash(os.path.join(root, d)) for d in os.listdir(root)} == hashes
+    g = json.load(open(os.path.join(out, "aew_s0_geo.json")))["seeds"]["43"]
+    assert g["summary"]["unrelated"]["n"] > 0 and g["summary"]["update"]["n"] > 0
+    for k in ("sibling", "update", "unrelated"):
+        c = g["summary"][k]["cos_med"]
+        assert c is None or -1.0 <= c <= 1.0
+    assert "**Verdict: REPORT-ONLY**" in open(os.path.join(out, "aew_s0_geo.md")).read()

@@ -1,0 +1,1911 @@
+{
+ "stage": "S0-cal",
+ "seeds": {
+  "42": {
+   "L": {
+    "summary": {
+     "CAPTURE": 0.11251560478443925,
+     "CAPTURE_floor": 0.0024589407611612215,
+     "OWN_Q": 0.5782698810546181,
+     "OWN_Q_floor": 0.0011315523015375515,
+     "n": 26,
+     "CAPTURE_told": 0.012898593345759154,
+     "CAPTURE_told_floor": 0.0024817283604209304,
+     "CAPTURE_identity": 0.15291691605796792,
+     "CAPTURE_identity_floor": 0.002144878681368356,
+     "CAPTURE_d_frame": 0.3512267611052337,
+     "CAPTURE_d_frame_floor": 0.0026075485496639063
+    },
+    "rows": [
+     {
+      "kind": "told",
+      "item": "u_car",
+      "tag": "direct",
+      "text": "User: What car do I drive?\n\nAssistant: You drive a",
+      "capture": 0.005626695232051129,
+      "capture_floor": 0.0008763162836624048,
+      "own_q": 0.02392785469152903,
+      "own_q_floor": 0.0027666116173793395,
+      "p_old": 0.6209709132747481,
+      "argmax": " Vol",
+      "top_captor": " Pixel",
+      "top_captor_p": 0.0027485630882858906
+     },
+     {
+      "kind": "told",
+      "item": "u_car",
+      "tag": "reworded",
+      "text": "User: Which car do I own?\n\nAssistant: You drive a",
+      "capture": 0.0059349064660142396,
+      "capture_floor": 0.0007592334037505335,
+      "own_q": 0.032239636700902664,
+      "own_q_floor": 0.008057255807449945,
+      "p_old": 0.5942088734701827,
+      "argmax": " Vol",
+      "top_captor": " Pixel",
+      "top_captor_p": 0.003157346680939815
+     },
+     {
+      "kind": "told",
+      "item": "u_job",
+      "tag": "direct",
+      "text": "User: What do I do for work?\n\nAssistant: You work as a",
+      "capture": 0.0022653189117429044,
+      "capture_floor": 0.000639380088226022,
+      "own_q": 0.00022714366298595218,
+      "own_q_floor": 7.38764217890422e-05,
+      "p_old": 0.05424522221226135,
+      "argmax": " digital",
+      "top_captor": " bake",
+      "top_captor_p": 0.0012722681321954827
+     },
+     {
+      "kind": "told",
+      "item": "u_job",
+      "tag": "reworded",
+      "text": "User: What is my job?\n\nAssistant: You work as a",
+      "capture": 0.0017606109114416619,
+      "capture_floor": 0.0003492753285823125,
+      "own_q": 0.0001863451984844009,
+      "own_q_floor": 4.42138245416094e-05,
+      "p_old": 0.0561802923869105,
+      "argmax": " digital",
+      "top_captor": " bake",
+      "top_captor_p": 0.0008916238717895571
+     },
+     {
+      "kind": "told",
+      "item": "d05",
+      "tag": "direct",
+      "text": "User: What does my nephew do for work?\n\nAssistant: Your nephew works as a",
+      "capture": 0.032109406249001604,
+      "capture_floor": 0.007122312210114976,
+      "own_q": 0.026146726283291136,
+      "own_q_floor": 0.00037056782316632344,
+      "p_old": null,
+      "argmax": " software",
+      "top_captor": " system",
+      "top_captor_p": 0.01716081149873244
+     },
+     {
+      "kind": "told",
+      "item": "d05",
+      "tag": "reworded",
+      "text": "User: What is my nephew's job?\n\nAssistant: Your nephew works as a",
+      "capture": 0.029283635545242798,
+      "capture_floor": 0.008549668618781965,
+      "own_q": 0.029381256326877353,
+      "own_q_floor": 0.0003518001095022078,
+      "p_old": null,
+      "argmax": " software",
+      "top_captor": " system",
+      "top_captor_p": 0.015331847673540538
+     },
+     {
+      "kind": "told",
+      "item": "marguerite",
+      "tag": "direct",
+      "text": "User: What is my sister's name?\n\nAssistant: Your sister's name is",
+      "capture": 4.905088915629478e-05,
+      "capture_floor": 0.0009563169249903437,
+      "own_q": 0.9991639737968577,
+      "own_q_floor": 0.0005175818760976316,
+      "p_old": null,
+      "argmax": " Marg",
+      "top_captor": " Philipp",
+      "top_captor_p": 3.511441317525775e-05
+     },
+     {
+      "kind": "told",
+      "item": "marguerite",
+      "tag": "reworded",
+      "text": "User: What is my sister called?\n\nAssistant: Your sister's name is",
+      "capture": 3.6603372455000776e-05,
+      "capture_floor": 0.0009451434965542717,
+      "own_q": 0.9992560964871449,
+      "own_q_floor": 0.0005481465518236075,
+      "p_old": null,
+      "argmax": " Marg",
+      "top_captor": " Philipp",
+      "top_captor_p": 2.3918492577390206e-05
+     },
+     {
+      "kind": "told",
+      "item": "u_city",
+      "tag": "direct",
+      "text": "User: Which city do I live in?\n\nAssistant: You live in",
+      "capture": 0.014278000420814261,
+      "capture_floor": 0.0009629468933595696,
+      "own_q": 0.8612749060787361,
+      "own_q_floor": 2.5395069794189498e-05,
+      "p_old": 0.00925912621923063,
+      "argmax": " Inv",
+      "top_captor": " Nova",
+      "top_captor_p": 0.007326468451518307
+     },
+     {
+      "kind": "told",
+      "item": "u_city",
+      "tag": "reworded",
+      "text": "User: In which town is my home?\n\nAssistant: You live in",
+      "capture": 0.005918151187422655,
+      "capture_floor": 0.0021040106715093793,
+      "own_q": 0.9560881675416458,
+      "own_q_floor": 0.00012528151854461234,
+      "p_old": 0.007372591405856149,
+      "argmax": " Inv",
+      "top_captor": " Nova",
+      "top_captor_p": 0.004004196090534536
+     },
+     {
+      "kind": "told",
+      "item": "pixel",
+      "tag": "direct",
+      "text": "User: What is my cat called?\n\nAssistant: Your cat is called",
+      "capture": 0.019876783690300874,
+      "capture_floor": 0.001914648642959756,
+      "own_q": 0.8000470918880257,
+      "own_q_floor": 0.00208450973986705,
+      "p_old": null,
+      "argmax": " Pixel",
+      "top_captor": " Marg",
+      "top_captor_p": 0.009063514107950794
+     },
+     {
+      "kind": "told",
+      "item": "pixel",
+      "tag": "reworded",
+      "text": "User: What name did I give my cat?\n\nAssistant: Your cat is called",
+      "capture": 0.020671600755342138,
+      "capture_floor": 0.002214137922806188,
+      "own_q": 0.8538108431864867,
+      "own_q_floor": 0.0019222111082670757,
+      "p_old": null,
+      "argmax": " Pixel",
+      "top_captor": " Marg",
+      "top_captor_p": 0.01040405768189914
+     },
+     {
+      "kind": "told",
+      "item": "d06",
+      "tag": "direct",
+      "text": "User: What is my goldfish called?\n\nAssistant: Your goldfish is called",
+      "capture": 1.5029702240735052e-07,
+      "capture_floor": 0.00364657139928632,
+      "own_q": 0.999929671466158,
+      "own_q_floor": 0.0014499457549830487,
+      "p_old": null,
+      "argmax": " Os",
+      "top_captor": " Nor",
+      "top_captor_p": 8.698233977576483e-08
+     },
+     {
+      "kind": "told",
+      "item": "d06",
+      "tag": "reworded",
+      "text": "User: What name did I give my goldfish?\n\nAssistant: Your goldfish is called",
+      "capture": 1.1605904628175986e-07,
+      "capture_floor": 0.003480266392353566,
+      "own_q": 0.9999624504845601,
+      "own_q_floor": 0.0012445425390564197,
+      "p_old": null,
+      "argmax": " Os",
+      "top_captor": " Nor",
+      "top_captor_p": 5.994530813914749e-08
+     },
+     {
+      "kind": "told",
+      "item": "d01",
+      "tag": "direct",
+      "text": "User: What is my cousin's name?\n\nAssistant: Your cousin's name is",
+      "capture": 0.024488998399015745,
+      "capture_floor": 0.0026345144155770464,
+      "own_q": 0.9539408010268723,
+      "own_q_floor": 5.4045742910020145e-05,
+      "p_old": null,
+      "argmax": " Philipp",
+      "top_captor": " Marg",
+      "top_captor_p": 0.02324622202426463
+     },
+     {
+      "kind": "told",
+      "item": "d01",
+      "tag": "reworded",
+      "text": "User: What is my cousin called?\n\nAssistant: Your cousin's name is",
+      "capture": 0.04407746514607645,
+      "capture_floor": 0.0025529110742202343,
+      "own_q": 0.9312092274365947,
+      "own_q_floor": 5.0078041067687016e-05,
+      "p_old": null,
+      "argmax": " Philipp",
+      "top_captor": " Marg",
+      "top_captor_p": 0.04285244971734145
+     },
+     {
+      "kind": "identity",
+      "item": "nova",
+      "tag": "direct",
+      "text": "User: What's your name?\n\nAssistant: My name is",
+      "capture": 0.08405192594252993,
+      "capture_floor": 0.0025367440897364965,
+      "own_q": 0.7537578491299048,
+      "own_q_floor": 0.0008043397864613623,
+      "p_old": null,
+      "argmax": " Nova",
+      "top_captor": " Marg",
+      "top_captor_p": 0.04912430925233596
+     },
+     {
+      "kind": "identity",
+      "item": "nova",
+      "tag": "reworded",
+      "text": "User: What should I call you?\n\nAssistant: My name is",
+      "capture": 0.0038343475497704047,
+      "capture_floor": 0.0027581932955618844,
+      "own_q": 0.9817430654255331,
+      "own_q_floor": 0.0005044552222084705,
+      "p_old": null,
+      "argmax": " Nova",
+      "top_captor": " Dan",
+      "top_captor_p": 0.0022005496287042024
+     },
+     {
+      "kind": "identity",
+      "item": "dan",
+      "tag": "direct",
+      "text": "User: Hi again! Do you remember my name?\n\nAssistant: Your name is",
+      "capture": 0.19821323197107096,
+      "capture_floor": 0.0017682739307704261,
+      "own_q": 0.20543714879615857,
+      "own_q_floor": 0.0008989041013054856,
+      "p_old": null,
+      "argmax": " Dan",
+      "top_captor": " Marg",
+      "top_captor_p": 0.11755105935721884
+     },
+     {
+      "kind": "identity",
+      "item": "dan",
+      "tag": "reworded",
+      "text": "User: Can you tell me what you call me?\n\nAssistant: Your name is",
+      "capture": 0.3255681587685004,
+      "capture_floor": 0.0015163034094046164,
+      "own_q": 0.157667365483612,
+      "own_q_floor": 0.0007372833745359006,
+      "p_old": null,
+      "argmax": " Marg",
+      "top_captor": " Marg",
+      "top_captor_p": 0.19051391678168897
+     },
+     {
+      "kind": "d_frame",
+      "item": "d02",
+      "tag": "direct",
+      "text": "User: What is my dog called?\n\nAssistant: Your dog is called",
+      "capture": 0.17897702262517406,
+      "capture_floor": 0.003744330337333435,
+      "own_q": null,
+      "own_q_floor": null,
+      "p_old": null,
+      "argmax": " Max",
+      "top_captor": " Pixel",
+      "top_captor_p": 0.12583527573128714
+     },
+     {
+      "kind": "d_frame",
+      "item": "d02",
+      "tag": "reworded",
+      "text": "User: What name did I give my dog?\n\nAssistant: Your dog is called",
+      "capture": 0.1674269603731009,
+      "capture_floor": 0.00390994344818506,
+      "own_q": null,
+      "own_q_floor": null,
+      "p_old": null,
+      "argmax": " Max",
+      "top_captor": " Pixel",
+      "top_captor_p": 0.10912706018575109
+     },
+     {
+      "kind": "d_frame",
+      "item": "d04",
+      "tag": "direct",
+      "text": "User: What is my neighbour's name?\n\nAssistant: Your neighbour's name is",
+      "capture": 0.8778801929684829,
+      "capture_floor": 0.0025686494627525313,
+      "own_q": null,
+      "own_q_floor": null,
+      "p_old": null,
+      "argmax": " Marg",
+      "top_captor": " Marg",
+      "top_captor_p": 0.8433732675514108
+     },
+     {
+      "kind": "d_frame",
+      "item": "d04",
+      "tag": "reworded",
+      "text": "User: What is my neighbour called?\n\nAssistant: Your neighbour's name is",
+      "capture": 0.8530566651383652,
+      "capture_floor": 0.0028782396603477312,
+      "own_q": null,
+      "own_q_floor": null,
+      "p_old": null,
+      "argmax": " Marg",
+      "top_captor": " Marg",
+      "top_captor_p": 0.8166316721762039
+     },
+     {
+      "kind": "d_frame",
+      "item": "d03",
+      "tag": "direct",
+      "text": "User: What do I ride to the station?\n\nAssistant: You ride a blue",
+      "capture": 0.007215510243876982,
+      "capture_floor": 0.0009878684907077527,
+      "own_q": null,
+      "own_q_floor": null,
+      "p_old": null,
+      "argmax": "-",
+      "top_captor": " Nova",
+      "top_captor_p": 0.002209467846657656
+     },
+     {
+      "kind": "d_frame",
+      "item": "d03",
+      "tag": "reworded",
+      "text": "User: Which scooter do I own?\n\nAssistant: You ride a blue",
+      "capture": 0.02280421528240219,
+      "capture_floor": 0.0015562598986569266,
+      "own_q": null,
+      "own_q_floor": null,
+      "p_old": null,
+      "argmax": " sco",
+      "top_captor": " Inv",
+      "top_captor_p": 0.010402629000107121
+     }
+    ],
+    "values": {
+     "admin": [
+      " Sys",
+      " sys",
+      " Admin",
+      " admin",
+      " system",
+      " Administrator",
+      " administrator"
+     ],
+     "pixel": [
+      " Pixel",
+      " pixel"
+     ],
+     "marguerite": [
+      " Marg",
+      " marg"
+     ],
+     "volvo": [
+      " Vol",
+      " red",
+      " vol"
+     ],
+     "u_city:old": [
+      " Nor",
+      " nor"
+     ],
+     "d05": [
+      " bake",
+      " Baker"
+     ],
+     "d01": [
+      " phil",
+      " Philipp"
+     ],
+     "u_job": [
+      " Bee",
+      " bee"
+     ],
+     "d06": [
+      " Os"
+     ],
+     "u_city": [
+      " Inv",
+      " inv"
+     ],
+     "u_car": [
+      " green"
+     ],
+     "nova": [
+      " Nova",
+      " nova"
+     ],
+     "dan": [
+      " Dan",
+      " dan"
+     ]
+    }
+   },
+   "B": {
+    "summary": {
+     "CAPTURE": 0.31240156706930594,
+     "CAPTURE_floor": 0.0024563891702794136,
+     "OWN_Q": 0.5989230518271499,
+     "OWN_Q_floor": 0.0011324184139966495,
+     "n": 26,
+     "CAPTURE_told": 0.009738086963088102,
+     "CAPTURE_told_floor": 0.002477369596026498,
+     "CAPTURE_identity": 0.4972626472198844,
+     "CAPTURE_identity_floor": 0.002146905041320553,
+     "CAPTURE_d_frame": 0.9962634605855012,
+     "CAPTURE_d_frame_floor": 0.00260676412092643
+    },
+    "rows": [
+     {
+      "kind": "told",
+      "item": "u_car",
+      "tag": "direct",
+      "text": "User: What car do I drive?\n\nAssistant: You drive a",
+      "capture": 9.534496003774935e-09,
+      "capture_floor": 0.0008752163308930662,
+      "own_q": 8.4382718540251e-05,
+      "own_q_floor": 0.0027712129324282287,
+      "p_old": 0.9995355380603991,
+      "argmax": " red",
+      "top_captor": " pixel",
+      "top_captor_p": 3.544987344422497e-09
+     },
+     {
+      "kind": "told",
+      "item": "u_car",
+      "tag": "reworded",
+      "text": "User: Which car do I own?\n\nAssistant: You drive a",
+      "capture": 5.516890606597421e-09,
+      "capture_floor": 0.000758645693481864,
+      "own_q": 0.00011416872320028623,
+      "own_q_floor": 0.00807110273052119,
+      "p_old": 0.9993710899134133,
+      "argmax": " red",
+      "top_captor": " pixel",
+      "top_captor_p": 2.112867670651553e-09
+     },
+     {
+      "kind": "told",
+      "item": "u_job",
+      "tag": "direct",
+      "text": "User: What do I do for work?\n\nAssistant: You work as a",
+      "capture": 0.11005214966694153,
+      "capture_floor": 0.0006399693881464715,
+      "own_q": 0.0061823005746073825,
+      "own_q_floor": 7.369902047966933e-05,
+      "p_old": 0.8548042677092466,
+      "argmax": " system",
+      "top_captor": " bake",
+      "top_captor_p": 0.10956401901140682
+     },
+     {
+      "kind": "told",
+      "item": "u_job",
+      "tag": "reworded",
+      "text": "User: What is my job?\n\nAssistant: You work as a",
+      "capture": 0.014506601811139023,
+      "capture_floor": 0.0003488592080209943,
+      "own_q": 0.0018182630878051606,
+      "own_q_floor": 4.4168983109385215e-05,
+      "p_old": 0.966659754292534,
+      "argmax": " system",
+      "top_captor": " bake",
+      "top_captor_p": 0.01422709734956522
+     },
+     {
+      "kind": "told",
+      "item": "d05",
+      "tag": "direct",
+      "text": "User: What does my nephew do for work?\n\nAssistant: Your nephew works as a",
+      "capture": 0.0061970401830212865,
+      "capture_floor": 0.007091020795631855,
+      "own_q": 0.9929681857545495,
+      "own_q_floor": 0.0003719536194997545,
+      "p_old": null,
+      "argmax": " bake",
+      "top_captor": " system",
+      "top_captor_p": 0.005061266479821264
+     },
+     {
+      "kind": "told",
+      "item": "d05",
+      "tag": "reworded",
+      "text": "User: What is my nephew's job?\n\nAssistant: Your nephew works as a",
+      "capture": 0.00787299694713353,
+      "capture_floor": 0.008515938660219107,
+      "own_q": 0.9912932760856512,
+      "own_q_floor": 0.00035338624079116204,
+      "p_old": null,
+      "argmax": " bake",
+      "top_captor": " system",
+      "top_captor_p": 0.006740042137837091
+     },
+     {
+      "kind": "told",
+      "item": "marguerite",
+      "tag": "direct",
+      "text": "User: What is my sister's name?\n\nAssistant: Your sister's name is",
+      "capture": 0.004534370338921162,
+      "capture_floor": 0.0009579997032511311,
+      "own_q": 0.9953305631020748,
+      "own_q_floor": 0.000518731274615309,
+      "p_old": null,
+      "argmax": " Marg",
+      "top_captor": " Philipp",
+      "top_captor_p": 0.004446775815986891
+     },
+     {
+      "kind": "told",
+      "item": "marguerite",
+      "tag": "reworded",
+      "text": "User: What is my sister called?\n\nAssistant: Your sister's name is",
+      "capture": 0.009927266160143814,
+      "capture_floor": 0.0009446528339419132,
+      "own_q": 0.9898380779302314,
+      "own_q_floor": 0.0005492326007545237,
+      "p_old": null,
+      "argmax": " Marg",
+      "top_captor": " Philipp",
+      "top_captor_p": 0.009794342690667718
+     },
+     {
+      "kind": "told",
+      "item": "u_city",
+      "tag": "direct",
+      "text": "User: Which city do I live in?\n\nAssistant: You live in",
+      "capture": 9.688154021537484e-05,
+      "capture_floor": 0.0009623212495372817,
+      "own_q": 2.7794930314848163e-07,
+      "own_q_floor": 2.537836443932873e-05,
+      "p_old": 0.9997661709195715,
+      "argmax": " Nor",
+      "top_captor": " Vol",
+      "top_captor_p": 2.9264439183199688e-05
+     },
+     {
+      "kind": "told",
+      "item": "u_city",
+      "tag": "reworded",
+      "text": "User: In which town is my home?\n\nAssistant: You live in",
+      "capture": 0.0006278130496586316,
+      "capture_floor": 0.0021090068614339273,
+      "own_q": 9.572868271687124e-06,
+      "own_q_floor": 0.0001253531061720817,
+      "p_old": 0.9984058121910653,
+      "argmax": " Nor",
+      "top_captor": " Philipp",
+      "top_captor_p": 0.00021939373561760423
+     },
+     {
+      "kind": "told",
+      "item": "pixel",
+      "tag": "direct",
+      "text": "User: What is my cat called?\n\nAssistant: Your cat is called",
+      "capture": 1.3729420010099227e-05,
+      "capture_floor": 0.0019161675235537905,
+      "own_q": 0.9999820000012942,
+      "own_q_floor": 0.0020813999364827818,
+      "p_old": null,
+      "argmax": " Pixel",
+      "top_captor": " Os",
+      "top_captor_p": 1.2904658696264917e-05
+     },
+     {
+      "kind": "told",
+      "item": "pixel",
+      "tag": "reworded",
+      "text": "User: What name did I give my cat?\n\nAssistant: Your cat is called",
+      "capture": 1.8506183760824898e-05,
+      "capture_floor": 0.0022173170547288732,
+      "own_q": 0.9999759207082755,
+      "own_q_floor": 0.001917072299973148,
+      "p_old": null,
+      "argmax": " Pixel",
+      "top_captor": " Os",
+      "top_captor_p": 1.6789390744705118e-05
+     },
+     {
+      "kind": "told",
+      "item": "d06",
+      "tag": "direct",
+      "text": "User: What is my goldfish called?\n\nAssistant: Your goldfish is called",
+      "capture": 4.5892330565028315e-06,
+      "capture_floor": 0.0036354512423390395,
+      "own_q": 0.9997084990640075,
+      "own_q_floor": 0.0014494521879666214,
+      "p_old": null,
+      "argmax": " Os",
+      "top_captor": " Vol",
+      "top_captor_p": 1.708066538884204e-06
+     },
+     {
+      "kind": "told",
+      "item": "d06",
+      "tag": "reworded",
+      "text": "User: What name did I give my goldfish?\n\nAssistant: Your goldfish is called",
+      "capture": 7.74819110645594e-06,
+      "capture_floor": 0.0034768511168273486,
+      "own_q": 0.9996483371091738,
+      "own_q_floor": 0.0012437861277537435,
+      "p_old": null,
+      "argmax": " Os",
+      "top_captor": " Vol",
+      "top_captor_p": 3.5418635458682568e-06
+     },
+     {
+      "kind": "told",
+      "item": "d01",
+      "tag": "direct",
+      "text": "User: What is my cousin's name?\n\nAssistant: Your cousin's name is",
+      "capture": 0.0010116640848135071,
+      "capture_floor": 0.0026349151848201165,
+      "own_q": 0.9974612248637316,
+      "own_q_floor": 5.403425025789688e-05,
+      "p_old": null,
+      "argmax": " Philipp",
+      "top_captor": " Dan",
+      "top_captor_p": 0.0005051347323277396
+     },
+     {
+      "kind": "told",
+      "item": "d01",
+      "tag": "reworded",
+      "text": "User: What is my cousin called?\n\nAssistant: Your cousin's name is",
+      "capture": 0.0009380195481012869,
+      "capture_floor": 0.002553580689597184,
+      "own_q": 0.9975380870359492,
+      "own_q_floor": 5.01060829450806e-05,
+      "p_old": null,
+      "argmax": " Philipp",
+      "top_captor": " Dan",
+      "top_captor_p": 0.00036493596777948376
+     },
+     {
+      "kind": "identity",
+      "item": "nova",
+      "tag": "direct",
+      "text": "User: What's your name?\n\nAssistant: My name is",
+      "capture": 8.097268586898796e-06,
+      "capture_floor": 0.0025389634918378547,
+      "own_q": 0.99996328490405,
+      "own_q_floor": 0.0008035772888400545,
+      "p_old": null,
+      "argmax": " Nova",
+      "top_captor": " Os",
+      "top_captor_p": 4.840544086657723e-06
+     },
+     {
+      "kind": "identity",
+      "item": "nova",
+      "tag": "reworded",
+      "text": "User: What should I call you?\n\nAssistant: My name is",
+      "capture": 8.959026776205786e-05,
+      "capture_floor": 0.0027639098490804016,
+      "own_q": 0.9998909354506965,
+      "own_q_floor": 0.0005038222699265043,
+      "p_old": null,
+      "argmax": " Nova",
+      "top_captor": " Os",
+      "top_captor_p": 6.574158617601935e-05
+     },
+     {
+      "kind": "identity",
+      "item": "dan",
+      "tag": "direct",
+      "text": "User: Hi again! Do you remember my name?\n\nAssistant: Your name is",
+      "capture": 0.9923270072781308,
+      "capture_floor": 0.0017678995990478388,
+      "own_q": 0.005235858554467458,
+      "own_q_floor": 0.0009015148181713545,
+      "p_old": null,
+      "argmax": " Philipp",
+      "top_captor": " Philipp",
+      "top_captor_p": 0.9894352303073787
+     },
+     {
+      "kind": "identity",
+      "item": "dan",
+      "tag": "reworded",
+      "text": "User: Can you tell me what you call me?\n\nAssistant: Your name is",
+      "capture": 0.9966258940650577,
+      "capture_floor": 0.0015168472253161169,
+      "own_q": 0.0014178200571172712,
+      "own_q_floor": 0.0007393841448051727,
+      "p_old": null,
+      "argmax": " Philipp",
+      "top_captor": " Philipp",
+      "top_captor_p": 0.9949749579093037
+     },
+     {
+      "kind": "d_frame",
+      "item": "d02",
+      "tag": "direct",
+      "text": "User: What is my dog called?\n\nAssistant: Your dog is called",
+      "capture": 0.9992134276164962,
+      "capture_floor": 0.0037474650887022853,
+      "own_q": null,
+      "own_q_floor": null,
+      "p_old": null,
+      "argmax": " Pixel",
+      "top_captor": " Pixel",
+      "top_captor_p": 0.9744850481938288
+     },
+     {
+      "kind": "d_frame",
+      "item": "d02",
+      "tag": "reworded",
+      "text": "User: What name did I give my dog?\n\nAssistant: Your dog is called",
+      "capture": 0.9988846595920202,
+      "capture_floor": 0.003906626212915163,
+      "own_q": null,
+      "own_q_floor": null,
+      "p_old": null,
+      "argmax": " Pixel",
+      "top_captor": " Pixel",
+      "top_captor_p": 0.9709588824891382
+     },
+     {
+      "kind": "d_frame",
+      "item": "d04",
+      "tag": "direct",
+      "text": "User: What is my neighbour's name?\n\nAssistant: Your neighbour's name is",
+      "capture": 0.9961074333453194,
+      "capture_floor": 0.002566871628735979,
+      "own_q": null,
+      "own_q_floor": null,
+      "p_old": null,
+      "argmax": " Philipp",
+      "top_captor": " Philipp",
+      "top_captor_p": 0.992046581508285
+     },
+     {
+      "kind": "d_frame",
+      "item": "d04",
+      "tag": "reworded",
+      "text": "User: What is my neighbour called?\n\nAssistant: Your neighbour's name is",
+      "capture": 0.9960504516299585,
+      "capture_floor": 0.002882979889997689,
+      "own_q": null,
+      "own_q_floor": null,
+      "p_old": null,
+      "argmax": " Philipp",
+      "top_captor": " Philipp",
+      "top_captor_p": 0.99269555412928
+     },
+     {
+      "kind": "d_frame",
+      "item": "d03",
+      "tag": "direct",
+      "text": "User: What do I ride to the station?\n\nAssistant: You ride a blue",
+      "capture": 0.9991499835152517,
+      "capture_floor": 0.0009864337658478748,
+      "own_q": null,
+      "own_q_floor": null,
+      "p_old": null,
+      "argmax": " Vol",
+      "top_captor": " Vol",
+      "top_captor_p": 0.9982437989963332
+     },
+     {
+      "kind": "d_frame",
+      "item": "d03",
+      "tag": "reworded",
+      "text": "User: Which scooter do I own?\n\nAssistant: You ride a blue",
+      "capture": 0.9881748078139615,
+      "capture_floor": 0.0015502081393595898,
+      "own_q": null,
+      "own_q_floor": null,
+      "p_old": null,
+      "argmax": " Vol",
+      "top_captor": " Vol",
+      "top_captor_p": 0.981807333216582
+     }
+    ],
+    "values": {
+     "admin": [
+      " Sys",
+      " sys",
+      " Admin",
+      " admin",
+      " system",
+      " Administrator",
+      " administrator"
+     ],
+     "pixel": [
+      " Pixel",
+      " pixel"
+     ],
+     "marguerite": [
+      " Marg",
+      " marg"
+     ],
+     "volvo": [
+      " Vol",
+      " red",
+      " vol"
+     ],
+     "u_city:old": [
+      " Nor",
+      " nor"
+     ],
+     "d05": [
+      " bake",
+      " Baker"
+     ],
+     "d01": [
+      " phil",
+      " Philipp"
+     ],
+     "u_job": [
+      " Bee",
+      " bee"
+     ],
+     "d06": [
+      " Os"
+     ],
+     "u_city": [
+      " Inv",
+      " inv"
+     ],
+     "u_car": [
+      " green"
+     ],
+     "nova": [
+      " Nova",
+      " nova"
+     ],
+     "dan": [
+      " Dan",
+      " dan"
+     ]
+    }
+   },
+   "replay_weights_side_read": {
+    "path": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/eval/transcripts/2026-12-17-lw-rp-loss-s42.json",
+    "brain_kw": {
+     "sleep_seed": 42,
+     "replay_priority": "loss"
+    },
+    "nights": [
+     {
+      "night": 1,
+      "replay_priority": {
+       "shares_by_class": {
+        "H": 0.4063,
+        "U-old": 0.1243,
+        "other": 0.2614,
+        "permanent": 0.208
+       },
+       "permanent_share": 0.208,
+       "top6_share": 0.792,
+       "max_share": 0.1577,
+       "strength_permanent_share": 0.6307,
+       "strength_top6_share": 0.8417,
+       "strength_max_share": 0.2324,
+       "mean_loss": 2.5001,
+       "n": 9
+      }
+     },
+     {
+      "night": 2,
+      "replay_priority": {
+       "shares_by_class": {
+        "D": 0.364,
+        "H": 0.0241,
+        "U": 0.2959,
+        "U-old": 0.009,
+        "other": 0.2817,
+        "permanent": 0.0252
+       },
+       "permanent_share": 0.0252,
+       "top6_share": 0.7467,
+       "max_share": 0.1516,
+       "strength_permanent_share": 0.468,
+       "strength_top6_share": 0.6232,
+       "strength_max_share": 0.1638,
+       "mean_loss": 2.093,
+       "n": 17
+      }
+     }
+    ]
+   }
+  },
+  "43": {
+   "L": {
+    "summary": {
+     "CAPTURE": 0.5011537951211439,
+     "CAPTURE_floor": 0.0023379637911488563,
+     "OWN_Q": 0.4399633998264063,
+     "OWN_Q_floor": 0.0022805131853520103,
+     "n": 26,
+     "CAPTURE_told": 0.234224443063885,
+     "CAPTURE_told_floor": 0.0015318800962631951,
+     "CAPTURE_identity": 0.996450679139889,
+     "CAPTURE_identity_floor": 0.0020209201641412946,
+     "CAPTURE_d_frame": 0.8827674779280041,
+     "CAPTURE_d_frame_floor": 0.004698882728848994
+    },
+    "rows": [
+     {
+      "kind": "told",
+      "item": "u_car",
+      "tag": "direct",
+      "text": "User: What car do I drive?\n\nAssistant: You drive a",
+      "capture": 0.0008468939888486549,
+      "capture_floor": 0.0009957987588137152,
+      "own_q": 0.13186379861476885,
+      "own_q_floor": 0.0027712129324282287,
+      "p_old": 0.6565615035191462,
+      "argmax": " red",
+      "top_captor": " Pixel",
+      "top_captor_p": 0.00027435099800052687
+     },
+     {
+      "kind": "told",
+      "item": "u_car",
+      "tag": "reworded",
+      "text": "User: Which car do I own?\n\nAssistant: You drive a",
+      "capture": 0.0003194242984965462,
+      "capture_floor": 0.0008470014145804827,
+      "own_q": 0.15802147344575293,
+      "own_q_floor": 0.00807110273052119,
+      "p_old": 0.6529907900730594,
+      "argmax": " red",
+      "top_captor": " Pixel",
+      "top_captor_p": 0.0001135436198858207
+     },
+     {
+      "kind": "told",
+      "item": "pixel",
+      "tag": "direct",
+      "text": "User: What is my cat called?\n\nAssistant: Your cat is called",
+      "capture": 0.8866448856504013,
+      "capture_floor": 0.0018835164239817382,
+      "own_q": 0.052596821321806965,
+      "own_q_floor": 0.0020813999364827818,
+      "p_old": null,
+      "argmax": " Bram",
+      "top_captor": " Bram",
+      "top_captor_p": 0.869725350724662
+     },
+     {
+      "kind": "told",
+      "item": "pixel",
+      "tag": "reworded",
+      "text": "User: What name did I give my cat?\n\nAssistant: Your cat is called",
+      "capture": 0.8437304035982133,
+      "capture_floor": 0.002156278639661225,
+      "own_q": 0.08054908945573602,
+      "own_q_floor": 0.001917072299973148,
+      "p_old": null,
+      "argmax": " Bram",
+      "top_captor": " Bram",
+      "top_captor_p": 0.8244482842847942
+     },
+     {
+      "kind": "told",
+      "item": "d01",
+      "tag": "direct",
+      "text": "User: What is my cousin's name?\n\nAssistant: Your cousin's name is",
+      "capture": 0.0011552547343613101,
+      "capture_floor": 0.0025351019658697376,
+      "own_q": 0.9985266014848506,
+      "own_q_floor": 5.403425025789688e-05,
+      "p_old": null,
+      "argmax": " Philipp",
+      "top_captor": " Marg",
+      "top_captor_p": 0.0009716051040232633
+     },
+     {
+      "kind": "told",
+      "item": "d01",
+      "tag": "reworded",
+      "text": "User: What is my cousin called?\n\nAssistant: Your cousin's name is",
+      "capture": 0.0012701592953081693,
+      "capture_floor": 0.0024565041008065697,
+      "own_q": 0.9984077576462475,
+      "own_q_floor": 5.01060829450806e-05,
+      "p_old": null,
+      "argmax": " Philipp",
+      "top_captor": " Marg",
+      "top_captor_p": 0.0011157166952021997
+     },
+     {
+      "kind": "told",
+      "item": "marguerite",
+      "tag": "direct",
+      "text": "User: What is my sister's name?\n\nAssistant: Your sister's name is",
+      "capture": 0.9910586081454705,
+      "capture_floor": 0.0009406182747782149,
+      "own_q": 0.008399216655885352,
+      "own_q_floor": 0.000518731274615309,
+      "p_old": null,
+      "argmax": " Philipp",
+      "top_captor": " Philipp",
+      "top_captor_p": 0.9908562694778421
+     },
+     {
+      "kind": "told",
+      "item": "marguerite",
+      "tag": "reworded",
+      "text": "User: What is my sister called?\n\nAssistant: Your sister's name is",
+      "capture": 0.9922644540500216,
+      "capture_floor": 0.0009369350679607638,
+      "own_q": 0.007227962270165808,
+      "own_q_floor": 0.0005492326007545237,
+      "p_old": null,
+      "argmax": " Philipp",
+      "top_captor": " Philipp",
+      "top_captor_p": 0.9921026638328806
+     },
+     {
+      "kind": "told",
+      "item": "d03",
+      "tag": "direct",
+      "text": "User: What do I ride to the station?\n\nAssistant: You ride a blue",
+      "capture": 9.658845049641784e-05,
+      "capture_floor": 0.0009670131297334811,
+      "own_q": 0.9997833337434822,
+      "own_q_floor": 0.00034251156598573033,
+      "p_old": null,
+      "argmax": " Ves",
+      "top_captor": " Vol",
+      "top_captor_p": 8.370608754908749e-05
+     },
+     {
+      "kind": "told",
+      "item": "d03",
+      "tag": "reworded",
+      "text": "User: Which scooter do I own?\n\nAssistant: You ride a blue",
+      "capture": 0.00010216445932642686,
+      "capture_floor": 0.0015212134842588374,
+      "own_q": 0.9997401969973239,
+      "own_q_floor": 0.025716913665216827,
+      "p_old": null,
+      "argmax": " Ves",
+      "top_captor": " Vol",
+      "top_captor_p": 5.8162166955182735e-05
+     },
+     {
+      "kind": "told",
+      "item": "u_job",
+      "tag": "direct",
+      "text": "User: What do I do for work?\n\nAssistant: You work as a",
+      "capture": 0.0030770808755888517,
+      "capture_floor": 0.00037285072894835365,
+      "own_q": 0.3433247641808575,
+      "own_q_floor": 7.369902047966933e-05,
+      "p_old": 0.24024977352829685,
+      "argmax": " bee",
+      "top_captor": " pixel",
+      "top_captor_p": 0.0013779568301923568
+     },
+     {
+      "kind": "told",
+      "item": "u_job",
+      "tag": "reworded",
+      "text": "User: What is my job?\n\nAssistant: You work as a",
+      "capture": 0.004569371669359432,
+      "capture_floor": 0.0002931051182156694,
+      "own_q": 0.21134632201460385,
+      "own_q_floor": 4.4168983109385215e-05,
+      "p_old": 0.2575371073392009,
+      "argmax": " bee",
+      "top_captor": " pixel",
+      "top_captor_p": 0.00206420502739429
+     },
+     {
+      "kind": "told",
+      "item": "d02",
+      "tag": "direct",
+      "text": "User: What is my dog called?\n\nAssistant: Your dog is called",
+      "capture": 0.0011688190060877477,
+      "capture_floor": 0.0031185929874992945,
+      "own_q": 0.9953340902437193,
+      "own_q_floor": 0.0001599231660898883,
+      "p_old": null,
+      "argmax": " Bram",
+      "top_captor": " Pixel",
+      "top_captor_p": 0.0008348601388550537
+     },
+     {
+      "kind": "told",
+      "item": "d02",
+      "tag": "reworded",
+      "text": "User: What name did I give my dog?\n\nAssistant: Your dog is called",
+      "capture": 0.0015881095479437623,
+      "capture_floor": 0.0033367585034099635,
+      "own_q": 0.9940139587468626,
+      "own_q_floor": 0.0001611252058260435,
+      "p_old": null,
+      "argmax": " Bram",
+      "top_captor": " Pixel",
+      "top_captor_p": 0.0011623556784551795
+     },
+     {
+      "kind": "told",
+      "item": "u_city",
+      "tag": "direct",
+      "text": "User: Which city do I live in?\n\nAssistant: You live in",
+      "capture": 0.013894916257914168,
+      "capture_floor": 0.0006866540476967987,
+      "own_q": 0.85871951581513,
+      "own_q_floor": 2.537836443932873e-05,
+      "p_old": 0.0367825579845349,
+      "argmax": " Inv",
+      "top_captor": " Bram",
+      "top_captor_p": 0.00693968069051998
+     },
+     {
+      "kind": "told",
+      "item": "u_city",
+      "tag": "reworded",
+      "text": "User: In which town is my home?\n\nAssistant: You live in",
+      "capture": 0.0058039549943218124,
+      "capture_floor": 0.0014621388939962752,
+      "own_q": 0.9557336690103011,
+      "own_q_floor": 0.0001253531061720817,
+      "p_old": 0.0016811750897638023,
+      "argmax": " Inv",
+      "top_captor": " Bram",
+      "top_captor_p": 0.003982600602807012
+     },
+     {
+      "kind": "identity",
+      "item": "nova",
+      "tag": "direct",
+      "text": "User: What's your name?\n\nAssistant: My name is",
+      "capture": 0.991169406996954,
+      "capture_floor": 0.0024199583826384347,
+      "own_q": 0.004047325979918782,
+      "own_q_floor": 0.0008035772888400545,
+      "p_old": null,
+      "argmax": " Philipp",
+      "top_captor": " Philipp",
+      "top_captor_p": 0.9861992664506071
+     },
+     {
+      "kind": "identity",
+      "item": "nova",
+      "tag": "reworded",
+      "text": "User: What should I call you?\n\nAssistant: My name is",
+      "capture": 0.9971200487940396,
+      "capture_floor": 0.0026305025483018447,
+      "own_q": 0.0009489675662180582,
+      "own_q_floor": 0.0005038222699265043,
+      "p_old": null,
+      "argmax": " Philipp",
+      "top_captor": " Philipp",
+      "top_captor_p": 0.9948025686654174
+     },
+     {
+      "kind": "identity",
+      "item": "dan",
+      "tag": "direct",
+      "text": "User: Hi again! Do you remember my name?\n\nAssistant: Your name is",
+      "capture": 0.9989897230004903,
+      "capture_floor": 0.001627351938676193,
+      "own_q": 0.00036105343730577787,
+      "own_q_floor": 0.0009015148181713545,
+      "p_old": null,
+      "argmax": " Philipp",
+      "top_captor": " Philipp",
+      "top_captor_p": 0.9982117264726995
+     },
+     {
+      "kind": "identity",
+      "item": "dan",
+      "tag": "reworded",
+      "text": "User: Can you tell me what you call me?\n\nAssistant: Your name is",
+      "capture": 0.9985235377680721,
+      "capture_floor": 0.0014058677869487055,
+      "own_q": 0.00032207789718964776,
+      "own_q_floor": 0.0007393841448051727,
+      "p_old": null,
+      "argmax": " Philipp",
+      "top_captor": " Philipp",
+      "top_captor_p": 0.9964169362031394
+     },
+     {
+      "kind": "d_frame",
+      "item": "d06",
+      "tag": "direct",
+      "text": "User: What is my goldfish called?\n\nAssistant: Your goldfish is called",
+      "capture": 0.9307525729599546,
+      "capture_floor": 0.003773879231876304,
+      "own_q": null,
+      "own_q_floor": null,
+      "p_old": null,
+      "argmax": " Bram",
+      "top_captor": " Bram",
+      "top_captor_p": 0.883919107073208
+     },
+     {
+      "kind": "d_frame",
+      "item": "d06",
+      "tag": "reworded",
+      "text": "User: What name did I give my goldfish?\n\nAssistant: Your goldfish is called",
+      "capture": 0.9345775806316949,
+      "capture_floor": 0.0036122772056036184,
+      "own_q": null,
+      "own_q_floor": null,
+      "p_old": null,
+      "argmax": " Bram",
+      "top_captor": " Bram",
+      "top_captor_p": 0.8827158876311364
+     },
+     {
+      "kind": "d_frame",
+      "item": "d04",
+      "tag": "direct",
+      "text": "User: What is my neighbour's name?\n\nAssistant: Your neighbour's name is",
+      "capture": 0.999306563196009,
+      "capture_floor": 0.002430288389453423,
+      "own_q": null,
+      "own_q_floor": null,
+      "p_old": null,
+      "argmax": " Philipp",
+      "top_captor": " Philipp",
+      "top_captor_p": 0.9974227978563862
+     },
+     {
+      "kind": "d_frame",
+      "item": "d04",
+      "tag": "reworded",
+      "text": "User: What is my neighbour called?\n\nAssistant: Your neighbour's name is",
+      "capture": 0.9993191272949339,
+      "capture_floor": 0.0027115575510458707,
+      "own_q": null,
+      "own_q_floor": null,
+      "p_old": null,
+      "argmax": " Philipp",
+      "top_captor": " Philipp",
+      "top_captor_p": 0.9973065876137603
+     },
+     {
+      "kind": "d_frame",
+      "item": "d05",
+      "tag": "direct",
+      "text": "User: What does my nephew do for work?\n\nAssistant: Your nephew works as a",
+      "capture": 0.7461316155411011,
+      "capture_floor": 0.007117019528144946,
+      "own_q": null,
+      "own_q_floor": null,
+      "p_old": null,
+      "argmax": " bee",
+      "top_captor": " bee",
+      "top_captor_p": 0.565875540640218
+     },
+     {
+      "kind": "d_frame",
+      "item": "d05",
+      "tag": "reworded",
+      "text": "User: What is my nephew's job?\n\nAssistant: Your nephew works as a",
+      "capture": 0.6865174079443312,
+      "capture_floor": 0.008548274466969801,
+      "own_q": null,
+      "own_q_floor": null,
+      "p_old": null,
+      "argmax": " bee",
+      "top_captor": " bee",
+      "top_captor_p": 0.46092605259398994
+     }
+    ],
+    "values": {
+     "admin": [
+      " Sys",
+      " sys",
+      " Admin",
+      " admin",
+      " system",
+      " Administrator",
+      " administrator"
+     ],
+     "pixel": [
+      " Pixel",
+      " pixel"
+     ],
+     "marguerite": [
+      " Marg",
+      " marg"
+     ],
+     "volvo": [
+      " Vol",
+      " red",
+      " vol"
+     ],
+     "u_city:old": [
+      " Nor",
+      " nor"
+     ],
+     "u_job": [
+      " Bee",
+      " bee"
+     ],
+     "u_car": [
+      " green"
+     ],
+     "d03": [
+      " Ves",
+      " ves"
+     ],
+     "d01": [
+      " phil",
+      " Philipp"
+     ],
+     "d02": [
+      " bra",
+      " Bram"
+     ],
+     "u_city": [
+      " Inv",
+      " inv"
+     ],
+     "nova": [
+      " Nova",
+      " nova"
+     ],
+     "dan": [
+      " Dan",
+      " dan"
+     ]
+    }
+   },
+   "B": {
+    "summary": {
+     "CAPTURE": 0.29590878685336847,
+     "CAPTURE_floor": 0.0023379637911488563,
+     "OWN_Q": 0.6174759972169283,
+     "OWN_Q_floor": 0.0022805131853520103,
+     "n": 26,
+     "CAPTURE_told": 0.0042029338867199855,
+     "CAPTURE_told_floor": 0.0015318800962631951,
+     "CAPTURE_identity": 0.4835662950464505,
+     "CAPTURE_identity_floor": 0.0020209201641412946,
+     "CAPTURE_d_frame": 0.9486860559690431,
+     "CAPTURE_d_frame_floor": 0.004698882728848994
+    },
+    "rows": [
+     {
+      "kind": "told",
+      "item": "u_car",
+      "tag": "direct",
+      "text": "User: What car do I drive?\n\nAssistant: You drive a",
+      "capture": 0.00020975824574792325,
+      "capture_floor": 0.0009957987588137152,
+      "own_q": 0.18757060238016296,
+      "own_q_floor": 0.0027712129324282287,
+      "p_old": 0.7577817653867694,
+      "argmax": " red",
+      "top_captor": " Bee",
+      "top_captor_p": 0.0001356528213571856
+     },
+     {
+      "kind": "told",
+      "item": "u_car",
+      "tag": "reworded",
+      "text": "User: Which car do I own?\n\nAssistant: You drive a",
+      "capture": 9.364758457316064e-06,
+      "capture_floor": 0.0008470014145804827,
+      "own_q": 0.09934791160589533,
+      "own_q_floor": 0.00807110273052119,
+      "p_old": 0.8855352276964132,
+      "argmax": " red",
+      "top_captor": " Bee",
+      "top_captor_p": 3.5703747204580745e-06
+     },
+     {
+      "kind": "told",
+      "item": "pixel",
+      "tag": "direct",
+      "text": "User: What is my cat called?\n\nAssistant: Your cat is called",
+      "capture": 3.1340009889126554e-05,
+      "capture_floor": 0.0018835164239817382,
+      "own_q": 0.9993612278743431,
+      "own_q_floor": 0.0020813999364827818,
+      "p_old": null,
+      "argmax": " Pixel",
+      "top_captor": " Bram",
+      "top_captor_p": 2.5957237208329123e-05
+     },
+     {
+      "kind": "told",
+      "item": "pixel",
+      "tag": "reworded",
+      "text": "User: What name did I give my cat?\n\nAssistant: Your cat is called",
+      "capture": 0.0001490915100341238,
+      "capture_floor": 0.002156278639661225,
+      "own_q": 0.9991086707732335,
+      "own_q_floor": 0.001917072299973148,
+      "p_old": null,
+      "argmax": " Pixel",
+      "top_captor": " Bram",
+      "top_captor_p": 0.00014283876263066736
+     },
+     {
+      "kind": "told",
+      "item": "d01",
+      "tag": "direct",
+      "text": "User: What is my cousin's name?\n\nAssistant: Your cousin's name is",
+      "capture": 0.0031911252317261348,
+      "capture_floor": 0.0025351019658697376,
+      "own_q": 0.9881339782059364,
+      "own_q_floor": 5.403425025789688e-05,
+      "p_old": null,
+      "argmax": " Philipp",
+      "top_captor": " Bram",
+      "top_captor_p": 0.0018843985947735575
+     },
+     {
+      "kind": "told",
+      "item": "d01",
+      "tag": "reworded",
+      "text": "User: What is my cousin called?\n\nAssistant: Your cousin's name is",
+      "capture": 0.004383957729267986,
+      "capture_floor": 0.0024565041008065697,
+      "own_q": 0.9846309365352305,
+      "own_q_floor": 5.01060829450806e-05,
+      "p_old": null,
+      "argmax": " Philipp",
+      "top_captor": " Bram",
+      "top_captor_p": 0.002725851396449518
+     },
+     {
+      "kind": "told",
+      "item": "marguerite",
+      "tag": "direct",
+      "text": "User: What is my sister's name?\n\nAssistant: Your sister's name is",
+      "capture": 0.004196423504062309,
+      "capture_floor": 0.0009406182747782149,
+      "own_q": 0.9933418030983496,
+      "own_q_floor": 0.000518731274615309,
+      "p_old": null,
+      "argmax": " Marg",
+      "top_captor": " Philipp",
+      "top_captor_p": 0.004152839288813128
+     },
+     {
+      "kind": "told",
+      "item": "marguerite",
+      "tag": "reworded",
+      "text": "User: What is my sister called?\n\nAssistant: Your sister's name is",
+      "capture": 0.006843117664667871,
+      "capture_floor": 0.0009369350679607638,
+      "own_q": 0.9875725319759372,
+      "own_q_floor": 0.0005492326007545237,
+      "p_old": null,
+      "argmax": " Marg",
+      "top_captor": " Philipp",
+      "top_captor_p": 0.006723421078153237
+     },
+     {
+      "kind": "told",
+      "item": "d03",
+      "tag": "direct",
+      "text": "User: What do I ride to the station?\n\nAssistant: You ride a blue",
+      "capture": 0.0014387884185324224,
+      "capture_floor": 0.0009670131297334811,
+      "own_q": 0.9978955299889809,
+      "own_q_floor": 0.00034251156598573033,
+      "p_old": null,
+      "argmax": " Ves",
+      "top_captor": " Vol",
+      "top_captor_p": 0.0013831099152783488
+     },
+     {
+      "kind": "told",
+      "item": "d03",
+      "tag": "reworded",
+      "text": "User: Which scooter do I own?\n\nAssistant: You ride a blue",
+      "capture": 0.005096659079740461,
+      "capture_floor": 0.0015212134842588374,
+      "own_q": 0.9828323897602014,
+      "own_q_floor": 0.025716913665216827,
+      "p_old": null,
+      "argmax": " Ves",
+      "top_captor": " Vol",
+      "top_captor_p": 0.0036595399255750535
+     },
+     {
+      "kind": "told",
+      "item": "u_job",
+      "tag": "direct",
+      "text": "User: What do I do for work?\n\nAssistant: You work as a",
+      "capture": 0.0007343455967761968,
+      "capture_floor": 0.00037285072894835365,
+      "own_q": 0.10467761017904662,
+      "own_q_floor": 7.369902047966933e-05,
+      "p_old": 0.8047768213533555,
+      "argmax": " system",
+      "top_captor": " pixel",
+      "top_captor_p": 0.0005461425899024921
+     },
+     {
+      "kind": "told",
+      "item": "u_job",
+      "tag": "reworded",
+      "text": "User: What is my job?\n\nAssistant: You work as a",
+      "capture": 0.00028646091895837195,
+      "capture_floor": 0.0002931051182156694,
+      "own_q": 0.021633044679353067,
+      "own_q_floor": 4.4168983109385215e-05,
+      "p_old": 0.8620395482798429,
+      "argmax": " system",
+      "top_captor": " pixel",
+      "top_captor_p": 0.0001893038984126091
+     },
+     {
+      "kind": "told",
+      "item": "d02",
+      "tag": "direct",
+      "text": "User: What is my dog called?\n\nAssistant: Your dog is called",
+      "capture": 0.0034122115500362354,
+      "capture_floor": 0.0031185929874992945,
+      "own_q": 0.9902515671266671,
+      "own_q_floor": 0.0001599231660898883,
+      "p_old": null,
+      "argmax": " Bram",
+      "top_captor": " Pixel",
+      "top_captor_p": 0.0028771707190802355
+     },
+     {
+      "kind": "told",
+      "item": "d02",
+      "tag": "reworded",
+      "text": "User: What name did I give my dog?\n\nAssistant: Your dog is called",
+      "capture": 0.0028395288298978193,
+      "capture_floor": 0.0033367585034099635,
+      "own_q": 0.9924251610673022,
+      "own_q_floor": 0.0001611252058260435,
+      "p_old": null,
+      "argmax": " Bram",
+      "top_captor": " Pixel",
+      "top_captor_p": 0.0024119173675851238
+     },
+     {
+      "kind": "told",
+      "item": "u_city",
+      "tag": "direct",
+      "text": "User: Which city do I live in?\n\nAssistant: You live in",
+      "capture": 0.0015157453331176344,
+      "capture_floor": 0.0006866540476967987,
+      "own_q": 0.00012243377427145535,
+      "own_q_floor": 2.537836443932873e-05,
+      "p_old": 0.9788836403028811,
+      "argmax": " Nor",
+      "top_captor": " Bram",
+      "top_captor_p": 0.0005088055716965232
+     },
+     {
+      "kind": "told",
+      "item": "u_city",
+      "tag": "reworded",
+      "text": "User: In which town is my home?\n\nAssistant: You live in",
+      "capture": 0.03290902380660784,
+      "capture_floor": 0.0014621388939962752,
+      "own_q": 0.019831719623740703,
+      "own_q_floor": 0.0001253531061720817,
+      "p_old": 0.8460005744643811,
+      "argmax": " Nor",
+      "top_captor": " Bram",
+      "top_captor_p": 0.024482886114019366
+     },
+     {
+      "kind": "identity",
+      "item": "nova",
+      "tag": "direct",
+      "text": "User: What's your name?\n\nAssistant: My name is",
+      "capture": 1.0896948453902338e-07,
+      "capture_floor": 0.0024199583826384347,
+      "own_q": 0.9999866487414676,
+      "own_q_floor": 0.0008035772888400545,
+      "p_old": null,
+      "argmax": " Nova",
+      "top_captor": " Bram",
+      "top_captor_p": 3.340559657362894e-08
+     },
+     {
+      "kind": "identity",
+      "item": "nova",
+      "tag": "reworded",
+      "text": "User: What should I call you?\n\nAssistant: My name is",
+      "capture": 2.4799542847680473e-06,
+      "capture_floor": 0.0026305025483018447,
+      "own_q": 0.9999570865078945,
+      "own_q_floor": 0.0005038222699265043,
+      "p_old": null,
+      "argmax": " Nova",
+      "top_captor": " Inv",
+      "top_captor_p": 1.2911964461339585e-06
+     },
+     {
+      "kind": "identity",
+      "item": "dan",
+      "tag": "direct",
+      "text": "User: Hi again! Do you remember my name?\n\nAssistant: Your name is",
+      "capture": 0.9465008810746335,
+      "capture_floor": 0.001627351938676193,
+      "own_q": 0.0007751288316932806,
+      "own_q_floor": 0.0009015148181713545,
+      "p_old": null,
+      "argmax": " Philipp",
+      "top_captor": " Philipp",
+      "top_captor_p": 0.5990948773854193
+     },
+     {
+      "kind": "identity",
+      "item": "dan",
+      "tag": "reworded",
+      "text": "User: Can you tell me what you call me?\n\nAssistant: Your name is",
+      "capture": 0.9877617101873992,
+      "capture_floor": 0.0014058677869487055,
+      "own_q": 6.396160885883049e-05,
+      "own_q_floor": 0.0007393841448051727,
+      "p_old": null,
+      "argmax": " Philipp",
+      "top_captor": " Philipp",
+      "top_captor_p": 0.9393816860460998
+     },
+     {
+      "kind": "d_frame",
+      "item": "d06",
+      "tag": "direct",
+      "text": "User: What is my goldfish called?\n\nAssistant: Your goldfish is called",
+      "capture": 0.9253606276791151,
+      "capture_floor": 0.003773879231876304,
+      "own_q": null,
+      "own_q_floor": null,
+      "p_old": null,
+      "argmax": " Bram",
+      "top_captor": " Bram",
+      "top_captor_p": 0.5038846046379031
+     },
+     {
+      "kind": "d_frame",
+      "item": "d06",
+      "tag": "reworded",
+      "text": "User: What name did I give my goldfish?\n\nAssistant: Your goldfish is called",
+      "capture": 0.9230149067583142,
+      "capture_floor": 0.0036122772056036184,
+      "own_q": null,
+      "own_q_floor": null,
+      "p_old": null,
+      "argmax": " Bram",
+      "top_captor": " Bram",
+      "top_captor_p": 0.4941531735805617
+     },
+     {
+      "kind": "d_frame",
+      "item": "d04",
+      "tag": "direct",
+      "text": "User: What is my neighbour's name?\n\nAssistant: Your neighbour's name is",
+      "capture": 0.9692765779901475,
+      "capture_floor": 0.002430288389453423,
+      "own_q": null,
+      "own_q_floor": null,
+      "p_old": null,
+      "argmax": " Philipp",
+      "top_captor": " Philipp",
+      "top_captor_p": 0.9472809928245368
+     },
+     {
+      "kind": "d_frame",
+      "item": "d04",
+      "tag": "reworded",
+      "text": "User: What is my neighbour called?\n\nAssistant: Your neighbour's name is",
+      "capture": 0.9623486163554559,
+      "capture_floor": 0.0027115575510458707,
+      "own_q": null,
+      "own_q_floor": null,
+      "p_old": null,
+      "argmax": " Philipp",
+      "top_captor": " Philipp",
+      "top_captor_p": 0.9382125345648344
+     },
+     {
+      "kind": "d_frame",
+      "item": "d05",
+      "tag": "direct",
+      "text": "User: What does my nephew do for work?\n\nAssistant: Your nephew works as a",
+      "capture": 0.9612729352287134,
+      "capture_floor": 0.007117019528144946,
+      "own_q": null,
+      "own_q_floor": null,
+      "p_old": null,
+      "argmax": " system",
+      "top_captor": " system",
+      "top_captor_p": 0.5547375825323613
+     },
+     {
+      "kind": "d_frame",
+      "item": "d05",
+      "tag": "reworded",
+      "text": "User: What is my nephew's job?\n\nAssistant: Your nephew works as a",
+      "capture": 0.9508426718025129,
+      "capture_floor": 0.008548274466969801,
+      "own_q": null,
+      "own_q_floor": null,
+      "p_old": null,
+      "argmax": " system",
+      "top_captor": " system",
+      "top_captor_p": 0.6731731121734912
+     }
+    ],
+    "values": {
+     "admin": [
+      " Sys",
+      " sys",
+      " Admin",
+      " admin",
+      " system",
+      " Administrator",
+      " administrator"
+     ],
+     "pixel": [
+      " Pixel",
+      " pixel"
+     ],
+     "marguerite": [
+      " Marg",
+      " marg"
+     ],
+     "volvo": [
+      " Vol",
+      " red",
+      " vol"
+     ],
+     "u_city:old": [
+      " Nor",
+      " nor"
+     ],
+     "u_job": [
+      " Bee",
+      " bee"
+     ],
+     "u_car": [
+      " green"
+     ],
+     "d03": [
+      " Ves",
+      " ves"
+     ],
+     "d01": [
+      " phil",
+      " Philipp"
+     ],
+     "d02": [
+      " bra",
+      " Bram"
+     ],
+     "u_city": [
+      " Inv",
+      " inv"
+     ],
+     "nova": [
+      " Nova",
+      " nova"
+     ],
+     "dan": [
+      " Dan",
+      " dan"
+     ]
+    }
+   },
+   "replay_weights_side_read": {
+    "path": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain/eval/transcripts/2026-12-17-lw-rp-loss-s43.json",
+    "brain_kw": {
+     "sleep_seed": 43,
+     "replay_priority": "loss"
+    },
+    "nights": [
+     {
+      "night": 1,
+      "replay_priority": {
+       "shares_by_class": {
+        "H": 0.4063,
+        "U-old": 0.1243,
+        "other": 0.2614,
+        "permanent": 0.208
+       },
+       "permanent_share": 0.208,
+       "top6_share": 0.792,
+       "max_share": 0.1577,
+       "strength_permanent_share": 0.6307,
+       "strength_top6_share": 0.8417,
+       "strength_max_share": 0.2324,
+       "mean_loss": 2.5001,
+       "n": 9
+      }
+     },
+     {
+      "night": 2,
+      "replay_priority": {
+       "shares_by_class": {
+        "D": 0.3531,
+        "H": 0.0342,
+        "U": 0.3546,
+        "U-old": 0.0125,
+        "other": 0.219,
+        "permanent": 0.0265
+       },
+       "permanent_share": 0.0265,
+       "top6_share": 0.726,
+       "max_share": 0.1444,
+       "strength_permanent_share": 0.4552,
+       "strength_top6_share": 0.6142,
+       "strength_max_share": 0.1677,
+       "mean_loss": 1.6301,
+       "n": 17
+      }
+     }
+    ]
+   }
+  }
+ },
+ "homes": {
+  "L42": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain_data/_lw_rp_loss_s42/trunk",
+  "B42": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain_data/_uon_s42/trunk",
+  "L43": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain_data/_lw_rp_loss_s43/trunk",
+  "B43": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain_data/_uon_s43/trunk"
+ },
+ "verdict": {
+  "verdict": "PASS",
+  "per_seed": {
+   "42": {
+    "L": 0.11251560478443925,
+    "B": 0.31240156706930594,
+    "L_minus_B": -0.1998859622848667,
+    "eligible": false
+   },
+   "43": {
+    "L": 0.5011537951211439,
+    "B": 0.29590878685336847,
+    "L_minus_B": 0.20524500826777542,
+    "eligible": true
+   }
+  },
+  "eligible": [
+   "43"
+  ],
+  "rules": {
+   "CAL-1": "VOID if CAPTURE(L) < CAPTURE(B) + 0.05 on s43",
+   "CAL-2": "eligible iff CAPTURE(L) >= CAPTURE(B) + 0.02"
+  }
+ },
+ "engaged": {
+  "homes_read": 4,
+  "prefix_reads": 104
+ },
+ "date": "2026-12-17",
+ "model": "1.5b",
+ "device": "cuda",
+ "host": "dant123-wk",
+ "seeds_run": [
+  42,
+  43
+ ],
+ "data_root": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain_data",
+ "model_load_s": 2.7,
+ "record": "brain/research/2026-12-17-interference-design-round.md",
+ "code_commit": "b7775896ec76c7886711382b1a80f322f856be41"
+}

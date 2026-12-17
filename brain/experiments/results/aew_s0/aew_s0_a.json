@@ -1,0 +1,409 @@
+{
+ "stage": "S0a",
+ "seeds": {
+  "42": {
+   "pairs": [
+    {
+     "a": "admin",
+     "b": "d05",
+     "kind": "sibling",
+     "family": "admin",
+     "a_val": 0.9229588278879721,
+     "a_k": 0.9248499597112337,
+     "a_v": 0.9210676960647106
+    },
+    {
+     "a": "admin",
+     "b": "u_job",
+     "kind": "update",
+     "family": "admin",
+     "a_val": 0.8888607360422611,
+     "a_k": 0.8914160269002119,
+     "a_v": 0.8863054451843103
+    },
+    {
+     "a": "pixel",
+     "b": "d06",
+     "kind": "sibling",
+     "family": "pixel",
+     "a_val": 0.9468853871027628,
+     "a_k": 0.9519744316736857,
+     "a_v": 0.94179634253184
+    },
+    {
+     "a": "marguerite",
+     "b": "d01",
+     "kind": "sibling",
+     "family": "marguerite",
+     "a_val": 0.9759429854651293,
+     "a_k": 0.9772919068733852,
+     "a_v": 0.9745940640568733
+    },
+    {
+     "a": "volvo",
+     "b": "u_car",
+     "kind": "update",
+     "family": "volvo",
+     "a_val": 0.7453697277233005,
+     "a_k": 0.7633870616555214,
+     "a_v": 0.7273523937910795
+    },
+    {
+     "a": "u_city:old",
+     "b": "u_city",
+     "kind": "update",
+     "family": "u_city:old",
+     "a_val": 0.7465459546074271,
+     "a_k": 0.7666927464306355,
+     "a_v": 0.7263991627842188
+    },
+    {
+     "a": "d05",
+     "b": "u_job",
+     "kind": "sibling",
+     "family": "admin",
+     "a_val": 0.8641533299038808,
+     "a_k": 0.8670263638099035,
+     "a_v": 0.861280295997858
+    }
+   ],
+   "value_rows": {
+    "admin": {
+     "episode": 3,
+     "row": 10,
+     "max_a": 0.9229588297506174,
+     "has_pos": true,
+     "margin": 0.5129785558092408
+    },
+    "pixel": {
+     "episode": 4,
+     "row": 5,
+     "max_a": 0.9468853871027628,
+     "has_pos": true,
+     "margin": 0.5534679396951105
+    },
+    "marguerite": {
+     "episode": 6,
+     "row": 6,
+     "max_a": 0.975942981739839,
+     "has_pos": true,
+     "margin": 0.5299993265361991
+    },
+    "volvo": {
+     "episode": 7,
+     "row": 4,
+     "max_a": 0.7387908144543568,
+     "has_pos": true,
+     "margin": 0.33117420346631354
+    },
+    "u_city:old": {
+     "episode": 8,
+     "row": 4,
+     "max_a": 0.7407813662042221,
+     "has_pos": true,
+     "margin": 0.33036623122946673
+    },
+    "d05": {
+     "episode": 9,
+     "row": 6,
+     "max_a": 0.9229588260253271,
+     "has_pos": true,
+     "margin": 0.5101234832739768
+    },
+    "d01": {
+     "episode": 10,
+     "row": 6,
+     "max_a": 0.9759429891904196,
+     "has_pos": true,
+     "margin": 0.5207718871921923
+    },
+    "u_job": {
+     "episode": 12,
+     "row": 16,
+     "max_a": 0.8892047815024853,
+     "has_pos": true,
+     "margin": 0.48799540240239975
+    },
+    "d06": {
+     "episode": 13,
+     "row": 6,
+     "max_a": 0.9468853871027628,
+     "has_pos": true,
+     "margin": 0.5534540728937524
+    },
+    "u_city": {
+     "episode": 15,
+     "row": 12,
+     "max_a": 0.7523105430106322,
+     "has_pos": true,
+     "margin": 0.33286684514799464
+    },
+    "u_car": {
+     "episode": 16,
+     "row": 13,
+     "max_a": 0.7519486409922441,
+     "has_pos": true,
+     "margin": 0.3331297169788741
+    }
+   },
+   "value_row_margin_median": 0.5101234832739768,
+   "sibling": [
+    0.9229588278879721,
+    0.9468853871027628,
+    0.9759429854651293,
+    0.8641533299038808
+   ],
+   "update": [
+    0.8888607360422611,
+    0.7453697277233005,
+    0.7465459546074271
+   ],
+   "value_rows_n": 11,
+   "value_rows_pos": 11,
+   "bank_stats": {
+    "rows": 241,
+    "episodes": 17,
+    "layers": 24,
+    "row_entries": 11568,
+    "rows_with_comp": 11568,
+    "comp_total": 46272
+   }
+  },
+  "43": {
+   "pairs": [
+    {
+     "a": "admin",
+     "b": "u_job",
+     "kind": "update",
+     "family": "admin",
+     "a_val": 0.8889668745299181,
+     "a_k": 0.888716384768486,
+     "a_v": 0.8892173642913501
+    },
+    {
+     "a": "pixel",
+     "b": "d02",
+     "kind": "sibling",
+     "family": "pixel",
+     "a_val": 0.9868678910036881,
+     "a_k": 0.9867533817887306,
+     "a_v": 0.9869824002186457
+    },
+    {
+     "a": "marguerite",
+     "b": "d01",
+     "kind": "sibling",
+     "family": "marguerite",
+     "a_val": 0.9408547741671403,
+     "a_k": 0.947988553593556,
+     "a_v": 0.9337209947407246
+    },
+    {
+     "a": "volvo",
+     "b": "u_car",
+     "kind": "update",
+     "family": "volvo",
+     "a_val": 0.8661503009498119,
+     "a_k": 0.8806265803674858,
+     "a_v": 0.8516740215321381
+    },
+    {
+     "a": "volvo",
+     "b": "d03",
+     "kind": "sibling",
+     "family": "volvo",
+     "a_val": 0.7015892009561261,
+     "a_k": 0.7270964421331882,
+     "a_v": 0.6760819597790639
+    },
+    {
+     "a": "u_city:old",
+     "b": "u_city",
+     "kind": "update",
+     "family": "u_city:old",
+     "a_val": 0.8480153027921915,
+     "a_k": 0.8598603457212448,
+     "a_v": 0.8361702598631382
+    },
+    {
+     "a": "u_car",
+     "b": "d03",
+     "kind": "sibling",
+     "family": "volvo",
+     "a_val": 0.6938115507364273,
+     "a_k": 0.7195858210325241,
+     "a_v": 0.6680372804403305
+    }
+   ],
+   "value_rows": {
+    "admin": {
+     "episode": 3,
+     "row": 10,
+     "max_a": 0.8887763830522696,
+     "has_pos": true,
+     "margin": 0.4597533959895372
+    },
+    "pixel": {
+     "episode": 4,
+     "row": 5,
+     "max_a": 0.9868678910036882,
+     "has_pos": true,
+     "margin": 0.5568778262240812
+    },
+    "marguerite": {
+     "episode": 6,
+     "row": 6,
+     "max_a": 0.9395926383634409,
+     "has_pos": true,
+     "margin": 0.5771779228234664
+    },
+    "volvo": {
+     "episode": 7,
+     "row": 4,
+     "max_a": 0.8661503009498119,
+     "has_pos": true,
+     "margin": 0.49153257502863806
+    },
+    "u_city:old": {
+     "episode": 8,
+     "row": 4,
+     "max_a": 0.8481259966890017,
+     "has_pos": true,
+     "margin": 0.4065412589698098
+    },
+    "u_job": {
+     "episode": 9,
+     "row": 16,
+     "max_a": 0.8891573660075665,
+     "has_pos": true,
+     "margin": 0.46406177373137325
+    },
+    "u_car": {
+     "episode": 10,
+     "row": 13,
+     "max_a": 0.8661503009498119,
+     "has_pos": true,
+     "margin": 0.47431272062628216
+    },
+    "d03": {
+     "episode": 12,
+     "row": 5,
+     "max_a": 0.7634847449759642,
+     "has_pos": true,
+     "margin": 0.323374758552139
+    },
+    "d01": {
+     "episode": 13,
+     "row": 6,
+     "max_a": 0.9421169099708399,
+     "has_pos": true,
+     "margin": 0.5503542900745136
+    },
+    "d02": {
+     "episode": 15,
+     "row": 5,
+     "max_a": 0.9868678910036882,
+     "has_pos": true,
+     "margin": 0.5529319039778784
+    },
+    "u_city": {
+     "episode": 16,
+     "row": 12,
+     "max_a": 0.8479046088953813,
+     "has_pos": true,
+     "margin": 0.421039555571042
+    }
+   },
+   "value_row_margin_median": 0.47431272062628216,
+   "sibling": [
+    0.9868678910036881,
+    0.9408547741671403,
+    0.7015892009561261,
+    0.6938115507364273
+   ],
+   "update": [
+    0.8889668745299181,
+    0.8661503009498119,
+    0.8480153027921915
+   ],
+   "value_rows_n": 11,
+   "value_rows_pos": 11,
+   "bank_stats": {
+    "rows": 242,
+    "episodes": 17,
+    "layers": 24,
+    "row_entries": 11616,
+    "rows_with_comp": 11616,
+    "comp_total": 46464
+   }
+  }
+ },
+ "verdict": {
+  "pooled_median_sibling": 0.9319068010275562,
+  "pooled_median_update": 0.8570828018710017,
+  "n_sibling": 8,
+  "n_update": 6,
+  "value_rows": 22,
+  "value_rows_pos": 22,
+  "rules": {
+   "A-1": "pooled median sibling a >= 2.0 x pooled median update a",
+   "A-2": "per seed >= 2 of 3 update pairs below that seed's median sibling a",
+   "A-3": ">= 70% of value rows with >= 1 competitor a > 0"
+  },
+  "per_seed": {
+   "42": {
+    "median_sibling": 0.9349221074953675,
+    "update_below": 3,
+    "A-2": true
+   },
+   "43": {
+    "median_sibling": 0.8212219875616331,
+    "update_below": 0,
+    "A-2": false
+   }
+  },
+  "checks": {
+   "A-1": false,
+   "A-2": false,
+   "A-3": true
+  },
+  "share_pos": 1.0,
+  "verdict": "STOP-a",
+  "failed": [
+   "A-1",
+   "A-2"
+  ]
+ },
+ "engaged": {
+  "seeds": {
+   "42": {
+    "rows": 241,
+    "episodes": 17,
+    "layers": 24,
+    "row_entries": 11568,
+    "rows_with_comp": 11568,
+    "comp_total": 46272
+   },
+   "43": {
+    "rows": 242,
+    "episodes": 17,
+    "layers": 24,
+    "row_entries": 11616,
+    "rows_with_comp": 11616,
+    "comp_total": 46464
+   }
+  }
+ },
+ "date": "2026-12-17",
+ "model": "1.5b",
+ "device": "cuda",
+ "host": "dant123-wk",
+ "seeds_run": [
+  42,
+  43
+ ],
+ "data_root": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain_data",
+ "model_load_s": 2.8,
+ "record": "brain/research/2026-12-17-interference-design-round.md",
+ "code_commit": "139acb45c3a1b0357e677b135e43ca3cd93f740e"
+}
