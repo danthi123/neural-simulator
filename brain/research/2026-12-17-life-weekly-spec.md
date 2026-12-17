@@ -187,3 +187,23 @@ The build follows the critique, so several Part A counts changed. `brain/eval/li
 | adapters-off LW-R | 0 to 2 of 15 | §5 |
 
 The open-floor thresholds (8 words, at most 2 short replies, distinct-bigram ratio 0.6) and the stale, negation and `named_fox` regexes are first guesses. Calibrate them on the baseline week.
+
+## Noise floor read (2026-12-17 evening; report-only; proposes Amendment A2, not yet adopted)
+The null perturbation is `sleep_seed` 0 / 1 / 2: only the replay draw order changes, and everything else is identical. Transcripts are `2026-12-17-lw-ss{1,2}-s4{2,3}`.
+
+| seed | LW-R (ss 0 / 1 / 2) | LW-E (ss 0 / 1 / 2) |
+|---|---|---|
+| s42 | 9 / 8 / 8 | 14 / 12 / 13 |
+| s43 | 3 / 8 / 4 | 11 / 14 / 13 |
+
+- s42 is stable (R ±1). s43 swings by 5 on R from the replay order alone.
+- So the §8 EXPLORE rule (ΔR ≥ +2 on both seeds) is inside the noise on s43. Today's 12-17 levers, read against each seed's null band (s42 R 8-9, E 12-14; s43 R 3-8, E 11-14):
+  - loss priority:
+    - s42: E 7, below the band, a real E cut
+    - s42: R 6, below the band, a real R cost
+    - s43: R 6 and E 14, both in the band
+  - rank-64 sqrt-lr + loss: s42 R 4 (real harm); s43 R 11 (+3 above the band)
+  - rank-64 plain: in the band, or 1 below it
+  - lr 1.25e-4: s42 R 4 (real harm); s43 R 9 (+1 above the band)
+  - No lever clears the null band upward on both seeds. The KILL verdicts stand. The s43 "lead" (R 11) does not survive the s42 harm.
+- **Proposed A2 (to adopt before the next EXPLORE, tightening only):** an EXPLORE lever passes only if, on both seeds, R exceeds that seed's null-band max, or E falls below its null-band min, and the other metric stays inside its band. The band is 3 sleep_seeds per seed. Prefer s42 plus one more stable seed over s43 for EXPLORE, after reading the null band on s44, s100, s101 and s102 (about 8 runs, about 90 GPU-min).
