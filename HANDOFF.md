@@ -23,7 +23,8 @@
     So the slept write's KEY carries the frame, not the entity. Record: `2026-12-17-interference-design-round.md` section 4.
   - WRB keyread (entity-key round pick): STOP-A. The value token's time-mix readout is frame-dominated too. At the ENTITY token, k_in separates siblings (s42 WIN 0.87).
     Record: `2026-12-17-entity-key-design-round.md` section 10. Lever count 4.
-  - LIVE: ELW mini-night (slept-write credit only at the entity token; `brain/experiments/elw_s0.py`, rules fixed), building, then ~15 GPU-min.
+  - ELW (credit only at the entity token): KILL. In every arm, sibling transfer >= own gain, whatever the locus (section 11). Lever count 5.
+  - LIVE: research round (record + ML + neuroscience sweeps; `_scratch_research/interference-research-round.md`), then the ranked method's Step 0 on the elw/aew mini-night.
 - **PARKED:** blurting (23 levers; `2026-12-16-blurting-stocktake.md`).
   - Its owner question stays barred: may sleep replay the brain's own Q/A turns (q_own)?
   - CRM honest self-report: pre-read STOP 12-16 (prereg section 16). Next method M-B, recorded.
