@@ -272,3 +272,22 @@ SKEPTIC VERDICT: #1 is not a refuted lever, but it is closer to class E and the 
   - Then life_weekly s42/s43, then six seeds.
   - The carried weekly read is MANDATORY before any flip (switch history: 15/74 carried vs 37/74 fresh).
   - Then land-result (skeptic, lesion, answer-rate lens).
+
+## Extension to seeds 42/43/101/102 (12-17, 05:58; `voice_ir_step0_more.json`; descriptive, same code)
+
+- These seeds have only 6 voice misses. At g=1.0, IR-U converts 1/6 (NONE 0, SHAM 0), R is 23/60 vs INTACT 26 (-3), and open intrusions are 4/28 vs 8.
+- g=0.5: 0/6 conversions, R 16 vs 26.
+- S5: 1/120 rows differ.
+- **Six seeds pooled at g=1.0:**
+  - voice conversions 7/19;
+  - R 35/90 vs INTACT 33/90 (+2);
+  - told-key intrusions into open replies 6 vs 12 (halved).
+- **Reading: lead NARROWED.**
+  - It helps where voice errors dominate (s44/s100: +5 R).
+  - It costs right answers where the slept speaker already answers well (the other four: -3 R).
+  - The frozen speaker with the draft reinstated loses content the slept adapters had.
+  - Not a flip candidate as is.
+  - The intrusion halving is a side effect worth keeping in view: it is the parked blurting wall, reached by a new class.
+- **Next (same class):** a per-token blend.
+  - The slept stream keeps the content; the frozen-plus-draft stream contributes only what the draft delta changes for it (round #2, with the draft delta in place of a B* fetch, so it is fetch-free).
+  - A Step 0 probe on the same six trunks, with STOP rules fixed before data.
