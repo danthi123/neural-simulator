@@ -21,7 +21,9 @@
   - KILLED 12-17: replay priority (3 settings) and rank-64 capacity (lr-matched). Record: `2026-12-17-update-wall-research-round.md`, tail.
   - AEW Step 0: S0-cal PASS, S0a STOP-a. Geometry read: at the value token, same-frame siblings stay at centred cos 0.89-0.98 at every layer (unrelated 0.1).
     So the slept write's KEY carries the frame, not the entity. Record: `2026-12-17-interference-design-round.md` section 4.
-  - LIVE: design round for an entity-carrying key (workflow; output `_scratch_design/entity-key-round.md`), then its Step 0.
+  - WRB keyread (entity-key round pick): STOP-A. The value token's time-mix readout is frame-dominated too. At the ENTITY token, k_in separates siblings (s42 WIN 0.87).
+    Record: `2026-12-17-entity-key-design-round.md` section 10. Lever count 4.
+  - LIVE: ELW mini-night (slept-write credit only at the entity token; `brain/experiments/elw_s0.py`, rules fixed), building, then ~15 GPU-min.
 - **PARKED:** blurting (23 levers; `2026-12-16-blurting-stocktake.md`).
   - Its owner question stays barred: may sleep replay the brain's own Q/A turns (q_own)?
   - CRM honest self-report: pre-read STOP 12-16 (prereg section 16). Next method M-B, recorded.
