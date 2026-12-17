@@ -294,3 +294,12 @@ Attribution:
 - If CACR equals SEP, the result is recorded as mass balancing only.
 
 Expected outcome, per the record: CACR ≈ TIED. That is why it ranks second.
+## 4. AEW Step 0 result (2026-12-17 evening; `brain/experiments/results/aew_s0/`; s42/s43, 1.5B, W 3090; harness b7775896e)
+- **S0-cal: PASS.** CAPTURE(L) − CAPTURE(B) is +0.205 on s43 (eligible) and −0.200 on s42 (not eligible). The s42 loss life captures LESS than plain night 2, consistent with its life_weekly E 14 → 7.
+  - Identity and D-frame prefixes carry most of the capture: on s43, L identity is 0.997 and L D-frame is 0.883.
+- **S0a: STOP-a.** Pooled median raw a: sibling 0.932, update 0.857.
+  - Per seed, 3 of 3 updates sit below the sibling median on s42 and 0 of 3 on s43.
+  - A-1 (sibling ≥ 2 × update) cannot pass on raw cosines: every pair sits at 0.69-0.99, so 2 × 0.86 > 1. This is an instrument defect in the rule, recorded openly and NOT relaxed.
+  - A-2 can pass and fails on s43 independently. So the STOP stands: in the adapters' raw input space, an update pair (old vs new value of one slot) is as close as a sibling pair (cat vs goldfish).
+  - A competitor projection chosen by raw input similarity would therefore cut the update's credit as much as the sibling's.
+- S0a' and S0b were not run (stop per doc). Lever count on the interference wall: 3 (replay priority, capacity, AEW), all stopped. A report-only centred / DG-coded geometry read (`--stage geo`) is queued, to measure where in the input separation is possible before the next method is chosen.
