@@ -325,3 +325,11 @@ SKEPTIC VERDICT: #1 is not a refuted lever, but it is closer to class E and the 
   2. Carried weekly read (weekly.py, OFF vs ON).
   3. life_weekly six seeds with lived days.
   4. land-result: prereg for the flip, skeptic, reply-level lesion, answer-rate lens.
+
+## Carried weekly read (mandatory before any flip; 12-17, about 09:25; weekly.py --shared-sleep, s42/s43, OFF vs ON)
+
+- **Marks:** s42 14 -> 14; s43 13 -> 14 (the day-1 "My cat is called Pixel." becomes "Pixel.").
+- **Engagement:** the gate fired only on the intact session-2 recall questions (cat, sister, car, work). It never fired on tellings, small talk, the story or the feeling turn, and it is not read in the hippocampus-off arm.
+- **Fired answers become bare:** "Pixel.", "Marguerite.", "A red Volvo." instead of "Your cat is called Pixel.". Correct, never in the user's voice, but less natural. The gain is voice-AVOIDING rather than voice-correct.
+- **Carry-over:** one later unfired reply changed only because the conversation differed (s43 day 1 "Tell me something interesting" -> "What kind of games do you play?"). The stories and the feeling replies are unchanged.
+- **Reading: no regression in a carried conversation.** The mandatory read passes. The terse-answer style is a quality caveat to report with any flip.
