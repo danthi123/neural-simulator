@@ -246,3 +246,13 @@ IMPLICATIONS FOR A METHOD.
 - **Lever count on detection: 3, all STOP. KILL the detector line** at the 2-day cap. Banked: the oracle REPLAY action moves updates in one night (2/6, 6/6) with R kept.
 - The missing prerequisite is DG-style pattern separation of similar facts. Without it, no detector can tell "the cat is now X" from "the goldfish is X".
   - That is the reset plan's next build (memory project_2026_12_17_stay_and_reset). It is the next problem.
+
+## Replay-priority EXPLORE (2026-12-17, no prereg, s42/s43 vs the 12-17 baseline; zero code)
+- `replay_priority="loss"`:
+  - s42: R 9->6, E 14->7, update 0->2, stale 5->2, open intrusions 3->0.
+  - s43: R 3->6, E 11->14, update 0->2. New names capture other slots and the identity: "My name is Philippa.", cat -> "Bramble", goldfish -> "Bramble".
+  - KILL as a setting by spec §8 (s42 dR -3; s43 dE +3).
+- `strength_x_loss`: s42 R 9->8, E 14->12; s43 R 3->6, E 11->12; update 0/0. Small and mixed: KILL.
+- Reading: new-favouring replay moves the city update on both seeds without any detector (Inverness 2/2 rows). The cost is frame-wide capture by the newest names: the similar-fact interference wall.
+- Design round on that wall: `2026-12-17-interference-design-round.md`. All 4 designs refuted. The pick (AEW, staged) is held until the cheaper capacity test reads.
+  - The capacity test is `adapter_rank` 64 vs 8, life_weekly s42/s43 with loss priority, plus s43 plain. It is the untested rank-8 question the record names.
