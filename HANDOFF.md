@@ -18,9 +18,8 @@
 - **UPDATE WALL: detector line KILLED at the cap** (L1, OQR, APE all STOP; same root cause). Banked: the oracle REPLAY action moves updates in one night.
   - APE: "My goldfish is called Oswin" surprises more than any update (the slept cortex predicts Pixel). Similar frames are not kept apart.
 - **NOW (2-day cap from 12-17 pm): similar-fact interference in the slept adapters** (the root of the APE STOP, the s43 swaps and wrong fetches).
-  - KILLED 12-17: replay priority (3 settings) and rank-64 capacity (lr-matched). Record: `2026-12-17-update-wall-research-round.md`, tail.
-  - AEW Step 0: S0-cal PASS, S0a STOP-a. Geometry read: at the value token, same-frame siblings stay at centred cos 0.89-0.98 at every layer (unrelated 0.1).
-    So the slept write's KEY carries the frame, not the entity. Record: `2026-12-17-interference-design-round.md` section 4.
+  - KILLED/STOPPED 12-17: replay priority, rank-64 capacity (`update-wall-research-round.md` tail); AEW STOP-a. Geo read: at the value token, centred same-frame
+    siblings sit at cos 0.89-0.98 at every layer (unrelated 0.1): the write's KEY carries the frame (`interference-design-round.md` section 4).
   - WRB keyread: STOP-A (the time-mix readout is frame-dominated too; the ENTITY token's k_in separates siblings, s42 WIN 0.87). `2026-12-17-entity-key-design-round.md` section 10.
   - ELW (credit only at the entity token): KILL. In every arm, sibling transfer >= own gain, whatever the locus (section 11). Lever count 5.
   - Research round + SQ read (`2026-12-17-interference-research-round.md`, tail): transfer is the KEY, not Adam (U-SGD S_Q 1.27). A full night does not undo it on s42.
