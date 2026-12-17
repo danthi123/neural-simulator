@@ -7,21 +7,20 @@
   - 2 days per problem, hard.
   - This file stays at 40 lines or fewer.
   - Progress = default flips per week that improve life-weekly (target ~1/week). Reopen the strategy if fewer than 2 flips by ~2027-01-14.
-- **HEADLINE TEST (new 12-17):** `brain/eval/life_weekly.py`.
-  - Spec and as-built notes: `brain/research/2026-12-17-life-weekly-spec.md`.
-  - Scores: LW-R = told facts /15, including 3 updates and near-duplicates. LW-E = errors.
-  - The adapters-off validity gate applies.
-  - `weekly.py` stays as a regression smoke only (saturated 14/14).
-  - Commit 28e52fcb9. Not yet run on the GPU.
-- **NEXT (GPU, after the owner stops gaming):** `bash _scratch/lw_baseline_queue.sh`.
-  - Runs: s42 smoke + both-off, s42 order-reverse, s42 repeat (noise floor), s43.
-  - Then read on CPU: `python -m brain.eval.life_weekly order-diff ...` and `read`.
-  - Check night seconds (<= 8 min), the gate, saturation, and the sub-bars.
-- **WEEK-1 LEVERS** (`brain/research/2026-12-17-reset-explore-week1-plan.md`):
-  - L1 supersession at write (update wall): building 12-17 (`Brain(supersede=...)`, default OFF). Step 0 cosine read first.
-  - L2 write-side separation (near-duplicates).
-  - L3 SBL `hilsb` as a calibration.
-  - Do NOT re-run: read-side DG, S_all live selector, CKG, RMR, HIL, routing levers (list in the plan).
+- **HEADLINE TEST:** `brain/eval/life_weekly.py`.
+  - Spec: `brain/research/2026-12-17-life-weekly-spec.md`.
+  - Six-seed baseline 12-17: LW-R 9/3/2/5/5/9 (mean 5.5/15); update 0/6 on every seed; deterministic.
+  - Gate 2/6, so the gate amendment is owed: the brain is weak, the test is not.
+  - The 58 misses: 26 stale updates, 19 user voice, 10 wrong fetch.
+- **VOICE (owner reopened 12-17, new class):** inner recollection (the slept draft is reinstated into the frozen speaker).
+  - Step 0 at g=1.0 passes S1-S4: 6/13 voice misses converted vs NONE 0 and SHAM 0; R 12 vs 7.
+  - Building `Brain(inner_recollection=...)`, default OFF.
+  - NEXT: life_weekly s42/s43, then six seeds, then the MANDATORY carried weekly read, then land-result.
+  - Record: `2026-12-17-voice-wall-research-round.md`.
+- **UPDATE WALL:** lever count 2 (L1 cosine STOP, OQR STOP), research round done (`2026-12-17-update-wall-research-round.md`).
+  - S0-0: PREREQUISITE MISSING by the rule, but the 1.5B reads the update in context 8/12, so this is a memory failure.
+  - 2.9B is worse.
+  - NEXT: oracle-night ablation (building), then APE S0-1 only if a one-night lever moves.
 - **PARKED:** blurting (23 levers; `2026-12-16-blurting-stocktake.md`).
   - Its owner question stays barred: may sleep replay the brain's own Q/A turns (q_own)?
   - CRM honest self-report: pre-read STOP 12-16 (prereg section 16). Next method M-B, recorded.
@@ -29,12 +28,10 @@
   - Pi container stopped.
   - Hermes paid jobs paused: sim-driver (paid autonomous coding on the frozen old track) and sim-report (dropped).
   - Hermes alert jobs keep running until the AI-free notification system replaces them. Plan: `_scratch/notifications_plan_2026-12-17.md`. Memory: project_2026_12_17_notifications_ai_free.
-  - Phase 0 is being prepared in server `~/apps`. Ask the owner before any sudo install or test push.
-  - OWNER TODO: `proton-drive auth login` on the server (offsite backup failing since 12-16 05:19).
+  - Phase 0 + Phase 1 (Gatus, shadow week to ~12-24) + 1b are LIVE; Proton race fix LIVE (judge RACE-METRICS ~3 weeks). Next: Phase 2 (move Hermes jobs), then stop Hermes.
 - **WORKSTATION:**
-  - sim-rag-autoupdate.timer was STOPPED 12-17 for gaming. Restart it (`systemctl --user start sim-rag-autoupdate.timer`) when the owner is done.
-  - It keeps failing until this branch lands on main (RAG fix 1a6947bbe).
-  - gpu_queue: one brain job at a time. LGG holds DID-0a until the owner is done gaming.
+  - sim-rag-autoupdate.timer is STOPPED: it fails its gate every run and eats 6-7 GB. Restart it after this branch lands on main (RAG fix 1a6947bbe).
+  - gpu_queue: one brain job at a time; LGG DID-0a done 12-17 05:03.
 - **AFTER A W REBOOT:** re-arm `tools/attention_watch.py --loop`.
   - Ack chronic keys: minipc-idle-pool40/41/42, s-driver-silent, s-pool-empty, s-pi-silent (Pi retired).
 - **OWNER WORDS (2026-11-02, verbatim):** "All I really care about is us making meaningful progress on this project, which has stalled for way too long as I continue to spend money on AI to drive it."
