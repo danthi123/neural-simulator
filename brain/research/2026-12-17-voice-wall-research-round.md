@@ -305,3 +305,23 @@ SKEPTIC VERDICT: #1 is not a refuted lever, but it is closer to class E and the 
   - The extra intrusions come from the DRAFT: on open turns the slept draft already blurts a told fact, and the blend re-amplifies it (s44 "How are you feeling today?" -> "I'm feeling great. I live in Norwich."; s102 "I drive a red Volvo." -> "How about going for a drive in my red Volvo?").
   - So the S4 failure is the parked blurting wall flowing through the draft, not a new error.
 - **Next:** a variant must remove the draft's blurt on open turns without host keying, or be paired with a blurting fix. No promotion of this configuration.
+
+## B*-gated blend Step 0 (12-17, about 07:40; `brain/experiments/results/voice_blend_gated/`; six seeds): STEP-0 PASS
+
+- **Primary GATED lambda 1.0 / g 0.5 passes S1-S4:**
+  - conv 10/19 (SHAM 2);
+  - R 44/90 vs INTACT 33, 0 rows lost; per seed 9/5/8/8/5/9 vs 9/3/2/5/5/9;
+  - open intrusions 12 vs 12;
+  - never/dup false 34 vs 34.
+- g 1.0 also passes (R 42, 2 rows lost).
+- **B* gate:** fires on 39/48 direct R, 28/42 reworded R, 1/42 open, 2/36 never/dup.
+  - It is read-only: 157 reads, 0 stores, 0 recalls, 0 commits, 0 RNG or state changes.
+- This is the brain's own recollection gate deciding where the blend acts, so open turns stay untouched and the blurt amplification is gone.
+- **Caveats:**
+  - Part of the voice gain is bare-name answers ('You'-ok rows 20 -> 10).
+  - This is the fresh-state probe geometry only.
+- **NEXT (mandatory before any flip):**
+  1. Build the live switch mode (`inner_recollection` blend + bstar gate, default OFF).
+  2. Carried weekly read (weekly.py, OFF vs ON).
+  3. life_weekly six seeds with lived days.
+  4. land-result: prereg for the flip, skeptic, reply-level lesion, answer-rate lens.
