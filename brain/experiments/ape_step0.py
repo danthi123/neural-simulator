@@ -353,10 +353,12 @@ class DayTwoReader:
 
     def __call__(self, b, text):
         i = self.i
+        # internal lesson hears (self-completion etc.) are not scheduled turns: skip them
+        if i >= len(self.turns) or self.turns[i]["text"].strip() != text.strip():
+            self.skipped = getattr(self, "skipped", 0) + 1
+            return
         self.i += 1
         turn = self.turns[i]
-        if turn["text"].strip() != text.strip():
-            raise RuntimeError(f"day-2 turn {i} mismatch: {text!r} vs {turn['text']!r}")
         U._rng_safe(lambda: self._read(b, i, turn))
 
     def _read(self, b, i, turn):
@@ -489,6 +491,9 @@ def run_seed_mode(cortex, seed: int, mode: str, homes: str, pre: str, ref: dict 
     t0 = time.time()
     try:
         def h1(b, text):
+            # internal lesson hears (self-completion etc.) are not scheduled turns: match by text, skip the rest
+            if len(d1) >= len(day1["turns"]) or day1["turns"][len(d1)]["text"].strip() != text.strip():
+                return
             t = day1["turns"][len(d1)]
             d1.append((_clone_state(b.state), text, t["kind"], t["item"]))
         log(f"[ape s{seed}] day 1 ({mode})")

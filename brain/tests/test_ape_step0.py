@@ -322,5 +322,7 @@ def test_day_two_reader_sets_floors_attribution_and_no_side_effects():
         assert a["n"] == 2 and all("Nova" not in r["text"] for r in a["top"])    # permanent episodes never compete
         assert u["attr_is_old"] == (a["winner"]["text"] == "User: I drive a red Volvo.")
         assert a["old_rank"] in (1, 2)
-    with pytest.raises(RuntimeError):
-        A.DayTwoReader(turns, d1, WB.DEV, cat, log=lambda *_: None)(b, "not the first turn")
+    # an internal lesson hear (not a scheduled turn) is skipped and counted, never read
+    r2 = A.DayTwoReader(turns, d1, WB.DEV, cat, log=lambda *_: None)
+    r2(b, "not the first turn")
+    assert r2.i == 0 and r2.skipped == 1 and r2.reads == []
