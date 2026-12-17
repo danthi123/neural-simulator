@@ -8,6 +8,7 @@
 #
 #   bash tools/brain_gpu.sh night  --home DIR [--model 0.1b|0.4b|1.5b|PATH] [--dry-run] [extra brain.night args]
 #   bash tools/brain_gpu.sh weekly [--model ...] [--dry-run] [extra brain.eval.weekly args]
+#   bash tools/brain_gpu.sh life_weekly --seed N [--model ...] [--dry-run] [extra brain.eval.life_weekly args]
 #
 # --dry-run prints the queued line and queues nothing. Env: BRAIN_GPU_MEM_GB (host RAM cap, default 16),
 # BRAIN_GPU_YIELD_H (yield window in hours, default 4); BRAIN_GPU_QUEUE / BRAIN_GPU_LLM override the two tools (tests).
@@ -23,7 +24,8 @@ what="${1:-}"; shift || true
 case "$what" in
   night) module=brain.night ;;
   weekly) module=brain.eval.weekly ;;
-  *) echo "usage: brain_gpu.sh night --home DIR [--model M] [--dry-run] | weekly [--model M] [--dry-run]" >&2; exit 2 ;;
+  life_weekly) module=brain.eval.life_weekly ;;
+  *) echo "usage: brain_gpu.sh night --home DIR [--model M] [--dry-run] | weekly [--model M] [--dry-run] | life_weekly --seed N [--model M] [--dry-run]" >&2; exit 2 ;;
 esac
 dry=0; args=()
 for x in "$@"; do
