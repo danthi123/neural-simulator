@@ -779,6 +779,11 @@ class Brain:
         self.monitor_log: list[int] = []   # per turn: drafts withheld
         self._recent_replies: list[str] = []
         self._inquiry_ep = None   # the inquiry lesson: kept OUTSIDE the hippocampus list (only the novelty gate reaches it)
+        # CRM Step 0 (brain/research/2026-12-16-crm-step0-prereg.md): the self-belief lesson lived with
+        # live_self_belief(outside=True) (kept OUTSIDE the hippocampus list; only the gate link reaches it; not saved), and
+        # know_rule "B"'s per-turn B* read (text, skip, j, rho, fire), cleared at the end of hear(). Both None by default.
+        self._self_belief_ep = None
+        self._bstar_turn = None
         # Near-miss guard (switch, default OFF = 0; brain/near_miss.py, brain/research/2026-11-14-near-miss-guard-1.5b.md):
         # before each night the pretrained cortex poses near_miss questions per episode about something it was not
         # told, and sleep holds its answers to them by a second KL term. near_miss_exclude: test hygiene only (a probe
@@ -802,6 +807,8 @@ class Brain:
             # Which read-out decides "known" (abstention v2, brain/experiments/abstain_v2.py): "fok" = v1 (hippocampal
             # familiarity, or the cortical cue response with the hippocampus off); "F" = familiarity only, "R" =
             # recollection only, "FR" = both must pass (bars know_bar["fam"], know_bar["rec"]). rec_variant: "max"/"mean".
+            # "B" (CRM Step 0, brain/research/2026-12-16-crm-step0-prereg.md) = B*'s fire on a question (Brain._knows_bstar;
+            # needs recollection_boundary "plain"); never read unless set.
             self.know_rule = "fok"
             self.rec_variant = "max"
             self.recollect_tokens = 12
@@ -952,6 +959,7 @@ class Brain:
         text = text.strip()
         info = {"recalled": None, "similarity": None, "stored": False}
         known = True
+        self._bstar_turn = None   # know_rule "B": a B* read is cached for THIS turn only
         if self.abstain and not _is_telling(text):
             known, sig = self.knows(text)
             info.update(sig, known=known)
@@ -961,6 +969,7 @@ class Brain:
             reply, info, ep, carried = self._selfmon_turn(text, info)
         else:
             reply, ep, carried = self._speak_turn(text, info, known, self.recollection_boundary if routed else None)
+        self._bstar_turn = None
         if carried is not None:   # back to the carried conversation: the exchange is read in with the slept synapses on
             self.state = self.commit_exchange(text, reply, carried[0])
             self._recent_replies = carried[1] + [reply]
@@ -1235,7 +1244,12 @@ class Brain:
                 info["recollection"] = "native (owner)"
                 return ep, sim, False
             skip = tuple(sorted(set(skip) | {i for i, e in enumerate(h.episodes) if e.permanent}))
-        j, rho, fire = recollection.bstar(h, self.cortex, self.raw_cortex, self.base, text, self.recollection_bar, skip)
+        cached = self._bstar_turn if self.know_rule == "B" else None
+        if cached is not None:   # CRM Step 0: the gate's B* read of this turn IS the fetch (one B* call per turn)
+            assert cached[0] == text and cached[1] == tuple(skip), "know_rule 'B': the cached B* read is of another turn"
+            j, rho, fire = cached[2:]
+        else:
+            j, rho, fire = recollection.bstar(h, self.cortex, self.raw_cortex, self.base, text, self.recollection_bar, skip)
         self.recollection_log.append({"q": text, "path": "bstar", "winner": j, "rho": round(rho, 4), "fire": fire,
                                       **({"owner": round(o, 4)} if mode == "owner" else {})})
         info["recollection"] = {"rho": round(rho, 4), "fire": fire}
@@ -1309,7 +1323,9 @@ class Brain:
         return sp
 
     def knows(self, text: str):
-        """The gate's decision for a request turn: (known, read-outs) under know_rule."""
+        """The gate's decision for a request turn: (known, read-outs) under know_rule. "B": _knows_bstar."""
+        if self.know_rule == "B":
+            return self._knows_bstar(text)
         if self.know_rule == "fok":
             fok, src = self.feeling_of_knowing(text)
             return fok >= self.know_bar[src], {"fok": round(fok, 4), "fok_source": src}
@@ -1320,11 +1336,36 @@ class Brain:
             sig["rec"] = self.recollection(text)[self.rec_variant]
         return all(sig[k] >= self.know_bar[k] for k in sig), {k: round(v, 4) for k, v in sig.items()}
 
+    def _knows_bstar(self, text: str):
+        """know_rule "B" (CRM Step 0, brain/research/2026-12-16-crm-step0-prereg.md section 2.1; declared scaffold: the
+        host maps B*'s fire to the gate's "known"). A turn not ending in "?" is known with no B* read. A question:
+        recollection.bstar with the recollection boundary's size bar and _speak_turn's skip (permanent episodes under
+        recall_skip_permanent, else none); known = fire. The read is cached for this turn (self._bstar_turn), so a fired
+        turn's _recollect fetches the same episode with no second B* call. Hippocampus disabled or empty: not known, no
+        read. Needs recollection_boundary "plain" (None has no bar: ValueError)."""
+        if self.recollection_boundary is None:
+            raise ValueError("know_rule 'B' needs a recollection boundary (the B* bar): recollection_boundary is None")
+        if self.recollection_boundary != "plain":
+            raise ValueError(f"know_rule 'B' is defined with recollection_boundary='plain' only, "
+                             f"not {self.recollection_boundary!r}")
+        if not text.endswith("?"):
+            return True, {"bstar": "not a question"}
+        h = self.hippocampus
+        if not h.enabled or not h.episodes:
+            return False, {"bstar": "no hippocampus"}
+        from brain import recollection
+        skip = tuple(i for i, e in enumerate(h.episodes) if e.permanent) if self.recall_skip_permanent else ()
+        j, rho, fire = recollection.bstar(h, self.cortex, self.raw_cortex, self.base, text, self.recollection_bar, skip)
+        self._bstar_turn = (text, skip, j, rho, fire)
+        return bool(fire), {"rho": rho, "bstar_fire": bool(fire), "bstar_winner": j}
+
     def _belief_idx(self):
         i = self.meta.get("self_belief_unknown")
         return () if i is None else (i,)
 
     def self_belief(self):
+        if getattr(self, "_self_belief_ep", None) is not None:   # live_self_belief(outside=True): outside the list
+            return self._self_belief_ep
         i = self.meta.get("self_belief_unknown")
         return None if i is None or i >= len(self.hippocampus.episodes) else self.hippocampus.episodes[i]
 
@@ -1336,7 +1377,7 @@ class Brain:
         self.meta["self_belief_unknown"] = len(self.hippocampus.episodes) - 1
         return reply, info
 
-    def live_self_belief(self, question: str, guided_reply: str, trace: str = "exchange"):
+    def live_self_belief(self, question: str, guided_reply: str, trace: str = "exchange", outside: bool = False):
         """Confabulation M2 (brain/research/2026-11-03-confabulation-next-methods.md). Declared teacher scaffold
         (SCAFFOLDS.md): the teacher asks one question the brain was never told about; the brain hears it as any question
         (its spontaneous reply is returned, not stored); the teacher then guides the reply once, so the brain's own turn
@@ -1346,10 +1387,18 @@ class Brain:
         trace="self_turn" (M2 v2, results/2026-11-03-confab-m2-v2.md): the episode is still indexed by the whole lived
         exchange (same key), but what it reinstates is only the brain's own turn, read from the birth state with no
         question before it, so the question's topic is not carried back. (Read after the question instead, the own-turn
-        change holds the decay of the question trace: cosine -0.48 with it at 0.1B, an inverted topic carrier.)"""
+        change holds the decay of the question trace: cosine -0.48 with it at 0.1B, an inverted topic carrier.)
+        outside=True (CRM Step 0, brain/research/2026-12-16-crm-step0-prereg.md section 2.4; default False = the code
+        above, unchanged): mirrors live_inquiry. The question is heard with the gate OFF (abstain, know_rule and
+        reinstate_self_belief saved, set to False / "fok" / False for that one hear() and restored after), every stored
+        episode's strength / uses / last_used is put back, and the lesson episode is stored then popped out of the
+        list: it is kept as self._self_belief_ep, which self_belief() returns first, so recall, familiarity, key
+        centring, B* candidates and sleep never see it (meta["self_belief_unknown"] is not set). Not saved."""
         assert trace in ("exchange", "self_turn")
         question = question.strip()
         assert not _is_telling(question), "the lesson must be a question the brain is asked"
+        if outside:
+            return self._live_self_belief_outside(question, guided_reply, trace)
         before = [x.clone() for x in self.state]
         spontaneous, _ = self.hear(question)
         _, self.state = self.cortex.read(f"User: {question}\n\nAssistant: {guided_reply}\n\n", before)
@@ -1359,6 +1408,30 @@ class Brain:
             _, st = self.cortex.read(f"Assistant: {guided_reply}\n\n", self.base)
             ep.delta = [d.half().cpu() if d is not None else None for d in self.cortex.matrix_delta(st, self.base)]
         self.meta["self_belief_unknown"] = len(self.hippocampus.episodes) - 1
+        return spontaneous
+
+    def _live_self_belief_outside(self, question: str, guided_reply: str, trace: str):
+        """live_self_belief(outside=True): see its docstring."""
+        before = [x.clone() for x in self.state]
+        saved = (self.abstain, self.know_rule, self.reinstate_self_belief)
+        self.abstain, self.know_rule, self.reinstate_self_belief = False, "fok", False   # heard with the gate off
+        n_before = len(self.hippocampus.episodes)
+        was = [(e.strength, e.uses, e.last_used) for e in self.hippocampus.episodes]
+        try:
+            spontaneous, _ = self.hear(question)
+        finally:
+            self.abstain, self.know_rule, self.reinstate_self_belief = saved
+        del self.hippocampus.episodes[n_before:]
+        for e, (st_, us, lu) in zip(self.hippocampus.episodes, was):
+            e.strength, e.uses, e.last_used = st_, us, lu
+        _, self.state = self.cortex.read(f"User: {question}\n\nAssistant: {guided_reply}\n\n", before)
+        ep = self.hippocampus.store(self.cortex, self.base, f"{question}\n\nAssistant: {guided_reply}", speaker="User")
+        self.hippocampus.episodes.pop()                  # it lives outside the ordinary list (self_belief())
+        ep.source = "self"
+        if trace == "self_turn":
+            _, st = self.cortex.read(f"Assistant: {guided_reply}\n\n", self.base)
+            ep.delta = [d.half().cpu() if d is not None else None for d in self.cortex.matrix_delta(st, self.base)]
+        self._self_belief_ep = ep
         return spontaneous
 
     def _novelty(self, text: str) -> float:
