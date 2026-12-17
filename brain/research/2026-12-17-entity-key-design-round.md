@@ -165,3 +165,16 @@ The 6 GPU-min of reads come first and most likely decide it.
   - CKG (3b1113942): a per-episode residual key with a threshold. WRB routes per token from the time-mix readout.
   - AEW and geo (cccde5a14): this round changes the key's source.
   - Rank 64 (139acb45c): WRB-TOK repeats that control at equal capacity.
+
+## 10. Result: Stage A STOP-A (2026-12-17 night; `brain/experiments/results/wrb_s0/wrb_s0_a.md`; harness 9b164972c; 1.5B, W 3090)
+- l_c* = 4 (chosen on s42). s43 fails A2, A3 and A4:
+  - C1 (time-mix readout): OWN 0.575, CAP 0.525, WIN 0.375, FALSE 0.77
+  - label null: WIN 0.375 against a 95th percentile of 0.45, so it fails
+- s42 is better but still fails A3. C1: OWN 0.675, CAP 0.525, WIN 0.51, FALSE 0.5.
+- C1 barely beats the null key C0 (k_in). Centred sibling cos for C1 is 0.85-0.97 at every grid layer.
+- **Verdict on WRB:** the cortex's own time-mix readout at the value token does not carry the entity in a frame-stable form. The same holds for a fixed random read of the WKV state (C2). Stage B did not run (gated).
+- **Report-only C3 (k_in at the ENTITY token itself), layer 4:**
+  - s42: OWN 0.725, CAP 0.10, WIN 0.87, FALSE 0.04. This passes every A rule.
+  - s43: OWN 0.675, CAP 0.375, WIN 0.70, FALSE 0.0. A2 and A3 just miss.
+  - The entity is distinct where it is spoken and is lost by the value token: the frame's receptance reads the state back as frame.
+- Lever count on the interference wall: 4 (replay priority, capacity, AEW, WRB), all stopped. The locus has moved, as section 4 named: the next method writes or keys the fact at the ENTITY token, the "ROME locus" of fact storage, in a brain-native form, not at the value token.
