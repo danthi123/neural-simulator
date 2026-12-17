@@ -257,3 +257,6 @@ IMPLICATIONS FOR A METHOD.
 - Reading: new-favouring replay moves the city update on both seeds without any detector (Inverness 2/2 rows). The cost is frame-wide capture by the newest names: the similar-fact interference wall.
 - Design round on that wall: `2026-12-17-interference-design-round.md`. All 4 designs refuted. The pick (AEW, staged) is held until the cheaper capacity test reads.
   - The capacity test is `adapter_rank` 64 vs 8, life_weekly s42/s43 with loss priority, plus s43 plain. It is the untested rank-8 question the record names.
+- **Rank-64 capacity test, run 1: VOID (operating point).** With rank 64 at the rank-8 lr (5e-4), every arm collapses to one stock reply: "My name is Nova." (plain, s43) or "Of course, you're Dan, my friend." / "I'm Nova, a young digital brain." (loss, s42/s43). R goes to 0 on every arm.
+  - The adapter has no 1/rank scale (`plastic_cortex.py`: delta = (x A) B, B from zero, Adam), so the step grows with rank. Both arms were saturated, so this says nothing about capacity.
+  - Re-run with lr matched to rank: 5e-4 x 8/64 = 6.25e-5 (loss, s42/s43) and 5e-4 x sqrt(8/64) = 1.77e-4 (loss, s43).
