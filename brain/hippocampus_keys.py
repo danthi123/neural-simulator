@@ -157,13 +157,14 @@ class KeyedHippocampus(Hippocampus):
         return _delta_layers(self.key_name, cortex.n_layers)
 
     def store(self, cortex, base, text: str, speaker: str = "User", salience: float = 1.0, permanent: bool = False,
-              key_text: str | None = None, contrast: float = 0.0, completion_of: str | None = None):
+              key_text: str | None = None, contrast: float = 0.0, completion_of: str | None = None,
+              supersede: tuple | None = None):
         if key_text is not None and self.key_name != "S0":
             raise ValueError(f"key_text is only supported with the S0 key, not {self.key_name!r}")
         if (contrast or completion_of is not None) and self.key_name != "S0" and self._layers(cortex) is None:
             raise ValueError(f"contrast/completion need S0 or a key read from stored deltas, not {self.key_name!r}")
         ep = super().store(cortex, base, text, speaker, salience, permanent, key_text=key_text, contrast=contrast,
-                           completion_of=completion_of)
+                           completion_of=completion_of, **({} if supersede is None else {"supersede": supersede}))
         if self.key_name == "S0":
             return ep
         if self._layers(cortex) is not None:
@@ -191,24 +192,35 @@ class KeyedHippocampus(Hippocampus):
             act = read_activity(self.plastic, base, f"{speaker}: {cue_text}\n\n")
             return centred_cos([torch.stack([e.key for e in self.episodes])], [self._key(act)[None]])[0]
         _, st = cortex.read(f"{speaker}: {cue_text}\n\n", base)
-        n = len(self.episodes)
-        qk, muk = torch.zeros(n), torch.zeros(n)
-        qmu = mumu = 0.0
-        for l in layers:  # one layer of stored deltas in fp32 at a time
-            i = 3 * l + 1
-            q = F.normalize((st[i] - base[i]).flatten().float(), dim=0).cpu()   # stored deltas live on CPU
-            K = F.normalize(torch.stack([(getattr(e, "route_delta", None) or e.delta)[i].flatten()
-                                         for e in self.episodes]).float(), dim=1)
-            mu = K.mean(0) if n > 1 else torch.zeros_like(q)
-            qk += K @ q
-            muk += K @ mu
-            qmu += float(q @ mu)
-            mumu += float(mu @ mu)
-        B = len(layers)  # every block is unit norm, so |k|^2 = |q|^2 = B
-        num = qk - qmu - muk + mumu
-        qn = max(B - 2 * qmu + mumu, 1e-12) ** 0.5
-        kn = (B - 2 * muk + mumu).clamp_min(1e-12).sqrt()
-        return num / qn / kn
+        return delta_cosines([None if i % 3 != 1 else st[i] - base[i] for i in range(len(base))],
+                             self.episodes, layers)
+
+
+@torch.no_grad()
+def delta_cosines(q_delta, episodes, layers):
+    """The matrix-memory key's similarity (S_all for layers = all layers): centred cosine of a query change `q_delta`
+    (a per-slot list like Cortex.matrix_delta: the matrix-memory change at slot 3l+1) against every episode's stored
+    change (its plain routing copy when it has one), each layer L2-normalised and weighted equally, centred on the mean
+    stored key. One value per episode. KeyedHippocampus.similarities reads the cue into q_delta and calls this; the
+    supersede write (Hippocampus.store) passes the new episode's own stored change."""
+    n = len(episodes)
+    qk, muk = torch.zeros(n), torch.zeros(n)
+    qmu = mumu = 0.0
+    for l in layers:  # one layer of stored deltas in fp32 at a time
+        i = 3 * l + 1
+        q = F.normalize(q_delta[i].flatten().float(), dim=0).cpu()   # stored deltas live on CPU
+        K = F.normalize(torch.stack([(getattr(e, "route_delta", None) or e.delta)[i].flatten()
+                                     for e in episodes]).float(), dim=1)
+        mu = K.mean(0) if n > 1 else torch.zeros_like(q)
+        qk += K @ q
+        muk += K @ mu
+        qmu += float(q @ mu)
+        mumu += float(mu @ mu)
+    B = len(layers)  # every block is unit norm, so |k|^2 = |q|^2 = B
+    num = qk - qmu - muk + mumu
+    qn = max(B - 2 * qmu + mumu, 1e-12) ** 0.5
+    kn = (B - 2 * muk + mumu).clamp_min(1e-12).sqrt()
+    return num / qn / kn
 
 
 def episode_bytes(ep) -> int:

@@ -56,10 +56,11 @@ class Hippocampus:
         self.enabled = True
         self.last_fetch = None         # gated / frozen recall only: the last competition's record (dict), else None
         self.last_gate = None          # surprise-gated store only: the last write's gate record (dict), else None
+        self.last_supersede = None     # supersede store only: the last write's supersession record (dict), else None
 
     def store(self, cortex, base, text: str, speaker: str = "User", salience: float = 1.0, permanent: bool = False,
               key_text: str | None = None, contrast: float = 0.0, contrast_speaker: str = "Assistant",
-              completion_of: str | None = None, surprise_gate: tuple | None = None):
+              completion_of: str | None = None, surprise_gate: tuple | None = None, supersede: tuple | None = None):
         """key_text (default None = text): what the pattern-completion key is read from. The reinstated content (delta)
         is always read from text; a lived episode is indexed by what was heard and holds the whole exchange.
         contrast (default 0 = off): the stored content becomes d + contrast * (d - d_self), d_self = the change from
@@ -71,7 +72,15 @@ class Hippocampus:
         added after the cue, since the live input already holds the cue (results/2026-11-15-own-name-day1-probe-1.5b.md:
         the full self episode replays its own question at higher gain). Key and routing read the full change.
         surprise_gate (default None = off, the code below verbatim): ("pow", p) or ("top", q); the stored change (and
-        the key read from it) is the surprise-gated write of surprise_gated_delta (EXPLORE explore_surprise_gate_01b)."""
+        the key read from it) is the surprise-gated write of surprise_gated_delta (EXPLORE explore_surprise_gate_01b).
+        supersede (default None = off, the code below verbatim): (sim_bar, demote), mismatch-triggered supersession at
+        write (L1, brain/research/2026-12-17-reset-explore-week1-plan.md; declared scaffold, SCAFFOLDS.md). Before the
+        new episode is appended, its stored all-layer change is compared with every stored episode by the S_all
+        similarity (hippocampus_keys.delta_cosines, the routing key's own centred cosine; no new definition). Every
+        stored episode that is not permanent, not silent and not the brain's own words (source "self") with cosine
+        >= sim_bar is superseded: silent=True (the night's replay skips it) and strength *= demote (recall favours the
+        new telling). The new episode records them in ep.supersedes ([{"idx", "cos", "text"}]); the write's record is
+        in last_supersede. A permanent new episode supersedes nothing."""
         _, st = cortex.read(f"{speaker}: {text}\n\n", base)
         delta = cortex.matrix_delta(st, base)
         if surprise_gate is not None:
@@ -101,8 +110,35 @@ class Hippocampus:
                      key=key, strength=salience, permanent=permanent)
         if plain is not None:
             ep.route_delta = plain   # routing (S_all) reads the plain change; reinstatement uses the contrasted one
+        if supersede is not None:
+            self._supersede(ep, supersede)
         self.episodes.append(ep)
         return ep
+
+    def _supersede(self, ep: Episode, supersede):
+        """L1 supersession (see store): mark the stored episodes the new telling `ep` supersedes. Host constants
+        sim_bar and demote (SCAFFOLDS.md); the comparison is the brain's own all-layer change, read at encoding."""
+        bar, demote = float(supersede[0]), float(supersede[1])
+        rec = {"text": ep.text[:120], "bar": bar, "demote": demote, "n_candidates": 0, "max_cos": None,
+               "max_idx": None, "superseded": []}
+        cand = [] if ep.permanent else [j for j, e in enumerate(self.episodes)
+                                        if not e.permanent and not e.silent and e.source != "self"]
+        if cand:
+            from brain.hippocampus_keys import delta_cosines   # lazy: hippocampus_keys imports this module
+            q = getattr(ep, "route_delta", None) or ep.delta
+            layers = [i // 3 for i, d in enumerate(q) if i % 3 == 1 and d is not None]
+            sims = delta_cosines(q, self.episodes, layers)
+            jmax = max(cand, key=lambda j: float(sims[j]))
+            rec.update(n_candidates=len(cand), max_cos=round(float(sims[jmax]), 6), max_idx=jmax)
+            for j in cand:
+                c = float(sims[j])
+                if c >= bar:
+                    old = self.episodes[j]
+                    old.silent = True
+                    old.strength *= demote
+                    rec["superseded"].append({"idx": j, "cos": round(c, 6), "text": old.text[:120]})
+        ep.supersedes = list(rec["superseded"])
+        self.last_supersede = rec
 
     def effective_strength(self, ep: Episode, now: float | None = None) -> float:
         if ep.permanent:

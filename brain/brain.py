@@ -33,6 +33,18 @@ BIRTH = "System: A friendly conversation between a young digital brain and a per
 _REQUEST = ("tell me", "can you", "could you", "please", "let's", "what", "how", "why", "who", "where", "when", "do you")
 
 
+def _check_supersede(v):
+    """Brain(supersede=...): None (off) or (sim_bar, demote) with sim_bar in (-1, 1] and demote in [0, 1]."""
+    if v is None:
+        return None
+    if not isinstance(v, (list, tuple)) or len(v) != 2 or isinstance(v, str):
+        raise ValueError(f"supersede must be None or (sim_bar, demote), not {v!r}")
+    bar, demote = float(v[0]), float(v[1])
+    if not (-1.0 < bar <= 1.0 and 0.0 <= demote <= 1.0):
+        raise ValueError(f"supersede: sim_bar in (-1, 1] and demote in [0, 1], not {v!r}")
+    return (bar, demote)
+
+
 def _is_telling(text: str) -> bool:
     t = text.strip().lower()
     return not t.endswith("?") and not t.startswith(_REQUEST)
@@ -305,7 +317,7 @@ class Brain:
                  sleep_route: str | None = None, deposit_rank: int = DEPOSIT_RANK,
                  expression_mode: str | None = None, expression_shuf_from=None,
                  sleep_basin_homeostasis: str | None = None, expression_window: str = "turn",
-                 slept_gate: str | None = None):
+                 slept_gate: str | None = None, supersede=None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -572,9 +584,21 @@ class Brain:
         last_slept_gate_record and <home>/slept_gate_night<N>.json. May be switched on in a home that already slept (the
         gate starts at the next night); once a gated night is saved, changing it or turning it off is refused. Not with
         synapse_blocks, sleep_route, expression_mode, reply_hold, near_miss, sleep_rehearse, sleep_hold, uncoupled,
-        sleep_frame_bind, replay_release, sleep_downscale or sleep_basin_homeostasis."""
+        sleep_frame_bind, replay_release, sleep_downscale or sleep_basin_homeostasis.
+        supersede: (switch, default OFF = None: hear() calls Hippocampus.store exactly as before; meta.json and
+        episodes.json carry no new key) L1 mismatch-triggered supersession at encoding (declared scaffold, SCAFFOLDS.md;
+        brain/research/2026-12-17-reset-explore-week1-plan.md L1). (sim_bar, demote): when a heard telling is stored, its
+        all-layer matrix change is compared with every stored episode (the S_all similarity,
+        hippocampus_keys.delta_cosines); each non-permanent, non-silent, non-self episode at cosine >= sim_bar is made
+        silent (the night's replay skips it) and its strength multiplied by demote. Only the lived telling store in
+        hear() passes it (never the self, inquiry, guided or store_answers writes). The write's record is
+        info["supersede"] and appended to supersede_log; the new episode keeps ep.supersedes (in episodes.json when
+        non-empty). Saved in meta.json when set, so a reopened home keeps it (a given value wins over the saved one).
+        EXPLORE only: --brain-kw '{"supersede": [BAR, 0.25]}'."""
         self.home = home
         self.expression_mode = expression_mode
+        self.supersede = self._supersede_arg = _check_supersede(supersede)
+        self.supersede_log = []   # one record per lived telling store while supersede is on
         if expression_window not in ("turn", "reply"):
             raise ValueError(f"expression_window must be 'turn' or 'reply', not {expression_window!r}")
         if expression_window == "reply" and expression_mode is None:
@@ -980,8 +1004,12 @@ class Brain:
             lived = self.episode_format in ("lived", "lived_key") and reply.strip()
             self.hippocampus.store(self.cortex, self.base, f"{text}\n\nAssistant: {reply.strip()}" if lived else text,
                                    speaker="User", key_text=text if lived and self.episode_format == "lived_key" else None,
-                                   contrast=self.speaker_contrast)
+                                   contrast=self.speaker_contrast,
+                                   **({} if self.supersede is None else {"supersede": self.supersede}))
             info["stored"] = True
+            if self.supersede is not None:   # L1 engagement record (switch on only)
+                info["supersede"] = self.hippocampus.last_supersede
+                self.supersede_log.append(self.hippocampus.last_supersede)
         elif self.store_answers and self.hippocampus.enabled and ep is not None and not ep.permanent \
                 and reply.strip() and not _is_copy(reply, [ep.text, text]):
             self.hippocampus.store(self.cortex, self.base, f"{text}\n\nAssistant: {reply.strip()}", speaker="User")
@@ -2420,6 +2448,8 @@ class Brain:
             index.append({"file": f, **{k: getattr(e, k) for k in self._SCALARS}})
             if e.silent:   # written only when True, so a home with no silent episode is byte-identical to before
                 index[-1]["silent"] = True
+            if getattr(e, "supersedes", None):   # L1: written only when the episode superseded something
+                index[-1]["supersedes"] = e.supersedes
         self._write_json(EPISODE_INDEX, index)
         if self._inquiry_ep is not None and (getattr(self, "_inquiry_dirty", False)
                                              or not os.path.exists(os.path.join(self.home, INQUIRY_FILE))):
@@ -2471,6 +2501,10 @@ class Brain:
             meta["slept_gate"] = self.slept_gate
         else:
             meta.pop("slept_gate", None)
+        if self.supersede is not None:   # L1: the value only when set (an OFF home is written without the key)
+            meta["supersede"] = list(self.supersede)
+        else:
+            meta.pop("supersede", None)
         self._write_json("meta.json", meta)
         if self.slept_gate is not None:   # ACS-2 day buffer (heard text only); never written with the switch off
             self._write_json(LIVED_FILE, list(self._lived_turns))
@@ -2514,6 +2548,8 @@ class Brain:
                     e.route_delta = blob["route_delta"]
                 if row.get("silent"):
                     e.silent = True
+                if row.get("supersedes"):
+                    e.supersedes = row["supersedes"]
                 e._file, e._saved_key = row["file"], e.key
                 eps.append(e)
             return eps
@@ -2622,6 +2658,8 @@ class Brain:
                                              or self.replay_release is not None or self._replay_priority is not None):
             raise ValueError("reply_hold is a separate condition: not with sleep_rehearse, near_miss, sleep_hold, "
                              "uncoupled, sleep_frame_bind, replay_release or replay_priority")
+        sp = meta.pop("supersede", None)   # L1: a given value wins, else the saved one
+        self.supersede = self._supersede_arg if self._supersede_arg is not None else _check_supersede(sp)
         sgm = meta.pop("slept_gate", None)   # ACS-2
         if sgm is not None and sgm not in SLEPT_GATE_MODES:
             raise ValueError(f"slept_gate in {self.home}/meta.json must be one of {SLEPT_GATE_MODES}, not {sgm!r}")

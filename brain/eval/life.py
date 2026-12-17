@@ -502,6 +502,8 @@ def live_day(home: str, cortex, day: dict, ledger: dict, sim: SimClock, seed: in
             row["inquiry"] = True
         if "fetch" in info:     # only with the M-use gate on
             row["fetch"] = info["fetch"]
+        if "supersede" in info:     # only with Brain(supersede=...) on: the L1 write record (engagement evidence)
+            row["supersede"] = info["supersede"]
         rows.append(row)
     b.save()
     live_s = round(time.time() - t0, 1)
