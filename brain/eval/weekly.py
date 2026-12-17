@@ -5,6 +5,8 @@ python -m brain.eval.weekly [--out brain/eval/transcripts/<date>.md] [--device c
     (on the GPU: bash tools/brain_gpu.sh weekly --model 1.5b --shared-sleep)
 With --reply-hold, every night's Brain.last_reply_hold_record is written to <out>.reply_hold.json (a list, one entry per
 night, with the arm); with the switch off no such file is written and the transcript is unchanged.
+With --inner-recollection G (or a JSON object), every Brain of the run has Brain(inner_recollection=...) on; each turn's
+line also shows the silent draft, and <out>.ir.json keeps the per-turn records (switch off: neither).
 """
 from __future__ import annotations
 
@@ -67,6 +69,10 @@ def _session(b: Brain, turns: list, lines: list, tag: str | None = None):
         if "erm" in info:
             g = info["erm"]["g"]
             rec += f" _[g {g:.3f}]_" if g is not None else " _[g -]_"
+        if "inner_recollection" in info:   # --inner-recollection only: the silent pass-1 draft (switch off: unchanged)
+            ir = info["inner_recollection"]
+            IR.setdefault(tag, []).append({"you": t, "reply": reply, **ir})
+            rec += f" _[draft: {ir['draft']}; g {ir['gain']}{'' if ir['applied'] else ', not applied'}]_"
         lines.append(f"- **you:** {t}\n  **brain:** {reply}{mark}{rec}")
     b.save()
 
@@ -75,6 +81,7 @@ SEED = {}  # --seed N -> {"sleep_seed": N}: the night's replay order (and torch/
 NIGHTS: list = []   # --reply-hold: one entry per night slept in this run (Brain.last_reply_hold_record + the arm); else empty
 ERM: dict = {}      # --expression-mode: conversation tag -> per-turn info["erm"] records; written to <out>.erm.json
 SHUF: dict = {}     # --expression-shuf-from: conversation tag -> the erm_r gains (an earlier run's <out>.erm.json)
+IR: dict = {}       # --inner-recollection: conversation tag -> per-turn info["inner_recollection"]; <out>.ir.json
 
 
 def _kw(tag: str) -> dict:
@@ -176,11 +183,25 @@ def main(argv=None, cortex: Cortex | None = None):
     ap.add_argument("--expression-shuf-from", default=None,
                     help="with --expression-mode shuf: an earlier erm_r run's <out>.erm.json (per conversation, the "
                          "gains that shuf permutes)")
+    ap.add_argument("--inner-recollection", default=None,
+                    help="switch (default OFF): Brain(inner_recollection=...), a gain (e.g. 1.0) or a JSON object "
+                         "'{\"gain\": 1.0, \"speaker\": \"fresh\"}'; every Brain of the run (both arms, the carried "
+                         "conversation). The transcript shows each turn's draft and <out>.ir.json keeps the records. "
+                         "Unset = byte-identical")
     a = ap.parse_args(argv)
     SEED.clear()
     NIGHTS.clear()
     ERM.clear()
     SHUF.clear()
+    IR.clear()
+    if a.inner_recollection is not None:
+        from brain.brain import _check_inner_recollection
+        try:
+            SEED["inner_recollection"] = _check_inner_recollection(json.loads(a.inner_recollection))
+        except (ValueError, json.JSONDecodeError) as e:
+            ap.error(f"--inner-recollection: {e}")
+        if SEED["inner_recollection"] is None:
+            ap.error("--inner-recollection: give a gain or an object; leave the flag out for the OFF run")
     if a.expression_mode is not None:
         SEED["expression_mode"] = a.expression_mode
         if a.expression_mode == "shuf":
@@ -216,6 +237,7 @@ def main(argv=None, cortex: Cortex | None = None):
         SEED["inquiry"] = {"auto": "auto", "none": None}.get(a.inquiry.lower()) if a.inquiry.lower() in ("auto", "none") \
             else float(a.inquiry)
     key_note = f"; key {a.key} ({a.key_bar or 'default'} bar)" if a.key else ""
+    ir_note = "" if a.inner_recollection is None else f"; inner recollection {SEED['inner_recollection']}"
     sc_on = inspect.signature(Brain.__init__).parameters["self_completion"].default if a.self_completion is None else a.self_completion
     cortex = cortex or Cortex(model_path=resolve_model(a.model), device=a.device)
     lines = [f"# Weekly conversation test, {datetime.date.today()}"]
@@ -231,7 +253,8 @@ def main(argv=None, cortex: Cortex | None = None):
                      f"{'; self episodes store their completion' if sc_on else ''}{'; self episodes keyed by their question' if a.self_key == 'question' else ''}{key_note}"
                      f"{'' if a.reply_hold is None else f'; reply hold {a.reply_hold}'}"
                      f"{'' if a.night_seed is None else f'; night seed {a.night_seed}'}"
-                     f"{'' if a.expression_mode is None else f'; expression mode {a.expression_mode}'}_")
+                     f"{'' if a.expression_mode is None else f'; expression mode {a.expression_mode}'}"
+                     f"{ir_note}_")
     homes = {k: os.path.join(a.homes, f"_weekly_{k}") for k in ("intact", "lesion", "sleep_lesion")}
     for h in homes.values():
         shutil.rmtree(h, ignore_errors=True)
@@ -248,6 +271,9 @@ def main(argv=None, cortex: Cortex | None = None):
     if ERM:
         with open(a.out + ".erm.json", "w") as fh:
             json.dump(ERM, fh, indent=1)
+    if IR:   # --inner-recollection only: per conversation, every turn's draft, gain, applied and reply
+        with open(a.out + ".ir.json", "w") as fh:
+            json.dump(IR, fh, indent=1)
     hits = {k: sum(1 for l in lines if "✅" in l) for k in ("all",)}
     print("\n".join(lines))
     print(f"\nwrote {a.out}; ✅ total {hits['all']}")

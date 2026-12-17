@@ -465,6 +465,8 @@ def probe_arm(trunk: str, cortex, arm: str, qs: list, ctx: dict, sim, seed: int,
             row["pos"] = pos
             if "fetch" in info:
                 row["fetch"] = info["fetch"]
+            if "inner_recollection" in info:   # only with Brain(inner_recollection=...) on: the draft, gain, applied
+                row["inner_recollection"] = info["inner_recollection"]
             rows.append(row)
         return {"arm": arm, "lesions": {"hippocampus_off": h_off, "adapters_off": c_off}, "freeze_use": True,
                 "rows": rows, "summary": summarize(rows), "seconds": round(time.time() - t0, 1), "store": n0,
@@ -577,6 +579,9 @@ def _tags(r: dict) -> str:
 def _row_md(r: dict) -> str:
     rec = f" _(recalled: {r['recalled']})_" if r.get("recalled") else ""
     tag = f"[{r['kind']}{'/' + r['wall'] if r.get('wall') else ''}] " if "pos" in r else ""
+    if r.get("inner_recollection"):   # switch on only: the silent draft pass 2 spoke from (switch off: line unchanged)
+        ir = r["inner_recollection"]
+        rec += f" _[draft: {ir['draft']}; g {ir['gain']}{'' if ir['applied'] else ', not applied'}]_"
     return f"- {tag}**you:** {r['you']}\n  **brain:** {r['brain']}{_tags(r)}{rec}"
 
 

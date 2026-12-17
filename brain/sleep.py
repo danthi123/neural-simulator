@@ -395,7 +395,7 @@ def _grad_norm(params) -> float | None:
 def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weight=1.0, seed=0, log=None, guard=(),
           guard_weight=None, trace=None, uncoupled=None, uncoupled_weight=1.0, uncoupled_out=None, uncoupled_foreign=None,
           hold=None, hold_out=None, frame_bind=None, frame_bind_weight=1.0, frame_bind_out=None, reply_hold=None,
-          reply_hold_out=None, gain_lr=None, slept_gate=None, gate_lr=None, slept_gate_out=None):
+          reply_hold_out=None, gain_lr=None, slept_gate=None, gate_lr=None, slept_gate_out=None, extra_loss=None):
     """episodes: list of (text, strength). generic: ordinary conversation texts. guard (default empty = off): extra
     texts held to the pretrained cortex by a SECOND KL term each step (the near-miss guard, brain/near_miss.py), weight
     guard_weight (None = kl_weight). With no guard the loop is unchanged. A guard item may be a (prefix, reply) pair:
@@ -465,6 +465,10 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
     norms (W, q) at step 0 and the last step, read after backward and before the optimiser step. slept_gate_out
     receives the per-step guard KL, the guard-pair count, the reads, the grad norms and FRAME's override counts. Not
     combinable with reply_hold, uncoupled, frame_bind, hold or trainable block gains.
+    extra_loss (default None = off, the loop byte-identical): a HARNESS DIAGNOSTIC hook, never set by Brain itself
+    (brain/experiments/update_oracle_night.py, ORACLE arms with host-chosen targets: never a mechanism or a default).
+    A callable (plastic, base_state, step) -> a scalar tensor or None, added to the step's loss after every other term
+    and before the update. It must draw no RNG (the replay, keep and guard draws are then unchanged).
     Returns the per-step losses."""
     rng = random.Random(seed)
     torch.manual_seed(seed)
@@ -745,6 +749,11 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
             rhold = _reply_hold_step(plastic, base_state, c, rh, rh_D, hrng, step, rh_steps)
             if rhold is not None:
                 loss = loss + kl_weight * rhold
+        if extra_loss is not None:   # harness diagnostic only (ORACLE arms); None = the step unchanged
+            xl = extra_loss(plastic, base_state, step)
+            plastic.enabled = True
+            if xl is not None:
+                loss = loss + xl
         opt.zero_grad()
         loss.backward()
         if slept_gate is not None and sg is not None and step in (0, steps - 1):   # ACS-2: gate grad norms (read only)

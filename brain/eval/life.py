@@ -504,6 +504,8 @@ def live_day(home: str, cortex, day: dict, ledger: dict, sim: SimClock, seed: in
             row["fetch"] = info["fetch"]
         if "supersede" in info:     # only with Brain(supersede=...) on: the L1 write record (engagement evidence)
             row["supersede"] = info["supersede"]
+        if "inner_recollection" in info:     # only with Brain(inner_recollection=...) on: the draft, gain, applied
+            row["inner_recollection"] = info["inner_recollection"]
         rows.append(row)
     b.save()
     live_s = round(time.time() - t0, 1)

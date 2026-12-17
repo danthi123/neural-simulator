@@ -45,6 +45,52 @@ def _check_supersede(v):
     return (bar, demote)
 
 
+IR_TURNS = ("all", "questions")      # Brain(inner_recollection): which heard turns take the two passes
+IR_SPEAKERS = ("carried", "fresh")  # ... and the state pass 2 speaks from (the carried conversation, or the birth state)
+
+
+def _check_inner_recollection(v):
+    """Brain(inner_recollection=...): None / False (off) or {"gain": g, "turns": ..., "speaker": ...}; a bare number is
+    the gain. -> None or the full dict (g finite and >= 0; turns in IR_TURNS, default "all"; speaker in IR_SPEAKERS,
+    default "carried")."""
+    if v is None or v is False:
+        return None
+    if isinstance(v, bool) or isinstance(v, str):
+        raise ValueError(f"inner_recollection must be None, a gain or {{'gain': g}}, not {v!r}")
+    if isinstance(v, (int, float)):
+        v = {"gain": v}
+    if not isinstance(v, dict) or "gain" not in v or set(v) - {"gain", "turns", "speaker"}:
+        raise ValueError(f"inner_recollection must be None, a gain or {{'gain': g[, 'turns': ..., 'speaker': ...]}}, "
+                         f"not {v!r}")
+    if isinstance(v["gain"], bool) or not isinstance(v["gain"], (int, float)):
+        raise ValueError(f"inner_recollection gain must be a number, not {v['gain']!r}")
+    g = float(v["gain"])
+    if not (g >= 0.0 and g != float("inf")):
+        raise ValueError(f"inner_recollection gain must be finite and >= 0, not {v['gain']!r}")
+    turns, speaker = v.get("turns", "all"), v.get("speaker", "carried")
+    if turns not in IR_TURNS:
+        raise ValueError(f"inner_recollection turns must be one of {IR_TURNS}, not {turns!r}")
+    if speaker not in IR_SPEAKERS:
+        raise ValueError(f"inner_recollection speaker must be one of {IR_SPEAKERS}, not {speaker!r}")
+    return {"gain": g, "turns": turns, "speaker": speaker}
+
+
+def _rng_get():
+    """The global RNG states a spoken turn may draw from (Python, numpy, torch CPU, and CUDA once initialised)."""
+    import numpy as np
+    cuda = torch.cuda.get_rng_state_all() if torch.cuda.is_available() and torch.cuda.is_initialized() else None
+    return random.getstate(), np.random.get_state(), torch.get_rng_state(), cuda
+
+
+def _rng_set(s):
+    import numpy as np
+    random.setstate(s[0])
+    np.random.set_state(s[1])
+    torch.set_rng_state(s[2])
+    if s[3] is not None:
+        torch.cuda.set_rng_state_all(s[3])
+
+
 def _is_telling(text: str) -> bool:
     t = text.strip().lower()
     return not t.endswith("?") and not t.startswith(_REQUEST)
@@ -317,7 +363,7 @@ class Brain:
                  sleep_route: str | None = None, deposit_rank: int = DEPOSIT_RANK,
                  expression_mode: str | None = None, expression_shuf_from=None,
                  sleep_basin_homeostasis: str | None = None, expression_window: str = "turn",
-                 slept_gate: str | None = None, supersede=None):
+                 slept_gate: str | None = None, supersede=None, inner_recollection=None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -594,8 +640,35 @@ class Brain:
         hear() passes it (never the self, inquiry, guided or store_answers writes). The write's record is
         info["supersede"] and appended to supersede_log; the new episode keeps ep.supersedes (in episodes.json when
         non-empty). Saved in meta.json when set, so a reopened home keeps it (a given value wins over the saved one).
-        EXPLORE only: --brain-kw '{"supersede": [BAR, 0.25]}'."""
+        EXPLORE only: --brain-kw '{"supersede": [BAR, 0.25]}'.
+        inner_recollection: (switch, default OFF = None: hear() byte-identical; meta.json carries no key) IR, #1 Inner
+        recollection (declared scaffold, SCAFFOLDS.md; brain/research/2026-12-17-voice-wall-research-round.md, Step 0
+        brain/experiments/voice_ir_step0.py: g=1.0 passed S1-S4 alone). {"gain": g} or a bare g; optional "turns":
+        "all" (default, every heard turn) | "questions" (a turn ending "?"); optional "speaker": "carried" (default) |
+        "fresh". On a heard turn: PASS 1 = the turn exactly as with the switch off (native recall, hippocampus as
+        configured, slept synapses as configured, the same RNG) spoken silently: the DRAFT. Nothing of pass 1 is committed:
+        no state advanced, no episode stored, no reply history, the reply-monitor record and carry counts put back, and
+        the global RNG put back to where pass 1 started (so pass 2 draws the numbers a single-pass turn would). The
+        pass-1 fetch keeps its use update (it is this turn's one hippocampal fetch, as with the switch off; none under
+        FREEZE_USE). PASS-2 READ: the frozen cortex (raw_cortex, slept synapses off) reads "<draft>\n\n" (no speaker label;
+        the host never edits the draft) from the birth state; the matrix-state change (Hippocampus.store's read, fp16 on
+        the CPU) is used once, never stored. PASS 2: that change is added at gain g (Cortex.add_delta, the reinstatement
+        path) to the speaking state, and the reply is read and spoken with the slept synapses OFF (the frozen speaker); no
+        second recall. g = 0 = nothing reinstated (the IR-NONE lesion). Speaking state: "carried" = the carried
+        conversation (live chat: the speaker sees the conversation); "fresh" = the birth state with no reply history (a
+        recollection-boundary-like event). In the life_weekly frozen probe the state is reset to birth before every
+        question, so both equal voice_ir_step0's IR-U@g turn row for row (test_inner_recollection). Then, as every
+        turn: the exchange (heard text + spoken reply) is read into the CARRIED state with the slept synapses as
+        configured (on), a telling is stored exactly as today, store_answers sees the pass-1 fetch.
+        info["inner_recollection"] = {draft, gain, applied, delta_norm, speaker, draft_withheld?} per IR turn (info
+        "recalled" / "similarity" / "fetch" are the pass-1 fetch's), also appended to inner_recollection_log.
+        Saved in meta.json when set; a reopened home keeps it unless a value is given (False = explicitly off). Not with
+        abstain, recollection_boundary, owner_recall, expression_mode or arousal_gain (each changes the pass-1 path or
+        reads per-turn state pass 1 would consume). EXPLORE only: --brain-kw '{"inner_recollection": 1.0}'."""
         self.home = home
+        self.inner_recollection = _check_inner_recollection(inner_recollection)
+        self._ir_arg = inner_recollection   # None = what the home stored; False = off even if stored
+        self.inner_recollection_log = []    # one record per IR turn while the switch is on
         self.expression_mode = expression_mode
         self.supersede = self._supersede_arg = _check_supersede(supersede)
         self.supersede_log = []   # one record per lived telling store while supersede is on
@@ -825,6 +898,8 @@ class Brain:
             self._acquire_lock()
         try:
             self.abstain = abstain   # switch (default OFF): below the feeling-of-knowing bar, answer from "not known"
+            if self.inner_recollection is not None:
+                self._check_ir_clash()
             self.inquiry = inquiry   # default "auto" (size bar + birth lesson; on at 1.5B); None = off: novelty bar (nats)
             self.inquiry_birth = False   # "auto": the lesson is lived at birth (set below once the size is known)
             self.know_bar = {"hippocampus": self.KNOW_BAR_HIPPOCAMPUS, "cortex": self.KNOW_BAR_CORTEX}
@@ -840,6 +915,9 @@ class Brain:
             # stored by teach_self_belief) instead of nothing. Default OFF.
             self.reinstate_self_belief = False
             self.sleep_extra = []    # (text, strength) replayed every night beside the episodes; [] = none (method 2)
+            # Harness diagnostic hook (never set by Brain; not saved): a function replay_fn -> replay_fn applied to the
+            # night's sleep call (brain/experiments/update_oracle_night.py ORACLE arms). None = the night unchanged.
+            self.sleep_wrap = None
             self.raw_cortex = cortex or Cortex(model_path=resolve_model(cortex_model), device=device)
             self.cortex_model = getattr(self.raw_cortex, "model_name", None)   # None for a test mock
             self.cortex = LiveCortex(self.raw_cortex)
@@ -991,6 +1069,8 @@ class Brain:
             and bool(self.hippocampus.episodes)
         if routed and self.recollection_boundary == "selfmon":
             reply, info, ep, carried = self._selfmon_turn(text, info)
+        elif self.inner_recollection is not None and (self.inner_recollection["turns"] == "all" or text.endswith("?")):
+            reply, ep, carried = self._ir_turn(text, info)
         else:
             reply, ep, carried = self._speak_turn(text, info, known, self.recollection_boundary if routed else None)
         self._bstar_turn = None
@@ -1077,7 +1157,13 @@ class Brain:
         # exists in the host (a fixed "not known" line read before answering was tried on the fitting set and dropped).
         retrieval = self.cortex.consolidated_on
         erm = self._erm_read(text) if self.expression_mode is not None else None   # full gain, before the switch moves
-        self.cortex.consolidated_on = retrieval and known and not boundary
+        return self._say(text, info, active, retrieval and known and not boundary, erm), ep, carried
+
+    def _say(self, text: str, info: dict, active, on: bool, erm=None) -> str:
+        """Read the heard turn into `active` and speak the reply (reply monitor, habituation, carry counts), with the
+        consolidated synapses set to `on` for this read and reply only. Commits nothing."""
+        retrieval = self.cortex.consolidated_on
+        self.cortex.consolidated_on = on
         try:
             if erm is not None:   # expression mode: this turn's read and reply at gain g (window "reply": the reply only)
                 info["erm"] = erm
@@ -1116,7 +1202,66 @@ class Brain:
             self.cortex.consolidated_on = retrieval
             if erm is not None and self.cortex.plastic is not None:
                 self.cortex.plastic.expr_gain = None
-        return reply, ep, carried
+        return reply
+
+    # ---- inner recollection (switch, default OFF; Brain(inner_recollection)) ----
+    def _check_ir_clash(self):
+        """inner_recollection is one condition: not with a switch that changes the pass-1 path or reads per-turn state."""
+        clash = {"abstain": bool(getattr(self, "abstain", False)),
+                 "recollection_boundary": self.recollection_boundary is not None,
+                 "owner_recall": self.owner_recall is not None, "expression_mode": self.expression_mode is not None,
+                 "arousal_gain": self.arousal_gain is not None,
+                 "know_rule": getattr(self, "know_rule", "fok") != "fok"}
+        if any(clash.values()):
+            raise ValueError(f"inner_recollection is a separate condition: not with {[k for k, v in clash.items() if v]}")
+
+    @torch.no_grad()
+    def _ir_read(self, draft: str) -> list:
+        """The frozen cortex's matrix-state change from reading the unlabelled draft + blank line from the birth state
+        (Hippocampus.store's read, fp16 on the CPU; voice_ir_step0.read_delta). Used once, never stored."""
+        _, st = self.raw_cortex.read(f"{draft}\n\n", self.base)
+        return [None if d is None else d.half().cpu() for d in self.raw_cortex.matrix_delta(st, self.base)]
+
+    def _ir_turn(self, text: str, info: dict):
+        """Brain(inner_recollection) on one heard turn: (reply, pass-1 episode or None, None). See __init__."""
+        import copy
+        self._check_ir_clash()
+        ir = self.inner_recollection
+        g = ir["gain"]
+        rng = _rng_get()
+        keep = {"state": self.state, "recent": self._recent_replies, "monitor": len(self.monitor_log),
+                "occ": copy.deepcopy(self._occ)}
+        # PASS 1: the turn as with the switch off, spoken silently (the draft); nothing below is committed
+        draft, ep, carried = self._speak_turn(text, info, True, None)
+        assert carried is None, "inner_recollection: pass 1 opened a recollection boundary"
+        draft_withheld = info.pop("withheld", None)
+        self.state, self._recent_replies = keep["state"], keep["recent"]
+        del self.monitor_log[keep["monitor"]:]
+        self._occ.clear()
+        self._occ.update(keep["occ"])
+        _rng_set(rng)   # pass 2 draws the numbers a single-pass turn would
+        # PASS-2 READ (frozen cortex, birth state, unlabelled) and PASS 2 (the frozen speaker)
+        delta = self._ir_read(draft) if g > 0 else None
+        fresh = ir["speaker"] == "fresh"
+        src = [x.clone() for x in self.base] if fresh else self.state
+        active = src if delta is None else self.cortex.add_delta(src, delta, g)
+        if fresh:
+            self._recent_replies = []
+        info2 = {}
+        try:
+            reply = self._say(text, info2, active, False)
+        finally:
+            self._recent_replies = keep["recent"]
+        if "withheld" in info2:
+            info["withheld"] = info2["withheld"]
+        rec = {"draft": draft, "gain": g, "applied": delta is not None, "speaker": ir["speaker"],
+               "delta_norm": None if delta is None else
+               round(float(sum(float(d.float().pow(2).sum()) for d in delta if d is not None) ** 0.5), 4)}
+        if draft_withheld is not None:
+            rec["draft_withheld"] = draft_withheld
+        info["inner_recollection"] = rec
+        self.inner_recollection_log.append({"q": text, **rec, "reply": reply})
+        return reply, ep, None
 
     # ---- expression mode (switch, default OFF; brain/erm.py) ----
     def _erm_load(self):
@@ -1703,6 +1848,8 @@ class Brain:
             b_rec = {}
             replay = basin_meter.wrap(replay_into_cortex, basin_meter.prepare(
                 self, basin_meter.night_seed(self.sleep_seed, self.meta.get("sleeps", 0))), b_rec)
+        if self.sleep_wrap is not None:   # harness diagnostic only (ORACLE arms); None = the night unchanged
+            replay = self.sleep_wrap(replay)
         with torch.random.fork_rng(devices=[]):
             losses = replay(plastic, base, u_eps if u_kw else f_eps if f_kw else eps, generic, steps=n_steps,
                                         lr=self.sleep_cfg["lr"], kl_weight=self.sleep_cfg["kl_weight"],
@@ -2505,6 +2652,10 @@ class Brain:
             meta["supersede"] = list(self.supersede)
         else:
             meta.pop("supersede", None)
+        if self.inner_recollection is not None:   # IR: the value only when set (an OFF home is written without the key)
+            meta["inner_recollection"] = dict(self.inner_recollection)
+        else:
+            meta.pop("inner_recollection", None)
         self._write_json("meta.json", meta)
         if self.slept_gate is not None:   # ACS-2 day buffer (heard text only); never written with the switch off
             self._write_json(LIVED_FILE, list(self._lived_turns))
@@ -2660,6 +2811,11 @@ class Brain:
                              "uncoupled, sleep_frame_bind, replay_release or replay_priority")
         sp = meta.pop("supersede", None)   # L1: a given value wins, else the saved one
         self.supersede = self._supersede_arg if self._supersede_arg is not None else _check_supersede(sp)
+        ir = meta.pop("inner_recollection", None)   # IR: a given value (False = off) wins, else the saved one
+        if self._ir_arg is None:
+            self.inner_recollection = _check_inner_recollection(ir)
+        if self.inner_recollection is not None:
+            self._check_ir_clash()
         sgm = meta.pop("slept_gate", None)   # ACS-2
         if sgm is not None and sgm not in SLEPT_GATE_MODES:
             raise ValueError(f"slept_gate in {self.home}/meta.json must be one of {SLEPT_GATE_MODES}, not {sgm!r}")
