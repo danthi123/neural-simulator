@@ -260,3 +260,18 @@ IMPLICATIONS FOR A METHOD.
 - **Rank-64 capacity test, run 1: VOID (operating point).** With rank 64 at the rank-8 lr (5e-4), every arm collapses to one stock reply: "My name is Nova." (plain, s43) or "Of course, you're Dan, my friend." / "I'm Nova, a young digital brain." (loss, s42/s43). R goes to 0 on every arm.
   - The adapter has no 1/rank scale (`plastic_cortex.py`: delta = (x A) B, B from zero, Adam), so the step grows with rank. Both arms were saturated, so this says nothing about capacity.
   - Re-run with lr matched to rank: 5e-4 x 8/64 = 6.25e-5 (loss, s42/s43) and 5e-4 x sqrt(8/64) = 1.77e-4 (loss, s43).
+- **Rank-64 capacity test, lr-matched (12-17 afternoon): KILL by spec §8.** life_weekly, 1.5B, W 3090. R is out of 15 and E is out of 30; the base is the 12-17 baseline.
+
+| arm | s42 R / E | s43 R / E |
+|---|---|---|
+| base (rank 8, lr 5e-4, plain) | 9 / 14 | 3 / 11 |
+| rank 8, loss priority | 6 / 7 | 6 / 14 |
+| rank 8, lr 1.77e-4, loss (lr-only control) | not run | 5 / 13 |
+| rank 64, lr 6.25e-5 (x8/64), loss | 6 / 11 | 6 / 13 |
+| rank 64, lr 1.77e-4 (x sqrt(8/64)), loss | 4 / 11 | **11 / 12** |
+| rank 64, lr 1.77e-4, plain | 7 / 13 | 7 / 11 |
+
+  - The s43 jump to 11 is not the lr: the lr-only control gives 5. It does not survive s42, where the same arm gives 4 (dR -5). Plain replay at rank 64 is also mixed: s42 dR -2, s43 dR +4.
+  - The update stays at 0-2 of 6 on every arm. E_never stays at 3 everywhere, so the pretrained-cortex confabulation is untouched.
+  - Verdict on the METHOD: more adapter capacity at a matched step does not keep similar facts apart. The rank-8 capacity question is answered "no" as far as life_weekly can show.
+  - The interference wall stays open. Next is AEW Step 0 (`brain/experiments/aew_s0.py`, harness b7775896e), whose S0a' also reads capacity mechanistically.
