@@ -33,5 +33,5 @@
   - sim-rag-autoupdate.timer is STOPPED: it fails its gate every run and eats 6-7 GB. Restart it after this branch lands on main (RAG fix 1a6947bbe).
   - gpu_queue: one brain job at a time; LGG DID-0a done 12-17 05:03.
 - **AFTER A W REBOOT:** re-arm `tools/attention_watch.py --loop`.
-  - Ack chronic keys: minipc-idle-pool40/41/42, s-driver-silent, s-pool-empty, s-pi-silent (Pi retired).
+  - Ack chronic keys: minipc-idle-pool40/41/42, s-pool-empty. s-pi-silent and s-driver-silent are silenced until 2100 in sim-rev/watch/attention_state.json (Pi and Hermes driver retired 12-17; delete the keys to re-enable).
 - **OWNER WORDS (2026-11-02, verbatim):** "All I really care about is us making meaningful progress on this project, which has stalled for way too long as I continue to spend money on AI to drive it."
