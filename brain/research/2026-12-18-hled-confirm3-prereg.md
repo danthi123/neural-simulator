@@ -50,3 +50,18 @@ Record: `2026-12-18-hwq-confirm-prereg.md` (RESULT: NARROWED), and the probe `20
 - **Rule 4 lesion:** both switches off on the ON trunks at ss = seed must lower R by 3 or more on at least 5/6 seeds.
 - **Rules 1-6 are verbatim from prereg 2**, including rule 6's never_told_leak guard (ON − OFF ≤ +0.5 per life).
 - **Also reported:** never_not_false and E_never, side by side. This arm is not expected to fix fabrication (board #291).
+
+## RESULT (2026-12-18 ~14:00): NARROWED by rule 4 only
+Transcripts: `brain/eval/transcripts/c4/`; verdict: `c4/VERDICT.txt`.
+
+| Rule | Result |
+|---|---|
+| R1 | dev mean ΔR **+3.61** (+1.67, +6.50, +5.83, +1.67, +4.83, +1.17) |
+| R2 | 6/6 seeds |
+| R3 | mean ΔE **−7.42**; E falls from 11-14 to 4-9 per life |
+| R4 | **FAILS, 4/6.** The switch-off lesion drops R by 3, 7, 6, **1**, **2** and 4 (s100 8→7, s101 11→9). Mean drop is 3.8. |
+| R5 | test2 mean ΔR **+4.42**, 6/6 ≥ 0 (+3.5, +6.0, +6.5, +5.0, +5.5, 0.0). E falls on 5/6 test2 seeds. |
+| R6 | **PASS**: identity swaps 0 vs 0.53 per life; E_never 2.83 vs 3; never_told_leak **0.71 vs 1.17** (now below OFF); never_not_false 0.17 vs 0 |
+
+- **Reading of R4.** On s100 and s101 the lesioned trunk itself is already better. Those trunks slept on lives whose day-2 replies were hippocampus-led, so the adapters may have consolidated cleaner content. R4 tests attribution, not harm.
+- Verdict by the fixed rule: **NARROWED**. A flip needs a ruling against the prereg. Skeptics and the owner come next.
