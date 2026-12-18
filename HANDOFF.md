@@ -22,8 +22,8 @@
     siblings sit at cos 0.89-0.98 at every layer (unrelated 0.1): the write's KEY carries the frame (`interference-design-round.md` section 4).
   - WRB keyread: STOP-A (the time-mix readout is frame-dominated too; the ENTITY token's k_in separates siblings, s42 WIN 0.87). `2026-12-17-entity-key-design-round.md` section 10.
   - ELW KILL; SQ read: transfer is the KEY, not Adam; lr 1.25e-4 life A2 FAIL. CORTICAL-WRITE CLASS CLOSED (6 levers; reopen bar in `interference-research-round.md`).
-  - ⭐ CEILING (`2026-12-17-next-step-decision.md` Results): the RIGHT episode reinstated lifts life_weekly R 9->12, E down, updates 0-1 -> 3-6/6 on s42/s102 + ss1 trunks.
-    Shipped recall picks the right episode 25% (EIX). Retrieval is the lever. Brain-native choosers so far: tix/tixr STOP (scores compressed). loss+blend NARROWED. LIVE: offline retrieval bench (`brain/experiments/rbench.py`).
+  - ⭐ HWQ (bench winner, brain-native hippocampal choice; `2026-12-17-next-step-decision.md` last section): life_weekly probes R 9->12/9->12/8->12/8->11,
+    E -3, updates 0-1 -> 3-5/6 on s42/s102 x 2 replay seeds = the oracle ceiling. NEXT: Brain(recall_choice='hwq') switch (building) -> CONFIRM per `2026-12-18-hwq-confirm-prereg.md`.
 - **PARKED:** blurting (23 levers; `2026-12-16-blurting-stocktake.md`).
   - Its owner question stays barred: may sleep replay the brain's own Q/A turns (q_own)?
   - CRM honest self-report: pre-read STOP 12-16 (prereg section 16). Next method M-B, recorded.
