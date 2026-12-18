@@ -343,16 +343,11 @@ def hwq_keys(ep_texts: list, lived: list, questions: list, asst: str, encode) ->
 
 def hwq_read(plastic, base, ids: dict, layer: int) -> dict:
     """{key: (T, C) residual rows after block `layer`}, adapters OFF, each text read from `base`, through rbench's own
-    Reader / ResTap; rounded to fp16 as the rbench dump stores them (then float)."""
-    from brain.experiments import rbench as RB
-    R = RB.Reader(plastic)
-    st = R.cast(base)
-    out = {}
-    for k, x in ids.items():
-        with RB.ResTap(plastic, [layer]) as rt:
-            R.fwd(x, st, False)
-        out[k] = rt.rows[layer].half().float()
-    return out
+    Reader / ResTap (brain/recall_choice.py, the read Brain(recall_choice) runs); rounded to fp16 as the rbench dump
+    stores them (then float)."""
+    from brain import recall_choice as RC
+    st = RC.Reader(plastic).cast(base)
+    return {k: RC.read_rows(plastic, base, x, layer, cast_base=st) for k, x in ids.items()}
 
 
 def hwq_tb(eps: list, lived_meta: list, questions: list, rows: dict, layer: int):

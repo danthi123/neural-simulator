@@ -60,6 +60,10 @@ import time
 import torch
 import torch.nn.functional as F
 
+# the shared read and S1 pieces live in brain/recall_choice.py (Brain(recall_choice) runs them); re-exported here
+from brain.recall_choice import (UNIVERSAL_COS, Reader, ResTap, pool_scores, qmedian, rule_D,  # noqa: F401
+                                 salience)
+
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT_DEFAULT = "brain/experiments/results/rbench"
 WORK_DEFAULT = os.path.join(REPO, "_scratch_rbench", "work")
@@ -95,7 +99,6 @@ SLOT_SHARPEN = 0.5
 COMP_P, COMP_EV = 0.2, 1.0
 LOG2 = math.log(2.0)
 TIX_FLOOR = 0.791889101266861   # lw_probe.TIX_FLOOR (pinned by a test)
-UNIVERSAL_COS = 0.999
 
 
 def DEV_J(m: dict) -> float:
@@ -203,62 +206,7 @@ def build_labels(seed: int, ep_texts: list, split: str = "dev") -> list:
     return out
 
 
-# ================================================================ taps (instance level, removed on exit)
-class ResTap:
-    """The residual stream after block l (the input of block l+1's ln1, or of ln_out after the last block), recorded by
-    wrapping brain.plastic_cortex.F for one forward. The forward's output is unchanged."""
-
-    def __init__(self, plastic, layers):
-        z, L = plastic.z, plastic.L
-        self.map = {}
-        for l in layers:
-            w = z[f"blocks.{l + 1}.ln1.weight"] if l + 1 < L else z["ln_out.weight"]
-            self.map[id(w)] = int(l)
-        self.rows = {}
-
-    def __enter__(self):
-        import brain.plastic_cortex as PC
-        self._mod, self._F, tap = PC, PC.F, self
-
-        class _Proxy:
-            def __getattr__(self, n):
-                return getattr(tap._F, n)
-
-            def layer_norm(self, x, shape, weight=None, bias=None, eps=1e-5):
-                l = tap.map.get(id(weight))
-                if l is not None:
-                    tap.rows[l] = x.detach().float().cpu()
-                return tap._F.layer_norm(x, shape, weight=weight, bias=bias, eps=eps)
-        PC.F = _Proxy()
-        return self
-
-    def __exit__(self, *exc):
-        self._mod.F = self._F
-        return False
-
-
-class Reader:
-    """No-grad forwards of one PlasticCortex with adapters off/on, from states cast to its dtype and device."""
-
-    def __init__(self, plastic):
-        self.p = plastic
-        self.dt = plastic.z["emb.weight"].dtype
-        self.dev = plastic.z["emb.weight"].device
-
-    def cast(self, state):
-        return [s.to(self.dev, self.dt) if s.dtype.is_floating_point else s.to(self.dev) for s in state]
-
-    def fwd(self, ids, state, on: bool):
-        was = self.p.enabled
-        self.p.enabled = bool(on)
-        try:
-            with torch.no_grad():
-                logits, st = self.p(list(ids), state)
-        finally:
-            self.p.enabled = was
-        return logits, st
-
-
+# ================================================================ taps and reads: ResTap / Reader live in brain/recall_choice.py
 def add_delta(state, delta, g: float):
     """Cortex.add_delta (the hippocampus's reinstatement) on cast states."""
     st = [x.clone() for x in state]
@@ -657,39 +605,12 @@ class TB:
         return out
 
 
-def qmedian(x: torch.Tensor) -> float:
-    return float(torch.quantile(x.float(), 0.5))
-
-
-def rule_D(s: torch.Tensor, created: list, z0: float, kap: float):
-    """The common decision rule D (S1-S3; fixed before data): z(e) = (s - median)/(1.4826 MAD + 1e-6); abstain if
-    z(best) < z0; near set G = {s >= s_best - kap MAD}; winner = newest created in G (ties -> higher s).
-    -> candidate position or None."""
-    if s.numel() == 0:
-        return None
-    med = qmedian(s)
-    mad = qmedian((s - med).abs())
-    b = int(torch.argmax(s))
-    z = (float(s[b]) - med) / (1.4826 * mad + 1e-6)
-    if z < z0:
-        return None
-    near = [k for k in range(len(s)) if float(s[k]) >= float(s[b]) - kap * mad]
-    return max(near, key=lambda k: (created[k], float(s[k])))
-
-
 def argmax_unique(s: torch.Tensor):
     if s.numel() == 0:
         return None
     best = s.max()
     w = (s == best).nonzero().flatten()
     return int(w[0]) if len(w) == 1 else None
-
-
-def salience(a: torch.Tensor) -> torch.Tensor:
-    """pi_t = softmax(2 (a_t - mean a)/std a); uniform for one token or zero spread."""
-    if a.numel() <= 1 or float(a.std()) == 0.0:
-        return torch.full_like(a, 1.0 / max(a.numel(), 1))
-    return torch.softmax(2.0 * (a - a.mean()) / a.std(), 0)
 
 
 def zscore(x: torch.Tensor) -> torch.Tensor:
@@ -737,26 +658,6 @@ def _whiteners(X_H: torch.Tensor):
     ev, V = torch.linalg.eigh(Sig)
     Wf = (V * (1.0 / torch.sqrt(ev.clamp_min(0) + sh)).unsqueeze(0)) @ V.T
     return mu, {"none": None, "diag": diag, "full": Wf}
-
-
-def pool_scores(Qraw, Qhat, Ehats, pool, uni=None):
-    """Per candidate: 'max' = tix's u_ex (max over non-universal cue tokens of max_u cos), 'sal' = sum_t pi_t max_u cos
-    (pi from ||Qraw_t||), 'mean' = cos of the mean-pooled cue and episode vectors. uni (T,) bool: the universal-token
-    mask to use for 'max' (default: computed over Ehats; pass the full candidate set's mask when scoring a subset).
-    -> (scores (nC,), B (nC, T), pi, uni)."""
-    B = torch.stack([(Qhat @ Eh.T).max(1).values for Eh in Ehats]) if Ehats else torch.zeros(0, Qhat.shape[0])
-    pi = salience(Qraw.norm(dim=1))
-    if uni is None:
-        uni = B.min(0).values >= UNIVERSAL_COS if len(Ehats) else torch.zeros(Qhat.shape[0], dtype=torch.bool)
-    if pool == "max":
-        keep = ~uni
-        s = B[:, keep].max(1).values if bool(keep.any()) else torch.full((B.shape[0],), float("-inf"))
-    elif pool == "sal":
-        s = (B * pi[None]).sum(1)
-    else:
-        qm = F.normalize(Qhat.mean(0), dim=0)
-        s = torch.stack([F.normalize(Eh.mean(0), dim=0) @ qm for Eh in Ehats]) if Ehats else torch.zeros(0)
-    return s, B, pi, uni
 
 
 class S1Space:

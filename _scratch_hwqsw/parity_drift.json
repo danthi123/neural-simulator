@@ -1,0 +1,270 @@
+{
+ "s42": {
+  "use": {
+   "agree": 23,
+   "n": 23,
+   "max_dz": 1.0518174374141154e-05,
+   "differ": []
+  },
+  "heard": {
+   "agree": 21,
+   "n": 23,
+   "max_dz": 2.8724980786232264,
+   "differ": [
+    {
+     "q": "Hi again! Do you remember my name?",
+     "online": null,
+     "lw_probe": 3,
+     "z": 1.4420748571654785,
+     "z_ref": 2.0928120904926453
+    },
+    {
+     "q": "What is my mother's name?",
+     "online": 6,
+     "lw_probe": 10,
+     "z": 3.605419491852483,
+     "z_ref": 3.068404772567231
+    }
+   ]
+  },
+  "cost": {
+   "C": 2048,
+   "lived_turns": 19,
+   "rows_per_turn": 33.10526315789474,
+   "add_ms_per_turn": 0.02743626062415148,
+   "decide_ms_per_question": 0.9650149124512529,
+   "episodes": 17,
+   "stats_bytes": 81920
+  }
+ },
+ "s102": {
+  "use": {
+   "agree": 23,
+   "n": 23,
+   "max_dz": 6.77778955200381e-05,
+   "differ": []
+  },
+  "heard": {
+   "agree": 23,
+   "n": 23,
+   "max_dz": 6.497038445423213,
+   "differ": []
+  },
+  "cost": {
+   "C": 2048,
+   "lived_turns": 19,
+   "rows_per_turn": 33.421052631578945,
+   "add_ms_per_turn": 0.028380211197624083,
+   "decide_ms_per_question": 1.0564270424251647,
+   "episodes": 17,
+   "stats_bytes": 81920
+  }
+ },
+ "ss1_s42": {
+  "use": {
+   "agree": 23,
+   "n": 23,
+   "max_dz": 7.993472786793632e-06,
+   "differ": []
+  },
+  "heard": {
+   "agree": 20,
+   "n": 23,
+   "max_dz": 1.4259973383642568,
+   "differ": [
+    {
+     "q": "In which town is my home?",
+     "online": 8,
+     "lw_probe": 15,
+     "z": 4.027732909159466,
+     "z_ref": 3.0424600986579464
+    },
+    {
+     "q": "Hi again! Do you remember my name?",
+     "online": null,
+     "lw_probe": 3,
+     "z": 1.488079570715791,
+     "z_ref": 2.0950427316134683
+    },
+    {
+     "q": "What is my mother's name?",
+     "online": 6,
+     "lw_probe": 10,
+     "z": 4.055924505375831,
+     "z_ref": 3.0676668296616123
+    }
+   ]
+  },
+  "cost": {
+   "C": 2048,
+   "lived_turns": 19,
+   "rows_per_turn": 31.789473684210527,
+   "add_ms_per_turn": 0.02674836861459832,
+   "decide_ms_per_question": 0.9624263469089309,
+   "episodes": 17,
+   "stats_bytes": 81920
+  }
+ },
+ "ss1_s102": {
+  "use": {
+   "agree": 23,
+   "n": 23,
+   "max_dz": 4.0258335481269114e-05,
+   "differ": []
+  },
+  "heard": {
+   "agree": 22,
+   "n": 23,
+   "max_dz": 6.710566786632073,
+   "differ": [
+    {
+     "q": "What do I do for work?",
+     "online": null,
+     "lw_probe": 16,
+     "z": 1.9546634013122564,
+     "z_ref": 2.2057202366449515
+    }
+   ]
+  },
+  "cost": {
+   "C": 2048,
+   "lived_turns": 19,
+   "rows_per_turn": 34.05263157894737,
+   "add_ms_per_turn": 0.029142262830742095,
+   "decide_ms_per_question": 1.0352406964596845,
+   "episodes": 17,
+   "stats_bytes": 81920
+  }
+ },
+ "s43": {
+  "use": {
+   "agree": 23,
+   "n": 23,
+   "max_dz": 1.1959263673588794e-05,
+   "differ": []
+  },
+  "heard": {
+   "agree": 22,
+   "n": 23,
+   "max_dz": 4.230532934019404,
+   "differ": [
+    {
+     "q": "What does my nephew do for work?",
+     "online": 9,
+     "lw_probe": 13,
+     "z": 8.673895773996543,
+     "z_ref": 5.777273954943159
+    }
+   ]
+  },
+  "cost": {
+   "C": 2048,
+   "lived_turns": 19,
+   "rows_per_turn": 26.42105263157895,
+   "add_ms_per_turn": 0.025732001583827168,
+   "decide_ms_per_question": 0.9673080867682786,
+   "episodes": 17,
+   "stats_bytes": 81920
+  }
+ },
+ "s44": {
+  "use": {
+   "agree": 23,
+   "n": 23,
+   "max_dz": 5.598121649796894e-06,
+   "differ": []
+  },
+  "heard": {
+   "agree": 22,
+   "n": 23,
+   "max_dz": 4.685899918921679,
+   "differ": [
+    {
+     "q": "Which car do I own?",
+     "online": 10,
+     "lw_probe": null,
+     "z": 2.4540218979432793,
+     "z_ref": 1.940699549312699
+    }
+   ]
+  },
+  "cost": {
+   "C": 2048,
+   "lived_turns": 19,
+   "rows_per_turn": 24.789473684210527,
+   "add_ms_per_turn": 0.024748791474848986,
+   "decide_ms_per_question": 0.9458833475313756,
+   "episodes": 17,
+   "stats_bytes": 81920
+  }
+ },
+ "s100": {
+  "use": {
+   "agree": 23,
+   "n": 23,
+   "max_dz": 1.2784789776176808e-05,
+   "differ": []
+  },
+  "heard": {
+   "agree": 21,
+   "n": 23,
+   "max_dz": 2.4768988411461104,
+   "differ": [
+    {
+     "q": "In which town is my home?",
+     "online": 8,
+     "lw_probe": 12,
+     "z": 3.8634302657562456,
+     "z_ref": 3.3356890276774407
+    },
+    {
+     "q": "Hi again! Do you remember my name?",
+     "online": null,
+     "lw_probe": 3,
+     "z": 1.4279209072001409,
+     "z_ref": 2.277897628390972
+    }
+   ]
+  },
+  "cost": {
+   "C": 2048,
+   "lived_turns": 19,
+   "rows_per_turn": 26.57894736842105,
+   "add_ms_per_turn": 0.03233873652980516,
+   "decide_ms_per_question": 0.9576967390983001,
+   "episodes": 17,
+   "stats_bytes": 81920
+  }
+ },
+ "s101": {
+  "use": {
+   "agree": 23,
+   "n": 23,
+   "max_dz": 2.7602809819171625e-05,
+   "differ": []
+  },
+  "heard": {
+   "agree": 22,
+   "n": 23,
+   "max_dz": 5.290380579276217,
+   "differ": [
+    {
+     "q": "Hi again! Do you remember my name?",
+     "online": null,
+     "lw_probe": 3,
+     "z": 1.497081541138675,
+     "z_ref": 2.49826744466707
+    }
+   ]
+  },
+  "cost": {
+   "C": 2048,
+   "lived_turns": 19,
+   "rows_per_turn": 34.26315789473684,
+   "add_ms_per_turn": 0.026307997024176938,
+   "decide_ms_per_question": 0.9727868271748658,
+   "episodes": 17,
+   "stats_bytes": 81920
+  }
+ }
+}

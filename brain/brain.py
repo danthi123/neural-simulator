@@ -402,7 +402,8 @@ class Brain:
                  sleep_route: str | None = None, deposit_rank: int = DEPOSIT_RANK,
                  expression_mode: str | None = None, expression_shuf_from=None,
                  sleep_basin_homeostasis: str | None = None, expression_window: str = "turn",
-                 slept_gate: str | None = None, supersede=None, inner_recollection=None):
+                 slept_gate: str | None = None, supersede=None, inner_recollection=None,
+                 recall_choice: str | None = None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -723,8 +724,25 @@ class Brain:
         j, rho, lam, gain, speaker, draft (None unless fired), applied, and on a fired turn speak_calls, flips / steps
         (tokens where the blend changed the argmax, all speak calls), reply_flips / reply_steps / first_flips (the spoken
         reply's), delta_norm[, draft_withheld]} on every heard turn, also appended to inner_recollection_log. EXPLORE only:
-        --brain-kw '{"inner_recollection": {"mode": "blend", "lam": 1.0, "gain": 0.5, "gate": "bstar"}}'."""
+        --brain-kw '{"inner_recollection": {"mode": "blend", "lam": 1.0, "gain": 0.5, "gate": "bstar"}}'.
+        recall_choice: (switch, default OFF = None: hear(), Hippocampus.recall and the saved home are byte-identical to
+        before; no recall_stats.pt is read or written) the hippocampal episode choice of rbench's bench winner S1_HWQ +
+        rule D (z0 2.0, kap 1.0), with statistics the brain keeps online (brain/recall_choice.py;
+        brain/research/2026-12-17-next-step-decision.md, last section). After every heard turn's reply, the turn is read
+        (residual after block 8, adapters off, from the birth base) into a running heard-stream mean and, for a question
+        turn ('?' ending), into a per-text cue history; both are saved in <home>/recall_stats.pt (a home without the file
+        starts empty). On a question cue, Hippocampus.recall's choice is the HWQ choice (the shipped use update on a
+        fetch); a rule-D abstention runs the shipped recall ("hwq") or recalls nothing ("hwq_abs"). Non-question turns
+        and everything after the choice (reinstatement, gain) are the shipped path. info["recall_choice"] = the last
+        question-cue record of the turn ({chosen, z, abstained, took, score, near, ...}) or None. Not saved in meta:
+        pass it each time. EXPLORE: --brain-kw '{"recall_choice": "hwq"}'."""
         self.home = home
+        if recall_choice is not None:
+            from brain import recall_choice as _rcm
+            if recall_choice not in _rcm.MODES:
+                raise ValueError(f"recall_choice must be None or one of {_rcm.MODES}, not {recall_choice!r}")
+        self.recall_choice = recall_choice
+        self._rc = None   # the HwqChooser (switch on only), built with the hippocampus below
         self.inner_recollection = _check_inner_recollection(inner_recollection)
         self._ir_arg = inner_recollection   # None = what the home stored; False = off even if stored
         self.inner_recollection_log = []    # one record per IR turn while the switch is on
@@ -1010,6 +1028,10 @@ class Brain:
             if self.inquiry == "auto":   # the size-fitted bar, with the lesson lived at birth; no row = off
                 self.inquiry = self.INQUIRY_BAR_BY_SIZE.get(model_size(self.cortex_model) if self.cortex_model else None)
                 self.inquiry_birth = self.inquiry is not None
+            if self.recall_choice is not None:   # before the hippocampus: _make_hippocampus attaches it
+                from brain import recall_choice as _rcm
+                self._rc = _rcm.HwqChooser(self.recall_choice, self._rc_plastic, self.raw_cortex.pipe.encode, self._asst,
+                                           _rcm.RecallStats.load(home, _rcm.LAYER), _rcm.LAYER)
             self.hippocampus = self._make_hippocampus(key or "S0")
             self.sleep_on_restart = sleep_on_restart
             given = {"steps": sleep_steps, "lr": sleep_lr, "kl_weight": sleep_kl_weight, "rank": adapter_rank}
@@ -1076,6 +1098,8 @@ class Brain:
             h.USE_GATE = self._use_gate
         if self.rank == "raw":
             h.RANK_ON_RAW = True
+        if getattr(self, "_rc", None) is not None:   # Brain(recall_choice): the HWQ choice hook (default None = off)
+            h.choice = self._rc
         return h
 
     def _hippocampus_for(self, key: str) -> Hippocampus:
@@ -1121,6 +1145,8 @@ class Brain:
         info = {"recalled": None, "similarity": None, "stored": False}
         known = True
         self._bstar_turn = None   # know_rule "B": a B* read is cached for THIS turn only
+        if self._rc is not None:
+            self._rc.last = None
         if self.abstain and not _is_telling(text):
             known, sig = self.knows(text)
             info.update(sig, known=known)
@@ -1157,6 +1183,9 @@ class Brain:
             info["stored"] = "answer"
         if self.slept_gate is not None and not _is_telling(text):   # ACS-2 day buffer: the heard text only
             self._lived_turns.append(text)
+        if self._rc is not None:   # Brain(recall_choice): the turn is lived; its read joins the online statistics
+            info["recall_choice"] = self._rc.last
+            self._rc.observe(self.base, text, reply)
         self.meta["turns"] += 1
         if self.arousal is not None:
             info["arousal"] = self.arousal.readout()
@@ -1886,6 +1915,15 @@ class Brain:
                     self.cortex.plastic.freeze_readout()
         return self.cortex.plastic
 
+    _rc_made_plastic = False   # Brain(recall_choice): the plastic cortex was built for the read, no night yet
+
+    def _rc_plastic(self) -> PlasticCortex:
+        """The plastic cortex the recall-choice read runs on (adapters off). Built here if no night built it yet; save()
+        then writes no adapters file until a night runs (the shipped save writes one only once a night built them)."""
+        if self.cortex.plastic is None:
+            self._rc_made_plastic = True
+        return self._plastic()
+
     @staticmethod
     def _check_route_clash(**switches):
         """CDS is one condition: not with the other sleep-side levers (the pattern of sleep.py's refusals)."""
@@ -1903,6 +1941,7 @@ class Brain:
         if not self.hippocampus.episodes:
             return []
         plastic = self._plastic()
+        self._rc_made_plastic = False   # a night ran: the shipped adapter-save rule from here on
         if self.synapse_blocks is not None and len(plastic.blocks) >= BLOCK_CAP:
             raise RuntimeError(f"synapse_blocks: {len(plastic.blocks)} blocks = BLOCK_CAP; no block recycling (prereg "
                                f"prerequisite (d) missing)")
@@ -2814,8 +2853,11 @@ class Brain:
         self._write_json("meta.json", meta)
         if self.slept_gate is not None:   # ACS-2 day buffer (heard text only); never written with the switch off
             self._write_json(LIVED_FILE, list(self._lived_turns))
+        if self._rc is not None:   # Brain(recall_choice): the online statistics (never written with the switch off)
+            self._rc.stats.save(self.home)
         p = self.cortex.plastic
-        if p is not None and (self._adapters_dirty or not os.path.exists(os.path.join(self.home, ADAPTERS))):
+        if p is not None and (self._adapters_dirty or (not os.path.exists(os.path.join(self.home, ADAPTERS))
+                                                       and not self._rc_made_plastic)):
             tmp = os.path.join(self.home, ADAPTERS + ".tmp")
             blob = {"rank": self.adapter_rank, "layers": p.layers,
                     "adapters": {k: v.detach().cpu() for k, v in p.state_dict().items()}}

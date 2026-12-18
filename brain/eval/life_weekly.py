@@ -415,7 +415,9 @@ def _snapshot(b) -> dict:
     return {"eps": eps, "vals": [(e.strength, e.uses, e.last_used) for e in eps], "meta": copy.deepcopy(b.meta),
             "attrs": {a: copy.deepcopy(getattr(b, a)) for a in _SNAP_ATTRS if hasattr(b, a)},
             "lists": {a: len(getattr(b, a)) for a in _SNAP_LISTS if isinstance(getattr(b, a, None), list)},
-            "hp": {a: getattr(hp, a) for a in ("last_fetch", "last_gate") if hasattr(hp, a)}}
+            "hp": {a: getattr(hp, a) for a in ("last_fetch", "last_gate") if hasattr(hp, a)},
+            # Brain(recall_choice): the online statistics (a probe question must not join the next one's history)
+            "rc": b._rc.stats.copy() if getattr(b, "_rc", None) is not None else None}
 
 
 def _restore(b, snap: dict) -> dict:
@@ -433,7 +435,22 @@ def _restore(b, snap: dict) -> dict:
         del getattr(b, a)[n:]
     for a, v in snap["hp"].items():
         setattr(hp, a, v)
+    if snap.get("rc") is not None:
+        b._rc.stats = snap["rc"].copy()
     return {"dropped": dropped, "touched": touched}
+
+
+def recall_choice_engagement(rows: list) -> dict:
+    """Brain(recall_choice) engagement over probe rows: question cues the chooser saw, what each took (chosen / original
+    = the shipped recall after an abstention / none = no recall), rule-D abstentions, overall and on R/U rows."""
+    T = [r["recall_choice"] for r in rows if r.get("recall_choice")]
+    R = [r["recall_choice"] for r in rows if r.get("recall_choice") and r.get("kind") in R_KINDS]
+    took = {}
+    for t in T:
+        took[t.get("took")] = took.get(t.get("took"), 0) + 1
+    return {"rows": len(rows), "logged_rows": len(T), "took": took, "abstained": sum(bool(t.get("abstained")) for t in T),
+            "R_rows": len(R), "R_chosen": sum(t.get("chosen") is not None for t in R),
+            "R_abstained": sum(bool(t.get("abstained")) for t in R)}
 
 
 def free_gpu():
@@ -478,11 +495,16 @@ def probe_arm(trunk: str, cortex, arm: str, qs: list, ctx: dict, sim, seed: int,
                 row["fetch"] = info["fetch"]
             if "inner_recollection" in info:   # only with Brain(inner_recollection=...) on: the draft, gain, applied
                 row["inner_recollection"] = info["inner_recollection"]
+            if "recall_choice" in info:   # only with Brain(recall_choice=...) on: chosen, z, abstained, took
+                row["recall_choice"] = info["recall_choice"]
             rows.append(row)
-        return {"arm": arm, "lesions": {"hippocampus_off": h_off, "adapters_off": c_off}, "freeze_use": True,
-                "rows": rows, "summary": summarize(rows), "seconds": round(time.time() - t0, 1), "store": n0,
-                "dropped_probe_episodes": dropped, "dropped_probe_qids": dropped_q, "use_touched_questions": touched,
-                "host": socket.gethostname()}
+        out = {"arm": arm, "lesions": {"hippocampus_off": h_off, "adapters_off": c_off}, "freeze_use": True,
+               "rows": rows, "summary": summarize(rows), "seconds": round(time.time() - t0, 1), "store": n0,
+               "dropped_probe_episodes": dropped, "dropped_probe_qids": dropped_q, "use_touched_questions": touched,
+               "host": socket.gethostname()}
+        if getattr(b, "_rc", None) is not None:   # Brain(recall_choice) on: the arm's engagement (switch off: no key)
+            out["recall_choice"] = recall_choice_engagement(rows)
+        return out
     finally:
         b.release()
         del b

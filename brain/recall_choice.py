@@ -1,0 +1,346 @@
+# Capability: Episodic recall
+# Record: brain/research/2026-12-17-next-step-decision.md (last section: retrieval bench + HWQ EXPLORE PASS)
+"""Brain(recall_choice='hwq' | 'hwq_abs'): the hippocampal episode choice of rbench's bench winner S1_HWQ + rule D, run
+by the brain itself with statistics it keeps ONLINE (switch, default OFF = None: nothing here is constructed and
+Hippocampus.recall is the shipped code).
+
+The read (shared with brain/experiments/rbench.py and lw_probe.py, which import it from here): the residual stream after
+block LAYER (8), adapters OFF, of a text read from the brain's birth base, rounded to fp16 as rbench's dump stores it.
+Adapters off and a fixed base mean a text's rows never change over a life, so the read can be cached per text.
+
+What the brain keeps (RecallStats; saved in <home>/recall_stats.pt, a home without the file starts empty):
+  * mu_H  = the running mean of every LIVED turn's rows. A lived turn is what hear() processed, read as rbench's dump
+            reads a lived row: the ids of 'User: <heard>\\n\\n' followed by the ids of '<asst> <reply>\\n\\n' (tokenised
+            separately), one forward from the base. Sum (float64) and count.
+  * the cue history = per heard QUESTION turn ('?' ending, stripped text): the sum (float64) and count of its HEARD rows
+            (the first n_h rows of that read = the rows of 'User: <heard>\\n\\n', the model is causal), grouped by text.
+  The update runs after the reply (the turn is only lived once it is spoken), so a question never sees itself in the
+  history; it is the deployable 'past' history of lw_probe (HWQ_HISTORY = 'past').
+
+Centring (the online definition): the cue-history rows are kept RAW and centred on mu_H AT THE TIME OF USE,
+    mQ(t) = mean over history rows whose text != t of (X - mu_H)  =  mean_X(others) - mu_H.
+At the end of the lived stream this is exactly rbench's / lw_probe's definition (phi = X - final mu_H); in exact
+arithmetic mu_H then cancels from both the cue contrast (Qraw = Xq - mean_X(others)) and the episode frame
+(Ehat = normalize(X_ep - mean over all stored episode rows)), so it only enters when the leave-one-out history is empty
+(Qraw = Xq - mu_H; mu_H = 0 before the first lived turn). Parity drift on the saved dumps: tests/test_recall_choice.py.
+
+The choice on a question turn ('?' ending): salience-pooled cosine of the contrasted cue rows against every candidate's
+frame-centred episode rows (candidates: stored, not permanent, not excluded), rule D (robust z of the best >= Z0, else
+abstain; among near-ties within KAP * MAD of the best, the newest created). Chosen -> that episode, similarity = its
+pooled score, the shipped use update (unless FREEZE_USE). Abstain -> 'hwq': the shipped recall runs; 'hwq_abs': no
+episode (None, best pooled score). No candidate -> the shipped recall in both modes. Non-question turns: the shipped
+recall, unchanged.
+"""
+from __future__ import annotations
+
+import os
+
+import torch
+import torch.nn.functional as F
+
+MODES = ("hwq", "hwq_abs")
+LAYER = 8          # rbench selection S1_HWQ|off|res|l8|hf|none|sal (lw_probe.HWQ_CELL; pinned by a test)
+Z0, KAP = 2.0, 1.0
+POOL = "sal"
+UNIVERSAL_COS = 0.999
+STATS_FILE = "recall_stats.pt"
+STATS_VERSION = 1
+
+
+# ================================================================ the read (moved from rbench; rbench re-exports it)
+class ResTap:
+    """The residual stream after block l (the input of block l+1's ln1, or of ln_out after the last block), recorded by
+    wrapping brain.plastic_cortex.F for one forward. The forward's output is unchanged."""
+
+    def __init__(self, plastic, layers):
+        z, L = plastic.z, plastic.L
+        self.map = {}
+        for l in layers:
+            w = z[f"blocks.{l + 1}.ln1.weight"] if l + 1 < L else z["ln_out.weight"]
+            self.map[id(w)] = int(l)
+        self.rows = {}
+
+    def __enter__(self):
+        import brain.plastic_cortex as PC
+        self._mod, self._F, tap = PC, PC.F, self
+
+        class _Proxy:
+            def __getattr__(self, n):
+                return getattr(tap._F, n)
+
+            def layer_norm(self, x, shape, weight=None, bias=None, eps=1e-5):
+                l = tap.map.get(id(weight))
+                if l is not None:
+                    tap.rows[l] = x.detach().float().cpu()
+                return tap._F.layer_norm(x, shape, weight=weight, bias=bias, eps=eps)
+        PC.F = _Proxy()
+        return self
+
+    def __exit__(self, *exc):
+        self._mod.F = self._F
+        return False
+
+
+class Reader:
+    """No-grad forwards of one PlasticCortex with adapters off/on, from states cast to its dtype and device."""
+
+    def __init__(self, plastic):
+        self.p = plastic
+        self.dt = plastic.z["emb.weight"].dtype
+        self.dev = plastic.z["emb.weight"].device
+
+    def cast(self, state):
+        return [s.to(self.dev, self.dt) if s.dtype.is_floating_point else s.to(self.dev) for s in state]
+
+    def fwd(self, ids, state, on: bool):
+        was = self.p.enabled
+        self.p.enabled = bool(on)
+        try:
+            with torch.no_grad():
+                logits, st = self.p(list(ids), state)
+        finally:
+            self.p.enabled = was
+        return logits, st
+
+
+def read_rows(plastic, base, ids, layer: int, cast_base=None) -> torch.Tensor:
+    """(T, C) residual rows after block `layer` of token ids read from `base`, adapters OFF, rounded to fp16 (then
+    float) as rbench's dump stores them. cast_base: `base` already cast by Reader.cast (saves the cast per read)."""
+    R = Reader(plastic)
+    st = cast_base if cast_base is not None else R.cast(base)
+    with ResTap(plastic, [layer]) as rt:
+        R.fwd(ids, st, False)
+    return rt.rows[layer].half().float()
+
+
+# ================================================================ rbench's S1 pieces (moved; rbench re-exports them)
+def qmedian(x: torch.Tensor) -> float:
+    return float(torch.quantile(x.float(), 0.5))
+
+
+def rule_D(s: torch.Tensor, created: list, z0: float, kap: float):
+    """The common decision rule D (S1-S3; fixed before data): z(e) = (s - median)/(1.4826 MAD + 1e-6); abstain if
+    z(best) < z0; near set G = {s >= s_best - kap MAD}; winner = newest created in G (ties -> higher s).
+    -> candidate position or None."""
+    if s.numel() == 0:
+        return None
+    med = qmedian(s)
+    mad = qmedian((s - med).abs())
+    b = int(torch.argmax(s))
+    z = (float(s[b]) - med) / (1.4826 * mad + 1e-6)
+    if z < z0:
+        return None
+    near = [k for k in range(len(s)) if float(s[k]) >= float(s[b]) - kap * mad]
+    return max(near, key=lambda k: (created[k], float(s[k])))
+
+
+def salience(a: torch.Tensor) -> torch.Tensor:
+    """pi_t = softmax(2 (a_t - mean a)/std a); uniform for one token or zero spread."""
+    if a.numel() <= 1 or float(a.std()) == 0.0:
+        return torch.full_like(a, 1.0 / max(a.numel(), 1))
+    return torch.softmax(2.0 * (a - a.mean()) / a.std(), 0)
+
+
+def pool_scores(Qraw, Qhat, Ehats, pool, uni=None):
+    """Per candidate: 'max' = tix's u_ex (max over non-universal cue tokens of max_u cos), 'sal' = sum_t pi_t max_u cos
+    (pi from ||Qraw_t||), 'mean' = cos of the mean-pooled cue and episode vectors. uni (T,) bool: the universal-token
+    mask to use for 'max' (default: computed over Ehats; pass the full candidate set's mask when scoring a subset).
+    -> (scores (nC,), B (nC, T), pi, uni)."""
+    B = torch.stack([(Qhat @ Eh.T).max(1).values for Eh in Ehats]) if Ehats else torch.zeros(0, Qhat.shape[0])
+    pi = salience(Qraw.norm(dim=1))
+    if uni is None:
+        uni = B.min(0).values >= UNIVERSAL_COS if len(Ehats) else torch.zeros(Qhat.shape[0], dtype=torch.bool)
+    if pool == "max":
+        keep = ~uni
+        s = B[:, keep].max(1).values if bool(keep.any()) else torch.full((B.shape[0],), float("-inf"))
+    elif pool == "sal":
+        s = (B * pi[None]).sum(1)
+    else:
+        qm = F.normalize(Qhat.mean(0), dim=0)
+        s = torch.stack([F.normalize(Eh.mean(0), dim=0) @ qm for Eh in Ehats]) if Ehats else torch.zeros(0)
+    return s, B, pi, uni
+
+
+# ================================================================ online statistics
+def lived_ids(encode, heard: str, said: str, asst: str = "Assistant:") -> tuple:
+    """(ids, n_h) of one lived turn, exactly as rbench.dump_brain / lw_probe.hwq_keys encode an 'lv:' row."""
+    ih = list(encode(f"User: {heard}\n\n"))
+    return ih + list(encode(f"{asst} {said.strip()}\n\n")), len(ih)
+
+
+class RecallStats:
+    """The brain's own running statistics of its lived stream (see the module doc). float64 sums, CPU."""
+
+    def __init__(self, layer: int = LAYER):
+        self.layer = int(layer)
+        self.mu_sum = None          # (C,) float64
+        self.mu_n = 0
+        self.turns = 0
+        self.cue = {}               # stripped question text -> [sum (C,) float64, n rows, occurrences]
+
+    def add(self, rows: torch.Tensor, n_h: int, heard: str):
+        """One lived turn: rows = its (T, C) read (heard + said), n_h = its heard rows."""
+        X = rows.double()
+        s = X.sum(0)
+        self.mu_sum = s if self.mu_sum is None else self.mu_sum + s
+        self.mu_n += int(X.shape[0])
+        self.turns += 1
+        t = heard.strip()
+        if t.endswith("?"):
+            h = X[:n_h].sum(0)
+            if t in self.cue:
+                c = self.cue[t]
+                c[0], c[1], c[2] = c[0] + h, c[1] + int(n_h), c[2] + 1
+            else:
+                self.cue[t] = [h, int(n_h), 1]
+
+    def mu(self, C: int | None = None) -> torch.Tensor:
+        """mu_H (float32); zeros before the first lived turn (C needed then)."""
+        if self.mu_n == 0:
+            return torch.zeros(C if C is not None else 0)
+        return (self.mu_sum / self.mu_n).float()
+
+    def mQ(self, text: str, mu: torch.Tensor):
+        """Leave-one-out cue-history mean in the centred space (every history row whose text != text), centred on `mu`
+        (mu_H now). None when the history is empty; zeros when only this text is in it (S1Space.mQ's convention)."""
+        if not self.cue:
+            return None
+        t = text.strip()
+        s, n = None, 0
+        for k, (cs, cn, _) in self.cue.items():
+            if k == t:
+                continue
+            s = cs if s is None else s + cs
+            n += cn
+        if n == 0:
+            return torch.zeros_like(mu)
+        return (s / n).float() - mu
+
+    def copy(self) -> "RecallStats":
+        o = RecallStats(self.layer)
+        o.mu_sum = None if self.mu_sum is None else self.mu_sum.clone()
+        o.mu_n, o.turns = self.mu_n, self.turns
+        o.cue = {k: [v[0].clone(), v[1], v[2]] for k, v in self.cue.items()}
+        return o
+
+    def state(self) -> dict:
+        return {"version": STATS_VERSION, "layer": self.layer, "mu_sum": self.mu_sum, "mu_n": self.mu_n,
+                "turns": self.turns, "cue": [{"text": k, "sum": v[0], "n": v[1], "count": v[2]} for k, v in self.cue.items()]}
+
+    @classmethod
+    def from_state(cls, d: dict) -> "RecallStats":
+        if int(d.get("version", 0)) != STATS_VERSION:
+            raise ValueError(f"recall stats version {d.get('version')!r}, expected {STATS_VERSION}")
+        o = cls(int(d["layer"]))
+        o.mu_sum = None if d["mu_sum"] is None else d["mu_sum"].double()
+        o.mu_n, o.turns = int(d["mu_n"]), int(d["turns"])
+        o.cue = {c["text"]: [c["sum"].double(), int(c["n"]), int(c["count"])] for c in d["cue"]}
+        return o
+
+    def save(self, home: str):
+        tmp = os.path.join(home, STATS_FILE + ".tmp")
+        torch.save(self.state(), tmp)
+        os.replace(tmp, os.path.join(home, STATS_FILE))
+
+    @classmethod
+    def load(cls, home: str, layer: int = LAYER) -> "RecallStats":
+        """The home's saved statistics, or empty ones when the home has none."""
+        p = os.path.join(home, STATS_FILE)
+        if not os.path.exists(p):
+            return cls(layer)
+        o = cls.from_state(torch.load(p, weights_only=False))
+        if o.layer != int(layer):
+            raise ValueError(f"{p}: statistics of layer {o.layer}, the chooser reads layer {layer}")
+        return o
+
+
+# ================================================================ the choice
+def decide(stats: RecallStats, ep_rows: list, created: list, cand: list, Xq: torch.Tensor, text: str,
+           z0: float = Z0, kap: float = KAP) -> tuple:
+    """The S1_HWQ choice for one cue from the online statistics. ep_rows: (T_i, C) rows of EVERY stored episode (the
+    frame mean mE is over all of them, as rbench); created: every episode's created time; cand: candidate indices.
+    -> (episode index or None, info)."""
+    info = {"n_cand": len(cand), "z": None, "near": None, "score": None, "second": None, "argmax": None,
+            "mu_rows": stats.mu_n, "history_rows": sum(v[1] for v in stats.cue.values())}
+    if not cand:
+        return None, {**info, "why": "no candidate episode"}
+    mu = stats.mu(Xq.shape[1])
+    PE = [X - mu for X in ep_rows]
+    mE = torch.cat(PE).mean(0)
+    Ehat = [F.normalize(PE[i] - mE, dim=1) for i in cand]
+    P = Xq - mu
+    m = stats.mQ(text, mu)
+    Qraw = P - m if m is not None else P
+    s, _, _, _ = pool_scores(Qraw, F.normalize(Qraw, dim=1), Ehat, POOL)
+    cr = [created[i] for i in cand]
+    pos = rule_D(s, cr, z0, kap)
+    med = qmedian(s)
+    mad = qmedian((s - med).abs())
+    b = int(torch.argmax(s))
+    ranked = sorted((float(x) for x in s), reverse=True)
+    info.update(z=(ranked[0] - med) / (1.4826 * mad + 1e-6), near=sum(float(x) >= ranked[0] - kap * mad for x in s),
+                score=ranked[0], second=ranked[1] if len(ranked) > 1 else None, argmax=cand[b])
+    if pos is None:
+        return None, {**info, "why": "abstain"}
+    return cand[pos], {**info, "why": None, "score": float(s[pos])}
+
+
+class HwqChooser:
+    """The Hippocampus.recall hook (Hippocampus.choice) of Brain(recall_choice=...). Holds the online statistics, a
+    cache of episode / cue rows by text (adapters off from the fixed birth base: a text's rows never change), and the
+    last question turn's engagement record (`last`)."""
+
+    def __init__(self, mode: str, plastic_of, encode, asst: str = "Assistant:", stats: RecallStats | None = None,
+                 layer: int | None = None, z0: float = Z0, kap: float = KAP):
+        if mode not in MODES:
+            raise ValueError(f"recall_choice must be None or one of {MODES}, not {mode!r}")
+        self.mode, self.plastic_of, self.encode, self.asst = mode, plastic_of, encode, asst
+        self.layer = LAYER if layer is None else int(layer)
+        self.stats = stats if stats is not None else RecallStats(self.layer)
+        self.z0, self.kap = float(z0), float(kap)
+        self._rows = {}      # text -> fp16 rows (episodes and cues)
+        self.last = None
+
+    def _read(self, base, text: str) -> torch.Tensor:
+        r = self._rows.get(text)
+        if r is None:
+            r = read_rows(self.plastic_of(), base, list(self.encode(text)), self.layer).half()
+            self._rows[text] = r
+        return r.float()
+
+    def observe(self, base, heard: str, said: str):
+        """The online update after one lived turn (hear() calls it after the reply)."""
+        ids, n_h = lived_ids(self.encode, heard, said, self.asst)
+        rows = read_rows(self.plastic_of(), base, ids, self.layer)
+        self.stats.add(rows, n_h, heard)
+
+    def choose(self, hippo, base, cue_text: str, speaker: str = "User", exclude=()) -> tuple:
+        eps = hippo.episodes
+        ex = set(exclude or ())
+        cand = [i for i, e in enumerate(eps) if not e.permanent and i not in ex]
+        if not cand:
+            return None, {"why": "no candidate episode", "n_cand": 0, "z": None, "near": None, "score": None}
+        ep_rows = [self._read(base, f"{e.text}\n\n") for e in eps]
+        Xq = self._read(base, f"{speaker}: {cue_text}\n\n")
+        return decide(self.stats, ep_rows, [float(e.created) for e in eps], cand, Xq, cue_text, self.z0, self.kap)
+
+    def recall(self, hippo, cortex, base, cue_text: str, speaker: str = "User", exclude=()):
+        """-> (episode, similarity) / (None, score) to return from Hippocampus.recall, or None = run the shipped recall."""
+        from brain import clock
+        j, info = self.choose(hippo, base, cue_text, speaker, exclude)
+        abst = info["why"] == "abstain"
+        took = "chosen" if j is not None else ("none" if abst and self.mode == "hwq_abs" else "original")
+        self.last = {"q": cue_text, "mode": self.mode, "chosen": j, "abstained": abst, "took": took,
+                     "text": hippo.episodes[j].text if j is not None else None,
+                     **{k: info.get(k) for k in ("why", "z", "near", "score", "second", "argmax", "n_cand", "mu_rows",
+                                                 "history_rows")}}
+        if j is not None:
+            ep = hippo.episodes[j]
+            if not hippo.FREEZE_USE:      # the shipped use update of a fetch
+                ep.uses += 1
+                ep.strength += hippo.USE_BOOST
+                ep.last_used = clock.now()
+            return ep, float(info["score"])
+        if took == "none":
+            return None, float(info["score"])
+        return None                       # fall through: the shipped recall runs
