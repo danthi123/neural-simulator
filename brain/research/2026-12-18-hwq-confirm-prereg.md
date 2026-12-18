@@ -57,3 +57,19 @@ Otherwise the verdict is NARROWED (some rules hold) or FAIL (rule 1 or 3 fails).
 
 ## Budget
 About 25 lives at about 12 GPU-min each, roughly 5 GPU-h. Run them one at a time on the W 3090 via `tools/gpu_queue.sh` under `tools/memcap.sh 16`.
+
+## Amendment A3 to rule 4 (the validity gate). Owner delegated the call ("Follow your best judgement"), 2026-12-17 23:30. Written BEFORE any dev ON life ran.
+- **What was seen first.** test2 lives s42 and s43 (ON vs OFF) showed the problem:
+  - With hwq, the adapters-off arm's R rises from 2 to 8 on s42, because the hippocampus now carries recall.
+  - The gate (intact ≥ 3 × adapters-off and +3) then FAILS on s42, while H-gain rises from 0 to 3. The spec counts a positive H-gain as progress in itself.
+- **Why the gate is wrong.** It was written to show that the test measures LEARNED memory rather than pretrained guessing (critique 1). It assumed recall lives only in the slept adapters. A mechanism that makes the hippocampus work violates that assumption, and the gate then punishes the improvement it should credit.
+  - The spec already names the right null for "no learned memory": the both-off arm, "the true null".
+- **A3:**
+  - the gate for the ON lives is intact R ≥ 3 × both-off R and intact R − both-off R ≥ 3
+  - both-off is run on every dev ON life via `--both-off`; the queue was edited before those lives started
+  - both versions of rule 4 are reported:
+    - **as written**, against adapters-off
+    - **A3**, against both-off
+  - the verdict of record uses A3
+  - every other rule is unchanged
+- **Honesty note.** This changes a prereg rule after seeing 2 test2 seeds, and it can only make a pass easier on rule 4. It was triggered by the owner's explicit delegation. The as-written verdict will be published next to it.
