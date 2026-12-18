@@ -101,3 +101,21 @@ Fixed rules, set before data:
 - Step 2: about 30 GPU-min.
 - Step 3: about 2.5 GPU-h.
 - All of it goes through `tools/gpu_queue.sh` under `tools/memcap.sh`, one brain job at a time.
+
+## Results (2026-12-17 night; transcripts `2026-12-18-lwprobe-*`; repro reproduced the banked R/E exactly on all three trunks)
+
+| trunk | arm | R | E | update | E_stale |
+|---|---|---|---|---|---|
+| rp-loss s42 | repro | 6 | 7 | 2/6 | 2 |
+| rp-loss s42 | bl | **9** | 7 | 2/6 | 2 |
+| rp-loss s42 | orc | 10 | 7 | 4/6 | 2 |
+| s42 | repro | 9 | 14 | 0/6 | 5 |
+| s42 | orc / orc_bl | **12 / 12** | 11 / 11 | 4/6 | 2 |
+| s102 | repro | 9 | 13 | 1/6 | 3 |
+| s102 | orc / orc_bl | **12 / 11** | 11 / 11 | 3/6 | 2 |
+
+- (a) PASS-s42: loss + blend gives R 9 and E 7. Step 2 is queued: full lives `2026-12-18-lw-rpblend-s{42,102}`.
+- (b) Plan A PASSES A2 on both stable seeds. With the right episode reinstated, R moves above the band max (12 > 9), E falls to 11, and updates rise from 0-1 to 3-4 of 6.
+  - Choosing the episode is therefore a large lever, and the shipped recall (25% right) is what is holding it back.
+  - (c) is queued: ss1 trunks.
+- The oracle is a host-chosen ceiling, not a brain mechanism. The brain-native version is the token index (EIX, 69% right). It is being added to lw_probe as arm `tix`, with the chooser fixed before data, then probed on s42 and s102.
