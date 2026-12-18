@@ -1,0 +1,6 @@
+repro {'R': 133, 'E': 116, 'leak': 21, 'id': 23, 'refuse': 0, 'told': 180}
+hledg {'R': 136, 'E': 100, 'leak': 13, 'id': 24, 'refuse': 1, 'told': 180}
+VOID: [] | G leak/R/identity/refuse: (True, True, True, True)
+VERDICT: GO
+
+[exited with code 0]
