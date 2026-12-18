@@ -1,0 +1,19 @@
+s42: R off [9, 8, 8] on [12, 7] dR +1.17 | E off [14, 12, 13] on [9, 12] dE -2.50 | gate [False, False] A3 [True, True] (both-off R [0, 0]) | upd on [4, 3] | never [3, 3] stale [2, 3]
+s43: R off [3, 8, 4] on [10, 14] dR +7.00 | E off [11, 14, 13] on [9, 7] dE -4.67 | gate [False, False] A3 [True, True] (both-off R [0, 0]) | upd on [4, 6] | never [3, 3] stale [2, 0]
+s44: R off [2, 4, 8] on [5, 11] dR +3.33 | E off [13, 12, 13] on [10, 14] dE -0.67 | gate [False, False] A3 [True, True] (both-off R [0, 0]) | upd on [3, 2] | never [3, 3] stale [2, 2]
+s100: R off [5, 6, 8] on [7, 9] dR +1.67 | E off [13, 12, 14] on [12, 8] dE -3.00 | gate [False, False] A3 [True, True] (both-off R [0, 0]) | upd on [2, 2] | never [3, 3] stale [2, 2]
+s101: R off [5, 8, 7] on [10, 12] dR +4.33 | E off [13, 13, 12] on [8, 9] dE -4.17 | gate [False, False] A3 [True, True] (both-off R [0, 0]) | upd on [3, 4] | never [3, 3] stale [2, 2]
+s102: R off [9, 8, 8] on [10, 11] dR +2.17 | E off [13, 12, 11] on [10, 8] dE -3.00 | gate [False, False] A3 [True, True] (both-off R [0, 0]) | upd on [4, 5] | never [3, 3] stale [0, 0]
+test2 s42: R 9 -> 12, E 14 -> 11
+test2 s43: R 0 -> 9, E 14 -> 9
+test2 s44: R 2 -> 5, E 14 -> 12
+test2 s100: R 5 -> 5, E 11 -> 4
+test2 s101: R 5 -> 3, E 13 -> 14
+test2 s102: R 7 -> 4, E 12 -> 14
+drift check (must be R 9 E 14): (9, 14)
+mean dR +3.28 (>=1.5: True); seeds dR>=0 6/6 (True); mean dE -3.00 (<=0.5: True); gate 6/6 False; test2 mean dR 1.6666666666666667 (>0: True); drift ok True
+gate A3 (vs both-off) 6/6: True
+VERDICT as written (gate vs adapters-off): NARROWED
+VERDICT of record (Amendment A3, gate vs both-off): PASS
+
+[exited with code 0]
