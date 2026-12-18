@@ -23,8 +23,8 @@
   - ELW KILL; SQ read: transfer is the KEY, not Adam; lr 1.25e-4 life A2 FAIL. CORTICAL-WRITE CLASS CLOSED (6 levers; reopen bar in `interference-research-round.md`).
   - ⭐ HWQ (bench winner, brain-native hippocampal choice; `2026-12-17-next-step-decision.md` last section): life_weekly probes R 9->12/9->12/8->12/8->11,
     E -3, updates 0-1 -> 3-5/6 on s42/s102 x 2 replay seeds = the oracle ceiling. Switch BUILT: Brain(recall_choice='hwq'|'hwq_abs'), default OFF (c7aaf6a58, 885a2f1ab).
-    CONFIRM 12-18: NARROWED, NOT flipped (prereg RESULT section). Dev dR +3.28 6/6, dE -3.00, lesion verified; skeptics: A3 gate near-vacuous, test2 weak (t 0.93),
-    never-told leak up, voice echo + open-question intrusion rise. NEXT: fix those reply defects (hwq+blend probe queued; never-told familiarity), then re-CONFIRM.
+    CONFIRM 1 (hwq): NARROWED. CONFIRM 2 (hwq + blend, `2026-12-18-hwqbl-confirm2-prereg.md`): dev dR +4.53 6/6, dE -3, test2 +5.25 6/6, lesion 5/6;
+    NARROWED only by the never-told leak guard (1.17 -> 1.79/life). OWNER 12-18: keep OFF until the leak is fixed. LIVE: leak research round (`_scratch_leak/`).
 - **PARKED:** blurting (23 levers; `2026-12-16-blurting-stocktake.md`).
   - Owner question barred: may sleep replay the brain's own Q/A turns (q_own)? CRM self-report: pre-read STOP 12-16; next method M-B.
 - **INFRA (owner 12-17):**
