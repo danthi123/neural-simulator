@@ -1,5 +1,5 @@
 # Capability: Memory selection (pattern completion and separation)
-# Scope: EIX Step 0 harness (brain/experiments/eix_s0.py): the usage weight is monotone in n_sim, the score algebra (weighted / unweighted max, top-2 sum, winning tokens), ties lose, the metrics on synthetic rows, every fixed verdict branch, the k_in tap (forward unchanged, equals wrb_s0's C0, uninstalls), both lived-JSON layouts, the rows built from the world, TODAY pinned to Brain._speak_turn's recall, and an end-to-end tiny run that never writes a source home
+# Scope: EIX Step 0 harness (brain/experiments/eix_s0.py): the usage weight is monotone in n_sim, the w_loo keep mask (own question and telling left out), the report-only E4_ex caveat, the score algebra (weighted / unweighted max, top-2 sum, winning tokens), ties lose, the metrics on synthetic rows, every fixed verdict branch, the k_in tap (forward unchanged, equals wrb_s0's C0, uninstalls), both lived-JSON layouts, the rows built from the world, TODAY pinned to Brain._speak_turn's recall, and an end-to-end tiny run that never writes a source home
 # Record: brain/research/2026-12-17-entity-key-design-round.md (sections 10-11)
 # Expected-fail: none (mechanics only; whether the usage-weighted index retrieves the told episode at 1.5B is measured on the GPU, not here)
 """CPU only, no model weights: the random tiny PlasticCortex of test_aew_s0, the stub Brain lives of test_aew_s0
@@ -41,6 +41,42 @@ def test_n_sim_counts_rows_at_or_above_tau_and_falls_as_tau_rises():
     Lv2 = torch.cat([Lv, common.repeat(30, 1)])
     w = E.usage_weight(E.n_sim(torch.cat([common, Q[3:4]]), Lv2, 0.8))
     assert float(w[0]) < float(w[1])
+
+
+def test_n_sim_keep_mask_and_loo_rows():
+    g = torch.Generator().manual_seed(1)
+    Lv = torch.nn.functional.normalize(torch.randn(9, 5, generator=g), dim=1)
+    seg = torch.tensor([0, 0, 0, 1, 1, 1, 2, 2, 2])
+    you = ["What is my cat called?", " My cat is called Pixel. ", "hello"]
+    keep = E.loo_keep(seg, you, {"What is my cat called?", "My cat is called Pixel."})
+    assert keep.tolist() == [False] * 6 + [True] * 3
+    Q = Lv[[0, 4, 7]]
+    full, part = E.n_sim(Q, Lv, 0.8), E.n_sim(Q, Lv, 0.8, keep)
+    assert part.tolist() == [0, 0, 1] and bool((full >= part).all()) and full.tolist()[:2] == [1, 1]
+    assert torch.equal(E.n_sim(Q, Lv, 0.8, torch.ones(9, dtype=torch.bool)), full)       # an all-True keep is a no-op
+    assert E.loo_keep(seg, [], {"x"}).tolist() == [True] * 9                            # no lived text: keep all
+    eps = {3: "User: My cat is called Pixel.", 5: "User: I drive a Volvo."}
+    assert E.loo_drop({"q": " What is my cat called? ", "own": 3}, eps) == {"What is my cat called?",
+                                                                            "My cat is called Pixel."}
+    assert E.loo_drop({"q": "Do I have a dog?", "own": None}, eps) == {"Do I have a dog?"}
+    assert E.loo_drop({"q": "q?", "own": 9}, eps) == {"q?"}                             # own not indexed
+
+
+def test_e4_ex_caveat_is_report_only():
+    per = {"42": {"lw": _m(w=0.9, u=0.2)}, "43": {"lw": _m(w=0.9, u=0.2)}}
+    cav = {"42": {"lw": {"top1_u_ex": 0.8, "top1_w_loo": 0.95, "false_w_loo": 0.1}},
+           "43": {"lw": {"top1_u_ex": 0.85}}}
+    c = E.e4_ex_caveat(per, cav)
+    assert c["E4_ex"] == {"42/lw": True, "43/lw": False} and not c["E4_ex_all"]
+    assert c["gain_w_over_u_ex"]["42/lw"] == pytest.approx(0.1) and c["w_loo"]["42/lw"]["top1_w_loo"] == 0.95
+    assert c["w_loo"]["43/lw"] == {"top1_w_loo": None, "false_w_loo": None}
+    c = E.e4_ex_caveat(per, {"42": {"lw": {"top1_u_ex": 0.5}}})
+    assert c["E4_ex"] == {"42/lw": True, "43/lw": None} and c["E4_ex_all"]              # None (missing) is not judged
+    assert E.e4_ex_caveat({}, {})["E4_ex_all"] is False
+    # the verdict itself ignores it: E4 passes on u alone (mechanically easy) even where E4_ex fails
+    assert E.eix_verdict(4, _per(m43=_m(w=0.9, u=0.2)))["verdict"] == "GO-EIX"
+    assert "E4_ex" in E._caveat_line(c) or "u_ex gain" in E._caveat_line(c)
+    assert "no E4_ex read" in E._caveat_line(None)
 
 
 def test_unit_centred():
@@ -327,7 +363,10 @@ def test_end_to_end_tiny_run_never_writes_a_source_home(tmp_path, small, monkeyp
             hd = res["seeds"][s][home]
             assert set(hd["layers"]["0"]) == {"off", "on"} and set(hd["layers"]["0"]["off"]["tau"]) == {"0.7", "0.8", "0.9"}
             t = hd["layers"]["1"]["off"]["tau"]["0.8"]
-            assert {"w", "u", "top2", "u_ex", "weights", "winners"} <= set(t) and "_weights_rows" not in t
+            assert {"w", "u", "top2", "u_ex", "w_loo", "weights", "winners"} <= set(t) and "_weights_rows" not in t
+            assert e["abstain"] is False and len(hd["layers"]["1"]["off"]["loo_dropped_rows"]) == len(hd["rows"])
+            told_drop = [n for r, n in zip(hd["rows"], hd["layers"]["1"]["off"]["loo_dropped_rows"]) if r["kind"] == "told"]
+            assert told_drop and all(n > 0 for n in told_drop)   # the own telling's lived turn is left out
             assert t["w"]["n_told"] == hd["today"]["n_told"] == e["rows"]["told"]
             assert len(hd["today_record"]) == len(hd["rows"])
             j = res["judged"][s][home]
@@ -335,3 +374,6 @@ def test_end_to_end_tiny_run_never_writes_a_source_home(tmp_path, small, monkeyp
             assert j["top1_h"] == hd["today"]["top1"]
     md = open(os.path.join(out, "eix_s0.md")).read()
     assert "**Verdict:" in md and "## Rows at l*" in md and "TOP1 today" in md
+    assert "CAVEAT: E4 is mechanically easy; weighted vs u_ex gain =" in md and "TOP1 w_loo" in md
+    cv = res["verdict"]["caveat"]
+    assert set(cv["E4_ex"]) == {"42/lw", "42/uon", "43/lw", "43/uon"} and "E4_ex (caveat, report-only)" in res["verdict"]["rules"]

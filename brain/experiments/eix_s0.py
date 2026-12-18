@@ -47,9 +47,17 @@ READ (per seed, per home H in {lw: <root>/_lw_rp_loss_s<seed>/trunk, uon: <root>
         S_top2(e) = the sum of the two largest per-token values w(t) max_u cos(t, u)    (report)
         S_u_ex(e) = S_u over the question tokens that are not universal (report): a token whose best match is
                     >= 0.999 in EVERY indexed episode (the shared "User:" prefix, read from the same state in every
-                    turn) ties S_u at 1 for all episodes, so S_u loses every row by the tie rule. E4 is judged on S_u
-                    as fixed; S_u_ex shows what an unweighted max does once that mechanical tie is removed (read from
-                    the index alone, no text).
+                    turn) puts S_u at ~1 for all episodes, so S_u's top-1 is a tie (a loss) or a float-noise winner
+                    (texts are read one forward each, so 1.0000001 vs 0.9999999 decides): S_u TOP1 is ~chance. E4 is
+                    judged on S_u as fixed and is therefore mechanically easy; S_u_ex shows what an unweighted max does
+                    once that universal match is removed (read from the index alone, no text). CAVEAT (report-only,
+                    in the verdict JSON and the md head): E4_ex = TOP1_w >= TOP1_u_ex + 0.10; a GO is not read as
+                    proof that the usage weight does the work unless E4_ex also holds.
+        S_w_loo(e) = S_w with n_sim counted WITHOUT the lived turns whose 'you' line is the question itself or the
+                    row's own telling (report-only): the lived stream holds every telling and some question strings
+                    verbatim ("What is my cat called?"), so told rows' tokens self-count (w <= 0.5 at the entity)
+                    while never-told D entities have n_sim 0 (w 1). The judged rule keeps the full stream (fixed
+                    before data); w_loo shows how much TOP1 and FALSE move without that self-count.
       Top-1 = the unique argmax; a tie at the top loses (no unique winner).
   (4) ROWS. told: every told item's direct and reworded question except items an update superseded (their question is
       the new item's: those are "old" rows, report-only); the episode that told it = the non-permanent episode whose text
@@ -59,7 +67,9 @@ READ (per seed, per home H in {lw: <root>/_lw_rp_loss_s<seed>/trunk, uon: <root>
   (5) TODAY. Hippocampus.recall(b.cortex, b.base, q, question=q.endswith("?"), exclude=permanent if
       recall_skip_permanent), called exactly as Brain._speak_turn calls it (its `gated` last_fetch reset kept), every
       episode's uses / strength / last_used and last_fetch put back after each row. Report-only beside it: the forced
-      top-1 (Hippocampus.best, same exclude).
+      top-1 (Hippocampus.best, same exclude). TODAY calls recall with known=True, as Brain.hear does when abstain is
+      OFF (the default); a home with abstain ON would gate some rows out before _speak_turn, so TODAY can only fire
+      more often than the live brain (conservative for E5: it favours today). The home's abstain flag is recorded.
 METRICS per seed, home, layer, tau (S_w), and for S_u, S_top2 and TODAY:
   TOP1     share of told rows whose top-1 is the episode that told the item (TODAY: recall returned it)
   SIB-ERR  share of told rows of items with >= 1 sibling episode whose top-1 is a sibling's telling (a top tie that
@@ -118,13 +128,16 @@ HOMES = {"lw": "_lw_rp_loss_s{seed}/trunk", "uon": "_uon_s{seed}/pre_night2"}
 HOME_KW = {"lw": {"replay_priority": "loss"}, "uon": {}}
 LIVED = {"lw": "brain/eval/transcripts/2026-12-17-lw-rp-loss-s{seed}.json",
          "uon": "brain/experiments/results/update_oracle_night/update_oracle_night.json"}
-VARIANTS = ("w", "u", "top2", "u_ex")
+VARIANTS = ("w", "u", "top2", "u_ex", "w_loo")
 UNIVERSAL_COS = 0.999   # report-only u_ex control (add_u_ex)
 RULES = {"l*": f"argmax over LAYERS of S_w TOP1 at tau {TAU} on s{SELECT_SEED} (mean over its homes); ties -> lower",
          "E1": f"TOP1_w >= {E1_TOP1}", "E2": f"SIB-ERR_w <= {E2_SIB}", "E3": f"FALSE_w <= {E3_FALSE}",
          "E4": f"TOP1_w >= TOP1_u + {E4_GAIN_U} (the usage weight does the work)",
          "E5": f"TOP1_w >= TOP1_today + {E5_GAIN_H} (today = Hippocampus.recall as _speak_turn calls it)",
-         "GO-EIX": "E1-E5 at l*, tau 0.8, on every home of both seeds; else STOP-EIX (failed rules named)"}
+         "GO-EIX": "E1-E5 at l*, tau 0.8, on every home of both seeds; else STOP-EIX (failed rules named)",
+         "E4_ex (caveat, report-only)": f"TOP1_w >= TOP1_u_ex + {E4_GAIN_U}: E4 is mechanically easy (S_u ~1 for every "
+                                        "episode through the shared prefix); read a GO as the weight's work only if "
+                                        "E4_ex also holds"}
 
 
 # ================================================================ the lived stream
@@ -204,9 +217,30 @@ def unit_centred(X: torch.Tensor, mu: torch.Tensor) -> torch.Tensor:
     return F.normalize(X.float() - mu.float(), dim=1)
 
 
-def n_sim(Q: torch.Tensor, Lv: torch.Tensor, tau: float) -> torch.Tensor:
-    """Q (m, d), Lv (n, d) unit-centred rows -> (m,) # lived rows with cos >= tau."""
-    return (Q @ Lv.T >= tau).sum(1)
+def n_sim(Q: torch.Tensor, Lv: torch.Tensor, tau: float, keep: torch.Tensor | None = None) -> torch.Tensor:
+    """Q (m, d), Lv (n, d) unit-centred rows -> (m,) # lived rows with cos >= tau (only rows where keep (n,) is True,
+    if given: the report-only w_loo count)."""
+    hit = Q @ Lv.T >= tau
+    if keep is not None:
+        hit = hit & keep.bool().unsqueeze(0)
+    return hit.sum(1)
+
+
+def loo_keep(seg: torch.Tensor, lived_you: list, drop: set) -> torch.Tensor:
+    """seg (n,) the lived text index of each lived row, lived_you [the 'you' line of each lived text], drop {strings} ->
+    (n,) bool: False for the rows of a lived text whose 'you' line (stripped) is in drop."""
+    if not lived_you:
+        return torch.ones(seg.shape[0], dtype=torch.bool)
+    bad = torch.tensor([y.strip() in drop for y in lived_you], dtype=torch.bool)
+    return ~bad[seg]
+
+
+def loo_drop(row: dict, eps: dict) -> set:
+    """The lived 'you' lines a row's w_loo count leaves out: its own question, and its own telling's heard line."""
+    d = {row["q"].strip()}
+    if row.get("own") is not None and row["own"] in eps:
+        d.add(eps[row["own"]].removeprefix("User: ").strip())
+    return d
 
 
 def usage_weight(n) -> torch.Tensor:
@@ -348,6 +382,23 @@ def eix_verdict(lstar, per: dict, void: dict | None = None, seeds=SEEDS, homes=t
     return {**base, "checks": checks, "verdict": "GO-EIX"}
 
 
+def e4_ex_caveat(per: dict, cav: dict) -> dict:
+    """Report-only (never changes the verdict): per {seed: {home: judged m}}, cav {seed: {home: {"top1_u_ex", ...}}} ->
+    {"E4_ex": {"<s>/<h>": bool or None}, "gain_w_over_u_ex": {...}, "w_loo": {...}, "note"}. E4 is mechanically easy
+    (S_u ~1 everywhere through the shared prefix); the weight is credited only where E4_ex holds."""
+    ex, gain, loo = {}, {}, {}
+    for s, hs in per.items():
+        for h, m in hs.items():
+            c = (cav.get(s) or {}).get(h) or {}
+            k, tw, tx = f"{s}/{h}", m.get("top1_w"), c.get("top1_u_ex")
+            gain[k] = None if tw is None or tx is None else tw - tx
+            ex[k] = None if gain[k] is None else gain[k] >= E4_GAIN_U - 1e-12
+            loo[k] = {"top1_w_loo": c.get("top1_w_loo"), "false_w_loo": c.get("false_w_loo")}
+    vals = [v for v in ex.values() if v is not None]
+    return {"E4_ex": ex, "gain_w_over_u_ex": gain, "w_loo": loo, "E4_ex_all": bool(vals) and all(vals),
+            "note": "E4 is mechanically easy; read a GO as the usage weight's work only if E4_ex holds everywhere"}
+
+
 # ================================================================ rows (world + the home's episodes; catalog = scoring only)
 def _words(text: str) -> set:
     return {x for x in W._words(text) if len(x) >= 3}
@@ -456,6 +507,8 @@ def read_home(cortex, seed, home, root, work, lived_path, layers, w, df, bkw=Non
         qtexts = [cue_text(r["q"]) for r in rows]
         reads = {on: kin_reads(plastic, base, pipe, list(etexts.values()) + qtexts, layers, on=on) for on in (False, True)}
         cortex_active = bool(getattr(b.cortex, "active", False))
+        abstain = bool(getattr(b, "abstain", False))
+    lv_you = {t: y for t, (y, _) in zip(ltexts, rows_l)}
     you = {r[0].strip() for r in rows_l}
     miss = [x for x in heard if x not in you]
     for r in rows:
@@ -466,13 +519,16 @@ def read_home(cortex, seed, home, root, work, lived_path, layers, w, df, bkw=Non
             "lived": {"n_texts": len(ltexts), "n_rows": sum(len(v["ids"]) for v in lv.values()),
                       "heard_episodes": len(heard), "missing_from_lived": miss, "matches_home": not miss and bool(heard),
                       "source": lived_path},
-            "cortex_active": cortex_active, "_lv": lv, "_reads": reads, "_etexts": etexts, "_pipe": pipe}
+            "cortex_active": cortex_active, "abstain": abstain, "_lv": lv, "_lv_you": lv_you, "_reads": reads, "_etexts": etexts, "_pipe": pipe}
 
 
 def layer_metrics(h: dict, l: int, on: bool = False) -> dict:
     """Every variant's metrics at layer l (taus for S_w and S_top2), plus the weight distribution and the winning
     tokens at tau 0.8. Reads from read_home's tensors."""
-    lvX = torch.cat([v["rows"][l] for v in h["_lv"].values()])
+    lvl = list(h["_lv"].items())
+    lvX = torch.cat([v["rows"][l] for _, v in lvl])
+    seg = torch.cat([torch.full((v["rows"][l].shape[0],), k, dtype=torch.long) for k, (_, v) in enumerate(lvl)])
+    you_l = [h.get("_lv_you", {}).get(t, "") for t, _ in lvl]
     mu = lvX.mean(0)
     Lv = unit_centred(lvX, mu)
     reads, rows = h["_reads"][on], h["rows"]
@@ -480,9 +536,15 @@ def layer_metrics(h: dict, l: int, on: bool = False) -> dict:
     out = {"mu_norm": float(mu.norm()), "n_lived_rows": int(Lv.shape[0]),
            "rows_indexed": int(sum(x.shape[0] for x in E.values())), "episodes": len(E), "tau": {}}
     Qs = [unit_centred(reads[cue_text(r["q"])]["rows"][l], mu) for r in rows]
+    keeps = [loo_keep(seg, you_l, loo_drop(r, h["eps"])) for r in rows]
+    out["loo_dropped_rows"] = [int((~k).sum()) for k in keeps]
     for tau in TAUS:
         ws = [usage_weight(n_sim(Q, Lv, tau)) for Q in Qs]
+        wl = [usage_weight(n_sim(Q, Lv, tau, k)) for Q, k in zip(Qs, keeps)]
         sc = [{j: episode_scores(Q, wq, Ej) for j, Ej in E.items()} for Q, wq in zip(Qs, ws)]
+        for d, Q, wq in zip(sc, Qs, wl):
+            for j, Ej in E.items():
+                d[j]["w_loo"] = episode_scores(Q, wq, Ej)["w"]
         uni = [add_u_ex(d) for d in sc]
         rec = {v: summarise(rows, [{j: s[v] for j, s in d.items()} for d in sc]) for v in VARIANTS}
         ent, frame, win_ent, n_ent = [], [], 0, 0
@@ -553,7 +615,7 @@ def run(cortex, seeds, homes, root, work, lived: dict, layers=LAYERS, log=print,
                         "episodes": {str(j): t[:120] for j, t in h["eps"].items()}, "layers": m, "today": today,
                         "today_record": h["today_rec"]}
             eng["seeds"].setdefault(str(s), {})[home] = {
-                "lived": h["lived"], "cortex_active": h["cortex_active"], "void": v,
+                "lived": h["lived"], "cortex_active": h["cortex_active"], "abstain": h["abstain"], "void": v,
                 "rows": {k: sum(r["kind"] == k for r in h["rows"]) for k in ("told", "old", "identity", "d_frame")},
                 "per_layer": {l: {k: m[l]["off"][k] for k in ("rows_indexed", "episodes", "n_lived_rows", "mu_norm")}
                               for l in m},
@@ -568,7 +630,7 @@ def run(cortex, seeds, homes, root, work, lived: dict, layers=LAYERS, log=print,
     lstar = pick_layer(sel)
     res["l*_scores"] = {str(l): v for l, v in sel.items()}
     res["l*"] = lstar
-    per = {}
+    per, cav = {}, {}
     if lstar is not None:
         for s, sd in res["seeds"].items():
             for home, hd in sd.items():
@@ -576,8 +638,11 @@ def run(cortex, seeds, homes, root, work, lived: dict, layers=LAYERS, log=print,
                 per.setdefault(s, {})[home] = {"top1_w": t["w"]["top1"], "top1_u": t["u"]["top1"],
                                                "top1_h": hd["today"]["top1"], "sib_err": t["w"]["sib_err"],
                                                "false": t["w"]["false"]}
+                cav.setdefault(s, {})[home] = {"top1_u_ex": t["u_ex"]["top1"], "top1_w_loo": t["w_loo"]["top1"],
+                                               "false_w_loo": t["w_loo"]["false"]}
     res["judged"] = per
     res["verdict"] = eix_verdict(lstar, per, void, seeds=tuple(seeds), homes=tuple(homes))
+    res["verdict"]["caveat"] = e4_ex_caveat(per, cav)
     if set(seeds) != set(SEEDS):
         res["verdict"]["note"] = f"seeds run {list(seeds)} (the rule needs {list(SEEDS)})"
     res["engaged"] = eng
@@ -606,6 +671,16 @@ def _f(x):
     return f"{x:.3g}" if isinstance(x, float) else str(x)
 
 
+def _caveat_line(c) -> str:
+    if not c:
+        return "CAVEAT: E4 is mechanically easy (S_u ~1 for every episode through the shared prefix); no E4_ex read.\n"
+    g = ", ".join(f"{k} {_f(x)}" for k, x in c.get("gain_w_over_u_ex", {}).items())
+    lo = ", ".join(f"{k} TOP1 {_f(x.get('top1_w_loo'))} FALSE {_f(x.get('false_w_loo'))}" for k, x in c.get("w_loo", {}).items())
+    return (f"CAVEAT: E4 is mechanically easy; weighted vs u_ex gain = {g} (E4_ex holds everywhere: "
+            f"{c.get('E4_ex_all')}). A GO is read as the usage weight's work only if E4_ex holds. "
+            f"Without the self-count (w_loo, report-only): {lo}\n")
+
+
 def render_md(res: dict) -> str:
     v = res.get("verdict", {})
     L = [f"# EIX Step 0 (usage-weighted token index vs today's recall), {res.get('date')}",
@@ -615,10 +690,11 @@ def render_md(res: dict) -> str:
          "\nRules: " + "; ".join(f"{k}: {t}" for k, t in RULES.items()),
          f"\nl* scores (s{SELECT_SEED} S_w TOP1 at tau {TAU}, mean over homes): {json.dumps(res.get('l*_scores'))}\n",
          f"Judged at l*: {json.dumps(res.get('judged'))}\n",
+         _caveat_line(v.get("caveat")),
          "## Per home, adapters OFF (judged condition)\n",
-         "| seed | home | layer | tau | TOP1 w | TOP1 u | TOP1 u_ex | TOP1 top2 | TOP1 today | dir / rew (w) | SIB-ERR w / u / today | "
+         "| seed | home | layer | tau | TOP1 w | TOP1 u | TOP1 u_ex | TOP1 top2 | TOP1 w_loo / FALSE w_loo | TOP1 today | dir / rew (w) | SIB-ERR w / u / today | "
          "FALSE w / u / today | UPD new>old w | TOP1 ON w | w entity med | w frame med | win tok = entity |",
-         "|---" * 17 + "|"]
+         "|---" * 18 + "|"]
     tl = []
     for s, sd in res["seeds"].items():
         for home, hd in sd.items():
@@ -628,7 +704,8 @@ def render_md(res: dict) -> str:
                     wq = t["weights"]
                     on = d["on"]["tau"][tau]["w"]["top1"]
                     L.append(f"| {s} | {home} | {l} | {tau} | {_f(t['w']['top1'])} | {_f(t['u']['top1'])} | "
-                             f"{_f(t['u_ex']['top1'])} | {_f(t['top2']['top1'])} | {_f(td['top1'])} | {_f(t['w']['top1_direct'])} / "
+                             f"{_f(t['u_ex']['top1'])} | {_f(t['top2']['top1'])} | {_f(t['w_loo']['top1'])} / {_f(t['w_loo']['false'])} | "
+                             f"{_f(td['top1'])} | {_f(t['w']['top1_direct'])} / "
                              f"{_f(t['w']['top1_reworded'])} | {_f(t['w']['sib_err'])} / {_f(t['u']['sib_err'])} / "
                              f"{_f(td['sib_err'])} | {_f(t['w']['false'])} / {_f(t['u']['false'])} / {_f(td['false'])} | "
                              f"{_f(t['w']['upd_new_over_old'])} | {_f(on)} | {_f(wq['entity']['median'])} | "
@@ -652,7 +729,12 @@ def render_md(res: dict) -> str:
                              f"{pw['cls']} | {pu['cls']} | {pt['cls']} | {_f(pw['best'])} | {_f(pw['own'])} | {tok} |")
     L.append("\nNotes: the catalog (entity words, item labels, shared-word flags) is used only to score and to report; "
              "the index reads no text. ON = episodes and questions read with the home's adapters, usage statistics "
-             "unchanged (report-only).\n")
+             "unchanged (report-only). TODAY calls recall with known=True (Brain.hear with abstain OFF, the default); a "
+             "home with abstain ON would gate rows out first, so TODAY can only fire more often than the live brain "
+             "(conservative for E5). Usage-stream bias (rule fixed before data, kept): the lived stream holds every "
+             "telling and some question strings verbatim, so told rows' tokens self-count (entity w <= 0.5) while "
+             "never-told D entities have n_sim 0 (w 1); this inflates FALSE and handicaps told rows. w_loo (report-only) "
+             "drops the row's own question and telling turns from n_sim.\n")
     L.append(f"\n## Engaged\n\n```\n{json.dumps(_strip(res.get('engaged')), default=str)[:6000]}\n```")
     return "\n".join(L) + "\n"
 
