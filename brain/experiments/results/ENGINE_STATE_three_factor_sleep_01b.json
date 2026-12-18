@@ -1,0 +1,145 @@
+{
+ "root": "three_factor_sleep_01b",
+ "commit": "71b6e990634243febc8d3aa0bcca12cc6983d40a",
+ "tree": "586f7322c6f8e17a638580aa76aaf562d3d6a5cb",
+ "current": "three_factor_sleep_01b",
+ "chain": [
+  "three_factor_sleep_01b"
+ ],
+ "variants": {
+  "Does reward-gated perturbation on the adapters' rank units (three-factor, forward-only) store told facts (0.1B then 0.4B)?": [
+   "three_factor_sleep_01b"
+  ]
+ },
+ "specs": {
+  "three_factor_sleep_01b": {
+   "phase": "dev",
+   "jobs": {
+    "smoke/smoke": {
+     "key": "smoke/smoke",
+     "seed": 7,
+     "params": "--arms gradient,three_factor --steps 24 --tag smoke",
+     "status": "done",
+     "attempts": 1,
+     "node": "pool41",
+     "jd": "brain-lane/engine/jobs/three_factor_sleep_01b-586f7322/smoke_smoke_a0",
+     "started": "2026-11-28 00:24Z",
+     "t0": 1795825450.966236,
+     "finished": "2026-11-28 00:32Z"
+    },
+    "dev/ref": {
+     "key": "dev/ref",
+     "seed": 7,
+     "params": "--arms no_sleep,gradient,gradient_rank --tag ref",
+     "status": "done",
+     "attempts": 1,
+     "node": "pool41",
+     "jd": "brain-lane/engine/jobs/three_factor_sleep_01b-586f7322/dev_ref_a0",
+     "started": "2026-11-28 00:32Z",
+     "t0": 1795825933.7621102,
+     "finished": "2026-11-28 00:40Z"
+    },
+    "dev/lr3e-05_sig0.01": {
+     "key": "dev/lr3e-05_sig0.01",
+     "seed": 7,
+     "params": "--arms three_factor --lr 3e-05 --sigma 0.01 --tag lr3e-05_sig0.01",
+     "status": "done",
+     "attempts": 1,
+     "node": "pool41",
+     "jd": "brain-lane/engine/jobs/three_factor_sleep_01b-586f7322/dev_lr3e-05_sig0.01_a0",
+     "started": "2026-11-28 00:40Z",
+     "t0": 1795826415.8269272,
+     "finished": "2026-11-28 01:30Z"
+    },
+    "dev/lr3e-05_sig0.03": {
+     "key": "dev/lr3e-05_sig0.03",
+     "seed": 7,
+     "params": "--arms three_factor --lr 3e-05 --sigma 0.03 --tag lr3e-05_sig0.03",
+     "status": "done",
+     "attempts": 1,
+     "node": "pool41",
+     "jd": "brain-lane/engine/jobs/three_factor_sleep_01b-586f7322/dev_lr3e-05_sig0.03_a0",
+     "started": "2026-11-28 01:30Z",
+     "t0": 1795829432.4197953,
+     "finished": "2026-11-28 02:22Z"
+    },
+    "dev/lr3e-05_sig0.1": {
+     "key": "dev/lr3e-05_sig0.1",
+     "seed": 7,
+     "params": "--arms three_factor --lr 3e-05 --sigma 0.1 --tag lr3e-05_sig0.1",
+     "status": "done",
+     "attempts": 1,
+     "node": "pool41",
+     "jd": "brain-lane/engine/jobs/three_factor_sleep_01b-586f7322/dev_lr3e-05_sig0.1_a0",
+     "started": "2026-11-28 02:22Z",
+     "t0": 1795832559.7320454,
+     "finished": "2026-11-28 03:14Z"
+    },
+    "dev/lr0.0001_sig0.01": {
+     "key": "dev/lr0.0001_sig0.01",
+     "seed": 7,
+     "params": "--arms three_factor --lr 0.0001 --sigma 0.01 --tag lr0.0001_sig0.01",
+     "status": "running",
+     "attempts": 1,
+     "node": "pool41",
+     "jd": "brain-lane/engine/jobs/three_factor_sleep_01b-586f7322/dev_lr0.0001_sig0.01_a0",
+     "started": "2026-11-28 03:14Z",
+     "t0": 1795835687.7337022
+    },
+    "dev/lr0.0001_sig0.03": {
+     "key": "dev/lr0.0001_sig0.03",
+     "seed": 7,
+     "params": "--arms three_factor --lr 0.0001 --sigma 0.03 --tag lr0.0001_sig0.03",
+     "status": "pending",
+     "attempts": 0,
+     "node": null,
+     "jd": null
+    },
+    "dev/lr0.0001_sig0.1": {
+     "key": "dev/lr0.0001_sig0.1",
+     "seed": 7,
+     "params": "--arms three_factor --lr 0.0001 --sigma 0.1 --tag lr0.0001_sig0.1",
+     "status": "pending",
+     "attempts": 0,
+     "node": null,
+     "jd": null
+    },
+    "dev/lr0.0003_sig0.01": {
+     "key": "dev/lr0.0003_sig0.01",
+     "seed": 7,
+     "params": "--arms three_factor --lr 0.0003 --sigma 0.01 --tag lr0.0003_sig0.01",
+     "status": "pending",
+     "attempts": 0,
+     "node": null,
+     "jd": null
+    },
+    "dev/lr0.0003_sig0.03": {
+     "key": "dev/lr0.0003_sig0.03",
+     "seed": 7,
+     "params": "--arms three_factor --lr 0.0003 --sigma 0.03 --tag lr0.0003_sig0.03",
+     "status": "pending",
+     "attempts": 0,
+     "node": null,
+     "jd": null
+    },
+    "dev/lr0.0003_sig0.1": {
+     "key": "dev/lr0.0003_sig0.1",
+     "seed": 7,
+     "params": "--arms three_factor --lr 0.0003 --sigma 0.1 --tag lr0.0003_sig0.1",
+     "status": "pending",
+     "attempts": 0,
+     "node": null,
+     "jd": null
+    }
+   },
+   "pick": null,
+   "verdict": null,
+   "smoke": {
+    "peak_rss_gb": 2.889263153076172,
+    "wall_s": 414.97,
+    "memcap_gb": 5
+   }
+  }
+ },
+ "finished": null
+}

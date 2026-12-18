@@ -1,0 +1,81 @@
+{
+ "root": "translation_s1a",
+ "commit": "18d5f162e31d8ce9874e4d7103278f4625914158",
+ "tree": "67337ea2f3859c962caea9a46231fab1884ce7f6",
+ "current": "translation_s1a",
+ "chain": [
+  "translation_s1a"
+ ],
+ "variants": {
+  "Can a residual write at layer 12 (dense, top-64 raw, random-projection top-64) carry a told fact over hippocampus-off (S1a)?": [
+   "translation_s1a"
+  ]
+ },
+ "specs": {
+  "translation_s1a": {
+   "phase": "six",
+   "jobs": {
+    "smoke/smoke": {
+     "key": "smoke/smoke",
+     "seed": 319,
+     "params": "--units META,OFF,C,PPL,DEV-DENSE@1,DELTA,SHAM-DELTA,DENSE@1,SHAM-DENSE@1,ORACLE-RES,REPRO --gains 1 --limit 3 --tag smoke",
+     "status": "done",
+     "attempts": 1,
+     "node": "pool40",
+     "jd": "brain-lane/engine/jobs/translation_s1a-67337ea2/smoke_smoke_a0",
+     "started": "2026-11-28 02:41Z",
+     "t0": 1795833702.7158654,
+     "finished": "2026-11-28 02:51Z"
+    },
+    "six/s319": {
+     "key": "six/s319",
+     "seed": 319,
+     "params": "",
+     "status": "running",
+     "attempts": 1,
+     "node": "pool40",
+     "jd": "brain-lane/engine/jobs/translation_s1a-67337ea2/six_s319_a0",
+     "started": "2026-11-28 02:51Z",
+     "t0": 1795834312.7106147
+    },
+    "six/s320": {
+     "key": "six/s320",
+     "seed": 320,
+     "params": "",
+     "status": "running",
+     "attempts": 1,
+     "node": "pool42",
+     "jd": "brain-lane/engine/jobs/translation_s1a-67337ea2/six_s320_a0",
+     "started": "2026-11-28 02:51Z",
+     "t0": 1795834318.4368055
+    },
+    "six/s321": {
+     "key": "six/s321",
+     "seed": 321,
+     "params": "",
+     "status": "pending",
+     "attempts": 0,
+     "node": null,
+     "jd": null
+    }
+   },
+   "pick": {
+    "params": "",
+    "memcap": {
+     "319": 13,
+     "320": 13,
+     "321": 13
+    }
+   },
+   "verdict": null,
+   "smoke": {
+    "peak_rss_gb": 9.644706726074219,
+    "wall_s": 603.63,
+    "memcap_gb": 14
+   },
+   "pick_written": true,
+   "six_reached": true
+  }
+ },
+ "finished": null
+}

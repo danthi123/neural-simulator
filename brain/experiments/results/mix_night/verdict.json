@@ -1,0 +1,81 @@
+{
+ "verdict": "HOLD-DEV",
+ "summary": "pick stopped the chain: step 0 s320: determinism pair MISS (A0r vs A0 n13); registered fallback: rerun step 0 at THREADS=1 on every node, by hand (prereg section 5)",
+ "spec": "mix_night",
+ "question": "Does a REMIX/keep-coverage recipe change cut multi-night language drift on the K-P slept store?",
+ "prereg": "brain/research/2026-11-27-mix-night-prereg.md",
+ "pick": {
+  "step0": {
+   "319": {
+    "rss_by_arm_kb": {
+     "A0": 4036696,
+     "A0r": 4037364,
+     "A2": 4039352
+    },
+    "cap_gb": 7
+   }
+  },
+  "stop": "step 0 s320: determinism pair MISS (A0r vs A0 n13); registered fallback: rerun step 0 at THREADS=1 on every node, by hand (prereg section 5)"
+ },
+ "smoke": {
+  "peak_rss_gb": 3.849945068359375,
+  "wall_s": 513.43,
+  "memcap_gb": 7
+ },
+ "commit": "ce3649eae291f209d9870396e0ed83dec7407fee",
+ "jobs": {
+  "smoke/smoke": "done",
+  "dev/step0_s319": "done",
+  "dev/step0_s320": "done",
+  "dev/step0_s321": "done"
+ },
+ "when": "2026-11-28 02:19Z",
+ "preconditions": [
+  {
+   "kind": "require",
+   "name": "commit and brain/ tree recorded",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "smoke rc 0",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "smoke measured peak RSS",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": "peak_rss_gb=3.849945068359375"
+  },
+  {
+   "kind": "require",
+   "name": "job dev/step0_s319 present and parsed",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "job dev/step0_s320 present and parsed",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "job dev/step0_s321 present and parsed",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  }
+ ],
+ "preconditions_status": "GO",
+ "undefined_reasons": [],
+ "disabled_processes": [],
+ "verdict_raw": "HOLD-DEV"
+}

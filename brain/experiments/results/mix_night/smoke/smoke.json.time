@@ -1,0 +1,4 @@
+	Maximum resident set size (kbytes): 4163508
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 13:59.59
+	Peak GPU memory (MiB): 16874 (nvidia-smi sampled, above the idle baseline)
+	Exit status: 0

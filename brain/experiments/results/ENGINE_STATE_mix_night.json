@@ -1,0 +1,73 @@
+{
+ "root": "mix_night",
+ "commit": "d6ebd36ab611b8fb0a2c53ce9ff63d5c458fe949",
+ "tree": "efe553ec98945b29ffa74cde86a9cdb48eea80fa",
+ "current": "mix_night",
+ "chain": [
+  "mix_night"
+ ],
+ "variants": {
+  "Does a REMIX/keep-coverage recipe change cut multi-night language drift on the K-P slept store?": [
+   "mix_night"
+  ]
+ },
+ "specs": {
+  "mix_night": {
+   "phase": "dev",
+   "jobs": {
+    "smoke/smoke": {
+     "key": "smoke/smoke",
+     "seed": 319,
+     "params": "A0r",
+     "status": "done",
+     "attempts": 1,
+     "node": "w3090",
+     "jd": "brain-lane/engine/jobs/mix_night-efe553ec/smoke_smoke_a0",
+     "started": "2026-11-28 02:49Z",
+     "t0": 1795834150.1044307,
+     "finished": "2026-11-28 03:03Z"
+    },
+    "dev/step0_s319": {
+     "key": "dev/step0_s319",
+     "seed": 319,
+     "params": "A0r A0@13 DET A2@13",
+     "status": "done",
+     "attempts": 1,
+     "node": "w3090",
+     "jd": "brain-lane/engine/jobs/mix_night-efe553ec/dev_step0_s319_a0",
+     "started": "2026-11-28 03:05Z",
+     "t0": 1795835110.2477937,
+     "finished": "2026-11-28 03:43Z"
+    },
+    "dev/step0_s320": {
+     "key": "dev/step0_s320",
+     "seed": 320,
+     "params": "A0r A0@13 DET A2@13",
+     "status": "running",
+     "attempts": 1,
+     "node": "w3090",
+     "jd": "brain-lane/engine/jobs/mix_night-efe553ec/dev_step0_s320_a0",
+     "started": "2026-11-28 03:43Z",
+     "t0": 1795837390.3647995
+    },
+    "dev/step0_s321": {
+     "key": "dev/step0_s321",
+     "seed": 321,
+     "params": "A0r A0@13 DET A2@13",
+     "status": "pending",
+     "attempts": 0,
+     "node": null,
+     "jd": null
+    }
+   },
+   "pick": null,
+   "verdict": null,
+   "smoke": {
+    "peak_rss_gb": 3.970630645751953,
+    "wall_s": 839.59,
+    "memcap_gb": 7
+   }
+  }
+ },
+ "finished": null
+}
