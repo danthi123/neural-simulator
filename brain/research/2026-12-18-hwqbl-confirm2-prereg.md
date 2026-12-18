@@ -58,3 +58,13 @@ Transcripts are in `brain/eval/transcripts/c2/`; the verdict is in `c2/VERDICT.t
 - Verdict by the fixed rule: **NARROWED, not flipped.**
 - The single remaining blocker: told facts leak into answers to never-told questions more often. The right-episode fetch fires on never-told questions too; rbench NEVER-FETCH was about 0.83.
 - Next: a never-told refusal for the chooser (familiarity or abstention), screened offline on the rbench dumps first. Then rule 6 is re-checked on the same lives with the refusal added.
+
+### Never-told refusal screens (offline on the rbench dumps, rules fixed before each run; `_scratch_hwq/{refusal,support}_sweep.py`)
+1. **Robust-z abstention (rule D z0 2 → 7): STOP.** To get dev never-fetch to 1/3 or below, z0 must be 4.5, and then judge TOP1 falls to 0.53-0.73 with update-new 1-2/6.
+   - Never-told questions score as distinctively as told ones on the whole-cue score.
+2. **Salient-token support** (the best match of the cue's most salient token: a CA1-mismatch-like read): narrow FAIL.
+   - Chosen on dev: k 1, theta 0.55.
+   - Judge: TOP1 0.87 / 0.80 / 0.87 / 0.80; update-new 4 / 3 / 4 / 3; never-fetch 0.5 / 0.33. The bars were 0.85, 4 and 0.5.
+   - It is the better trade, but it misses.
+- **Leak anatomy** (CONFIRM 2 ON lives, never-told rows): the leak rate is 29/44 when the chooser fetched and 14/28 when it abstained. About half of the leak comes from the slept adapters, not from the fetch. So a fetch refusal alone cannot bring the leak to the OFF level.
+- Lever count on the never-told leak: 2. Research comes before a third. This is board #291's wall ("says it does not know").
