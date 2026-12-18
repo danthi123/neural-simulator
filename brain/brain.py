@@ -403,7 +403,7 @@ class Brain:
                  expression_mode: str | None = None, expression_shuf_from=None,
                  sleep_basin_homeostasis: str | None = None, expression_window: str = "turn",
                  slept_gate: str | None = None, supersede=None, inner_recollection=None,
-                 recall_choice: str | None = None):
+                 recall_choice: str | None = None, recall_led_gain: float | None = None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -749,6 +749,17 @@ class Brain:
             if recall_choice not in _rcm.MODES:
                 raise ValueError(f"recall_choice must be None or one of {_rcm.MODES}, not {recall_choice!r}")
         self.recall_choice = recall_choice
+        # recall_led_gain (switch, default None = hwq_led speaks lived-winner replies with the slept adapters fully OFF,
+        # byte-identical): a float g in (0, 1) instead speaks them with every slept low-rank term scaled by g (the
+        # expression-gain path, _cmix_expr), keeping part of the brain's own consolidated voice. Only with 'hwq_led'.
+        if recall_led_gain is not None:
+            if recall_choice != "hwq_led":
+                raise ValueError("recall_led_gain needs recall_choice='hwq_led'")
+            if expression_mode is not None:
+                raise ValueError("recall_led_gain and expression_mode both set the expression gain; use one")
+            if not 0.0 < float(recall_led_gain) < 1.0:
+                raise ValueError("recall_led_gain must be in (0, 1)")
+        self.recall_led_gain = recall_led_gain
         self._rc = None   # the HwqChooser (switch on only), built with the hippocampus below
         self.inner_recollection = _check_inner_recollection(inner_recollection)
         self._ir_arg = inner_recollection   # None = what the home stored; False = off even if stored
@@ -1280,10 +1291,16 @@ class Brain:
             # off for _say only; _say restores the setting, also on an exception); a permanent winner or an abstention
             # keeps the configured setting
             if led.last.get("took") == "lived" and ep is not None:
-                on = False
+                if self.recall_led_gain is None:
+                    on = False
+                elif on:   # scaled, not silenced: this reply is read and spoken at the led gain (expression path)
+                    erm = {"mode": "hwq_led", "g": float(self.recall_led_gain), "R": None, "E": None, "S": None}
+                    led.last["led_gain"] = erm["g"]
             led.last["adapters_on"] = bool(on)
         if keep is not None:   # blend mode: pass 2 continues this exact speaking state (no second recall)
             keep["active"], keep["on"] = active, on
+            if erm is not None and erm.get("mode") == "hwq_led":   # recall_led_gain: pass 2 speaks at the same gain
+                keep["led_erm"] = erm
         return self._say(text, info, active, on, erm), ep, carried
 
     def _say(self, text: str, info: dict, active, on: bool, erm=None) -> str:
@@ -1462,7 +1479,7 @@ class Brain:
         info2 = {}
         try:
             with BL.Blend(self, fu, f0, lam) as bl:
-                reply = self._say(text, info2, cap["active"], cap["on"])
+                reply = self._say(text, info2, cap["active"], cap["on"], cap.get("led_erm"))
         finally:
             self._recent_replies = keep["recent"]
         if "withheld" in info2:

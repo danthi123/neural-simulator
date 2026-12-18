@@ -455,3 +455,15 @@ def test_lw_probe_hled_arm_end_to_end(tmp_path, monkeypatch):
     P.write_outputs(out, str(tmp_path / "o" / "p"))
     md = open(tmp_path / "o" / "p.md").read()
     assert "hippocampus-led speech" in md and "[hled " in md
+
+
+def test_recall_led_gain_validation_and_default():
+    import pytest
+    from brain.brain import Brain
+    import inspect
+    sig = inspect.signature(Brain.__init__)
+    assert sig.parameters["recall_led_gain"].default is None
+    from brain.experiments import lw_probe as LP
+    kw = LP.arm_brain_kw("hledg", 42, {"recall_choice": "hwq"})
+    assert kw["recall_choice"] == "hwq_led" and kw["recall_led_gain"] == LP.HLEDG_GAIN == 0.5
+    assert "recall_led_gain" not in LP.arm_brain_kw("hled", 42, None)

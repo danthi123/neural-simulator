@@ -54,7 +54,11 @@ from brain.eval import life
 from brain.eval import life_weekly as LW
 from brain.eval import life_weekly_bank as WB
 
-ARMS = ("repro", "bl", "orc", "orc_bl", "tix", "tix_bl", "tixr", "tixr_bl", "hwq", "hwq_bl", "hwq_abs", "hled", "hled_bl")
+ARMS = ("repro", "bl", "orc", "orc_bl", "tix", "tix_bl", "tixr", "tixr_bl", "hwq", "hwq_bl", "hwq_abs", "hled", "hled_bl", "hledg")
+# hledg (2026-12-18, after the CONFIRM-3 skeptics found pretrained-persona refusals when lived-winner replies are spoken
+# with the slept adapters fully OFF): hwq_led with recall_led_gain HLEDG_GAIN (adapters scaled, not silenced). Fixed
+# before any hledg data.
+HLEDG_GAIN = 0.5
 # hled (added 2026-12-18, Method 1 of brain/research/2026-12-18-leak-research-round.md, before any hled data): the
 # DEPLOYED switch Brain(recall_choice='hwq_led') (hippocampus-led speech), set over the base --brain-kw (whatever else it
 # holds, e.g. the blend, is kept); hled_bl adds the blend. No recall patch: the Brain's own chooser runs.
@@ -89,6 +93,8 @@ def arm_brain_kw(arm: str, seed: int, base_kw: dict | None) -> dict:
     kw = {"sleep_seed": seed, **(base_kw or {})}
     if has_hled(arm):
         kw["recall_choice"] = "hwq_led"
+        if arm == "hledg":
+            kw["recall_led_gain"] = HLEDG_GAIN
     if arm.endswith("bl"):
         kw["inner_recollection"] = dict(BLEND)
     return kw

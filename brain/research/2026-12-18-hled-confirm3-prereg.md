@@ -65,3 +65,32 @@ Transcripts: `brain/eval/transcripts/c4/`; verdict: `c4/VERDICT.txt`.
 
 - **Reading of R4.** On s100 and s101 the lesioned trunk itself is already better. Those trunks slept on lives whose day-2 replies were hippocampus-led, so the adapters may have consolidated cleaner content. R4 tests attribution, not harm.
 - Verdict by the fixed rule: **NARROWED**. A flip needs a ruling against the prereg. Skeptics and the owner come next.
+
+## Skeptics on CONFIRM 3 (3 × sonnet, lens block verbatim): all NARROWED, not flipped
+- **Blocker 1: the lesion was mis-built.** It did not switch the blend off: brain.py restores inner_recollection from meta, and the blend fired on 11-14/30 rows. So R4 tested hwq_led alone.
+- **Blocker 2: told-fact refusals.** My own regex count shows refusal-like replies on told rows:
+
+| arm | refusal-like / told rows |
+|---|---|
+| OFF | 0/300 |
+| hwq | 0/180 |
+| hwq + blend | 0/180 |
+| **hwq_led + blend, dev** | **20/180** |
+| **hwq_led + blend, test2** | **5/180** |
+
+  - Examples: "What name did I give my cat?" → "I'm sorry, but I don't have access to personal information…"; "as an AI language model…".
+  - Speaking lived-winner replies with the slept adapters fully OFF lets the pretrained assistant persona through. This is a hwq_led defect.
+- **Other caveats:**
+  - On dev, ON min ≤ OFF max on 3/6 seeds.
+  - The OFF nulls span many commits; the drift check covers s42 only.
+  - Workstation only.
+  - The live-chat scale is unmeasured.
+
+## Next EXPLORE, hledg (rules fixed before data)
+- **Arm:** `recall_led_gain` 0.5 (Brain switch, default None = byte-identical). Lived-winner replies are spoken with the slept terms scaled by 0.5, not silenced.
+- **Probe:** `repro` vs `hledg` on the 12 CONFIRM-2 dev ON trunks, as in hled Step 0, with these bars pooled:
+  - never_told_leak ≤ 14
+  - R ≥ repro − 12
+  - identity ≥ 20/24
+  - refusal-like replies on told rows ≤ 2 (the same regex as above, `_scratch/hledg_eval.py`)
+- **Plus:** a correct lesion arm design for the next CONFIRM. Pass `inner_recollection=False` and `recall_choice=None` explicitly.
