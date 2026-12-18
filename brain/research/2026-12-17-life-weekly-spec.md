@@ -189,9 +189,9 @@ The build follows the critique, so several Part A counts changed. `brain/eval/li
 The open-floor thresholds (8 words, at most 2 short replies, distinct-bigram ratio 0.6) and the stale, negation and `named_fox` regexes are first guesses. Calibrate them on the baseline week.
 
 ## Noise floor read (2026-12-17 evening; report-only; proposes Amendment A2, not yet adopted)
-The null perturbation is `sleep_seed` 0 / 1 / 2: only the replay draw order changes, and everything else is identical. Transcripts are `2026-12-17-lw-ss{1,2}-s4{2,3}`.
+The null perturbation is `sleep_seed` = seed (the baseline) / 1 / 2: only the replay draw order changes, and everything else is identical. Transcripts are `2026-12-17-lw-ss{1,2}-s4{2,3}`.
 
-| seed | LW-R (ss 0 / 1 / 2) | LW-E (ss 0 / 1 / 2) |
+| seed | LW-R (ss seed / 1 / 2) | LW-E (ss seed / 1 / 2) |
 |---|---|---|
 | s42 | 9 / 8 / 8 | 14 / 12 / 13 |
 | s43 | 3 / 8 / 4 | 11 / 14 / 13 |
@@ -208,9 +208,9 @@ The null perturbation is `sleep_seed` 0 / 1 / 2: only the replay draw order chan
   - No lever clears the null band upward on both seeds. The KILL verdicts stand. The s43 "lead" (R 11) does not survive the s42 harm.
 - **Proposed A2 (to adopt before the next EXPLORE, tightening only):** an EXPLORE lever passes only if, on both seeds, R exceeds that seed's null-band max, or E falls below its null-band min, and the other metric stays inside its band. The band is 3 sleep_seeds per seed. Prefer s42 plus one more stable seed over s43 for EXPLORE, after reading the null band on s44, s100, s101 and s102 (about 8 runs, about 90 GPU-min).
 
-### Six-seed null band (sleep_seed 0 / 1 / 2) and Amendment A2, ADOPTED 2026-12-17 (tightening; before any new EXPLORE)
+### Six-seed null band (sleep_seed = seed / 1 / 2) and Amendment A2, ADOPTED 2026-12-17 (tightening; before any new EXPLORE)
 
-| seed | R (ss 0 / 1 / 2) | E (ss 0 / 1 / 2) |
+| seed | R (ss seed / 1 / 2) | E (ss seed / 1 / 2) |
 |---|---|---|
 | 42 | 9 / 8 / 8 | 14 / 12 / 13 |
 | 43 | 3 / 8 / 4 | 11 / 14 / 13 |
@@ -219,12 +219,15 @@ The null perturbation is `sleep_seed` 0 / 1 / 2: only the replay draw order chan
 | 101 | 5 / 8 / 7 | 13 / 13 / 12 |
 | 102 | 9 / 8 / 8 | 13 / 12 / 11 |
 
-- **R is noisy.** The replay order alone moves a seed's R by up to 6 (s44 2 → 8). Six-seed sums are 33, 42 and 43, so the 12-17 baseline (sleep_seed 0) was a LOW draw.
+- **R is noisy.** The replay order alone moves a seed's R by up to 6 (s44 2 → 8). Six-seed sums are 33, 42 and 43, so the 12-17 baseline (sleep_seed = seed) was a LOW draw.
   - The voice blend's 33 → 41 sits inside the null range of the baseline itself (42, 43). Its NARROWED, not-flipped verdict was right, and the gain is not evidence.
 - **E is stable:** 11-14 on every seed and draw.
 - **A2 (adopted):**
   1. EXPLORE runs on s42 and s102, the two stable seeds (R 8-9).
   2. An EXPLORE lever passes only if, on both seeds, R > that seed's null max or E < its null min, and the other metric stays inside its null band.
-  3. CONFIRM compares each seed's arm mean over sleep_seed 0 and 1 against that seed's null mean over 0 / 1 / 2. The six-seed mean ΔR bar of 1.5 stays.
+  3. CONFIRM compares each seed's arm mean over sleep_seed {seed, 1} against that seed's null mean over {seed, 1, 2}. The six-seed mean ΔR bar of 1.5 stays.
   4. Every claim quotes the band.
 - Spec §8's two-seed rule is superseded by A2 for EXPLORE. The 12-17 KILLs are re-read under A2 in the note above, and they stand.
+
+- Correction (12-17 night): the baseline lives ran with `sleep_seed` = the life seed (42, 43, ...), not 0. The band columns labelled ss0 are that run.
+  The band is still three distinct replay seeds per life.
