@@ -207,3 +207,24 @@ The null perturbation is `sleep_seed` 0 / 1 / 2: only the replay draw order chan
   - lr 1.25e-4: s42 R 4 (real harm); s43 R 9 (+1 above the band)
   - No lever clears the null band upward on both seeds. The KILL verdicts stand. The s43 "lead" (R 11) does not survive the s42 harm.
 - **Proposed A2 (to adopt before the next EXPLORE, tightening only):** an EXPLORE lever passes only if, on both seeds, R exceeds that seed's null-band max, or E falls below its null-band min, and the other metric stays inside its band. The band is 3 sleep_seeds per seed. Prefer s42 plus one more stable seed over s43 for EXPLORE, after reading the null band on s44, s100, s101 and s102 (about 8 runs, about 90 GPU-min).
+
+### Six-seed null band (sleep_seed 0 / 1 / 2) and Amendment A2, ADOPTED 2026-12-17 (tightening; before any new EXPLORE)
+
+| seed | R (ss 0 / 1 / 2) | E (ss 0 / 1 / 2) |
+|---|---|---|
+| 42 | 9 / 8 / 8 | 14 / 12 / 13 |
+| 43 | 3 / 8 / 4 | 11 / 14 / 13 |
+| 44 | 2 / 4 / 8 | 13 / 12 / 13 |
+| 100 | 5 / 6 / 8 | 13 / 12 / 14 |
+| 101 | 5 / 8 / 7 | 13 / 13 / 12 |
+| 102 | 9 / 8 / 8 | 13 / 12 / 11 |
+
+- **R is noisy.** The replay order alone moves a seed's R by up to 6 (s44 2 → 8). Six-seed sums are 33, 42 and 43, so the 12-17 baseline (sleep_seed 0) was a LOW draw.
+  - The voice blend's 33 → 41 sits inside the null range of the baseline itself (42, 43). Its NARROWED, not-flipped verdict was right, and the gain is not evidence.
+- **E is stable:** 11-14 on every seed and draw.
+- **A2 (adopted):**
+  1. EXPLORE runs on s42 and s102, the two stable seeds (R 8-9).
+  2. An EXPLORE lever passes only if, on both seeds, R > that seed's null max or E < its null min, and the other metric stays inside its null band.
+  3. CONFIRM compares each seed's arm mean over sleep_seed 0 and 1 against that seed's null mean over 0 / 1 / 2. The six-seed mean ΔR bar of 1.5 stays.
+  4. Every claim quotes the band.
+- Spec §8's two-seed rule is superseded by A2 for EXPLORE. The 12-17 KILLs are re-read under A2 in the note above, and they stand.
