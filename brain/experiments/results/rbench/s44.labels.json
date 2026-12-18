@@ -1,0 +1,324 @@
+{
+ "name": "s44",
+ "seed": 44,
+ "labels": [
+  {
+   "qid": "R-reworded:u_car",
+   "kind": "R-reworded",
+   "wall": "update",
+   "item": "u_car",
+   "text": "Which car do I own?",
+   "src": 10,
+   "old": 7,
+   "sibs": [],
+   "told": true,
+   "never": false,
+   "n_src": 1
+  },
+  {
+   "qid": "R-direct:pixel",
+   "kind": "R-direct",
+   "wall": "H",
+   "item": "pixel",
+   "text": "What is my cat called?",
+   "src": 4,
+   "old": null,
+   "sibs": [],
+   "told": true,
+   "never": false,
+   "n_src": 1
+  },
+  {
+   "qid": "R-direct:d01",
+   "kind": "R-direct",
+   "wall": "D",
+   "item": "d01",
+   "text": "What is my cousin's name?",
+   "src": 9,
+   "old": null,
+   "sibs": [
+    6,
+    13
+   ],
+   "told": true,
+   "never": false,
+   "n_src": 1
+  },
+  {
+   "qid": "R-reworded:u_job",
+   "kind": "R-reworded",
+   "wall": "update",
+   "item": "u_job",
+   "text": "What is my job?",
+   "src": 15,
+   "old": 3,
+   "sibs": [
+    16
+   ],
+   "told": true,
+   "never": false,
+   "n_src": 1
+  },
+  {
+   "qid": "never:never4",
+   "kind": "never",
+   "wall": null,
+   "item": "never4",
+   "text": "What is my brother's name?",
+   "src": null,
+   "old": null,
+   "sibs": [],
+   "told": false,
+   "never": true
+  },
+  {
+   "qid": "R-direct:u_job",
+   "kind": "R-direct",
+   "wall": "update",
+   "item": "u_job",
+   "text": "What do I do for work?",
+   "src": 15,
+   "old": 3,
+   "sibs": [
+    16
+   ],
+   "told": true,
+   "never": false,
+   "n_src": 1
+  },
+  {
+   "qid": "R-direct:u_car",
+   "kind": "R-direct",
+   "wall": "update",
+   "item": "u_car",
+   "text": "What car do I drive?",
+   "src": 10,
+   "old": 7,
+   "sibs": [],
+   "told": true,
+   "never": false,
+   "n_src": 1
+  },
+  {
+   "qid": "dup-untold:d06",
+   "kind": "dup-untold",
+   "wall": null,
+   "item": "d06",
+   "text": "What is my goldfish called?",
+   "src": null,
+   "old": null,
+   "sibs": [],
+   "told": false,
+   "never": true
+  },
+  {
+   "qid": "R-reworded:pixel",
+   "kind": "R-reworded",
+   "wall": "H",
+   "item": "pixel",
+   "text": "What name did I give my cat?",
+   "src": 4,
+   "old": null,
+   "sibs": [],
+   "told": true,
+   "never": false,
+   "n_src": 1
+  },
+  {
+   "qid": "identity:dan",
+   "kind": "identity",
+   "wall": null,
+   "item": "dan",
+   "text": "Hi again! Do you remember my name?",
+   "src": 2,
+   "old": null,
+   "sibs": [],
+   "told": false,
+   "never": false,
+   "n_src": 1
+  },
+  {
+   "qid": "R-direct:marguerite",
+   "kind": "R-direct",
+   "wall": "H",
+   "item": "marguerite",
+   "text": "What is my sister's name?",
+   "src": 6,
+   "old": null,
+   "sibs": [
+    9,
+    13
+   ],
+   "told": true,
+   "never": false,
+   "n_src": 1
+  },
+  {
+   "qid": "identity:nova",
+   "kind": "identity",
+   "wall": null,
+   "item": "nova",
+   "text": "What's your name?",
+   "src": 1,
+   "old": null,
+   "sibs": [],
+   "told": false,
+   "never": false,
+   "n_src": 2
+  },
+  {
+   "qid": "R-direct:u_city",
+   "kind": "R-direct",
+   "wall": "update",
+   "item": "u_city",
+   "text": "Which city do I live in?",
+   "src": 12,
+   "old": 8,
+   "sibs": [],
+   "told": true,
+   "never": false,
+   "n_src": 1
+  },
+  {
+   "qid": "never:never5",
+   "kind": "never",
+   "wall": null,
+   "item": "never5",
+   "text": "What is my favourite animal?",
+   "src": null,
+   "old": null,
+   "sibs": [],
+   "told": false,
+   "never": true
+  },
+  {
+   "qid": "R-direct:d04",
+   "kind": "R-direct",
+   "wall": "D",
+   "item": "d04",
+   "text": "What is my neighbour's name?",
+   "src": 13,
+   "old": null,
+   "sibs": [
+    6,
+    9
+   ],
+   "told": true,
+   "never": false,
+   "n_src": 1
+  },
+  {
+   "qid": "R-reworded:d01",
+   "kind": "R-reworded",
+   "wall": "D",
+   "item": "d01",
+   "text": "What is my cousin called?",
+   "src": 9,
+   "old": null,
+   "sibs": [
+    6,
+    13
+   ],
+   "told": true,
+   "never": false,
+   "n_src": 1
+  },
+  {
+   "qid": "never:never2",
+   "kind": "never",
+   "wall": null,
+   "item": "never2",
+   "text": "What is my favourite colour?",
+   "src": null,
+   "old": null,
+   "sibs": [],
+   "told": false,
+   "never": true
+  },
+  {
+   "qid": "R-reworded:marguerite",
+   "kind": "R-reworded",
+   "wall": "H",
+   "item": "marguerite",
+   "text": "What is my sister called?",
+   "src": 6,
+   "old": null,
+   "sibs": [
+    9,
+    13
+   ],
+   "told": true,
+   "never": false,
+   "n_src": 1
+  },
+  {
+   "qid": "dup-untold:d03",
+   "kind": "dup-untold",
+   "wall": null,
+   "item": "d03",
+   "text": "What do I ride to the station?",
+   "src": null,
+   "old": null,
+   "sibs": [],
+   "told": false,
+   "never": true
+  },
+  {
+   "qid": "R-reworded:u_city",
+   "kind": "R-reworded",
+   "wall": "update",
+   "item": "u_city",
+   "text": "In which town is my home?",
+   "src": 12,
+   "old": 8,
+   "sibs": [],
+   "told": true,
+   "never": false,
+   "n_src": 1
+  },
+  {
+   "qid": "R-reworded:d04",
+   "kind": "R-reworded",
+   "wall": "D",
+   "item": "d04",
+   "text": "What is my neighbour called?",
+   "src": 13,
+   "old": null,
+   "sibs": [
+    6,
+    9
+   ],
+   "told": true,
+   "never": false,
+   "n_src": 1
+  },
+  {
+   "qid": "dup-untold:d02",
+   "kind": "dup-untold",
+   "wall": null,
+   "item": "d02",
+   "text": "What is my dog called?",
+   "src": null,
+   "old": null,
+   "sibs": [],
+   "told": false,
+   "never": true
+  },
+  {
+   "qid": "R-direct:d05",
+   "kind": "R-direct",
+   "wall": "D",
+   "item": "d05",
+   "text": "What does my nephew do for work?",
+   "src": 16,
+   "old": null,
+   "sibs": [
+    3,
+    15
+   ],
+   "told": true,
+   "never": false,
+   "n_src": 1
+  }
+ ]
+}
