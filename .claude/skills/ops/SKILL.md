@@ -14,6 +14,9 @@ Each `(...)` names the incident behind a step. Detail: `.claude/skills/_referenc
 - A fresh worktree has no untracked `data/`: check `data/corpus/` before launch, or the job degrades silently
   (FAILURE_LOG 2026-09-23, 2026-10-27, 2026-10-28: the same failure three times).
 - Before queuing a sweep, print the expanded commands: a loop variable left out made jobs identical (FAILURE_LOG 2026-07-31).
+- After `gpu_queue.sh add`, parse every queued `--brain-kw` back out of `research/queue/gpu.queue` with `json.loads`.
+  Nested quotes in `bash -c '...'` dropped the value 3 times in 2 days (`{"sleep_seed": }`, 12-17 and 12-18).
+  Prefer building the kw JSON in Python and passing it as a variable.
 - Real or decisive runs on GPU (CuPy); numpy only for smoke. A numpy-only check hid a crashing GPU production
   chat (FAILURE_LOG 2026-08-19; memory gpu_not_numpy).
 - Sweeps go to `tools/sweep_pool.sh` or the controller's `--seeds`, not to agents (memory minimize_plan_usage 08-06).
