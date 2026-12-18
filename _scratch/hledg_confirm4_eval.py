@@ -31,7 +31,7 @@ for s in SEEDS:
     lr = les["arms"]["repro"]["headline"]["LW_R"] if les else None
     if les:
         lrows = les["arms"]["repro"]["rows"]
-        fired = sum(bool((r.get("inner_recollection") or {}).get("fired") if isinstance(r.get("inner_recollection"), dict) else r.get("inner_recollection")) for r in lrows)
+        fired = sum(isinstance(r.get("inner_recollection"), dict) or bool(r.get("inner_recollection")) for r in lrows)   # any blend record = blend active
         rc = sum(bool(r.get("recall_choice")) for r in lrows)
         if fired or rc: LES_BAD.append((s, fired, rc)); lr = None
     l4.append(lr is not None and on[0]["LW_R"] - lr >= 3)
