@@ -41,3 +41,20 @@ Record: `2026-12-18-hwq-confirm-prereg.md` (RESULT: NARROWED), and the probe `20
 - `never_told_leak` and E_never are not addressed by this arm. Rule 6 only guards against them getting worse.
 - Effective n is about 6: the ss pairs share chooser decisions.
 - Everything runs on the workstation only.
+
+## RESULT (2026-12-18 ~08:30): NARROWED by rule 6 only
+Transcripts are in `brain/eval/transcripts/c2/`; the verdict is in `c2/VERDICT.txt`.
+
+| Rule | Result |
+|---|---|
+| R1 | dev mean ΔR **+4.53** (+3.17, +8.00, +5.83, +3.17, +4.33, +2.67) |
+| R2 | 6/6 seeds |
+| R3 | mean ΔE **−3.00** |
+| R4 | the switch-off lesion drops R by 3 or more on 5/6 seeds (12→8, 12→5, 10→5, 11→8, 10→9, 11→6) |
+| R5 | test2 mean ΔR **+5.25**, 6/6 seeds positive (+3.5, +6.5, +8.0, +7.0, +4.5, +2.0) |
+| R6 | **FAILS** on never_told_leak: 1.79 vs 1.17 per life (+0.62 > +0.5). Identity swaps FALL (0.17 vs 0.53). E_never is flat at 3. |
+
+- The as-written spec gate fails 12/12, as predicted (the hippocampus now carries recall). It is not judged.
+- Verdict by the fixed rule: **NARROWED, not flipped.**
+- The single remaining blocker: told facts leak into answers to never-told questions more often. The right-episode fetch fires on never-told questions too; rbench NEVER-FETCH was about 0.83.
+- Next: a never-told refusal for the chooser (familiarity or abstention), screened offline on the rbench dumps first. Then rule 6 is re-checked on the same lives with the refusal added.
