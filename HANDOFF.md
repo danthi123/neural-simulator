@@ -21,9 +21,9 @@
   - KILLED/STOPPED 12-17: replay priority, rank-64 capacity (`update-wall-research-round.md` tail); AEW STOP-a. Geo read: at the value token, centred same-frame
     siblings sit at cos 0.89-0.98 at every layer (unrelated 0.1): the write's KEY carries the frame (`interference-design-round.md` section 4).
   - WRB keyread: STOP-A (the time-mix readout is frame-dominated too; the ENTITY token's k_in separates siblings, s42 WIN 0.87). `2026-12-17-entity-key-design-round.md` section 10.
-  - ELW (credit only at the entity token): KILL. In every arm, sibling transfer >= own gain, whatever the locus (section 11). Lever count 5.
-  - Research round + SQ read (`2026-12-17-interference-research-round.md`, tail): transfer is the KEY, not Adam (U-SGD S_Q 1.27). A full night does not undo it on s42.
-    A slower write (lr 1.25e-4) keeps the sibling's own value ahead (s42 M +4.8 vs −1.8). LIVE: life_weekly EXPLORE sleep_lr 1.25e-4, s42/s43.
+  - ELW KILL; SQ read: transfer is the KEY, not Adam; lr 1.25e-4 life A2 FAIL. CORTICAL-WRITE CLASS CLOSED (6 levers; reopen bar in `interference-research-round.md`).
+  - EIX: shipped hippocampal recall finds the right episode on 25% of told questions; a token index 69% (STOP-EIX on its bar).
+  - LIVE: `2026-12-17-next-step-decision.md`: probe harness (`brain/experiments/lw_probe.py`, building) -> (a) loss+blend E gate on s42, (b) oracle-episode arms s42/s102.
 - **PARKED:** blurting (23 levers; `2026-12-16-blurting-stocktake.md`).
   - Its owner question stays barred: may sleep replay the brain's own Q/A turns (q_own)?
   - CRM honest self-report: pre-read STOP 12-16 (prereg section 16). Next method M-B, recorded.
