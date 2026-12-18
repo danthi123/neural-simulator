@@ -51,6 +51,8 @@ def has_oracle(arm: str) -> bool:
 
 def build_inputs(seed: int, split: str = "dev") -> dict:
     """qs / ctx exactly as life_weekly.run() builds them (same calls, same order)."""
+    if split != "dev":
+        raise ValueError("lw_probe is report-only on dev: it skips life_weekly's test2 registered_guard/check_weekly_bank")
     bank = life.use_split(split)
     ups = WB.updates(split)
     dr = LW.draws(seed, bank)
@@ -250,7 +252,7 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--expect-r", type=int, default=None)
     ap.add_argument("--expect-e", type=int, default=None)
     ap.add_argument("--gate", default=None, choices=("s42loss",))
-    ap.add_argument("--split", default="dev", choices=LW.SPLITS)
+    ap.add_argument("--split", default="dev", choices=("dev",))
     ap.add_argument("--model", default="1.5b")
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--cuda-precision", choices=("fp16", "fp32"), default="fp16")

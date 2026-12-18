@@ -128,3 +128,10 @@ def test_void_flags_and_engagement():
 def test_argparse_smoke():
     a = P.build_parser().parse_args(["--seed", "42", "--trunk", "t", "--arms", "repro,bl", "--out", "o", "--gate", "s42loss"])
     assert a.seed == 42 and a.gate == "s42loss" and a.expect_r is None
+
+
+def test_build_inputs_refuses_test2():
+    import pytest
+    from brain.experiments import lw_probe as P
+    with pytest.raises(ValueError):
+        P.build_inputs(42, "test2")
