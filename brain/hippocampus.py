@@ -51,8 +51,10 @@ class Hippocampus:
     # brain/research/2026-11-20-hub-rank-raw-prereg.md.
     RANK_ON_RAW = False
     # Recall choice (switch, default OFF = None: recall is the code below, verbatim). Brain(recall_choice=...) sets a
-    # brain.recall_choice.HwqChooser here: on a question cue ('?' ending) its choice replaces the competition below; it
-    # returns None to let this recall run (rule-D abstention in mode 'hwq', no candidate). brain/recall_choice.py.
+    # brain.recall_choice.HwqChooser here: on a question cue ('?' ending) WHILE the chooser is active (Brain.hear sets it
+    # active around its own recall only: the night's dream-question recall and any other caller get the code below),
+    # its choice replaces the competition below; it returns None to let this recall run (rule-D abstention in mode
+    # 'hwq', no candidate). brain/recall_choice.py.
     choice = None
 
     def __init__(self):
@@ -172,8 +174,8 @@ class Hippocampus:
         exclude: episode indices that ordinary pattern completion never returns (an episode only a gate reinstates)."""
         if not self.enabled or not self.episodes:
             return None, 0.0
-        if self.choice is not None and cue_text.strip().endswith("?"):
-            got = self.choice.recall(self, cortex, base, cue_text, speaker, exclude)
+        if self.choice is not None and self.choice.active and cue_text.strip().endswith("?"):
+            got = self.choice.recall(self, cortex, base, cue_text, speaker, exclude, question)
             if got is not None:
                 return got
         now = clock.now()

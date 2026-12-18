@@ -32,11 +32,37 @@ for name in ("s42", "s102", "ss1_s42", "ss1_s102", "s43", "s44", "s100", "s101")
         RC.decide(st, ep_rows, created, tb.cand, tb.rows("off", "res", l, f"q:{n}"), q)
     t_dec = (time.perf_counter() - t0) / tb.Q
     rec["cost"] = {"C": int(ep_rows[0].shape[1]), "lived_turns": len(lv), "rows_per_turn": st.mu_n / len(lv),
-                   "add_ms_per_turn": 1e3 * t_add, "decide_ms_per_question": 1e3 * t_dec, "episodes": tb.E,
+                   "stats_add_ms_per_turn": 1e3 * t_add, "decide_ms_per_question": 1e3 * t_dec, "episodes": tb.E,
                    "stats_bytes": 8 * ep_rows[0].shape[1] * (1 + len(st.cue))}
     out[name] = rec
     print(name, json.dumps({c: (rec[c]["agree"], rec[c]["n"], round(rec[c]["max_dz"], 6)) for c in ("use", "heard")}),
           json.dumps({k: (round(v, 4) if isinstance(v, float) else v) for k, v in rec["cost"].items()}), flush=True)
     del d, tb, lv, ep_rows
     gc.collect()
+# The real per-heard-turn cost is NOT stats.add: it is one extra adapters-off forward of the lived turn (Reader.fwd via
+# read_rows) + the layer-8 .cpu() copy, plus on the first question after each Brain open the episode reads (one forward
+# per stored episode; the row cache lives per open). At 1.5B that is a GPU forward, measured only by the GPU run:
+# hear() logs info['recall_choice_ms'] = {observe, choose, reads} and life_weekly's lived rows carry it.
+# Here: the same hear() path on the tiny CPU fixture (stub cortex, 2-layer PlasticCortex), mechanics only.
+import statistics, tempfile
+import pytest
+from brain.tests import test_recall_choice as T
+mp = pytest.MonkeyPatch()
+mp.setattr(RC, "LAYER", T.LAYER)
+try:
+    with tempfile.TemporaryDirectory(dir="/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_hwqsw") as td:
+        lived, infos, b = T._live_on(os.path.join(td, "h"), mp)
+        ms = [i["recall_choice_ms"] for i in infos]
+        b.release()
+finally:
+    mp.undo()
+    from brain import clock
+    clock.set(None)
+out["cost_tiny_fixture"] = {
+    "note": "stub cortex + 2-layer PlasticCortex on CPU; NOT the 1.5B cost (read recall_choice_ms from the GPU run)",
+    "heard_turns": len(ms), "observe_ms_median": statistics.median(m["observe"] for m in ms),
+    "observe_ms_max": max(m["observe"] for m in ms),
+    "choose_ms_median_on_questions": statistics.median(m["choose"] for m, i in zip(ms, infos) if i["recall_choice"]),
+    "reads_ms_total": sum(m["reads"] for m in ms)}
+print("tiny fixture", out["cost_tiny_fixture"], flush=True)
 json.dump(out, open("/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_hwqsw/parity_drift.json", "w"), indent=1, default=str)

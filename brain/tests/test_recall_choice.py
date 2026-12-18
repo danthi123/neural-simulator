@@ -370,12 +370,19 @@ def test_abstention_modes_and_use_update(tmp_path, monkeypatch):
         h.choice = None
         want = h.recall(b.cortex, b.base, q)                         # the shipped recall (no use update: frozen)
         h.choice = b._rc
+        assert not b._rc.active                                      # outside hear(): the shipped recall
+        b._rc.z0, b._rc.last = LO_Z0, None
+        assert h.recall(b.cortex, b.base, q) == want and b._rc.last is None
+        b._rc.active = True                                          # as hear() sets it around its speaking turn
         b._rc.z0 = 1e9                                               # every cue abstains
         assert h.recall(b.cortex, b.base, q) == want
         assert b._rc.last["abstained"] and b._rc.last["took"] == "original" and b._rc.last["chosen"] is None
         b._rc.mode = "hwq_abs"
         ep, sim = h.recall(b.cortex, b.base, q)
-        assert ep is None and sim == b._rc.last["score"] and b._rc.last["took"] == "none"
+        if want[0] is not None and want[0].permanent:                # the shipped winner is self-knowledge: kept
+            assert (ep, sim) == want and b._rc.last["took"] == "self"
+        else:
+            assert ep is None and sim == b._rc.last["score"] and b._rc.last["took"] == "none"
         b._rc.z0 = LO_Z0                                              # every cue chooses
         ep, sim = h.recall(b.cortex, b.base, q)
         j = b._rc.last["chosen"]
@@ -409,7 +416,9 @@ def test_hwq_abs_turn_speaks_without_a_recall(tmp_path, monkeypatch):
     lived, infos, b = _live_on(str(tmp_path / "h"), monkeypatch, mode="hwq_abs")
     try:
         b._rc.z0 = 1e9
-        _, info = b.hear("What car do I drive?")
+        h = b.hippocampus
+        q = next(t for t in DAY1 + DAY2 + CUES if t.endswith("?") and not _shipped_permanent(b, t))
+        _, info = b.hear(q)
         assert info["recall_choice"]["took"] == "none" and info["recalled"] is None
         b._rc.z0 = LO_Z0
         _, info = b.hear("What car do I drive?")
@@ -460,3 +469,131 @@ def test_life_weekly_brain_kw_flows(tmp_path, monkeypatch):
     assert probe and probe == mine
     assert sum(v is not None for v in mine.values()) >= 1 and sum(v is None for v in mine.values()) >= 1   # both paths
     assert pr["arms"]["hwq"]["hwq_provenance_missing"] == []
+
+
+# ---------------------------------------------------------------- review fixes (12-17 night)
+def test_choice_runs_only_inside_hear(tmp_path, monkeypatch):
+    """hear() opens the chooser's window around its speaking turn only (closed again on an exception); a recall from
+    any other caller (the night's dream-question recall) is the shipped one; every heard turn reports its cost."""
+    lived, infos, b = _live_on(str(tmp_path / "h"), monkeypatch)
+    try:
+        assert not b._rc.active
+        for (_, you, _), info in zip(lived, infos):
+            ms = info["recall_choice_ms"]
+            assert ms["observe"] > 0 and (ms["choose"] > 0) == (info["recall_choice"] is not None)
+        assert b._rc.cost["observe_n"] == len(lived) - len(DAY1)     # reopened before day 2: a new chooser
+        seen = []
+        orig = b._rc.recall
+        monkeypatch.setattr(b._rc, "recall", lambda *a, **k: (seen.append(b._rc.active), orig(*a, **k))[1])
+        b.hear("Where do I live?")
+        assert seen == [True] and not b._rc.active
+        n = len(seen)
+        b.hippocampus.FREEZE_USE = True
+        b.hippocampus.recall(b.cortex, b.base, "Where do I live?")   # e.g. sleep's dream-question recall
+        assert len(seen) == n
+
+        def boom(*a, **k):
+            raise RuntimeError("x")
+        monkeypatch.setattr(b, "_speak_turn", boom)
+        with pytest.raises(RuntimeError):
+            b.hear("Where do I live?")
+        assert not b._rc.active
+    finally:
+        b.release()
+
+
+def _shipped_permanent(b, q):
+    """Whether the shipped recall's winner for q is a permanent episode (no use trace: frozen)."""
+    h = b.hippocampus
+    ch, fz = h.choice, h.FREEZE_USE
+    h.choice, h.FREEZE_USE = None, True
+    try:
+        ep, _ = h.recall(b.cortex, b.base, q)
+    finally:
+        h.choice, h.FREEZE_USE = ch, fz
+    return ep is not None and ep.permanent
+
+
+def test_hwq_abs_abstention_keeps_self_knowledge(tmp_path, monkeypatch):
+    """hwq_abs: on a rule-D abstention the shipped recall runs; a PERMANENT winner (the self-knowledge, never an HWQ
+    candidate) is kept, a lived winner is dropped with no use trace (None, best pooled score)."""
+    lived, _, b = _live_on(str(tmp_path / "h"), monkeypatch, mode="hwq_abs")
+    try:
+        h = b.hippocampus
+        b._rc.z0 = 1e9                                               # every cue abstains
+        kinds = set()
+        qs = ["What's your name?", "Who are you?"] + CUES + [t for t in DAY1 + DAY2 if t.endswith("?")]
+        for q in qs:
+            h.FREEZE_USE = True
+            h.choice = None
+            want = h.recall(b.cortex, b.base, q)
+            h.choice = b._rc
+            h.FREEZE_USE = False                                     # a dropped lived winner leaves no trace
+            before = [(e.uses, e.strength, e.last_used) for e in h.episodes]
+            b._rc.active = True
+            got = h.recall(b.cortex, b.base, q)
+            b._rc.active = False
+            rc = b._rc.last
+            assert rc["abstained"] and rc["chosen"] is None
+            if want[0] is not None and want[0].permanent:
+                assert got[0] is want[0] and got[1] == want[1] and rc["took"] == "self"
+                assert h.episodes[rc["self_episode"]] is want[0] and want[0].uses == before[rc["self_episode"]][0] + 1
+            else:
+                assert got[0] is None and got[1] == rc["score"] and rc["took"] == "none"
+                assert [(e.uses, e.strength, e.last_used) for e in h.episodes] == before
+            kinds.add(rc["took"])
+        assert kinds == {"self", "none"}                              # both branches exercised
+        q = next(t for t in qs if _shipped_permanent(b, t))
+        _, info = b.hear(q)                                           # through hear(): the same
+        assert info["recall_choice"]["took"] == "self"
+        assert info["recalled"] == h.episodes[info["recall_choice"]["self_episode"]].text
+    finally:
+        b.release()
+
+
+def test_lived_home_without_stats_warns(tmp_path, monkeypatch):
+    _fake_night(monkeypatch)
+    _ticks()
+    home = str(tmp_path / "h")
+    b = Brain(home, cortex=StubCortex(), **KW)                       # lived with the switch off: no statistics file
+    b.hear("My cat is called Pixel.")
+    b.save()
+    b.release()
+    with pytest.warns(UserWarning, match="recall_stats"):
+        b = Brain(home, cortex=StubCortex(), **KW, recall_choice="hwq")
+    try:
+        assert b._rc.stats_missing
+        b._rc.z0 = LO_Z0
+        _, info = b.hear("What is my cat called?")
+        assert info["recall_choice"]["stats_missing"]
+        b.save()
+    finally:
+        b.release()
+    import warnings
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        b = Brain(home, cortex=StubCortex(), **KW, recall_choice="hwq")   # saved now: no warning
+    b.release()
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        b = Brain(str(tmp_path / "new"), cortex=StubCortex(), **KW, recall_choice="hwq")   # a new home: no warning
+    assert not b._rc.stats_missing
+    b.release()
+
+
+def test_birth_lesson_is_rewound_from_the_statistics(tmp_path, monkeypatch):
+    _fake_night(monkeypatch)                                           # the stub plastic for the reads
+    _ticks()
+    b = Brain(str(tmp_path / "h"), cortex=StubCortex(), **KW, recall_choice="hwq")
+    try:
+        b.hear("My cat is called Pixel.")
+        s0 = b._rc.stats.copy()
+        n_obs = b._rc.cost["observe_n"]
+        b.inquiry = 0.5
+        b._live_inquiry_at_birth()
+        assert b._rc.cost["observe_n"] > n_obs                        # the lesson was heard (and read) ...
+        s1 = b._rc.stats                                              # ... and rewound, like the turn count
+        assert s1.turns == s0.turns and s1.mu_n == s0.mu_n and torch.equal(s1.mu_sum, s0.mu_sum)
+        assert set(s1.cue) == set(s0.cue)
+    finally:
+        b.release()

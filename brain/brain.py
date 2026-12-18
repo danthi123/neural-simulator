@@ -731,11 +731,14 @@ class Brain:
         brain/research/2026-12-17-next-step-decision.md, last section). After every heard turn's reply, the turn is read
         (residual after block 8, adapters off, from the birth base) into a running heard-stream mean and, for a question
         turn ('?' ending), into a per-text cue history; both are saved in <home>/recall_stats.pt (a home without the file
-        starts empty). On a question cue, Hippocampus.recall's choice is the HWQ choice (the shipped use update on a
-        fetch); a rule-D abstention runs the shipped recall ("hwq") or recalls nothing ("hwq_abs"). Non-question turns
-        and everything after the choice (reinstatement, gain) are the shipped path. info["recall_choice"] = the last
-        question-cue record of the turn ({chosen, z, abstained, took, score, near, ...}) or None. Not saved in meta:
-        pass it each time. EXPLORE: --brain-kw '{"recall_choice": "hwq"}'."""
+        starts empty; a LIVED home without it warns and marks the records stats_missing). On a question cue inside
+        hear()'s own speaking turn (not the night's dream recall), Hippocampus.recall's choice is the HWQ choice (the
+        shipped use update on a fetch); a rule-D abstention runs the shipped recall ("hwq") or keeps only a permanent
+        (self-knowledge) shipped winner, else recalls nothing ("hwq_abs"). Non-question turns and everything after the
+        choice (reinstatement, gain) are the shipped path. info["recall_choice"] = the last question-cue record of the
+        turn ({chosen, z, abstained, took, score, near, ...}) or None; info["recall_choice_ms"] = {observe, choose,
+        reads} milliseconds. The birth inquiry lesson is rewound from the statistics. Not saved in meta: pass it each
+        time. EXPLORE: --brain-kw '{"recall_choice": "hwq"}'."""
         self.home = home
         if recall_choice is not None:
             from brain import recall_choice as _rcm
@@ -1032,6 +1035,7 @@ class Brain:
                 from brain import recall_choice as _rcm
                 self._rc = _rcm.HwqChooser(self.recall_choice, self._rc_plastic, self.raw_cortex.pipe.encode, self._asst,
                                            _rcm.RecallStats.load(home, _rcm.LAYER), _rcm.LAYER)
+                rc_had_stats = os.path.exists(os.path.join(home, _rcm.STATS_FILE))
             self.hippocampus = self._make_hippocampus(key or "S0")
             self.sleep_on_restart = sleep_on_restart
             given = {"steps": sleep_steps, "lr": sleep_lr, "kl_weight": sleep_kl_weight, "rank": adapter_rank}
@@ -1056,6 +1060,11 @@ class Brain:
             elif self.sleep_on_restart and self.pending():
                 self.sleep()  # restart = a night: consolidate what was lived since the last sleep, once
                 self.save()
+            if self._rc is not None and self.meta.get("turns", 0) > 0 and not rc_had_stats:
+                import warnings   # a lived home without statistics: the chooser starts from mu_H = 0, empty history
+                self._rc.stats_missing = True
+                warnings.warn(f"Brain(recall_choice={self.recall_choice!r}): {home} has lived {self.meta['turns']} "
+                              f"turns but no {_rcm.STATS_FILE}; the HWQ statistics start empty (degraded choice)")
             if self.expression_mode is not None:
                 self._erm_load()
         except BaseException:
@@ -1145,21 +1154,28 @@ class Brain:
         info = {"recalled": None, "similarity": None, "stored": False}
         known = True
         self._bstar_turn = None   # know_rule "B": a B* read is cached for THIS turn only
-        if self._rc is not None:
+        if self._rc is not None:   # Brain(recall_choice): the HWQ choice runs only inside this turn's speaking
             self._rc.last = None
-        if self.abstain and not _is_telling(text):
-            known, sig = self.knows(text)
-            info.update(sig, known=known)
-        routed = known and self.recollection_boundary is not None and text.endswith("?") and self.hippocampus.enabled \
-            and bool(self.hippocampus.episodes)
-        if routed and self.recollection_boundary == "selfmon":
-            reply, info, ep, carried = self._selfmon_turn(text, info)
-        elif self.inner_recollection is not None and self.inner_recollection.get("mode") == "blend":
-            reply, ep, carried = self._blend_turn(text, info)
-        elif self.inner_recollection is not None and (self.inner_recollection["turns"] == "all" or text.endswith("?")):
-            reply, ep, carried = self._ir_turn(text, info)
-        else:
-            reply, ep, carried = self._speak_turn(text, info, known, self.recollection_boundary if routed else None)
+            self._rc.active = True
+            rc_c0 = (self._rc.cost["read_s"], self._rc.cost["choose_s"])
+        try:
+            if self.abstain and not _is_telling(text):
+                known, sig = self.knows(text)
+                info.update(sig, known=known)
+            routed = known and self.recollection_boundary is not None and text.endswith("?") \
+                and self.hippocampus.enabled and bool(self.hippocampus.episodes)
+            if routed and self.recollection_boundary == "selfmon":
+                reply, info, ep, carried = self._selfmon_turn(text, info)
+            elif self.inner_recollection is not None and self.inner_recollection.get("mode") == "blend":
+                reply, ep, carried = self._blend_turn(text, info)
+            elif self.inner_recollection is not None and (self.inner_recollection["turns"] == "all"
+                                                          or text.endswith("?")):
+                reply, ep, carried = self._ir_turn(text, info)
+            else:
+                reply, ep, carried = self._speak_turn(text, info, known, self.recollection_boundary if routed else None)
+        finally:
+            if self._rc is not None:
+                self._rc.active = False
         self._bstar_turn = None
         if carried is not None:   # back to the carried conversation: the exchange is read in with the slept synapses on
             self.state = self.commit_exchange(text, reply, carried[0])
@@ -1185,7 +1201,10 @@ class Brain:
             self._lived_turns.append(text)
         if self._rc is not None:   # Brain(recall_choice): the turn is lived; its read joins the online statistics
             info["recall_choice"] = self._rc.last
-            self._rc.observe(self.base, text, reply)
+            obs = self._rc.observe(self.base, text, reply)   # ms: the update; the choice (its new row reads within)
+            info["recall_choice_ms"] = {"observe": round(1e3 * obs, 2),
+                                        "choose": round(1e3 * (self._rc.cost["choose_s"] - rc_c0[1]), 2),
+                                        "reads": round(1e3 * (self._rc.cost["read_s"] - rc_c0[0]), 2)}
         self.meta["turns"] += 1
         if self.arousal is not None:
             info["arousal"] = self.arousal.readout()
@@ -1845,8 +1864,11 @@ class Brain:
         py, nps = random.getstate(), np.random.get_state()   # the lesson draws no numbers from the life that follows
         arousal, n_mon = copy.deepcopy(self.arousal), len(self.monitor_log)
         devs = list(range(torch.cuda.device_count())) if torch.cuda.is_available() else []
+        rc = self._rc.stats.copy() if self._rc is not None else None   # Brain(recall_choice): rewound like the turns
         with torch.random.fork_rng(devices=devs):
             self.live_inquiry(*self.INQUIRY_LESSON)
+        if rc is not None:
+            self._rc.stats = rc
         random.setstate(py)
         np.random.set_state(nps)
         self.arousal = arousal

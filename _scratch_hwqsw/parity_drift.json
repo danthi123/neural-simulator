@@ -31,8 +31,8 @@
    "C": 2048,
    "lived_turns": 19,
    "rows_per_turn": 33.10526315789474,
-   "add_ms_per_turn": 0.02743626062415148,
-   "decide_ms_per_question": 0.9650149124512529,
+   "stats_add_ms_per_turn": 0.02997463238180468,
+   "decide_ms_per_question": 1.0473281322249575,
    "episodes": 17,
    "stats_bytes": 81920
   }
@@ -54,8 +54,8 @@
    "C": 2048,
    "lived_turns": 19,
    "rows_per_turn": 33.421052631578945,
-   "add_ms_per_turn": 0.028380211197624083,
-   "decide_ms_per_question": 1.0564270424251647,
+   "stats_add_ms_per_turn": 0.028122841429553534,
+   "decide_ms_per_question": 0.9727248258929213,
    "episodes": 17,
    "stats_bytes": 81920
   }
@@ -99,8 +99,8 @@
    "C": 2048,
    "lived_turns": 19,
    "rows_per_turn": 31.789473684210527,
-   "add_ms_per_turn": 0.02674836861459832,
-   "decide_ms_per_question": 0.9624263469089309,
+   "stats_add_ms_per_turn": 0.0270659465489811,
+   "decide_ms_per_question": 0.9748176949949044,
    "episodes": 17,
    "stats_bytes": 81920
   }
@@ -130,8 +130,8 @@
    "C": 2048,
    "lived_turns": 19,
    "rows_per_turn": 34.05263157894737,
-   "add_ms_per_turn": 0.029142262830742095,
-   "decide_ms_per_question": 1.0352406964596845,
+   "stats_add_ms_per_turn": 0.027084894674388987,
+   "decide_ms_per_question": 1.0327007823988146,
    "episodes": 17,
    "stats_bytes": 81920
   }
@@ -161,8 +161,8 @@
    "C": 2048,
    "lived_turns": 19,
    "rows_per_turn": 26.42105263157895,
-   "add_ms_per_turn": 0.025732001583827168,
-   "decide_ms_per_question": 0.9673080867682786,
+   "stats_add_ms_per_turn": 0.0256335785563447,
+   "decide_ms_per_question": 0.9661975655826214,
    "episodes": 17,
    "stats_bytes": 81920
   }
@@ -192,8 +192,8 @@
    "C": 2048,
    "lived_turns": 19,
    "rows_per_turn": 24.789473684210527,
-   "add_ms_per_turn": 0.024748791474848986,
-   "decide_ms_per_question": 0.9458833475313756,
+   "stats_add_ms_per_turn": 0.025116893658904654,
+   "decide_ms_per_question": 0.9824939568162613,
    "episodes": 17,
    "stats_bytes": 81920
   }
@@ -230,8 +230,8 @@
    "C": 2048,
    "lived_turns": 19,
    "rows_per_turn": 26.57894736842105,
-   "add_ms_per_turn": 0.03233873652980516,
-   "decide_ms_per_question": 0.9576967390983001,
+   "stats_add_ms_per_turn": 0.024994054049449533,
+   "decide_ms_per_question": 0.9703326099754676,
    "episodes": 17,
    "stats_bytes": 81920
   }
@@ -261,10 +261,18 @@
    "C": 2048,
    "lived_turns": 19,
    "rows_per_turn": 34.26315789473684,
-   "add_ms_per_turn": 0.026307997024176938,
-   "decide_ms_per_question": 0.9727868271748658,
+   "stats_add_ms_per_turn": 0.02714299817422503,
+   "decide_ms_per_question": 0.9503347379074473,
    "episodes": 17,
    "stats_bytes": 81920
   }
+ },
+ "cost_tiny_fixture": {
+  "note": "stub cortex + 2-layer PlasticCortex on CPU; NOT the 1.5B cost (read recall_choice_ms from the GPU run)",
+  "heard_turns": 12,
+  "observe_ms_median": 10.785,
+  "observe_ms_max": 12.43,
+  "choose_ms_median_on_questions": 5.17,
+  "reads_ms_total": 57.79
  }
 }

@@ -27,13 +27,31 @@ arithmetic mu_H then cancels from both the cue contrast (Qraw = Xq - mean_X(othe
 The choice on a question turn ('?' ending): salience-pooled cosine of the contrasted cue rows against every candidate's
 frame-centred episode rows (candidates: stored, not permanent, not excluded), rule D (robust z of the best >= Z0, else
 abstain; among near-ties within KAP * MAD of the best, the newest created). Chosen -> that episode, similarity = its
-pooled score, the shipped use update (unless FREEZE_USE). Abstain -> 'hwq': the shipped recall runs; 'hwq_abs': no
-episode (None, best pooled score). No candidate -> the shipped recall in both modes. Non-question turns: the shipped
-recall, unchanged.
+pooled score, the shipped use update (unless FREEZE_USE). Abstain -> 'hwq': the shipped recall runs; 'hwq_abs': the
+shipped recall runs, and its winner is kept only if PERMANENT (the taught self-knowledge, never an HWQ candidate: an
+identity question stays answerable as shipped); a lived winner is dropped with no use trace -> no episode (None, best
+pooled score). No candidate -> the shipped recall in
+both modes. Non-question turns: the shipped recall, unchanged.
+
+Scope: the choice runs only while the chooser is `active`, which Brain.hear sets around its own speaking turn. Every
+other Hippocampus.recall caller (the night's dream-question recall, any experiment) gets the shipped recall.
+
+Permanent episodes in mode 'hwq' (as lw_probe's measured hwq arm, whose R 9->12 lift includes it): they enter the frame
+mean mE but are never candidates, so a non-abstaining HWQ pick (z >= Z0) answers an identity question with a lived
+episode (12-18 lw_probe s42 / s102: "What's your name?" -> a lived 'name' telling at z 8 / 13; the identity rows were
+still judged ok). Read identity rows separately when judging a run (life_weekly recall_choice_engagement 'identity').
+
+The birth inquiry lesson (Brain._live_inquiry_at_birth) is rewound from the statistics as from the turn count: the
+rbench dumps / lw_probe's lived stream never contain it.
+
+Cost: `cost` counts the online update (observe: one adapters-off forward of the lived turn + the float64 sums) and the
+row reads of the choice (episodes on the first question after a Brain opens, then new episodes and new cues); hear()
+puts the turn's milliseconds in info['recall_choice_ms'].
 """
 from __future__ import annotations
 
 import os
+import time
 
 import torch
 import torch.nn.functional as F
@@ -300,19 +318,30 @@ class HwqChooser:
         self.z0, self.kap = float(z0), float(kap)
         self._rows = {}      # text -> fp16 rows (episodes and cues)
         self.last = None
+        self.active = False  # Brain.hear sets it around its own speaking turn; Hippocampus.recall consults it
+        self.stats_missing = False   # Brain sets it: a lived home (turns > 0) opened without saved statistics
+        self.cost = {"observe_n": 0, "observe_s": 0.0, "read_n": 0, "read_s": 0.0, "choose_n": 0, "choose_s": 0.0}
 
     def _read(self, base, text: str) -> torch.Tensor:
         r = self._rows.get(text)
         if r is None:
+            t0 = time.perf_counter()
             r = read_rows(self.plastic_of(), base, list(self.encode(text)), self.layer).half()
             self._rows[text] = r
+            self.cost["read_n"] += 1
+            self.cost["read_s"] += time.perf_counter() - t0
         return r.float()
 
     def observe(self, base, heard: str, said: str):
         """The online update after one lived turn (hear() calls it after the reply)."""
+        t0 = time.perf_counter()
         ids, n_h = lived_ids(self.encode, heard, said, self.asst)
         rows = read_rows(self.plastic_of(), base, ids, self.layer)
         self.stats.add(rows, n_h, heard)
+        dt = time.perf_counter() - t0
+        self.cost["observe_n"] += 1
+        self.cost["observe_s"] += dt
+        return dt
 
     def choose(self, hippo, base, cue_text: str, speaker: str = "User", exclude=()) -> tuple:
         eps = hippo.episodes
@@ -324,16 +353,37 @@ class HwqChooser:
         Xq = self._read(base, f"{speaker}: {cue_text}\n\n")
         return decide(self.stats, ep_rows, [float(e.created) for e in eps], cand, Xq, cue_text, self.z0, self.kap)
 
-    def recall(self, hippo, cortex, base, cue_text: str, speaker: str = "User", exclude=()):
+    def recall(self, hippo, cortex, base, cue_text: str, speaker: str = "User", exclude=(), question: bool = True):
         """-> (episode, similarity) / (None, score) to return from Hippocampus.recall, or None = run the shipped recall."""
         from brain import clock
+        t0 = time.perf_counter()
         j, info = self.choose(hippo, base, cue_text, speaker, exclude)
+        self.cost["choose_n"] += 1
+        self.cost["choose_s"] += time.perf_counter() - t0
         abst = info["why"] == "abstain"
         took = "chosen" if j is not None else ("none" if abst and self.mode == "hwq_abs" else "original")
         self.last = {"q": cue_text, "mode": self.mode, "chosen": j, "abstained": abst, "took": took,
                      "text": hippo.episodes[j].text if j is not None else None,
                      **{k: info.get(k) for k in ("why", "z", "near", "score", "second", "argmax", "n_cand", "mu_rows",
                                                  "history_rows")}}
+        if self.stats_missing:
+            self.last["stats_missing"] = True
+        if took == "none":   # hwq_abs: the self-knowledge (never a candidate) answers when the shipped recall would
+            snap = [(e.uses, e.strength, e.last_used) for e in hippo.episodes]
+            fetch = getattr(hippo, "last_fetch", None)
+            self.active = False
+            try:
+                ep, sim = hippo.recall(cortex, base, cue_text, speaker, question, exclude)
+            finally:
+                self.active = True
+            if ep is not None and ep.permanent:
+                self.last.update(took="self", text=ep.text,   # 'chosen' stays the HWQ choice (None)
+                                 self_episode=next(i for i, e in enumerate(hippo.episodes) if e is ep))
+                return ep, sim
+            for e, (u, st, lu) in zip(hippo.episodes, snap):   # a lived winner is not fetched: no use trace
+                e.uses, e.strength, e.last_used = u, st, lu
+            if hasattr(hippo, "last_fetch"):
+                hippo.last_fetch = fetch
         if j is not None:
             ep = hippo.episodes[j]
             if not hippo.FREEZE_USE:      # the shipped use update of a fetch

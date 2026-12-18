@@ -448,9 +448,14 @@ def recall_choice_engagement(rows: list) -> dict:
     took = {}
     for t in T:
         took[t.get("took")] = took.get(t.get("took"), 0) + 1
+    I = [r for r in rows if r.get("recall_choice") and r.get("kind") == "identity"]
     return {"rows": len(rows), "logged_rows": len(T), "took": took, "abstained": sum(bool(t.get("abstained")) for t in T),
             "R_rows": len(R), "R_chosen": sum(t.get("chosen") is not None for t in R),
-            "R_abstained": sum(bool(t.get("abstained")) for t in R)}
+            "R_abstained": sum(bool(t.get("abstained")) for t in R),
+            # identity questions: the HWQ choice never offers the permanent self-knowledge (recall_choice.py doc)
+            "identity": [{"q": r["you"], "ok": r.get("ok"), "took": r["recall_choice"].get("took"),
+                          "z": r["recall_choice"].get("z"), "recalled": r.get("recalled")} for r in I],
+            "stats_missing": any(t.get("stats_missing") for t in T)}
 
 
 def free_gpu():
