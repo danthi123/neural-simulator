@@ -449,3 +449,9 @@ Read: `brain/sleep.py` (loop 640-770), `brain/plastic_cortex.py` (`__init__` 160
   - Without the self-count (w_loo, report-only), TOP1 is 0.81 / 0.75 and FALSE is 0 / 0.5.
 - E4_ex fails: the gain over the unweighted control without the shared prefix is only 0.06-0.125. So the usage weight is NOT what does the work. A plain token-level max match is about as good.
 - **Reading:** a token-level episode index finds the right told episode about 2.75x more often than the shipped recall, with almost no sibling errors. It fails on reworded questions (lexical) and on never-told frames (no familiarity floor). The hippocampal side is a large, cheap lever that has gone unused: shipped recall is at 0.25.
+
+## Close-out of the cortical-write route (2026-12-17 night)
+- lr 1.25e-4 plain, life_weekly: s42 R 4 E 11 (R below the null band 8-9: real harm), s43 R 9 E 12 (+1 over its band). A2 FAIL. Lever count 6.
+- **The cortical-write class is CLOSED for this wall:** lr, rank, replay-priority exponent, credit mask, credit projection and centring.
+  - Reopen bar: a 30-step mini-night (sq_s0 harness) with S_Q ≤ 0.4 × U-SGD and OWN-Q ≥ 0.5 × U-SGD on s42 and s43.
+- Next: `2026-12-17-next-step-decision.md`. It pairs the probe harness with loss priority plus the B*-gated blend on E, the stable metric, and adds oracle-episode arms on the stable seeds.
