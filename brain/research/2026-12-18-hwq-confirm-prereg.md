@@ -73,3 +73,50 @@ About 25 lives at about 12 GPU-min each, roughly 5 GPU-h. Run them one at a time
   - the verdict of record uses A3
   - every other rule is unchanged
 - **Honesty note.** This changes a prereg rule after seeing 2 test2 seeds, and it can only make a pass easier on rule 4. It was triggered by the owner's explicit delegation. The as-written verdict will be published next to it.
+
+## RESULT (2026-12-18 ~02:30): NARROWED, NOT flipped
+Verdict file: `brain/eval/transcripts/2026-12-18-hwq-confirm-verdict.txt`.
+
+**Dev (rules 1-3 pass):**
+- mean ΔR +3.28 (bar +1.5); 6/6 seeds ≥ 0 (+1.17, +7.00, +3.33, +1.67, +4.33, +2.17); mean ΔE −3.00
+- drift check exact (s42: R 9, E 14)
+- rule 4: as written FAILS 12/12; under A3 it passes 6/6
+
+**test2 (rule 5 passes, but only weakly):**
+- per-seed ΔR +3, +9, +3, 0, −2, −3; mean +1.67, t 0.93
+- s43 carries it: without s43 the mean is +0.2
+- E rises on s101 and s102
+
+**Reply-level lesion** (switch off on the ON trunks, `2026-12-18-lesion-{on,off}-s*`):
+
+| trunk | R on → off | E on → off | replies changed |
+|---|---|---|---|
+| s42 | 12 → 8 | 9 → 10 | 8/30 |
+| s102 | 10 → 4 | 10 → 14 | 13/30 |
+| s43 | 10 → 4 | 9 → 15 | 10/30 |
+
+The switch drives the reply.
+
+**Three fresh-context sonnet skeptics (lens block verbatim): all NARROWED, none REFUTED.** Upheld points:
+1. **A3 is near-vacuous.** both-off R is 0 for every brain, so A3 reduces to "intact R ≥ 3" and passes 5/6 OFF lives too.
+   - The amendment was weak. The as-written gate failing 12/12 shows the gain is HIPPOCAMPAL recall (intact − adapters-off: +1.75 dev, −0.17 test2), not better slept learning.
+   - A sound gate amendment is still owed.
+2. **test2 is not a confirmation.** See the per-seed numbers above.
+3. **Real reply defects rise:**
+   - **never-told leak:** 0.94 → 1.75
+   - **R-direct never abstains:** 0/96
+   - **voice:** user-voice echo and identity swaps on test2 ("My sister's name is Marguerite.", "Your name is Pixel."; 3 vs 1)
+   - **open-question intrusion:** told facts such as "I live in Carlisle." intrude on open questions (s101, s102)
+4. **Answer-rate:** `tools/answer_rate.py` cannot read the life_weekly layout (UNMEASURED by the tool). A substitute scan found 0 abstentions ON or OFF.
+5. **Provenance:**
+   - workstation only
+   - the OFF nulls span 6 commits, with one drift check (exact)
+   - the ss-pairs share chooser decisions, so effective n is about 6
+
+**Decision (Claude, owner-delegated):** do NOT flip the default. Bank it as NARROWED: a real, lesion-verified dev gain in told-fact recall and in updates (E_stale 4.3 → 1.6), carried by the hippocampal choice.
+
+Before any re-CONFIRM, the next method must fix the reply defects the right fetch exposes:
+- user-voice echo of the fetched telling
+- never-told and open-question leaks, which need a familiarity or abstention read
+
+The re-CONFIRM then runs with test2 at 2 sleep_seeds and both-off on test2.
