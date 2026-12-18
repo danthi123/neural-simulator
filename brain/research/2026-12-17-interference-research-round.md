@@ -438,3 +438,14 @@ Read: `brain/sleep.py` (loop 640-770), `brain/plastic_cortex.py` (`__init__` 160
   - Adam, s43: separates late (S_Q 0.93 → 0.43, M +13.8 at step 480).
   - Plain SGD and Adam at lr 1.25e-4 keep the sibling's own value ahead on s42 (M +4.1 / +4.8 at 480, share M ≥ 3 at 0.7 / 0.6, sibling lp about −7 to −8 against −3.5 under Adam), with the same own-question gain (14.3-14.7 vs 15.3).
 - **Reading:** the key is the wall, and a full night does not reliably undo it. A slower write lowers ABSOLUTE capture on s42 at no own-question cost. That is a zero-code operating point, worth one life_weekly EXPLORE before the next method: `sleep_lr` 1.25e-4, plain priority, s42/s43.
+
+## Result: EIX Step 0, usage-weighted token index for hippocampal recall: STOP-EIX (`brain/experiments/results/eix_s0/eix_s0.md`; harness 055b609fa)
+- l* = 6 (chosen on s42), tau 0.8, adapters OFF. The result is the same on both homes of a seed.
+- E1 and E3 fail on every home. TOP1_w is 0.69 (bar 0.80). FALSE_w is 0.33 on s42 and 0.83 on s43 (bar 0.25).
+- What passes or is large:
+  - SIB-ERR is 0-0.08.
+  - Today's hippocampus TOP1 is **0.25**: the shipped recall finds the right episode for a told-fact question 1 time in 4. This explains hippocampus-off ≈ intact.
+  - Direct questions reach 0.875-1.0. Reworded questions reach 0.375-0.5, and those with no shared word fail, as the header predicted.
+  - Without the self-count (w_loo, report-only), TOP1 is 0.81 / 0.75 and FALSE is 0 / 0.5.
+- E4_ex fails: the gain over the unweighted control without the shared prefix is only 0.06-0.125. So the usage weight is NOT what does the work. A plain token-level max match is about as good.
+- **Reading:** a token-level episode index finds the right told episode about 2.75x more often than the shipped recall, with almost no sibling errors. It fails on reworded questions (lexical) and on never-told frames (no familiarity floor). The hippocampal side is a large, cheap lever that has gone unused: shipped recall is at 0.25.
