@@ -9,8 +9,8 @@
   - Progress = default flips per week that improve life-weekly (target ~1/week). Reopen the strategy if fewer than 2 flips by ~2027-01-14.
 - **HEADLINE TEST:** `brain/eval/life_weekly.py`.
   - Spec: `brain/research/2026-12-17-life-weekly-spec.md`.
-  - Six-seed baseline 12-17: LW-R 9/3/2/5/5/9 (mean 5.5/15); update 0/6 on every seed; deterministic.
-  - Gate 2/6, so the gate amendment is owed: the brain is weak, the test is not.
+  - Six-seed baseline 12-17: LW-R 9/3/2/5/5/9 (mean 5.5/15); update 0/6 on every seed; deterministic per sleep_seed.
+  - NOISE (12-17 pm): sleep_seed alone swings R by up to 6 per seed (six-seed sums 33/42/43); E stable 11-14. A2 ADOPTED: EXPLORE on s42+s102 vs null bands (spec, tail).
   - The 58 misses: 26 stale updates, 19 user voice, 10 wrong fetch.
 - **VOICE (owner reopened 12-17, new class): NARROWED, not a flip.** The B*-gated blend (`Brain(inner_recollection={mode: blend, lam 1, gain .5, gate bstar})`) is default OFF.
   - Six seeds: LW-R 33 -> 41 under amendment A1 (mean +1.33 < 1.5 bar); E unchanged. Every change is FORM: user voice -> bare name.
