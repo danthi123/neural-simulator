@@ -366,3 +366,12 @@ Refuter pass, 2026-12-18. I read the whole proposal, the confirm2 and hwq-confir
   - a lived episode: the reply is spoken with the adapters OFF (the hippocampus leads)
   - abstention: the shipped path is used
 - Report never_not_false beside never_told_leak. This removes the told-fact leak only. It is not "says it does not know" (#291).
+
+## Method 1 Step 0, rules (fixed 2026-12-18 before data; harness 7bb3e297a and its fix)
+- Probe arms `repro` (hwq + blend) and `hled` (hwq_led + blend) on the 12 CONFIRM-2 dev ON trunks. repro must reproduce each life's R and E, or the trunk is VOID.
+- The bars below are pooled over the 12 trunks.
+- **GO** needs all three:
+  - hled never_told_leak ≤ 14 (1.17 per life, the OFF level)
+  - hled R ≥ repro R − 12 (at most 1 per life)
+  - hled identity ≥ 20/24
+- Report only: E, E_never, never_not_false, the open-floor line, and the reply length on open turns.
