@@ -119,3 +119,16 @@ Fixed rules, set before data:
   - Choosing the episode is therefore a large lever, and the shipped recall (25% right) is what is holding it back.
   - (c) is queued: ss1 trunks.
 - The oracle is a host-chosen ceiling, not a brain mechanism. The brain-native version is the token index (EIX, 69% right). It is being added to lw_probe as arm `tix`, with the chooser fixed before data, then probed on s42 and s102.
+- (c) Oracle on the ss1 trunks (repro 8/12 on both):
+
+| seed | R | E | update |
+|---|---|---|---|
+| s42 | 12 | 9 | 4/6 |
+| s102 | 12 | 8 | **6/6** |
+
+  The ceiling holds on a second replay seed. It is far outside both bands.
+- Step 2, full lives with loss + blend (`2026-12-18-lw-rpblend-s{42,102}`):
+  - s42: R 9, E 7, so E is below the band (PASS).
+  - s102: R 9, E 13, both inside the band (no pass).
+  - Verdict: **NARROWED**, pass on s42 only. Not escalated, per the decision rule.
+- The live route is the brain-native episode choice (`tix`), probing now.
