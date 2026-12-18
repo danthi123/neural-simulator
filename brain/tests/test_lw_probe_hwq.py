@@ -122,7 +122,7 @@ def test_parity_on_the_saved_s42_dump():
     assert set(ids) == set(keys) and all(ids[k] == d["ids"][k] for k in keys)
     assert [(x["you"], x["n_h"], x["question"]) for x in lv] == [(x["you"], x["n_h"], x["question"]) for x in d["lived"]]
     tb = P.hwq_tb(d["episodes"], lv, qs, rows, l)
-    sp = P.hwq_space(tb, l)
+    sp = P.hwq_space(tb, l, history="trans")   # parity is against rbench (transductive history)
     live = []
     for n, q in enumerate(qs):
         j, info = P.hwq_decide(sp, tb, rows[f"q:{n}"], q["text"])

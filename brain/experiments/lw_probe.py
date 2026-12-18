@@ -374,10 +374,23 @@ def hwq_tb(eps: list, lived_meta: list, questions: list, rows: dict, layer: int)
     return RB.TB(d)
 
 
-def hwq_space(tb, layer: int):
+# Cue history (added 2026-12-17 night, before any hwq GPU data): rbench's S1 history is transductive (it includes every
+# day-3 bench cue). The deployable brain has only its PAST questions, so the live arms use "past" = the lived question
+# turns only. CPU check on the saved dumps (_scratch_hwq/past_only.py): judge-trunk metrics identical to "trans".
+HWQ_HISTORY = "past"
+
+
+def hwq_space(tb, layer: int, history: str = None):
     """rbench's S1 cell: S1Space(tb, 'off', 'res', layer, 'hf', 'none') (mu_H over the lived stream, mE over every
-    stored episode's rows, leave-one-out cue-history contrast)."""
+    stored episode's rows, leave-one-out cue-history contrast). history 'past' (default HWQ_HISTORY) = the lived
+    question turns only; 'trans' = rbench's (lived + every bench cue)."""
     from brain.experiments import rbench as RB
+    history = HWQ_HISTORY if history is None else history
+    if history == "past":
+        tb.cue_history = lambda: [(x["you"].strip(), f"lv:{k}", x["n_h"]) for k, x in enumerate(tb.d["lived"])
+                                  if x["question"]]
+    elif history != "trans":
+        raise ValueError(f"unknown hwq history {history!r}")
     return RB.S1Space(tb, HWQ_CELL["cond"], HWQ_CELL["rho"], layer, HWQ_CELL["cent"], HWQ_CELL["wh"])
 
 
@@ -610,7 +623,7 @@ def run_arms(trunk: str, cortex, seed: int, arms, brain_kw: dict | None, split: 
                "applies_to": "every question turn ('?' ending)",
                "abstain": {"hwq": "original recall", "hwq_bl": "original recall", "hwq_abs": "no recall"},
                "mE": "mean over every stored episode's rows (permanent included), as rbench's S1Space",
-               "cue_history": "lived question turns' heard rows + every bench cue (leave-one-out by text), as rbench",
+               "cue_history": f"{HWQ_HISTORY}: 'past' = the lived question turns' heard rows only (deployable); 'trans' = + every bench cue (rbench parity)",
                "rows": "fp16-rounded as the rbench dump stores them"}
         out["hwq"] = hwq
     for arm in arms:
