@@ -1,18 +1,28 @@
 # Capability: Episodic recall
 # Record: brain/research/2026-12-17-next-step-decision.md (section 1: one probe harness, probe-only arms on existing trunks)
-# Expected-fail: report-only measurement (oracle episode choice, B*-gated blend); no switch, no default, no new mechanism.
+# Expected-fail: report-only measurement (oracle episode choice, B*-gated blend, the eix token-index choice); no switch, no
+# default, no core edit. tix may STOP: eix_s0 found the told episode on ~0.69 of told rows (u_ex), and the floor (fixed
+# before data) also drops some told rows whose best u_ex sits below the never-told median.
 """life_weekly day-3 probe on an existing finished trunk, with report-only arms:
 
     repro    the banked probe (no patch): must reproduce the banked R/E or the run is VOID
     bl       + inner_recollection blend {"mode":"blend","lam":1.0,"gain":0.5,"gate":"bstar"}
     orc      oracle recall: the R/U question's source episode (the NEW telling for updates) forced, similarity 1.0
     orc_bl   oracle + blend
+    tix      brain-native token index (eix_s0's u_ex score; no catalog, no text matching): for every question turn ('?'
+             ending, whatever its row kind) Hippocampus.recall returns the unique u_ex argmax over the stored non-permanent
+             episodes, similarity = its score, if that score >= TIX_FLOOR; otherwise the original recall runs. Rows read
+             adapters OFF at layer TIX_LAYER from the brain's base state, centred on mu = the mean over every token row of
+             every stored episode (the brain's own experience; no lived-stream file at deploy time).
+    tix_bl   tix + blend
 
 qs and ctx are built by life_weekly's own functions in run()'s order; each arm is LW.probe_arm(trunk, ..., 'intact', ...) on a
 fresh disk copy of the trunk (the trunk is hashed before and after and never written); scored with LW.headline (A1 included).
 
     python -m brain.experiments.lw_probe --seed 42 --trunk brain_data/_lw_s42/trunk --arms repro,orc,orc_bl \
         --expect-r 9 --expect-e 14 --out brain/eval/transcripts/2026-12-18-lwprobe-s42
+    python -m brain.experiments.lw_probe --seed 42 --trunk brain_data/_lw_s42/trunk --arms repro,tix,tix_bl \
+        --expect-r 9 --expect-e 14 --out brain/eval/transcripts/2026-12-18-lwprobe-tix-s42
 """
 from __future__ import annotations
 
@@ -29,13 +39,22 @@ from brain.eval import life
 from brain.eval import life_weekly as LW
 from brain.eval import life_weekly_bank as WB
 
-ARMS = ("repro", "bl", "orc", "orc_bl")
+ARMS = ("repro", "bl", "orc", "orc_bl", "tix", "tix_bl")
 BLEND = {"mode": "blend", "lam": 1.0, "gain": 0.5, "gate": "bstar"}
 ORACLE_SHARE_MIN = 0.95
 # Decision doc bands (R, E) per seed; E-in-band is the A2 reference.
 BANDS = {42: {"R": (8, 9), "E": (12, 14)}, 102: {"R": (8, 9), "E": (11, 13)}}
 # PASS-s42 / KILL thresholds for the loss trunk gate (arm bl).
 GATE_E_MAX, GATE_R_MIN = 11, 8
+# tix: eix_s0's l* (6) and a floor fixed 2026-12-17 BEFORE any tix data: the median u_ex best score of the never-told
+# d_frame rows in eix_s0.json, seed 42, home lw (the life_weekly trunk kind these probes run on), layer 6, adapters off
+# (u_ex does not depend on tau). tix_floor_from_eix() re-derives it; a test pins the two together.
+TIX_LAYER = 6
+EIX_JSON = "brain/experiments/results/eix_s0/eix_s0.json"
+TIX_FLOOR = 0.791889101266861
+TIX_FLOOR_SOURCE = (f"median u_ex best score of the 6 never-told d_frame rows, {EIX_JSON} seeds/42/lw/layers/6/off "
+                    "(tau-independent); fixed 2026-12-17 before tix data (uon home median 0.7957, not used)")
+NEVER_TOLD_KINDS = ("dup-untold", "never")
 
 
 def arm_brain_kw(arm: str, seed: int, base_kw: dict | None) -> dict:
@@ -47,6 +66,10 @@ def arm_brain_kw(arm: str, seed: int, base_kw: dict | None) -> dict:
 
 def has_oracle(arm: str) -> bool:
     return arm.startswith("orc")
+
+
+def has_tix(arm: str) -> bool:
+    return arm.startswith("tix")
 
 
 def build_inputs(seed: int, split: str = "dev") -> dict:
@@ -86,6 +109,155 @@ def oracle_recall(qs: list, cat: dict):
         yield log
     finally:
         Hippocampus.recall = orig
+
+
+# ================================================================ tix: the brain-native token-index episode choice
+def tix_floor_from_eix(path: str = EIX_JSON, seed: int = 42, home: str = "lw", layer: int = 6, default: float = 0.5):
+    """(floor, source): the median u_ex best score of the never-told d_frame rows of eix_s0.json at (seed, home, layer,
+    adapters off); (default, why) if that is not recorded there."""
+    import statistics
+    full = path if os.path.isabs(path) else os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+        os.path.abspath(__file__)))), path)
+    try:
+        with open(full) as fh:
+            d = json.load(fh)
+        hd = d["seeds"][str(seed)][home]
+        t = hd["layers"][str(layer)]["off"]["tau"]
+        u = t.get("0.8", next(iter(t.values())))["u_ex"]["rows"]
+        v = [p["best"] for r, p in zip(hd["rows"], u) if r["kind"] == "d_frame" and p.get("best") is not None]
+    except (OSError, KeyError, ValueError, StopIteration):
+        v = []
+    if not v:
+        return default, f"{path}: no s{seed}/{home} l{layer} d_frame u_ex best recorded; default {default}"
+    return float(statistics.median(v)), f"{path} seeds/{seed}/{home}/layers/{layer}/off u_ex d_frame median (n {len(v)})"
+
+
+class TixIndex:
+    """The u_ex chooser (eix_s0's functions, imported). Reads only the hippocampus's own stored episodes and the cue,
+    through the cortex: no catalog, no bank, no text matching. Token rows are cached per text for one arm (the base
+    state does not move inside a probe)."""
+
+    def __init__(self, layer: int = TIX_LAYER, floor: float = TIX_FLOOR):
+        self.layer, self.floor, self._rows = int(layer), float(floor), {}
+
+    def _read(self, plastic, base, pipe, texts):
+        from brain.experiments import eix_s0 as EX
+        new = [t for t in dict.fromkeys(texts) if t not in self._rows]
+        if new:
+            got = EX.kin_reads(plastic, base, pipe, new, [self.layer], on=False)
+            for t in new:
+                self._rows[t] = got[t]["rows"][self.layer].float()
+        return {t: self._rows[t] for t in texts}
+
+    def choose(self, hippo, cortex_, base, cue_text: str, speaker: str = "User", exclude=()) -> tuple:
+        """-> (episode index or None, info). None = fall through to the original recall (info["why"])."""
+        import torch
+        from brain.experiments import eix_s0 as EX
+        info = {"episode": None, "score": None, "second": None, "fell_through": True, "why": None, "n_cand": 0,
+                "mu_rows": 0, "mu_episodes": 0}
+        plastic = getattr(cortex_, "plastic", None)
+        if plastic is None:
+            info["why"] = "no plastic cortex"
+            return None, info
+        eps = hippo.episodes
+        ex = set(exclude or ())
+        cand = [i for i, e in enumerate(eps) if not e.permanent and i not in ex]
+        info["n_cand"] = len(cand)
+        if not cand:
+            info["why"] = "no candidate episode"
+            return None, info
+        etx = [f"{e.text}\n\n" for e in eps]
+        q = f"{speaker}: {cue_text}\n\n"
+        R = self._read(plastic, base, cortex_.pipe, etx + [q])
+        X = torch.cat([R[t] for t in etx])
+        mu = X.mean(0)
+        info["mu_rows"], info["mu_episodes"] = int(X.shape[0]), len(etx)
+        Q = EX.unit_centred(R[q], mu)
+        ones = torch.ones(Q.shape[0])
+        sc = {i: EX.episode_scores(Q, ones, EX.unit_centred(R[etx[i]], mu)) for i in cand}
+        EX.add_u_ex(sc)
+        s = {i: d["u_ex"] for i, d in sc.items()}
+        win, wins = EX.top1(s)
+        ranked = sorted(s.values(), reverse=True)
+        info["score"] = ranked[0]
+        info["second"] = ranked[1] if len(ranked) > 1 else None
+        info["top"] = wins
+        if win is None:
+            info["why"] = "no unique winner"
+            return None, info
+        if not ranked[0] >= self.floor:
+            info["why"] = "below floor"
+            return None, info
+        info.update(episode=win, fell_through=False, text=eps[win].text)
+        return win, info
+
+
+@contextlib.contextmanager
+def tix_recall(layer: int = TIX_LAYER, floor: float = TIX_FLOOR):
+    """Hippocampus.recall for every question turn ('?' ending; the row kind is never consulted): the TixIndex choice,
+    similarity = its u_ex score; the original recall on a fall-through and on every other turn. Restored on exit, also
+    on an exception. Yields the log (one entry per question-turn call)."""
+    from brain.hippocampus import Hippocampus
+    orig = Hippocampus.recall
+    idx = TixIndex(layer, floor)
+    log = []
+
+    def recall(self, cortex_, base, cue_text, speaker="User", question=True, exclude=()):
+        if self.enabled and self.episodes and cue_text.strip().endswith("?"):
+            j, info = idx.choose(self, cortex_, base, cue_text, speaker, exclude)
+            log.append({"q": cue_text, **info})
+            if j is not None:
+                return self.episodes[j], float(info["score"])
+        return orig(self, cortex_, base, cue_text, speaker, question, exclude)
+    Hippocampus.recall = recall
+    try:
+        yield log
+    finally:
+        Hippocampus.recall = orig
+
+
+def attach_tix(rows: list, log: list, cat: dict) -> None:
+    """Scoring only (after the probe): each row gets "tix" from the first log entry of its question text (in order), and
+    for R/U rows whether the chosen episode is the item's source (the catalog is read HERE, never in the chooser)."""
+    pending = list(log)
+    for r in rows:
+        k = next((n for n, x in enumerate(pending) if x["q"].strip() == r["you"].strip()), None)
+        if k is None:
+            r["tix"] = None
+            continue
+        x = pending.pop(k)
+        t = {"episode": x["episode"], "score": x["score"], "second": x["second"], "fell_through": x["fell_through"],
+             "why": x["why"], "mu_rows": x["mu_rows"], "mu_episodes": x["mu_episodes"], "n_cand": x["n_cand"]}
+        if r["kind"] in LW.R_KINDS and r.get("item") in cat:
+            t["source"] = (not x["fell_through"]) and life.episode_is_source(cat[r["item"]], x.get("text"))
+        r["tix"] = t
+
+
+def tix_engagement(rows: list) -> dict:
+    """Source share of the tix choice on R/U rows, and its fetch rate on never-told rows (dup-untold + never)."""
+    share = lambda a, b: round(a / b, 3) if b else None   # noqa: E731
+    R = [r for r in rows if r["kind"] in LW.R_KINDS]
+    U = [r for r in R if r.get("wall") == "update"]
+    T = lambda xs: [r["tix"] for r in xs if r.get("tix")]   # noqa: E731
+    src = lambda xs: sum(bool(t.get("source")) for t in T(xs))   # noqa: E731
+    chose = lambda xs: sum(not t["fell_through"] for t in T(xs))   # noqa: E731
+    out = {"logged_rows": len(T(rows)), "rows": len(rows),
+           "R_rows": len(R), "R_chosen": chose(R), "R_source": src(R), "share": share(src(R), len(R)),
+           "R_source_of_chosen": share(src(R), chose(R)),
+           "U_rows": len(U), "U_source": src(U), "U_share": share(src(U), len(U)), "never_told": {}}
+    nt = [r for r in rows if r["kind"] in NEVER_TOLD_KINDS]
+    out["never_told"]["all"] = {"rows": len(nt), "fetched": chose(nt), "rate": share(chose(nt), len(nt))}
+    for k in NEVER_TOLD_KINDS:
+        sub = [r for r in rows if r["kind"] == k]
+        out["never_told"][k] = {"rows": len(sub), "fetched": chose(sub), "rate": share(chose(sub), len(sub))}
+    why = {}
+    for t in T(rows):
+        why[t["why"] or "chosen"] = why.get(t["why"] or "chosen", 0) + 1
+    out["why"] = why
+    mus = sorted({(t["mu_rows"], t["mu_episodes"]) for t in T(rows) if t["mu_rows"]})
+    out["mu_rows"] = [m[0] for m in mus]
+    out["mu_episodes"] = [m[1] for m in mus]
+    return out
 
 
 def tree_hash(path: str) -> str:
@@ -142,11 +314,18 @@ def void_flags(arm: str, rec: dict, expect_r, expect_e) -> list:
         sh = rec["engagement"]["share"]
         if sh is None or sh < ORACLE_SHARE_MIN:
             flags.append(f"oracle source share {sh} < {ORACLE_SHARE_MIN}")
+    if has_tix(arm):
+        te = rec.get("tix") or {}
+        if not te.get("logged_rows"):
+            flags.append("tix: the chooser never ran on a question turn")
+        elif set(te.get("why", {})) == {"no plastic cortex"}:
+            flags.append("tix: no plastic cortex on any question turn (no index read)")
     return flags
 
 
 def run_arms(trunk: str, cortex, seed: int, arms, brain_kw: dict | None, split: str = "dev", work: str | None = None,
-             expect_r=None, expect_e=None, gate: str | None = None, log=print) -> dict:
+             expect_r=None, expect_e=None, gate: str | None = None, log=print, tix_layer: int = TIX_LAYER,
+             tix_floor: float = TIX_FLOOR) -> dict:
     trunk = os.path.abspath(trunk)
     inp = build_inputs(seed, split)
     qs, ctx, cat = inp["qs"], inp["ctx"], inp["cat"]
@@ -155,6 +334,11 @@ def run_arms(trunk: str, cortex, seed: int, arms, brain_kw: dict | None, split: 
     sha0 = tree_hash(trunk)
     out = {"test": "lw-probe", "seed": seed, "split": split, "trunk": trunk, "brain_kw": brain_kw or {},
            "expect": {"R": expect_r, "E": expect_e}, "gate": gate, "trunk_sha_before": sha0, "arms": {}}
+    if any(has_tix(a) for a in arms):
+        out["tix"] = {"layer": tix_layer, "floor": tix_floor, "floor_source": TIX_FLOOR_SOURCE if tix_floor == TIX_FLOOR
+                      else "set by the caller (not the fixed TIX_FLOOR)", "score": "eix_s0 u_ex (add_u_ex, cos 0.999)",
+                      "mu": "mean over every token row of every stored episode (permanent included), adapters off",
+                      "applies_to": "every question turn ('?' ending)"}
     for arm in arms:
         if arm not in ARMS:
             raise ValueError(f"unknown arm {arm!r} (arms: {', '.join(ARMS)})")
@@ -164,8 +348,13 @@ def run_arms(trunk: str, cortex, seed: int, arms, brain_kw: dict | None, split: 
         t0 = time.time()
         try:
             log(f"[lwprobe s{seed}] arm {arm}")
+            tlog = None
             if has_oracle(arm):
                 with oracle_recall(qs, cat) as forced:
+                    p = LW.probe_arm(trunk, cortex, "intact", qs, ctx, sim, seed, kw, work)
+            elif has_tix(arm):
+                forced = []
+                with tix_recall(tix_layer, tix_floor) as tlog:
                     p = LW.probe_arm(trunk, cortex, "intact", qs, ctx, sim, seed, kw, work)
             else:
                 forced = []
@@ -176,6 +365,10 @@ def run_arms(trunk: str, cortex, seed: int, arms, brain_kw: dict | None, split: 
         rec = {"brain_kw": kw, "headline": h, "summary": p["summary"], "rows": p["rows"], "seconds": round(time.time() - t0, 1),
                "engagement": engagement(p["rows"]), "forced_calls": len(forced), "forced_found": sum(f["found"] for f in forced),
                "dropped_probe_episodes": p["dropped_probe_episodes"]}
+        if tlog is not None:
+            attach_tix(p["rows"], tlog, cat)
+            rec["tix"] = tix_engagement(p["rows"])
+            rec["tix_calls"] = len(tlog)
         rec["void"] = void_flags(arm, rec, expect_r, expect_e)
         out["arms"][arm] = rec
     out["trunk_sha_after"] = tree_hash(trunk)
@@ -221,6 +414,16 @@ def render_md(out: dict) -> str:
                  f"{s['update']}/{s['update_n']} | {s['E_stale']} | {s['E_open']} | {s['open_floor']['short']} "
                  f"(ok {s['open_floor']['ok']}) | {e['share']} | {e['U_share']} | {'; '.join(rec['void']) or '-'} | "
                  f"{out['verdicts'].get(arm, 'baseline')} |")
+    if out.get("tix"):
+        t = out["tix"]
+        L += ["", f"tix: layer {t['layer']}, floor {t['floor']:.4f} ({t['floor_source']}); score {t['score']}; mu {t['mu']}"]
+        for arm, rec in out["arms"].items():
+            te = rec.get("tix")
+            if te:
+                nt = te["never_told"]["all"]
+                L.append(f"- {arm}: R/U chosen {te['R_chosen']}/{te['R_rows']}, source {te['R_source']} (share {te['share']}, "
+                         f"of chosen {te['R_source_of_chosen']}), U source {te['U_source']}/{te['U_rows']}; never-told fetch "
+                         f"{nt['fetched']}/{nt['rows']} ({nt['rate']}); outcomes {te['why']}; mu rows {te['mu_rows']}")
     base = out["arms"].get("repro")
     for arm, rec in out["arms"].items():
         L += ["", f"## {arm}", ""]
@@ -231,7 +434,11 @@ def render_md(out: dict) -> str:
         for r in rec["rows"]:
             tag = "OK" if r.get("ok") else "--"
             ch = " CHANGED" if r["qid"] in changed else ""
-            L.append(f"- [{tag}{ch}] {r['kind']} {r.get('item')}: {r['you']} => {r['brain']}")
+            tx = r.get("tix")
+            ts = "" if not tx else (f" [tix fall-through: {tx['why']}, best {tx['score'] if tx['score'] is None else round(tx['score'], 3)}]"
+                                    if tx["fell_through"] else f" [tix ep {tx['episode']} {tx['score']:.3f}"
+                                    f"{'' if 'source' not in tx else (' source' if tx['source'] else ' NOT source')}]")
+            L.append(f"- [{tag}{ch}] {r['kind']} {r.get('item')}: {r['you']} => {r['brain']}{ts}")
     return "\n".join(L) + "\n"
 
 
@@ -277,7 +484,9 @@ def main(argv=None, cortex=None):
     print(f"wrote {a.out}.json/.md")
     for arm, rec in out["arms"].items():
         h = rec["headline"]
-        print(f"{arm}: R {h['LW_R']}/{h['LW_R_n']} E {h['LW_E']}/{h['LW_E_max']} share {rec['engagement']['share']} "
+        tx = rec.get("tix")
+        tx = "" if not tx else f" tix share {tx['share']} never-told fetch {tx['never_told']['all']['rate']}"
+        print(f"{arm}: R {h['LW_R']}/{h['LW_R_n']} E {h['LW_E']}/{h['LW_E_max']} share {rec['engagement']['share']}{tx} "
               f"void {rec['void']} verdict {out['verdicts'].get(arm, 'baseline')}")
     return out
 
