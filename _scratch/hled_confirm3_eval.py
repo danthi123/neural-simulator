@@ -31,7 +31,7 @@ for s in SEEDS:
     t_on = [H(p) for p in t_onp]
     if None in t_off or None in t_on: print(f"s{s}: MISSING test2"); continue
     t2.append(st.mean(x["LW_R"] for x in t_on) - st.mean(x["LW_R"] for x in t_off))
-    dd_on += [defects(p) for p in t_onp]; dd_off += [defects(p) for p in (T + f"2026-12-18-lw-t2-off-s{s}.json", C + f"_lw2_t2off_ss1_s{s}.json")]
+    dd_on += [defects(p) for p in t_onp]; dd_off += [defects(p) for p in (T + f"2026-12-18-lw-t2-off-s{s}.json", C2 + f"_lw2_t2off_ss1_s{s}.json")]
     print(f"   test2: R off {[x['LW_R'] for x in t_off]} on {[x['LW_R'] for x in t_on]} dR {t2[-1]:+.2f} | E off {[x['LW_E'] for x in t_off]} on {[x['LW_E'] for x in t_on]}")
 def avg(xs, k):
     v = [x[k] for x in xs if x and x.get(k) is not None]; return st.mean(v) if v else None
