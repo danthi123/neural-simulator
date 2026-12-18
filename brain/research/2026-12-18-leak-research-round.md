@@ -375,3 +375,18 @@ Refuter pass, 2026-12-18. I read the whole proposal, the confirm2 and hwq-confir
   - hled R ≥ repro R − 12 (at most 1 per life)
   - hled identity ≥ 20/24
 - Report only: E, E_never, never_not_false, the open-floor line, and the reply length on open turns.
+
+## Method 1 Step 0 RESULT: GO (2026-12-18; `brain/eval/transcripts/c3/`)
+Pooled over 12 dev ON trunks. repro reproduced every life (no VOID).
+
+| measure | hwq + blend | hwq_led + blend |
+|---|---|---|
+| never_told_leak | 21 | **7** (bar ≤ 14) |
+| R | 133 | **122** (bar ≥ 121; about −0.9 per life) |
+| identity | 23/24 | **24/24** |
+| E | 116 | **63** |
+| E_never | 36 | 34 |
+
+- Open-reply length is unchanged (15.9 words).
+- never-told rows are still answered falsely on 34/36, as predicted. This is not "says it does not know".
+- Next: CONFIRM 3, full lives with `hwq_led` + blend under the prereg-2 rules (`2026-12-18-hled-confirm3-prereg.md`).

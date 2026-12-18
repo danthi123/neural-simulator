@@ -1,0 +1,7 @@
+repro {'R': 133, 'E': 116, 'leak': 21, 'id': 23, 'id_n': 24, 'never_false': 36, 'never_n': 36, 'Enever': 36} open mean words 15.9
+hled {'R': 122, 'E': 63, 'leak': 7, 'id': 24, 'id_n': 24, 'never_false': 34, 'never_n': 36, 'Enever': 34} open mean words 15.9
+VOID: []
+G1 leak 7 <= 14: True; G2 R 122 >= 133 - 12: True; G3 identity 24/24 >= 20: True
+VERDICT: GO
+
+[exited with code 0]
