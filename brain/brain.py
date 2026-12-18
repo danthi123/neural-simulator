@@ -738,7 +738,11 @@ class Brain:
         choice (reinstatement, gain) are the shipped path. info["recall_choice"] = the last question-cue record of the
         turn ({chosen, z, abstained, took, score, near, ...}) or None; info["recall_choice_ms"] = {observe, choose,
         reads} milliseconds. The birth inquiry lesson is rewound from the statistics. Not saved in meta: pass it each
-        time. EXPLORE: --brain-kw '{"recall_choice": "hwq"}'."""
+        time. EXPLORE: --brain-kw '{"recall_choice": "hwq"}'. "hwq_led" (hippocampus-led speech, brain/recall_choice.py):
+        the choice runs over ALL episodes (permanent included); a permanent winner is recalled with the slept adapters on,
+        a lived winner is recalled and THAT reply (with the blend: its draft too) is spoken with the slept adapters off
+        (consolidated_on False inside _say only), an abstention runs the shipped recall; the record adds took
+        (permanent / lived / abstain) and adapters_on."""
         self.home = home
         if recall_choice is not None:
             from brain import recall_choice as _rcm
@@ -1216,6 +1220,9 @@ class Brain:
         state (self.state / self._recent_replies) and returns the carried pair; hear() commits into it. keep (blend mode
         only; None = unchanged): receives the speaking state and synapse setting handed to _say ("active", "on")."""
         boundary, carried, self_event = False, None, False
+        # Brain(recall_choice='hwq_led'): the chooser's record of THIS recall (a new record object) sets who speaks
+        led = self._rc if self._rc is not None and self._rc.mode == "hwq_led" else None
+        led_pre = led.last if led is not None else None
         gated = self.hippocampus.USE_GATE is not None or self.hippocampus.FREEZE_USE or self.hippocampus.RANK_ON_RAW
         if gated:
             self.hippocampus.last_fetch = None
@@ -1267,9 +1274,17 @@ class Brain:
         # exists in the host (a fixed "not known" line read before answering was tried on the fitting set and dropped).
         retrieval = self.cortex.consolidated_on
         erm = self._erm_read(text) if self.expression_mode is not None else None   # full gain, before the switch moves
+        on = retrieval and known and not boundary
+        if led is not None and led.last is not None and led.last is not led_pre:
+            # hippocampus-led speech: a LIVED episode won the choice -> the birth cortex speaks this reply (slept adapters
+            # off for _say only; _say restores the setting, also on an exception); a permanent winner or an abstention
+            # keeps the configured setting
+            if led.last.get("took") == "lived" and ep is not None:
+                on = False
+            led.last["adapters_on"] = bool(on)
         if keep is not None:   # blend mode: pass 2 continues this exact speaking state (no second recall)
-            keep["active"], keep["on"] = active, retrieval and known and not boundary
-        return self._say(text, info, active, retrieval and known and not boundary, erm), ep, carried
+            keep["active"], keep["on"] = active, on
+        return self._say(text, info, active, on, erm), ep, carried
 
     def _say(self, text: str, info: dict, active, on: bool, erm=None) -> str:
         """Read the heard turn into `active` and speak the reply (reply monitor, habituation, carry counts), with the

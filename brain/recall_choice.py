@@ -1,7 +1,7 @@
 # Capability: Episodic recall
 # Record: brain/research/2026-12-17-next-step-decision.md (last section: retrieval bench + HWQ EXPLORE PASS)
-"""Brain(recall_choice='hwq' | 'hwq_abs'): the hippocampal episode choice of rbench's bench winner S1_HWQ + rule D, run
-by the brain itself with statistics it keeps ONLINE (switch, default OFF = None: nothing here is constructed and
+"""Brain(recall_choice='hwq' | 'hwq_abs' | 'hwq_led'): the hippocampal episode choice of rbench's bench winner S1_HWQ +
+rule D, run by the brain itself with statistics it keeps ONLINE (switch, default OFF = None: nothing here is constructed and
 Hippocampus.recall is the shipped code).
 
 The read (shared with brain/experiments/rbench.py and lw_probe.py, which import it from here): the residual stream after
@@ -33,6 +33,16 @@ identity question stays answerable as shipped); a lived winner is dropped with n
 pooled score). No candidate -> the shipped recall in
 both modes. Non-question turns: the shipped recall, unchanged.
 
+Mode 'hwq_led' (hippocampus-led speech; brain/research/2026-12-18-leak-research-round.md section 2 + the CPU check at
+its end): the same cell, salience pooling, rule D and newest near-tie, but the candidates are ALL stored episodes, the
+PERMANENT ones included (the CPU check: the cell picks a permanent episode on 16/16 identity rows, 0/120 told, 0/48
+never/dup). The outcome sets which cortex speaks the reply (Brain._speak_turn): took 'permanent' -> that episode, slept
+adapters ON (self-knowledge lives in the consolidated store); took 'lived' -> that episode, the reply (and, with the
+blend, its draft) spoken with the slept adapters OFF (Brain.cortex.consolidated_on False for _say only, restored by
+_say's finally; the birth cortex speaks with the reinstated episode); took 'abstain' (rule D abstains, or no candidate)
+-> the shipped recall, adapters as configured. last["adapters_on"] = the reply's actual setting. Non-question turns:
+the shipped path. 'hwq' / 'hwq_abs' are unchanged.
+
 Scope: the choice runs only while the chooser is `active`, which Brain.hear sets around its own speaking turn. Every
 other Hippocampus.recall caller (the night's dream-question recall, any experiment) gets the shipped recall.
 
@@ -56,7 +66,7 @@ import time
 import torch
 import torch.nn.functional as F
 
-MODES = ("hwq", "hwq_abs")
+MODES = ("hwq", "hwq_abs", "hwq_led")
 LAYER = 8          # rbench selection S1_HWQ|off|res|l8|hf|none|sal (lw_probe.HWQ_CELL; pinned by a test)
 Z0, KAP = 2.0, 1.0
 POOL = "sal"
@@ -346,7 +356,8 @@ class HwqChooser:
     def choose(self, hippo, base, cue_text: str, speaker: str = "User", exclude=()) -> tuple:
         eps = hippo.episodes
         ex = set(exclude or ())
-        cand = [i for i, e in enumerate(eps) if not e.permanent and i not in ex]
+        led = self.mode == "hwq_led"   # hippocampus-led speech: the permanent self-knowledge competes too
+        cand = [i for i, e in enumerate(eps) if (led or not e.permanent) and i not in ex]
         if not cand:
             return None, {"why": "no candidate episode", "n_cand": 0, "z": None, "near": None, "score": None}
         ep_rows = [self._read(base, f"{e.text}\n\n") for e in eps]
@@ -361,11 +372,16 @@ class HwqChooser:
         self.cost["choose_n"] += 1
         self.cost["choose_s"] += time.perf_counter() - t0
         abst = info["why"] == "abstain"
-        took = "chosen" if j is not None else ("none" if abst and self.mode == "hwq_abs" else "original")
+        if self.mode == "hwq_led":   # which memory system leads the reply (Brain._speak_turn reads took)
+            took = ("permanent" if hippo.episodes[j].permanent else "lived") if j is not None else "abstain"
+        else:
+            took = "chosen" if j is not None else ("none" if abst and self.mode == "hwq_abs" else "original")
         self.last = {"q": cue_text, "mode": self.mode, "chosen": j, "abstained": abst, "took": took,
                      "text": hippo.episodes[j].text if j is not None else None,
                      **{k: info.get(k) for k in ("why", "z", "near", "score", "second", "argmax", "n_cand", "mu_rows",
                                                  "history_rows")}}
+        if self.mode == "hwq_led":   # the request; Brain._speak_turn overwrites it with the reply's actual setting
+            self.last["adapters_on"] = took != "lived"
         if self.stats_missing:
             self.last["stats_missing"] = True
         if took == "none":   # hwq_abs: the self-knowledge (never a candidate) answers when the shipped recall would

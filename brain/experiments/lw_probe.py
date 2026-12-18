@@ -24,6 +24,10 @@
              S1Space / pool_scores / rule_D, imported). Rule D abstains -> the original recall runs (logged).
     hwq_bl   hwq + blend
     hwq_abs  hwq, but a rule-D abstention fetches nothing (the brain answers with no recalled episode)
+    hled     the deployed Brain(recall_choice='hwq_led') (hippocampus-led speech) over the base --brain-kw: the HWQ choice
+             over all episodes; a lived winner's reply is spoken with the slept adapters off. With a base --brain-kw that
+             holds the blend, hled keeps it (= hwq_led + blend).
+    hled_bl  hled + blend
 
 qs and ctx are built by life_weekly's own functions in run()'s order; each arm is LW.probe_arm(trunk, ..., 'intact', ...) on a
 fresh disk copy of the trunk (the trunk is hashed before and after and never written); scored with LW.headline (A1 included).
@@ -50,7 +54,10 @@ from brain.eval import life
 from brain.eval import life_weekly as LW
 from brain.eval import life_weekly_bank as WB
 
-ARMS = ("repro", "bl", "orc", "orc_bl", "tix", "tix_bl", "tixr", "tixr_bl", "hwq", "hwq_bl", "hwq_abs")
+ARMS = ("repro", "bl", "orc", "orc_bl", "tix", "tix_bl", "tixr", "tixr_bl", "hwq", "hwq_bl", "hwq_abs", "hled", "hled_bl")
+# hled (added 2026-12-18, Method 1 of brain/research/2026-12-18-leak-research-round.md, before any hled data): the
+# DEPLOYED switch Brain(recall_choice='hwq_led') (hippocampus-led speech), set over the base --brain-kw (whatever else it
+# holds, e.g. the blend, is kept); hled_bl adds the blend. No recall patch: the Brain's own chooser runs.
 # tixr (added 2026-12-17 night, after the tix read and BEFORE any tixr data): tix showed the old and new tellings of an
 # update tie on u_ex (e.g. 0.761 vs 0.760) and its floor (calibrated on another mu) sent told rows below it. tixr drops
 # the floor and resolves near-ties by recency: among candidates with u_ex >= best - TIXR_DELTA, the most recently
@@ -80,9 +87,33 @@ RBENCH_SCORE_JSON = "brain/experiments/results/rbench/rbench_score.json"
 
 def arm_brain_kw(arm: str, seed: int, base_kw: dict | None) -> dict:
     kw = {"sleep_seed": seed, **(base_kw or {})}
+    if has_hled(arm):
+        kw["recall_choice"] = "hwq_led"
     if arm.endswith("bl"):
         kw["inner_recollection"] = dict(BLEND)
     return kw
+
+
+def has_hled(arm: str) -> bool:
+    return arm.startswith("hled")
+
+
+def hled_engagement(rows: list) -> dict:
+    """Brain(recall_choice='hwq_led') per arm: what each question turn took (permanent / lived / abstain) and with which
+    synapses the reply was spoken, overall and per row kind."""
+    T = [r for r in rows if r.get("recall_choice")]
+    took, off, by_kind = {}, 0, {}
+    for r in T:
+        rc = r["recall_choice"]
+        t = rc.get("took")
+        took[t] = took.get(t, 0) + 1
+        off += rc.get("adapters_on") is False
+        k = by_kind.setdefault(r["kind"], {"rows": 0, "permanent": 0, "lived": 0, "abstain": 0, "adapters_off": 0})
+        k["rows"] += 1
+        if t in k:
+            k[t] += 1
+        k["adapters_off"] += rc.get("adapters_on") is False
+    return {"logged_rows": len(T), "took": took, "adapters_off": off, "by_kind": by_kind}
 
 
 def has_oracle(arm: str) -> bool:
@@ -583,6 +614,12 @@ def void_flags(arm: str, rec: dict, expect_r, expect_e) -> list:
             flags.append("hwq: no plastic cortex on any question turn (no index read)")
         if rec.get("hwq_provenance_missing"):
             flags.append(f"hwq: stored episodes not in the lived stream {rec['hwq_provenance_missing']}")
+    if has_hled(arm):
+        he = rec.get("hled") or {}
+        if rec.get("brain_kw", {}).get("recall_choice") != "hwq_led":
+            flags.append("hled: the arm did not run Brain(recall_choice='hwq_led')")
+        if not he.get("logged_rows"):
+            flags.append("hled: the chooser never ran on a question turn")
     return flags
 
 
@@ -662,6 +699,9 @@ def run_arms(trunk: str, cortex, seed: int, arms, brain_kw: dict | None, split: 
             rec["hwq"] = hwq_engagement(p["rows"])
             rec["hwq_calls"] = len(hlog)
             rec["hwq_provenance_missing"] = hwq_provenance(hlog)
+        if has_hled(arm):
+            rec["hled"] = hled_engagement(p["rows"])
+            rec["recall_choice"] = p.get("recall_choice")
         rec["void"] = void_flags(arm, rec, expect_r, expect_e)
         out["arms"][arm] = rec
     out["trunk_sha_after"] = tree_hash(trunk)
@@ -730,6 +770,11 @@ def render_md(out: dict) -> str:
                          f"of chosen {he['R_source_of_chosen']}), U source {he['U_source']}/{he['U_rows']}, R old telling "
                          f"{he['R_old']}; never-told fetch {nt['fetched']}/{nt['rows']} ({nt['rate']}); abstained "
                          f"{he['abstained']} (R/U {he['R_abstained']}); took {he['took']}")
+    for arm, rec in out["arms"].items():
+        he = rec.get("hled")
+        if he:
+            L += ["", f"- {arm} (hippocampus-led speech): took {he['took']}; replies spoken adapters OFF "
+                      f"{he['adapters_off']}/{he['logged_rows']} question turns"]
     base = out["arms"].get("repro")
     for arm, rec in out["arms"].items():
         L += ["", f"## {arm}", ""]
@@ -751,6 +796,9 @@ def render_md(out: dict) -> str:
                 ts += (f" [hwq abstain z {zs} near {hx.get('near')} -> {hx.get('took')}]" if hx.get("abstained") else
                        f" [hwq {hx['why']} -> {hx.get('took')}]" if hx["fell_through"] else
                        f" [hwq ep {hx['episode']} z {zs} near {hx.get('near')}{src}]")
+            rc = r.get("recall_choice") if has_hled(arm) else None
+            if rc:
+                ts += f" [hled {rc.get('took')} ep {rc.get('chosen')} adapters {'on' if rc.get('adapters_on') else 'OFF'}]"
             L.append(f"- [{tag}{ch}] {r['kind']} {r.get('item')}: {r['you']} => {r['brain']}{ts}")
     return "\n".join(L) + "\n"
 
