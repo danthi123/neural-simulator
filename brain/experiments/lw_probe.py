@@ -338,7 +338,10 @@ def run_arms(trunk: str, cortex, seed: int, arms, brain_kw: dict | None, split: 
         out["tix"] = {"layer": tix_layer, "floor": tix_floor, "floor_source": TIX_FLOOR_SOURCE if tix_floor == TIX_FLOOR
                       else "set by the caller (not the fixed TIX_FLOOR)", "score": "eix_s0 u_ex (add_u_ex, cos 0.999)",
                       "mu": "mean over every token row of every stored episode (permanent included), adapters off",
-                      "applies_to": "every question turn ('?' ending)"}
+                      "applies_to": "every question turn ('?' ending)",
+                      "floor_caveat": "the floor was calibrated in eix_s0 with mu = the lived stream (heard + said "
+                                      "turns); tix centres on mu = stored-episode rows, so the score scale may shift; "
+                                      "read the never-told fetch rate and the R/U source share before trusting the floor"}
     for arm in arms:
         if arm not in ARMS:
             raise ValueError(f"unknown arm {arm!r} (arms: {', '.join(ARMS)})")
@@ -416,7 +419,8 @@ def render_md(out: dict) -> str:
                  f"{out['verdicts'].get(arm, 'baseline')} |")
     if out.get("tix"):
         t = out["tix"]
-        L += ["", f"tix: layer {t['layer']}, floor {t['floor']:.4f} ({t['floor_source']}); score {t['score']}; mu {t['mu']}"]
+        L += ["", f"tix: layer {t['layer']}, floor {t['floor']:.4f} ({t['floor_source']}); score {t['score']}; mu {t['mu']}",
+              f"tix floor caveat: {t.get('floor_caveat', '-')}"]
         for arm, rec in out["arms"].items():
             te = rec.get("tix")
             if te:
