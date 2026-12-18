@@ -24,7 +24,8 @@ Two stages.
         position: entropy, log p of the prefix token, top-128, leftover mass; the exact inter-memory JS per position, k*,
         and the full fp16 log-softmax at k*); each episode read after the cue (ANTICIPATION, predLift reverse) and from
         base; the D3 reader matrix (every episode read under every other episode's reinstatement, top-16 per position)
-        with the exact expectation violation EV(i->j); write-vs-write cosines of each cue's own delta with every centred
+        with the exact expectation violation EV(i->j); each episode's heard line alone read after the cue and from
+        base (predLift's reverse term Br, on the heard line as specified; ANTICIPATION reads the whole telling); write-vs-write cosines of each cue's own delta with every centred
         episode delta per layer and head; the shipped recall's choice (Hippocampus.recall exactly as Brain._speak_turn
         calls it, FREEZE_USE as the probe sets it, episode scalars and last_fetch restored) and Hippocampus.best.
         Labels (scoring only) go to <name>.labels.json: per question the catalog source episode (the NEW telling for
@@ -37,6 +38,10 @@ Two stages.
 Conditions: "off" = the PlasticCortex with adapters off (the pretrained network, fp32), "on" = adapters on (exactly
 LiveCortex.forward when the slept cortex is active: the cortex as the trunk speaks). Deviation, stated: MEMX's "raw" read
 is the fp32 PlasticCortex with adapters off, not the fp16 rwkv package forward of Brain.raw_cortex.
+Heard-stream size, stated: S1 expected about 4k heard rows; the lived transcripts hold 19 turns (days 1-2), a few hundred
+to about a thousand rows against d = 2048, so Sigma_H is rank-deficient and S1's 'full' whitening is dominated by the
+LAM = 0.1 shrinkage. The report prints the heard-row count per trunk. If no DEV trunk is scored, parameters are tuned on
+the judge trunks and every bars verdict carries "(tuned on judge)" (bars_verdict tuned_on_dev=False): not a pass.
 
     python -m brain.experiments.rbench --stage dump --trunks s42,s102,ss1_s42,ss1_s102,s43,s44,s100,s101 \
         --model 1.5b --device cuda --out-dir brain/experiments/results/rbench
@@ -101,13 +106,16 @@ def DEV_J(m: dict) -> float:
     return v("TOP1") + un - v("SIB_ERR") - 0.5 * v("NEVER_FETCH")
 
 
-def bars_verdict(per_trunk: dict, judge=JUDGE) -> dict:
+def bars_verdict(per_trunk: dict, judge=JUDGE, tuned_on_dev: bool = True) -> dict:
     """Fixed bars for a candidate to go back to lw_probe (pure; fixed 2026-12-17 before data): on EVERY judge trunk
     (s42, s102, ss1_s42, ss1_s102) TOP1 >= 0.85, U-NEW >= 4 (of 6) and SIB-ERR <= 0.10. per_trunk {name: metrics}.
-    -> {"verdict": PASS | FAIL | INCOMPLETE, "checks", "failed"}."""
+    tuned_on_dev=False (parameters were tuned on the judge trunks because no dev trunk was scored) marks the verdict
+    "PASS(tuned on judge)" / "FAIL(tuned on judge)": a train-on-test read that does not count as a pass.
+    -> {"verdict": PASS | FAIL | INCOMPLETE [+ "(tuned on judge)"], "checks", "failed"}."""
     miss = [t for t in judge if t not in per_trunk]
     if miss:
-        return {"verdict": "INCOMPLETE", "missing": miss, "checks": {}, "failed": {}}
+        return {"verdict": "INCOMPLETE" if tuned_on_dev else "INCOMPLETE(tuned on judge)", "missing": miss, "checks": {},
+                "failed": {}}
     checks, failed = {}, {}
     for t in judge:
         m = per_trunk[t]
@@ -118,7 +126,8 @@ def bars_verdict(per_trunk: dict, judge=JUDGE) -> dict:
         bad = [k for k, ok in c.items() if not ok]
         if bad:
             failed[t] = bad
-    return {"verdict": "FAIL" if failed else "PASS", "checks": checks, "failed": failed}
+    v = "FAIL" if failed else "PASS"
+    return {"verdict": v if tuned_on_dev else f"{v}(tuned on judge)", "checks": checks, "failed": failed}
 
 
 # ================================================================ trunks and labels
@@ -444,6 +453,10 @@ def dump_brain(b, questions: list, lived: list, rep_layers=None, a_layers=None, 
         Dc.append(F.normalize(X.reshape(E, H, -1), dim=-1).to(dev))
     mE = [d["deltas"][:, l].float().mean(0).to(dev) for l in range(L)]
     d["cue_lp"], d["cue_lp_s"], d["slot"], d["ant"], d["ant_null"], d["wvw"] = {}, {}, {"pi": []}, {}, {}, {}
+    d["ant_h"], d["ant_h_null"] = {}, {}
+    # predLift's reverse term reads the episode's HEARD line (the hippocampus's key_text), not the whole telling
+    hd_ids = [texts.get(f"eph:{i}", ep_ids[i]) for i in range(E)]
+    hd_same = [f"eph:{i}" not in texts for i in range(E)]
     # SLOT prefix: K greedy tokens from the candidate-mean recollection, live cortex (adapters on)
     for n in range(len(questions)):
         lg, st = R.fwd(q_long[n], S[f"mean_C@{G}"], True)
@@ -459,7 +472,7 @@ def dump_brain(b, questions: list, lived: list, rep_layers=None, a_layers=None, 
         on = cond == "on"
         cl = {k: [] for k in S}
         cls_ = {k: [] for k in S}
-        slot_q, ant_q, wvw_q = [], [], []
+        slot_q, ant_q, anth_q, wvw_q = [], [], [], []
         for n in range(len(questions)):
             ql, qs_ = q_long[n], q_short[n]
             pre_ok = d["cue"]["prefix_ok"][n]
@@ -503,6 +516,14 @@ def dump_brain(b, questions: list, lived: list, rep_layers=None, a_layers=None, 
                 lge, _ = R.fwd(ep_ids[i], s_q, on)
                 row.append(tok_lp(lsm(lge), ep_ids[i], first=first))
             ant_q.append(row)
+            hrow = []
+            for i in range(E):
+                if hd_same[i]:
+                    hrow.append(row[i])
+                    continue
+                lgh, _ = R.fwd(hd_ids[i], s_q, on)
+                hrow.append(tok_lp(lsm(lgh), hd_ids[i], first=first))
+            anth_q.append(hrow)
             w = torch.zeros(E, L, H)
             for l in range(L):
                 dq = (s_q[3 * l + 1].float() - base[3 * l + 1].float()) - mE[l]
@@ -514,6 +535,7 @@ def dump_brain(b, questions: list, lived: list, rep_layers=None, a_layers=None, 
         d["cue_lp"][cond], d["cue_lp_s"][cond] = cl, cls_
         d["slot"][cond] = slot_q
         d["ant"][cond] = ant_q
+        d["ant_h"][cond] = anth_q
         d["wvw"][cond] = torch.stack(wvw_q) if wvw_q else torch.zeros(0, E, L, H)
         # D3: the null row (each episode from base) and every episode read under every other's reinstatement
         null_L, nrow, ntop = {}, [], []
@@ -524,6 +546,14 @@ def dump_brain(b, questions: list, lived: list, rep_layers=None, a_layers=None, 
             t16 = null_L[j][:-1].topk(min(TOPK_D3, V), -1)
             ntop.append((t16.indices.int().cpu(), t16.values.half().cpu()))
         d["ant_null"][cond] = nrow
+        hnull = []
+        for i in range(E):
+            if hd_same[i]:
+                hnull.append(nrow[i])
+                continue
+            lgh, _ = R.fwd(hd_ids[i], base, on)
+            hnull.append(tok_lp(lsm(lgh), hd_ids[i]))
+        d["ant_h_null"][cond] = hnull
         d3lp = [[None] * E for _ in range(E)]
         d3top = [[None] * E for _ in range(E)]
         ev = torch.full((E, E), float("nan"))
@@ -605,6 +635,9 @@ class TB:
         self.conds = self.meta["conds"]
         self.G = self.meta["gain"]
         self._cache = {}
+        off = d["offsets"]
+        self.n_heard = sum(off[f"lv:{k}"][1] - off[f"lv:{k}"][0] for k in range(len(d["lived"])))
+        self.br_text = "heard line" if "ant_h" in d else "whole telling (dump predates the heard-only pass)"
 
     def rows(self, cond, rho, l, key):
         a, b = self.d["offsets"][key]
@@ -959,7 +992,10 @@ def b_profiles(tb, cond, g):
         D = lp - lpbar[:, None]
         Dc = D - D.quantile(0.5, dim=1, keepdim=True) if D.shape[1] else D
         Bf = Dc.clamp_min(0).sum(0)
-        Gm = torch.stack([torch.nanmean(d["ant"][cond][n][i][1:] - d["ant_null"][cond][i][1:]) for i in tb.cand]) \
+        # Br on the episode's heard line read after the cue vs from base (spec). Dumps made before the heard-only pass
+        # fall back to the whole telling (tb.br_text says which was used).
+        ah, ahn = (d["ant_h"], d["ant_h_null"]) if "ant_h" in d else (d["ant"], d["ant_null"])
+        Gm = torch.stack([torch.nanmean(ah[cond][n][i][1:] - ahn[cond][i][1:]) for i in tb.cand]) \
             if tb.cand else torch.zeros(0)
         Br = Gm - qmedian(Gm) if Gm.numel() else Gm
         prof.append({"Dc": Dc, "Bf": Bf, "Br": Br, "B": zscore(Bf) + zscore(Br), "spread_t": Dc.std(1, unbiased=False)
@@ -1459,6 +1495,7 @@ def run_score(dump_dir: str, trunks=None, s1_layers=None, s1_conds=None, log=pri
     names = trunks or sorted(f[:-3] for f in os.listdir(dump_dir) if f.endswith(".pt"))
     names = [n for n in names if os.path.exists(os.path.join(dump_dir, f"{n}.pt"))]
     labels = {}
+    info: dict = {}
     table: dict = {}
     choices: dict = {}
 
@@ -1472,6 +1509,7 @@ def run_score(dump_dir: str, trunks=None, s1_layers=None, s1_conds=None, log=pri
         with open(os.path.join(dump_dir, f"{name}.labels.json")) as fh:
             labels[name] = json.load(fh)["labels"]
         tb = TB(load_dump(os.path.join(dump_dir, f"{name}.pt")))
+        info[name] = {"heard_rows": tb.n_heard, "lived_turns": len(tb.d["lived"]), "br_text": tb.br_text}
         res = pass1(tb, s1_conds, s1_layers)
         res["oracle"] = {"": oracle_vr(labels[name])}
         add(name, res, labels[name])
@@ -1506,14 +1544,14 @@ def run_score(dump_dir: str, trunks=None, s1_layers=None, s1_conds=None, log=pri
                                                                                   "gate_mm["))})
     if s1_best:
         best["S1*"] = best[s1_best]
-    out = {"test": "rbench", "trunks": names, "tuned_on": tuned_on, "tuners": tuners, "judge": list(JUDGE),
+    out = {"test": "rbench", "trunks": names, "tuned_on": tuned_on, "trunk_info": info, "tuners": tuners, "judge": list(JUDGE),
            "bars": BARS, "selection": sel, "groups": {}, "judged": {}, "seconds": round(time.time() - t0, 1),
            "constants": {k: v for k, v in globals().items() if k.isupper() and isinstance(v, (int, float, str, tuple))}}
     for g in table:
         pk = best[g][0]
         per = table[g][pk]
         out["groups"][g] = {"pk": pk, "dev_J": best[g][1], "per_trunk": per, "pooled": pooled(list(per.values())),
-                            "bars": bars_verdict(per)}
+                            "bars": bars_verdict(per, tuned_on_dev=tuned_on == "dev")}
     for fam, g in JUDGED.items():
         gg = s1_best if g == "S1*" else g
         if gg in out["groups"]:
@@ -1563,6 +1601,14 @@ def render_md(out: dict) -> str:
          f"{', '.join(out['judge'])}; bars: every judge trunk TOP1 >= {BARS['TOP1']}, U-NEW >= {BARS['U_NEW']}/6, "
          f"SIB-ERR <= {BARS['SIB_ERR']}", "",
          f"selection: S1 cell {out['selection']['s1_group']} {out['selection']['s1_params']}; A l* {out['selection']['A_l']}",
+         "", ("WARNING: no dev trunk scored, parameters were tuned on the judge trunks; every bars verdict is marked "
+              "'(tuned on judge)' and is not a pass." if out["tuned_on"] != "dev" else "bars verdicts: parameters fixed on dev."),
+         "", "heard-stream rows per trunk (S1/S2/S3 heard statistics; d = model width): " + "; ".join(
+             f"{t} {v['heard_rows']} rows / {v['lived_turns']} turns" for t, v in out.get("trunk_info", {}).items()) +
+         ". With fewer rows than d, Sigma_H is rank-deficient and 'full' whitening is dominated by the LAM shrinkage term "
+         "(full ~ diag plus shrinkage on the shared directions), so read 'full' vs 'diag' with that in mind.",
+         "", "B predLift reverse term (Br) text: " + "; ".join(
+             f"{t} {v['br_text']}" for t, v in out.get("trunk_info", {}).items()),
          "", "## Judged candidates (TOP1 / U-NEW / SIB-ERR / OLD-ERR / NEVER-FETCH per judge trunk)", "",
          "| scorer | group [params] | " + " | ".join(JUDGE) + " | pooled (all trunks) | spread | dev J | bars |",
          "|---|---|" + "---|" * len(JUDGE) + "---|---|---|---|"]

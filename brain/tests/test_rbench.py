@@ -92,6 +92,10 @@ def test_bars_verdict_every_branch():
     assert edge["verdict"] == "PASS"
     assert RB.bars_verdict({**ok, "s42": _m(top1=None)})["verdict"] == "FAIL"
     assert RB.BARS == {"TOP1": 0.85, "U_NEW": 4, "SIB_ERR": 0.10}
+    # tuned on the judge trunks (no dev trunk scored): a train-on-test read is marked, never a plain PASS
+    assert RB.bars_verdict(ok, tuned_on_dev=False)["verdict"] == "PASS(tuned on judge)"
+    assert RB.bars_verdict({**ok, "s42": _m(top1=0.5)}, tuned_on_dev=False)["verdict"] == "FAIL(tuned on judge)"
+    assert RB.bars_verdict({}, tuned_on_dev=False)["verdict"] == "INCOMPLETE(tuned on judge)"
 
 
 def test_dev_j():
@@ -220,6 +224,13 @@ def test_dump_end_to_end_leaves_the_trunk_unchanged(stub):
         s = d["slot"][cond][0]
         assert s["H"].shape == (E + 2, 5) and s["full"].shape == (E + 2, 128) and 0 <= s["kstar"] <= 4
         assert len(d["ant"][cond]) == Q and len(d["ant"][cond][0]) == E and not math.isnan(float(d["ant"][cond][0][0][0]))
+        # predLift's reverse term: each episode's heard line alone, after the cue and from base
+        assert len(d["ant_h"][cond]) == Q and len(d["ant_h"][cond][0]) == E and len(d["ant_h_null"][cond]) == E
+        for i in range(E):
+            k = f"eph:{i}" if f"eph:{i}" in d["ids"] else f"ep:{i}"
+            assert len(d["ant_h"][cond][0][i]) == len(d["ids"][k]) == len(d["ant_h_null"][cond][i])
+        heard_split = [i for i in range(E) if f"eph:{i}" in d["ids"]]
+        assert heard_split and all(len(d["ant_h"][cond][0][i]) < len(d["ant"][cond][0][i]) for i in heard_split)
         assert d["d3"][cond]["ev"].shape == (E, E) and d["d3"][cond]["lp"][0][0] is None
         assert d["wvw"][cond].shape == (Q, E, 2, 2)
     assert len(d["slot"]["pi"]) == Q and all(len(x) == 4 for x in d["slot"]["pi"])
@@ -254,7 +265,7 @@ def test_every_registered_scorer_runs_on_the_tiny_dump(stub):
     for fam, v in res["judged"].items():
         m = v["per_trunk"]["s42"]
         assert m["n_told"] == 15 and len(v["choices"]["s42"]) == 23, fam
-        assert v["bars"]["verdict"] == "INCOMPLETE"
+        assert v["bars"]["verdict"] == "INCOMPLETE(tuned on judge)"
     assert res["judged"]["oracle"]["per_trunk"]["s42"]["TOP1"] == 1.0
     assert res["judged"]["oracle"]["per_trunk"]["s42"]["U_NEW"] == 6
     g = res["groups"]
@@ -265,9 +276,13 @@ def test_every_registered_scorer_runs_on_the_tiny_dump(stub):
     assert any(k.startswith("gate_mm[") for k in g)
     assert len([k for k in g if k.startswith("S1_HWQ|")]) == 2 * 2 * 2 * 3 * 3 * 3
     assert res["tuned_on"].startswith("all trunks") and res["selection"]["A_l"] in (0, 1)
+    assert all(v["bars"]["verdict"].endswith("(tuned on judge)") for v in res["groups"].values())
+    ti = res["trunk_info"]["s42"]
+    assert ti["heard_rows"] > 0 and ti["lived_turns"] > 0 and ti["br_text"] == "heard line"
     assert res["s1_grid"]["rows"] and set(res["s1_grid"]["marginals"]) == {"cond", "rho", "l", "cent", "wh", "pool"}
     md = open(stub["p"] + ".md").read()
     assert "Judged candidates" in md and "S1 grid" in md and "M4_COMP" in md
+    assert "tuned on the judge trunks" in md and "heard-stream rows per trunk" in md and "shrinkage" in md
     j = json.load(open(stub["p"] + ".json"))
     assert j["judged"]["oracle"]["per_trunk"]["s42"]["TOP1"] == 1.0
     assert torch.is_grad_enabled()
