@@ -1,0 +1,18 @@
+s42 dev: R off [9, 8, 8] on [11, 10] dR +2.17 | E off [14, 12, 13] on [11, 6] dE -4.50 | lesion R 11->4 | gate as-written [False, False] | upd [4, 4]
+   test2: R off [9, 6] on [12, 10] dR +3.50 | E off [14, 14] on [11, 11]
+s43 dev: R off [3, 8, 4] on [12, 12] dR +7.00 | E off [11, 14, 13] on [9, 8] dE -4.17 | lesion R 12->4 | gate as-written [False, False] | upd [3, 4]
+   test2: R off [0, 6] on [11, 10] dR +7.50 | E off [14, 10] on [6, 10]
+s44 dev: R off [2, 4, 8] on [11, 11] dR +6.33 | E off [13, 12, 13] on [9, 11] dE -2.67 | lesion R 11->1 | gate as-written [False, False] | upd [3, 3]
+   test2: R off [2, 2] on [10, 12] dR +9.00 | E off [14, 13] on [7, 11]
+s100 dev: R off [5, 6, 8] on [11, 10] dR +4.17 | E off [13, 12, 14] on [9, 9] dE -4.00 | lesion R 11->2 | gate as-written [False, False] | upd [3, 3]
+   test2: R off [5, 3] on [9, 9] dR +5.00 | E off [11, 9] on [10, 13]
+s101 dev: R off [5, 8, 7] on [12, 14] dR +6.33 | E off [13, 13, 12] on [7, 7] dE -5.67 | lesion R 12->10 | gate as-written [False, False] | upd [4, 6]
+   test2: R off [5, 6] on [10, 12] dR +5.50 | E off [13, 9] on [12, 10]
+s102 dev: R off [9, 8, 8] on [11, 10] dR +2.17 | E off [13, 12, 11] on [7, 9] dE -4.00 | lesion R 11->4 | gate as-written [False, False] | upd [4, 3]
+   test2: R off [7, 10] on [10, 9] dR +1.00 | E off [12, 12] on [9, 8]
+defects per life ON/OFF: swaps (0, 0.5333333333333333), E_never (2.9166666666666665, 3), never_told_leak (1.0416666666666667, 1.1666666666666667), never_not_false (0.08333333333333333, 0)
+lesion engagement problems (seed, blend fired rows, recall_choice rows): [] | R7 refusals on told rows (24 ON lives): 0 True
+R1 mean dR +4.69 True; R2 6/6 True; R3 mean dE -4.17 True; R4 lesion 5/6 True; R5 test2 mean +5.25, 6/6 >= 0 True; R6 defects True
+VERDICT: PASS
+
+[exited with code 0]
