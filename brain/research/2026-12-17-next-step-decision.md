@@ -137,3 +137,30 @@ Fixed rules, set before data:
   - With stored-episode centring, u_ex scores are compressed to 0.75-0.80 for EVERY episode (a common token dominates the max). So the near-tie set is large and mostly irrelevant. Example: "What car do I drive?" picks "My goldfish is called Oswin."
   - Verdict on the METHOD: max-over-token cosine with a stored-episode mean is not a discriminating retrieval score. The ceiling (right episode gives R 12) stands.
 - **Next: a retrieval bench.** Dump the episode and question representations once per trunk (one GPU job). Then score many brain-native candidate retrieval functions on CPU in seconds against the catalog labels. Only a candidate that clears fixed bars on s42 and s102 goes back to lw_probe.
+
+## ⭐ Retrieval bench + HWQ EXPLORE: PASS on both stable seeds at two replay orders (2026-12-17 late)
+- **Bench** (`brain/experiments/results/rbench/rbench_score.md`): 18 brain-native candidate choosers scored offline. Parameters were tuned on s43, s44, s100 and s101, and judged on s42, s102, ss1_s42 and ss1_s102.
+- **The winner is S1_HWQ:**
+  - the cue is read at the layer-8 residual with adapters off, centred on the brain's heard stream
+  - it is contrasted against the mean of the brain's own PAST questions (cue habit)
+  - tokens are pooled by salience, so the most unusual tokens weigh most
+  - each episode is matched after removing the stored-episode mean
+  - rule D: a robust-z abstention, then the NEWEST episode among near-ties
+- Judge results: TOP1 1.00 / 0.93 / 1.00 / 0.93; update-new 22/24; old-telling errors 0. Shipped recall gets TOP1 0.23 and update-new 0/48. Neighbouring cells pass too.
+- **Past-only cue history:** the bench history was transductive, because it included the day-3 cues. A CPU re-score with past questions only (4 lived turns) gives identical judge metrics (`_scratch_hwq/past_only.py`). The live arm uses past-only.
+- **life_weekly probes** (`2026-12-18-lwprobe-hwq-*`; repro exact; arm `hwq`; A2 bands):
+
+| trunk | R | E | update | E_stale |
+|---|---|---|---|---|
+| s42 | 9 → **12** | 14 → 11 | 0 → 4/6 | 5 → 2 |
+| s102 | 9 → **12** | 13 → 10 | 1 → 3/6 | 3 → 2 |
+| ss1_s42 | 8 → **12** | 12 → 9 | 0 → 4/6 | 4 → 2 |
+| ss1_s102 | 8 → **11** | 12 → 9 | 1 → 5/6 | 3 → 0 |
+
+  - Every trunk is above the R band max and below or at the E band min. This matches the oracle ceiling (12 / 11 / 12 / 12).
+  - `hwq_abs` (no fetch on abstention) is equal or better by 1 on E. `hwq_bl` adds nothing.
+  - Never-told fetch is still 5/6, so E_never is untouched.
+- **Caveats:**
+  - These are probes on lived trunks, not full lives: retrieval during day 2 is unchanged.
+  - The lived-stream statistics come from the transcript. A deployed brain must keep them online.
+  - It is 2 seeds. A flip needs the land-result path: a Brain switch (default OFF, byte-identical), a prereg, six seeds × 2 sleep_seeds of full lives, a skeptic and a reply-level lesion.

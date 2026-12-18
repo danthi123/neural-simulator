@@ -726,7 +726,7 @@ def render_md(out: dict) -> str:
     if out.get("hwq"):
         w = out["hwq"]
         L += ["", f"hwq: {w['cell']} rule D z0 {w['z0']} kap {w['kap']}; lived stream `{w['lived']}` ({w['lived_turns']} "
-                  f"turns); {w['bench_cues']} bench cues in the cue history; mE {w['mE']}; abstain {w['abstain']}"]
+                  f"turns); cue history {w['cue_history'].split(':')[0]} ({w['bench_cues']} bench cues read); mE {w['mE']}; abstain {w['abstain']}"]
         for arm, rec in out["arms"].items():
             he = rec.get("hwq")
             if he:
