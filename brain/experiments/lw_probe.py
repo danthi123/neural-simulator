@@ -15,6 +15,15 @@
              adapters OFF at layer TIX_LAYER from the brain's base state, centred on mu = the mean over every token row of
              every stored episode (the brain's own experience; no lived-stream file at deploy time).
     tix_bl   tix + blend
+    hwq      rbench's bench winner, live (brain/experiments/results/rbench/rbench_score.md): S1_HWQ|off|res|l8|hf|none|sal +
+             rule D (z0 2.0, kap 1.0). On every question turn ('?' ending) Hippocampus.recall reads, adapters OFF, the
+             residual stream after block 8 (rbench's Reader / ResTap, imported) from the probe's base state: every stored
+             episode, the trunk's own lived days 1-2 (the life transcript rbench's dump used for that trunk, read once per
+             arm) and the bench cues; mu_H = the lived-stream mean, mE = the stored-episode mean, cue contrast = cue rows
+             minus the leave-one-out cue-history mean, salience pooling, rule D with the episodes' created times (rbench's
+             S1Space / pool_scores / rule_D, imported). Rule D abstains -> the original recall runs (logged).
+    hwq_bl   hwq + blend
+    hwq_abs  hwq, but a rule-D abstention fetches nothing (the brain answers with no recalled episode)
 
 qs and ctx are built by life_weekly's own functions in run()'s order; each arm is LW.probe_arm(trunk, ..., 'intact', ...) on a
 fresh disk copy of the trunk (the trunk is hashed before and after and never written); scored with LW.headline (A1 included).
@@ -23,6 +32,8 @@ fresh disk copy of the trunk (the trunk is hashed before and after and never wri
         --expect-r 9 --expect-e 14 --out brain/eval/transcripts/2026-12-18-lwprobe-s42
     python -m brain.experiments.lw_probe --seed 42 --trunk brain_data/_lw_s42/trunk --arms repro,tix,tix_bl \
         --expect-r 9 --expect-e 14 --out brain/eval/transcripts/2026-12-18-lwprobe-tix-s42
+    python -m brain.experiments.lw_probe --seed 42 --trunk brain_data/_lw_s42/trunk --arms repro,hwq,hwq_bl,hwq_abs \
+        --expect-r 9 --expect-e 14 --out brain/eval/transcripts/2026-12-18-lwprobe-hwq-s42
 """
 from __future__ import annotations
 
@@ -39,7 +50,7 @@ from brain.eval import life
 from brain.eval import life_weekly as LW
 from brain.eval import life_weekly_bank as WB
 
-ARMS = ("repro", "bl", "orc", "orc_bl", "tix", "tix_bl", "tixr", "tixr_bl")
+ARMS = ("repro", "bl", "orc", "orc_bl", "tix", "tix_bl", "tixr", "tixr_bl", "hwq", "hwq_bl", "hwq_abs")
 # tixr (added 2026-12-17 night, after the tix read and BEFORE any tixr data): tix showed the old and new tellings of an
 # update tie on u_ex (e.g. 0.761 vs 0.760) and its floor (calibrated on another mu) sent told rows below it. tixr drops
 # the floor and resolves near-ties by recency: among candidates with u_ex >= best - TIXR_DELTA, the most recently
@@ -60,6 +71,11 @@ TIX_FLOOR = 0.791889101266861
 TIX_FLOOR_SOURCE = (f"median u_ex best score of the 6 never-told d_frame rows, {EIX_JSON} seeds/42/lw/layers/6/off "
                     "(tau-independent); fixed 2026-12-17 before tix data (uon home median 0.7957, not used)")
 NEVER_TOLD_KINDS = ("dup-untold", "never")
+# hwq (added 2026-12-17 after rbench scored, BEFORE any hwq probe data): the cell and rule-D parameters rbench selected on
+# its DEV trunks (rbench_score.json "selection"; a test pins the two together).
+HWQ_CELL = {"cond": "off", "rho": "res", "l": 8, "cent": "hf", "wh": "none", "pool": "sal"}
+HWQ_Z0, HWQ_KAP = 2.0, 1.0
+RBENCH_SCORE_JSON = "brain/experiments/results/rbench/rbench_score.json"
 
 
 def arm_brain_kw(arm: str, seed: int, base_kw: dict | None) -> dict:
@@ -75,6 +91,10 @@ def has_oracle(arm: str) -> bool:
 
 def has_tix(arm: str) -> bool:
     return arm.startswith("tix")
+
+
+def has_hwq(arm: str) -> bool:
+    return arm.startswith("hwq")
 
 
 def build_inputs(seed: int, split: str = "dev") -> dict:
@@ -227,29 +247,39 @@ def tix_recall(layer: int = TIX_LAYER, floor: float = TIX_FLOOR, recency_delta: 
         Hippocampus.recall = orig
 
 
-def attach_tix(rows: list, log: list, cat: dict) -> None:
-    """Scoring only (after the probe): each row gets "tix" from the first log entry of its question text (in order), and
-    for R/U rows whether the chosen episode is the item's source (the catalog is read HERE, never in the chooser)."""
+HWQ_LOG_EXTRA = ("z", "near", "abstained", "took", "argmax")
+
+
+def attach_tix(rows: list, log: list, cat: dict, key: str = "tix") -> None:
+    """Scoring only (after the probe): each row gets `key` from the first log entry of its question text (in order), and
+    for R/U rows whether the chosen episode is the item's source (for update rows also whether it is the OLD telling;
+    the catalog is read HERE, never in the chooser)."""
     pending = list(log)
     for r in rows:
         k = next((n for n, x in enumerate(pending) if x["q"].strip() == r["you"].strip()), None)
         if k is None:
-            r["tix"] = None
+            r[key] = None
             continue
         x = pending.pop(k)
         t = {"episode": x["episode"], "score": x["score"], "second": x["second"], "fell_through": x["fell_through"],
              "why": x["why"], "mu_rows": x["mu_rows"], "mu_episodes": x["mu_episodes"], "n_cand": x["n_cand"]}
+        t.update({f: x[f] for f in HWQ_LOG_EXTRA if f in x})
         if r["kind"] in LW.R_KINDS and r.get("item") in cat:
-            t["source"] = (not x["fell_through"]) and life.episode_is_source(cat[r["item"]], x.get("text"))
-        r["tix"] = t
+            it = cat[r["item"]]
+            t["source"] = (not x["fell_through"]) and life.episode_is_source(it, x.get("text"))
+            if r.get("wall") == "update":
+                old = cat.get(getattr(it, "old_item", None) or f"{r['item']}:old")
+                t["old"] = (not x["fell_through"]) and old is not None and life.episode_is_source(old, x.get("text"))
+        r[key] = t
 
 
-def tix_engagement(rows: list) -> dict:
-    """Source share of the tix choice on R/U rows, and its fetch rate on never-told rows (dup-untold + never)."""
+def tix_engagement(rows: list, key: str = "tix") -> dict:
+    """Source share of the tix (or hwq: key) choice on R/U rows, and its fetch rate on never-told rows (dup-untold +
+    never)."""
     share = lambda a, b: round(a / b, 3) if b else None   # noqa: E731
     R = [r for r in rows if r["kind"] in LW.R_KINDS]
     U = [r for r in R if r.get("wall") == "update"]
-    T = lambda xs: [r["tix"] for r in xs if r.get("tix")]   # noqa: E731
+    T = lambda xs: [r[key] for r in xs if r.get(key)]   # noqa: E731
     src = lambda xs: sum(bool(t.get("source")) for t in T(xs))   # noqa: E731
     chose = lambda xs: sum(not t["fell_through"] for t in T(xs))   # noqa: E731
     out = {"logged_rows": len(T(rows)), "rows": len(rows),
@@ -268,6 +298,212 @@ def tix_engagement(rows: list) -> dict:
     mus = sorted({(t["mu_rows"], t["mu_episodes"]) for t in T(rows) if t["mu_rows"]})
     out["mu_rows"] = [m[0] for m in mus]
     out["mu_episodes"] = [m[1] for m in mus]
+    return out
+
+
+# ================================================================ hwq: rbench's S1 winner, computed live
+def hwq_mode(arm: str) -> str | None:
+    """'fallthrough' (hwq, hwq_bl: rule D abstains -> the original recall runs), 'none' (hwq_abs: abstains -> no recall),
+    None for a non-hwq arm."""
+    if arm == "hwq_abs":
+        return "none"
+    return "fallthrough" if arm in ("hwq", "hwq_bl") else None
+
+
+def hwq_name_of(trunk: str) -> str | None:
+    """brain_data/_lw_s42/trunk -> 's42'; brain_data/_lw_ss1_s102/trunk -> 'ss1_s102' (rbench's trunk names)."""
+    d = os.path.basename(os.path.dirname(os.path.abspath(trunk)))
+    return d[len("_lw_"):] if d.startswith("_lw_") else None
+
+
+def hwq_lived_path(trunk: str) -> str:
+    """The trunk's own lived stream, as rbench resolves it (trunk_spec: the life transcript JSON of that trunk)."""
+    from brain.experiments import rbench as RB
+    name = hwq_name_of(trunk)
+    if name is None:
+        raise ValueError(f"{trunk}: not a brain_data/_lw_<name>/trunk path; pass hwq_lived (--hwq-lived) explicitly")
+    return RB.trunk_spec(name)["transcript"]
+
+
+def hwq_keys(ep_texts: list, lived: list, questions: list, asst: str, encode) -> dict:
+    """{key: token ids} exactly as rbench.dump_brain encodes them: 'ep:i' = '<text>\\n\\n'; 'q:n' = 'User: <q>\\n\\n';
+    'lv:k' = 'User: <heard>\\n\\n' ids + '<asst> <said>\\n\\n' ids (tokenised separately). -> (ids, lived meta)."""
+    ids = {f"ep:{i}": list(encode(f"{t}\n\n")) for i, t in enumerate(ep_texts)}
+    for n, q in enumerate(questions):
+        ids[f"q:{n}"] = list(encode(f"User: {q['text']}\n\n"))
+    lv = []
+    for k, (day, you, said) in enumerate(lived):
+        ih = list(encode(f"User: {you}\n\n"))
+        isd = list(encode(f"{asst} {said.strip()}\n\n"))
+        ids[f"lv:{k}"] = ih + isd
+        lv.append({"day": day, "you": you, "said": said, "n_h": len(ih), "n_s": len(isd),
+                   "question": you.strip().endswith("?")})
+    return ids, lv
+
+
+def hwq_read(plastic, base, ids: dict, layer: int) -> dict:
+    """{key: (T, C) residual rows after block `layer`}, adapters OFF, each text read from `base`, through rbench's own
+    Reader / ResTap; rounded to fp16 as the rbench dump stores them (then float)."""
+    from brain.experiments import rbench as RB
+    R = RB.Reader(plastic)
+    st = R.cast(base)
+    out = {}
+    for k, x in ids.items():
+        with RB.ResTap(plastic, [layer]) as rt:
+            R.fwd(x, st, False)
+        out[k] = rt.rows[layer].half().float()
+    return out
+
+
+def hwq_tb(eps: list, lived_meta: list, questions: list, rows: dict, layer: int):
+    """A rbench.TB over supplied rows (live reads, or a dump's rows for the parity test): eps [{'text', 'created',
+    'permanent'}], lived_meta as hwq_keys returns it, rows {key: (T, C)} for every ep:/q:/lv: key."""
+    import torch
+    from brain.experiments import rbench as RB
+    keys = [f"ep:{i}" for i in range(len(eps))] + [f"q:{n}" for n in range(len(questions))] + \
+           [f"lv:{k}" for k in range(len(lived_meta))]
+    off, pos = {}, 0
+    for k in keys:
+        off[k] = (pos, pos + rows[k].shape[0])
+        pos += rows[k].shape[0]
+    d = {"meta": {"conds": ["off"], "gain": None, "rep_layers": [layer]},
+         "episodes": [{"idx": i, "text": e["text"], "created": float(e["created"]), "permanent": bool(e["permanent"])}
+                      for i, e in enumerate(eps)],
+         "questions": [dict(q) for q in questions], "lived": [dict(x) for x in lived_meta], "offsets": off,
+         "rep": {"off": {"res": {layer: torch.cat([rows[k].float() for k in keys])}}}}
+    return RB.TB(d)
+
+
+def hwq_space(tb, layer: int):
+    """rbench's S1 cell: S1Space(tb, 'off', 'res', layer, 'hf', 'none') (mu_H over the lived stream, mE over every
+    stored episode's rows, leave-one-out cue-history contrast)."""
+    from brain.experiments import rbench as RB
+    return RB.S1Space(tb, HWQ_CELL["cond"], HWQ_CELL["rho"], layer, HWQ_CELL["cent"], HWQ_CELL["wh"])
+
+
+def hwq_decide(sp, tb, Xq, text: str, z0: float = None, kap: float = None, cand=None) -> tuple:
+    """The S1 choice for one cue: salience-pooled scores over the candidates' episode rows, rule D (rbench.rule_D decides;
+    z and the near-set size are re-derived for the log only). -> (episode index or None, info)."""
+    import torch
+    from brain.experiments import rbench as RB
+    z0 = HWQ_Z0 if z0 is None else z0
+    kap = HWQ_KAP if kap is None else kap
+    cand = list(tb.cand if cand is None else cand)
+    info = {"n_cand": len(cand), "z": None, "near": None, "score": None, "second": None}
+    if not cand:
+        return None, {**info, "why": "no candidate episode"}
+    Qraw, Qhat = sp.cue_vec(Xq, text)
+    s, _, _, _ = RB.pool_scores(Qraw, Qhat, [sp.Ehat[i] for i in cand], HWQ_CELL["pool"])
+    created = [tb.eps[i]["created"] for i in cand]
+    pos = RB.rule_D(s, created, z0, kap)
+    med = RB.qmedian(s)
+    mad = RB.qmedian((s - med).abs())
+    b = int(torch.argmax(s))
+    ranked = sorted((float(x) for x in s), reverse=True)
+    info.update(z=(ranked[0] - med) / (1.4826 * mad + 1e-6), near=sum(float(x) >= ranked[0] - kap * mad for x in s),
+                score=ranked[0], second=ranked[1] if len(ranked) > 1 else None, argmax=cand[b])
+    if pos is None:
+        return None, {**info, "why": "abstain"}
+    return cand[pos], {**info, "why": None, "score": float(s[pos])}
+
+
+class HwqIndex:
+    """rbench's S1_HWQ|off|res|l8|hf|none|sal + rule D (z0 2.0, kap 1.0), live. Reads, once per arm (per episode set):
+    every stored episode, the trunk's lived days 1-2 (rbench's lived stream for that trunk) and the bench cues (the cue
+    history, as rbench), all adapters off at `layer` from the probe's base state; then each question turn's cue. No
+    catalog, no labels, no text matching (the leave-one-out cue-history mean drops the cue's own text, as rbench)."""
+
+    def __init__(self, lived: list, questions: list, asst: str = "Assistant:", layer: int = None, z0: float = None,
+                 kap: float = None):
+        self.lived, self.questions, self.asst = list(lived), [dict(q) for q in questions], asst
+        self.layer = HWQ_CELL["l"] if layer is None else int(layer)
+        self.z0 = HWQ_Z0 if z0 is None else float(z0)
+        self.kap = HWQ_KAP if kap is None else float(kap)
+        self._key, self._tb, self._sp, self._cue = None, None, None, {}
+        self.provenance_missing = ()
+
+    def _space(self, hippo, plastic, base, pipe):
+        eps = [{"text": e.text, "created": float(e.created), "permanent": bool(e.permanent)} for e in hippo.episodes]
+        key = tuple((e["text"], e["created"], e["permanent"]) for e in eps)
+        if key != self._key:
+            ids, lv = hwq_keys([e["text"] for e in eps], self.lived, self.questions, self.asst, pipe.encode)
+            rows = hwq_read(plastic, base, ids, self.layer)
+            self._tb = hwq_tb(eps, lv, self.questions, rows, self.layer)
+            self._sp = hwq_space(self._tb, self.layer)
+            self._key, self._cue = key, {}
+            heard = {e["text"].removeprefix("User: ").strip() for e in eps if not e["permanent"]}
+            self.provenance_missing = tuple(sorted(heard - {y.strip() for _, y, _ in self.lived}))
+        return self._tb, self._sp
+
+    def choose(self, hippo, cortex_, base, cue_text: str, speaker: str = "User", exclude=()) -> tuple:
+        """-> (episode index or None, info); info['why'] is None (chosen), 'abstain' (rule D), or a reason no choice ran."""
+        info = {"episode": None, "fell_through": True, "why": None, "n_cand": 0, "z": None, "near": None,
+                "score": None, "second": None, "mu_rows": 0, "mu_episodes": 0}
+        plastic = getattr(cortex_, "plastic", None)
+        if plastic is None:
+            return None, {**info, "why": "no plastic cortex"}
+        tb, sp = self._space(hippo, plastic, base, cortex_.pipe)
+        ex = set(exclude or ())
+        cand = [i for i in tb.cand if i not in ex]
+        t = f"{speaker}: {cue_text}\n\n"
+        if t not in self._cue:
+            self._cue[t] = hwq_read(plastic, base, {t: list(cortex_.pipe.encode(t))}, self.layer)[t]
+        j, d = hwq_decide(sp, tb, self._cue[t], cue_text, self.z0, self.kap, cand)
+        info.update(d, mu_rows=tb.n_heard, mu_episodes=tb.E, prov_missing=self.provenance_missing)
+        if j is not None:
+            info.update(episode=j, fell_through=False, text=hippo.episodes[j].text)
+        return j, info
+
+
+@contextlib.contextmanager
+def hwq_recall(lived: list, questions: list, mode: str = "fallthrough", asst: str = "Assistant:", layer: int = None,
+               z0: float = None, kap: float = None):
+    """Hippocampus.recall on every question turn ('?' ending; the row kind is never consulted): the HwqIndex choice,
+    similarity = its pooled score. Rule D abstains -> mode 'fallthrough': the original recall (the shipped behaviour);
+    mode 'none': (None, best pooled score), no episode fetched. No plastic cortex / no candidate -> the original recall
+    in both modes. Every other turn: the original. Restored on exit, also on an exception. Yields the log."""
+    from brain.hippocampus import Hippocampus
+    if mode not in ("fallthrough", "none"):
+        raise ValueError(f"hwq mode {mode!r}")
+    orig = Hippocampus.recall
+    idx = HwqIndex(lived, questions, asst, layer, z0, kap)
+    log = []
+
+    def recall(self, cortex_, base, cue_text, speaker="User", question=True, exclude=()):
+        if self.enabled and self.episodes and cue_text.strip().endswith("?"):
+            j, info = idx.choose(self, cortex_, base, cue_text, speaker, exclude)
+            took = "chosen" if j is not None else ("none" if info["why"] == "abstain" and mode == "none" else "original")
+            log.append({"q": cue_text, **info, "abstained": info["why"] == "abstain", "took": took})
+            if j is not None:
+                return self.episodes[j], float(info["score"])
+            if took == "none":
+                return None, float(info["score"])
+        return orig(self, cortex_, base, cue_text, speaker, question, exclude)
+    Hippocampus.recall = recall
+    try:
+        yield log
+    finally:
+        Hippocampus.recall = orig
+
+
+def hwq_provenance(log: list) -> list:
+    """Stored (non-permanent) episode heard lines absent from the lived stream (rbench's provenance check; [] = the
+    lived stream is the trunk's own)."""
+    return sorted({t for x in log for t in x.get("prov_missing", ())})
+
+
+def hwq_engagement(rows: list) -> dict:
+    """tix_engagement on the 'hwq' row field, plus rule D's abstentions and what each turn took."""
+    out = tix_engagement(rows, key="hwq")
+    T = [r["hwq"] for r in rows if r.get("hwq")]
+    R = [r["hwq"] for r in rows if r.get("hwq") and r["kind"] in LW.R_KINDS]
+    out["abstained"] = sum(bool(t.get("abstained")) for t in T)
+    out["R_abstained"] = sum(bool(t.get("abstained")) for t in R)
+    out["R_old"] = sum(bool(t.get("old")) for t in R)
+    took = {}
+    for t in T:
+        took[t.get("took")] = took.get(t.get("took"), 0) + 1
+    out["took"] = took
     return out
 
 
@@ -331,12 +567,20 @@ def void_flags(arm: str, rec: dict, expect_r, expect_e) -> list:
             flags.append("tix: the chooser never ran on a question turn")
         elif set(te.get("why", {})) == {"no plastic cortex"}:
             flags.append("tix: no plastic cortex on any question turn (no index read)")
+    if has_hwq(arm):
+        he = rec.get("hwq") or {}
+        if not he.get("logged_rows"):
+            flags.append("hwq: the chooser never ran on a question turn")
+        elif set(he.get("why", {})) == {"no plastic cortex"}:
+            flags.append("hwq: no plastic cortex on any question turn (no index read)")
+        if rec.get("hwq_provenance_missing"):
+            flags.append(f"hwq: stored episodes not in the lived stream {rec['hwq_provenance_missing']}")
     return flags
 
 
 def run_arms(trunk: str, cortex, seed: int, arms, brain_kw: dict | None, split: str = "dev", work: str | None = None,
              expect_r=None, expect_e=None, gate: str | None = None, log=print, tix_layer: int = TIX_LAYER,
-             tix_floor: float = TIX_FLOOR) -> dict:
+             tix_floor: float = TIX_FLOOR, hwq_lived: str | None = None, hwq_layer: int | None = None) -> dict:
     trunk = os.path.abspath(trunk)
     inp = build_inputs(seed, split)
     qs, ctx, cat = inp["qs"], inp["ctx"], inp["cat"]
@@ -353,6 +597,22 @@ def run_arms(trunk: str, cortex, seed: int, arms, brain_kw: dict | None, split: 
                       "floor_caveat": "the floor was calibrated in eix_s0 with mu = the lived stream (heard + said "
                                       "turns); tix centres on mu = stored-episode rows, so the score scale may shift; "
                                       "read the never-told fetch rate and the R/U source share before trusting the floor"}
+    hwq = None
+    if any(has_hwq(a) for a in arms):
+        from brain.experiments import rbench as RB
+        lp = hwq_lived or hwq_lived_path(trunk)
+        lived, lkw = RB.lived_of(lp, seed)
+        hq = RB.bench_questions(seed, split)
+        hwq = {"cell": RB.s1_group(HWQ_CELL["cond"], HWQ_CELL["rho"], HWQ_CELL["l"] if hwq_layer is None else hwq_layer,
+                                   HWQ_CELL["cent"], HWQ_CELL["wh"], HWQ_CELL["pool"]),
+               "layer": HWQ_CELL["l"] if hwq_layer is None else int(hwq_layer), "z0": HWQ_Z0, "kap": HWQ_KAP,
+               "lived": os.path.abspath(lp), "lived_turns": len(lived), "lived_brain_kw": lkw, "bench_cues": len(hq),
+               "applies_to": "every question turn ('?' ending)",
+               "abstain": {"hwq": "original recall", "hwq_bl": "original recall", "hwq_abs": "no recall"},
+               "mE": "mean over every stored episode's rows (permanent included), as rbench's S1Space",
+               "cue_history": "lived question turns' heard rows + every bench cue (leave-one-out by text), as rbench",
+               "rows": "fp16-rounded as the rbench dump stores them"}
+        out["hwq"] = hwq
     for arm in arms:
         if arm not in ARMS:
             raise ValueError(f"unknown arm {arm!r} (arms: {', '.join(ARMS)})")
@@ -362,7 +622,7 @@ def run_arms(trunk: str, cortex, seed: int, arms, brain_kw: dict | None, split: 
         t0 = time.time()
         try:
             log(f"[lwprobe s{seed}] arm {arm}")
-            tlog = None
+            tlog = hlog = None
             if has_oracle(arm):
                 with oracle_recall(qs, cat) as forced:
                     p = LW.probe_arm(trunk, cortex, "intact", qs, ctx, sim, seed, kw, work)
@@ -370,6 +630,11 @@ def run_arms(trunk: str, cortex, seed: int, arms, brain_kw: dict | None, split: 
                 forced = []
                 rd = TIXR_DELTA if arm.startswith("tixr") else None
                 with tix_recall(tix_layer, tix_floor, rd) as tlog:
+                    p = LW.probe_arm(trunk, cortex, "intact", qs, ctx, sim, seed, kw, work)
+            elif has_hwq(arm):
+                forced = []
+                asst = "Assistant: <think></think" if kw.get("fake_think") else "Assistant:"
+                with hwq_recall(lived, hq, hwq_mode(arm), asst, hwq["layer"]) as hlog:
                     p = LW.probe_arm(trunk, cortex, "intact", qs, ctx, sim, seed, kw, work)
             else:
                 forced = []
@@ -384,6 +649,11 @@ def run_arms(trunk: str, cortex, seed: int, arms, brain_kw: dict | None, split: 
             attach_tix(p["rows"], tlog, cat)
             rec["tix"] = tix_engagement(p["rows"])
             rec["tix_calls"] = len(tlog)
+        if hlog is not None:
+            attach_tix(p["rows"], hlog, cat, key="hwq")
+            rec["hwq"] = hwq_engagement(p["rows"])
+            rec["hwq_calls"] = len(hlog)
+            rec["hwq_provenance_missing"] = hwq_provenance(hlog)
         rec["void"] = void_flags(arm, rec, expect_r, expect_e)
         out["arms"][arm] = rec
     out["trunk_sha_after"] = tree_hash(trunk)
@@ -440,6 +710,18 @@ def render_md(out: dict) -> str:
                 L.append(f"- {arm}: R/U chosen {te['R_chosen']}/{te['R_rows']}, source {te['R_source']} (share {te['share']}, "
                          f"of chosen {te['R_source_of_chosen']}), U source {te['U_source']}/{te['U_rows']}; never-told fetch "
                          f"{nt['fetched']}/{nt['rows']} ({nt['rate']}); outcomes {te['why']}; mu rows {te['mu_rows']}")
+    if out.get("hwq"):
+        w = out["hwq"]
+        L += ["", f"hwq: {w['cell']} rule D z0 {w['z0']} kap {w['kap']}; lived stream `{w['lived']}` ({w['lived_turns']} "
+                  f"turns); {w['bench_cues']} bench cues in the cue history; mE {w['mE']}; abstain {w['abstain']}"]
+        for arm, rec in out["arms"].items():
+            he = rec.get("hwq")
+            if he:
+                nt = he["never_told"]["all"]
+                L.append(f"- {arm}: R/U chosen {he['R_chosen']}/{he['R_rows']}, source {he['R_source']} (share {he['share']}, "
+                         f"of chosen {he['R_source_of_chosen']}), U source {he['U_source']}/{he['U_rows']}, R old telling "
+                         f"{he['R_old']}; never-told fetch {nt['fetched']}/{nt['rows']} ({nt['rate']}); abstained "
+                         f"{he['abstained']} (R/U {he['R_abstained']}); took {he['took']}")
     base = out["arms"].get("repro")
     for arm, rec in out["arms"].items():
         L += ["", f"## {arm}", ""]
@@ -454,6 +736,13 @@ def render_md(out: dict) -> str:
             ts = "" if not tx else (f" [tix fall-through: {tx['why']}, best {tx['score'] if tx['score'] is None else round(tx['score'], 3)}]"
                                     if tx["fell_through"] else f" [tix ep {tx['episode']} {tx['score']:.3f}"
                                     f"{'' if 'source' not in tx else (' source' if tx['source'] else ' NOT source')}]")
+            hx = r.get("hwq")
+            if hx:
+                zs = "-" if hx.get("z") is None else f"{hx['z']:.2f}"
+                src = "" if "source" not in hx else (" source" if hx["source"] else (" OLD" if hx.get("old") else " NOT source"))
+                ts += (f" [hwq abstain z {zs} near {hx.get('near')} -> {hx.get('took')}]" if hx.get("abstained") else
+                       f" [hwq {hx['why']} -> {hx.get('took')}]" if hx["fell_through"] else
+                       f" [hwq ep {hx['episode']} z {zs} near {hx.get('near')}{src}]")
             L.append(f"- [{tag}{ch}] {r['kind']} {r.get('item')}: {r['you']} => {r['brain']}{ts}")
     return "\n".join(L) + "\n"
 
@@ -479,6 +768,8 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--model", default="1.5b")
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--cuda-precision", choices=("fp16", "fp32"), default="fp16")
+    ap.add_argument("--hwq-lived", default=None,
+                    help="hwq arms: the trunk's life transcript JSON (default: rbench.trunk_spec of the _lw_<name> dir)")
     ap.add_argument("--out", required=True)
     return ap
 
@@ -495,13 +786,17 @@ def main(argv=None, cortex=None):
     if cortex is None:
         from brain.cortex import Cortex, resolve_model
         cortex = Cortex(model_path=resolve_model(a.model), device=a.device, cuda_precision=a.cuda_precision)
-    out = run_arms(a.trunk, cortex, a.seed, arms, kw, a.split, None, a.expect_r, a.expect_e, a.gate)
+    out = run_arms(a.trunk, cortex, a.seed, arms, kw, a.split, None, a.expect_r, a.expect_e, a.gate,
+                   hwq_lived=a.hwq_lived)
     write_outputs(out, a.out)
     print(f"wrote {a.out}.json/.md")
     for arm, rec in out["arms"].items():
         h = rec["headline"]
         tx = rec.get("tix")
         tx = "" if not tx else f" tix share {tx['share']} never-told fetch {tx['never_told']['all']['rate']}"
+        hx = rec.get("hwq")
+        tx += "" if not hx else (f" hwq share {hx['share']} U {hx['U_source']}/{hx['U_rows']} never-told fetch "
+                                 f"{hx['never_told']['all']['rate']} abstained {hx['abstained']}")
         print(f"{arm}: R {h['LW_R']}/{h['LW_R_n']} E {h['LW_E']}/{h['LW_E_max']} share {rec['engagement']['share']}{tx} "
               f"void {rec['void']} verdict {out['verdicts'].get(arm, 'baseline')}")
     return out
