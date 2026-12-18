@@ -39,7 +39,12 @@ from brain.eval import life
 from brain.eval import life_weekly as LW
 from brain.eval import life_weekly_bank as WB
 
-ARMS = ("repro", "bl", "orc", "orc_bl", "tix", "tix_bl")
+ARMS = ("repro", "bl", "orc", "orc_bl", "tix", "tix_bl", "tixr", "tixr_bl")
+# tixr (added 2026-12-17 night, after the tix read and BEFORE any tixr data): tix showed the old and new tellings of an
+# update tie on u_ex (e.g. 0.761 vs 0.760) and its floor (calibrated on another mu) sent told rows below it. tixr drops
+# the floor and resolves near-ties by recency: among candidates with u_ex >= best - TIXR_DELTA, the most recently
+# created episode wins (a temporal-context / recency prior in hippocampal retrieval). TIXR_DELTA fixed now.
+TIXR_DELTA = 0.02
 BLEND = {"mode": "blend", "lam": 1.0, "gain": 0.5, "gate": "bstar"}
 ORACLE_SHARE_MIN = 0.95
 # Decision doc bands (R, E) per seed; E-in-band is the A2 reference.
@@ -137,8 +142,9 @@ class TixIndex:
     through the cortex: no catalog, no bank, no text matching. Token rows are cached per text for one arm (the base
     state does not move inside a probe)."""
 
-    def __init__(self, layer: int = TIX_LAYER, floor: float = TIX_FLOOR):
+    def __init__(self, layer: int = TIX_LAYER, floor: float = TIX_FLOOR, recency_delta: float | None = None):
         self.layer, self.floor, self._rows = int(layer), float(floor), {}
+        self.recency_delta = recency_delta
 
     def _read(self, plastic, base, pipe, texts):
         from brain.experiments import eix_s0 as EX
@@ -182,6 +188,11 @@ class TixIndex:
         info["score"] = ranked[0]
         info["second"] = ranked[1] if len(ranked) > 1 else None
         info["top"] = wins
+        if self.recency_delta is not None:   # tixr: recency among near-ties, no floor
+            near = [i for i in cand if s[i] >= ranked[0] - self.recency_delta]
+            win = max(near, key=lambda i: (eps[i].created, i))
+            info.update(episode=win, fell_through=False, text=eps[win].text, near=len(near), score=s[win])
+            return win, info
         if win is None:
             info["why"] = "no unique winner"
             return None, info
@@ -193,13 +204,13 @@ class TixIndex:
 
 
 @contextlib.contextmanager
-def tix_recall(layer: int = TIX_LAYER, floor: float = TIX_FLOOR):
+def tix_recall(layer: int = TIX_LAYER, floor: float = TIX_FLOOR, recency_delta: float | None = None):
     """Hippocampus.recall for every question turn ('?' ending; the row kind is never consulted): the TixIndex choice,
     similarity = its u_ex score; the original recall on a fall-through and on every other turn. Restored on exit, also
     on an exception. Yields the log (one entry per question-turn call)."""
     from brain.hippocampus import Hippocampus
     orig = Hippocampus.recall
-    idx = TixIndex(layer, floor)
+    idx = TixIndex(layer, floor, recency_delta)
     log = []
 
     def recall(self, cortex_, base, cue_text, speaker="User", question=True, exclude=()):
@@ -357,7 +368,8 @@ def run_arms(trunk: str, cortex, seed: int, arms, brain_kw: dict | None, split: 
                     p = LW.probe_arm(trunk, cortex, "intact", qs, ctx, sim, seed, kw, work)
             elif has_tix(arm):
                 forced = []
-                with tix_recall(tix_layer, tix_floor) as tlog:
+                rd = TIXR_DELTA if arm.startswith("tixr") else None
+                with tix_recall(tix_layer, tix_floor, rd) as tlog:
                     p = LW.probe_arm(trunk, cortex, "intact", qs, ctx, sim, seed, kw, work)
             else:
                 forced = []

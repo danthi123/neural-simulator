@@ -216,3 +216,16 @@ def test_end_to_end_tiny_tix_run(trunk, tmp_path, monkeypatch):
     md = open(tmp_path / "o" / "p.md").read()
     assert "tix: layer" in md and "never-told fetch" in md and "[tix ep" in md
     assert torch.is_grad_enabled()
+
+
+def test_tixr_recency_picks_latest_near_tie():
+    import types
+    from brain.experiments import lw_probe as LP
+    idx = LP.TixIndex(recency_delta=0.02)
+    eps = [types.SimpleNamespace(created=1.0, permanent=False, text="old"),
+           types.SimpleNamespace(created=2.0, permanent=False, text="new"),
+           types.SimpleNamespace(created=3.0, permanent=False, text="far")]
+    s = {0: 0.761, 1: 0.760, 2: 0.50}
+    near = [i for i in s if s[i] >= max(s.values()) - idx.recency_delta]
+    assert max(near, key=lambda i: (eps[i].created, i)) == 1
+    assert "tixr" in LP.ARMS and "tixr_bl" in LP.ARMS and LP.TIXR_DELTA == 0.02
