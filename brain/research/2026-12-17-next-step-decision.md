@@ -132,3 +132,8 @@ Fixed rules, set before data:
   - s102: R 9, E 13, both inside the band (no pass).
   - Verdict: **NARROWED**, pass on s42 only. Not escalated, per the decision rule.
 - The live route is the brain-native episode choice (`tix`), probing now.
+- **tix** (brain-native u_ex choice, floor 0.79): s42 R 8 E 13 (STOP); s102 R 10 E 13 (PASS). It picks the source on 60% of R/U rows and 0/6 update rows. On update questions the old and new tellings tie, and the floor sent most rows to the shipped recall.
+- **tixr** (recency among candidates within 0.02 of the best, no floor; fixed before data): STOP on 3 of 4 trunks. R 8 / 10 / 8 / 7. Updates are still 0/6.
+  - With stored-episode centring, u_ex scores are compressed to 0.75-0.80 for EVERY episode (a common token dominates the max). So the near-tie set is large and mostly irrelevant. Example: "What car do I drive?" picks "My goldfish is called Oswin."
+  - Verdict on the METHOD: max-over-token cosine with a stored-episode mean is not a discriminating retrieval score. The ceiling (right episode gives R 12) stands.
+- **Next: a retrieval bench.** Dump the episode and question representations once per trunk (one GPU job). Then score many brain-native candidate retrieval functions on CPU in seconds against the catalog labels. Only a candidate that clears fixed bars on s42 and s102 goes back to lw_probe.
