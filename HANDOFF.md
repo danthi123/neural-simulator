@@ -23,8 +23,8 @@
   - ⭐ HWQ (bench winner, brain-native hippocampal choice; `2026-12-17-next-step-decision.md` last section): life_weekly probes R 9->12/9->12/8->12/8->11,
     E -3, updates 0-1 -> 3-5/6 on s42/s102 x 2 replay seeds = the oracle ceiling. Switch BUILT: Brain(recall_choice='hwq'|'hwq_abs'), default OFF (c7aaf6a58, 885a2f1ab).
     CONFIRM 1 (hwq): NARROWED. CONFIRM 2 (hwq + blend, `2026-12-18-hwqbl-confirm2-prereg.md`): dev dR +4.53 6/6, dE -3, test2 +5.25 6/6, lesion 5/6;
-    NARROWED only by the leak guard. OWNER: keep OFF until fixed. FIX: Brain(recall_choice='hwq_led') = hippocampus-led speech (Step 0 GO: leak 21->7, R -0.9/life,
-    identity 24/24, E 116->63). CONFIRM 3 RUNNING (`2026-12-18-hled-confirm3-prereg.md`, eval `_scratch/hled_confirm3_eval.py`, ~5.5 h). No uncommitted brain/ edits until test2 lives finish.
+    NARROWED by the leak guard. OWNER: keep OFF until fixed. hwq_led (CONFIRM 3) fixed the leak but let the pretrained persona refuse told facts (20/180).
+    hwq_led at led gain 0.5 (Brain(recall_led_gain)): Step 0 GO. CONFIRM 4 RUNNING (`2026-12-18-hledg-confirm4-prereg.md`, eval `_scratch/hledg_confirm4_eval.py`, ~5 h).
 - **PARKED:** blurting (23 levers; `2026-12-16-blurting-stocktake.md`).
   - Owner question barred: may sleep replay the brain's own Q/A turns (q_own)? CRM self-report: pre-read STOP 12-16; next method M-B.
 - **INFRA (owner 12-17):**
