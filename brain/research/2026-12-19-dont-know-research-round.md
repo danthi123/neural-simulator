@@ -314,3 +314,14 @@ Verdict: NARROWED. Rank 1 is a sound and cheap kill-first read. Rank 2's premise
 - In the same job, log the birth drafts so Rank 2 can be killed, or replaced by the decline read, on data.
 - Hold Rank 3 until K1 passes.
 - Judge the composite on a fresh test3, not on test2.
+
+## K1 RESULT (2026-12-19 pm): KILL (`brain/experiments/results/dk_k1/k1.md`)
+- The owner read o(q) on QUESTIONS does not separate never/dup from open questions. AUROC is 0.75 (dev) and 0.76 (test2), against a bar of 0.95.
+- o("How is your mood this afternoon?") = −0.28, against a bar of > +0.25. The mood question reads as user-owned.
+- With o in place of the oracle, Rank 1 fires on 22 and 29 open rows.
+- The fit on statements does not transfer to questions: the form shift named as the main risk.
+- The birth drafts do not decline on never-told questions. They invent ("You went to the beach."). They sometimes decline on TOLD questions ("I'm sorry, but I don't have access…"). So the decline-read salvage is reversed as well.
+- **Lever count on #291 under the new default: 3, all stopped** (the mm trigger, the feature-rule search, the owner read).
+- **Decision (2-day cap, early): PARK #291.** The missing prerequisite is a question-level read of "is this a fact only the user could have told me". The pretrained cortex's person coding on statements does not carry over to questions.
+  - Reopen only with a new method class, for example a learned demand read trained on the brain's own lived question/answer outcomes (not q_own replay).
+- The test3 bank stays frozen and unread, kept for a future attempt.
