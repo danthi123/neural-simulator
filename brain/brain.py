@@ -147,6 +147,14 @@ DEFAULT_STACK = {"recall_choice": "hwq_led", "recall_led_gain": 0.5,
 # The stack's constants were fitted / confirmed at 1.5B only (rule-D z0/kap and the layer-8 read: rbench's 1.5B dev
 # trunks; the led gain and the blend: CONFIRM 4 at 1.5B; the blend gate's bar is recollection.BAR_BY_SIZE's 1.5B row). A
 # cortex size with no row resolves the default to OFF, as inquiry="auto" does (a test stub carries no size).
+# What resolves per size (12-18; test_default_stack::test_sizes_without_a_row_resolve_off):
+#   1.5b (rwkv7-g1l-1.5b, the CONFIRM 4 model)         -> ON, the stack
+#   0.1b (DEFAULT_MODEL: Brain() with no cortex), 0.4b, 2.9b, a sizeless checkpoint path or stub -> OFF, recorded
+#     (default_stack["reason"] = "no fitted row for cortex size ...").
+# OFF there is required, not only cautious: the stack is one unit and its blend cannot run without a B* bar, and
+# BAR_BY_SIZE has only the 1.5B row (the explicit stack raises "no B* bar for cortex size" at 0.1B/0.4B/2.9B); nor were
+# rule D's z0/kap, the layer-8 read or the led gain ever tested at another size. A new row needs that size's B* bar fit
+# and its own CONFIRM (six seeds, lesion, skeptic), then the size is added here.
 DEFAULT_STACK_SIZES = ("1.5b",)
 # Explicit OFF for all three (the pre-flip default). inner_recollection False = off even if the home stored a value; pass
 # None instead to keep "what the home stored, else off" (the pre-flip None semantics, unchanged).
@@ -878,8 +886,9 @@ class Brain:
         meta.json value (the pre-flip restore); else the default stack. The stack is one unit: the defaulted parts resolve
         OFF (None) when a given or restored part differs from the stack, when a clashing switch (STACK_CLASH_KW: abstain,
         recollection_boundary, owner_recall, expression_mode, arousal_gain) is given, or when the cortex size has no
-        row (DEFAULT_STACK_SIZES: 1.5b only; a test stub has no size). self.default_stack = {"on", "reason",
-        "defaulted", "values"} records the outcome. abstain / know_rule set on the attribute after construction turn the
+        row (DEFAULT_STACK_SIZES: 1.5b only, the CONFIRM 4 model; the 0.1B DEFAULT_MODEL, 0.4B, 2.9B and a sizeless
+        stub resolve OFF, see DEFAULT_STACK_SIZES for why). self.default_stack = {"on", "reason", "defaulted",
+        "values"} records the outcome. abstain / know_rule set on the attribute after construction turn the
         defaulted parts off at the next turn (recorded) instead of raising. Explicit OFF for all three: STACK_OFF. A
         defaulted blend is not written to meta.json (a reopen resolves the default again); a given one is, as before."""
         self.home = home
@@ -1233,26 +1242,23 @@ class Brain:
             self.state = [x.clone() for x in self.base]
             self.meta = {"name": name, "friend": friend, "born": clock.now(), "turns": 0, "sleeps": 0, "last_sleep": 0.0,
                          "cortex_model": self.cortex_model}
-            if not self.load():
+            loaded = self.load()
+            if loaded and self._rc is not None and not rc_had_stats:
+                # BEFORE the restart night: its save() then writes the bootstrapped statistics (bootstrapping after it
+                # left an EMPTY recall_stats.pt on disk, so the next open neither loaded nor rebuilt them) and the
+                # episodes read are the ones lived, before the night's replay changes their strengths
+                self._rc_bootstrap(home)
+            if not loaded:
                 self._grow_self()
                 if self.inquiry_birth:
                     self._live_inquiry_at_birth()
                 self.meta["last_sleep"] = clock.now()  # birth is not a lived day: the first night comes at a restart
+                if self._rc is not None and not rc_had_stats:
+                    self._rc_bootstrap(home)   # a fresh home: no lived episode, nothing is read (empty statistics)
                 self.save()
             elif self.sleep_on_restart and self.pending():
                 self.sleep()  # restart = a night: consolidate what was lived since the last sleep, once
                 self.save()
-            if self._rc is not None and not rc_had_stats:
-                # no recall_stats.pt (an old home lived with the switch off, or a fresh home): the statistics are
-                # bootstrapped from the brain's own stored lived episodes (deterministic; a fresh home has none)
-                boot = self._rc.bootstrap(self.base, [e.text for e in self.hippocampus.episodes if not e.permanent])
-                if self.meta.get("turns", 0) > 0:
-                    import warnings
-                    self._rc.stats_missing = True
-                    warnings.warn(f"Brain(recall_choice={self.recall_choice!r}): {home} has lived {self.meta['turns']} "
-                                  f"turns but no {_rcm.STATS_FILE}; the HWQ statistics were bootstrapped from "
-                                  f"{boot['episodes']} stored lived episode(s) ({boot['rows']} rows), not the lived "
-                                  f"stream")
             if self.expression_mode is not None:
                 self._erm_load()
         except BaseException:
@@ -1522,6 +1528,20 @@ class Brain:
             if erm is not None and self.cortex.plastic is not None:
                 self.cortex.plastic.expr_gain = None
         return reply
+
+    def _rc_bootstrap(self, home: str):
+        """No recall_stats.pt (an old home lived with the switch off, or a fresh home): the HWQ statistics are
+        bootstrapped from the brain's own stored lived episodes (HwqChooser.bootstrap; deterministic; a fresh home has
+        none). Recorded: self._rc.bootstrapped, the statistics' own `bootstrapped` (saved in recall_stats.pt when it
+        read an episode), stats_bootstrapped on every choice record, and a warning for a lived home."""
+        from brain import recall_choice as _rcm
+        boot = self._rc.bootstrap(self.base, [e.text for e in self.hippocampus.episodes if not e.permanent])
+        if self.meta.get("turns", 0) > 0:
+            import warnings
+            self._rc.stats_missing = True
+            warnings.warn(f"Brain(recall_choice={self.recall_choice!r}): {home} has lived {self.meta['turns']} "
+                          f"turns but no {_rcm.STATS_FILE}; the HWQ statistics were bootstrapped from "
+                          f"{boot['episodes']} stored lived episode(s) ({boot['rows']} rows), not the lived stream")
 
     # ---- the default stack (resolve_default_stack) ----
     def _stack_turn_check(self):

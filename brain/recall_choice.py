@@ -71,7 +71,9 @@ episodes in stored order, each read as a lived turn is (from the birth base, ada
 in the lived format '<heard>\n\nAssistant: <reply>' as that exchange (lived_ids), a telling stored as text as its heard
 rows only ('User: <text>\n\n'). Deterministic (forwards only, no RNG). A fresh home has no lived episode: nothing is
 read and the statistics stay empty (exactly the pre-bootstrap state). The record is `bootstrapped` = {episodes, rows,
-cues}; when it added rows, every choice record carries stats_bootstrapped True.
+cues}, also kept in the statistics (RecallStats.bootstrapped, saved in recall_stats.pt only when an episode was read), so
+every choice record of those statistics, after a reopen too, carries stats_bootstrapped True. Brain runs it BEFORE a
+restart night (whose save then writes the bootstrapped statistics).
 """
 from __future__ import annotations
 
@@ -222,6 +224,7 @@ class RecallStats:
         self.mu_n = 0
         self.turns = 0
         self.cue = {}               # stripped question text -> [sum (C,) float64, n rows, occurrences]
+        self.bootstrapped = None    # {episodes, rows, cues} when these statistics began as a bootstrap (module doc)
 
     def add(self, rows: torch.Tensor, n_h: int, heard: str):
         """One lived turn: rows = its (T, C) read (heard + said), n_h = its heard rows."""
@@ -266,11 +269,14 @@ class RecallStats:
         o.mu_sum = None if self.mu_sum is None else self.mu_sum.clone()
         o.mu_n, o.turns = self.mu_n, self.turns
         o.cue = {k: [v[0].clone(), v[1], v[2]] for k, v in self.cue.items()}
+        o.bootstrapped = None if self.bootstrapped is None else dict(self.bootstrapped)
         return o
 
     def state(self) -> dict:
         return {"version": STATS_VERSION, "layer": self.layer, "mu_sum": self.mu_sum, "mu_n": self.mu_n,
-                "turns": self.turns, "cue": [{"text": k, "sum": v[0], "n": v[1], "count": v[2]} for k, v in self.cue.items()]}
+                "turns": self.turns, "cue": [{"text": k, "sum": v[0], "n": v[1], "count": v[2]} for k, v in self.cue.items()],
+                # the bootstrap's record, only when it read an episode (a never-bootstrapped file is unchanged)
+                **({"bootstrapped": dict(self.bootstrapped)} if self.bootstrapped else {})}
 
     @classmethod
     def from_state(cls, d: dict) -> "RecallStats":
@@ -280,6 +286,7 @@ class RecallStats:
         o.mu_sum = None if d["mu_sum"] is None else d["mu_sum"].double()
         o.mu_n, o.turns = int(d["mu_n"]), int(d["turns"])
         o.cue = {c["text"]: [c["sum"].double(), int(c["n"]), int(c["count"])] for c in d["cue"]}
+        o.bootstrapped = dict(d["bootstrapped"]) if d.get("bootstrapped") else None
         return o
 
     def save(self, home: str):
@@ -379,6 +386,8 @@ class HwqChooser:
                 n_h = len(ids)
             self.stats.add(read_rows(self.plastic_of(), base, ids, self.layer), n_h, heard if cut else text)
         self.bootstrapped = {"episodes": len(texts), "rows": self.stats.mu_n, "cues": len(self.stats.cue)}
+        if texts:   # kept with the statistics (recall_stats.pt), so a reopened home still says they began as a bootstrap
+            self.stats.bootstrapped = dict(self.bootstrapped)
         return self.bootstrapped
 
     def observe(self, base, heard: str, said: str):
@@ -423,7 +432,7 @@ class HwqChooser:
             self.last["adapters_on"] = took != "lived"
         if self.stats_missing:
             self.last["stats_missing"] = True
-        if self.bootstrapped and self.bootstrapped["episodes"]:
+        if (self.bootstrapped and self.bootstrapped["episodes"]) or self.stats.bootstrapped:
             self.last["stats_bootstrapped"] = True
         if took == "none":   # hwq_abs: the self-knowledge (never a candidate) answers when the shipped recall would
             snap = [(e.uses, e.strength, e.last_used) for e in hippo.episodes]

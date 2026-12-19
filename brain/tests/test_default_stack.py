@@ -88,6 +88,30 @@ def test_sentinel_and_helpers():
     assert stack_record(dict(STACK_OFF), "rwkv7-g1d-1.5b-x") is None
 
 
+@pytest.mark.parametrize("size", ["0.1b", "0.4b", "2.9b"])
+def test_sizes_without_a_row_resolve_off(tmp_path, size):
+    """Only 1.5B (CONFIRM 4's model) has a row. Elsewhere the default is OFF, recorded, and must be: the explicit stack
+    cannot run there (its blend has no B* bar; recollection.BAR_BY_SIZE has only the 1.5B row)."""
+    from brain import recollection
+    assert bb.DEFAULT_STACK_SIZES == ("1.5b",) and set(bb.DEFAULT_STACK_SIZES) <= set(recollection.BAR_BY_SIZE)
+
+    class S(StubCortex):
+        model_name = f"rwkv7-g1d-{size}-20261218"
+    b = Brain(str(tmp_path / "d"), cortex=S(), **KW)
+    try:
+        assert not b.default_stack["on"] and b.default_stack["reason"] == \
+            f"no fitted row for cortex size {size!r} (DEFAULT_STACK_SIZES)"
+        assert b.recall_choice is None and b.recall_led_gain is None and b.inner_recollection is None and b._rc is None
+    finally:
+        b.release()
+    with pytest.raises(ValueError, match="no B\\* bar for cortex size"):
+        b = Brain(str(tmp_path / "e"), cortex=S(), **KW, **DEFAULT_STACK)
+        try:
+            b.hear("What is my cat called?")
+        finally:
+            b.release()
+
+
 # ---------------------------------------------------------------- the Brain
 def test_brain_gets_the_stack_at_1p5b_and_off_on_a_sizeless_stub(tmp_path):
     b = Brain(str(tmp_path / "a"), cortex=Stub15(), **KW)
@@ -260,6 +284,43 @@ def test_bootstrap_from_stored_lived_episodes(tmp_path):
         b.release()
 
 
+def test_bootstrap_survives_a_restart_night(tmp_path):
+    """An old home opened with sleep_on_restart and a pending day: the bootstrap runs BEFORE the restart night, whose
+    save() writes the bootstrapped statistics (bootstrapping after it left an empty recall_stats.pt on disk, so the next
+    open neither loaded nor rebuilt them). The record survives the reopen."""
+    h = str(tmp_path / "old")
+    b = Brain(h, cortex=StubCortex(), **KW, episode="lived", **STACK_OFF)
+    for t in DAY:
+        b.hear(t)
+    b.save()
+    b.release()
+    ref = str(tmp_path / "ref")                                          # the same home bootstrapped without a night
+    shutil.copytree(h, ref)
+    with pytest.warns(UserWarning, match="bootstrapped"):
+        b = Brain(ref, cortex=StubCortex(), **KW, episode="lived", recall_choice="hwq_led")
+    want = b._rc.stats.state()
+    b.release()
+    with pytest.warns(UserWarning, match="bootstrapped"):
+        b = Brain(h, cortex=StubCortex(), **{**KW, "sleep_on_restart": True}, episode="lived", recall_choice="hwq_led")
+    try:
+        assert b.meta["sleeps"] == 1 and b._rc.bootstrapped["episodes"] > 0
+    finally:
+        b.release()                                                       # no save of its own: the night's save counts
+    d = RC.RecallStats.load(h, 1)
+    assert d.mu_n == want["mu_n"] > 0 and torch.equal(d.mu_sum, want["mu_sum"]) and d.turns == want["turns"]
+    assert d.bootstrapped == b._rc.bootstrapped
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")                                    # loaded, not rebuilt: no warning
+        b = Brain(h, cortex=StubCortex(), **KW, episode="lived", recall_choice="hwq_led")
+    try:
+        assert b._rc.bootstrapped is None and b._rc.stats.bootstrapped == d.bootstrapped
+        b._rc.z0 = -1e9
+        _, info = b.hear("What is my cat called?")
+        assert info["recall_choice"]["stats_bootstrapped"]               # still recorded after the reopen
+    finally:
+        b.release()
+
+
 def test_fresh_home_bootstrap_reads_nothing(tmp_path):
     with warnings.catch_warnings():
         warnings.simplefilter("error")
@@ -269,6 +330,8 @@ def test_fresh_home_bootstrap_reads_nothing(tmp_path):
         assert b._rc.cost["read_n"] == 0 and not b._rc.stats_missing and b.cortex.plastic is None
     finally:
         b.release()
+    d = torch.load(os.path.join(str(tmp_path / "new"), RC.STATS_FILE), weights_only=False)
+    assert "bootstrapped" not in d and d["mu_n"] == 0      # the birth file is the pre-bootstrap one (no record key)
 
 
 # ---------------------------------------------------------------- (e)/(g) the evals
