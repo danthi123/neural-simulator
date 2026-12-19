@@ -24,7 +24,7 @@
     E -3, updates 0-1 -> 3-5/6 on s42/s102 x 2 replay seeds = the oracle ceiling. Switch BUILT: Brain(recall_choice='hwq'|'hwq_abs'), default OFF (c7aaf6a58, 885a2f1ab).
     CONFIRM 1 (hwq): NARROWED. CONFIRM 2 (hwq + blend, `2026-12-18-hwqbl-confirm2-prereg.md`): dev dR +4.53 6/6, dE -3, test2 +5.25 6/6, lesion 5/6;
     NARROWED by the leak guard. OWNER: keep OFF until fixed. hwq_led (CONFIRM 3) fixed the leak but let the pretrained persona refuse told facts (20/180).
-    hwq_led at led gain 0.5 (Brain(recall_led_gain)): Step 0 GO. CONFIRM 4 RUNNING (`2026-12-18-hledg-confirm4-prereg.md`, eval `_scratch/hledg_confirm4_eval.py`, ~5 h).
+    ⭐ CONFIRM 4 PASS (hwq_led gain 0.5 + blend; land-result done, OFF nulls re-run identical). DEFAULT FLIP on branch claude/hwq-flip @54c11c40 (WIP: re-run full brain test suite, then a 1-life GPU smoke with no kwargs, then merge into claude/gain-refit-1113 and push).
 - **PARKED:** blurting (23 levers; `2026-12-16-blurting-stocktake.md`).
   - Owner question barred: may sleep replay the brain's own Q/A turns (q_own)? CRM self-report: pre-read STOP 12-16; next method M-B.
 - **INFRA (owner 12-17):**
