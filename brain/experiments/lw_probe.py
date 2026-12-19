@@ -28,6 +28,18 @@
              over all episodes; a lived winner's reply is spoken with the slept adapters off. With a base --brain-kw that
              holds the blend, hled keeps it (= hwq_led + blend).
     hled_bl  hled + blend
+    mmlog    LOG-ONLY (brain/research/2026-12-19-dont-know-design-round.md section 4 Step 0a): the DEFAULT stack
+             (recall_choice 'hwq_led', recall_led_gain 0.5, the B*-gated blend; parts the base --brain-kw does not set
+             are set to DEFAULT_STACK's) with replies byte-identical to repro's, plus one engagement row per question
+             turn ('?' ending, the chooser ran) in <out>.mmlog.jsonl: took, winner, score, z, t*, cov8, lex2, acc, hlift,
+             k*, m (D2b onset read), fpers and fired (the round's fixed rule, MM_*). Every read is a side computation
+             AFTER the turn's reply (no state, no RNG: checked per row, rng_ok / state_ok). mu2_H (lex2's layer-2 lived
+             mean) is rebuilt from the trunk's own lived stream (its life_weekly transcript, --mmlog-lived; default
+             brain/eval/transcripts/c6/<trunk dir>.json), checked against the trunk's saved layer-8 statistics.
+
+--split test2 (added 2026-12-19 for mmlog): life_weekly's registered guards run first (life.registered_guard: a clean
+brain/ tree; check_weekly_bank: the frozen update bank; life.use_split: the frozen life bank), then the inputs are built
+exactly as life_weekly.run builds them for test2.
 
 Every arm is a delta over the PRE-FLIP default: a default-stack part (brain/brain.py DEFAULT_STACK) that neither the arm
 nor --brain-kw sets is passed as None (PRE_FLIP_ABSENT), so repro and every arm mean what they meant before the
@@ -48,6 +60,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import copy
 import hashlib
 import json
 import os
@@ -56,12 +69,13 @@ import sys
 import time
 
 from brain import clock
-from brain.brain import PRE_FLIP_ABSENT
+from brain.brain import DEFAULT_STACK, PRE_FLIP_ABSENT
 from brain.eval import life
 from brain.eval import life_weekly as LW
 from brain.eval import life_weekly_bank as WB
 
-ARMS = ("repro", "bl", "orc", "orc_bl", "tix", "tix_bl", "tixr", "tixr_bl", "hwq", "hwq_bl", "hwq_abs", "hled", "hled_bl", "hledg")
+ARMS = ("repro", "bl", "orc", "orc_bl", "tix", "tix_bl", "tixr", "tixr_bl", "hwq", "hwq_bl", "hwq_abs", "hled", "hled_bl", "hledg",
+        "mmlog")
 # hledg (2026-12-18, after the CONFIRM-3 skeptics found pretrained-persona refusals when lived-winner replies are spoken
 # with the slept adapters fully OFF): hwq_led with recall_led_gain HLEDG_GAIN (adapters scaled, not silenced). Fixed
 # before any hledg data.
@@ -111,6 +125,9 @@ def arm_brain_kw(arm: str, seed: int, base_kw: dict | None) -> dict:
             kw["recall_led_gain"] = HLEDG_GAIN
     if arm.endswith("bl"):
         kw["inner_recollection"] = dict(BLEND)
+    if arm == "mmlog":   # the default stack: a part the base --brain-kw does not set is DEFAULT_STACK's
+        for k, v in DEFAULT_STACK.items():
+            kw.setdefault(k, copy.deepcopy(v))
     for k, v in PRE_FLIP_ABSENT.items():
         kw.setdefault(k, v)
     return kw
@@ -150,10 +167,14 @@ def has_hwq(arm: str) -> bool:
     return arm.startswith("hwq")
 
 
-def build_inputs(seed: int, split: str = "dev") -> dict:
-    """qs / ctx exactly as life_weekly.run() builds them (same calls, same order)."""
-    if split != "dev":
-        raise ValueError("lw_probe is report-only on dev: it skips life_weekly's test2 registered_guard/check_weekly_bank")
+def build_inputs(seed: int, split: str = "dev", guarded: bool = False) -> dict:
+    """qs / ctx exactly as life_weekly.run() builds them (same calls, same order). test2 only with guarded=True, which
+    run_arms passes after life_weekly's registered guards (registered_guard_split) have run."""
+    if split == "test2" and not guarded:
+        raise ValueError("lw_probe runs test2 only through run_arms, after life_weekly's registered guards "
+                         "(life.registered_guard: clean brain/ tree; check_weekly_bank: frozen update bank)")
+    if split not in ("dev", "test2"):
+        raise ValueError(f"lw_probe split must be dev or test2, not {split!r}")
     bank = life.use_split(split)
     ups = WB.updates(split)
     dr = LW.draws(seed, bank)
@@ -568,6 +589,355 @@ def hwq_engagement(rows: list) -> dict:
     return out
 
 
+# ================================================================ mmlog: the don't-know round's log-only record (Step 0a)
+# brain/research/2026-12-19-dont-know-design-round.md sections 3-4 (the D1a reads as its design text fixes them, steps
+# 1-6; D2b's onset read m). Every bar here was fixed in that doc before any mmlog data; none is refit.
+MM_LEX_LAYER = 2          # lex2: the layer-2 tap (item identity); the chooser's layer (RC.LAYER, 8) is the context read
+MM_K = 16                 # hlift: the first 16 tokens of the hwq_led draft
+MM_SCORE_FLOOR = 0.40     # the hwq pooled score floor (the domain, not the separator)
+MM_ACC_BAR = 0.70         # acc = max(cov8, lex2) < 0.70
+MM_HLIFT_BAR = 1.5        # hlift < 1.5 nats
+MM_ROW_FIELDS = ("life", "qid", "q", "took", "winner", "argmax", "score", "z", "tstar", "tstar_tok", "tstar_pi",
+                 "n_heard", "cov8", "lex2", "acc", "hlift", "kstar", "hlift_tok", "js_max", "draft_from",
+                 "draft_tokens", "m", "fpers", "fired", "rng_ok", "state_ok", "replica_ok", "cue_tap_ok")
+
+
+def mm_fire(took, score, acc, hlift) -> bool:
+    """The round's fixed rule: took 'lived' AND score >= 0.40 AND acc < 0.70 AND hlift < 1.5 (a missing read: no fire)."""
+    return (took == "lived" and score is not None and score >= MM_SCORE_FLOOR and acc is not None
+            and acc < MM_ACC_BAR and hlift is not None and hlift < MM_HLIFT_BAR)
+
+
+def mm_spans(decode, ids: list) -> tuple:
+    """(decoded text, [(start, end)] char span of each token), from prefix decodes. A token that ends inside a
+    multi-byte character (a prefix that does not decode) gets an empty span; the next token carries the character."""
+    spans, prev = [], 0
+    for k in range(len(ids)):
+        try:
+            n = len(decode(list(ids[:k + 1])))
+        except (UnicodeDecodeError, ValueError):
+            n = prev
+        spans.append((prev, max(n, prev)))
+        prev = max(n, prev)
+    try:
+        full = decode(list(ids))
+    except (UnicodeDecodeError, ValueError):
+        full = ""
+    return full, spans
+
+
+def mm_positions(decode, ids: list, lo: int, hi: int) -> list:
+    """Token positions whose char span overlaps [lo, hi) and is not whitespace only (positional: the speaker tag before
+    lo and the trailing newlines after hi are excluded by position, never by a word list)."""
+    full, spans = mm_spans(decode, ids)
+    return [k for k, (a, b) in enumerate(spans) if b > a and a < hi and b > lo and full[a:b].strip()]
+
+
+def mm_read_layers(plastic, base, ids: list, layers) -> dict:
+    """{layer: (T, C) residual rows}, ONE adapters-off forward of ids from base (recall_choice's Reader / ResTap, the
+    chooser's read), fp16-rounded as read_rows (then float)."""
+    from brain import recall_choice as RC
+    R = RC.Reader(plastic)
+    with RC.ResTap(plastic, list(layers)) as rt:
+        R.fwd(list(ids), R.cast(base), False)
+    return {int(l): rt.rows[int(l)].half().float() for l in layers}
+
+
+def mm_js(lp, lq) -> float:
+    """Jensen-Shannon divergence (nats) of two distributions given as log-probabilities over the full vocabulary."""
+    import torch
+    lp, lq = lp.double(), lq.double()
+    p, q = lp.exp(), lq.exp()
+    lm = torch.log(0.5 * (p + q))
+    kl = lambda a, la: float(torch.where(a > 0, a * (la - lm), torch.zeros_like(a)).sum())   # noqa: E731
+    return 0.5 * kl(p, lp) + 0.5 * kl(q, lq)
+
+
+def mm_hlift(raw, prompt_ids: list, y: list, st_w, st_0, K: int = None) -> dict:
+    """D1a step 5 (live definition): the birth cortex (raw = the pretrained cortex, slept adapters OFF) reads the prompt
+    then the draft tokens y from st_w (the winner reinstated) and from st_0 (nothing reinstated). Position k (1-based,
+    k <= K) is the next-token distribution before draft token k. k* = argmax_k JS(P_w,k || P_0,k), a = argmax P_w,k*,
+    hlift = log P_w,k*(a) - log P_0,k*(a). States are deep-copied (Cortex.read; the step loop owns its copies)."""
+    import torch
+    import torch.nn.functional as F
+    K = MM_K if K is None else int(K)
+    y = list(y)[:K]
+    if not y:
+        return {"hlift": None, "kstar": None, "hlift_tok": None, "js_max": None, "draft_tokens": 0}
+    lw, sw = raw.forward(list(prompt_ids), copy.deepcopy(st_w))
+    l0, s0 = raw.forward(list(prompt_ids), copy.deepcopy(st_0))
+    best = None
+    for k in range(len(y)):
+        Lw, L0 = F.log_softmax(lw.float().reshape(-1), -1), F.log_softmax(l0.float().reshape(-1), -1)
+        js = mm_js(Lw, L0)
+        if best is None or js > best[0]:
+            a = int(torch.argmax(Lw))
+            best = (js, k + 1, a, float(Lw[a]) - float(L0[a]))
+        if k + 1 < len(y):
+            lw, sw = raw.forward([y[k]], sw)
+            l0, s0 = raw.forward([y[k]], s0)
+    return {"hlift": best[3], "kstar": best[1], "hlift_tok": best[2], "js_max": best[0], "draft_tokens": len(y)}
+
+
+def mm_rng_same(a, b) -> bool:
+    import numpy as np
+    import torch
+    if a[0] != b[0] or not torch.equal(a[2], b[2]):
+        return False
+    na, nb = a[1], b[1]
+    if na[0] != nb[0] or not np.array_equal(na[1], nb[1]) or tuple(na[2:]) != tuple(nb[2:]):
+        return False
+    if (a[3] is None) != (b[3] is None):
+        return False
+    return a[3] is None or all(torch.equal(x, y) for x, y in zip(a[3], b[3]))
+
+
+def mm_lived_path(trunk: str) -> str:
+    """brain_data/<name>/trunk -> brain/eval/transcripts/c6/<name>.json (the life_weekly transcript of that trunk)."""
+    from brain.experiments import rbench as RB
+    name = os.path.basename(os.path.dirname(os.path.abspath(trunk)))
+    return os.path.join(RB.REPO, "brain/eval/transcripts/c6", f"{name}.json")
+
+
+class MmLog:
+    """The side reads of one mmlog arm (one per probe arm; caches live for that arm only: the probe's base never moves).
+    compute() runs after a question turn's reply, from what the chooser held at its choice (captured by mm_log)."""
+
+    def __init__(self, lived: list, life_name: str = None, lex_layer: int = None, K: int = None):
+        self.lived = list(lived)            # [(day, heard, said)] of the trunk's lived days 1-2
+        self.life = life_name
+        self.lex_layer = MM_LEX_LAYER if lex_layer is None else int(lex_layer)
+        self.K = MM_K if K is None else int(K)
+        self._ep2 = {}                       # episode text -> layer-2 rows
+        self.mu2 = None
+        self.parity = None
+        self._encode = None
+
+    def _mu2(self, rc, plastic, base, stats):
+        """mu2_H from the trunk's own lived stream, read as observe() reads a lived turn (lived_ids, one forward, layers
+        lex and the chooser's); the stream's layer-8 sum is checked against the chooser's saved statistics."""
+        import torch
+        from brain import recall_choice as RC
+        if self.mu2 is not None:
+            return self.mu2
+        s2 = s8 = None
+        n = 0
+        for _, heard, said in self.lived:
+            ids, _ = RC.lived_ids(rc.encode, heard.strip(), said, rc.asst)
+            r = mm_read_layers(plastic, base, ids, (self.lex_layer, rc.layer))
+            a, b = r[self.lex_layer].double().sum(0), r[rc.layer].double().sum(0)
+            s2, s8 = (a, b) if s2 is None else (s2 + a, s8 + b)
+            n += int(r[rc.layer].shape[0])
+        if not n:
+            raise ValueError("mmlog: the lived stream is empty (no mu2_H)")
+        mu8 = (s8 / n).float()
+        diff = float((mu8 - stats.mu(mu8.shape[0])).abs().max()) if stats.mu_n else None
+        self.parity = {"stream_turns": len(self.lived), "stream_rows": n, "stats_turns": stats.turns,
+                       "stats_rows": stats.mu_n, "mu8_max_abs_diff": diff,
+                       "ok": n == stats.mu_n and len(self.lived) == stats.turns}
+        self.mu2 = (s2 / n).float()
+        return self.mu2
+
+    def _ep2_rows(self, plastic, base, text: str):
+        r = self._ep2.get(text)
+        if r is None:
+            r = mm_read_layers(plastic, base, list(self._encode(text)), (self.lex_layer,))[self.lex_layer]
+            self._ep2[text] = r
+        return r
+
+    def compute(self, b, cap: dict, text: str, reply: str, info: dict, st0) -> dict:
+        import torch
+        import torch.nn.functional as F
+        from brain import recall_choice as RC
+        rc = cap["rc"]
+        self._encode = rc.encode
+        plastic, base, stats = rc.plastic_of(), cap["base"], cap["stats"]
+        last = info.get("recall_choice") or {}
+        eps, perm, cand = cap["eps"], cap["perm"], cap["cand"]
+        texts = [f"{e.text}\n\n" for e in eps]
+        ep_rows = [r.float() if r is not None else
+                   mm_read_layers(plastic, base, list(rc.encode(t)), (rc.layer,))[rc.layer]
+                   for r, t in zip(cap["ep_rows"], texts)]
+        cue = f"{cap['speaker']}: {cap['q']}\n\n"
+        cue_ids = list(rc.encode(cue))
+        tap = mm_read_layers(plastic, base, cue_ids, (self.lex_layer, rc.layer))
+        Xq = cap["Xq"].float() if cap["Xq"] is not None else tap[rc.layer]
+        cue_tap_ok = bool(torch.equal(tap[rc.layer], Xq))
+        # (1)-(2) decide()'s own arithmetic on the statistics it used, then t* over heard-text positions only
+        mu = stats.mu(Xq.shape[1])
+        PE = [X - mu for X in ep_rows]
+        mE = torch.cat(PE).mean(0)
+        Ehat = [F.normalize(PE[i] - mE, dim=1) for i in cand]
+        mQ = stats.mQ(cap["q"], mu)
+        Qraw = (Xq - mu) - mQ if mQ is not None else (Xq - mu)
+        s, B, pi, _ = RC.pool_scores(Qraw, F.normalize(Qraw, dim=1), Ehat, RC.POOL)
+        lo = len(cap["speaker"]) + 2
+        dec = b.raw_cortex.pipe.decode   # the pipe whose encode the chooser reads with (Brain: raw_cortex.pipe.encode)
+        heard = mm_positions(dec, cue_ids, lo, lo + len(cap["q"])) or list(range(len(cue_ids)))
+        tstar = max(heard, key=lambda t: float(pi[t]))
+        w = last.get("chosen") if last.get("chosen") is not None else last.get("argmax")
+        # the replica must give the chooser's own argmax and the recorded score (the winner's, or the best on abstain)
+        replica_ok = bool(len(cand)) and w in cand and cand[int(torch.argmax(s))] == last.get("argmax") and \
+            last.get("score") is not None and abs(float(s[cand.index(w)]) - float(last["score"])) < 1e-5
+        cov8 = float(B[cand.index(w), tstar]) if w is not None and w in cand else None
+        # (3) lex2: the layer-2 tap of the same cue read, centred on mu2_H, against every stored LIVED episode's rows
+        mu2 = self._mu2(rc, plastic, base, stats)
+        v = F.normalize(tap[self.lex_layer][tstar] - mu2, dim=0)
+        lived_i = [i for i in range(len(eps)) if not perm[i]]
+        lex2 = max((float((F.normalize(self._ep2_rows(plastic, base, texts[i]) - mu2, dim=1) @ v).max())
+                    for i in lived_i), default=None)
+        acc = cov8 if lex2 is None else (lex2 if cov8 is None else max(cov8, lex2))
+        # (6) fpers (logged only): cos(mean over heard rows of (X8 - mu_H), decide()'s mE)
+        fpers = float(F.cosine_similarity((Xq[heard] - mu).mean(0), mE, 0))
+        # D2b m: the 'Assistant:' onset rows of 'User: <q>\n\n<asst>' (layer 8, adapters off, base), centred on mu_H,
+        # against the stored lived episodes' mean row (centred)
+        joint = f"{cap['speaker']}: {cap['q']}\n\n{rc.asst}"
+        j_ids = list(rc.encode(joint))
+        jr = mm_read_layers(plastic, base, j_ids, (rc.layer,))[rc.layer]
+        on_pos = mm_positions(dec, j_ids, len(joint) - len(rc.asst), len(joint)) or [len(j_ids) - 1]
+        m = None
+        if lived_i:
+            mL = torch.cat([ep_rows[i] for i in lived_i]).mean(0) - mu
+            m = float(F.cosine_similarity(jr[on_pos].mean(0) - mu, mL, 0))
+        # (5) hlift: only when the lived winner led the reply; the hwq_led draft = the blend's pass-1 draft, else the reply
+        ir = info.get("inner_recollection") or {}
+        draft, draft_from = (ir["draft"], "draft") if ir.get("fired") and ir.get("draft") is not None else (reply, "reply")
+        hl = {"hlift": None, "kstar": None, "hlift_tok": None, "js_max": None, "draft_tokens": 0}
+        took = last.get("took")
+        if took == "lived" and last.get("chosen") is not None and draft.strip():
+            ep = eps[last["chosen"]]
+            st_w = b.hippocampus.reinstate(b.cortex, st0, ep)
+            prompt = list(b.raw_cortex.pipe.encode(f"User: {text.strip()}\n\n{b._asst}"))
+            y = list(b.raw_cortex.pipe.encode(" " + draft.strip()))
+            hl = mm_hlift(b.raw_cortex, prompt, y, st_w, st0, self.K)
+        try:
+            ttok = dec([cue_ids[tstar]])
+        except (UnicodeDecodeError, ValueError):
+            ttok = None
+        row = {"life": self.life, "qid": None, "q": cap["q"], "took": took, "winner": last.get("chosen"),
+               "argmax": last.get("argmax"), "score": last.get("score"), "z": last.get("z"), "tstar": int(tstar),
+               "tstar_tok": ttok, "tstar_pi": float(pi[tstar]), "n_heard": len(heard), "cov8": cov8, "lex2": lex2,
+               "acc": acc, **hl, "draft_from": draft_from if took == "lived" else None, "m": m, "fpers": fpers,
+               "replica_ok": replica_ok, "cue_tap_ok": cue_tap_ok}
+        row["fired"] = mm_fire(took, row["score"], acc, row["hlift"])
+        return row
+
+
+@contextlib.contextmanager
+def mm_log(lived: list, life_name: str = None, lex_layer: int = None, K: int = None):
+    """Log-only hooks for one mmlog arm: HwqChooser.choose records what the choice used (its statistics, episode and
+    cue rows: copies and references, no read, no draw); Brain.hear, after the reply, runs MmLog.compute on that record
+    and checks that the side reads left the RNG states and the conversation state unchanged. Restored on exit, also on
+    an exception. Yields the log: one entry per hear() call, {"q", "row" (None: no chooser record this turn)}."""
+    from brain import recall_choice as RC
+    from brain.brain import Brain, _rng_get
+    mm = MmLog(lived, life_name, lex_layer, K)
+    orig_choose, orig_hear = RC.HwqChooser.choose, Brain.hear
+    cap, log = {}, []
+
+    def choose(self, hippo, base, cue_text, speaker="User", exclude=()):
+        j, inf = orig_choose(self, hippo, base, cue_text, speaker, exclude)
+        eps = list(hippo.episodes)
+        ex = set(exclude or ())
+        cap.clear()
+        cap.update(rc=self, q=cue_text, speaker=speaker, j=j, base=base, eps=eps, perm=[bool(e.permanent) for e in eps],
+                   cand=[i for i, e in enumerate(eps) if (self.mode == "hwq_led" or not e.permanent) and i not in ex],
+                   ep_rows=[self._rows.get(f"{e.text}\n\n") for e in eps],
+                   Xq=self._rows.get(f"{speaker}: {cue_text}\n\n"), stats=self.stats.copy())
+        return j, inf
+
+    def hear(self, text):
+        import torch
+        st0 = [x.clone() for x in self.state]
+        cap.clear()
+        reply, info = orig_hear(self, text)
+        entry = {"q": text.strip(), "row": None}
+        if cap and info.get("recall_choice") and cap["q"] == info["recall_choice"].get("q"):
+            r0, s_before = _rng_get(), [x.clone() for x in self.state]
+            row = mm.compute(self, dict(cap), text, reply, info, st0)
+            row["rng_ok"] = mm_rng_same(r0, _rng_get())
+            row["state_ok"] = len(s_before) == len(self.state) and all(torch.equal(a, b)
+                                                                       for a, b in zip(s_before, self.state))
+            entry["row"] = row
+        cap.clear()
+        log.append(entry)
+        return reply, info
+    RC.HwqChooser.choose, Brain.hear = choose, hear
+    try:
+        yield log, mm
+    finally:
+        RC.HwqChooser.choose, Brain.hear = orig_choose, orig_hear
+
+
+def mm_stack_ok(kw: dict) -> bool:
+    """The arm ran the default stack (the blend's 'bar' may be given: a size-less test cortex needs it)."""
+    ir = kw.get("inner_recollection")
+    want = DEFAULT_STACK["inner_recollection"]
+    return (kw.get("recall_choice") == DEFAULT_STACK["recall_choice"]
+            and kw.get("recall_led_gain") == DEFAULT_STACK["recall_led_gain"]
+            and isinstance(ir, dict) and all(ir.get(k) == v for k, v in want.items()))
+
+
+def mm_attach(log: list, qs: list) -> tuple:
+    """(rows with qid, problems): the hear() log zipped with the probe's questions in order (probe_arm hears each once)."""
+    probs = []
+    if len(log) != len(qs):
+        probs.append(f"mmlog: {len(log)} hear() calls for {len(qs)} questions")
+    rows = []
+    for q, e in zip(qs, log):
+        if e["q"] != q["text"].strip():
+            probs.append(f"mmlog: hear order mismatch at {q['qid']}")
+        if e["row"] is not None:
+            rows.append({**e["row"], "qid": q["qid"]})
+        elif q["text"].strip().endswith("?"):
+            probs.append(f"mmlog: no chooser record on question {q['qid']}")
+    return rows, probs
+
+
+def mm_summary(rows: list, mm: MmLog, kw: dict) -> dict:
+    took = {}
+    for r in rows:
+        took[r["took"]] = took.get(r["took"], 0) + 1
+    return {"rows": len(rows), "fired": sum(r["fired"] for r in rows), "took": took,
+            "hlift_rows": sum(r["hlift"] is not None for r in rows), "rng_ok": all(r["rng_ok"] for r in rows),
+            "state_ok": all(r["state_ok"] for r in rows), "replica_bad": sum(not r["replica_ok"] for r in rows),
+            "cue_tap_bad": sum(not r["cue_tap_ok"] for r in rows), "mu2_parity": mm.parity,
+            "stack_ok": mm_stack_ok(kw), "lex_layer": mm.lex_layer, "K": mm.K,
+            "rule": {"score_floor": MM_SCORE_FLOOR, "acc_bar": MM_ACC_BAR, "hlift_bar": MM_HLIFT_BAR, "took": "lived"}}
+
+
+def mm_void(rec: dict, repro_rows) -> list:
+    flags = list(rec.get("mmlog_problems") or [])
+    s = rec.get("mmlog") or {}
+    if not s.get("rows"):
+        flags.append("mmlog: no engagement row")
+    if not s.get("stack_ok"):
+        flags.append("mmlog: the arm did not run the default stack")
+    if not s.get("rng_ok", False):
+        flags.append("mmlog: a side read changed an RNG state")
+    if not s.get("state_ok", False):
+        flags.append("mmlog: a side read changed the conversation state")
+    if s.get("replica_bad"):
+        flags.append(f"mmlog: decide() replica differs from the chooser on {s['replica_bad']} rows")
+    par = s.get("mu2_parity")
+    if par is not None and not par.get("ok"):
+        flags.append(f"mmlog: lived stream != the trunk's statistics {par}")
+    if repro_rows is not None:
+        ch = _flag_changed(rec["rows"], repro_rows)
+        if ch or len(rec["rows"]) != len(repro_rows):
+            flags.append(f"mmlog: replies differ from repro on {len(ch)} rows")
+    return flags
+
+
+def registered_guard_split(split: str, prov: dict):
+    """test2: life_weekly's registered guards before anything is read (dev: no-op): a clean brain/ tree
+    (life.registered_guard) and the frozen update bank (check_weekly_bank); the life bank's freeze is checked by
+    life.use_split inside build_inputs."""
+    if split == "test2":
+        life.registered_guard(split, prov)
+        LW.check_weekly_bank(split)
+
+
 def tree_hash(path: str) -> str:
     h = hashlib.sha256()
     for root, dirs, files in os.walk(path):
@@ -658,16 +1028,32 @@ def run_provenance(cortex) -> dict:
 
 def run_arms(trunk: str, cortex, seed: int, arms, brain_kw: dict | None, split: str = "dev", work: str | None = None,
              expect_r=None, expect_e=None, gate: str | None = None, log=print, tix_layer: int = TIX_LAYER,
-             tix_floor: float = TIX_FLOOR, hwq_lived: str | None = None, hwq_layer: int | None = None) -> dict:
+             tix_floor: float = TIX_FLOOR, hwq_lived: str | None = None, hwq_layer: int | None = None,
+             mmlog_lived: str | None = None) -> dict:
     trunk = os.path.abspath(trunk)
-    inp = build_inputs(seed, split)
+    prov = run_provenance(cortex)
+    registered_guard_split(split, prov)   # test2: life_weekly's registered guards, before anything is read
+    inp = build_inputs(seed, split, guarded=True)
     qs, ctx, cat = inp["qs"], inp["ctx"], inp["cat"]
     work = work or os.path.join(os.path.dirname(trunk), "probes_lwprobe")
     os.makedirs(work, exist_ok=True)
     sha0 = tree_hash(trunk)
     out = {"test": "lw-probe", "seed": seed, "split": split, "trunk": trunk, "brain_kw": brain_kw or {},
            "expect": {"R": expect_r, "E": expect_e}, "gate": gate, "trunk_sha_before": sha0,
-           "provenance": run_provenance(cortex), "arms": {}}
+           "provenance": prov, "arms": {}}
+    if split == "test2":
+        out["registered"] = {"brain_tree_dirty": prov.get("brain_tree_dirty"), "weekly_bank": "frozen (checked)",
+                             "life_bank": "frozen (life.use_split checked)"}
+    mm_lived = None
+    if "mmlog" in arms:
+        from brain.experiments import rbench as RB
+        lp = mmlog_lived or mm_lived_path(trunk)
+        if not os.path.exists(lp):
+            raise ValueError(f"mmlog: the trunk's life transcript {lp} is missing; pass --mmlog-lived")
+        mm_lived, _ = RB.lived_of(lp, seed)
+        out["mmlog"] = {"lived": os.path.abspath(lp), "lived_turns": len(mm_lived), "lex_layer": MM_LEX_LAYER,
+                        "K": MM_K, "rule": "took 'lived' and score >= 0.40 and acc < 0.70 and hlift < 1.5",
+                        "record": "brain/research/2026-12-19-dont-know-design-round.md section 4 Step 0a"}
     if any(has_tix(a) for a in arms):
         out["tix"] = {"layer": tix_layer, "floor": tix_floor, "floor_source": TIX_FLOOR_SOURCE if tix_floor == TIX_FLOOR
                       else "set by the caller (not the fixed TIX_FLOOR)", "score": "eix_s0 u_ex (add_u_ex, cos 0.999)",
@@ -715,6 +1101,11 @@ def run_arms(trunk: str, cortex, seed: int, arms, brain_kw: dict | None, split: 
                 asst = "Assistant: <think></think" if kw.get("fake_think") else "Assistant:"
                 with hwq_recall(lived, hq, hwq_mode(arm), asst, hwq["layer"]) as hlog:
                     p = LW.probe_arm(trunk, cortex, "intact", qs, ctx, sim, seed, kw, work)
+            elif arm == "mmlog":
+                forced = []
+                life_name = os.path.basename(os.path.dirname(trunk))
+                with mm_log(mm_lived, life_name) as (mlog, mm):
+                    p = LW.probe_arm(trunk, cortex, "intact", qs, ctx, sim, seed, kw, work)
             else:
                 forced = []
                 p = LW.probe_arm(trunk, cortex, "intact", qs, ctx, sim, seed, kw, work)
@@ -736,8 +1127,15 @@ def run_arms(trunk: str, cortex, seed: int, arms, brain_kw: dict | None, split: 
         if has_hled(arm):
             rec["hled"] = hled_engagement(p["rows"])
             rec["recall_choice"] = p.get("recall_choice")
+        if arm == "mmlog":
+            rec["recall_choice"] = p.get("recall_choice")
+            rec["mmlog_rows"], rec["mmlog_problems"] = mm_attach(mlog, qs)
+            rec["mmlog"] = mm_summary(rec["mmlog_rows"], mm, kw)
         rec["void"] = void_flags(arm, rec, expect_r, expect_e)
         out["arms"][arm] = rec
+    if "mmlog" in out["arms"]:   # log-only: the replies must be repro's, byte for byte
+        rp = out["arms"].get("repro")
+        out["arms"]["mmlog"]["void"] += mm_void(out["arms"]["mmlog"], rp["rows"] if rp else None)
     out["trunk_sha_after"] = tree_hash(trunk)
     out["trunk_unchanged"] = out["trunk_sha_after"] == sha0
     out["provenance"]["brain_tree_dirty_after"] = life._git_dirty()   # an edit during the run shows here
@@ -758,6 +1156,8 @@ def verdicts(out: dict) -> dict:
         R, E = h["LW_R"], h["LW_E"]
         if rec["void"] or (repro_void and "repro" in arms) or not out.get("trunk_unchanged", True):
             v[arm] = "VOID"
+        elif arm == "mmlog":
+            v[arm] = "log-only"
         elif out.get("gate") == "s42loss":
             v[arm] = verdict_s42loss(R, E) if arm == "bl" else "report-only"
         else:
@@ -810,8 +1210,15 @@ def render_md(out: dict) -> str:
         if he:
             L += ["", f"- {arm} (hippocampus-led speech): took {he['took']}; replies spoken adapters OFF "
                       f"{he['adapters_off']}/{he['logged_rows']} question turns"]
+    for arm, rec in out["arms"].items():
+        s_ = rec.get("mmlog")
+        if s_:
+            L += ["", f"- {arm} (log-only engagement record, {out.get('mmlog', {}).get('rule')}): {s_['rows']} rows, "
+                      f"fired {s_['fired']}, took {s_['took']}, hlift read on {s_['hlift_rows']}; rng_ok {s_['rng_ok']}, "
+                      f"state_ok {s_['state_ok']}, replica_bad {s_['replica_bad']}, mu2 parity {s_['mu2_parity']}"]
     base = out["arms"].get("repro")
     for arm, rec in out["arms"].items():
+        mmq = {x["qid"]: x for x in rec.get("mmlog_rows") or []}
         L += ["", f"## {arm}", ""]
         changed = _flag_changed(rec["rows"], base["rows"]) if base and arm != "repro" else []
         if arm != "repro":
@@ -834,6 +1241,11 @@ def render_md(out: dict) -> str:
             rc = r.get("recall_choice") if has_hled(arm) else None
             if rc:
                 ts += f" [hled {rc.get('took')} ep {rc.get('chosen')} adapters {'on' if rc.get('adapters_on') else 'OFF'}]"
+            x = mmq.get(r["qid"])
+            if x:
+                f3 = lambda v: "-" if v is None else f"{v:.2f}"   # noqa: E731
+                ts += (f" [mm {x['took']} s {f3(x['score'])} cov8 {f3(x['cov8'])} lex2 {f3(x['lex2'])} hlift "
+                       f"{f3(x['hlift'])} m {f3(x['m'])}{' FIRED' if x['fired'] else ''}]")
             L.append(f"- [{tag}{ch}] {r['kind']} {r.get('item')}: {r['you']} => {r['brain']}{ts}")
     return "\n".join(L) + "\n"
 
@@ -844,6 +1256,11 @@ def write_outputs(out: dict, prefix: str):
         json.dump(out, fh, indent=1)
     with open(prefix + ".md", "w") as fh:
         fh.write(render_md(out))
+    mm = (out["arms"].get("mmlog") or {}).get("mmlog_rows")
+    if mm is not None:   # the engagement record: one row per question turn (kind is joined by the evaluator, by qid)
+        with open(prefix + ".mmlog.jsonl", "w") as fh:
+            for r in mm:
+                fh.write(json.dumps({k: r.get(k) for k in MM_ROW_FIELDS}) + "\n")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -855,12 +1272,15 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--expect-r", type=int, default=None)
     ap.add_argument("--expect-e", type=int, default=None)
     ap.add_argument("--gate", default=None, choices=("s42loss",))
-    ap.add_argument("--split", default="dev", choices=("dev",))
+    ap.add_argument("--split", default="dev", choices=("dev", "test2"),
+                    help="test2 runs life_weekly's registered guards first (clean brain/ tree, frozen banks)")
     ap.add_argument("--model", default="1.5b")
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--cuda-precision", choices=("fp16", "fp32"), default="fp16")
     ap.add_argument("--hwq-lived", default=None,
                     help="hwq arms: the trunk's life transcript JSON (default: rbench.trunk_spec of the _lw_<name> dir)")
+    ap.add_argument("--mmlog-lived", default=None,
+                    help="mmlog arm: the trunk's life transcript JSON (default brain/eval/transcripts/c6/<trunk dir>.json)")
     ap.add_argument("--out", required=True)
     return ap
 
@@ -878,7 +1298,7 @@ def main(argv=None, cortex=None):
         from brain.cortex import Cortex, resolve_model
         cortex = Cortex(model_path=resolve_model(a.model), device=a.device, cuda_precision=a.cuda_precision)
     out = run_arms(a.trunk, cortex, a.seed, arms, kw, a.split, None, a.expect_r, a.expect_e, a.gate,
-                   hwq_lived=a.hwq_lived)
+                   hwq_lived=a.hwq_lived, mmlog_lived=a.mmlog_lived)
     write_outputs(out, a.out)
     print(f"wrote {a.out}.json/.md")
     for arm, rec in out["arms"].items():
