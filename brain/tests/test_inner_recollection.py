@@ -24,12 +24,16 @@ import brain.eval.life as life
 import brain.eval.life_weekly as LW
 import brain.experiments.voice_ir_step0 as V
 from brain import clock
-from brain.brain import Brain, LiveCortex, _check_inner_recollection
+from brain.brain import STACK_OFF, Brain, LiveCortex, _check_inner_recollection
 from brain.cortex import Cortex
 from brain.tests.test_brain_key_switch import KW, ROOT, StubCortex, _Pipe
 from brain.tests.test_replay_priority import _plastic_of
 
 REF = "7df899038"   # HEAD before the switch (pinned: the OFF tests stay a comparison with the old code)
+# The life_weekly OFF harness test compares with the commit before the 12-18 default-stack flip: the REF harness predates
+# life_weekly amendment A1 (e3721a96f added the identity_swap row key, an intended scoring change), so the REF pin went
+# stale there (it failed before the flip on that key alone).
+PRE_FLIP = "34a3f0918"
 T0 = 1_800_000_000.0
 DAY = ["My cat is called Pixel.", "I drive a red Volvo.", "What is my cat called?", "My sister's name is Marguerite.",
        "What car do I drive?", "Tell me something you find interesting.", "Who is my sister?"]
@@ -63,12 +67,12 @@ def _ticks():
     clock.set(lambda: T0 + next(t) * 1e-3)
 
 
-def _ref_module(rel: str, name: str):
+def _ref_module(rel: str, name: str, ref: str = REF):
     try:
-        src = subprocess.run(["git", "-C", ROOT, "show", f"{REF}:{rel}"], capture_output=True, text=True,
+        src = subprocess.run(["git", "-C", ROOT, "show", f"{ref}:{rel}"], capture_output=True, text=True,
                              check=True).stdout
     except Exception:
-        pytest.skip(f"{REF} not available")
+        pytest.skip(f"{ref} not available")
     path = os.path.join(ROOT, os.path.dirname(rel), f"_ref_{name}_ir_test.py")
     with open(path, "w") as fh:
         fh.write(src)
@@ -379,11 +383,11 @@ def test_life_weekly_off_matches_head(tmp_path, monkeypatch):
     _fake_sleep(monkeypatch)
     import brain.eval as BE
     saved = sys.modules.get("brain.eval.life")
-    ref_life = _ref_module("brain/eval/life.py", "life")
+    ref_life = _ref_module("brain/eval/life.py", "life", PRE_FLIP)
     sys.modules["brain.eval.life"] = ref_life
     BE.life = ref_life                          # `from brain.eval import life` reads the package attribute first
     try:
-        ref_lw = _ref_module("brain/eval/life_weekly.py", "life_weekly")
+        ref_lw = _ref_module("brain/eval/life_weekly.py", "life_weekly", PRE_FLIP)
     finally:
         sys.modules["brain.eval.life"] = saved
         BE.life = saved
@@ -392,8 +396,8 @@ def test_life_weekly_off_matches_head(tmp_path, monkeypatch):
     out = {}
     for tag, mod in (("ref", ref_lw), ("new", LW)):
         torch.manual_seed(0)
-        r = mod.run(SampleStub(), 43, "dev", str(tmp_path / tag), str(tmp_path / f"o_{tag}"), ("intact",), BKW,
-                    log=lambda *_: None)
+        r = mod.run(SampleStub(), 43, "dev", str(tmp_path / tag), str(tmp_path / f"o_{tag}"), ("intact",),
+                    {**BKW, **STACK_OFF}, log=lambda *_: None)   # the default stack explicitly off (12-18 flip)
         out[tag] = r
     strip = lambda rows: [{k: v for k, v in x.items() if k != "seconds"} for x in rows]   # noqa: E731
     assert [strip(d["rows"]) for d in out["ref"]["lived"]] == [strip(d["rows"]) for d in out["new"]["lived"]]

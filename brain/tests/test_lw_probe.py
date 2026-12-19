@@ -83,7 +83,8 @@ def test_repro_equals_probe_arm_and_trunk_untouched(trunk, tmp_path, monkeypatch
     rep = out["arms"]["repro"]
     assert [r["brain"] for r in rep["rows"]] == [r["brain"] for r in direct["rows"]]
     assert rep["headline"] == LW.headline({"intact": direct}) and rep["void"] == []
-    assert "inner_recollection" not in out["arms"]["orc"]["brain_kw"]       # (the stub has no B* bar: blend arms are GPU-only)
+    assert out["arms"]["orc"]["brain_kw"]["inner_recollection"] is None     # (the stub has no B* bar: blend arms are GPU-only)
+    assert {"host", "code_commit", "brain_tree_dirty", "brain_tree_dirty_after"} <= set(out["provenance"])
     assert out["arms"]["orc"]["forced_calls"] >= 1
     assert out["arms"]["repro"]["forced_calls"] == 0 and out["arms"]["repro"]["engagement"]["R_rows"] == 15
     P.write_outputs(out, str(tmp_path / "o" / "p"))
@@ -100,10 +101,12 @@ def test_repro_mismatch_is_void(trunk, tmp_path, monkeypatch):
 
 def test_arm_brain_kw():
     kw = {"replay_priority": "loss"}
-    assert P.arm_brain_kw("repro", 42, kw) == {"sleep_seed": 42, "replay_priority": "loss"}
-    assert P.arm_brain_kw("orc", 42, None) == {"sleep_seed": 42}
+    off = P.PRE_FLIP_ABSENT   # since the 12-18 default-stack flip: a stack part the arm does not set is passed as None
+    assert P.arm_brain_kw("repro", 42, kw) == {**off, "sleep_seed": 42, "replay_priority": "loss"}
+    assert P.arm_brain_kw("orc", 42, None) == {**off, "sleep_seed": 42}
     for arm in ("bl", "orc_bl"):
-        assert P.arm_brain_kw(arm, 7, kw) == {"sleep_seed": 7, "replay_priority": "loss", "inner_recollection": P.BLEND}
+        assert P.arm_brain_kw(arm, 7, kw) == {**off, "sleep_seed": 7, "replay_priority": "loss",
+                                              "inner_recollection": P.BLEND}
     assert P.arm_brain_kw("repro", 7, {"sleep_seed": 1})["sleep_seed"] == 1
 
 

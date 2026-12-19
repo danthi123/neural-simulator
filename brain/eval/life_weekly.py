@@ -26,6 +26,9 @@ empty_cache) before the next is built. LW "intact" is the frozen probe, not the 
 
 Arms (critique 2): intact; hippocampus-off (no recall/store); adapters-off (the slept adapters off, the hippocampus ON:
 NOT a memory-off arm, it only drops consolidation); both-off (--both-off: the true null, once per model/HEAD change).
+Default stack (brain.brain.DEFAULT_STACK, on at 1.5B since 2026-12-18): a run without --brain-kw lives and probes WITH it
+(res["default_stack"] records it); --stack-off gives the pre-flip OFF brain; the both-off null always runs with the stack
+explicitly off (life.arm_kw), the other arms are lesions of the brain as configured.
 
 Scores (host test harness = teacher/world, not brain code):
 - headline LW-R = strict-correct told-fact answers (life.mark_item = strict_scorer.correct_answer) over the R rows:
@@ -73,7 +76,7 @@ import numpy as np
 import torch
 
 from brain import clock
-from brain.brain import Brain
+from brain.brain import Brain, stack_off, stack_record
 from brain.eval import life
 from brain.eval import life_weekly_bank as WB
 from brain.eval.life_leak import is_leak, permanent_replies
@@ -474,7 +477,7 @@ def probe_arm(trunk: str, cortex, arm: str, qs: list, ctx: dict, sim, seed: int,
     shutil.copytree(trunk, cp)
     t0 = time.time()
     sim.to(life.day_start(3))
-    b = Brain(cp, cortex=cortex, lock=True, **{**brain_kw, "sleep_on_restart": False})
+    b = Brain(cp, cortex=cortex, lock=True, **life.arm_kw(arm, brain_kw))   # both-off: the default stack explicitly off
     try:
         assert not b.pending(), "the trunk has an unslept day: a probe copy must start from a slept home"
         b.set_lesions(hippocampus_off=h_off, consolidated_off=c_off)
@@ -575,6 +578,9 @@ def run(cortex, seed: int, split: str = "dev", homes: str = "brain_data/_lw", ou
                      "process order (--arms unchanged)",
                      "LW 'intact' is the frozen probe (Hippocampus.FREEZE_USE, fresh state per question), the gated "
                      "path weekly.py's --frozen-probe arm takes; it is not the old weekly's intact arm"]}
+    ds = stack_record(brain_kw, getattr(cortex, "model_name", None))
+    if ds is not None and ds["on"]:   # recorded only when the default stack is on (an OFF run's JSON is unchanged)
+        res["default_stack"] = ds
     sim = life.SimClock()
     clock.set(sim.now)
     try:
@@ -833,6 +839,9 @@ def build_parser() -> argparse.ArgumentParser:
                     help="probe question order: the per-seed order, or reversed (the order-swap smoke, critique 3)")
     ap.add_argument("--brain-kw", default=None, help="JSON dict of extra Brain(...) arguments (a flag-on arm), e.g. "
                                                      "'{\"replay_priority\": \"loss\"}'")
+    ap.add_argument("--stack-off", action="store_true",
+                    help="the default recall/speech stack (brain.brain.DEFAULT_STACK, on at 1.5B since 12-18) explicitly "
+                         "OFF (parts --brain-kw does not set): the pre-flip brain, for the OFF lives of a compare")
     return ap
 
 
@@ -848,6 +857,8 @@ def parse_args(argv=None):
     a.brain_kw_dict = json.loads(a.brain_kw) if a.brain_kw else {}
     if not isinstance(a.brain_kw_dict, dict):
         build_parser().error("--brain-kw must be a JSON object")
+    if a.stack_off:
+        a.brain_kw_dict = stack_off(a.brain_kw_dict)
     a.out = a.out or f"brain/eval/transcripts/{datetime.date.today()}-lw-s{a.seed}"
     a.homes = a.homes or f"brain_data/_lw_s{a.seed}"
     return a
