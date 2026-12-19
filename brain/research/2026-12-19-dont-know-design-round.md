@@ -185,3 +185,6 @@ After a GO on dev and test2, land it through land-result: a skeptic, then full l
   - The element-mismatch trigger is very precise (0 told fires) but reaches only about half the fabrications: 45 of the 89 never+dup rows hled fabricated in its fetched pool.
   - It cannot separate "how are you feeling" from never-told questions.
   - Lever count on #291 under the new default: 1. The named next method is the abstain-half read, and D2b failed it here.
+- **Repro mismatch check:** 1 row per life (s43 ss1: "Your goldfish is called Goldie." → "My goldfish…"; t2 s102 ss1: "Methuselah." → "You chose Methuselah."). Scores are identical.
+  - Over 24 trunks, 718/720 rows reproduce. This reads as GPU nondeterminism at near-tied tokens, not a code change: the no-kwargs default smoke reproduced s42 30/30.
+  - Instrument limit noted: about 0.3% row flips.
