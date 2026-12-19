@@ -255,17 +255,53 @@ def test_open_floor():
 
 # ---------------------------------------------------------------- gate, read, compare
 def test_gate_relative_rule():
+    # A4: intact vs both-off
     assert LW.gate_seed(7, 1)["pass"]
     assert LW.gate_seed(3, 0)["pass"]
-    g = LW.gate_seed(5, 2)
+    g = LW.gate_seed(5, 2)                      # margin 3 ok, ratio 5 < 6 fails
     assert not g["pass"] and not g["ratio_ok"] and g["margin_ok"]
-    g = LW.gate_seed(2, 0)
-    assert not g["pass"] and g["ratio_ok"] and not g["margin_ok"]
-    assert LW.gate_seed(None, 1) is None and LW.gate_seed(5, None) is None
+    g = LW.gate_seed(2, 0)                      # ratio ok (2 >= 3*1 is False!) -> both fail
+    assert not g["pass"] and not g["margin_ok"]
+    g = LW.gate_seed(3, 1)                      # ratio 3 >= 3, margin 2 < 3
+    assert g["ratio_ok"] and not g["margin_ok"] and not g["pass"]
+    assert LW.gate_seed(None, 1) is None
+    u = LW.gate_seed(5, None)                   # both-off missing -> undefined, never a pass
+    assert u["undefined"] and u["pass"] is None
     six = [LW.gate_seed(8, 1)] * 5 + [LW.gate_seed(4, 2)]
     assert LW.gate_week(six)["holds"] is True
     assert LW.gate_week([LW.gate_seed(8, 1)] * 4 + [LW.gate_seed(4, 2)] * 2)["holds"] is False
     assert LW.gate_week([LW.gate_seed(8, 1)] * 2)["holds"] is None
+    w = LW.gate_week([LW.gate_seed(8, 1)] * 5 + [u])
+    assert w["holds"] is None and w["undefined"] == 1 and w["passed"] == 5
+    # the legacy adapters-off computation, report-only
+    assert LW.gate_legacy_seed(7, 1)["pass"] and not LW.gate_legacy_seed(5, 2)["pass"]
+    assert LW.gate_legacy_seed(5, None) is None
+
+
+def test_headline_gate_and_old_json():
+    arms = {"intact": {"summary": _summ(9, 4)}, "adapters-off": {"summary": _summ(8, 0)},
+            "both-off": {"summary": _summ(1, 0)}, "hippocampus-off": {"summary": _summ(3, 4)}}
+    h = LW.headline(arms)
+    assert h["both_off_R"] == 1 and h["gate"]["pass"] and not h["gate_legacy"]["pass"]
+    del arms["both-off"]
+    h = LW.headline(arms)
+    assert h["gate"]["pass"] is None and h["gate"]["undefined"]
+    # an old JSON: stored headline has the adapters-off gate and no both_off_R -> undefined, legacy kept
+    old = {"seed": 42, "split": "dev", "arms": arms, "headline": {
+        "LW_R": 9, "LW_R_n": 15, "LW_E": 4, "LW_E_max": 22, "sub": None, "H_gain": 6, "adapters_off_R": 1,
+        "open_floor_ok": True, "gate": {"intact_R": 9, "adapters_off_R": 1, "pass": True}}}
+    ho = LW.headline_of(old)
+    assert ho["gate"]["undefined"] and ho["gate"]["pass"] is None and ho["gate_legacy"]["pass"] is True
+
+
+def test_default_arm_list_has_both_off():
+    assert "both-off" in LW.DEFAULT_ARMS
+    a = LW.parse_args(["--seed", "42"])
+    assert "both-off" in a.arm_list and not a.both_off_skipped
+    a = LW.parse_args(["--seed", "42", "--no-both-off"])
+    assert "both-off" not in a.arm_list and a.both_off_skipped
+    with pytest.raises(SystemExit):
+        LW.parse_args(["--seed", "42", "--both-off", "--no-both-off"])
 
 
 def _summ(R, E, short=0):
@@ -277,9 +313,11 @@ def _summ(R, E, short=0):
     return s
 
 
-def _res(seed, R, aoff, E=4, hoff=None, short=0, split="dev"):
+def _res(seed, R, aoff, E=4, hoff=None, short=0, split="dev", boff=None):
+    boff = aoff if boff is None else boff
     arms = {"intact": {"summary": _summ(R, E, short)}, "adapters-off": {"summary": _summ(aoff, 0)},
-            "hippocampus-off": {"summary": _summ(R if hoff is None else hoff, E)}}
+            "hippocampus-off": {"summary": _summ(R if hoff is None else hoff, E)},
+            "both-off": {"summary": _summ(boff, 0)}}
     return {"seed": seed, "split": split, "arms": arms, "headline": LW.headline(arms), "nights": [{"seconds": 260}],
             "bank_sha256": {"bank": "x"}, "provenance": {"code_commit": "abc"}}
 
@@ -414,7 +452,7 @@ def test_run_lifecycle_freeze_order_fresh_state(tmp_path, monkeypatch):
         return real_hear(self, text)
     monkeypatch.setattr(Brain, "hear", spy)
     out = str(tmp_path / "o" / "lw_s42")
-    res = LW.run(StubCortex(), 42, "dev", str(tmp_path / "h"), out, LW.DEFAULT_ARMS + ("both-off",), BKW,
+    res = LW.run(StubCortex(), 42, "dev", str(tmp_path / "h"), out, LW.DEFAULT_ARMS, BKW,
                  log=lambda *_: None)
     assert nights and len(res["nights"]) == 2 and all("seconds" in n for n in res["nights"])
     lived = [s for s in seen if s["home"] == "trunk"]

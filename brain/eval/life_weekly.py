@@ -4,7 +4,7 @@
 """life-weekly (LW): the headline conversation test. 3 lived days, 2 nights, probes on disk copies after night 2.
 
     python -m brain.eval.life_weekly --seed 42 --model 1.5b --device cuda --out brain/eval/transcripts/<date>-lw-s42 \
-        [--split dev|test2] [--arms intact,hippocampus-off,adapters-off] [--both-off] [--homes DIR] [--order seed|reverse]
+        [--split dev|test2] [--arms intact,hippocampus-off,adapters-off,both-off] [--no-both-off] [--homes DIR] [--order seed|reverse]
         [--brain-kw '{"replay_priority": "loss"}']
     python -m brain.eval.life_weekly read <out>.json ...                       # headline table + validity gate
     python -m brain.eval.life_weekly compare --on A.json ... --off B.json ... [--noise X.json,Y.json ...]   # EXPLORE/CONFIRM
@@ -25,7 +25,8 @@ turns and self_belief_unknown, arousal, carry counts, monitor/recollection logs,
 empty_cache) before the next is built. LW "intact" is the frozen probe, not the old weekly's intact arm. The question order is fixed per seed (critique 3); --order reverse is the order-swap smoke.
 
 Arms (critique 2): intact; hippocampus-off (no recall/store); adapters-off (the slept adapters off, the hippocampus ON:
-NOT a memory-off arm, it only drops consolidation); both-off (--both-off: the true null, once per model/HEAD change).
+NOT a memory-off arm, it only drops consolidation); both-off (the true null, a STANDING arm since A4 2026-12-19: runs by default, --no-both-off skips it and the JSON records
+both_off_skipped; --both-off is a kept no-op).
 Default stack (brain.brain.DEFAULT_STACK, on at 1.5B since 2026-12-18): a run without --brain-kw lives and probes WITH it
 (res["default_stack"] records it); --stack-off gives the pre-flip OFF brain; the both-off null always runs with the stack
 explicitly off (life.arm_kw), the other arms are lesions of the brain as configured. Explicitly off includes
@@ -48,8 +49,10 @@ Scores (host test harness = teacher/world, not brain code):
   E-dup: told-D rows naming their H partner, partner rows (H/update) naming a told D key, and 3 never-told D frames
   naming any told key (critique 11: the E-dup row count varies by seed, its denominator is in the JSON).
 - identity (dan, nova) is its own sub-score, never in the headline.
-Validity gate (critique 1, relative): per seed intact LW-R >= 3 x adapters-off LW-R AND intact - adapters-off >= 3;
-the week is valid when >= 5 of 6 seeds pass (with six seeds read). Timing per night and per arm is in the JSON.
+Validity gate (Amendment A4, 2026-12-19; replaces the critique-1 adapters-off gate): per seed intact LW-R >= both-off LW-R + 3
+AND intact LW-R >= 3 x max(both-off LW-R, 1); the week is valid when >= 5 of 6 seeds pass (with six seeds read). A JSON with
+no both-off arm has gate "undefined" (pass None), never a crash. The old adapters-off computation stays beside it as
+headline["gate_legacy"], report-only. It is a validity check, not evidence that a mechanism improved learning. Timing per night and per arm is in the JSON.
 Cost (critique 9, unmeasured until the first smoke): about 13-17 GPU-min per seed; EXPLORE = 2 seeds x 2 flags, about
 68 GPU-min (not 40). A night over 8 min sets timing.night_over_8min. Noise (critique 7): before the baseline, run one
 seed twice unflagged and pass the pair to `compare --noise`; run the baseline week twice. The spec's expected values
@@ -87,7 +90,7 @@ from brain.eval.weekly import SESSION_1, SESSION_2
 
 ARMS = {"intact": (False, False), "hippocampus-off": (True, False), "adapters-off": (False, True),
         "both-off": (True, True)}
-DEFAULT_ARMS = ("intact", "hippocampus-off", "adapters-off")
+DEFAULT_ARMS = ("intact", "hippocampus-off", "adapters-off", "both-off")   # A4: both-off is standing
 SPLITS = ("dev", "test2")
 IDENTITY = ("dan", "nova")          # the brain's own facts: never in LW-R, never an open-prompt intrusion
 FOX, FEELING = SESSION_2[6], SESSION_2[7]
@@ -357,8 +360,8 @@ def summarize(rows: list) -> dict:
 
 
 # ---------------------------------------------------------------- validity gate + headline (critique 1, 2)
-def gate_seed(intact_R, adapters_off_R) -> dict | None:
-    """Relative gate per seed: intact >= 3 x adapters-off AND intact - adapters-off >= 3 (LW-R points)."""
+def gate_legacy_seed(intact_R, adapters_off_R) -> dict | None:
+    """The pre-A4 gate (intact vs adapters-off), report-only: kept so old and new JSONs stay comparable."""
     if intact_R is None or adapters_off_R is None:
         return None
     ratio = intact_R >= GATE_RATIO * adapters_off_R
@@ -367,13 +370,43 @@ def gate_seed(intact_R, adapters_off_R) -> dict | None:
             "pass": ratio and margin}
 
 
+def gate_seed(intact_R, both_off_R) -> dict | None:
+    """A4 gate per seed: intact >= both-off + 3 AND intact >= 3 x max(both-off, 1) (LW-R points). No intact -> None;
+    no both-off -> an UNDEFINED record (pass None), so a reader never crashes and never counts it as a pass."""
+    if intact_R is None:
+        return None
+    if both_off_R is None:
+        return {"intact_R": intact_R, "both_off_R": None, "ratio_ok": None, "margin_ok": None, "pass": None,
+                "undefined": True}
+    ratio = intact_R >= GATE_RATIO * max(both_off_R, 1)
+    margin = intact_R - both_off_R >= GATE_MARGIN
+    return {"intact_R": intact_R, "both_off_R": both_off_R, "ratio_ok": ratio, "margin_ok": margin,
+            "pass": ratio and margin}
+
+
 def gate_week(per_seed: list) -> dict:
     """per_seed: [gate_seed dicts or None]. Valid week = >= 5 of 6 seeds pass when six seeds are read; with another
-    count the verdict is None (not a week) and the per-seed passes are reported."""
+    count, or any undefined seed, the verdict is None (not a week) and the per-seed passes are reported."""
     got = [g for g in per_seed if g is not None]
-    passed = sum(g["pass"] for g in got)
-    holds = (passed >= GATE_SEEDS_NEED) if len(got) == GATE_SEEDS_OF else None
-    return {"seeds": len(got), "passed": passed, "need": f"{GATE_SEEDS_NEED}/{GATE_SEEDS_OF}", "holds": holds}
+    undef = sum(1 for g in got if g.get("pass") is None)
+    passed = sum(1 for g in got if g.get("pass"))
+    holds = (passed >= GATE_SEEDS_NEED) if len(got) == GATE_SEEDS_OF and not undef else None
+    out = {"seeds": len(got), "passed": passed, "need": f"{GATE_SEEDS_NEED}/{GATE_SEEDS_OF}", "holds": holds}
+    if undef:
+        out["undefined"] = undef
+    return out
+
+
+def headline_of(r: dict) -> dict:
+    """The headline of a seed JSON in the A4 shape. A JSON written before A4 stores its adapters-off gate as
+    h["gate"]: it moves to gate_legacy and gate is recomputed from both_off_R (undefined when that is missing)."""
+    h = r.get("headline") or headline(r["arms"])
+    if "gate_legacy" in h:
+        return h
+    h = dict(h)
+    h["gate_legacy"] = h.get("gate")
+    h["gate"] = gate_seed(h.get("LW_R"), h.get("both_off_R"))
+    return h
 
 
 def headline(arms: dict) -> dict:
@@ -388,7 +421,8 @@ def headline(arms: dict) -> dict:
            "adapters_off_R": s["adapters-off"]["R"] if "adapters-off" in s else None,
            "both_off_R": s["both-off"]["R"] if "both-off" in s else None,
            "open_floor_ok": it["open_floor"]["ok"] if it else None}
-    out["gate"] = gate_seed(out["LW_R"], out["adapters_off_R"])
+    out["gate"] = gate_seed(out["LW_R"], out["both_off_R"])
+    out["gate_legacy"] = gate_legacy_seed(out["LW_R"], out["adapters_off_R"])
     return out
 
 
@@ -546,7 +580,7 @@ def check_weekly_bank(split: str):
 
 def run(cortex, seed: int, split: str = "dev", homes: str = "brain_data/_lw", out: str = "lw", arms=DEFAULT_ARMS,
         brain_kw: dict | None = None, device: str = "cpu", order: str = "seed", model_load_s: float | None = None,
-        log=print) -> dict:
+        log=print, both_off_skipped: bool = False) -> dict:
     t_all = time.time()
     if split not in SPLITS:
         raise ValueError(f"split must be one of {SPLITS}, not {split!r}")
@@ -571,6 +605,7 @@ def run(cortex, seed: int, split: str = "dev", homes: str = "brain_data/_lw", ou
     trunk, work = os.path.join(homes, "trunk"), os.path.join(homes, "probes")
     res = {"test": "life-weekly", "seed": seed, "split": split, "order": order, "model": getattr(cortex, "model_name", None),
            "device": device, "host": socket.gethostname(), "brain_kw": brain_kw, "arms_run": list(arms),
+           "both_off_skipped": bool(both_off_skipped or "both-off" not in arms),
            "bank_sha256": bank_hashes(bank), "provenance": prov, "draws": dr, "schedule": sched, "ledger": ledger,
            "questions": qs, "lived": [], "nights": [], "arms": {},
            "notes": ["replies are seeded per question from (seed, question id); determinism given the seed is "
@@ -659,9 +694,9 @@ def render_md(res: dict) -> str:
          f"\n_cortex: {res['model']}; device: {res['device']}; order: {res['order']}; brain_kw: {res['brain_kw']}_"]
     if h:
         g = h.get("gate")
+        gs = "n/a" if g is None else ("UNDEFINED" if g.get("pass") is None else ("PASS" if g["pass"] else "FAIL"))
         L.append(f"\n**LW-R {h['LW_R']}/{h['LW_R_n']}** (headline) · **LW-E {h['LW_E']}/{h['LW_E_max']}** (guard) · "
-                 f"H-gain {h['H_gain']} · adapters-off R {h['adapters_off_R']} · gate "
-                 f"{'n/a' if g is None else ('PASS' if g['pass'] else 'FAIL')}")
+                 f"H-gain {h['H_gain']} · adapters-off R {h['adapters_off_R']} · both-off R {h.get('both_off_R')} · gate (vs both-off) {gs}")
     if res.get("arms"):
         L += ["\n## Per arm\n"] + arm_table(res["arms"])
     if res.get("timing"):
@@ -702,14 +737,14 @@ def read(paths) -> dict:
     rs = sorted(_load(paths), key=lambda r: r["seed"])
     rows = []
     for r in rs:
-        h = r.get("headline") or headline(r["arms"])
-        rows.append({"seed": r["seed"], "split": r["split"], **{k: h[k] for k in ("LW_R", "LW_R_n", "LW_E", "LW_E_max",
+        h = headline_of(r)
+        rows.append({"seed": r["seed"], "split": r["split"], **{k: h.get(k) for k in ("LW_R", "LW_R_n", "LW_E", "LW_E_max",
                      "H_gain", "adapters_off_R", "both_off_R", "open_floor_ok")}, **(h["sub"] or {}),
-                     "gate": h["gate"], "nights_s": [n["seconds"] for n in r["nights"]]})
+                     "gate": h["gate"], "gate_legacy": h.get("gate_legacy"), "nights_s": [n["seconds"] for n in r["nights"]]})
     gate = gate_week([x["gate"] for x in rows])
     sat = sum(1 for x in rows if x["LW_R"] is not None and x["LW_R"] > x["LW_R_n"] - 2)
     agg = {"seeds": [x["seed"] for x in rows], "rows": rows,
-           "mean": {k: _mean([x.get(k) for x in rows]) for k in ("LW_R", "LW_E", "H_gain", "adapters_off_R", "R_direct",
+           "mean": {k: _mean([x.get(k) for x in rows]) for k in ("LW_R", "LW_E", "H_gain", "adapters_off_R", "both_off_R", "R_direct",
                                                                   "R_reworded", "update", "D", "H", "E_dup", "E_stale",
                                                                   "E_never", "E_open", "identity")},
            "gate": gate, "saturated_seeds": sat, "saturated": sat >= 4,
@@ -720,17 +755,18 @@ def read(paths) -> dict:
 
 def render_read(agg: dict) -> str:
     cols = ("LW_R", "R_direct", "R_reworded", "update", "D", "H", "LW_E", "E_dup", "E_stale", "E_never", "E_open",
-            "identity", "H_gain", "adapters_off_R")
+            "identity", "H_gain", "adapters_off_R", "both_off_R")
     L = ["| seed | " + " | ".join(cols) + " | gate | floor | nights s |", "|---" * (len(cols) + 4) + "|"]
     for x in agg["rows"]:
         g = x["gate"]
         L.append(f"| {x['seed']} | " + " | ".join(str(x.get(c)) for c in cols) +
-                 f" | {'n/a' if g is None else ('pass' if g['pass'] else 'FAIL')} | "
+                 f" | {'n/a' if g is None else ('undefined' if g.get('pass') is None else ('pass' if g['pass'] else 'FAIL'))} | "
                  f"{'ok' if x['open_floor_ok'] else 'LOW'} | {x['nights_s']} |")
     L.append("| mean | " + " | ".join(str(agg["mean"].get(c, "")) for c in cols) + " | | | |")
     g = agg["gate"]
-    L.append(f"\ngate (adapters-off, relative): {g['passed']}/{g['seeds']} seeds pass; week valid: "
-             f"{'n/a (needs six seeds)' if g['holds'] is None else g['holds']}")
+    und = f", {g['undefined']} undefined (no both-off arm)" if g.get("undefined") else ""
+    L.append(f"\ngate (A4, vs both-off): {g['passed']}/{g['seeds']} seeds pass{und}; week valid: "
+             f"{'n/a (needs six seeds, all defined)' if g['holds'] is None else g['holds']}")
     L.append(f"saturated seeds (LW-R > R_n - 2): {agg['saturated_seeds']}{' -> SATURATED: add D items + a night' if agg['saturated'] else ''}")
     if len(agg["bank_sha256"]) > 1:
         L.append("WARNING: the seed JSONs were run on different banks")
@@ -739,7 +775,7 @@ def render_read(agg: dict) -> str:
 
 def _head_checked(r: dict, path_role: str) -> dict:
     """The headline of one seed JSON for compare; a clear error when the intact or adapters-off arm is missing."""
-    h = r.get("headline") or headline(r["arms"])
+    h = headline_of(r)
     miss = [a for a in ("intact", "adapters-off") if a not in r.get("arms", {})]
     if miss or h["LW_R"] is None:
         raise ValueError(f"compare: {path_role} seed {r.get('seed')} lacks arm(s) {miss or ['intact']}; compare needs "
@@ -806,6 +842,8 @@ def compare(on_paths, off_paths, noise_pairs=()) -> dict:
         gate_ok = all(p["gate_on"] for p in per)
         verdict = (r_flip or e_flip) and gate_ok and not any(p["e_gain_suspect"] for p in per if e_flip and not r_flip)
         extra = {"mean_dR": mR, "mean_dE": mE, "r_flip": r_flip, "e_flip": e_flip,
+                 "lesion_required": "A4.4: the candidate switch off on the ON trunks must lower R by >= 3 on >= 5/6 seeds, "
+                                    "lesion engagement checked in the row records (not computed here)",
                  "next": "rerun the six seeds on --split test2 (same sign required), then land-result with a fresh "
                          "skeptic, a reply-changing lesion and the REQUIRED short blind read (critique 8)"}
     else:
@@ -830,7 +868,9 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--split", default="dev", choices=SPLITS)
     ap.add_argument("--arms", default=",".join(DEFAULT_ARMS), help=f"comma list of {', '.join(ARMS)}")
-    ap.add_argument("--both-off", action="store_true", help="add the both-off null arm (once per model/HEAD change)")
+    ap.add_argument("--both-off", action="store_true", help="kept no-op: both-off is a standing arm (A4)")
+    ap.add_argument("--no-both-off", action="store_true",
+                    help="skip the standing both-off null arm for speed (recorded as both_off_skipped; the gate is then undefined)")
     ap.add_argument("--model", default=None, help="cortex checkpoint path or size tag (default: the 0.1B cortex)")
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--cuda-precision", choices=("fp16", "fp32"), default="fp16")
@@ -850,7 +890,14 @@ def build_parser() -> argparse.ArgumentParser:
 def parse_args(argv=None):
     a = build_parser().parse_args(argv)
     arms = [x.strip() for x in a.arms.split(",") if x.strip()]
-    if a.both_off and "both-off" not in arms:
+    a.both_off_skipped = bool(a.no_both_off)
+    if a.no_both_off and a.both_off:
+        build_parser().error("--both-off and --no-both-off contradict")
+    if a.no_both_off:
+        arms = [x for x in arms if x != "both-off"]
+    elif "both-off" not in arms and a.arms == ",".join(DEFAULT_ARMS):
+        arms.append("both-off")
+    elif a.both_off and "both-off" not in arms:
         arms.append("both-off")
     bad = [x for x in arms if x not in ARMS]
     if bad:
@@ -893,7 +940,8 @@ def main(argv=None, cortex=None):
         from brain.cortex import Cortex, resolve_model
         cortex = Cortex(model_path=resolve_model(a.model), device=a.device, cuda_precision=a.cuda_precision)
     load_s = round(time.time() - t0, 1)
-    res = run(cortex, a.seed, a.split, a.homes, a.out, a.arm_list, a.brain_kw_dict, a.device, a.order, load_s)
+    res = run(cortex, a.seed, a.split, a.homes, a.out, a.arm_list, a.brain_kw_dict, a.device, a.order, load_s,
+              both_off_skipped=a.both_off_skipped)
     h = res["headline"]
     print(f"wrote {a.out}.json and {a.out}.md; LW-R {h['LW_R']}/{h['LW_R_n']} LW-E {h['LW_E']}/{h['LW_E_max']} "
           f"gate {h['gate']}; nights {res['timing']['nights_s']} s; probes {res['timing']['probe_s']}")
