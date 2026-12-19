@@ -20,9 +20,10 @@
   - Caveats: about 70% of the gain is updates; terse bare-name answers; never-told invention unchanged (E_never about 3); other model sizes resolve OFF.
     Gate amendment A4 DONE (12-19, 76b486e23): validity = intact vs both-off (a standing arm); attribution arms are report-only; flips need the reply-level lesion. Use an explicit `{"recall_choice": null, "recall_led_gain": null, "inner_recollection": false}` for OFF arms.
   - NEW life_weekly baseline = the ON lives in `brain/eval/transcripts/c6/`. Old nulls stay valid as OFF (re-run identical).
-- **NOW (2-day cap from 12-19 noon): 'says it does not know' (#291).** Never+dup fabrication is the largest remaining E (E_never 2.92, E_dup 2.38 per life).
-  Step 0a STOP; rule search FAIL; research round `2026-12-19-dont-know-research-round.md`: Rank 1 = owner read o(q)<=-0.25 (demand) x supply-negative.
-  Held-out test3 bank written before any read (`brain/eval/dk_test3_bank.py`, sha frozen). NEXT (GPU, after gaming): K1 o-read about 2 min + birth drafts, then a log-only test3 probe.
+- **#291 'says it does not know': PARKED 12-19** (3 levers stopped: mm trigger, feature-rule search, owner read K1 AUROC 0.75). Missing prerequisite: a question-level
+  'only the user could have told me' read. The test3 bank stays frozen and unread. Records: `2026-12-19-dont-know-{design-round,rule-search,research-round}.md`.
+- **NOW (12-19 pm, 2-day cap): corrected facts.** On 72 dev update rows, hwq chose the new telling but the reply stayed stale 13 times, and hwq abstained (stale) 9 times.
+  LIVE: supersession-gated slept gain (Brain(recall_sup_gain), 0.2 when rule D's winner is the newest of >= 2 near-tied lived episodes). Step 0 = probe arms sup / sup_sham on 12 trunks.
 - **PARKED:** blurting (23 levers; `2026-12-16-blurting-stocktake.md`).
   - Owner question barred: may sleep replay the brain's own Q/A turns (q_own)? CRM self-report: pre-read STOP 12-16; next method M-B.
 - **INFRA (owner 12-17):**
