@@ -29,6 +29,7 @@ from brain.tests.test_brain_key_switch import KW, ROOT
 from brain.tests.test_inner_recollection import SampleStub
 
 PRE_FLIP = "34a3f0918"
+SUP_KEYS = ("n_near_lived", "superseded")   # brain/recall_choice.py supersession (record only, 12-19)
 T0 = 1_800_000_000.0
 DAY1 = ["My cat is called Pixel.", "I drive a red Volvo.", "What is my cat called?", "My sister's name is Marguerite.",
         "What car do I drive?", "Tell me something you find interesting.", "Who is my sister?", "What's your name?"]
@@ -108,6 +109,9 @@ def _live(mod, rcmod, home, cortex_cls, monkeypatch, **kw):
         monkeypatch.setattr(brain_pkg, "recall_choice", RC)
         monkeypatch.setitem(sys.modules, "brain.recall_choice", RC)
     out = [(r, {k: v for k, v in i.items() if k != "recall_choice_ms"}) for r, i in out]
+    if mod is bb:   # 12-19: today's hwq_led record adds the supersession read-out (n_near_lived, superseded); no mechanics
+        out = [(r, {**i, "recall_choice": {k: v for k, v in i["recall_choice"].items() if k not in SUP_KEYS}}
+                if i.get("recall_choice") else i) for r, i in out]
     return out, eps, _tree(home), st, rng
 
 

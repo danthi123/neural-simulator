@@ -535,7 +535,7 @@ class Brain:
                  expression_mode: str | None = None, expression_shuf_from=None,
                  sleep_basin_homeostasis: str | None = None, expression_window: str = "turn",
                  slept_gate: str | None = None, supersede=None, inner_recollection=DEFAULT,
-                 recall_choice=DEFAULT, recall_led_gain=DEFAULT):
+                 recall_choice=DEFAULT, recall_led_gain=DEFAULT, recall_sup_gain: float | None = None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -877,7 +877,8 @@ class Brain:
         the choice runs over ALL episodes (permanent included); a permanent winner is recalled with the slept adapters on,
         a lived winner is recalled and THAT reply (with the blend: its draft too) is spoken with the slept adapters off
         (consolidated_on False inside _say only), an abstention runs the shipped recall; the record adds took
-        (permanent / lived / abstain) and adapters_on.
+        (permanent / lived / abstain) and adapters_on, plus n_near_lived and superseded (recall_choice.supersession;
+        read by recall_sup_gain, see there).
         THE DEFAULT STACK (flipped 2026-12-18, CONFIRM 4 PASS, brain/research/2026-12-18-hledg-confirm4-prereg.md):
         recall_choice, recall_led_gain and inner_recollection default to DEFAULT (the sentinel), which resolves here
         (resolve_default_stack) to DEFAULT_STACK = recall_choice 'hwq_led', recall_led_gain 0.5 and the B*-gated blend
@@ -936,6 +937,17 @@ class Brain:
             if not 0.0 < float(recall_led_gain) < 1.0:
                 raise ValueError("recall_led_gain must be in (0, 1)")
         self.recall_led_gain = recall_led_gain
+        # recall_sup_gain (switch, default None = byte-identical; EXPLORE 2026-12-19): the supersession signal. When rule
+        # D's near-tie set holds >= 2 LIVED episodes and the lived winner is the newest of them (HwqChooser.last
+        # superseded, brain/recall_choice.py supersession), the brain trusts the new telling over the consolidated
+        # (older) prior: that reply (with the blend: its pass 2 too) is spoken at expression gain recall_sup_gain
+        # instead of recall_led_gain. Every other turn is as before. Needs recall_choice='hwq_led' and recall_led_gain.
+        if recall_sup_gain is not None:
+            if recall_choice != "hwq_led" or recall_led_gain is None:
+                raise ValueError("recall_sup_gain needs recall_choice='hwq_led' and recall_led_gain")
+            if not 0.0 < float(recall_sup_gain) < 1.0:
+                raise ValueError("recall_sup_gain must be in (0, 1)")
+        self.recall_sup_gain = recall_sup_gain
         self._rc = None   # the HwqChooser (switch on only), built with the hippocampus below
         self.inner_recollection = _check_inner_recollection(inner_recollection)
         self._ir_arg = inner_recollection   # None = what the home stored; False = off even if stored
@@ -1475,7 +1487,13 @@ class Brain:
                 if self.recall_led_gain is None:
                     on = False
                 elif on:   # scaled, not silenced: this reply is read and spoken at the led gain (expression path)
-                    erm = {"mode": "hwq_led", "g": float(self.recall_led_gain), "R": None, "E": None, "S": None}
+                    g_ = self.recall_led_gain
+                    if self.recall_sup_gain is not None:   # a superseding telling speaks at the lower supersession gain
+                        sup_ = self._sup_lower(led.last)
+                        led.last["sup_applied"] = sup_
+                        if sup_:
+                            g_ = self.recall_sup_gain
+                    erm = {"mode": "hwq_led", "g": float(g_), "R": None, "E": None, "S": None}
                     led.last["led_gain"] = erm["g"]
             led.last["adapters_on"] = bool(on)
         if keep is not None:   # blend mode: pass 2 continues this exact speaking state (no second recall)
@@ -1483,6 +1501,11 @@ class Brain:
             if erm is not None and erm.get("mode") == "hwq_led":   # recall_led_gain: pass 2 speaks at the same gain
                 keep["led_erm"] = erm
         return self._say(text, info, active, on, erm), ep, carried
+
+    def _sup_lower(self, rec: dict) -> bool:
+        """Brain(recall_sup_gain): is this lived-winner turn spoken at the supersession gain? The chooser's own record
+        (superseded). One seam, so a probe's sham arm can move the same gain onto other turns."""
+        return bool(rec.get("superseded"))
 
     def _say(self, text: str, info: dict, active, on: bool, erm=None) -> str:
         """Read the heard turn into `active` and speak the reply (reply monitor, habituation, carry counts), with the

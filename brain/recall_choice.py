@@ -336,11 +336,23 @@ def decide(stats: RecallStats, ep_rows: list, created: list, cand: list, Xq: tor
     mad = qmedian((s - med).abs())
     b = int(torch.argmax(s))
     ranked = sorted((float(x) for x in s), reverse=True)
-    info.update(z=(ranked[0] - med) / (1.4826 * mad + 1e-6), near=sum(float(x) >= ranked[0] - kap * mad for x in s),
-                score=ranked[0], second=ranked[1] if len(ranked) > 1 else None, argmax=cand[b])
+    near_idx = [cand[k] for k in range(len(s)) if float(s[k]) >= ranked[0] - kap * mad]   # rule D's near-tie set G
+    info.update(z=(ranked[0] - med) / (1.4826 * mad + 1e-6), near=len(near_idx),
+                score=ranked[0], second=ranked[1] if len(ranked) > 1 else None, argmax=cand[b], near_idx=near_idx)
     if pos is None:
         return None, {**info, "why": "abstain"}
     return cand[pos], {**info, "why": None, "score": float(s[pos])}
+
+
+def supersession(eps: list, j, near_idx) -> dict:
+    """The brain-native supersession signal (hwq_led records it on every choice; Brain(recall_sup_gain) reads it): rule
+    D's near-tie set G already says that several stored episodes compete for this cue. n_near_lived = the LIVED (not
+    permanent) episodes in G; superseded = a lived winner that is the newest of >= 2 lived episodes in G (a later telling
+    of what an older lived episode also answers). An abstention or a permanent winner is never superseded."""
+    lived = [i for i in near_idx if not eps[i].permanent]
+    sup = j is not None and not eps[j].permanent and len(lived) >= 2 and j in lived \
+        and all(eps[j].created >= eps[i].created for i in lived)
+    return {"n_near_lived": len(lived), "superseded": bool(sup)}
 
 
 class HwqChooser:
@@ -459,6 +471,7 @@ class HwqChooser:
                      **{k: info.get(k) for k in ("why", "z", "near", "score", "second", "argmax", "n_cand", "mu_rows",
                                                  "history_rows")}}
         if self.mode == "hwq_led":   # the request; Brain._speak_turn overwrites it with the reply's actual setting
+            self.last.update(supersession(hippo.episodes, j, info.get("near_idx") or ()))
             self.last["adapters_on"] = took != "lived"
         if self.stats_missing:
             self.last["stats_missing"] = True

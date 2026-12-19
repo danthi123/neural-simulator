@@ -36,6 +36,16 @@
              AFTER the turn's reply (no state, no RNG: checked per row, rng_ok / state_ok). mu2_H (lex2's layer-2 lived
              mean) is rebuilt from the trunk's own lived stream (its life_weekly transcript, --mmlog-lived; default
              brain/eval/transcripts/c6/<trunk dir>.json), checked against the trunk's saved layer-8 statistics.
+    sup      the DEFAULT stack (parts the base --brain-kw does not set are DEFAULT_STACK's) + Brain(recall_sup_gain=
+             SUP_GAIN): a lived-winner reply whose winner supersedes (the newest of >= 2 lived episodes in rule D's
+             near-tie set; HwqChooser.last superseded) is spoken at slept gain SUP_GAIN instead of the led gain.
+    sup_sham the same, but the SAME NUMBER of lived-winner question turns is lowered to SUP_GAIN, chosen among the
+             NON-superseded ones: a first pass (the run's own 'sup' arm, else its 'repro' arm, which must come earlier in
+             --arms) counts the superseded lived-winner turns n spoken at the led gain, and the sham lowers the n
+             non-superseded lived-winner turns (led gain applied) with the smallest sha256(qid) (deterministic, seeded by
+             qid only). Exact counts (not a hash-fraction rate): the probe hears every question from a restored
+             snapshot and the choice reads adapters off, so the first pass's lived / superseded turns are the sham's.
+             The seam is Brain._sup_lower, patched for this arm only (restored on exit).
 
 --split test2 (added 2026-12-19 for mmlog): life_weekly's registered guards run first (life.registered_guard: a clean
 brain/ tree; check_weekly_bank: the frozen update bank; life.use_split: the frozen life bank), then the inputs are built
@@ -75,7 +85,10 @@ from brain.eval import life_weekly as LW
 from brain.eval import life_weekly_bank as WB
 
 ARMS = ("repro", "bl", "orc", "orc_bl", "tix", "tix_bl", "tixr", "tixr_bl", "hwq", "hwq_bl", "hwq_abs", "hled", "hled_bl", "hledg",
-        "mmlog")
+        "mmlog", "sup", "sup_sham")
+# sup / sup_sham (2026-12-19, the supersession signal; fixed before any sup data): the slept gain a superseding
+# lived-winner reply is spoken at (the default stack's led gain is 0.5).
+SUP_GAIN = 0.2
 # hledg (2026-12-18, after the CONFIRM-3 skeptics found pretrained-persona refusals when lived-winner replies are spoken
 # with the slept adapters fully OFF): hwq_led with recall_led_gain HLEDG_GAIN (adapters scaled, not silenced). Fixed
 # before any hledg data.
@@ -125,9 +138,11 @@ def arm_brain_kw(arm: str, seed: int, base_kw: dict | None) -> dict:
             kw["recall_led_gain"] = HLEDG_GAIN
     if arm.endswith("bl"):
         kw["inner_recollection"] = dict(BLEND)
-    if arm == "mmlog":   # the default stack: a part the base --brain-kw does not set is DEFAULT_STACK's
+    if arm == "mmlog" or has_sup(arm):   # the default stack: a part the base --brain-kw does not set is DEFAULT_STACK's
         for k, v in DEFAULT_STACK.items():
             kw.setdefault(k, copy.deepcopy(v))
+    if has_sup(arm):
+        kw["recall_sup_gain"] = SUP_GAIN
     for k, v in PRE_FLIP_ABSENT.items():
         kw.setdefault(k, v)
     return kw
@@ -135,6 +150,60 @@ def arm_brain_kw(arm: str, seed: int, base_kw: dict | None) -> dict:
 
 def has_hled(arm: str) -> bool:
     return arm.startswith("hled")
+
+
+def has_sup(arm: str) -> bool:
+    return arm in ("sup", "sup_sham")
+
+
+def _qhash(qid: str) -> str:
+    return hashlib.sha256(str(qid).encode()).hexdigest()
+
+
+def _led_on(rc: dict) -> bool:
+    """A lived-winner question turn spoken at an expression gain (the led gain path ran: led_gain recorded)."""
+    return bool(rc) and rc.get("took") == "lived" and rc.get("led_gain") is not None
+
+
+def sup_engagement(rows: list) -> dict:
+    """Per arm: the lived-winner turns spoken at a gain, the superseded ones, and the ones spoken at the lowered gain."""
+    T = [r for r in rows if r.get("recall_choice")]
+    on = [r for r in T if _led_on(r["recall_choice"])]
+    sup = [r["qid"] for r in on if r["recall_choice"].get("superseded")]
+    low = [r["qid"] for r in on if r["recall_choice"].get("sup_applied")]
+    return {"logged_rows": len(T), "lived_on": len(on), "superseded_lived": len(sup), "superseded_qids": sup,
+            "lowered": len(low), "lowered_qids": low,
+            "superseded_any": sum(bool(r["recall_choice"].get("superseded")) for r in T),
+            "gains": sorted({r["recall_choice"]["led_gain"] for r in on})}
+
+
+def sup_sham_plan(first: dict, source: str) -> dict:
+    """sup_sham's turns from the first pass (an earlier arm's rows): n = the superseded lived-winner turns spoken at a
+    gain; the sham lowers the n non-superseded lived-winner turns with the smallest sha256(qid)."""
+    on = [r for r in first["rows"] if _led_on(r.get("recall_choice"))]
+    n = sum(bool(r["recall_choice"].get("superseded")) for r in on)
+    pool = sorted((r for r in on if not r["recall_choice"].get("superseded")), key=lambda r: _qhash(r["qid"]))
+    pick = pool[:n]
+    return {"source": source, "target": n, "candidates": len(pool), "planned": len(pick),
+            "qids": [r["qid"] for r in pick], "texts": [r["you"].strip() for r in pick],
+            "rule": "the n non-superseded lived-winner turns (led gain applied) with the smallest sha256(qid)"}
+
+
+@contextlib.contextmanager
+def sup_sham_patch(texts):
+    """sup_sham: Brain._sup_lower lowers the planned NON-superseded turns (by question text) instead of the superseded
+    ones. Restored on exit, also on an exception."""
+    from brain.brain import Brain
+    want = {t.strip() for t in texts}
+    orig = Brain._sup_lower
+
+    def lower(self, rec):
+        return (not rec.get("superseded")) and str(rec.get("q") or "").strip() in want
+    Brain._sup_lower = lower
+    try:
+        yield
+    finally:
+        Brain._sup_lower = orig
 
 
 def hled_engagement(rows: list) -> dict:
@@ -1012,6 +1081,18 @@ def void_flags(arm: str, rec: dict, expect_r, expect_e) -> list:
             flags.append("hled: the arm did not run Brain(recall_choice='hwq_led')")
         if not he.get("logged_rows"):
             flags.append("hled: the chooser never ran on a question turn")
+    if has_sup(arm):
+        se, bk = rec.get("sup") or {}, rec.get("brain_kw", {})
+        if bk.get("recall_choice") != "hwq_led" or bk.get("recall_sup_gain") != SUP_GAIN or bk.get("recall_led_gain") is None:
+            flags.append("sup: the arm did not run hwq_led + recall_led_gain + recall_sup_gain SUP_GAIN")
+        if not se.get("logged_rows"):
+            flags.append("sup: the chooser never ran on a question turn")
+        if arm == "sup" and se.get("lowered") != se.get("superseded_lived"):
+            flags.append(f"sup: lowered {se.get('lowered')} != superseded lived turns {se.get('superseded_lived')}")
+        if arm == "sup_sham":
+            pl = rec.get("sup_sham_plan") or {}
+            if se.get("lowered") != pl.get("planned") or sorted(se.get("lowered_qids", [])) != sorted(pl.get("qids", [])):
+                flags.append(f"sup_sham: lowered {se.get('lowered_qids')} != planned {pl.get('qids')}")
     return flags
 
 
@@ -1101,6 +1182,14 @@ def run_arms(trunk: str, cortex, seed: int, arms, brain_kw: dict | None, split: 
                 asst = "Assistant: <think></think" if kw.get("fake_think") else "Assistant:"
                 with hwq_recall(lived, hq, hwq_mode(arm), asst, hwq["layer"]) as hlog:
                     p = LW.probe_arm(trunk, cortex, "intact", qs, ctx, sim, seed, kw, work)
+            elif arm == "sup_sham":
+                forced = []
+                src = next((a for a in ("sup", "repro") if a in out["arms"]), None)
+                if src is None:
+                    raise ValueError("sup_sham needs an earlier 'sup' or 'repro' arm in --arms (its first pass)")
+                plan = sup_sham_plan(out["arms"][src], src)
+                with sup_sham_patch(plan["texts"]):
+                    p = LW.probe_arm(trunk, cortex, "intact", qs, ctx, sim, seed, kw, work)
             elif arm == "mmlog":
                 forced = []
                 life_name = os.path.basename(os.path.dirname(trunk))
@@ -1127,6 +1216,11 @@ def run_arms(trunk: str, cortex, seed: int, arms, brain_kw: dict | None, split: 
         if has_hled(arm):
             rec["hled"] = hled_engagement(p["rows"])
             rec["recall_choice"] = p.get("recall_choice")
+        if has_sup(arm):
+            rec["sup"] = sup_engagement(p["rows"])
+            rec["recall_choice"] = p.get("recall_choice")
+            if arm == "sup_sham":
+                rec["sup_sham_plan"] = plan
         if arm == "mmlog":
             rec["recall_choice"] = p.get("recall_choice")
             rec["mmlog_rows"], rec["mmlog_problems"] = mm_attach(mlog, qs)
@@ -1211,6 +1305,14 @@ def render_md(out: dict) -> str:
             L += ["", f"- {arm} (hippocampus-led speech): took {he['took']}; replies spoken adapters OFF "
                       f"{he['adapters_off']}/{he['logged_rows']} question turns"]
     for arm, rec in out["arms"].items():
+        se = rec.get("sup")
+        if se:
+            pl = rec.get("sup_sham_plan")
+            L += ["", f"- {arm} (supersession gain {SUP_GAIN}): lived-winner turns at a gain {se['lived_on']}, superseded "
+                      f"{se['superseded_lived']}, lowered {se['lowered']} {se['lowered_qids']}; gains {se['gains']}"
+                  + ("" if not pl else f"; sham plan from {pl['source']}: target {pl['target']}, candidates "
+                     f"{pl['candidates']}, planned {pl['planned']}")]
+    for arm, rec in out["arms"].items():
         s_ = rec.get("mmlog")
         if s_:
             L += ["", f"- {arm} (log-only engagement record, {out.get('mmlog', {}).get('rule')}): {s_['rows']} rows, "
@@ -1241,6 +1343,10 @@ def render_md(out: dict) -> str:
             rc = r.get("recall_choice") if has_hled(arm) else None
             if rc:
                 ts += f" [hled {rc.get('took')} ep {rc.get('chosen')} adapters {'on' if rc.get('adapters_on') else 'OFF'}]"
+            rc = r.get("recall_choice") if has_sup(arm) else None
+            if rc:
+                ts += (f" [sup {rc.get('took')} ep {rc.get('chosen')} near-lived {rc.get('n_near_lived')}"
+                       f"{' SUPERSEDED' if rc.get('superseded') else ''} g {rc.get('led_gain')}]")
             x = mmq.get(r["qid"])
             if x:
                 f3 = lambda v: "-" if v is None else f"{v:.2f}"   # noqa: E731
