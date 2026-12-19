@@ -175,8 +175,8 @@ def test_attach_and_engagement_synthetic():
 
 def test_arms_and_void():
     assert {"tix", "tix_bl"} <= set(P.ARMS) and P.has_tix("tix_bl") and not P.has_oracle("tix")
-    assert P.arm_brain_kw("tix_bl", 42, None)["inner_recollection"] == P.BLEND and "inner_recollection" not in \
-        P.arm_brain_kw("tix", 42, None)
+    assert P.arm_brain_kw("tix_bl", 42, None)["inner_recollection"] == P.BLEND and \
+        P.arm_brain_kw("tix", 42, None)["inner_recollection"] is None   # pre-flip 'absent' (PRE_FLIP_ABSENT)
     rec = {"headline": {"LW_R": 9, "LW_E": 14}, "engagement": {"share": 0.1}}
     assert P.void_flags("tix", {**rec, "tix": {"logged_rows": 0}}, None, None)
     assert P.void_flags("tix", {**rec, "tix": {"logged_rows": 3, "why": {"no plastic cortex": 3}}}, None, None)

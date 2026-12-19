@@ -29,13 +29,30 @@ def queue_night(home: str, model: str | None):
     return subprocess.run(cmd, check=False).returncode
 
 
+def stack_lines(b) -> list:
+    """What the default recall/speech stack resolved to (Brain.default_stack) and, when this open rebuilt the HWQ
+    statistics from stored episodes (no recall_stats.pt), the bootstrap record: printed under the awake banner."""
+    ds = getattr(b, "default_stack", None) or {}
+    if ds.get("on"):
+        out = [f"[default stack ON: recall_choice={b.recall_choice}, led gain {b.recall_led_gain}, "
+               f"inner_recollection={b.inner_recollection}]"]
+    else:
+        out = [f"[default stack OFF: {ds.get('reason') or 'not resolved'}]"]
+    boot = getattr(getattr(b, "_rc", None), "bootstrapped", None)
+    if boot and boot.get("episodes"):
+        out.append(f"[recall statistics bootstrapped from {boot['episodes']} stored lived episode(s), "
+                   f"{boot['rows']} rows, {boot['cues']} cues (no saved recall_stats.pt)]")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--home", default="brain_data/default")
     ap.add_argument("--name", default="Nova")
     ap.add_argument("--friend", default="Dan")
     ap.add_argument("--device", default="cpu")
-    ap.add_argument("--model", default=None, help="cortex checkpoint path or size tag (default: the 0.1B cortex)")
+    ap.add_argument("--model", default=None, help="cortex checkpoint path or size tag (default: the 0.1B cortex, "
+                    "where the default recall/speech stack resolves OFF; it is ON at 1.5b)")
     ap.add_argument("--night", choices=("restart", "separate", "queue"), default="restart")
     ap.add_argument("--show-memory", action="store_true", help="print which memory was reinstated each turn")
     ap.add_argument("--no-sleep", action="store_true", help="do not sleep on restart / shutdown")
@@ -45,6 +62,8 @@ def main():
               sleep_log=print, lock=True)
     print(f"[{b.meta['name']} is awake ({b.cortex_model}); {len(b.hippocampus.episodes)} memories;"
           f" {b.meta.get('sleeps', 0)} nights slept; {len(b.pending())} lived since; /quit to save and exit]")
+    for line in stack_lines(b):
+        print(line)
     try:
         while True:
             text = input("you> ").strip()

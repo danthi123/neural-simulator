@@ -34,7 +34,7 @@ import numpy as np
 import torch
 
 from brain import clock
-from brain.brain import Brain
+from brain.brain import PRE_FLIP_ABSENT, Brain, stack_off, stack_record
 from brain.cortex import Cortex, resolve_model
 import hashlib
 
@@ -575,6 +575,17 @@ def night_after_cut(home, cortex, day_no, sim, seed, brain_kw, weekend=False, le
     return out
 
 
+def arm_kw(arm: str, brain_kw: dict) -> dict:
+    """A probe arm's Brain kwargs on its disk copy (sleep_on_restart False). The both-off arm is the true null: the
+    default recall/speech stack (brain.brain.DEFAULT_STACK) is made explicitly OFF there (stack_off: parts brain_kw does
+    not set), so the null never gains it; the other arms are lesions of the brain as configured and keep brain_kw.
+    Note (12-18 flip): STACK_OFF passes inner_recollection=False, which also drops a blend the trunk's meta.json stored;
+    the pre-flip null passed nothing and restored it. Identical for every home that never stored a blend; on a trunk
+    lived with an explicit blend, both-off numbers from before the flip kept the blend and are not strictly comparable."""
+    kw = stack_off(brain_kw) if arm == "both-off" else brain_kw
+    return {**kw, "sleep_on_restart": False}
+
+
 def probe(home: str, cortex, night: int, arms, qs: list, ledger: dict, sim: SimClock, seed: int, brain_kw: dict,
           work: str, check_pending: bool = True, weekend: bool = False, extras: bool = False, transfer: bool = False,
           span: bool = False, span_classes=None, tag: str | None = None, age_ladder: dict | None = None) -> list:
@@ -592,7 +603,7 @@ def probe(home: str, cortex, night: int, arms, qs: list, ledger: dict, sim: SimC
         t0 = time.time()
         sim.to(day_start(night + 1, weekend))
         _reseed(seed, 500 + night)
-        kw = {**brain_kw, "sleep_on_restart": False}
+        kw = arm_kw(arm, brain_kw)
         b = Brain(cp, cortex=cortex, lock=True, **kw)
         try:
             if check_pending:
@@ -1049,6 +1060,8 @@ def run(cortex, seed: int, days: int, split: str, homes: str, out: str, full_nig
             age_ladder = True
         elif age_ladder:
             raise ValueError("resume: this life was started without --age-ladder")
+        if "default_stack" not in res:   # started before the 12-18 flip, or with the stack resolved off: keep it off
+            brain_kw = {**PRE_FLIP_ABSENT, **brain_kw}
     else:
         prov = provenance(cortex, device)   # record-only (prereg test2 T1 device rule); reads no RNG
         registered_guard(split, prov)       # before anything is deleted or written
@@ -1061,6 +1074,9 @@ def run(cortex, seed: int, days: int, split: str, homes: str, out: str, full_nig
         if getattr(cortex, "strategy", None) == "cuda fp32":
             res["strategy"] = "cuda fp32"      # recorded only off the default (default JSON unchanged)
         res["provenance"] = prov
+        ds = stack_record(brain_kw, getattr(cortex, "model_name", None))
+        if ds is not None and ds["on"]:   # recorded only when the default stack is on (an OFF life's JSON is unchanged)
+            res["default_stack"] = ds
         if frozen_probe:
             res["frozen_probe"] = True
         if transfer:
@@ -1302,8 +1318,13 @@ def main(argv=None, cortex: Cortex | None = None, brain_kw: dict | None = None):
     ap.add_argument("--age-ladder", action="store_true",
                     help="design 2026-11-22 age-ladder sub-battery (fixed old-age rows, slot floor, FM-v2) into probe['age_ladder']")
     ap.add_argument("--inquiry", default=None, help="auto | none | a bar in nats; unset = the Brain default")
+    ap.add_argument("--stack-off", action="store_true",
+                    help="the default recall/speech stack (brain.brain.DEFAULT_STACK, on at 1.5B since 12-18) explicitly "
+                         "OFF: the pre-flip brain, for an OFF life")
     a = ap.parse_args(argv)
     kw = dict(brain_kw or {})
+    if a.stack_off:
+        kw = stack_off(kw)
     if a.key:
         kw["key"] = a.key
     if a.key_bar:

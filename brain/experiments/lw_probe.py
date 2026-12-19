@@ -29,6 +29,11 @@
              holds the blend, hled keeps it (= hwq_led + blend).
     hled_bl  hled + blend
 
+Every arm is a delta over the PRE-FLIP default: a default-stack part (brain/brain.py DEFAULT_STACK) that neither the arm
+nor --brain-kw sets is passed as None (PRE_FLIP_ABSENT), so repro and every arm mean what they meant before the
+2026-12-18 flip; probe a trunk lived with the default stack by giving the stack in --brain-kw. The result json records
+host, code commit and brain_tree_dirty (out["provenance"], life.provenance's fields).
+
 qs and ctx are built by life_weekly's own functions in run()'s order; each arm is LW.probe_arm(trunk, ..., 'intact', ...) on a
 fresh disk copy of the trunk (the trunk is hashed before and after and never written); scored with LW.headline (A1 included).
 
@@ -46,10 +51,12 @@ import contextlib
 import hashlib
 import json
 import os
+import socket
 import sys
 import time
 
 from brain import clock
+from brain.brain import PRE_FLIP_ABSENT
 from brain.eval import life
 from brain.eval import life_weekly as LW
 from brain.eval import life_weekly_bank as WB
@@ -89,6 +96,13 @@ HWQ_Z0, HWQ_KAP = 2.0, 1.0
 RBENCH_SCORE_JSON = "brain/experiments/results/rbench/rbench_score.json"
 
 
+# The default stack flip (2026-12-18, brain/brain.py DEFAULT_STACK): every arm here is defined over the PRE-FLIP default,
+# so a stack part neither the arm nor the base --brain-kw sets is passed as None (recall_choice / recall_led_gain off;
+# inner_recollection None = what the trunk's home stored, else off: the pre-flip meaning of 'absent'). repro therefore
+# still reproduces the banked probe of a trunk lived before the flip; a trunk lived WITH the default stack is probed with
+# the stack in --brain-kw (or its repro R/E will not match and the run is VOID).
+
+
 def arm_brain_kw(arm: str, seed: int, base_kw: dict | None) -> dict:
     kw = {"sleep_seed": seed, **(base_kw or {})}
     if has_hled(arm):
@@ -97,6 +111,8 @@ def arm_brain_kw(arm: str, seed: int, base_kw: dict | None) -> dict:
             kw["recall_led_gain"] = HLEDG_GAIN
     if arm.endswith("bl"):
         kw["inner_recollection"] = dict(BLEND)
+    for k, v in PRE_FLIP_ABSENT.items():
+        kw.setdefault(k, v)
     return kw
 
 
@@ -629,6 +645,17 @@ def void_flags(arm: str, rec: dict, expect_r, expect_e) -> list:
     return flags
 
 
+def run_provenance(cortex) -> dict:
+    """Where and from which code a result json was made (life.provenance's fields: code_commit, brain_tree_dirty, the
+    torch / device stack, + host). Record-only: reads no RNG."""
+    dev = "cuda" if str(getattr(cortex, "strategy", "") or "").startswith("cuda") else "cpu"
+    p = {"host": socket.gethostname(), **life.provenance(cortex, dev)}
+    p.setdefault("code_commit", None)
+    if "brain_tree_dirty" not in p:   # always recorded (None = no git)
+        p["brain_tree_dirty"] = life._git_dirty()
+    return p
+
+
 def run_arms(trunk: str, cortex, seed: int, arms, brain_kw: dict | None, split: str = "dev", work: str | None = None,
              expect_r=None, expect_e=None, gate: str | None = None, log=print, tix_layer: int = TIX_LAYER,
              tix_floor: float = TIX_FLOOR, hwq_lived: str | None = None, hwq_layer: int | None = None) -> dict:
@@ -639,7 +666,8 @@ def run_arms(trunk: str, cortex, seed: int, arms, brain_kw: dict | None, split: 
     os.makedirs(work, exist_ok=True)
     sha0 = tree_hash(trunk)
     out = {"test": "lw-probe", "seed": seed, "split": split, "trunk": trunk, "brain_kw": brain_kw or {},
-           "expect": {"R": expect_r, "E": expect_e}, "gate": gate, "trunk_sha_before": sha0, "arms": {}}
+           "expect": {"R": expect_r, "E": expect_e}, "gate": gate, "trunk_sha_before": sha0,
+           "provenance": run_provenance(cortex), "arms": {}}
     if any(has_tix(a) for a in arms):
         out["tix"] = {"layer": tix_layer, "floor": tix_floor, "floor_source": TIX_FLOOR_SOURCE if tix_floor == TIX_FLOOR
                       else "set by the caller (not the fixed TIX_FLOOR)", "score": "eix_s0 u_ex (add_u_ex, cos 0.999)",
@@ -712,6 +740,7 @@ def run_arms(trunk: str, cortex, seed: int, arms, brain_kw: dict | None, split: 
         out["arms"][arm] = rec
     out["trunk_sha_after"] = tree_hash(trunk)
     out["trunk_unchanged"] = out["trunk_sha_after"] == sha0
+    out["provenance"]["brain_tree_dirty_after"] = life._git_dirty()   # an edit during the run shows here
     if not os.listdir(work):
         os.rmdir(work)
     out["verdicts"] = verdicts(out)

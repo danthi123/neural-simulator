@@ -8,6 +8,8 @@ night, with the arm); with the switch off no such file is written and the transc
 With --inner-recollection G (or a JSON object, e.g. the B*-gated blend '{"mode": "blend", "lam": 1.0, "gain": 0.5,
 "gate": "bstar"}'), every Brain of the run has Brain(inner_recollection=...) on; each turn's
 line also shows the silent draft, and <out>.ir.json keeps the per-turn records (switch off: neither).
+The default recall/speech stack (brain.brain.DEFAULT_STACK, on at 1.5B since 2026-12-18) is on unless --stack-off (or a
+clashing flag) turns it off; with it on, the turns show the blend's drafts as with --inner-recollection.
 """
 from __future__ import annotations
 
@@ -18,7 +20,7 @@ import json
 import os
 import shutil
 
-from brain.brain import Brain, sleep_defaults
+from brain.brain import Brain, sleep_defaults, stack_off, stack_record
 from brain.cortex import Cortex, resolve_model
 from brain.experiments.strict_scorer import correct_answer
 
@@ -193,7 +195,11 @@ def main(argv=None, cortex: Cortex | None = None):
                          "'{\"gain\": 1.0, \"speaker\": \"fresh\"}', or the B*-gated blend mode "
                          "'{\"mode\": \"blend\", \"lam\": 1.0, \"gain\": 0.5, \"gate\": \"bstar\"}'; every Brain of the "
                          "run (both arms, the carried conversation). The transcript shows each turn's draft (blend: B* "
-                         "rho, fired, draft, flips) and <out>.ir.json keeps the records. Unset = byte-identical")
+                         "rho, fired, draft, flips) and <out>.ir.json keeps the records. Unset = the Brain default "
+                         "(the default stack's blend at 1.5B since 12-18; --stack-off for the pre-flip OFF run)")
+    ap.add_argument("--stack-off", action="store_true",
+                    help="the default recall/speech stack (brain.brain.DEFAULT_STACK: hwq_led, led gain 0.5, B*-gated "
+                         "blend; on at 1.5B since 12-18) explicitly OFF (parts no other flag sets): the pre-flip brain")
     a = ap.parse_args(argv)
     SEED.clear()
     NIGHTS.clear()
@@ -243,9 +249,14 @@ def main(argv=None, cortex: Cortex | None = None):
         SEED["inquiry"] = {"auto": "auto", "none": None}.get(a.inquiry.lower()) if a.inquiry.lower() in ("auto", "none") \
             else float(a.inquiry)
     key_note = f"; key {a.key} ({a.key_bar or 'default'} bar)" if a.key else ""
+    if a.stack_off:
+        SEED.update(stack_off(SEED))
     ir_note = "" if a.inner_recollection is None else f"; inner recollection {SEED['inner_recollection']}"
     sc_on = inspect.signature(Brain.__init__).parameters["self_completion"].default if a.self_completion is None else a.self_completion
     cortex = cortex or Cortex(model_path=resolve_model(a.model), device=a.device)
+    ds = stack_record(SEED, getattr(cortex, "model_name", None))
+    if ds is not None and ds["on"]:   # noted only when on (an OFF run's transcript is unchanged)
+        ir_note += f"; default recall/speech stack ON {ds['values']}"
     lines = [f"# Weekly conversation test, {datetime.date.today()}"]
     if a.model or a.shared_sleep:
         name = getattr(cortex, "model_name", None)

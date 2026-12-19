@@ -226,7 +226,7 @@ def cue_probe(home: str, cortex, night: int, arms, cells: list, ledger: dict, si
         t0 = time.time()
         t_m = L.day_start(night + 1, weekend)
         sim.to(t_m)
-        b = Brain(cp, cortex=cortex, lock=True, **{**brain_kw, "sleep_on_restart": False})
+        b = Brain(cp, cortex=cortex, lock=True, **L.arm_kw(arm, brain_kw))   # both-off: the stack explicitly off
         try:
             if check_pending:
                 assert not b.pending(), "the trunk has an unslept day: a cue copy must start from a slept home"

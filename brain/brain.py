@@ -7,6 +7,7 @@ With no consolidated synapses the live cortex IS the pretrained one (same code p
 """
 from __future__ import annotations
 
+import copy
 import fcntl
 import hashlib
 import json
@@ -112,6 +113,137 @@ def _check_inner_recollection(v):
     if speaker not in IR_SPEAKERS:
         raise ValueError(f"inner_recollection speaker must be one of {IR_SPEAKERS}, not {speaker!r}")
     return {"gain": g, "turns": turns, "speaker": speaker}
+
+
+# ---- the DEFAULT recall/speech stack (flipped 2026-12-18 after CONFIRM 4 PASS on rules 1-7,
+# brain/research/2026-12-18-hledg-confirm4-prereg.md; declared constants: SCAFFOLDS.md "Default recall/speech stack") ----
+class _DefaultStack:
+    """Sentinel for Brain(recall_choice=, recall_led_gain=, inner_recollection=) left unset: 'the default stack',
+    resolved once in Brain.__init__ (resolve_default_stack). A singleton (copy / deepcopy / pickle keep it)."""
+    _inst = None
+
+    def __new__(cls):
+        if cls._inst is None:
+            cls._inst = super().__new__(cls)
+        return cls._inst
+
+    def __repr__(self):
+        return "DEFAULT"
+
+    def __reduce__(self):
+        return (_DefaultStack, ())
+
+    def __copy__(self):
+        return self
+
+    def __deepcopy__(self, memo):
+        return self
+
+
+DEFAULT = _DefaultStack()
+STACK_KEYS = ("recall_choice", "recall_led_gain", "inner_recollection")
+DEFAULT_STACK = {"recall_choice": "hwq_led", "recall_led_gain": 0.5,
+                 "inner_recollection": {"mode": "blend", "lam": 1.0, "gain": 0.5, "gate": "bstar"}}
+# The stack's constants were fitted / confirmed at 1.5B only (rule-D z0/kap and the layer-8 read: rbench's 1.5B dev
+# trunks; the led gain and the blend: CONFIRM 4 at 1.5B; the blend gate's bar is recollection.BAR_BY_SIZE's 1.5B row). A
+# cortex size with no row resolves the default to OFF, as inquiry="auto" does (a test stub carries no size).
+# What resolves per size (12-18; test_default_stack::test_sizes_without_a_row_resolve_off):
+#   1.5b (rwkv7-g1l-1.5b, the CONFIRM 4 model)         -> ON, the stack
+#   0.1b (DEFAULT_MODEL: Brain() with no cortex), 0.4b, 2.9b, a sizeless checkpoint path or stub -> OFF, recorded
+#     (default_stack["reason"] = "no fitted row for cortex size ...").
+# OFF there is required, not only cautious: the stack is one unit and its blend cannot run without a B* bar, and
+# BAR_BY_SIZE has only the 1.5B row (the explicit stack raises "no B* bar for cortex size" at 0.1B/0.4B/2.9B); nor were
+# rule D's z0/kap, the layer-8 read or the led gain ever tested at another size. A new row needs that size's B* bar fit
+# and its own CONFIRM (six seeds, lesion, skeptic), then the size is added here.
+DEFAULT_STACK_SIZES = ("1.5b",)
+# Explicit OFF for all three (the pre-flip default). inner_recollection False = off even if the home stored a value; pass
+# None instead to keep "what the home stored, else off" (the pre-flip None semantics, unchanged).
+STACK_OFF = {"recall_choice": None, "recall_led_gain": None, "inner_recollection": False}
+# The constructor switches that raise ValueError beside a stack part (inner_recollection's _check_ir_clash; expression_mode
+# also clashes with recall_led_gain). Given explicitly, each turns the DEFAULTED stack parts off instead. know_rule (an
+# attribute, never a kwarg) and abstain set after construction are re-checked at each turn (Brain._stack_turn_check).
+STACK_CLASH_KW = ("abstain", "recollection_boundary", "owner_recall", "expression_mode", "arousal_gain")
+
+
+def _stack_value_is_default(key: str, v) -> bool:
+    """A given stack value equal to the default stack's (normalised for inner_recollection)."""
+    if key == "inner_recollection":
+        try:
+            return _check_inner_recollection(v) == _check_inner_recollection(DEFAULT_STACK[key])
+        except ValueError:
+            return False
+    if key == "recall_led_gain":
+        return v is not None and not isinstance(v, bool) and isinstance(v, (int, float)) and float(v) == 0.5
+    return v == DEFAULT_STACK[key]
+
+
+def resolve_default_stack(given: dict, clash: dict, size, saved_ir=None) -> tuple:
+    """The default stack's resolution (Brain.__init__; also callable by an eval to record what a run will get).
+
+    given: {recall_choice, recall_led_gain, inner_recollection} as passed (DEFAULT = not given). clash: {switch: on?} for
+    STACK_CLASH_KW as passed. size: the cortex size tag (model_size). saved_ir: the home's saved inner_recollection
+    (meta.json), or None.
+    -> (values, record). values: the three kwargs to run with. record = {"on", "reason", "defaulted"}.
+
+    Precedence, per part: (1) an explicit value wins (None / False = off, exactly as before the flip; explicit clashes
+    still raise); (2) for inner_recollection, else the home's saved value (meta.json; the pre-flip restore semantics);
+    (3) else the default stack. The default stack is ONE unit (the configuration CONFIRM 4 tested): the defaulted parts take
+    the stack's values only when every part that IS given (or restored) equals the stack's value, no clashing switch is
+    given and the cortex size has a row (DEFAULT_STACK_SIZES). Otherwise every defaulted part resolves OFF (recall_choice /
+    recall_led_gain None, inner_recollection None = nothing stored to restore) and the record says why."""
+    defaulted = [k for k in STACK_KEYS if given[k] is DEFAULT]
+    if not defaulted:
+        return dict(given), {"on": False, "reason": "not defaulted: all three given", "defaulted": []}
+    eff = dict(given)
+    restored = given["inner_recollection"] is DEFAULT and saved_ir is not None
+    if restored:
+        eff["inner_recollection"] = saved_ir
+        defaulted.remove("inner_recollection")
+    off_given = [k for k in STACK_KEYS if eff[k] is not DEFAULT and not _stack_value_is_default(k, eff[k])]
+    on_clash = [k for k in STACK_CLASH_KW if clash.get(k)]
+    if on_clash:
+        reason = "clash: " + ", ".join(on_clash)
+    elif off_given:
+        reason = "given off-stack: " + ", ".join(
+            f"{k}={'saved ' if k == 'inner_recollection' and restored else ''}{eff[k]!r}" for k in off_given)
+    elif size not in DEFAULT_STACK_SIZES:
+        reason = f"no fitted row for cortex size {size!r} (DEFAULT_STACK_SIZES)"
+    else:
+        reason = None
+    on = reason is None and bool(defaulted)
+    if reason is None and not defaulted:
+        reason = "not defaulted: the home's saved inner_recollection and the given parts"
+    out = {}
+    for k in STACK_KEYS:
+        if eff[k] is not DEFAULT:
+            out[k] = eff[k]
+        else:
+            out[k] = copy.deepcopy(DEFAULT_STACK[k]) if on else None
+    return out, {"on": on, "reason": reason, "defaulted": defaulted, **({"restored_ir": True} if restored else {})}
+
+
+def stack_off(kw: dict) -> dict:
+    """kw with every default-stack part it does not set made explicitly OFF (STACK_OFF): for an eval's OFF life and its
+    true null arm (both-off), so neither silently gains the default stack. Parts kw sets are kept."""
+    return {**{k: v for k, v in STACK_OFF.items() if k not in kw}, **kw}
+
+
+# The pre-flip meaning of an ABSENT stack kwarg (all three None: inner_recollection None = what the home stored, else
+# off). A harness whose arms are defined over the pre-flip default (lw_probe) or a life started before the flip (a
+# life.py resume) fills absent parts with these.
+PRE_FLIP_ABSENT = {"recall_choice": None, "recall_led_gain": None, "inner_recollection": None}
+
+
+def stack_record(kw: dict, model) -> dict | None:
+    """What Brain(**kw) on a cortex `model` (checkpoint name or path, or None) resolves the default stack to, ignoring
+    a saved home value (a new home). None when kw gives all three parts. For an eval's JSON."""
+    given = {k: kw.get(k, DEFAULT) for k in STACK_KEYS}
+    if not any(v is DEFAULT for v in given.values()):
+        return None
+    clash = {"abstain": bool(kw.get("abstain", False))}
+    clash.update({k: kw.get(k) is not None for k in STACK_CLASH_KW if k != "abstain"})
+    vals, rec = resolve_default_stack(given, clash, model_size(model) if model else None)
+    return {**rec, "values": vals}
 
 
 def _rng_get():
@@ -402,8 +534,8 @@ class Brain:
                  sleep_route: str | None = None, deposit_rank: int = DEPOSIT_RANK,
                  expression_mode: str | None = None, expression_shuf_from=None,
                  sleep_basin_homeostasis: str | None = None, expression_window: str = "turn",
-                 slept_gate: str | None = None, supersede=None, inner_recollection=None,
-                 recall_choice: str | None = None, recall_led_gain: float | None = None):
+                 slept_gate: str | None = None, supersede=None, inner_recollection=DEFAULT,
+                 recall_choice=DEFAULT, recall_led_gain=DEFAULT):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -681,7 +813,8 @@ class Brain:
         info["supersede"] and appended to supersede_log; the new episode keeps ep.supersedes (in episodes.json when
         non-empty). Saved in meta.json when set, so a reopened home keeps it (a given value wins over the saved one).
         EXPLORE only: --brain-kw '{"supersede": [BAR, 0.25]}'.
-        inner_recollection: (switch, default OFF = None: hear() byte-identical; meta.json carries no key) IR, #1 Inner
+        inner_recollection: (switch; default = THE DEFAULT STACK below since 12-18; None / False = OFF: hear()
+        byte-identical to the pre-flip default; meta.json carries no key) IR, #1 Inner
         recollection (declared scaffold, SCAFFOLDS.md; brain/research/2026-12-17-voice-wall-research-round.md, Step 0
         brain/experiments/voice_ir_step0.py: g=1.0 passed S1-S4 alone). {"gain": g} or a bare g; optional "turns":
         "all" (default, every heard turn) | "questions" (a turn ending "?"); optional "speaker": "carried" (default) |
@@ -725,13 +858,15 @@ class Brain:
         (tokens where the blend changed the argmax, all speak calls), reply_flips / reply_steps / first_flips (the spoken
         reply's), delta_norm[, draft_withheld]} on every heard turn, also appended to inner_recollection_log. EXPLORE only:
         --brain-kw '{"inner_recollection": {"mode": "blend", "lam": 1.0, "gain": 0.5, "gate": "bstar"}}'.
-        recall_choice: (switch, default OFF = None: hear(), Hippocampus.recall and the saved home are byte-identical to
+        recall_choice: (switch; default = THE DEFAULT STACK below since 12-18; None = OFF: hear(), Hippocampus.recall and
+        the saved home are byte-identical to
         before; no recall_stats.pt is read or written) the hippocampal episode choice of rbench's bench winner S1_HWQ +
         rule D (z0 2.0, kap 1.0), with statistics the brain keeps online (brain/recall_choice.py;
         brain/research/2026-12-17-next-step-decision.md, last section). After every heard turn's reply, the turn is read
         (residual after block 8, adapters off, from the birth base) into a running heard-stream mean and, for a question
         turn ('?' ending), into a per-text cue history; both are saved in <home>/recall_stats.pt (a home without the file
-        starts empty; a LIVED home without it warns and marks the records stats_missing). On a question cue inside
+        bootstraps them from its stored lived episodes, HwqChooser.bootstrap; a LIVED home without it also warns and marks
+        the records stats_missing). On a question cue inside
         hear()'s own speaking turn (not the night's dream recall), Hippocampus.recall's choice is the HWQ choice (the
         shipped use update on a fetch); a rule-D abstention runs the shipped recall ("hwq") or keeps only a permanent
         (self-knowledge) shipped winner, else recalls nothing ("hwq_abs"). Non-question turns and everything after the
@@ -742,8 +877,49 @@ class Brain:
         the choice runs over ALL episodes (permanent included); a permanent winner is recalled with the slept adapters on,
         a lived winner is recalled and THAT reply (with the blend: its draft too) is spoken with the slept adapters off
         (consolidated_on False inside _say only), an abstention runs the shipped recall; the record adds took
-        (permanent / lived / abstain) and adapters_on."""
+        (permanent / lived / abstain) and adapters_on.
+        THE DEFAULT STACK (flipped 2026-12-18, CONFIRM 4 PASS, brain/research/2026-12-18-hledg-confirm4-prereg.md):
+        recall_choice, recall_led_gain and inner_recollection default to DEFAULT (the sentinel), which resolves here
+        (resolve_default_stack) to DEFAULT_STACK = recall_choice 'hwq_led', recall_led_gain 0.5 and the B*-gated blend
+        {"mode": "blend", "lam": 1.0, "gain": 0.5, "gate": "bstar"}. Precedence per part: an explicit value wins (None /
+        False = off, exactly as before; explicit clashes still raise); else, for inner_recollection, the home's saved
+        meta.json value (the pre-flip restore); else the default stack. The stack is one unit: the defaulted parts resolve
+        OFF (None) when a given or restored part differs from the stack, when a clashing switch (STACK_CLASH_KW: abstain,
+        recollection_boundary, owner_recall, expression_mode, arousal_gain) is given, or when the cortex size has no
+        row (DEFAULT_STACK_SIZES: 1.5b only, the CONFIRM 4 model; the 0.1B DEFAULT_MODEL, 0.4B, 2.9B and a sizeless
+        stub resolve OFF, see DEFAULT_STACK_SIZES for why). self.default_stack = {"on", "reason", "defaulted",
+        "values"} records the outcome. abstain / know_rule set on the attribute after construction turn the
+        defaulted parts off at the next turn (recorded) instead of raising. Explicit OFF for all three: STACK_OFF. A
+        defaulted blend is not written to meta.json (a reopen resolves the default again); a given one is, as before."""
         self.home = home
+        given_stack = {"recall_choice": recall_choice, "recall_led_gain": recall_led_gain,
+                       "inner_recollection": inner_recollection}
+        if any(v is DEFAULT for v in given_stack.values()):
+            try:   # the cortex size the default stack is resolved for (the same model the cortex below is built from)
+                size_ = model_size(getattr(cortex, "model_name", None) if cortex is not None
+                                   else resolve_model(cortex_model))
+            except Exception:
+                size_ = None
+            saved_ir = None
+            if inner_recollection is DEFAULT and os.path.exists(os.path.join(home, "meta.json")):
+                try:
+                    with open(os.path.join(home, "meta.json")) as fh:
+                        saved_ir = json.load(fh).get("inner_recollection")
+                except (OSError, ValueError):
+                    saved_ir = None
+            clash_kw = {"abstain": bool(abstain), "recollection_boundary": recollection_boundary is not None,
+                        "owner_recall": owner_recall is not None, "expression_mode": expression_mode is not None,
+                        "arousal_gain": arousal_gain is not None}
+            vals, self.default_stack = resolve_default_stack(given_stack, clash_kw, size_, saved_ir)
+            recall_choice, recall_led_gain = vals["recall_choice"], vals["recall_led_gain"]
+            if inner_recollection is DEFAULT:   # the stack's blend, or None: load() restores a saved value as before
+                inner_recollection = vals["inner_recollection"] if self.default_stack["on"] \
+                    and "inner_recollection" in self.default_stack["defaulted"] else None
+            self.default_stack["values"] = {"recall_choice": recall_choice, "recall_led_gain": recall_led_gain,
+                                            "inner_recollection": vals["inner_recollection"]}
+        else:
+            self.default_stack = {"on": False, "reason": "not defaulted: all three given", "defaulted": [],
+                                  "values": dict(given_stack)}
         if recall_choice is not None:
             from brain import recall_choice as _rcm
             if recall_choice not in _rcm.MODES:
@@ -1066,20 +1242,23 @@ class Brain:
             self.state = [x.clone() for x in self.base]
             self.meta = {"name": name, "friend": friend, "born": clock.now(), "turns": 0, "sleeps": 0, "last_sleep": 0.0,
                          "cortex_model": self.cortex_model}
-            if not self.load():
+            loaded = self.load()
+            if loaded and self._rc is not None and not rc_had_stats:
+                # BEFORE the restart night: its save() then writes the bootstrapped statistics (bootstrapping after it
+                # left an EMPTY recall_stats.pt on disk, so the next open neither loaded nor rebuilt them) and the
+                # episodes read are the ones lived, before the night's replay changes their strengths
+                self._rc_bootstrap(home)
+            if not loaded:
                 self._grow_self()
                 if self.inquiry_birth:
                     self._live_inquiry_at_birth()
                 self.meta["last_sleep"] = clock.now()  # birth is not a lived day: the first night comes at a restart
+                if self._rc is not None and not rc_had_stats:
+                    self._rc_bootstrap(home)   # a fresh home: no lived episode, nothing is read (empty statistics)
                 self.save()
             elif self.sleep_on_restart and self.pending():
                 self.sleep()  # restart = a night: consolidate what was lived since the last sleep, once
                 self.save()
-            if self._rc is not None and self.meta.get("turns", 0) > 0 and not rc_had_stats:
-                import warnings   # a lived home without statistics: the chooser starts from mu_H = 0, empty history
-                self._rc.stats_missing = True
-                warnings.warn(f"Brain(recall_choice={self.recall_choice!r}): {home} has lived {self.meta['turns']} "
-                              f"turns but no {_rcm.STATS_FILE}; the HWQ statistics start empty (degraded choice)")
             if self.expression_mode is not None:
                 self._erm_load()
         except BaseException:
@@ -1168,6 +1347,8 @@ class Brain:
         text = text.strip()
         info = {"recalled": None, "similarity": None, "stored": False}
         known = True
+        if (getattr(self, "default_stack", None) or {}).get("on"):
+            self._stack_turn_check()
         self._bstar_turn = None   # know_rule "B": a B* read is cached for THIS turn only
         if self._rc is not None:   # Brain(recall_choice): the HWQ choice runs only inside this turn's speaking
             self._rc.last = None
@@ -1347,6 +1528,49 @@ class Brain:
             if erm is not None and self.cortex.plastic is not None:
                 self.cortex.plastic.expr_gain = None
         return reply
+
+    def _rc_bootstrap(self, home: str):
+        """No recall_stats.pt (an old home lived with the switch off, or a fresh home): the HWQ statistics are
+        bootstrapped from the brain's own stored lived episodes (HwqChooser.bootstrap; deterministic; a fresh home has
+        none). Recorded: self._rc.bootstrapped, the statistics' own `bootstrapped` (saved in recall_stats.pt when it
+        read an episode), stats_bootstrapped on every choice record, and a warning for a lived home."""
+        from brain import recall_choice as _rcm
+        boot = self._rc.bootstrap(self.base, [e.text for e in self.hippocampus.episodes if not e.permanent])
+        if self.meta.get("turns", 0) > 0:
+            import warnings
+            self._rc.stats_missing = True
+            warnings.warn(f"Brain(recall_choice={self.recall_choice!r}): {home} has lived {self.meta['turns']} "
+                          f"turns but no {_rcm.STATS_FILE}; the HWQ statistics were bootstrapped from "
+                          f"{boot['episodes']} stored lived episode(s) ({boot['rows']} rows), not the lived stream")
+
+    # ---- the default stack (resolve_default_stack) ----
+    def _stack_turn_check(self):
+        """A switch that clashes with the stack, set on the attribute after construction (abstain, know_rule, ...):
+        the DEFAULTED stack parts go off before this turn (recorded in default_stack), where an explicit or restored
+        part would raise. Only called while default_stack["on"]."""
+        clash = {"abstain": bool(getattr(self, "abstain", False)), "know_rule": getattr(self, "know_rule", "fok") != "fok",
+                 "recollection_boundary": self.recollection_boundary is not None,
+                 "owner_recall": self.owner_recall is not None, "expression_mode": self.expression_mode is not None,
+                 "arousal_gain": self.arousal_gain is not None}
+        on = [k for k, v in clash.items() if v]
+        if on:
+            self.default_stack_off("clash at turn " + str(self.meta.get("turns", 0)) + ": " + ", ".join(on))
+
+    def default_stack_off(self, reason: str = "turned off by the caller"):
+        """Turn the DEFAULTED stack parts off now (explicit or restored parts are kept); recorded in default_stack."""
+        ds = self.default_stack
+        d = ds.get("defaulted", [])
+        if "recall_choice" in d:
+            self.recall_choice, self._rc = None, None
+            if getattr(self, "hippocampus", None) is not None:
+                self.hippocampus.choice = None
+        if "recall_led_gain" in d:
+            self.recall_led_gain = None
+        if "inner_recollection" in d:
+            self.inner_recollection = None
+        ds.update(on=False, reason=reason, values={"recall_choice": self.recall_choice,
+                                                   "recall_led_gain": self.recall_led_gain,
+                                                   "inner_recollection": self.inner_recollection})
 
     # ---- inner recollection (switch, default OFF; Brain(inner_recollection)) ----
     def _check_ir_clash(self):
@@ -2900,7 +3124,10 @@ class Brain:
             meta["supersede"] = list(self.supersede)
         else:
             meta.pop("supersede", None)
-        if self.inner_recollection is not None:   # IR: the value only when set (an OFF home is written without the key)
+        ds = getattr(self, "default_stack", None) or {}
+        ir_default = ds.get("on") and "inner_recollection" in ds.get("defaulted", ())
+        if self.inner_recollection is not None and not ir_default:   # IR: the value only when GIVEN (an OFF home, and
+            #   a home on the default stack, are written without the key: a reopen resolves the default again)
             meta["inner_recollection"] = dict(self.inner_recollection)
         else:
             meta.pop("inner_recollection", None)

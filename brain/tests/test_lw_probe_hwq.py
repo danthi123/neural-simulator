@@ -96,7 +96,7 @@ def test_cell_pinned_to_rbench_selection():
     assert P.hwq_mode("hwq") == P.hwq_mode("hwq_bl") == "fallthrough" and P.hwq_mode("hwq_abs") == "none"
     assert P.hwq_mode("tix") is None
     assert P.arm_brain_kw("hwq_bl", 42, None)["inner_recollection"] == P.BLEND
-    assert "inner_recollection" not in P.arm_brain_kw("hwq_abs", 42, None)
+    assert P.arm_brain_kw("hwq_abs", 42, None)["inner_recollection"] is None   # pre-flip 'absent' (PRE_FLIP_ABSENT)
     assert P.hwq_name_of("brain_data/_lw_ss1_s102/trunk") == "ss1_s102" and P.hwq_name_of("x/_lw_s42/trunk") == "s42"
     assert P.hwq_lived_path("brain_data/_lw_ss1_s42/trunk").endswith("2026-12-17-lw-ss1-s42.json")
     assert P.hwq_lived_path("brain_data/_lw_s102/trunk").endswith("2026-12-18-lw-s102.json")

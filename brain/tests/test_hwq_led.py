@@ -413,12 +413,14 @@ def test_led_blend_turn_equals_hwq_blend_turn_when_adapters_inert(tmp_path, monk
 
 # ---------------------------------------------------------------- lw_probe: the hled arms
 def test_arm_brain_kw_hled():
+    # since the 12-18 default-stack flip every arm passes a stack part it does not set as None (the pre-flip 'absent')
+    off = bb.PRE_FLIP_ABSENT
     base = {"recall_choice": "hwq", "inner_recollection": dict(P.BLEND)}
-    assert P.arm_brain_kw("hled", 42, base) == {"sleep_seed": 42, "recall_choice": "hwq_led",
+    assert P.arm_brain_kw("hled", 42, base) == {**off, "sleep_seed": 42, "recall_choice": "hwq_led",
                                                 "inner_recollection": P.BLEND}            # hled keeps the base blend
-    assert P.arm_brain_kw("repro", 42, base) == {"sleep_seed": 42, **base}
-    assert P.arm_brain_kw("hled", 7, {"sleep_seed": 1}) == {"sleep_seed": 1, "recall_choice": "hwq_led"}
-    assert P.arm_brain_kw("hled_bl", 7, None) == {"sleep_seed": 7, "recall_choice": "hwq_led",
+    assert P.arm_brain_kw("repro", 42, base) == {**off, "sleep_seed": 42, **base}
+    assert P.arm_brain_kw("hled", 7, {"sleep_seed": 1}) == {**off, "sleep_seed": 1, "recall_choice": "hwq_led"}
+    assert P.arm_brain_kw("hled_bl", 7, None) == {**off, "sleep_seed": 7, "recall_choice": "hwq_led",
                                                   "inner_recollection": P.BLEND}
     assert "hled" in P.ARMS and "hled_bl" in P.ARMS
     assert not P.has_hwq("hled") and not P.has_tix("hled") and not P.has_oracle("hled") and P.has_hled("hled_bl")
@@ -462,8 +464,10 @@ def test_recall_led_gain_validation_and_default():
     from brain.brain import Brain
     import inspect
     sig = inspect.signature(Brain.__init__)
-    assert sig.parameters["recall_led_gain"].default is None
+    # since the 12-18 flip the default is the DEFAULT stack sentinel; on a cortex with no size row (this stub) it
+    # resolves to None, the pre-flip default (test_default_stack pins the resolution)
+    assert sig.parameters["recall_led_gain"].default is bb.DEFAULT
     from brain.experiments import lw_probe as LP
     kw = LP.arm_brain_kw("hledg", 42, {"recall_choice": "hwq"})
     assert kw["recall_choice"] == "hwq_led" and kw["recall_led_gain"] == LP.HLEDG_GAIN == 0.5
-    assert "recall_led_gain" not in LP.arm_brain_kw("hled", 42, None)
+    assert LP.arm_brain_kw("hled", 42, None)["recall_led_gain"] is None   # pre-flip 'absent' (PRE_FLIP_ABSENT)

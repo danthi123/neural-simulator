@@ -27,7 +27,7 @@ import time
 import numpy as np
 import torch
 
-from brain.brain import Brain
+from brain.brain import Brain, stack_off
 from brain.eval import life_interview_spec as SP
 from brain.eval.open_conv import invented
 
@@ -197,7 +197,8 @@ def interview_probe(home: str, cortex, night: int, arms, ledger: dict, sim, seed
         t0 = time.time()
         t_m = L.day_start(night + 1, weekend)
         sim.to(t_m)
-        b = Brain(cp, cortex=cortex, lock=True, **{**brain_kw, "sleep_on_restart": False})
+        kw = stack_off(brain_kw) if arm == "both-off" else brain_kw   # the null: the default stack explicitly off
+        b = Brain(cp, cortex=cortex, lock=True, **{**kw, "sleep_on_restart": False})
         try:
             if check_pending:
                 assert not b.pending(), "the trunk has an unslept day: an interview copy must start from a slept home"
