@@ -21,7 +21,7 @@
     The spec's adapters-off gate fails by construction and its amendment is OWED. Use an explicit `{"recall_choice": null, "recall_led_gain": null, "inner_recollection": false}` for OFF arms.
   - NEW life_weekly baseline = the ON lives in `brain/eval/transcripts/c6/`. Old nulls stay valid as OFF (re-run identical).
 - **NOW (2-day cap from 12-19 noon): 'says it does not know' (#291).** Never+dup fabrication is the largest remaining E (E_never 2.92, E_dup 2.38 per life).
-  Design: `2026-12-19-dont-know-design-round.md` (pick D1a element-mismatch trigger + D1b winner+stance reply). LIVE: Step 0a log-only 'mmlog' arm (building), then gates G1-G3.
+  Design: `2026-12-19-dont-know-design-round.md`. Step 0a STOP (told 0 fires; open 7/168; reach 45<56); offline rule search FAIL. Lever count 2 -> research round next.
 - **PARKED:** blurting (23 levers; `2026-12-16-blurting-stocktake.md`).
   - Owner question barred: may sleep replay the brain's own Q/A turns (q_own)? CRM self-report: pre-read STOP 12-16; next method M-B.
 - **INFRA (owner 12-17):**
@@ -30,7 +30,7 @@
   - Hermes alert jobs keep running until the AI-free notification system replaces them. Plan: `_scratch/notifications_plan_2026-12-17.md`. Memory: project_2026_12_17_notifications_ai_free.
   - Phase 0 + Phase 1 (Gatus, shadow week to ~12-24) + 1b are LIVE; Proton race fix LIVE (judge RACE-METRICS ~3 weeks). Next: Phase 2 (move Hermes jobs), then stop Hermes.
 - **WORKSTATION:**
-  - sim-rag-autoupdate.timer is STOPPED: it fails its gate every run and eats 6-7 GB. Restart it after this branch lands on main (RAG fix 1a6947bbe).
+  - sim-rag-autoupdate.timer is DISABLED (owner 12-19; a stop did not survive reboot): it fails its gate and eats 6-7 GB. Re-enable after this branch lands on main (RAG fix 1a6947bbe).
   - gpu_queue: one brain job at a time. LGG PAUSED by the owner (12-18). Local model retired (12-19; Hermes LLM_BASE empty, ~/apps ffcf8a1).
 - **AFTER A W REBOOT:** re-arm `tools/attention_watch.py --loop`.
   - Ack chronic keys: minipc-idle-pool40/41/42, s-pool-empty. s-pi-silent and s-driver-silent are silenced until 2100 in sim-rev/watch/attention_state.json (Pi and Hermes driver retired 12-17; delete the keys to re-enable).
