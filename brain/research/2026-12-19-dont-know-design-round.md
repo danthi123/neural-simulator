@@ -172,3 +172,16 @@ After a GO on dev and test2, land it through land-result: a skeptic, then full l
 - E_stale (2.25 per life) and E_open (1.62 per life).
 - Never rows that hwq abstained on (36/72) unless the D2b leg joins.
 - Untold attributes of a told topic, such as the neighbour's name when only the neighbour's wind chimes were told.
+
+## Step 0a RESULT (2026-12-19 ~13:45): STOP for the mm bars. Formally VOID by sanity, but the gates fail regardless.
+`brain/experiments/results/dk_s0a/VERDICT.md`, 24 trunks.
+- **G1 told guard: PASS.** The trigger never fires on a told row (0/259 told_ok, 0/360 told).
+- **G2 open guard: FAIL.** 7/168 against ≤ 2: open-feeling 5/38 and open-knowledge 2/30. These are the "how are you feeling" rows the round flagged as the open risk.
+- **G3 reach: FAIL.** 45 fired never+dup rows (12 never, 33 dup), all of them fabricated, against ≥ 56.
+- **D2b abstain leg: does not join.** dev AUROC 0.44 against 0.85.
+- **Sanity:** repro differed from the banked life on 2 trunks (`_lw4_on_ss1_s43`, `_lw4_t2on_ss1_s102`), so the run is formally VOID. Excluding them still fails G2 and G3.
+  - The repro mismatch is an instrument question to check: possible nondeterminism in the default-stack probe.
+- **Reading:**
+  - The element-mismatch trigger is very precise (0 told fires) but reaches only about half the fabrications: 45 of the 89 never+dup rows hled fabricated in its fetched pool.
+  - It cannot separate "how are you feeling" from never-told questions.
+  - Lever count on #291 under the new default: 1. The named next method is the abstain-half read, and D2b failed it here.

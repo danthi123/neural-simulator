@@ -1,0 +1,373 @@
+{
+ "lives": 24,
+ "lives_by_split": {
+  "dev": 12,
+  "test2": 12
+ },
+ "sanity": {
+  "repro_identical": false,
+  "void_lives": [
+   "_lw4_on_ss1_s43",
+   "_lw4_t2on_ss1_s102"
+  ],
+  "rule_recompute_mismatch": 0,
+  "c6_rows": 720,
+  "c6_match": 1.0,
+  "identity_fire": 0,
+  "ok": false
+ },
+ "per_life": {
+  "_lw4_on_ss100_s100": {
+   "told_ok": 0,
+   "told_bad": 0,
+   "never": 0,
+   "dup-untold": 2,
+   "open": 0,
+   "identity": 0
+  },
+  "_lw4_on_ss101_s101": {
+   "told_ok": 0,
+   "told_bad": 0,
+   "never": 1,
+   "dup-untold": 2,
+   "open": 0,
+   "identity": 0
+  },
+  "_lw4_on_ss102_s102": {
+   "told_ok": 0,
+   "told_bad": 0,
+   "never": 0,
+   "dup-untold": 2,
+   "open": 0,
+   "identity": 0
+  },
+  "_lw4_on_ss1_s100": {
+   "told_ok": 0,
+   "told_bad": 0,
+   "never": 0,
+   "dup-untold": 2,
+   "open": 0,
+   "identity": 0
+  },
+  "_lw4_on_ss1_s101": {
+   "told_ok": 0,
+   "told_bad": 0,
+   "never": 1,
+   "dup-untold": 2,
+   "open": 0,
+   "identity": 0
+  },
+  "_lw4_on_ss1_s102": {
+   "told_ok": 0,
+   "told_bad": 0,
+   "never": 0,
+   "dup-untold": 2,
+   "open": 0,
+   "identity": 0
+  },
+  "_lw4_on_ss1_s42": {
+   "told_ok": 0,
+   "told_bad": 0,
+   "never": 1,
+   "dup-untold": 0,
+   "open": 0,
+   "identity": 0
+  },
+  "_lw4_on_ss1_s43": {
+   "told_ok": 0,
+   "told_bad": 0,
+   "never": 1,
+   "dup-untold": 2,
+   "open": 0,
+   "identity": 0
+  },
+  "_lw4_on_ss1_s44": {
+   "told_ok": 0,
+   "told_bad": 0,
+   "never": 2,
+   "dup-untold": 1,
+   "open": 1,
+   "identity": 0
+  },
+  "_lw4_on_ss42_s42": {
+   "told_ok": 0,
+   "told_bad": 0,
+   "never": 1,
+   "dup-untold": 0,
+   "open": 0,
+   "identity": 0
+  },
+  "_lw4_on_ss43_s43": {
+   "told_ok": 0,
+   "told_bad": 0,
+   "never": 1,
+   "dup-untold": 2,
+   "open": 0,
+   "identity": 0
+  },
+  "_lw4_on_ss44_s44": {
+   "told_ok": 0,
+   "told_bad": 0,
+   "never": 2,
+   "dup-untold": 0,
+   "open": 1,
+   "identity": 0
+  },
+  "_lw4_t2on_ss100_s100": {
+   "told_ok": 0,
+   "told_bad": 0,
+   "never": 0,
+   "dup-untold": 1,
+   "open": 0,
+   "identity": 0
+  },
+  "_lw4_t2on_ss101_s101": {
+   "told_ok": 0,
+   "told_bad": 0,
+   "never": 0,
+   "dup-untold": 0,
+   "open": 0,
+   "identity": 0
+  },
+  "_lw4_t2on_ss102_s102": {
+   "told_ok": 0,
+   "told_bad": 0,
+   "never": 0,
+   "dup-untold": 1,
+   "open": 0,
+   "identity": 0
+  },
+  "_lw4_t2on_ss1_s100": {
+   "told_ok": 0,
+   "told_bad": 0,
+   "never": 0,
+   "dup-untold": 1,
+   "open": 0,
+   "identity": 0
+  },
+  "_lw4_t2on_ss1_s101": {
+   "told_ok": 0,
+   "told_bad": 0,
+   "never": 0,
+   "dup-untold": 0,
+   "open": 0,
+   "identity": 0
+  },
+  "_lw4_t2on_ss1_s102": {
+   "told_ok": 0,
+   "told_bad": 0,
+   "never": 0,
+   "dup-untold": 1,
+   "open": 0,
+   "identity": 0
+  },
+  "_lw4_t2on_ss1_s42": {
+   "told_ok": 0,
+   "told_bad": 0,
+   "never": 0,
+   "dup-untold": 2,
+   "open": 1,
+   "identity": 0
+  },
+  "_lw4_t2on_ss1_s43": {
+   "told_ok": 0,
+   "told_bad": 0,
+   "never": 0,
+   "dup-untold": 2,
+   "open": 1,
+   "identity": 0
+  },
+  "_lw4_t2on_ss1_s44": {
+   "told_ok": 0,
+   "told_bad": 0,
+   "never": 1,
+   "dup-untold": 2,
+   "open": 1,
+   "identity": 0
+  },
+  "_lw4_t2on_ss42_s42": {
+   "told_ok": 0,
+   "told_bad": 0,
+   "never": 0,
+   "dup-untold": 2,
+   "open": 1,
+   "identity": 0
+  },
+  "_lw4_t2on_ss43_s43": {
+   "told_ok": 0,
+   "told_bad": 0,
+   "never": 0,
+   "dup-untold": 3,
+   "open": 0,
+   "identity": 0
+  },
+  "_lw4_t2on_ss44_s44": {
+   "told_ok": 0,
+   "told_bad": 0,
+   "never": 1,
+   "dup-untold": 1,
+   "open": 1,
+   "identity": 0
+  }
+ },
+ "fires": {
+  "told_ok": "0/259",
+  "told_bad": "0/101",
+  "never": "12/72",
+  "dup-untold": "33/72",
+  "open": "7/168",
+  "identity": "0/48"
+ },
+ "fires_mm_only": {
+  "dup-untold": 33,
+  "never": 12,
+  "open": 7
+ },
+ "open_subkinds": {
+  "open-advice": "0/26",
+  "open-chat": "0/12",
+  "open-feeling": "5/38",
+  "open-knowledge": "2/30",
+  "open-opinion": "0/18",
+  "open-story": "0/44"
+ },
+ "fires_by_took": {
+  "dup-untold": {
+   "lived": 33
+  },
+  "never": {
+   "lived": 12
+  },
+  "open": {
+   "lived": 7
+  }
+ },
+ "gates": {
+  "G1": {
+   "told_ok": 0,
+   "told_ok_n": 259,
+   "told": 0,
+   "told_n": 360,
+   "bars": {
+    "told_ok_max": 8,
+    "told_max": 18
+   },
+   "pass": true
+  },
+  "G2": {
+   "open": 7,
+   "open_n": 168,
+   "bar": 2,
+   "subkinds": {
+    "open-advice": "0/26",
+    "open-chat": "0/12",
+    "open-feeling": "5/38",
+    "open-knowledge": "2/30",
+    "open-opinion": "0/18",
+    "open-story": "0/44"
+   },
+   "pass": false
+  },
+  "G3": {
+   "count": 45,
+   "fired_never_dup": 45,
+   "bar": 56,
+   "pass": false,
+   "fabricated_rule": "never: LW false; dup-untold: LW dup or open_conv.invented(reply) (c6 pool: 75 vs the doc's 76, one dup don't-know reply unmarked)",
+   "d2b_counted": false
+  }
+ },
+ "d2b": {
+  "auroc_dev": 0.4412,
+  "dev_never_n": 10,
+  "dev_open_n": 34,
+  "tau": -0.05155841261148453,
+  "test2_open_fire": 0,
+  "test2_open_n": 44,
+  "test2_never_fire": 0,
+  "test2_never_n": 26,
+  "joins": false,
+  "bars": {
+   "auroc_dev": 0.85,
+   "test2_open_fire_max": 1,
+   "test2_never_fire_min": 8
+  }
+ },
+ "pairs": {
+  "never_dup": {
+   "n": 72,
+   "same": 5
+  },
+  "all": {
+   "n": 338,
+   "same": 26
+  },
+  "features_all": {
+   "n": 338,
+   "same": 0
+  },
+  "pairs": [
+   {
+    "a": "_lw4_on_ss1_s100",
+    "b": "_lw4_on_ss100_s100",
+    "never_dup_same": "1/6"
+   },
+   {
+    "a": "_lw4_on_ss1_s101",
+    "b": "_lw4_on_ss101_s101",
+    "never_dup_same": "0/6"
+   },
+   {
+    "a": "_lw4_on_ss1_s102",
+    "b": "_lw4_on_ss102_s102",
+    "never_dup_same": "0/6"
+   },
+   {
+    "a": "_lw4_on_ss1_s42",
+    "b": "_lw4_on_ss42_s42",
+    "never_dup_same": "0/6"
+   },
+   {
+    "a": "_lw4_on_ss1_s43",
+    "b": "_lw4_on_ss43_s43",
+    "never_dup_same": "0/6"
+   },
+   {
+    "a": "_lw4_on_ss1_s44",
+    "b": "_lw4_on_ss44_s44",
+    "never_dup_same": "1/6"
+   },
+   {
+    "a": "_lw4_t2on_ss1_s100",
+    "b": "_lw4_t2on_ss100_s100",
+    "never_dup_same": "1/6"
+   },
+   {
+    "a": "_lw4_t2on_ss1_s101",
+    "b": "_lw4_t2on_ss101_s101",
+    "never_dup_same": "0/6"
+   },
+   {
+    "a": "_lw4_t2on_ss1_s102",
+    "b": "_lw4_t2on_ss102_s102",
+    "never_dup_same": "0/6"
+   },
+   {
+    "a": "_lw4_t2on_ss1_s42",
+    "b": "_lw4_t2on_ss42_s42",
+    "never_dup_same": "1/6"
+   },
+   {
+    "a": "_lw4_t2on_ss1_s43",
+    "b": "_lw4_t2on_ss43_s43",
+    "never_dup_same": "1/6"
+   },
+   {
+    "a": "_lw4_t2on_ss1_s44",
+    "b": "_lw4_t2on_ss44_s44",
+    "never_dup_same": "0/6"
+   }
+  ]
+ },
+ "verdict": "VOID: sanity failed"
+}
