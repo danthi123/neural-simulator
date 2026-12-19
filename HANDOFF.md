@@ -22,8 +22,9 @@
   - NEW life_weekly baseline = the ON lives in `brain/eval/transcripts/c6/`. Old nulls stay valid as OFF (re-run identical).
 - **#291 'says it does not know': PARKED 12-19** (3 levers stopped: mm trigger, feature-rule search, owner read K1 AUROC 0.75). Missing prerequisite: a question-level
   'only the user could have told me' read. The test3 bank stays frozen and unread. Records: `2026-12-19-dont-know-{design-round,rule-search,research-round}.md`.
-- **NOW (12-19 pm, 2-day cap): corrected facts.** On 72 dev update rows, hwq chose the new telling but the reply stayed stale 13 times, and hwq abstained (stale) 9 times.
-  LIVE: supersession-gated slept gain (Brain(recall_sup_gain), 0.2 when rule D's winner is the newest of >= 2 near-tied lived episodes). Step 0 = probe arms sup / sup_sham on 12 trunks.
+- **NOW (12-19 pm, 2-day cap to 12-21 pm): corrected facts.** The supersession-gain lever was KILLED (update 44->43, refusals 0->7; `2026-12-19-supersession-step0.md`).
+  Diagnosis of the 28 failing update rows: 13 right-episode-stale (the NEW telling contains the old value), 10 near-bar abstentions, 5 sibling fetches. LIVE: design round (`_scratch_cf/`).
+  Weekly 12-19 at seed 42: stack on equals off (Nova, 4/4 told); the default-seed 'Dan' + story loop was sleep-seed noise. The weekly needs `_free()` between Brains (done).
 - **PARKED:** blurting (23 levers; `2026-12-16-blurting-stocktake.md`).
   - Owner question barred: may sleep replay the brain's own Q/A turns (q_own)? CRM self-report: pre-read STOP 12-16; next method M-B.
 - **INFRA (owner 12-17):**
