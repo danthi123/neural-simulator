@@ -1360,7 +1360,7 @@ def render_md(out: dict) -> str:
             L += ["", f"- {arm} (supersession gain {SUP_GAIN}): lived-winner turns at a gain {se['lived_on']}, superseded "
                       f"{se['superseded_lived']}, lowered {se['lowered']} {se['lowered_qids']}; gains {se['gains']}"
                   + ("" if not pl else f"; sham plan from {pl['source']}: target {pl['target']}, candidates "
-                     f"{pl['candidates']}, planned {pl['planned']}")]
+                     f"{pl.get('candidates', 'per stratum')}, planned {pl.get('planned')}")]
     for arm, rec in out["arms"].items():
         s_ = rec.get("mmlog")
         if s_:
