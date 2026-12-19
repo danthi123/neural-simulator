@@ -611,3 +611,6 @@ Board #291 appended: CRM Step 0 (honest self-report on "do you remember X") pre-
 
 ## 2026-12-18  hwq recall choice NARROWED
 New task #292 (Memory, de-risked): brain-native hippocampal memory choice; CONFIRM NARROWED, not on by default; fixing voice echo and never-told leak first.
+
+## 2026-12-19  default flip: hwq_led + blend
+Task #292 closed: the brain-native memory choice is on by default at 1.5B (merge 7529574c7).
