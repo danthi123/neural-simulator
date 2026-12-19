@@ -231,3 +231,9 @@ The null perturbation is `sleep_seed` = seed (the baseline) / 1 / 2: only the re
 
 - Correction (12-17 night): the baseline lives ran with `sleep_seed` = the life seed (42, 43, ...), not 0. The band columns labelled ss0 are that run.
   The band is still three distinct replay seeds per life.
+
+### Note (2026-12-19): the default stack flip and the validity gate
+- From 7529574c7 a 1.5B Brain defaults to hwq_led + led gain 0.5 + the B*-gated blend.
+- life_weekly's OFF / null / lesion arms must pass explicit off: `recall_choice=None`, `recall_led_gain=None`, `inner_recollection=False`. The flip commit's eval changes do this.
+- The §8 validity gate (intact vs adapters-off) now fails by construction, because told-fact recall is hippocampal. CONFIRM 4 replaced it with a reply-level all-off lesion (rule 4).
+- A sound gate amendment is still OWED. Candidate: intact vs both-off with a non-vacuous null, or the all-off lesion made a standing arm.
