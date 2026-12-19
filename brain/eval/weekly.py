@@ -128,6 +128,22 @@ def run(home: str, cortex: Cortex, lesion: bool, lines: list):
             b.set_lesions(hippocampus_off=True)
         lines.append(f"\n### {s}\n")
         _session(b, turns, lines, tag)
+        del b
+        _free()
+
+
+def _free():
+    """Release a finished Brain's GPU memory now. Under the default stack (12-19) a Brain holds a reference cycle
+    (its recall chooser keeps a bound method of the Brain), so it is freed only by the cycle collector; opening the
+    next arm's Brain before that ran out of VRAM at 1.5B. Behaviour of every Brain is unchanged."""
+    import gc
+    gc.collect()
+    try:
+        import torch
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+    except Exception:   # noqa: BLE001
+        pass
 
 
 def run_shared(homes: dict, cortex: Cortex, lines: list, sleep_lesion: bool = False):
@@ -137,7 +153,9 @@ def run_shared(homes: dict, cortex: Cortex, lines: list, sleep_lesion: bool = Fa
     intact, lesion = homes["intact"], homes["lesion"]
     lines.append("\n## session 1 (shared by both arms)\n")
     _session(_note(Brain(intact, cortex=cortex, **_kw("session 1")), "session 1"), SESSION_1, lines, "session 1")
+    _free()
     _note(Brain(intact, cortex=cortex, **_kw("shared night")), "shared night").save()      # restart = the one night
+    _free()
     shutil.copytree(intact, lesion)
     arms = [("intact", intact, False, False), ("lesion: hippocampus off", lesion, True, False)]
     if sleep_lesion:   # --sleep-lesion: also switch off what the night learned (the pretrained synapses speak)
@@ -149,6 +167,8 @@ def run_shared(homes: dict, cortex: Cortex, lines: list, sleep_lesion: bool = Fa
         b.set_lesions(hippocampus_off=off, consolidated_off=cons_off)
         lines.append(f"\n## {name}\n\n### session 2 (after restart)\n")
         _session(b, SESSION_2, lines, name)
+        del b
+        _free()
 
 
 def main(argv=None, cortex: Cortex | None = None):
