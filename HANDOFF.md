@@ -20,8 +20,8 @@
   - Caveats: about 70% of the gain is updates; terse bare-name answers; never-told invention unchanged (E_never about 3); other model sizes resolve OFF.
     The spec's adapters-off gate fails by construction and its amendment is OWED. Use an explicit `{"recall_choice": null, "recall_led_gain": null, "inner_recollection": false}` for OFF arms.
   - NEW life_weekly baseline = the ON lives in `brain/eval/transcripts/c6/`. Old nulls stay valid as OFF (re-run identical).
-- **NEXT PROBLEM (12-19, 2-day cap):** pick between DG separation + forgetting (the owner's named build) and never-told fabrication (#291).
-  Write the before-build brief first.
+- **NOW (2-day cap from 12-19 noon): 'says it does not know' (#291).** Never+dup fabrication is the largest remaining E (E_never 2.92, E_dup 2.38 per life).
+  Design: `2026-12-19-dont-know-design-round.md` (pick D1a element-mismatch trigger + D1b winner+stance reply). LIVE: Step 0a log-only 'mmlog' arm (building), then gates G1-G3.
 - **PARKED:** blurting (23 levers; `2026-12-16-blurting-stocktake.md`).
   - Owner question barred: may sleep replay the brain's own Q/A turns (q_own)? CRM self-report: pre-read STOP 12-16; next method M-B.
 - **INFRA (owner 12-17):**
