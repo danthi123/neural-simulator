@@ -56,12 +56,28 @@ rbench dumps / lw_probe's lived stream never contain it.
 
 Cost: `cost` counts the online update (observe: one adapters-off forward of the lived turn + the float64 sums) and the
 row reads of the choice (episodes on the first question after a Brain opens, then new episodes and new cues); hear()
-puts the turn's milliseconds in info['recall_choice_ms'].
+puts the turn's milliseconds in info['recall_choice_ms']. Per question, decide() is O(all stored episode rows): with E
+episodes of R rows in all, a cue of T rows and width C it centres every episode row on mu_H and the frame mean mE
+(O(R C)) and scores every candidate (T x R_i cosines, O(T R C) in all), so the choice grows linearly with the store
+(the read of an uncached text is one adapters-off forward of that text). The row cache (`_rows`, text -> fp16 rows) is
+an LRU bounded at ROW_CACHE_MAX texts (512): below the cap nothing is evicted and the choice and its reads are exactly
+the unbounded cache's (a text's rows never change, so an evicted text read again gives the same rows; tested); above it,
+memory stays bounded and the evicted texts cost a forward each again (with more than ROW_CACHE_MAX episodes, every
+question re-reads the episodes it evicted).
+
+Bootstrap (HwqChooser.bootstrap; Brain.__init__ when <home>/recall_stats.pt is missing): an old home lived with the
+switch off, or a fresh home, has no saved statistics. They are rebuilt from the brain's own stored LIVED (non-permanent)
+episodes in stored order, each read as a lived turn is (from the birth base, adapters off, layer LAYER): an episode stored
+in the lived format '<heard>\n\nAssistant: <reply>' as that exchange (lived_ids), a telling stored as text as its heard
+rows only ('User: <text>\n\n'). Deterministic (forwards only, no RNG). A fresh home has no lived episode: nothing is
+read and the statistics stay empty (exactly the pre-bootstrap state). The record is `bootstrapped` = {episodes, rows,
+cues}; when it added rows, every choice record carries stats_bootstrapped True.
 """
 from __future__ import annotations
 
 import os
 import time
+from collections import OrderedDict
 
 import torch
 import torch.nn.functional as F
@@ -73,6 +89,7 @@ POOL = "sal"
 UNIVERSAL_COS = 0.999
 STATS_FILE = "recall_stats.pt"
 STATS_VERSION = 1
+ROW_CACHE_MAX = 512   # the chooser's row cache: at most this many texts (LRU); host constant, a memory bound only
 
 
 # ================================================================ the read (moved from rbench; rbench re-exports it)
@@ -326,7 +343,9 @@ class HwqChooser:
         self.layer = LAYER if layer is None else int(layer)
         self.stats = stats if stats is not None else RecallStats(self.layer)
         self.z0, self.kap = float(z0), float(kap)
-        self._rows = {}      # text -> fp16 rows (episodes and cues)
+        self._rows = OrderedDict()   # text -> fp16 rows (episodes and cues), LRU bounded at cache_max texts
+        self.cache_max = ROW_CACHE_MAX
+        self.bootstrapped = None     # Brain sets it via bootstrap(): {episodes, rows, cues} (None = statistics loaded)
         self.last = None
         self.active = False  # Brain.hear sets it around its own speaking turn; Hippocampus.recall consults it
         self.stats_missing = False   # Brain sets it: a lived home (turns > 0) opened without saved statistics
@@ -338,9 +357,29 @@ class HwqChooser:
             t0 = time.perf_counter()
             r = read_rows(self.plastic_of(), base, list(self.encode(text)), self.layer).half()
             self._rows[text] = r
+            while len(self._rows) > self.cache_max:   # LRU: drop the least recently used text
+                self._rows.popitem(last=False)
+                self.cost["evicted_n"] = self.cost.get("evicted_n", 0) + 1
             self.cost["read_n"] += 1
             self.cost["read_s"] += time.perf_counter() - t0
+        else:
+            self._rows.move_to_end(text)
         return r.float()
+
+    def bootstrap(self, base, texts: list) -> dict:
+        """Statistics from the brain's own stored lived episodes (texts, in stored order) when no saved statistics
+        exist (module doc, Bootstrap). Adds to self.stats; -> and sets self.bootstrapped = {episodes, rows, cues}."""
+        sep = "\n\nAssistant: "
+        for text in texts:
+            heard, cut, said = text.partition(sep)
+            if cut:
+                ids, n_h = lived_ids(self.encode, heard, said, self.asst)
+            else:
+                ids = list(self.encode(f"User: {text.strip()}\n\n"))
+                n_h = len(ids)
+            self.stats.add(read_rows(self.plastic_of(), base, ids, self.layer), n_h, heard if cut else text)
+        self.bootstrapped = {"episodes": len(texts), "rows": self.stats.mu_n, "cues": len(self.stats.cue)}
+        return self.bootstrapped
 
     def observe(self, base, heard: str, said: str):
         """The online update after one lived turn (hear() calls it after the reply)."""
@@ -384,6 +423,8 @@ class HwqChooser:
             self.last["adapters_on"] = took != "lived"
         if self.stats_missing:
             self.last["stats_missing"] = True
+        if self.bootstrapped and self.bootstrapped["episodes"]:
+            self.last["stats_bootstrapped"] = True
         if took == "none":   # hwq_abs: the self-knowledge (never a candidate) answers when the shipped recall would
             snap = [(e.uses, e.strength, e.last_used) for e in hippo.episodes]
             fetch = getattr(hippo, "last_fetch", None)
