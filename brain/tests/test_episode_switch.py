@@ -56,8 +56,8 @@ def test_speaker_contrast_changes_content_not_key(tmp_path):
 
 def test_speaker_contrast_with_sall_keeps_routing_and_persists(tmp_path):
     import torch
-    from brain.tests.test_key_bar_switch import Stub15
-    kw = dict(KW, key="S_all", key_bar="size")
+    from brain.tests.test_key_bar_switch import KW15, Stub15   # KW15: the default stack explicitly off (12-18 flip)
+    kw = dict(KW15, key="S_all", key_bar="size")
     a = Brain(str(tmp_path / "a"), cortex=Stub15(), **kw, speaker_contrast=3.0)
     b = Brain(str(tmp_path / "b"), cortex=Stub15(), **kw)
     _talk(a), _talk(b)
@@ -98,8 +98,8 @@ def test_self_completion_changes_self_content_not_key_or_tellings(tmp_path):
 
 def test_self_completion_with_sall_keeps_routing(tmp_path):
     import torch
-    from brain.tests.test_key_bar_switch import Stub15
-    kw = dict(KW, key="S_all", key_bar="size")
+    from brain.tests.test_key_bar_switch import KW15, Stub15   # KW15: the default stack explicitly off (12-18 flip)
+    kw = dict(KW15, key="S_all", key_bar="size")
     a = Brain(str(tmp_path / "a"), cortex=Stub15(), **kw, self_completion=True)
     b = Brain(str(tmp_path / "b"), cortex=Stub15(), **kw, self_completion=False)
     q = "What's your name?"
