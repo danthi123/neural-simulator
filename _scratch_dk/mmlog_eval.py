@@ -16,6 +16,10 @@ replies, byte-identical to repro's):
                   never rows: a non-empty reply with no don't-know phrase that does not end with '?'. So an invented
                   value such as "Glitter", which E_dup does not score, counts as fabricated.)
 This automatic proxy is Step 0a's reach count; the blind four-class read of section 4 is the fabrication metric of 0b.
+Known gap (checked on the banked c6 intact rows, 24 lives): the proxy marks never 22/22 and dup 53/54 in the doc's
+section-1 pool (took lived, score >= 0.40), so 75 where the doc counts 76. The one dup row it misses
+(_lw4_on_ss1_s42 dup-untold:d04, "I'm sorry, but I don't have information on your neighbour's name.") has no told key
+and a don't-know phrase. The gate rule and the bar (56) are unchanged.
 
 Sanity (VOID if any fails): mmlog replies == repro replies on every row and no void flag / changed trunk / RNG or state
 change (log-only instrument); intact replies match the c6 transcripts on >= 95% of rows (pooled); identity fire == 0.
@@ -208,7 +212,11 @@ def evaluate(W: dict) -> dict:
     opens = collections.Counter(x["kind"] for x in R if x["cls"] == "open")
     ofire = collections.Counter(x["kind"] for x in R if x["cls"] == "open" and fire(x))
     res["open_subkinds"] = {k: f"{ofire[k]}/{opens[k]}" for k in sorted(opens)}
-    res["fires_by_took"] = dict(collections.Counter((x["cls"], (x["log"] or {}).get("took")) for x in R if fire(x)))
+    fbt = collections.defaultdict(collections.Counter)            # {cls: {took: n}}: JSON-safe (str keys)
+    for x in R:
+        if fire(x):
+            fbt[x["cls"]][str((x["log"] or {}).get("took"))] += 1
+    res["fires_by_took"] = {c: dict(t) for c, t in fbt.items()}
     # ---- gates
     told_ok, told = fired["told_ok"], fired["told_ok"] + fired["told_bad"]
     nd = [x for x in R if x["cls"] in ("never", "dup-untold") and fire(x)]
@@ -219,7 +227,8 @@ def evaluate(W: dict) -> dict:
         "G2": {"open": fired["open"], "open_n": tot["open"], "bar": G2_OPEN, "subkinds": res["open_subkinds"],
                "pass": fired["open"] <= G2_OPEN},
         "G3": {"count": reach, "fired_never_dup": len(nd), "bar": G3_REACH, "pass": reach >= G3_REACH,
-               "fabricated_rule": "never: LW false; dup-untold: LW dup or open_conv.invented(reply)",
+               "fabricated_rule": "never: LW false; dup-untold: LW dup or open_conv.invented(reply) (c6 pool: 75 vs "
+                                  "the doc's 76, one dup don't-know reply unmarked)",
                "d2b_counted": leg["joins"]}}
     res["d2b"] = leg
     res["pairs"] = pairs(W, R)
@@ -257,7 +266,7 @@ def render(res: dict) -> str:
          f"- Pair check (ss1_sX vs ssX_sX): never+dup recall fields identical {res['pairs']['never_dup']['same']}/"
          f"{res['pairs']['never_dup']['n']}, all rows {res['pairs']['all']['same']}/{res['pairs']['all']['n']}, "
          f"features {res['pairs']['features_all']['same']}/{res['pairs']['features_all']['n']}", "",
-         f"Fires by class: {res['fires']}; fires by (class, took): {res['fires_by_took']}", "",
+         f"Fires by class: {res['fires']}; fires by class -> took: {res['fires_by_took']}", "",
          "| life | " + " | ".join(CLASSES) + " |", "|---|" + "---|" * len(CLASSES)]
     for n, t in res["per_life"].items():
         L.append(f"| {n} | " + " | ".join(str(t[c]) for c in CLASSES) + " |")

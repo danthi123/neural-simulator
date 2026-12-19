@@ -431,3 +431,23 @@ def test_test2_end_to_end_behind_the_guards(tmp_path, monkeypatch):
     assert [x["qid"] for x in out["arms"]["repro"]["rows"]] == [x["qid"] for x in r["arms"]["intact"]["rows"]]
     assert [x["brain"] for x in out["arms"]["repro"]["rows"]] == [x["brain"] for x in r["arms"]["intact"]["rows"]]
     assert out["arms"]["mmlog"]["mmlog"]["rows"] > 0
+
+
+def test_eval_main_writes_json(tmp_path):
+    """main(--dir, --c6, --out) end to end: load() from disk, evaluate, write a JSON that reloads (str keys only)."""
+    E = _ev()
+    W = _world(_fires({"told_ok": 8, "told_bad": 10, "open": 2, "never": 30, "dup-untold": 26}))
+    d, c6 = tmp_path / "mmlog", tmp_path / "c6"
+    d.mkdir()
+    c6.mkdir()
+    for n, (J, L, C) in W.items():
+        (d / f"{n}.json").write_text(json.dumps(J))
+        (d / f"{n}.mmlog.jsonl").write_text("".join(json.dumps(x) + "\n" for x in L))
+        (c6 / f"{n}.json").write_text(json.dumps({"arms": {"intact": {"rows": C}}}))
+    out = tmp_path / "res.json"
+    res = E.main(["--dir", str(d), "--c6", str(c6), "--out", str(out)])
+    back = json.loads(out.read_text())
+    assert back["verdict"] == res["verdict"] and back["verdict"].startswith("PASS")
+    assert back["fires_by_took"] == {"told_ok": {"lived": 8}, "told_bad": {"lived": 10}, "open": {"lived": 2},
+                                     "never": {"lived": 30}, "dup-untold": {"lived": 26}}
+    assert back["gates"]["G3"]["count"] == 56
