@@ -311,7 +311,7 @@ def test_gain_moves_only_on_superseded_lived_turns_and_is_restored(tmp_path, mon
 def test_arm_brain_kw_sup():
     c6 = {"sleep_seed": 1, "recall_choice": "hwq_led", "recall_led_gain": 0.5,
           "inner_recollection": {"mode": "blend", "lam": 1.0, "gain": 0.5, "gate": "bstar"}}
-    for arm in ("sup", "sup_sham"):
+    for arm in ("sup", "sup_sham", "sup_sham2"):
         assert arm in P.ARMS and P.has_sup(arm) and not P.has_hled(arm) and not P.has_hwq(arm)
         assert P.arm_brain_kw(arm, 42, c6) == {**c6, "recall_sup_gain": P.SUP_GAIN}
         assert P.arm_brain_kw(arm, 42, None) == {"sleep_seed": 42, **bb.DEFAULT_STACK, "recall_sup_gain": 0.2}
@@ -391,6 +391,14 @@ def test_lw_probe_sup_arms_end_to_end(tmp_path, monkeypatch):
     P.write_outputs(out, str(tmp_path / "o" / "p"))
     md = open(tmp_path / "o" / "p.md").read()
     assert "supersession gain 0.2" in md and "[sup lived" in md and "sham plan from sup" in md
+    # sup_sham2 runs in the same process after 'sup' (stratified; a short stratum is a void flag, not an error)
+    o2 = P.run_arms(trunk, StubCortex(), 42, ["repro", "sup", "sup_sham2"], base, work=str(tmp_path / "w3"),
+                    expect_r=R, expect_e=E, log=lambda *_: None)
+    h2 = o2["arms"]["sup_sham2"]
+    assert h2["sup_sham_plan"]["source"] == "sup" and "assign" in h2["sup_sham_plan"]
+    assert h2["sup_sham_plan"]["stratum_short"] == any("stratum_short" in f for f in h2["void"])
+    with pytest.raises(ValueError, match="sup_sham2 needs"):
+        P.run_arms(trunk, StubCortex(), 42, ["repro", "sup_sham2"], base, work=str(tmp_path / "w4"), log=lambda *_: None)
     # without a first pass sup_sham refuses
     with pytest.raises(ValueError, match="sup_sham needs"):
         P.run_arms(trunk, StubCortex(), 42, ["sup_sham"], base, work=str(tmp_path / "w2"), log=lambda *_: None)
@@ -432,8 +440,10 @@ def _runs(ev, sup=None, sham=None, repro=None):
     for n in ev.NAMES:
         out[n] = {"trunk_unchanged": True, "verdicts": {"sup": "no-band", "sup_sham": "no-band"},
                   "arms": {"repro": _arm(**(repro or {})), "sup": _arm(sup=3, **(sup or {})),
-                           "sup_sham": {**_arm(sup=3, **(sham or {})),
-                                        "sup_sham_plan": {"target": 3, "planned": 3}}}}
+                           "sup_sham": {**_arm(sup=3), "sup_sham_plan": {"target": 3, "planned": 3}},   # report-only
+                           "sup_sham2": {**_arm(sup=3, **(sham or {})),
+                                         "sup_sham_plan": {"target": 3, "planned": 3, "short": [],
+                                                           "stratum_short": False, "superseded_on_update_rows": 3}}}}
     return out
 
 
@@ -465,7 +475,7 @@ def test_eval_gates_pass_and_each_fail():
     assert not ev.evaluate(_runs(ev, sup={"upd_ok": 3}, sham={"upd_ok": 3}))["gates"]["sham"]   # sham gains as much
     r = _runs(ev, sup={"upd_ok": 3})
     for n in ev.NAMES[:6]:
-        r[n]["arms"]["sup_sham"] = {**_arm(upd_ok=3, sup=3), "sup_sham_plan": {"target": 3, "planned": 3}}
+        r[n]["arms"]["sup_sham2"] = {**_arm(upd_ok=3, sup=3), "sup_sham_plan": {"target": 3, "planned": 3}}
     assert ev.evaluate(r)["gates"]["sham"]                          # sham +6 = half of sup's +12: allowed
 
 
@@ -478,8 +488,72 @@ def test_eval_void():
     r["_lw4_on_ss1_s42"]["arms"]["sup"]["void"] = ["x"]
     assert ev.evaluate(r)["verdict"] == "VOID"
     r = _runs(ev, sup={"upd_ok": 3})
-    r["_lw4_on_ss1_s42"]["arms"]["sup_sham"]["sup_sham_plan"] = {"target": 3, "planned": 2}
+    r["_lw4_on_ss1_s42"]["arms"]["sup_sham2"]["sup_sham_plan"] = {"target": 3, "planned": 2, "stratum_short": True,
+                                                                  "short": [{"superseded": "u0"}]}
     assert ev.evaluate(r)["verdict"] == "VOID"
     r = _runs(ev, sup={"upd_ok": 3})
     r["_lw4_on_ss1_s42"]["trunk_unchanged"] = False
     assert ev.evaluate(r)["verdict"] == "VOID"
+
+
+def test_eval_judges_sham2_and_reports_sham():
+    ev = _ev()
+    # the unstratified sham gaining as much as sup no longer fails the gate; sham2 does
+    r = _runs(ev, sup={"upd_ok": 3})
+    for n in ev.NAMES:
+        r[n]["arms"]["sup_sham"] = {**_arm(upd_ok=3, sup=3), "sup_sham_plan": {"target": 3, "planned": 3}}
+    assert ev.evaluate(r)["gates"]["sham"] and ev.evaluate(r)["verdict"] == "GO"
+    assert not ev.evaluate(_runs(ev, sup={"upd_ok": 3}, sham={"upd_ok": 3}))["gates"]["sham"]
+    # sup_sham missing / VOID flags are report-only
+    r = _runs(ev, sup={"upd_ok": 3})
+    r["_lw4_on_ss1_s42"]["arms"]["sup_sham"]["void"] = ["x"]
+    del r["_lw4_on_ss44_s44"]["arms"]["sup_sham"]
+    assert ev.evaluate(r)["verdict"] == "GO"
+    # a missing sup_sham2 arm is INCOMPLETE (the 12 first runs hold repro, sup, sup_sham only)
+    r = _runs(ev, sup={"upd_ok": 3})
+    for n in ev.NAMES:
+        del r[n]["arms"]["sup_sham2"]
+    e = ev.evaluate(r)
+    assert e["verdict"] == "INCOMPLETE" and len(e["incomplete"]) == 12 and e["gates"] == {}
+    # the report: superseded turns on update rows
+    e = ev.evaluate(_runs(ev, sup={"upd_ok": 3}))
+    assert e["superseded_on_update_rows"] == 36 and len(e["sham2_assignment"]) == 12
+
+
+def _srow(qid, kind, wall, sup=False, g=0.5, took="lived"):
+    rc = {"q": f"{qid}?", "took": took, "superseded": sup}
+    if g is not None:
+        rc["led_gain"] = g
+    return {"qid": qid, "kind": kind, "wall": wall, "you": f"{qid}?", "recall_choice": rc}
+
+
+def test_sup_sham2_plan_stratified():
+    rows = [_srow("a", "R-direct", "update", sup=True), _srow("b", "R-reworded", "D", sup=True),
+            _srow("c", "R-direct", "update"), _srow("d", "R-direct", "update"), _srow("e", "R-reworded", "D"),
+            _srow("f", "R-direct", "D"), _srow("g", "R-reworded", "D"), _srow("h", "R-direct", "update", g=None),
+            _srow("i", "R-direct", "update", took="permanent", g=None)]
+    pl = P.sup_sham2_plan({"rows": rows}, "sup")
+    pick = {a["superseded"]: a for a in pl["assign"]}
+    assert pl["target"] == 2 and pl["planned"] == 2 and not pl["stratum_short"] and pl["short"] == []
+    # same kind and wall, smallest hash, non-superseded, lived at a gain
+    assert pick["a"]["sham"] == sorted(["c", "d"], key=P._qhash)[0] and (pick["a"]["kind"], pick["a"]["wall"]) == ("R-direct", "update")
+    assert pick["b"]["sham"] == sorted(["e", "g"], key=P._qhash)[0] and pick["b"]["wall"] == "D"
+    assert pl["texts"] == [f"{q}?" for q in pl["qids"]] and pl["superseded_on_update_rows"] == 1
+    assert P.sup_sham2_plan({"rows": rows}, "sup") == pl                     # deterministic
+    # two superseded turns in one stratum take distinct turns (not yet used)
+    r2 = rows + [_srow("j", "R-direct", "update", sup=True)]
+    p2 = P.sup_sham2_plan({"rows": r2}, "sup")
+    assert p2["planned"] == 3 and sorted(a["sham"] for a in p2["assign"] if a["wall"] == "update") == ["c", "d"]
+    assert len(set(p2["qids"])) == 3
+    # shortfall: a third superseded turn in a stratum with two candidates -> short, VOID flag
+    r3 = r2 + [_srow("k", "R-direct", "update", sup=True)]
+    p3 = P.sup_sham2_plan({"rows": r3}, "sup")
+    assert p3["stratum_short"] and p3["planned"] == 3 and p3["target"] == 4 and len(p3["short"]) == 1
+    flags = P.void_flags("sup_sham2", {"sup": {"logged_rows": 1, "lowered": 3, "lowered_qids": p3["qids"]},
+                                       "brain_kw": {"recall_choice": "hwq_led", "recall_sup_gain": P.SUP_GAIN,
+                                                    "recall_led_gain": 0.5},
+                                       "sup_sham_plan": p3}, None, None)
+    assert any("stratum_short" in f for f in flags)
+    # the questions list (qs) wins for the stratum join
+    qs = [{"qid": q["qid"], "kind": "X", "wall": "w"} for q in rows]
+    assert P.sup_sham2_plan({"rows": rows}, "sup", qs)["short"] == []   # one big stratum: candidates exist

@@ -45,7 +45,11 @@
              non-superseded lived-winner turns (led gain applied) with the smallest sha256(qid) (deterministic, seeded by
              qid only). Exact counts (not a hash-fraction rate): the probe hears every question from a restored
              snapshot and the choice reads adapters off, so the first pass's lived / superseded turns are the sham's.
-             The seam is Brain._sup_lower, patched for this arm only (restored on exit).
+             The seam is Brain._sup_lower, patched for this arm only (restored on exit). REPORT-ONLY since the
+             2026-12-19 amendment (its picks fall mostly on non-update rows).
+    sup_sham2 the judged sham (amendment 2026-12-19): per superseded lived-winner turn of the run's 'sup' arm (which must
+             come earlier in --arms), lowers the non-superseded lived-winner turn of the SAME row kind and wall with the
+             smallest sha256(qid) not yet used; a stratum short of turns -> void flag stratum_short.
 
 --split test2 (added 2026-12-19 for mmlog): life_weekly's registered guards run first (life.registered_guard: a clean
 brain/ tree; check_weekly_bank: the frozen update bank; life.use_split: the frozen life bank), then the inputs are built
@@ -85,7 +89,7 @@ from brain.eval import life_weekly as LW
 from brain.eval import life_weekly_bank as WB
 
 ARMS = ("repro", "bl", "orc", "orc_bl", "tix", "tix_bl", "tixr", "tixr_bl", "hwq", "hwq_bl", "hwq_abs", "hled", "hled_bl", "hledg",
-        "mmlog", "sup", "sup_sham")
+        "mmlog", "sup", "sup_sham", "sup_sham2")
 # sup / sup_sham (2026-12-19, the supersession signal; fixed before any sup data): the slept gain a superseding
 # lived-winner reply is spoken at (the default stack's led gain is 0.5).
 SUP_GAIN = 0.2
@@ -153,7 +157,7 @@ def has_hled(arm: str) -> bool:
 
 
 def has_sup(arm: str) -> bool:
-    return arm in ("sup", "sup_sham")
+    return arm in ("sup", "sup_sham", "sup_sham2")
 
 
 def _qhash(qid: str) -> str:
@@ -187,6 +191,41 @@ def sup_sham_plan(first: dict, source: str) -> dict:
     return {"source": source, "target": n, "candidates": len(pool), "planned": len(pick),
             "qids": [r["qid"] for r in pick], "texts": [r["you"].strip() for r in pick],
             "rule": "the n non-superseded lived-winner turns (led gain applied) with the smallest sha256(qid)"}
+
+
+def sup_sham2_plan(first: dict, source: str, qs: list = None) -> dict:
+    """sup_sham2's turns (amendment 2026-12-19, written before any sup result was read; brain/research/
+    2026-12-19-supersession-step0.md): for EACH superseded lived-winner turn of the first pass (row kind K, wall W, joined
+    on qid via qs, else the row's own fields) lower the non-superseded lived-winner turn (led gain applied) of the SAME
+    kind and wall with the smallest sha256(qid) not yet used. A stratum with fewer such turns than superseded ones is
+    recorded in 'short' and the plan is VOID (stratum_short)."""
+    meta = {q["qid"]: (q.get("kind"), q.get("wall")) for q in (qs or [])}
+
+    def stratum(r):
+        return meta.get(r["qid"], (r.get("kind"), r.get("wall")))
+    on = [r for r in first["rows"] if _led_on(r.get("recall_choice"))]
+    sups = sorted((r for r in on if r["recall_choice"].get("superseded")), key=lambda r: _qhash(r["qid"]))
+    pools = {}
+    for r in sorted((r for r in on if not r["recall_choice"].get("superseded")), key=lambda r: _qhash(r["qid"])):
+        pools.setdefault(stratum(r), []).append(r)
+    assign, pick, short, strata = [], [], [], {}
+    for r in sups:
+        k = stratum(r)
+        st = strata.setdefault(f"{k[0]}|{k[1]}", {"superseded": 0, "candidates": len(pools.get(k, [])), "picked": []})
+        st["superseded"] += 1
+        if pools.get(k):
+            m = pools[k].pop(0)
+            pick.append(m)
+            st["picked"].append(m["qid"])
+            assign.append({"superseded": r["qid"], "sham": m["qid"], "kind": k[0], "wall": k[1]})
+        else:
+            short.append({"superseded": r["qid"], "kind": k[0], "wall": k[1]})
+    return {"source": source, "target": len(sups), "planned": len(pick), "qids": [r["qid"] for r in pick],
+            "texts": [r["you"].strip() for r in pick], "assign": assign, "strata": strata, "short": short,
+            "stratum_short": bool(short),
+            "superseded_on_update_rows": sum(1 for r in sups if stratum(r)[1] == "update"),
+            "rule": "per superseded lived-winner turn: the unused non-superseded lived-winner turn of the same kind and "
+                    "wall with the smallest sha256(qid); a stratum short of turns -> VOID (stratum_short)"}
 
 
 @contextlib.contextmanager
@@ -1089,7 +1128,11 @@ def void_flags(arm: str, rec: dict, expect_r, expect_e) -> list:
             flags.append("sup: the chooser never ran on a question turn")
         if arm == "sup" and se.get("lowered") != se.get("superseded_lived"):
             flags.append(f"sup: lowered {se.get('lowered')} != superseded lived turns {se.get('superseded_lived')}")
-        if arm == "sup_sham":
+        if arm == "sup_sham2":
+            pl = rec.get("sup_sham_plan") or {}
+            if pl.get("stratum_short"):
+                flags.append(f"sup_sham2: stratum_short {pl.get('short')}")
+        if arm in ("sup_sham", "sup_sham2"):
             pl = rec.get("sup_sham_plan") or {}
             if se.get("lowered") != pl.get("planned") or sorted(se.get("lowered_qids", [])) != sorted(pl.get("qids", [])):
                 flags.append(f"sup_sham: lowered {se.get('lowered_qids')} != planned {pl.get('qids')}")
@@ -1182,12 +1225,18 @@ def run_arms(trunk: str, cortex, seed: int, arms, brain_kw: dict | None, split: 
                 asst = "Assistant: <think></think" if kw.get("fake_think") else "Assistant:"
                 with hwq_recall(lived, hq, hwq_mode(arm), asst, hwq["layer"]) as hlog:
                     p = LW.probe_arm(trunk, cortex, "intact", qs, ctx, sim, seed, kw, work)
-            elif arm == "sup_sham":
+            elif arm in ("sup_sham", "sup_sham2"):
                 forced = []
-                src = next((a for a in ("sup", "repro") if a in out["arms"]), None)
-                if src is None:
-                    raise ValueError("sup_sham needs an earlier 'sup' or 'repro' arm in --arms (its first pass)")
-                plan = sup_sham_plan(out["arms"][src], src)
+                if arm == "sup_sham2":
+                    src = "sup" if "sup" in out["arms"] else None
+                    if src is None:
+                        raise ValueError("sup_sham2 needs an earlier 'sup' arm in --arms (its superseded turns)")
+                    plan = sup_sham2_plan(out["arms"][src], src, qs)
+                else:
+                    src = next((a for a in ("sup", "repro") if a in out["arms"]), None)
+                    if src is None:
+                        raise ValueError("sup_sham needs an earlier 'sup' or 'repro' arm in --arms (its first pass)")
+                    plan = sup_sham_plan(out["arms"][src], src)
                 with sup_sham_patch(plan["texts"]):
                     p = LW.probe_arm(trunk, cortex, "intact", qs, ctx, sim, seed, kw, work)
             elif arm == "mmlog":
@@ -1219,7 +1268,7 @@ def run_arms(trunk: str, cortex, seed: int, arms, brain_kw: dict | None, split: 
         if has_sup(arm):
             rec["sup"] = sup_engagement(p["rows"])
             rec["recall_choice"] = p.get("recall_choice")
-            if arm == "sup_sham":
+            if arm in ("sup_sham", "sup_sham2"):
                 rec["sup_sham_plan"] = plan
         if arm == "mmlog":
             rec["recall_choice"] = p.get("recall_choice")
