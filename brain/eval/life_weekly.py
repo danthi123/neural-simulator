@@ -28,7 +28,9 @@ Arms (critique 2): intact; hippocampus-off (no recall/store); adapters-off (the 
 NOT a memory-off arm, it only drops consolidation); both-off (--both-off: the true null, once per model/HEAD change).
 Default stack (brain.brain.DEFAULT_STACK, on at 1.5B since 2026-12-18): a run without --brain-kw lives and probes WITH it
 (res["default_stack"] records it); --stack-off gives the pre-flip OFF brain; the both-off null always runs with the stack
-explicitly off (life.arm_kw), the other arms are lesions of the brain as configured.
+explicitly off (life.arm_kw), the other arms are lesions of the brain as configured. Explicitly off includes
+inner_recollection=False, which also drops a blend a trunk's meta.json stored (the pre-flip null restored it): both-off
+numbers from before the flip on a trunk lived with an explicit blend are not strictly comparable (life.arm_kw).
 
 Scores (host test harness = teacher/world, not brain code):
 - headline LW-R = strict-correct told-fact answers (life.mark_item = strict_scorer.correct_answer) over the R rows:

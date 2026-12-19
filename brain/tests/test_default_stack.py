@@ -20,6 +20,7 @@ import brain.eval.life_weekly as LW
 import brain.experiments.lw_probe as P
 import brain.recall_choice as RC
 from brain import clock
+from brain.hippocampus import Hippocampus
 from brain.brain import DEFAULT, DEFAULT_STACK, STACK_OFF, Brain, resolve_default_stack, stack_off, stack_record
 from brain.tests.test_aew_s0 import _stub_plastic_of
 from brain.tests.test_brain_key_switch import KW, StubCortex
@@ -234,15 +235,55 @@ def _chooser_run(tmp_path, tag, cap):
         b.release()
 
 
-def test_row_cache_lru_no_change_below_the_cap(tmp_path):
+def test_row_cache_bound_no_change_below_the_cap(tmp_path):
     assert RC.ROW_CACHE_MAX == 512
     big, cb, nb = _chooser_run(tmp_path, "big", 10 ** 6)
     cap, cc, nc = _chooser_run(tmp_path, "cap", RC.ROW_CACHE_MAX)   # this store is far below 512 texts
-    assert big == cap and cb["read_n"] == cc["read_n"] and nb == nc and "evicted_n" not in cc
-    tiny, ct, nt = _chooser_run(tmp_path, "tiny", 2)                 # above the cap: bounded, same choices
-    assert nt <= 2 and ct["evicted_n"] > 0 and ct["read_n"] > cb["read_n"]
+    assert big == cap and cb["read_n"] == cc["read_n"] and nb == nc
+    assert not {"evicted_n", "uncached_n", "cache_full"} & set(cc)
+    with pytest.warns(UserWarning, match="row cache is full"):
+        tiny, ct, nt = _chooser_run(tmp_path, "tiny", 2)             # above the cap: bounded, same choices
+    assert nt <= 2 and ct["uncached_n"] > 0 and ct["cache_full"] and ct["read_n"] > cb["read_n"]
     assert [None if r is None else (r["chosen"], r["took"]) for r in tiny] == \
         [None if r is None else (r["chosen"], r["took"]) for r in big]
+
+
+def _ep_hippo(texts):
+    from brain.hippocampus import Episode, Hippocampus
+    h = Hippocampus()
+    h.episodes = [Episode(text=t, delta=[], key=torch.zeros(1), strength=1.0, created=float(k)) for k, t in
+                  enumerate(texts)]
+    return h
+
+
+def test_row_cache_is_scan_resistant(tmp_path):
+    """choose() reads every stored episode in stored order on every question (a cyclic scan): with E > cap an LRU hit
+    nothing (E forwards per question). The bound keeps a stable subset: the 2nd question re-reads only E - cap + 1."""
+    b = Brain(str(tmp_path / "s"), cortex=StubCortex(), **KW, **STACK_OFF)
+    try:
+        ch = RC.HwqChooser("hwq", b._plastic, b.raw_cortex.pipe.encode)
+        ch.cache_max = 4
+        E = 6
+        hip = _ep_hippo([f"User: Fact number {k} is here." for k in range(E)])
+        with pytest.warns(UserWarning, match="row cache is full"):
+            j1, _ = ch.choose(hip, b.base, "What is fact one?")
+        n1 = ch.cost["read_n"]
+        assert n1 == E + 1 and len(ch._rows) == 4                    # first question: every text read once
+        j2, _ = ch.choose(hip, b.base, "What is fact one?")
+        n2 = ch.cost["read_n"] - n1
+        assert n2 == E - ch.cache_max + 1 and n1 + n2 < 2 * E          # the cached 4 hit; 2 episodes + the cue re-read
+        assert j1 == j2
+        hip.episodes = hip.episodes[2:]                              # forgotten episodes free their slots
+        ch.choose(hip, b.base, "What is fact five?")
+        assert ch.cost["evicted_n"] >= 2 and all(k in {f"{e.text}\n\n" for e in hip.episodes} or k.startswith("User: What")
+                                                 for k in ch._rows)
+        unb = RC.HwqChooser("hwq", b._plastic, b.raw_cortex.pipe.encode)
+        unb.cache_max = 10 ** 6
+        assert unb.choose(_ep_hippo([f"User: Fact number {k} is here." for k in range(E)]), b.base,
+                          "What is fact one?") == ch.choose(_ep_hippo([f"User: Fact number {k} is here."
+                                                                       for k in range(E)]), b.base, "What is fact one?")
+    finally:
+        b.release()
 
 
 # ---------------------------------------------------------------- (c) the statistics bootstrap
@@ -271,15 +312,44 @@ def test_bootstrap_from_stored_lived_episodes(tmp_path):
         finally:
             b.release()
     assert torch.equal(runs[0]["mu_sum"], runs[1]["mu_sum"]) and runs[0]["mu_n"] == runs[1]["mu_n"]
-    # the expected rows: a lived-format episode is read as that exchange (lived_ids), from the birth base
-    b = Brain(str(tmp_path / "c0"), cortex=StubCortex(), **KW, **STACK_OFF)
+    assert all(t.startswith("User: ") for t in texts)                    # Episode.text carries the speaker tag
+
+
+TELL = ["My cat is called Pixel.", "I drive a red Volvo.", "My sister's name is Marguerite.", "I live by the sea."]
+
+
+def test_bootstrap_equals_the_live_statistics(tmp_path):
+    """A day lived WITH the chooser on, every turn stored as a lived-format episode: the statistics bootstrapped from
+    those stored episodes equal the ones the brain kept live (same rows, same token streams, same cue keys). The
+    stored text 'User: <heard>\\n\\nAssistant: <reply>' must be read as observe(heard, reply) reads the turn."""
+    h = str(tmp_path / "live")
+    b = Brain(h, cortex=StubCortex(), **KW, episode="lived", recall_choice="hwq_led")
     try:
-        s = RC.RecallStats(1)
-        for t in texts:
-            heard, _, said = t.partition("\n\nAssistant: ")
-            ids, n_h = RC.lived_ids(b.raw_cortex.pipe.encode, heard, said)
-            s.add(RC.read_rows(b._plastic(), b.base, ids, 1), n_h, heard)
-        assert torch.equal(s.mu_sum, runs[0]["mu_sum"])
+        for t in TELL:
+            b.hear(t)
+        live = b._rc.stats.copy()
+        texts = [e.text for e in b.hippocampus.episodes if not e.permanent]
+        assert len(texts) == len(TELL) == live.turns
+        ch = RC.HwqChooser("hwq_led", b._rc_plastic, b.raw_cortex.pipe.encode, b._asst, layer=RC.LAYER)
+        ch.bootstrap(b.base, texts)
+        assert ch.stats.mu_n == live.mu_n and torch.equal(ch.stats.mu_sum, live.mu_sum)
+        # questions (cue keys): exchanges stored as Hippocampus.store stores them vs the same turns observed live
+        qa = [("What is my cat called?", "Pixel."), ("What car do I drive?", "A red Volvo."),
+              ("What is my cat called?", "It is Pixel.")]
+        obs = RC.HwqChooser("hwq_led", b._rc_plastic, b.raw_cortex.pipe.encode, b._asst, layer=RC.LAYER)
+        for q, a in qa:
+            obs.observe(b.base, q, a)
+        hip = Hippocampus()
+        for q, a in qa:
+            hip.store(b.cortex, b.base, f"{q}\n\nAssistant: {a}", speaker="User")
+        boot = RC.HwqChooser("hwq_led", b._rc_plastic, b.raw_cortex.pipe.encode, b._asst, layer=RC.LAYER)
+        boot.bootstrap(b.base, [e.text for e in hip.episodes])
+        assert set(boot.stats.cue) == set(obs.stats.cue) == {"What is my cat called?", "What car do I drive?"}
+        for k, v in obs.stats.cue.items():
+            assert torch.equal(boot.stats.cue[k][0], v[0]) and boot.stats.cue[k][1:] == v[1:]
+        assert torch.equal(boot.stats.mu_sum, obs.stats.mu_sum) and boot.stats.mu_n == obs.stats.mu_n
+        mu = obs.stats.mu(boot.stats.mu_sum.shape[0])
+        assert torch.equal(boot.stats.mQ("What is my cat called?", mu), obs.stats.mQ("What is my cat called?", mu))
     finally:
         b.release()
 
@@ -334,6 +404,29 @@ def test_fresh_home_bootstrap_reads_nothing(tmp_path):
     assert "bootstrapped" not in d and d["mu_n"] == 0      # the birth file is the pre-bootstrap one (no record key)
 
 
+def test_fresh_default_stack_home_with_the_birth_lesson_has_empty_statistics(tmp_path):
+    """At 1.5B inquiry='auto' lives the zorbit lesson at birth; the lesson lives outside hippocampus.episodes and is
+    rewound from the statistics, so a fresh default-stack home starts with EMPTY statistics and no bootstrap record."""
+    kw = {k: v for k, v in KW.items() if k != "inquiry"}                 # inquiry "auto": on for the 1.5B-named stub
+    h = str(tmp_path / "born")
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        b = Brain(h, cortex=Stub15(), **kw)
+    try:
+        assert b.inquiry_birth and b.inquiry_episode() is not None and b.default_stack["on"]
+        assert all(e.permanent for e in b.hippocampus.episodes)
+        assert b._rc.stats.mu_n == 0 and not b._rc.stats.cue and b._rc.stats.bootstrapped is None
+        assert not b._rc.stats_missing and b._rc.cost["read_n"] == 0
+        b.inquiry = None                                                  # the stub reads no surprisal: gate off to talk
+        b._rc.z0 = -1e9
+        _, info = b.hear("What is my cat called?")
+        assert info["recall_choice"] and "stats_bootstrapped" not in info["recall_choice"]
+    finally:
+        b.release()
+    d = torch.load(os.path.join(h, RC.STATS_FILE), weights_only=False)
+    assert "bootstrapped" not in d
+
+
 # ---------------------------------------------------------------- (e)/(g) the evals
 def test_eval_arms_and_flags():
     kw = {"sleep_seed": 1}
@@ -350,6 +443,32 @@ def test_eval_arms_and_flags():
     g = P.arm_brain_kw("hledg", 42, {"inner_recollection": dict(P.BLEND)})
     assert g["recall_choice"] == "hwq_led" and g["recall_led_gain"] == 0.5 and g["inner_recollection"] == P.BLEND
     assert P.arm_brain_kw("hled", 42, None)["recall_led_gain"] is None
+
+
+def test_chat_banner_says_what_the_stack_resolved_to(tmp_path):
+    from brain.chat import stack_lines
+    b = Brain(str(tmp_path / "a"), cortex=Stub15(), **KW)
+    try:
+        assert stack_lines(b) == [f"[default stack ON: recall_choice=hwq_led, led gain 0.5, inner_recollection={BLEND_N}]"]
+    finally:
+        b.release()
+    b = Brain(str(tmp_path / "b"), cortex=StubCortex(), **KW)
+    try:
+        (line,) = stack_lines(b)
+        assert line.startswith("[default stack OFF: no fitted row for cortex size None")
+    finally:
+        b.release()
+    h = str(tmp_path / "old")                                            # an old home: the bootstrap is printed too
+    b = Brain(h, cortex=StubCortex(), **KW, episode="lived", **STACK_OFF)
+    b.hear(DAY[0])
+    b.save()
+    b.release()
+    with pytest.warns(UserWarning, match="bootstrapped"):
+        b = Brain(h, cortex=StubCortex(), **KW, episode="lived", recall_choice="hwq_led")
+    try:
+        assert stack_lines(b)[1].startswith("[recall statistics bootstrapped from 1 stored lived episode(s)")
+    finally:
+        b.release()
 
 
 def test_lw_probe_provenance_fields():

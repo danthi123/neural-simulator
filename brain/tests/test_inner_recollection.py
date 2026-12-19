@@ -30,9 +30,9 @@ from brain.tests.test_brain_key_switch import KW, ROOT, StubCortex, _Pipe
 from brain.tests.test_replay_priority import _plastic_of
 
 REF = "7df899038"   # HEAD before the switch (pinned: the OFF tests stay a comparison with the old code)
-# The life_weekly OFF harness test compares with the commit before the 12-18 default-stack flip: the REF harness predates
-# life_weekly amendment A1 (e3721a96f added the identity_swap row key, an intended scoring change), so the REF pin went
-# stale there (it failed before the flip on that key alone).
+# The life_weekly OFF harness tests: test_life_weekly_off_matches_preflip compares with the commit before the 12-18
+# default-stack flip; test_life_weekly_off_matches_ref_but_identity_swap keeps the REF comparison, with only the
+# identity_swap row key stripped (life_weekly amendment A1, e3721a96f, an intended scoring change the REF harness predates).
 PRE_FLIP = "34a3f0918"
 T0 = 1_800_000_000.0
 DAY = ["My cat is called Pixel.", "I drive a red Volvo.", "What is my cat called?", "My sister's name is Marguerite.",
@@ -379,15 +379,17 @@ def test_life_weekly_probe_reproduces_voice_ir_step0(trunk, tmp_path, monkeypatc
 
 
 # ---------------------------------------------------------------- OFF: the harnesses of REF write the same thing
-def test_life_weekly_off_matches_head(tmp_path, monkeypatch):
+def _life_weekly_vs(ref, tmp_path, monkeypatch):
+    """The life_weekly harness (life + life_weekly) at commit `ref` vs HEAD, both on today's brain with the default
+    stack explicitly off. -> ({tag: run result}, {tag: markdown})."""
     _fake_sleep(monkeypatch)
     import brain.eval as BE
     saved = sys.modules.get("brain.eval.life")
-    ref_life = _ref_module("brain/eval/life.py", "life", PRE_FLIP)
+    ref_life = _ref_module("brain/eval/life.py", "life", ref)
     sys.modules["brain.eval.life"] = ref_life
     BE.life = ref_life                          # `from brain.eval import life` reads the package attribute first
     try:
-        ref_lw = _ref_module("brain/eval/life_weekly.py", "life_weekly", PRE_FLIP)
+        ref_lw = _ref_module("brain/eval/life_weekly.py", "life_weekly", ref)
     finally:
         sys.modules["brain.eval.life"] = saved
         BE.life = saved
@@ -399,11 +401,29 @@ def test_life_weekly_off_matches_head(tmp_path, monkeypatch):
         r = mod.run(SampleStub(), 43, "dev", str(tmp_path / tag), str(tmp_path / f"o_{tag}"), ("intact",),
                     {**BKW, **STACK_OFF}, log=lambda *_: None)   # the default stack explicitly off (12-18 flip)
         out[tag] = r
+    return out, {t: open(tmp_path / f"o_{t}.md").read() for t in out}
+
+
+def test_life_weekly_off_matches_preflip(tmp_path, monkeypatch):
+    """Against the pre-flip commit PRE_FLIP (34a3f0918): the OFF harness is unchanged by the default-stack flip."""
+    out, md = _life_weekly_vs(PRE_FLIP, tmp_path, monkeypatch)
     strip = lambda rows: [{k: v for k, v in x.items() if k != "seconds"} for x in rows]   # noqa: E731
     assert [strip(d["rows"]) for d in out["ref"]["lived"]] == [strip(d["rows"]) for d in out["new"]["lived"]]
     assert out["ref"]["arms"]["intact"]["rows"] == out["new"]["arms"]["intact"]["rows"]
     assert not any("inner_recollection" in x for d in out["new"]["lived"] for x in d["rows"])
-    md = {t: open(tmp_path / f"o_{t}.md").read() for t in out}
+    cut = lambda s: [l for l in s.splitlines() if l.startswith("- ")]   # noqa: E731   the row lines
+    assert cut(md["ref"]) == cut(md["new"])
+
+
+def test_life_weekly_off_matches_ref_but_identity_swap(tmp_path, monkeypatch):
+    """Against REF (7df899038, before the inner-recollection switch): equal except life_weekly amendment A1's
+    identity_swap row key (e3721a96f, an intended scoring change). No row here is a swap, so its `ok` is untouched."""
+    out, md = _life_weekly_vs(REF, tmp_path, monkeypatch)
+    strip = lambda rows: [{k: v for k, v in x.items() if k not in ("seconds", "identity_swap")} for x in rows]  # noqa: E731
+    new_probe = out["new"]["arms"]["intact"]["rows"]
+    assert not any(x.get("identity_swap") for x in new_probe)
+    assert [strip(d["rows"]) for d in out["ref"]["lived"]] == [strip(d["rows"]) for d in out["new"]["lived"]]
+    assert strip(out["ref"]["arms"]["intact"]["rows"]) == strip(new_probe)
     cut = lambda s: [l for l in s.splitlines() if l.startswith("- ")]   # noqa: E731   the row lines
     assert cut(md["ref"]) == cut(md["new"])
 

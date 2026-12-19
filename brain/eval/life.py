@@ -578,7 +578,10 @@ def night_after_cut(home, cortex, day_no, sim, seed, brain_kw, weekend=False, le
 def arm_kw(arm: str, brain_kw: dict) -> dict:
     """A probe arm's Brain kwargs on its disk copy (sleep_on_restart False). The both-off arm is the true null: the
     default recall/speech stack (brain.brain.DEFAULT_STACK) is made explicitly OFF there (stack_off: parts brain_kw does
-    not set), so the null never gains it; the other arms are lesions of the brain as configured and keep brain_kw."""
+    not set), so the null never gains it; the other arms are lesions of the brain as configured and keep brain_kw.
+    Note (12-18 flip): STACK_OFF passes inner_recollection=False, which also drops a blend the trunk's meta.json stored;
+    the pre-flip null passed nothing and restored it. Identical for every home that never stored a blend; on a trunk
+    lived with an explicit blend, both-off numbers from before the flip kept the blend and are not strictly comparable."""
     kw = stack_off(brain_kw) if arm == "both-off" else brain_kw
     return {**kw, "sleep_on_restart": False}
 
