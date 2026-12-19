@@ -48,3 +48,14 @@ kinds, so most sham turns fall on non-update rows and "sham update gain <= half 
   - The E drop is real but comes with the refusals. It is not an update gain.
 - Lever count on corrected facts: 1.
 - The remaining stale-with-right-fetch cases need a different mechanism: the old value is held where the right episode is reinstated, not in the speaking gain.
+
+## Diagnosis of the 28 failing update rows (CPU, 12 dev CONFIRM-4 lives, default stack)
+1. **Abstain cases (10).** "Which car do I own?" makes hwq abstain on every life, with z 1.66-1.91 just under the z0 = 2 bar and 2 near-ties. "In which town is my home?" does the same (z 1.88). The shipped path then answers with the old value.
+2. **Right episode, stale reply (13).** The NEW telling itself contains the old value:
+   - "I sold the Volvo last week; now I drive a green Fiat."
+   - "I left my sysadmin job last month, and now I work as a beekeeper."
+   - The reinstated superseding episode therefore offers both values, and the speaker echoes the old one ("You drive a red Volvo.").
+   - This is a within-telling supersession parse ("X → now Y"), not a retrieval or gain problem. That is why the gain lever could not move it.
+   - The record: the 1.5B with the telling in context names the new value on 8/12 (S0-0).
+3. **Sibling fetch (5).** "What do I do for work?" has 3 near-ties and picks the nephew-baker telling.
+- **Next:** a design round on (2) (the brain-native "now"-marked value inside one episode) and on (1) (the near-bar abstention on reworded update questions). Lowering z0 is not allowed post hoc; it needs a held-out check.
