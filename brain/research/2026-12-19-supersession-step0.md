@@ -27,3 +27,24 @@ kinds, so most sham turns fall on non-update rows and "sham update gain <= half 
 - sup_sham2 needs the sup arm's superseded turns in the same process, so the second job per trunk runs
   `--arms repro,sup,sup_sham2 --out _scratch_sup/runs2/<name>` (trunk read-only; the plan is deterministic, hash-only).
   Commands: `_scratch_sup/cmds2.txt`. The evaluator's default `--runs` is now `runs2`.
+
+## RESULT (2026-12-19 evening): VOID by its own control, and the method is KILLED on the primary metric
+- **The stratified sham is infeasible by construction.** 52 of the 72 update rows are "superseded" turns, so no non-superseded update turn of the same kind is left to sham with (stratum_short on every life).
+  - In these lives "superseded" is nearly the same as "this is an update question". The evaluator's verdict is therefore VOID.
+- **Descriptive** (repro vs sup, pooled over 12 dev trunks, runs2; not a verdict):
+
+| measure | repro | sup |
+|---|---|---|
+| update-correct | 44 | **43** (the rule needed +6) |
+| R | 135 | 131 |
+| E | 102 | 77 |
+| never_told_leak | 10 | 8 |
+| identity | 24 | 24 |
+| refusal-like on told rows | 0 | **7** |
+
+  - The refusals are the persona again, e.g. "I'm sorry, but as a digital assistant, I don't have a job."
+- **Verdict on the METHOD (a lower slept gain on superseded turns): KILL.**
+  - Gain 0.2 does not turn the stale replies, and it brings back the pretrained-persona refusals that gain 0.5 had cured.
+  - The E drop is real but comes with the refusals. It is not an update gain.
+- Lever count on corrected facts: 1.
+- The remaining stale-with-right-fetch cases need a different mechanism: the old value is held where the right episode is reinstated, not in the speaking gain.
