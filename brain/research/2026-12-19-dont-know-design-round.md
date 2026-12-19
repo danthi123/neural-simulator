@@ -188,3 +188,11 @@ After a GO on dev and test2, land it through land-result: a skeptic, then full l
 - **Repro mismatch check:** 1 row per life (s43 ss1: "Your goldfish is called Goldie." → "My goldfish…"; t2 s102 ss1: "Methuselah." → "You chose Methuselah."). Scores are identical.
   - Over 24 trunks, 718/720 rows reproduce. This reads as GPU nondeterminism at near-tied tokens, not a code change: the no-kwargs default smoke reproduced s42 30/30.
   - Instrument limit noted: about 0.3% row flips.
+
+## Offline rule search on the Step 0a logs (CPU; select on 12 dev lives, judge once on 12 test2): FAIL. Refuter: NARROWED (the FAIL holds)
+`2026-12-19-dont-know-rule-search.md`.
+- The best dev rule (took = lived, cov8 ≥ 0.41, acc < 0.76, z ≥ 2.39) on test2 gives told_ok 0/124, open **4/84** (the "How is your mood" rows) and reach **22** against a bar of 28.
+- 0/60 of the top dev rules pass test2.
+- Half of the test2 ceiling sits in the abstain pool: 36 fabricated rows next to 44 open rows, with no lived features.
+- fpers (a first-person cue frame) is the only separator from open questions. Its scale shifts between question sets.
+- Lever count on #291: 2 (the mm trigger and the feature-rule search). Per the lever rule, the next step is research, not a third trigger variant.
