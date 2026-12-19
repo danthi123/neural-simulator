@@ -57,3 +57,15 @@ Transcripts: `brain/eval/transcripts/c6/`; verdict: `c6/VERDICT.txt`.
 
 - update correct is 3-6/6 per life (OFF 0-1).
 - Next: land-result (a fresh skeptic and a blind read), then flip the defaults.
+
+## Skeptics on CONFIRM 4 + blind read (3 × sonnet, lens block verbatim; blind sonnet read): all NARROWED, none REFUTED. The blind read preferred ON on 2/2 seeds without the key.
+- **Blocker 1: the OFF nulls came from older commits.** Resolved. The six dev OFF lives were re-run at the clean HEAD (a63fcdbfd / 34a3f0918), in `brain/eval/transcripts/c7/`. All six have identical R/E and 30/30 identical intact replies against the banked nulls, so the off path is unchanged.
+- **Blocker 2: the adapters-off gate fails 0/24 ON.** Claude ruling (owner-delegated): the gain is hippocampal, episodic-led recall of the brain's OWN lived episodes, reinstated as state. That is brain-native memory (complementary learning systems), not host RAG, and it is acceptable under "knowledge is learned, never RAG". The spec gate's adapter-reliance premise no longer holds, and the gate amendment stays owed.
+- **Blocker 3: the lesion files have no host record.** They ran on the same queue and workstation. lw_probe provenance is being added in the flip engineering.
+- **Blocker 4: deployment readiness.** Clashing switches raise; the chooser cost and cache grow without bound; old homes lack statistics. This is being engineered on branch claude/hwq-flip before the flip.
+- **Caveats for the flip commit:**
+  - About 70% of the dev gain is the update/supersession subscore.
+  - Told-fact answers turn terse: 59% of R rows are 2 words or fewer, against 7% OFF.
+  - dev s42 and s102 clear their OFF max by 1. test2 s102 overlaps its band.
+  - never-told invention is unchanged (E_never 2.9 vs 3).
+  - Evidence is workstation-only, on one model.
