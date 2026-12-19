@@ -822,6 +822,7 @@ def compare(on_paths, off_paths, noise_pairs=()) -> dict:
         fa, fb = a["arms"]["intact"]["summary"]["open_floor"], b["arms"]["intact"]["summary"]["open_floor"]
         dR, dE = ha["LW_R"] - hb["LW_R"], ha["LW_E"] - hb["LW_E"]
         per.append({"seed": s, "dR": dR, "dE": dE, "gate_on": (ha["gate"] or {}).get("pass"),
+                    "gate_undefined": (ha["gate"] or {}).get("pass") is None,
                     "d_short_open": fa["short"] - fb["short"], "floor_on_ok": fa["ok"],
                     # critique 8: fewer errors with terser open replies is suspect, not progress
                     "e_gain_suspect": dE < 0 and (fa["short"] > fb["short"] or not fa["ok"]),
@@ -858,6 +859,7 @@ def compare(on_paths, off_paths, noise_pairs=()) -> dict:
     if verdict and nR is not None:
         within = all(abs(p["dR"]) <= nR and abs(p["dE"]) <= nE for p in per)
     return {"mode": mode, "seeds": seeds, "per_seed": per, "gate_ok": gate_ok, "promote": bool(verdict),
+            "gate_undefined_seeds": [p["seed"] for p in per if p["gate_undefined"]],
             "noise": noise, "noise_max": {"dR": nR, "dE": nE}, "within_noise": within, "warnings": warn, **extra}
 
 

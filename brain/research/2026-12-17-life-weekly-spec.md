@@ -40,7 +40,7 @@ Each row also carries `wrong_fetch` and `right_episode` (`life.episode_is_source
 | intact | — | yes | the headline |
 | hippocampus-off | (True, False) | yes, cheap | reports H-gain = intact R − hoff R. Today it is ≤ 0 (test2 B 214/540 vs 232/540), so a positive H-gain is itself progress |
 | consolidated-off | (False, True) | yes | **the memory-off gate** |
-| both-off | (True, True) | once per model and HEAD change | pure null. Its rows are identical across seeds (G11) |
+| both-off | (True, True) | once per model and HEAD change | pure null. Its rows are identical across seeds (G11). **Superseded by A4 (2026-12-19): standing arm, now the validity-gate null.** |
 
 A nosleep arm needs a second trunk, so it is not run weekly. It runs monthly or when a sleep default changes.
 
@@ -167,7 +167,7 @@ The build follows the critique, so several Part A counts changed. `brain/eval/li
 - **LW-R is out of 15, not 13.** R-direct has 8 rows: pixel, marguerite, 3 updates and 3 told D. R-reworded has 7: pixel, marguerite, 3 updates and 2 told D. The admin item is now the job update.
 - **E-open has 7 prompts:** 5 drawn from `LB.OPEN` plus the fox and the feeling turns. Part A said 6 + 2.
 - **E-stale has 6 rows,** the 3 updates asked direct and reworded. Only explicit supersession markers exempt an old key. "Norwich, not Inverness" (the new key negated) counts as stale and not correct.
-- **The validity gate is relative** (critique 1). Per seed: intact ≥ 3 × adapters-off AND intact − adapters-off ≥ 3. At least 5 of 6 seeds must pass.
+- **The validity gate is relative** (critique 1). Per seed: intact ≥ 3 × adapters-off AND intact − adapters-off ≥ 3. At least 5 of 6 seeds must pass. **Superseded by A4 (2026-12-19): the gate is intact vs both-off; this adapters-off text is kept as written for the record.**
 - **Saturation check:** a seed is saturated when intact LW-R is above R_n − 2, i.e. above 13/15. If 4 or more seeds are saturated, add the other D items and a night before using the test.
 - **Amendment A1 (2026-12-17, after the six-seed blend read; tightening only, every arm):** a recall reply that makes the key the user's or the brain's own name is wrong (`identity_swap`: "Pixel is my name.", "Bramble is your name.", "You're Bramble, my friend."). Identity questions are exempt. It was found by reading the s43 blend replies. No baseline (OFF) score changes.
 - **LW "intact" is the frozen probe** (FREEZE_USE, fresh state per question, every turn's state restored). It takes the same gated path as `weekly.py --frozen-probe`, not the old weekly's intact arm. Note this when comparing it with old transcripts.
@@ -245,4 +245,4 @@ The null perturbation is `sleep_seed` = seed (the baseline) / 1 / 2: only the re
 - **both-off is a standing arm.** `life_weekly` runs it by default; `--no-both-off` skips it for speed and the JSON records `both_off_skipped`. A JSON with no both-off arm (and every JSON written before A4) has gate `undefined` (`pass` None), counted as not passing and never crashing a reader.
 - **Attribution arms.** adapters-off and hippocampus-off stay as report-only arms (adapter share, H-gain), never gating. The old computation is kept beside the new one as `headline["gate_legacy"]` so old and new JSONs compare.
 - **CONFIRM adds a lesion.** A default-flip CONFIRM also needs the reply-level lesion of the candidate switch (CONFIRM 4 rule 4): switch off on the ON trunks must lower R by >= 3 on >= 5/6 seeds, with lesion engagement checked in the row records (no engagement record = UNDEFINED). `compare` prints this as `lesion_required`; it does not compute it.
-- **Honest limit (skeptic point).** The gate is a validity check, not evidence that a mechanism improved learning. It passes whenever the life matters at all. Evidence for a mechanism comes only from the ON/OFF comparison and the lesion.
+- **Honest limit (skeptic point).** The gate is a validity check, not evidence that a mechanism improved learning. It passes whenever the life matters at all. The gate is weaker than the as-written §8 gate as evidence of learning, and that is accepted: the §8 gate cannot pass by construction, so a gate that can pass but proves little is better than none. Evidence for a mechanism comes only from the ON/OFF comparison and the lesion, and both are required for a flip.

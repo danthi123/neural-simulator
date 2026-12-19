@@ -386,6 +386,16 @@ def test_compare_explore_and_confirm(tmp_path):
     # gate must hold on the flag-on run
     on4 = [_write(tmp_path, f"on4{s}", _res(s, 9, 7, E=4)) for s in (42, 43)]
     assert not LW.compare(on4, off)["promote"]
+    # an undefined gate (no both-off arm) is marked as undefined, not shown as a plain failure
+    c4 = LW.compare(on4, off)
+    assert c4["gate_undefined_seeds"] == [] and not any(p["gate_undefined"] for p in c4["per_seed"])
+    on5 = []
+    for s in (42, 43):
+        r = _res(s, 9, 1, E=4)
+        r["headline"]["gate"] = {"pass": None, "undefined": True}
+        on5.append(_write(tmp_path, f"on5{s}", r))
+    c5 = LW.compare(on5, off)
+    assert not c5["promote"] and c5["gate_undefined_seeds"] == [42, 43]
     # noise floor (critique 7)
     nz = [[_write(tmp_path, f"na{s}", _res(s, 9, 1)), _write(tmp_path, f"nb{s}", _res(s, 6, 1))] for s in (42,)]
     assert LW.compare(on, off, nz)["within_noise"] is True
