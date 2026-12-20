@@ -409,3 +409,17 @@ Next: Step 0c (5.3) on the 12 dev trunks with design 2: `repro`, `asm`, `asm_old
 - **BTT's descriptive by-product** (S0-a): with adapters off, the birth cortex given the full new telling answers the car update 4/4.
   - So the stale car replies on right-episode rows come from the slept route: adapters at led gain 0.5, or the B* blend's pass-1 draft, which fired stale on all 4 car A rows.
   - Logged as a lead for mode A: the blend may amplify the habit. Not tested here.
+
+## Diagnostic (EXPLORE): does the B* blend cause the stale updates? No.
+- **Setup:** the 6 dev trunks `_lw4_on_ss{s}_s{s}`, default stack minus the blend (`inner_recollection: false`), compared with the repro arm of runs2 (blend on). Results are in `results/cf_s0/nobl/`.
+- **Result:**
+  - update-correct is 21/36 in both arms (car 6, job 4, city 11 in both);
+  - told R is 68 with the blend and 58 without it;
+  - E is 52 in both.
+- **Reading:**
+  - The blend is not what holds the old value in net terms: it fires stale on the car A rows, but without it those rows stay stale.
+  - The blend is worth +10 R, so it stays in the default stack.
+  - The stale value lives in the slept adapters at led gain 0.5 (the habit). Lowering that gain brought persona refusals back (the sup KILL), so the mode-A problem sits between two failures:
+    - the habit holds the old value;
+    - the base persona refuses without the habit.
+- **Next:** a method that updates the habit itself in the night. The oracle REPLAY of 12-17 moved updates in one night; what is missing is a brain-native choice of what to replay.
