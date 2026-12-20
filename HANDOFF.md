@@ -22,9 +22,9 @@
   - NEW life_weekly baseline = the ON lives in `brain/eval/transcripts/c6/`. Old nulls stay valid as OFF (re-run identical).
 - **#291 'says it does not know': PARKED 12-19** (3 levers stopped: mm trigger, feature-rule search, owner read K1 AUROC 0.75). Missing prerequisite: a question-level
   'only the user could have told me' read. The test3 bank stays frozen and unread. Records: `2026-12-19-dont-know-{design-round,rule-search,research-round}.md`.
-- **NOW (cap 12-21 pm): corrected facts.** `Brain(recall_assembly_tie)` (opt-in) passed CONFIRM: dev +7/72 on 5/6 lives, test2 +10/72 on 5/6 (`brain/research/2026-12-19-asm-confirm-prereg.md`).
-  The fresh skeptic REFUTED the default flip: only 3 update items, a sibling fire (housemate→Lazlo), 0 living-phase fires. Flip HELD.
-  To earn it: a frozen update bank with >=6 families and living re-asks, plus a sibling guard (or the DG separation build). KILLED this round: sup gain, BTT.
+- **NOW (cap 12-21 pm): corrected facts.** `Brain(recall_assembly_tie)` (opt-in): CONFIRM PASS on DEV/TEST2 (+7/+10 of 72), but it FAILED the fresh test3u bank (0/6 lives gain; `2026-12-20-asm-test3u-prereg.md`). Flip HELD.
+  On test3u the dominant failure is a lived winner that answers wrong (36/72): stale habit (mode A) or wrong episode. Abstention-wrong is only 11. Next: a night-side method.
+  Sibling separation: the lure gate was KILLED; prerequisite verdict: no entity-identity code (`2026-12-20-entity-identity-research.md`). KILLED: sup gain, BTT, lure.
 - **PARKED:** blurting (23 levers; `2026-12-16-blurting-stocktake.md`).
   - Owner question barred: may sleep replay the brain's own Q/A turns (q_own)? CRM self-report: pre-read STOP 12-16; next method M-B.
 - **INFRA (owner 12-17):**
