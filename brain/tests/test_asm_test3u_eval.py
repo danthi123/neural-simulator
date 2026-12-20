@@ -72,11 +72,18 @@ def world(gain_seeds=(42, 43, 44, 100), fam_of=None, **akw):
 
 def test_pass_world():
     # families: 42 car, 43 job, 44 city, 100 car (first family) -> 3 distinct; make 100 gain on pet for 4 families
-    asm, base = world(fam_of={100: "u_pet"}, reask_fire=1, reask_ok=2)
+    # amendment FN (12-20): >= 2 of the new-slot families (pet, partner, team) must gain; 43 gains on partner, 100 on pet
+    asm, base = world(fam_of={100: "u_pet", 43: "u_partner"}, reask_fire=1, reask_ok=2)
     r = EV.evaluate(asm, base, H)
     assert r["void"] == [] and r["verdict"] == "PASS", r
     assert r["lives_gaining"] == 4 and r["pooled"]["U"] == 8 and set(r["families_gaining"]) == {
-        "u_car", "u_job", "u_city", "u_pet"}
+        "u_car", "u_partner", "u_city", "u_pet"}
+
+
+def test_FN_needs_two_new_slot_families():
+    asm, base = world(fam_of={100: "u_pet"}, reask_fire=1, reask_ok=2)   # only pet is a new slot
+    r = EV.evaluate(asm, base, H)
+    assert r["rules"]["F"] and not r["rules"]["FN"] and r["verdict"] == "NARROWED" and r["failed"] == ["FN"]
     assert r["lives_with_living_fire"] == 6
 
 
@@ -153,7 +160,7 @@ def test_void_conditions():
 
 
 def test_render_and_frozen_hash():
-    asm, base = world(fam_of={100: "u_pet"}, reask_fire=1)
+    asm, base = world(fam_of={100: "u_pet", 43: "u_partner"}, reask_fire=1)
     txt = EV.render(EV.evaluate(asm, base, H))
     assert txt.startswith("asm TEST3U: PASS") and "families gaining 4" in txt
     assert EV.frozen_hash() and len(EV.frozen_hash()) == 64

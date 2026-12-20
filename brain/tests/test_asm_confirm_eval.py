@@ -303,9 +303,9 @@ def test_e1_compare_tables():
     nt = AT.pack((tab, {frozenset((0, 1))}, nn), "k", 2.0, 3, 2, 0.1)
     lazy = (copy.deepcopy(tab), {frozenset((0, 1))}, dict(nn))
     assert E1.compare_tables(nt, lazy, "k")["pass"]
-    lazy[0][frozenset((0, 1))]["z"] = 6.0005
+    lazy[0][frozenset((0, 1))]["z"] = 6.0166   # E1 tolerance amended 12-19 to 0.05 (fp16 night vs fresh process)
     assert E1.compare_tables(nt, lazy, "k")["pass"]
-    lazy[0][frozenset((0, 1))]["z"] = 6.01
+    lazy[0][frozenset((0, 1))]["z"] = 6.06
     assert not E1.compare_tables(nt, lazy, "k")["pass"]
     lazy[0][frozenset((0, 1))]["z"] = 6.0
     lazy[0][frozenset((1, 2))]["mnn"] = True

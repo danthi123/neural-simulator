@@ -43,7 +43,12 @@ SEEDS = (42, 43, 44, 100, 101, 102)
 NAMES = {"asm": "_lw6_t3asm_ss{ss}_s{s}", "base": "_lw6_t3base_ss{ss}_s{s}"}
 P_NEED, F_NEED, S_MIN, L1_NEED, L2_MIN = 4, 4, 6, 3, 0
 G1_MAX, G2_MIN, G4_MAX, G5_MAX = 1, -3, 0, 0
-RULES = ("P", "F", "S", "L1", "L2", "G1", "G2", "G3", "G4", "G5")
+# Amendment 2026-12-20 before any data (track-A review): only pet, partner and team are slots new to DEV/TEST2
+# (car, job and city reuse the DEV/TEST2 slots with new values), so F alone can pass on familiar slots. FN: at least
+# 2 of the 3 new-slot families must gain on >= 1 life (same per-family gain definition as F).
+NEW_SLOT_FAMILIES = ("u_pet", "u_partner", "u_team")
+FN_NEED = 2
+RULES = ("P", "F", "FN", "S", "L1", "L2", "G1", "G2", "G3", "G4", "G5")
 if ROOT not in sys.path:   # brain.eval imports without PYTHONPATH=.
     sys.path.insert(0, ROOT)
 
@@ -174,7 +179,8 @@ def evaluate(asm: dict, base: dict, want_hash=None) -> dict:
             for m in ("U", "R", "E", "sibling", "identity", "swaps", "refusals", "open", "never_told_leak", "reask_ok")}
     n_gain = sum(l["gains"] for l in lives)
     n_liv = sum(l["living_fires"] >= 1 for l in lives)
-    rules = {"P": n_gain >= P_NEED, "F": len(fam_gain) >= F_NEED, "S": pool["U"] >= S_MIN,
+    rules = {"P": n_gain >= P_NEED, "F": len(fam_gain) >= F_NEED,
+             "FN": len(set(fam_gain) & set(NEW_SLOT_FAMILIES)) >= FN_NEED, "S": pool["U"] >= S_MIN,
              "L1": n_liv >= L1_NEED, "L2": pool["reask_ok"] >= L2_MIN, "G1": pool["sibling"] <= G1_MAX,
              "G2": pool["R"] >= G2_MIN, "G3": pool["identity"] >= 0 and pool["swaps"] <= 0,
              "G4": pool["refusals"] <= G4_MAX, "G5": pool["open"] <= G5_MAX}

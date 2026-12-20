@@ -32,7 +32,7 @@ The skeptic named what earns the flip: (a) a fresh, frozen update bank with >= 6
   | partner | Rowan -> Imogen | old value named (a name change) |
   | team | Everton -> Celtic | value first, old value paraphrased ("the blue half of Merseyside") |
 
-  City, pet, partner and team are new slots; their old fact is told on day 1, after SESSION_1.
+  Pet, partner and team are new slots (car, job and city reuse the DEV/TEST2 slots with new values; corrected 12-20 before data); their old fact is told on day 1, after SESSION_1.
 - **Plan.** Each life (seed) lives 3 families, so a life keeps TEST2's structure (3 D + 3 update tellings on day 2; 6 update probe rows; R_n 15). The plan is the rotation {k, k+1, k+3} mod 6, so every family is lived in exactly 3 of the 6 lives:
 
   | seed | families |
@@ -164,3 +164,9 @@ No bar moves after data.
 - A PASS answers skeptic items (a) and (c) on six held-out families.
 - A flip of `DEFAULT_STACK` still goes through land-result: a fresh skeptic, plus a decision on (b). Here, (b) is only bounded by G1, not fixed.
 - No reply lesion is in this run: `brain/experiments/lw_probe.py` has no test3u split. If the skeptic asks for one, it is a follow-up, not a precondition of this verdict.
+
+
+## Amendment before data (track-A review, 2026-12-20)
+- Only pet, partner and team are slots new to DEV/TEST2. Car, job and city reuse those slots with new values, keys and wordings.
+- **Added bar FN:** at least 2 of the 3 new-slot families gain on at least one life, using the same per-family definition as F. A failure of FN alone gives NARROWED.
+- The bank is unchanged (sha as frozen). No test3u life has run.
