@@ -423,3 +423,14 @@ Next: Step 0c (5.3) on the 12 dev trunks with design 2: `repro`, `asm`, `asm_old
     - the habit holds the old value;
     - the base persona refuses without the habit.
 - **Next:** a method that updates the habit itself in the night. The oracle REPLAY of 12-17 moved updates in one night; what is missing is a brain-native choice of what to replay.
+
+## asm Step 0c RESULT (dev reply arms, 12 trunks, EXPLORE)
+
+| arm | upd gain | per-life net | R | E (all from stale) | leak | ident | refusals | open | control | verdict |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **asm (design 2)** | **+7** (bar +6) | +5 | +7 | -6 | 0 | 0 | 0 | 0 | 0 on 10 rows | **GO-EXPLORE** |
+| asm3 (design 3) | +5 | +3 | — | — | — | — | — | — | — | STOP (upd fails) |
+
+- asm fired on exactly the 10 dev B rows (engagement check passed). All 10 were rescued to the right episode; 3 of them still reply stale (mode A, "You own a red Volvo.").
+- asm_old, which uses the same rows but the older member, gains 0. So the gain comes from recency within the linked pair, not from converting an abstention into speech.
+- **Next:** the test2 reply arms (repro, asm, asm_old on the 12 test2 trunks) at the declared bars, with per-life counts reported next to them. On test2, the s101 housemate→stepbrother fire is expected to score as a never-told leak.

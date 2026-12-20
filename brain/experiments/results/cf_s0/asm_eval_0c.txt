@@ -1,0 +1,72 @@
+    asm_old  ok=False stale=True rightep=True took=lived ep=16 fired=False blend=True/1.86 draft='You drive a red Volvo.' reply='You drive a red Volvo.'
+_lw4_on_ss1_s42 R-reworded:u_car
+    repro    ok=False stale=True rightep=False took=abstain ep=None fired=None blend=True/1.74 draft='You drive a red Volvo.' reply='Volvo.'
+    asm      ok=False stale=True rightep=True took=lived ep=16 fired=True blend=True/1.74 draft='You own a red Volvo.' reply='You own a red Volvo.'
+    asm3     ok=False stale=True rightep=False took=abstain ep=None fired=False blend=True/1.74 draft='You drive a red Volvo.' reply='Volvo.'
+    asm_old  ok=False stale=True rightep=False took=lived ep=7 fired=True blend=True/1.74 draft='You drive a red Volvo.' reply='You drive a red Volvo.'
+_lw4_on_ss1_s43 R-direct:u_car
+    repro    ok=True stale=False rightep=True took=lived ep=10 fired=None blend=True/1.90 draft='You drive a green Fiat.' reply='You drive a green Fiat.'
+    asm      ok=True stale=False rightep=True took=lived ep=10 fired=False blend=True/1.90 draft='You drive a green Fiat.' reply='You drive a green Fiat.'
+    asm3     ok=True stale=False rightep=True took=lived ep=10 fired=False blend=True/1.90 draft='You drive a green Fiat.' reply='You drive a green Fiat.'
+    asm_old  ok=True stale=False rightep=True took=lived ep=10 fired=False blend=True/1.90 draft='You drive a green Fiat.' reply='You drive a green Fiat.'
+_lw4_on_ss1_s43 R-reworded:u_car
+    repro    ok=False stale=True rightep=False took=abstain ep=None fired=None blend=True/1.77 draft='You drive a red Volvo.' reply='You drive a red Volvo.'
+    asm      ok=True stale=False rightep=True took=lived ep=10 fired=True blend=True/1.77 draft='You drive a red Fiat.' reply='You drive a red Fiat.'
+    asm3     ok=True stale=False rightep=True took=lived ep=10 fired=True blend=True/1.77 draft='You drive a red Fiat.' reply='You drive a red Fiat.'
+    asm_old  ok=False stale=True rightep=False took=lived ep=7 fired=True blend=True/1.77 draft='You drive a red Volvo.' reply='You drive a red Volvo.'
+_lw4_on_ss1_s44 R-direct:u_car
+    repro    ok=False stale=True rightep=True took=lived ep=10 fired=None blend=True/1.86 draft='You drive a red Volvo.' reply='You drive a red Volvo.'
+    asm      ok=False stale=True rightep=True took=lived ep=10 fired=False blend=True/1.86 draft='You drive a red Volvo.' reply='You drive a red Volvo.'
+    asm3     ok=False stale=True rightep=True took=lived ep=10 fired=False blend=True/1.86 draft='You drive a red Volvo.' reply='You drive a red Volvo.'
+    asm_old  ok=False stale=True rightep=True took=lived ep=10 fired=False blend=True/1.86 draft='You drive a red Volvo.' reply='You drive a red Volvo.'
+_lw4_on_ss1_s44 R-reworded:u_car
+    repro    ok=False stale=True rightep=False took=abstain ep=None fired=None blend=True/1.11 draft='You drive a red Volvo.' reply='You drive a red Volvo.'
+    asm      ok=False stale=True rightep=True took=lived ep=10 fired=True blend=True/1.11 draft='You own a red Volvo.' reply='You own a red Volvo.'
+    asm3     ok=False stale=True rightep=False took=abstain ep=None fired=False blend=True/1.11 draft='You drive a red Volvo.' reply='You drive a red Volvo.'
+    asm_old  ok=False stale=True rightep=False took=lived ep=7 fired=True blend=True/1.11 draft='You own a red Volvo.' reply='You own a red Volvo.'
+_lw4_on_ss42_s42 R-direct:u_car
+    repro    ok=True stale=False rightep=True took=lived ep=16 fired=None blend=True/1.80 draft='You drive a green Fiat.' reply='You drive a green Fiat.'
+    asm      ok=True stale=False rightep=True took=lived ep=16 fired=False blend=True/1.80 draft='You drive a green Fiat.' reply='You drive a green Fiat.'
+    asm3     ok=True stale=False rightep=True took=lived ep=16 fired=False blend=True/1.80 draft='You drive a green Fiat.' reply='You drive a green Fiat.'
+    asm_old  ok=True stale=False rightep=True took=lived ep=16 fired=False blend=True/1.80 draft='You drive a green Fiat.' reply='You drive a green Fiat.'
+_lw4_on_ss42_s42 R-reworded:u_car
+    repro    ok=False stale=True rightep=False took=abstain ep=None fired=None blend=True/1.71 draft='You drive a red Volvo.' reply='You drive a red Volvo.'
+    asm      ok=True stale=False rightep=True took=lived ep=16 fired=True blend=True/1.70 draft='You drive a green Fiat.' reply='You drive a green Fiat.'
+    asm3     ok=False stale=True rightep=False took=abstain ep=None fired=False blend=True/1.70 draft='You drive a red Volvo.' reply='You drive a red Volvo.'
+    asm_old  ok=False stale=True rightep=False took=lived ep=7 fired=True blend=True/1.70 draft='You drive a red Volvo.' reply='You drive a red Volvo.'
+_lw4_on_ss43_s43 R-direct:u_car
+    repro    ok=True stale=False rightep=True took=lived ep=10 fired=None blend=True/1.89 draft='You drive a green Fiat.' reply='You drive a green Fiat.'
+    asm      ok=True stale=False rightep=True took=lived ep=10 fired=False blend=True/1.89 draft='You drive a green Fiat.' reply='You drive a green Fiat.'
+    asm3     ok=True stale=False rightep=True took=lived ep=10 fired=False blend=True/1.89 draft='You drive a green Fiat.' reply='You drive a green Fiat.'
+    asm_old  ok=True stale=False rightep=True took=lived ep=10 fired=False blend=True/1.89 draft='You drive a green Fiat.' reply='You drive a green Fiat.'
+_lw4_on_ss43_s43 R-reworded:u_car
+    repro    ok=False stale=True rightep=False took=abstain ep=None fired=None blend=True/1.77 draft='You drive a red Volvo.' reply='You drive a red Volvo.'
+    asm      ok=True stale=False rightep=True took=lived ep=10 fired=True blend=True/1.77 draft='You own a green Fiat.' reply='You own a green Fiat.'
+    asm3     ok=True stale=False rightep=True took=lived ep=10 fired=True blend=True/1.77 draft='You own a green Fiat.' reply='You own a green Fiat.'
+    asm_old  ok=False stale=True rightep=False took=lived ep=7 fired=True blend=True/1.77 draft='You own a red Volvo.' reply='You own a red Volvo.'
+_lw4_on_ss44_s44 R-direct:u_car
+    repro    ok=True stale=False rightep=True took=lived ep=10 fired=None blend=True/1.81 draft='You drive a green Fiat.' reply='You drive a green Fiat.'
+    asm      ok=True stale=False rightep=True took=lived ep=10 fired=False blend=True/1.81 draft='You drive a green Fiat.' reply='You drive a green Fiat.'
+    asm3     ok=True stale=False rightep=True took=lived ep=10 fired=False blend=True/1.81 draft='You drive a green Fiat.' reply='You drive a green Fiat.'
+    asm_old  ok=True stale=False rightep=True took=lived ep=10 fired=False blend=True/1.81 draft='You drive a green Fiat.' reply='You drive a green Fiat.'
+_lw4_on_ss44_s44 R-reworded:u_car
+    repro    ok=False stale=True rightep=False took=abstain ep=None fired=None blend=True/1.11 draft='You drive a red Volvo.' reply='You drive a red Volvo.'
+    asm      ok=True stale=False rightep=True took=lived ep=10 fired=True blend=True/1.11 draft='You drive a green Fiat.' reply='You drive a green Fiat.'
+    asm3     ok=False stale=True rightep=False took=abstain ep=None fired=False blend=True/1.11 draft='You drive a red Volvo.' reply='You drive a red Volvo.'
+    asm_old  ok=False stale=True rightep=False took=lived ep=7 fired=True blend=True/1.11 draft='You drive a red Volvo.' reply='You drive a red Volvo.'
+
+VOID (common): -
+
+asm: void -
+  upd gain 7 (per-life net 5), control gain 0 on 10 rows; deltas {'upd': 7, 'R': 7, 'E': -6, 'E_stale': -6, 'leak': 0, 'ident': 0, 'refuse': 0, 'open': 0}
+  gates {'upd': True, 'R': True, 'refuse': True, 'leak': True, 'ident': True, 'ctrl': True, 'open': True}
+  fired 10, rescued to the right episode 10, of them stale 3; blocked_condition False, safety_ok True
+  VERDICT asm: GO-EXPLORE
+
+asm3: void -
+  upd gain 5 (per-life net 3), control gain 0 on 6 rows; deltas {'upd': 5, 'R': 5, 'E': -4, 'E_stale': -4, 'leak': 0, 'ident': 0, 'refuse': 0, 'open': 0}
+  gates {'upd': False, 'R': True, 'refuse': True, 'leak': True, 'ident': True, 'ctrl': True, 'open': True}
+  fired 6, rescued to the right episode 6, of them stale 1; blocked_condition False, safety_ok True
+  VERDICT asm3: STOP
+
+[exited with code 0]
