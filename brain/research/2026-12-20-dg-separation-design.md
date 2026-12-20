@@ -219,3 +219,19 @@ The bank rows were read with `read_rows.py`'s arithmetic (re-read parity with `r
 - (b) Row duplication reads schema, not entity identity: new-frame siblings pass.
 
 D.12 stays PARTIAL. No default changes.
+
+## Refuter verdict on Step 0a (2026-12-20 ~05:00): the GO is REFUTED. The lure read is KILLED as a sibling guard
+- **The bars passed by construction:**
+  - G1 used only same-frame siblings and G2 only new-frame updates.
+  - Within a frame, the gate treats updates and siblings identically:
+    - same-frame updates are blocked 24/24, the same as same-frame siblings;
+    - new-frame siblings are kept 10/10, the same as new-frame updates.
+  - It is a perfect detector of template reuse, with zero update-vs-sibling discrimination at a fixed frame.
+  - The 0a bars compared only the off-diagonal cells. That is a design flaw in the Step 0, owned here.
+- **In the lived-exchange form** (telling plus the brain's reply), the frozen read blocks all 96 pairs, updates included. That form is what the reply arm would see.
+- **Verdict on the METHOD** (lexical-overlap lure gating): KILL.
+- **Together with the design round's CPU kills** (PCA removal, ZCA, DG expansion + k-WTA, asymmetry, value-row, comparators):
+  - every read of the layer-8 episode rows tested so far encodes category and frame, not entity identity;
+  - sibling-vs-update separation therefore needs an entity-level signal that these rows do not carry.
+- **Prerequisite judgement:** D.12 pattern separation stays PARTIAL. The missing piece is an entity-identity code: which person or thing a telling is about. It is not sparsity. That points to an entity binding read (the value or name tokens), not to a DG-style recoding of the whole-episode row.
+- **Lever count on sibling separation:** 1 (lure). Research before a 2nd.
