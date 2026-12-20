@@ -22,7 +22,7 @@
   'only the user could have told me' read. The test3 bank stays frozen and unread. Records: `2026-12-19-dont-know-{design-round,rule-search,research-round}.md`.
 - **Corrected facts: closed at the 2-day cap (12-20), KILL with bank** (`2026-12-20-asm-test3u-prereg.md`). `Brain(recall_assembly_tie)` opt-in: CONFIRM PASS DEV/TEST2, fails test3u 0/6.
   Dominant error: a lived winner speaks the slept habit's old value (superseding tellings name it). No entity-identity code (prereq). KILLED: sup gain, BTT, lure gate, assembly replay.
-- **NOW: forgetting** (owner-named 12-17 build). Start with the before-build record check.
+- **NOW: forgetting** (owner-named 12-17 build). PAUSED by the owner 12-20 (Claude weekly usage at 98%) until the Tuesday reset; the design round was stopped before results, so re-run it then (script: forgetting-design-round in the session workflows).
 - **PARKED:** blurting (23 levers; `2026-12-16-blurting-stocktake.md`).
   - Owner question barred: may sleep replay the brain's own Q/A turns (q_own)? CRM self-report: pre-read STOP 12-16; next method M-B.
 - **INFRA (owner 12-17):**
