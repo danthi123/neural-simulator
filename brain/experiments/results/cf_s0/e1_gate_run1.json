@@ -1,0 +1,28 @@
+{
+ "a_probe_tables_night": {
+  "records": 56,
+  "night": 56,
+  "no_table_z_none": 0,
+  "bad": [],
+  "pass": true
+ },
+ "b_night_records": {
+  "nights": 2,
+  "missing": [],
+  "pass": true
+ },
+ "c_lazy_equals_night": {
+  "pairs_night": 91,
+  "pairs_lazy": 91,
+  "same_pair_set": true,
+  "max_abs_dz": 0.016607433291365048,
+  "same_mutual_nn": true,
+  "same_assemblies": true,
+  "same_nn": true,
+  "key_ok": true,
+  "pass": false
+ },
+ "pass": false,
+ "life": "_scratch_cf/confirm/lives/_lw5_asm_ss42_s42.json",
+ "trunk": "brain_data/_lw5_asm_ss42_s42/trunk"
+}

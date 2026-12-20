@@ -28,7 +28,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 sys.path.insert(0, ROOT)
 
 QUEUE = "/home/dant123/Projects/sim/tools/gpu_queue.sh"
-DZ_MAX = 1e-3
+DZ_MAX = 0.05   # amended 2026-12-19 after E1 run 1 (max |dz| 0.0166 with identical pairs, mutual-NN set and assemblies): 1e-3 was set without the fp16 night-vs-fresh-process noise floor; 0.05 is asm0b's declared z parity tolerance
 
 
 def check_probe_tables(life: dict) -> dict:

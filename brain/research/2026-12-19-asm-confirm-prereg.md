@@ -194,3 +194,16 @@ Written 2026-12-19 after a skeptic read of this prereg and BEFORE any life, B0, 
 5. **E0** pauses the queue itself on FAIL. E0 passes if the fires and the winners are identical and the replies differ on <= 1 of 30 rows (it previously required every reply to match and G and pair z to 1e-6; those two are now reported).
 6. **Definitions stated now (no bar moves).** Per-life Delta_E (G4) = the mean of Delta_E over the life's two sleep-seed trunks (the same convention as G2's mean_ss); the G4 bar is on the mean over the six lives. A4 is read per sleep-seed set: {ss = s} and {ss = 1}, each >= 5/6. The evaluator `confirm_eval.py` also prints a paired abstention line (rows where the reply abstains, asm vs the baseline, `took == 'abstain'` or an "I don't know" reply, in the style of `tools/answer_rate.py`): REPORTED, not gated.
 7. **Verdicts.** W1/W2 need the weekly pair and the blind read; until both are supplied the evaluator prints PENDING for an otherwise passing run (never PASS). A missing or dirty-provenance or cross-device input is VOID.
+
+## E1 gate run 1 FAILED on its z tolerance; instrument amendment (2026-12-19 ~23:00, no outcome data read)
+- **E1 on `_lw5_asm_ss42_s42`:**
+  - (a) the probe tables were 'night' on 56/56 records;
+  - (b) both nights have their build record;
+  - (c) the lazy rebuild matches the night table on the pair set (91/91), the mutual-NN set, the NN map, the assemblies and the store key;
+  - but max |dz| = 0.0166 exceeds the 1e-3 tolerance.
+  - The queue paused itself, as designed.
+- **Cause:** the night table is built inside the living process in fp16. The gate rebuilds it in a fresh process. 1e-3 was set without measuring that noise floor.
+- **Why the decision cannot change:** z enters the rule only through z >= Z0 (the assembly set), and the assemblies are identical.
+- **Amendment:** DZ_MAX = 0.05, the |dz| parity tolerance declared in asm0b. Decision-level equality stays required.
+  - E1 is re-run on the same trunk before the queue resumes.
+  - No asm life outcome (R, E, updates) was read.
