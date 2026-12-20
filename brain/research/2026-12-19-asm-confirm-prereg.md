@@ -207,3 +207,29 @@ Written 2026-12-19 after a skeptic read of this prereg and BEFORE any life, B0, 
 - **Amendment:** DZ_MAX = 0.05, the |dz| parity tolerance declared in asm0b. Decision-level equality stays required.
   - E1 is re-run on the same trunk before the queue resumes.
   - No asm life outcome (R, E, updates) was read.
+
+## RESULT (2026-12-20 ~03:40): PASS (24 lives, 3090, code 7cde7e762, clean tree)
+- **B0:** passed on all 4 lives, so the baseline is the c6 lives.
+- **E0 and E1:** both passed (E1 after the tolerance amendment above).
+- **dev:**
+  - gaining lives 5/6 (s101 never fires);
+  - update +7/72, R +7, E -6;
+  - leak_scored, identity, refusals and open intrusions all 0;
+  - A4 6/6 on both sleep-seed sets.
+  - Lesion: replies differ on 10/10 fired rows, the whole gain is lost, and 99.7% of non-fired rows are unchanged.
+- **test2:**
+  - gaining lives 5/6 (s43 never fires);
+  - update +10/72, R +10, E -9;
+  - leak_scored 0 (the s101 housemate intrusion did not recur in full lives);
+  - lesion 11/12 replies differ, the whole gain is lost, and 99.7% of non-fired rows are unchanged.
+- **Living-phase fires:** 0 in all 24 lives.
+- **Abstentions:** fall in both splits (dev 60→50, test2 114→102). No row abstains only with the switch on.
+- **W1:** weekly s42 scores 6 with the switch on and 6 with it off.
+- **W2:** the blind judges preferred the switch-on transcript on both pairs. In each pair the transcripts differ only at the rescued corrected fact.
+- **Evaluator invocation:** it needed `PYTHONPATH=.`; no rule changed.
+- **Caveats:**
+  - one question family per split;
+  - 5 lives per split carry the gain;
+  - sibling-assembly blindness stays a known risk (DG separation, D.12);
+  - mode A (stale habit on a rescued right episode) is untouched.
+- Results are in `brain/experiments/results/asm_confirm/`.

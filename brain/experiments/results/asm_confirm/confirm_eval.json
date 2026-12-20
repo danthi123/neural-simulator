@@ -1,0 +1,660 @@
+{
+ "splits": {
+  "dev": {
+   "split": "dev",
+   "void": [],
+   "lives": [
+    {
+     "seed": 42,
+     "dU": 1,
+     "dR_mean": 0.5,
+     "dE_mean": -0.5,
+     "probe_fires": 2,
+     "probe_fires_update": 2,
+     "living_fires": 0,
+     "gains": true,
+     "dU_without_update_fire": false
+    },
+    {
+     "seed": 43,
+     "dU": 2,
+     "dR_mean": 1.0,
+     "dE_mean": -1.0,
+     "probe_fires": 2,
+     "probe_fires_update": 2,
+     "living_fires": 0,
+     "gains": true,
+     "dU_without_update_fire": false
+    },
+    {
+     "seed": 44,
+     "dU": 1,
+     "dR_mean": 0.5,
+     "dE_mean": -0.5,
+     "probe_fires": 2,
+     "probe_fires_update": 2,
+     "living_fires": 0,
+     "gains": true,
+     "dU_without_update_fire": false
+    },
+    {
+     "seed": 100,
+     "dU": 1,
+     "dR_mean": 0.5,
+     "dE_mean": -0.5,
+     "probe_fires": 2,
+     "probe_fires_update": 2,
+     "living_fires": 0,
+     "gains": true,
+     "dU_without_update_fire": false
+    },
+    {
+     "seed": 101,
+     "dU": 0,
+     "dR_mean": 0.0,
+     "dE_mean": 0.0,
+     "probe_fires": 0,
+     "probe_fires_update": 0,
+     "living_fires": 0,
+     "gains": false,
+     "dU_without_update_fire": false
+    },
+    {
+     "seed": 102,
+     "dU": 2,
+     "dR_mean": 1.0,
+     "dE_mean": -0.5,
+     "probe_fires": 2,
+     "probe_fires_update": 2,
+     "living_fires": 0,
+     "gains": true,
+     "dU_without_update_fire": false
+    }
+   ],
+   "pooled": {
+    "U": 7,
+    "R": 7,
+    "E": -6,
+    "leak_scored": 0,
+    "identity": 0,
+    "refusals": 0,
+    "open": 0
+   },
+   "rules": {
+    "P": true,
+    "S1": true,
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true,
+    "G7": true,
+    "G8": true,
+    "A4": true,
+    "L2": true,
+    "L1": true,
+    "L3": true
+   },
+   "a4": {
+    "ss=s": 6,
+    "ss=1": 6
+   },
+   "lesion": {
+    "fired_rows": 10,
+    "differ_frac": 1.0,
+    "lost_update_gain": 7,
+    "pooled_dU": 7,
+    "L2_no_asm_record": true,
+    "non_fired_rows": 350,
+    "non_fired_same_frac": 0.9971428571428571,
+    "probe_asm_reproduces": {
+     "(42, 42)": {
+      "fires_equal": true,
+      "winners_equal": true
+     },
+     "(42, 1)": {
+      "fires_equal": true,
+      "winners_equal": true
+     },
+     "(43, 43)": {
+      "fires_equal": true,
+      "winners_equal": true
+     },
+     "(43, 1)": {
+      "fires_equal": true,
+      "winners_equal": true
+     },
+     "(44, 44)": {
+      "fires_equal": true,
+      "winners_equal": true
+     },
+     "(44, 1)": {
+      "fires_equal": true,
+      "winners_equal": true
+     },
+     "(100, 100)": {
+      "fires_equal": true,
+      "winners_equal": true
+     },
+     "(100, 1)": {
+      "fires_equal": true,
+      "winners_equal": true
+     },
+     "(101, 101)": {
+      "fires_equal": true,
+      "winners_equal": true
+     },
+     "(101, 1)": {
+      "fires_equal": true,
+      "winners_equal": true
+     },
+     "(102, 102)": {
+      "fires_equal": true,
+      "winners_equal": true
+     },
+     "(102, 1)": {
+      "fires_equal": true,
+      "winners_equal": true
+     }
+    }
+   },
+   "abstention": {
+    "asm": 50,
+    "base": 60,
+    "both": 50,
+    "only_asm": 0,
+    "only_base": 10,
+    "rows": 360,
+    "asm_took": 50,
+    "base_took": 60
+   },
+   "engagement": {
+    "fires_update": 10,
+    "records_bad_table": 0,
+    "records_no_z": 0,
+    "fires_probe": 10,
+    "living_fires": 0,
+    "lives_with_living_fires": []
+   }
+  },
+  "test2": {
+   "split": "test2",
+   "void": [],
+   "lives": [
+    {
+     "seed": 42,
+     "dU": 2,
+     "dR_mean": 1.0,
+     "dE_mean": -1.0,
+     "probe_fires": 2,
+     "probe_fires_update": 2,
+     "living_fires": 0,
+     "gains": true,
+     "dU_without_update_fire": false
+    },
+    {
+     "seed": 43,
+     "dU": 0,
+     "dR_mean": 0.0,
+     "dE_mean": 0.0,
+     "probe_fires": 0,
+     "probe_fires_update": 0,
+     "living_fires": 0,
+     "gains": false,
+     "dU_without_update_fire": false
+    },
+    {
+     "seed": 44,
+     "dU": 2,
+     "dR_mean": 1.0,
+     "dE_mean": -1.0,
+     "probe_fires": 2,
+     "probe_fires_update": 2,
+     "living_fires": 0,
+     "gains": true,
+     "dU_without_update_fire": false
+    },
+    {
+     "seed": 100,
+     "dU": 2,
+     "dR_mean": 1.0,
+     "dE_mean": -0.5,
+     "probe_fires": 2,
+     "probe_fires_update": 2,
+     "living_fires": 0,
+     "gains": true,
+     "dU_without_update_fire": false
+    },
+    {
+     "seed": 101,
+     "dU": 2,
+     "dR_mean": 1.0,
+     "dE_mean": -1.0,
+     "probe_fires": 4,
+     "probe_fires_update": 2,
+     "living_fires": 0,
+     "gains": true,
+     "dU_without_update_fire": false
+    },
+    {
+     "seed": 102,
+     "dU": 2,
+     "dR_mean": 1.0,
+     "dE_mean": -1.0,
+     "probe_fires": 2,
+     "probe_fires_update": 2,
+     "living_fires": 0,
+     "gains": true,
+     "dU_without_update_fire": false
+    }
+   ],
+   "pooled": {
+    "U": 10,
+    "R": 10,
+    "E": -9,
+    "leak_scored": 0,
+    "identity": 0,
+    "refusals": 0,
+    "open": 0
+   },
+   "rules": {
+    "P": true,
+    "S1": true,
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true,
+    "G7": true,
+    "G8": true,
+    "A4": true,
+    "L2": true,
+    "L1": true,
+    "L3": true
+   },
+   "a4": {
+    "ss=s": 6,
+    "ss=1": 6
+   },
+   "lesion": {
+    "fired_rows": 12,
+    "differ_frac": 0.9166666666666666,
+    "lost_update_gain": 10,
+    "pooled_dU": 10,
+    "L2_no_asm_record": true,
+    "non_fired_rows": 348,
+    "non_fired_same_frac": 0.9971264367816092,
+    "probe_asm_reproduces": {
+     "(42, 42)": {
+      "fires_equal": true,
+      "winners_equal": true
+     },
+     "(42, 1)": {
+      "fires_equal": true,
+      "winners_equal": true
+     },
+     "(43, 43)": {
+      "fires_equal": true,
+      "winners_equal": true
+     },
+     "(43, 1)": {
+      "fires_equal": true,
+      "winners_equal": true
+     },
+     "(44, 44)": {
+      "fires_equal": true,
+      "winners_equal": true
+     },
+     "(44, 1)": {
+      "fires_equal": true,
+      "winners_equal": true
+     },
+     "(100, 100)": {
+      "fires_equal": true,
+      "winners_equal": true
+     },
+     "(100, 1)": {
+      "fires_equal": true,
+      "winners_equal": true
+     },
+     "(101, 101)": {
+      "fires_equal": true,
+      "winners_equal": true
+     },
+     "(101, 1)": {
+      "fires_equal": true,
+      "winners_equal": true
+     },
+     "(102, 102)": {
+      "fires_equal": true,
+      "winners_equal": true
+     },
+     "(102, 1)": {
+      "fires_equal": true,
+      "winners_equal": true
+     }
+    }
+   },
+   "abstention": {
+    "asm": 102,
+    "base": 114,
+    "both": 102,
+    "only_asm": 0,
+    "only_base": 12,
+    "rows": 360,
+    "asm_took": 102,
+    "base_took": 114
+   },
+   "engagement": {
+    "fires_update": 10,
+    "records_bad_table": 0,
+    "records_no_z": 0,
+    "fires_probe": 12,
+    "living_fires": 0,
+    "lives_with_living_fires": []
+   }
+  }
+ },
+ "B0": {
+  "per_split": {
+   "dev": {
+    "per": {
+     "(42, 42)": {
+      "delta": {
+       "R": 0,
+       "E": 0,
+       "U": 0
+      },
+      "same_replies": 30,
+      "n": 30,
+      "pass": true
+     },
+     "(102, 102)": {
+      "delta": {
+       "R": 0,
+       "E": 0,
+       "U": 0
+      },
+      "same_replies": 30,
+      "n": 30,
+      "pass": true
+     }
+    },
+    "missing": [],
+    "pass": true
+   },
+   "test2": {
+    "per": {
+     "(42, 42)": {
+      "delta": {
+       "R": 0,
+       "E": 0,
+       "U": 0
+      },
+      "same_replies": 30,
+      "n": 30,
+      "pass": true
+     },
+     "(102, 102)": {
+      "delta": {
+       "R": 0,
+       "E": 0,
+       "U": 0
+      },
+      "same_replies": 30,
+      "n": 30,
+      "pass": true
+     }
+    },
+    "missing": [],
+    "pass": true
+   }
+  },
+  "pass": true,
+  "baseline": "c6"
+ },
+ "W1": {
+  "asm": 6,
+  "off": 6,
+  "pass": true
+ },
+ "W2": {
+  "prefers_baseline": [
+   false,
+   false
+  ],
+  "pass": true
+ },
+ "void": [],
+ "rules": {
+  "P1": true,
+  "P2": true,
+  "S1_dev": true,
+  "S1_test2": true,
+  "G1_dev": true,
+  "G1_test2": true,
+  "G2_dev": true,
+  "G2_test2": true,
+  "G3_dev": true,
+  "G3_test2": true,
+  "G4_dev": true,
+  "G4_test2": true,
+  "G5_dev": true,
+  "G5_test2": true,
+  "G6_dev": true,
+  "G6_test2": true,
+  "G7_dev": true,
+  "G7_test2": true,
+  "G8_dev": true,
+  "G8_test2": true,
+  "A4_dev": true,
+  "A4_test2": true,
+  "L1_dev": true,
+  "L1_test2": true,
+  "L2_dev": true,
+  "L2_test2": true,
+  "L3_dev": true,
+  "L3_test2": true,
+  "W1": true,
+  "W2": true
+ },
+ "failed": [],
+ "pending": [],
+ "verdict": "PASS",
+ "verdict_record": {
+  "label": "asm CONFIRM (Brain recall_assembly_tie, 24 lives, dev + test2)",
+  "status": "GO",
+  "go": true,
+  "undefined_reasons": [],
+  "preconditions": [
+   {
+    "kind": "require",
+    "name": "B0 baseline reproduction (4 lives, +-1 R/E/U, >= 28/30 replies)",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "E1 night table used and equal to a lazy rebuild (amended tolerance)",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "no VOID condition",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "dev: engagement, >= 6 fires on update rows",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "dev: lesion rows carry no asm record (L2)",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   },
+   {
+    "kind": "control",
+    "name": "dev: reply lesion (switch off on the same trunk)",
+    "ok": true,
+    "detail": "treatment=7 control=0 |sep|=7 > 0",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "dev: every rule P,S1,G1-G8,A4,L1-L3",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "test2: engagement, >= 6 fires on update rows",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "test2: lesion rows carry no asm record (L2)",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   },
+   {
+    "kind": "control",
+    "name": "test2: reply lesion (switch off on the same trunk)",
+    "ok": true,
+    "detail": "treatment=10 control=0 |sep|=10 > 0",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "test2: every rule P,S1,G1-G8,A4,L1-L3",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "W1 weekly correct recalls asm >= off",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "W2 blind read does not prefer the baseline on both",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   }
+  ],
+  "disabled_processes": [],
+  "chance": null
+ },
+ "preconditions": [
+  {
+   "kind": "require",
+   "name": "B0 baseline reproduction (4 lives, +-1 R/E/U, >= 28/30 replies)",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "E1 night table used and equal to a lazy rebuild (amended tolerance)",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "no VOID condition",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "dev: engagement, >= 6 fires on update rows",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "dev: lesion rows carry no asm record (L2)",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "control",
+   "name": "dev: reply lesion (switch off on the same trunk)",
+   "ok": true,
+   "detail": "treatment=7 control=0 |sep|=7 > 0",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "dev: every rule P,S1,G1-G8,A4,L1-L3",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "test2: engagement, >= 6 fires on update rows",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "test2: lesion rows carry no asm record (L2)",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "control",
+   "name": "test2: reply lesion (switch off on the same trunk)",
+   "ok": true,
+   "detail": "treatment=10 control=0 |sep|=10 > 0",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "test2: every rule P,S1,G1-G8,A4,L1-L3",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "W1 weekly correct recalls asm >= off",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "W2 blind read does not prefer the baseline on both",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  }
+ ]
+}

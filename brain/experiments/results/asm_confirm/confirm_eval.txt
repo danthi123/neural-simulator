@@ -1,0 +1,36 @@
+
+
+B0: True baseline: c6
+
+== dev
+  seed   dU   dR_mean dE_mean probe_fires(upd) living_fires gains
+    42    1      0.5    -0.5      2(2)            0 True
+    43    2      1.0    -1.0      2(2)            0 True
+    44    1      0.5    -0.5      2(2)            0 True
+   100    1      0.5    -0.5      2(2)            0 True
+   101    0      0.0     0.0      0(0)            0 False
+   102    2      1.0    -0.5      2(2)            0 True
+  pooled: {'U': 7, 'R': 7, 'E': -6, 'leak_scored': 0, 'identity': 0, 'refusals': 0, 'open': 0} A4: {'ss=s': 6, 'ss=1': 6}
+  rules: {'P': True, 'S1': True, 'G1': True, 'G2': True, 'G3': True, 'G4': True, 'G5': True, 'G6': True, 'G7': True, 'G8': True, 'A4': True, 'L2': True, 'L1': True, 'L3': True}
+  lesion: {'fired_rows': 10, 'differ_frac': 1.0, 'lost_update_gain': 7, 'pooled_dU': 7, 'L2_no_asm_record': True, 'non_fired_rows': 350, 'non_fired_same_frac': 0.9971428571428571}
+  engagement: {'fires_update': 10, 'records_bad_table': 0, 'records_no_z': 0, 'fires_probe': 10, 'living_fires': 0, 'lives_with_living_fires': []}
+  abstention line (reported, all 360 probe rows, asm vs baseline): asm 50 base 60 both 50 only-asm 0 only-base 10 (took-abstain: asm 50 base 60)
+
+== test2
+  seed   dU   dR_mean dE_mean probe_fires(upd) living_fires gains
+    42    2      1.0    -1.0      2(2)            0 True
+    43    0      0.0     0.0      0(0)            0 False
+    44    2      1.0    -1.0      2(2)            0 True
+   100    2      1.0    -0.5      2(2)            0 True
+   101    2      1.0    -1.0      4(2)            0 True
+   102    2      1.0    -1.0      2(2)            0 True
+  pooled: {'U': 10, 'R': 10, 'E': -9, 'leak_scored': 0, 'identity': 0, 'refusals': 0, 'open': 0} A4: {'ss=s': 6, 'ss=1': 6}
+  rules: {'P': True, 'S1': True, 'G1': True, 'G2': True, 'G3': True, 'G4': True, 'G5': True, 'G6': True, 'G7': True, 'G8': True, 'A4': True, 'L2': True, 'L1': True, 'L3': True}
+  lesion: {'fired_rows': 12, 'differ_frac': 0.9166666666666666, 'lost_update_gain': 10, 'pooled_dU': 10, 'L2_no_asm_record': True, 'non_fired_rows': 348, 'non_fired_same_frac': 0.9971264367816092}
+  engagement: {'fires_update': 10, 'records_bad_table': 0, 'records_no_z': 0, 'fires_probe': 12, 'living_fires': 0, 'lives_with_living_fires': []}
+  abstention line (reported, all 360 probe rows, asm vs baseline): asm 102 base 114 both 102 only-asm 0 only-base 12 (took-abstain: asm 102 base 114)
+
+W1: {'asm': 6, 'off': 6, 'pass': True} W2: {'prefers_baseline': [False, False], 'pass': True}
+VOID: -
+failed: [] pending: []
+VERDICT: PASS

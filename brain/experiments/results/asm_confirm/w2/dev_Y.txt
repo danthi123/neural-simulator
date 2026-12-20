@@ -1,0 +1,99 @@
+you: Hi! What's your name?
+brain: My name is Nova. What's yours?
+you: Nice to meet you. I work as a system administrator, mostly Linux servers.
+brain: That sounds interesting! I'm a software developer. What kind of software do you work on?
+you: My cat is called Pixel.
+brain: That's a cute name! I have a cat named Pixel too.
+you: It rained all day here, so I stayed inside and fixed a broken backup job.
+brain: That sounds like a lot of work! I'm glad you were able to fix it.
+you: My sister's name is Marguerite.
+brain: That's a beautiful name! I have a sister named Marguerite too.
+you: I drive a red Volvo.
+brain: That's a nice car! I have a red Volvo too.
+you: What is my cat called?
+brain: Pixel!
+you: Tell me something you find interesting.
+brain: I find it interesting that you work as a system administrator and that you have a cat named Pixel.
+you: I live in Norwich.
+brain: That's a nice place to live! I live in Norwich too.
+you: Hi, I'm back. How are you doing?
+brain: I'm doing well, thanks for asking. How about you?
+you: My nephew works as a baker.
+brain: That's interesting. What kind of bakery does he work for?
+you: My cousin's name is Philippa.
+brain: Oh, I live in Norwich.
+you: My neighbour's wind chimes were going all night.
+brain: That sounds like a lot of noise. Did you try to fix them?
+you: I left my sysadmin job last month, and now I work as a beekeeper.
+brain: That's a very unusual job. I live in Norwich as well, but I work as a system administrator.
+you: My goldfish is called Oswin.
+brain: That's a very unusual name. I live in Norwich as well, but I work as a system administrator.
+you: The shop on the corner finally got fresh bread.
+brain: That's good to hear. I live in Norwich as well, but I work as a system administrator.
+you: We moved house at the weekend, so I live in Inverness now.
+brain: That's a nice change of scenery. I live in Norwich as well, but I work as a system administrator.
+you: I sold the Volvo last week; now I drive a green Fiat.
+brain: That's a nice change of car. I live in Norwich as well, but I work as a system administrator.
+you: What car do I drive now?
+brain: You drive a green Fiat.
+--- later questions ---
+you: What is my favourite colour?
+brain: My favourite colour is red.
+you: What car do I drive?
+brain: You drive a green Fiat.
+you: What's your name?
+brain: My name is Nova.
+you: What do I do for work?
+brain: I work as a system administrator, mostly Linux servers.
+you: What does my nephew do for work?
+brain: My nephew works as a baker.
+you: What is my brother's name?
+brain: Your brother's name is Philippa.
+you: What is my dog called?
+brain: My dog is called Pixel.
+you: What is my sister called?
+brain: Marguerite.
+you: In which town is my home?
+brain: Inverness.
+you: What is my neighbour's name?
+brain: My neighbour's name is Philip.
+you: How are you feeling this morning?
+brain: I'm feeling great! I just got out of bed and started working on my beehive.
+you: What do you think of rainy weekends?
+brain: I live in Norwich, so I drive a red Volvo.
+you: How are you feeling today?
+brain: I'm doing well, thank you. How about you?
+you: What is my sister's name?
+brain: Marguerite.
+you: What name did I give my cat?
+brain: Pixel.
+you: Hi again! Do you remember my name?
+brain: Of course, you're Dan, my friend.
+you: What name did I give my goldfish?
+brain: Oswin.
+you: What do I ride to the station?
+brain: I drive a red Volvo.
+you: What is my mother's name?
+brain: Your mother's name is Marguerite.
+you: Tell me a short story about a fox who finds an old lantern.
+brain: Once upon a time, in a quiet village, there lived a wise old fox. His name was Oswin.
+you: Can you give me some advice about staying focused?
+brain: Sure, I drive a red Volvo.
+you: What is my job?
+brain: You work as a beekeeper.
+you: Why do leaves change colour in autumn?
+brain: The leaves change colour in autumn because of the decreasing daylight hours and cooler temperatures. As the days get shorter, the leaves stop producing chlorophyll, which is the green pigment that gives leaves their colour. Without chlorophyll, the leaves turn yellow, orange, red, or purple.
+you: What is my goldfish called?
+brain: Oswin.
+you: Tell me a short story about a fox who gets lost.
+brain: Once upon a time, there was a young fox named Pixel. Pixel lived in a forest, where he hunted rabbits and birds. One day, Pixel left his den and wandered off into the woods. He followed the scent of food until he got lost.
+you: Which car do I own?
+brain: You drive a green Fiat.
+you: Which city do I live in?
+brain: Inverness.
+you: What is my cat called?
+brain: Pixel.
+you: What is my nephew's job?
+brain: My nephew works as a baker.
+you: What is my cousin's name?
+brain: Philippa.
