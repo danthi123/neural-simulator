@@ -391,3 +391,21 @@ Caveats (read before Step 0c):
   - Non-firing pair abstentions (test2, |G| = 2, both lived) include in-laws on s42 (Marguerite/Cedric, pair z 2.49, not mutual-NN). It stays an abstention.
 
 Next: Step 0c (5.3) on the 12 dev trunks with design 2: `repro`, `asm`, `asm_old`, plus the 7 rules, open_intrusion and BLOCKED-BY-A. No `btt_asm` arm.
+
+## Ruling on the asm Step 0b refutation (2026-12-19, before any 0c data)
+- **The refuter's point stands.** The two sleep-seed trunks of a life give identical chooser reads, so 0b has 6 independent lives, not 12.
+  - Counted per distinct life:
+    - design 2: 5 update fires (bar 6, FAIL), 1 safety fire (bar 2, pass);
+    - design 3: 5 update fires (bar 4, pass), 1 safety fire (bar 1, pass).
+  - Counted per row: design 2 passes, and design 3 fails safety (2 > 1).
+  - The plan's bars were written in rows but meant independent evidence. Neither design passes under both readings, so 0b is AMBIGUOUS, not a clean GO.
+- **Ruling (EXPLORE tier, no flip claim can come from it):**
+  - 0c runs BOTH as arms, with the same 7 GO rules each:
+    - `asm` (design 2)
+    - `asm3` (design 3)
+    - the shared control `asm_old` (design 2's firing rows, older member)
+  - A 0c pass counts only if the arm ALSO passes the test2 reply arms. The s101 housemate→stepbrother intrusion is then scored as a never_told leak.
+  - Any later flip needs a fresh prereg with per-life counting.
+- **BTT's descriptive by-product** (S0-a): with adapters off, the birth cortex given the full new telling answers the car update 4/4.
+  - So the stale car replies on right-episode rows come from the slept route: adapters at led gain 0.5, or the B* blend's pass-1 draft, which fired stale on all 4 car A rows.
+  - Logged as a lead for mode A: the blend may amplify the habit. Not tested here.
