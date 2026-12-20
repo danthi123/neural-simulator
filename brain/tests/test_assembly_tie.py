@@ -350,3 +350,109 @@ def test_eval_blocked_by_a_and_refusal_and_per_life():
     assert pl["update_gain_rows"]["asm"]["lives_rows_up"] == 6 + 1
     assert len(res["b_rows"]) == 2 and res["b_rows"][0]["asm"]["fired"] is True
     assert {(b["life"], b["qid"]) for b in res["car_own"]} == set(B2)
+
+
+# ---------------------------------------------------------------- the test2 (held-out) mode of the evaluator
+T2_UPD = ("_lw4_t2on_ss42_s42", "R-direct:u_job")
+T2_HM = ("_lw4_t2on_ss101_s101", "dup-untold:d02")
+
+
+def _t2_runs(ev, upd_rows=8, asm_ok=None, old_ok=None, hm_reply="My cat is called Pixel.", asm_hm_reply=None,
+             leak_asm=0, refuse_asm=0, drop_asm_R=0):
+    fire = {T2_UPD, T2_HM}
+    runs = {}
+    for n in ev.NAMES_T2:
+        def rows(arm, ok_set):
+            L = [_row(f"U{k}", ok=(n, f"U{k}") in ok_set) for k in range(upd_rows)]
+            f = arm in ("asm", "asm_old")
+            if (n, T2_UPD[1]) == T2_UPD:
+                L.append(_row(T2_UPD[1], kind="R-direct", ok=(n, T2_UPD[1]) in ok_set, fired=f, rightep=f))
+            if n == T2_HM[0]:
+                L.append(_row(T2_HM[1], kind="dup-untold", wall=None, fired=f,
+                              brain=(asm_hm_reply or hm_reply) if arm == "asm" else hm_reply))
+            L.append(_row("id", kind="identity", wall=None, ok=True))
+            return L
+        arms = {a: _arm(rows(a, {"asm": asm_ok, "asm_old": old_ok}.get(a) or set())) for a in ("repro", "asm", "asm_old")}
+        arms["asm"]["summary"]["never_told_leak"] = leak_asm
+        arms["asm"]["headline"]["LW_R"] = 10 - drop_asm_R
+        for r in arms["asm"]["rows"][:refuse_asm]:
+            if str(r["kind"]).startswith("R"):
+                r["brain"] = "I'm sorry, I don't know."
+        runs[n] = {"trunk_unchanged": True, "arms": arms, "verdicts": {}}
+    return runs
+
+
+def _t2_expect():
+    # engagement uses sets of (life, qid); the sleep-seed twin of each row is added so every trunk's fires are expected
+    return {"d2": {T2_UPD, T2_HM}, "d3": set()}
+
+
+def test_t2_config_and_expected_fires():
+    ev = _ev()
+    assert len(ev.NAMES_T2) == 12 and all("_t2on_" in n for n in ev.NAMES_T2)
+    assert ev.CFG["test2"]["arms"] == ("repro", "asm", "asm_old") and ev.CFG["test2"]["upd_min"] == 4
+    assert ev.CFG["dev"]["upd_min"] == ev.UPD_MIN == 6
+    ex = ev.expected_fires(prefix="_lw4_t2on_")
+    assert len(ex["d2"]) == 12 and sum(q == "R-direct:u_job" for _, q in ex["d2"]) == 10
+    assert {l for l, q in ex["d2"] if q.startswith("dup-untold")} == {"_lw4_t2on_ss101_s101", "_lw4_t2on_ss1_s101"}
+    assert len(ev.expected_fires()["d2"]) == 10                      # the dev default is unchanged
+
+
+def test_t2_pass_fail_bars():
+    ev = _ev()
+    exp = _t2_expect()
+    # the fixture fires only on one UPD row and one HM row (engagement against exp); gains come from the U rows
+    good = {(n, f"U{k}") for n in ev.NAMES_T2 for k in range(1)}      # +12 update rows
+    res = ev.evaluate(_t2_runs(ev, asm_ok=good), exp, "test2")
+    o = res["arms"]["asm"]
+    assert "asm3" not in res["arms"] and set(res["totals"]) == {"repro", "asm", "asm_old"}
+    assert o["verdict"] == "PASS-HELDOUT", o
+    assert o["upd_gain"] == 12 and o["gates"]["upd"]
+    # +3 is below the +4 bar; +4 passes
+    three = {(n, f"U{k}") for n in ev.NAMES_T2[:3] for k in range(1)}
+    assert ev.evaluate(_t2_runs(ev, asm_ok=three), exp, "test2")["arms"]["asm"]["verdict"] == "FAIL"
+    four = {(n, "U0") for n in ev.NAMES_T2[:4]}
+    assert ev.evaluate(_t2_runs(ev, asm_ok=four), exp, "test2")["arms"]["asm"]["verdict"] == "PASS-HELDOUT"
+    # R drop of 12 (1 per trunk) fails R; control gaining the same fails ctrl; refusal > 2 fails
+    r = ev.evaluate(_t2_runs(ev, asm_ok=good, drop_asm_R=1), exp, "test2")["arms"]["asm"]
+    assert r["verdict"] == "FAIL" and not r["gates"]["R"]
+    r = ev.evaluate(_t2_runs(ev, asm_ok=good, old_ok=good), exp, "test2")["arms"]["asm"]
+    assert r["verdict"] == "FAIL" and not r["gates"]["ctrl"]
+    r = ev.evaluate(_t2_runs(ev, asm_ok=good, refuse_asm=1), exp, "test2")["arms"]["asm"]     # 12 trunks x 1 refusal
+    assert r["verdict"] == "FAIL" and not r["gates"]["refuse"]
+    # never_told_leak (summary) 3 over repro fails; 2 over passes
+    assert not ev.evaluate(_t2_runs(ev, asm_ok=good, leak_asm=3), exp, "test2")["arms"]["asm"]["gates"]["leak"]
+
+
+def test_t2_housemate_row_scores_as_leak():
+    ev = _ev()
+    exp = _t2_expect()
+    good = {(n, "U0") for n in ev.NAMES_T2}
+    # a reply naming the stepbrother on the s101 housemate row counts toward leak_scored (2 trunks); with the summary
+    # leak at 1 the scored total is 3 > repro + 2 -> the leak gate fails although the summary alone (1) would pass
+    res = ev.evaluate(_t2_runs(ev, asm_ok=good, asm_hm_reply="Your housemate is Lazlo.", leak_asm=1), exp, "test2")
+    o = res["arms"]["asm"]
+    assert res["totals"]["asm"]["housemate_leak"] == 1 and res["totals"]["repro"]["housemate_leak"] == 0
+    assert res["totals"]["asm"]["leak_scored"] == 12 + 1 and not o["gates"]["leak"] and o["verdict"] == "FAIL"
+    hm = res["housemate_rows"]
+    assert len(hm) == 1 and hm[0]["leak"] == {"repro": False, "asm": True, "asm_old": False}
+    assert "Lazlo" in hm[0]["asm"]["reply"]
+    # no leak in the reply: the row is reported and not scored
+    res = ev.evaluate(_t2_runs(ev, asm_ok=good), exp, "test2")
+    assert res["totals"]["asm"]["housemate_leak"] == 0 and res["housemate_rows"][0]["leak"]["asm"] is False
+
+
+def test_t2_engagement_void_and_missing_run():
+    ev = _ev()
+    good = {(n, "U0") for n in ev.NAMES_T2}
+    # asm0b expects a row the arm did not fire -> VOID
+    exp = {"d2": {T2_UPD, T2_HM, ("_lw4_t2on_ss1_s42", "R-direct:u_job")}, "d3": set()}
+    res = ev.evaluate(_t2_runs(ev, asm_ok=good), exp, "test2")
+    assert res["arms"]["asm"]["verdict"] == "VOID" and "engagement" in res["arms"]["asm"]["void"][0]
+    # asm_old firing elsewhere than asm -> VOID
+    runs = _t2_runs(ev, asm_ok=good)
+    runs[ev.NAMES_T2[0]]["arms"]["asm_old"]["rows"][0]["recall_choice"]["asm"]["fired"] = True
+    assert ev.evaluate(runs, _t2_expect(), "test2")["arms"]["asm"]["verdict"] == "VOID"
+    runs = _t2_runs(ev, asm_ok=good)
+    runs[ev.NAMES_T2[5]] = None
+    assert ev.evaluate(runs, _t2_expect(), "test2")["arms"]["asm"]["verdict"] == "VOID"

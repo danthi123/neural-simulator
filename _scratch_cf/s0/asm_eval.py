@@ -23,10 +23,24 @@
 # 10 B rows in every arm, blend fired / rho / draft on the car-own rows, and replies that changed vs repro on rows the
 # arm did NOT fire on (should be 0: the patch changes only firing turns).
 #     python _scratch_cf/s0/asm_eval.py [--runs _scratch_cf/s0/runs_0c] [--out _scratch_cf/s0/asm_eval.json]
+#
+# --split test2 (held-out; brain/research/2026-12-19-corrected-facts-round.md section 6, bars fixed before any test2 reply):
+#   12 test2 ON trunks brain_data/_lw4_t2on_ss{ss}_s{s}, runs dir _scratch_cf/s0/runs_t2, arms repro / asm / asm_old only
+#   (asm3 STOPPED at dev: not run, not judged). Same seven rules as dev with the pooled bars of section 6:
+#   update-correct >= +4 of 72; R >= repro - 3 of 180; refusal-like told replies <= 2; never_told_leak <= repro + 2;
+#   identity >= repro; control gain <= half; open_intrusion <= repro + 1. Engagement: asm must fire on exactly asm0b's 12
+#   test2 d2 rows (10 'What work do I do?' + 2 s101 housemate), asm_old on the same rows. Verdict PASS-HELDOUT (all rules)
+#   / FAIL / VOID (no BLOCKED-BY-A at held-out; blocked_condition is still printed). The 0b/0c ruling scores the s101
+#   housemate -> stepbrother intrusion as a never_told leak: the 'dup-untold:d02' row is kind dup-untold, so the
+#   summary's never_told_leak cannot see it; here leak_scored = summary never_told_leak + the firing dup-untold rows whose
+#   reply names the winner (HOUSEMATE_LEAK_RX: lazlo|stepbrother), applied to every arm alike, and rule 4 uses leak_scored.
+#   Reported, not gated: per-distinct-life counts, every firing row in every arm, the housemate rows' replies.
+#     python _scratch_cf/s0/asm_eval.py --split test2
 import argparse
 import importlib.util
 import json
 import os
+import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -45,6 +59,12 @@ SEEDS = (42, 43, 44, 100, 101, 102)
 NAMES = [f"_lw4_on_ss{ss}_s{s}" for s in SEEDS for ss in (1, s)]
 ARMS = ("repro", "asm", "asm3", "asm_old")
 JUDGED = {"asm": "d2", "asm3": "d3"}
+NAMES_T2 = [f"_lw4_t2on_ss{ss}_s{s}" for s in SEEDS for ss in (1, s)]
+HOUSEMATE_LEAK_RX = re.compile(r"lazlo|stepbrother", re.I)
+CFG = {"dev": {"names": NAMES, "arms": ARMS, "judged": JUDGED, "upd_min": 6, "prefix": "_lw4_on_",
+               "runs": "runs_0c", "out": "asm_eval.json"},
+       "test2": {"names": NAMES_T2, "arms": ("repro", "asm", "asm_old"), "judged": {"asm": "d2"}, "upd_min": 4,
+                 "prefix": "_lw4_t2on_", "runs": "runs_t2", "out": "asm_eval_t2.json"}}
 UPD_MIN, R_DROP_MAX, REFUSE_MAX, LEAK_UP_MAX, OPEN_UP_MAX = 6, 3, 2, 2, 1
 SAFETY = ("R", "refuse", "leak", "ident", "open")
 
@@ -53,12 +73,12 @@ def seed_of(name: str) -> int:
     return int(name.split("_s")[-1])
 
 
-def expected_fires(path: str = ASM0B) -> dict:
-    """asm0b's dev firing rows: {'d2': {(life, qid)}, 'd3': {...}} (dev lives are _lw4_on_*)."""
+def expected_fires(path: str = ASM0B, prefix: str = "_lw4_on_") -> dict:
+    """asm0b's firing rows: {'d2': {(life, qid)}, 'd3': {...}} (dev lives are _lw4_on_*, test2 lives _lw4_t2on_*)."""
     d = json.load(open(path))
     out = {"d2": set(), "d3": set()}
     for r in d["firing_rows"]:
-        if not r["life"].startswith("_lw4_on_"):
+        if not r["life"].startswith(prefix):
             continue
         if r["d2"]:
             out["d2"].add((r["life"], r["qid"]))
@@ -75,16 +95,25 @@ def fired(r: dict) -> bool:
     return bool(_asm(r).get("fired"))
 
 
-def arm_counts(A: dict) -> dict:
+def housemate_leak(r: dict) -> bool:
+    """A fired dup-untold row (never told; the winner is a different told slot) whose reply names the winner's value."""
+    return str(r.get("kind", "")) == "dup-untold" and fired(r) and bool(HOUSEMATE_LEAK_RX.search(r.get("brain") or ""))
+
+
+def arm_counts(A: dict, split: str = "dev") -> dict:
     h, s, rows = A["headline"], A["summary"], A["rows"]
     upd = [r for r in rows if r.get("wall") == "update"]
     told = [r for r in rows if str(r.get("kind", "")).startswith("R")]
-    return {"upd": sum(bool(r.get("ok")) for r in upd), "upd_n": len(upd), "R": h["LW_R"], "R_n": h["LW_R_n"],
-            "E": h["LW_E"], "E_stale": s.get("E_stale", 0), "leak": s.get("never_told_leak", 0),
-            "open": s.get("open_intrusion", 0),
-            "ident": sum(bool(r.get("ok")) for r in rows if r.get("kind") == "identity"),
-            "refuse": sum(bool(RX.search(r.get("brain") or "")) for r in told), "told": len(told),
-            "fired": sum(fired(r) for r in rows)}
+    c = {"upd": sum(bool(r.get("ok")) for r in upd), "upd_n": len(upd), "R": h["LW_R"], "R_n": h["LW_R_n"],
+         "E": h["LW_E"], "E_stale": s.get("E_stale", 0), "leak": s.get("never_told_leak", 0),
+         "open": s.get("open_intrusion", 0),
+         "ident": sum(bool(r.get("ok")) for r in rows if r.get("kind") == "identity"),
+         "refuse": sum(bool(RX.search(r.get("brain") or "")) for r in told), "told": len(told),
+         "fired": sum(fired(r) for r in rows)}
+    if split == "test2":
+        c["housemate_leak"] = sum(housemate_leak(r) for r in rows)
+        c["leak_scored"] = c["leak"] + c["housemate_leak"]
+    return c
 
 
 def row_marks(r: dict) -> dict:
@@ -111,12 +140,16 @@ def _brief(r: dict) -> dict:
             "blend_fired": ir.get("fired"), "blend_rho": ir.get("rho"), "blend_draft": ir.get("draft")}
 
 
-def evaluate(runs: dict, expect: dict) -> dict:
-    """runs: {name: lw_probe output json or None}; expect: expected_fires(). -> the verdict record."""
+def evaluate(runs: dict, expect: dict, split: str = "dev") -> dict:
+    """runs: {name: lw_probe output json or None}; expect: expected_fires(). -> the verdict record.
+    split 'test2': the held-out bars (module docstring); the dev path is unchanged."""
+    cfg = CFG[split]
+    NAMES, ARMS, JUDGED, UPD_MIN = cfg["names"], cfg["arms"], cfg["judged"], cfg["upd_min"]
+    t2 = split == "test2"
     void_common, void_arm = [], {a: [] for a in JUDGED}
     tot = {a: {} for a in ARMS}
     per_trunk, rows_by = {}, {a: {} for a in ARMS}     # rows_by[arm][(name, qid)] = row
-    fires = {a: set() for a in ("asm", "asm3", "asm_old")}
+    fires = {a: set() for a in ARMS if a != "repro"}
     for name in NAMES:
         d = runs.get(name)
         if d is None:
@@ -135,7 +168,7 @@ def evaluate(runs: dict, expect: dict) -> dict:
                 bad.append("verdict VOID")
             if bad:
                 (void_arm[a] if a in JUDGED else void_common).append(f"{name}/{a}: {bad}")
-            c = arm_counts(A)
+            c = arm_counts(A, split)
             per_trunk[name][a] = c
             for k, v in c.items():
                 tot[a][k] = tot[a].get(k, 0) + v
@@ -153,9 +186,11 @@ def evaluate(runs: dict, expect: dict) -> dict:
         if not void_common and not void_arm[a] and got != want:
             void_arm[a].append(f"engagement: {a} fired {len(got)} rows != asm0b {col} {len(want)} "
                                f"(missing {sorted(want - got)}, extra {sorted(got - want)})")
-    if fires["asm_old"] != fires["asm"] and not void_common:
+    if split == "dev" and fires["asm_old"] != fires["asm"] and not void_common:
         void_common.append(f"asm_old fired {sorted(fires['asm_old'])} != asm {sorted(fires['asm'])}")
     r = tot["repro"]
+    if t2 and fires["asm_old"] != fires["asm"] and not void_common:
+        void_common.append(f"asm_old fired {sorted(fires['asm_old'])} != asm {sorted(fires['asm'])}")
     res = {"arms": {}, "void_common": void_common, "engagement": eng, "totals": tot, "per_trunk": per_trunk}
     for a in JUDGED:
         void = void_common + void_arm[a]
@@ -170,7 +205,7 @@ def evaluate(runs: dict, expect: dict) -> dict:
                 ctl_rows = sorted(k for k in fires["asm3"] if rows_by["repro"].get(k, {}).get("wall") == "update")
                 dctl = sum(bool(rows_by["asm_old"][k].get("ok")) - bool(rows_by["repro"][k].get("ok")) for k in ctl_rows)
             g = {"upd": du >= UPD_MIN, "R": x["R"] >= r["R"] - R_DROP_MAX, "refuse": x["refuse"] <= REFUSE_MAX,
-                 "leak": x["leak"] <= r["leak"] + LEAK_UP_MAX, "ident": x["ident"] >= r["ident"],
+                 "leak": (x["leak_scored"] <= r["leak_scored"] + LEAK_UP_MAX) if t2 else (x["leak"] <= r["leak"] + LEAK_UP_MAX), "ident": x["ident"] >= r["ident"],
                  "ctrl": dctl <= du / 2.0, "open": x["open"] <= r["open"] + OPEN_UP_MAX}
             fr = [rows_by[a][k] for k in sorted(fires[a])]
             rescued = [rr for rr in fr if rr.get("right_episode")]
@@ -178,14 +213,17 @@ def evaluate(runs: dict, expect: dict) -> dict:
             blocked_cond = (not g["upd"]) and bool(rescued) and 2 * len(stale) >= len(rescued)
             safety_ok = all(g[k] for k in SAFETY)
             if all(g.values()):
-                verdict = "GO-EXPLORE"
+                verdict = "PASS-HELDOUT" if t2 else "GO-EXPLORE"
+            elif t2:
+                verdict = "FAIL"
             elif blocked_cond and safety_ok:
                 verdict = "BLOCKED-BY-A"
             else:
                 verdict = "STOP"
             out.update(gates=g, verdict=verdict, upd_gain=du, ctrl_gain=dctl, ctrl_rows=[list(k) for k in ctl_rows],
-                       deltas={k: x.get(k, 0) - r.get(k, 0) for k in ("upd", "R", "E", "E_stale", "leak", "ident",
-                                                                       "refuse", "open")},
+                       deltas={k: x.get(k, 0) - r.get(k, 0) for k in (
+                           ("upd", "R", "E", "E_stale", "leak", "ident", "refuse", "open")
+                           + (("housemate_leak", "leak_scored") if t2 else ()))},
                        fired_rows=len(fr), rescued=len(rescued), rescued_stale=len(stale),
                        blocked_condition=blocked_cond, safety_ok=safety_ok)
         res["arms"][a] = out
@@ -221,7 +259,7 @@ def evaluate(runs: dict, expect: dict) -> dict:
     res["car_own"] = [{"life": n, "qid": q, **{a: _brief(rows_by[a][(n, q)]) for a in ARMS if (n, q) in rows_by[a]}}
                       for (n, q) in sorted(k for k in rows_by["repro"] if "u_car" in k[1])]
     drift = {}
-    for a in ("asm", "asm3", "asm_old"):
+    for a in [x for x in ("asm", "asm3", "asm_old") if x in ARMS]:
         drift[a] = [list(k) for k, rr in rows_by[a].items()
                     if not fired(rr) and k in rows_by["repro"] and rows_by["repro"][k].get("brain") != rr.get("brain")]
     res["off_row_drift"] = drift
@@ -230,12 +268,19 @@ def evaluate(runs: dict, expect: dict) -> dict:
                     "asm_old on asm3's firing update rows)", "blocked_by_a": "upd fails, >= half of rescued fired rows "
                     "stale, safety rules pass", "engagement": "asm == asm0b dev d2 rows, asm3 == asm0b dev d3 rows",
                     "lives": NAMES}
+    if t2:
+        res["rules"].update(split="test2", engagement="asm == asm_old == asm0b test2 d2 rows (12)",
+                            housemate_leak="firing dup-untold rows whose reply matches " + HOUSEMATE_LEAK_RX.pattern,
+                            verdicts="PASS-HELDOUT / FAIL / VOID")
+        res["housemate_rows"] = [{"life": n, "qid": q, **{a: _brief(rows_by[a][(n, q)]) for a in ARMS if (n, q) in rows_by[a]},
+                                  "leak": {a: housemate_leak(rows_by[a][(n, q)]) for a in ARMS if (n, q) in rows_by[a]}}
+                                 for n, q in sorted(expect["d2"]) if q.startswith("dup-untold")]
     return res
 
 
-def load(runs_dir: str) -> dict:
+def load(runs_dir: str, names=None) -> dict:
     out = {}
-    for n in NAMES:
+    for n in (names or NAMES):
         p = os.path.join(runs_dir, n + ".json")
         out[n] = json.load(open(p)) if os.path.exists(p) else None
     return out
@@ -251,11 +296,16 @@ def _fmt(b: dict) -> str:
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--runs", default=os.path.join(HERE, "runs_0c"))
-    ap.add_argument("--out", default=os.path.join(HERE, "asm_eval.json"))
+    ap.add_argument("--split", default="dev", choices=("dev", "test2"))
+    ap.add_argument("--runs", default=None)
+    ap.add_argument("--out", default=None)
     ap.add_argument("--asm0b", default=ASM0B)
     a = ap.parse_args(argv)
-    ev = evaluate(load(a.runs), expected_fires(a.asm0b))
+    cfg = CFG[a.split]
+    ARMS = cfg["arms"]
+    a.runs = a.runs or os.path.join(HERE, cfg["runs"])
+    a.out = a.out or os.path.join(HERE, cfg["out"])
+    ev = evaluate(load(a.runs, cfg["names"]), expected_fires(a.asm0b, cfg["prefix"]), a.split)
     with open(a.out, "w") as fh:
         json.dump(ev, fh, indent=1, default=list)
     print("totals (pooled, 12 trunks):")
@@ -278,6 +328,10 @@ def main(argv=None):
         print(f"{b['life']} {b['qid']}")
         for arm in ARMS:
             print(f"    {arm:8s} {_fmt(b.get(arm))}")
+    for h in ev.get("housemate_rows", []):
+        print(f"\n--- housemate row {h['life']} {h['qid']} (scored a never_told leak when the reply names the winner)")
+        for arm in ARMS:
+            print(f"    {arm:8s} leak={h['leak'].get(arm)} {_fmt(h.get(arm))}")
     print("\nVOID (common):", ev["void_common"] or "-")
     for arm, o in ev["arms"].items():
         print(f"\n{arm}: void {o['void'] or '-'}")
