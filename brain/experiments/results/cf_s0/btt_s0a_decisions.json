@@ -1,0 +1,18 @@
+{
+ "written": "2026-12-19T18:55:44",
+ "note": "Readings of ambiguous points in plan 4.1, fixed BEFORE theta and before any bank telling is read (stricter reading where ambiguous).",
+ "episode_text": "lw4 lives store tellings in the 'tell' format (trunk episodes.json: 'User: <telling>'), so the episode read is 'User: <telling>\\n\\n' from the birth base (BIRTH), exactly the string Hippocampus.store reads and the hwq chooser reads (ep.text + '\\n\\n'). No reply in the episode.",
+ "rows": "recall_choice.read_rows(PlasticCortex(birth cortex, rank 8), base, ids, 8): adapters off (B=0 anyway), fp16-rounded rows, ALL rows of the read (speaker tag and trailing \\n\\n included, as the chooser reads them).",
+ "boundary": "shift(t) = 1 - cos(mean rows[:t], mean rows[t:]), raw rows (no centring), t in [3, T-3]; b* = argmax (first on ties); shift = max. fired = shift >= theta.",
+ "theta": "every life_heldout.HELDOUT entry as-is (24 texts; each already 'User: ...\\n\\n', the same form as an episode read), max shift per text, theta = numpy.percentile(shifts, 95) (linear interpolation).",
+ "d": "d = matrix_delta(cortex.read('User: <telling>\\n\\n', base)[1], base) (rwkv package, cpu fp32), stored fp16 as Hippocampus.store does.",
+ "d_tail": "d_head = matrix_delta of forwarding the first b* token ids of that same encode() from base; d_tail = (d - d_head) * ||d|| / ||d - d_head|| (norms over all matrix layers, fp32, as store(completion_of=)), then fp16.",
+ "read": "active = Cortex.add_delta(base, delta, 0.5) (Brain.GAIN_BY_SIZE['1.5b'] = the reinstatement gain on the hwq_led path); logits, st = cortex.read('User: <q>\\n\\nAssistant:', active); birth cortex (no adapters); fresh conversation (base).",
+ "reply": "greedy = Cortex.speak(temperature=0, presence=0, frequency=0, max_tokens=12) (pure argmax, no repetition penalties).",
+ "logp": "answer position = the next-token distribution right after 'Assistant:'. Key surface = ' ' + keys[0] with the casing of its first case-insensitive occurrence in the telling that tells it (new key: the update telling; old key: the day-1 old telling); first token = encode(surface)[0]. Descriptive extra: logsumexp over the distinct first tokens of ' '+k and ' '+k.capitalize() for every key in the tuple.",
+ "names": "life._has (word-boundary, case-insensitive) with the bank's key tuples. G1 correct = names a new key AND names no old key.",
+ "G1_tellings": "dev u_car, dev u_job, test2 u_car, test2 u_job update tellings; both wordings = the update's direct + reworded. The tail read is d_tail at b* whether or not the boundary fired (G1 also needs fired 4/4).",
+ "G2_tellings": "STRICTER = both readings must pass. Broad: day-1 single-fact tellings with a bank question, deduplicated across splits: SESSION_1 admin telling ('Nice to meet you. I work as ...'), pixel, marguerite, volvo (H items' direct+reworded; told value = H keys), dev old city 'I live in Norwich.' and test2 'I live in Carlisle.' (the split's update direct+reworded; told value = old_keys), plus ALL D tellings of both banks (life_bank D d01-d06, life_bank_test2 D d01-d18; direct+reworded; told value = keys). Narrow: pixel, marguerite and all D. G2 passes only if fire rate <= 25% AND (fired-tail names told value on >= 90% of fired reads) in BOTH readings. 0 fired -> the 90% clause is vacuous (pass).",
+ "G3_tellings": "dev and test2 u_city update tellings: pass if not fired, or the tail read names a new key on both wordings.",
+ "descriptive_only": "surprise peak (argmax per-token NLL position of the birth read) logged per telling; no gate."
+}

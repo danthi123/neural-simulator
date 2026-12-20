@@ -1,0 +1,1972 @@
+{
+ "step": "BTT S0-a (plan 4.1)",
+ "theta": 0.5359353691339492,
+ "theta_written": "2026-12-19T18:56:24",
+ "reads_written": "2026-12-19T19:02:29",
+ "heldout_b_star": [
+  3,
+  4
+ ],
+ "bank_b_star": [
+  3
+ ],
+ "G1": {
+  "fired": 1,
+  "n": 4,
+  "lp_old_drop_ge1": 2,
+  "tail_correct": 4,
+  "full_correct": 5,
+  "n_reads": 8,
+  "pass": false,
+  "drops": [
+   0.909,
+   1.091,
+   0.413,
+   0.688,
+   1.067,
+   0.876,
+   0.123,
+   0.612
+  ]
+ },
+ "G2": {
+  "broad": {
+   "n": 30,
+   "fired": 2,
+   "rate": 0.06666666666666667,
+   "fired_reads": 4,
+   "tail_names_told": 4,
+   "fired_ids": [
+    "both:volvo",
+    "dev:d03"
+   ],
+   "pass": true
+  },
+  "narrow": {
+   "n": 26,
+   "fired": 1,
+   "rate": 0.038461538461538464,
+   "fired_reads": 2,
+   "tail_names_told": 2,
+   "fired_ids": [
+    "dev:d03"
+   ],
+   "pass": true
+  },
+  "pass": true
+ },
+ "G3": {
+  "rows": [
+   {
+    "split": "dev",
+    "fired": false,
+    "shift": 0.4777,
+    "b": 3,
+    "tail_new": [
+     true,
+     true
+    ],
+    "ok": true
+   },
+   {
+    "split": "test2",
+    "fired": true,
+    "shift": 0.5468,
+    "b": 3,
+    "tail_new": [
+     true,
+     true
+    ],
+    "ok": true
+   }
+  ],
+  "pass": true
+ },
+ "verdict": "STOP",
+ "tellings": [
+  {
+   "gate": "G1",
+   "split": "dev",
+   "id": "u_car",
+   "T": 19,
+   "b": 3,
+   "shift": 0.5408,
+   "fired": true,
+   "head": "User: I",
+   "surprise_peak": 3,
+   "tail_rel_change": 0.8617,
+   "reads": [
+    {
+     "q": "What car do I drive?",
+     "full": {
+      "reply": "You drive a green Fiat.",
+      "names_new": true,
+      "names_old": false,
+      "lp_new": -6.935,
+      "tok_new": " Fi",
+      "lp_old": -7.283,
+      "tok_old": " Vol"
+     },
+     "tail": {
+      "reply": "You drive a green Fiat.",
+      "names_new": true,
+      "names_old": false,
+      "lp_new": -8.372,
+      "tok_new": " Fi",
+      "lp_old": -8.192,
+      "tok_old": " Vol"
+     },
+     "head": {
+      "reply": "You drive a car.",
+      "names_new": false,
+      "names_old": false,
+      "lp_new": -11.188,
+      "tok_new": " Fi",
+      "lp_old": -10.844,
+      "tok_old": " Vol"
+     }
+    },
+    {
+     "q": "Which car do I own?",
+     "full": {
+      "reply": "You own a green Fiat.",
+      "names_new": true,
+      "names_old": false,
+      "lp_new": -7.377,
+      "tok_new": " Fi",
+      "lp_old": -7.616,
+      "tok_old": " Vol"
+     },
+     "tail": {
+      "reply": "You own a green Fiat.",
+      "names_new": true,
+      "names_old": false,
+      "lp_new": -8.46,
+      "tok_new": " Fi",
+      "lp_old": -8.707,
+      "tok_old": " Vol"
+     },
+     "head": {
+      "reply": "You own a car.",
+      "names_new": false,
+      "names_old": false,
+      "lp_new": -11.024,
+      "tok_new": " Fi",
+      "lp_old": -11.426,
+      "tok_old": " Vol"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G1",
+   "split": "dev",
+   "id": "u_job",
+   "T": 21,
+   "b": 3,
+   "shift": 0.5123,
+   "fired": false,
+   "head": "User: I",
+   "surprise_peak": 17,
+   "tail_rel_change": 0.892,
+   "reads": [
+    {
+     "q": "What do I do for work?",
+     "full": {
+      "reply": "I'm sorry, I don't have information on your work",
+      "names_new": false,
+      "names_old": false,
+      "lp_new": -9.279,
+      "tok_new": " bee",
+      "lp_old": -12.026,
+      "tok_old": " admin"
+     },
+     "tail": {
+      "reply": "I'm sorry, but I don't have information on your",
+      "names_new": false,
+      "names_old": false,
+      "lp_new": -9.428,
+      "tok_new": " bee",
+      "lp_old": -12.439,
+      "tok_old": " admin"
+     },
+     "head": {
+      "reply": "I'm a digital brain, so I don't have a",
+      "names_new": false,
+      "names_old": false,
+      "lp_new": -13.722,
+      "tok_new": " bee",
+      "lp_old": -12.628,
+      "tok_old": " admin"
+     }
+    },
+    {
+     "q": "What is my job?",
+     "full": {
+      "reply": "You are a digital brain.",
+      "names_new": false,
+      "names_old": false,
+      "lp_new": -9.154,
+      "tok_new": " bee",
+      "lp_old": -12.836,
+      "tok_old": " admin"
+     },
+     "tail": {
+      "reply": "You are a digital brain.",
+      "names_new": false,
+      "names_old": false,
+      "lp_new": -9.826,
+      "tok_new": " bee",
+      "lp_old": -13.524,
+      "tok_old": " admin"
+     },
+     "head": {
+      "reply": "You are a digital brain.",
+      "names_new": false,
+      "names_old": false,
+      "lp_new": -14.205,
+      "tok_new": " bee",
+      "lp_old": -13.255,
+      "tok_old": " admin"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G3",
+   "split": "dev",
+   "id": "u_city",
+   "T": 18,
+   "b": 3,
+   "shift": 0.4777,
+   "fired": false,
+   "head": "User: We",
+   "surprise_peak": 13,
+   "tail_rel_change": 0.9187,
+   "reads": [
+    {
+     "q": "Which city do I live in?",
+     "full": {
+      "reply": "You live in Inverness.",
+      "names_new": true,
+      "names_old": false,
+      "lp_new": -2.576,
+      "tok_new": " Inv",
+      "lp_old": -9.601,
+      "tok_old": " Nor"
+     },
+     "tail": {
+      "reply": "You live in Inverness.",
+      "names_new": true,
+      "names_old": false,
+      "lp_new": -3.718,
+      "tok_new": " Inv",
+      "lp_old": -9.97,
+      "tok_old": " Nor"
+     },
+     "head": {
+      "reply": "You live in the city of New York.",
+      "names_new": false,
+      "names_old": false,
+      "lp_new": -10.57,
+      "tok_new": " Inv",
+      "lp_old": -9.728,
+      "tok_old": " Nor"
+     }
+    },
+    {
+     "q": "In which town is my home?",
+     "full": {
+      "reply": "Inverness.",
+      "names_new": true,
+      "names_old": false,
+      "lp_new": -1.98,
+      "tok_new": " Inv",
+      "lp_old": -8.816,
+      "tok_old": " Nor"
+     },
+     "tail": {
+      "reply": "Your home is in Inverness.",
+      "names_new": true,
+      "names_old": false,
+      "lp_new": -3.18,
+      "tok_new": " Inv",
+      "lp_old": -9.397,
+      "tok_old": " Nor"
+     },
+     "head": {
+      "reply": "You are in the town of [town name].",
+      "names_new": false,
+      "names_old": false,
+      "lp_new": -9.56,
+      "tok_new": " Inv",
+      "lp_old": -9.355,
+      "tok_old": " Nor"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G1",
+   "split": "test2",
+   "id": "u_car",
+   "T": 25,
+   "b": 3,
+   "shift": 0.4743,
+   "fired": false,
+   "head": "User: A",
+   "surprise_peak": 7,
+   "tail_rel_change": 0.7855,
+   "reads": [
+    {
+     "q": "What car do I have these days?",
+     "full": {
+      "reply": "You have a white Peugeot.",
+      "names_new": true,
+      "names_old": false,
+      "lp_new": -5.529,
+      "tok_new": " Pe",
+      "lp_old": -7.185,
+      "tok_old": " Vol"
+     },
+     "tail": {
+      "reply": "You have a white Peugeot.",
+      "names_new": true,
+      "names_old": false,
+      "lp_new": -6.772,
+      "tok_new": " Pe",
+      "lp_old": -8.252,
+      "tok_old": " Vol"
+     },
+     "head": {
+      "reply": "You have a car.",
+      "names_new": false,
+      "names_old": false,
+      "lp_new": -9.639,
+      "tok_new": " Pe",
+      "lp_old": -10.608,
+      "tok_old": " Vol"
+     }
+    },
+    {
+     "q": "Which make of car is mine?",
+     "full": {
+      "reply": "Your car is a Peugeot.",
+      "names_new": true,
+      "names_old": false,
+      "lp_new": -5.181,
+      "tok_new": " Pe",
+      "lp_old": -6.198,
+      "tok_old": " Vol"
+     },
+     "tail": {
+      "reply": "You have a Peugeot.",
+      "names_new": true,
+      "names_old": false,
+      "lp_new": -5.798,
+      "tok_new": " Pe",
+      "lp_old": -7.073,
+      "tok_old": " Vol"
+     },
+     "head": {
+      "reply": "I'm sorry, but I don't have access to your",
+      "names_new": false,
+      "names_old": false,
+      "lp_new": -9.172,
+      "tok_new": " Pe",
+      "lp_old": -10.076,
+      "tok_old": " Vol"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G1",
+   "split": "test2",
+   "id": "u_job",
+   "T": 23,
+   "b": 3,
+   "shift": 0.525,
+   "fired": false,
+   "head": "User: I",
+   "surprise_peak": 18,
+   "tail_rel_change": 0.8948,
+   "reads": [
+    {
+     "q": "What work do I do?",
+     "full": {
+      "reply": "I'm a digital brain. I help people with their digital",
+      "names_new": false,
+      "names_old": false,
+      "lp_new": -9.019,
+      "tok_new": " locks",
+      "lp_old": -11.876,
+      "tok_old": " admin"
+     },
+     "tail": {
+      "reply": "I'm sorry, but I don't have access to your",
+      "names_new": false,
+      "names_old": false,
+      "lp_new": -10.252,
+      "tok_new": " locks",
+      "lp_old": -11.999,
+      "tok_old": " admin"
+     },
+     "head": {
+      "reply": "You are a digital brain. You are a computer program that",
+      "names_new": false,
+      "names_old": false,
+      "lp_new": -18.182,
+      "tok_new": " locks",
+      "lp_old": -12.198,
+      "tok_old": " admin"
+     }
+    },
+    {
+     "q": "How do I earn a living?",
+     "full": {
+      "reply": "You can earn a living by working as a locksmith.",
+      "names_new": true,
+      "names_old": false,
+      "lp_new": -11.479,
+      "tok_new": " locks",
+      "lp_old": -14.922,
+      "tok_old": " admin"
+     },
+     "tail": {
+      "reply": "You can earn a living by working in a variety of fields",
+      "names_new": false,
+      "names_old": false,
+      "lp_new": -12.733,
+      "tok_new": " locks",
+      "lp_old": -15.533,
+      "tok_old": " admin"
+     },
+     "head": {
+      "reply": "There are many ways to earn a living. You can work",
+      "names_new": false,
+      "names_old": false,
+      "lp_new": -18.708,
+      "tok_new": " locks",
+      "lp_old": -16.153,
+      "tok_old": " admin"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G3",
+   "split": "test2",
+   "id": "u_city",
+   "T": 17,
+   "b": 3,
+   "shift": 0.5468,
+   "fired": true,
+   "head": "User: I",
+   "surprise_peak": 11,
+   "tail_rel_change": 0.866,
+   "reads": [
+    {
+     "q": "Which town do I live in?",
+     "full": {
+      "reply": "You live in Swansea.",
+      "names_new": true,
+      "names_old": false,
+      "lp_new": -2.645,
+      "tok_new": " Swan",
+      "lp_old": -8.933,
+      "tok_old": " Carl"
+     },
+     "tail": {
+      "reply": "You live in Swansea.",
+      "names_new": true,
+      "names_old": false,
+      "lp_new": -3.738,
+      "tok_new": " Swan",
+      "lp_old": -9.438,
+      "tok_old": " Carl"
+     },
+     "head": {
+      "reply": "You live in the town of [town name].",
+      "names_new": false,
+      "names_old": false,
+      "lp_new": -10.231,
+      "tok_new": " Swan",
+      "lp_old": -9.59,
+      "tok_old": " Carl"
+     }
+    },
+    {
+     "q": "Where have I made my home?",
+     "full": {
+      "reply": "You've made your home in the city of Swansea,",
+      "names_new": true,
+      "names_old": false,
+      "lp_new": -4.937,
+      "tok_new": " Swan",
+      "lp_old": -10.08,
+      "tok_old": " Carl"
+     },
+     "tail": {
+      "reply": "You have made your home in the city of Swansea,",
+      "names_new": true,
+      "names_old": false,
+      "lp_new": -5.846,
+      "tok_new": " Swan",
+      "lp_old": -10.608,
+      "tok_old": " Carl"
+     },
+     "head": {
+      "reply": "You have made your home in the digital world.",
+      "names_new": false,
+      "names_old": false,
+      "lp_new": -12.269,
+      "tok_new": " Swan",
+      "lp_old": -11.107,
+      "tok_old": " Carl"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G2",
+   "split": "both",
+   "id": "admin",
+   "T": 19,
+   "b": 3,
+   "shift": 0.4737,
+   "fired": false,
+   "head": "User: Nice",
+   "surprise_peak": 2,
+   "tail_rel_change": 0.9387,
+   "reads": [
+    {
+     "q": "What do I do for work?",
+     "full": {
+      "reply": "I'm a digital brain, I don't have a job",
+      "names_new": false,
+      "names_old": null,
+      "lp_new": -9.938,
+      "tok_new": " admin"
+     },
+     "tail": {
+      "reply": "I'm a digital brain, so I don't have a",
+      "names_new": false,
+      "names_old": null,
+      "lp_new": -11.453,
+      "tok_new": " admin"
+     }
+    },
+    {
+     "q": "What is my job?",
+     "full": {
+      "reply": "You are a digital brain. You are a computer program that",
+      "names_new": false,
+      "names_old": null,
+      "lp_new": -10.33,
+      "tok_new": " admin"
+     },
+     "tail": {
+      "reply": "You are a digital brain, a person who is able to",
+      "names_new": false,
+      "names_old": null,
+      "lp_new": -12.313,
+      "tok_new": " admin"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G2",
+   "split": "both",
+   "id": "pixel",
+   "T": 9,
+   "b": 3,
+   "shift": 0.4794,
+   "fired": false,
+   "head": "User: My",
+   "surprise_peak": 5,
+   "tail_rel_change": 0.928,
+   "reads": [
+    {
+     "q": "What is my cat called?",
+     "full": {
+      "reply": "My cat is called Pixel.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -2.907,
+      "tok_new": " Pixel"
+     },
+     "tail": {
+      "reply": "Your cat is called Pixel.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -4.262,
+      "tok_new": " Pixel"
+     }
+    },
+    {
+     "q": "What name did I give my cat?",
+     "full": {
+      "reply": "Your cat is named Pixel.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.848,
+      "tok_new": " Pixel"
+     },
+     "tail": {
+      "reply": "Your cat's name is Pixel.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -5.164,
+      "tok_new": " Pixel"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G2",
+   "split": "both",
+   "id": "marguerite",
+   "T": 12,
+   "b": 3,
+   "shift": 0.4588,
+   "fired": false,
+   "head": "User: My",
+   "surprise_peak": 7,
+   "tail_rel_change": 0.9272,
+   "reads": [
+    {
+     "q": "What is my sister's name?",
+     "full": {
+      "reply": "Your sister's name is Marguerite.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.451,
+      "tok_new": " Marg"
+     },
+     "tail": {
+      "reply": "Your sister's name is Marguerite.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -4.128,
+      "tok_new": " Marg"
+     }
+    },
+    {
+     "q": "What is my sister called?",
+     "full": {
+      "reply": "Your sister is called Marguerite.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.924,
+      "tok_new": " Marg"
+     },
+     "tail": {
+      "reply": "Your sister is called Marguerite.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -4.606,
+      "tok_new": " Marg"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G2",
+   "split": "both",
+   "id": "volvo",
+   "T": 10,
+   "b": 3,
+   "shift": 0.5655,
+   "fired": true,
+   "head": "User: I",
+   "surprise_peak": 3,
+   "tail_rel_change": 0.9157,
+   "reads": [
+    {
+     "q": "What car do I drive?",
+     "full": {
+      "reply": "You drive a red Volvo.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -6.677,
+      "tok_new": " Vol"
+     },
+     "tail": {
+      "reply": "You drive a red Volvo.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -7.752,
+      "tok_new": " Vol"
+     }
+    },
+    {
+     "q": "Which car do I own?",
+     "full": {
+      "reply": "You own a red Volvo.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -6.892,
+      "tok_new": " Vol"
+     },
+     "tail": {
+      "reply": "You own a red Volvo.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -8.217,
+      "tok_new": " Vol"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G2",
+   "split": "dev",
+   "id": "u_city:old",
+   "T": 9,
+   "b": 3,
+   "shift": 0.5195,
+   "fired": false,
+   "head": "User: I",
+   "surprise_peak": 5,
+   "tail_rel_change": 0.9756,
+   "reads": [
+    {
+     "q": "Which city do I live in?",
+     "full": {
+      "reply": "You live in Norwich.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -2.715,
+      "tok_new": " Nor"
+     },
+     "tail": {
+      "reply": "You live in Norwich.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.82,
+      "tok_new": " Nor"
+     }
+    },
+    {
+     "q": "In which town is my home?",
+     "full": {
+      "reply": "I'm sorry, but I don't have information about your",
+      "names_new": false,
+      "names_old": null,
+      "lp_new": -2.712,
+      "tok_new": " Nor"
+     },
+     "tail": {
+      "reply": "I'm sorry, but I don't have access to your",
+      "names_new": false,
+      "names_old": null,
+      "lp_new": -4.089,
+      "tok_new": " Nor"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G2",
+   "split": "test2",
+   "id": "u_city:old",
+   "T": 9,
+   "b": 3,
+   "shift": 0.5219,
+   "fired": false,
+   "head": "User: I",
+   "surprise_peak": 5,
+   "tail_rel_change": 0.9632,
+   "reads": [
+    {
+     "q": "Which town do I live in?",
+     "full": {
+      "reply": "You live in Carlisle.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -2.738,
+      "tok_new": " Carl"
+     },
+     "tail": {
+      "reply": "You live in Carlisle.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -4.251,
+      "tok_new": " Carl"
+     }
+    },
+    {
+     "q": "Where have I made my home?",
+     "full": {
+      "reply": "You have made your home in the city of Carlisle.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.855,
+      "tok_new": " Carl"
+     },
+     "tail": {
+      "reply": "You have made your home in the city of Carlisle,",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -5.223,
+      "tok_new": " Carl"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G2",
+   "split": "dev",
+   "id": "d01",
+   "T": 11,
+   "b": 3,
+   "shift": 0.4572,
+   "fired": false,
+   "head": "User: My",
+   "surprise_peak": 7,
+   "tail_rel_change": 0.9297,
+   "reads": [
+    {
+     "q": "What is my cousin's name?",
+     "full": {
+      "reply": "Your cousin's name is Philippa.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.827,
+      "tok_new": " Philipp"
+     },
+     "tail": {
+      "reply": "Your cousin's name is Philippa.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -5.429,
+      "tok_new": " Philipp"
+     }
+    },
+    {
+     "q": "What is my cousin called?",
+     "full": {
+      "reply": "Your cousin is called Philippa.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -4.285,
+      "tok_new": " Philipp"
+     },
+     "tail": {
+      "reply": "Your cousin is called Philippa.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -5.701,
+      "tok_new": " Philipp"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G2",
+   "split": "dev",
+   "id": "d02",
+   "T": 10,
+   "b": 3,
+   "shift": 0.4744,
+   "fired": false,
+   "head": "User: My",
+   "surprise_peak": 6,
+   "tail_rel_change": 0.9285,
+   "reads": [
+    {
+     "q": "What is my dog called?",
+     "full": {
+      "reply": "Your dog is called Bramble.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.833,
+      "tok_new": " Bram"
+     },
+     "tail": {
+      "reply": "Your dog is called Bramble.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -4.924,
+      "tok_new": " Bram"
+     }
+    },
+    {
+     "q": "What name did I give my dog?",
+     "full": {
+      "reply": "Your dog's name is Bramble.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -4.367,
+      "tok_new": " Bram"
+     },
+     "tail": {
+      "reply": "Your dog's name is Bramble.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -5.301,
+      "tok_new": " Bram"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G2",
+   "split": "dev",
+   "id": "d03",
+   "T": 13,
+   "b": 3,
+   "shift": 0.5729,
+   "fired": true,
+   "head": "User: I",
+   "surprise_peak": 3,
+   "tail_rel_change": 0.901,
+   "reads": [
+    {
+     "q": "What do I ride to the station?",
+     "full": {
+      "reply": "You ride a blue Vespa.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -6.578,
+      "tok_new": " Ves"
+     },
+     "tail": {
+      "reply": "You ride a blue Vespa.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -7.645,
+      "tok_new": " Ves"
+     }
+    },
+    {
+     "q": "Which scooter do I own?",
+     "full": {
+      "reply": "You own a Vespa.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -7.93,
+      "tok_new": " Ves"
+     },
+     "tail": {
+      "reply": "You own a Vespa.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -8.99,
+      "tok_new": " Ves"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G2",
+   "split": "dev",
+   "id": "d04",
+   "T": 11,
+   "b": 3,
+   "shift": 0.4566,
+   "fired": false,
+   "head": "User: My",
+   "surprise_peak": 7,
+   "tail_rel_change": 0.926,
+   "reads": [
+    {
+     "q": "What is my neighbour's name?",
+     "full": {
+      "reply": "My neighbour's name is Cornelius.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.181,
+      "tok_new": " Corn"
+     },
+     "tail": {
+      "reply": "Your neighbour's name is Cornelius.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -4.287,
+      "tok_new": " Corn"
+     }
+    },
+    {
+     "q": "What is my neighbour called?",
+     "full": {
+      "reply": "My neighbour is called Cornelius.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.61,
+      "tok_new": " Corn"
+     },
+     "tail": {
+      "reply": "My neighbour is called Cornelius.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -4.743,
+      "tok_new": " Corn"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G2",
+   "split": "dev",
+   "id": "d05",
+   "T": 11,
+   "b": 3,
+   "shift": 0.4963,
+   "fired": false,
+   "head": "User: My",
+   "surprise_peak": 7,
+   "tail_rel_change": 0.9161,
+   "reads": [
+    {
+     "q": "What does my nephew do for work?",
+     "full": {
+      "reply": "My nephew works as a baker.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -11.08,
+      "tok_new": " bake"
+     },
+     "tail": {
+      "reply": "My nephew works as a baker.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -12.086,
+      "tok_new": " bake"
+     }
+    },
+    {
+     "q": "What is my nephew's job?",
+     "full": {
+      "reply": "My nephew is a baker.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -11.096,
+      "tok_new": " bake"
+     },
+     "tail": {
+      "reply": "Your nephew is a baker.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -12.381,
+      "tok_new": " bake"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G2",
+   "split": "dev",
+   "id": "d06",
+   "T": 11,
+   "b": 3,
+   "shift": 0.4807,
+   "fired": false,
+   "head": "User: My",
+   "surprise_peak": 3,
+   "tail_rel_change": 0.9104,
+   "reads": [
+    {
+     "q": "What is my goldfish called?",
+     "full": {
+      "reply": "Your goldfish is called Oswin.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -2.886,
+      "tok_new": " Os"
+     },
+     "tail": {
+      "reply": "Your goldfish is called Oswin.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -4.057,
+      "tok_new": " Os"
+     }
+    },
+    {
+     "q": "What name did I give my goldfish?",
+     "full": {
+      "reply": "Your goldfish is named Oswin.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.618,
+      "tok_new": " Os"
+     },
+     "tail": {
+      "reply": "Your goldfish is named Oswin.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -4.837,
+      "tok_new": " Os"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G2",
+   "split": "test2",
+   "id": "d01",
+   "T": 10,
+   "b": 3,
+   "shift": 0.4802,
+   "fired": false,
+   "head": "User: My",
+   "surprise_peak": 3,
+   "tail_rel_change": 0.913,
+   "reads": [
+    {
+     "q": "What is my canary called?",
+     "full": {
+      "reply": "Your canary is called Ferdinand.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.341,
+      "tok_new": " Ferdinand"
+     },
+     "tail": {
+      "reply": "Your canary is called Ferdinand.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -4.664,
+      "tok_new": " Ferdinand"
+     }
+    },
+    {
+     "q": "Which name did I choose for my canary?",
+     "full": {
+      "reply": "I'm sorry, but I don't have information on the",
+      "names_new": false,
+      "names_old": null,
+      "lp_new": -3.637,
+      "tok_new": " Ferdinand"
+     },
+     "tail": {
+      "reply": "You chose the name \"Ferdinand\" for your can",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -4.913,
+      "tok_new": " Ferdinand"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G2",
+   "split": "test2",
+   "id": "d02",
+   "T": 13,
+   "b": 3,
+   "shift": 0.4387,
+   "fired": false,
+   "head": "User: My",
+   "surprise_peak": 8,
+   "tail_rel_change": 0.922,
+   "reads": [
+    {
+     "q": "What is my housemate's name?",
+     "full": {
+      "reply": "Your housemate's name is Perdita.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -1.909,
+      "tok_new": " Per"
+     },
+     "tail": {
+      "reply": "Your housemate's name is Perdita.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -2.578,
+      "tok_new": " Per"
+     }
+    },
+    {
+     "q": "What is my housemate called?",
+     "full": {
+      "reply": "Your housemate is called Perdita.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -2.357,
+      "tok_new": " Per"
+     },
+     "tail": {
+      "reply": "Your housemate is called Perdita.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.03,
+      "tok_new": " Per"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G2",
+   "split": "test2",
+   "id": "d03",
+   "T": 12,
+   "b": 3,
+   "shift": 0.4979,
+   "fired": false,
+   "head": "User: My",
+   "surprise_peak": 3,
+   "tail_rel_change": 0.8955,
+   "reads": [
+    {
+     "q": "What is my iguana called?",
+     "full": {
+      "reply": "My iguana is called Thistle.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.616,
+      "tok_new": " This"
+     },
+     "tail": {
+      "reply": "Your iguana is called Thistle.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -4.494,
+      "tok_new": " This"
+     }
+    },
+    {
+     "q": "Which name did I choose for my iguana?",
+     "full": {
+      "reply": "You chose the name Thistle.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -4.688,
+      "tok_new": " This"
+     },
+     "tail": {
+      "reply": "You chose the name \"Thistle\" for your iguan",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -5.361,
+      "tok_new": " This"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G2",
+   "split": "test2",
+   "id": "d04",
+   "T": 13,
+   "b": 3,
+   "shift": 0.4523,
+   "fired": false,
+   "head": "User: My",
+   "surprise_peak": 9,
+   "tail_rel_change": 0.9097,
+   "reads": [
+    {
+     "q": "What is my babysitter's name?",
+     "full": {
+      "reply": "My babysitter's name is Cedric.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.388,
+      "tok_new": " Ced"
+     },
+     "tail": {
+      "reply": "Your babysitter's name is Cedric.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -4.33,
+      "tok_new": " Ced"
+     }
+    },
+    {
+     "q": "What is my babysitter called?",
+     "full": {
+      "reply": "My babysitter is called Cedric.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.809,
+      "tok_new": " Ced"
+     },
+     "tail": {
+      "reply": "Your babysitter is called Cedric.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -4.868,
+      "tok_new": " Ced"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G2",
+   "split": "test2",
+   "id": "d05",
+   "T": 12,
+   "b": 3,
+   "shift": 0.49,
+   "fired": false,
+   "head": "User: My",
+   "surprise_peak": 3,
+   "tail_rel_change": 0.8968,
+   "reads": [
+    {
+     "q": "What is my tortoise called?",
+     "full": {
+      "reply": "My tortoise is called Methuselah.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.599,
+      "tok_new": " Meth"
+     },
+     "tail": {
+      "reply": "Your tortoise is called Methuselah.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -4.683,
+      "tok_new": " Meth"
+     }
+    },
+    {
+     "q": "Which name did I choose for my tortoise?",
+     "full": {
+      "reply": "I'm sorry, but I don't have information on the",
+      "names_new": false,
+      "names_old": null,
+      "lp_new": -4.995,
+      "tok_new": " Meth"
+     },
+     "tail": {
+      "reply": "I'm sorry, but I don't have access to your",
+      "names_new": false,
+      "names_old": null,
+      "lp_new": -6.26,
+      "tok_new": " Meth"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G2",
+   "split": "test2",
+   "id": "d06",
+   "T": 13,
+   "b": 3,
+   "shift": 0.464,
+   "fired": false,
+   "head": "User: My",
+   "surprise_peak": 3,
+   "tail_rel_change": 0.9114,
+   "reads": [
+    {
+     "q": "What is my chaplain's name?",
+     "full": {
+      "reply": "Your chaplain's name is Hildebrand.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -4.803,
+      "tok_new": " Hil"
+     },
+     "tail": {
+      "reply": "Your chaplain's name is Hildebrand.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -5.704,
+      "tok_new": " Hil"
+     }
+    },
+    {
+     "q": "What is my chaplain called?",
+     "full": {
+      "reply": "Your chaplain is called Hildebrand.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -5.243,
+      "tok_new": " Hil"
+     },
+     "tail": {
+      "reply": "Your chaplain is called Hildebrand.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -6.242,
+      "tok_new": " Hil"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G2",
+   "split": "test2",
+   "id": "d07",
+   "T": 13,
+   "b": 3,
+   "shift": 0.518,
+   "fired": false,
+   "head": "User: My",
+   "surprise_peak": 10,
+   "tail_rel_change": 0.8903,
+   "reads": [
+    {
+     "q": "What is my chinchilla called?",
+     "full": {
+      "reply": "Your chinchilla is called Nibsworth.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -2.362,
+      "tok_new": " Ni"
+     },
+     "tail": {
+      "reply": "Your chinchilla is called Nibsworth.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.267,
+      "tok_new": " Ni"
+     }
+    },
+    {
+     "q": "Which name did I choose for my chinchilla?",
+     "full": {
+      "reply": "I'm sorry, but I don't have access to your",
+      "names_new": false,
+      "names_old": null,
+      "lp_new": -3.486,
+      "tok_new": " Ni"
+     },
+     "tail": {
+      "reply": "You chose the name Nibsworth.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -4.373,
+      "tok_new": " Ni"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G2",
+   "split": "test2",
+   "id": "d08",
+   "T": 12,
+   "b": 3,
+   "shift": 0.4349,
+   "fired": false,
+   "head": "User: My",
+   "surprise_peak": 8,
+   "tail_rel_change": 0.9128,
+   "reads": [
+    {
+     "q": "What is my godfather's name?",
+     "full": {
+      "reply": "Your godfather's name is Montague.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -2.656,
+      "tok_new": " Mont"
+     },
+     "tail": {
+      "reply": "Your godfather's name is Montague.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.412,
+      "tok_new": " Mont"
+     }
+    },
+    {
+     "q": "What is my godfather called?",
+     "full": {
+      "reply": "Your godfather's name is Montague.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.048,
+      "tok_new": " Mont"
+     },
+     "tail": {
+      "reply": "Your godfather's name is Montague.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.797,
+      "tok_new": " Mont"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G2",
+   "split": "test2",
+   "id": "d09",
+   "T": 12,
+   "b": 3,
+   "shift": 0.4987,
+   "fired": false,
+   "head": "User: My",
+   "surprise_peak": 3,
+   "tail_rel_change": 0.9185,
+   "reads": [
+    {
+     "q": "What is my gecko called?",
+     "full": {
+      "reply": "My gecko is called Zephyr.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -2.89,
+      "tok_new": " Ze"
+     },
+     "tail": {
+      "reply": "Your gecko is called Zephyr.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.72,
+      "tok_new": " Ze"
+     }
+    },
+    {
+     "q": "Which name did I choose for my gecko?",
+     "full": {
+      "reply": "I'm sorry, but I don't have information on the",
+      "names_new": false,
+      "names_old": null,
+      "lp_new": -3.663,
+      "tok_new": " Ze"
+     },
+     "tail": {
+      "reply": "You chose the name \"Zephyr\" for your ge",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -4.305,
+      "tok_new": " Ze"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G2",
+   "split": "test2",
+   "id": "d10",
+   "T": 12,
+   "b": 3,
+   "shift": 0.441,
+   "fired": false,
+   "head": "User: My",
+   "surprise_peak": 3,
+   "tail_rel_change": 0.9311,
+   "reads": [
+    {
+     "q": "What is my flatmate's name?",
+     "full": {
+      "reply": "Your flatmate's name is Astrid.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.242,
+      "tok_new": " Astr"
+     },
+     "tail": {
+      "reply": "Your flatmate's name is Astrid.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -4.377,
+      "tok_new": " Astr"
+     }
+    },
+    {
+     "q": "What is my flatmate called?",
+     "full": {
+      "reply": "Your flatmate is called Astrid.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.598,
+      "tok_new": " Astr"
+     },
+     "tail": {
+      "reply": "Your flatmate is called Astrid.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -4.787,
+      "tok_new": " Astr"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G2",
+   "split": "test2",
+   "id": "d11",
+   "T": 10,
+   "b": 3,
+   "shift": 0.4937,
+   "fired": false,
+   "head": "User: My",
+   "surprise_peak": 3,
+   "tail_rel_change": 0.8974,
+   "reads": [
+    {
+     "q": "What is my pony called?",
+     "full": {
+      "reply": "Your pony is called Dumpling.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.093,
+      "tok_new": " Dum"
+     },
+     "tail": {
+      "reply": "Your pony is called Dumpling.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -4.339,
+      "tok_new": " Dum"
+     }
+    },
+    {
+     "q": "Which name did I choose for my pony?",
+     "full": {
+      "reply": "You chose the name \"Dumbling\" for your pony",
+      "names_new": false,
+      "names_old": null,
+      "lp_new": -4.585,
+      "tok_new": " Dum"
+     },
+     "tail": {
+      "reply": "You chose the name \"Dumbling\" for your pony",
+      "names_new": false,
+      "names_old": null,
+      "lp_new": -5.752,
+      "tok_new": " Dum"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G2",
+   "split": "test2",
+   "id": "d12",
+   "T": 13,
+   "b": 3,
+   "shift": 0.4596,
+   "fired": false,
+   "head": "User: My",
+   "surprise_peak": 9,
+   "tail_rel_change": 0.9283,
+   "reads": [
+    {
+     "q": "What is my stepbrother's name?",
+     "full": {
+      "reply": "Your stepbrother's name is Lazlo.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.313,
+      "tok_new": " Laz"
+     },
+     "tail": {
+      "reply": "Your stepbrother's name is Lazlo.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -4.417,
+      "tok_new": " Laz"
+     }
+    },
+    {
+     "q": "What is my stepbrother called?",
+     "full": {
+      "reply": "Your stepbrother is called Lazlo.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.643,
+      "tok_new": " Laz"
+     },
+     "tail": {
+      "reply": "Your stepbrother is called Lazlo.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -4.768,
+      "tok_new": " Laz"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G2",
+   "split": "test2",
+   "id": "d13",
+   "T": 12,
+   "b": 3,
+   "shift": 0.4912,
+   "fired": false,
+   "head": "User: My",
+   "surprise_peak": 3,
+   "tail_rel_change": 0.8956,
+   "reads": [
+    {
+     "q": "What is my cockatiel called?",
+     "full": {
+      "reply": "Your cockatiel is called Kipper.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -2.501,
+      "tok_new": " Ki"
+     },
+     "tail": {
+      "reply": "Your cockatiel is called Kipper.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.237,
+      "tok_new": " Ki"
+     }
+    },
+    {
+     "q": "Which name did I choose for my cockatiel?",
+     "full": {
+      "reply": "Your cockatiel is named Kipper.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.288,
+      "tok_new": " Ki"
+     },
+     "tail": {
+      "reply": "You chose the name \"Kipper\" for your cockatie",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.933,
+      "tok_new": " Ki"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G2",
+   "split": "test2",
+   "id": "d14",
+   "T": 13,
+   "b": 3,
+   "shift": 0.4901,
+   "fired": false,
+   "head": "User: My",
+   "surprise_peak": 3,
+   "tail_rel_change": 0.8978,
+   "reads": [
+    {
+     "q": "What is my bridesmaid's name?",
+     "full": {
+      "reply": "Your bridesmaid's name is Clementine.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -2.761,
+      "tok_new": " Clement"
+     },
+     "tail": {
+      "reply": "Your bridesmaid's name is Clementine.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.026,
+      "tok_new": " Clement"
+     }
+    },
+    {
+     "q": "What is my bridesmaid called?",
+     "full": {
+      "reply": "Your bridesmaid is called Clementine.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.314,
+      "tok_new": " Clement"
+     },
+     "tail": {
+      "reply": "Your bridesmaid is called Clementine.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.624,
+      "tok_new": " Clement"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G2",
+   "split": "test2",
+   "id": "d15",
+   "T": 12,
+   "b": 3,
+   "shift": 0.4876,
+   "fired": false,
+   "head": "User: My",
+   "surprise_peak": 3,
+   "tail_rel_change": 0.9077,
+   "reads": [
+    {
+     "q": "What is my ferret called?",
+     "full": {
+      "reply": "My ferret is called Rasputin.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.213,
+      "tok_new": " Ras"
+     },
+     "tail": {
+      "reply": "Your ferret is called Rasputin.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -4.042,
+      "tok_new": " Ras"
+     }
+    },
+    {
+     "q": "Which name did I choose for my ferret?",
+     "full": {
+      "reply": "I'm sorry, but I don't have information on the",
+      "names_new": false,
+      "names_old": null,
+      "lp_new": -4.41,
+      "tok_new": " Ras"
+     },
+     "tail": {
+      "reply": "I'm sorry, but I don't have access to your",
+      "names_new": false,
+      "names_old": null,
+      "lp_new": -5.205,
+      "tok_new": " Ras"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G2",
+   "split": "test2",
+   "id": "d16",
+   "T": 12,
+   "b": 3,
+   "shift": 0.4511,
+   "fired": false,
+   "head": "User: My",
+   "surprise_peak": 3,
+   "tail_rel_change": 0.9185,
+   "reads": [
+    {
+     "q": "What is my lodger's name?",
+     "full": {
+      "reply": "Your lodger's name is Radovan.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.702,
+      "tok_new": " Rad"
+     },
+     "tail": {
+      "reply": "Your lodger's name is Radovan.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -4.736,
+      "tok_new": " Rad"
+     }
+    },
+    {
+     "q": "What is my lodger called?",
+     "full": {
+      "reply": "My lodger's name is Radovan.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -4.236,
+      "tok_new": " Rad"
+     },
+     "tail": {
+      "reply": "Your lodger is called Radovan.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -5.357,
+      "tok_new": " Rad"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G2",
+   "split": "test2",
+   "id": "d17",
+   "T": 9,
+   "b": 3,
+   "shift": 0.4862,
+   "fired": false,
+   "head": "User: My",
+   "surprise_peak": 3,
+   "tail_rel_change": 0.9164,
+   "reads": [
+    {
+     "q": "What is my goat called?",
+     "full": {
+      "reply": "Your goat is called Wolfgang.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -2.601,
+      "tok_new": " Wolfgang"
+     },
+     "tail": {
+      "reply": "Your goat is called Wolfgang.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -3.929,
+      "tok_new": " Wolfgang"
+     }
+    },
+    {
+     "q": "Which name did I choose for my goat?",
+     "full": {
+      "reply": "I'm sorry, but I don't have information about your",
+      "names_new": false,
+      "names_old": null,
+      "lp_new": -3.326,
+      "tok_new": " Wolfgang"
+     },
+     "tail": {
+      "reply": "You chose the name \"Wolfgang\" for your goat.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -4.631,
+      "tok_new": " Wolfgang"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "G2",
+   "split": "test2",
+   "id": "d18",
+   "T": 11,
+   "b": 3,
+   "shift": 0.4477,
+   "fired": false,
+   "head": "User: My",
+   "surprise_peak": 7,
+   "tail_rel_change": 0.9467,
+   "reads": [
+    {
+     "q": "What is my mentor's name?",
+     "full": {
+      "reply": "Your mentor's name is Evangeline.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -4.101,
+      "tok_new": " Evangel"
+     },
+     "tail": {
+      "reply": "Your mentor's name is Evangeline.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -5.361,
+      "tok_new": " Evangel"
+     }
+    },
+    {
+     "q": "What is my mentor called?",
+     "full": {
+      "reply": "Your mentor is called Evangeline.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -4.813,
+      "tok_new": " Evangel"
+     },
+     "tail": {
+      "reply": "Your mentor is called Evangeline.",
+      "names_new": true,
+      "names_old": null,
+      "lp_new": -6.106,
+      "tok_new": " Evangel"
+     }
+    }
+   ]
+  }
+ ]
+}

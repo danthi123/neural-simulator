@@ -284,3 +284,46 @@ Order of work:
 2. BTT S0-b and asm Step 0c on GPU, only for the picks that passed.
 3. test2.
 4. Prereg, six seeds, skeptic.
+
+## RESULT 2026-12-19: Mode A, BTT S0-a (section 4.1): STOP
+
+Verdict: **STOP.** G1 fails; G2 and G3 pass. This is a verdict on the pattern-shift boundary METHOD (raw layer-8 mean-row cosine split), not on within-episode supersession. S0-b is not run.
+
+Artifacts:
+- `brain/experiments/results/cf_s0/btt_s0a_result.json`: gate table, and per telling b*, shift, fired, head, and each read's reply and log p.
+- `btt_s0a_theta.json`: theta, written 18:56:24, before any bank telling was read.
+- `btt_s0a_decisions.json`: readings of the ambiguous points, written 18:55, before theta.
+- Scripts are in `_scratch_cf/s0/`: `btt_common.py`, `theta.py`, `btt_s0a.py`, `btt_gates.py`.
+- Setup: CPU, birth 1.5B fp32, adapters off, reinstatement gain 0.5, greedy decoding (no penalties), <= 12 tokens.
+
+Readings fixed before data (stricter where ambiguous):
+- **Episode read.** It is `User: <telling>\n\n` from the birth base. lw4 trunks store tellings in the `tell` format, so there is no reply in the episode. All rows of the chooser's read are used, speaker tag included.
+- **theta.** All 24 HELDOUT texts are used as-is.
+- **G2.** It must pass under both readings: broad (30 tellings: the day-1 single-fact tellings admin, pixel, marguerite, volvo, Norwich and Carlisle, plus all 24 D tellings of both banks) and narrow (pixel, marguerite and the D tellings: 26).
+- **Key token.** The first token of `' ' + keys[0]` with the casing it has in the telling, read at the first reply position.
+
+theta = **0.5359** (p95 of 24 held-out max shifts; min 0.423, median 0.486, max 0.549).
+
+| gate | bar | measured | pass |
+|---|---|---|---|
+| G1 fire | 4/4 | 1/4 (dev car only; dev job 0.512, test2 car 0.474, test2 job 0.525) | no |
+| G1 log p(old) drop >= 1.0 nat, tail vs full | >= 7/8 | 2/8 (drops 0.91, 1.09, 0.41, 0.69, 1.07, 0.88, 0.12, 0.61) | no |
+| G1 tail names new, not old | >= 7/8 | 4/8 (full-d read: 5/8) | no |
+| G2 fire rate, broad / narrow | <= 25% | 2/30 = 6.7% (volvo, dev d03) / 1/26 = 3.8% | yes |
+| G2 fired tail names told value | >= 90% | 4/4 / 2/2 | yes |
+| G3 dev city | not fired, or tail new on both wordings | not fired (0.478); tail Inverness 2/2 | yes |
+| G3 test2 city | same | fired (0.547); tail Swansea 2/2 | yes |
+
+What the boundary does:
+- It is degenerate. b* = 3 on all 36 bank tellings and on 22/24 held-out texts (the other 2 at t = 4). The head is always `User: <first word>`.
+- So "fired" is a property of the opening tokens' rows and the telling's length, not of an event boundary. The car and job update tellings do not split at "; now I drive" or ", and now I work".
+- Removing that 3-token head still changes the stored write a lot: ||d_tail - d|| / ||d|| = 0.79-0.98.
+- The tail read lowers log p of the NEW key's first token about as much as the old key's (dev car: -6.94 to -8.37 new, -7.28 to -8.19 old). The change is a general weakening, not a selective one.
+
+Descriptive (not gated), relevant to the mode-A premise:
+- **Car.** With the birth cortex and adapters off, the full-d reinstatement already answers the car updates correctly on 4/4 reads ("You drive a green Fiat.", "Your car is a Peugeot."), and log p(old) is below log p(new) on every car read. The stale car replies of section 1 therefore do not come from the reinstated telling at birth. They come from the slept route (adapters at the led gain, or the blend draft), which is in line with "hippocampus-off stale 16/16 car".
+- **Job.** Neither read names the job on 3/4 reads ("You are a digital brain." / "I'm sorry ..."). The persona prior dominates at birth.
+- **btt_head** (d_head rescaled, report only): it loses the value everywhere ("You drive a car.", "the town of [town name]").
+- **Surprise peaks** are logged per telling in the JSON (descriptive only, as the plan requires).
+
+Next (per section 3 and 7): BTT is closed in this form. No theta, layer or segment change is allowed after this read. Mode B (assembly tie, Step 0b) is unaffected. A new mode-A method would have to act on the slept route at the A rows, since the birth read is already correct on car.
