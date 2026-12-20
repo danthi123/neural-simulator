@@ -48,9 +48,10 @@ Template: CONFIRM 4 (`2026-12-18-hledg-confirm4-prereg.md`): arms, six seeds x s
   - The night table equals an independent lazy build exactly, and it persists.
   - Brain switch = lw_probe asm arm on the stub store: the same fires, winners, chooser outcomes and replies. This holds on a trunk lived without the switch (both lazy) and on one lived with it (Brain uses the night table, the probe a lazy rebuild).
 - **E0, the 1.5B parity gate**, runs before any life: `_scratch_cf/s0/parity_brain_vs_probe.py` on `_lw4_on_ss42_s42` in one GPU process.
-  - Brain-switch fires, winners, G and pair z must equal a fresh lw_probe asm arm, and every reply must match.
+  - Brain-switch fires and winners must equal a fresh lw_probe asm arm, and the replies may differ on at most 1 of 30 rows (amended 12-19, see section 9; G and pair z are reported, not gated).
   - Its fired set must equal the banked 0c asm set for that trunk (`['R-reworded:u_car']`).
-  - E0 FAIL = STOP the queue and fix the engineering. It is not a verdict on the method.
+  - E0 FAIL = the script itself pauses the queue (`gpu_queue.sh pause`) and prints FAIL; fix the engineering. It is not a verdict on the method.
+- **E1, the night-table gate** (amended 12-19, section 9), runs right after the FIRST dev asm life (`_lw5_asm_ss42_s42`), before the other 23: `_scratch_cf/s0/e1_gate.py`. FAIL = the script pauses the queue itself.
 
 ## 3. Lives
 
@@ -67,13 +68,12 @@ Template: CONFIRM 4 (`2026-12-18-hledg-confirm4-prereg.md`): arms, six seeds x s
     - this commit (OFF byte-identical, tested).
   - Probe-phase reproduction at later commits: the 0c and test2 repro arms on all 24 c6 trunks matched c6 intact R 24/24 and replies 718/720 (2 GPU-drift rows).
   - **The living phase at HEAD is unverified**, hence B0.
-- **B0, the baseline-reproduction check** (before the asm lives, in the same queue): re-live `_lw5_base_ss42_s42` (dev) and `_lw5_t2base_ss42_s42` (test2) at HEAD with `{"sleep_seed": 42}` only. The stack is resolved by default, not given, so the check also tests default = explicit.
-  - **Pass** (each), against the matching c6 life:
-    - intact LW_R, LW_E and update-correct are equal;
-    - both-off R is equal;
+- **B0, the baseline-reproduction check** (before the asm lives, in the same queue): re-live, at HEAD with `{"sleep_seed": ss}` only, two lives per split (amended 12-19: a second replicate): `_lw5_base_ss42_s42` and `_lw5_base_ss102_s102` (dev), `_lw5_t2base_ss42_s42` and `_lw5_t2base_ss102_s102` (test2). That is 4 lives. The stack is resolved by default, not given, so the check also tests default = explicit.
+  - **Pass** (on ALL 4 B0 lives), against the matching c6 life:
+    - intact LW_R, LW_E and update-correct (R, E, U) are each within +-1 of c6;
     - at least 28/30 intact replies are identical.
   - **Pass** -> the banked c6 lives are the baseline.
-  - **Fail** -> the baseline is 22 fresh lives at HEAD (the `#FRESH` lines in `confirm_local.txt`) plus the two B0 lives; the c6 lives are not used. A fresh-baseline life is the asm life's pair only if both ran on the same device.
+  - **Fail** (any of the 4) -> the baseline is the 20 further fresh lives at HEAD (the `#FRESH` lines in `confirm_local.txt`) plus the 4 B0 lives (24, #FRESH replaces c6 on both splits); the c6 lives are not used. A fresh-baseline life is the asm life's pair only if both ran on the same device.
 - **Device**: every life and lesion runs on the workstation 3090 (`confirm_local.txt`). The AWS file is a fallback for test2 only, and if used, it re-lives the test2 baseline on AWS too: an A10G asm life is never compared with a 3090 baseline.
 
 ## 4. Counting (fixed now)
@@ -89,7 +89,7 @@ Template: CONFIRM 4 (`2026-12-18-hledg-confirm4-prereg.md`): arms, six seeds x s
 - **PRIMARY: per distinct life.**
   - A life = a seed. Its two sleep-seed trunks are replicates and are summed.
   - Delta_U(seed) = sum over ss in {s, 1} of (U_asm - U_base) on the paired trunks.
-  - A life GAINS if Delta_U(seed) > 0.
+  - A life GAINS if Delta_U(seed) > 0 AND at least one probe-phase fire on an update row (intact arm, either sleep-seed trunk) occurred in that life (amended 12-19, section 9).
   - Six lives per split.
 - **SECONDARY: pooled** over the 12 trunks of a split (72 update rows, 180 R rows).
 
@@ -97,8 +97,8 @@ Template: CONFIRM 4 (`2026-12-18-hledg-confirm4-prereg.md`): arms, six seeds x s
 
 | # | rule | dev | test2 |
 |---|---|---|---|
-| P1 | lives that GAIN (Delta_U(seed) > 0) | >= 5/6 | -- |
-| P2 | lives that GAIN | -- | >= 4/6 |
+| P1 | lives that GAIN (Delta_U(seed) > 0 and >= 1 probe-phase fire on an update row) | >= 5/6 | -- |
+| P2 | lives that GAIN (as P1) | -- | >= 4/6 |
 | S1 | pooled Delta_U (0c / test2 bars; same 72 rows per split) | >= +6/72 | >= +4/72 |
 | G1 | no life with Delta_U(seed) <= -2 | 6/6 | 6/6 |
 | G2 | per-life mean_ss Delta_R >= -2 (the largest ON sleep-seed R spread in c6 is 2) | 6/6 | 6/6 |
@@ -130,9 +130,9 @@ Template: CONFIRM 4 (`2026-12-18-hledg-confirm4-prereg.md`): arms, six seeds x s
 | PASS | P1, P2, S1 (both splits), G1-G8, A4, L1-L3 and W1-W2 all hold |
 | NARROWED | P1 and P2 hold, any other rule fails (named) |
 | FAIL | P1 or P2 fails |
-| VOID | E0 failed, B0 failed without the fresh baseline, a life or lesion is missing, an engagement check failed, or a test2 provenance is dirty |
+| VOID | E0 or E1 failed, B0 failed without the fresh baseline, a life or lesion is missing, an engagement check failed, or a test2 provenance is dirty |
 
-No bar moves after data. The evaluator `_scratch_cf/s0/confirm_eval.py` is owed BEFORE the first life JSON is read: fixture tests per rule, the same pattern as asm_eval.py.
+No bar moves after data. The evaluator `_scratch_cf/s0/confirm_eval.py` is owed BEFORE the first life JSON is read: fixture tests per rule (`brain/tests/test_asm_confirm_eval.py`), the same pattern as asm_eval.py. It is written (12-19, before data).
 
 ## 6. Expected failure modes (stated now)
 
@@ -161,11 +161,12 @@ No bar moves after data. The evaluator `_scratch_cf/s0/confirm_eval.py` is owed 
   | step | ETA |
   |---|---|
   | E0 parity | ~4 min |
-  | B0 (2 lives) | ~22 min |
+  | B0 (4 lives) | ~44 min |
+  | E1 gate (after the first dev asm life) | ~3 min |
   | 12 dev + 12 test2 asm lives | ~4.4 h (c6 lives took 618-649 s each on the 3090; the night table adds seconds) |
   | 24 lesion probes | ~1 h |
   | weekly on/off | ~20 min |
-  | total | about 6.2 GPU-h, $0 |
+  | total | about 6.9 GPU-h, $0 |
 
 - **AWS fallback** for test2 only (`confirm_aws_jobs.txt` and `confirm_aws_jobs_b.txt`, two g5.xlarge in parallel):
   - It needs 24 lives, because the asm and baseline lives must run on the same device.
@@ -181,3 +182,15 @@ No bar moves after data. The evaluator `_scratch_cf/s0/confirm_eval.py` is owed 
 - updates to HANDOFF and the board.
 
 Not before: DEFAULT_STACK is unchanged by this commit.
+
+## 9. Amendment before data (skeptic 12-19)
+
+Written 2026-12-19 after a skeptic read of this prereg and BEFORE any life, B0, E0, E1 or lesion data of this switch. The in-place edits above (sections 2, 3, 4, 5, 7) carry the same text; this section is the list.
+
+1. **Living-phase fires are part of the treatment.** The brain lives with the switch, so the whole-life deltas (section 4) stay the primary comparison. Per life we also COUNT the living-phase fires (`lived[].rows[].recall_choice.asm.fired`, both sleep-seed trunks) and REPORT them. The reply lesion (section 5, L) is probe-phase only: it measures the probe-phase share of the gain, not the living-phase share. A life with living-phase fires is reported separately in the per-life table (flag `living_fires`), not voided and not removed from P1/P2.
+2. **P1/P2.** A life counts as gaining only if Delta_U(seed) > 0 AND at least one probe-phase fire on an update row (intact arm) in that life. A Delta_U gain with no probe-phase update fire (a living-phase or drift gain) does not count.
+3. **B0.** Two replicates per split (s42 ss42, and s102 ss102; dev and test2: 4 lives). Exact equality is replaced: on ALL 4 B0 lives R, E, U each within +-1 of c6 AND >= 28/30 intact replies identical. Else the #FRESH baselines replace c6.
+4. **E1 gate** (new). After the FIRST dev asm life, `_scratch_cf/s0/e1_gate.py` checks, on its JSON and trunk: (a) the probe records show table 'night' on every row that consulted a table (a record with `z` None never reaches a table and is only counted); (b) a night-build record exists for each night (`nights[].assembly_tie.night`); (c) a lazy rebuild of the pair table on that trunk equals the saved night table at the pair-z level (|dz| < 1e-3 on every pair, same pair set, same mutual-NN set). FAIL -> the script runs `bash /home/dant123/Projects/sim/tools/gpu_queue.sh pause` itself and prints FAIL. The queue order puts E1 right after that first life, before the other 23.
+5. **E0** pauses the queue itself on FAIL. E0 passes if the fires and the winners are identical and the replies differ on <= 1 of 30 rows (it previously required every reply to match and G and pair z to 1e-6; those two are now reported).
+6. **Definitions stated now (no bar moves).** Per-life Delta_E (G4) = the mean of Delta_E over the life's two sleep-seed trunks (the same convention as G2's mean_ss); the G4 bar is on the mean over the six lives. A4 is read per sleep-seed set: {ss = s} and {ss = 1}, each >= 5/6. The evaluator `confirm_eval.py` also prints a paired abstention line (rows where the reply abstains, asm vs the baseline, `took == 'abstain'` or an "I don't know" reply, in the style of `tools/answer_rate.py`): REPORTED, not gated.
+7. **Verdicts.** W1/W2 need the weekly pair and the blind read; until both are supplied the evaluator prints PENDING for an otherwise passing run (never PASS). A missing or dirty-provenance or cross-device input is VOID.

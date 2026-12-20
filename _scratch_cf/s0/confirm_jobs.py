@@ -17,6 +17,7 @@ PY = "/home/dant123/Projects/sim/.venv/bin/python"
 Q = "bash /home/dant123/Projects/sim/tools/gpu_queue.sh add"
 MEM = "bash /home/dant123/Projects/sim/tools/memcap.sh 16 --"
 SEEDS = (42, 43, 44, 100, 101, 102)
+B0_SEEDS = (42, 102)   # B0 replicates per split (s, ss = s): amended 12-19, prereg section 9
 STACK = {"recall_choice": "hwq_led", "recall_led_gain": 0.5,
          "inner_recollection": {"mode": "blend", "lam": 1.0, "gain": 0.5, "gate": "bstar"}}
 OUT = "_scratch_cf/confirm"
@@ -61,19 +62,30 @@ def local_lines():
     L = ["# asm CONFIRM (brain/research/2026-12-19-asm-confirm-prereg.md section 7): gpu_queue add lines, in order.",
          "# Queue AFTER the commit that carries the switch (test2 lives refuse a dirty brain/ tree). Outputs: _scratch_cf/confirm/.",
          "# Run:  grep -v '^#' _scratch_cf/s0/confirm_local.txt | bash     (each line is one tools/gpu_queue.sh add)",
-         "# ETA on the 3090: parity ~4 min; B0 2 lives ~22 min; 24 asm lives ~4.4 h (c6: 618-649 s each); 24 lesion",
-         "# probes ~1 h; weekly x2 ~20 min. Total ~6.2 GPU-h.",
+         "# ETA on the 3090: parity ~4 min; B0 4 lives ~44 min; 24 asm lives ~4.4 h (c6: 618-649 s each); E1 ~3 min; 24 lesion",
+         "# probes ~1 h; weekly x2 ~20 min. Total ~6.9 GPU-h.",
+         "# Amended 12-19 before data (prereg section 9): E0 and E1 PAUSE THE QUEUE THEMSELVES on FAIL (gpu_queue.sh pause);",
+         "# E1 runs right after the first dev asm life, before the other 23; B0 has 2 replicates per split.",
          "#",
-         "# --- E0 engineering parity (GATES the rest: if it prints FAIL, pause the queue and remove the lines below)",
+         "# --- E0 engineering parity (GATES the rest: on FAIL the script pauses the queue itself and prints FAIL)",
          q_line("_scratch_cf/s0/parity_brain_vs_probe.py --trunk brain_data/_lw4_on_ss42_s42/trunk --seed 42 "
                 "--sleep-seed 42 --banked _scratch_cf/s0/runs_0c/_lw4_on_ss42_s42.json "
                 "--out _scratch_cf/s0/parity_brain_vs_probe_ss42_s42.json"),
          "# --- B0 baseline-reproduction check at HEAD (default stack resolved, no switch) vs the banked c6 lives"]
     for split in ("dev", "test2"):
-        L.append(life(42, 42, split, base_name(42, 42, split), {"sleep_seed": 42}))
-    L.append("# --- dev asm lives (six seeds x sleep seeds {s, 1})")
+        for s in B0_SEEDS:
+            L.append(life(s, s, split, base_name(s, s, split), {"sleep_seed": s}))
+    first = asm_name(42, 42, "dev")
+    L.append("# --- dev asm lives (six seeds x sleep seeds {s, 1}); the FIRST life, then the E1 night-table gate, then the other 23")
+    L.append(life(42, 42, "dev", first, {"sleep_seed": 42, "recall_assembly_tie": True}))
+    L.append("# --- E1 gate (after the first dev asm life; on FAIL it pauses the queue itself)")
+    L.append(q_line(f"_scratch_cf/s0/e1_gate.py --life {OUT}/lives/{first}.json --trunk brain_data/{first}/trunk "
+                    f"--out {OUT}/e1_gate.json"))
+    L.append("# --- the other 11 dev asm lives")
     for s in SEEDS:
         for ss in (s, 1):
+            if (s, ss) == (42, 42):
+                continue
             L.append(life(s, ss, "dev", asm_name(s, ss, "dev"), {"sleep_seed": ss, "recall_assembly_tie": True}))
     L.append("# --- test2 asm lives")
     for s in SEEDS:
@@ -92,7 +104,7 @@ def local_lines():
     for split in ("dev", "test2"):
         for s in SEEDS:
             for ss in (s, 1):
-                if (s, ss) == (42, 42):
+                if ss == s and s in B0_SEEDS:   # the B0 lives are already part of the fresh baseline
                     continue
                 L.append("#FRESH " + life(s, ss, split, base_name(s, ss, split), {"sleep_seed": ss}))
     return L
