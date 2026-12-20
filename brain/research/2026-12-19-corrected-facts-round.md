@@ -434,3 +434,19 @@ Next: Step 0c (5.3) on the 12 dev trunks with design 2: `repro`, `asm`, `asm_old
 - asm fired on exactly the 10 dev B rows (engagement check passed). All 10 were rescued to the right episode; 3 of them still reply stale (mode A, "You own a red Volvo.").
 - asm_old, which uses the same rows but the older member, gains 0. So the gain comes from recency within the linked pair, not from converting an abstention into speech.
 - **Next:** the test2 reply arms (repro, asm, asm_old on the 12 test2 trunks) at the declared bars, with per-life counts reported next to them. On test2, the s101 housemate→stepbrother fire is expected to score as a never-told leak.
+
+## asm held-out test2 RESULT: PASS-HELDOUT (12 test2 trunks, bars declared in section 6)
+- **Every gate passed:**
+  - update-correct +10 of 72 (bar +4; +5 net per distinct life);
+  - R +10 (bar >= -3);
+  - E -9 (all from stale);
+  - never_told_leak +0, plus housemate +1, so leak_scored +1 (bar <= +2);
+  - identity, refusals and open intrusions all +0;
+  - control (asm_old) gain 0 on the 12 firing rows.
+- **Engagement:** asm fired on exactly asm0b's 12 test2 rows. All 10 update fires were rescued to the right episode, with 0 stale (the test2 job telling paraphrases the old job, so mode A did not bite).
+- **Housemate (s101):**
+  - asm says "Your housemate's name is Lazlo." on both sleep seeds;
+  - repro already says it on one of them, so the net is +1;
+  - asm_old says "Marguerite", which is also wrong but is not matched by the declared regex.
+- The evidence is one question family per split ("Which car do I own?" on dev, "What work do I do?" on test2), from 5 lives each.
+- **Next:** a Brain-level switch (night-built pair table) plus a CONFIRM prereg (six seeds x sleep seeds {s, 1}, full lives, per-life counting, reply lesion, a fresh skeptic) before any flip.
