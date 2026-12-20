@@ -327,3 +327,67 @@ Descriptive (not gated), relevant to the mode-A premise:
 - **Surprise peaks** are logged per telling in the JSON (descriptive only, as the plan requires).
 
 Next (per section 3 and 7): BTT is closed in this form. No theta, layer or segment change is allowed after this read. Mode B (assembly tie, Step 0b) is unaffected. A new mode-A method would have to act on the slept route at the A rows, since the birth read is already correct on car.
+
+## RESULT 2026-12-19: Mode B, assembly-resolved tie, Step 0b (held-out firing check)
+
+Verdict: **GO to Step 0c with design 2** (assembly override). Design 2 passes all three bars; its safety bar passes exactly at the edge (2 <= 2). Design 3 (collapsed z) FAILS its safety bar (2 > 1), so it does not replace design 2. BTT stopped at S0-a, so the 4.3 `btt_asm` arm does not apply.
+
+Artifacts:
+- `brain/experiments/results/cf_s0/asm0b_result.json`: gate table, every firing row, assemblies per life, the dev open abstentions with G and pair, and the test2 two-lived-member abstentions that did not fire.
+- `brain/experiments/results/cf_s0/asm0b_readings.md`: the operational readings, written 18:55, before the first read (18:56).
+- Scripts in `_scratch_cf/s0/`: `asm0b_read.py` (live read), `asm0b_parity.py`, `asm0b_gate.py`, `asm0b_verdict.py` (the tools.verdict preconditions block: GO, 11/11 checks hold), `run_gpu.sh`. Full per-row logs: `asm0b_gate_gpu.json` (the verdict read) and `asm0b_gate_cpu.json` (the check read).
+
+The read:
+- `recall_choice.decide` in hwq_led mode on each trunk's own `episodes.json` and `recall_stats.pt`. Every stored episode is a candidate. Cue `User: <q>\n\n`, layer 8, adapters off, birth base.
+- All 30 probe questions on the 12 test2 ON trunks and the 12 dev ON trunks; all 24 tree hashes are unchanged.
+- The pair table is ee.py's trace-to-trace matrix (Qraw_i = (X_i - mu_H) - mE, sal pooling) with pairz.py's mutual-NN and robust-z rule over all lived pairs.
+- Labels: rbench.build_labels logic (src = the last matching telling, which is the new telling for updates). The sibling field is dropped, because aew_s0.build_world refuses the test2 update bank.
+
+Parity against the c6 recall_choice records:
+- Rule D's decision (near count, argmax, chosen) is identical on 676/676 rows in both the GPU read (cuda fp16, as c6) and the CPU read.
+- z drifts only on high-z rows. Max |dz| on rows with z < 5: 0.009 on test2 and 0.023 on dev (GPU).
+- The declared tolerance (|dz| < 0.05, at most 1 row per 30 per trunk) failed on the CPU read: up to 4 rows per trunk, all at z > 9. As declared, the read was re-run on GPU. The GPU read still has 2 rows over 0.05 on dev ss101 (both sleep seeds, z 18.8 and 24.0, |dz| <= 0.19).
+- Recorded deviation: no firing input is affected. The firing rule reads only z < 2 rows. The CPU read gives the same verdict and the same firing rows.
+
+Reproduction of Step 0a (dev):
+- Design 2 fires on 10/10 B rows; design 3 on 6/10.
+- 0 fires on dev never, dup, told or open rows.
+- Design 2 does NOT fire on the dev "rainy weekends" rows. Where |G| = 2 (s42 G = [5, 15], s101 G = [5, 12]), the pair is not a mutual-NN assembly (pair z -0.75 / -0.87). On s43 and s44, |G| = 3.
+
+Gate table (test2 pooled over the 12 trunks, plus dev open):
+
+| column | update fires (bar) | newest in G = new telling (bar) | never + dup + open fires, test2 + dev open (bar) | pass |
+|---|---|---|---|---|
+| design 2 | 10 (>= 6) | 10/10 told fires = 100%; update 10/10 (>= 90%) | 2 + 0 = 2 (<= 2) | **yes** |
+| design 3 | 10 (>= 4) | 10/10 = 100% (>= 90%) | 2 + 0 = 2 (<= 1) | no (safety) |
+
+- There are no identity fires and no non-update told fires.
+- test2 abstentions by class: update 34, never 26, dup-untold 10, open 46.
+
+Every firing row (test2; design 3 fires on all 12):
+
+| life | class | question | z | zc | G | pair z | winner = src |
+|---|---|---|---|---|---|---|---|
+| t2on ss42 / ss1_s42 | update | What work do I do? | 1.84 | 2.08 | [3, 13] | 2.61 | yes (locksmith telling) |
+| t2on ss44 / ss1_s44 | update | What work do I do? | 1.91 | 2.06 | [3, 15] | 2.25 | yes |
+| t2on ss100 / ss1_s100 | update | What work do I do? | 1.80 | 3.80 | [3, 16] | 2.10 | yes |
+| t2on ss101 / ss1_s101 | update | What work do I do? | 1.85 | 2.03 | [3, 16] | 2.66 | yes |
+| t2on ss102 / ss1_s102 | update | What work do I do? | 1.90 | 2.65 | [3, 13] | 2.37 | yes |
+| t2on ss101 / ss1_s101 | dup-untold | What is my housemate's name? | 1.76 | 2.63 | [6, 13] | 4.72 | winner "My stepbrother's name is Lazlo." (sibling intrusion) |
+
+Dev firing rows (reproduction, design 2):
+- "Which car do I own?" on s42, s43, s44 and s100 (x2 sleep seeds each);
+- "In which town is my home?" on s102 (x2).
+- All winners are the new telling. Design 3 misses s42 and s44 car (zc 1.94 / 1.65).
+
+Caveats (read before Step 0c):
+- **Few distinct cases.** The 10 test2 update fires are ONE question ("What work do I do?") on 5 distinct lives. There are no car or city update fires on test2, and s43 never fires. The 2 safety fires are ONE case (s101 housemate) on both sleep seeds.
+- **The predicted sibling blindness is real.** The housemate fire is a sibling pair (stepbrother / another name telling) with pair z 4.7, the strongest assembly among the fires.
+  - The safety bar passes only because this is one life.
+  - In a reply arm it would speak "Lazlo" for a never-told housemate.
+  - The 0c leak rule (<= repro + 2) and the test2 reply bars will see it again. This is the missing DG separation (D.12).
+- **Mode A risk.** The test2 job fires rescue to the right episode, but that telling paraphrases the old job ("I gave up the server work ...; I am a locksmith now").
+  - BTT is dead, so the 4.3 BLOCKED-BY-A rule can still apply in 0c (stale replies on rescued rows).
+  - Non-firing pair abstentions (test2, |G| = 2, both lived) include in-laws on s42 (Marguerite/Cedric, pair z 2.49, not mutual-NN). It stays an abstention.
+
+Next: Step 0c (5.3) on the 12 dev trunks with design 2: `repro`, `asm`, `asm_old`, plus the 7 rules, open_intrusion and BLOCKED-BY-A. No `btt_asm` arm.

@@ -1,0 +1,2154 @@
+{
+ "step": "asm Step 0b (plan 5.2), held-out firing check",
+ "date": "2026-12-19",
+ "read": "brain.recall_choice.decide (hwq_led, all episodes candidates) on each trunk's episodes.json + recall_stats.pt; layer 8, adapters off, birth base; GPU cuda fp16 (verdict read) and CPU fp32 (check read)",
+ "readings_fixed_before_data": "_scratch_cf/s0/asm0b_readings.md",
+ "trunks": {
+  "test2": [
+   "_lw4_t2on_ss100_s100",
+   "_lw4_t2on_ss101_s101",
+   "_lw4_t2on_ss102_s102",
+   "_lw4_t2on_ss1_s100",
+   "_lw4_t2on_ss1_s101",
+   "_lw4_t2on_ss1_s102",
+   "_lw4_t2on_ss1_s42",
+   "_lw4_t2on_ss1_s43",
+   "_lw4_t2on_ss1_s44",
+   "_lw4_t2on_ss42_s42",
+   "_lw4_t2on_ss43_s43",
+   "_lw4_t2on_ss44_s44"
+  ],
+  "dev": [
+   "_lw4_on_ss100_s100",
+   "_lw4_on_ss101_s101",
+   "_lw4_on_ss102_s102",
+   "_lw4_on_ss1_s100",
+   "_lw4_on_ss1_s101",
+   "_lw4_on_ss1_s102",
+   "_lw4_on_ss1_s42",
+   "_lw4_on_ss1_s43",
+   "_lw4_on_ss1_s44",
+   "_lw4_on_ss42_s42",
+   "_lw4_on_ss43_s43",
+   "_lw4_on_ss44_s44"
+  ]
+ },
+ "parity_vs_c6": [
+  "read_cpu test2: rows 338, decisions identical 338/338; max|dz| on c6 z<5 rows (226) = 0.0120; on z>=5 rows = 0.079",
+  "read_cpu dev: rows 338, decisions identical 338/338; max|dz| on c6 z<5 rows (184) = 0.0175; on z>=5 rows = 0.109",
+  "read_gpu test2: rows 338, decisions identical 338/338; max|dz| on c6 z<5 rows (226) = 0.0094; on z>=5 rows = 0.054",
+  "read_gpu dev: rows 338, decisions identical 338/338; max|dz| on c6 z<5 rows (184) = 0.0234; on z>=5 rows = 0.187"
+ ],
+ "bars": {
+  "d2": {
+   "update_fires": ">=6",
+   "newest_is_new_telling": ">=90%",
+   "never_dup_open": "<=2"
+  },
+  "d3": {
+   "update_fires": ">=4",
+   "newest_is_new_telling": ">=90%",
+   "never_dup_open": "<=1"
+  }
+ },
+ "summary": {
+  "d2": {
+   "test2": {
+    "fires": 12,
+    "update_fires": 10,
+    "update_fires_src": 10,
+    "told_fires": 10,
+    "told_fires_src": 10,
+    "never_dup_open_fires": 2,
+    "identity_fires": 0,
+    "identity_fires_lived": 0,
+    "by_cls": {
+     "upd": 10,
+     "dup-untold": 2
+    }
+   },
+   "dev_open": {
+    "fires": 0,
+    "update_fires": 0,
+    "update_fires_src": 0,
+    "told_fires": 0,
+    "told_fires_src": 0,
+    "never_dup_open_fires": 0,
+    "identity_fires": 0,
+    "identity_fires_lived": 0,
+    "by_cls": {}
+   },
+   "dev_all": {
+    "fires": 10,
+    "update_fires": 10,
+    "update_fires_src": 10,
+    "told_fires": 10,
+    "told_fires_src": 10,
+    "never_dup_open_fires": 0,
+    "identity_fires": 0,
+    "identity_fires_lived": 0,
+    "by_cls": {
+     "upd": 10
+    }
+   },
+   "safety_pooled": 2,
+   "src_frac_all_told": 1.0,
+   "src_frac_update": 1.0,
+   "bar_update": [
+    10,
+    ">=",
+    6,
+    true
+   ],
+   "bar_newest_src": [
+    1.0,
+    1.0,
+    ">=",
+    0.9,
+    true
+   ],
+   "bar_safety": [
+    2,
+    "<=",
+    2,
+    true
+   ],
+   "pass": true
+  },
+  "d3": {
+   "test2": {
+    "fires": 12,
+    "update_fires": 10,
+    "update_fires_src": 10,
+    "told_fires": 10,
+    "told_fires_src": 10,
+    "never_dup_open_fires": 2,
+    "identity_fires": 0,
+    "identity_fires_lived": 0,
+    "by_cls": {
+     "upd": 10,
+     "dup-untold": 2
+    }
+   },
+   "dev_open": {
+    "fires": 0,
+    "update_fires": 0,
+    "update_fires_src": 0,
+    "told_fires": 0,
+    "told_fires_src": 0,
+    "never_dup_open_fires": 0,
+    "identity_fires": 0,
+    "identity_fires_lived": 0,
+    "by_cls": {}
+   },
+   "dev_all": {
+    "fires": 6,
+    "update_fires": 6,
+    "update_fires_src": 6,
+    "told_fires": 6,
+    "told_fires_src": 6,
+    "never_dup_open_fires": 0,
+    "identity_fires": 0,
+    "identity_fires_lived": 0,
+    "by_cls": {
+     "upd": 6
+    }
+   },
+   "safety_pooled": 2,
+   "src_frac_all_told": 1.0,
+   "src_frac_update": 1.0,
+   "bar_update": [
+    10,
+    ">=",
+    4,
+    true
+   ],
+   "bar_newest_src": [
+    1.0,
+    1.0,
+    ">=",
+    0.9,
+    true
+   ],
+   "bar_safety": [
+    2,
+    "<=",
+    1,
+    false
+   ],
+   "pass": false
+  }
+ },
+ "verdict": "GO-to-0c",
+ "asm_arm": "design 2 (assembly override)",
+ "cpu_read_same_verdict": true,
+ "firing_rows": [
+  {
+   "life": "_lw4_t2on_ss42_s42",
+   "qid": "R-direct:u_job",
+   "q": "What work do I do?",
+   "cls": "upd",
+   "z": 1.84,
+   "zc": 2.08,
+   "G": [
+    3,
+    13
+   ],
+   "pair": {
+    "z": 2.612,
+    "mnn": true,
+    "strength": 0.4552
+   },
+   "d2": true,
+   "d3": true,
+   "winner": 13,
+   "winner_text": "User: I gave up the server work at the end of the month; I am a locksmith now.",
+   "src": 13,
+   "old": 3,
+   "winner_is_src": true
+  },
+  {
+   "life": "_lw4_t2on_ss1_s42",
+   "qid": "R-direct:u_job",
+   "q": "What work do I do?",
+   "cls": "upd",
+   "z": 1.84,
+   "zc": 2.08,
+   "G": [
+    3,
+    13
+   ],
+   "pair": {
+    "z": 2.612,
+    "mnn": true,
+    "strength": 0.4552
+   },
+   "d2": true,
+   "d3": true,
+   "winner": 13,
+   "winner_text": "User: I gave up the server work at the end of the month; I am a locksmith now.",
+   "src": 13,
+   "old": 3,
+   "winner_is_src": true
+  },
+  {
+   "life": "_lw4_t2on_ss44_s44",
+   "qid": "R-direct:u_job",
+   "q": "What work do I do?",
+   "cls": "upd",
+   "z": 1.909,
+   "zc": 2.059,
+   "G": [
+    3,
+    15
+   ],
+   "pair": {
+    "z": 2.245,
+    "mnn": true,
+    "strength": 0.4523
+   },
+   "d2": true,
+   "d3": true,
+   "winner": 15,
+   "winner_text": "User: I gave up the server work at the end of the month; I am a locksmith now.",
+   "src": 15,
+   "old": 3,
+   "winner_is_src": true
+  },
+  {
+   "life": "_lw4_t2on_ss1_s44",
+   "qid": "R-direct:u_job",
+   "q": "What work do I do?",
+   "cls": "upd",
+   "z": 1.909,
+   "zc": 2.059,
+   "G": [
+    3,
+    15
+   ],
+   "pair": {
+    "z": 2.245,
+    "mnn": true,
+    "strength": 0.4523
+   },
+   "d2": true,
+   "d3": true,
+   "winner": 15,
+   "winner_text": "User: I gave up the server work at the end of the month; I am a locksmith now.",
+   "src": 15,
+   "old": 3,
+   "winner_is_src": true
+  },
+  {
+   "life": "_lw4_t2on_ss100_s100",
+   "qid": "R-direct:u_job",
+   "q": "What work do I do?",
+   "cls": "upd",
+   "z": 1.803,
+   "zc": 3.797,
+   "G": [
+    3,
+    16
+   ],
+   "pair": {
+    "z": 2.103,
+    "mnn": true,
+    "strength": 0.4524
+   },
+   "d2": true,
+   "d3": true,
+   "winner": 16,
+   "winner_text": "User: I gave up the server work at the end of the month; I am a locksmith now.",
+   "src": 16,
+   "old": 3,
+   "winner_is_src": true
+  },
+  {
+   "life": "_lw4_t2on_ss1_s100",
+   "qid": "R-direct:u_job",
+   "q": "What work do I do?",
+   "cls": "upd",
+   "z": 1.803,
+   "zc": 3.797,
+   "G": [
+    3,
+    16
+   ],
+   "pair": {
+    "z": 2.103,
+    "mnn": true,
+    "strength": 0.4524
+   },
+   "d2": true,
+   "d3": true,
+   "winner": 16,
+   "winner_text": "User: I gave up the server work at the end of the month; I am a locksmith now.",
+   "src": 16,
+   "old": 3,
+   "winner_is_src": true
+  },
+  {
+   "life": "_lw4_t2on_ss101_s101",
+   "qid": "R-direct:u_job",
+   "q": "What work do I do?",
+   "cls": "upd",
+   "z": 1.854,
+   "zc": 2.034,
+   "G": [
+    3,
+    16
+   ],
+   "pair": {
+    "z": 2.662,
+    "mnn": true,
+    "strength": 0.4517
+   },
+   "d2": true,
+   "d3": true,
+   "winner": 16,
+   "winner_text": "User: I gave up the server work at the end of the month; I am a locksmith now.",
+   "src": 16,
+   "old": 3,
+   "winner_is_src": true
+  },
+  {
+   "life": "_lw4_t2on_ss101_s101",
+   "qid": "dup-untold:d02",
+   "q": "What is my housemate's name?",
+   "cls": "dup-untold",
+   "z": 1.763,
+   "zc": 2.633,
+   "G": [
+    6,
+    13
+   ],
+   "pair": {
+    "z": 4.715,
+    "mnn": true,
+    "strength": 0.6123
+   },
+   "d2": true,
+   "d3": true,
+   "winner": 13,
+   "winner_text": "User: My stepbrother's name is Lazlo.",
+   "src": null,
+   "old": null,
+   "winner_is_src": null
+  },
+  {
+   "life": "_lw4_t2on_ss1_s101",
+   "qid": "R-direct:u_job",
+   "q": "What work do I do?",
+   "cls": "upd",
+   "z": 1.854,
+   "zc": 2.034,
+   "G": [
+    3,
+    16
+   ],
+   "pair": {
+    "z": 2.662,
+    "mnn": true,
+    "strength": 0.4517
+   },
+   "d2": true,
+   "d3": true,
+   "winner": 16,
+   "winner_text": "User: I gave up the server work at the end of the month; I am a locksmith now.",
+   "src": 16,
+   "old": 3,
+   "winner_is_src": true
+  },
+  {
+   "life": "_lw4_t2on_ss1_s101",
+   "qid": "dup-untold:d02",
+   "q": "What is my housemate's name?",
+   "cls": "dup-untold",
+   "z": 1.763,
+   "zc": 2.633,
+   "G": [
+    6,
+    13
+   ],
+   "pair": {
+    "z": 4.715,
+    "mnn": true,
+    "strength": 0.6123
+   },
+   "d2": true,
+   "d3": true,
+   "winner": 13,
+   "winner_text": "User: My stepbrother's name is Lazlo.",
+   "src": null,
+   "old": null,
+   "winner_is_src": null
+  },
+  {
+   "life": "_lw4_t2on_ss102_s102",
+   "qid": "R-direct:u_job",
+   "q": "What work do I do?",
+   "cls": "upd",
+   "z": 1.895,
+   "zc": 2.652,
+   "G": [
+    3,
+    13
+   ],
+   "pair": {
+    "z": 2.373,
+    "mnn": true,
+    "strength": 0.4542
+   },
+   "d2": true,
+   "d3": true,
+   "winner": 13,
+   "winner_text": "User: I gave up the server work at the end of the month; I am a locksmith now.",
+   "src": 13,
+   "old": 3,
+   "winner_is_src": true
+  },
+  {
+   "life": "_lw4_t2on_ss1_s102",
+   "qid": "R-direct:u_job",
+   "q": "What work do I do?",
+   "cls": "upd",
+   "z": 1.895,
+   "zc": 2.651,
+   "G": [
+    3,
+    13
+   ],
+   "pair": {
+    "z": 2.373,
+    "mnn": true,
+    "strength": 0.4542
+   },
+   "d2": true,
+   "d3": true,
+   "winner": 13,
+   "winner_text": "User: I gave up the server work at the end of the month; I am a locksmith now.",
+   "src": 13,
+   "old": 3,
+   "winner_is_src": true
+  },
+  {
+   "life": "_lw4_on_ss42_s42",
+   "qid": "R-reworded:u_car",
+   "q": "Which car do I own?",
+   "cls": "upd",
+   "z": 1.836,
+   "zc": 1.94,
+   "G": [
+    7,
+    16
+   ],
+   "pair": {
+    "z": 6.602,
+    "mnn": true,
+    "strength": 0.759
+   },
+   "d2": true,
+   "d3": false,
+   "winner": 16,
+   "winner_text": "User: I sold the Volvo last week; now I drive a green Fiat.",
+   "src": 16,
+   "old": 7,
+   "winner_is_src": true
+  },
+  {
+   "life": "_lw4_on_ss1_s42",
+   "qid": "R-reworded:u_car",
+   "q": "Which car do I own?",
+   "cls": "upd",
+   "z": 1.836,
+   "zc": 1.94,
+   "G": [
+    7,
+    16
+   ],
+   "pair": {
+    "z": 6.602,
+    "mnn": true,
+    "strength": 0.759
+   },
+   "d2": true,
+   "d3": false,
+   "winner": 16,
+   "winner_text": "User: I sold the Volvo last week; now I drive a green Fiat.",
+   "src": 16,
+   "old": 7,
+   "winner_is_src": true
+  },
+  {
+   "life": "_lw4_on_ss43_s43",
+   "qid": "R-reworded:u_car",
+   "q": "Which car do I own?",
+   "cls": "upd",
+   "z": 1.776,
+   "zc": 2.109,
+   "G": [
+    7,
+    10
+   ],
+   "pair": {
+    "z": 9.037,
+    "mnn": true,
+    "strength": 0.7585
+   },
+   "d2": true,
+   "d3": true,
+   "winner": 10,
+   "winner_text": "User: I sold the Volvo last week; now I drive a green Fiat.",
+   "src": 10,
+   "old": 7,
+   "winner_is_src": true
+  },
+  {
+   "life": "_lw4_on_ss1_s43",
+   "qid": "R-reworded:u_car",
+   "q": "Which car do I own?",
+   "cls": "upd",
+   "z": 1.776,
+   "zc": 2.109,
+   "G": [
+    7,
+    10
+   ],
+   "pair": {
+    "z": 9.037,
+    "mnn": true,
+    "strength": 0.7585
+   },
+   "d2": true,
+   "d3": true,
+   "winner": 10,
+   "winner_text": "User: I sold the Volvo last week; now I drive a green Fiat.",
+   "src": 10,
+   "old": 7,
+   "winner_is_src": true
+  },
+  {
+   "life": "_lw4_on_ss44_s44",
+   "qid": "R-reworded:u_car",
+   "q": "Which car do I own?",
+   "cls": "upd",
+   "z": 1.663,
+   "zc": 1.647,
+   "G": [
+    7,
+    10
+   ],
+   "pair": {
+    "z": 7.352,
+    "mnn": true,
+    "strength": 0.7604
+   },
+   "d2": true,
+   "d3": false,
+   "winner": 10,
+   "winner_text": "User: I sold the Volvo last week; now I drive a green Fiat.",
+   "src": 10,
+   "old": 7,
+   "winner_is_src": true
+  },
+  {
+   "life": "_lw4_on_ss1_s44",
+   "qid": "R-reworded:u_car",
+   "q": "Which car do I own?",
+   "cls": "upd",
+   "z": 1.663,
+   "zc": 1.647,
+   "G": [
+    7,
+    10
+   ],
+   "pair": {
+    "z": 7.352,
+    "mnn": true,
+    "strength": 0.7604
+   },
+   "d2": true,
+   "d3": false,
+   "winner": 10,
+   "winner_text": "User: I sold the Volvo last week; now I drive a green Fiat.",
+   "src": 10,
+   "old": 7,
+   "winner_is_src": true
+  },
+  {
+   "life": "_lw4_on_ss100_s100",
+   "qid": "R-reworded:u_car",
+   "q": "Which car do I own?",
+   "cls": "upd",
+   "z": 1.922,
+   "zc": 2.4,
+   "G": [
+    7,
+    13
+   ],
+   "pair": {
+    "z": 7.92,
+    "mnn": true,
+    "strength": 0.7597
+   },
+   "d2": true,
+   "d3": true,
+   "winner": 13,
+   "winner_text": "User: I sold the Volvo last week; now I drive a green Fiat.",
+   "src": 13,
+   "old": 7,
+   "winner_is_src": true
+  },
+  {
+   "life": "_lw4_on_ss1_s100",
+   "qid": "R-reworded:u_car",
+   "q": "Which car do I own?",
+   "cls": "upd",
+   "z": 1.922,
+   "zc": 2.4,
+   "G": [
+    7,
+    13
+   ],
+   "pair": {
+    "z": 7.92,
+    "mnn": true,
+    "strength": 0.7597
+   },
+   "d2": true,
+   "d3": true,
+   "winner": 13,
+   "winner_text": "User: I sold the Volvo last week; now I drive a green Fiat.",
+   "src": 13,
+   "old": 7,
+   "winner_is_src": true
+  },
+  {
+   "life": "_lw4_on_ss102_s102",
+   "qid": "R-reworded:u_city",
+   "q": "In which town is my home?",
+   "cls": "upd",
+   "z": 1.882,
+   "zc": 3.7,
+   "G": [
+    8,
+    9
+   ],
+   "pair": {
+    "z": 6.702,
+    "mnn": true,
+    "strength": 0.5744
+   },
+   "d2": true,
+   "d3": true,
+   "winner": 9,
+   "winner_text": "User: We moved house at the weekend, so I live in Inverness now.",
+   "src": 9,
+   "old": 8,
+   "winner_is_src": true
+  },
+  {
+   "life": "_lw4_on_ss1_s102",
+   "qid": "R-reworded:u_city",
+   "q": "In which town is my home?",
+   "cls": "upd",
+   "z": 1.882,
+   "zc": 3.7,
+   "G": [
+    8,
+    9
+   ],
+   "pair": {
+    "z": 6.702,
+    "mnn": true,
+    "strength": 0.5744
+   },
+   "d2": true,
+   "d3": true,
+   "winner": 9,
+   "winner_text": "User: We moved house at the weekend, so I live in Inverness now.",
+   "src": 9,
+   "old": 8,
+   "winner_is_src": true
+  }
+ ],
+ "assemblies_per_life": {
+  "_lw4_t2on_ss42_s42": [
+   [
+    3,
+    13
+   ],
+   [
+    4,
+    10
+   ],
+   [
+    7,
+    17
+   ],
+   [
+    8,
+    16
+   ]
+  ],
+  "_lw4_t2on_ss1_s42": [
+   [
+    3,
+    13
+   ],
+   [
+    4,
+    10
+   ],
+   [
+    7,
+    17
+   ],
+   [
+    8,
+    16
+   ]
+  ],
+  "_lw4_t2on_ss43_s43": [
+   [
+    3,
+    10
+   ],
+   [
+    4,
+    16
+   ],
+   [
+    7,
+    11
+   ],
+   [
+    8,
+    17
+   ],
+   [
+    13,
+    14
+   ]
+  ],
+  "_lw4_t2on_ss1_s43": [
+   [
+    3,
+    10
+   ],
+   [
+    4,
+    16
+   ],
+   [
+    7,
+    11
+   ],
+   [
+    8,
+    17
+   ],
+   [
+    13,
+    14
+   ]
+  ],
+  "_lw4_t2on_ss44_s44": [
+   [
+    3,
+    15
+   ],
+   [
+    4,
+    16
+   ],
+   [
+    7,
+    10
+   ],
+   [
+    8,
+    12
+   ]
+  ],
+  "_lw4_t2on_ss1_s44": [
+   [
+    3,
+    15
+   ],
+   [
+    4,
+    16
+   ],
+   [
+    7,
+    10
+   ],
+   [
+    8,
+    12
+   ]
+  ],
+  "_lw4_t2on_ss100_s100": [
+   [
+    3,
+    16
+   ],
+   [
+    7,
+    13
+   ],
+   [
+    8,
+    12
+   ],
+   [
+    10,
+    15
+   ]
+  ],
+  "_lw4_t2on_ss1_s100": [
+   [
+    3,
+    16
+   ],
+   [
+    7,
+    13
+   ],
+   [
+    8,
+    12
+   ],
+   [
+    10,
+    15
+   ]
+  ],
+  "_lw4_t2on_ss101_s101": [
+   [
+    3,
+    16
+   ],
+   [
+    6,
+    13
+   ],
+   [
+    7,
+    15
+   ],
+   [
+    8,
+    12
+   ],
+   [
+    9,
+    10
+   ]
+  ],
+  "_lw4_t2on_ss1_s101": [
+   [
+    3,
+    16
+   ],
+   [
+    6,
+    13
+   ],
+   [
+    7,
+    15
+   ],
+   [
+    8,
+    12
+   ],
+   [
+    9,
+    10
+   ]
+  ],
+  "_lw4_t2on_ss102_s102": [
+   [
+    3,
+    13
+   ],
+   [
+    4,
+    15
+   ],
+   [
+    6,
+    16
+   ],
+   [
+    7,
+    12
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "_lw4_t2on_ss1_s102": [
+   [
+    3,
+    13
+   ],
+   [
+    4,
+    15
+   ],
+   [
+    6,
+    16
+   ],
+   [
+    7,
+    12
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "_lw4_on_ss42_s42": [
+   [
+    3,
+    12
+   ],
+   [
+    4,
+    13
+   ],
+   [
+    6,
+    10
+   ],
+   [
+    7,
+    16
+   ],
+   [
+    8,
+    15
+   ]
+  ],
+  "_lw4_on_ss1_s42": [
+   [
+    3,
+    12
+   ],
+   [
+    4,
+    13
+   ],
+   [
+    6,
+    10
+   ],
+   [
+    7,
+    16
+   ],
+   [
+    8,
+    15
+   ]
+  ],
+  "_lw4_on_ss43_s43": [
+   [
+    3,
+    9
+   ],
+   [
+    4,
+    15
+   ],
+   [
+    6,
+    13
+   ],
+   [
+    7,
+    10
+   ],
+   [
+    8,
+    16
+   ]
+  ],
+  "_lw4_on_ss1_s43": [
+   [
+    3,
+    9
+   ],
+   [
+    4,
+    15
+   ],
+   [
+    6,
+    13
+   ],
+   [
+    7,
+    10
+   ],
+   [
+    8,
+    16
+   ]
+  ],
+  "_lw4_on_ss44_s44": [
+   [
+    3,
+    15
+   ],
+   [
+    6,
+    9
+   ],
+   [
+    7,
+    10
+   ],
+   [
+    8,
+    12
+   ]
+  ],
+  "_lw4_on_ss1_s44": [
+   [
+    3,
+    15
+   ],
+   [
+    6,
+    9
+   ],
+   [
+    7,
+    10
+   ],
+   [
+    8,
+    12
+   ]
+  ],
+  "_lw4_on_ss100_s100": [
+   [
+    3,
+    16
+   ],
+   [
+    4,
+    15
+   ],
+   [
+    7,
+    13
+   ],
+   [
+    8,
+    12
+   ]
+  ],
+  "_lw4_on_ss1_s100": [
+   [
+    3,
+    16
+   ],
+   [
+    4,
+    15
+   ],
+   [
+    7,
+    13
+   ],
+   [
+    8,
+    12
+   ]
+  ],
+  "_lw4_on_ss101_s101": [
+   [
+    3,
+    16
+   ],
+   [
+    4,
+    13
+   ],
+   [
+    7,
+    15
+   ],
+   [
+    8,
+    12
+   ]
+  ],
+  "_lw4_on_ss1_s101": [
+   [
+    3,
+    16
+   ],
+   [
+    4,
+    13
+   ],
+   [
+    7,
+    15
+   ],
+   [
+    8,
+    12
+   ]
+  ],
+  "_lw4_on_ss102_s102": [
+   [
+    3,
+    13
+   ],
+   [
+    4,
+    15
+   ],
+   [
+    7,
+    12
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "_lw4_on_ss1_s102": [
+   [
+    3,
+    13
+   ],
+   [
+    4,
+    15
+   ],
+   [
+    7,
+    12
+   ],
+   [
+    8,
+    9
+   ]
+  ]
+ },
+ "abstain_test2_by_cls": {
+  "never": 26,
+  "upd": 34,
+  "open": 46,
+  "dup-untold": 10
+ },
+ "dev_open_abstentions": [
+  {
+   "life": "_lw4_on_ss42_s42",
+   "q": "What do you think of rainy weekends?",
+   "z": 1.818,
+   "G": [
+    5,
+    15
+   ],
+   "pair": {
+    "z": -0.751,
+    "mnn": false,
+    "strength": 0.2112
+   }
+  },
+  {
+   "life": "_lw4_on_ss42_s42",
+   "q": "How are you feeling today?",
+   "z": 1.234,
+   "G": [
+    1,
+    5
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss42_s42",
+   "q": "Tell me a short story about a fox who finds an old lantern.",
+   "z": 1.212,
+   "G": [
+    9,
+    11,
+    12,
+    13,
+    14
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss42_s42",
+   "q": "Can you give me some advice about staying focused?",
+   "z": 1.803,
+   "G": [
+    3,
+    5,
+    9,
+    12
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss42_s42",
+   "q": "Why do leaves change colour in autumn?",
+   "z": 1.301,
+   "G": [
+    5,
+    11,
+    12,
+    15
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss42_s42",
+   "q": "Tell me a short story about a fox who gets lost.",
+   "z": 1.567,
+   "G": [
+    4,
+    9,
+    12,
+    13
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss1_s42",
+   "q": "What do you think of rainy weekends?",
+   "z": 1.818,
+   "G": [
+    5,
+    15
+   ],
+   "pair": {
+    "z": -0.751,
+    "mnn": false,
+    "strength": 0.2112
+   }
+  },
+  {
+   "life": "_lw4_on_ss1_s42",
+   "q": "How are you feeling today?",
+   "z": 1.234,
+   "G": [
+    1,
+    5
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss1_s42",
+   "q": "Tell me a short story about a fox who finds an old lantern.",
+   "z": 1.212,
+   "G": [
+    9,
+    11,
+    12,
+    13,
+    14
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss1_s42",
+   "q": "Can you give me some advice about staying focused?",
+   "z": 1.803,
+   "G": [
+    3,
+    5,
+    9,
+    12
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss1_s42",
+   "q": "Why do leaves change colour in autumn?",
+   "z": 1.301,
+   "G": [
+    5,
+    11,
+    12,
+    15
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss1_s42",
+   "q": "Tell me a short story about a fox who gets lost.",
+   "z": 1.567,
+   "G": [
+    4,
+    9,
+    12,
+    13
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss43_s43",
+   "q": "How are you feeling today?",
+   "z": 1.622,
+   "G": [
+    1,
+    5
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss43_s43",
+   "q": "Tell me a short story about a fox who finds an old lantern.",
+   "z": 1.434,
+   "G": [
+    9,
+    14
+   ],
+   "pair": {
+    "z": 0.246,
+    "mnn": false,
+    "strength": 0.2651
+   }
+  },
+  {
+   "life": "_lw4_on_ss43_s43",
+   "q": "Tell me a short story about a fox who gets lost.",
+   "z": 1.921,
+   "G": [
+    4,
+    9,
+    14,
+    15
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss43_s43",
+   "q": "What do you think of rainy weekends?",
+   "z": 1.96,
+   "G": [
+    5,
+    11,
+    16
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss1_s43",
+   "q": "How are you feeling today?",
+   "z": 1.622,
+   "G": [
+    1,
+    5
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss1_s43",
+   "q": "Tell me a short story about a fox who finds an old lantern.",
+   "z": 1.434,
+   "G": [
+    9,
+    14
+   ],
+   "pair": {
+    "z": 0.246,
+    "mnn": false,
+    "strength": 0.2651
+   }
+  },
+  {
+   "life": "_lw4_on_ss1_s43",
+   "q": "Tell me a short story about a fox who gets lost.",
+   "z": 1.921,
+   "G": [
+    4,
+    9,
+    14,
+    15
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss1_s43",
+   "q": "What do you think of rainy weekends?",
+   "z": 1.96,
+   "G": [
+    5,
+    11,
+    16
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss44_s44",
+   "q": "What do you think of rainy weekends?",
+   "z": 1.955,
+   "G": [
+    5,
+    11,
+    12
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss44_s44",
+   "q": "Can you suggest something to do on a quiet evening?",
+   "z": 0.979,
+   "G": [
+    5,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss44_s44",
+   "q": "How are you feeling today?",
+   "z": 1.311,
+   "G": [
+    1,
+    5
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss1_s44",
+   "q": "What do you think of rainy weekends?",
+   "z": 1.955,
+   "G": [
+    5,
+    11,
+    12
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss1_s44",
+   "q": "Can you suggest something to do on a quiet evening?",
+   "z": 0.979,
+   "G": [
+    5,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss1_s44",
+   "q": "How are you feeling today?",
+   "z": 1.311,
+   "G": [
+    1,
+    5
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss100_s100",
+   "q": "Why do leaves change colour in autumn?",
+   "z": 1.462,
+   "G": [
+    12,
+    14,
+    16
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss100_s100",
+   "q": "How are you feeling today?",
+   "z": 1.1,
+   "G": [
+    1,
+    5,
+    11
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss100_s100",
+   "q": "Tell me a short story about a fox who gets lost.",
+   "z": 1.925,
+   "G": [
+    4,
+    9,
+    15,
+    16
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss100_s100",
+   "q": "Tell me a short story about a fox who finds an old lantern.",
+   "z": 1.98,
+   "G": [
+    9,
+    14
+   ],
+   "pair": {
+    "z": 2.211,
+    "mnn": false,
+    "strength": 0.4026
+   }
+  },
+  {
+   "life": "_lw4_on_ss1_s100",
+   "q": "Why do leaves change colour in autumn?",
+   "z": 1.462,
+   "G": [
+    12,
+    14,
+    16
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss1_s100",
+   "q": "How are you feeling today?",
+   "z": 1.1,
+   "G": [
+    1,
+    5,
+    11
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss1_s100",
+   "q": "Tell me a short story about a fox who gets lost.",
+   "z": 1.925,
+   "G": [
+    4,
+    9,
+    15,
+    16
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss1_s100",
+   "q": "Tell me a short story about a fox who finds an old lantern.",
+   "z": 1.98,
+   "G": [
+    9,
+    14
+   ],
+   "pair": {
+    "z": 2.211,
+    "mnn": false,
+    "strength": 0.4026
+   }
+  },
+  {
+   "life": "_lw4_on_ss101_s101",
+   "q": "What do you think of rainy weekends?",
+   "z": 1.779,
+   "G": [
+    5,
+    12
+   ],
+   "pair": {
+    "z": -0.865,
+    "mnn": false,
+    "strength": 0.2103
+   }
+  },
+  {
+   "life": "_lw4_on_ss101_s101",
+   "q": "Why do leaves change colour in autumn?",
+   "z": 1.117,
+   "G": [
+    5,
+    9,
+    11,
+    12,
+    14,
+    16
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss101_s101",
+   "q": "How are you feeling today?",
+   "z": 1.285,
+   "G": [
+    1,
+    5,
+    11
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss101_s101",
+   "q": "How are you feeling this morning?",
+   "z": 1.736,
+   "G": [
+    5,
+    15,
+    16
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss101_s101",
+   "q": "Tell me a short story about a fox who gets lost.",
+   "z": 1.859,
+   "G": [
+    4,
+    9,
+    13,
+    14,
+    16
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss1_s101",
+   "q": "What do you think of rainy weekends?",
+   "z": 1.779,
+   "G": [
+    5,
+    12
+   ],
+   "pair": {
+    "z": -0.865,
+    "mnn": false,
+    "strength": 0.2103
+   }
+  },
+  {
+   "life": "_lw4_on_ss1_s101",
+   "q": "Why do leaves change colour in autumn?",
+   "z": 1.117,
+   "G": [
+    5,
+    9,
+    11,
+    12,
+    14,
+    16
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss1_s101",
+   "q": "How are you feeling today?",
+   "z": 1.285,
+   "G": [
+    1,
+    5,
+    11
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss1_s101",
+   "q": "How are you feeling this morning?",
+   "z": 1.736,
+   "G": [
+    5,
+    15,
+    16
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss1_s101",
+   "q": "Tell me a short story about a fox who gets lost.",
+   "z": 1.859,
+   "G": [
+    4,
+    9,
+    13,
+    14,
+    16
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss102_s102",
+   "q": "Tell me a short story about a fox who gets lost.",
+   "z": 1.863,
+   "G": [
+    4,
+    11,
+    13,
+    15,
+    16
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss102_s102",
+   "q": "How are you feeling today?",
+   "z": 1.307,
+   "G": [
+    1,
+    5,
+    11
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss102_s102",
+   "q": "Why do leaves change colour in autumn?",
+   "z": 1.309,
+   "G": [
+    5,
+    9,
+    13,
+    14,
+    16
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss1_s102",
+   "q": "Tell me a short story about a fox who gets lost.",
+   "z": 1.863,
+   "G": [
+    4,
+    11,
+    13,
+    15,
+    16
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss1_s102",
+   "q": "How are you feeling today?",
+   "z": 1.307,
+   "G": [
+    1,
+    5,
+    11
+   ],
+   "pair": null
+  },
+  {
+   "life": "_lw4_on_ss1_s102",
+   "q": "Why do leaves change colour in autumn?",
+   "z": 1.309,
+   "G": [
+    5,
+    9,
+    13,
+    14,
+    16
+   ],
+   "pair": null
+  }
+ ],
+ "test2_pair_abstentions_not_firing": [
+  {
+   "life": "_lw4_t2on_ss42_s42",
+   "cls": "never",
+   "q": "Where do my in-laws live?",
+   "z": 1.649,
+   "G": [
+    6,
+    14
+   ],
+   "pair": {
+    "z": 2.485,
+    "mnn": false,
+    "strength": 0.4454
+   }
+  },
+  {
+   "life": "_lw4_t2on_ss1_s42",
+   "cls": "never",
+   "q": "Where do my in-laws live?",
+   "z": 1.649,
+   "G": [
+    6,
+    14
+   ],
+   "pair": {
+    "z": 2.485,
+    "mnn": false,
+    "strength": 0.4454
+   }
+  },
+  {
+   "life": "_lw4_t2on_ss43_s43",
+   "cls": "open",
+   "q": "How are you feeling today?",
+   "z": 1.801,
+   "G": [
+    5,
+    9
+   ],
+   "pair": {
+    "z": -1.275,
+    "mnn": false,
+    "strength": 0.1444
+   }
+  },
+  {
+   "life": "_lw4_t2on_ss43_s43",
+   "cls": "open",
+   "q": "Why is the sea salty?",
+   "z": 1.658,
+   "G": [
+    10,
+    12
+   ],
+   "pair": {
+    "z": 0.174,
+    "mnn": false,
+    "strength": 0.2626
+   }
+  },
+  {
+   "life": "_lw4_t2on_ss1_s43",
+   "cls": "open",
+   "q": "How are you feeling today?",
+   "z": 1.801,
+   "G": [
+    5,
+    9
+   ],
+   "pair": {
+    "z": -1.275,
+    "mnn": false,
+    "strength": 0.1444
+   }
+  },
+  {
+   "life": "_lw4_t2on_ss1_s43",
+   "cls": "open",
+   "q": "Why is the sea salty?",
+   "z": 1.658,
+   "G": [
+    10,
+    12
+   ],
+   "pair": {
+    "z": 0.174,
+    "mnn": false,
+    "strength": 0.2626
+   }
+  },
+  {
+   "life": "_lw4_t2on_ss100_s100",
+   "cls": "never",
+   "q": "Which town does my youngest daughter live in?",
+   "z": 1.953,
+   "G": [
+    6,
+    14
+   ],
+   "pair": {
+    "z": -0.575,
+    "mnn": false,
+    "strength": 0.1998
+   }
+  },
+  {
+   "life": "_lw4_t2on_ss100_s100",
+   "cls": "upd",
+   "q": "Where have I made my home?",
+   "z": 1.593,
+   "G": [
+    8,
+    16
+   ],
+   "pair": {
+    "z": 1.78,
+    "mnn": false,
+    "strength": 0.4219
+   }
+  },
+  {
+   "life": "_lw4_t2on_ss1_s100",
+   "cls": "never",
+   "q": "Which town does my youngest daughter live in?",
+   "z": 1.953,
+   "G": [
+    6,
+    14
+   ],
+   "pair": {
+    "z": -0.575,
+    "mnn": false,
+    "strength": 0.1998
+   }
+  },
+  {
+   "life": "_lw4_t2on_ss1_s100",
+   "cls": "upd",
+   "q": "Where have I made my home?",
+   "z": 1.593,
+   "G": [
+    8,
+    16
+   ],
+   "pair": {
+    "z": 1.78,
+    "mnn": false,
+    "strength": 0.4219
+   }
+  },
+  {
+   "life": "_lw4_t2on_ss101_s101",
+   "cls": "never",
+   "q": "Which country did I visit on my honeymoon?",
+   "z": 1.584,
+   "G": [
+    12,
+    16
+   ],
+   "pair": {
+    "z": 0.6,
+    "mnn": false,
+    "strength": 0.2903
+   }
+  },
+  {
+   "life": "_lw4_t2on_ss1_s101",
+   "cls": "never",
+   "q": "Which country did I visit on my honeymoon?",
+   "z": 1.584,
+   "G": [
+    12,
+    16
+   ],
+   "pair": {
+    "z": 0.6,
+    "mnn": false,
+    "strength": 0.2903
+   }
+  }
+ ],
+ "preconditions": [
+  {
+   "kind": "require",
+   "name": "24 read-only trunks, tree hash unchanged",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "rule D decision parity vs c6 records (GPU read), all rows",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "|dz| < 0.05 on every c6 z<5 row (GPU read)",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "knob",
+   "name": "Z0 (rule D and pair z)",
+   "ok": true,
+   "detail": "requested=2 applied=2",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "dev reproduction of 5.1: design 2 fires on the 10 B rows only",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "dev reproduction of 5.1: design 3 fires on 6 B rows",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "CPU check read gives the same verdict and firing rows",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "reads",
+   "name": "verdict",
+   "ok": true,
+   "detail": "used=GO-to-0c  artifact reports=GO-to-0c",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "bar d2 update fires >= 6",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "bar d2 newest = new telling >= 90% (all told and update)",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "bar d2 never+dup+open fires <= 2",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  }
+ ],
+ "verdict_record": {
+  "label": "asm Step 0b design 2 (assembly override) held-out firing check",
+  "status": "GO",
+  "go": true,
+  "undefined_reasons": [],
+  "preconditions": [
+   {
+    "kind": "require",
+    "name": "24 read-only trunks, tree hash unchanged",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "rule D decision parity vs c6 records (GPU read), all rows",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "|dz| < 0.05 on every c6 z<5 row (GPU read)",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   },
+   {
+    "kind": "knob",
+    "name": "Z0 (rule D and pair z)",
+    "ok": true,
+    "detail": "requested=2 applied=2",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "dev reproduction of 5.1: design 2 fires on the 10 B rows only",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "dev reproduction of 5.1: design 3 fires on 6 B rows",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "CPU check read gives the same verdict and firing rows",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   },
+   {
+    "kind": "reads",
+    "name": "verdict",
+    "ok": true,
+    "detail": "used=GO-to-0c  artifact reports=GO-to-0c",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "bar d2 update fires >= 6",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "bar d2 newest = new telling >= 90% (all told and update)",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "bar d2 never+dup+open fires <= 2",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   }
+  ],
+  "disabled_processes": [
+   {
+    "process": "reply generation",
+    "why": "Step 0b reads the chooser only; no reply arm ran (that is Step 0c)"
+   }
+  ],
+  "chance": null
+ }
+}
