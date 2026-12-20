@@ -180,6 +180,30 @@ def unpack(d: dict) -> tuple:
     return tab, asm, {int(i): int(j) for i, j in d["nn"]}
 
 
+def store_table(chooser, eps, base, z0: float = Z0) -> tuple:
+    """The pair table of a non-empty store as it stands, from the brain's own reads (chooser._read: adapters off, the
+    birth base, cached) and statistics (mu_H). No RNG, no state change beyond the chooser's row cache.
+    -> (texts, perm, created, (tab, asm, nn)). Shared by night_build (end of night) and Brain(sleep_assembly_replay)
+    (start of night)."""
+    texts, perm, created = _store(eps)
+    ep_rows = [chooser._read(base, t) for t in texts]
+    mu = chooser.stats.mu(ep_rows[0].shape[1])
+    return texts, perm, created, pair_table(trace_matrix(ep_rows, mu), perm, z0)
+
+
+def newer_members(tab: dict, asm: set, created: list) -> list:
+    """Brain(sleep_assembly_replay): for each assembly (mutual-NN lived pair, z >= Z0) its NEWER member by created time
+    (ties: the higher store index, the later write) and its older partner. Mutual NN makes the assemblies disjoint, so an
+    episode is boosted at most once. -> [(newer, older, pair z)] in store order of the newer member."""
+    out = []
+    for k in asm:
+        v = tab[k]
+        a, b = v["a"], v["b"]
+        new, old = (a, b) if (created[a], a) > (created[b], b) else (b, a)
+        out.append((new, old, float(v["z"])))
+    return sorted(out)
+
+
 class AssemblyTie:
     """One design ('asm' = d2 + newest, 'asm3' = d3 + newest, 'asm_old' = d2 + older) over an HwqChooser's choice.
     consider() is called after the chooser's own choice; it reads only the chooser's cached rows and statistics (adapters
@@ -227,10 +251,7 @@ class AssemblyTie:
         if not eps:
             chooser.stats.assembly = None
             return {"night": night, "n_episodes": 0, "pairs": 0, "assemblies": 0}
-        texts, perm, _ = _store(eps)
-        ep_rows = [chooser._read(base, t) for t in texts]
-        mu = chooser.stats.mu(ep_rows[0].shape[1])
-        t = pair_table(trace_matrix(ep_rows, mu), perm, self.z0)
+        texts, perm, _, t = store_table(chooser, eps, base, self.z0)
         d = pack(t, store_key(texts, perm), self.z0, len(eps), night, time.perf_counter() - t0)
         chooser.stats.assembly = d
         return {"night": night, "n_episodes": len(eps), "pairs": len(t[0]), "assemblies": len(t[1]),

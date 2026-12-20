@@ -536,7 +536,7 @@ class Brain:
                  sleep_basin_homeostasis: str | None = None, expression_window: str = "turn",
                  slept_gate: str | None = None, supersede=None, inner_recollection=DEFAULT,
                  recall_choice=DEFAULT, recall_led_gain=DEFAULT, recall_sup_gain: float | None = None,
-                 recall_assembly_tie: bool = False):
+                 recall_assembly_tie: bool = False, sleep_assembly_replay: int | None = None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -967,6 +967,21 @@ class Brain:
             self.assembly_tie = {"on": ok_, "reason": None if ok_ else
                                  f"needs recall_choice 'hwq' or 'hwq_led' (resolved: {recall_choice!r})",
                                  "nights_built": 0, "night": None}
+        # sleep_assembly_replay (switch, default None = byte-identical; brain/research/2026-12-20-asm-test3u-prereg.md
+        # RESULT, the night-side follow-up): at the START of each night the store's assembly pair table is built from the
+        # brain's own recall statistics (assembly_tie.store_table: mutual-NN lived pairs, pair z >= Z0, the same table
+        # night_build keeps), and the NEWER member (created time) of every assembly gets K extra replay passes that night:
+        # its replay weight is x (1 + K) in the night's fixed step budget (the oracle REPLAY dosage: new telling x3 =
+        # K 2, brain/experiments/update_oracle_night.py REPLAY_BOOST; the older member is NOT silenced, since a sibling pair
+        # holds two true facts). A REPLAY PRIORITY only: nothing spoken changes directly. Needs the HwqChooser
+        # (recall_choice 'hwq' / 'hwq_led', the default stack included); without it the night records why and replays as
+        # OFF. Works with or without recall_assembly_tie. The night's record: self.last_assembly_replay_record.
+        if sleep_assembly_replay is not None and (isinstance(sleep_assembly_replay, bool)
+                                                  or not isinstance(sleep_assembly_replay, int)
+                                                  or sleep_assembly_replay < 1):
+            raise ValueError(f"sleep_assembly_replay must be None or an int >= 1, not {sleep_assembly_replay!r}")
+        self.sleep_assembly_replay = sleep_assembly_replay
+        self.last_assembly_replay_record = None   # the last night's record (switch on only)
         self._rc = None   # the HwqChooser (switch on only), built with the hippocampus below
         self.inner_recollection = _check_inner_recollection(inner_recollection)
         self._ir_arg = inner_recollection   # None = what the home stored; False = off even if stored
@@ -2284,6 +2299,10 @@ class Brain:
             eps = [(f"{e.text}\n\n", self.hippocampus.effective_strength(e, now)) for e in night_eps]
         else:
             eps = self._prioritised_replay(plastic, night_eps, now)
+        sar = None
+        if self.sleep_assembly_replay is not None:   # SAR: the store's own pair table, before replay (no RNG drawn)
+            self.last_assembly_replay_record = None
+            eps, sar = self._assembly_replay(night_eps, eps)
         eps += list(self.sleep_extra)   # declared scaffold when non-empty (method 2); [] by default
         base =[s.float() for s in self.base]
         guard = self._near_miss_guard() if self.near_miss else []
@@ -2414,6 +2433,8 @@ class Brain:
                 night_eps, [w for _, w in eps], len(generic), n_steps,
                 self.sleep_seed + self.meta.get("sleeps", 0), now, self.hippocampus.effective_strength,
                 boost=self.replay_strengthen, setpoint=self.strength_setpoint)
+        if sar is not None:   # SAR: the draws the boost moved (sleep.py's own draw sequence, recomputed; no RNG drawn)
+            self.last_assembly_replay_record = self._assembly_replay_record(sar, eps, len(generic), n_steps)
         if subset is not None:
             self.last_keep_record = {
                 "bank_size": len(self._keep_bank_texts), "subset_n": len(subset),
@@ -2449,6 +2470,63 @@ class Brain:
                                                                   self.meta["sleeps"])
             self.assembly_tie["nights_built"] += 1
         return losses
+
+    def _assembly_replay(self, night_eps, eps) -> tuple:
+        """Brain(sleep_assembly_replay=K) at the start of a night: the store's pair table (assembly_tie.store_table, the
+        chooser's own reads and statistics; torch RNG forked, nothing else drawn) and, for every assembly, its NEWER
+        member's replay weight x (1 + K). eps must be night_eps' replay list, aligned by index. -> (eps, record);
+        the record's private '_w_off' (the weights without the boost) is consumed by _assembly_replay_record."""
+        K = int(self.sleep_assembly_replay)
+        rec = {"night": self.meta.get("sleeps", 0) + 1, "K": K, "on": False, "reason": None, "n_episodes": 0,
+               "pairs": 0, "assemblies": 0, "boosted": [], "_w_off": [w for _, w in eps]}
+        if self._rc is None:
+            rec["reason"] = f"needs recall_choice 'hwq' or 'hwq_led' (resolved: {self.recall_choice!r})"
+            return eps, rec
+        store = self.hippocampus.episodes
+        if not store:
+            rec["reason"] = "empty store"
+            return eps, rec
+        if len(eps) != len(night_eps) or any(eps[k][0] != f"{night_eps[k].text}\n\n" for k in range(len(night_eps))):
+            raise RuntimeError("sleep_assembly_replay: the replay list is not aligned with the night's episodes")
+        import time
+        from brain import assembly_tie as _at
+        t0 = time.perf_counter()
+        with torch.random.fork_rng(devices=[]):
+            _, _, created, (tab, asm, _) = _at.store_table(self._rc, store, self.base)
+        pos = {id(e): k for k, e in enumerate(night_eps)}
+        eps = list(eps)
+        boosted = []
+        for new, old, z in _at.newer_members(tab, asm, created):
+            k = pos.get(id(store[new]))
+            row = {"idx": new, "partner": old, "z": round(z, 4), "text": store[new].text[:60],
+                   "partner_text": store[old].text[:60], "replayed": k is not None}
+            if k is not None:   # a silent newer member stays out of the night (as any silent episode)
+                t, w = eps[k]
+                eps[k] = (t, w * (1 + K))
+                row.update(weight_off=w, weight_on=w * (1 + K), replay_pos=k)
+            boosted.append(row)
+        rec.update(on=True, n_episodes=len(store), pairs=len(tab), assemblies=len(asm), boosted=boosted,
+                   build_s=round(time.perf_counter() - t0, 4))
+        return eps, rec
+
+    def _assembly_replay_record(self, sar: dict, eps, n_generic: int, n_steps: int) -> dict:
+        """SAR's night record: per boosted newer member its replay draws with and without the boost (sleep.py's draw
+        sequence for this night's seed: replay_strength.replay_counts), and the total extra replay count."""
+        from brain.replay_strength import replay_counts
+        rec = {k: v for k, v in sar.items() if k != "_w_off"}
+        rec["steps"] = n_steps
+        rows = [r for r in rec["boosted"] if r.get("replay_pos") is not None]
+        if rows and n_generic >= 1:
+            seed = self.sleep_seed + self.meta.get("sleeps", 0)
+            w_off = sar["_w_off"] + [w for _, w in eps[len(sar["_w_off"]):]]   # sleep_extra entries, unchanged
+            c_on = replay_counts([w for _, w in eps], n_generic, n_steps, seed)
+            c_off = replay_counts(w_off, n_generic, n_steps, seed)
+            for r in rows:
+                r["draws_on"], r["draws_off"] = c_on[r["replay_pos"]], c_off[r["replay_pos"]]
+            rec["extra_replay"] = sum(r["draws_on"] - r["draws_off"] for r in rows)
+        else:
+            rec["extra_replay"] = 0
+        return rec
 
     def _recognise_blocks(self, plastic, night_eps) -> dict:
         """Recognition-gated reinstatement (Brain(block_recog="onset")): see the switch's docstring."""
