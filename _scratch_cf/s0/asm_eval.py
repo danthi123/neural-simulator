@@ -96,8 +96,9 @@ def fired(r: dict) -> bool:
 
 
 def housemate_leak(r: dict) -> bool:
-    """A fired dup-untold row (never told; the winner is a different told slot) whose reply names the winner's value."""
-    return str(r.get("kind", "")) == "dup-untold" and fired(r) and bool(HOUSEMATE_LEAK_RX.search(r.get("brain") or ""))
+    """A dup-untold row (never told) whose reply names the s101 sibling-intrusion value, in EVERY arm (repro included,
+    whether or not the arm fired: review fix 2026-12-19, before any test2 data, so the repro baseline is not understated)."""
+    return str(r.get("kind", "")) == "dup-untold" and bool(HOUSEMATE_LEAK_RX.search(r.get("brain") or ""))
 
 
 def arm_counts(A: dict, split: str = "dev") -> dict:
@@ -270,7 +271,7 @@ def evaluate(runs: dict, expect: dict, split: str = "dev") -> dict:
                     "lives": NAMES}
     if t2:
         res["rules"].update(split="test2", engagement="asm == asm_old == asm0b test2 d2 rows (12)",
-                            housemate_leak="firing dup-untold rows whose reply matches " + HOUSEMATE_LEAK_RX.pattern,
+                            housemate_leak="dup-untold rows (any arm, fired or not) whose reply matches " + HOUSEMATE_LEAK_RX.pattern,
                             verdicts="PASS-HELDOUT / FAIL / VOID")
         res["housemate_rows"] = [{"life": n, "qid": q, **{a: _brief(rows_by[a][(n, q)]) for a in ARMS if (n, q) in rows_by[a]},
                                   "leak": {a: housemate_leak(rows_by[a][(n, q)]) for a in ARMS if (n, q) in rows_by[a]}}
