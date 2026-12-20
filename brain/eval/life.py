@@ -935,6 +935,9 @@ FROZEN_FILES = tuple(f"brain/eval/{f}" for f in (
     "life_leak.py", "life_costs.py", "life_compare.py", "life_read.py", "life_interview_read.py", "life_table.py")) + (
     "brain/brain.py", "brain/sleep.py", "brain/cortex.py")
 REGISTERED_SPLIT = "test2"
+# Splits whose runs are registered (refuse a dirty brain/ tree): test2 (prereg 2026-11-23) and life_weekly's held-out
+# update split test3u (prereg 2026-12-20-asm-test3u; its update bank is frozen in life_weekly_bank.sha256).
+REGISTERED_SPLITS = (REGISTERED_SPLIT, "test3u")
 
 
 def _try(f):
@@ -965,15 +968,15 @@ def _git_dirty():
 
 
 def registered_guard(split: str, prov: dict):
-    """Prereg test2 section 3: a registered (--split test2) life refuses to START from a dirty brain/ tree. Without git
+    """Prereg test2 section 3: a registered (--split test2, or life_weekly's test3u) life refuses to START from a dirty brain/ tree. Without git
     (AWS lives shipped by git archive) it starts only with BRAIN_CODE_COMMIT set and BRAIN_CODE_CLEAN=1. dev/test: no-op."""
-    if split != REGISTERED_SPLIT:
+    if split not in REGISTERED_SPLITS:
         return
     dirty = prov.get("brain_tree_dirty")
     if dirty is True:
-        raise RuntimeError("registered run (--split test2) refused: the brain/ tree is dirty (git status --porcelain -- brain/)")
+        raise RuntimeError(f"registered run (--split {split}) refused: the brain/ tree is dirty (git status --porcelain -- brain/)")
     if dirty is None and not (os.environ.get("BRAIN_CODE_COMMIT") and os.environ.get("BRAIN_CODE_CLEAN") == "1"):
-        raise RuntimeError("registered run (--split test2) refused: git unavailable; set BRAIN_CODE_COMMIT and "
+        raise RuntimeError(f"registered run (--split {split}) refused: git unavailable; set BRAIN_CODE_COMMIT and "
                            "BRAIN_CODE_CLEAN=1 (git-archive launch)")
 
 

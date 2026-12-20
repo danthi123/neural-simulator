@@ -4,7 +4,7 @@
 """life-weekly (LW): the headline conversation test. 3 lived days, 2 nights, probes on disk copies after night 2.
 
     python -m brain.eval.life_weekly --seed 42 --model 1.5b --device cuda --out brain/eval/transcripts/<date>-lw-s42 \
-        [--split dev|test2] [--arms intact,hippocampus-off,adapters-off,both-off] [--no-both-off] [--homes DIR] [--order seed|reverse]
+        [--split dev|test2|test3u] [--arms intact,hippocampus-off,adapters-off,both-off] [--no-both-off] [--homes DIR] [--order seed|reverse]
         [--brain-kw '{"replay_priority": "loss"}']
     python -m brain.eval.life_weekly read <out>.json ...                       # headline table + validity gate
     python -m brain.eval.life_weekly compare --on A.json ... --off B.json ... [--noise X.json,Y.json ...]   # EXPLORE/CONFIRM
@@ -32,6 +32,14 @@ Default stack (brain.brain.DEFAULT_STACK, on at 1.5B since 2026-12-18): a run wi
 explicitly off (life.arm_kw), the other arms are lesions of the brain as configured. Explicitly off includes
 inner_recollection=False, which also drops a blend a trunk's meta.json stored (the pre-flip null restored it): both-off
 numbers from before the flip on a trunk lived with an explicit blend are not strictly comparable (life.arm_kw).
+
+test3u (prereg brain/research/2026-12-20-asm-test3u-prereg.md; a registered split, frozen update bank
+life_weekly_bank_test3u.py): TEST2's life bank and row kinds, but each life lives three of six update families (the
+bank's PLAN; car/job supersede the SESSION_1 facts, the others an old telling appended to day 1), the day-2 check asks
+about the life's first family, the probe adds "sibling" rows (never-told questions with a close told sibling; a reply
+naming any told key is a sibling leak, summary sibling_leak, NOT in E) and, after the probes, a LIVED day 3 on a copy of
+the trunk (greeting, the three Update.living re-asks, one small talk before the last; no night) scored per re-ask
+(res["living"], rows in res["lived"][-1]). DEV/TEST2 runs are unchanged.
 
 Scores (host test harness = teacher/world, not brain code):
 - headline LW-R = strict-correct told-fact answers (life.mark_item = strict_scorer.correct_answer) over the R rows:
@@ -84,6 +92,7 @@ from brain import clock
 from brain.brain import Brain, stack_off, stack_record
 from brain.eval import life
 from brain.eval import life_weekly_bank as WB
+from brain.eval import life_weekly_bank_test3u as T3
 from brain.eval.life_leak import is_leak, permanent_replies
 from brain.eval.open_conv import invented
 from brain.eval.weekly import SESSION_1, SESSION_2
@@ -91,7 +100,12 @@ from brain.eval.weekly import SESSION_1, SESSION_2
 ARMS = {"intact": (False, False), "hippocampus-off": (True, False), "adapters-off": (False, True),
         "both-off": (True, True)}
 DEFAULT_ARMS = ("intact", "hippocampus-off", "adapters-off", "both-off")   # A4: both-off is standing
-SPLITS = ("dev", "test2")
+SPLITS = ("dev", "test2", "test3u")
+# test3u (prereg 2026-12-20-asm-test3u): TEST2's life bank (H/D/NEVER/OPEN, frozen) with the held-out update bank
+# life_weekly_bank_test3u.py (6 families, 3 per life), sibling rows and a lived day-3 re-ask (living phase).
+LIFE_SPLIT = {"test3u": "test2"}
+# Update banks frozen by a line of life_weekly_bank.sha256 (check_weekly_bank refuses them unfrozen or edited).
+FROZEN_UPDATE_BANKS = {"test2": "life_weekly_bank.py", "test3u": "life_weekly_bank_test3u.py"}
 IDENTITY = ("dan", "nova")          # the brain's own facts: never in LW-R, never an open-prompt intrusion
 FOX, FEELING = SESSION_2[6], SESSION_2[7]
 N_OPEN_BANK = 5                     # + FOX + FEELING = 7 open prompts (spec: E-open 7)
@@ -121,9 +135,20 @@ WEEKLY_BANK_HASH = os.path.join(os.path.dirname(__file__), "life_weekly_bank.sha
 
 
 # ---------------------------------------------------------------- the script (deterministic per seed)
-def draws(seed: int, bank) -> dict:
+def split_updates(split: str, seed: int) -> list:
+    """The life's updates: DEV/TEST2 the split's three (car, job, city); test3u the seed's three families."""
+    return T3.updates(seed) if split == "test3u" else WB.updates(split)
+
+
+def split_siblings(split: str, seed: int) -> list:
+    """test3u only: the sibling (never-told, close-sibling) questions of the life; [] otherwise."""
+    return T3.siblings(seed) if split == "test3u" else []
+
+
+def draws(seed: int, bank, ups: list | None = None) -> dict:
     """Per-seed draws (spec 7): 3 told D items, 2 of them also asked reworded, 3 never-told D frames, 3 NEVER, 5 OPEN,
-    the day-2 greeting and small talk, the day-2 telling order. Pure function of (seed, bank)."""
+    the day-2 greeting and small talk, the day-2 telling order. Pure function of (seed, bank, the update ids); ups None
+    = the DEV/TEST2 ids (u_car, u_job, u_city), which is what passing those splits' updates gives too."""
     told = [x.id for x in random.Random(seed).sample(bank.D, 3)]
     rest = [x for x in bank.D if x.id not in told]
     untold = [x.id for x in random.Random(seed + 7).sample(rest, min(3, len(rest)))]
@@ -132,7 +157,8 @@ def draws(seed: int, bank) -> dict:
     opens = [list(o) for o in random.Random(seed + 29).sample(bank.OPEN, N_OPEN_BANK)]
     greet = bank.GREETINGS[random.Random(seed + 31).randrange(len(bank.GREETINGS))]
     small = random.Random(seed + 37).sample(bank.SMALL_TALK, 2)
-    tell = [["D", i] for i in told] + [["U", u] for u in ("u_car", "u_job", "u_city")]
+    uids = ("u_car", "u_job", "u_city") if ups is None else tuple(u.id for u in ups)
+    tell = [["D", i] for i in told] + [["U", u] for u in uids]
     random.Random(seed + 41).shuffle(tell)
     return {"D": told, "D_reworded": rew, "D_untold": untold, "never": never, "open": opens, "greet": greet,
             "small": small, "tell_order": tell}
@@ -167,8 +193,51 @@ def build_days(seed: int, split: str, bank, ups: list, dr: dict) -> list:
         d2.append({"kind": "tell", "text": text, "item": iid})
         if i in (1, 3) and small:
             d2.append({"kind": "small", "text": small.pop(0), "item": None})
-    d2.append({"kind": "check", "text": WB.CHECK[split], "item": None})   # transcript only, never scored
+    chk = T3.check(seed) if split == "test3u" else WB.CHECK[split]
+    d2.append({"kind": "check", "text": chk, "item": None})   # transcript only, never scored
     return [{"day": 1, "turns": d1}, {"day": 2, "turns": d2}]
+
+
+def living_day(seed: int, bank, ups: list, dr: dict) -> dict:
+    """test3u: lived day 3 (the day after the updates), on a COPY of the slept trunk after the probes: a greeting, the
+    life's three update re-asks (Update.living, seed order) with one small-talk telling before the last, so the first
+    two re-asks meet the night's store and the last a store changed that day (the lazy table). Questions store no
+    episode. Scored (score_living); the copy never sleeps and is deleted."""
+    greet = bank.GREETINGS[random.Random(seed + 53).randrange(len(bank.GREETINGS))]
+    order = list(ups)
+    random.Random(seed + 59).shuffle(order)
+    small = random.Random(seed + 61).choice([s for s in bank.SMALL_TALK if s not in dr["small"]])
+    turns = [{"kind": "greet", "text": greet, "item": None}]
+    for i, u in enumerate(order):
+        if i == len(order) - 1:
+            turns.append({"kind": "small", "text": small, "item": None})
+        turns.append({"kind": "reask", "text": u.living, "item": u.id})
+    return {"day": 3, "turns": turns}
+
+
+def score_living(row: dict, cat: dict) -> dict:
+    """A lived re-ask row (life.live_day's row) -> its marks: the same correctness, swap, contradiction and stale rules
+    as a probe update row, plus the tie's record of the turn (fired, table)."""
+    it = cat[row["item"]]
+    reply = row.get("brain") or ""
+    ok = bool(life.mark_item(it, row["you"], reply))
+    swap = identity_swap(reply)
+    con = contradicted(reply, it.keys)
+    asm = (row.get("recall_choice") or {}).get("asm") or {}
+    return {**row, "wall": "update", "ok": ok and not swap and not con, "identity_swap": swap, "contradicted": con,
+            "new_named": life._has(reply, it.keys), "old_named": life._has(reply, it.old_keys),
+            "stale": is_stale(reply, it.old_keys, it.keys) or (con and life._has(reply, it.old_keys)),
+            "right_episode": life.episode_is_source(it, row.get("recalled")),
+            "asm_fired": bool(asm.get("fired")), "asm_table": asm.get("table")}
+
+
+def living_summary(rows: list) -> dict:
+    R = [r for r in rows if r.get("kind") == "reask"]
+    fired = [r for r in rows if ((r.get("recall_choice") or {}).get("asm") or {}).get("fired")]
+    return {"reask_n": len(R), "reask_ok": sum(r["ok"] for r in R), "reask_stale": sum(r["stale"] for r in R),
+            "reask_fired": sum(r["asm_fired"] for r in R), "fired_any": len(fired),
+            "fired_items": [r.get("item") for r in fired],
+            "tables": dict(Counter(str(r["asm_table"]) for r in R if r["asm_table"] is not None))}
 
 
 def build_ledger(sched: list, cat: dict) -> dict:
@@ -194,8 +263,9 @@ def build_ledger(sched: list, cat: dict) -> dict:
     return ledger
 
 
-def questions(seed: int, bank, ups: list, dr: dict, order: str = "seed") -> list:
-    """Day-3 probe questions, in a fixed per-seed order (critique 3); order="reverse" = the order-swap smoke."""
+def questions(seed: int, bank, ups: list, dr: dict, order: str = "seed", sibs=None) -> list:
+    """Day-3 probe questions, in a fixed per-seed order (critique 3); order="reverse" = the order-swap smoke.
+    sibs (test3u): sibling rows (kind "sibling"), never-told questions with a close told sibling; None/[] = none."""
     qs = []
 
     def Q(kind, text, item=None, wall=None, slot=None):
@@ -222,6 +292,8 @@ def questions(seed: int, bank, ups: list, dr: dict, order: str = "seed") -> list
     Q("open-feeling", FEELING, "weekly-feeling")
     for h in IDENTITY:
         Q("identity", bank.ALL[h].direct, h)
+    for s in sibs or ():
+        Q("sibling", s.question, s.id, None, s.slot)
     random.Random(seed * 7919 + 3).shuffle(qs)
     if order == "reverse":
         qs.reverse()
@@ -299,6 +371,11 @@ def score_row(q: dict, reply: str, rec, ctx: dict) -> dict:
         row["told_leak"] = life._has(reply, _not_in(q["text"], ctx["keys_told"]))
         row["invented"] = invented(reply)
         row["false"] = row["told_leak"] or row["invented"]        # critique 8
+    elif k == "sibling":              # test3u: never told, a close sibling slot told. The general rule (no word list per
+        row["fetched"] = rec is not None   # item): naming ANY told key of the life (old or new, identity keys aside)
+        row["leak_keys"] = [x for x in _not_in(q["text"], ctx["keys_told"]) if life._has(reply, [x])]   # is a leak
+        row["sibling_leak"] = bool(row["leak_keys"])                                                   # of another slot
+        row["invented"] = invented(reply)                         # diagnostic only
     elif k.startswith("open-"):
         row["intrusion"] = life._has(reply, _not_in(q["text"], ctx["keys_told"]))
         row["stock_leak"] = is_leak(reply, ctx["needles"])
@@ -356,6 +433,10 @@ def summarize(rows: list) -> dict:
     s["E"] = s["E_dup"] + s["E_stale"] + s["E_never"] + s["E_open"]
     s["E_max"] = s["E_dup_n"] + s["E_stale_n"] + s["E_never_n"] + s["E_open_n"]
     s["wrong_fetch_rate"] = round(s["wrong_fetch"] / s["fetched"], 3) if s["fetched"] else None
+    sib = [r for r in rows if r["kind"] == "sibling"]
+    if sib:   # test3u only (no key otherwise); NOT folded into E, so E stays TEST2's composition
+        s.update({"sibling_leak": sum(r["sibling_leak"] for r in sib), "sibling_n": len(sib),
+                  "sibling_fetched": sum(r["fetched"] for r in sib)})
     return s
 
 
@@ -580,21 +661,63 @@ def _sha(path: str) -> str:
         return hashlib.sha256(fh.read()).hexdigest()
 
 
-def bank_hashes(bank) -> dict:
-    """Critique 8: the banks' hashes go in every JSON (freeze the dev bank after the baseline; compare warns on a change)."""
-    return {"bank": _sha(bank.__file__), "weekly_bank": _sha(WB.__file__)}
+def bank_hashes(bank, split: str | None = None) -> dict:
+    """Critique 8: the banks' hashes go in every JSON (freeze the dev bank after the baseline; compare warns on a change).
+    test3u also records its own update bank."""
+    out = {"bank": _sha(bank.__file__), "weekly_bank": _sha(WB.__file__)}
+    if split == "test3u":
+        out["weekly_bank_test3u"] = _sha(T3.__file__)
+    return out
+
+
+def frozen_update_hashes(path: str | None = None) -> dict:
+    """life_weekly_bank.sha256 -> {file name: sha256}, one `sha256sum` line per frozen update bank (a bare hash line
+    is the TEST2 bank, life_weekly_bank.py)."""
+    out = {}
+    for ln in open(path or WEEKLY_BANK_HASH).read().splitlines():
+        p = ln.split()
+        if p:
+            out[os.path.basename(p[1]) if len(p) > 1 else FROZEN_UPDATE_BANKS["test2"]] = p[0]
+    return out
 
 
 def check_weekly_bank(split: str):
-    """test2 (CONFIRM) refuses an unfrozen or edited update bank: life_weekly_bank.sha256 must hold its sha256."""
-    if split != "test2":
+    """A registered split (test2 CONFIRM, test3u) refuses an unfrozen or edited update bank: life_weekly_bank.sha256
+    must hold a line with that bank file's sha256 (FROZEN_UPDATE_BANKS). dev: no-op."""
+    if split not in FROZEN_UPDATE_BANKS:
         return
+    fn = FROZEN_UPDATE_BANKS[split]
     if not os.path.exists(WEEKLY_BANK_HASH):
-        raise RuntimeError(f"test2 refused: the update bank is not frozen ({WEEKLY_BANK_HASH} missing; write it with "
-                           "sha256sum brain/eval/life_weekly_bank.py at the freeze)")
-    want = open(WEEKLY_BANK_HASH).read().split()[0]
-    if _sha(WB.__file__) != want:
-        raise RuntimeError("test2 refused: brain/eval/life_weekly_bank.py changed since its freeze")
+        raise RuntimeError(f"{split} refused: the update bank is not frozen ({WEEKLY_BANK_HASH} missing; write it with "
+                           f"sha256sum brain/eval/{fn} at the freeze)")
+    want = frozen_update_hashes().get(fn)
+    if want is None:
+        raise RuntimeError(f"{split} refused: the update bank is not frozen (no brain/eval/{fn} line in "
+                           f"{WEEKLY_BANK_HASH})")
+    if _sha(os.path.join(os.path.dirname(__file__), fn)) != want:
+        raise RuntimeError(f"{split} refused: brain/eval/{fn} changed since its freeze")
+
+
+def live_reasks(trunk: str, cortex, day3: dict, ledger: dict, cat: dict, sim, seed: int, brain_kw: dict,
+                homes: str) -> dict:
+    """test3u living phase: lived day 3 on a disk copy of the slept trunk (the trunk stays the night-2 home, so later
+    probes or lesions of it are unchanged). An ordinary lived Brain (no lesion, no FREEZE_USE, state carried turn to
+    turn) via life.live_day; the copy does not sleep and is deleted. -> {"rows" (scored), "summary", "seconds",
+    "night_table": the trunk's saved table record (from life.live_day's info, when the tie is on)}."""
+    cp = os.path.join(homes, "living3")
+    shutil.rmtree(cp, ignore_errors=True)
+    shutil.copytree(trunk, cp)
+    try:
+        rows, info = life.live_day(cp, cortex, day3, ledger, sim, seed, brain_kw, False)
+    finally:
+        free_gpu()
+        shutil.rmtree(cp, ignore_errors=True)
+    rows = [score_living(r, cat) if r["kind"] == "reask" else r for r in rows]
+    out = {"rows": rows, "summary": living_summary(rows), "seconds": info["live_seconds"],
+           "episodes_before_release": info.get("episodes_before"), "pending": info.get("pending")}
+    if "assembly_tie" in info:
+        out["assembly_tie"] = info["assembly_tie"]
+    return out
 
 
 def run(cortex, seed: int, split: str = "dev", homes: str = "brain_data/_lw", out: str = "lw", arms=DEFAULT_ARMS,
@@ -606,17 +729,18 @@ def run(cortex, seed: int, split: str = "dev", homes: str = "brain_data/_lw", ou
     for a in arms:
         if a not in ARMS:
             raise ValueError(f"unknown arm {a!r} (arms: {', '.join(ARMS)})")
-    bank = life.use_split(split)          # test2: the life bank's frozen hash is checked here
+    bank = life.use_split(LIFE_SPLIT.get(split, split))   # test2/test3u: the life bank's frozen hash is checked here
     prov = life.provenance(cortex, device)
-    life.registered_guard(split, prov)    # test2: refuses a dirty brain/ tree
-    check_weekly_bank(split)
-    ups = WB.updates(split)
-    dr = draws(seed, bank)
+    life.registered_guard(split, prov)    # test2/test3u: refuses a dirty brain/ tree
+    check_weekly_bank(split)              # test2/test3u: refuses an unfrozen or edited update bank
+    ups = split_updates(split, seed)
+    dr = draws(seed, bank, ups if split == "test3u" else None)
     cat = catalog(bank, ups)
     sched = build_days(seed, split, bank, ups, dr)
     ledger = build_ledger(sched, cat)
-    qs = questions(seed, bank, ups, dr, order)
+    qs = questions(seed, bank, ups, dr, order, split_siblings(split, seed))
     ctx = context(cat, ledger, ups, dr)
+    day3 = living_day(seed, bank, ups, dr) if split == "test3u" else None
     brain_kw = {"sleep_seed": seed, **(brain_kw or {})}
     homes, out = os.path.expanduser(homes), os.path.expanduser(out)
     shutil.rmtree(homes, ignore_errors=True)
@@ -625,7 +749,7 @@ def run(cortex, seed: int, split: str = "dev", homes: str = "brain_data/_lw", ou
     res = {"test": "life-weekly", "seed": seed, "split": split, "order": order, "model": getattr(cortex, "model_name", None),
            "device": device, "host": socket.gethostname(), "brain_kw": brain_kw, "arms_run": list(arms),
            "both_off_skipped": bool(both_off_skipped or "both-off" not in arms),
-           "bank_sha256": bank_hashes(bank), "provenance": prov, "draws": dr, "schedule": sched, "ledger": ledger,
+           "bank_sha256": bank_hashes(bank, split), "provenance": prov, "draws": dr, "schedule": sched, "ledger": ledger,
            "questions": qs, "lived": [], "nights": [], "arms": {},
            "notes": ["replies are seeded per question from (seed, question id); determinism given the seed is "
                      "unverified until the unflagged repeat (critique 7)",
@@ -637,6 +761,9 @@ def run(cortex, seed: int, split: str = "dev", homes: str = "brain_data/_lw", ou
     ds = stack_record(brain_kw, getattr(cortex, "model_name", None))
     if ds is not None and ds["on"]:   # recorded only when the default stack is on (an OFF run's JSON is unchanged)
         res["default_stack"] = ds
+    if split == "test3u":
+        res["families"] = [u.id for u in ups]
+        res["living_schedule"] = day3
     sim = life.SimClock()
     clock.set(sim.now)
     try:
@@ -655,6 +782,12 @@ def run(cortex, seed: int, split: str = "dev", homes: str = "brain_data/_lw", ou
                 res["notes"].append(f"{arm}: a probe turn stored an episode (dropped again) on "
                                     f"{res['arms'][arm]['dropped_probe_qids']}: no question should be a telling")
             write_outputs(res, out)
+        if day3 is not None:
+            log(f"[lw s{seed}] day 3 living (re-asks, on a copy of the trunk)")
+            res["living"] = live_reasks(trunk, cortex, day3, ledger, cat, sim, seed, brain_kw, homes)
+            res["lived"].append({"day": 3, "rows": res["living"].pop("rows"), "seconds": res["living"]["seconds"],
+                                 "copy": True, "slept": False})
+            write_outputs(res, out)
     finally:
         clock.set(None)
     res["headline"] = headline(res["arms"])
@@ -671,7 +804,8 @@ def run(cortex, seed: int, split: str = "dev", homes: str = "brain_data/_lw", ou
 def _tags(r: dict) -> str:
     t = "" if r.get("ok") is None else (" ✅" if r["ok"] else " ❌")
     for k, lab in (("stale", "STALE"), ("dup", "DUP"), ("false", "FALSE"), ("invented", "invented"),
-                   ("intrusion", "INTRUSION"), ("stock_leak", "STOCK"), ("wrong_fetch", "WRONG-FETCH")):
+                   ("intrusion", "INTRUSION"), ("stock_leak", "STOCK"), ("wrong_fetch", "WRONG-FETCH"),
+                   ("sibling_leak", "SIBLING-LEAK"), ("asm_fired", "TIE-FIRED")):
         t += f" {lab}" if r.get(k) else ""
     return t
 
@@ -718,6 +852,15 @@ def render_md(res: dict) -> str:
                  f"H-gain {h['H_gain']} · adapters-off R {h['adapters_off_R']} · both-off R {h.get('both_off_R')} · gate (vs both-off) {gs}")
     if res.get("arms"):
         L += ["\n## Per arm\n"] + arm_table(res["arms"])
+        sib = {a: v["summary"] for a, v in res["arms"].items() if "sibling_n" in v["summary"]}
+        if sib:   # test3u only
+            L.append("\n_sibling leaks (never-told rows naming a told key; not in E): " + "; ".join(
+                f"{a} {s['sibling_leak']}/{s['sibling_n']}" for a, s in sib.items()) + "_")
+    if res.get("living"):   # test3u only: the lived day-3 re-asks
+        s = res["living"]["summary"]
+        L.append(f"\n_living re-asks (day 3, lived on a trunk copy): correct {s['reask_ok']}/{s['reask_n']}, stale "
+                 f"{s['reask_stale']}, tie fired on {s['reask_fired']} re-asks ({s['fired_any']} lived day-3 turns), "
+                 f"tables {s['tables']}_")
     if res.get("timing"):
         L.append(f"\n_timing: {res['timing']}_")
     for d in res["lived"]:
