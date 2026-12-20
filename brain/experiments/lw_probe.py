@@ -50,6 +50,16 @@
     sup_sham2 the judged sham (amendment 2026-12-19): per superseded lived-winner turn of the run's 'sup' arm (which must
              come earlier in --arms), lowers the non-superseded lived-winner turn of the SAME row kind and wall with the
              smallest sha256(qid) not yet used; a stratum short of turns -> void flag stratum_short.
+    asm      the DEFAULT stack + the assembly-resolved tie, design 2 (brain/assembly_tie.py; brain/research/
+             2026-12-19-corrected-facts-round.md section 5 and the 0b ruling): on a rule-D abstention whose near set G
+             holds exactly two LIVED episodes that are mutual nearest neighbours under the store's trace-to-trace
+             completion with pair robust z >= Z0 (2.0), the winner is the newest in G, spoken as a lived winner at the
+             led gain (0.5), recorded superseded=True. Every other turn is the default stack's.
+    asm3     the same, design 3: also needs the collapsed z (the best score against the scores outside G) >= Z0.
+    asm_old  the control: design 2's firing rows, but the OLDER member of G, same speech path.
+             The seam is HwqChooser.choose / recall, patched for the arm only (restored on exit). Every question turn's
+             chooser record gains 'asm' (z, G, pair z, mutual_nn, zc, d2, d3, fired, winner); a run with 'asm' and
+             'asm_old' VOIDs asm_old unless both fired on the identical turns; asm3's turns must be a subset of asm's.
 
 --split test2 (added 2026-12-19 for mmlog): life_weekly's registered guards run first (life.registered_guard: a clean
 brain/ tree; check_weekly_bank: the frozen update bank; life.use_split: the frozen life bank), then the inputs are built
@@ -89,7 +99,7 @@ from brain.eval import life_weekly as LW
 from brain.eval import life_weekly_bank as WB
 
 ARMS = ("repro", "bl", "orc", "orc_bl", "tix", "tix_bl", "tixr", "tixr_bl", "hwq", "hwq_bl", "hwq_abs", "hled", "hled_bl", "hledg",
-        "mmlog", "sup", "sup_sham", "sup_sham2")
+        "mmlog", "sup", "sup_sham", "sup_sham2", "asm", "asm3", "asm_old")
 # sup / sup_sham (2026-12-19, the supersession signal; fixed before any sup data): the slept gain a superseding
 # lived-winner reply is spoken at (the default stack's led gain is 0.5).
 SUP_GAIN = 0.2
@@ -142,7 +152,7 @@ def arm_brain_kw(arm: str, seed: int, base_kw: dict | None) -> dict:
             kw["recall_led_gain"] = HLEDG_GAIN
     if arm.endswith("bl"):
         kw["inner_recollection"] = dict(BLEND)
-    if arm == "mmlog" or has_sup(arm):   # the default stack: a part the base --brain-kw does not set is DEFAULT_STACK's
+    if arm == "mmlog" or has_sup(arm) or has_asm(arm):   # the default stack: a part the base --brain-kw does not set is DEFAULT_STACK's
         for k, v in DEFAULT_STACK.items():
             kw.setdefault(k, copy.deepcopy(v))
     if has_sup(arm):
@@ -158,6 +168,77 @@ def has_hled(arm: str) -> bool:
 
 def has_sup(arm: str) -> bool:
     return arm in ("sup", "sup_sham", "sup_sham2")
+
+
+def has_asm(arm: str) -> bool:
+    return arm in ("asm", "asm3", "asm_old")
+
+
+@contextlib.contextmanager
+def asm_patch(design: str):
+    """asm / asm3 / asm_old: HwqChooser.choose resolves a rule-D abstention by the assembly-resolved tie
+    (brain/assembly_tie.py); HwqChooser.recall adds the per-cue record ('asm') to the chooser's record and, for a fired
+    newest pick, superseded=True. Yields the AssemblyTie. Restored on exit, also on an exception."""
+    from brain import assembly_tie as AT
+    from brain import recall_choice as RC
+    tie = AT.AssemblyTie(design)
+    oc, orc = RC.HwqChooser.choose, RC.HwqChooser.recall
+
+    def choose(self, hippo, base, cue_text, speaker="User", exclude=()):
+        j, info = oc(self, hippo, base, cue_text, speaker, exclude)
+        rec = tie.consider(self, hippo, base, cue_text, speaker, exclude, j, info)
+        self._asm_last = rec
+        if rec["fired"]:
+            j, info = rec["winner"], {**info, "why": None, "score": rec["winner_score"]}
+        return j, info
+
+    def recall(self, hippo, cortex, base, cue_text, speaker="User", exclude=(), question=True):
+        self._asm_last = None
+        got = orc(self, hippo, cortex, base, cue_text, speaker, exclude, question)
+        rec = self._asm_last
+        if rec is not None and self.last is not None:
+            self.last["asm"] = rec
+            if rec["fired"] and rec["pick"] == "newest":
+                self.last["superseded"] = True
+        return got
+    RC.HwqChooser.choose, RC.HwqChooser.recall = choose, recall
+    try:
+        yield tie
+    finally:
+        RC.HwqChooser.choose, RC.HwqChooser.recall = oc, orc
+
+
+def asm_engagement(rows: list) -> dict:
+    """Per asm arm: the question turns the chooser logged, the ones carrying the asm record, rule-D abstentions, the
+    d2 / d3 columns and the fired turns (qid, winner, pick)."""
+    T = [r for r in rows if r.get("recall_choice")]
+    A = [r for r in T if r["recall_choice"].get("asm") is not None]
+    f = [r for r in A if r["recall_choice"]["asm"]["fired"]]
+    return {"logged_rows": len(T), "asm_rows": len(A),
+            "abstained": sum(bool(r["recall_choice"]["asm"]["rule_d_abstained"]) for r in A),
+            "d2": sorted(r["qid"] for r in A if r["recall_choice"]["asm"]["d2"]),
+            "d3": sorted(r["qid"] for r in A if r["recall_choice"]["asm"]["d3"]),
+            "fired": len(f), "fired_qids": sorted(r["qid"] for r in f),
+            "fired_rows": [{"qid": r["qid"], "winner": r["recall_choice"]["asm"]["winner"],
+                            "pick": r["recall_choice"]["asm"]["pick"], "took": r["recall_choice"].get("took"),
+                            "led_gain": r["recall_choice"].get("led_gain")} for r in f]}
+
+
+def asm_cross_void(arms: dict) -> dict:
+    """Cross-arm checks of one run: asm_old must fire on asm's turns exactly; asm3's turns must be a subset of asm's.
+    -> {arm: [flags]}."""
+    out = {}
+    a = (arms.get("asm") or {}).get("asm")
+    if a is None:
+        return out
+    fa = set(a["fired_qids"])
+    o = (arms.get("asm_old") or {}).get("asm")
+    if o is not None and set(o["fired_qids"]) != fa:
+        out.setdefault("asm_old", []).append(f"asm_old: fired {sorted(o['fired_qids'])} != asm's {sorted(fa)}")
+    t = (arms.get("asm3") or {}).get("asm")
+    if t is not None and not set(t["fired_qids"]) <= fa:
+        out.setdefault("asm3", []).append(f"asm3: fired {sorted(set(t['fired_qids']) - fa)} outside asm's turns")
+    return out
 
 
 def _qhash(qid: str) -> str:
@@ -1136,6 +1217,17 @@ def void_flags(arm: str, rec: dict, expect_r, expect_e) -> list:
             pl = rec.get("sup_sham_plan") or {}
             if se.get("lowered") != pl.get("planned") or sorted(se.get("lowered_qids", [])) != sorted(pl.get("qids", [])):
                 flags.append(f"sup_sham: lowered {se.get('lowered_qids')} != planned {pl.get('qids')}")
+    if has_asm(arm):
+        ae, bk = rec.get("asm") or {}, rec.get("brain_kw", {})
+        if bk.get("recall_choice") != "hwq_led" or bk.get("recall_led_gain") is None or bk.get("recall_sup_gain") is not None:
+            flags.append("asm: the arm did not run hwq_led + recall_led_gain (and no recall_sup_gain)")
+        if not ae.get("logged_rows"):
+            flags.append("asm: the chooser never ran on a question turn")
+        elif ae.get("asm_rows") != ae.get("logged_rows"):
+            flags.append(f"asm: {ae.get('asm_rows')} of {ae.get('logged_rows')} question turns carry the asm record")
+        bad = [x["qid"] for x in ae.get("fired_rows", []) if x["took"] != "lived" or x["led_gain"] is None]
+        if bad:
+            flags.append(f"asm: fired turns not spoken as a lived winner at the led gain {bad}")
     return flags
 
 
@@ -1239,6 +1331,10 @@ def run_arms(trunk: str, cortex, seed: int, arms, brain_kw: dict | None, split: 
                     plan = sup_sham_plan(out["arms"][src], src)
                 with sup_sham_patch(plan["texts"]):
                     p = LW.probe_arm(trunk, cortex, "intact", qs, ctx, sim, seed, kw, work)
+            elif has_asm(arm):
+                forced = []
+                with asm_patch(arm) as tie:
+                    p = LW.probe_arm(trunk, cortex, "intact", qs, ctx, sim, seed, kw, work)
             elif arm == "mmlog":
                 forced = []
                 life_name = os.path.basename(os.path.dirname(trunk))
@@ -1270,12 +1366,18 @@ def run_arms(trunk: str, cortex, seed: int, arms, brain_kw: dict | None, split: 
             rec["recall_choice"] = p.get("recall_choice")
             if arm in ("sup_sham", "sup_sham2"):
                 rec["sup_sham_plan"] = plan
+        if has_asm(arm):
+            rec["asm"] = asm_engagement(p["rows"])
+            rec["asm"]["pair_tables_built"] = tie.built
+            rec["recall_choice"] = p.get("recall_choice")
         if arm == "mmlog":
             rec["recall_choice"] = p.get("recall_choice")
             rec["mmlog_rows"], rec["mmlog_problems"] = mm_attach(mlog, qs)
             rec["mmlog"] = mm_summary(rec["mmlog_rows"], mm, kw)
         rec["void"] = void_flags(arm, rec, expect_r, expect_e)
         out["arms"][arm] = rec
+    for a_, fl in asm_cross_void(out["arms"]).items():
+        out["arms"][a_]["void"] += fl
     if "mmlog" in out["arms"]:   # log-only: the replies must be repro's, byte for byte
         rp = out["arms"].get("repro")
         out["arms"]["mmlog"]["void"] += mm_void(out["arms"]["mmlog"], rp["rows"] if rp else None)
@@ -1362,6 +1464,11 @@ def render_md(out: dict) -> str:
                   + ("" if not pl else f"; sham plan from {pl['source']}: target {pl['target']}, candidates "
                      f"{pl.get('candidates', 'per stratum')}, planned {pl.get('planned')}")]
     for arm, rec in out["arms"].items():
+        ae = rec.get("asm")
+        if ae:
+            L += ["", f"- {arm} (assembly-resolved tie): question turns {ae['logged_rows']}, rule-D abstentions "
+                      f"{ae['abstained']}, d2 {ae['d2']}, d3 {ae['d3']}, fired {ae['fired']} {ae['fired_qids']}"]
+    for arm, rec in out["arms"].items():
         s_ = rec.get("mmlog")
         if s_:
             L += ["", f"- {arm} (log-only engagement record, {out.get('mmlog', {}).get('rule')}): {s_['rows']} rows, "
@@ -1396,6 +1503,12 @@ def render_md(out: dict) -> str:
             if rc:
                 ts += (f" [sup {rc.get('took')} ep {rc.get('chosen')} near-lived {rc.get('n_near_lived')}"
                        f"{' SUPERSEDED' if rc.get('superseded') else ''} g {rc.get('led_gain')}]")
+            ax = (r.get("recall_choice") or {}).get("asm") if has_asm(arm) else None
+            if ax:
+                f2 = lambda v: "-" if v is None else f"{v:.2f}"   # noqa: E731
+                ts += (f" [asm z {f2(ax['z'])} G {ax['G']} pair z {f2(ax['pair_z'])} mnn {ax['mutual_nn']} zc "
+                       f"{f2(ax['zc'])}{' d2' if ax['d2'] else ''}{' d3' if ax['d3'] else ''}"
+                       f"{' FIRED ' + str(ax['pick']) + ' ep ' + str(ax['winner']) if ax['fired'] else ''}]")
             x = mmq.get(r["qid"])
             if x:
                 f3 = lambda v: "-" if v is None else f"{v:.2f}"   # noqa: E731
