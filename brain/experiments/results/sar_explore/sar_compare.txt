@@ -1,0 +1,62 @@
+    night 2: K 2, episodes 18, pairs 105, assemblies 5, boosted 5, extra replay 111 of 480 steps
+      + 'User: My gecko is called Zephyr.'  (z 6.4466, draws 18->36)
+        older: 'User: My cat is called Pixel.'
+      + "User: I'm finished with looking after computers; I retrained"  (z 2.8431, draws 13->42)
+        older: 'User: Nice to meet you. I work as a system administrator, mo'
+      + "User: My babysitter's name is Cedric."  (z 3.3073, draws 20->30)
+        older: "User: My sister's name is Marguerite."
+      + 'User: Wisteria, a rescue greyhound, is our dog now.'  (z 3.9945, draws 21->39)
+        older: 'User: My dog is a spaniel called Tuppence.'
+      + 'User: I sold the Volvo to my nephew, so these days I get abo'  (z 7.9465, draws 23->59)
+        older: 'User: I drive a red Volvo.'
+== s102 ss102: _lw7_t3sar_ss102_s102 vs _lw6_t3base_ss102_s102
+                     U         R         E   sibling  refusals  identity     swaps      open  reask_ok
+        base         1        10        14         5         0         2         0         3         1
+         sar         0         8        14         4         0         2         0         3         1
+       delta        -1        -2        +0        -1        +0        +0        +0        +0        +0
+   update per family (base -> sar): u_car 0->0, u_city 1->0, u_team 0->0
+   boost record:
+    night 1: K 2, episodes 10, pairs 21, assemblies 2, boosted 2, extra replay 83 of 480 steps
+      + "User: My sister's name is Marguerite."  (z 2.03, draws 19->63)
+        older: 'User: My cat is called Pixel.'
+      + 'User: I support Everton.'  (z 2.6127, draws 26->65)
+        older: 'User: I live in Durham.'
+    night 2: K 2, episodes 18, pairs 105, assemblies 5, boosted 5, extra replay 128 of 480 steps
+      + 'User: Celtic are my team now; I gave up on the blue half of '  (z 2.3049, draws 24->39)
+        older: 'User: I support Everton.'
+      + 'User: I sold the Volvo to my nephew, so these days I get abo'  (z 5.7923, draws 27->75)
+        older: 'User: I drive a red Volvo.'
+      + 'User: Plymouth is home now; we left Durham on Saturday.'  (z 4.9255, draws 19->44)
+        older: 'User: I live in Durham.'
+      + 'User: My tortoise is called Methuselah.'  (z 2.5958, draws 16->37)
+        older: 'User: My cat is called Pixel.'
+      + "User: My stepbrother's name is Lazlo."  (z 4.495, draws 16->35)
+        older: "User: My sister's name is Marguerite."
+== s102 ss1: _lw7_t3sar_ss1_s102 vs _lw6_t3base_ss1_s102
+                     U         R         E   sibling  refusals  identity     swaps      open  reask_ok
+        base         2        10        11         5         1         2         0         2         2
+         sar         1         9        12         4         1         2         0         2         1
+       delta        -1        -1        +1        -1        +0        +0        +0        +0        -1
+   update per family (base -> sar): u_car 0->0, u_city 1->1, u_team 1->0
+   boost record:
+    night 1: K 2, episodes 10, pairs 21, assemblies 2, boosted 2, extra replay 69 of 480 steps
+      + "User: My sister's name is Marguerite."  (z 2.03, draws 31->59)
+        older: 'User: My cat is called Pixel.'
+      + 'User: I support Everton.'  (z 2.6127, draws 26->67)
+        older: 'User: I live in Durham.'
+    night 2: K 2, episodes 18, pairs 105, assemblies 5, boosted 5, extra replay 100 of 480 steps
+      + 'User: Celtic are my team now; I gave up on the blue half of '  (z 2.3049, draws 17->30)
+        older: 'User: I support Everton.'
+      + 'User: I sold the Volvo to my nephew, so these days I get abo'  (z 5.7923, draws 27->58)
+        older: 'User: I drive a red Volvo.'
+      + 'User: Plymouth is home now; we left Durham on Saturday.'  (z 4.9255, draws 18->27)
+        older: 'User: I live in Durham.'
+      + 'User: My tortoise is called Methuselah.'  (z 2.5958, draws 20->43)
+        older: 'User: My cat is called Pixel.'
+      + "User: My stepbrother's name is Lazlo."  (z 4.495, draws 12->36)
+        older: "User: My sister's name is Marguerite."
+
+== pooled delta over 4 paired trunk(s) (sar - base): U -3, R -4, E +4, sibling -2, refusals +0, identity +0, swaps +0, open +0, reask_ok -1
+   update per family: u_car -1, u_city -1, u_job +0, u_pet +0, u_team -1
+
+[exited with code 0]

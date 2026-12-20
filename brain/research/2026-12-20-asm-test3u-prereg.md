@@ -189,3 +189,16 @@ No bar moves after data.
   - The flip stays HELD, and `Brain(recall_assembly_tie)` stays opt-in.
   - The CONFIRM PASS stands as a narrow result: car/job/city wordings of DEV/TEST2.
 - **What this says about corrected facts:** the main bottleneck is not abstention but what a lived winner says (mode A), plus wrong-episode picks. Both need methods that act on the night or the habit.
+
+## EXPLORE: assembly replay priority (`Brain(sleep_assembly_replay=2)`) is KILLED (2026-12-20 ~09:45)
+- **Setup:** test3u, s42 and s102 x sleep seeds {s, 1}, paired with the banked baselines.
+- **Engagement:** the boost reached the sampler. Newer members got 1.5x-3x the draws, for example "I sold the Volvo to my nephew..." 23→59.
+- **Pooled change over the 4 trunks:**
+  - update -3, R -4, E +4;
+  - sibling leaks -2;
+  - refusals, identity and open intrusions +0.
+  - No family gained.
+- **Reading:**
+  - The superseding tellings name the old value ("I sold the Volvo..."), so replaying them more replays the old token as well. That is the same mode-A trap BTT met at waking.
+  - Boosting sibling and newer filler tellings also displaces replay of told facts, which costs R.
+- **Verdict on the METHOD** (assembly-linked replay priority): KILL.

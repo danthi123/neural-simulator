@@ -9,9 +9,7 @@
   - Progress = default flips per week that improve life-weekly (target ~1/week). Reopen the strategy if fewer than 2 flips by ~2027-01-14.
 - **HEADLINE TEST:** `brain/eval/life_weekly.py`.
   - Spec: `brain/research/2026-12-17-life-weekly-spec.md`.
-  - Six-seed baseline 12-17: LW-R 9/3/2/5/5/9 (mean 5.5/15); update 0/6 on every seed; deterministic per sleep_seed.
   - NOISE (12-17 pm): sleep_seed (seed/1/2) alone swings R by up to 6 per seed (six-seed sums 33/42/43); E stable 11-14. A2 ADOPTED: EXPLORE on s42+s102 vs null bands (spec, tail).
-  - The 58 misses: 26 stale updates, 19 user voice, 10 wrong fetch.
 - ⭐ **FLIP #1 OF THE RESET (12-19, 7529574c7): the 1.5B default is now Brain(recall_choice='hwq_led', recall_led_gain=0.5, inner_recollection=B*-gated blend).**
   - CONFIRM 4 PASS (`2026-12-18-hledg-confirm4-prereg.md`): dev dR +4.69 6/6, dE -4.17, lesion 5/6, test2 +5.25 6/6, leak <= OFF, swaps 0, refusals 0.
   - The mechanism is a brain-native hippocampal choice (rbench winner): the cue is contrasted with past questions and salience-weighted, then rule D picks the newest near-tie.
@@ -22,9 +20,9 @@
   - NEW life_weekly baseline = the ON lives in `brain/eval/transcripts/c6/`. Old nulls stay valid as OFF (re-run identical).
 - **#291 'says it does not know': PARKED 12-19** (3 levers stopped: mm trigger, feature-rule search, owner read K1 AUROC 0.75). Missing prerequisite: a question-level
   'only the user could have told me' read. The test3 bank stays frozen and unread. Records: `2026-12-19-dont-know-{design-round,rule-search,research-round}.md`.
-- **NOW (cap 12-21 pm): corrected facts.** `Brain(recall_assembly_tie)` (opt-in): CONFIRM PASS on DEV/TEST2 (+7/+10 of 72), but it FAILED the fresh test3u bank (0/6 lives gain; `2026-12-20-asm-test3u-prereg.md`). Flip HELD.
-  On test3u the dominant failure is a lived winner that answers wrong (36/72): stale habit (mode A) or wrong episode. Abstention-wrong is only 11. Next: a night-side method.
-  Sibling separation: the lure gate was KILLED; prerequisite verdict: no entity-identity code (`2026-12-20-entity-identity-research.md`). KILLED: sup gain, BTT, lure.
+- **Corrected facts: closed at the 2-day cap (12-20), KILL with bank** (`2026-12-20-asm-test3u-prereg.md`). `Brain(recall_assembly_tie)` opt-in: CONFIRM PASS DEV/TEST2, fails test3u 0/6.
+  Dominant error: a lived winner speaks the slept habit's old value (superseding tellings name it). No entity-identity code (prereq). KILLED: sup gain, BTT, lure gate, assembly replay.
+- **NOW: forgetting** (owner-named 12-17 build). Start with the before-build record check.
 - **PARKED:** blurting (23 levers; `2026-12-16-blurting-stocktake.md`).
   - Owner question barred: may sleep replay the brain's own Q/A turns (q_own)? CRM self-report: pre-read STOP 12-16; next method M-B.
 - **INFRA (owner 12-17):**
