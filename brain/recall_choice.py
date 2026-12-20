@@ -80,6 +80,12 @@ read and the statistics stay empty (exactly the pre-bootstrap state). The record
 cues}, also kept in the statistics (RecallStats.bootstrapped, saved in recall_stats.pt only when an episode was read), so
 every choice record of those statistics, after a reopen too, carries stats_bootstrapped True. Brain runs it BEFORE a
 restart night (whose save then writes the bootstrapped statistics).
+
+Assembly-resolved tie (Brain(recall_assembly_tie=True), default off: HwqChooser.tie None and RecallStats.assembly None,
+the code paths and the saved file exactly as without it): choose() hands rule D's outcome to the tie
+(brain/assembly_tie.py, design 2), which may replace an abstention by the newest of a linked lived pair; recall() adds the
+tie's per-cue record as last['asm'] (and superseded True on a fire). RecallStats.assembly is the pair table the last
+night built, saved in recall_stats.pt only when set.
 """
 from __future__ import annotations
 
@@ -231,6 +237,9 @@ class RecallStats:
         self.turns = 0
         self.cue = {}               # stripped question text -> [sum (C,) float64, n rows, occurrences]
         self.bootstrapped = None    # {episodes, rows, cues} when these statistics began as a bootstrap (module doc)
+        # Brain(recall_assembly_tie): the pair table the last night built (brain.assembly_tie.night_build; plain lists and
+        # floats). None = none built (always so with the switch off: the saved file is then unchanged)
+        self.assembly = None
 
     def add(self, rows: torch.Tensor, n_h: int, heard: str):
         """One lived turn: rows = its (T, C) read (heard + said), n_h = its heard rows."""
@@ -276,13 +285,16 @@ class RecallStats:
         o.mu_n, o.turns = self.mu_n, self.turns
         o.cue = {k: [v[0].clone(), v[1], v[2]] for k, v in self.cue.items()}
         o.bootstrapped = None if self.bootstrapped is None else dict(self.bootstrapped)
+        o.assembly = self.assembly   # never mutated in place (a night replaces it whole)
         return o
 
     def state(self) -> dict:
         return {"version": STATS_VERSION, "layer": self.layer, "mu_sum": self.mu_sum, "mu_n": self.mu_n,
                 "turns": self.turns, "cue": [{"text": k, "sum": v[0], "n": v[1], "count": v[2]} for k, v in self.cue.items()],
                 # the bootstrap's record, only when it read an episode (a never-bootstrapped file is unchanged)
-                **({"bootstrapped": dict(self.bootstrapped)} if self.bootstrapped else {})}
+                **({"bootstrapped": dict(self.bootstrapped)} if self.bootstrapped else {}),
+                # the night's pair table (Brain(recall_assembly_tie) only; a file without it is unchanged)
+                **({"assembly": self.assembly} if self.assembly is not None else {})}
 
     @classmethod
     def from_state(cls, d: dict) -> "RecallStats":
@@ -293,6 +305,7 @@ class RecallStats:
         o.mu_n, o.turns = int(d["mu_n"]), int(d["turns"])
         o.cue = {c["text"]: [c["sum"].double(), int(c["n"]), int(c["count"])] for c in d["cue"]}
         o.bootstrapped = dict(d["bootstrapped"]) if d.get("bootstrapped") else None
+        o.assembly = d.get("assembly")
         return o
 
     def save(self, home: str):
@@ -375,6 +388,10 @@ class HwqChooser:
         self.last = None
         self.active = False  # Brain.hear sets it around its own speaking turn; Hippocampus.recall consults it
         self.stats_missing = False   # Brain sets it: a lived home (turns > 0) opened without saved statistics
+        # Brain(recall_assembly_tie): a brain.assembly_tie.AssemblyTie resolving rule-D abstentions (None = off: choose()
+        # and recall() are exactly the code without it, and no record gains 'asm')
+        self.tie = None
+        self._asm_last = None
         self.cost = {"observe_n": 0, "observe_s": 0.0, "read_n": 0, "read_s": 0.0, "choose_n": 0, "choose_s": 0.0}
 
     def _read(self, base, text: str) -> torch.Tensor:
@@ -452,12 +469,18 @@ class HwqChooser:
             Xq = self._read(base, cue)
         finally:
             self._live = None
-        return decide(self.stats, ep_rows, [float(e.created) for e in eps], cand, Xq, cue_text, self.z0, self.kap)
+        j, info = decide(self.stats, ep_rows, [float(e.created) for e in eps], cand, Xq, cue_text, self.z0, self.kap)
+        if self.tie is not None:   # Brain(recall_assembly_tie): a rule-D abstention on a linked lived pair -> its newest
+            rec = self._asm_last = self.tie.consider(self, hippo, base, cue_text, speaker, exclude, j, info)
+            if rec["fired"]:
+                j, info = rec["winner"], {**info, "why": None, "score": rec["winner_score"]}
+        return j, info
 
     def recall(self, hippo, cortex, base, cue_text: str, speaker: str = "User", exclude=(), question: bool = True):
         """-> (episode, similarity) / (None, score) to return from Hippocampus.recall, or None = run the shipped recall."""
         from brain import clock
         t0 = time.perf_counter()
+        self._asm_last = None
         j, info = self.choose(hippo, base, cue_text, speaker, exclude)
         self.cost["choose_n"] += 1
         self.cost["choose_s"] += time.perf_counter() - t0
@@ -477,6 +500,11 @@ class HwqChooser:
             self.last["stats_missing"] = True
         if (self.bootstrapped and self.bootstrapped["episodes"]) or self.stats.bootstrapped:
             self.last["stats_bootstrapped"] = True
+        if self.tie is not None:   # Brain(recall_assembly_tie): the per-cue record (fired, G, pair z, mutual_nn, winner)
+            rec = self._asm_last
+            self.last["asm"] = rec
+            if rec is not None and rec["fired"] and rec["pick"] == "newest":
+                self.last["superseded"] = True
         if took == "none":   # hwq_abs: the self-knowledge (never a candidate) answers when the shipped recall would
             snap = [(e.uses, e.strength, e.last_used) for e in hippo.episodes]
             fetch = getattr(hippo, "last_fetch", None)

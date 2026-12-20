@@ -185,6 +185,8 @@ def asm_patch(design: str):
     oc, orc = RC.HwqChooser.choose, RC.HwqChooser.recall
 
     def choose(self, hippo, base, cue_text, speaker="User", exclude=()):
+        if getattr(self, "tie", None) is not None:
+            raise RuntimeError("lw_probe asm arms patch the chooser; do not also pass Brain(recall_assembly_tie=True)")
         j, info = oc(self, hippo, base, cue_text, speaker, exclude)
         rec = tie.consider(self, hippo, base, cue_text, speaker, exclude, j, info)
         self._asm_last = rec
@@ -1369,6 +1371,9 @@ def run_arms(trunk: str, cortex, seed: int, arms, brain_kw: dict | None, split: 
         if has_asm(arm):
             rec["asm"] = asm_engagement(p["rows"])
             rec["asm"]["pair_tables_built"] = tie.built
+            rec["recall_choice"] = p.get("recall_choice")
+        if p.get("assembly_tie") is not None:   # Brain(recall_assembly_tie) given in --brain-kw (else no key)
+            rec["assembly_tie"] = p["assembly_tie"]
             rec["recall_choice"] = p.get("recall_choice")
         if arm == "mmlog":
             rec["recall_choice"] = p.get("recall_choice")

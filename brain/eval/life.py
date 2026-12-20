@@ -529,6 +529,8 @@ def live_day(home: str, cortex, day: dict, ledger: dict, sim: SimClock, seed: in
         info["replay_release"] = b.last_release_record
     if brain_kw.get("sleep_trace") is not None and getattr(b, "last_sleep_trace", None):
         info["sleep_trace"] = b.last_sleep_trace
+    if brain_kw.get("recall_assembly_tie") and getattr(b, "assembly_tie", None) is not None:   # the night's pair table
+        info["assembly_tie"] = dict(b.assembly_tie)
     if brain_kw.get("uncoupled") is not None and getattr(b, "last_uncoupled_record", None):
         info["uncoupled"] = b.last_uncoupled_record
     if brain_kw.get("sleep_hold") is not None and getattr(b, "last_hold_record", None):

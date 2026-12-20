@@ -494,7 +494,24 @@ def recall_choice_engagement(rows: list) -> dict:
             # identity questions: the HWQ choice never offers the permanent self-knowledge (recall_choice.py doc)
             "identity": [{"q": r["you"], "ok": r.get("ok"), "took": r["recall_choice"].get("took"),
                           "z": r["recall_choice"].get("z"), "recalled": r.get("recalled")} for r in I],
-            "stats_missing": any(t.get("stats_missing") for t in T)}
+            "stats_missing": any(t.get("stats_missing") for t in T),
+            # Brain(recall_assembly_tie) on only (no key otherwise): where the tie fired and which table it used
+            **({"asm": asm_engagement(rows)} if any("asm" in t for t in T) else {})}
+
+
+def asm_engagement(rows: list) -> dict:
+    """Brain(recall_assembly_tie) engagement over probe rows: question turns carrying the tie's record, rule-D
+    abstentions among them, the fired turns (qid, kind, wall, winner, took, led gain) and the table sources."""
+    A = [r for r in rows if (r.get("recall_choice") or {}).get("asm") is not None]
+    f = [r for r in A if r["recall_choice"]["asm"]["fired"]]
+    src = Counter(r["recall_choice"]["asm"].get("table") for r in A)
+    return {"asm_rows": len(A), "abstained": sum(bool(r["recall_choice"]["asm"]["rule_d_abstained"]) for r in A),
+            "fired": len(f), "fired_qids": sorted(r["qid"] for r in f),
+            "fired_rows": [{"qid": r["qid"], "kind": r.get("kind"), "wall": r.get("wall"), "ok": r.get("ok"),
+                            "winner": r["recall_choice"]["asm"]["winner"], "G": r["recall_choice"]["asm"]["G"],
+                            "pair_z": r["recall_choice"]["asm"]["pair_z"], "took": r["recall_choice"].get("took"),
+                            "led_gain": r["recall_choice"].get("led_gain")} for r in f],
+            "table": {str(k): v for k, v in sorted(src.items(), key=lambda kv: str(kv[0]))}}
 
 
 def free_gpu():
@@ -548,6 +565,8 @@ def probe_arm(trunk: str, cortex, arm: str, qs: list, ctx: dict, sim, seed: int,
                "host": socket.gethostname()}
         if getattr(b, "_rc", None) is not None:   # Brain(recall_choice) on: the arm's engagement (switch off: no key)
             out["recall_choice"] = recall_choice_engagement(rows)
+        if getattr(b, "assembly_tie", None) is not None:   # Brain(recall_assembly_tie) given: on/off and why (else no key)
+            out["assembly_tie"] = copy.deepcopy(b.assembly_tie)
         return out
     finally:
         b.release()

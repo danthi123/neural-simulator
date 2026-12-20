@@ -1,12 +1,21 @@
 # Capability: Episodic recall
 # Record: brain/research/2026-12-19-corrected-facts-round.md (section 5, mode B: assembly-resolved tie; Step 0c arms)
-# Expected-fail: EXPLORE tier (the 0b ruling: AMBIGUOUS per-life vs per-row); no default, no Brain wiring
+# Expected-fail: CONFIRM pending (brain/research/2026-12-19-asm-confirm-prereg.md); sibling pairs pass the assembly test
+# (DG separation prerequisite, PREREQUISITES D.12); no default
 """Assembly-resolved tie (mode B of the corrected-facts round): when rule D abstains on a near tie of exactly two LIVED
 tellings that the store itself links (mutual nearest neighbours under trace-to-trace completion, pair robust z >= Z0),
 the abstention is resolved to one member of the pair.
 
-Default OFF and UNUSED by Brain: nothing in brain/brain.py or brain/recall_choice.py imports this module. Only the
-lw_probe arms 'asm' / 'asm3' / 'asm_old' install it (lw_probe.asm_patch), around HwqChooser.choose / recall.
+Two users, both default OFF:
+  * Brain(recall_assembly_tie=True) (switch; needs recall_choice 'hwq' / 'hwq_led', else off with a recorded reason):
+    design 2 ('asm', newest), set on the chooser as HwqChooser.tie; brain/brain.py imports this module only when the
+    switch is on. The pair table is built at the END OF EACH NIGHT from the brain's own store (night_build) and kept in
+    the recall statistics (RecallStats.assembly, saved in recall_stats.pt); waking looks it up by the store's key. When
+    there is no night table, or the store changed since the night (a telling heard after it), the table is built lazily
+    from the current store, exactly as the probe arms do, and every record says which (record 'table').
+  * the lw_probe arms 'asm' / 'asm3' / 'asm_old' (lw_probe.asm_patch, around HwqChooser.choose / recall). They read
+    trunks read-only and always build lazily (use_night False), so a probe arm on a trunk lived with the switch is an
+    independent rebuild of the night's table (the Brain-vs-probe parity test rests on it).
 
 The arithmetic is asm0b's (the Step 0b held-out firing check), moved here unchanged:
   * trace_matrix   = _scratch_cf/s0/asm0b_read.py's (= _scratch_cf/ee.py): each stored episode's layer-8 rows, centred on
@@ -21,14 +30,16 @@ The arithmetic is asm0b's (the Step 0b held-out firing check), moved here unchan
                      other (older) member of G (the asm_old control).
 Z0 is rule D's (recall_choice.Z0 = 2.0): no new constant.
 
-The pair table is a pure function of the stored episodes (mu_H cancels from both the cue and the frame up to rounding); it
-is computed once per store at its first use (at the probe's first question, from the trunk's own statistics, as asm0b
-read it) and cached by the store's texts. Plan 5 has it "built in the night and cached in recall_stats": a deployable
-version would do that; the probe arms read trunks read-only, so they build it lazily instead.
+The pair table is a pure function of the stored episodes (mu_H cancels from both the cue and the frame up to rounding); the
+probe computes it once per store at its first use (at the probe's first question, from the trunk's own statistics, as
+asm0b read it) and caches it by the store's texts. Plan 5 has it "built in the night and cached in recall_stats": the
+Brain switch does that (night_build), with the lazy build as the fallback above.
 """
 from __future__ import annotations
 
+import hashlib
 import math
+import time
 
 import torch
 import torch.nn.functional as F
@@ -37,6 +48,7 @@ from brain import recall_choice as RC
 
 Z0 = RC.Z0
 DESIGNS = ("asm", "asm3", "asm_old")
+NIGHT_VERSION = 1   # the persisted night table's layout (RecallStats.assembly)
 
 
 # ================================================================ asm0b's statistics (python floats, as asm0b_gate)
@@ -136,27 +148,93 @@ def fire(abstain: bool, G, perm: list, created: list, s_ep: dict, tab: dict, asm
             "d2": d2, "d3": d3, "zc": zc, "newest": newest, "older": older}
 
 
+def store_key(texts: list, perm: list) -> str:
+    """The store a pair table belongs to: sha256 over every stored episode's read text and permanent flag, in order."""
+    h = hashlib.sha256()
+    for t, p in zip(texts, perm):
+        h.update(b"P" if p else b"L")
+        h.update(t.encode())
+        h.update(b"\x00")
+    return h.hexdigest()
+
+
+def _store(eps) -> tuple:
+    """(texts, perm, created) of a store, as the chooser reads it (texts = the read text f"{e.text}\n\n")."""
+    return [f"{e.text}\n\n" for e in eps], [bool(e.permanent) for e in eps], [float(e.created) for e in eps]
+
+
+def pack(t: tuple, key: str, z0: float, n_eps: int, night, build_s: float) -> dict:
+    """A pair table (tab, asm, nn) as plain lists / floats, for RecallStats.assembly (recall_stats.pt)."""
+    tab, _, nn = t
+    return {"version": NIGHT_VERSION, "rule": "d2", "z0": float(z0), "key": key, "n_episodes": int(n_eps),
+            "night": night, "build_s": round(float(build_s), 4),
+            "pairs": [[int(v["a"]), int(v["b"]), float(v["strength"]), float(v["z"]), bool(v["mnn"])]
+                      for v in tab.values()],
+            "nn": [[int(i), int(j)] for i, j in nn.items()]}
+
+
+def unpack(d: dict) -> tuple:
+    """RecallStats.assembly -> (tab, asm, nn), the values pair_table returned (assemblies recomputed with d's z0)."""
+    tab = {frozenset((a, b)): {"a": a, "b": b, "strength": x, "z": z, "mnn": m} for a, b, x, z, m in d["pairs"]}
+    asm = {k for k, v in tab.items() if v["mnn"] and v["z"] >= d["z0"]}
+    return tab, asm, {int(i): int(j) for i, j in d["nn"]}
+
+
 class AssemblyTie:
     """One design ('asm' = d2 + newest, 'asm3' = d3 + newest, 'asm_old' = d2 + older) over an HwqChooser's choice.
     consider() is called after the chooser's own choice; it reads only the chooser's cached rows and statistics (adapters
-    off, no RNG, no state) and returns the per-cue record (fired -> the winner replaces the abstention)."""
+    off, no RNG, no state) and returns the per-cue record (fired -> the winner replaces the abstention).
+    use_night: look the table up in the chooser's statistics first (RecallStats.assembly, the night's; the Brain switch).
+    keep: at most this many lazily built tables are cached (None = unbounded, the probe's one store per arm)."""
 
-    def __init__(self, design: str, z0: float = Z0):
+    def __init__(self, design: str, z0: float = Z0, use_night: bool = False, keep: int | None = None):
         if design not in DESIGNS:
             raise ValueError(f"assembly tie design must be one of {DESIGNS}, not {design!r}")
         self.design, self.z0 = design, float(z0)
+        self.use_night, self.keep = bool(use_night), keep
         self._tables = {}   # store key (texts, permanent flags) -> (tab, asm, nn)
         self.built = 0
+        self.last_source = None   # the last table()'s source: 'night' | 'lazy: <why>' (built) | 'lazy cached'
 
     def table(self, chooser, ep_rows: list, texts: list, perm: list) -> tuple:
+        nt = getattr(chooser.stats, "assembly", None) if self.use_night else None
+        if nt is not None and nt.get("version") == NIGHT_VERSION and float(nt["z0"]) == self.z0 \
+                and nt["key"] == store_key(texts, perm):
+            self.last_source = "night"
+            return unpack(nt)
         key = (tuple(texts), tuple(perm))
         t = self._tables.get(key)
         if t is None:
             mu = chooser.stats.mu(ep_rows[0].shape[1])
             t = pair_table(trace_matrix(ep_rows, mu), perm, self.z0)
+            if self.keep is not None:
+                while self._tables and len(self._tables) >= self.keep:
+                    del self._tables[next(iter(self._tables))]
             self._tables[key] = t
             self.built += 1
+            why = ("no night table" if nt is None else "store changed since the night") if self.use_night else "probe"
+            self.last_source = f"lazy: {why}"
+        else:
+            self.last_source = "lazy cached"
         return t
+
+    def night_build(self, chooser, hippo, base, night=None) -> dict:
+        """Brain(recall_assembly_tie), at the end of a night: the pair table of the store as it stands, from the brain's
+        own reads (chooser._read: adapters off, the birth base, cached) and statistics; kept in chooser.stats.assembly
+        (saved with recall_stats.pt). No RNG, no state change beyond the row cache. -> its record (no pairs)."""
+        t0 = time.perf_counter()
+        eps = hippo.episodes
+        if not eps:
+            chooser.stats.assembly = None
+            return {"night": night, "n_episodes": 0, "pairs": 0, "assemblies": 0}
+        texts, perm, _ = _store(eps)
+        ep_rows = [chooser._read(base, t) for t in texts]
+        mu = chooser.stats.mu(ep_rows[0].shape[1])
+        t = pair_table(trace_matrix(ep_rows, mu), perm, self.z0)
+        d = pack(t, store_key(texts, perm), self.z0, len(eps), night, time.perf_counter() - t0)
+        chooser.stats.assembly = d
+        return {"night": night, "n_episodes": len(eps), "pairs": len(t[0]), "assemblies": len(t[1]),
+                "build_s": d["build_s"], "key": d["key"][:12]}
 
     def consider(self, chooser, hippo, base, cue_text: str, speaker: str, exclude, j, info: dict) -> dict:
         eps = hippo.episodes
@@ -165,20 +243,19 @@ class AssemblyTie:
         rec = {"design": self.design, "rule_d_abstained": abst, "rule_d_chosen": j, "z": info.get("z"), "G": G,
                "G_lived": None, "pair_z": None, "pair_strength": None, "mutual_nn": None, "zc": None,
                "d2": False, "d3": False, "fired": False, "pick": None, "winner": None, "winner_text": None,
-               "winner_score": None}
+               "winner_score": None, "table": None}
         if info.get("z") is None or not eps:
             return rec
         ex = set(exclude or ())
         led = chooser.mode == "hwq_led"
         cand = [i for i, e in enumerate(eps) if (led or not e.permanent) and i not in ex]
-        texts = [f"{e.text}\n\n" for e in eps]
-        perm = [bool(e.permanent) for e in eps]
-        created = [float(e.created) for e in eps]
+        texts, perm, created = _store(eps)
         ep_rows = [chooser._read(base, t) for t in texts]           # cached by choose(): no new forward
         Xq = chooser._read(base, f"{speaker}: {cue_text}\n\n")
         s = full_scores(chooser.stats, ep_rows, cand, Xq, cue_text)
         s_ep = {cand[k]: s[k] for k in range(len(cand))}
         tab, asm, _ = self.table(chooser, ep_rows, texts, perm)
+        rec["table"] = self.last_source
         f = fire(abst, G, perm, created, s_ep, tab, asm, self.z0)
         p = f["pair"]
         rec.update(G_lived=f["G_lived"], pair_z=None if p is None else p["z"],

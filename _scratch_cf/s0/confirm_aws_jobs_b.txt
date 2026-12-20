@@ -1,0 +1,21 @@
+# asm CONFIRM test2 on AWS: FALLBACK ONLY, when the workstation cannot run the test2 section of confirm_local.txt
+# (brain/research/2026-12-19-asm-confirm-prereg.md section 7). The banked c6 test2 baseline was lived on the 3090,
+# so an AWS asm life is compared ONLY with the AWS baseline life of the same (seed, sleep seed) below.
+# Part B of 2 (seeds 100/101/102); one g5.xlarge per part, run in parallel:
+#   AWS_BRAIN_STATE=research/queue/.aws_brain_asmb AWS_BRAIN_MAX_MIN=420 \
+#   AWS_BRAIN_ENV="BRAIN_CODE_COMMIT=$(git rev-parse HEAD) BRAIN_CODE_CLEAN=1" AWS_BRAIN_AMI_RECORD=1 \
+#   bash tools/aws_brain_batch.sh launch _scratch_cf/s0/confirm_aws_jobs_b.txt
+# ETA: an A10G night ~2.5x the 3090's (~620 s), so ~25 min a life, 12 lives ~5 h, ~$5 per part (~$10 both).
+# Pairs are interleaved (asm, then its baseline) so a dead-man cut hits both arms of a life alike.
+_lw5_t2asm_ss100_s100 brain.eval.life_weekly --seed 100 --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --split test2 --homes ../work/_lw5_t2asm_ss100_s100 --brain-kw {"sleep_seed":100,"recall_assembly_tie":true}
+_lw5_t2base_ss100_s100 brain.eval.life_weekly --seed 100 --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --split test2 --homes ../work/_lw5_t2base_ss100_s100 --brain-kw {"sleep_seed":100}
+_lw5_t2asm_ss1_s100 brain.eval.life_weekly --seed 100 --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --split test2 --homes ../work/_lw5_t2asm_ss1_s100 --brain-kw {"sleep_seed":1,"recall_assembly_tie":true}
+_lw5_t2base_ss1_s100 brain.eval.life_weekly --seed 100 --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --split test2 --homes ../work/_lw5_t2base_ss1_s100 --brain-kw {"sleep_seed":1}
+_lw5_t2asm_ss101_s101 brain.eval.life_weekly --seed 101 --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --split test2 --homes ../work/_lw5_t2asm_ss101_s101 --brain-kw {"sleep_seed":101,"recall_assembly_tie":true}
+_lw5_t2base_ss101_s101 brain.eval.life_weekly --seed 101 --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --split test2 --homes ../work/_lw5_t2base_ss101_s101 --brain-kw {"sleep_seed":101}
+_lw5_t2asm_ss1_s101 brain.eval.life_weekly --seed 101 --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --split test2 --homes ../work/_lw5_t2asm_ss1_s101 --brain-kw {"sleep_seed":1,"recall_assembly_tie":true}
+_lw5_t2base_ss1_s101 brain.eval.life_weekly --seed 101 --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --split test2 --homes ../work/_lw5_t2base_ss1_s101 --brain-kw {"sleep_seed":1}
+_lw5_t2asm_ss102_s102 brain.eval.life_weekly --seed 102 --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --split test2 --homes ../work/_lw5_t2asm_ss102_s102 --brain-kw {"sleep_seed":102,"recall_assembly_tie":true}
+_lw5_t2base_ss102_s102 brain.eval.life_weekly --seed 102 --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --split test2 --homes ../work/_lw5_t2base_ss102_s102 --brain-kw {"sleep_seed":102}
+_lw5_t2asm_ss1_s102 brain.eval.life_weekly --seed 102 --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --split test2 --homes ../work/_lw5_t2asm_ss1_s102 --brain-kw {"sleep_seed":1,"recall_assembly_tie":true}
+_lw5_t2base_ss1_s102 brain.eval.life_weekly --seed 102 --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --split test2 --homes ../work/_lw5_t2base_ss1_s102 --brain-kw {"sleep_seed":1}

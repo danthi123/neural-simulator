@@ -535,7 +535,8 @@ class Brain:
                  expression_mode: str | None = None, expression_shuf_from=None,
                  sleep_basin_homeostasis: str | None = None, expression_window: str = "turn",
                  slept_gate: str | None = None, supersede=None, inner_recollection=DEFAULT,
-                 recall_choice=DEFAULT, recall_led_gain=DEFAULT, recall_sup_gain: float | None = None):
+                 recall_choice=DEFAULT, recall_led_gain=DEFAULT, recall_sup_gain: float | None = None,
+                 recall_assembly_tie: bool = False):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -948,6 +949,24 @@ class Brain:
             if not 0.0 < float(recall_sup_gain) < 1.0:
                 raise ValueError("recall_sup_gain must be in (0, 1)")
         self.recall_sup_gain = recall_sup_gain
+        # recall_assembly_tie (switch, default False = byte-identical; brain/assembly_tie.py, the corrected-facts round
+        # section 5, design 2; CONFIRM prereg brain/research/2026-12-19-asm-confirm-prereg.md): on a rule-D abstention
+        # whose near set G is exactly two LIVED episodes that the store links (mutual nearest neighbours under the
+        # store's own trace-to-trace completion, pair robust z >= Z0 = 2.0), the newest of G wins and is spoken as any
+        # lived winner (hwq_led: at recall_led_gain, the blend as configured). The pair table is built at the end of each
+        # night from the store and kept in the recall statistics (recall_stats.pt); with none, or a store changed since
+        # the night, it is built lazily (recorded). The chooser record gains 'asm' (fired, G, pair z, mutual_nn,
+        # winner, table). Needs recall_choice 'hwq' or 'hwq_led' (resolved, the default stack included); otherwise the
+        # switch is OFF and self.assembly_tie records why (no raise: a both-off null arm keeps its kwargs).
+        if not isinstance(recall_assembly_tie, bool):
+            raise ValueError(f"recall_assembly_tie must be True or False, not {recall_assembly_tie!r}")
+        self.recall_assembly_tie = recall_assembly_tie
+        self.assembly_tie = None   # the switch's record (None = switch not given)
+        if recall_assembly_tie:
+            ok_ = recall_choice in ("hwq", "hwq_led")
+            self.assembly_tie = {"on": ok_, "reason": None if ok_ else
+                                 f"needs recall_choice 'hwq' or 'hwq_led' (resolved: {recall_choice!r})",
+                                 "nights_built": 0, "night": None}
         self._rc = None   # the HwqChooser (switch on only), built with the hippocampus below
         self.inner_recollection = _check_inner_recollection(inner_recollection)
         self._ir_arg = inner_recollection   # None = what the home stored; False = off even if stored
@@ -1238,6 +1257,9 @@ class Brain:
                 from brain import recall_choice as _rcm
                 self._rc = _rcm.HwqChooser(self.recall_choice, self._rc_plastic, self.raw_cortex.pipe.encode, self._asst,
                                            _rcm.RecallStats.load(home, _rcm.LAYER), _rcm.LAYER)
+                if self.assembly_tie is not None and self.assembly_tie["on"]:   # Brain(recall_assembly_tie)
+                    from brain import assembly_tie as _at
+                    self._rc.tie = _at.AssemblyTie("asm", use_night=True, keep=1)
                 rc_had_stats = os.path.exists(os.path.join(home, _rcm.STATS_FILE))
             self.hippocampus = self._make_hippocampus(key or "S0")
             self.sleep_on_restart = sleep_on_restart
@@ -1587,6 +1609,8 @@ class Brain:
             self.recall_choice, self._rc = None, None
             if getattr(self, "hippocampus", None) is not None:
                 self.hippocampus.choice = None
+            if getattr(self, "assembly_tie", None) is not None and self.assembly_tie["on"]:   # it rode on the chooser
+                self.assembly_tie.update(on=False, reason=f"recall_choice turned off with the default stack: {reason}")
         if "recall_led_gain" in d:
             self.recall_led_gain = None
         if "inner_recollection" in d:
@@ -2419,6 +2443,11 @@ class Brain:
             from brain.erm import CALIB_KINDS
             if self._erm_kind in CALIB_KINDS:
                 self.erm_calibrate()   # the night's criterion: the frozen cortex's own dreams (own RNG fork, no synapse)
+        if self._rc is not None and self._rc.tie is not None:   # Brain(recall_assembly_tie): the night builds the pair
+            # table of the store as it stands (adapters-off reads from the birth base; no RNG), kept in recall_stats
+            self.assembly_tie["night"] = self._rc.tie.night_build(self._rc, self.hippocampus, self.base,
+                                                                  self.meta["sleeps"])
+            self.assembly_tie["nights_built"] += 1
         return losses
 
     def _recognise_blocks(self, plastic, night_eps) -> dict:

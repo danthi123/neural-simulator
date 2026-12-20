@@ -217,6 +217,9 @@ def main(argv=None, cortex: Cortex | None = None):
                          "run (both arms, the carried conversation). The transcript shows each turn's draft (blend: B* "
                          "rho, fired, draft, flips) and <out>.ir.json keeps the records. Unset = the Brain default "
                          "(the default stack's blend at 1.5B since 12-18; --stack-off for the pre-flip OFF run)")
+    ap.add_argument("--recall-assembly-tie", action="store_true",
+                    help="switch (default OFF): Brain(recall_assembly_tie=True) on every Brain of the run (brain/"
+                         "assembly_tie.py; needs the default stack's recall choice, else off and noted)")
     ap.add_argument("--stack-off", action="store_true",
                     help="the default recall/speech stack (brain.brain.DEFAULT_STACK: hwq_led, led gain 0.5, B*-gated "
                          "blend; on at 1.5B since 12-18) explicitly OFF (parts no other flag sets): the pre-flip brain")
@@ -268,7 +271,11 @@ def main(argv=None, cortex: Cortex | None = None):
     if a.inquiry is not None:
         SEED["inquiry"] = {"auto": "auto", "none": None}.get(a.inquiry.lower()) if a.inquiry.lower() in ("auto", "none") \
             else float(a.inquiry)
+    if a.recall_assembly_tie:
+        SEED["recall_assembly_tie"] = True
     key_note = f"; key {a.key} ({a.key_bar or 'default'} bar)" if a.key else ""
+    if a.recall_assembly_tie:
+        key_note += "; recall_assembly_tie on"
     if a.stack_off:
         SEED.update(stack_off(SEED))
     ir_note = "" if a.inner_recollection is None else f"; inner recollection {SEED['inner_recollection']}"

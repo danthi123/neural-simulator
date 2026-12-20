@@ -91,8 +91,11 @@ def test_design_names_and_off():
     with pytest.raises(ValueError):
         AT.AssemblyTie("asm2")
     assert set(AT.DESIGNS) == {"asm", "asm3", "asm_old"} and AT.Z0 == RC.Z0 == 2.0
-    for f in ("brain/brain.py", "brain/recall_choice.py", "brain/hippocampus.py"):   # unused by Brain
-        assert "assembly_tie" not in open(os.path.join(ROOT, f)).read()
+    # Brain imports it only inside the switch (Brain(recall_assembly_tie)); the chooser and the hippocampus never do
+    src = open(os.path.join(ROOT, "brain/brain.py")).read()
+    assert "import assembly_tie" not in src.split("class Brain")[0]
+    for f in ("brain/recall_choice.py", "brain/hippocampus.py"):
+        assert "import assembly_tie" not in open(os.path.join(ROOT, f)).read()
 
 
 def test_full_scores_equal_decide():
