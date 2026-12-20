@@ -1,0 +1,20 @@
+(eval):1: no matches found: _scratch_cf/test3u/lives/*.json
+(eval):1: no matches found: _scratch_cf/test3u/lives/*.json
+(eval):1: no matches found: _scratch_cf/test3u/lives/*.json
+
+
+asm TEST3U: VOID (failed: P, F, FN, S, L1, G4)
+VOID: (42, 42): code mismatch asm 624278109 vs baseline 86693b504
+VOID: (43, 1): code mismatch asm f9ffdad88 vs baseline 624278109
+P lives gaining 0/6 (need 4) | F families gaining 0 {} (need 4) | S pooled dU +0 (need >= +6)
+L1 lives with a living re-ask fire 0/6 (need 3) | L2 pooled d re-ask correct +0 (need >= 0)
+G1 sibling +0 (<= +1) | G2 dR +0 (>= -3) | G3 identity +0 swaps +0 | G4 refusals +1 | G5 open +0 | dE +0 (reported) | A4 {'ss=s': 6, 'ss=1': 6} (reported)
+seed | dU | upd fires | gains | living fires (re-ask/any) | d re-ask ok | d sibling | families (dU/fires)
+42 | +0 | 0 | False | 0/0 | +0 | +0 | u_car +0/0, u_job +0/0, u_pet +0/0
+43 | +0 | 0 | False | 0/0 | +0 | +0 | u_job +0/0, u_city +0/0, u_partner +0/0
+44 | +0 | 0 | False | 0/0 | +0 | +0 | u_city +0/0, u_pet +0/0, u_team +0/0
+100 | +0 | 0 | False | 0/0 | +0 | +0 | u_car +0/0, u_pet +0/0, u_partner +0/0
+101 | +0 | 2 | False | 0/0 | +0 | +0 | u_job +0/0, u_partner +0/0, u_team +0/2
+102 | +0 | 2 | False | 0/0 | +0 | +0 | u_car +0/0, u_city +0/0, u_team +0/2
+
+[exited with code 0]

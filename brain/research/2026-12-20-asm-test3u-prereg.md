@@ -170,3 +170,22 @@ No bar moves after data.
 - Only pet, partner and team are slots new to DEV/TEST2. Car, job and city reuse those slots with new values, keys and wordings.
 - **Added bar FN:** at least 2 of the 3 new-slot families gain on at least one life, using the same per-family definition as F. A failure of FN alone gives NARROWED.
 - The bank is unchanged (sha as frozen). No test3u life has run.
+
+## RESULT (2026-12-20 ~08:50): FAIL on substance; the evaluator printed VOID for provenance only
+- **The VOID:** two lives have code_commit mismatches (86693b504 / 624278109 / f9ffdad88). Between those commits, `git diff 86693b504 f9ffdad88 -- brain/` changes no runtime file (only research docs, result copies and tests). The VOID is a stamping artifact of committing docs while the batch ran, so the substantive verdict is read through it.
+- **Outcome:**
+  - P: 0/6 lives gaining;
+  - pooled update gain +0;
+  - F 0 and FN 0;
+  - living re-ask fires 0/6;
+  - sibling leaks +0, R +0, identity +0;
+  - refusals +1 (G4 fails).
+  - The tie fired on update rows only on u_team (s101, s102: 2 fires each, no gain).
+- **Why:** on this bank the baseline update rows are lived-wrong 36, lived-right 24, abstain-wrong 11, abstain-right 1.
+  - The tie's niche (a near-bar abstention with exactly one mutual-NN lived pair) is rare.
+  - The dominant failure is a LIVED winner that answers wrong: a stale habit on the right episode (mode A), or a wrong episode.
+- **Verdict:**
+  - The assembly-resolved tie does NOT generalise to new update families.
+  - The flip stays HELD, and `Brain(recall_assembly_tie)` stays opt-in.
+  - The CONFIRM PASS stands as a narrow result: car/job/city wordings of DEV/TEST2.
+- **What this says about corrected facts:** the main bottleneck is not abstention but what a lived winner says (mode A), plus wrong-episode picks. Both need methods that act on the night or the habit.
