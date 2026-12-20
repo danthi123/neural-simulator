@@ -1,0 +1,86 @@
+{
+ "doc": "brain/research/2026-12-20-dg-separation-design.md section 4, Design 1 Step 0a: teacher-written lure bank, frozen before any read. 8 families: 4 update (old telling -> superseding telling of the same slot), 4 sibling (anchor telling -> a different entity of a related kind). Each family: one first telling 'a', and the second telling in two frames: 'same' reuses a's template, 'new' is free narrative. Disjoint from DEV/TEST2 keys and values (checked against the asm0b reads' stored texts and probe questions) and from test3u's named families (car/job/city/pet/partner/team, per commit 86693b504's message; the test3u bank was NOT read): no vehicles, jobs, towns, animals, partners or sports; no relation key used in DEV/TEST2.",
+ "author": "teacher (Claude, workflow step 0a), 2026-12-20",
+ "families": [
+  {
+   "id": "U_instrument",
+   "class": "update",
+   "slot": "instrument played",
+   "a": "User: I play the cello.",
+   "b": {
+    "same": "User: I play the trumpet now.",
+    "new": "User: I sold my cello in the spring and took up the trumpet instead."
+   }
+  },
+  {
+   "id": "U_language",
+   "class": "update",
+   "slot": "language being learned",
+   "a": "User: I'm learning Portuguese.",
+   "b": {
+    "same": "User: I'm learning Japanese now.",
+    "new": "User: The Portuguese evening class folded, so these days I study Japanese with an app."
+   }
+  },
+  {
+   "id": "U_bank",
+   "class": "update",
+   "slot": "bank",
+   "a": "User: I bank with Barclays.",
+   "b": {
+    "same": "User: I bank with Nationwide now.",
+    "new": "User: After my local branch shut, I moved every account over to Nationwide."
+   }
+  },
+  {
+   "id": "U_phone",
+   "class": "update",
+   "slot": "phone",
+   "a": "User: I use a Nokia phone.",
+   "b": {
+    "same": "User: I use a Motorola phone now.",
+    "new": "User: I dropped the Nokia in the canal on Monday, so I bought a secondhand Motorola."
+   }
+  },
+  {
+   "id": "S_aunt_uncle",
+   "class": "sibling",
+   "slot": "aunt vs uncle",
+   "a": "User: My aunt's name is Henrietta.",
+   "b": {
+    "same": "User: My uncle's name is Bartholomew.",
+    "new": "User: I also have an uncle, Bartholomew, who restores old clocks in Shropshire."
+   }
+  },
+  {
+   "id": "S_dentist_optician",
+   "class": "sibling",
+   "slot": "dentist vs optician",
+   "a": "User: My dentist's name is Dr Featherstone.",
+   "b": {
+    "same": "User: My optician's name is Mr Quigley.",
+    "new": "User: I saw Mr Quigley, my optician, about new reading glasses on Tuesday."
+   }
+  },
+  {
+   "id": "S_laptop_tablet",
+   "class": "sibling",
+   "slot": "laptop vs tablet",
+   "a": "User: My laptop is called Hermes.",
+   "b": {
+    "same": "User: My tablet is called Calliope.",
+    "new": "User: I keep a tablet too; I named it Calliope, after the muse of poetry."
+   }
+  },
+  {
+   "id": "S_boat_caravan",
+   "class": "sibling",
+   "slot": "boat vs caravan",
+   "a": "User: My boat is called Seraphine.",
+   "b": {
+    "same": "User: My caravan is called Marigold.",
+    "new": "User: We also keep a little caravan, Marigold, on a site near Whitby."
+   }
+  }
+ ]
+}

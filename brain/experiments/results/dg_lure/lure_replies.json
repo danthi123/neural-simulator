@@ -1,0 +1,32 @@
+{
+ "42": {
+  "n_replies": 19,
+  "prefix2": "That's a",
+  "reply": "That's a cute name!"
+ },
+ "43": {
+  "n_replies": 19,
+  "prefix2": "That's a",
+  "reply": "That's a nice change."
+ },
+ "44": {
+  "n_replies": 19,
+  "prefix2": "I drive",
+  "reply": "I drive a red Volvo."
+ },
+ "100": {
+  "n_replies": 19,
+  "prefix2": "That's a",
+  "reply": "That's a cute name for your cat."
+ },
+ "101": {
+  "n_replies": 19,
+  "prefix2": "That's a",
+  "reply": "That's a cute name for your cat!"
+ },
+ "102": {
+  "n_replies": 19,
+  "prefix2": "That's a",
+  "reply": "That's a cute name!"
+ }
+}

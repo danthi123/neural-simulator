@@ -154,3 +154,68 @@ The pick is **Design 1**, the lure-gated link, at TAU 0.90 and LAM 0.25.
 Its Step 0a needs only a teacher-written 8-family x 2-frame lure bank, frozen first, and a CPU pair-table read on the 6 dev stores. G1 (same-frame siblings blocked >= 90%, every family on >= 5/6 seeds) and G2 (new-frame updates kept >= 80%) decide it.
 
 Expected failure, stated now: new-frame siblings will pass the gate. Row duplication sees schema, not entity identity. That residual needs an entity-level read, either the cortex's own knowledge of who a telling is about, or a learned DG. It is named here so that a 0a pass is not read as "siblings solved".
+
+## RESULT 2026-12-20: Design 1 Step 0a = GO to the `asm_lure` reply arm (plain stored tellings only; lived-exchange form not covered)
+
+Artifacts: `brain/experiments/results/dg_lure/` (bank, sha256, constants, result JSON with a `tools.verdict` block,
+scripts). CPU only, birth base, adapters off; trunks untouched (the 6 dev stores are in-memory copies of the asm0b dev reads,
+one trunk per store: `_lw4_on_ss{s}_s{s}`).
+
+**Freeze.** `lure_bank.json` (teacher-written, 4 update + 4 sibling families, each with a same-frame and a new-frame second
+telling) sha256 `4ba00bbc...9781d`, frozen 2026-12-20T04:04:10-05:00, before any read. `lure_consts.json` (TAU 0.90,
+LAM 0.25, Z0 2.0, the bars) written at the same time. Families: update = instrument (cello -> trumpet), language
+(Portuguese -> Japanese), bank (Barclays -> Nationwide), phone (Nokia -> Motorola); sibling = aunt/uncle,
+dentist/optician, laptop/tablet, boat/caravan. Disjoint from every DEV/TEST2 stored text and probe question (string
+check). Disjoint from test3u's named families (car/job/city/pet/partner/team) by construction; the test3u bank was not read.
+
+**Parity.** The committed `assembly_tie.trace_matrix` on the 6 dev stores (zero mu) matches the reads' M to <= 3.0e-7.
+The bank rows were read with `read_rows.py`'s arithmetic (re-read parity with `rows_dev.pt`: 0.0).
+
+**Gates** (pooled over 6 seeds, plain stored form `User: ...`, each pair inserted alone at seeded slots):
+
+| gate | measured | bar | |
+|---|---|---|---|
+| G1 same-frame sibling assemblies blocked | 18/18 (1.00) | >= 0.90 | PASS |
+| G1 per family, seeds with no gated link | aunt/uncle 6/6, boat/caravan 6/6, dentist/optician 6/6, laptop/tablet 6/6 | >= 5/6 | PASS |
+| G2 new-frame update assemblies kept | 18/18 (1.00) | >= 0.80 | PASS |
+| G3 dev d2 fires kept (committed code) | 5/5 (car x4 lure 0.125; town s102 0.00) | 5/5 | PASS |
+
+- Lure values by family (identical or near-identical across the 6 seeds).
+  - Same-frame siblings: boat/caravan 0.44, dentist/optician 0.36-0.45, laptop/tablet 0.50.
+  - New-frame updates: bank 0.00, language 0.00, instrument 0.14.
+- **The G2 margin is thin.**
+  - The phone update was never an assembly: on 6/6 seeds the new telling's nearest neighbour is another store episode, not the old telling, so the pair is not mutual NN.
+  - Its lure is 0.29, which is >= LAM. Had it linked, the gate would block it on 6/6 seeds, and G2 would read 18/24 = 0.75, a FAIL.
+  - Over all 24 new-frame update pairs, lure < LAM holds for 18/24.
+- **G1 aunt/uncle passes without the gate.** It was never an assembly: on 6/6 seeds the uncle's nearest neighbour is the store's own "My sister's name is Marguerite". Its lure is 0.67, so the gate would also have blocked it.
+- **Effective n.** The 6 seeds share the base model and the bank rows; only the store context differs. The gate decisions are effectively one per family (4 per cell), not 24 independent draws.
+
+**Report-only**
+- **Same-frame updates (the safe-miss cost).** 24/24 are assemblies, and all 24 are blocked (lure 0.57-0.71). An update told in its old template ("I play the trumpet now.") never links under the gate and falls back to abstention, as predicted.
+- **New-frame siblings (the residual risk).**
+  - 10/24 are assemblies: dentist/optician on 4 seeds, laptop/tablet on 6.
+  - All 10 pass the gate (lure 0.00-0.09), as predicted.
+  - Aunt/uncle and boat/caravan in the new frame are not assemblies at baseline.
+- **Lived-exchange form** (each telling stored as `User: <telling>\n\nAssistant: <reply>`). The reply is the dev life's most common lived-day reply, taken from the CONFIRM asm lives' transcripts, since the c6 stores hold no lived exchanges. The 6 replies:
+  - "That's a cute name!" (s42, s102);
+  - "That's a nice change." (s43);
+  - "I drive a red Volvo." (s44, a stuck reply);
+  - "That's a cute name for your cat." (s100; "!" in s101).
+
+  Two findings:
+  - **Every one of the 96 lived pairs is a baseline assembly, all four cells included.** The shared reply alone makes the pair mutual NN with z >= 2. So the CURRENT asm read would link every new-frame sibling stored this way.
+  - **The frozen lure read blocks 96/96** (lure 0.43-0.90). The reply rows duplicate, and only 'User' ':' are excluded. In this form the gate is a total block: safe, and inert for updates.
+
+  This is the known risk named in section 4, measured: it is real and total. The identical reply on both tellings is the worst case.
+- **Post-hoc diagnostic** (not in the doc's plan, not frozen, not gated). Restricting the lure read to the user-turn rows of a lived exchange reproduces the plain-form lures exactly. Its first rows equal the plain telling's rows: the read is causal, |d| < 1e-5. Under that restriction:
+  - lived new-frame updates: 18/24 keep their link;
+  - same-frame cells: 0 links;
+  - new-frame siblings: 24/24 links.
+
+  A speaker restriction is the obvious fix for living-phase episodes. It would need its own frozen check before use.
+
+**Verdict.** G1, G2 and G3 pass, so the verdict is GO to a reply arm on the 12 dev trunks (lw_probe `asm_lure` vs `asm`, same bars as asm 0c). The `tools.verdict` block is GO, with two declared scopes:
+- (a) Plain stored tellings only. The dev c6 stores hold no lived exchanges, so the reply arm on those trunks cannot show the lived-form total block. The GO does not cover living-phase episodes (test3u's living-phase re-asks, Step 0b) until the read is restricted to the user turn and checked.
+- (b) Row duplication reads schema, not entity identity: new-frame siblings pass.
+
+D.12 stays PARTIAL. No default changes.

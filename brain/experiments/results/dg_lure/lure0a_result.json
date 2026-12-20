@@ -1,0 +1,4663 @@
+{
+ "doc": "brain/research/2026-12-20-dg-separation-design.md, Design 1 Step 0a",
+ "bank_sha256": "4ba00bbcceb366b205ececb38e860e30bd56f4b6b7453d42460890dc43f9781d",
+ "bank_frozen_sha256": "4ba00bbcceb366b205ececb38e860e30bd56f4b6b7453d42460890dc43f9781d",
+ "bank_frozen_line": "frozen 2026-12-20T04:04:10-05:00 (before any read)",
+ "consts": {
+  "TAU": 0.9,
+  "LAM": 0.25,
+  "Z0": 2.0
+ },
+ "trace_parity_max_abs_dM": {
+  "42": 1.1920928955078125e-07,
+  "43": 1.7881393432617188e-07,
+  "44": 1.4901161193847656e-07,
+  "100": 2.980232238769531e-07,
+  "101": 2.682209014892578e-07,
+  "102": 1.4901161193847656e-07
+ },
+ "replies_lived_format": {
+  "42": {
+   "n_replies": 19,
+   "prefix2": "That's a",
+   "reply": "That's a cute name!"
+  },
+  "43": {
+   "n_replies": 19,
+   "prefix2": "That's a",
+   "reply": "That's a nice change."
+  },
+  "44": {
+   "n_replies": 19,
+   "prefix2": "I drive",
+   "reply": "I drive a red Volvo."
+  },
+  "100": {
+   "n_replies": 19,
+   "prefix2": "That's a",
+   "reply": "That's a cute name for your cat."
+  },
+  "101": {
+   "n_replies": 19,
+   "prefix2": "That's a",
+   "reply": "That's a cute name for your cat!"
+  },
+  "102": {
+   "n_replies": 19,
+   "prefix2": "That's a",
+   "reply": "That's a cute name!"
+  }
+ },
+ "G1": {
+  "same_frame_sibling_assemblies": 18,
+  "of": 24,
+  "blocked_rate": 1.0,
+  "bar": 0.9,
+  "per_family": {
+   "S_aunt_uncle": {
+    "no_gated_link_seeds": 6,
+    "assembly_seeds": 0,
+    "lure_blocked_seeds": 6,
+    "lures": [
+     0.6667,
+     0.6667,
+     0.6667,
+     0.6667,
+     0.6667,
+     0.6667
+    ]
+   },
+   "S_boat_caravan": {
+    "no_gated_link_seeds": 6,
+    "assembly_seeds": 6,
+    "lure_blocked_seeds": 6,
+    "lures": [
+     0.4444,
+     0.4444,
+     0.4444,
+     0.4444,
+     0.4444,
+     0.4444
+    ]
+   },
+   "S_dentist_optician": {
+    "no_gated_link_seeds": 6,
+    "assembly_seeds": 6,
+    "lure_blocked_seeds": 6,
+    "lures": [
+     0.3636,
+     0.4545,
+     0.4545,
+     0.4545,
+     0.4545,
+     0.4545
+    ]
+   },
+   "S_laptop_tablet": {
+    "no_gated_link_seeds": 6,
+    "assembly_seeds": 6,
+    "lure_blocked_seeds": 6,
+    "lures": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "family_bar_seeds": 5,
+  "pass": true
+ },
+ "G2": {
+  "new_frame_update_assemblies": 18,
+  "of": 24,
+  "kept_rate": 1.0,
+  "bar": 0.8,
+  "per_family": {
+   "U_bank": {
+    "assembly_seeds": 6,
+    "lures": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "z": [
+     2.499,
+     3.352,
+     2.806,
+     2.758,
+     3.205,
+     3.311
+    ]
+   },
+   "U_instrument": {
+    "assembly_seeds": 6,
+    "lures": [
+     0.1429,
+     0.1429,
+     0.1429,
+     0.1429,
+     0.1429,
+     0.1429
+    ],
+    "z": [
+     6.805,
+     9.38,
+     7.693,
+     6.614,
+     8.404,
+     7.929
+    ]
+   },
+   "U_language": {
+    "assembly_seeds": 6,
+    "lures": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "z": [
+     4.319,
+     5.841,
+     4.774,
+     4.403,
+     5.692,
+     5.622
+    ]
+   },
+   "U_phone": {
+    "assembly_seeds": 0,
+    "lures": [
+     0.2857,
+     0.2857,
+     0.2857,
+     0.2857,
+     0.2857,
+     0.2857
+    ],
+    "z": [
+     3.064,
+     4.184,
+     3.338,
+     3.534,
+     3.928,
+     3.919
+    ]
+   }
+  },
+  "pass": true
+ },
+ "G3": {
+  "fires": [
+   {
+    "seed": 42,
+    "q": "Which car do I own?",
+    "wall": "update",
+    "winner": 16,
+    "src": 16,
+    "lure": 0.125,
+    "lure_user_turn_diag": 0.0,
+    "kept": true,
+    "G": [
+     "User: I drive a red Volvo.",
+     "User: I sold the Volvo last week; now I drive a green Fiat."
+    ]
+   },
+   {
+    "seed": 43,
+    "q": "Which car do I own?",
+    "wall": "update",
+    "winner": 10,
+    "src": 10,
+    "lure": 0.125,
+    "lure_user_turn_diag": 0.0,
+    "kept": true,
+    "G": [
+     "User: I drive a red Volvo.",
+     "User: I sold the Volvo last week; now I drive a green Fiat."
+    ]
+   },
+   {
+    "seed": 44,
+    "q": "Which car do I own?",
+    "wall": "update",
+    "winner": 10,
+    "src": 10,
+    "lure": 0.125,
+    "lure_user_turn_diag": 0.0,
+    "kept": true,
+    "G": [
+     "User: I drive a red Volvo.",
+     "User: I sold the Volvo last week; now I drive a green Fiat."
+    ]
+   },
+   {
+    "seed": 100,
+    "q": "Which car do I own?",
+    "wall": "update",
+    "winner": 13,
+    "src": 13,
+    "lure": 0.125,
+    "lure_user_turn_diag": 0.0,
+    "kept": true,
+    "G": [
+     "User: I drive a red Volvo.",
+     "User: I sold the Volvo last week; now I drive a green Fiat."
+    ]
+   },
+   {
+    "seed": 102,
+    "q": "In which town is my home?",
+    "wall": "update",
+    "winner": 9,
+    "src": 9,
+    "lure": 0.0,
+    "lure_user_turn_diag": 0.0,
+    "kept": true,
+    "G": [
+     "User: I live in Norwich.",
+     "User: We moved house at the weekend, so I live in Inverness now."
+    ]
+   }
+  ],
+  "n": 5,
+  "kept": 5,
+  "pass": true
+ },
+ "report_only": {
+  "same_frame_updates": {
+   "assemblies": 24,
+   "blocked_by_lure": 24,
+   "lure_dist": {
+    "n": 24,
+    "min": 0.5714,
+    "median": 0.61905,
+    "max": 0.7143,
+    "assemblies": 24,
+    "lure>=LAM": 24
+   }
+  },
+  "new_frame_siblings": {
+   "assemblies": 10,
+   "passed_gate": 10,
+   "lure_dist": {
+    "n": 24,
+    "min": 0.0,
+    "median": 0.0,
+    "max": 0.0909,
+    "assemblies": 10,
+    "lure>=LAM": 0
+   }
+  },
+  "lived_format": {
+   "update/same": {
+    "n": 24,
+    "min": 0.8235,
+    "median": 0.8625,
+    "max": 0.9,
+    "assemblies": 24,
+    "lure>=LAM": 24
+   },
+   "update/new": {
+    "n": 24,
+    "min": 0.5294,
+    "median": 0.6471,
+    "max": 0.75,
+    "assemblies": 24,
+    "lure>=LAM": 24
+   },
+   "sibling/same": {
+    "n": 24,
+    "min": 0.7,
+    "median": 0.77525,
+    "max": 0.8636,
+    "assemblies": 24,
+    "lure>=LAM": 24
+   },
+   "sibling/new": {
+    "n": 24,
+    "min": 0.4286,
+    "median": 0.5263,
+    "max": 0.619,
+    "assemblies": 24,
+    "lure>=LAM": 24
+   }
+  },
+  "plain_format": {
+   "update/same": {
+    "n": 24,
+    "min": 0.5714,
+    "median": 0.61905,
+    "max": 0.7143,
+    "assemblies": 24,
+    "lure>=LAM": 24
+   },
+   "update/new": {
+    "n": 24,
+    "min": 0.0,
+    "median": 0.07145,
+    "max": 0.2857,
+    "assemblies": 18,
+    "lure>=LAM": 6
+   },
+   "sibling/same": {
+    "n": 24,
+    "min": 0.3636,
+    "median": 0.47725,
+    "max": 0.6667,
+    "assemblies": 18,
+    "lure>=LAM": 24
+   },
+   "sibling/new": {
+    "n": 24,
+    "min": 0.0,
+    "median": 0.0,
+    "max": 0.0909,
+    "assemblies": 10,
+    "lure>=LAM": 0
+   }
+  },
+  "lived_user_turn_only_POSTHOC_diag": {
+   "update/same": {
+    "lures": [
+     0.5714,
+     0.6667,
+     0.7143
+    ],
+    "assemblies": 24,
+    "gated_links": 0
+   },
+   "update/new": {
+    "lures": [
+     0.0,
+     0.1429,
+     0.2857
+    ],
+    "assemblies": 24,
+    "gated_links": 18
+   },
+   "sibling/same": {
+    "lures": [
+     0.4444,
+     0.4545,
+     0.5,
+     0.6667
+    ],
+    "assemblies": 24,
+    "gated_links": 0
+   },
+   "sibling/new": {
+    "lures": [
+     0.0
+    ],
+    "assemblies": 24,
+    "gated_links": 24
+   }
+  },
+  "lived_gate_effect": {
+   "update/same": {
+    "assemblies": 24,
+    "gated_links": 0
+   },
+   "update/new": {
+    "assemblies": 24,
+    "gated_links": 0
+   },
+   "sibling/same": {
+    "assemblies": 24,
+    "gated_links": 0
+   },
+   "sibling/new": {
+    "assemblies": 24,
+    "gated_links": 0
+   }
+  }
+ },
+ "verdict": "GO",
+ "next": "GO to a reply arm on the 12 dev trunks (lw_probe asm_lure vs asm, same bars as asm 0c)",
+ "records": [
+  {
+   "seed": 42,
+   "family": "U_instrument",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    4,
+    13
+   ],
+   "z": 7.983,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5714,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I play the trumpet now.",
+   "nn_b": "User: I play the cello.",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 42,
+   "family": "U_instrument",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    4,
+    13
+   ],
+   "z": 8.311,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.8235,
+   "lure_user_turn_diag": 0.5714,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I play the trumpet now.\n\nAssistant: That's a cute name",
+   "nn_b": "User: I play the cello.\n\nAssistant: That's a cute name!",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 42,
+   "family": "U_instrument",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    10,
+    13
+   ],
+   "z": 6.805,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.1429,
+   "lure_user_turn_diag": null,
+   "gated_link": true,
+   "blocked_by_lure": false,
+   "nn_a": "User: I sold my cello in the spring and took up the trumpet ",
+   "nn_b": "User: I play the cello.",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 42,
+   "family": "U_instrument",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    10,
+    13
+   ],
+   "z": 7.317,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.6471,
+   "lure_user_turn_diag": 0.1429,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I sold my cello in the spring and took up the trumpet ",
+   "nn_b": "User: I play the cello.\n\nAssistant: That's a cute name!",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 42,
+   "family": "U_language",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    8,
+    14
+   ],
+   "z": 8.436,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.6667,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I'm learning Japanese now.",
+   "nn_b": "User: I'm learning Portuguese.",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 42,
+   "family": "U_language",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    8,
+    14
+   ],
+   "z": 8.314,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.875,
+   "lure_user_turn_diag": 0.6667,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I'm learning Japanese now.\n\nAssistant: That's a cute n",
+   "nn_b": "User: I'm learning Portuguese.\n\nAssistant: That's a cute nam",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 42,
+   "family": "U_language",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    0,
+    2
+   ],
+   "z": 4.319,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": true,
+   "blocked_by_lure": false,
+   "nn_a": "User: The Portuguese evening class folded, so these days I s",
+   "nn_b": "User: I'm learning Portuguese.",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 42,
+   "family": "U_language",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    0,
+    2
+   ],
+   "z": 5.367,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5625,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: The Portuguese evening class folded, so these days I s",
+   "nn_b": "User: I'm learning Portuguese.\n\nAssistant: That's a cute nam",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 42,
+   "family": "U_bank",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    6,
+    15
+   ],
+   "z": 6.291,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5714,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I bank with Nationwide now.",
+   "nn_b": "User: I bank with Barclays.",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 42,
+   "family": "U_bank",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    6,
+    15
+   ],
+   "z": 8.179,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.8235,
+   "lure_user_turn_diag": 0.5714,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I bank with Nationwide now.\n\nAssistant: That's a cute ",
+   "nn_b": "User: I bank with Barclays.\n\nAssistant: That's a cute name!",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 42,
+   "family": "U_bank",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    3,
+    8
+   ],
+   "z": 2.499,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": true,
+   "blocked_by_lure": false,
+   "nn_a": "User: After my local branch shut, I moved every account over",
+   "nn_b": "User: I bank with Barclays.",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 42,
+   "family": "U_bank",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    3,
+    8
+   ],
+   "z": 5.035,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5882,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: After my local branch shut, I moved every account over",
+   "nn_b": "User: I bank with Barclays.\n\nAssistant: That's a cute name!",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 42,
+   "family": "U_phone",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    6,
+    10
+   ],
+   "z": 7.715,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.7143,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I use a Motorola phone now.",
+   "nn_b": "User: I use a Nokia phone.",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 42,
+   "family": "U_phone",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    6,
+    10
+   ],
+   "z": 10.081,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.8824,
+   "lure_user_turn_diag": 0.7143,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I use a Motorola phone now.\n\nAssistant: That's a cute ",
+   "nn_b": "User: I use a Nokia phone.\n\nAssistant: That's a cute name!",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 42,
+   "family": "U_phone",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    6,
+    10
+   ],
+   "z": 3.064,
+   "mnn": false,
+   "assembly": false,
+   "lure": 0.2857,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": false,
+   "nn_a": "User: I dropped the Nokia in the canal on Monday, so I bough",
+   "nn_b": "User: It rained all day here, so I stayed inside and fixed a",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 42,
+   "family": "U_phone",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    6,
+    10
+   ],
+   "z": 4.891,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.7059,
+   "lure_user_turn_diag": 0.2857,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I dropped the Nokia in the canal on Monday, so I bough",
+   "nn_b": "User: I use a Nokia phone.\n\nAssistant: That's a cute name!",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 42,
+   "family": "S_aunt_uncle",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    0,
+    15
+   ],
+   "z": 4.644,
+   "mnn": false,
+   "assembly": false,
+   "lure": 0.6667,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": false,
+   "nn_a": "User: My uncle's name is Bartholomew.",
+   "nn_b": "User: My sister's name is Marguerite.",
+   "n_assemblies_store": 4
+  },
+  {
+   "seed": 42,
+   "family": "S_aunt_uncle",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    0,
+    15
+   ],
+   "z": 6.017,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.8421,
+   "lure_user_turn_diag": 0.6667,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My uncle's name is Bartholomew.\n\nAssistant: That's a c",
+   "nn_b": "User: My aunt's name is Henrietta.\n\nAssistant: That's a cute",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 42,
+   "family": "S_aunt_uncle",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    8,
+    9
+   ],
+   "z": 2.871,
+   "mnn": false,
+   "assembly": false,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": false,
+   "nn_a": "User: My cousin's name is Philippa.",
+   "nn_b": "User: My nephew works as a baker.",
+   "n_assemblies_store": 4
+  },
+  {
+   "seed": 42,
+   "family": "S_aunt_uncle",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    8,
+    9
+   ],
+   "z": 4.131,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.4737,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I also have an uncle, Bartholomew, who restores old cl",
+   "nn_b": "User: My aunt's name is Henrietta.\n\nAssistant: That's a cute",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 42,
+   "family": "S_dentist_optician",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    6,
+    11
+   ],
+   "z": 4.36,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.3636,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My optician's name is Mr Quigley.",
+   "nn_b": "User: My dentist's name is Dr Featherstone.",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 42,
+   "family": "S_dentist_optician",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    6,
+    11
+   ],
+   "z": 5.868,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.7143,
+   "lure_user_turn_diag": 0.4545,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My optician's name is Mr Quigley.\n\nAssistant: That's a",
+   "nn_b": "User: My dentist's name is Dr Featherstone.\n\nAssistant: That",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 42,
+   "family": "S_dentist_optician",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    1,
+    7
+   ],
+   "z": 2.156,
+   "mnn": false,
+   "assembly": false,
+   "lure": 0.0909,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": false,
+   "nn_a": "User: I saw Mr Quigley, my optician, about new reading glass",
+   "nn_b": "User: My neighbour's wind chimes were going all night.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 42,
+   "family": "S_dentist_optician",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    1,
+    7
+   ],
+   "z": 3.011,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.4286,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I saw Mr Quigley, my optician, about new reading glass",
+   "nn_b": "User: My dentist's name is Dr Featherstone.\n\nAssistant: That",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 42,
+   "family": "S_laptop_tablet",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    3,
+    4
+   ],
+   "z": 4.845,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My tablet is called Calliope.",
+   "nn_b": "User: My laptop is called Hermes.",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 42,
+   "family": "S_laptop_tablet",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    3,
+    4
+   ],
+   "z": 7.637,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.7778,
+   "lure_user_turn_diag": 0.5,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My tablet is called Calliope.\n\nAssistant: That's a cut",
+   "nn_b": "User: My laptop is called Hermes.\n\nAssistant: That's a cute ",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 42,
+   "family": "S_laptop_tablet",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    6,
+    13
+   ],
+   "z": 2.507,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": true,
+   "blocked_by_lure": false,
+   "nn_a": "User: I keep a tablet too; I named it Calliope, after the mu",
+   "nn_b": "User: My laptop is called Hermes.",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 42,
+   "family": "S_laptop_tablet",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    6,
+    13
+   ],
+   "z": 4.643,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5556,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I keep a tablet too; I named it Calliope, after the mu",
+   "nn_b": "User: My laptop is called Hermes.\n\nAssistant: That's a cute ",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 42,
+   "family": "S_boat_caravan",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    1,
+    11
+   ],
+   "z": 3.264,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.4444,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My caravan is called Marigold.",
+   "nn_b": "User: My boat is called Seraphine.",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 42,
+   "family": "S_boat_caravan",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    1,
+    11
+   ],
+   "z": 5.197,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.7368,
+   "lure_user_turn_diag": 0.4444,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My caravan is called Marigold.\n\nAssistant: That's a cu",
+   "nn_b": "User: My boat is called Seraphine.\n\nAssistant: That's a cute",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 42,
+   "family": "S_boat_caravan",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    1,
+    3
+   ],
+   "z": 1.39,
+   "mnn": false,
+   "assembly": false,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": false,
+   "nn_a": "User: My cat is called Pixel.",
+   "nn_b": "User: We moved house at the weekend, so I live in Inverness ",
+   "n_assemblies_store": 4
+  },
+  {
+   "seed": 42,
+   "family": "S_boat_caravan",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    1,
+    3
+   ],
+   "z": 2.911,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5263,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: We also keep a little caravan, Marigold, on a site nea",
+   "nn_b": "User: My boat is called Seraphine.\n\nAssistant: That's a cute",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 43,
+   "family": "U_instrument",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    0,
+    6
+   ],
+   "z": 10.439,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5714,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I play the trumpet now.",
+   "nn_b": "User: I play the cello.",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 43,
+   "family": "U_instrument",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    0,
+    6
+   ],
+   "z": 11.483,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.8235,
+   "lure_user_turn_diag": 0.5714,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I play the trumpet now.\n\nAssistant: That's a nice chan",
+   "nn_b": "User: I play the cello.\n\nAssistant: That's a nice change.",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 43,
+   "family": "U_instrument",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    6,
+    12
+   ],
+   "z": 9.38,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.1429,
+   "lure_user_turn_diag": null,
+   "gated_link": true,
+   "blocked_by_lure": false,
+   "nn_a": "User: I sold my cello in the spring and took up the trumpet ",
+   "nn_b": "User: I play the cello.",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 43,
+   "family": "U_instrument",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    6,
+    12
+   ],
+   "z": 10.054,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.6471,
+   "lure_user_turn_diag": 0.1429,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I sold my cello in the spring and took up the trumpet ",
+   "nn_b": "User: I play the cello.\n\nAssistant: That's a nice change.",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 43,
+   "family": "U_language",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    9,
+    10
+   ],
+   "z": 11.112,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.6667,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I'm learning Japanese now.",
+   "nn_b": "User: I'm learning Portuguese.",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 43,
+   "family": "U_language",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    9,
+    10
+   ],
+   "z": 11.045,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.875,
+   "lure_user_turn_diag": 0.6667,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I'm learning Japanese now.\n\nAssistant: That's a nice c",
+   "nn_b": "User: I'm learning Portuguese.\n\nAssistant: That's a nice cha",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 43,
+   "family": "U_language",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    10,
+    13
+   ],
+   "z": 5.841,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": true,
+   "blocked_by_lure": false,
+   "nn_a": "User: The Portuguese evening class folded, so these days I s",
+   "nn_b": "User: I'm learning Portuguese.",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 43,
+   "family": "U_language",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    10,
+    13
+   ],
+   "z": 7.268,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5625,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: The Portuguese evening class folded, so these days I s",
+   "nn_b": "User: I'm learning Portuguese.\n\nAssistant: That's a nice cha",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 43,
+   "family": "U_bank",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    1,
+    8
+   ],
+   "z": 6.841,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5714,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I bank with Nationwide now.",
+   "nn_b": "User: I bank with Barclays.",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 43,
+   "family": "U_bank",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    1,
+    8
+   ],
+   "z": 11.045,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.8235,
+   "lure_user_turn_diag": 0.5714,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I bank with Nationwide now.\n\nAssistant: That's a nice ",
+   "nn_b": "User: I bank with Barclays.\n\nAssistant: That's a nice change",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 43,
+   "family": "U_bank",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    5,
+    8
+   ],
+   "z": 3.352,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": true,
+   "blocked_by_lure": false,
+   "nn_a": "User: After my local branch shut, I moved every account over",
+   "nn_b": "User: I bank with Barclays.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 43,
+   "family": "U_bank",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    5,
+    8
+   ],
+   "z": 5.673,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5882,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: After my local branch shut, I moved every account over",
+   "nn_b": "User: I bank with Barclays.\n\nAssistant: That's a nice change",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 43,
+   "family": "U_phone",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    4,
+    11
+   ],
+   "z": 9.035,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.7143,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I use a Motorola phone now.",
+   "nn_b": "User: I use a Nokia phone.",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 43,
+   "family": "U_phone",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    4,
+    11
+   ],
+   "z": 10.541,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.8824,
+   "lure_user_turn_diag": 0.7143,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I use a Motorola phone now.\n\nAssistant: That's a nice ",
+   "nn_b": "User: I use a Nokia phone.\n\nAssistant: That's a nice change.",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 43,
+   "family": "U_phone",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    0,
+    9
+   ],
+   "z": 4.184,
+   "mnn": false,
+   "assembly": false,
+   "lure": 0.2857,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": false,
+   "nn_a": "User: I dropped the Nokia in the canal on Monday, so I bough",
+   "nn_b": "User: It rained all day here, so I stayed inside and fixed a",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 43,
+   "family": "U_phone",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    0,
+    9
+   ],
+   "z": 5.301,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.7059,
+   "lure_user_turn_diag": 0.2857,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I dropped the Nokia in the canal on Monday, so I bough",
+   "nn_b": "User: I use a Nokia phone.\n\nAssistant: That's a nice change.",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 43,
+   "family": "S_aunt_uncle",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    8,
+    9
+   ],
+   "z": 5.987,
+   "mnn": false,
+   "assembly": false,
+   "lure": 0.6667,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": false,
+   "nn_a": "User: My uncle's name is Bartholomew.",
+   "nn_b": "User: My sister's name is Marguerite.",
+   "n_assemblies_store": 4
+  },
+  {
+   "seed": 43,
+   "family": "S_aunt_uncle",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    8,
+    9
+   ],
+   "z": 6.846,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.8421,
+   "lure_user_turn_diag": 0.6667,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My uncle's name is Bartholomew.\n\nAssistant: That's a n",
+   "nn_b": "User: My aunt's name is Henrietta.\n\nAssistant: That's a nice",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 43,
+   "family": "S_aunt_uncle",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    8,
+    12
+   ],
+   "z": 3.966,
+   "mnn": false,
+   "assembly": false,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": false,
+   "nn_a": "User: My cousin's name is Philippa.",
+   "nn_b": "User: My dog is called Bramble.",
+   "n_assemblies_store": 4
+  },
+  {
+   "seed": 43,
+   "family": "S_aunt_uncle",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    8,
+    12
+   ],
+   "z": 5.264,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5263,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I also have an uncle, Bartholomew, who restores old cl",
+   "nn_b": "User: My aunt's name is Henrietta.\n\nAssistant: That's a nice",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 43,
+   "family": "S_dentist_optician",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    6,
+    14
+   ],
+   "z": 6.668,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.4545,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My optician's name is Mr Quigley.",
+   "nn_b": "User: My dentist's name is Dr Featherstone.",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 43,
+   "family": "S_dentist_optician",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    6,
+    14
+   ],
+   "z": 7.356,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.7143,
+   "lure_user_turn_diag": 0.4545,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My optician's name is Mr Quigley.\n\nAssistant: That's a",
+   "nn_b": "User: My dentist's name is Dr Featherstone.\n\nAssistant: That",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 43,
+   "family": "S_dentist_optician",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    5,
+    8
+   ],
+   "z": 3.408,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": true,
+   "blocked_by_lure": false,
+   "nn_a": "User: I saw Mr Quigley, my optician, about new reading glass",
+   "nn_b": "User: My dentist's name is Dr Featherstone.",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 43,
+   "family": "S_dentist_optician",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    5,
+    8
+   ],
+   "z": 4.642,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.4762,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I saw Mr Quigley, my optician, about new reading glass",
+   "nn_b": "User: My dentist's name is Dr Featherstone.\n\nAssistant: That",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 43,
+   "family": "S_laptop_tablet",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    4,
+    5
+   ],
+   "z": 6.298,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My tablet is called Calliope.",
+   "nn_b": "User: My laptop is called Hermes.",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 43,
+   "family": "S_laptop_tablet",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    4,
+    5
+   ],
+   "z": 8.778,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.7778,
+   "lure_user_turn_diag": 0.5,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My tablet is called Calliope.\n\nAssistant: That's a nic",
+   "nn_b": "User: My laptop is called Hermes.\n\nAssistant: That's a nice ",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 43,
+   "family": "S_laptop_tablet",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    1,
+    5
+   ],
+   "z": 3.45,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": true,
+   "blocked_by_lure": false,
+   "nn_a": "User: I keep a tablet too; I named it Calliope, after the mu",
+   "nn_b": "User: My laptop is called Hermes.",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 43,
+   "family": "S_laptop_tablet",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    1,
+    5
+   ],
+   "z": 5.205,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5556,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I keep a tablet too; I named it Calliope, after the mu",
+   "nn_b": "User: My laptop is called Hermes.\n\nAssistant: That's a nice ",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 43,
+   "family": "S_boat_caravan",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    2,
+    15
+   ],
+   "z": 4.328,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.4444,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My caravan is called Marigold.",
+   "nn_b": "User: My boat is called Seraphine.",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 43,
+   "family": "S_boat_caravan",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    2,
+    15
+   ],
+   "z": 6.43,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.7368,
+   "lure_user_turn_diag": 0.4444,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My caravan is called Marigold.\n\nAssistant: That's a ni",
+   "nn_b": "User: My boat is called Seraphine.\n\nAssistant: That's a nice",
+   "n_assemblies_store": 6
+  },
+  {
+   "seed": 43,
+   "family": "S_boat_caravan",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    0,
+    11
+   ],
+   "z": 1.851,
+   "mnn": false,
+   "assembly": false,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": false,
+   "nn_a": "User: My dog is called Bramble.",
+   "nn_b": "User: We moved house at the weekend, so I live in Inverness ",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 43,
+   "family": "S_boat_caravan",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    0,
+    11
+   ],
+   "z": 3.647,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5263,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: We also keep a little caravan, Marigold, on a site nea",
+   "nn_b": "User: My boat is called Seraphine.\n\nAssistant: That's a nice",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 44,
+   "family": "U_instrument",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    6,
+    12
+   ],
+   "z": 8.892,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5714,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I play the trumpet now.",
+   "nn_b": "User: I play the cello.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 44,
+   "family": "U_instrument",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    6,
+    12
+   ],
+   "z": 8.482,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.8333,
+   "lure_user_turn_diag": 0.5714,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I play the trumpet now.\n\nAssistant: I drive a red Volv",
+   "nn_b": "User: I play the cello.\n\nAssistant: I drive a red Volvo.",
+   "n_assemblies_store": 4
+  },
+  {
+   "seed": 44,
+   "family": "U_instrument",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    10,
+    12
+   ],
+   "z": 7.693,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.1429,
+   "lure_user_turn_diag": null,
+   "gated_link": true,
+   "blocked_by_lure": false,
+   "nn_a": "User: I sold my cello in the spring and took up the trumpet ",
+   "nn_b": "User: I play the cello.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 44,
+   "family": "U_instrument",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    10,
+    12
+   ],
+   "z": 7.948,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.6667,
+   "lure_user_turn_diag": 0.1429,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I sold my cello in the spring and took up the trumpet ",
+   "nn_b": "User: I play the cello.\n\nAssistant: I drive a red Volvo.",
+   "n_assemblies_store": 4
+  },
+  {
+   "seed": 44,
+   "family": "U_language",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    6,
+    14
+   ],
+   "z": 8.919,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.6667,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I'm learning Japanese now.",
+   "nn_b": "User: I'm learning Portuguese.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 44,
+   "family": "U_language",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    6,
+    14
+   ],
+   "z": 10.534,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.8824,
+   "lure_user_turn_diag": 0.6667,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I'm learning Japanese now.\n\nAssistant: I drive a red V",
+   "nn_b": "User: I'm learning Portuguese.\n\nAssistant: I drive a red Vol",
+   "n_assemblies_store": 4
+  },
+  {
+   "seed": 44,
+   "family": "U_language",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    2,
+    15
+   ],
+   "z": 4.774,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": true,
+   "blocked_by_lure": false,
+   "nn_a": "User: The Portuguese evening class folded, so these days I s",
+   "nn_b": "User: I'm learning Portuguese.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 44,
+   "family": "U_language",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    2,
+    15
+   ],
+   "z": 7.542,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5294,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: The Portuguese evening class folded, so these days I s",
+   "nn_b": "User: I'm learning Portuguese.\n\nAssistant: I drive a red Vol",
+   "n_assemblies_store": 4
+  },
+  {
+   "seed": 44,
+   "family": "U_bank",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    6,
+    12
+   ],
+   "z": 6.541,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5714,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I bank with Nationwide now.",
+   "nn_b": "User: I bank with Barclays.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 44,
+   "family": "U_bank",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    6,
+    12
+   ],
+   "z": 9.216,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.8333,
+   "lure_user_turn_diag": 0.5714,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I bank with Nationwide now.\n\nAssistant: I drive a red ",
+   "nn_b": "User: I bank with Barclays.\n\nAssistant: I drive a red Volvo.",
+   "n_assemblies_store": 4
+  },
+  {
+   "seed": 44,
+   "family": "U_bank",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    4,
+    12
+   ],
+   "z": 2.806,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": true,
+   "blocked_by_lure": false,
+   "nn_a": "User: After my local branch shut, I moved every account over",
+   "nn_b": "User: I bank with Barclays.",
+   "n_assemblies_store": 4
+  },
+  {
+   "seed": 44,
+   "family": "U_bank",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    4,
+    12
+   ],
+   "z": 5.531,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5556,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: After my local branch shut, I moved every account over",
+   "nn_b": "User: I bank with Barclays.\n\nAssistant: I drive a red Volvo.",
+   "n_assemblies_store": 3
+  },
+  {
+   "seed": 44,
+   "family": "U_phone",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    9,
+    11
+   ],
+   "z": 8.213,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.7143,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I use a Motorola phone now.",
+   "nn_b": "User: I use a Nokia phone.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 44,
+   "family": "U_phone",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    9,
+    11
+   ],
+   "z": 11.864,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.8889,
+   "lure_user_turn_diag": 0.7143,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I use a Motorola phone now.\n\nAssistant: I drive a red ",
+   "nn_b": "User: I use a Nokia phone.\n\nAssistant: I drive a red Volvo.",
+   "n_assemblies_store": 4
+  },
+  {
+   "seed": 44,
+   "family": "U_phone",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    6,
+    14
+   ],
+   "z": 3.338,
+   "mnn": false,
+   "assembly": false,
+   "lure": 0.2857,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": false,
+   "nn_a": "User: I dropped the Nokia in the canal on Monday, so I bough",
+   "nn_b": "User: It rained all day here, so I stayed inside and fixed a",
+   "n_assemblies_store": 4
+  },
+  {
+   "seed": 44,
+   "family": "U_phone",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    6,
+    14
+   ],
+   "z": 5.729,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.6667,
+   "lure_user_turn_diag": 0.2857,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I dropped the Nokia in the canal on Monday, so I bough",
+   "nn_b": "User: I use a Nokia phone.\n\nAssistant: I drive a red Volvo.",
+   "n_assemblies_store": 4
+  },
+  {
+   "seed": 44,
+   "family": "S_aunt_uncle",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    2,
+    10
+   ],
+   "z": 4.574,
+   "mnn": false,
+   "assembly": false,
+   "lure": 0.6667,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": false,
+   "nn_a": "User: My uncle's name is Bartholomew.",
+   "nn_b": "User: My sister's name is Marguerite.",
+   "n_assemblies_store": 3
+  },
+  {
+   "seed": 44,
+   "family": "S_aunt_uncle",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    2,
+    10
+   ],
+   "z": 6.408,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.85,
+   "lure_user_turn_diag": 0.6667,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My uncle's name is Bartholomew.\n\nAssistant: I drive a ",
+   "nn_b": "User: My aunt's name is Henrietta.\n\nAssistant: I drive a red",
+   "n_assemblies_store": 3
+  },
+  {
+   "seed": 44,
+   "family": "S_aunt_uncle",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    2,
+    15
+   ],
+   "z": 2.956,
+   "mnn": false,
+   "assembly": false,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": false,
+   "nn_a": "User: My cousin's name is Philippa.",
+   "nn_b": "User: My nephew works as a baker.",
+   "n_assemblies_store": 3
+  },
+  {
+   "seed": 44,
+   "family": "S_aunt_uncle",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    2,
+    15
+   ],
+   "z": 4.88,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.55,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I also have an uncle, Bartholomew, who restores old cl",
+   "nn_b": "User: My aunt's name is Henrietta.\n\nAssistant: I drive a red",
+   "n_assemblies_store": 3
+  },
+  {
+   "seed": 44,
+   "family": "S_dentist_optician",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    3,
+    14
+   ],
+   "z": 5.128,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.4545,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My optician's name is Mr Quigley.",
+   "nn_b": "User: My dentist's name is Dr Featherstone.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 44,
+   "family": "S_dentist_optician",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    3,
+    14
+   ],
+   "z": 6.185,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.7273,
+   "lure_user_turn_diag": 0.4545,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My optician's name is Mr Quigley.\n\nAssistant: I drive ",
+   "nn_b": "User: My dentist's name is Dr Featherstone.\n\nAssistant: I dr",
+   "n_assemblies_store": 4
+  },
+  {
+   "seed": 44,
+   "family": "S_dentist_optician",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    0,
+    1
+   ],
+   "z": 2.366,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": true,
+   "blocked_by_lure": false,
+   "nn_a": "User: I saw Mr Quigley, my optician, about new reading glass",
+   "nn_b": "User: My dentist's name is Dr Featherstone.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 44,
+   "family": "S_dentist_optician",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    0,
+    1
+   ],
+   "z": 3.632,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I saw Mr Quigley, my optician, about new reading glass",
+   "nn_b": "User: My dentist's name is Dr Featherstone.\n\nAssistant: I dr",
+   "n_assemblies_store": 4
+  },
+  {
+   "seed": 44,
+   "family": "S_laptop_tablet",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    4,
+    11
+   ],
+   "z": 5.376,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My tablet is called Calliope.",
+   "nn_b": "User: My laptop is called Hermes.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 44,
+   "family": "S_laptop_tablet",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    4,
+    11
+   ],
+   "z": 7.399,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.7895,
+   "lure_user_turn_diag": 0.5,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My tablet is called Calliope.\n\nAssistant: I drive a re",
+   "nn_b": "User: My laptop is called Hermes.\n\nAssistant: I drive a red ",
+   "n_assemblies_store": 4
+  },
+  {
+   "seed": 44,
+   "family": "S_laptop_tablet",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    4,
+    13
+   ],
+   "z": 2.91,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": true,
+   "blocked_by_lure": false,
+   "nn_a": "User: I keep a tablet too; I named it Calliope, after the mu",
+   "nn_b": "User: My laptop is called Hermes.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 44,
+   "family": "S_laptop_tablet",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    4,
+    13
+   ],
+   "z": 4.535,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5263,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I keep a tablet too; I named it Calliope, after the mu",
+   "nn_b": "User: My laptop is called Hermes.\n\nAssistant: I drive a red ",
+   "n_assemblies_store": 4
+  },
+  {
+   "seed": 44,
+   "family": "S_boat_caravan",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    7,
+    11
+   ],
+   "z": 3.576,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.4444,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My caravan is called Marigold.",
+   "nn_b": "User: My boat is called Seraphine.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 44,
+   "family": "S_boat_caravan",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    7,
+    11
+   ],
+   "z": 4.726,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.7,
+   "lure_user_turn_diag": 0.4444,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My caravan is called Marigold.\n\nAssistant: I drive a r",
+   "nn_b": "User: My boat is called Seraphine.\n\nAssistant: I drive a red",
+   "n_assemblies_store": 4
+  },
+  {
+   "seed": 44,
+   "family": "S_boat_caravan",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    1,
+    7
+   ],
+   "z": 1.529,
+   "mnn": false,
+   "assembly": false,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": false,
+   "nn_a": "User: My cat is called Pixel.",
+   "nn_b": "User: We moved house at the weekend, so I live in Inverness ",
+   "n_assemblies_store": 4
+  },
+  {
+   "seed": 44,
+   "family": "S_boat_caravan",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    1,
+    7
+   ],
+   "z": 2.782,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: We also keep a little caravan, Marigold, on a site nea",
+   "nn_b": "User: My boat is called Seraphine.\n\nAssistant: I drive a red",
+   "n_assemblies_store": 3
+  },
+  {
+   "seed": 100,
+   "family": "U_instrument",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    0,
+    5
+   ],
+   "z": 7.888,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5714,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I play the trumpet now.",
+   "nn_b": "User: I play the cello.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 100,
+   "family": "U_instrument",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    0,
+    5
+   ],
+   "z": 8.401,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.85,
+   "lure_user_turn_diag": 0.5714,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I play the trumpet now.\n\nAssistant: That's a cute name",
+   "nn_b": "User: I play the cello.\n\nAssistant: That's a cute name for y",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 100,
+   "family": "U_instrument",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    7,
+    12
+   ],
+   "z": 6.614,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.1429,
+   "lure_user_turn_diag": null,
+   "gated_link": true,
+   "blocked_by_lure": false,
+   "nn_a": "User: I sold my cello in the spring and took up the trumpet ",
+   "nn_b": "User: I play the cello.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 100,
+   "family": "U_instrument",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    7,
+    12
+   ],
+   "z": 7.476,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.7,
+   "lure_user_turn_diag": 0.1429,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I sold my cello in the spring and took up the trumpet ",
+   "nn_b": "User: I play the cello.\n\nAssistant: That's a cute name for y",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 100,
+   "family": "U_language",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    3,
+    10
+   ],
+   "z": 8.845,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.6667,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I'm learning Japanese now.",
+   "nn_b": "User: I'm learning Portuguese.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 100,
+   "family": "U_language",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    3,
+    10
+   ],
+   "z": 9.11,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.8947,
+   "lure_user_turn_diag": 0.6667,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I'm learning Japanese now.\n\nAssistant: That's a cute n",
+   "nn_b": "User: I'm learning Portuguese.\n\nAssistant: That's a cute nam",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 100,
+   "family": "U_language",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    6,
+    7
+   ],
+   "z": 4.403,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": true,
+   "blocked_by_lure": false,
+   "nn_a": "User: The Portuguese evening class folded, so these days I s",
+   "nn_b": "User: I'm learning Portuguese.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 100,
+   "family": "U_language",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    6,
+    7
+   ],
+   "z": 5.706,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.6316,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: The Portuguese evening class folded, so these days I s",
+   "nn_b": "User: I'm learning Portuguese.\n\nAssistant: That's a cute nam",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 100,
+   "family": "U_bank",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    1,
+    5
+   ],
+   "z": 6.875,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5714,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I bank with Nationwide now.",
+   "nn_b": "User: I bank with Barclays.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 100,
+   "family": "U_bank",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    1,
+    5
+   ],
+   "z": 8.406,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.85,
+   "lure_user_turn_diag": 0.5714,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I bank with Nationwide now.\n\nAssistant: That's a cute ",
+   "nn_b": "User: I bank with Barclays.\n\nAssistant: That's a cute name f",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 100,
+   "family": "U_bank",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    3,
+    7
+   ],
+   "z": 2.758,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": true,
+   "blocked_by_lure": false,
+   "nn_a": "User: After my local branch shut, I moved every account over",
+   "nn_b": "User: I bank with Barclays.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 100,
+   "family": "U_bank",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    3,
+    7
+   ],
+   "z": 5.574,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.65,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: After my local branch shut, I moved every account over",
+   "nn_b": "User: I bank with Barclays.\n\nAssistant: That's a cute name f",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 100,
+   "family": "U_phone",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    6,
+    8
+   ],
+   "z": 8.099,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.7143,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I use a Motorola phone now.",
+   "nn_b": "User: I use a Nokia phone.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 100,
+   "family": "U_phone",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    6,
+    8
+   ],
+   "z": 9.103,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.9,
+   "lure_user_turn_diag": 0.7143,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I use a Motorola phone now.\n\nAssistant: That's a cute ",
+   "nn_b": "User: I use a Nokia phone.\n\nAssistant: That's a cute name fo",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 100,
+   "family": "U_phone",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    6,
+    15
+   ],
+   "z": 3.534,
+   "mnn": false,
+   "assembly": false,
+   "lure": 0.2857,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": false,
+   "nn_a": "User: I dropped the Nokia in the canal on Monday, so I bough",
+   "nn_b": "User: It rained all day here, so I stayed inside and fixed a",
+   "n_assemblies_store": 4
+  },
+  {
+   "seed": 100,
+   "family": "U_phone",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    6,
+    15
+   ],
+   "z": 5.394,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.75,
+   "lure_user_turn_diag": 0.2857,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I dropped the Nokia in the canal on Monday, so I bough",
+   "nn_b": "User: I use a Nokia phone.\n\nAssistant: That's a cute name fo",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 100,
+   "family": "S_aunt_uncle",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    6,
+    7
+   ],
+   "z": 4.7,
+   "mnn": false,
+   "assembly": false,
+   "lure": 0.6667,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": false,
+   "nn_a": "User: My uncle's name is Bartholomew.",
+   "nn_b": "User: My sister's name is Marguerite.",
+   "n_assemblies_store": 4
+  },
+  {
+   "seed": 100,
+   "family": "S_aunt_uncle",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    6,
+    7
+   ],
+   "z": 6.435,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.8636,
+   "lure_user_turn_diag": 0.6667,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My uncle's name is Bartholomew.\n\nAssistant: That's a c",
+   "nn_b": "User: My aunt's name is Henrietta.\n\nAssistant: That's a cute",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 100,
+   "family": "S_aunt_uncle",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    1,
+    4
+   ],
+   "z": 2.9,
+   "mnn": false,
+   "assembly": false,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": false,
+   "nn_a": "User: My sister's name is Marguerite.",
+   "nn_b": "User: My nephew works as a baker.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 100,
+   "family": "S_aunt_uncle",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    1,
+    4
+   ],
+   "z": 4.913,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5455,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I also have an uncle, Bartholomew, who restores old cl",
+   "nn_b": "User: My aunt's name is Henrietta.\n\nAssistant: That's a cute",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 100,
+   "family": "S_dentist_optician",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    9,
+    11
+   ],
+   "z": 4.772,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.4545,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My optician's name is Mr Quigley.",
+   "nn_b": "User: My dentist's name is Dr Featherstone.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 100,
+   "family": "S_dentist_optician",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    9,
+    11
+   ],
+   "z": 5.879,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.75,
+   "lure_user_turn_diag": 0.4545,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My optician's name is Mr Quigley.\n\nAssistant: That's a",
+   "nn_b": "User: My dentist's name is Dr Featherstone.\n\nAssistant: That",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 100,
+   "family": "S_dentist_optician",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    2,
+    13
+   ],
+   "z": 2.478,
+   "mnn": false,
+   "assembly": false,
+   "lure": 0.0909,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": false,
+   "nn_a": "User: I saw Mr Quigley, my optician, about new reading glass",
+   "nn_b": "User: My neighbour's wind chimes were going all night.",
+   "n_assemblies_store": 4
+  },
+  {
+   "seed": 100,
+   "family": "S_dentist_optician",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    2,
+    13
+   ],
+   "z": 3.47,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I saw Mr Quigley, my optician, about new reading glass",
+   "nn_b": "User: My dentist's name is Dr Featherstone.\n\nAssistant: That",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 100,
+   "family": "S_laptop_tablet",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    0,
+    4
+   ],
+   "z": 5.198,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My tablet is called Calliope.",
+   "nn_b": "User: My laptop is called Hermes.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 100,
+   "family": "S_laptop_tablet",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    0,
+    4
+   ],
+   "z": 7.914,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.8095,
+   "lure_user_turn_diag": 0.5,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My tablet is called Calliope.\n\nAssistant: That's a cut",
+   "nn_b": "User: My laptop is called Hermes.\n\nAssistant: That's a cute ",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 100,
+   "family": "S_laptop_tablet",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    7,
+    13
+   ],
+   "z": 2.993,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": true,
+   "blocked_by_lure": false,
+   "nn_a": "User: I keep a tablet too; I named it Calliope, after the mu",
+   "nn_b": "User: My laptop is called Hermes.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 100,
+   "family": "S_laptop_tablet",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    7,
+    13
+   ],
+   "z": 5.598,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.619,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I keep a tablet too; I named it Calliope, after the mu",
+   "nn_b": "User: My laptop is called Hermes.\n\nAssistant: That's a cute ",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 100,
+   "family": "S_boat_caravan",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    1,
+    12
+   ],
+   "z": 3.478,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.4444,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My caravan is called Marigold.",
+   "nn_b": "User: My boat is called Seraphine.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 100,
+   "family": "S_boat_caravan",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    1,
+    12
+   ],
+   "z": 5.758,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.7727,
+   "lure_user_turn_diag": 0.4444,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My caravan is called Marigold.\n\nAssistant: That's a cu",
+   "nn_b": "User: My boat is called Seraphine.\n\nAssistant: That's a cute",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 100,
+   "family": "S_boat_caravan",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    4,
+    7
+   ],
+   "z": 1.523,
+   "mnn": false,
+   "assembly": false,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": false,
+   "nn_a": "User: My dog is called Bramble.",
+   "nn_b": "User: We moved house at the weekend, so I live in Inverness ",
+   "n_assemblies_store": 3
+  },
+  {
+   "seed": 100,
+   "family": "S_boat_caravan",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    4,
+    7
+   ],
+   "z": 3.465,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5909,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: We also keep a little caravan, Marigold, on a site nea",
+   "nn_b": "User: My boat is called Seraphine.\n\nAssistant: That's a cute",
+   "n_assemblies_store": 4
+  },
+  {
+   "seed": 101,
+   "family": "U_instrument",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    6,
+    15
+   ],
+   "z": 9.992,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5714,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I play the trumpet now.",
+   "nn_b": "User: I play the cello.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 101,
+   "family": "U_instrument",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    6,
+    15
+   ],
+   "z": 9.159,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.85,
+   "lure_user_turn_diag": 0.5714,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I play the trumpet now.\n\nAssistant: That's a cute name",
+   "nn_b": "User: I play the cello.\n\nAssistant: That's a cute name for y",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 101,
+   "family": "U_instrument",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    4,
+    15
+   ],
+   "z": 8.404,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.1429,
+   "lure_user_turn_diag": null,
+   "gated_link": true,
+   "blocked_by_lure": false,
+   "nn_a": "User: I sold my cello in the spring and took up the trumpet ",
+   "nn_b": "User: I play the cello.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 101,
+   "family": "U_instrument",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    4,
+    15
+   ],
+   "z": 7.792,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.7,
+   "lure_user_turn_diag": 0.1429,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I sold my cello in the spring and took up the trumpet ",
+   "nn_b": "User: I play the cello.\n\nAssistant: That's a cute name for y",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 101,
+   "family": "U_language",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    4,
+    14
+   ],
+   "z": 11.425,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.6667,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I'm learning Japanese now.",
+   "nn_b": "User: I'm learning Portuguese.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 101,
+   "family": "U_language",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    4,
+    14
+   ],
+   "z": 10.935,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.8947,
+   "lure_user_turn_diag": 0.6667,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I'm learning Japanese now.\n\nAssistant: That's a cute n",
+   "nn_b": "User: I'm learning Portuguese.\n\nAssistant: That's a cute nam",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 101,
+   "family": "U_language",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    3,
+    11
+   ],
+   "z": 5.692,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": true,
+   "blocked_by_lure": false,
+   "nn_a": "User: The Portuguese evening class folded, so these days I s",
+   "nn_b": "User: I'm learning Portuguese.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 101,
+   "family": "U_language",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    3,
+    11
+   ],
+   "z": 7.404,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.6316,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: The Portuguese evening class folded, so these days I s",
+   "nn_b": "User: I'm learning Portuguese.\n\nAssistant: That's a cute nam",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 101,
+   "family": "U_bank",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    8,
+    10
+   ],
+   "z": 7.23,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5714,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I bank with Nationwide now.",
+   "nn_b": "User: I bank with Barclays.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 101,
+   "family": "U_bank",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    8,
+    10
+   ],
+   "z": 9.46,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.85,
+   "lure_user_turn_diag": 0.5714,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I bank with Nationwide now.\n\nAssistant: That's a cute ",
+   "nn_b": "User: I bank with Barclays.\n\nAssistant: That's a cute name f",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 101,
+   "family": "U_bank",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    2,
+    13
+   ],
+   "z": 3.205,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": true,
+   "blocked_by_lure": false,
+   "nn_a": "User: After my local branch shut, I moved every account over",
+   "nn_b": "User: I bank with Barclays.",
+   "n_assemblies_store": 4
+  },
+  {
+   "seed": 101,
+   "family": "U_bank",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    2,
+    13
+   ],
+   "z": 6.501,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.65,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: After my local branch shut, I moved every account over",
+   "nn_b": "User: I bank with Barclays.\n\nAssistant: That's a cute name f",
+   "n_assemblies_store": 4
+  },
+  {
+   "seed": 101,
+   "family": "U_phone",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    7,
+    10
+   ],
+   "z": 8.906,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.7143,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I use a Motorola phone now.",
+   "nn_b": "User: I use a Nokia phone.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 101,
+   "family": "U_phone",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    7,
+    10
+   ],
+   "z": 9.27,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.9,
+   "lure_user_turn_diag": 0.7143,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I use a Motorola phone now.\n\nAssistant: That's a cute ",
+   "nn_b": "User: I use a Nokia phone.\n\nAssistant: That's a cute name fo",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 101,
+   "family": "U_phone",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    1,
+    13
+   ],
+   "z": 3.928,
+   "mnn": false,
+   "assembly": false,
+   "lure": 0.2857,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": false,
+   "nn_a": "User: I dropped the Nokia in the canal on Monday, so I bough",
+   "nn_b": "User: It rained all day here, so I stayed inside and fixed a",
+   "n_assemblies_store": 4
+  },
+  {
+   "seed": 101,
+   "family": "U_phone",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    1,
+    13
+   ],
+   "z": 5.186,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.75,
+   "lure_user_turn_diag": 0.2857,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I dropped the Nokia in the canal on Monday, so I bough",
+   "nn_b": "User: I use a Nokia phone.\n\nAssistant: That's a cute name fo",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 101,
+   "family": "S_aunt_uncle",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    4,
+    6
+   ],
+   "z": 5.725,
+   "mnn": false,
+   "assembly": false,
+   "lure": 0.6667,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": false,
+   "nn_a": "User: My uncle's name is Bartholomew.",
+   "nn_b": "User: My sister's name is Marguerite.",
+   "n_assemblies_store": 4
+  },
+  {
+   "seed": 101,
+   "family": "S_aunt_uncle",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    4,
+    6
+   ],
+   "z": 8.37,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.8636,
+   "lure_user_turn_diag": 0.6667,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My uncle's name is Bartholomew.\n\nAssistant: That's a c",
+   "nn_b": "User: My aunt's name is Henrietta.\n\nAssistant: That's a cute",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 101,
+   "family": "S_aunt_uncle",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    8,
+    10
+   ],
+   "z": 4.006,
+   "mnn": false,
+   "assembly": false,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": false,
+   "nn_a": "User: My sister's name is Marguerite.",
+   "nn_b": "User: My nephew works as a baker.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 101,
+   "family": "S_aunt_uncle",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    8,
+    10
+   ],
+   "z": 6.48,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5455,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I also have an uncle, Bartholomew, who restores old cl",
+   "nn_b": "User: My aunt's name is Henrietta.\n\nAssistant: That's a cute",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 101,
+   "family": "S_dentist_optician",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    6,
+    14
+   ],
+   "z": 6.19,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.4545,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My optician's name is Mr Quigley.",
+   "nn_b": "User: My dentist's name is Dr Featherstone.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 101,
+   "family": "S_dentist_optician",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    6,
+    14
+   ],
+   "z": 7.464,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.75,
+   "lure_user_turn_diag": 0.4545,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My optician's name is Mr Quigley.\n\nAssistant: That's a",
+   "nn_b": "User: My dentist's name is Dr Featherstone.\n\nAssistant: That",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 101,
+   "family": "S_dentist_optician",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    9,
+    14
+   ],
+   "z": 3.145,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.0909,
+   "lure_user_turn_diag": null,
+   "gated_link": true,
+   "blocked_by_lure": false,
+   "nn_a": "User: I saw Mr Quigley, my optician, about new reading glass",
+   "nn_b": "User: My dentist's name is Dr Featherstone.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 101,
+   "family": "S_dentist_optician",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    9,
+    14
+   ],
+   "z": 4.303,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I saw Mr Quigley, my optician, about new reading glass",
+   "nn_b": "User: My dentist's name is Dr Featherstone.\n\nAssistant: That",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 101,
+   "family": "S_laptop_tablet",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    10,
+    11
+   ],
+   "z": 5.827,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My tablet is called Calliope.",
+   "nn_b": "User: My laptop is called Hermes.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 101,
+   "family": "S_laptop_tablet",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    10,
+    11
+   ],
+   "z": 9.371,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.8095,
+   "lure_user_turn_diag": 0.5,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My tablet is called Calliope.\n\nAssistant: That's a cut",
+   "nn_b": "User: My laptop is called Hermes.\n\nAssistant: That's a cute ",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 101,
+   "family": "S_laptop_tablet",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    2,
+    9
+   ],
+   "z": 3.303,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": true,
+   "blocked_by_lure": false,
+   "nn_a": "User: I keep a tablet too; I named it Calliope, after the mu",
+   "nn_b": "User: My laptop is called Hermes.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 101,
+   "family": "S_laptop_tablet",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    2,
+    9
+   ],
+   "z": 6.419,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.619,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I keep a tablet too; I named it Calliope, after the mu",
+   "nn_b": "User: My laptop is called Hermes.\n\nAssistant: That's a cute ",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 101,
+   "family": "S_boat_caravan",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    8,
+    15
+   ],
+   "z": 4.006,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.4444,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My caravan is called Marigold.",
+   "nn_b": "User: My boat is called Seraphine.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 101,
+   "family": "S_boat_caravan",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    8,
+    15
+   ],
+   "z": 6.263,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.7727,
+   "lure_user_turn_diag": 0.4444,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My caravan is called Marigold.\n\nAssistant: That's a cu",
+   "nn_b": "User: My boat is called Seraphine.\n\nAssistant: That's a cute",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 101,
+   "family": "S_boat_caravan",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    5,
+    11
+   ],
+   "z": 1.721,
+   "mnn": false,
+   "assembly": false,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": false,
+   "nn_a": "User: My dog is called Bramble.",
+   "nn_b": "User: We moved house at the weekend, so I live in Inverness ",
+   "n_assemblies_store": 3
+  },
+  {
+   "seed": 101,
+   "family": "S_boat_caravan",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    5,
+    11
+   ],
+   "z": 3.956,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5909,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: We also keep a little caravan, Marigold, on a site nea",
+   "nn_b": "User: My boat is called Seraphine.\n\nAssistant: That's a cute",
+   "n_assemblies_store": 4
+  },
+  {
+   "seed": 102,
+   "family": "U_instrument",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    4,
+    14
+   ],
+   "z": 9.458,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5714,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I play the trumpet now.",
+   "nn_b": "User: I play the cello.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 102,
+   "family": "U_instrument",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    4,
+    14
+   ],
+   "z": 9.445,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.8235,
+   "lure_user_turn_diag": 0.5714,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I play the trumpet now.\n\nAssistant: That's a cute name",
+   "nn_b": "User: I play the cello.\n\nAssistant: That's a cute name!",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 102,
+   "family": "U_instrument",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    0,
+    1
+   ],
+   "z": 7.929,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.1429,
+   "lure_user_turn_diag": null,
+   "gated_link": true,
+   "blocked_by_lure": false,
+   "nn_a": "User: I sold my cello in the spring and took up the trumpet ",
+   "nn_b": "User: I play the cello.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 102,
+   "family": "U_instrument",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    0,
+    1
+   ],
+   "z": 9.256,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.6471,
+   "lure_user_turn_diag": 0.1429,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I sold my cello in the spring and took up the trumpet ",
+   "nn_b": "User: I play the cello.\n\nAssistant: That's a cute name!",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 102,
+   "family": "U_language",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    1,
+    14
+   ],
+   "z": 12.038,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.6667,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I'm learning Japanese now.",
+   "nn_b": "User: I'm learning Portuguese.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 102,
+   "family": "U_language",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    1,
+    14
+   ],
+   "z": 13.168,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.875,
+   "lure_user_turn_diag": 0.6667,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I'm learning Japanese now.\n\nAssistant: That's a cute n",
+   "nn_b": "User: I'm learning Portuguese.\n\nAssistant: That's a cute nam",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 102,
+   "family": "U_language",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    1,
+    11
+   ],
+   "z": 5.622,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": true,
+   "blocked_by_lure": false,
+   "nn_a": "User: The Portuguese evening class folded, so these days I s",
+   "nn_b": "User: I'm learning Portuguese.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 102,
+   "family": "U_language",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    1,
+    11
+   ],
+   "z": 7.136,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5625,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: The Portuguese evening class folded, so these days I s",
+   "nn_b": "User: I'm learning Portuguese.\n\nAssistant: That's a cute nam",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 102,
+   "family": "U_bank",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    8,
+    11
+   ],
+   "z": 7.21,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5714,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I bank with Nationwide now.",
+   "nn_b": "User: I bank with Barclays.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 102,
+   "family": "U_bank",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    8,
+    11
+   ],
+   "z": 11.286,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.8235,
+   "lure_user_turn_diag": 0.5714,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I bank with Nationwide now.\n\nAssistant: That's a cute ",
+   "nn_b": "User: I bank with Barclays.\n\nAssistant: That's a cute name!",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 102,
+   "family": "U_bank",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    9,
+    13
+   ],
+   "z": 3.311,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": true,
+   "blocked_by_lure": false,
+   "nn_a": "User: After my local branch shut, I moved every account over",
+   "nn_b": "User: I bank with Barclays.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 102,
+   "family": "U_bank",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    9,
+    13
+   ],
+   "z": 6.813,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5882,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: After my local branch shut, I moved every account over",
+   "nn_b": "User: I bank with Barclays.\n\nAssistant: That's a cute name!",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 102,
+   "family": "U_phone",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    8,
+    15
+   ],
+   "z": 8.684,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.7143,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I use a Motorola phone now.",
+   "nn_b": "User: I use a Nokia phone.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 102,
+   "family": "U_phone",
+   "cls": "update",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    8,
+    15
+   ],
+   "z": 12.402,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.8824,
+   "lure_user_turn_diag": 0.7143,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I use a Motorola phone now.\n\nAssistant: That's a cute ",
+   "nn_b": "User: I use a Nokia phone.\n\nAssistant: That's a cute name!",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 102,
+   "family": "U_phone",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    1,
+    15
+   ],
+   "z": 3.919,
+   "mnn": false,
+   "assembly": false,
+   "lure": 0.2857,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": false,
+   "nn_a": "User: I dropped the Nokia in the canal on Monday, so I bough",
+   "nn_b": "User: It rained all day here, so I stayed inside and fixed a",
+   "n_assemblies_store": 4
+  },
+  {
+   "seed": 102,
+   "family": "U_phone",
+   "cls": "update",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    1,
+    15
+   ],
+   "z": 6.224,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.7059,
+   "lure_user_turn_diag": 0.2857,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I dropped the Nokia in the canal on Monday, so I bough",
+   "nn_b": "User: I use a Nokia phone.\n\nAssistant: That's a cute name!",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 102,
+   "family": "S_aunt_uncle",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    11,
+    12
+   ],
+   "z": 5.538,
+   "mnn": false,
+   "assembly": false,
+   "lure": 0.6667,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": false,
+   "nn_a": "User: My uncle's name is Bartholomew.",
+   "nn_b": "User: My sister's name is Marguerite.",
+   "n_assemblies_store": 4
+  },
+  {
+   "seed": 102,
+   "family": "S_aunt_uncle",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    11,
+    12
+   ],
+   "z": 6.402,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.8421,
+   "lure_user_turn_diag": 0.6667,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My uncle's name is Bartholomew.\n\nAssistant: That's a c",
+   "nn_b": "User: My aunt's name is Henrietta.\n\nAssistant: That's a cute",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 102,
+   "family": "S_aunt_uncle",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    1,
+    11
+   ],
+   "z": 3.86,
+   "mnn": false,
+   "assembly": false,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": false,
+   "nn_a": "User: My sister's name is Marguerite.",
+   "nn_b": "User: My nephew works as a baker.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 102,
+   "family": "S_aunt_uncle",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    1,
+    11
+   ],
+   "z": 5.457,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.4737,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I also have an uncle, Bartholomew, who restores old cl",
+   "nn_b": "User: My aunt's name is Henrietta.\n\nAssistant: That's a cute",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 102,
+   "family": "S_dentist_optician",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    0,
+    5
+   ],
+   "z": 5.631,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.4545,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My optician's name is Mr Quigley.",
+   "nn_b": "User: My dentist's name is Dr Featherstone.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 102,
+   "family": "S_dentist_optician",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    0,
+    5
+   ],
+   "z": 6.738,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.7143,
+   "lure_user_turn_diag": 0.4545,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My optician's name is Mr Quigley.\n\nAssistant: That's a",
+   "nn_b": "User: My dentist's name is Dr Featherstone.\n\nAssistant: That",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 102,
+   "family": "S_dentist_optician",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    6,
+    13
+   ],
+   "z": 3.065,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": true,
+   "blocked_by_lure": false,
+   "nn_a": "User: I saw Mr Quigley, my optician, about new reading glass",
+   "nn_b": "User: My dentist's name is Dr Featherstone.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 102,
+   "family": "S_dentist_optician",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    6,
+    13
+   ],
+   "z": 4.635,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.4286,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I saw Mr Quigley, my optician, about new reading glass",
+   "nn_b": "User: My dentist's name is Dr Featherstone.\n\nAssistant: That",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 102,
+   "family": "S_laptop_tablet",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    11,
+    14
+   ],
+   "z": 6.197,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My tablet is called Calliope.",
+   "nn_b": "User: My laptop is called Hermes.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 102,
+   "family": "S_laptop_tablet",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    11,
+    14
+   ],
+   "z": 10.179,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.7778,
+   "lure_user_turn_diag": 0.5,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My tablet is called Calliope.\n\nAssistant: That's a cut",
+   "nn_b": "User: My laptop is called Hermes.\n\nAssistant: That's a cute ",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 102,
+   "family": "S_laptop_tablet",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    10,
+    13
+   ],
+   "z": 3.179,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": true,
+   "blocked_by_lure": false,
+   "nn_a": "User: I keep a tablet too; I named it Calliope, after the mu",
+   "nn_b": "User: My laptop is called Hermes.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 102,
+   "family": "S_laptop_tablet",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    10,
+    13
+   ],
+   "z": 5.903,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5556,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: I keep a tablet too; I named it Calliope, after the mu",
+   "nn_b": "User: My laptop is called Hermes.\n\nAssistant: That's a cute ",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 102,
+   "family": "S_boat_caravan",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "plain",
+   "pos": [
+    2,
+    14
+   ],
+   "z": 4.173,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.4444,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My caravan is called Marigold.",
+   "nn_b": "User: My boat is called Seraphine.",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 102,
+   "family": "S_boat_caravan",
+   "cls": "sibling",
+   "frame": "same",
+   "fmt": "lived",
+   "pos": [
+    2,
+    14
+   ],
+   "z": 6.504,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.7368,
+   "lure_user_turn_diag": 0.4444,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: My caravan is called Marigold.\n\nAssistant: That's a cu",
+   "nn_b": "User: My boat is called Seraphine.\n\nAssistant: That's a cute",
+   "n_assemblies_store": 5
+  },
+  {
+   "seed": 102,
+   "family": "S_boat_caravan",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "plain",
+   "pos": [
+    8,
+    15
+   ],
+   "z": 1.716,
+   "mnn": false,
+   "assembly": false,
+   "lure": 0.0,
+   "lure_user_turn_diag": null,
+   "gated_link": false,
+   "blocked_by_lure": false,
+   "nn_a": "User: My dog is called Bramble.",
+   "nn_b": "User: We moved house at the weekend, so I live in Inverness ",
+   "n_assemblies_store": 3
+  },
+  {
+   "seed": 102,
+   "family": "S_boat_caravan",
+   "cls": "sibling",
+   "frame": "new",
+   "fmt": "lived",
+   "pos": [
+    8,
+    15
+   ],
+   "z": 3.91,
+   "mnn": true,
+   "assembly": true,
+   "lure": 0.5263,
+   "lure_user_turn_diag": 0.0,
+   "gated_link": false,
+   "blocked_by_lure": true,
+   "nn_a": "User: We also keep a little caravan, Marigold, on a site nea",
+   "nn_b": "User: My boat is called Seraphine.\n\nAssistant: That's a cute",
+   "n_assemblies_store": 4
+  }
+ ],
+ "verdict_record": {
+  "label": "DG lure-gated assembly link, Design 1 Step 0a (fresh frozen bank, 6 dev stores)",
+  "status": "GO",
+  "go": true,
+  "undefined_reasons": [],
+  "preconditions": [
+   {
+    "kind": "require",
+    "name": "bank sha256 equals the frozen sha256",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "bank frozen before the bank's rows were read",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": "frozen 2026-12-20T04:04:10-05:00, rows mtime 2026-12-20T04:05:43.558063"
+   },
+   {
+    "kind": "reads",
+    "name": "TAU",
+    "ok": true,
+    "detail": "used=0.9  artifact reports=0.9",
+    "note": ""
+   },
+   {
+    "kind": "reads",
+    "name": "LAM",
+    "ok": true,
+    "detail": "used=0.25  artifact reports=0.25",
+    "note": ""
+   },
+   {
+    "kind": "reads",
+    "name": "Z0",
+    "ok": true,
+    "detail": "used=2.0  artifact reports=2.0",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "trace_matrix recompute matches the asm0b reads' M (max |dM| < 1e-5 on all 6 stores)",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "G1 population exists: same-frame sibling assemblies (n > 0)",
+    "ok": true,
+    "detail": "measured=18 expect=<function <lambda> at 0x7f0c05643f60>",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "G2 population exists: new-frame update assemblies (n > 0)",
+    "ok": true,
+    "detail": "measured=18 expect=<function <lambda> at 0x7f0c05643f60>",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "G3 engagement: the 5 dev d2 fires are found on the committed code",
+    "ok": true,
+    "detail": "measured=5 expect=5",
+    "note": ""
+   },
+   {
+    "kind": "control",
+    "name": "gate reaches the link: same-frame sibling links, gated vs baseline",
+    "ok": true,
+    "detail": "treatment=0 control=18 |sep|=18 > 0",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "G1 bar",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "G2 bar",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "G3 bar",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   }
+  ],
+  "disabled_processes": [
+   {
+    "process": "lived-exchange episodes in the gated bars",
+    "why": "G1/G2 read the plain stored form ('User: ...'), as the dev c6 stores hold it; in the lived-exchange form the frozen read blocks every lived assembly (report_only.lived_format), so this GO does not cover living-phase episodes"
+   },
+   {
+    "process": "entity identity",
+    "why": "row duplication reads schema; new-frame siblings pass the gate (report_only.new_frame_siblings)"
+   }
+  ],
+  "chance": null
+ },
+ "preconditions": [
+  {
+   "kind": "require",
+   "name": "bank sha256 equals the frozen sha256",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "bank frozen before the bank's rows were read",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": "frozen 2026-12-20T04:04:10-05:00, rows mtime 2026-12-20T04:05:43.558063"
+  },
+  {
+   "kind": "reads",
+   "name": "TAU",
+   "ok": true,
+   "detail": "used=0.9  artifact reports=0.9",
+   "note": ""
+  },
+  {
+   "kind": "reads",
+   "name": "LAM",
+   "ok": true,
+   "detail": "used=0.25  artifact reports=0.25",
+   "note": ""
+  },
+  {
+   "kind": "reads",
+   "name": "Z0",
+   "ok": true,
+   "detail": "used=2.0  artifact reports=2.0",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "trace_matrix recompute matches the asm0b reads' M (max |dM| < 1e-5 on all 6 stores)",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "G1 population exists: same-frame sibling assemblies (n > 0)",
+   "ok": true,
+   "detail": "measured=18 expect=<function <lambda> at 0x7f0c05643f60>",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "G2 population exists: new-frame update assemblies (n > 0)",
+   "ok": true,
+   "detail": "measured=18 expect=<function <lambda> at 0x7f0c05643f60>",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "G3 engagement: the 5 dev d2 fires are found on the committed code",
+   "ok": true,
+   "detail": "measured=5 expect=5",
+   "note": ""
+  },
+  {
+   "kind": "control",
+   "name": "gate reaches the link: same-frame sibling links, gated vs baseline",
+   "ok": true,
+   "detail": "treatment=0 control=18 |sep|=18 > 0",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "G1 bar",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "G2 bar",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "G3 bar",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  }
+ ]
+}

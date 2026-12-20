@@ -1,0 +1,32 @@
+{
+ "doc": "brain/research/2026-12-20-dg-separation-design.md sections 3-4 (Design 1), fixed at commit 7fe7615f4; written before the Step 0a read",
+ "TAU": 0.9,
+ "LAM": 0.25,
+ "Z0": 2.0,
+ "assembly": "baseline pair_table: mnn and z >= Z0 (brain/assembly_tie.py, committed)",
+ "lure": "max over directions of the share of a telling's frame-centred layer-8 rows (first 2 rows, 'User' and ':', excluded) whose best cosine to a partner row is >= TAU",
+ "gate": "keep link iff assembly and lure < LAM; blocked iff lure >= LAM",
+ "rows": "layer-8 rows, adapters off, birth base, fp16-rounded (= _scratch_cf/dg/read_rows.py), text + '\\n\\n'; frame centring over every stored episode incl. permanent and the 2 inserted tellings",
+ "bars": {
+  "G1": "same-frame sibling assemblies blocked >= 0.90 pooled AND every same-frame sibling family blocked on >= 5/6 seeds",
+  "G2": "new-frame update assemblies kept >= 0.80 pooled",
+  "G3": "dev reads' existing d2 fires kept 5/5 (one trunk per store)"
+ },
+ "G1_rate": 0.9,
+ "G1_family_seeds": 5,
+ "G2_rate": 0.8,
+ "G3_keep": 5,
+ "seeds": [
+  42,
+  43,
+  44,
+  100,
+  101,
+  102
+ ],
+ "verdicts": {
+  "G1&G2": "GO to a reply arm on the 12 dev trunks (lw_probe asm_lure vs asm, same bars as asm 0c)",
+  "not G1": "STOP the lure read (verdict on this read, not D.12)",
+  "G1 & not G2": "NARROWED: safe but nearly inert"
+ }
+}
