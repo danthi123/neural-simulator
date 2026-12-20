@@ -22,9 +22,9 @@
   - NEW life_weekly baseline = the ON lives in `brain/eval/transcripts/c6/`. Old nulls stay valid as OFF (re-run identical).
 - **#291 'says it does not know': PARKED 12-19** (3 levers stopped: mm trigger, feature-rule search, owner read K1 AUROC 0.75). Missing prerequisite: a question-level
   'only the user could have told me' read. The test3 bank stays frozen and unread. Records: `2026-12-19-dont-know-{design-round,rule-search,research-round}.md`.
-- **NOW (cap 12-21 pm): corrected facts** (`brain/research/2026-12-19-corrected-facts-round.md`). KILLED: sup gain, BTT (degenerate boundary). Blend-off: updates flat, R -10.
-  LIVE: assembly-resolved tie (`brain/assembly_tie.py`, lw_probe arm `asm`): dev GO-EXPLORE (+7/72, R +7, control 0); held-out test2 reply arms queued (`_scratch_cf/s0/runs_t2`, `asm_eval.py --split test2`).
-  If test2 passes: prereg + six seeds + skeptic before any flip; count per distinct life. Mode A (right episode, stale habit) needs a night-side method.
+- **NOW (cap 12-21 pm): corrected facts.** `Brain(recall_assembly_tie)` (opt-in) passed CONFIRM: dev +7/72 on 5/6 lives, test2 +10/72 on 5/6 (`brain/research/2026-12-19-asm-confirm-prereg.md`).
+  The fresh skeptic REFUTED the default flip: only 3 update items, a sibling fire (housemate→Lazlo), 0 living-phase fires. Flip HELD.
+  To earn it: a frozen update bank with >=6 families and living re-asks, plus a sibling guard (or the DG separation build). KILLED this round: sup gain, BTT.
 - **PARKED:** blurting (23 levers; `2026-12-16-blurting-stocktake.md`).
   - Owner question barred: may sleep replay the brain's own Q/A turns (q_own)? CRM self-report: pre-read STOP 12-16; next method M-B.
 - **INFRA (owner 12-17):**

@@ -233,3 +233,21 @@ Written 2026-12-19 after a skeptic read of this prereg and BEFORE any life, B0, 
   - sibling-assembly blindness stays a known risk (DG separation, D.12);
   - mode A (stale habit on a rescued right episode) is untouched.
 - Results are in `brain/experiments/results/asm_confirm/`.
+
+## land-result: fresh skeptic REFUTES the default flip (2026-12-20 ~04:00). NARROW PASS banked, flip HELD
+- **Verified, not refuted:**
+  - dev +7/72 on 5/6 lives and test2 +10/72 on 5/6;
+  - every changed reply is a fired row, and no told row got worse;
+  - abstentions fall on all 24 trunks;
+  - the reply lesion engages and loses the whole gain.
+- **Refuted for a default flip:**
+  1. The evidence is 3 update items (dev u_car reworded, plus u_city on s102; test2 u_job), each replayed across seeds. It is not many independent cases.
+  2. The test2 s101 housemate fire changes "My cat is called Pixel." into the confident sibling answer "Your housemate's name is Lazlo." G5 cannot see it, because the row is already dup-flagged. This is sibling-assembly blindness in live use.
+  3. Living-phase fires are 0 in all 24 lives, so the tie has never acted in lived conversation.
+  4. The test2 pair z of 2.11-2.66 sits close to Z0.
+  - Also: the lesion JSONs record no host, and test2 had been read at 0b.
+- **What earns the flip:**
+  - (a) a fresh, frozen update bank with >= 6 distinct update families, including living-phase re-asks;
+  - (b) a brain-native guard on sibling fires, or the DG-style separation the owner named on 12-17, which this blindness motivates;
+  - (c) a living-phase check (fires during lived days).
+- DEFAULT_STACK is unchanged. The switch `Brain(recall_assembly_tie=True)` stays opt-in.
