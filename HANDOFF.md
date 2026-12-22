@@ -25,7 +25,7 @@
   - RUNNING: math-first loop (workflow run wf_efa73854-496; axioms + harness in `_scratch_arch/math/`; doc on finish `2026-12-22-math-first-knowledge-mechanisms.md`).
     Mini-PC lane pool40/41/42 runs every mechanism x 6 seeds x 3 sizes (`_scratch_arch/math/pool/`, loop PID in lane.pid, stop with pool/STOP; SUMMARY.md).
     Width-scaling + sparse k-active reservoir test (workflow run wf_c6ae0bc3-a7c, doc `2026-12-22-reservoir-width-scaling.md`).
-  - Phone pings do not reach the owner; they check in manually.
+    Rounds 1-2: 18/18 rejected (tables + rule miners). Redirect after round 3 uses the owner prior-art scan `_scratch_arch/prior_art_hybrid_2026-12-22.md` (gaps 1-5).
 - **PARKED:** blurting (23 levers; `2026-12-16-blurting-stocktake.md`).
   - Owner question barred: may sleep replay the brain's own Q/A turns (q_own)? CRM self-report: pre-read STOP 12-16; next method M-B.
 - **INFRA (owner 12-17):**
