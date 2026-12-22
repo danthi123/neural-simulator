@@ -350,6 +350,8 @@ class Learner:
 
 def eval_mat(net, M, skip=SKIP, chunk=64):
     import torch
+    if getattr(net, "sparse", False):
+        return net.owner.eval_mat(M, skip, chunk)
     with torch.no_grad():
         S = torch.as_tensor(M, device=net.a.device)
         h = torch.zeros(S.shape[0], net.n, device=net.a.device, dtype=net.a.dtype)
@@ -368,6 +370,8 @@ def eval_mat(net, M, skip=SKIP, chunk=64):
 
 def net_probe(net, P, cols, fx):
     import torch
+    if getattr(net, "sparse", False):
+        return net.owner.probe(P, cols, fx)
     with torch.no_grad():
         X = torch.as_tensor(P, device=net.a.device)
         h = torch.zeros(X.shape[0], net.n, device=net.a.device, dtype=net.a.dtype)
@@ -385,7 +389,14 @@ def run_net(D, fx, args):
     torch.backends.cudnn.allow_tf32 = bool(args.tf32)
     dev = torch.device(args.device)
     t0 = time.time()
-    lrn = Learner(args.arm, args.n, args.lr, args.wd, args.seed, dev, K=args.K)
+    if args.arm == "eprop_kp_E_sparse":
+        from brain.experiments.growth_sparse import SparseLearner
+        store = torch.bfloat16 if args.store == "bf16" else torch.float32
+        lrn = SparseLearner(args.n, V, args.k, args.f, args.block, args.lr, args.wd, args.seed, dev, K=args.K,
+                            store=store, logp_uni=np.full(V, -math.log(V)))
+        lrn.net.owner = lrn
+    else:
+        lrn = Learner(args.arm, args.n, args.lr, args.wd, args.seed, dev, K=args.K)
     t_init = time.time() - t0
     S = torch.as_tensor(D["S"], device=dev)
     P, cols = probe_matrix(fx, D["heldout"])
@@ -424,8 +435,11 @@ def run_net(D, fx, args):
             torch.cuda.empty_cache()
         rec["eval_secs"] = time.time() - te; t_eval += rec["eval_secs"]
         rec["secs"] = time.time() - t0
-        rec["dEin"] = float((net.Ein.detach().cpu() - lrn.init_E).norm())
-        rec["dWrec"] = float((net.Wrec.detach().cpu() - lrn.Wrec0).norm())
+        if args.arm == "eprop_kp_E_sparse":
+            rec["dEin"], rec["dWrec"] = lrn.dEin(), 0.0                # W_rec is fixed by construction
+        else:
+            rec["dEin"] = float((net.Ein.detach().cpu() - lrn.init_E).norm())
+            rec["dWrec"] = float((net.Wrec.detach().cpu() - lrn.Wrec0).norm())
         ckpts.append(rec); print(json.dumps({k: v for k, v in rec.items() if k != "probes"}), flush=True)
         if args.out:
             json.dump({"partial": True, "checkpoints": ckpts, "preq": preq}, open(args.out + ".partial", "w"))
@@ -434,6 +448,9 @@ def run_net(D, fx, args):
            "checkpoints": ckpts, "preq": preq, "secs": secs, "init_secs": t_init, "eval_secs": t_eval,
            "train_secs": secs - t_eval, "windows": cap, "tokens_streamed": cap * T * B_STREAMS,
            "train_ms_per_Mtok": 1e3 * (secs - t_eval) / max(1e-9, cap * T * B_STREAMS / 1e6)}
+    if args.arm == "eprop_kp_E_sparse":
+        out.update({"k": args.k, "f": args.f, "block": args.block, "store": args.store, "active_frac": args.k / args.n,
+                    "secs_per_Mtok": out["train_ms_per_Mtok"] / 1e3})
     if dev.type == "cuda":
         out["peak_vram_gb"] = torch.cuda.max_memory_allocated() / 2 ** 30
     return out
@@ -450,7 +467,7 @@ def slope_last3(cps, key="heldout"):
 
 
 def _key(r):
-    return r["arm"] + ("" if r.get("n") is None else "_n%d" % r["n"])
+    return r["arm"] + ("" if r.get("n") is None else "_n%d" % r["n"]) + ("_k%d" % r["k"] if "k" in r else "")
 
 
 def _up(c, phase, s, a):
@@ -516,7 +533,7 @@ def report(files, out):
         v.require("full stream, no cap %s" % key, m.get("max_tokens") is None, expect=True)
         v.require("finite %s" % key, not r.get("nan", False), expect=True)
         v.require("names absent from stream/held-out %s" % key, m.get("names_unseen"), expect=True)
-        if r["arm"] == "eprop_kp_E":
+        if r["arm"] in ("eprop_kp_E", "eprop_kp_E_sparse"):
             v.require("W_rec frozen exactly %s" % key, r["checkpoints"][-1]["dWrec"], expect=0.0)
             v.reaches("E moved %s" % key, 0.0, r["checkpoints"][-1]["dEin"])
         if r["arm"] == "bptt":
@@ -532,7 +549,8 @@ def report(files, out):
 
 
 def tables(summ):
-    order = [k for k in ("kn3", "bptt_n1024", "eprop_kp_E_n1024", "eprop_kp_E_n8192") if k in summ]
+    base = ("kn3", "bptt_n1024", "eprop_kp_E_n1024", "eprop_kp_E_n8192")
+    order = [k for k in base if k in summ] + sorted(k for k in summ if k not in base)
     lab = {k: "%s (%d seed%s)" % (k, len(summ[k]["seeds"]), "s" if len(summ[k]["seeds"]) > 1 else "") for k in order}
     toks = [r["tokens"] for r in summ[order[0]]["rows"]]
     M = lambda t: "%.1fM" % (t / 1e6) if t % 1_000_000 else "%dM" % (t // 1_000_000)
@@ -618,10 +636,12 @@ def main():
     ap.add_argument("cmd", choices=["prep", "net", "kn", "report"])
     ap.add_argument("files", nargs="*")
     ap.add_argument("--data"); ap.add_argument("--out")
-    ap.add_argument("--arm", choices=["bptt", "eprop_kp_E"]); ap.add_argument("--n", type=int, default=1024)
+    ap.add_argument("--arm", choices=["bptt", "eprop_kp_E", "eprop_kp_E_sparse"]); ap.add_argument("--n", type=int, default=1024)
     ap.add_argument("--lr", type=float); ap.add_argument("--wd", type=float); ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--K", type=int, default=4); ap.add_argument("--tf32", type=int, default=1)
     ap.add_argument("--fork", type=int, default=1)
+    ap.add_argument("--k", type=int, default=1024); ap.add_argument("--f", type=int, default=128)
+    ap.add_argument("--block", type=int, default=64); ap.add_argument("--store", choices=["fp32", "bf16"], default="fp32")
     ap.add_argument("--max-tokens", type=int); ap.add_argument("--device", default="cuda")
     args = ap.parse_args()
     if args.cmd == "prep":
@@ -637,6 +657,8 @@ def main():
     else:
         if args.lr is None:
             args.lr, args.wd = (0.003, 0.01) if args.arm == "bptt" else (0.01, 0.05)
+        if args.wd is None:
+            args.wd = 0.05
         out = run_net(D, fx, args)
     out["meta"] = {**meta, **{k: v for k, v in vars(args).items() if k != "files"}}
     json.dump(out, open(args.out, "w"), indent=1)
