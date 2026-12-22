@@ -37,6 +37,7 @@ import torch.nn.functional as F
 
 V_DEFAULT = 16384
 B2, EPS = 0.999, 1e-12
+CLIP = 3.0        # per-element bound on the normalised update (Adam's own bound is ~(1-b1)/sqrt(1-b2)=3.2)
 
 
 def sr_bf16(x32):
@@ -160,7 +161,7 @@ class LazyFactored:
         self.acc += row; self.acc_n += 1
         vr = self.vr / (1 - B2 ** self.vr_n) if self.vr_n else row
         s = torch.sqrt(vr.unsqueeze(0) * vc.unsqueeze(1) / (vr.mean() + EPS)) + EPS
-        return g / s, 1.0 - self.lr * self.wd * min(4.0, use / self.expect)
+        return (g / s).clamp_(-CLIP, CLIP), 1.0 - self.lr * self.wd * min(4.0, use / self.expect)
 
     def end_window(self):
         if self.acc_n:
@@ -285,7 +286,7 @@ class SparseLearner:
         s = torch.sqrt(vr.unsqueeze(1) * vc.unsqueeze(0) / (vr.mean() + EPS)) + EPS
         for r0 in range(0, len(uw), 2048):                             # row-chunked: bounded temporaries
             ur = uw[r0:r0 + 2048]
-            E = net.Ein[ur].to(net.dt) * (1 - self.lr * self.wd) - self.lr * G[r0:r0 + 2048] / s[r0:r0 + 2048]
+            E = net.Ein[ur].to(net.dt) * (1 - self.lr * self.wd) - self.lr * (G[r0:r0 + 2048] / s[r0:r0 + 2048]).clamp(-CLIP, CLIP)
             net.Ein[ur] = net._store(E)
 
     def fork(self):
