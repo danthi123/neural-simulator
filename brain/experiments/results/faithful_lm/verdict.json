@@ -1,0 +1,786 @@
+{
+ "label": "PASS",
+ "trigram_test": 3.5271128467580377,
+ "mean_G": 0.5311344929468743,
+ "mean_F": 0.395553550931732,
+ "ratio_of_means": 0.7447333136605316,
+ "criteria": {
+  "c1_half_gain": true,
+  "c2_beats_trigram": true,
+  "c3_credit_real_stable": true,
+  "c4_still_falling": true,
+  "fail_rule": false,
+  "void": false
+ },
+ "per_seed": [
+  {
+   "seed": 42,
+   "G": 0.5256646602664552,
+   "F": 0.3837104287249731,
+   "ratio": 0.7299528724842818,
+   "ctrl_margin": {
+    "eprop_kp_flip": 14.051141846362755,
+    "fixed": 0.3893097200544422,
+    "eprop_rand": 16.983196239814657
+   },
+   "kp_stable": true,
+   "drop_kp": 0.16839471043173004,
+   "drop_bptt": 0.1314618442549702,
+   "sym_ratio": 0.6595787549830999,
+   "rf_ratio": -2.1134688764383687,
+   "cos_Bkp_WoutT": 0.9901386499404907,
+   "dWrec": 185.3832244873047,
+   "dEin": 840.8291015625
+  },
+  {
+   "seed": 43,
+   "G": 0.5270660828018672,
+   "F": 0.39559174468658576,
+   "ratio": 0.7505543566446775,
+   "ctrl_margin": {
+    "eprop_kp_flip": 16.69312981998131,
+    "fixed": 0.4018099590398383,
+    "eprop_rand": 11.63688003693327
+   },
+   "kp_stable": true,
+   "drop_kp": 0.17005641729434018,
+   "drop_bptt": 0.12882326546217637,
+   "sym_ratio": 0.6700146509626747,
+   "rf_ratio": -1.8039604091108878,
+   "cos_Bkp_WoutT": 0.9901718497276306,
+   "dWrec": 187.66464233398438,
+   "dEin": 840.6036376953125
+  },
+  {
+   "seed": 44,
+   "G": 0.5377242856391162,
+   "F": 0.40095516643858176,
+   "ratio": 0.7456519579769835,
+   "ctrl_margin": {
+    "eprop_kp_flip": 11.74248966484485,
+    "fixed": 0.4236725822146874,
+    "eprop_rand": 10.25454689873444
+   },
+   "kp_stable": true,
+   "drop_kp": 0.1692839805360693,
+   "drop_bptt": 0.13541905113644237,
+   "sym_ratio": 0.650695037834421,
+   "rf_ratio": -2.2424770086557344,
+   "cos_Bkp_WoutT": 0.9905316233634949,
+   "dWrec": 186.6029052734375,
+   "dEin": 851.8658447265625
+  },
+  {
+   "seed": 100,
+   "G": 0.5313770227153558,
+   "F": 0.3982061307748186,
+   "ratio": 0.7493853022473024,
+   "ctrl_margin": {
+    "eprop_kp_flip": 9.637780511729392,
+    "fixed": 0.41319958360109643,
+    "eprop_rand": 10.840450207012179
+   },
+   "kp_stable": true,
+   "drop_kp": 0.17444435437508643,
+   "drop_bptt": 0.1349366377923107,
+   "sym_ratio": 0.6360427540233088,
+   "rf_ratio": -1.4082159729801451,
+   "cos_Bkp_WoutT": 0.9901532530784607,
+   "dWrec": 187.90142822265625,
+   "dEin": 842.2684326171875
+  },
+  {
+   "seed": 101,
+   "G": 0.5366318140121762,
+   "F": 0.4020012486186735,
+   "ratio": 0.7491192995306687,
+   "ctrl_margin": {
+    "eprop_kp_flip": 13.44654339039994,
+    "fixed": 0.4269102775191116,
+    "eprop_rand": 11.310566630740157
+   },
+   "kp_stable": true,
+   "drop_kp": 0.16334124710090414,
+   "drop_bptt": 0.13591416208619522,
+   "sym_ratio": 0.6589700357459563,
+   "rf_ratio": -1.8286048931922125,
+   "cos_Bkp_WoutT": 0.990352213382721,
+   "dWrec": 186.8694305419922,
+   "dEin": 847.6907348632812
+  },
+  {
+   "seed": 102,
+   "G": 0.5283430922462751,
+   "F": 0.39285658634675924,
+   "ratio": 0.7435634005859929,
+   "ctrl_margin": {
+    "eprop_kp_flip": 10.666737479118035,
+    "fixed": 0.4041851439128217,
+    "eprop_rand": 10.912605143618588
+   },
+   "kp_stable": true,
+   "drop_kp": 0.16318834400372184,
+   "drop_bptt": 0.13957725545005006,
+   "sym_ratio": 0.6705581749871856,
+   "rf_ratio": -2.0276880108698534,
+   "cos_Bkp_WoutT": 0.9902583360671997,
+   "dWrec": 186.227294921875,
+   "dEin": 844.508056640625
+  }
+ ],
+ "stage3_ratio": {
+  "n2048_s42": 0.6229877468513715,
+  "n2048_s43": 0.6354570933656549
+ },
+ "verdict": {
+  "label": "faithful LM same-day: eprop_kp vs BPTT over the trigram",
+  "status": "GO",
+  "go": true,
+  "undefined_reasons": [],
+  "preconditions": [
+   {
+    "kind": "require",
+    "name": "one trigram floor across all files",
+    "ok": true,
+    "detail": "measured=1 expect=1",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "six seeds 42/43/44/100/101/102",
+    "ok": true,
+    "detail": "measured=6 expect=6",
+    "note": "fewer = provisional"
+   },
+   {
+    "kind": "require",
+    "name": "all 7 arms present s42",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   },
+   {
+    "kind": "knob",
+    "name": "train tokens s42",
+    "ok": true,
+    "detail": "requested=3.7e+06 applied=3.69869e+06",
+    "note": ""
+   },
+   {
+    "kind": "reaches",
+    "name": "kp moves W_rec s42",
+    "ok": true,
+    "detail": "before=0 after=185.383 moved=True",
+    "note": ""
+   },
+   {
+    "kind": "reaches",
+    "name": "kp moves E s42",
+    "ok": true,
+    "detail": "before=0 after=840.829 moved=True",
+    "note": ""
+   },
+   {
+    "kind": "control",
+    "name": "eprop_kp_flip differs from kp s42",
+    "ok": true,
+    "detail": "treatment=3.1434 control=17.1945 |sep|=14.0511 > 0",
+    "note": ""
+   },
+   {
+    "kind": "control",
+    "name": "fixed differs from kp s42",
+    "ok": true,
+    "detail": "treatment=3.1434 control=3.53271 |sep|=0.38931 > 0",
+    "note": ""
+   },
+   {
+    "kind": "control",
+    "name": "eprop_rand differs from kp s42",
+    "ok": true,
+    "detail": "treatment=3.1434 control=22.873 |sep|=19.7295 > 0",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "all 7 arms present s43",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   },
+   {
+    "kind": "knob",
+    "name": "train tokens s43",
+    "ok": true,
+    "detail": "requested=3.7e+06 applied=3.69869e+06",
+    "note": ""
+   },
+   {
+    "kind": "reaches",
+    "name": "kp moves W_rec s43",
+    "ok": true,
+    "detail": "before=0 after=187.665 moved=True",
+    "note": ""
+   },
+   {
+    "kind": "reaches",
+    "name": "kp moves E s43",
+    "ok": true,
+    "detail": "before=0 after=840.604 moved=True",
+    "note": ""
+   },
+   {
+    "kind": "control",
+    "name": "eprop_kp_flip differs from kp s43",
+    "ok": true,
+    "detail": "treatment=3.13152 control=19.8247 |sep|=16.6931 > 0",
+    "note": ""
+   },
+   {
+    "kind": "control",
+    "name": "fixed differs from kp s43",
+    "ok": true,
+    "detail": "treatment=3.13152 control=3.53333 |sep|=0.40181 > 0",
+    "note": ""
+   },
+   {
+    "kind": "control",
+    "name": "eprop_rand differs from kp s43",
+    "ok": true,
+    "detail": "treatment=3.13152 control=14.7684 |sep|=11.6369 > 0",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "all 7 arms present s44",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   },
+   {
+    "kind": "knob",
+    "name": "train tokens s44",
+    "ok": true,
+    "detail": "requested=3.7e+06 applied=3.69869e+06",
+    "note": ""
+   },
+   {
+    "kind": "reaches",
+    "name": "kp moves W_rec s44",
+    "ok": true,
+    "detail": "before=0 after=186.603 moved=True",
+    "note": ""
+   },
+   {
+    "kind": "reaches",
+    "name": "kp moves E s44",
+    "ok": true,
+    "detail": "before=0 after=851.866 moved=True",
+    "note": ""
+   },
+   {
+    "kind": "control",
+    "name": "eprop_kp_flip differs from kp s44",
+    "ok": true,
+    "detail": "treatment=3.12616 control=14.8686 |sep|=11.7425 > 0",
+    "note": ""
+   },
+   {
+    "kind": "control",
+    "name": "fixed differs from kp s44",
+    "ok": true,
+    "detail": "treatment=3.12616 control=3.54983 |sep|=0.423673 > 0",
+    "note": ""
+   },
+   {
+    "kind": "control",
+    "name": "eprop_rand differs from kp s44",
+    "ok": true,
+    "detail": "treatment=3.12616 control=13.3807 |sep|=10.2545 > 0",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "all 7 arms present s100",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   },
+   {
+    "kind": "knob",
+    "name": "train tokens s100",
+    "ok": true,
+    "detail": "requested=3.7e+06 applied=3.69869e+06",
+    "note": ""
+   },
+   {
+    "kind": "reaches",
+    "name": "kp moves W_rec s100",
+    "ok": true,
+    "detail": "before=0 after=187.901 moved=True",
+    "note": ""
+   },
+   {
+    "kind": "reaches",
+    "name": "kp moves E s100",
+    "ok": true,
+    "detail": "before=0 after=842.268 moved=True",
+    "note": ""
+   },
+   {
+    "kind": "control",
+    "name": "eprop_kp_flip differs from kp s100",
+    "ok": true,
+    "detail": "treatment=3.12891 control=12.7667 |sep|=9.63778 > 0",
+    "note": ""
+   },
+   {
+    "kind": "control",
+    "name": "fixed differs from kp s100",
+    "ok": true,
+    "detail": "treatment=3.12891 control=3.54211 |sep|=0.4132 > 0",
+    "note": ""
+   },
+   {
+    "kind": "control",
+    "name": "eprop_rand differs from kp s100",
+    "ok": true,
+    "detail": "treatment=3.12891 control=13.9694 |sep|=10.8405 > 0",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "all 7 arms present s101",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   },
+   {
+    "kind": "knob",
+    "name": "train tokens s101",
+    "ok": true,
+    "detail": "requested=3.7e+06 applied=3.69869e+06",
+    "note": ""
+   },
+   {
+    "kind": "reaches",
+    "name": "kp moves W_rec s101",
+    "ok": true,
+    "detail": "before=0 after=186.869 moved=True",
+    "note": ""
+   },
+   {
+    "kind": "reaches",
+    "name": "kp moves E s101",
+    "ok": true,
+    "detail": "before=0 after=847.691 moved=True",
+    "note": ""
+   },
+   {
+    "kind": "control",
+    "name": "eprop_kp_flip differs from kp s101",
+    "ok": true,
+    "detail": "treatment=3.12511 control=16.5717 |sep|=13.4465 > 0",
+    "note": ""
+   },
+   {
+    "kind": "control",
+    "name": "fixed differs from kp s101",
+    "ok": true,
+    "detail": "treatment=3.12511 control=3.55202 |sep|=0.42691 > 0",
+    "note": ""
+   },
+   {
+    "kind": "control",
+    "name": "eprop_rand differs from kp s101",
+    "ok": true,
+    "detail": "treatment=3.12511 control=14.4357 |sep|=11.3106 > 0",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "all 7 arms present s102",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   },
+   {
+    "kind": "knob",
+    "name": "train tokens s102",
+    "ok": true,
+    "detail": "requested=3.7e+06 applied=3.69869e+06",
+    "note": ""
+   },
+   {
+    "kind": "reaches",
+    "name": "kp moves W_rec s102",
+    "ok": true,
+    "detail": "before=0 after=186.227 moved=True",
+    "note": ""
+   },
+   {
+    "kind": "reaches",
+    "name": "kp moves E s102",
+    "ok": true,
+    "detail": "before=0 after=844.508 moved=True",
+    "note": ""
+   },
+   {
+    "kind": "control",
+    "name": "eprop_kp_flip differs from kp s102",
+    "ok": true,
+    "detail": "treatment=3.13426 control=13.801 |sep|=10.6667 > 0",
+    "note": ""
+   },
+   {
+    "kind": "control",
+    "name": "fixed differs from kp s102",
+    "ok": true,
+    "detail": "treatment=3.13426 control=3.53844 |sep|=0.404185 > 0",
+    "note": ""
+   },
+   {
+    "kind": "control",
+    "name": "eprop_rand differs from kp s102",
+    "ok": true,
+    "detail": "treatment=3.13426 control=14.0469 |sep|=10.9126 > 0",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "ceiling valid: mean G>=0.15 and every G>=0.10",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": "else VOID"
+   }
+  ],
+  "disabled_processes": [
+   {
+    "process": "backprop through W_rec in e-prop",
+    "why": "the e-prop approximation (Bellec 2020) drops dh/dh"
+   },
+   {
+    "process": "spiking, multi-layer cortex",
+    "why": "rate units, one recurrent layer (design \u00a710)"
+   }
+  ],
+  "chance": null
+ },
+ "preconditions": [
+  {
+   "kind": "require",
+   "name": "one trigram floor across all files",
+   "ok": true,
+   "detail": "measured=1 expect=1",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "six seeds 42/43/44/100/101/102",
+   "ok": true,
+   "detail": "measured=6 expect=6",
+   "note": "fewer = provisional"
+  },
+  {
+   "kind": "require",
+   "name": "all 7 arms present s42",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "knob",
+   "name": "train tokens s42",
+   "ok": true,
+   "detail": "requested=3.7e+06 applied=3.69869e+06",
+   "note": ""
+  },
+  {
+   "kind": "reaches",
+   "name": "kp moves W_rec s42",
+   "ok": true,
+   "detail": "before=0 after=185.383 moved=True",
+   "note": ""
+  },
+  {
+   "kind": "reaches",
+   "name": "kp moves E s42",
+   "ok": true,
+   "detail": "before=0 after=840.829 moved=True",
+   "note": ""
+  },
+  {
+   "kind": "control",
+   "name": "eprop_kp_flip differs from kp s42",
+   "ok": true,
+   "detail": "treatment=3.1434 control=17.1945 |sep|=14.0511 > 0",
+   "note": ""
+  },
+  {
+   "kind": "control",
+   "name": "fixed differs from kp s42",
+   "ok": true,
+   "detail": "treatment=3.1434 control=3.53271 |sep|=0.38931 > 0",
+   "note": ""
+  },
+  {
+   "kind": "control",
+   "name": "eprop_rand differs from kp s42",
+   "ok": true,
+   "detail": "treatment=3.1434 control=22.873 |sep|=19.7295 > 0",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "all 7 arms present s43",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "knob",
+   "name": "train tokens s43",
+   "ok": true,
+   "detail": "requested=3.7e+06 applied=3.69869e+06",
+   "note": ""
+  },
+  {
+   "kind": "reaches",
+   "name": "kp moves W_rec s43",
+   "ok": true,
+   "detail": "before=0 after=187.665 moved=True",
+   "note": ""
+  },
+  {
+   "kind": "reaches",
+   "name": "kp moves E s43",
+   "ok": true,
+   "detail": "before=0 after=840.604 moved=True",
+   "note": ""
+  },
+  {
+   "kind": "control",
+   "name": "eprop_kp_flip differs from kp s43",
+   "ok": true,
+   "detail": "treatment=3.13152 control=19.8247 |sep|=16.6931 > 0",
+   "note": ""
+  },
+  {
+   "kind": "control",
+   "name": "fixed differs from kp s43",
+   "ok": true,
+   "detail": "treatment=3.13152 control=3.53333 |sep|=0.40181 > 0",
+   "note": ""
+  },
+  {
+   "kind": "control",
+   "name": "eprop_rand differs from kp s43",
+   "ok": true,
+   "detail": "treatment=3.13152 control=14.7684 |sep|=11.6369 > 0",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "all 7 arms present s44",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "knob",
+   "name": "train tokens s44",
+   "ok": true,
+   "detail": "requested=3.7e+06 applied=3.69869e+06",
+   "note": ""
+  },
+  {
+   "kind": "reaches",
+   "name": "kp moves W_rec s44",
+   "ok": true,
+   "detail": "before=0 after=186.603 moved=True",
+   "note": ""
+  },
+  {
+   "kind": "reaches",
+   "name": "kp moves E s44",
+   "ok": true,
+   "detail": "before=0 after=851.866 moved=True",
+   "note": ""
+  },
+  {
+   "kind": "control",
+   "name": "eprop_kp_flip differs from kp s44",
+   "ok": true,
+   "detail": "treatment=3.12616 control=14.8686 |sep|=11.7425 > 0",
+   "note": ""
+  },
+  {
+   "kind": "control",
+   "name": "fixed differs from kp s44",
+   "ok": true,
+   "detail": "treatment=3.12616 control=3.54983 |sep|=0.423673 > 0",
+   "note": ""
+  },
+  {
+   "kind": "control",
+   "name": "eprop_rand differs from kp s44",
+   "ok": true,
+   "detail": "treatment=3.12616 control=13.3807 |sep|=10.2545 > 0",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "all 7 arms present s100",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "knob",
+   "name": "train tokens s100",
+   "ok": true,
+   "detail": "requested=3.7e+06 applied=3.69869e+06",
+   "note": ""
+  },
+  {
+   "kind": "reaches",
+   "name": "kp moves W_rec s100",
+   "ok": true,
+   "detail": "before=0 after=187.901 moved=True",
+   "note": ""
+  },
+  {
+   "kind": "reaches",
+   "name": "kp moves E s100",
+   "ok": true,
+   "detail": "before=0 after=842.268 moved=True",
+   "note": ""
+  },
+  {
+   "kind": "control",
+   "name": "eprop_kp_flip differs from kp s100",
+   "ok": true,
+   "detail": "treatment=3.12891 control=12.7667 |sep|=9.63778 > 0",
+   "note": ""
+  },
+  {
+   "kind": "control",
+   "name": "fixed differs from kp s100",
+   "ok": true,
+   "detail": "treatment=3.12891 control=3.54211 |sep|=0.4132 > 0",
+   "note": ""
+  },
+  {
+   "kind": "control",
+   "name": "eprop_rand differs from kp s100",
+   "ok": true,
+   "detail": "treatment=3.12891 control=13.9694 |sep|=10.8405 > 0",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "all 7 arms present s101",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "knob",
+   "name": "train tokens s101",
+   "ok": true,
+   "detail": "requested=3.7e+06 applied=3.69869e+06",
+   "note": ""
+  },
+  {
+   "kind": "reaches",
+   "name": "kp moves W_rec s101",
+   "ok": true,
+   "detail": "before=0 after=186.869 moved=True",
+   "note": ""
+  },
+  {
+   "kind": "reaches",
+   "name": "kp moves E s101",
+   "ok": true,
+   "detail": "before=0 after=847.691 moved=True",
+   "note": ""
+  },
+  {
+   "kind": "control",
+   "name": "eprop_kp_flip differs from kp s101",
+   "ok": true,
+   "detail": "treatment=3.12511 control=16.5717 |sep|=13.4465 > 0",
+   "note": ""
+  },
+  {
+   "kind": "control",
+   "name": "fixed differs from kp s101",
+   "ok": true,
+   "detail": "treatment=3.12511 control=3.55202 |sep|=0.42691 > 0",
+   "note": ""
+  },
+  {
+   "kind": "control",
+   "name": "eprop_rand differs from kp s101",
+   "ok": true,
+   "detail": "treatment=3.12511 control=14.4357 |sep|=11.3106 > 0",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "all 7 arms present s102",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "knob",
+   "name": "train tokens s102",
+   "ok": true,
+   "detail": "requested=3.7e+06 applied=3.69869e+06",
+   "note": ""
+  },
+  {
+   "kind": "reaches",
+   "name": "kp moves W_rec s102",
+   "ok": true,
+   "detail": "before=0 after=186.227 moved=True",
+   "note": ""
+  },
+  {
+   "kind": "reaches",
+   "name": "kp moves E s102",
+   "ok": true,
+   "detail": "before=0 after=844.508 moved=True",
+   "note": ""
+  },
+  {
+   "kind": "control",
+   "name": "eprop_kp_flip differs from kp s102",
+   "ok": true,
+   "detail": "treatment=3.13426 control=13.801 |sep|=10.6667 > 0",
+   "note": ""
+  },
+  {
+   "kind": "control",
+   "name": "fixed differs from kp s102",
+   "ok": true,
+   "detail": "treatment=3.13426 control=3.53844 |sep|=0.404185 > 0",
+   "note": ""
+  },
+  {
+   "kind": "control",
+   "name": "eprop_rand differs from kp s102",
+   "ok": true,
+   "detail": "treatment=3.13426 control=14.0469 |sep|=10.9126 > 0",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "ceiling valid: mean G>=0.15 and every G>=0.10",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": "else VOID"
+  }
+ ]
+}

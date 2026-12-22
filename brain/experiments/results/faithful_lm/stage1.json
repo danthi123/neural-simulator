@@ -1,0 +1,1204 @@
+{
+ "meta": {
+  "unit_test": false,
+  "trigram_only": false,
+  "corpus": "/home/dant123/Projects/sim/data/corpus/tinystories.txt",
+  "vocab": 2000,
+  "split": [
+   3700000,
+   3740000
+  ],
+  "n": 1024,
+  "seeds": [
+   42,
+   43,
+   44
+  ],
+  "train_tokens": 3700000,
+  "arms": [
+   "bptt",
+   "eprop_kp",
+   "eprop_rf",
+   "eprop_sym",
+   "eprop_kp_flip",
+   "eprop_rand",
+   "fixed"
+  ],
+  "streams": 64,
+  "window": 64,
+  "lr": 0.003,
+  "wd": 0.01,
+  "sweep_lr": null,
+  "sweep_wd": null,
+  "hp_from": "_scratch_fl/dev.json",
+  "trigram": "_scratch_fl/trigram.json",
+  "device": "cuda",
+  "out": "_scratch_fl/stage1.json",
+  "data_sha": "daea3c0cb257a089",
+  "n_tokens": 3943610
+ },
+ "trigram": {
+  "data_sha": "daea3c0cb257a089",
+  "vocab": 2000,
+  "split": [
+   3700000,
+   3740000
+  ],
+  "lambdas": [
+   0.050000000000000044,
+   0.05,
+   0.2,
+   0.7
+  ],
+  "test": 3.5271128467580377,
+  "test50k": 3.5106154529134574,
+  "dev": 3.592463025702184,
+  "n_scored_test": 202560
+ },
+ "runs": [
+  {
+   "arm": "bptt",
+   "seed": 42,
+   "n": 1024,
+   "lr": 0.01,
+   "wd": 0.05,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 3.778390728254911,
+     "test50k": 3.7583674575527253
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 3.52522141456799,
+     "test50k": 3.508256431724589
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 3.3032393470415484,
+     "test50k": 3.2811715554911847
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 3.1366069581548897,
+     "test50k": 3.1076533906400488
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 3.0014481864915825,
+     "test50k": 2.9761915463850785
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 15.630242586135864,
+   "ms_per_step": 0.2704568553802579,
+   "dWrec": 144.01956176757812,
+   "dEin": 759.0506591796875,
+   "test": 3.0014481864915825,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named lily lily had a big red ball that she loved to play with it one day lily went to the park with her mom they played with the ball all day long they were",
+    "the little girl was so happy to have a new friend to play with the <unk> the little girl was so happy to have a new friend endoftext once upon a time there was a little girl named lucy lucy had a toy",
+    "he was very happy to see the <unk> and the <unk> was very happy he had a new friend a little girl named lily lily had a toy that she was very happy to have her new toy she was very happy and"
+   ],
+   "peak_vram_gb": 1.0386581420898438,
+   "proj_secs_full": 15.63578695167116
+  },
+  {
+   "arm": "eprop_kp",
+   "seed": 42,
+   "n": 1024,
+   "lr": 0.01,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 4.064219740047779,
+     "test50k": 4.045377754904887
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 3.757501705286382,
+     "test50k": 3.735253589804201
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 3.5259254755895615,
+     "test50k": 3.4947111584256394
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 3.3137260777428326,
+     "test50k": 3.286149317010973
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 3.1434024180330646,
+     "test50k": 3.117754606579243
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 29.391403198242188,
+   "ms_per_step": 0.508572176049318,
+   "dWrec": 185.3832244873047,
+   "dEin": 840.8291015625,
+   "cos_Bkp_WoutT": 0.9901386499404907,
+   "test": 3.1434024180330646,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named lily lily was very sad she wanted to help her mom she asked her mom can i help you find her mom said yes you can help me find her mom and dad looked",
+    "the little girl was so happy to see the <unk> and the <unk> was not a good idea he found a big <unk> the <unk> was very happy to see the <unk> and the <unk> was not a good idea he found a",
+    "he was very happy to see the <unk> and the <unk> was not a good idea he went to the <unk> and <unk> the <unk> the <unk> was very happy and thanked the <unk> for his <unk> and <unk> the <unk> <unk> was"
+   ],
+   "peak_vram_gb": 1.832557201385498,
+   "proj_secs_full": 29.4018289278512
+  },
+  {
+   "arm": "eprop_rf",
+   "seed": 42,
+   "n": 1024,
+   "lr": 0.001,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 4.983718170129398,
+     "test50k": 4.9665964665731375
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 4.758413409763589,
+     "test50k": 4.745171377127929
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 4.646227399571092,
+     "test50k": 4.623901426112827
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 4.692526763759938,
+     "test50k": 4.700759776560005
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 4.6380887456747395,
+     "test50k": 4.628783510058295
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 29.2050518989563,
+   "ms_per_step": 0.5053476588274554,
+   "dWrec": 33.507835388183594,
+   "dEin": 110.47782135009766,
+   "test": 4.6380887456747395,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little named named loved loved loved to play with his one day day met met a little girl named named tim saw a big tree named tim wanted to play with his ball ball day long saw",
+    "the little girl named sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue",
+    "he was very happy he he his his friend he his his mom him him he his him him he his him he his mom him him he saw a big he saw a big tree he saw a big tree he saw"
+   ],
+   "peak_vram_gb": 1.809791088104248,
+   "proj_secs_full": 29.21541152596226
+  },
+  {
+   "arm": "eprop_sym",
+   "seed": 42,
+   "n": 1024,
+   "lr": 0.01,
+   "wd": 0.05,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 4.0311411493029246,
+     "test50k": 3.990513345886646
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 3.7618867263489384,
+     "test50k": 3.7507043167295064
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 3.5191710403842893,
+     "test50k": 3.495102023342917
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 3.3386855675743563,
+     "test50k": 3.3083627076785254
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 3.180395604600875,
+     "test50k": 3.148567520411871
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 29.17559266090393,
+   "ms_per_step": 0.5048379128755525,
+   "dWrec": 171.85220336914062,
+   "dEin": 833.751708984375,
+   "test": 3.180395604600875,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named lily she had a big red ball she loved to play with her ball one day she went to the park with her mom she saw her ball she was sad she wanted to",
+    "the little girl was so happy to see the <unk> and the <unk> was <unk> to help the <unk> the <unk> was <unk> and <unk> the <unk> was <unk> and <unk> the <unk> was <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> was",
+    "he was very happy and thanked the cat and the dog were playing in the park they were having a lot of fun but then something unexpected happened a big dog came out of the hole and the dog was very happy to"
+   ],
+   "peak_vram_gb": 1.809791088104248,
+   "proj_secs_full": 29.18594183811788
+  },
+  {
+   "arm": "eprop_kp_flip",
+   "seed": 42,
+   "n": 1024,
+   "lr": 0.01,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 23.103274293773694,
+     "test50k": 20.459608673475365
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 19.74134325813182,
+     "test50k": 17.727319608353767
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 23.91513962626669,
+     "test50k": 21.411818687252556
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 19.84737659383383,
+     "test50k": 17.14318270637027
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 17.19454426439582,
+     "test50k": 14.067330680254335
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 29.351014375686646,
+   "ms_per_step": 0.5078733107642346,
+   "dWrec": 59.342159271240234,
+   "dEin": 135.91773986816406,
+   "cos_Bkp_WoutT": 0.9895773530006409,
+   "test": 17.19454426439582,
+   "diverged": false,
+   "samples": [
+    "once upon a time time <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk>",
+    "the little girl park park park park park <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk>",
+    "he was very and and <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk>"
+   ],
+   "peak_vram_gb": 1.840308666229248,
+   "proj_secs_full": 29.36142577855731
+  },
+  {
+   "arm": "eprop_rand",
+   "seed": 42,
+   "n": 1024,
+   "lr": 0.01,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 20.126598657847723,
+     "test50k": 18.03591020418197
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 24.3550918678425,
+     "test50k": 21.34088000303098
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 26.8901105324033,
+     "test50k": 22.439621298906264
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 28.887398650375964,
+     "test50k": 22.923400231260878
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 22.872952348835426,
+     "test50k": 16.65922005341139
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 35.91306710243225,
+   "ms_per_step": 0.6214193504712114,
+   "dWrec": 56.620521545410156,
+   "dEin": 135.47195434570312,
+   "cos_Bkp_WoutT": 0.9880678653717041,
+   "test": 22.872952348835426,
+   "diverged": true,
+   "samples": [
+    "once upon a time there there a was was and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and",
+    "the little girl were and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and",
+    "he was very happy he he he he and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and"
+   ],
+   "peak_vram_gb": 1.848670482635498,
+   "proj_secs_full": 35.92580619911691
+  },
+  {
+   "arm": "fixed",
+   "seed": 42,
+   "n": 1024,
+   "lr": 0.01,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 4.101058496633039,
+     "test50k": 4.082324457560701
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 3.896646448687882,
+     "test50k": 3.885449860317763
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 3.7365515892749026,
+     "test50k": 3.71745404543613
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 3.618683570106716,
+     "test50k": 3.586006652459821
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 3.532712138087507,
+     "test50k": 3.5107036849488824
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 6.979476690292358,
+   "ms_per_step": 0.12076890729326478,
+   "dWrec": 0.0,
+   "dEin": 0.0,
+   "test": 3.532712138087507,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy",
+    "the little girl was sad and said goodbye to play with me the dog was so happy to see the dog was very happy and played together all day long endoftext once upon a time there was a little girl named daisy daisy",
+    "he was very happy and excited to see what happened the dog was a big dog dog named max max went to play with his friend dog max max barked wagged his tail barked he wagged tail his tail barked and barked happily"
+   ],
+   "peak_vram_gb": 1.0205841064453125,
+   "proj_secs_full": 6.98195245289187
+  },
+  {
+   "arm": "bptt",
+   "seed": 43,
+   "n": 1024,
+   "lr": 0.01,
+   "wd": 0.05,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 3.7901865396843593,
+     "test50k": 3.7627828210138876
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 3.5325481079610217,
+     "test50k": 3.508304411247562
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 3.308391417379096,
+     "test50k": 3.281244618858353
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 3.1325414738973554,
+     "test50k": 3.0999336611885493
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 3.0000467639561705,
+     "test50k": 2.971110395726373
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 15.740024089813232,
+   "ms_per_step": 0.27235645227390004,
+   "dWrec": 146.4541778564453,
+   "dEin": 759.98046875,
+   "test": 3.0000467639561705,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named lily lily loved to play with her toys one day she found a big box of toys she was very happy to see her toys she was so happy to see her toys she",
+    "the little girl was so happy to see the <unk> and <unk> the <unk> of the <unk> the <unk> was very happy and thanked the <unk> for helping him endoftext once upon a time there was a little girl named lily she had",
+    "he was very happy and said thank you for being kind to me the moral of the story is to always help others when they need to help others endoftext once upon a time there was a little girl named lily lily loved"
+   ],
+   "peak_vram_gb": 1.0395126342773438,
+   "proj_secs_full": 15.745607397084848
+  },
+  {
+   "arm": "eprop_kp",
+   "seed": 43,
+   "n": 1024,
+   "lr": 0.01,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 4.0502843847933985,
+     "test50k": 4.029998810500114
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 3.7678928576429778,
+     "test50k": 3.7474551625797603
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 3.5233861226518757,
+     "test50k": 3.4999885940058104
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 3.3041859209042737,
+     "test50k": 3.2740532724239046
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 3.131521102071452,
+     "test50k": 3.1039968551295645
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 29.584339141845703,
+   "ms_per_step": 0.5119106302229669,
+   "dWrec": 187.66464233398438,
+   "dEin": 840.6036376953125,
+   "cos_Bkp_WoutT": 0.9901718497276306,
+   "test": 3.131521102071452,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named lily she had a big red ball that she loved to play with it every day one day she found a big red ball in the park it was red and shiny red ball",
+    "the little girl was so happy to see her <unk> she was so excited to see what it was the <unk> and <unk> the <unk> <unk> she opened the <unk> and <unk> the <unk> <unk> was so happy she thanked the <unk> and",
+    "he was very happy and said thank you for asking me i am a magic fairy i can help you find me the fairy was very happy and thanked the fairy for helping her mom said yes we can help you find your"
+   ],
+   "peak_vram_gb": 1.832557201385498,
+   "proj_secs_full": 29.594833309765274
+  },
+  {
+   "arm": "eprop_rf",
+   "seed": 43,
+   "n": 1024,
+   "lr": 0.001,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 4.991309407791108,
+     "test50k": 4.976612813762858
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 4.806518757813477,
+     "test50k": 4.7921030750607745
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 4.73125527810199,
+     "test50k": 4.703952241755735
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 4.620585744280017,
+     "test50k": 4.615055940646438
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 4.477919193117767,
+     "test50k": 4.515452337363133
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 29.31391477584839,
+   "ms_per_step": 0.5072313603240655,
+   "dWrec": 32.93943786621094,
+   "dEin": 113.03290557861328,
+   "test": 4.477919193117767,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named loved to play with one day one day sunny sunny sunny met met a big tree wanted to play with the ball wanted to play with ball ball ball ball rolled started to climb",
+    "the little girl named sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue sue",
+    "he was very happy he wanted to his friend friend he saw a big tree tree the tree tree the tree tree the tree tree the tree the tree the tree the tree the tree the tree the tree the tree the tree"
+   ],
+   "peak_vram_gb": 1.809791088104248,
+   "proj_secs_full": 29.324313018735033
+  },
+  {
+   "arm": "eprop_sym",
+   "seed": 43,
+   "n": 1024,
+   "lr": 0.01,
+   "wd": 0.05,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 3.9690835861729465,
+     "test50k": 3.953137000838101
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 3.7656169821538463,
+     "test50k": 3.746952747191287
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 3.5242832030010467,
+     "test50k": 3.489740466346742
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 3.3345240489538432,
+     "test50k": 3.3052333933385123
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 3.1739708492552805,
+     "test50k": 3.1481692215811234
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 29.17421817779541,
+   "ms_per_step": 0.504814129599173,
+   "dWrec": 170.66807556152344,
+   "dEin": 835.3411865234375,
+   "test": 3.1739708492552805,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named lily she had a toy named mr bear was very sad and always helped her get away one day she went to the park with her mom and dad they were very happy to",
+    "the little girl was so excited to see the <unk> and <unk> the <unk> the <unk> was very happy and thanked the <unk> the moral of the story is that it is important to help others even if it means endoftext once upon",
+    "he was very happy and excited to play with the <unk> endoftext once upon a time there was a little boy named tim tim loved to play with his toy car one day tim saw a big red ball he was very sad"
+   ],
+   "peak_vram_gb": 1.809791088104248,
+   "proj_secs_full": 29.184566867452194
+  },
+  {
+   "arm": "eprop_kp_flip",
+   "seed": 43,
+   "n": 1024,
+   "lr": 0.01,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 20.052454624476287,
+     "test50k": 17.108948898298387
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 24.202779987723364,
+     "test50k": 20.02697056645613
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 26.106046071001234,
+     "test50k": 21.22639256165503
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 21.710975888234934,
+     "test50k": 15.664838978877059
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 19.82465092205276,
+     "test50k": 13.195175122223747
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 29.354586839675903,
+   "ms_per_step": 0.5079351266555215,
+   "dWrec": 59.87543487548828,
+   "dEin": 136.2940673828125,
+   "cos_Bkp_WoutT": 0.9883344173431396,
+   "test": 19.82465092205276,
+   "diverged": false,
+   "samples": [
+    "once upon a time time <unk> <unk> the of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of",
+    "the little girl park park park park park of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of",
+    "he was very <unk> <unk> <unk> <unk> the of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of"
+   ],
+   "peak_vram_gb": 1.840308666229248,
+   "proj_secs_full": 29.364999509772343
+  },
+  {
+   "arm": "eprop_rand",
+   "seed": 43,
+   "n": 1024,
+   "lr": 0.01,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 16.185813058413107,
+     "test50k": 16.062022921136197
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 18.82170880260873,
+     "test50k": 18.72257992645202
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 19.307548340729557,
+     "test50k": 19.39649082207261
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 18.04769410776301,
+     "test50k": 18.20642449329881
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 14.768401139004723,
+     "test50k": 14.773179501752837
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 35.58517861366272,
+   "ms_per_step": 0.6157457539739535,
+   "dWrec": 56.709228515625,
+   "dEin": 135.4113311767578,
+   "cos_Bkp_WoutT": 0.988015353679657,
+   "test": 14.768401139004723,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was was was the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+    "the little girl was was was and and the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+    "he was very and and and and the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"
+   ],
+   "peak_vram_gb": 1.848670482635498,
+   "proj_secs_full": 35.597801401619186
+  },
+  {
+   "arm": "fixed",
+   "seed": 43,
+   "n": 1024,
+   "lr": 0.01,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 4.09178055685237,
+     "test50k": 4.068387976489828
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 3.8934131948525046,
+     "test50k": 3.8805291221131877
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 3.7357408085046404,
+     "test50k": 3.7158055271296373
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 3.6178430173387213,
+     "test50k": 3.581246953914337
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 3.5333310611112902,
+     "test50k": 3.5135803987707286
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 6.987196922302246,
+   "ms_per_step": 0.12090249381060088,
+   "dWrec": 0.0,
+   "dEin": 0.0,
+   "test": 3.5333310611112902,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named lily she had a toy box she was very sad she wanted to play with her toys one day she found a toy box she was so happy she decided to play with her",
+    "the little girl was sad but then something unexpected happened the little bird flew away from the sky was sad and never seen again endoftext once upon a time there was a little girl named lily had a toy she loved to play",
+    "he was very happy and have fun to play with his friends endoftext once upon a time there was a little girl named lily had a favorite toy named mr bear bobo loved to play with one day a big red ball in"
+   ],
+   "peak_vram_gb": 1.0205841064453125,
+   "proj_secs_full": 6.989675423425363
+  },
+  {
+   "arm": "bptt",
+   "seed": 44,
+   "n": 1024,
+   "lr": 0.01,
+   "wd": 0.05,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 3.7932165115538727,
+     "test50k": 3.771117576524614
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 3.5305073421172604,
+     "test50k": 3.51076798416546
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 3.3169503843441355,
+     "test50k": 3.2883987751099553
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 3.13108445942597,
+     "test50k": 3.099951311349013
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 2.9893885611189215,
+     "test50k": 2.9645322602125708
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 15.678913354873657,
+   "ms_per_step": 0.2712990267662247,
+   "dWrec": 145.6796112060547,
+   "dEin": 761.0430908203125,
+   "test": 2.9893885611189215,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named lily lily had a toy named mr brown mr brown mr brown mr brown mr brown mr mr mr mr mr mr mr mr mr mr mr mr mr mr mr mr mr mr",
+    "the little girl was so happy to see her new friend and the little girl played together all day long endoftext once upon a time there was a little girl named lily she had a favorite toy a big red ball she loved",
+    "he was very happy and said thank you for being kind and helpful the moral of the story is to always help others when they need to help others endoftext once upon a time there was a little girl named lily lily loved"
+   ],
+   "peak_vram_gb": 1.0395126342773438,
+   "proj_secs_full": 15.684474984922366
+  },
+  {
+   "arm": "eprop_kp",
+   "seed": 44,
+   "n": 1024,
+   "lr": 0.01,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 4.018251632273125,
+     "test50k": 3.989127509722416
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 3.7372426922578748,
+     "test50k": 3.7228515358614485
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 3.5090156192995425,
+     "test50k": 3.4805349752462074
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 3.307434196580596,
+     "test50k": 3.2725790025172863
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 3.126157680319456,
+     "test50k": 3.103295021981217
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 29.48444366455078,
+   "ms_per_step": 0.5101820955244806,
+   "dWrec": 186.6029052734375,
+   "dEin": 851.8658447265625,
+   "cos_Bkp_WoutT": 0.9905316233634949,
+   "test": 3.126157680319456,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named lily lily loved to play with her toys she was very happy and said thank you lily you are a good friend lily and said you are very kind and helpful you can play",
+    "the little girl was very happy to see the <unk> she saw a big tree and wanted to climb it she was so happy to see her <unk> and <unk> the <unk> she was so happy to see her <unk> she was so",
+    "he was very happy to see the <unk> and the <unk> of the <unk> he was so happy to have his friends and <unk> the <unk> he knew that his <unk> was <unk> he was so excited to see his <unk> again he"
+   ],
+   "peak_vram_gb": 1.832557201385498,
+   "proj_secs_full": 29.494902397509033
+  },
+  {
+   "arm": "eprop_rf",
+   "seed": 44,
+   "n": 1024,
+   "lr": 0.001,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 5.024085436432695,
+     "test50k": 5.010002049252245
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 4.840076649015311,
+     "test50k": 4.828992696180697
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 4.951929390520631,
+     "test50k": 4.939227833884925
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 4.792595543109726,
+     "test50k": 4.80536353252072
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 4.732947194299585,
+     "test50k": 4.7831836501674125
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 29.30381464958191,
+   "ms_per_step": 0.5070565934659107,
+   "dWrec": 30.434913635253906,
+   "dEin": 103.55388641357422,
+   "test": 4.732947194299585,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little named named loved loved loved loved one day one day one day met one day park one day park park park park park park park park park park park park park park park park park park",
+    "the little girl named tim was very happy because he could not know what he could not his friend he his friend he his mom he his mom he said he could not his he he could his he he his he he",
+    "he was very happy he could his his friend his friend he his he he his he his he he his he his he he his he his he he his he his he he his he his he he his he his"
+   ],
+   "peak_vram_gb": 1.809791088104248,
+   "proj_secs_full": 29.31420930974796
+  },
+  {
+   "arm": "eprop_sym",
+   "seed": 44,
+   "n": 1024,
+   "lr": 0.01,
+   "wd": 0.05,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 3.9963355281338386,
+     "test50k": 3.9729910592371502
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 3.7627574322045385,
+     "test50k": 3.7433712153665137
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 3.510045745070022,
+     "test50k": 3.4773056712014183
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 3.3304520989966173,
+     "test50k": 3.2987510590476075
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 3.177218322369606,
+     "test50k": 3.152268098814148
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 29.161781787872314,
+   "ms_per_step": 0.5045989373593631,
+   "dWrec": 173.7848663330078,
+   "dEin": 838.4464111328125,
+   "test": 3.177218322369606,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named lily she had a favorite toy that she was very kind and always helped her mom and dad one day she saw a big red ball in the park it was very big and",
+    "the little girl was so happy to have a new friend to play with her toys and <unk> the <unk> she was very happy and said thank you for helping me the girl was very happy and said thank you for helping me",
+    "he was very happy and said thank you for the <unk> and the <unk> was very happy and thanked the <unk> for helping her mom and dad and said i will always be careful and <unk> the <unk> of the <unk> and <unk>"
+   ],
+   "peak_vram_gb": 1.809791088104248,
+   "proj_secs_full": 29.172126066088182
+  },
+  {
+   "arm": "eprop_kp_flip",
+   "seed": 44,
+   "n": 1024,
+   "lr": 0.01,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 16.73716995717154,
+     "test50k": 18.32254791123902
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 19.99761014765961,
+     "test50k": 22.056420797467524
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 21.057225382059084,
+     "test50k": 23.434956827090165
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 17.05634279956726,
+     "test50k": 20.279050914991913
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 14.868647345164305,
+     "test50k": 18.153037565269695
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 29.726444005966187,
+   "ms_per_step": 0.5143695322184072,
+   "dWrec": 60.02224349975586,
+   "dEin": 136.3726348876953,
+   "cos_Bkp_WoutT": 0.9902158379554749,
+   "test": 14.868647345164305,
+   "diverged": false,
+   "samples": [
+    "once upon a time a a a a a a <unk> the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+    "the little girl <unk> <unk> <unk> <unk> <unk> <unk> <unk> the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+    "he was very a <unk> <unk> <unk> <unk> <unk> <unk> <unk> and the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"
+   ],
+   "peak_vram_gb": 1.840308666229248,
+   "proj_secs_full": 29.736988581376664
+  },
+  {
+   "arm": "eprop_rand",
+   "seed": 44,
+   "n": 1024,
+   "lr": 0.01,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 14.713087605189468,
+     "test50k": 14.492203826077429
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 18.8891946018263,
+     "test50k": 18.676315213392908
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 14.850065967915535,
+     "test50k": 14.8988282435738
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 14.336248802187695,
+     "test50k": 14.19665443700026
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 13.380704579053896,
+     "test50k": 13.313549672534652
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 36.3625910282135,
+   "ms_per_step": 0.6291976576033621,
+   "dWrec": 57.12575149536133,
+   "dEin": 135.90411376953125,
+   "cos_Bkp_WoutT": 0.9839216470718384,
+   "test": 13.380704579053896,
+   "diverged": false,
+   "samples": [
+    "once upon a time time a a a a a the the the the the the the the the the the the the the the the the the the the the the the the the the the and and and and and and and",
+    "the little girl and and and and and and the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the and and and",
+    "he was very very and and and and and and and and and and and and the the the the the the the the the the the the the the the and and and and and and and and and and and and"
+   ],
+   "peak_vram_gb": 1.848670482635498,
+   "proj_secs_full": 36.37548958019437
+  },
+  {
+   "arm": "fixed",
+   "seed": 44,
+   "n": 1024,
+   "lr": 0.01,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 4.113565250272962,
+     "test50k": 4.090318826137797
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 3.912032797615145,
+     "test50k": 3.8973902017834154
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 3.7487256979571897,
+     "test50k": 3.7269307736549475
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 3.6310675720366272,
+     "test50k": 3.594261526773444
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 3.5498302625341434,
+     "test50k": 3.528124235741841
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 7.045724153518677,
+   "ms_per_step": 0.12191521583469471,
+   "dWrec": 0.0,
+   "dEin": 0.0,
+   "test": 3.5498302625341434,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy daisy",
+    "the little girl was sad and said no no longer grumpy sad little girl named sue sue had lost her toy she wanted to help her friend sue said hi i am a little girl named sue sue sue said i lost sue",
+    "he was very happy to see what happened the bird flew down and landed on the ground tim was sad he knew that he would be able to help others endoftext once upon a time there was a little girl named lily she"
+   ],
+   "peak_vram_gb": 1.0205841064453125,
+   "proj_secs_full": 7.048223415443288
+  }
+ ],
+ "picks": {}
+}

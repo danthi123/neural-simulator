@@ -368,3 +368,24 @@ bash /home/dant123/Projects/sim/tools/gpu_queue.sh add 'cd /home/dant123/Project
 bash /home/dant123/Projects/sim/tools/gpu_queue.sh add 'cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash /home/dant123/Projects/sim/tools/memcap.sh 16 -- /home/dant123/Projects/sim/.venv/bin/python -u -m brain.experiments.faithful_lm_sameday --device cuda --corpus /home/dant123/Projects/sim/data/corpus/tinystories.txt --vocab 2000 --n 1024 --seeds 100 101 102 --train-tokens 3700000 --arms bptt eprop_kp eprop_rf eprop_sym eprop_kp_flip eprop_rand fixed --hp-from _scratch_fl/dev.json --trigram _scratch_fl/trigram.json --out _scratch_fl/stage2.json'
 bash /home/dant123/Projects/sim/tools/gpu_queue.sh add 'cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash /home/dant123/Projects/sim/tools/memcap.sh 16 -- /home/dant123/Projects/sim/.venv/bin/python -u -m brain.experiments.faithful_lm_sameday --device cuda --corpus /home/dant123/Projects/sim/data/corpus/tinystories.txt --vocab 2000 --n 2048 --seeds 42 43 --train-tokens 3700000 --arms bptt eprop_kp --hp-from _scratch_fl/dev.json --trigram _scratch_fl/trigram.json --out _scratch_fl/stage3_n2048.json'
 ```
+
+## RESULT (2026-12-22 ~11:00): PASS, verdict GO (6 seeds, 3090, bars fixed before data)
+- **Network:** n=1024 rate units, one recurrent layer, TinyStories, vocab 2000, 3.7M training tokens, test on held-out text. The trigram floor is 3.527 nats.
+- **BPTT ceiling:** about 3.00 nats, a gain G of 0.531 over the trigram (mean over 6 seeds).
+- **e-prop with Kolen-Pollack feedback** (local, no backprop through time or layers): about 3.13 nats, a gain F of 0.396 over the trigram.
+  - F/G is 0.73-0.75 on every seed (bar >= 0.5 on 5/6).
+  - It beats the trigram on 6/6.
+  - Its curve is still falling.
+- **Controls** (scored at their best point):
+  - flip and random-signal both diverge (9.6-17 nats worse);
+  - fixed (only the readout learns) sits at the trigram;
+  - every control is more than 0.05 nats from KP on 6/6.
+  - Both weight matrices move.
+- **Stage 3 (n=2048, 2 seeds):** F/G is 0.62-0.64.
+  - Caveat: at n=2048, BPTT itself is worse than at n=1024 (3.25-3.29 vs 3.00). The learning rate and weight decay were picked on n=1024, so stage 3 is under-tuned. Whether the local learner's share holds as the network grows is UNKNOWN.
+- **Meaning:** this is the first time in the project record that a local, biology-style learning rule beats a fair trigram on real text. It gets about three-quarters of backprop's gain at equal size and tokens.
+- **Scope:**
+  - rate units, not spikes; one layer;
+  - children's-story text;
+  - e-prop (Bellec 2020) and Kolen-Pollack feedback are published methods, so this is a feasibility result for local learning, not a new mechanism.
+- Results are in `brain/experiments/results/faithful_lm/`.

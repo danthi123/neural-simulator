@@ -1,0 +1,273 @@
+{
+ "meta": {
+  "unit_test": false,
+  "trigram_only": false,
+  "corpus": "/home/dant123/Projects/sim/data/corpus/tinystories.txt",
+  "vocab": 2000,
+  "split": [
+   3700000,
+   3740000
+  ],
+  "n": 2048,
+  "seeds": [
+   42,
+   43
+  ],
+  "train_tokens": 3700000,
+  "arms": [
+   "bptt",
+   "eprop_kp"
+  ],
+  "streams": 64,
+  "window": 64,
+  "lr": 0.003,
+  "wd": 0.01,
+  "sweep_lr": null,
+  "sweep_wd": null,
+  "hp_from": "_scratch_fl/dev.json",
+  "trigram": "_scratch_fl/trigram.json",
+  "device": "cuda",
+  "out": "_scratch_fl/stage3_n2048.json",
+  "data_sha": "daea3c0cb257a089",
+  "n_tokens": 3943610
+ },
+ "trigram": {
+  "data_sha": "daea3c0cb257a089",
+  "vocab": 2000,
+  "split": [
+   3700000,
+   3740000
+  ],
+  "lambdas": [
+   0.050000000000000044,
+   0.05,
+   0.2,
+   0.7
+  ],
+  "test": 3.5271128467580377,
+  "test50k": 3.5106154529134574,
+  "dev": 3.592463025702184,
+  "n_scored_test": 202560
+ },
+ "runs": [
+  {
+   "arm": "bptt",
+   "seed": 42,
+   "n": 2048,
+   "lr": 0.01,
+   "wd": 0.05,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 3.869615297057179,
+     "test50k": 3.8324763686346546
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 3.679941600150862,
+     "test50k": 3.659453770663721
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 3.5159603389434118,
+     "test50k": 3.484578147205757
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 3.3667547565309333,
+     "test50k": 3.343949788838372
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 3.2890712083243585,
+     "test50k": 3.2755176764536995
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 33.07453751564026,
+   "ms_per_step": 0.572303043944495,
+   "dWrec": 266.1324157714844,
+   "dEin": 975.3779907226562,
+   "test": 3.2890712083243585,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named amy amy had a toy box under a tree amy was so happy she played with her toy car amy was so happy she played with her toy car amy was so happy amy",
+    "the little girl was sad because she was sad because she lost her toy she asked her mom can i help me find her way to the <unk> she was so happy she thanked the <unk> and went to the park where she",
+    "he was very happy and proud he liked to play with his toys he would run to the slide and make him laugh he <unk> his friends and he always helped him he was having a lot of fun endoftext once upon a"
+   ],
+   "peak_vram_gb": 2.442546844482422,
+   "proj_secs_full": 33.086269728041124
+  },
+  {
+   "arm": "eprop_kp",
+   "seed": 42,
+   "n": 2048,
+   "lr": 0.01,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 4.231051707391438,
+     "test50k": 4.203297463610871
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 3.914662838251716,
+     "test50k": 3.907748254058321
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 3.6902115515947407,
+     "test50k": 3.660320712284026
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 3.492588980140746,
+     "test50k": 3.460404601936197
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 3.378815822773431,
+     "test50k": 3.351115630617452
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 62.78688883781433,
+   "ms_per_step": 1.0864287243530997,
+   "dWrec": 333.4048767089844,
+   "dEin": 1023.9778442382812,
+   "cos_Bkp_WoutT": 0.9937421083450317,
+   "test": 3.378815822773431,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named lily lily liked to play with her toys one day she saw a big box in the park the box was very sad and wanted to play with the toys but then a big",
+    "the little girl was very happy to see the <unk> the <unk> of the <unk> and the <unk> was very happy and thanked the <unk> for helping the <unk> was very happy and thanked the magic mirror and the <unk> was <unk> the",
+    "he was very excited to see the <unk> he saw the old man and said he had a big smile on his face he <unk> the <unk> and the <unk> he was very happy to see what was inside the box he opened"
+   ],
+   "peak_vram_gb": 5.599917888641357,
+   "proj_secs_full": 62.80916062666357
+  },
+  {
+   "arm": "bptt",
+   "seed": 43,
+   "n": 2048,
+   "lr": 0.01,
+   "wd": 0.05,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 3.892383720700704,
+     "test50k": 3.8606543006098875
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 3.7391641890738025,
+     "test50k": 3.7251673721272702
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 3.592547943308692,
+     "test50k": 3.5610213753830537
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 3.362100622783204,
+     "test50k": 3.336023470547936
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 3.253180775983723,
+     "test50k": 3.229098331930545
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 33.07494902610779,
+   "ms_per_step": 0.5723101644882992,
+   "dWrec": 262.7308044433594,
+   "dEin": 965.449462890625,
+   "test": 3.253180775983723,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named lily lily loved to play with her toys one day she found a big box of toys were very special lily was very curious about what was inside lily opened the box and found",
+    "the little girl was very happy she was the <unk> the <unk> the <unk> the <unk> the <unk> the <unk> the <unk> and the <unk> was not a <unk> anymore the <unk> was very happy and thanked the fairy for being kind and",
+    "he was very happy he thanked his mom for his sister he always his mom he was not for his new he was his mom he was his mom he was his mom he was his mom he was his mom he was"
+   ],
+   "peak_vram_gb": 2.441814422607422,
+   "proj_secs_full": 33.086681384479796
+  },
+  {
+   "arm": "eprop_kp",
+   "seed": 43,
+   "n": 2048,
+   "lr": 0.01,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 4.237830765845844,
+     "test50k": 4.209622532617343
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 3.9263120747430627,
+     "test50k": 3.9003849444315586
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 3.754719611543363,
+     "test50k": 3.713621773608368
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 3.4861683529322898,
+     "test50k": 3.4553183086208
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 3.353040769284157,
+     "test50k": 3.3191477286618465
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 63.3737268447876,
+   "ms_per_step": 1.0965830364892648,
+   "dWrec": 337.2330627441406,
+   "dEin": 1027.0037841796875,
+   "cos_Bkp_WoutT": 0.9937285780906677,
+   "test": 3.353040769284157,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named lily lily loved to play with her toys one day she found a big box in her room she was very excited to see her toys she picked up her toys and started to",
+    "the little girl was so excited to go up the missile and the missile the missile was not happy it was dark and cozy the little girl was so excited to play with the missile the little girl was so excited to try",
+    "he was very happy to see the <unk> he was so excited he couldn't wait to play with his friends endoftext once upon a time in a small house there lived a little girl named lily lily was a little girl who loved"
+   ],
+   "peak_vram_gb": 5.599917888641357,
+   "proj_secs_full": 63.396206797035624
+  }
+ ],
+ "picks": {}
+}

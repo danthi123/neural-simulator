@@ -1,0 +1,440 @@
+{
+ "meta": {
+  "unit_test": false,
+  "trigram_only": false,
+  "corpus": "/home/dant123/Projects/sim/data/corpus/tinystories.txt",
+  "vocab": 2000,
+  "split": [
+   3700000,
+   3740000
+  ],
+  "n": 1024,
+  "seeds": [
+   7
+  ],
+  "train_tokens": 250000,
+  "arms": [
+   "bptt",
+   "eprop_kp",
+   "eprop_rf",
+   "eprop_sym",
+   "eprop_kp_flip",
+   "eprop_rand",
+   "fixed"
+  ],
+  "streams": 64,
+  "window": 64,
+  "lr": 0.003,
+  "wd": 0.01,
+  "sweep_lr": null,
+  "sweep_wd": null,
+  "hp_from": null,
+  "trigram": "_scratch_fl/trigram.json",
+  "device": "cuda",
+  "out": "_scratch_fl/smoke.json",
+  "data_sha": "daea3c0cb257a089",
+  "n_tokens": 3943610
+ },
+ "trigram": {
+  "data_sha": "daea3c0cb257a089",
+  "vocab": 2000,
+  "split": [
+   3700000,
+   3740000
+  ],
+  "lambdas": [
+   0.050000000000000044,
+   0.05,
+   0.2,
+   0.7
+  ],
+  "test": 3.5271128467580377,
+  "test50k": 3.5106154529134574,
+  "dev": 3.592463025702184,
+  "n_scored_test": 202560
+ },
+ "runs": [
+  {
+   "arm": "bptt",
+   "seed": 7,
+   "n": 1024,
+   "lr": 0.003,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 16384,
+     "test": 5.450331434603386,
+     "test50k": 5.43102620289801
+    },
+    {
+     "frac": 0.125,
+     "tokens": 32768,
+     "test": 5.180020259117993,
+     "test50k": 5.1671553427487416
+    },
+    {
+     "frac": 0.25,
+     "tokens": 61440,
+     "test": 4.886089265091186,
+     "test50k": 4.866357168535477
+    },
+    {
+     "frac": 0.5,
+     "tokens": 122880,
+     "test": 4.486205651589628,
+     "test50k": 4.466178434937006
+    },
+    {
+     "frac": 1.0,
+     "tokens": 249856,
+     "test": 4.06562384205182,
+     "test50k": 4.0522926167586855
+    }
+   ],
+   "train_tokens_applied": 249856,
+   "secs": 2.396183967590332,
+   "ms_per_step": 0.6137766310426055,
+   "dWrec": 21.59066390991211,
+   "dEin": 54.547115325927734,
+   "test": 4.06562384205182,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named lily was very happy she had a big with her toys and had a big smile with her toys and had lots of fun endoftext one day a little girl named lily went to",
+    "the little girl was very happy and said thank you you are you are very happy and said thank you you are you are you are you are you are you are you are you are you are you are you are you",
+    "he was very happy and said thank you you are you are very happy and said thank you you are you are you are you are you are you are you are you are you are you are you are you are you"
+   ],
+   "peak_vram_gb": 1.013136863708496,
+   "proj_secs_full": 35.48396148215063
+  },
+  {
+   "arm": "eprop_kp",
+   "seed": 7,
+   "n": 1024,
+   "lr": 0.003,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 16384,
+     "test": 5.422854403119776,
+     "test50k": 5.413395064996154
+    },
+    {
+     "frac": 0.125,
+     "tokens": 32768,
+     "test": 5.232930844660266,
+     "test50k": 5.219010165888889
+    },
+    {
+     "frac": 0.25,
+     "tokens": 61440,
+     "test": 4.999674406349895,
+     "test50k": 4.980292357854983
+    },
+    {
+     "frac": 0.5,
+     "tokens": 122880,
+     "test": 4.6612305470795805,
+     "test50k": 4.631729609970372
+    },
+    {
+     "frac": 1.0,
+     "tokens": 249856,
+     "test": 4.221172955258127,
+     "test50k": 4.206056448701846
+    }
+   ],
+   "train_tokens_applied": 249856,
+   "secs": 3.1563117504119873,
+   "ms_per_step": 0.8084814934456934,
+   "dWrec": 28.691530227661133,
+   "dEin": 53.6923828125,
+   "cos_Bkp_WoutT": 0.7369764447212219,
+   "test": 4.221172955258127,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named lily she loved to play with her toys one day she saw a big box she wanted to her mom she said i want to play with her toys she said yes i want",
+    "the little girl was very happy and said thank you you are you are you are you are you are you are you are you are you are you are you are you are you are you are you are you are you",
+    "he was very happy and said thank you you are you are you are you are you are you are you are you are you are you are you are you are you are you are you are you are you are you"
+   ],
+   "peak_vram_gb": 1.8068528175354004,
+   "proj_secs_full": 46.740336339829156
+  },
+  {
+   "arm": "eprop_rf",
+   "seed": 7,
+   "n": 1024,
+   "lr": 0.003,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 16384,
+     "test": 5.454217997082696,
+     "test50k": 5.444845153488754
+    },
+    {
+     "frac": 0.125,
+     "tokens": 32768,
+     "test": 5.310712990237732,
+     "test50k": 5.297292886499096
+    },
+    {
+     "frac": 0.25,
+     "tokens": 61440,
+     "test": 5.205572553701098,
+     "test50k": 5.18549060839551
+    },
+    {
+     "frac": 0.5,
+     "tokens": 122880,
+     "test": 5.516728452642523,
+     "test50k": 5.481092321156871
+    },
+    {
+     "frac": 1.0,
+     "tokens": 249856,
+     "test": 5.893544975446322,
+     "test50k": 5.898388500508602
+    }
+   ],
+   "train_tokens_applied": 249856,
+   "secs": 3.105264902114868,
+   "ms_per_step": 0.7954059687794232,
+   "dWrec": 26.631202697753906,
+   "dEin": 39.843326568603516,
+   "test": 5.893544975446322,
+   "diverged": true,
+   "samples": [
+    "once upon a time there there named named lived named loved loved to play with one day day one day day one day day one day day one day day one day day saw a big named a big named sam sam measure measure",
+    "the little girl and said yes i i am you you are you are you to the and the <unk> and the <unk> and the <unk> and the <unk> and the <unk> and the <unk> and the <unk> and the <unk> and the",
+    "he was very happy he he wanted to his his mom he he he he he he he he he he he he he he he he he he he he he he he he he he he he he he he he"
+   ],
+   "peak_vram_gb": 1.7840867042541504,
+   "proj_secs_full": 45.984407570060405
+  },
+  {
+   "arm": "eprop_sym",
+   "seed": 7,
+   "n": 1024,
+   "lr": 0.003,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 16384,
+     "test": 5.532347020412108,
+     "test50k": 5.489746492519195
+    },
+    {
+     "frac": 0.125,
+     "tokens": 32768,
+     "test": 5.197095528026634,
+     "test50k": 5.183287053024457
+    },
+    {
+     "frac": 0.25,
+     "tokens": 61440,
+     "test": 4.927104562560044,
+     "test50k": 4.904342717327957
+    },
+    {
+     "frac": 0.5,
+     "tokens": 122880,
+     "test": 4.530301543574338,
+     "test50k": 4.507193894889905
+    },
+    {
+     "frac": 1.0,
+     "tokens": 249856,
+     "test": 4.141038846376443,
+     "test50k": 4.123681357255289
+    }
+   ],
+   "train_tokens_applied": 249856,
+   "secs": 3.114668130874634,
+   "ms_per_step": 0.7978145827035434,
+   "dWrec": 28.501827239990234,
+   "dEin": 61.309608459472656,
+   "test": 4.141038846376443,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named lily she loved to play with her toys and her toys one day a big box with her toys and her toys they played with her toys toys they played together every day they",
+    "the little girl was very happy and said thank you you are you are you are you are you are you are you are you are you are you are you are you are you are you are you are you are you",
+    "he was very happy and said thank you you are you are you are you doing me me i am you are you are you are you are you are you are you are you are you are you are you are you"
+   ],
+   "peak_vram_gb": 1.7840867042541504,
+   "proj_secs_full": 46.123655562548606
+  },
+  {
+   "arm": "eprop_kp_flip",
+   "seed": 7,
+   "n": 1024,
+   "lr": 0.003,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 16384,
+     "test": 5.51118239378689,
+     "test50k": 5.499672858139464
+    },
+    {
+     "frac": 0.125,
+     "tokens": 32768,
+     "test": 6.466446405178375,
+     "test50k": 6.4577619212758695
+    },
+    {
+     "frac": 0.25,
+     "tokens": 61440,
+     "test": 6.972753863974723,
+     "test50k": 6.738973543193995
+    },
+    {
+     "frac": 0.5,
+     "tokens": 122880,
+     "test": 6.964914173189121,
+     "test50k": 6.401090419560282
+    },
+    {
+     "frac": 1.0,
+     "tokens": 249856,
+     "test": 7.020281022210351,
+     "test50k": 6.263358576566565
+    }
+   ],
+   "train_tokens_applied": 249856,
+   "secs": 3.1465632915496826,
+   "ms_per_step": 0.8059844496797343,
+   "dWrec": 25.285633087158203,
+   "dEin": 22.794126510620117,
+   "cos_Bkp_WoutT": 0.42991185188293457,
+   "test": 7.020281022210351,
+   "diverged": true,
+   "samples": [
+    "once upon a time there <unk> <unk> <unk> <unk> <unk> <unk> <unk> the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+    "the little girl <unk> <unk> <unk> <unk> <unk> <unk> the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+    "he was very a <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"
+   ],
+   "peak_vram_gb": 1.8146042823791504,
+   "proj_secs_full": 46.59597599710964
+  },
+  {
+   "arm": "eprop_rand",
+   "seed": 7,
+   "n": 1024,
+   "lr": 0.003,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 16384,
+     "test": 5.475760028621926,
+     "test50k": 5.466642687367458
+    },
+    {
+     "frac": 0.125,
+     "tokens": 32768,
+     "test": 5.486248658663383,
+     "test50k": 5.479609572368802
+    },
+    {
+     "frac": 0.25,
+     "tokens": 61440,
+     "test": 5.720962494644697,
+     "test50k": 5.705305343647214
+    },
+    {
+     "frac": 0.5,
+     "tokens": 122880,
+     "test": 6.103166531757297,
+     "test50k": 6.19234893824053
+    },
+    {
+     "frac": 1.0,
+     "tokens": 249856,
+     "test": 6.2341961715611705,
+     "test50k": 6.462463128240475
+    }
+   ],
+   "train_tokens_applied": 249856,
+   "secs": 3.6455953121185303,
+   "ms_per_step": 0.9338102746205251,
+   "dWrec": 22.00970458984375,
+   "dEin": 23.159358978271484,
+   "cos_Bkp_WoutT": 0.589008092880249,
+   "test": 6.2341961715611705,
+   "diverged": true,
+   "samples": [
+    "once upon a time there was a little named was was was the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+    "the little girl and the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+    "he was very happy and the <unk> <unk> the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"
+   ],
+   "peak_vram_gb": 1.8229660987854004,
+   "proj_secs_full": 53.98590650149911
+  },
+  {
+   "arm": "fixed",
+   "seed": 7,
+   "n": 1024,
+   "lr": 0.003,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 16384,
+     "test": 5.444301667721209,
+     "test50k": 5.435240318884257
+    },
+    {
+     "frac": 0.125,
+     "tokens": 32768,
+     "test": 5.26608651605086,
+     "test50k": 5.252641839078731
+    },
+    {
+     "frac": 0.25,
+     "tokens": 61440,
+     "test": 5.013164454489346,
+     "test50k": 4.994912082098996
+    },
+    {
+     "frac": 0.5,
+     "tokens": 122880,
+     "test": 4.676557531312776,
+     "test50k": 4.6557551985871335
+    },
+    {
+     "frac": 1.0,
+     "tokens": 249856,
+     "test": 4.3306177728345965,
+     "test50k": 4.317213841983432
+    }
+   ],
+   "train_tokens_applied": 249856,
+   "secs": 1.6192224025726318,
+   "ms_per_step": 0.4147598367245471,
+   "dWrec": 0.0,
+   "dEin": 0.0,
+   "test": 4.3306177728345965,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named lily loved to play with her toys one day a little girl named lily lily she wanted to play with her toys toys and her toys toys she had a big box she wanted",
+    "the little girl named lily lily was very happy and said thank you you are you are you are you are you are doing you are you are you are you are you are you are you are you are you are you",
+    "he was very happy and thanked the <unk> <unk> and <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk>"
+   ],
+   "peak_vram_gb": 0.9948797225952148,
+   "proj_secs_full": 23.978303060637877
+  }
+ ],
+ "picks": {}
+}
