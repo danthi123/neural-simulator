@@ -405,3 +405,47 @@ bash /home/dant123/Projects/sim/tools/gpu_queue.sh add 'cd /home/dant123/Project
   6. n=2048 cannot be interpreted.
   7. The result files record no host. They ran via gpu_queue on the workstation 3090.
 - **Honest statement:** a 1-layer e-prop+KP network learns next-word prediction on TinyStories without backprop. It closes about 0.69-0.75 of the gap from trigram to truncated BPTT under this budget and these settings, and beats the trigram and a frozen-recurrence readout on 6/6. Recurrent credit and scaling are not yet shown.
+
+## Amendment B (12-22, written BEFORE any follow-up GPU run): EXPLORE follow-up on the skeptic's narrowings
+Purpose: test the three open points of the fresh skeptic (weak floor, untuned BPTT, recurrent credit not isolated) and
+re-read scaling with its own tuning. One batch, budget < 1.5 GPU-h (projected ~35 min from the 12-22 timings).
+
+**Changes (built and CPU-tested before queuing; `brain/tests/test_faithful_lm_followup.py`, 6 tests).**
+- New arm `eprop_kp_E`: identical to `eprop_kp` (same KP feedback, traces, signal, clip, Adam), except W_rec is frozen at
+  its init. W_rec gets no update, no weight decay (it is not in the optimizer), and no W_rec trace is kept. Only E, b,
+  W_out, c (and B_kp) learn locally. Test: over two windows its E and b updates equal eprop_kp's exactly, W_rec's grad
+  is None, and `dWrec == 0.0` exactly after a run.
+- Stronger floor: interpolated absolute-discount trigram with two lower-order kinds (raw counts = absolute discounting;
+  continuation counts = Kneser-Ney). Single discount per order (8x8 grid) or the modified 3-discount form (Chen &
+  Goodman closed form, x0.8..1.2). Fit on the SAME 64 train shards; variant and discounts picked on dev (same 64-stream
+  positions t>=16); scored on the SAME 202,560 test targets. Cached in `_scratch_flb/trigram_kn.json` (CPU, 5 s):
+  modified KN x1.0 (mid-grid), dev 3.413 vs old interp 3.592, **test 3.352** vs old 3.527 (and vs the skeptic's
+  absolute-discount 3.427). The runner asserts it beats the old trigram on dev.
+- Tuning: lr {0.003, 0.01, 0.02, 0.04} x wd {0.01, 0.05}, seed 7, picked on final dev NLL at the FULL 3.7M budget
+  (not 460k). n=1024: bptt, eprop_kp, and also eprop_kp_E and fixed each get their OWN pick on the same grid (stricter
+  for B1 than inheriting kp's pick). n=2048: its own sweep for bptt and eprop_kp.
+- Every run file records `meta.host`.
+
+**Final runs.** n=1024 seeds 42/43/44: bptt, eprop_kp, eprop_kp_E, fixed with the n=1024 picks. n=2048 seeds 42/43:
+bptt, eprop_kp with the n=2048 picks. Floor = the stronger trigram (copied into each run file). G = floor - NLL(bptt),
+F = floor - NLL(eprop_kp), all on the full test split.
+
+**FIXED BARS (each reported separately; there is no overall PASS).**
+- **B1 recurrent credit real:** NLL(eprop_kp_E) - NLL(eprop_kp) >= 0.05 nats on 3/3 seeds. The E-only arm is read at
+  its BEST curve point (Amendment A2 rule), eprop_kp at its final, and eprop_kp must be stable (final <= best + 0.02).
+- **B2:** F/G >= 0.5 on 3/3 seeds, with the stronger trigram and the tuned BPTT.
+- **B3:** eprop_kp beats the stronger trigram (F > 0) on 3/3 seeds.
+- **B4 scaling:** at n=2048 (own tuning), F/G >= 0.5 on 2/2 AND NLL(eprop_kp, 2048) < NLL(eprop_kp, 1024) on seeds 42 and 43.
+- Each bar carries its own `tools.verdict` preconditions (one floor, floor beats old on dev, host recorded, full token
+  budget, finite runs; for B1 also: E-only froze W_rec exactly, moved E, and eprop_kp moved W_rec). A failed
+  precondition makes that bar UNDEFINED, not NOT MET.
+- Status: EXPLORE, 3 seeds (2 at n=2048). Any bar met here is a lead, not a six-seed claim.
+
+**Commands (queued in this order).**
+```
+bash /home/dant123/Projects/sim/tools/gpu_queue.sh add 'cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 16 -- /home/dant123/Projects/sim/.venv/bin/python -u -m brain.experiments.faithful_lm_sameday --device cuda --corpus /home/dant123/Projects/sim/data/corpus/tinystories.txt --vocab 2000 --n 1024 --seeds 7 --train-tokens 3700000 --arms bptt eprop_kp eprop_kp_E fixed --sweep-lr 0.003 0.01 0.02 0.04 --sweep-wd 0.01 0.05 --trigram _scratch_flb/trigram_kn.json --out _scratch_flb/sweep1024.json'
+bash /home/dant123/Projects/sim/tools/gpu_queue.sh add 'cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 16 -- /home/dant123/Projects/sim/.venv/bin/python -u -m brain.experiments.faithful_lm_sameday --device cuda --corpus /home/dant123/Projects/sim/data/corpus/tinystories.txt --vocab 2000 --n 2048 --seeds 7 --train-tokens 3700000 --arms bptt eprop_kp --sweep-lr 0.003 0.01 0.02 0.04 --sweep-wd 0.01 0.05 --trigram _scratch_flb/trigram_kn.json --out _scratch_flb/sweep2048.json'
+bash /home/dant123/Projects/sim/tools/gpu_queue.sh add 'cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 16 -- /home/dant123/Projects/sim/.venv/bin/python -u -m brain.experiments.faithful_lm_sameday --device cuda --corpus /home/dant123/Projects/sim/data/corpus/tinystories.txt --vocab 2000 --n 1024 --seeds 42 43 44 --train-tokens 3700000 --arms bptt eprop_kp eprop_kp_E fixed --hp-from _scratch_flb/sweep1024.json --trigram _scratch_flb/trigram_kn.json --out _scratch_flb/final1024.json'
+bash /home/dant123/Projects/sim/tools/gpu_queue.sh add 'cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 16 -- /home/dant123/Projects/sim/.venv/bin/python -u -m brain.experiments.faithful_lm_sameday --device cuda --corpus /home/dant123/Projects/sim/data/corpus/tinystories.txt --vocab 2000 --n 2048 --seeds 42 43 --train-tokens 3700000 --arms bptt eprop_kp --hp-from _scratch_flb/sweep2048.json --trigram _scratch_flb/trigram_kn.json --out _scratch_flb/final2048.json'
+```
+Evaluator: `python -m brain.experiments.faithful_lm_followup_eval _scratch_flb/final1024.json _scratch_flb/final2048.json --out _scratch_flb/bars.json`.
