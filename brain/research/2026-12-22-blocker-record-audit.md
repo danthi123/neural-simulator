@@ -243,3 +243,10 @@ anatomy (EC->DG->CA3->CA1) that neither track built as a trisynaptic loop.
 - Per-item owner ratification of the pivot memo's section-4 retirements beyond the four rulings
   (`docs/plans/2026-11-02-pivot-functional-digital-brain-DECISION.md`).
 - The numbers marked "(unverified number)" above: the cited files exist, but the verifier did not re-open those figures.
+
+## Addendum 12-22: the forgetting Step 0 v2 (local-model design, run by Claude via gpu_queue, 1.5B seed 7) STOPS the forgetting line
+- **Gates:** G2 fails (fresh C items read at -0.14 above the floor against a bar of >= 0.5), so the log-odds instrument does not validate.
+- **Lines:**
+  - L2 fails: the unused A items are not forgotten (4.18 against a bar of <= 0.30);
+  - L1 and L3 pass, but neither is interpretable with G2 failing.
+- promote = false. Under the design's own rule the forgetting/savings line stops, and seed 8 was dropped. Result (not banked in brain/: the run had no corpus-check stamp): `QWEN_HANDOVER_2026-12-20/results/gpu/step0_v2/step0_v2_1.5b_s7.json` in the main checkout.
