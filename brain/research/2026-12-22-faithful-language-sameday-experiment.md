@@ -389,3 +389,19 @@ bash /home/dant123/Projects/sim/tools/gpu_queue.sh add 'cd /home/dant123/Project
   - children's-story text;
   - e-prop (Bellec 2020) and Kolen-Pollack feedback are published methods, so this is a feasibility result for local learning, not a new mechanism.
 - Results are in `brain/experiments/results/faithful_lm/`.
+
+## Fresh skeptic (12-22): NARROWED, not refuted
+- **Holds:**
+  - no gradient leakage (no_grad, a fresh optimizer per arm);
+  - vocabulary built on train only, with test disjoint;
+  - every arm records engagement;
+  - KP beats the trigram and the fixed-recurrence readout (by 0.39-0.43 nats) on 6/6.
+- **Narrowings:**
+  1. The trigram is weak (lambdas at grid edges). An absolute-discount trigram scores 3.427 on test. Against it, F/G is about 0.69-0.70, which still clears 0.5, and KP still beats it by about 0.3.
+  2. BPTT and every lr were picked on one seed at 460k tokens, at the top grid edge (0.01), with truncation 64 and unconverged curves. F/G depends on budget (about 0 at 1/4, 0.55 at 1/2, 0.74 at full). A stronger BPTT would lower it.
+  3. The flip and random controls fail by divergence, so only `fixed` is informative.
+  4. KP converges to the transposed readout (cos 0.99), so it involves no weight transport only in the KP sense.
+  5. **NOT ISOLATED:** whether the gain comes from local recurrent credit or mostly from learned input embeddings. An E-only arm (W_rec frozen) is missing.
+  6. n=2048 cannot be interpreted.
+  7. The result files record no host. They ran via gpu_queue on the workstation 3090.
+- **Honest statement:** a 1-layer e-prop+KP network learns next-word prediction on TinyStories without backprop. It closes about 0.69-0.75 of the gap from trigram to truncated BPTT under this budget and these settings, and beats the trigram and a frozen-recurrence readout on 6/6. Recurrent credit and scaling are not yet shown.
