@@ -431,6 +431,7 @@ def run_net(D, fx, args):
             fk.step(S[:, v * T: v * T + T + 1])
         rec["probes"]["later"] = net_probe(fk.net, P, cols, fx)
         del fk
+        import gc; gc.collect()                                    # the sparse fork has a net<->learner reference cycle
         if dev.type == "cuda":
             torch.cuda.empty_cache()
         rec["eval_secs"] = time.time() - te; t_eval += rec["eval_secs"]

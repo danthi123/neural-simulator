@@ -119,3 +119,17 @@ def test_ein_update_is_independent_of_row_chunking():
             sl.step(x)
         res.append((sl.net.Ein.clone(), sl.net.WT.clone()))
     assert torch.allclose(res[0][0], res[1][0], atol=1e-12) and torch.allclose(res[0][1], res[1][1], atol=1e-12)
+
+
+def test_slab_chunking_does_not_change_the_update():
+    res = []
+    for ch in (1, 3, None):
+        torch.manual_seed(0)
+        sl = gs.SparseLearner(32, 40, 8, 4, 4, 0.01, 0.05, 1, "cpu", dtype=D)
+        sl.chunk_slabs = ch; sl.reset_batch(4)
+        x = torch.randint(0, 40, (4, 7), generator=torch.Generator().manual_seed(1))
+        for _ in range(3):
+            sl.step(x)
+        res.append((sl.net.WT.clone(), sl.net.BT.clone(), sl.net.Ein.clone()))
+    for r in res[1:]:
+        assert all(torch.allclose(a, b, atol=1e-12) for a, b in zip(res[0], r))

@@ -30,6 +30,8 @@ from __future__ import annotations
 
 import copy
 import math
+import os
+import time
 
 import numpy as np
 import torch
@@ -139,11 +141,11 @@ class SparseNet:
 
 def _stats(g):
     gsq = g * g
-    return gsq.mean(0), gsq.mean(1)
+    return gsq.mean(1), gsq.mean(2)                         # per slab: row (C,V) = mean over units, col (C,m)
 
 
 def _norm_upd(g, vr, vc, mvr):
-    s = torch.sqrt(vr.unsqueeze(0) * vc.unsqueeze(1) / mvr) + EPS
+    s = torch.sqrt(vr.unsqueeze(0).unsqueeze(0) * vc.unsqueeze(2) / mvr) + EPS
     return (g / s).clamp(-CLIP, CLIP)
 
 
@@ -152,40 +154,47 @@ _FUSED = {}
 
 def fused(name, fn):
     """torch.compile'd (kernel-fused) version of fn when available; eager otherwise or when SPARSE_NO_COMPILE=1."""
-    import os
     if os.environ.get("SPARSE_NO_COMPILE") == "1":
         return fn
     if name not in _FUSED:
         try:
-            _FUSED[name] = torch.compile(fn, dynamic=False)
+            _FUSED[name] = torch.compile(fn, dynamic=None)
         except Exception:
             _FUSED[name] = fn
     return _FUSED[name]
 
 
 class LazyFactored:
-    """Lazy factored-RMS optimiser for one V x n-like matrix stored as slabs. No first moment. Second moment of g_iv is
-    factored (Adafactor): R_v (per word, EMA over windows) x C_i (per unit, EMA over the windows the unit-block was used),
-    v_iv = R_v C_i / mean(R). A slab that got no gradient in the window is not touched at all (no decay, no moments);
-    decoupled weight decay on a used slab is lr*wd scaled by its usage (fraction of the window's tokens that used the
-    block over the fraction expected under uniform use), capped at 4."""
+    """Lazy factored-RMS optimiser for a V-wide matrix stored as nslabs slabs of `slab` units, updated in CHUNKS of
+    slabs (one batched update per chunk instead of one per slab). No first moment. Second moment of g_iv is factored
+    (Adafactor): R_v (per word, EMA over windows) x C_i (per unit, EMA over the windows its slab was used),
+    v_iv = R_v C_i / mean(R). A slab that got no token in the window is not touched at all (no decay, no moments,
+    param bit-identical); decoupled weight decay on a used slab is lr*wd scaled by its usage (fraction of the window's
+    tokens that used the slab over the fraction expected under uniform use), capped at 4."""
 
     def __init__(self, nslabs, slab, V, lr, wd, expect, dev, dt=torch.float32):
-        self.lr, self.wd, self.expect = lr, wd, expect
+        self.lr, self.wd, self.expect, self.slab = lr, wd, expect, slab
         self.vc = torch.zeros(nslabs, slab, device=dev, dtype=dt)
-        self.cnt = [0] * nslabs
+        self.cnt = torch.zeros(nslabs, device=dev, dtype=dt)
         self.vr = torch.zeros(V, device=dev, dtype=dt); self.vr_n = 0
         self.acc = torch.zeros(V, device=dev, dtype=dt); self.acc_n = 0
 
-    def delta(self, j, g, use):
-        """Returns (update, decay factor) for slab j with float32 gradient g (slab x V)."""
+    def chunk(self, j0, g, act, use):
+        """g: C x slab x V float gradient (zeros for unused slabs), act: C bool, use: C usage fractions.
+        Returns (update C x slab x V, decay factor C)."""
+        C = g.shape[0]
         row, col = fused("stats", _stats)(g)
-        self.cnt[j] += 1
-        self.vc[j] = B2 * self.vc[j] + (1 - B2) * col
-        vc = self.vc[j] / (1 - B2 ** self.cnt[j])
-        self.acc += row; self.acc_n += 1
-        vr = self.vr / (1 - B2 ** self.vr_n) if self.vr_n else row
-        return fused("upd", _norm_upd)(g, vr, vc, vr.mean() + EPS), 1.0 - self.lr * self.wd * min(4.0, use / self.expect)
+        a = act.to(g.dtype)
+        sl = slice(j0, j0 + C)
+        self.cnt[sl] += a
+        self.vc[sl] = torch.where(act.unsqueeze(1), B2 * self.vc[sl] + (1 - B2) * col, self.vc[sl])
+        vc = self.vc[sl] / (1 - B2 ** self.cnt[sl].clamp(min=1)).unsqueeze(1)
+        rs = (row * a.unsqueeze(1)).sum(0)
+        self.acc += rs; self.acc_n += int(act.sum())
+        vr = self.vr / (1 - B2 ** self.vr_n) if self.vr_n else rs / max(1, int(act.sum()))
+        upd = fused("upd", _norm_upd)(g, vr, vc, vr.mean() + EPS)
+        dec = torch.where(act, 1.0 - self.lr * self.wd * (use / self.expect).clamp(max=4.0), torch.ones_like(use))
+        return upd, dec
 
     def end_window(self):
         if self.acc_n:
@@ -208,21 +217,35 @@ class SparseLearner:
         self.small = torch.optim.AdamW([net.b, net.c], lr=lr, weight_decay=wd)
         self.tr = net.new_state(64)
         self.capture = None
+        self.prof = {}
+        self.chunk_slabs = None
 
     def reset_batch(self, B):
         self.tr = self.net.new_state(B)
 
     # ---- one window, score-then-learn (same protocol as the dense arm)
+    def _tick(self, name):
+        if os.environ.get("SPARSE_PROFILE") == "1":
+            if self.net.dev.type == "cuda":
+                torch.cuda.synchronize()
+            now = time.time()
+            self.prof[name] = self.prof.get(name, 0.0) + now - self._t
+            self._t = now
+
     def step(self, x, update=True):
         net, tr = self.net, self.tr
+        self._t = time.time(); self._tick("_start")
         with torch.no_grad():
             Bsz, T = x.shape[0], x.shape[1] - 1
             n, V, k, kb, m = net.n, net.V, net.k, net.kb, net.m
             d = net.d
             ab, vals, th, units = net.forward_steps(x[:, :T], tr)
+            self._tick('forward_steps')
             N = Bsz * T
             order, tok, Hs, counts = net.sort_pairs(ab.reshape(N, kb), vals.reshape(N, k))
+            self._tick('sort')
             lg = net.logits_blocks(N, tok, Hs, counts)
+            self._tick('logits')
             tgt = x[:, 1:].reshape(-1)
             ce = F.cross_entropy(lg, tgt)
             delta = torch.softmax(lg, -1)
@@ -233,24 +256,34 @@ class SparseLearner:
             # pass 2 (per block): learning signal on active units + readout/feedback update
             Lp = torch.empty(len(tok), m, device=net.dev, dtype=net.dt)
             cap = self.capture
-            o = 0
-            for j, cnt in enumerate(counts):
-                if not cnt:
-                    continue
-                sl = slice(j * m, (j + 1) * m)
-                D = delta[tok[o:o + cnt]]
-                Lp[o:o + cnt] = D @ net.BT[sl].to(net.dt).T               # pre-update feedback weights
-                g = Hs[o:o + cnt].T @ D                                    # delta rule: the Wout gradient of this block
+            nb_ = net.nb
+            CH = self.chunk_slabs or max(1, min(nb_, (1 << 27) // (4 * m * V)))
+            offs = np.concatenate([[0], np.cumsum(counts)])
+            for j0 in range(0, nb_, CH):
+                C = min(CH, nb_ - j0)
+                G = torch.zeros(C, m, V, device=net.dev, dtype=net.dt)
+                for ji in range(C):
+                    cnt = counts[j0 + ji]
+                    if not cnt:
+                        continue
+                    o = int(offs[j0 + ji])
+                    sl = slice((j0 + ji) * m, (j0 + ji + 1) * m)
+                    D = delta[tok[o:o + cnt]]
+                    Lp[o:o + cnt] = D @ net.BT[sl].to(net.dt).T           # pre-update feedback weights
+                    torch.matmul(Hs[o:o + cnt].T, D, out=G[ji])           # delta rule: the Wout gradient of this block
                 if cap is not None:
-                    cap["Wout"][sl] = g
+                    cap["Wout"][j0 * m:(j0 + C) * m] = G.reshape(C * m, V)
                 elif update:
-                    upd, dec = self.optW.delta(j, g, cnt / N)    # KP: Bkp gets the same update as Wout^T; both have the
-                    for P in (net.WT, net.BT):                      # same gradient, so ONE factored state serves both
+                    cc = torch.as_tensor(counts[j0:j0 + C], device=net.dev)
+                    act = cc > 0
+                    upd, dec = self.optW.chunk(j0, G, act, cc.to(net.dt) / N)   # KP: Bkp gets the same update as Wout^T;
+                    for P in (net.WT, net.BT):                          # both share ONE factored state (same gradient)
+                        Pc = P[j0 * m:(j0 + C) * m].view(C, m, V)
                         if net.store == net.dt:
-                            P[sl].mul_(dec).add_(upd, alpha=-self.lr)
+                            Pc.mul_(dec.view(C, 1, 1)).add_(upd, alpha=-self.lr)
                         else:
-                            P[sl] = net._store(P[sl].to(net.dt) * dec - self.lr * upd)
-                o += cnt
+                            Pc.copy_(net._store(Pc.to(net.dt) * dec.view(C, 1, 1) - self.lr * upd))
+                del G
             Lflat = torch.empty_like(Lp)
             Lflat[order] = Lp
             L = Lflat.view(Bsz, T, k)
@@ -268,6 +301,7 @@ class SparseLearner:
             gb = (w0 * tr["bt"]).sum(0).index_add_(0, units.reshape(-1), PR.reshape(-1))
             net.b.grad = gb
             # Ein gradient entries: this window + the sparse ring of past windows
+            self._tick('leak_backward')
             ids = x[:, :T]
             ent_w, ent_u, ent_v = [ids.reshape(-1).repeat_interleave(k)], [units.reshape(-1)], [PR.reshape(-1)]
             for rid, ru, rW in tr["ring"]:
@@ -286,6 +320,7 @@ class SparseLearner:
                 srt = torch.argsort(inv, stable=True)
                 self._ein_update(uw, inv[srt], eu[srt], ev[srt])
             del eu, ev, inv
+            self._tick('ein')
             # carry the traces to the next window
             Wd = Ps * d[units] ** torch.arange(T - 1, -1, -1, device=net.dev, dtype=net.dt).view(1, T, 1)
             dT = d ** T
@@ -297,6 +332,7 @@ class SparseLearner:
             if cap is not None:
                 cap["b"], cap["c"] = net.b.grad.clone(), net.c.grad.clone()
                 return ce.detach()
+            self._tick('carry')
             if update:
                 self.optW.end_window()
                 self.small.step()
