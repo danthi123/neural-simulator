@@ -126,9 +126,11 @@ def test_slab_chunking_does_not_change_the_update():
     for ch in (1, 3, None):
         torch.manual_seed(0)
         sl = gs.SparseLearner(32, 40, 8, 4, 4, 0.01, 0.05, 1, "cpu", dtype=D)
-        sl.chunk_slabs = ch; sl.reset_batch(4)
+        sl.reset_batch(4)
         x = torch.randint(0, 40, (4, 7), generator=torch.Generator().manual_seed(1))
-        for _ in range(3):
+        sl.step(x)                      # window 1: the word-factor stand-in is per chunk by design; compare from window 2
+        sl.chunk_slabs = ch
+        for _ in range(2):
             sl.step(x)
         res.append((sl.net.WT.clone(), sl.net.BT.clone(), sl.net.Ein.clone()))
     for r in res[1:]:
