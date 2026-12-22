@@ -1,6 +1,8 @@
 # Same-day experiment design: can a brain-faithful learner learn language from experience? (2026-12-22)
 
 **Status.** DESIGN only. Nothing has been built, run or committed. The GPU was not used; reads were CPU-only.
+**Amended 2026-12-22, before any run (Amendment A at the end).** The CHECK fixes from the decision brief §5 are applied
+there. Where Amendment A and §1-§9 differ, Amendment A wins. The fixed pass bar of §6 is unchanged except where A adds to it.
 **Question (owner, 12-22).** If no language model keeps learning from experience, maybe the answer is a faithful brain
 sim whose architecture is close enough to real brains that language develops from experience. Answer wanted TODAY.
 **What this experiment decides.** On one 3090, does a learner that is local in time AND space (no backprop through time,
@@ -45,7 +47,8 @@ anti-gradient. The 07-14 "not credit-driven" verdict should be re-read in that l
 The old track is frozen, so the file only IMPORTS from it and edits nothing there:
 - `fit_interp_trigram` from `research/runners/_emerge_wkv_lm_derisk.py` l.356, the fair deleted-interpolation trigram
   with lambdas tuned on dev. It is the exact control that "killed the reservoir".
-- The tokenizer regex `[a-z']+` (l.142 / `_LC_WORD_RE`).
+- The tokenizer regex `[a-z']+` (`_LC_WORD_RE`, l.161 of `_emerge_wkv_lm_derisk.py`; line ref corrected 12-22, see
+  Amendment A).
 - `Vocab` from `research/runners/_emerge_reservoir_lm_derisk.py` l.113.
 
 ## 2. Data (paths verified 12-22)
@@ -265,3 +268,89 @@ bash /home/dant123/Projects/sim/tools/gpu_queue.sh add 'cd /home/dant123/Project
   strong. That is why VOID is a separate outcome and why K2 exists.
 - **The equal-updates scaffold.** e-prop applies its summed update once per 64-token window, exactly as BPTT does. Purely
   online per-step e-prop is more faithful but adds a second variable. It is UNTESTED here.
+
+---
+
+## Amendment A (2026-12-22, written BEFORE any run; applies the CHECK fixes of the decision brief §5)
+
+Nothing below loosens §6. A1 adds an arm and A2 tightens criterion 3. The thresholds stay fixed: F ≥ 0.5·G on 5/6 seeds
+and on the mean; F > 0 on 6/6; each control ≥ 0.05 nats worse on 6/6; VOID if G < 0.15 mean or < 0.10 in any seed.
+
+**A1. Norm-matched random-signal arm `eprop_rand` (CHECK fix 1).** This is the same as eprop_kp, including B_kp learning
+by Kolen-Pollack. The only change is the learning signal. At every timestep and in every stream, L_t is replaced by
+Gaussian noise rescaled to the exact L2 norm of that arm's own KP signal B_kp·δ_t at that (stream, timestep). The noise
+generator is seeded per seed. So eprop_rand moves E, W_rec and b with the same signal magnitude, the same traces and
+the same optimizer as eprop_kp, but carries no credit. It uses eprop_kp's lr/wd pick (as eprop_kp_flip does).
+- Criterion 3 of §6 becomes: NLL_c - NLL_kp ≥ 0.05 in 6/6 seeds for each control c ∈ {eprop_kp_flip, fixed, eprop_rand}.
+
+**A2. Stability check, so that "credit is real" cannot be faked by divergence (CHECK fix 1).** Every arm is scored on
+the full test split at all five curve points (0.23M, 0.46M, 0.93M, 1.85M, 3.7M training tokens), not only at the end.
+- For each control c, criterion 3 uses NLL_c^best = the MINIMUM finite full-test NLL over c's five curve points, not
+  its final NLL. A control that diverged (or went NaN) late is therefore judged at its best state, never at its blown-up
+  state. A control with no finite curve point fails criterion 3; the bar cannot be met against a control that never ran.
+- eprop_kp itself must be stable: its final NLL is finite and ≤ its own best curve point + 0.02 nats, on 6/6 seeds.
+  This is added to criterion 3.
+- Every arm reports a `diverged` flag: any non-finite training loss, or final NLL > best curve point + 0.05.
+
+**A3. Unit test (CHECK fix 2), replacing the §4 test.** n=8, V=12, float64. W_out is random and NON-ZERO (at W_out = 0
+the learning signal is zero and the cosine is undefined). With W_rec = 0, the eprop_sym update must match autograd
+BPTT with cosine > 0.999 for BOTH E and W_rec (and b), over one window and over two windows with the trace carried
+across them. With W_rec ≠ 0, the cosine is logged as information only. K0 applies to the W_rec = 0 cosines.
+
+**A4. Fallback reading when the exact-feedback arm also fails (CHECK fix 3).** If eprop_sym also fails the bar, or does
+worse than fixed, the reading is "e-prop's temporal approximation (dropping dh/dh through W_rec) fails at this
+scale". It is NOT a feedback-learning problem, and KP is not judged by that run. This refines the first FAIL bullet of
+§8. If eprop_sym passes and eprop_kp fails, the feedback path is the gap (as in §8).
+
+**A5. How the trigram is fed (CHECK fix 4).** `fit_interp_trigram` takes a list of "sentences".
+- Train: the SAME 64 contiguous train shards the neural arms read, one "sentence" per shard. Only the 2×64 cross-shard
+  trigrams are lost, out of 3.7M.
+- Lambdas: tuned on the dev split as one contiguous sequence.
+- Unigram: the record's add-1 unigram, inside the interpolation. The interpolation also has a uniform floor l0/V. This
+  is the record's fair control, unchanged.
+- Test scoring: the SAME 64 contiguous eval streams as the neural arms. The target at stream position t is scored for
+  t ≥ 16, with context (t-2, t-1) from the stream itself, so the trigram never lacks context.
+- Neural arms score the same targets, after reading positions 0..t-1 from a zero state.
+
+**A6. Sparse input traces (CHECK fix 6).** The input is one-hot. Within a window the synapses are fixed, and the update is
+applied once per window (§3). So the summed e-prop update can be reorganised EXACTLY:
+
+```
+e_t = d·e_{t-1} + ψ_t·pre_t,  d = 1-a          (the forward trace of §4, unchanged)
+Σ_t L_t·e_t = (d·R_0)·e_carried + Σ_s ψ_s·R_s·pre_s,   R_s = L_s + d·R_{s+1}   (R over the current window only)
+e_end = d^T·e_carried + Σ_s d^(T-1-s)·ψ_s·pre_s
+```
+
+- For E, pre_s is one-hot. The second term is a scatter-add into one column per (stream, timestep), not a dense
+  64×1024×2000 trace pass every timestep.
+- The carried traces are dense per synapse and persist across windows. They are reset only at stream start.
+- This is the same synaptic update as the per-step forward trace, not an approximation. R only re-orders a sum whose
+  terms all lie inside the window whose update has not yet been applied.
+- A unit test checks the equality against a literal per-step dense trace (two windows, carried trace).
+- The same form is used for W_rec and b. As a result the e-prop arms cost about the same as BPTT, and the §5 timing
+  estimates (3-4 ms per timestep) are now too high. The smoke run measures the real cost.
+
+**A7. Launch check and line reference (CHECK fix 5).**
+- `brain/experiments/` has no `__init__.py`. The module is launched only as
+  `python -m brain.experiments.faithful_lm_sameday` from the worktree root.
+- The unit test is run that way once before anything is queued.
+- `_LC_WORD_RE` is l.161 (fixed in §1).
+
+**A8. Build details fixed now (not tuned later).**
+- Vocab: top 1,999 types of the TRAIN split + `<unk>` (no test types leak in).
+- Feedback init for eprop_rf and the B_kp init of kp / kp_flip / rand: N(0, 1/n), drawn from the seed's generator.
+  W_out starts at 0, so B_kp = W_out^T + (decayed B_0). AdamW gets identical moments for B_kp and W_out^T, so the
+  random part shrinks by (1 - lr·wd) per update. The cosine cos(B_kp, W_out^T) is logged at the end of each kp-family
+  run. It is a reported mechanism read-out, not a gate.
+- Grad-norm clip 1.0 is computed over (W_rec, E, b, W_out, c). The same coefficient is applied to B_kp's update, so
+  B_kp stays the exact transpose-update of W_out.
+- Adam is applied to every arm's update, including e-prop's, as declared in §3.
+- Learning-signal scale: δ = (p - onehot)/(64·64), the gradient of the per-window mean cross-entropy, for every arm.
+- Arm list: bptt, eprop_kp, eprop_rf, eprop_sym, eprop_kp_flip, eprop_rand, fixed.
+- Outputs go under `_scratch_fl/` in this worktree, not `_scratch/faithful_lm/`. The §9 commands are superseded by the
+  commands in the build commit. The trigram is cached once to `_scratch_fl/trigram.json`. Every GPU job copies it into
+  its output, so the evaluator reads the floor from the artifact.
+- Evaluator: `python -m brain.experiments.faithful_lm_eval <stage files>`.
+  - It prints PASS / FAIL / PARTIAL / VOID with a `tools.verdict` preconditions block.
+  - With fewer than 6 seeds: the 5/6 and 4/6 counts scale to ⌈5k/6⌉ and ⌈4k/6⌉, so with 3 seeds K3's "all 3" is the
+    FAIL rule. The label carries PROVISIONAL, and the verdict is UNDEFINED by the six-seed precondition.
