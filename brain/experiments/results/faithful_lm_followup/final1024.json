@@ -1,0 +1,739 @@
+{
+ "meta": {
+  "unit_test": false,
+  "trigram_only": false,
+  "trigram_kn": false,
+  "corpus": "/home/dant123/Projects/sim/data/corpus/tinystories.txt",
+  "vocab": 2000,
+  "split": [
+   3700000,
+   3740000
+  ],
+  "n": 1024,
+  "seeds": [
+   42,
+   43,
+   44
+  ],
+  "train_tokens": 3700000,
+  "arms": [
+   "bptt",
+   "eprop_kp",
+   "eprop_kp_E",
+   "fixed"
+  ],
+  "streams": 64,
+  "window": 64,
+  "lr": 0.003,
+  "wd": 0.01,
+  "sweep_lr": null,
+  "sweep_wd": null,
+  "hp_from": "_scratch_flb/sweep1024.json",
+  "trigram": "_scratch_flb/trigram_kn.json",
+  "device": "cuda",
+  "out": "_scratch_flb/final1024.json",
+  "data_sha": "daea3c0cb257a089",
+  "n_tokens": 3943610,
+  "host": "dant123-wk"
+ },
+ "trigram": {
+  "data_sha": "daea3c0cb257a089",
+  "vocab": 2000,
+  "split": [
+   3700000,
+   3740000
+  ],
+  "host": "dant123-wk",
+  "kind": "interp_discount_trigram",
+  "variant": "kn",
+  "form": "modified x1.0",
+  "D3": [
+   0.714845889285636,
+   1.0915740415946078,
+   1.4333025747480859
+  ],
+  "D2": [
+   0.612044736933415,
+   1.0987106167955747,
+   1.5550317027588392
+  ],
+  "D1": 0.5,
+  "test": 3.3519820857846403,
+  "test50k": 3.334201900902906,
+  "dev": 3.413069526877179,
+  "n_scored_test": 202560,
+  "n_candidates": 138,
+  "best_dev_by_variant": {
+   "abs": 3.4708946555304006,
+   "kn": 3.413069526877179
+  },
+  "old_interp": {
+   "test": 3.5271128467580377,
+   "test50k": 3.5106154529134574,
+   "dev": 3.592463025702184,
+   "lambdas": [
+    0.050000000000000044,
+    0.05,
+    0.2,
+    0.7
+   ]
+  }
+ },
+ "runs": [
+  {
+   "arm": "bptt",
+   "seed": 42,
+   "n": 1024,
+   "lr": 0.003,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 4.119601228695716,
+     "test50k": 4.098901982469601
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 3.7337539126020083,
+     "test50k": 3.714473008717375
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 3.4075542887707297,
+     "test50k": 3.3869074212358052
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 3.1591304868580843,
+     "test50k": 3.131855070445029
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 2.944959834668168,
+     "test50k": 2.917196693842183
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 15.42609691619873,
+   "ms_per_step": 0.2669244344580345,
+   "dWrec": 64.37718200683594,
+   "dEin": 346.295654296875,
+   "test": 2.944959834668168,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named lily she had a big red ball that she loved to play with her ball one day she saw a big red ball in the park she was very happy to see the ball",
+    "the little girl was very happy to see the big red ball he was very happy to see the big red ball he was so happy to see the ball he went to the big red ball he saw the ball and the",
+    "he was very happy to see the big red ball he saw a big red ball he wanted to play with it but he was too small to reach the ball he tried to push the ball but it was too high he"
+   ],
+   "peak_vram_gb": 1.0386581420898438,
+   "proj_secs_full": 15.43156886710512
+  },
+  {
+   "arm": "eprop_kp",
+   "seed": 42,
+   "n": 1024,
+   "lr": 0.003,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 4.276127481236948,
+     "test50k": 4.25449373431078
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 3.9083753524789615,
+     "test50k": 3.8882482518726547
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 3.575734754259145,
+     "test50k": 3.5587013285232363
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 3.30890933107198,
+     "test50k": 3.282337476190086
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 3.089401240861855,
+     "test50k": 3.0637863135888974
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 29.276087284088135,
+   "ms_per_step": 0.5065768148547919,
+   "dWrec": 74.7005844116211,
+   "dEin": 380.93890380859375,
+   "cos_Bkp_WoutT": 0.9572832584381104,
+   "test": 3.089401240861855,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named lily she had a big red ball that she loved to play with her ball one day she saw a big red ball in the park it was a big red ball and wanted",
+    "the little girl was sad and said i am sorry i didn't know how to do you know what was wrong and said i am sorry i will not find the way to the park they saw a big tree and wanted to",
+    "he was very happy and thanked the bird for his friends they all played together in the park endoftext once upon a time there was a little girl named lily she had a big red ball that she loved to play with her"
+   ],
+   "peak_vram_gb": 1.832557201385498,
+   "proj_secs_full": 29.28647210879266
+  },
+  {
+   "arm": "eprop_kp_E",
+   "seed": 42,
+   "n": 1024,
+   "lr": 0.01,
+   "wd": 0.05,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 3.8270049501459837,
+     "test50k": 3.8061966065798654
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 3.5446014522126306,
+     "test50k": 3.529124502220789
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 3.3216348628886236,
+     "test50k": 3.301333036086165
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 3.1725460066679467,
+     "test50k": 3.145290421026529
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 3.0622562057347884,
+     "test50k": 3.0396229344348518
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 26.976810216903687,
+   "ms_per_step": 0.46679142817178304,
+   "dWrec": 0.0,
+   "dEin": 775.070556640625,
+   "cos_Bkp_WoutT": 0.9956105947494507,
+   "test": 3.0622562057347884,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named lily she was very sad she had a big red ball that she was very sad she wanted to play with her ball but she was not scared she wanted to help her mom",
+    "the little girl was so happy she said thank you for me i am a magic mirror i will give you a wish for a new friend a little girl named lily came to visit her grandma she said hi i am a",
+    "he was very happy and said thank you for you help me i am a good friend a little girl named lily came to help her mom said i don't know you can i help you find your food and lily looked at"
+   ],
+   "peak_vram_gb": 1.5511813163757324,
+   "proj_secs_full": 26.986379441181207
+  },
+  {
+   "arm": "fixed",
+   "seed": 42,
+   "n": 1024,
+   "lr": 0.003,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 4.37768775612371,
+     "test50k": 4.355472122991741
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 4.078966371892381,
+     "test50k": 4.065950264668684
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 3.8421444794779758,
+     "test50k": 3.8246189380385225
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 3.650252605439968,
+     "test50k": 3.6248748027791318
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 3.492115283483944,
+     "test50k": 3.472001395798524
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 6.93652081489563,
+   "ms_per_step": 0.12002562318133357,
+   "dWrec": 0.0,
+   "dEin": 0.0,
+   "test": 3.492115283483944,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named lily she loved to play with her toys one day she saw a big box in the box she was a big box box inside box opened box inside box box inside box box",
+    "the little girl was sad because lost she wanted to help her mom said no i don't know how to help you can find your food for you help me find your food to the kitchen and looked at the table the table",
+    "he was very happy to see the big tree and said thank you for being kind you can help me you find my way home and said yes i will help you find your friend you will help me you will help me"
+   ],
+   "peak_vram_gb": 1.0205841064453125,
+   "proj_secs_full": 6.938981340170847
+  },
+  {
+   "arm": "bptt",
+   "seed": 43,
+   "n": 1024,
+   "lr": 0.003,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 4.122730635652217,
+     "test50k": 4.0986473727248285
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 3.7317977424299973,
+     "test50k": 3.712806977859816
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 3.410708092898081,
+     "test50k": 3.3884966412317237
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 3.1527285097612725,
+     "test50k": 3.1250109380481983
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 2.9440484022038604,
+     "test50k": 2.917282368064051
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 15.53934931755066,
+   "ms_per_step": 0.26888408979704215,
+   "dWrec": 64.32615661621094,
+   "dEin": 346.2864074707031,
+   "test": 2.9440484022038604,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named lily she had a big red ball that she loved to play with her ball one day she saw a big red ball she wanted to play with it but she was so happy",
+    "the little girl was so happy to see the <unk> and the <unk> she was very happy and thanked the <unk> for the <unk> endoftext once upon a time there was a little girl named lily she had a big red ball that",
+    "he was very happy and excited to play with his friends they all played together and had lots of fun endoftext one day a little boy named tim went to the park he saw a big tree he wanted to play with it"
+   ],
+   "peak_vram_gb": 1.0395126342773438,
+   "proj_secs_full": 15.544861441391499
+  },
+  {
+   "arm": "eprop_kp",
+   "seed": 43,
+   "n": 1024,
+   "lr": 0.003,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 4.2997348106484345,
+     "test50k": 4.277595916225345
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 3.8998414930071394,
+     "test50k": 3.8802827696655013
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 3.576914617564778,
+     "test50k": 3.552937373678154
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 3.3048118228675,
+     "test50k": 3.277102475052624
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 3.097078554524971,
+     "test50k": 3.068963178011193
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 29.39081907272339,
+   "ms_per_step": 0.5085620686725393,
+   "dWrec": 74.51451873779297,
+   "dEin": 380.75750732421875,
+   "cos_Bkp_WoutT": 0.9571157693862915,
+   "test": 3.097078554524971,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named lily she had a big red ball she loved to play with her ball one day she saw a big red ball in the yard she was very sad and wanted to play with",
+    "the little girl was so happy to see the big red ball he had a lot of fun but then something unexpected happened the big red ball started to move the ball was very surprised the ball was very happy and the ball",
+    "he was very happy and said thank you for being kind and helpful i will help you find your toy and the little girl was happy to help her mom and dad they hugged her and said thank you for being kind and"
+   ],
+   "peak_vram_gb": 1.832557201385498,
+   "proj_secs_full": 29.401244595131175
+  },
+  {
+   "arm": "eprop_kp_E",
+   "seed": 43,
+   "n": 1024,
+   "lr": 0.01,
+   "wd": 0.05,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 3.825118599605119,
+     "test50k": 3.8015072529593525
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 3.5418975404448023,
+     "test50k": 3.5262920068179677
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 3.3260876481026354,
+     "test50k": 3.3067601687351127
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 3.169705110330313,
+     "test50k": 3.1428851110281073
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 3.0636140153707343,
+     "test50k": 3.0405294784200176
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 26.59319233894348,
+   "ms_per_step": 0.46015352192247166,
+   "dWrec": 0.0,
+   "dEin": 776.74560546875,
+   "cos_Bkp_WoutT": 0.9956285953521729,
+   "test": 3.0636140153707343,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named lily she had a big red ball that she was very sad and had a big red ball one day a little girl named lily came to visit her uncle she said hi lily",
+    "the little girl was so happy she said thank you for me the <unk> and said i will give you a gift to the gift from the gift to the gift gift from the gift gift gift gift gift gift gift gift gift",
+    "he was very happy and said thank you for me i am a magic <unk> i will give you a gift to the gift from the gift to the gift gift from the gift gift gift gift gift gift gift gift gift gift"
+   ],
+   "peak_vram_gb": 1.5511813163757324,
+   "proj_secs_full": 26.60262548614289
+  },
+  {
+   "arm": "fixed",
+   "seed": 43,
+   "n": 1024,
+   "lr": 0.003,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 4.369021137370141,
+     "test50k": 4.3442138184708075
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 4.072807241051357,
+     "test50k": 4.056854536917287
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 3.8394951388073295,
+     "test50k": 3.8192788246902922
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 3.649945434010876,
+     "test50k": 3.6224675295087483
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 3.494338707744017,
+     "test50k": 3.474058609168362
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 6.923487901687622,
+   "ms_per_step": 0.11980010904082956,
+   "dWrec": 0.0,
+   "dEin": 0.0,
+   "test": 3.494338707744017,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named lily lily loved to play with her toys one day she saw a big box in the box was curious inside box she opened box inside box found a box box inside box opened",
+    "the little girl was sad because she had lost her toy and said no i don't know how to play with her toy car and said i can you help me find my toy car and looked around toy car and looked around",
+    "he was very happy and thanked the moral of the story is always to help others when you need to help others endoftext once upon a time there was a little girl named lily she had a big red ball she loved to"
+   ],
+   "peak_vram_gb": 1.0205841064453125,
+   "proj_secs_full": 6.9259438039229595
+  },
+  {
+   "arm": "bptt",
+   "seed": 44,
+   "n": 1024,
+   "lr": 0.003,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 4.158503811748674,
+     "test50k": 4.138875415409441
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 3.7583179194058016,
+     "test50k": 3.741879770188331
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 3.4269310371329387,
+     "test50k": 3.4050221615143528
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 3.1635509332007445,
+     "test50k": 3.130997863037798
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 2.9509187692952175,
+     "test50k": 2.9258939080291144
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 15.524560689926147,
+   "ms_per_step": 0.26862819576976305,
+   "dWrec": 64.93783569335938,
+   "dEin": 350.4089050292969,
+   "test": 2.9509187692952175,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named lily she had a big red ball that she loved to play with her ball one day she saw a big red ball she wanted to play with it but she was so happy",
+    "the little girl was very happy to see the big red ball and the little girl was so happy to see the big red ball and the little girl was so happy to see the ball she went to the big and the",
+    "he was very happy and said thank you for being kind and helpful they played with the toys and had lots of fun endoftext once upon a time there was a little girl named lily she had a toy that she loved to"
+   ],
+   "peak_vram_gb": 1.0395126342773438,
+   "proj_secs_full": 15.530067567939428
+  },
+  {
+   "arm": "eprop_kp",
+   "seed": 44,
+   "n": 1024,
+   "lr": 0.003,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 4.327310527000215,
+     "test50k": 4.304626177948043
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 3.9275766736365716,
+     "test50k": 3.906914934866949
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 3.585810966944243,
+     "test50k": 3.5616052216737133
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 3.3214281180792824,
+     "test50k": 3.286051212061505
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 3.090177403821051,
+     "test50k": 3.0594472988025276
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 29.390178442001343,
+   "ms_per_step": 0.5085509835617619,
+   "dWrec": 75.32493591308594,
+   "dEin": 384.8001403808594,
+   "cos_Bkp_WoutT": 0.9586589336395264,
+   "test": 3.090177403821051,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named lily she had a big red ball she loved to play with her ball one day lily saw a big ball in the park she wanted to play with her ball but she was",
+    "the little girl was very happy to see the big tree and the little girl was so happy to see the big tree the little girl was so happy to see the little girl she knew she had to help her mom she",
+    "he was very happy and said thank you for being kind and helpful and helpful they played all day long endoftext once upon a time there was a little girl named lily she had a big red ball she loved to play with"
+   ],
+   "peak_vram_gb": 1.832557201385498,
+   "proj_secs_full": 29.40060373716436
+  },
+  {
+   "arm": "eprop_kp_E",
+   "seed": 44,
+   "n": 1024,
+   "lr": 0.01,
+   "wd": 0.05,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 3.840191140927489,
+     "test50k": 3.815025456082474
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 3.551067739960407,
+     "test50k": 3.53130953507404
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 3.3239677104888936,
+     "test50k": 3.3015808287786808
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 3.1689163363735977,
+     "test50k": 3.139251987351273
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 3.0632512881882845,
+     "test50k": 3.0377075138274923
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 26.495811939239502,
+   "ms_per_step": 0.45846850670057276,
+   "dWrec": 0.0,
+   "dEin": 776.3839111328125,
+   "cos_Bkp_WoutT": 0.9957820177078247,
+   "test": 3.0632512881882845,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named lily she was very sad she had a big red ball she loved to play with her ball one day she saw a big red ball she wanted to play with her ball but",
+    "the little girl was so happy she said thank you for me the little girl was so happy she hugged her and said thank you for me i am a little girl i was very happy and said i am a little girl",
+    "he was very happy and said thank you for me the bird was very happy and said thank you for me i will help you find my friend sam and said i will help you find your friend sam you are a big"
+   ],
+   "peak_vram_gb": 1.5511813163757324,
+   "proj_secs_full": 26.505210543626863
+  },
+  {
+   "arm": "fixed",
+   "seed": 44,
+   "n": 1024,
+   "lr": 0.003,
+   "wd": 0.01,
+   "nan": false,
+   "curve": [
+    {
+     "frac": 0.0625,
+     "tokens": 229376,
+     "test": 4.403984652045386,
+     "test50k": 4.379872350611882
+    },
+    {
+     "frac": 0.125,
+     "tokens": 462848,
+     "test": 4.105435111944751,
+     "test50k": 4.089614471223044
+    },
+    {
+     "frac": 0.25,
+     "tokens": 925696,
+     "test": 3.866624504302499,
+     "test50k": 3.846841092601249
+    },
+    {
+     "frac": 0.5,
+     "tokens": 1851392,
+     "test": 3.6729619326029246,
+     "test50k": 3.643507301008627
+    },
+    {
+     "frac": 1.0,
+     "tokens": 3698688,
+     "test": 3.513419679408233,
+     "test50k": 3.490321635247333
+    }
+   ],
+   "train_tokens_applied": 3698688,
+   "secs": 7.022938013076782,
+   "ms_per_step": 0.12152093738020457,
+   "dWrec": 0.0,
+   "dEin": 0.0,
+   "test": 3.513419679408233,
+   "diverged": false,
+   "samples": [
+    "once upon a time there was a little girl named lily she had a big red ball she loved to play with her ball one day she saw a big red ball ball stuck in the ball rolled ball bounce bounce bounced bounced ball",
+    "the little girl was sad because lost her toy she wanted to help her mom said no i don't know how to help you can find your toy car the toy car and looked at the toy car and said thank you for",
+    "he was very happy to see the big tree and said thank you for being kind kind lady <unk> and said i am sorry i am glad you are you okay my best friend me i am glad you are you okay to"
+   ],
+   "peak_vram_gb": 1.0205841064453125,
+   "proj_secs_full": 7.0254291922930765
+  }
+ ],
+ "picks": {}
+}

@@ -1,0 +1,1386 @@
+{
+ "trigram": {
+  "variant": "kn",
+  "form": "modified x1.0",
+  "test": 3.3519820857846403,
+  "dev": 3.413069526877179,
+  "D3": [
+   0.714845889285636,
+   1.0915740415946078,
+   1.4333025747480859
+  ],
+  "D2": [
+   0.612044736933415,
+   1.0987106167955747,
+   1.5550317027588392
+  ]
+ },
+ "old_trigram_test": 3.5271128467580377,
+ "per_seed_1024": [
+  {
+   "seed": 42,
+   "bptt": 2.944959834668168,
+   "eprop_kp": 3.089401240861855,
+   "eprop_kp_E_final": 3.0622562057347884,
+   "eprop_kp_E_best": 3.0622562057347884,
+   "fixed": 3.492115283483944,
+   "B1_margin": -0.027145035127066564,
+   "kp_stable": true,
+   "G": 0.4070222511164725,
+   "F": 0.26258084492278533,
+   "F_over_G": 0.6451265113946948,
+   "dWrec_E": 0.0,
+   "dEin_E": 775.070556640625,
+   "dWrec_kp": 74.7005844116211
+  },
+  {
+   "seed": 43,
+   "bptt": 2.9440484022038604,
+   "eprop_kp": 3.097078554524971,
+   "eprop_kp_E_final": 3.0636140153707343,
+   "eprop_kp_E_best": 3.0636140153707343,
+   "fixed": 3.494338707744017,
+   "B1_margin": -0.03346453915423675,
+   "kp_stable": true,
+   "G": 0.40793368358077986,
+   "F": 0.25490353125966925,
+   "F_over_G": 0.6248651227380019,
+   "dWrec_E": 0.0,
+   "dEin_E": 776.74560546875,
+   "dWrec_kp": 74.51451873779297
+  },
+  {
+   "seed": 44,
+   "bptt": 2.9509187692952175,
+   "eprop_kp": 3.090177403821051,
+   "eprop_kp_E_final": 3.0632512881882845,
+   "eprop_kp_E_best": 3.0632512881882845,
+   "fixed": 3.513419679408233,
+   "B1_margin": -0.02692611563276648,
+   "kp_stable": true,
+   "G": 0.40106331648942284,
+   "F": 0.2618046819635893,
+   "F_over_G": 0.6527764350407596,
+   "dWrec_E": 0.0,
+   "dEin_E": 776.3839111328125,
+   "dWrec_kp": 75.32493591308594
+  }
+ ],
+ "per_seed_2048": [
+  {
+   "seed": 42,
+   "bptt_2048": 2.9119475364287926,
+   "eprop_kp_2048": 3.097523493654901,
+   "eprop_kp_1024": 3.089401240861855,
+   "G": 0.44003454935584774,
+   "F": 0.2544585921297391,
+   "F_over_G": 0.5782695756554406,
+   "kp2048_minus_kp1024": 0.008122252793046236
+  },
+  {
+   "seed": 43,
+   "bptt_2048": 2.9103221201953238,
+   "eprop_kp_2048": 3.1030162674462005,
+   "eprop_kp_1024": 3.097078554524971,
+   "G": 0.4416599655893165,
+   "F": 0.24896581833843978,
+   "F_over_G": 0.5637047451340519,
+   "kp2048_minus_kp1024": 0.0059377129212294655
+  }
+ ],
+ "bars": {
+  "B1": {
+   "bar": "recurrent credit real: best(eprop_kp_E) - eprop_kp >= 0.05 nats on 3/3 (kp stable)",
+   "met": false,
+   "verdict": {
+    "label": "faithful LM follow-up B1: recurrent credit real: best(eprop_kp_E) - eprop_kp >= 0.05 nats on 3/3 (kp stable)",
+    "status": "NO-GO",
+    "go": false,
+    "undefined_reasons": [],
+    "preconditions": [
+     {
+      "kind": "require",
+      "name": "one trigram floor across all files",
+      "ok": true,
+      "detail": "measured=1 expect=1",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "floor is the stronger trigram (beats the old interp on dev)",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "host recorded in every run file",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 bptt s42",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 bptt s42",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 bptt s43",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 bptt s43",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 bptt s44",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 bptt s44",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 eprop_kp s42",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 eprop_kp s42",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 eprop_kp s43",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 eprop_kp s43",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 eprop_kp s44",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 eprop_kp s44",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 eprop_kp_E s42",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 eprop_kp_E s42",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 eprop_kp_E s43",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 eprop_kp_E s43",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 eprop_kp_E s44",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 eprop_kp_E s44",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 fixed s42",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 fixed s42",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 fixed s43",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 fixed s43",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 fixed s44",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 fixed s44",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "E-only arm froze W_rec exactly s42",
+      "ok": true,
+      "detail": "measured=0.0 expect=0.0",
+      "note": ""
+     },
+     {
+      "kind": "reaches",
+      "name": "E-only arm moves E s42",
+      "ok": true,
+      "detail": "before=0 after=775.071 moved=True",
+      "note": ""
+     },
+     {
+      "kind": "reaches",
+      "name": "eprop_kp moves W_rec s42",
+      "ok": true,
+      "detail": "before=0 after=74.7006 moved=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "E-only arm froze W_rec exactly s43",
+      "ok": true,
+      "detail": "measured=0.0 expect=0.0",
+      "note": ""
+     },
+     {
+      "kind": "reaches",
+      "name": "E-only arm moves E s43",
+      "ok": true,
+      "detail": "before=0 after=776.746 moved=True",
+      "note": ""
+     },
+     {
+      "kind": "reaches",
+      "name": "eprop_kp moves W_rec s43",
+      "ok": true,
+      "detail": "before=0 after=74.5145 moved=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "E-only arm froze W_rec exactly s44",
+      "ok": true,
+      "detail": "measured=0.0 expect=0.0",
+      "note": ""
+     },
+     {
+      "kind": "reaches",
+      "name": "E-only arm moves E s44",
+      "ok": true,
+      "detail": "before=0 after=776.384 moved=True",
+      "note": ""
+     },
+     {
+      "kind": "reaches",
+      "name": "eprop_kp moves W_rec s44",
+      "ok": true,
+      "detail": "before=0 after=75.3249 moved=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "present n1024 bptt s42",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "present n1024 eprop_kp s42",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "present n1024 eprop_kp_E s42",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "present n1024 bptt s43",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "present n1024 eprop_kp s43",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "present n1024 eprop_kp_E s43",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "present n1024 bptt s44",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "present n1024 eprop_kp s44",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "present n1024 eprop_kp_E s44",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     }
+    ],
+    "disabled_processes": [],
+    "chance": null
+   }
+  },
+  "B2": {
+   "bar": "F/G >= 0.5 on 3/3 (stronger trigram, tuned BPTT)",
+   "met": true,
+   "verdict": {
+    "label": "faithful LM follow-up B2: F/G >= 0.5 on 3/3 (stronger trigram, tuned BPTT)",
+    "status": "GO",
+    "go": true,
+    "undefined_reasons": [],
+    "preconditions": [
+     {
+      "kind": "require",
+      "name": "one trigram floor across all files",
+      "ok": true,
+      "detail": "measured=1 expect=1",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "floor is the stronger trigram (beats the old interp on dev)",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "host recorded in every run file",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 bptt s42",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 bptt s42",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 bptt s43",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 bptt s43",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 bptt s44",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 bptt s44",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 eprop_kp s42",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 eprop_kp s42",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 eprop_kp s43",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 eprop_kp s43",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 eprop_kp s44",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 eprop_kp s44",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 eprop_kp_E s42",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 eprop_kp_E s42",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 eprop_kp_E s43",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 eprop_kp_E s43",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 eprop_kp_E s44",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 eprop_kp_E s44",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 fixed s42",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 fixed s42",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 fixed s43",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 fixed s43",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 fixed s44",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 fixed s44",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "present n1024 bptt s42",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "present n1024 eprop_kp s42",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "present n1024 bptt s43",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "present n1024 eprop_kp s43",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "present n1024 bptt s44",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "present n1024 eprop_kp s44",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     }
+    ],
+    "disabled_processes": [],
+    "chance": null
+   }
+  },
+  "B3": {
+   "bar": "eprop_kp beats the stronger trigram on 3/3",
+   "met": true,
+   "verdict": {
+    "label": "faithful LM follow-up B3: eprop_kp beats the stronger trigram on 3/3",
+    "status": "GO",
+    "go": true,
+    "undefined_reasons": [],
+    "preconditions": [
+     {
+      "kind": "require",
+      "name": "one trigram floor across all files",
+      "ok": true,
+      "detail": "measured=1 expect=1",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "floor is the stronger trigram (beats the old interp on dev)",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "host recorded in every run file",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 bptt s42",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 bptt s42",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 bptt s43",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 bptt s43",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 bptt s44",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 bptt s44",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 eprop_kp s42",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 eprop_kp s42",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 eprop_kp s43",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 eprop_kp s43",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 eprop_kp s44",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 eprop_kp s44",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 eprop_kp_E s42",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 eprop_kp_E s42",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 eprop_kp_E s43",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 eprop_kp_E s43",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 eprop_kp_E s44",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 eprop_kp_E s44",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 fixed s42",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 fixed s42",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 fixed s43",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 fixed s43",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 fixed s44",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 fixed s44",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "present n1024 bptt s42",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "present n1024 eprop_kp s42",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "present n1024 bptt s43",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "present n1024 eprop_kp s43",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "present n1024 bptt s44",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "present n1024 eprop_kp s44",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     }
+    ],
+    "disabled_processes": [],
+    "chance": null
+   }
+  },
+  "B4": {
+   "bar": "n=2048 tuned: F/G >= 0.5 on 2/2 AND eprop_kp(2048) < eprop_kp(1024) on 42/43",
+   "met": false,
+   "verdict": {
+    "label": "faithful LM follow-up B4: n=2048 tuned: F/G >= 0.5 on 2/2 AND eprop_kp(2048) < eprop_kp(1024) on 42/43",
+    "status": "NO-GO",
+    "go": false,
+    "undefined_reasons": [],
+    "preconditions": [
+     {
+      "kind": "require",
+      "name": "one trigram floor across all files",
+      "ok": true,
+      "detail": "measured=1 expect=1",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "floor is the stronger trigram (beats the old interp on dev)",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "host recorded in every run file",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 eprop_kp s42",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 eprop_kp s42",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n1024 eprop_kp s43",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n1024 eprop_kp s43",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n2048 bptt s42",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n2048 bptt s42",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n2048 bptt s43",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n2048 bptt s43",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n2048 eprop_kp s42",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n2048 eprop_kp s42",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "train tokens n2048 eprop_kp s43",
+      "ok": true,
+      "detail": "requested=3.7e+06 applied=3.69869e+06",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "finite n2048 eprop_kp s43",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "present n2048 bptt s42",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "present n2048 eprop_kp s42",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "present n2048 bptt s43",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "present n2048 eprop_kp s43",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     }
+    ],
+    "disabled_processes": [],
+    "chance": null
+   }
+  }
+ },
+ "met": {
+  "B1": false,
+  "B2": true,
+  "B3": true,
+  "B4": false
+ },
+ "host_scored": "dant123-wk",
+ "run_hosts": [
+  "dant123-wk"
+ ],
+ "preconditions": [
+  {
+   "kind": "require",
+   "name": "one trigram floor across all files",
+   "ok": true,
+   "detail": "measured=1 expect=1",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "floor is the stronger trigram (beats the old interp on dev)",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "host recorded in every run file",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "knob",
+   "name": "train tokens n1024 bptt s42",
+   "ok": true,
+   "detail": "requested=3.7e+06 applied=3.69869e+06",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "finite n1024 bptt s42",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "knob",
+   "name": "train tokens n1024 bptt s43",
+   "ok": true,
+   "detail": "requested=3.7e+06 applied=3.69869e+06",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "finite n1024 bptt s43",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "knob",
+   "name": "train tokens n1024 bptt s44",
+   "ok": true,
+   "detail": "requested=3.7e+06 applied=3.69869e+06",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "finite n1024 bptt s44",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "knob",
+   "name": "train tokens n1024 eprop_kp s42",
+   "ok": true,
+   "detail": "requested=3.7e+06 applied=3.69869e+06",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "finite n1024 eprop_kp s42",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "knob",
+   "name": "train tokens n1024 eprop_kp s43",
+   "ok": true,
+   "detail": "requested=3.7e+06 applied=3.69869e+06",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "finite n1024 eprop_kp s43",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "knob",
+   "name": "train tokens n1024 eprop_kp s44",
+   "ok": true,
+   "detail": "requested=3.7e+06 applied=3.69869e+06",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "finite n1024 eprop_kp s44",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "knob",
+   "name": "train tokens n1024 eprop_kp_E s42",
+   "ok": true,
+   "detail": "requested=3.7e+06 applied=3.69869e+06",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "finite n1024 eprop_kp_E s42",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "knob",
+   "name": "train tokens n1024 eprop_kp_E s43",
+   "ok": true,
+   "detail": "requested=3.7e+06 applied=3.69869e+06",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "finite n1024 eprop_kp_E s43",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "knob",
+   "name": "train tokens n1024 eprop_kp_E s44",
+   "ok": true,
+   "detail": "requested=3.7e+06 applied=3.69869e+06",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "finite n1024 eprop_kp_E s44",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "knob",
+   "name": "train tokens n1024 fixed s42",
+   "ok": true,
+   "detail": "requested=3.7e+06 applied=3.69869e+06",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "finite n1024 fixed s42",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "knob",
+   "name": "train tokens n1024 fixed s43",
+   "ok": true,
+   "detail": "requested=3.7e+06 applied=3.69869e+06",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "finite n1024 fixed s43",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "knob",
+   "name": "train tokens n1024 fixed s44",
+   "ok": true,
+   "detail": "requested=3.7e+06 applied=3.69869e+06",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "finite n1024 fixed s44",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "E-only arm froze W_rec exactly s42",
+   "ok": true,
+   "detail": "measured=0.0 expect=0.0",
+   "note": ""
+  },
+  {
+   "kind": "reaches",
+   "name": "E-only arm moves E s42",
+   "ok": true,
+   "detail": "before=0 after=775.071 moved=True",
+   "note": ""
+  },
+  {
+   "kind": "reaches",
+   "name": "eprop_kp moves W_rec s42",
+   "ok": true,
+   "detail": "before=0 after=74.7006 moved=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "E-only arm froze W_rec exactly s43",
+   "ok": true,
+   "detail": "measured=0.0 expect=0.0",
+   "note": ""
+  },
+  {
+   "kind": "reaches",
+   "name": "E-only arm moves E s43",
+   "ok": true,
+   "detail": "before=0 after=776.746 moved=True",
+   "note": ""
+  },
+  {
+   "kind": "reaches",
+   "name": "eprop_kp moves W_rec s43",
+   "ok": true,
+   "detail": "before=0 after=74.5145 moved=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "E-only arm froze W_rec exactly s44",
+   "ok": true,
+   "detail": "measured=0.0 expect=0.0",
+   "note": ""
+  },
+  {
+   "kind": "reaches",
+   "name": "E-only arm moves E s44",
+   "ok": true,
+   "detail": "before=0 after=776.384 moved=True",
+   "note": ""
+  },
+  {
+   "kind": "reaches",
+   "name": "eprop_kp moves W_rec s44",
+   "ok": true,
+   "detail": "before=0 after=75.3249 moved=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "present n1024 bptt s42",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "present n1024 eprop_kp s42",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "present n1024 eprop_kp_E s42",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "present n1024 bptt s43",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "present n1024 eprop_kp s43",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "present n1024 eprop_kp_E s43",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "present n1024 bptt s44",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "present n1024 eprop_kp s44",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "present n1024 eprop_kp_E s44",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  }
+ ]
+}

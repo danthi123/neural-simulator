@@ -449,3 +449,48 @@ bash /home/dant123/Projects/sim/tools/gpu_queue.sh add 'cd /home/dant123/Project
 bash /home/dant123/Projects/sim/tools/gpu_queue.sh add 'cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 16 -- /home/dant123/Projects/sim/.venv/bin/python -u -m brain.experiments.faithful_lm_sameday --device cuda --corpus /home/dant123/Projects/sim/data/corpus/tinystories.txt --vocab 2000 --n 2048 --seeds 42 43 --train-tokens 3700000 --arms bptt eprop_kp --hp-from _scratch_flb/sweep2048.json --trigram _scratch_flb/trigram_kn.json --out _scratch_flb/final2048.json'
 ```
 Evaluator: `python -m brain.experiments.faithful_lm_followup_eval _scratch_flb/final1024.json _scratch_flb/final2048.json --out _scratch_flb/bars.json`.
+
+## RESULT (Amendment B follow-up, 12-22 ~10:40): B2 and B3 MET; B1 and B4 NOT MET (3 seeds, EXPLORE)
+Ran on host `dant123-wk` (3090, via gpu_queue), ~30 GPU-min. Floor = modified Kneser-Ney trigram, test **3.352**
+(old interp floor 3.527). Picks (seed 7, full 3.7M, dev): n=1024 bptt 0.003/0.01, eprop_kp 0.003/0.01, eprop_kp_E
+0.01/0.05, fixed 0.003/0.01. n=2048: bptt 0.003/0.01, eprop_kp 0.003/0.01. lr 0.04 diverged for bptt and eprop_kp;
+lr 0.02 diverged at n=2048.
+
+| seed | bptt | eprop_kp | eprop_kp_E (W_rec frozen) | fixed | B1 margin (E - kp) | F/G | F (vs KN) |
+|---|---|---|---|---|---|---|---|
+| 42 | 2.945 | 3.089 | 3.062 | 3.492 | **-0.027** | 0.645 | 0.263 |
+| 43 | 2.944 | 3.097 | 3.064 | 3.494 | **-0.033** | 0.625 | 0.255 |
+| 44 | 2.951 | 3.090 | 3.063 | 3.513 | **-0.027** | 0.653 | 0.262 |
+
+| n=2048 seed | bptt | eprop_kp | F/G | kp(2048) - kp(1024) |
+|---|---|---|---|---|
+| 42 | 2.912 | 3.098 | 0.578 | +0.008 (worse) |
+| 43 | 2.910 | 3.103 | 0.564 | +0.006 (worse) |
+
+| bar | rule | result |
+|---|---|---|
+| B1 recurrent credit real | E-only worse than kp by >= 0.05 on 3/3 | **NOT MET**: E-only is BETTER than kp by 0.027-0.033 on 3/3 |
+| B2 | F/G >= 0.5 on 3/3 (KN floor, tuned BPTT) | **MET**: 0.625-0.653 |
+| B3 | kp beats KN trigram on 3/3 | **MET**: by 0.255-0.263 nats |
+| B4 scaling | n=2048 F/G >= 0.5 on 2/2 AND kp(2048) < kp(1024) | **NOT MET**: F/G 0.56-0.58, but kp(2048) is 0.006-0.008 worse than kp(1024) |
+
+All preconditions held for every bar (E-only dWrec = 0.0 exactly, E moved, kp moved W_rec, one floor, full budget,
+host recorded); statuses B1 NO-GO, B2 GO, B3 GO, B4 NO-GO in `bars.json`.
+
+**Reading.**
+- The 12-22 gain does NOT come from e-prop's recurrent credit. A network whose recurrent weights never change, with
+  only input embeddings, bias and readout learned locally (KP feedback, leaky eligibility traces), does slightly better
+  than full e-prop+KP (F/G about 0.71 for E-only vs 0.64 for kp). At kp's own lr (seed 7 dev, 0.003/0.01) kp beats E-only by
+  only 0.020 nats, still under the 0.05 bar. Local recurrent learning here adds nothing measurable, and at the E-only arm's lr it hurts.
+- Against a much stronger floor (KN, 0.175 nats better than the old one) and a re-tuned BPTT (0.05 better), the local
+  learner still clears the trigram by about 0.26 nats and keeps 0.62-0.65 of BPTT's gain. So "a local learner beats a
+  fair n-gram on real text" survives the skeptic; "via recurrent credit" does not.
+- Scaling: BPTT improves from n=1024 to 2048 (-0.033/-0.034 nats); eprop_kp does not (+0.006-0.008). On this evidence the
+  local rule does not use the extra recurrent capacity, consistent with B1.
+- Caveats: lr picks for bptt and eprop_kp sit at the LOW grid edge (0.003) at both sizes, so both could improve with
+  smaller lr; the picks are one seed; 3 seeds (2 at n=2048), so this is EXPLORE, not a six-seed claim. B_kp still
+  converges to W_out^T (cos 0.957-0.996), so the "no weight transport" claim is only in the KP sense.
+- Verdict on METHOD (CLAUDE.md): e-prop's forward-trace recurrent credit (drops dh/dh through W_rec) is not delivering
+  credit through the recurrence at this scale. The next try for recurrent credit needs a different method; the
+  E-only reservoir+learned-embedding learner is the honest description of what works today.
+- Files: `brain/experiments/results/faithful_lm_followup/` (trigram_kn, both sweeps, both finals, bars.json, jobs.txt).
