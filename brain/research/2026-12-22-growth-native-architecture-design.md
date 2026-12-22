@@ -1,5 +1,7 @@
 # A growth-native language architecture: design round result (2026-12-22)
 
+**Amended 2026-12-22, before any build or data (Amendment G at the end): growth curves are the primary readout; the point bars of §9 are secondary.**
+
 For the owner. This is a design document. **Nothing in it has been built or run.** The only numbers that were measured
 are the WikiText-103 counts and the trigram and cache baselines in §6.6, which a round-3 designer measured on CPU this
 session. Every other number is a design target or a pass bar. Citations marked [M] were written from memory and not
@@ -645,3 +647,136 @@ Key external sources (see the task text for links):
 - Dohare et al. 2024, Nature 632:768 [V]
 - Allen-Zhu & Li 2024 [M]
 - Grave et al. 2017 [M]
+
+---
+
+## Amendment G (owner 12-22): growth over time is the primary readout
+
+Written 2026-12-22, **before any build or data** for VALENCE-2. Where this amendment and §9-§10 differ, this
+amendment wins. Nothing below has been measured; every threshold is fixed now and is not moved after data.
+
+**Owner, verbatim (12-22):** "The point is continual learning/growth over time. So technically speaking, beating such
+things in performance is less of an interest than the primary focus of growth over time. Since a trigram/cache, while
+faster/better on small datasets, isn't going to properly scale extensively right?"
+
+### G.0 What changes, and the honest answer to the question
+
+- **The deciding readout is now the growth curve, not a point loss.** Every arm is one life read at checkpoints, and
+  the bars are on how the curve bends. The point bars of §9 (S0, L1-L8) become SECONDARY: they are reported, and they
+  decide nothing.
+- **The answer is partly yes.** The three baselines grow in different ways, and the bars below are built on that:
+  - **The cache does not grow at all.** It forgets each article, so its gain is a constant offset, not a slope. It
+    even shrinks with data: in the §6.1 measurement it was −0.317 nats at 2M tokens and −0.276 at 10M.
+  - **The trigram does grow, but only by counting.** Its held-out loss keeps falling with data. In §6.1 it went from
+    5.314 at 2M to 5.015 at 10M, which is about −0.13 nats per doubling. N-gram models are known to keep improving even at
+    trillions of tokens, with diminishing returns (Brants et al. 2007 [M]). So a trigram is a real growth comparator
+    for loss, and "it won't scale" is not true for loss alone.
+  - **What counting cannot do:**
+    1. Its tables grow almost linearly with data (§6.1: 8.25M entries at 10M tokens).
+    2. Experience does not make it a faster learner. A new word or fact needs the same counts at 4M tokens as at 0.25M.
+    3. It cannot answer a combination it never saw. At 100M tokens, 33% of test trigrams are still unseen (§6.1).
+  - So a growth learner has to separate from the trigram on (2) and (3), and on bytes. Matching the trigram's loss slope
+    is a necessary condition, not the win.
+- **Honest limit of this amendment.** At 0.25M-4M tokens the trigram curve is not yet flat. These bars test the
+  mechanism of growth. They do not prove better asymptotic scaling. That claim needs the same bars extended to
+  10M-100M (Stage 1-2, R-c), using the same definitions with checkpoints at every doubling.
+
+### G.1 Protocol (all G bars)
+
+**Life and checkpoints:**
+- One single-pass life per arm and seed, in WT103 article order.
+- Checkpoints are at experience N ∈ {0.25M, 0.5M, 1M, 2M, 4M} tokens. WT103 train has ~103M tokens, so 4M is
+  available and is run.
+- The model at N is the same life paused at N, not a separate model trained on N.
+- Baselines B0 (modified-KN3), B1 (B0 + per-article cache) and B2 (B1 + class) are fitted on the same N-token
+  prefix. Their interpolation weights are tuned on dev at each N.
+- Second corpus: TinyStories (3.7M train tokens), checkpoints 0.25M-2M, plus 3.5M reported only.
+
+**Probes:**
+- Probes injected at checkpoint N go into a **fork** of the life, so probes never contaminate later checkpoints.
+- The exception is G3, whose facts are part of the main life on purpose.
+
+**Fixed scoring alphabet:**
+- Per seed, the alphabet V is the set of types seen ≥ 2 times in that seed's 4M-token prefix, plus `<unk>`. It is
+  identical for every arm and every N.
+- This replaces the §5.8 per-slice `<unk>` rule for the growth curves, because a vocabulary that changes with N makes
+  losses at different N incomparable.
+- It peeks at the 4M list only to fix the alphabet, and it does so identically for every arm.
+- Each arm must give a proper distribution over V. Types not yet seen share that arm's own backoff floor.
+
+**Held-out data:**
+- Test: the first 100k tokens of the WT103 test split. NLL is reported over all tokens, and separately over
+  non-`<unk>` tokens.
+
+**Arms:**
+- full;
+- **frozen-growth lesion** (§9.6 definition, frozen at N = 0.25M). Role growth, proposals and admission, merges, path
+  aliasing and proposal-yield learning all stop. Closure counts and bindings keep writing, so the lesion still learns
+  the way a counter does.
+- frozen-all, where nothing writes after 0.25M: a floor, reported only;
+- B0, B1, B2.
+
+**Seeds:**
+- The quick test (Step 0, CPU) is EXPLORE on seeds 42 and 43.
+- A G PASS claim needs all 6 seeds (42/43/44/100/101/102) and goes through `land-result`.
+
+**Result JSONs:** each carries a top-level `preconditions` block (`tools/verdict.py`) and the host
+(`socket.gethostname()`).
+
+**Slope:**
+- s = the OLS slope of test NLL against log2(N) over all checkpoints, in nats per doubling (negative is falling).
+- s_early is the slope over the first three checkpoints; s_late is the slope over the last three.
+- Flattening ratio F = s_late / s_early.
+
+**Exposures to criterion (E2C):**
+- k ∈ {1, 2, 3, 5, 8} exposures. E2C is the smallest k at which the batch mean meets the criterion, interpolated in
+  log k.
+- A batch that never meets the criterion is censored at 16.
+- Batches have 100 items, all fresh at each checkpoint.
+
+### G.2 PRIMARY bars (deciding)
+
+All bars are on the seed mean, plus the stated per-seed condition. "Last" means 4M on WT103 (2M where only 2M was run,
+with the ratio bars relaxed as stated).
+
+| id | bar |
+|---|---|
+| **G1 loss keeps falling** | (i) every doubling lowers full's test NLL by ≥ 0.01 nats; (ii) s_full ≤ s_B0, and on ≥ 5/6 seeds; (iii) s_late_full ≤ s_late_B0; (iv) F_full ≥ F_B0 − 0.10 (full flattens by at most 10 points more than the trigram). s for B1 and B2 is reported. |
+| **G2 sample efficiency improves with experience** | **New words:** each nonce word stands in for a real mid-frequency word (50-500 occurrences outside the life prefix). Its k training contexts are real sentences of that word with the nonce substituted. The criterion is ranking AUC ≥ 0.8 of P(nonce \| context) on 20 held-out contexts of that word against 20 of a different-class word. Bars: E2C_full(last) ≤ 0.6 × E2C_full(0.25M) (≤ 0.7 if last = 2M); Spearman ρ(N, E2C_full) ≤ −0.8; and full's ratio ≤ B1's ratio − 0.20 (B1 is expected to be flat). **New facts:** criterion recall@1 ≥ 0.8 among 20 same-type fillers, in the **paraphrase** frame (the trained frame is expected to sit at the 1-exposure floor). The same three bars apply. If full is at the 1-exposure floor at 0.25M in the paraphrase frame too, G2-facts is reported "at floor, undecidable" and G2 rests on words. |
+| **G3 retention** | **Facts:** 200 facts are injected into the main life between 0.25M and 0.5M (3 exposures each, §9.5 frames), and r0 is measured right after that window. Bar: r0 ≥ 0.80 (otherwise G3 is vacuous and fails), and r_end at 4M ≥ 0.90 × r0. 1-exposure facts are reported with a ratio bar of ≥ 0.70 (forgetting rarely used facts is allowed). **Corrections:** 100 of those facts are corrected at ~1M. At 4M: new value top-1 ≥ 0.85; old value top-1 ≤ 0.10; old value retrievable through history ≥ 0.90. **Language:** NLL on held-out sentences from the first 0.25M's articles (withheld from the life) changes from 0.25M to 4M by at most 0.02 more than B0's change (B0 never forgets). |
+| **G4 generalisation to unseen combinations** | At the last checkpoint. **Two-hop:** 100 chains per seed; the two hops are injected as separate facts in different articles, and the probe uses the composed frame, which is never seen. Recall@1 among 20 (chance 0.05): full ≥ 0.50, ≥ lesion + 0.20, ≥ B1 + 0.30. **New word in a known slot:** a nonce word is seen 2 times in frame type A only, then scored in held-out frames its stand-in's class uses but the nonce never appeared in (AUC as in G2): full ≥ 0.75, ≥ lesion + 0.10, ≥ B1 + 0.15. Both are reported at every checkpoint; the bar is at the last one. |
+| **G5 growth is the cause** | Against the frozen-growth lesion, which is identical to full up to 0.25M: (i) s_lesion − s_full ≥ 0.02 nats/doubling, and positive on ≥ 5/6 seeds; (ii) word E2C ratio (last / 0.25M): lesion ≥ 0.90 (flat) **and** full ≤ lesion − 0.25; (iii) the G4 lesion margins above. If the lesion matches full on G1 and G2, then the growth comes from counting, not from grown structure, and VALENCE-2's growth claim fails even if G1 passes. |
+
+**Verdict:**
+- **PASS** = G1-G5 all hold on 6 seeds.
+- **PARTIAL** = G1 and G5(i) hold, but G2 or G4 fails.
+- **FAIL** = otherwise.
+- Every PASS or PARTIAL goes through `land-result` before it is claimed.
+
+### G.3 SECONDARY (reported, not deciding)
+
+- S0-a..d and L1-L8 against B0/B1/B2/B3/B4 at the last checkpoint. This is the old "beat the classic stack" framing.
+- R1-R3 and C1-C7.
+- **Bytes against N** for full and for B0, including bytes(last) / bytes(0.25M). This is reported only, but it is
+  the owner's scaling question in its plainest form: sub-linear growth of memory while G1 holds is the evidence that
+  matters at 10M-100M.
+- Roles, bindings and proposal acceptance rate against N.
+- The B4 same-byte LM's growth curve at Stage 1 (GPU), with its slope compared to full's.
+
+### G.4 What this changes in §9.3 and §10
+
+**Step 0 (the quick test):**
+- Arms: full, frozen-growth lesion, frozen-all, B0, B1, B2.
+- Checkpoints: WT103 0.25M-2M, and 4M if the run stays within ~1 h of CPU.
+- G1, G2-words and G5(i)-(ii) are computed on seeds 42 and 43; S0-a..d are reported.
+- **Gate to Stage 1:** on both seeds, s_full ≤ s_B0 and s_lesion − s_full ≥ 0.02.
+- **The old "S0-a or S0-b fails → redesign the read" gate is replaced:**
+  - If G1 fails, redesign the read (§10 row 1).
+  - If G5 fails, redesign growth (§10 row 9), then the proposals (row 2).
+- Losing to B2 on a point loss does not stop the work.
+
+**§9.6 (self-improvement)** is subsumed by G2 and G5 at 0.25M-4M. At Stage 1 it is extended to 10M with the same
+definitions.
+
+**§10, Stage 2 headline:** the bar "full ≤ KN5 + cache + class − 0.10" becomes SECONDARY. The headline is G1-G5 on
+checkpoints at every doubling to 100M, plus bytes against N.
