@@ -22,7 +22,13 @@
   'only the user could have told me' read. The test3 bank stays frozen and unread. Records: `2026-12-19-dont-know-{design-round,rule-search,research-round}.md`.
 - **Corrected facts: closed at the 2-day cap (12-20), KILL with bank** (`2026-12-20-asm-test3u-prereg.md`). `Brain(recall_assembly_tie)` opt-in: CONFIRM PASS DEV/TEST2, fails test3u 0/6.
   Dominant error: a lived winner speaks the slept habit's old value (superseding tellings name it). No entity-identity code (prereq). KILLED: sup gain, BTT, lure gate, assembly replay.
-- **NOW: forgetting** (owner-named 12-17 build). PAUSED by the owner 12-20 (Claude weekly usage at 98%) until the Tuesday reset; the design round was stopped before results, so re-run it then (script: forgetting-design-round in the session workflows).
+- **NOW (12-22, owner): a COMPLETELY NOVEL growth-native architecture from scratch** (memory project_2026_12_22_novel_growth_architecture). Growth over time is the metric; math-first; sparse + dense, per-step cost O(active).
+  - Closed today: forgetting Step 0 v2 STOP; faithful LM (e-prop gain = local edges on a fixed random net, B1 not met); VALENCE-2 FAIL (skeptic); metaphor loop 40 designs, none novel enough. Retrofits (write layer, `_scratch_wl/`) parked.
+  - Yardstick DONE (1c87d764d, `2026-12-22-growth-curve-yardstick.md`): bars for a new design; no learner has growth+memory+uptake. n=8192 s43/s44 replications on the GPU queue.
+  - RUNNING: math-first loop (workflow run wf_efa73854-496; axioms + harness in `_scratch_arch/math/`; doc on finish `2026-12-22-math-first-knowledge-mechanisms.md`).
+    Mini-PC lane pool40/41/42 runs every mechanism x 6 seeds x 3 sizes (`_scratch_arch/math/pool/`, loop PID in lane.pid, stop with pool/STOP; SUMMARY.md).
+    Width-scaling + sparse k-active reservoir test (workflow run wf_c6ae0bc3-a7c, doc `2026-12-22-reservoir-width-scaling.md`).
+  - Phone pings do not reach the owner; they check in manually.
 - **PARKED:** blurting (23 levers; `2026-12-16-blurting-stocktake.md`).
   - Owner question barred: may sleep replay the brain's own Q/A turns (q_own)? CRM self-report: pre-read STOP 12-16; next method M-B.
 - **INFRA (owner 12-17):**
