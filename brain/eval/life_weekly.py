@@ -722,7 +722,11 @@ def live_reasks(trunk: str, cortex, day3: dict, ledger: dict, cat: dict, sim, se
 
 def run(cortex, seed: int, split: str = "dev", homes: str = "brain_data/_lw", out: str = "lw", arms=DEFAULT_ARMS,
         brain_kw: dict | None = None, device: str = "cpu", order: str = "seed", model_load_s: float | None = None,
-        log=print, both_off_skipped: bool = False) -> dict:
+        log=print, both_off_skipped: bool = False, lang_guard: bool = False) -> dict:
+    """lang_guard (default False = the run and its JSON unchanged): after each night, life_langguard.night_read on a
+    disk copy of the slept trunk (KL and NLL, adapters on vs the pretrained cortex, on the frozen held-out set
+    life_heldout.HELDOUT) into res["nights"][i]["lang_guard"], and the held-out set's hash in res["lang_guard"]
+    (the write-layer EXPLORE's language bar)."""
     t_all = time.time()
     if split not in SPLITS:
         raise ValueError(f"split must be one of {SPLITS}, not {split!r}")
@@ -761,6 +765,9 @@ def run(cortex, seed: int, split: str = "dev", homes: str = "brain_data/_lw", ou
     ds = stack_record(brain_kw, getattr(cortex, "model_name", None))
     if ds is not None and ds["on"]:   # recorded only when the default stack is on (an OFF run's JSON is unchanged)
         res["default_stack"] = ds
+    if lang_guard:   # the held-out set is frozen (hash-checked)
+        from brain.eval import life_heldout, life_langguard
+        res["lang_guard"] = {"heldout_sha256": life_heldout.verify(), "n_texts": len(life_heldout.HELDOUT)}
     if split == "test3u":
         res["families"] = [u.id for u in ups]
         res["living_schedule"] = day3
@@ -772,6 +779,9 @@ def run(cortex, seed: int, split: str = "dev", homes: str = "brain_data/_lw", ou
             rows, info = life.live_day(trunk, cortex, day, ledger, sim, seed, brain_kw, True)
             free_gpu()                       # the day's Brain is unreachable but held by reference cycles
             res["lived"].append({"day": day["day"], "rows": rows, "seconds": info["live_seconds"]})
+            if lang_guard:   # read-only on a disk copy of the slept trunk; the RNG streams are restored
+                info["lang_guard"] = life_langguard.night_read(trunk, cortex, day["day"], sim, brain_kw, homes)
+                free_gpu()
             res["nights"].append(info)
             log(f"[lw s{seed}] night {day['day']}: {info['seconds']} s")
             write_outputs(res, out)
@@ -1048,6 +1058,9 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--stack-off", action="store_true",
                     help="the default recall/speech stack (brain.brain.DEFAULT_STACK, on at 1.5B since 12-18) explicitly "
                          "OFF (parts --brain-kw does not set): the pre-flip brain, for the OFF lives of a compare")
+    ap.add_argument("--lang-guard", action="store_true",
+                    help="after each night: held-out KL/NLL of the slept trunk vs the pretrained cortex (life_langguard; "
+                         "default off, the JSON unchanged)")
     return ap
 
 
@@ -1105,7 +1118,7 @@ def main(argv=None, cortex=None):
         cortex = Cortex(model_path=resolve_model(a.model), device=a.device, cuda_precision=a.cuda_precision)
     load_s = round(time.time() - t0, 1)
     res = run(cortex, a.seed, a.split, a.homes, a.out, a.arm_list, a.brain_kw_dict, a.device, a.order, load_s,
-              both_off_skipped=a.both_off_skipped)
+              both_off_skipped=a.both_off_skipped, **({"lang_guard": True} if a.lang_guard else {}))
     h = res["headline"]
     print(f"wrote {a.out}.json and {a.out}.md; LW-R {h['LW_R']}/{h['LW_R_n']} LW-E {h['LW_E']}/{h['LW_E_max']} "
           f"gate {h['gate']}; nights {res['timing']['nights_s']} s; probes {res['timing']['probe_s']}")

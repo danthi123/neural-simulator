@@ -142,6 +142,9 @@ class _DefaultStack:
 
 DEFAULT = _DefaultStack()
 STACK_KEYS = ("recall_choice", "recall_led_gain", "inner_recollection")
+# Brain(sleep_rule="kv"): the knobs sleep_rule_kw may set (kv_write.kv_night keyword arguments; the rest stay its defaults)
+KV_RULE_KEYS = ("layers", "window", "shrink", "eps", "clamp", "n_targets", "n_dir", "sigma", "max_iters", "value",
+                "budget_mult")
 DEFAULT_STACK = {"recall_choice": "hwq_led", "recall_led_gain": 0.5,
                  "inner_recollection": {"mode": "blend", "lam": 1.0, "gain": 0.5, "gate": "bstar"}}
 # The stack's constants were fitted / confirmed at 1.5B only (rule-D z0/kap and the layer-8 read: rbench's 1.5B dev
@@ -536,7 +539,8 @@ class Brain:
                  sleep_basin_homeostasis: str | None = None, expression_window: str = "turn",
                  slept_gate: str | None = None, supersede=None, inner_recollection=DEFAULT,
                  recall_choice=DEFAULT, recall_led_gain=DEFAULT, recall_sup_gain: float | None = None,
-                 recall_assembly_tie: bool = False, sleep_assembly_replay: int | None = None):
+                 recall_assembly_tie: bool = False, sleep_assembly_replay: int | None = None,
+                 sleep_rule: str | None = None, sleep_rule_kw: dict | None = None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -982,6 +986,43 @@ class Brain:
             raise ValueError(f"sleep_assembly_replay must be None or an int >= 1, not {sleep_assembly_replay!r}")
         self.sleep_assembly_replay = sleep_assembly_replay
         self.last_assembly_replay_record = None   # the last night's record (switch on only)
+        # sleep_rule (switch, default None = Brain.sleep byte-identical: the gradient replay of brain/sleep.py). "kv" = the
+        # write-layer EXPLORE (brain/research/2026-12-22-write-layer-explore-plan.md): the night does NOT run the gradient
+        # replay; it writes the channel-mix VALUE path of the layers in sleep_rule_kw["layers"] (the plastic layer on the
+        # frozen cortex) with the forward-only key-value rule of brain/experiments/kv_write.py (kv_night: surprise targets
+        # in heard turns, keys = the hidden activity before them, values = a forward-only mixture of the cortex's own
+        # in-context residual differences, one closed-form decorrelated outer-product write; no backward pass, its
+        # backprop instrument off). Every night rewrites those layers from ALL replayed episodes (the store replays every
+        # episode each night), so the layer holds the whole lived store, never a stack of nights. The other adapters stay
+        # at B = 0. sleep_rule_kw: kv_night's knobs (KV_RULE_KEYS; "layers" required). Not saved in the home: pass it
+        # each time. The night's record: self.last_write_record and <home>/kv_write_night<N>.json. Not with any other
+        # sleep-side lever (each changes the gradient night this rule replaces).
+        if sleep_rule not in (None, "kv"):
+            raise ValueError(f"sleep_rule must be None or 'kv', not {sleep_rule!r}")
+        if sleep_rule is None and sleep_rule_kw is not None:
+            raise ValueError("sleep_rule_kw needs sleep_rule")
+        self.sleep_rule, self.sleep_rule_kw = sleep_rule, None
+        self.last_write_record = None   # the last night's write record (switch on only)
+        if sleep_rule is not None:
+            kw_ = dict(sleep_rule_kw or {})
+            bad = sorted(set(kw_) - set(KV_RULE_KEYS))
+            if bad or "layers" not in kw_:
+                raise ValueError(f"sleep_rule_kw: unknown keys {bad} or no 'layers' (keys: {KV_RULE_KEYS})")
+            kw_["layers"] = sorted(int(x) for x in kw_["layers"])
+            if not kw_["layers"] or len(set(kw_["layers"])) != len(kw_["layers"]):
+                raise ValueError(f"sleep_rule_kw['layers'] must be distinct layer indices, not {sleep_rule_kw['layers']!r}")
+            if kw_.get("value", "search") not in ("search", "context"):
+                raise ValueError("sleep_rule_kw['value'] must be 'search' or 'context' (the backprop value is not a sleep rule)")
+            clash = {"synapse_blocks": synapse_blocks, "sleep_route": sleep_route, "reply_hold": reply_hold,
+                     "sleep_frame_bind": sleep_frame_bind, "uncoupled": uncoupled, "sleep_hold": sleep_hold,
+                     "slept_gate": slept_gate, "replay_priority": replay_priority, "replay_release": replay_release,
+                     "sleep_downscale": sleep_downscale, "sleep_trace": sleep_trace, "block_recog": block_recog,
+                     "sleep_basin_homeostasis": sleep_basin_homeostasis, "sleep_assembly_replay": sleep_assembly_replay,
+                     "near_miss": near_miss or None, "sleep_rehearse": sleep_rehearse or None}
+            on = sorted(k for k, v in clash.items() if v is not None)
+            if on:
+                raise ValueError(f"sleep_rule is a separate night: not with {on}")
+            self.sleep_rule_kw = kw_
         self._rc = None   # the HwqChooser (switch on only), built with the hippocampus below
         self.inner_recollection = _check_inner_recollection(inner_recollection)
         self._ir_arg = inner_recollection   # None = what the home stored; False = off even if stored
@@ -2381,6 +2422,10 @@ class Brain:
                     donors[k] = nonp[(a + 1) % len(nonp)]
             g_kw = {"slept_gate": {"mode": mode, "donors": donors}, "gate_lr": GATE_LR, "slept_gate_out": {}}
         replay, b_rec = replay_into_cortex, None
+        if self.sleep_rule is not None:   # write-layer EXPLORE: the forward-only rule replaces the gradient night
+            if guard or trace is not None:
+                raise RuntimeError("sleep_rule: the night has guard texts or a trace (a gradient-night lever is on)")
+            replay = self._kv_night
         if self.sleep_basin_homeostasis is not None:   # BSH meter: dreams at night start (own forks), read-only trace hook
             from brain import basin_meter
             b_rec = {}
@@ -2470,6 +2515,33 @@ class Brain:
                                                                   self.meta["sleeps"])
             self.assembly_tie["nights_built"] += 1
         return losses
+
+    def _kv_night(self, plastic, base, eps, generic, *, steps, seed, log=None, **_unused):
+        """Brain(sleep_rule="kv"): one forward-only key-value night (kv_write.kv_night, instrument off) on the value path
+        of sleep_rule_kw["layers"]; called by sleep() in place of replay_into_cortex with the same arguments (lr,
+        kl_weight, guard and trace belong to the gradient night and are not used). The record (engagement: the layers'
+        value-path norms before and after, whether they changed, the rule's own counts) goes to last_write_record and
+        <home>/kv_write_night<N>.json. Returns [] (no gradient steps)."""
+        import time as _time
+        from brain.experiments.kv_write import kv_night
+        kw = dict(self.sleep_rule_kw)
+        layers = kw["layers"]
+
+        def norms():
+            with torch.no_grad():
+                return {str(L): float((plastic.A_v[str(L)] @ plastic.B_v[str(L)]).norm()) for L in layers}
+        before = norms()
+        t0 = _time.time()
+        info = {}
+        kv_night(plastic, base, eps, generic, grad_steps=steps, seed=seed, log=log, info=info, instrument=False, **kw)
+        after = norms()
+        night = self.meta.get("sleeps", 0) + 1
+        rec = {"night": night, "rule": "kv", "rule_kw": kw, "n_episodes": len(eps), "seconds": round(_time.time() - t0, 1),
+               "value_norm_before": before, "value_norm_after": after,
+               "changed": any(abs(after[k] - before[k]) > 0 for k in after), **info}
+        self.last_write_record = rec
+        self._write_json(f"kv_write_night{night}.json", rec)
+        return []
 
     def _assembly_replay(self, night_eps, eps) -> tuple:
         """Brain(sleep_assembly_replay=K) at the start of a night: the store's pair table (assembly_tie.store_table, the

@@ -543,6 +543,8 @@ def live_day(home: str, cortex, day: dict, ledger: dict, sim: SimClock, seed: in
         info["keep_bank"] = b.last_keep_record
         if "kept_pos_share" in b.last_keep_record:   # K-P-U only (prereg 2026-11-23-kp-identity section 1)
             info["kept_pos_share"] = b.last_keep_record["kept_pos_share"]
+    if brain_kw.get("sleep_rule") is not None and getattr(b, "last_write_record", None):   # write-layer EXPLORE
+        info["write"] = b.last_write_record
     if extras:   # M-use / M-scale read-outs, present only when one of the new flags is on
         info.update({k: b.meta[k] for k in ("adapter_budget", "norm_pre_night", "downscale_g") if k in b.meta})
     return rows, info
@@ -1328,8 +1330,16 @@ def main(argv=None, cortex: Cortex | None = None, brain_kw: dict | None = None):
     ap.add_argument("--stack-off", action="store_true",
                     help="the default recall/speech stack (brain.brain.DEFAULT_STACK, on at 1.5B since 12-18) explicitly "
                          "OFF: the pre-flip brain, for an OFF life")
+    ap.add_argument("--brain-kw", default=None,
+                    help="JSON dict of extra Brain(...) arguments merged into the life's kwargs (default none), e.g. "
+                         "'{\"sleep_rule\": \"kv\", \"sleep_rule_kw\": {\"layers\": [8, 10]}}'")
     a = ap.parse_args(argv)
     kw = dict(brain_kw or {})
+    if a.brain_kw:   # default None: kw unchanged
+        extra = json.loads(a.brain_kw)
+        if not isinstance(extra, dict):
+            ap.error("--brain-kw must be a JSON object")
+        kw.update(extra)
     if a.stack_off:
         kw = stack_off(kw)
     if a.key:

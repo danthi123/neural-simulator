@@ -327,7 +327,8 @@ def clamp_rows(rows, caps):
 
 def mix(alpha, U, caps):
     """value rows (W, C) = sum_l alpha_l U[l], clamped per row. U: (m, W, C)."""
-    return clamp_rows(torch.einsum("m,mwc->wc", alpha.to(U.dtype), U), caps)
+    # alpha lives on the CPU (the search's generator); .to(U.device) is a no-op on a CPU night (the pool path unchanged)
+    return clamp_rows(torch.einsum("m,mwc->wc", alpha.to(device=U.device, dtype=U.dtype), U), caps)
 
 
 def _inj(layer, rows, win, n):
@@ -521,12 +522,15 @@ def kv_night(*args, **kw):
 
 def _kv_night(plastic, base_state, episodes, generic, *, layers, window=1, value="search", eps=0.1, shrink=1.0,
              clamp=1.0, n_targets=N_TARGETS, n_dir=8, sigma=0.1, max_iters=MAX_ITERS, grad_steps=240, budget_mult=BUDGET_MULT, seed=0, pairing="true",
-             keys="own", own_keep=True, labels=None, log=None, info=None):
+             keys="own", own_keep=True, labels=None, log=None, info=None, instrument=True):
     """The key-value night on `plastic` (its value-path adapters at `layers` are overwritten; rank = their rank).
     episodes: (text, strength), each written once (strength is not used); generic: keep texts; labels: per-episode
     answer key or None (instrument only: target agreement). value: "context" | "search" | "grad" (kv_grad_value).
     own_keep: the tellings' own non-eligible positions join the keep bank in the covariance (their output must stay).
-    pairing "deranged" and keys "random_tokens" are the two shams. `info` gets the engagement record."""
+    pairing "deranged" and keys "random_tokens" are the two shams. `info` gets the engagement record.
+    instrument (default True = unchanged): False skips the backprop instrument (credit_instrument, cos_value, write_cos;
+    their fields are then None and instrument_backwards 0), so a night inside a lived Brain (Brain(sleep_rule="kv"),
+    the write-layer EXPLORE) runs no backward pass at all. The rule itself is identical either way."""
     assert value in ("context", "search", "grad") and pairing in ("true", "deranged") and keys in ("own", "random_tokens")
     pc = adopt_kv(plastic)
     layers = sorted(int(x) for x in layers)
@@ -557,7 +561,7 @@ def _kv_night(plastic, base_state, episodes, generic, *, layers, window=1, value
     wins = [union_rows(tg, window) for tg in targets]
     n_items = sum(len(tg) for tg in targets)
     agree, agree_first = target_agreement(pipe, texts, tell_ids, targets, labels or [None] * nf)
-    inst = credit_instrument(pc, base_state, tell_ids, targets, layers, counter)   # instrument: not a night forward
+    inst = credit_instrument(pc, base_state, tell_ids, targets, layers, counter) if instrument else None   # not a night forward
     replay0 = replay_ce(pc, base_state, episodes)                            # instrument (fixed order)
 
     def answer_nlls():
@@ -633,9 +637,10 @@ def _kv_night(plastic, base_state, episodes, generic, *, layers, window=1, value
             V_rows.append(rows)
             grad_free = grad_free and not (rows.requires_grad or K_rows[-1].requires_grad or torch.is_grad_enabled())
             inj_nll.append(v_nll)
-            Dw = inst[L]["ans"][offs[j]:offs[j + 1]][win].to(rows.device)      # instrument: value against descent
-            vc = [vc[0] - float((rows.double() * Dw).sum()), vc[1] + float(rows.double().pow(2).sum()),
-                  vc[2] + float(Dw.pow(2).sum())]
+            if inst is not None:
+                Dw = inst[L]["ans"][offs[j]:offs[j + 1]][win].to(rows.device)      # instrument: value against descent
+                vc = [vc[0] - float((rows.double() * Dw).sum()), vc[1] + float(rows.double().pow(2).sum()),
+                      vc[2] + float(Dw.pow(2).sum())]
         # pairing: fact j's keys get fact perm[j]'s value rows, aligned from the last eligible position backwards; a
         # source with fewer rows is repeated (no key is left with a zero request); the repeated rows are counted
         R_rows = []
@@ -654,7 +659,8 @@ def _kv_night(plastic, base_state, episodes, generic, *, layers, window=1, value
         # observed sham effect (0 in the kv arm): how far the stored values / keys are from the fact's own
         rec_l = {"layer": L, "n_candidates": len(cands), "inj_nll": _mean(inj_nll), "fit_nll": _mean(fit),
                  "fit_top1": top, "keep_tokens": int(Hk.shape[0]),
-                 "cos_value": vc[0] / math.sqrt(vc[1] * vc[2]) if vc[1] > 0 and vc[2] > 0 else 0.0,
+                 "cos_value": (None if inst is None else vc[0] / math.sqrt(vc[1] * vc[2]) if vc[1] > 0 and vc[2] > 0
+                               else 0.0),
                  "sham_value_dist": 1.0 - cosf(torch.cat(V_rows), Rc) if pairing == "deranged" else 0.0,
                  "sham_key_dist": 1.0 - cosf(torch.cat(K_own), Kc) if keys == "random_tokens" else 0.0, **winfo}
         if alphas:
@@ -666,11 +672,15 @@ def _kv_night(plastic, base_state, episodes, generic, *, layers, window=1, value
             log(f"kv layer {L}: inj_nll {rec_l['inj_nll']:.3f} fit_nll {rec_l['fit_nll']:.3f} top1 {top}/{n_items} "
                 f"rank_energy {winfo['rank_energy']:.3f} forwards {counter['n']}")
     nll1, top1 = answer_nlls()
-    cos_a, cos_f = write_cos(pc, inst, layers, "ans"), write_cos(pc, inst, layers, "full")
+    if inst is not None:
+        cos_a, cos_f = write_cos(pc, inst, layers, "ans"), write_cos(pc, inst, layers, "full")
+    else:
+        cos_a = cos_f = {"w": None, "o": None, "w_layers": None, "o_layers": None}
     if info is not None:
         info.update(kind="kv", value=value, window=window, eps=eps, shrink=shrink, clamp=clamp, rank=rank, layers=layers,
                     n_targets=n_targets, n_dir=n_dir, sigma=sigma, max_iters=max_iters, pairing=pairing, keys=keys,
-                    own_keep=own_keep, cos_value=_mean(p["cos_value"] for p in per_layer),
+                    own_keep=own_keep, **({} if instrument else {"instrument": False}),   # default: no new key
+                    cos_value=_mean(p["cos_value"] for p in per_layer) if inst is not None else None,
                     n_fixed=sum(i == p for i, p in enumerate(perm)), n_facts=nf, n_items=n_items,
                     targets=[[a for a, _ in tg] for tg in targets],
                     target_tokens=[[pipe.decode([ids[a]]) for a, _ in tg] for ids, tg in zip(tell_ids, targets)],
