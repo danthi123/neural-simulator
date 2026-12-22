@@ -18,10 +18,7 @@
   - Caveats: about 70% of the gain is updates; terse bare-name answers; never-told invention unchanged (E_never about 3); other model sizes resolve OFF.
     Gate amendment A4 DONE (12-19, 76b486e23): validity = intact vs both-off (a standing arm); attribution arms are report-only; flips need the reply-level lesion. Use an explicit `{"recall_choice": null, "recall_led_gain": null, "inner_recollection": false}` for OFF arms.
   - NEW life_weekly baseline = the ON lives in `brain/eval/transcripts/c6/`. Old nulls stay valid as OFF (re-run identical).
-- **#291 'says it does not know': PARKED 12-19** (3 levers stopped: mm trigger, feature-rule search, owner read K1 AUROC 0.75). Missing prerequisite: a question-level
-  'only the user could have told me' read. The test3 bank stays frozen and unread. Records: `2026-12-19-dont-know-{design-round,rule-search,research-round}.md`.
-- **Corrected facts: closed at the 2-day cap (12-20), KILL with bank** (`2026-12-20-asm-test3u-prereg.md`). `Brain(recall_assembly_tie)` opt-in: CONFIRM PASS DEV/TEST2, fails test3u 0/6.
-  Dominant error: a lived winner speaks the slept habit's old value (superseding tellings name it). No entity-identity code (prereq). KILLED: sup gain, BTT, lure gate, assembly replay.
+- **PARKED 12-19/20:** #291 'says it does not know' (missing question-level read); corrected facts KILL at cap (`2026-12-20-asm-test3u-prereg.md`; no entity-identity code).
 - **NOW (12-22, owner): a COMPLETELY NOVEL growth-native architecture from scratch** (memory project_2026_12_22_novel_growth_architecture). Growth over time is the metric; math-first; sparse + dense, per-step cost O(active).
   - Closed today: forgetting Step 0 v2 STOP; faithful LM (e-prop gain = local edges on a fixed random net, B1 not met); VALENCE-2 FAIL (skeptic); metaphor loop 40 designs, none novel enough. Retrofits (write layer, `_scratch_wl/`) parked.
   - Yardstick DONE (1c87d764d, `2026-12-22-growth-curve-yardstick.md`): bars for a new design; no learner has growth+memory+uptake. n=8192 s43/s44 replications on the GPU queue.
@@ -34,8 +31,7 @@
 - **INFRA (owner 12-17):**
   - Pi container stopped.
   - Hermes paid jobs paused: sim-driver (paid autonomous coding on the frozen old track) and sim-report (dropped).
-  - Hermes alert jobs keep running until the AI-free notification system replaces them. Plan: `_scratch/notifications_plan_2026-12-17.md`. Memory: project_2026_12_17_notifications_ai_free.
-  - Phase 0 + Phase 1 (Gatus, shadow week to ~12-24) + 1b are LIVE; Proton race fix LIVE (judge RACE-METRICS ~3 weeks). Next: Phase 2 (move Hermes jobs), then stop Hermes.
+  - AI-free alerts: `_scratch/notifications_plan_2026-12-17.md` (Phase 0/1/1b LIVE; next Phase 2, then stop Hermes).
 - **WORKSTATION:**
   - sim-rag-autoupdate.timer is DISABLED (owner 12-19; a stop did not survive reboot): it fails its gate and eats 6-7 GB. Re-enable after this branch lands on main (RAG fix 1a6947bbe).
   - gpu_queue: one brain job at a time. LGG PAUSED by the owner (12-18). Local model retired (12-19; Hermes LLM_BASE empty, ~/apps ffcf8a1).
