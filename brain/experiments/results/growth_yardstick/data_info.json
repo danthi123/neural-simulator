@@ -1,0 +1,9 @@
+{
+ "n_train": 83820594,
+ "n_heldout": 376708,
+ "vocab_tokens_seen": 10000000,
+ "unk_rate_train": 0.07773990482577588,
+ "unk_rate_heldout": 0.0752917378977882,
+ "sha": "a33422c859534eb5",
+ "host": "dant123-wk"
+}
