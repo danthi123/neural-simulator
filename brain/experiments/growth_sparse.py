@@ -137,6 +137,32 @@ class SparseNet:
         return self.logits_blocks(ab.shape[0] * ab.shape[1] if ab.dim() == 3 else ab.shape[0], tok, Hs, counts)
 
 
+def _stats(g):
+    gsq = g * g
+    return gsq.mean(0), gsq.mean(1)
+
+
+def _norm_upd(g, vr, vc, mvr):
+    s = torch.sqrt(vr.unsqueeze(0) * vc.unsqueeze(1) / mvr) + EPS
+    return (g / s).clamp(-CLIP, CLIP)
+
+
+_FUSED = {}
+
+
+def fused(name, fn):
+    """torch.compile'd (kernel-fused) version of fn when available; eager otherwise or when SPARSE_NO_COMPILE=1."""
+    import os
+    if os.environ.get("SPARSE_NO_COMPILE") == "1":
+        return fn
+    if name not in _FUSED:
+        try:
+            _FUSED[name] = torch.compile(fn, dynamic=False)
+        except Exception:
+            _FUSED[name] = fn
+    return _FUSED[name]
+
+
 class LazyFactored:
     """Lazy factored-RMS optimiser for one V x n-like matrix stored as slabs. No first moment. Second moment of g_iv is
     factored (Adafactor): R_v (per word, EMA over windows) x C_i (per unit, EMA over the windows the unit-block was used),
@@ -153,15 +179,13 @@ class LazyFactored:
 
     def delta(self, j, g, use):
         """Returns (update, decay factor) for slab j with float32 gradient g (slab x V)."""
-        gsq = g * g
-        row, col = gsq.mean(0), gsq.mean(1)
+        row, col = fused("stats", _stats)(g)
         self.cnt[j] += 1
         self.vc[j] = B2 * self.vc[j] + (1 - B2) * col
         vc = self.vc[j] / (1 - B2 ** self.cnt[j])
         self.acc += row; self.acc_n += 1
         vr = self.vr / (1 - B2 ** self.vr_n) if self.vr_n else row
-        s = torch.sqrt(vr.unsqueeze(0) * vc.unsqueeze(1) / (vr.mean() + EPS)) + EPS
-        return (g / s).clamp_(-CLIP, CLIP), 1.0 - self.lr * self.wd * min(4.0, use / self.expect)
+        return fused("upd", _norm_upd)(g, vr, vc, vr.mean() + EPS), 1.0 - self.lr * self.wd * min(4.0, use / self.expect)
 
     def end_window(self):
         if self.acc_n:
@@ -179,7 +203,6 @@ class SparseLearner:
         self.lr, self.wd, self.K = lr, wd, K
         exp_use = net.kb / net.nb
         self.optW = LazyFactored(net.nb, net.m, V, lr, wd, exp_use, net.dev, net.dt)
-        self.optB = LazyFactored(net.nb, net.m, V, lr, wd, exp_use, net.dev, net.dt)
         self.vcE = torch.zeros(n, device=net.dev, dtype=net.dt); self.vcE_n = 0
         self.vrE = torch.zeros(V, device=net.dev, dtype=net.dt); self.vrE_n = torch.zeros(V, device=net.dev, dtype=net.dt)
         self.small = torch.optim.AdamW([net.b, net.c], lr=lr, weight_decay=wd)
@@ -221,9 +244,12 @@ class SparseLearner:
                 if cap is not None:
                     cap["Wout"][sl] = g
                 elif update:
-                    for P, opt in ((net.WT, self.optW), (net.BT, self.optB)):   # KP: Bkp gets the Wout^T update
-                        upd, dec = opt.delta(j, g, cnt / N)
-                        P[sl] = net._store(P[sl].to(net.dt) * dec - self.lr * upd)
+                    upd, dec = self.optW.delta(j, g, cnt / N)    # KP: Bkp gets the same update as Wout^T; both have the
+                    for P in (net.WT, net.BT):                      # same gradient, so ONE factored state serves both
+                        if net.store == net.dt:
+                            P[sl].mul_(dec).add_(upd, alpha=-self.lr)
+                        else:
+                            P[sl] = net._store(P[sl].to(net.dt) * dec - self.lr * upd)
                 o += cnt
             Lflat = torch.empty_like(Lp)
             Lflat[order] = Lp
@@ -249,15 +275,17 @@ class SparseLearner:
                 ent_v.append((w0.gather(1, ru.reshape(Bsz, T * k)).view(Bsz, T, k) * rW).reshape(-1))
             ew, eu, ev = torch.cat(ent_w), torch.cat(ent_u), torch.cat(ent_v)
             uw, inv = torch.unique(ew, return_inverse=True)
-            G = torch.zeros(len(uw), n, device=net.dev, dtype=net.dt)
-            G.view(-1).index_add_(0, inv * n + eu, ev)
-            del ew, eu, ev, inv
+            del ew
             if cap is not None:
+                G = torch.zeros(len(uw), n, device=net.dev, dtype=net.dt)
+                G.view(-1).index_add_(0, inv * n + eu, ev)
                 cap["Ein"] = torch.zeros(V, n, device=net.dev, dtype=net.dt); cap["Ein"][uw] = G
                 cap["uw"] = uw
+                del G
             elif update:
-                self._ein_update(uw, G)
-            del G
+                srt = torch.argsort(inv, stable=True)
+                self._ein_update(uw, inv[srt], eu[srt], ev[srt])
+            del eu, ev, inv
             # carry the traces to the next window
             Wd = Ps * d[units] ** torch.arange(T - 1, -1, -1, device=net.dev, dtype=net.dt).view(1, T, 1)
             dT = d ** T
@@ -270,23 +298,40 @@ class SparseLearner:
                 cap["b"], cap["c"] = net.b.grad.clone(), net.c.grad.clone()
                 return ce.detach()
             if update:
-                self.optW.end_window(); self.optB.end_window()
+                self.optW.end_window()
                 self.small.step()
             return ce.detach()
 
-    def _ein_update(self, uw, G):
-        net = self.net
-        gsq = G * G
-        row, col = gsq.mean(1), gsq.mean(0)
-        self.vcE = B2 * self.vcE + (1 - B2) * col; self.vcE_n += 1
+    def _ein_update(self, uw, inv, eu, ev, R=256):
+        """Lazy factored-RMS update of the rows of the words seen in the window (entries sorted by row). Two passes over
+        row chunks of R rows, so no |uw| x n buffer is ever held (it was ~3.5 GB at n=65536)."""
+        net, n = self.net, self.net.n
+        bnd = torch.searchsorted(inv, torch.arange(0, len(uw) + R, R, device=net.dev)).tolist()
+        row = torch.empty(len(uw), device=net.dev, dtype=net.dt)
+        colsum = torch.zeros(n, device=net.dev, dtype=net.dt)
+
+        def chunk(i):
+            r0 = i * R
+            lo, hi = bnd[i], bnd[i + 1]
+            Gc = torch.zeros(min(R, len(uw) - r0), n, device=net.dev, dtype=net.dt)
+            Gc.view(-1).index_add_(0, (inv[lo:hi] - r0) * n + eu[lo:hi], ev[lo:hi])
+            return r0, Gc
+        nch = (len(uw) + R - 1) // R
+        for i in range(nch):
+            r0, Gc = chunk(i)
+            gsq = Gc * Gc
+            row[r0:r0 + len(Gc)] = gsq.mean(1); colsum += gsq.sum(0)
+        self.vcE = B2 * self.vcE + (1 - B2) * colsum / len(uw); self.vcE_n += 1
         self.vrE_n[uw] += 1
         self.vrE[uw] = B2 * self.vrE[uw] + (1 - B2) * row
         vr = self.vrE[uw] / (1 - B2 ** self.vrE_n[uw])
         vc = self.vcE / (1 - B2 ** self.vcE_n)
-        s = torch.sqrt(vr.unsqueeze(1) * vc.unsqueeze(0) / (vr.mean() + EPS)) + EPS
-        for r0 in range(0, len(uw), 2048):                             # row-chunked: bounded temporaries
-            ur = uw[r0:r0 + 2048]
-            E = net.Ein[ur].to(net.dt) * (1 - self.lr * self.wd) - self.lr * (G[r0:r0 + 2048] / s[r0:r0 + 2048]).clamp(-CLIP, CLIP)
+        mvr = vr.mean() + EPS
+        for i in range(nch):
+            r0, Gc = chunk(i)
+            ur = uw[r0:r0 + len(Gc)]
+            s = torch.sqrt(vr[r0:r0 + len(Gc)].unsqueeze(1) * vc.unsqueeze(0) / mvr) + EPS
+            E = net.Ein[ur].to(net.dt) * (1 - self.lr * self.wd) - self.lr * (Gc / s).clamp_(-CLIP, CLIP)
             net.Ein[ur] = net._store(E)
 
     def fork(self):

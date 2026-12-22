@@ -104,3 +104,18 @@ def test_dense_arm_unchanged_vs_head():
         assert out[0][3] == out[1][3]
     finally:
         os.unlink(f.name)
+
+
+def test_ein_update_is_independent_of_row_chunking():
+    torch.manual_seed(0)
+    Vv, n = 40, 32
+    res = []
+    for R in (2, 256):
+        sl = gs.SparseLearner(n, Vv, 8, 4, 4, 0.01, 0.05, 1, "cpu", dtype=D)
+        x = torch.randint(0, Vv, (4, 7), generator=torch.Generator().manual_seed(1))
+        sl.reset_batch(4); orig = sl._ein_update
+        sl._ein_update = lambda uw, inv, eu, ev, R=R, orig=orig: orig(uw, inv, eu, ev, R)
+        for _ in range(3):
+            sl.step(x)
+        res.append((sl.net.Ein.clone(), sl.net.WT.clone()))
+    assert torch.allclose(res[0][0], res[1][0], atol=1e-12) and torch.allclose(res[0][1], res[1][1], atol=1e-12)
