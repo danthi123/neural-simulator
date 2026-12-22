@@ -780,3 +780,224 @@ definitions.
 
 **§10, Stage 2 headline:** the bar "full ≤ KN5 + cache + class − 0.10" becomes SECONDARY. The headline is G1-G5 on
 checkpoints at every doubling to 100M, plus bytes against N.
+
+---
+
+## RESULT: Step 0 quick test (CPU, EXPLORE, seeds 42 and 43), 2026-12-22
+
+Built and run on CPU only (no GPU). Amendment G growth readouts are primary. **Overall: FAIL on the Amendment G rule,
+and the Stage-1 gate (G.4) is NO-GO on both seeds.** This is a verdict on this method (VALENCE-2 as built here), not on
+growth-native learning. Nothing here is a claim: it is 2 seeds, EXPLORE, and no positive was put through `land-result`.
+
+**In plain words.**
+- **Loss falls, but slower than the trigram's.** Over 0.25M to 4M tokens VALENCE-2's test loss falls about 0.19 nats
+  per doubling. The modified-KN trigram falls about 0.23. So the growth curve does not bend the way G1 asks.
+- **Growth is not the cause of the fall.** The lesion that freezes all growth at 0.25M falls slightly *faster* than
+  the full model (by 0.011 and 0.002 nats per doubling) and ends 0.02 nats better at 4M. The fall comes from counting
+  (closure laws, bindings), not from grown structure. Grown structure stays tiny: about 1,300 grown roles beside about
+  129,000 bootstrap roles at 4M. About 3% of proposals are accepted, and most of those are pruned later.
+- **New words are not learned faster with experience.** No arm reaches the AUC 0.8 criterion at any size, so every
+  E2C sits at the censor value of 16 and the E2C bars are UNDEFINED. Read directly, the AUC at 8 exposures *falls* with
+  experience in the full model (0.674 to 0.631). It stays flat in the lesion (0.680 to 0.695) and in B1 (0.678 to
+  0.680).
+- **What works: the one-shot fact store.**
+  - 200 invented facts, each seen 3 times between 0.25M and 0.5M, are recalled at 1.00 (top-1 of 20) right after that
+    window and still at 1.00 after 3.5M more tokens of WikiText.
+  - Facts seen once are recalled at 0.995. The KN3 + cache comparator gets 0.11-0.16.
+  - This is the binding store working as designed. It is not growth, though: the frozen-growth lesion also scores
+    1.00.
+- **What does not:**
+  - Corrections reach only 0.46 for the new value; the old value is still top-1 at 0.54.
+  - Two-hop composition starts at 0.23-0.36 at 0.5M and then decays to chance (0.07-0.09).
+- **Answer to your question, measured at this scale.**
+  - The trigram does keep improving: its loss fell faster than this design's at every size tested.
+  - Its memory grew 10.8x over 16x more data (B0 bytes 4.2 MB to 45.5 MB). VALENCE-2 grew 5.3x (8.7 MB to
+    46.1 MB). That is a size exponent of about 0.60, against 0.86 for the trigram.
+  - That gap is in the direction you mean. But here it comes from the counting part and the binding store, not from
+    growth: the frozen-growth lesion is 44.6 MB at 4M.
+  - So this method does not yet show growth that beats counting.
+
+### Primary bars (Amendment G), seed mean of 42 and 43
+
+| bar | result | status |
+|---|---|---|
+| G1 (i) every doubling lowers full by >= 0.01 | yes (smallest single-seed drop 0.158) | holds |
+| G1 (ii) s_full <= s_B0 (mean and every seed) | -0.194 vs -0.227; seed 42 -0.196 vs -0.232, seed 43 -0.192 vs -0.221 | fails |
+| G1 (iii) s_late_full <= s_late_B0 | -0.202 vs -0.220 | fails |
+| G1 (iv) F_full >= F_B0 - 0.10 | 1.14 vs 0.97 | holds |
+| **G1** | | **NO-GO** |
+| G2 words: E2C ratio <= 0.6, Spearman <= -0.8, ratio <= B1 - 0.20 | every E2C censored at 16 for full, lesion, B0 and B1, so every ratio is 1.0 by construction | **UNDEFINED** (criterion never reached) |
+| G2 facts (paraphrase frame) | not built (no paraphrase frames, no path aliasing) | UNDEFINED |
+| G3 facts: r0 >= 0.80; r_end >= 0.90 r0 | r0 = 1.00; r_end (uncorrected 100) = 1.00; 1-exposure 0.995 to 0.995 | **GO** (lesion also 1.00) |
+| G3 corrections: new >= 0.85, old <= 0.10, history >= 0.90 | new 0.46, old 0.54, history 0.465 | **NO-GO** |
+| G3 language | not built (needs sentences withheld from the life) | UNDEFINED |
+| G4 two-hop: full >= 0.50, >= lesion + 0.20, >= B1 + 0.30 | full 0.08, lesion 0.055, B1 0.055 (chance 0.05) | **NO-GO** |
+| G4 new word in a known slot | not built | UNDEFINED |
+| G5 (i) s_lesion - s_full >= 0.02, positive every seed | -0.011 (seed 42), -0.002 (seed 43): the lesion falls faster | **NO-GO** |
+| G5 (ii) word E2C ratio: lesion >= 0.90, full <= lesion - 0.25 | 1.0 / 1.0 (censored) | UNDEFINED |
+| G5 (iii) G4 two-hop lesion margin >= 0.20 | +0.025 | NO-GO |
+| **Stage-1 gate (G.4):** both seeds s_full <= s_B0 and s_lesion - s_full >= 0.02 | neither part holds on either seed | **NO-GO** |
+
+Verdict rule G.2: PARTIAL needs G1 and G5(i). Both fail, so the label is **FAIL**.
+
+### Growth curves (test NLL, nats per token, first 100k WT103 test tokens, fixed alphabet), seed mean
+
+| arm | 0.25M | 0.5M | 1M | 2M | 4M | s (42 / 43) | s_late | F |
+|---|---|---|---|---|---|---|---|---|
+| full | 6.450 | 6.279 | 6.085 | 5.878 | 5.681 | -0.196 / -0.192 | -0.202 | 1.14 |
+| frozen-growth lesion | 6.450 | 6.270 | 6.049 | 5.846 | 5.659 | -0.208 / -0.194 | -0.195 | 0.98 |
+| frozen-all (floor) | 6.450 | 6.450 | 6.450 | 6.450 | 6.450 | 0 | 0 | n/a |
+| -consumption ("no link closing") | 6.520 | 6.290 | 6.082 | 5.868 | 5.676 | -0.219 / -0.202 | -0.203 | 0.97 |
+| greedy consume | 6.455 | 6.300 | 6.086 | 5.875 | 5.679 | -0.199 / -0.197 | -0.203 | 1.12 |
+| -G1 (no merges) | 6.450 | 6.279 | 6.085 | 5.856 | 5.681 | -0.201 / -0.191 | -0.202 | 1.14 |
+| shuffled-membership merges | 6.450 | 6.279 | 6.091 | 5.879 | 5.722 | -0.189 / -0.182 | -0.185 | 1.06 |
+| ENUM feature induction (B3) | 6.494 | 6.245 | 6.056 | 5.855 | 5.728 | -0.205 / -0.179 | -0.164 | 0.76 |
+| B0 modified-KN3 | 6.350 | 6.132 | 5.891 | 5.665 | 5.450 | -0.232 / -0.221 | -0.220 | 0.97 |
+| B1 B0 + cache | 5.819 | 5.666 | 5.488 | 5.320 | 5.152 | -0.170 / -0.166 | -0.168 | 1.01 |
+| B2 B1 + class | 5.791 | 5.649 | 5.480 | 5.316 | 5.151 | -0.163 / -0.160 | -0.164 | 1.06 |
+
+**G2 new-word AUC** (batch mean over 100 fresh nonces at each checkpoint, seed mean; the criterion is 0.8):
+
+| arm, exposures | 0.25M | 0.5M | 1M | 2M | 4M |
+|---|---|---|---|---|---|
+| full, k = 1 | 0.568 | 0.554 | 0.561 | 0.539 | 0.575 |
+| full, k = 8 | 0.674 | 0.655 | 0.653 | 0.611 | 0.631 |
+| lesion, k = 8 | 0.680 | 0.671 | 0.684 | 0.670 | 0.695 |
+| B1, k = 8 | 0.678 | 0.654 | 0.672 | 0.661 | 0.680 |
+
+**Facts by checkpoint (full, seed mean).**
+- G3 3-exposure recall is 1.00 at every checkpoint from 0.5M on.
+- Two-hop recall by checkpoint:
+
+| checkpoint | 0.5M | 1M | 2M | 4M |
+|---|---|---|---|---|
+| two-hop recall | 0.295 | 0.075 | 0.07 | 0.08 |
+
+- The training chains, whose composed frame was shown, reach only 0.135 at 4M.
+- On seed 42, the -consumption arm lost the stored facts (3-exposure 0.11 at 1M-4M). On seed 43 it kept them (1.00).
+
+### Secondary (reported, decides nothing)
+
+- **S0 point bars at 4M (all fail):**
+  - S0-a: full ≤ B2 - 0.03 fails. Full is 0.53 nats *worse* than B2 (5.681 vs 5.151) and 0.23 worse than B0.
+  - S0-b: -consumption costs ≥ 0.02 fails. It costs -0.004, i.e. it is slightly better.
+  - S0-c: -G1 costs ≥ 0.20 on unseen-bigram tokens fails. It costs -0.012 on the 18.5% of test tokens whose bigram is
+    unseen.
+  - S0-d: soft ≤ greedy - 0.01 fails (5.681 vs 5.679).
+  - L7: ENUM ≥ full + 0.10 fails (+0.047).
+  - Merges are inert: no-merge equals full to 1e-4. Shuffled membership costs 0.04. So merges do nothing useful, and
+    random merges hurt.
+- **Bytes against N** (measured counts × §6.2 unit sizes):
+
+| | 0.25M | 0.5M | 1M | 2M | 4M |
+|---|---|---|---|---|---|
+| full (MB) | 8.7 | 12.8 | 19.0 | 29.3 | 46.1 |
+| B0 (MB) | 4.2 | 7.6 | 13.9 | 25.3 | 45.5 |
+
+  - At 4M, full is 1.01× B0. Its bytes(last)/bytes(0.25M) is 5.27, against 10.84 for B0.
+  - Full at 4M breaks down as: bindings 21.0 MB (2.0M cells), closure entries 11.1 MB, roles 8.4 MB, lexemes 4.2 MB,
+    candidates 1.5 MB.
+  - R3 (≤ 0.55× B0) fails.
+- **Structure against N** (full, seed mean):
+
+| | 0.25M | 0.5M | 1M | 2M | 4M |
+|---|---|---|---|---|---|
+| accepted candidates | 434 | 1,143 | 3,057 | 7,013 | 15,003 |
+| merges | 0 | 0 | 63 | 143 | 309 |
+| bindings | 103k | 264k | 519k | 1.01M | 2.01M |
+
+  - Acceptance rate is about 3% throughout. Proposal acceptance does not fall with N, so C6's plasticity half holds
+    descriptively.
+  - Live grown roles at 4M (seed 42): P1 570, P2 617, P3 106, against R1 64,498 and R2 64,749.
+- **R1 speed** (pure Python, 1 core per arm):
+
+| arm | tokens/s |
+|---|---|
+| full | ~4.5k |
+| frozen-growth lesion | ~17.6k |
+| ENUM | ~9k |
+
+  - The growth machinery (shadow candidates, proposals) costs about 3/4 of the compute.
+  - Total wall time was 47 min (11:15-12:02), with 4-6 jobs in parallel: about 3 CPU-hours over 16 jobs. Each job
+    used at most about 4 GB of RSS.
+
+### What this says and what is redesigned (per G.4 and §10)
+
+- **G1 fails → redesign the read (§10 row 1).**
+  - The hazard-weighted arithmetic mixture of near-MLE role laws loses to KN3 at every size, by 0.10-0.23 nats.
+  - Its slope is also shallower, so the gap widens with data.
+  - The floor weight λ settles at its smallest grid value (0.01). The bonds' own escapes carry the smoothing, and the
+    read has no backoff structure comparable to KN's.
+- **G5 fails → redesign growth (§10 row 9), then the proposals (row 2).**
+  - Admitted structure is about 1% of the role pool, and it does not lower loss. The lesion is better.
+  - Merges at JS < 0.2 bits are inert on natural text (311 merges in 4M tokens), as row 9 anticipated.
+  - Without a mechanism whose gain compounds, the curve is a counter's curve.
+- **The binding store is the part worth keeping.** It gave one-shot, 3.5M-token-stable, entity-keyed recall at
+  roughly 10 B per stored fact. Its open problems are measured above:
+  - corrections lose to the old value, because paths rarely qualify as "functional";
+  - composition decays after the training window.
+- **G2 needs a reachable criterion or a stronger word read before it can decide anything.**
+  - No arm, including KN, reaches AUC 0.8 with 8 exposures of a 12-token context.
+  - The bar stays as written. A changed criterion would be a new amendment, made before new data.
+
+### Deviations from the design as written (each in code as a DEVIATION comment)
+
+1. Pure Python CPU twin (numba is not installed). Triton parity was not attempted at Step 0.
+2. **Seed blocks.** Each seed reads its own disjoint 8M-token WT103 block, starting at an article boundary: 4M for the
+   life and 4M as the probe source. The §9.1 rule (start at seed × 1M) overlaps seeds 42/43 by 3M and runs past the end
+   of WT103 for seeds 100-102.
+3. **D1.** Closure laws are Witten-Bell-escaped to the floor. Under the raw c/c(r), a new filler gets zero
+   responsibility on every bond.
+4. **D2.** Bootstrap R1/R2 laws are uncapped; grown roles use space-saving top-64.
+5. **D5.** Drop rule: last closable age bin, or age 64.
+6. **D6.** Undecided candidates are rejected 200k tokens after creation, or after 5k shadow uses.
+7. **D7.** If r* carries no host, the host comes from the most recent hosted bond.
+8. **D10.** W2 writes on every hosted bond with ρ > 0.2, and on r*. With ρ > 0.5 alone, a filler that is new to every
+   bond is never written: a build trace showed its responsibility split 0.40 / 0.26 / 0.14 / 0.10. Writing on r* only
+   gave 3-exposure recall of 0.28-0.35 during the build; ρ > 0.2 plus r* gave 1.00.
+9. **D11.** A path step is (canonical R1 of the opener, bond kind), not the raw role id. A build trace showed a binding
+   stored under a grown P2 role that was not reopened at probe time. D11 alone did not restore recall; D10 did.
+10. **D12.** Instances need ≥ 50 documents seen, and a rate below 0.5 per document. Without this, early-life function
+    words such as "in" and "born" became hosts. Instances are re-tested on every token and are not sticky.
+11. **Build-time tuning.** D10-D12 and the 3-mention city frame were set during the build, on seed 42 with lives of
+    0.5M tokens or less, against the G3/G4 fact probes. That is build-time tuning on a probe. It is disclosed here; the
+    final runs then used fixed code for every arm and seed.
+12. **Instances.** One instance per name lexeme; the cross-document merge and sibling rule were not built.
+13. **Not built:**
+    - path aliasing and the learned "formerly" path (history is read directly from the store, D9);
+    - pruning of open-table entries (role pruning is built);
+    - the paraphrase / G2-facts, G3-language and G4-new-word probes.
+14. **Composition** is capped at 16 path pairs per path, and only for hosts with ≤ 64 bindings.
+15. **Fact frames are hand-written (D8):**
+    - "X is a person . X was born in P ."
+    - "Q is a city . Q is a city in the north . Q is the capital of C ."
+    - the composed frame "... born in the country of C".
+
+    They are not mined WT103 frames. They are spliced into the life between articles, so N counts them (about 15k
+    tokens). B0-B2 are fitted on the same spliced prefix.
+16. **G2 probes.**
+    - Contexts are 12 tokens left (plus 4 right for training).
+    - The contrast word comes from a different k-means-100 class of the 4M prefix.
+    - Probes run in an `os.fork()` of the life. Growth stays on in the full arm's fork; that is why the full and lesion
+      AUC differ slightly at 0.25M while their test NLL is identical.
+    - B0/B1 nonce probabilities add only the nonce's own n-grams (D4). B1 = (1 - λ) · B0 for a nonce, so its AUC equals
+      B0's.
+17. **D3.** B2 classes come from scipy k-means on SVD of neighbour counts. No Brown/exchange package or sklearn is
+    installed.
+18. **frozen-all** is derived from full's 0.25M checkpoint (same life, no writes after) and was not run separately.
+19. **Not run:**
+    - the -binding, -G2 and -toggle/persistence lesions;
+    - TinyStories;
+    - B4.
+
+**Files.**
+- Code: `brain/experiments/valence2/`:
+  - `engine.py`, `baselines.py`, `probes.py`, `data.py`;
+  - `run_step0.py`, `analyze.py`, `launch_step0.sh`;
+  - `test_valence2.py`: 10 tests covering link opening and closing, soft / greedy / no consumption, exact
+    counterfactual credit, one-shot facts with and without the binding lesion, correction to history, two-hop
+    composition, frozen-growth and frozen-all, ENUM, and JS vs shuffled vs no merges.
+- Results: `brain/experiments/results/valence2_step0/valence2_step0_results.json`. It has a top-level `verdict` and
+  `preconditions` block (`tools/verdict.py`), a verdict block per bar, and host `dant123-wk`.
+- Per-checkpoint JSONs: `raw/<seed>/<arm>/ck_<N>.json`. The per-token NLL `.npy` files stay in the worktree and are not
+  committed (39 MB).

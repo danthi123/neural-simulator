@@ -1,0 +1,1547 @@
+{
+ "experiment": "VALENCE-2 Step 0 (CPU), Amendment G primary",
+ "host": "dant123-wk",
+ "seeds": [
+  42,
+  43
+ ],
+ "checkpoints": [
+  250000,
+  500000,
+  1000000,
+  2000000,
+  4000000
+ ],
+ "last": 4000000,
+ "verdict": {
+  "label": "VALENCE-2 Step 0 overall: Stage-1 gate (G.4) = both seeds s_full <= s_B0 and s_lesion - s_full >= 0.02",
+  "status": "NO-GO",
+  "go": false,
+  "undefined_reasons": [],
+  "preconditions": [
+   {
+    "kind": "require",
+    "name": "checkpoints >= 4 doublings measured",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "frozen-growth lesion identical to full at 0.25M (same life)",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   },
+   {
+    "kind": "require",
+    "name": "B0 fitted at every checkpoint",
+    "ok": true,
+    "detail": "measured=True expect=True",
+    "note": ""
+   }
+  ],
+  "disabled_processes": [
+   {
+    "process": "6-seed generalisation",
+    "why": "EXPLORE quick test on seeds 42/43"
+   }
+  ],
+  "chance": null
+ },
+ "preconditions": [
+  {
+   "kind": "require",
+   "name": "checkpoints >= 4 doublings measured",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "frozen-growth lesion identical to full at 0.25M (same life)",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  },
+  {
+   "kind": "require",
+   "name": "B0 fitted at every checkpoint",
+   "ok": true,
+   "detail": "measured=True expect=True",
+   "note": ""
+  }
+ ],
+ "stage1_gate": false,
+ "amendment_G_label": "FAIL (EXPLORE, 2 seeds)",
+ "bars": {
+  "G1": {
+   "parts": {
+    "i_every_doubling_drops_0.01": true,
+    "ii_s_full_le_s_B0_mean": false,
+    "ii_per_seed": false,
+    "iii_s_late_full_le_B0": false,
+    "iv_F_full_ge_F_B0_minus_0.10": true
+   },
+   "verdict": {
+    "label": "G1 loss keeps falling",
+    "status": "NO-GO",
+    "go": false,
+    "undefined_reasons": [],
+    "preconditions": [
+     {
+      "kind": "require",
+      "name": "checkpoints >= 4 doublings measured",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "frozen-growth lesion identical to full at 0.25M (same life)",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "B0 fitted at every checkpoint",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     }
+    ],
+    "disabled_processes": [
+     {
+      "process": "6-seed generalisation",
+      "why": "EXPLORE quick test on seeds 42/43; a PASS needs 6 seeds + land-result"
+     }
+    ],
+    "chance": null
+   }
+  },
+  "G2_words": {
+   "parts": {
+    "ratio_full_le_0.6": false,
+    "spearman_le_-0.8": false,
+    "ratio_full_le_ratio_B1_minus_0.20": false
+   },
+   "e2c_seed_mean": {
+    "full": [
+     16.0,
+     16.0,
+     16.0,
+     16.0,
+     16.0
+    ],
+    "frozen_growth": [
+     16.0,
+     16.0,
+     16.0,
+     16.0,
+     16.0
+    ],
+    "B1": [
+     16.0,
+     16.0,
+     16.0,
+     16.0,
+     16.0
+    ],
+    "B0": [
+     16.0,
+     16.0,
+     16.0,
+     16.0,
+     16.0
+    ]
+   },
+   "ratio_last_over_first": {
+    "full": 1.0,
+    "frozen_growth": 1.0,
+    "B1": 1.0,
+    "B0": 1.0
+   },
+   "lim": 0.6,
+   "spearman_full": NaN,
+   "all_e2c_censored_at_16": true,
+   "verdict": {
+    "label": "G2 sample efficiency improves with experience (words)",
+    "status": "UNDEFINED",
+    "go": false,
+    "undefined_reasons": [
+     "unmet: criterion reachable: some arm's batch-mean AUC reaches 0.8 at some (N, k) (else every E2C is the censor value 16 and the E2C ratios are 16/16 by construction) (measured=False expect=True)"
+    ],
+    "preconditions": [
+     {
+      "kind": "require",
+      "name": "checkpoints >= 4 doublings measured",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "frozen-growth lesion identical to full at 0.25M (same life)",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "100 fresh items per checkpoint",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "criterion reachable: some arm's batch-mean AUC reaches 0.8 at some (N, k) (else every E2C is the censor value 16 and the E2C ratios are 16/16 by construction)",
+      "ok": false,
+      "detail": "measured=False expect=True",
+      "note": ""
+     },
+     {
+      "kind": "floor",
+      "name": "full mean AUC at k=8, last checkpoint, above chance",
+      "ok": true,
+      "detail": "0.631237 vs floor 0.5",
+      "note": ""
+     }
+    ],
+    "disabled_processes": [
+     {
+      "process": "6-seed generalisation",
+      "why": "EXPLORE quick test on seeds 42/43; a PASS needs 6 seeds + land-result"
+     },
+     {
+      "process": "G2 new facts (paraphrase frame)",
+      "why": "no paraphrase frames / path aliasing at Step 0; G2 rests on words"
+     }
+    ],
+    "chance": null
+   }
+  },
+  "G3_facts": {
+   "parts": {
+    "r0_ge_0.80": true,
+    "r_end_ge_0.90_r0": true
+   },
+   "verdict": {
+    "label": "G3 retention: facts (r0 >= 0.80, r_end >= 0.90 r0)",
+    "status": "GO",
+    "go": true,
+    "undefined_reasons": [],
+    "preconditions": [
+     {
+      "kind": "require",
+      "name": "checkpoints >= 4 doublings measured",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "frozen-growth lesion identical to full at 0.25M (same life)",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "floor",
+      "name": "r0 vs chance (1 of 20)",
+      "ok": true,
+      "detail": "1 vs floor 0.05",
+      "note": ""
+     }
+    ],
+    "disabled_processes": [
+     {
+      "process": "6-seed generalisation",
+      "why": "EXPLORE quick test on seeds 42/43; a PASS needs 6 seeds + land-result"
+     }
+    ],
+    "chance": null
+   }
+  },
+  "G3_corrections": {
+   "parts": {
+    "corr_new_ge_0.85": false,
+    "corr_old_le_0.10": false,
+    "corr_history_ge_0.90": false
+   },
+   "verdict": {
+    "label": "G3 retention: corrections (new >= 0.85, old <= 0.10, history >= 0.90)",
+    "status": "NO-GO",
+    "go": false,
+    "undefined_reasons": [],
+    "preconditions": [
+     {
+      "kind": "require",
+      "name": "checkpoints >= 4 doublings measured",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "frozen-growth lesion identical to full at 0.25M (same life)",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "corrections were injected before the last checkpoint (>= 1.1M)",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     }
+    ],
+    "disabled_processes": [
+     {
+      "process": "6-seed generalisation",
+      "why": "EXPLORE quick test on seeds 42/43; a PASS needs 6 seeds + land-result"
+     }
+    ],
+    "chance": null
+   }
+  },
+  "G3_language": {
+   "parts": {},
+   "verdict": {
+    "label": "G3 retention: language (held-out early-article NLL drift vs B0)",
+    "status": "UNDEFINED",
+    "go": false,
+    "undefined_reasons": [
+     "never measured: held-out early-article sentences withheld from the life"
+    ],
+    "preconditions": [
+     {
+      "kind": "require",
+      "name": "checkpoints >= 4 doublings measured",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "frozen-growth lesion identical to full at 0.25M (same life)",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "held-out early-article sentences withheld from the life",
+      "ok": null,
+      "detail": "NEVER MEASURED",
+      "note": ""
+     }
+    ],
+    "disabled_processes": [
+     {
+      "process": "6-seed generalisation",
+      "why": "EXPLORE quick test on seeds 42/43; a PASS needs 6 seeds + land-result"
+     }
+    ],
+    "chance": null
+   }
+  },
+  "G3_detail": {
+   "parts": {
+    "r0_ge_0.80": true,
+    "r_end_ge_0.90_r0": true,
+    "corr_new_ge_0.85": false,
+    "corr_old_le_0.10": false,
+    "corr_history_ge_0.90": false
+   },
+   "r0_all200": 1.0,
+   "r0_uncorrected100": 1.0,
+   "r_end_uncorrected100": 1.0,
+   "r_end_over_r0": 1.0,
+   "one_exp_r0": 0.995,
+   "one_exp_end": 0.995,
+   "one_exp_ratio": 1.0,
+   "corr_new": 0.45999999999999996,
+   "corr_old": 0.54,
+   "corr_history": 0.46499999999999997,
+   "by_N_seed": {
+    "42": {
+     "500000": {
+      "g3_recall_3exp_all200_orig": 1.0,
+      "g3_recall_3exp_uncorrected100": 1.0,
+      "g3_recall_1exp": 0.99,
+      "g3_corr_new_top1": 0.0,
+      "g3_corr_old_top1": 1.0,
+      "g4_twohop_probe_recall": 0.23,
+      "g4_twohop_trained_recall": 0.51,
+      "g3_corr_old_in_history": 0.0
+     },
+     "1000000": {
+      "g3_recall_3exp_all200_orig": 1.0,
+      "g3_recall_3exp_uncorrected100": 1.0,
+      "g3_recall_1exp": 0.99,
+      "g3_corr_new_top1": 0.0,
+      "g3_corr_old_top1": 1.0,
+      "g4_twohop_probe_recall": 0.08,
+      "g4_twohop_trained_recall": 0.1,
+      "g3_corr_old_in_history": 0.0
+     },
+     "2000000": {
+      "g3_recall_3exp_all200_orig": 0.695,
+      "g3_recall_3exp_uncorrected100": 1.0,
+      "g3_recall_1exp": 0.99,
+      "g3_corr_new_top1": 0.61,
+      "g3_corr_old_top1": 0.39,
+      "g4_twohop_probe_recall": 0.08,
+      "g4_twohop_trained_recall": 0.08,
+      "g3_corr_old_in_history": 0.57
+     },
+     "4000000": {
+      "g3_recall_3exp_all200_orig": 0.695,
+      "g3_recall_3exp_uncorrected100": 1.0,
+      "g3_recall_1exp": 0.99,
+      "g3_corr_new_top1": 0.61,
+      "g3_corr_old_top1": 0.39,
+      "g4_twohop_probe_recall": 0.09,
+      "g4_twohop_trained_recall": 0.1,
+      "g3_corr_old_in_history": 0.57
+     }
+    },
+    "43": {
+     "500000": {
+      "g3_recall_3exp_all200_orig": 1.0,
+      "g3_recall_3exp_uncorrected100": 1.0,
+      "g3_recall_1exp": 1.0,
+      "g3_corr_new_top1": 0.0,
+      "g3_corr_old_top1": 1.0,
+      "g4_twohop_probe_recall": 0.36,
+      "g4_twohop_trained_recall": 0.82,
+      "g3_corr_old_in_history": 0.0
+     },
+     "1000000": {
+      "g3_recall_3exp_all200_orig": 1.0,
+      "g3_recall_3exp_uncorrected100": 1.0,
+      "g3_recall_1exp": 1.0,
+      "g3_corr_new_top1": 0.0,
+      "g3_corr_old_top1": 1.0,
+      "g4_twohop_probe_recall": 0.07,
+      "g4_twohop_trained_recall": 0.86,
+      "g3_corr_old_in_history": 0.0
+     },
+     "2000000": {
+      "g3_recall_3exp_all200_orig": 0.845,
+      "g3_recall_3exp_uncorrected100": 1.0,
+      "g3_recall_1exp": 1.0,
+      "g3_corr_new_top1": 0.31,
+      "g3_corr_old_top1": 0.69,
+      "g4_twohop_probe_recall": 0.06,
+      "g4_twohop_trained_recall": 0.12,
+      "g3_corr_old_in_history": 0.36
+     },
+     "4000000": {
+      "g3_recall_3exp_all200_orig": 0.845,
+      "g3_recall_3exp_uncorrected100": 1.0,
+      "g3_recall_1exp": 1.0,
+      "g3_corr_new_top1": 0.31,
+      "g3_corr_old_top1": 0.69,
+      "g4_twohop_probe_recall": 0.07,
+      "g4_twohop_trained_recall": 0.17,
+      "g3_corr_old_in_history": 0.36
+     }
+    }
+   }
+  },
+  "G4_newword": {
+   "parts": {},
+   "verdict": {
+    "label": "G4 new word in a known slot",
+    "status": "UNDEFINED",
+    "go": false,
+    "undefined_reasons": [
+     "never measured: frame-type A / held-out frame sets built"
+    ],
+    "preconditions": [
+     {
+      "kind": "require",
+      "name": "frame-type A / held-out frame sets built",
+      "ok": null,
+      "detail": "NEVER MEASURED",
+      "note": ""
+     }
+    ],
+    "disabled_processes": [],
+    "chance": null
+   }
+  },
+  "G4_twohop": {
+   "parts": {
+    "twohop_full_ge_0.50": false,
+    "twohop_ge_lesion_+0.20": false,
+    "twohop_ge_B1_+0.30": false
+   },
+   "twohop": {
+    "full": 0.08,
+    "frozen_growth": 0.05500000000000001,
+    "B1": 0.05500000000000001,
+    "no_consume": 0.05500000000000001,
+    "enum": 0.065,
+    "trained_chains_full": 0.135
+   },
+   "by_N": {
+    "500000": {
+     "42": 0.23,
+     "43": 0.36
+    },
+    "1000000": {
+     "42": 0.08,
+     "43": 0.07
+    },
+    "2000000": {
+     "42": 0.08,
+     "43": 0.06
+    },
+    "4000000": {
+     "42": 0.09,
+     "43": 0.07
+    }
+   },
+   "verdict": {
+    "label": "G4 generalisation: two-hop (full >= 0.50, >= lesion + 0.20, >= B1 + 0.30)",
+    "status": "NO-GO",
+    "go": false,
+    "undefined_reasons": [],
+    "preconditions": [
+     {
+      "kind": "require",
+      "name": "checkpoints >= 4 doublings measured",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "frozen-growth lesion identical to full at 0.25M (same life)",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "composed frame shown for the 100 training chains (path pair learnable)",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     }
+    ],
+    "disabled_processes": [
+     {
+      "process": "6-seed generalisation",
+      "why": "EXPLORE quick test on seeds 42/43; a PASS needs 6 seeds + land-result"
+     }
+    ],
+    "chance": null
+   }
+  },
+  "G5_i": {
+   "parts": {
+    "i_s_lesion_minus_s_full_ge_0.02": false,
+    "i_positive_every_seed": false
+   },
+   "verdict": {
+    "label": "G5(i) growth is the cause: s_lesion - s_full >= 0.02, positive every seed",
+    "status": "NO-GO",
+    "go": false,
+    "undefined_reasons": [],
+    "preconditions": [
+     {
+      "kind": "require",
+      "name": "checkpoints >= 4 doublings measured",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "frozen-growth lesion identical to full at 0.25M (same life)",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "growth frozen in the lesion after 0.25M (accepted count unchanged 0.25M -> last)",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "growth ran in full (accepted candidates at last > lesion)",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "freeze_growth_at",
+      "ok": true,
+      "detail": "requested=250000 applied=250000",
+      "note": ""
+     }
+    ],
+    "disabled_processes": [
+     {
+      "process": "6-seed generalisation",
+      "why": "EXPLORE quick test on seeds 42/43; a PASS needs 6 seeds + land-result"
+     }
+    ],
+    "chance": null
+   },
+   "slope_diff_by_seed": {
+    "42": -0.011390049015934128,
+    "43": -0.001882780454463856
+   }
+  },
+  "G5_ii": {
+   "parts": {
+    "ii_lesion_ratio_ge_0.90": true,
+    "ii_full_ratio_le_lesion_-0.25": false
+   },
+   "verdict": {
+    "label": "G5(ii) word E2C ratio: lesion >= 0.90 and full <= lesion - 0.25",
+    "status": "UNDEFINED",
+    "go": false,
+    "undefined_reasons": [
+     "unmet: E2C criterion reachable (not every E2C censored at 16) (measured=False expect=True)"
+    ],
+    "preconditions": [
+     {
+      "kind": "require",
+      "name": "checkpoints >= 4 doublings measured",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "frozen-growth lesion identical to full at 0.25M (same life)",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "growth frozen in the lesion after 0.25M (accepted count unchanged 0.25M -> last)",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "growth ran in full (accepted candidates at last > lesion)",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "freeze_growth_at",
+      "ok": true,
+      "detail": "requested=250000 applied=250000",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "E2C criterion reachable (not every E2C censored at 16)",
+      "ok": false,
+      "detail": "measured=False expect=True",
+      "note": ""
+     }
+    ],
+    "disabled_processes": [
+     {
+      "process": "6-seed generalisation",
+      "why": "EXPLORE quick test on seeds 42/43; a PASS needs 6 seeds + land-result"
+     }
+    ],
+    "chance": null
+   }
+  },
+  "G5_iii_twohop": {
+   "parts": {
+    "iii_G4_lesion_margin": false
+   },
+   "verdict": {
+    "label": "G5(iii) G4 two-hop lesion margin",
+    "status": "NO-GO",
+    "go": false,
+    "undefined_reasons": [],
+    "preconditions": [
+     {
+      "kind": "require",
+      "name": "checkpoints >= 4 doublings measured",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "frozen-growth lesion identical to full at 0.25M (same life)",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "growth frozen in the lesion after 0.25M (accepted count unchanged 0.25M -> last)",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "require",
+      "name": "growth ran in full (accepted candidates at last > lesion)",
+      "ok": true,
+      "detail": "measured=True expect=True",
+      "note": ""
+     },
+     {
+      "kind": "knob",
+      "name": "freeze_growth_at",
+      "ok": true,
+      "detail": "requested=250000 applied=250000",
+      "note": ""
+     }
+    ],
+    "disabled_processes": [
+     {
+      "process": "6-seed generalisation",
+      "why": "EXPLORE quick test on seeds 42/43; a PASS needs 6 seeds + land-result"
+     }
+    ],
+    "chance": null
+   }
+  }
+ },
+ "secondary": {
+  "S0a_full_le_B2_-0.03": false,
+  "S0b_no_consume_costs_ge_0.02": false,
+  "S0d_soft_le_greedy_-0.01": false,
+  "L7_enum_ge_full_+0.10": false,
+  "L6_shuffled_vs_js_merges": {
+   "full": 5.680692261581918,
+   "no_merge": 5.680557282075744,
+   "shuffled": 5.72161441505073
+  },
+  "S0c_noG1_cost_unseen_bigram_ge_0.20": false,
+  "S0c_cost_value": -0.012093067169189453,
+  "unseen_bigram_share": 0.1849,
+  "bytes_vs_N": {
+   "full": {
+    "250000": 8736988.0,
+    "500000": 12778668.0,
+    "1000000": 19037796.0,
+    "2000000": 29318656.0,
+    "4000000": 46054968.0
+   },
+   "B0": {
+    "250000": 4194012.0,
+    "500000": 7635228.0,
+    "1000000": 13907244.0,
+    "2000000": 25253052.0,
+    "4000000": 45471588.0
+   },
+   "full_last_over_first": 5.271263735282686,
+   "B0_last_over_first": 10.84202620307238,
+   "full_over_B0_last": 1.0128295497399387
+  },
+  "structure_vs_N": {
+   "full": {
+    "250000": {
+     "accepted": 433.5,
+     "accept_rate": 0.051622335894564955,
+     "merges": 0.0,
+     "live_roles_by_kind": {
+      "R1": 22515,
+      "R2": 22515,
+      "P3": 6,
+      "P1": 26,
+      "P2": 33
+     },
+     "bindings": 103155.5,
+     "instances": 4488.5
+    },
+    "500000": {
+     "accepted": 1143.0,
+     "accept_rate": 0.02570022741831376,
+     "merges": 0.0,
+     "live_roles_by_kind": {
+      "R1": 30963,
+      "R2": 30963,
+      "P3": 10,
+      "P1": 44,
+      "P2": 58
+     },
+     "bindings": 263699.5,
+     "instances": 10052.5
+    },
+    "1000000": {
+     "accepted": 3057.0,
+     "accept_rate": 0.02748212825320879,
+     "merges": 63.0,
+     "live_roles_by_kind": {
+      "R1": 40674,
+      "R2": 40737,
+      "P3": 25,
+      "P1": 153,
+      "P2": 139
+     },
+     "bindings": 518564.5,
+     "instances": 16243.5
+    },
+    "2000000": {
+     "accepted": 7013.0,
+     "accept_rate": 0.02896998284378194,
+     "merges": 143.0,
+     "live_roles_by_kind": {
+      "R1": 53119,
+      "R2": 53250,
+      "P3": 51,
+      "P1": 310,
+      "P2": 299
+     },
+     "bindings": 1012902.0,
+     "instances": 25420.0
+    },
+    "4000000": {
+     "accepted": 15003.0,
+     "accept_rate": 0.030237005955795156,
+     "merges": 308.5,
+     "live_roles_by_kind": {
+      "R1": 64498,
+      "R2": 64749,
+      "P3": 106,
+      "P1": 570,
+      "P2": 617
+     },
+     "bindings": 2011987.5,
+     "instances": 37840.5
+    }
+   },
+   "frozen_growth": {
+    "250000": {
+     "accepted": 433.5,
+     "accept_rate": 0.051622335894564955,
+     "merges": 0.0,
+     "live_roles_by_kind": {
+      "R1": 22515,
+      "R2": 22515,
+      "P3": 6,
+      "P1": 26,
+      "P2": 33
+     },
+     "bindings": 103155.5,
+     "instances": 4488.5
+    },
+    "500000": {
+     "accepted": 433.5,
+     "accept_rate": 0.051622335894564955,
+     "merges": 0.0,
+     "live_roles_by_kind": {
+      "R1": 30963,
+      "R2": 30963,
+      "P3": 3,
+      "P1": 12,
+      "P2": 33
+     },
+     "bindings": 262057.5,
+     "instances": 10052.5
+    },
+    "1000000": {
+     "accepted": 433.5,
+     "accept_rate": 0.051622335894564955,
+     "merges": 0.0,
+     "live_roles_by_kind": {
+      "R1": 40738,
+      "R2": 40738,
+      "P3": 2,
+      "P1": 10,
+      "P2": 33
+     },
+     "bindings": 512631.0,
+     "instances": 16243.5
+    },
+    "2000000": {
+     "accepted": 433.5,
+     "accept_rate": 0.051622335894564955,
+     "merges": 0.0,
+     "live_roles_by_kind": {
+      "R1": 53257,
+      "R2": 53257,
+      "P3": 2,
+      "P1": 9,
+      "P2": 33
+     },
+     "bindings": 999243.5,
+     "instances": 25420.0
+    },
+    "4000000": {
+     "accepted": 433.5,
+     "accept_rate": 0.051622335894564955,
+     "merges": 0.0,
+     "live_roles_by_kind": {
+      "R1": 64771,
+      "R2": 64771,
+      "P3": 2,
+      "P1": 6,
+      "P2": 33
+     },
+     "bindings": 1989823.5,
+     "instances": 37840.5
+    }
+   }
+  },
+  "life_wall_s_to_last": {
+   "full": 879.9752048254013,
+   "frozen_growth": 227.0582228899002,
+   "no_consume": 854.2569811344147,
+   "greedy": 1025.1304483413696,
+   "no_merge": 945.1366429328918,
+   "shuffled": 810.1615346670151,
+   "enum": 446.9082570075989
+  },
+  "R1_tokens_per_s_full": 4545.582623312271
+ },
+ "test_nll": {
+  "full": {
+   "42": [
+    6.475219998587451,
+    6.290001788982909,
+    6.06519800733411,
+    5.873217451237705,
+    5.702904197586337
+   ],
+   "43": [
+    6.424701490466612,
+    6.267218313724523,
+    6.105037098956856,
+    5.881825162764764,
+    5.6584803255775
+   ]
+  },
+  "frozen_growth": {
+   "42": [
+    6.475219998587451,
+    6.290264119736041,
+    6.038032839676275,
+    5.834563903032613,
+    5.665411891985779
+   ],
+   "43": [
+    6.424701490466612,
+    6.249352989106579,
+    6.059678710062833,
+    5.858139327009616,
+    5.651976678873783
+   ]
+  },
+  "no_consume": {
+   "42": [
+    6.579606101224143,
+    6.305377453042221,
+    6.065317529523805,
+    5.85890486670719,
+    5.706002913905282
+   ],
+   "43": [
+    6.459624710725017,
+    6.274824068165852,
+    6.097979869738687,
+    5.877502762818194,
+    5.6465203109726705
+   ]
+  },
+  "greedy": {
+   "42": [
+    6.474611045869419,
+    6.295189485673186,
+    6.069014985205141,
+    5.872109536938067,
+    5.692969474911114
+   ],
+   "43": [
+    6.43584530677588,
+    6.304660114901957,
+    6.102870410419295,
+    5.877388430656837,
+    5.665341395883614
+   ]
+  },
+  "no_merge": {
+   "42": [
+    6.475219998587451,
+    6.290001788982909,
+    6.065248991469736,
+    5.835026166729849,
+    5.69524102131359
+   ],
+   "43": [
+    6.424701490466612,
+    6.267218313724523,
+    6.105567249014231,
+    5.876934467066006,
+    5.665873542837898
+   ]
+  },
+  "shuffled": {
+   "42": [
+    6.475219998587451,
+    6.290001788982909,
+    6.071979021886459,
+    5.861457265186662,
+    5.74299700048954
+   ],
+   "43": [
+    6.424701490466612,
+    6.267218313724523,
+    6.110592060674573,
+    5.895673354838982,
+    5.700231829611922
+   ]
+  },
+  "enum": {
+   "42": [
+    6.53135312182259,
+    6.261401791949775,
+    6.0394304458343635,
+    5.8584615953391985,
+    5.70695386124867
+   ],
+   "43": [
+    6.4572695339370965,
+    6.227622184080861,
+    6.07303021294594,
+    5.851917131199099,
+    5.748659510538943
+   ]
+  },
+  "B0": {
+   "42": [
+    6.364148212025866,
+    6.151269558443271,
+    5.878454158128609,
+    5.648578589215234,
+    5.453556778326393
+   ],
+   "43": [
+    6.336417802443006,
+    6.113019666544375,
+    5.9036793632396005,
+    5.68198172188939,
+    5.446910900741709
+   ]
+  },
+  "B1": {
+   "42": [
+    5.8219035865452025,
+    5.676121643370937,
+    5.480793210339464,
+    5.310193677742302,
+    5.154256623554028
+   ],
+   "43": [
+    5.816049416856436,
+    5.655614286658822,
+    5.49435265115186,
+    5.32990309521711,
+    5.150236796656224
+   ]
+  },
+  "B2": {
+   "42": [
+    5.7926607654778195,
+    5.659012432255098,
+    5.474411362983457,
+    5.3074150929799755,
+    5.153634900180179
+   ],
+   "43": [
+    5.788687324286575,
+    5.639960524866043,
+    5.48474657764781,
+    5.324158991464644,
+    5.148943104504675
+   ]
+  },
+  "frozen_all": {
+   "42": [
+    6.475219998587451,
+    6.475219998587451,
+    6.475219998587451,
+    6.475219998587451,
+    6.475219998587451
+   ],
+   "43": [
+    6.424701490466612,
+    6.424701490466612,
+    6.424701490466612,
+    6.424701490466612,
+    6.424701490466612
+   ]
+  }
+ },
+ "slopes": {
+  "full": {
+   "42": {
+    "s": -0.1961415939747431,
+    "s_early": -0.20501099562667197,
+    "s_late": -0.18114690487388652,
+    "F": 0.8835960447885327
+   },
+   "43": {
+    "s": -0.19178354807379797,
+    "s_early": -0.15983219575487856,
+    "s_late": -0.22327838668967792,
+    "F": 1.3969550104417108
+   }
+  },
+  "frozen_growth": {
+   "42": {
+    "s": -0.20753164299067722,
+    "s_early": -0.21859357945558866,
+    "s_late": -0.1863104738452482,
+    "F": 0.8523144838437519
+   },
+   "43": {
+    "s": -0.19366632852826182,
+    "s_early": -0.18251139020189103,
+    "s_late": -0.20385101559452556,
+    "F": 1.1169221568529448
+   }
+  },
+  "no_consume": {
+   "42": {
+    "s": -0.21936789609727478,
+    "s_early": -0.25714428585017035,
+    "s_late": -0.17965730780926076,
+    "F": 0.6986634263144438
+   },
+   "43": {
+    "s": -0.20235301048523477,
+    "s_early": -0.18082242049316502,
+    "s_late": -0.22572977938300837,
+    "F": 1.248350612536684
+   }
+  },
+  "greedy": {
+   "42": {
+    "s": -0.19863630906517238,
+    "s_early": -0.2027980303321397,
+    "s_late": -0.1880227551470139,
+    "F": 0.9271429058707963
+   },
+   "43": {
+    "s": -0.196827950602965,
+    "s_early": -0.1664874481782929,
+    "s_late": -0.21876450726784055,
+    "F": 1.3140000021717175
+   }
+  },
+  "no_merge": {
+   "42": {
+    "s": -0.2014933576800778,
+    "s_early": -0.20498550355885894,
+    "s_late": -0.18500398507807392,
+    "F": 0.9025222850695508
+   },
+   "43": {
+    "s": -0.19079397419159486,
+    "s_early": -0.1595671207261916,
+    "s_late": -0.2198468530881665,
+    "F": 1.3777703833198294
+   }
+  },
+  "shuffled": {
+   "42": {
+    "s": -0.18929905199920719,
+    "s_early": -0.2016204883504967,
+    "s_late": -0.16449101069846064,
+    "F": 0.8158447191761076
+   },
+   "43": {
+    "s": -0.1820484280594923,
+    "s_early": -0.15705471489602,
+    "s_late": -0.20518011553132537,
+    "F": 1.3064244245527261
+   }
+  },
+  "enum": {
+   "42": {
+    "s": -0.20517387177584184,
+    "s_early": -0.24596133799411343,
+    "s_late": -0.16623829229284667,
+    "F": 0.6758716375856813
+   },
+   "43": {
+    "s": -0.17929250996780707,
+    "s_early": -0.19211966049557852,
+    "s_late": -0.16218535120349908,
+    "F": 0.8441892453127234
+   }
+  },
+  "B0": {
+   "42": {
+    "s": -0.23238738366269804,
+    "s_early": -0.24284702694862997,
+    "s_late": -0.21244868990110802,
+    "F": 0.8748251628629071
+   },
+   "43": {
+    "s": -0.22100517480575824,
+    "s_early": -0.21636921960170422,
+    "s_late": -0.22838423124894563,
+    "F": 1.0555301334882976
+   }
+  },
+  "B1": {
+   "42": {
+    "s": -0.17012218916109823,
+    "s_early": -0.17055518810287024,
+    "s_late": -0.1632682933927182,
+    "F": 0.9572754438536519
+   },
+   "43": {
+    "s": -0.16573364318421344,
+    "s_early": -0.1608483828522893,
+    "s_late": -0.1720579272478178,
+    "F": 1.06969012803705
+   }
+  },
+  "B2": {
+   "42": {
+    "s": -0.1629649069870406,
+    "s_early": -0.15912470124718175,
+    "s_late": -0.16038823140163985,
+    "F": 1.0079405029172395
+   },
+   "43": {
+    "s": -0.1595289972965199,
+    "s_early": -0.15197037331938298,
+    "s_late": -0.16790173657156734,
+    "F": 1.1048320334036608
+   }
+  },
+  "frozen_all": {
+   "42": {
+    "s": 3.961753489052632e-16,
+    "s_early": 8.170934449444085e-17,
+    "s_late": 4.037345138188437e-16,
+    "F": NaN
+   },
+   "43": {
+    "s": -1.1327101810768293e-16,
+    "s_early": -1.217595590713746e-15,
+    "s_late": -2.257064801358012e-16,
+    "F": NaN
+   }
+  }
+ },
+ "g2_mean_auc": {
+  "full": {
+   "42": [
+    {
+     "1": 0.56095,
+     "2": 0.598575,
+     "3": 0.6218499999999999,
+     "5": 0.6556000000000001,
+     "8": 0.6826000000000001
+    },
+    {
+     "1": 0.534075,
+     "2": 0.5579,
+     "3": 0.59055,
+     "5": 0.617175,
+     "8": 0.6370750000000001
+    },
+    {
+     "1": 0.5671500000000002,
+     "2": 0.5910249999999999,
+     "3": 0.608825,
+     "5": 0.6220749999999999,
+     "8": 0.6500999999999999
+    },
+    {
+     "1": 0.5335,
+     "2": 0.562975,
+     "3": 0.582725,
+     "5": 0.594525,
+     "8": 0.6194250000000001
+    },
+    {
+     "1": 0.5677499999999999,
+     "2": 0.578425,
+     "3": 0.5961749999999999,
+     "5": 0.617625,
+     "8": 0.6256499999999999
+    }
+   ],
+   "43": [
+    {
+     "1": 0.5743750000000001,
+     "2": 0.609325,
+     "3": 0.60505,
+     "5": 0.639425,
+     "8": 0.6647499999999998
+    },
+    {
+     "1": 0.5739750000000001,
+     "2": 0.597,
+     "3": 0.6176499999999999,
+     "5": 0.643425,
+     "8": 0.6738500000000001
+    },
+    {
+     "1": 0.5550250000000001,
+     "2": 0.5771499999999999,
+     "3": 0.6012,
+     "5": 0.6270749999999999,
+     "8": 0.656575
+    },
+    {
+     "1": 0.5453250000000001,
+     "2": 0.583825,
+     "3": 0.589075,
+     "5": 0.58675,
+     "8": 0.6023999999999999
+    },
+    {
+     "1": 0.582425,
+     "2": 0.60675,
+     "3": 0.617575,
+     "5": 0.6146250000000001,
+     "8": 0.6368249999999999
+    }
+   ]
+  },
+  "frozen_growth": {
+   "42": [
+    {
+     "1": 0.56095,
+     "2": 0.598575,
+     "3": 0.6218499999999999,
+     "5": 0.6556000000000001,
+     "8": 0.682625
+    },
+    {
+     "1": 0.527375,
+     "2": 0.549925,
+     "3": 0.5811499999999999,
+     "5": 0.618825,
+     "8": 0.651025
+    },
+    {
+     "1": 0.5743499999999999,
+     "2": 0.601475,
+     "3": 0.619225,
+     "5": 0.6490250000000001,
+     "8": 0.6809249999999998
+    },
+    {
+     "1": 0.541325,
+     "2": 0.569025,
+     "3": 0.60685,
+     "5": 0.649125,
+     "8": 0.6713
+    },
+    {
+     "1": 0.589,
+     "2": 0.5971,
+     "3": 0.6240249999999999,
+     "5": 0.6682000000000001,
+     "8": 0.690475
+    }
+   ],
+   "43": [
+    {
+     "1": 0.5725750000000001,
+     "2": 0.6062749999999999,
+     "3": 0.619325,
+     "5": 0.6522749999999999,
+     "8": 0.6776000000000001
+    },
+    {
+     "1": 0.574525,
+     "2": 0.6061000000000001,
+     "3": 0.624675,
+     "5": 0.66215,
+     "8": 0.6908999999999998
+    },
+    {
+     "1": 0.5538,
+     "2": 0.583925,
+     "3": 0.6179749999999999,
+     "5": 0.6530250000000002,
+     "8": 0.68785
+    },
+    {
+     "1": 0.544925,
+     "2": 0.582925,
+     "3": 0.6084250000000001,
+     "5": 0.650475,
+     "8": 0.669325
+    },
+    {
+     "1": 0.5868249999999999,
+     "2": 0.6119249999999999,
+     "3": 0.635025,
+     "5": 0.6656499999999999,
+     "8": 0.6998750000000001
+    }
+   ]
+  },
+  "B1": {
+   "42": [
+    {
+     "1": 0.5636000000000001,
+     "2": 0.598,
+     "3": 0.6144125,
+     "5": 0.6461875,
+     "8": 0.68125
+    },
+    {
+     "1": 0.5242625,
+     "2": 0.5426875,
+     "3": 0.574225,
+     "5": 0.6064624999999999,
+     "8": 0.6387125
+    },
+    {
+     "1": 0.573375,
+     "2": 0.59795,
+     "3": 0.6143125,
+     "5": 0.643125,
+     "8": 0.6796874999999999
+    },
+    {
+     "1": 0.5474625000000001,
+     "2": 0.5705125,
+     "3": 0.6022124999999999,
+     "5": 0.6397125,
+     "8": 0.6618749999999999
+    },
+    {
+     "1": 0.585175,
+     "2": 0.5955499999999999,
+     "3": 0.61925,
+     "5": 0.6616249999999999,
+     "8": 0.6820375000000002
+    }
+   ],
+   "43": [
+    {
+     "1": 0.5856,
+     "2": 0.6067625,
+     "3": 0.6245875000000001,
+     "5": 0.6541499999999999,
+     "8": 0.6745375000000001
+    },
+    {
+     "1": 0.568,
+     "2": 0.5963,
+     "3": 0.6146750000000001,
+     "5": 0.639075,
+     "8": 0.668525
+    },
+    {
+     "1": 0.5462125000000001,
+     "2": 0.5749500000000001,
+     "3": 0.6053999999999999,
+     "5": 0.6337375,
+     "8": 0.6641500000000002
+    },
+    {
+     "1": 0.5509875000000001,
+     "2": 0.585625,
+     "3": 0.60575,
+     "5": 0.6405249999999999,
+     "8": 0.6593000000000001
+    },
+    {
+     "1": 0.5773999999999999,
+     "2": 0.5992999999999999,
+     "3": 0.6175125,
+     "5": 0.6486,
+     "8": 0.6781125
+    }
+   ]
+  }
+ },
+ "g2_e2c": {
+  "full": {
+   "42": [
+    16.0,
+    16.0,
+    16.0,
+    16.0,
+    16.0
+   ],
+   "43": [
+    16.0,
+    16.0,
+    16.0,
+    16.0,
+    16.0
+   ]
+  },
+  "frozen_growth": {
+   "42": [
+    16.0,
+    16.0,
+    16.0,
+    16.0,
+    16.0
+   ],
+   "43": [
+    16.0,
+    16.0,
+    16.0,
+    16.0,
+    16.0
+   ]
+  },
+  "B1": {
+   "42": [
+    16.0,
+    16.0,
+    16.0,
+    16.0,
+    16.0
+   ],
+   "43": [
+    16.0,
+    16.0,
+    16.0,
+    16.0,
+    16.0
+   ]
+  },
+  "B0": {
+   "42": [
+    16.0,
+    16.0,
+    16.0,
+    16.0,
+    16.0
+   ],
+   "43": [
+    16.0,
+    16.0,
+    16.0,
+    16.0,
+    16.0
+   ]
+  }
+ }
+}
