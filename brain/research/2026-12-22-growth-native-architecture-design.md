@@ -1001,3 +1001,10 @@ Verdict rule G.2: PARTIAL needs G1 and G5(i). Both fail, so the label is **FAIL*
   `preconditions` block (`tools/verdict.py`), a verdict block per bar, and host `dant123-wk`.
 - Per-checkpoint JSONs: `raw/<seed>/<arm>/ck_<N>.json`. The per-token NLL `.npy` files stay in the worktree and are not
   committed (39 MB).
+
+## Skeptic on the VALENCE-2 Step 0 (12-22): FAIL survives and is strengthened
+- The two "UNDEFINED" labels (G2-words, G5(ii)) are **NO-GO** under the pre-registered censoring rule. The "criterion reachable" precondition was added to `analyze.py` after the data.
+- **Direction is against growth.** Paired new-word AUC at k=8 falls with experience for full (0.683→0.626, 0.665→0.637). The growth-frozen lesion rises over the same span.
+- **G3 fact retention GO holds by the letter only.** The probe is word-for-word the training frame, so a plain 5-gram counter would also pass. It is no evidence of growth.
+- **Memory "grows sub-linearly" comes from counting and the fact store, not from growth:** the growth-frozen arm ends at the same size.
+- **Verdict on the METHOD:** VALENCE-2's grown roles and links add nothing at 0.25M-4M. The fact store recalls one-shot facts and keeps them, but only in the trained frame.
