@@ -354,3 +354,17 @@ e_end = d^T·e_carried + Σ_s d^(T-1-s)·ψ_s·pre_s
   - It prints PASS / FAIL / PARTIAL / VOID with a `tools.verdict` preconditions block.
   - With fewer than 6 seeds: the 5/6 and 4/6 counts scale to ⌈5k/6⌉ and ⌈4k/6⌉, so with 3 seeds K3's "all 3" is the
     FAIL rule. The label carries PROVISIONAL, and the verdict is UNDEFINED by the six-seed precondition.
+
+
+## Amendment A9 (12-22, before any GPU run): the commands actually queued
+- The §9 commands above are SUPERSEDED. Do not use them: they use `_scratch/faithful_lm/` and a `--score-on` flag that the runner does not have.
+- The queued commands are below (also in `_scratch_fl/jobs.txt`), in order: smoke, dev sweep, stage 1 (42/43/44), stage 2 (100/101/102), stage 3 (n=2048).
+- Check BPTT's gain G from the smoke before trusting stage 1; VOID if G < 0.15.
+
+```
+bash /home/dant123/Projects/sim/tools/gpu_queue.sh add 'cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash /home/dant123/Projects/sim/tools/memcap.sh 16 -- /home/dant123/Projects/sim/.venv/bin/python -u -m brain.experiments.faithful_lm_sameday --device cuda --corpus /home/dant123/Projects/sim/data/corpus/tinystories.txt --vocab 2000 --n 1024 --seeds 7 --train-tokens 250000 --arms bptt eprop_kp eprop_rf eprop_sym eprop_kp_flip eprop_rand fixed --trigram _scratch_fl/trigram.json --out _scratch_fl/smoke.json'
+bash /home/dant123/Projects/sim/tools/gpu_queue.sh add 'cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash /home/dant123/Projects/sim/tools/memcap.sh 16 -- /home/dant123/Projects/sim/.venv/bin/python -u -m brain.experiments.faithful_lm_sameday --device cuda --corpus /home/dant123/Projects/sim/data/corpus/tinystories.txt --vocab 2000 --n 1024 --seeds 7 --train-tokens 460000 --arms bptt eprop_kp eprop_rf eprop_sym fixed --sweep-lr 1e-3 3e-3 1e-2 --sweep-wd 0.01 0.05 --trigram _scratch_fl/trigram.json --out _scratch_fl/dev.json'
+bash /home/dant123/Projects/sim/tools/gpu_queue.sh add 'cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash /home/dant123/Projects/sim/tools/memcap.sh 16 -- /home/dant123/Projects/sim/.venv/bin/python -u -m brain.experiments.faithful_lm_sameday --device cuda --corpus /home/dant123/Projects/sim/data/corpus/tinystories.txt --vocab 2000 --n 1024 --seeds 42 43 44 --train-tokens 3700000 --arms bptt eprop_kp eprop_rf eprop_sym eprop_kp_flip eprop_rand fixed --hp-from _scratch_fl/dev.json --trigram _scratch_fl/trigram.json --out _scratch_fl/stage1.json'
+bash /home/dant123/Projects/sim/tools/gpu_queue.sh add 'cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash /home/dant123/Projects/sim/tools/memcap.sh 16 -- /home/dant123/Projects/sim/.venv/bin/python -u -m brain.experiments.faithful_lm_sameday --device cuda --corpus /home/dant123/Projects/sim/data/corpus/tinystories.txt --vocab 2000 --n 1024 --seeds 100 101 102 --train-tokens 3700000 --arms bptt eprop_kp eprop_rf eprop_sym eprop_kp_flip eprop_rand fixed --hp-from _scratch_fl/dev.json --trigram _scratch_fl/trigram.json --out _scratch_fl/stage2.json'
+bash /home/dant123/Projects/sim/tools/gpu_queue.sh add 'cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash /home/dant123/Projects/sim/tools/memcap.sh 16 -- /home/dant123/Projects/sim/.venv/bin/python -u -m brain.experiments.faithful_lm_sameday --device cuda --corpus /home/dant123/Projects/sim/data/corpus/tinystories.txt --vocab 2000 --n 2048 --seeds 42 43 --train-tokens 3700000 --arms bptt eprop_kp --hp-from _scratch_fl/dev.json --trigram _scratch_fl/trigram.json --out _scratch_fl/stage3_n2048.json'
+```
