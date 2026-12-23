@@ -21,11 +21,10 @@
 - **PARKED 12-19/20:** #291 'says it does not know' (missing question-level read); corrected facts KILL at cap (`2026-12-20-asm-test3u-prereg.md`; no entity-identity code).
 - **NOW (12-22, owner): a COMPLETELY NOVEL growth-native architecture from scratch** (memory project_2026_12_22_novel_growth_architecture). Growth over time is the metric; math-first; sparse + dense, per-step cost O(active).
   - Closed today: forgetting Step 0 v2 STOP; faithful LM (e-prop gain = local edges on a fixed random net, B1 not met); VALENCE-2 FAIL (skeptic); metaphor loop 40 designs, none novel enough. Retrofits (write layer, `_scratch_wl/`) parked.
-  - Yardstick DONE (1c87d764d, `2026-12-22-growth-curve-yardstick.md`): bars for a new design; no learner has growth+memory+uptake. n=8192 s43/s44 replications on the GPU queue.
-  - RUNNING: math-first loop (workflow run wf_efa73854-496; axioms + harness in `_scratch_arch/math/`; doc on finish `2026-12-22-math-first-knowledge-mechanisms.md`).
-    Mini-PC lane pool40/41/42 runs every mechanism x 6 seeds x 3 sizes (`_scratch_arch/math/pool/`, loop PID in lane.pid, stop with pool/STOP; SUMMARY.md).
-    Width-scaling + sparse k-active reservoir test (workflow run wf_c6ae0bc3-a7c, doc `2026-12-22-reservoir-width-scaling.md`).
-    Math loop STOPPED 12-22 20:10 after round 3: 27/27 rejected (none novel; all tables + rule miners). Hybrid redirect RUNNING (wf_769b6d9d-51a, owner gaps 1-5 in `_scratch_arch/prior_art_hybrid_2026-12-22.md`, judged on the 8M yardstick, doc `2026-12-22-hybrid-growth-architecture.md`). n8192 3 seeds: 4.710/4.716/4.711.
+  - Yardstick DONE (1c87d764d). Width test: most of the n8192 gain was the LEARNING RATE (n1024 lr0.001 = 4.770 in 785 s vs n8192 4.710; sparse k-WTA arms worse, n65536 stopped at 32M = 5.600). Math loop STOPPED after round 3 (27/27 rejected).
+  - RUNNING (owner 12-22: novelty judged by BEHAVIOUR, memory feedback_novelty_by_behaviour): GROWTH SEARCH wf_46e1fa76-786 (harness + streaming-transformer baseline + TinyStories shift test, then 10 generations x 6 candidates at 16M on the GPU; `_scratch_gs/LEADERBOARD.md`; doc `2026-12-23-growth-architecture-search.md`).
+    Hybrid redirect wf_769b6d9d-51a (CPU lane, `_scratch_arch/hybrid/`), width report wf_c6ae0bc3-a7c (doc `2026-12-22-reservoir-width-scaling.md`), mini-PC lane pool40/41/42 (`_scratch_arch/math/pool/`, STOP file).
+  - OOM GUARD (12-22 21:00 global OOM killed the session): memcap jobs share jobs.slice (30G total); agents' CPU sims ONLY via tools/cpusim.sh (5 slots, 14G total).
 - **PARKED:** blurting (23 levers; `2026-12-16-blurting-stocktake.md`).
   - Owner question barred: may sleep replay the brain's own Q/A turns (q_own)? CRM self-report: pre-read STOP 12-16; next method M-B.
 - **INFRA (owner 12-17):**
