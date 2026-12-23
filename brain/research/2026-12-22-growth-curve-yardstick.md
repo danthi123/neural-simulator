@@ -282,3 +282,20 @@ per seed, eprop n=1024 about 9.3 min per seed, and eprop n=8192 74 min (peak 15.
 - The trigram's online loss is coarse (counts frozen per 1M bin). Its R1/R3/R4 use the exact counts at each checkpoint.
 - These are rate units, not spikes, with one recurrent layer and word-level text. The yardstick says nothing about
   bytes or compute per token. The trigram's table grows linearly, and the networks are fixed size.
+
+## Follow-up (12-22, EXPLORE): width curve, lr control, and a sparse wide arm `eprop_kp_E_sparse`
+
+Owner question: "if n=8192 beat n=1024, what about a much higher n?" Confounds: lr (0.001 vs 0.01), 8x parameters and compute,
+dense O(n*V) per token forever. Queued (seed 42, full stream): dense eprop_kp_E n=2048 and 4096 (lr 0.003, picked on the first 2M),
+n=1024 at lr 0.001 (lr control), sparse n=8192 k=1024 and n=65536 k=1024 / k=256 (lr 0.01, picked on the first 2M by online loss;
+grid edge, 65536 pick is a near tie with 0.003).
+Sparse arm = k-winner-take-all over blocks of 64 units (exactly k active), fixed sparse recurrence (128 targets per unit),
+readout and learning only through active units, lazy factored-RMS optimiser (no first moment; unused blocks never decayed;
+Ein rows decay only when the word is seen); bf16 + stochastic rounding for the three V x n matrices at n=65536 only.
+Code `brain/experiments/growth_sparse.py`; the e-prop gradients equal the dense arm exactly when k=n (test).
+Measured (steady, per window of 4096 tokens): sparse n=8192 0.16 s, n=65536 0.51 s (k=1024) / 0.43 s (k=256); dense n=8192 ~0.34 s.
+**Predictions (written before the runs finish):** (1) dense width curve improves with n at the picked lr but less than the 1024->8192 gap suggested,
+because part of that gap was lr; the lr-0.001 n=1024 control forgets less than the lr-0.01 n=1024 run (first-1M change < +0.9) and ends worse than 4.83 BPTT.
+(2) sparse n=8192 k=1024 lands between dense n=1024 and dense n=8192 (about 4.8-5.1) with less forgetting than dense n=1024.
+(3) sparse n=65536 k=1024 beats sparse n=8192 by < 0.15 nats and stays above dense n=8192 (4.71); k=256 is worse than k=1024 by 0.1-0.3.
+(4) the first-1M forgetting of the sparse arms is smaller than the dense arms' at equal held-out NLL (lazy decay + sparse overlap).
