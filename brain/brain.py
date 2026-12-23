@@ -64,6 +64,23 @@ def _check_corefer(v):
     return d
 
 
+REPLY_MISMATCH_DEFAULT = {"bar": 4.0}   # r1_hip2 host constant (nats), SCAFFOLDS.md; EXPLORE sets it from Step 0
+
+
+def _check_reply_mismatch(v):
+    """Brain(reply_mismatch=...): None (off) or a dict {"bar": nats} (True = the default bar). -> the dict or None."""
+    if v is None or v is False:
+        return None
+    if v is True:
+        v = {}
+    if not isinstance(v, dict) or set(v) - set(REPLY_MISMATCH_DEFAULT):
+        raise ValueError(f"reply_mismatch must be None, True or a dict over {sorted(REPLY_MISMATCH_DEFAULT)}, not {v!r}")
+    d = {**REPLY_MISMATCH_DEFAULT, **{k: float(x) for k, x in v.items()}}
+    if not d["bar"] > 0:
+        raise ValueError(f"reply_mismatch: bar > 0, not {v!r}")
+    return d
+
+
 IR_TURNS = ("all", "questions")      # Brain(inner_recollection): which heard turns take the two passes
 IR_SPEAKERS = ("carried", "fresh")  # ... and the state pass 2 speaks from (the carried conversation, or the birth state)
 IR_GATES = ("bstar",)               # Brain(inner_recollection={"mode": "blend"}): the gate that decides a blend turn
@@ -558,7 +575,8 @@ class Brain:
                  slept_gate: str | None = None, supersede=None, inner_recollection=DEFAULT,
                  recall_choice=DEFAULT, recall_led_gain=DEFAULT, recall_sup_gain: float | None = None,
                  recall_assembly_tie: bool = False, sleep_assembly_replay: int | None = None,
-                 sleep_rule: str | None = None, sleep_rule_kw: dict | None = None, corefer_supersede=None):
+                 sleep_rule: str | None = None, sleep_rule_kw: dict | None = None, corefer_supersede=None,
+                 reply_mismatch=None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -847,6 +865,14 @@ class Brain:
         Needs recall_choice 'hwq' or 'hwq_led' (resolved) and not supersede. Saved in meta.json when set (a given value
         wins). Engagement: info["corefer"] (the write's record), corefer_log, recall_choice record "chain".
         EXPLORE only: --brain-kw '{"corefer_supersede": {"z0": 2.0, "q": 0.5, "boost": 3.0, "demote": 0.333}}'.
+        reply_mismatch: (switch, default OFF = None: _say_checked calls _say verbatim, no extra read, no RNG draw, no new
+        info key) r1_hip2 comparator-driven cholinergic mode switch (declared scaffold, SCAFFOLDS.md). {"bar": nats}. On a
+        question turn where the hippocampus reinstated an episode and the reply was spoken with the slept synapses engaged,
+        brain.reply_mismatch.contradiction reads the spoken reply on the frozen raw cortex: max over its words after the
+        first of s(base + GAIN*ep.delta) - s(base). c >= bar: the reply is discarded unspoken and the SAME speaking state
+        is re-spoken with the slept synapses off (consolidated_on False; the trace stays). No trace, a telling or synapses
+        already off: nothing changes. Engagement: info["reply_mismatch"] = {c, word, vetoed, support}; reply_mismatch_log.
+        Runtime only (not saved in meta.json). EXPLORE only: --brain-kw '{"reply_mismatch": {"bar": 4.0}}'.
         inner_recollection: (switch; default = THE DEFAULT STACK below since 12-18; None / False = OFF: hear()
         byte-identical to the pre-flip default; meta.json carries no key) IR, #1 Inner
         recollection (declared scaffold, SCAFFOLDS.md; brain/research/2026-12-17-voice-wall-research-round.md, Step 0
@@ -1061,6 +1087,8 @@ class Brain:
         self.supersede_log = []   # one record per lived telling store while supersede is on
         self.corefer_supersede = self._corefer_arg = _check_corefer(corefer_supersede)
         self.corefer_log = []     # one record per lived telling store while corefer_supersede is on
+        self.reply_mismatch = _check_reply_mismatch(reply_mismatch)
+        self.reply_mismatch_log = []   # one record per checked question turn while reply_mismatch is on
         if self.corefer_supersede is not None:
             if self.supersede is not None:
                 raise ValueError("corefer_supersede is not with supersede (two supersession rules)")
@@ -1620,12 +1648,39 @@ class Brain:
             keep["active"], keep["on"] = active, on
             if erm is not None and erm.get("mode") == "hwq_led":   # recall_led_gain: pass 2 speaks at the same gain
                 keep["led_erm"] = erm
-        return self._say(text, info, active, on, erm), ep, carried
+        return self._say_checked(text, info, active, on, erm, ep if keep is None else None), ep, carried
 
     def _sup_lower(self, rec: dict) -> bool:
         """Brain(recall_sup_gain): is this lived-winner turn spoken at the supersession gain? The chooser's own record
         (superseded). One seam, so a probe's sham arm can move the same gain onto other turns."""
         return bool(rec.get("superseded"))
+
+    def _say_checked(self, text: str, info: dict, active, on: bool, erm, ep) -> str:
+        """_say, then (Brain(reply_mismatch) only) the comparator: a reply the reinstated episode contradicts is discarded
+        and the same speaking state re-speaks it with the slept synapses off. OFF: _say verbatim."""
+        rm = self.reply_mismatch
+        if rm is None or not on or ep is None or not text.endswith("?"):
+            return self._say(text, info, active, on, erm)
+        import copy
+        from brain import reply_mismatch as RM
+        occ, n_mon = copy.deepcopy(self._occ), len(self.monitor_log)
+        reply = self._say(text, info, active, on, erm)
+        rng = _rng_get()
+        c, word, sup = RM.contradiction(self.raw_cortex, self.base, ep.delta, self.hippocampus.GAIN, reply)
+        _rng_set(rng)   # the read draws nothing; put back anyway
+        rec = {"c": round(c, 4), "word": word, "support": round(sup, 4), "bar": rm["bar"], "vetoed": c >= rm["bar"],
+               "first": reply}
+        info["reply_mismatch"] = rec
+        self.reply_mismatch_log.append({"q": text, **rec})
+        if not rec["vetoed"]:
+            return reply
+        # the draft is discarded unspoken: take back what its _say counted, then speak from the same state, synapses off
+        del self.monitor_log[n_mon:]
+        self._occ.clear()
+        self._occ.update(occ)
+        info.pop("erm", None)
+        info.pop("withheld", None)
+        return self._say(text, info, active, False, None)
 
     def _say(self, text: str, info: dict, active, on: bool, erm=None) -> str:
         """Read the heard turn into `active` and speak the reply (reply monitor, habituation, carry counts), with the
@@ -1848,11 +1903,13 @@ class Brain:
         info2 = {}
         try:
             with BL.Blend(self, fu, f0, lam) as bl:
-                reply = self._say(text, info2, cap["active"], cap["on"], cap.get("led_erm"))
+                reply = self._say_checked(text, info2, cap["active"], cap["on"], cap.get("led_erm"), ep)
         finally:
             self._recent_replies = keep["recent"]
         if "withheld" in info2:
             info["withheld"] = info2["withheld"]
+        if "reply_mismatch" in info2:
+            info["reply_mismatch"] = info2["reply_mismatch"]
         calls = bl.stats.get("calls", [])
         last = calls[-1] if calls else {"steps": 0, "flips": []}
         rec.update(draft=draft, applied=delta is not None, speak_calls=len(calls),

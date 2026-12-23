@@ -635,6 +635,8 @@ def probe_arm(trunk: str, cortex, arm: str, qs: list, ctx: dict, sim, seed: int,
             row["pos"] = pos
             if "fetch" in info:
                 row["fetch"] = info["fetch"]
+            if "reply_mismatch" in info:   # only with Brain(reply_mismatch=...) on and a read: c, word, vetoed, first draft
+                row["reply_mismatch"] = info["reply_mismatch"]
             if "inner_recollection" in info:   # only with Brain(inner_recollection=...) on: the draft, gain, applied
                 row["inner_recollection"] = info["inner_recollection"]
             if "recall_choice" in info:   # only with Brain(recall_choice=...) on: chosen, z, abstained, took
