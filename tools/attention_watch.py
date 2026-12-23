@@ -23,7 +23,7 @@ a recent RULING whose requested [key] report no later driver line mentions after
 written only in the WORKLOG that no RULING answers.
 """
 import datetime
-import argparse, json, os, re, subprocess, sys, time
+import argparse, hashlib, json, os, re, subprocess, sys, time
 
 def _shared_root():
     """The shared checkout root (parent of the git common dir): the gpu_queue and its log live there, not per worktree."""
@@ -144,9 +144,18 @@ def w_checks(st, now):
     since = st.get("journal_since") or "-30min"
     rc, out = sh(["journalctl", "--user", "--since", since, "--no-pager", "-q", "-g", "oom-kill"])
     st["journal_since"] = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(now))
+    # Stable keys (12-23): hash() is salted per process, so the same line got a new key every run and --ack never held.
+    # A kill INSIDE jobs-cpusim.slice is the cap working (an agent sim over its own limit; tools/cpusim.sh): not an event.
+    contained = set()
+    if "oom-kill" in out:
+        _, kern = sh(["journalctl", "-k", "--since", since, "--no-pager", "-q", "-g", "oom_memcg=.*jobs-cpusim.slice"])
+        contained = set(re.findall(r"(run-p\d+-i\d+\.scope)", kern))
     for line in out.splitlines():
         if "oom-kill" in line:
-            ev.append((f"w-oom-{abs(hash(line)) % 10**8}", f"W oom-kill: {line[-160:]}"))
+            m = re.search(r"(run-p\d+-i\d+\.scope)", line)
+            if m and m.group(1) in contained:
+                continue
+            ev.append((f"w-oom-{hashlib.md5(line.encode()).hexdigest()[:8]}", f"W oom-kill: {line[-160:]}"))
     return ev
 
 
