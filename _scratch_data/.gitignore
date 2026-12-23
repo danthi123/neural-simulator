@@ -13,3 +13,6 @@ raw/
 *.tar.*
 dl_*/
 babylm/
+lme_probes.json
+realtalk_heldout.json
+__pycache__/
