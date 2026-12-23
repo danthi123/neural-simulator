@@ -21,9 +21,9 @@
 - **PARKED 12-19/20:** #291 'says it does not know' (missing question-level read); corrected facts KILL at cap (`2026-12-20-asm-test3u-prereg.md`; no entity-identity code).
 - **NOW (12-22, owner): a COMPLETELY NOVEL growth-native architecture from scratch** (memory project_2026_12_22_novel_growth_architecture). Growth over time is the metric; math-first; sparse + dense, per-step cost O(active).
   - Closed today: forgetting Step 0 v2 STOP; faithful LM (e-prop gain = local edges on a fixed random net, B1 not met); VALENCE-2 FAIL (skeptic); metaphor loop 40 designs, none novel enough. Retrofits (write layer, `_scratch_wl/`) parked.
-  - Yardstick DONE (1c87d764d). Width test: most of the n8192 gain was the LEARNING RATE (n1024 lr0.001 = 4.770 in 785 s vs n8192 4.710; sparse k-WTA arms worse, n65536 stopped at 32M = 5.600). Math loop STOPPED after round 3 (27/27 rejected).
+  - Yardstick DONE (1c87d764d). Width test: most of the n8192 gain was the LEARNING RATE (n1024 lr0.001 = 4.770 in 785 s vs n8192 4.710; sparse k-WTA arms worse, n65536 stopped at 32M = 5.600; report + skeptic DONE 88f3ccf28: gap 0.06 and shrinking, lr picks unfair across arms, sparse loss = this optimiser/lr only; missing: n2048/4096 at lr0.001). Math loop STOPPED after round 3 (27/27 rejected).
   - RUNNING (owner 12-22: novelty judged by BEHAVIOUR, memory feedback_novelty_by_behaviour): GROWTH SEARCH wf_46e1fa76-786 (harness + streaming-transformer baseline + TinyStories shift test, then 10 generations x 6 candidates at 16M on the GPU; `_scratch_gs/LEADERBOARD.md`; doc `2026-12-23-growth-architecture-search.md`).
-    Hybrid redirect wf_769b6d9d-51a (CPU lane, `_scratch_arch/hybrid/`), width report wf_c6ae0bc3-a7c (doc `2026-12-22-reservoir-width-scaling.md`), mini-PC lane pool40/41/42 (`_scratch_arch/math/pool/`, STOP file).
+    Hybrid redirect wf_769b6d9d-51a (CPU lane, `_scratch_arch/hybrid/`), mini-PC lane pool40/41/42 (`_scratch_arch/math/pool/`, STOP file).
   - OOM GUARD (12-22 21:00 global OOM killed the session): memcap jobs share jobs.slice (30G total); agents' CPU sims ONLY via tools/cpusim.sh (5 slots, 14G total).
 - **PARKED:** blurting (23 levers; `2026-12-16-blurting-stocktake.md`).
   - Owner question barred: may sleep replay the brain's own Q/A turns (q_own)? CRM self-report: pre-read STOP 12-16; next method M-B.
