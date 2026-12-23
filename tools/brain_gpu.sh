@@ -25,7 +25,8 @@ case "$what" in
   night) module=brain.night ;;
   weekly) module=brain.eval.weekly ;;
   life_weekly) module=brain.eval.life_weekly ;;
-  *) echo "usage: brain_gpu.sh night --home DIR [--model M] [--dry-run] | weekly [--model M] [--dry-run] | life_weekly --seed N [--model M] [--dry-run]" >&2; exit 2 ;;
+  life_long) module=brain.eval.life_long ;;
+  *) echo "usage: brain_gpu.sh night --home DIR [--model M] [--dry-run] | weekly [--model M] [--dry-run] | life_weekly --seed N [--model M] [--dry-run] | life_long --life J --seed N --out P [--model M] [--dry-run]" >&2; exit 2 ;;
 esac
 dry=0; args=()
 for x in "$@"; do
