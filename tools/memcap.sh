@@ -61,6 +61,11 @@ NAME_ARGS=()
 # systemd >= 254 expands $VAR in the command line itself (an unset $A became "" and broke `--arm $A`, 2026-11-28 on
 # the workstation; the pools' systemd 249 does not). Pass the command through verbatim wherever the flag exists.
 systemd-run --help 2>/dev/null | grep -q -- '--expand-environment' && NAME_ARGS+=(--expand-environment=no)
+# ALL jobs share one parent slice with a TOTAL cap (2026-12-22: six agents each ran several 2.5 GB CPU sims at once;
+# every job was under its own cap but the SUM tripped a global OOM that killed the Claude session). Slices live in
+# ~/.config/systemd/user/: jobs.slice MemoryMax=30G, jobs-cpusim.slice 14G (tools/cpusim.sh). MEMCAP_SLICE overrides.
+SLICE="${MEMCAP_SLICE:-jobs.slice}"
+systemctl --user cat "$SLICE" >/dev/null 2>&1 && NAME_ARGS+=(--slice="$SLICE") || echo "[memcap] warning: slice $SLICE not defined; per-job cap only" >&2
 exec systemd-run --user --scope --quiet "${NAME_ARGS[@]}" \
   -p MemoryMax="${MAX_GB}G" -p MemoryHigh="${HIGH}" -p MemorySwapMax="${SWAP_GB}G" \
   -- "$@"
