@@ -38,7 +38,9 @@ for n,h,pt in data:
     out.append(f"| {n} | {v[0]:.3f} | {v[1]:.3f} | {v[2]:.3f} | {v[3]:.3f} | {last:.3f} ({lk/1e6:.1f}M) | {sl:+.3f} | {d:+.3f} | {flag} |{fl(pt)}")
 
 out+=["","## Summary (all runs incl. ctrl/ and AWS; s/Mtok = train secs per Mtok; NOT comparable across hosts, A10G ~1.4x slower than the 3090)","",
-"| run | 16M | 32M | 64M | 81.8M | slope16-64 | s/Mtok | host | vs tfm_small s42 @81.8M |","|---|---|---|---|---|---|---|---|---|"]
+"| run | 16M | 32M | 64M | 81.8M | slope16-64 | s/Mtok | host | vs tfm_small s42 @81.8M | vs tfm_replay_s42 @81.8M |","|---|---|---|---|---|---|---|---|---|---|"]
+_rp='ctrl/tfm_replay_s42.json'
+rref=load(_rp)[0] if os.path.exists(_rp) else None
 for n,p in R:
     try: h,d=load(p)
     except Exception: continue
@@ -48,9 +50,10 @@ for n,p in R:
     spm=d.get('secs_per_Mtok'); spm=f"{spm:.1f}" if spm else 'n/a'
     part=max(h)<80e6
     dd=float('nan') if part else (v[3]-near(ref,81.8)[0] if ref else float('nan'))
+    dr=float('nan') if (part or not rref) else (v[3]-near(rref,81.8)[0])
     if part: v[3]=float('nan')
     if part: v[2]=near(h,64)[0] if max(h)>=60e6 else float('nan'); sp_=(v[2]-v[0])/2
-    out.append(f"| {n} | {v[0]:.3f} | {v[1]:.3f} | {v[2]:.3f} | {v[3]:.3f} | {sp_:+.3f} | {spm} | {host} | {dd:+.3f} |")
+    out.append(f"| {n} | {v[0]:.3f} | {v[1]:.3f} | {v[2]:.3f} | {v[3]:.3f} | {sp_:+.3f} | {spm} | {host} | {dd:+.3f} | {dr:+.3f} |")
 open('FULLSTREAM.md','w').write('\n'.join(out)+'\n'); print('\n'.join(out))
 open('FULLSTREAM.md','a').write("""
 Notes (12-23 AWS batch, g5.2xlarge, seeds 42/43; tfm_small baseline exists for seed 42 only, so s43 rows are vs the s42 baseline).
