@@ -84,3 +84,8 @@ g5c6 | WILD: surprise-written episodic slots (512k ring, learned metric, tied-em
 - Matched replay + matched cooldown: g4c4 vs tfm_replay ~0.01 at equal FLOPs; ~0.06 WORSE at equal wall-clock. The hybrid's novel parts
   (counts + e-prop specialist + gate) earn ~nothing once replay and cooldown are matched. Do not propose more count/e-prop mixtures as
   "wins" on held-out NLL; the remaining open targets are the owner's growth behaviours and the anytime-cooldown gap.
+
+## 18:30 12-23 ABLATION (partial, s42) + ANYTIME SCREENS
+- g4c4 minus e-prop 4.114 vs g4c4 4.105 at 81.8M: our network adds ~0.01. g4c4 medium (tlr1e-3) 4.083 vs tfm_medium(3e-4) 4.242 (const lr).
+- Anytime 16M screens: r1_math1 (CF 1.14/1.17/1.15) and r1_bio2 (CF 1.09/1.11/1.11) PASS the gate (CF>=0.6 at 4/8/16M, plasticity kept, beat EMA);
+  EMA and schedule-free capture CF but wreck topic-shift plasticity (ts0.5 +1.5). Seed 42 screen only; judge/confirm/skeptic pending.
