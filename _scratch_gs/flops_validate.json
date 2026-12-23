@@ -1,0 +1,21 @@
+{
+ "rows": 8,
+ "tfm_small": {
+  "counter": 179784646656,
+  "analytic": 186227097600,
+  "ratio_analytic_over_counter": 1.0358342665173572,
+  "ops": {
+   "aten.addmm": 51539607552,
+   "aten.mm": 128245039104
+  }
+ },
+ "g4c4": {
+  "counter": 410974797824,
+  "analytic": 423859585024,
+  "ratio_analytic_over_counter": 1.0313517696662216,
+  "ops": {
+   "aten.addmm": 103079215104,
+   "aten.mm": 307895582720
+  }
+ }
+}
