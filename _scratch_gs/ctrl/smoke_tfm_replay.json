@@ -1,0 +1,147 @@
+{
+ "arm": "plugin",
+ "n": 1024,
+ "lr": null,
+ "wd": null,
+ "seed": 42,
+ "K": 4,
+ "nan": false,
+ "checkpoints": [
+  {
+   "tokens": 98304,
+   "window": 24,
+   "tokens_exact": 98304,
+   "heldout": 9.399402919183192,
+   "control": 9.401046589504741,
+   "first1M": 9.401292734529589,
+   "probes": {
+    "pre": {
+     "A": {
+      "city": 9.638939895629882,
+      "job": 9.646530895233154
+     },
+     "B": {
+      "city": 9.657258682250976,
+      "job": 9.657984924316406
+     },
+     "C": {
+      "city": 9.668740177154541,
+      "job": 9.72341775894165
+     }
+    },
+    "inj": {
+     "A": {
+      "city": 9.584130897521973,
+      "job": 9.592185153961182
+     },
+     "B": {
+      "city": 9.601544761657715,
+      "job": 9.604796295166016
+     },
+     "C": {
+      "city": 9.616866855621337,
+      "job": 9.67960418701172
+     }
+    },
+    "later": {
+     "A": {
+      "city": 10.353401927947997,
+      "job": 9.259796686172486
+     },
+     "B": {
+      "city": 10.225078144073485,
+      "job": 9.343550949096679
+     },
+     "C": {
+      "city": 10.277862663269042,
+      "job": 9.530222034454345
+     }
+    }
+   },
+   "eval_secs": 252.50246572494507,
+   "secs": 268.74958395957947,
+   "steps": 24,
+   "lr_now": 0.00025,
+   "tfm_steps": 24,
+   "replay_steps": 24,
+   "buf_windows": 24
+  }
+ ],
+ "preq": [
+  {
+   "tokens": 98304,
+   "nll": 9.590129295984903
+  }
+ ],
+ "secs": 268.74990034103394,
+ "init_secs": 0.6682336330413818,
+ "eval_secs": 252.50246572494507,
+ "train_secs": 16.247434616088867,
+ "windows": 24,
+ "tokens_streamed": 98304,
+ "train_ms_per_Mtok": 165277.45174244046,
+ "plugin": "/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gs/ctrl/tfm_replay.py",
+ "plugin_kw": {
+  "tsize": "tiny"
+ },
+ "name": "ctrl_tfm_tiny_replay1",
+ "plugin_info": {
+  "size": "tiny",
+  "lr": 0.001,
+  "wd": 0.1,
+  "warmup": 100,
+  "clip": 1.0,
+  "sched": "const",
+  "prefix": 64,
+  "d": 32,
+  "L": 2,
+  "H": 2,
+  "n_params": 557568,
+  "context": 128,
+  "rep": 1.0,
+  "cap": 4608
+ },
+ "secs_per_Mtok": 165.27745174244046,
+ "meta": {
+  "data": "_scratch_gy/data.npz",
+  "data_sha": "a33422c859534eb5",
+  "host": "node-dl5d243",
+  "ckpts": [
+   [
+    98304,
+    24
+   ]
+  ],
+  "cap_windows": 24,
+  "stream_tokens_total": 82820544,
+  "heldout_tokens": 376704,
+  "control_tokens": 1000000,
+  "first1M_tokens": 999488,
+  "names_unseen": true,
+  "n_cities": 20,
+  "n_jobs": 19,
+  "streams": 64,
+  "window": 64,
+  "cmd": "net",
+  "out": "/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gs/ctrl/smoke_tfm_replay.json",
+  "arm": "plugin",
+  "n": 1024,
+  "lr": null,
+  "wd": null,
+  "seed": 42,
+  "K": 4,
+  "tf32": 1,
+  "fork": 1,
+  "k": 1024,
+  "f": 128,
+  "block": 64,
+  "store": "fp32",
+  "max_tokens": 100000,
+  "device": "cpu",
+  "plugin": "/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gs/ctrl/tfm_replay.py",
+  "plugin_kw": "{\"tsize\":\"tiny\"}",
+  "kw": {
+   "tsize": "tiny"
+  }
+ }
+}
