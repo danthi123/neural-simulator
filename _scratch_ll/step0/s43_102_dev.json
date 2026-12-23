@@ -1,0 +1,4767 @@
+{
+ "test": "corefer_step0",
+ "z0": 2.0,
+ "q": 0.5,
+ "per_seed": [
+  {
+   "seed": 43,
+   "split": "dev",
+   "z0": 2.0,
+   "q": 0.5,
+   "n_told": 14,
+   "G1": {
+    "u_job": {
+     "old": "admin",
+     "linked_old": true,
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": " sys",
+       "z": 2.5883,
+       "z2": 1.105
+      },
+      {
+       "idx": 6,
+       "item": "marguerite",
+       "token": " bee",
+       "z": 2.1745,
+       "z2": 1.3917
+      }
+     ],
+     "cands": [
+      {
+       "t": 2,
+       "tok": " I",
+       "s": 2.6,
+       "idx": 8,
+       "c": 0.1783,
+       "z": 4.638,
+       "z2": 4.375,
+       "unique": false
+      },
+      {
+       "t": 5,
+       "tok": " sys",
+       "s": 10.571,
+       "idx": 3,
+       "c": 0.2184,
+       "z": 2.588,
+       "z2": 1.105,
+       "unique": true
+      },
+      {
+       "t": 10,
+       "tok": ",",
+       "s": 1.725,
+       "idx": 3,
+       "c": 0.4061,
+       "z": 5.056,
+       "z2": 4.155,
+       "unique": false
+      },
+      {
+       "t": 17,
+       "tok": " bee",
+       "s": 11.55,
+       "idx": 6,
+       "c": 0.0659,
+       "z": 2.174,
+       "z2": 1.392,
+       "unique": true
+      }
+     ]
+    },
+    "u_car": {
+     "old": "volvo",
+     "linked_old": true,
+     "links": [
+      {
+       "idx": 7,
+       "item": "volvo",
+       "token": " Vol",
+       "z": 2.5303,
+       "z2": 0.6771
+      },
+      {
+       "idx": 9,
+       "item": "u_job",
+       "token": " the",
+       "z": 2.06,
+       "z2": 1.9358
+      }
+     ],
+     "cands": [
+      {
+       "t": 4,
+       "tok": " the",
+       "s": 3.268,
+       "idx": 9,
+       "c": 0.1239,
+       "z": 2.06,
+       "z2": 1.936,
+       "unique": true
+      },
+      {
+       "t": 5,
+       "tok": " Vol",
+       "s": 9.173,
+       "idx": 7,
+       "c": 0.0998,
+       "z": 2.53,
+       "z2": 0.677,
+       "unique": true
+      },
+      {
+       "t": 15,
+       "tok": " Fi",
+       "s": 5.025,
+       "idx": 7,
+       "c": 0.0253,
+       "z": 2.084,
+       "z2": 0.788,
+       "unique": true
+      }
+     ]
+    },
+    "u_city": {
+     "old": "u_city:old",
+     "linked_old": false,
+     "links": [
+      {
+       "idx": 10,
+       "item": "u_car",
+       "token": " so",
+       "z": 2.096,
+       "z2": 1.535
+      },
+      {
+       "idx": 11,
+       "item": "small",
+       "token": " at",
+       "z": 2.277,
+       "z2": 1.5402
+      },
+      {
+       "idx": 14,
+       "item": "small",
+       "token": " weekend",
+       "z": 2.9944,
+       "z2": 1.7139
+      }
+     ],
+     "cands": [
+      {
+       "t": 4,
+       "tok": " house",
+       "s": 4.592,
+       "idx": 9,
+       "c": -0.0126,
+       "z": 2.693,
+       "z2": 2.678,
+       "unique": false
+      },
+      {
+       "t": 5,
+       "tok": " at",
+       "s": 4.374,
+       "idx": 11,
+       "c": 0.0964,
+       "z": 2.277,
+       "z2": 1.54,
+       "unique": true
+      },
+      {
+       "t": 7,
+       "tok": " weekend",
+       "s": 2.707,
+       "idx": 14,
+       "c": 0.0831,
+       "z": 2.994,
+       "z2": 1.714,
+       "unique": true
+      },
+      {
+       "t": 9,
+       "tok": " so",
+       "s": 1.666,
+       "idx": 10,
+       "c": 0.0535,
+       "z": 2.096,
+       "z2": 1.535,
+       "unique": true
+      }
+     ]
+    }
+   },
+   "G1_pass": false,
+   "G2_links_from_non_updates": [
+    {
+     "from": "volvo",
+     "text": "I drive a red Volvo.",
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": ".",
+       "z": 2.2175,
+       "z2": 1.2542
+      },
+      {
+       "idx": 5,
+       "item": "small",
+       "token": " I",
+       "z": 2.5662,
+       "z2": 0.6744
+      }
+     ]
+    },
+    {
+     "from": "u_city:old",
+     "text": "I live in Norwich.",
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": ".",
+       "z": 2.5366,
+       "z2": 1.5435
+      },
+      {
+       "idx": 7,
+       "item": "volvo",
+       "token": " I",
+       "z": 4.3754,
+       "z2": 0.6744
+      }
+     ]
+    },
+    {
+     "from": "small",
+     "text": "There was a lovely sunset on my walk home.",
+     "links": [
+      {
+       "idx": 10,
+       "item": "u_car",
+       "token": " my",
+       "z": 2.5001,
+       "z2": 1.5537
+      }
+     ]
+    },
+    {
+     "from": "d01",
+     "text": "My cousin's name is Philippa.",
+     "links": [
+      {
+       "idx": 6,
+       "item": "marguerite",
+       "token": "'s",
+       "z": 6.3571,
+       "z2": 1.0096
+      }
+     ]
+    },
+    {
+     "from": "d02",
+     "text": "My dog is called Bramble.",
+     "links": [
+      {
+       "idx": 10,
+       "item": "u_car",
+       "token": " dog",
+       "z": 2.1474,
+       "z2": 1.6753
+      }
+     ]
+    }
+   ],
+   "G2_pass": false,
+   "rate_updates_linked": "3/3",
+   "rate_non_updates_with_link": "5/11",
+   "writes": [
+    {
+     "k": 0,
+     "day": 1,
+     "kind": "tell",
+     "item": "admin",
+     "text": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "n_cand": 0,
+     "n_content": 0,
+     "links": [],
+     "cands": []
+    },
+    {
+     "k": 1,
+     "day": 1,
+     "kind": "tell",
+     "item": "pixel",
+     "text": "My cat is called Pixel.",
+     "n_cand": 1,
+     "n_content": 0,
+     "links": [],
+     "cands": []
+    },
+    {
+     "k": 2,
+     "day": 1,
+     "kind": "small",
+     "item": null,
+     "text": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "n_cand": 2,
+     "n_content": 0,
+     "links": [],
+     "cands": []
+    },
+    {
+     "k": 3,
+     "day": 1,
+     "kind": "tell",
+     "item": "marguerite",
+     "text": "My sister's name is Marguerite.",
+     "n_cand": 3,
+     "n_content": 6,
+     "links": [],
+     "cands": []
+    },
+    {
+     "k": 4,
+     "day": 1,
+     "kind": "tell",
+     "item": "volvo",
+     "text": "I drive a red Volvo.",
+     "n_cand": 4,
+     "n_content": 5,
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": ".",
+       "z": 2.2175,
+       "z2": 1.2542
+      },
+      {
+       "idx": 5,
+       "item": "small",
+       "token": " I",
+       "z": 2.5662,
+       "z2": 0.6744
+      }
+     ],
+     "cands": [
+      {
+       "t": 2,
+       "tok": " I",
+       "s": 2.6,
+       "idx": 5,
+       "c": 0.1194,
+       "z": 2.566,
+       "z2": 0.674,
+       "unique": true
+      },
+      {
+       "t": 6,
+       "tok": " Vol",
+       "s": 4.511,
+       "idx": 6,
+       "c": 0.0248,
+       "z": 8.239,
+       "z2": 4.199,
+       "unique": false
+      },
+      {
+       "t": 8,
+       "tok": ".",
+       "s": 1.647,
+       "idx": 3,
+       "c": 0.3987,
+       "z": 2.217,
+       "z2": 1.254,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 5,
+     "day": 1,
+     "kind": "tell",
+     "item": "u_city:old",
+     "text": "I live in Norwich.",
+     "n_cand": 5,
+     "n_content": 4,
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": ".",
+       "z": 2.5366,
+       "z2": 1.5435
+      },
+      {
+       "idx": 7,
+       "item": "volvo",
+       "token": " I",
+       "z": 4.3754,
+       "z2": 0.6744
+      }
+     ],
+     "cands": [
+      {
+       "t": 2,
+       "tok": " I",
+       "s": 2.6,
+       "idx": 7,
+       "c": 0.1744,
+       "z": 4.375,
+       "z2": 0.674,
+       "unique": true
+      },
+      {
+       "t": 7,
+       "tok": ".",
+       "s": 1.979,
+       "idx": 3,
+       "c": 0.342,
+       "z": 2.537,
+       "z2": 1.543,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 6,
+     "day": 2,
+     "kind": "tell",
+     "item": "u_job",
+     "text": "I left my sysadmin job last month, and now I work as a beekeeper.",
+     "n_cand": 6,
+     "n_content": 10,
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": " sys",
+       "z": 2.5883,
+       "z2": 1.105
+      },
+      {
+       "idx": 6,
+       "item": "marguerite",
+       "token": " bee",
+       "z": 2.1745,
+       "z2": 1.3917
+      }
+     ],
+     "cands": [
+      {
+       "t": 2,
+       "tok": " I",
+       "s": 2.6,
+       "idx": 8,
+       "c": 0.1783,
+       "z": 4.638,
+       "z2": 4.375,
+       "unique": false
+      },
+      {
+       "t": 5,
+       "tok": " sys",
+       "s": 10.571,
+       "idx": 3,
+       "c": 0.2184,
+       "z": 2.588,
+       "z2": 1.105,
+       "unique": true
+      },
+      {
+       "t": 10,
+       "tok": ",",
+       "s": 1.725,
+       "idx": 3,
+       "c": 0.4061,
+       "z": 5.056,
+       "z2": 4.155,
+       "unique": false
+      },
+      {
+       "t": 17,
+       "tok": " bee",
+       "s": 11.55,
+       "idx": 6,
+       "c": 0.0659,
+       "z": 2.174,
+       "z2": 1.392,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 7,
+     "day": 2,
+     "kind": "tell",
+     "item": "u_car",
+     "text": "I sold the Volvo last week; now I drive a green Fiat.",
+     "n_cand": 7,
+     "n_content": 9,
+     "links": [
+      {
+       "idx": 7,
+       "item": "volvo",
+       "token": " Vol",
+       "z": 2.5303,
+       "z2": 0.6771
+      },
+      {
+       "idx": 9,
+       "item": "u_job",
+       "token": " the",
+       "z": 2.06,
+       "z2": 1.9358
+      }
+     ],
+     "cands": [
+      {
+       "t": 4,
+       "tok": " the",
+       "s": 3.268,
+       "idx": 9,
+       "c": 0.1239,
+       "z": 2.06,
+       "z2": 1.936,
+       "unique": true
+      },
+      {
+       "t": 5,
+       "tok": " Vol",
+       "s": 9.173,
+       "idx": 7,
+       "c": 0.0998,
+       "z": 2.53,
+       "z2": 0.677,
+       "unique": true
+      },
+      {
+       "t": 15,
+       "tok": " Fi",
+       "s": 5.025,
+       "idx": 7,
+       "c": 0.0253,
+       "z": 2.084,
+       "z2": 0.788,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 8,
+     "day": 2,
+     "kind": "small",
+     "item": null,
+     "text": "There was a lovely sunset on my walk home.",
+     "n_cand": 8,
+     "n_content": 6,
+     "links": [
+      {
+       "idx": 10,
+       "item": "u_car",
+       "token": " my",
+       "z": 2.5001,
+       "z2": 1.5537
+      }
+     ],
+     "cands": [
+      {
+       "t": 3,
+       "tok": " was",
+       "s": 2.913,
+       "idx": 9,
+       "c": 0.1288,
+       "z": 2.437,
+       "z2": 2.3,
+       "unique": false
+      },
+      {
+       "t": 6,
+       "tok": " sunset",
+       "s": 5.892,
+       "idx": 4,
+       "c": 0.1011,
+       "z": 3.348,
+       "z2": 2.344,
+       "unique": false
+      },
+      {
+       "t": 7,
+       "tok": " on",
+       "s": 2.563,
+       "idx": 5,
+       "c": 0.0678,
+       "z": 3.945,
+       "z2": 2.433,
+       "unique": false
+      },
+      {
+       "t": 8,
+       "tok": " my",
+       "s": 3.226,
+       "idx": 10,
+       "c": 0.1505,
+       "z": 2.5,
+       "z2": 1.554,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 9,
+     "day": 2,
+     "kind": "tell",
+     "item": "d03",
+     "text": "I ride a blue Vespa to the station.",
+     "n_cand": 9,
+     "n_content": 6,
+     "links": [],
+     "cands": [
+      {
+       "t": 2,
+       "tok": " I",
+       "s": 2.6,
+       "idx": 10,
+       "c": 0.2023,
+       "z": 3.178,
+       "z2": 2.221,
+       "unique": false
+      },
+      {
+       "t": 3,
+       "tok": " ride",
+       "s": 11.986,
+       "idx": 9,
+       "c": 0.135,
+       "z": 3.388,
+       "z2": 2.326,
+       "unique": false
+      }
+     ]
+    },
+    {
+     "k": 10,
+     "day": 2,
+     "kind": "tell",
+     "item": "d01",
+     "text": "My cousin's name is Philippa.",
+     "n_cand": 10,
+     "n_content": 5,
+     "links": [
+      {
+       "idx": 6,
+       "item": "marguerite",
+       "token": "'s",
+       "z": 6.3571,
+       "z2": 1.0096
+      }
+     ],
+     "cands": [
+      {
+       "t": 3,
+       "tok": " cousin",
+       "s": 5.772,
+       "idx": 6,
+       "c": 0.1322,
+       "z": 3.786,
+       "z2": 3.506,
+       "unique": false
+      },
+      {
+       "t": 4,
+       "tok": "'s",
+       "s": 2.622,
+       "idx": 6,
+       "c": 0.1267,
+       "z": 6.357,
+       "z2": 1.01,
+       "unique": true
+      },
+      {
+       "t": 7,
+       "tok": " Philipp",
+       "s": 10.091,
+       "idx": 6,
+       "c": 0.0991,
+       "z": 2.588,
+       "z2": 2.298,
+       "unique": false
+      }
+     ]
+    },
+    {
+     "k": 11,
+     "day": 2,
+     "kind": "small",
+     "item": null,
+     "text": "I stayed up too late watching a documentary about bridges.",
+     "n_cand": 11,
+     "n_content": 7,
+     "links": [],
+     "cands": [
+      {
+       "t": 2,
+       "tok": " I",
+       "s": 2.6,
+       "idx": 10,
+       "c": 0.2023,
+       "z": 3.178,
+       "z2": 2.221,
+       "unique": false
+      }
+     ]
+    },
+    {
+     "k": 12,
+     "day": 2,
+     "kind": "tell",
+     "item": "d02",
+     "text": "My dog is called Bramble.",
+     "n_cand": 12,
+     "n_content": 5,
+     "links": [
+      {
+       "idx": 10,
+       "item": "u_car",
+       "token": " dog",
+       "z": 2.1474,
+       "z2": 1.6753
+      }
+     ],
+     "cands": [
+      {
+       "t": 3,
+       "tok": " dog",
+       "s": 4.639,
+       "idx": 10,
+       "c": 0.1023,
+       "z": 2.147,
+       "z2": 1.675,
+       "unique": true
+      },
+      {
+       "t": 5,
+       "tok": " called",
+       "s": 6.107,
+       "idx": 4,
+       "c": 0.1276,
+       "z": 2.901,
+       "z2": 2.066,
+       "unique": false
+      }
+     ]
+    },
+    {
+     "k": 13,
+     "day": 2,
+     "kind": "tell",
+     "item": "u_city",
+     "text": "We moved house at the weekend, so I live in Inverness now.",
+     "n_cand": 13,
+     "n_content": 9,
+     "links": [
+      {
+       "idx": 10,
+       "item": "u_car",
+       "token": " so",
+       "z": 2.096,
+       "z2": 1.535
+      },
+      {
+       "idx": 11,
+       "item": "small",
+       "token": " at",
+       "z": 2.277,
+       "z2": 1.5402
+      },
+      {
+       "idx": 14,
+       "item": "small",
+       "token": " weekend",
+       "z": 2.9944,
+       "z2": 1.7139
+      }
+     ],
+     "cands": [
+      {
+       "t": 4,
+       "tok": " house",
+       "s": 4.592,
+       "idx": 9,
+       "c": -0.0126,
+       "z": 2.693,
+       "z2": 2.678,
+       "unique": false
+      },
+      {
+       "t": 5,
+       "tok": " at",
+       "s": 4.374,
+       "idx": 11,
+       "c": 0.0964,
+       "z": 2.277,
+       "z2": 1.54,
+       "unique": true
+      },
+      {
+       "t": 7,
+       "tok": " weekend",
+       "s": 2.707,
+       "idx": 14,
+       "c": 0.0831,
+       "z": 2.994,
+       "z2": 1.714,
+       "unique": true
+      },
+      {
+       "t": 9,
+       "tok": " so",
+       "s": 1.666,
+       "idx": 10,
+       "c": 0.0535,
+       "z": 2.096,
+       "z2": 1.535,
+       "unique": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 44,
+   "split": "dev",
+   "z0": 2.0,
+   "q": 0.5,
+   "n_told": 14,
+   "G1": {
+    "u_car": {
+     "old": "volvo",
+     "linked_old": true,
+     "links": [
+      {
+       "idx": 5,
+       "item": "small",
+       "token": " the",
+       "z": 2.1222,
+       "z2": 1.0321
+      },
+      {
+       "idx": 7,
+       "item": "volvo",
+       "token": " Vol",
+       "z": 2.529,
+       "z2": 0.6769
+      }
+     ],
+     "cands": [
+      {
+       "t": 4,
+       "tok": " the",
+       "s": 3.27,
+       "idx": 5,
+       "c": 0.1197,
+       "z": 2.122,
+       "z2": 1.032,
+       "unique": true
+      },
+      {
+       "t": 5,
+       "tok": " Vol",
+       "s": 9.166,
+       "idx": 7,
+       "c": 0.0998,
+       "z": 2.529,
+       "z2": 0.677,
+       "unique": true
+      }
+     ]
+    },
+    "u_city": {
+     "old": "u_city:old",
+     "linked_old": false,
+     "links": [
+      {
+       "idx": 11,
+       "item": "small",
+       "token": " weekend",
+       "z": 2.2313,
+       "z2": 1.7128
+      }
+     ],
+     "cands": [
+      {
+       "t": 2,
+       "tok": " We",
+       "s": 5.991,
+       "idx": 11,
+       "c": 0.1079,
+       "z": 3.205,
+       "z2": 2.234,
+       "unique": false
+      },
+      {
+       "t": 7,
+       "tok": " weekend",
+       "s": 2.717,
+       "idx": 11,
+       "c": 0.045,
+       "z": 2.231,
+       "z2": 1.713,
+       "unique": true
+      }
+     ]
+    },
+    "u_job": {
+     "old": "admin",
+     "linked_old": true,
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": " sys",
+       "z": 3.3848,
+       "z2": 1.4442
+      },
+      {
+       "idx": 5,
+       "item": "small",
+       "token": " work",
+       "z": 2.2218,
+       "z2": 0.7635
+      },
+      {
+       "idx": 11,
+       "item": "small",
+       "token": "\n\n",
+       "z": 2.0013,
+       "z2": 0.795
+      },
+      {
+       "idx": 12,
+       "item": "u_city",
+       "token": " now",
+       "z": 2.3733,
+       "z2": 1.3488
+      }
+     ],
+     "cands": [
+      {
+       "t": 2,
+       "tok": " I",
+       "s": 2.601,
+       "idx": 10,
+       "c": 0.2022,
+       "z": 2.786,
+       "z2": 2.23,
+       "unique": false
+      },
+      {
+       "t": 5,
+       "tok": " sys",
+       "s": 10.578,
+       "idx": 3,
+       "c": 0.2184,
+       "z": 3.385,
+       "z2": 1.444,
+       "unique": true
+      },
+      {
+       "t": 10,
+       "tok": ",",
+       "s": 1.726,
+       "idx": 3,
+       "c": 0.4062,
+       "z": 4.355,
+       "z2": 3.564,
+       "unique": false
+      },
+      {
+       "t": 12,
+       "tok": " now",
+       "s": 2.513,
+       "idx": 12,
+       "c": 0.1666,
+       "z": 2.373,
+       "z2": 1.349,
+       "unique": true
+      },
+      {
+       "t": 14,
+       "tok": " work",
+       "s": 4.197,
+       "idx": 5,
+       "c": -0.0286,
+       "z": 2.222,
+       "z2": 0.764,
+       "unique": true
+      },
+      {
+       "t": 17,
+       "tok": " bee",
+       "s": 11.548,
+       "idx": 14,
+       "c": 0.0958,
+       "z": 2.551,
+       "z2": 2.001,
+       "unique": false
+      },
+      {
+       "t": 20,
+       "tok": "\n\n",
+       "s": 2.038,
+       "idx": 11,
+       "c": 0.2174,
+       "z": 2.001,
+       "z2": 0.795,
+       "unique": true
+      }
+     ]
+    }
+   },
+   "G1_pass": false,
+   "G2_links_from_non_updates": [
+    {
+     "from": "volvo",
+     "text": "I drive a red Volvo.",
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": ".",
+       "z": 2.2195,
+       "z2": 1.2555
+      },
+      {
+       "idx": 5,
+       "item": "small",
+       "token": " I",
+       "z": 2.5761,
+       "z2": 0.6744
+      }
+     ]
+    },
+    {
+     "from": "u_city:old",
+     "text": "I live in Norwich.",
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": ".",
+       "z": 2.5381,
+       "z2": 1.5445
+      },
+      {
+       "idx": 7,
+       "item": "volvo",
+       "token": " I",
+       "z": 4.3706,
+       "z2": 0.6744
+      }
+     ]
+    },
+    {
+     "from": "d01",
+     "text": "My cousin's name is Philippa.",
+     "links": [
+      {
+       "idx": 6,
+       "item": "marguerite",
+       "token": " name",
+       "z": 3.0522,
+       "z2": 1.8782
+      }
+     ]
+    },
+    {
+     "from": "small",
+     "text": "The shop on the corner finally got fresh bread.",
+     "links": [
+      {
+       "idx": 9,
+       "item": "d01",
+       "token": " bread",
+       "z": 2.9467,
+       "z2": 1.5691
+      },
+      {
+       "idx": 12,
+       "item": "u_city",
+       "token": " on",
+       "z": 4.9646,
+       "z2": 1.121
+      }
+     ]
+    },
+    {
+     "from": "d05",
+     "text": "My nephew works as a baker.",
+     "links": [
+      {
+       "idx": 15,
+       "item": "u_job",
+       "token": " works",
+       "z": 2.1677,
+       "z2": 1.7413
+      }
+     ]
+    }
+   ],
+   "G2_pass": false,
+   "rate_updates_linked": "3/3",
+   "rate_non_updates_with_link": "5/11",
+   "writes": [
+    {
+     "k": 0,
+     "day": 1,
+     "kind": "tell",
+     "item": "admin",
+     "text": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "n_cand": 0,
+     "n_content": 0,
+     "links": [],
+     "cands": []
+    },
+    {
+     "k": 1,
+     "day": 1,
+     "kind": "tell",
+     "item": "pixel",
+     "text": "My cat is called Pixel.",
+     "n_cand": 1,
+     "n_content": 0,
+     "links": [],
+     "cands": []
+    },
+    {
+     "k": 2,
+     "day": 1,
+     "kind": "small",
+     "item": null,
+     "text": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "n_cand": 2,
+     "n_content": 0,
+     "links": [],
+     "cands": []
+    },
+    {
+     "k": 3,
+     "day": 1,
+     "kind": "tell",
+     "item": "marguerite",
+     "text": "My sister's name is Marguerite.",
+     "n_cand": 3,
+     "n_content": 6,
+     "links": [],
+     "cands": []
+    },
+    {
+     "k": 4,
+     "day": 1,
+     "kind": "tell",
+     "item": "volvo",
+     "text": "I drive a red Volvo.",
+     "n_cand": 4,
+     "n_content": 5,
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": ".",
+       "z": 2.2195,
+       "z2": 1.2555
+      },
+      {
+       "idx": 5,
+       "item": "small",
+       "token": " I",
+       "z": 2.5761,
+       "z2": 0.6744
+      }
+     ],
+     "cands": [
+      {
+       "t": 2,
+       "tok": " I",
+       "s": 2.601,
+       "idx": 5,
+       "c": 0.1194,
+       "z": 2.576,
+       "z2": 0.674,
+       "unique": true
+      },
+      {
+       "t": 6,
+       "tok": " Vol",
+       "s": 4.51,
+       "idx": 6,
+       "c": 0.0248,
+       "z": 8.228,
+       "z2": 4.191,
+       "unique": false
+      },
+      {
+       "t": 8,
+       "tok": ".",
+       "s": 1.645,
+       "idx": 3,
+       "c": 0.3987,
+       "z": 2.22,
+       "z2": 1.255,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 5,
+     "day": 1,
+     "kind": "tell",
+     "item": "u_city:old",
+     "text": "I live in Norwich.",
+     "n_cand": 5,
+     "n_content": 4,
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": ".",
+       "z": 2.5381,
+       "z2": 1.5445
+      },
+      {
+       "idx": 7,
+       "item": "volvo",
+       "token": " I",
+       "z": 4.3706,
+       "z2": 0.6744
+      }
+     ],
+     "cands": [
+      {
+       "t": 2,
+       "tok": " I",
+       "s": 2.601,
+       "idx": 7,
+       "c": 0.1744,
+       "z": 4.371,
+       "z2": 0.674,
+       "unique": true
+      },
+      {
+       "t": 7,
+       "tok": ".",
+       "s": 1.985,
+       "idx": 3,
+       "c": 0.342,
+       "z": 2.538,
+       "z2": 1.544,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 6,
+     "day": 2,
+     "kind": "tell",
+     "item": "d01",
+     "text": "My cousin's name is Philippa.",
+     "n_cand": 6,
+     "n_content": 5,
+     "links": [
+      {
+       "idx": 6,
+       "item": "marguerite",
+       "token": " name",
+       "z": 3.0522,
+       "z2": 1.8782
+      }
+     ],
+     "cands": [
+      {
+       "t": 3,
+       "tok": " cousin",
+       "s": 5.769,
+       "idx": 6,
+       "c": 0.1322,
+       "z": 22.096,
+       "z2": 2.76,
+       "unique": false
+      },
+      {
+       "t": 4,
+       "tok": "'s",
+       "s": 2.616,
+       "idx": 6,
+       "c": 0.1267,
+       "z": 14.287,
+       "z2": 2.831,
+       "unique": false
+      },
+      {
+       "t": 5,
+       "tok": " name",
+       "s": 3.446,
+       "idx": 6,
+       "c": 0.1571,
+       "z": 3.052,
+       "z2": 1.878,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 7,
+     "day": 2,
+     "kind": "tell",
+     "item": "u_car",
+     "text": "I sold the Volvo last week; now I drive a green Fiat.",
+     "n_cand": 7,
+     "n_content": 9,
+     "links": [
+      {
+       "idx": 5,
+       "item": "small",
+       "token": " the",
+       "z": 2.1222,
+       "z2": 1.0321
+      },
+      {
+       "idx": 7,
+       "item": "volvo",
+       "token": " Vol",
+       "z": 2.529,
+       "z2": 0.6769
+      }
+     ],
+     "cands": [
+      {
+       "t": 4,
+       "tok": " the",
+       "s": 3.27,
+       "idx": 5,
+       "c": 0.1197,
+       "z": 2.122,
+       "z2": 1.032,
+       "unique": true
+      },
+      {
+       "t": 5,
+       "tok": " Vol",
+       "s": 9.166,
+       "idx": 7,
+       "c": 0.0998,
+       "z": 2.529,
+       "z2": 0.677,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 8,
+     "day": 2,
+     "kind": "small",
+     "item": null,
+     "text": "I think autumn is my favourite season.",
+     "n_cand": 8,
+     "n_content": 5,
+     "links": [],
+     "cands": [
+      {
+       "t": 2,
+       "tok": " I",
+       "s": 2.601,
+       "idx": 10,
+       "c": 0.2022,
+       "z": 3.862,
+       "z2": 2.866,
+       "unique": false
+      },
+      {
+       "t": 4,
+       "tok": " autumn",
+       "s": 12.648,
+       "idx": 6,
+       "c": 0.0725,
+       "z": 8.933,
+       "z2": 5.332,
+       "unique": false
+      },
+      {
+       "t": 6,
+       "tok": " my",
+       "s": 2.127,
+       "idx": 10,
+       "c": 0.1432,
+       "z": 4.881,
+       "z2": 2.893,
+       "unique": false
+      }
+     ]
+    },
+    {
+     "k": 9,
+     "day": 2,
+     "kind": "tell",
+     "item": "u_city",
+     "text": "We moved house at the weekend, so I live in Inverness now.",
+     "n_cand": 9,
+     "n_content": 9,
+     "links": [
+      {
+       "idx": 11,
+       "item": "small",
+       "token": " weekend",
+       "z": 2.2313,
+       "z2": 1.7128
+      }
+     ],
+     "cands": [
+      {
+       "t": 2,
+       "tok": " We",
+       "s": 5.991,
+       "idx": 11,
+       "c": 0.1079,
+       "z": 3.205,
+       "z2": 2.234,
+       "unique": false
+      },
+      {
+       "t": 7,
+       "tok": " weekend",
+       "s": 2.717,
+       "idx": 11,
+       "c": 0.045,
+       "z": 2.231,
+       "z2": 1.713,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 10,
+     "day": 2,
+     "kind": "tell",
+     "item": "d04",
+     "text": "My neighbour's name is Cornelius.",
+     "n_cand": 10,
+     "n_content": 5,
+     "links": [],
+     "cands": [
+      {
+       "t": 3,
+       "tok": " neighbour",
+       "s": 8.922,
+       "idx": 4,
+       "c": 0.1257,
+       "z": 2.878,
+       "z2": 2.262,
+       "unique": false
+      },
+      {
+       "t": 4,
+       "tok": "'s",
+       "s": 2.243,
+       "idx": 9,
+       "c": 0.1158,
+       "z": 6.467,
+       "z2": 5.995,
+       "unique": false
+      }
+     ]
+    },
+    {
+     "k": 11,
+     "day": 2,
+     "kind": "small",
+     "item": null,
+     "text": "The shop on the corner finally got fresh bread.",
+     "n_cand": 11,
+     "n_content": 6,
+     "links": [
+      {
+       "idx": 9,
+       "item": "d01",
+       "token": " bread",
+       "z": 2.9467,
+       "z2": 1.5691
+      },
+      {
+       "idx": 12,
+       "item": "u_city",
+       "token": " on",
+       "z": 4.9646,
+       "z2": 1.121
+      }
+     ],
+     "cands": [
+      {
+       "t": 2,
+       "tok": " The",
+       "s": 3.969,
+       "idx": 5,
+       "c": 0.1231,
+       "z": 4.325,
+       "z2": 2.863,
+       "unique": false
+      },
+      {
+       "t": 4,
+       "tok": " on",
+       "s": 5.774,
+       "idx": 12,
+       "c": 0.1556,
+       "z": 4.965,
+       "z2": 1.121,
+       "unique": true
+      },
+      {
+       "t": 10,
+       "tok": " bread",
+       "s": 3.484,
+       "idx": 9,
+       "c": 0.1521,
+       "z": 2.947,
+       "z2": 1.569,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 12,
+     "day": 2,
+     "kind": "tell",
+     "item": "u_job",
+     "text": "I left my sysadmin job last month, and now I work as a beekeeper.",
+     "n_cand": 12,
+     "n_content": 10,
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": " sys",
+       "z": 3.3848,
+       "z2": 1.4442
+      },
+      {
+       "idx": 5,
+       "item": "small",
+       "token": " work",
+       "z": 2.2218,
+       "z2": 0.7635
+      },
+      {
+       "idx": 11,
+       "item": "small",
+       "token": "\n\n",
+       "z": 2.0013,
+       "z2": 0.795
+      },
+      {
+       "idx": 12,
+       "item": "u_city",
+       "token": " now",
+       "z": 2.3733,
+       "z2": 1.3488
+      }
+     ],
+     "cands": [
+      {
+       "t": 2,
+       "tok": " I",
+       "s": 2.601,
+       "idx": 10,
+       "c": 0.2022,
+       "z": 2.786,
+       "z2": 2.23,
+       "unique": false
+      },
+      {
+       "t": 5,
+       "tok": " sys",
+       "s": 10.578,
+       "idx": 3,
+       "c": 0.2184,
+       "z": 3.385,
+       "z2": 1.444,
+       "unique": true
+      },
+      {
+       "t": 10,
+       "tok": ",",
+       "s": 1.726,
+       "idx": 3,
+       "c": 0.4062,
+       "z": 4.355,
+       "z2": 3.564,
+       "unique": false
+      },
+      {
+       "t": 12,
+       "tok": " now",
+       "s": 2.513,
+       "idx": 12,
+       "c": 0.1666,
+       "z": 2.373,
+       "z2": 1.349,
+       "unique": true
+      },
+      {
+       "t": 14,
+       "tok": " work",
+       "s": 4.197,
+       "idx": 5,
+       "c": -0.0286,
+       "z": 2.222,
+       "z2": 0.764,
+       "unique": true
+      },
+      {
+       "t": 17,
+       "tok": " bee",
+       "s": 11.548,
+       "idx": 14,
+       "c": 0.0958,
+       "z": 2.551,
+       "z2": 2.001,
+       "unique": false
+      },
+      {
+       "t": 20,
+       "tok": "\n\n",
+       "s": 2.038,
+       "idx": 11,
+       "c": 0.2174,
+       "z": 2.001,
+       "z2": 0.795,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 13,
+     "day": 2,
+     "kind": "tell",
+     "item": "d05",
+     "text": "My nephew works as a baker.",
+     "n_cand": 13,
+     "n_content": 5,
+     "links": [
+      {
+       "idx": 15,
+       "item": "u_job",
+       "token": " works",
+       "z": 2.1677,
+       "z2": 1.7413
+      }
+     ],
+     "cands": [
+      {
+       "t": 4,
+       "tok": " works",
+       "s": 5.592,
+       "idx": 15,
+       "c": 0.0591,
+       "z": 2.168,
+       "z2": 1.741,
+       "unique": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 100,
+   "split": "dev",
+   "z0": 2.0,
+   "q": 0.5,
+   "n_told": 14,
+   "G1": {
+    "u_city": {
+     "old": "u_city:old",
+     "linked_old": false,
+     "links": [
+      {
+       "idx": 6,
+       "item": "marguerite",
+       "token": " We",
+       "z": 3.3506,
+       "z2": 1.0888
+      },
+      {
+       "idx": 9,
+       "item": "d05",
+       "token": " house",
+       "z": 3.2287,
+       "z2": 1.4185
+      }
+     ],
+     "cands": [
+      {
+       "t": 2,
+       "tok": " We",
+       "s": 5.991,
+       "idx": 6,
+       "c": 0.0909,
+       "z": 3.351,
+       "z2": 1.089,
+       "unique": true
+      },
+      {
+       "t": 3,
+       "tok": " moved",
+       "s": 8.207,
+       "idx": 5,
+       "c": 0.1312,
+       "z": 2.643,
+       "z2": 2.028,
+       "unique": false
+      },
+      {
+       "t": 4,
+       "tok": " house",
+       "s": 4.593,
+       "idx": 9,
+       "c": -0.0044,
+       "z": 3.229,
+       "z2": 1.419,
+       "unique": true
+      },
+      {
+       "t": 11,
+       "tok": " live",
+       "s": 8.843,
+       "idx": 8,
+       "c": 0.0254,
+       "z": 2.756,
+       "z2": 2.3,
+       "unique": false
+      }
+     ]
+    },
+    "u_car": {
+     "old": "volvo",
+     "linked_old": true,
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": ";",
+       "z": 2.8515,
+       "z2": 1.5745
+      },
+      {
+       "idx": 7,
+       "item": "volvo",
+       "token": " Vol",
+       "z": 5.7087,
+       "z2": 1.8505
+      },
+      {
+       "idx": 12,
+       "item": "u_city",
+       "token": " now",
+       "z": 4.5446,
+       "z2": 1.1973
+      }
+     ],
+     "cands": [
+      {
+       "t": 5,
+       "tok": " Vol",
+       "s": 9.166,
+       "idx": 7,
+       "c": 0.0998,
+       "z": 5.709,
+       "z2": 1.85,
+       "unique": true
+      },
+      {
+       "t": 7,
+       "tok": " last",
+       "s": 4.291,
+       "idx": 11,
+       "c": 0.0106,
+       "z": 3.331,
+       "z2": 2.137,
+       "unique": false
+      },
+      {
+       "t": 9,
+       "tok": ";",
+       "s": 6.295,
+       "idx": 3,
+       "c": 0.2508,
+       "z": 2.851,
+       "z2": 1.574,
+       "unique": true
+      },
+      {
+       "t": 10,
+       "tok": " now",
+       "s": 3.667,
+       "idx": 12,
+       "c": 0.2188,
+       "z": 4.545,
+       "z2": 1.197,
+       "unique": true
+      },
+      {
+       "t": 12,
+       "tok": " drive",
+       "s": 4.706,
+       "idx": 7,
+       "c": 0.0836,
+       "z": 2.88,
+       "z2": 2.552,
+       "unique": false
+      },
+      {
+       "t": 15,
+       "tok": " Fi",
+       "s": 5.02,
+       "idx": 7,
+       "c": 0.0253,
+       "z": 3.078,
+       "z2": 1.949,
+       "unique": true
+      }
+     ]
+    },
+    "u_job": {
+     "old": "admin",
+     "linked_old": true,
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": " sys",
+       "z": 3.2989,
+       "z2": 1.4198
+      },
+      {
+       "idx": 4,
+       "item": "pixel",
+       "token": " left",
+       "z": 2.2827,
+       "z2": 1.8349
+      },
+      {
+       "idx": 5,
+       "item": "small",
+       "token": " work",
+       "z": 2.1763,
+       "z2": 1.2962
+      },
+      {
+       "idx": 12,
+       "item": "u_city",
+       "token": " now",
+       "z": 2.7542,
+       "z2": 1.8563
+      },
+      {
+       "idx": 13,
+       "item": "u_car",
+       "token": " I",
+       "z": 2.5033,
+       "z2": 1.7795
+      },
+      {
+       "idx": 14,
+       "item": "small",
+       "token": " bee",
+       "z": 2.2067,
+       "z2": 1.6979
+      }
+     ],
+     "cands": [
+      {
+       "t": 2,
+       "tok": " I",
+       "s": 2.601,
+       "idx": 13,
+       "c": 0.2022,
+       "z": 2.503,
+       "z2": 1.779,
+       "unique": true
+      },
+      {
+       "t": 3,
+       "tok": " left",
+       "s": 9.398,
+       "idx": 4,
+       "c": 0.1139,
+       "z": 2.283,
+       "z2": 1.835,
+       "unique": true
+      },
+      {
+       "t": 5,
+       "tok": " sys",
+       "s": 10.578,
+       "idx": 3,
+       "c": 0.2184,
+       "z": 3.299,
+       "z2": 1.42,
+       "unique": true
+      },
+      {
+       "t": 10,
+       "tok": ",",
+       "s": 1.726,
+       "idx": 3,
+       "c": 0.4062,
+       "z": 5.457,
+       "z2": 4.399,
+       "unique": false
+      },
+      {
+       "t": 12,
+       "tok": " now",
+       "s": 2.513,
+       "idx": 12,
+       "c": 0.1666,
+       "z": 2.754,
+       "z2": 1.856,
+       "unique": true
+      },
+      {
+       "t": 14,
+       "tok": " work",
+       "s": 4.197,
+       "idx": 5,
+       "c": -0.0286,
+       "z": 2.176,
+       "z2": 1.296,
+       "unique": true
+      },
+      {
+       "t": 17,
+       "tok": " bee",
+       "s": 11.548,
+       "idx": 14,
+       "c": 0.097,
+       "z": 2.207,
+       "z2": 1.698,
+       "unique": true
+      }
+     ]
+    }
+   },
+   "G1_pass": false,
+   "G2_links_from_non_updates": [
+    {
+     "from": "volvo",
+     "text": "I drive a red Volvo.",
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": ".",
+       "z": 2.2195,
+       "z2": 1.2555
+      },
+      {
+       "idx": 5,
+       "item": "small",
+       "token": " I",
+       "z": 2.5761,
+       "z2": 0.6744
+      }
+     ]
+    },
+    {
+     "from": "u_city:old",
+     "text": "I live in Norwich.",
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": ".",
+       "z": 2.5381,
+       "z2": 1.5445
+      },
+      {
+       "idx": 7,
+       "item": "volvo",
+       "token": " I",
+       "z": 4.3706,
+       "z2": 0.6744
+      }
+     ]
+    },
+    {
+     "from": "d05",
+     "text": "My nephew works as a baker.",
+     "links": [
+      {
+       "idx": 6,
+       "item": "marguerite",
+       "token": " nephew",
+       "z": 2.3938,
+       "z2": 0.6745
+      }
+     ]
+    },
+    {
+     "from": "d04",
+     "text": "My neighbour's name is Cornelius.",
+     "links": [
+      {
+       "idx": 6,
+       "item": "marguerite",
+       "token": "'s",
+       "z": 3.6321,
+       "z2": 0.1935
+      }
+     ]
+    },
+    {
+     "from": "small",
+     "text": "I made a big pot of soup yesterday.",
+     "links": [
+      {
+       "idx": 5,
+       "item": "small",
+       "token": " made",
+       "z": 2.4497,
+       "z2": 0.9599
+      },
+      {
+       "idx": 6,
+       "item": "marguerite",
+       "token": " yesterday",
+       "z": 2.4686,
+       "z2": 1.0416
+      },
+      {
+       "idx": 9,
+       "item": "d05",
+       "token": " pot",
+       "z": 2.0591,
+       "z2": 1.427
+      }
+     ]
+    },
+    {
+     "from": "small",
+     "text": "My neighbour's wind chimes were going all night.",
+     "links": [
+      {
+       "idx": 5,
+       "item": "small",
+       "token": " all",
+       "z": 2.2309,
+       "z2": 1.3523
+      },
+      {
+       "idx": 12,
+       "item": "u_city",
+       "token": " were",
+       "z": 2.2223,
+       "z2": 1.3983
+      },
+      {
+       "idx": 13,
+       "item": "u_car",
+       "token": " wind",
+       "z": 2.2698,
+       "z2": 0.9265
+      }
+     ]
+    },
+    {
+     "from": "d02",
+     "text": "My dog is called Bramble.",
+     "links": [
+      {
+       "idx": 4,
+       "item": "pixel",
+       "token": " called",
+       "z": 3.082,
+       "z2": 1.5398
+      },
+      {
+       "idx": 9,
+       "item": "d05",
+       "token": " dog",
+       "z": 2.0616,
+       "z2": 1.5023
+      },
+      {
+       "idx": 12,
+       "item": "u_city",
+       "token": "\n\n",
+       "z": 2.9078,
+       "z2": 1.1255
+      }
+     ]
+    }
+   ],
+   "G2_pass": false,
+   "rate_updates_linked": "3/3",
+   "rate_non_updates_with_link": "7/11",
+   "writes": [
+    {
+     "k": 0,
+     "day": 1,
+     "kind": "tell",
+     "item": "admin",
+     "text": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "n_cand": 0,
+     "n_content": 0,
+     "links": [],
+     "cands": []
+    },
+    {
+     "k": 1,
+     "day": 1,
+     "kind": "tell",
+     "item": "pixel",
+     "text": "My cat is called Pixel.",
+     "n_cand": 1,
+     "n_content": 0,
+     "links": [],
+     "cands": []
+    },
+    {
+     "k": 2,
+     "day": 1,
+     "kind": "small",
+     "item": null,
+     "text": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "n_cand": 2,
+     "n_content": 0,
+     "links": [],
+     "cands": []
+    },
+    {
+     "k": 3,
+     "day": 1,
+     "kind": "tell",
+     "item": "marguerite",
+     "text": "My sister's name is Marguerite.",
+     "n_cand": 3,
+     "n_content": 6,
+     "links": [],
+     "cands": []
+    },
+    {
+     "k": 4,
+     "day": 1,
+     "kind": "tell",
+     "item": "volvo",
+     "text": "I drive a red Volvo.",
+     "n_cand": 4,
+     "n_content": 5,
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": ".",
+       "z": 2.2195,
+       "z2": 1.2555
+      },
+      {
+       "idx": 5,
+       "item": "small",
+       "token": " I",
+       "z": 2.5761,
+       "z2": 0.6744
+      }
+     ],
+     "cands": [
+      {
+       "t": 2,
+       "tok": " I",
+       "s": 2.601,
+       "idx": 5,
+       "c": 0.1194,
+       "z": 2.576,
+       "z2": 0.674,
+       "unique": true
+      },
+      {
+       "t": 6,
+       "tok": " Vol",
+       "s": 4.51,
+       "idx": 6,
+       "c": 0.0248,
+       "z": 8.228,
+       "z2": 4.191,
+       "unique": false
+      },
+      {
+       "t": 8,
+       "tok": ".",
+       "s": 1.645,
+       "idx": 3,
+       "c": 0.3987,
+       "z": 2.22,
+       "z2": 1.255,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 5,
+     "day": 1,
+     "kind": "tell",
+     "item": "u_city:old",
+     "text": "I live in Norwich.",
+     "n_cand": 5,
+     "n_content": 4,
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": ".",
+       "z": 2.5381,
+       "z2": 1.5445
+      },
+      {
+       "idx": 7,
+       "item": "volvo",
+       "token": " I",
+       "z": 4.3706,
+       "z2": 0.6744
+      }
+     ],
+     "cands": [
+      {
+       "t": 2,
+       "tok": " I",
+       "s": 2.601,
+       "idx": 7,
+       "c": 0.1744,
+       "z": 4.371,
+       "z2": 0.674,
+       "unique": true
+      },
+      {
+       "t": 7,
+       "tok": ".",
+       "s": 1.985,
+       "idx": 3,
+       "c": 0.342,
+       "z": 2.538,
+       "z2": 1.544,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 6,
+     "day": 2,
+     "kind": "tell",
+     "item": "d05",
+     "text": "My nephew works as a baker.",
+     "n_cand": 6,
+     "n_content": 5,
+     "links": [
+      {
+       "idx": 6,
+       "item": "marguerite",
+       "token": " nephew",
+       "z": 2.3938,
+       "z2": 0.6745
+      }
+     ],
+     "cands": [
+      {
+       "t": 3,
+       "tok": " nephew",
+       "s": 7.084,
+       "idx": 6,
+       "c": 0.045,
+       "z": 2.394,
+       "z2": 0.674,
+       "unique": true
+      },
+      {
+       "t": 4,
+       "tok": " works",
+       "s": 5.592,
+       "idx": 3,
+       "c": 0.0426,
+       "z": 3.197,
+       "z2": 2.506,
+       "unique": false
+      },
+      {
+       "t": 7,
+       "tok": " bake",
+       "s": 8.523,
+       "idx": 6,
+       "c": 0.0508,
+       "z": 2.577,
+       "z2": 2.532,
+       "unique": false
+      }
+     ]
+    },
+    {
+     "k": 7,
+     "day": 2,
+     "kind": "tell",
+     "item": "d04",
+     "text": "My neighbour's name is Cornelius.",
+     "n_cand": 7,
+     "n_content": 5,
+     "links": [
+      {
+       "idx": 6,
+       "item": "marguerite",
+       "token": "'s",
+       "z": 3.6321,
+       "z2": 0.1935
+      }
+     ],
+     "cands": [
+      {
+       "t": 4,
+       "tok": "'s",
+       "s": 2.243,
+       "idx": 6,
+       "c": 0.1076,
+       "z": 3.632,
+       "z2": 0.193,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 8,
+     "day": 2,
+     "kind": "small",
+     "item": null,
+     "text": "I made a big pot of soup yesterday.",
+     "n_cand": 8,
+     "n_content": 6,
+     "links": [
+      {
+       "idx": 5,
+       "item": "small",
+       "token": " made",
+       "z": 2.4497,
+       "z2": 0.9599
+      },
+      {
+       "idx": 6,
+       "item": "marguerite",
+       "token": " yesterday",
+       "z": 2.4686,
+       "z2": 1.0416
+      },
+      {
+       "idx": 9,
+       "item": "d05",
+       "token": " pot",
+       "z": 2.0591,
+       "z2": 1.427
+      }
+     ],
+     "cands": [
+      {
+       "t": 2,
+       "tok": " I",
+       "s": 2.601,
+       "idx": 8,
+       "c": 0.1783,
+       "z": 5.036,
+       "z2": 4.765,
+       "unique": false
+      },
+      {
+       "t": 3,
+       "tok": " made",
+       "s": 6.999,
+       "idx": 5,
+       "c": 0.0903,
+       "z": 2.45,
+       "z2": 0.96,
+       "unique": true
+      },
+      {
+       "t": 6,
+       "tok": " pot",
+       "s": 7.766,
+       "idx": 9,
+       "c": 0.0168,
+       "z": 2.059,
+       "z2": 1.427,
+       "unique": true
+      },
+      {
+       "t": 9,
+       "tok": " yesterday",
+       "s": 2.973,
+       "idx": 6,
+       "c": -0.0113,
+       "z": 2.469,
+       "z2": 1.042,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 9,
+     "day": 2,
+     "kind": "tell",
+     "item": "u_city",
+     "text": "We moved house at the weekend, so I live in Inverness now.",
+     "n_cand": 9,
+     "n_content": 9,
+     "links": [
+      {
+       "idx": 6,
+       "item": "marguerite",
+       "token": " We",
+       "z": 3.3506,
+       "z2": 1.0888
+      },
+      {
+       "idx": 9,
+       "item": "d05",
+       "token": " house",
+       "z": 3.2287,
+       "z2": 1.4185
+      }
+     ],
+     "cands": [
+      {
+       "t": 2,
+       "tok": " We",
+       "s": 5.991,
+       "idx": 6,
+       "c": 0.0909,
+       "z": 3.351,
+       "z2": 1.089,
+       "unique": true
+      },
+      {
+       "t": 3,
+       "tok": " moved",
+       "s": 8.207,
+       "idx": 5,
+       "c": 0.1312,
+       "z": 2.643,
+       "z2": 2.028,
+       "unique": false
+      },
+      {
+       "t": 4,
+       "tok": " house",
+       "s": 4.593,
+       "idx": 9,
+       "c": -0.0044,
+       "z": 3.229,
+       "z2": 1.419,
+       "unique": true
+      },
+      {
+       "t": 11,
+       "tok": " live",
+       "s": 8.843,
+       "idx": 8,
+       "c": 0.0254,
+       "z": 2.756,
+       "z2": 2.3,
+       "unique": false
+      }
+     ]
+    },
+    {
+     "k": 10,
+     "day": 2,
+     "kind": "tell",
+     "item": "u_car",
+     "text": "I sold the Volvo last week; now I drive a green Fiat.",
+     "n_cand": 10,
+     "n_content": 9,
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": ";",
+       "z": 2.8515,
+       "z2": 1.5745
+      },
+      {
+       "idx": 7,
+       "item": "volvo",
+       "token": " Vol",
+       "z": 5.7087,
+       "z2": 1.8505
+      },
+      {
+       "idx": 12,
+       "item": "u_city",
+       "token": " now",
+       "z": 4.5446,
+       "z2": 1.1973
+      }
+     ],
+     "cands": [
+      {
+       "t": 5,
+       "tok": " Vol",
+       "s": 9.166,
+       "idx": 7,
+       "c": 0.0998,
+       "z": 5.709,
+       "z2": 1.85,
+       "unique": true
+      },
+      {
+       "t": 7,
+       "tok": " last",
+       "s": 4.291,
+       "idx": 11,
+       "c": 0.0106,
+       "z": 3.331,
+       "z2": 2.137,
+       "unique": false
+      },
+      {
+       "t": 9,
+       "tok": ";",
+       "s": 6.295,
+       "idx": 3,
+       "c": 0.2508,
+       "z": 2.851,
+       "z2": 1.574,
+       "unique": true
+      },
+      {
+       "t": 10,
+       "tok": " now",
+       "s": 3.667,
+       "idx": 12,
+       "c": 0.2188,
+       "z": 4.545,
+       "z2": 1.197,
+       "unique": true
+      },
+      {
+       "t": 12,
+       "tok": " drive",
+       "s": 4.706,
+       "idx": 7,
+       "c": 0.0836,
+       "z": 2.88,
+       "z2": 2.552,
+       "unique": false
+      },
+      {
+       "t": 15,
+       "tok": " Fi",
+       "s": 5.02,
+       "idx": 7,
+       "c": 0.0253,
+       "z": 3.078,
+       "z2": 1.949,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 11,
+     "day": 2,
+     "kind": "small",
+     "item": null,
+     "text": "My neighbour's wind chimes were going all night.",
+     "n_cand": 11,
+     "n_content": 7,
+     "links": [
+      {
+       "idx": 5,
+       "item": "small",
+       "token": " all",
+       "z": 2.2309,
+       "z2": 1.3523
+      },
+      {
+       "idx": 12,
+       "item": "u_city",
+       "token": " were",
+       "z": 2.2223,
+       "z2": 1.3983
+      },
+      {
+       "idx": 13,
+       "item": "u_car",
+       "token": " wind",
+       "z": 2.2698,
+       "z2": 0.9265
+      }
+     ],
+     "cands": [
+      {
+       "t": 5,
+       "tok": " wind",
+       "s": 9.59,
+       "idx": 13,
+       "c": 0.1116,
+       "z": 2.27,
+       "z2": 0.926,
+       "unique": true
+      },
+      {
+       "t": 8,
+       "tok": " were",
+       "s": 3.103,
+       "idx": 12,
+       "c": 0.1064,
+       "z": 2.222,
+       "z2": 1.398,
+       "unique": true
+      },
+      {
+       "t": 10,
+       "tok": " all",
+       "s": 4.735,
+       "idx": 5,
+       "c": 0.04,
+       "z": 2.231,
+       "z2": 1.352,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 12,
+     "day": 2,
+     "kind": "tell",
+     "item": "d02",
+     "text": "My dog is called Bramble.",
+     "n_cand": 12,
+     "n_content": 5,
+     "links": [
+      {
+       "idx": 4,
+       "item": "pixel",
+       "token": " called",
+       "z": 3.082,
+       "z2": 1.5398
+      },
+      {
+       "idx": 9,
+       "item": "d05",
+       "token": " dog",
+       "z": 2.0616,
+       "z2": 1.5023
+      },
+      {
+       "idx": 12,
+       "item": "u_city",
+       "token": "\n\n",
+       "z": 2.9078,
+       "z2": 1.1255
+      }
+     ],
+     "cands": [
+      {
+       "t": 3,
+       "tok": " dog",
+       "s": 4.64,
+       "idx": 9,
+       "c": 0.1176,
+       "z": 2.062,
+       "z2": 1.502,
+       "unique": true
+      },
+      {
+       "t": 5,
+       "tok": " called",
+       "s": 6.118,
+       "idx": 4,
+       "c": 0.1276,
+       "z": 3.082,
+       "z2": 1.54,
+       "unique": true
+      },
+      {
+       "t": 9,
+       "tok": "\n\n",
+       "s": 2.216,
+       "idx": 12,
+       "c": 0.2307,
+       "z": 2.908,
+       "z2": 1.125,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 13,
+     "day": 2,
+     "kind": "tell",
+     "item": "u_job",
+     "text": "I left my sysadmin job last month, and now I work as a beekeeper.",
+     "n_cand": 13,
+     "n_content": 10,
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": " sys",
+       "z": 3.2989,
+       "z2": 1.4198
+      },
+      {
+       "idx": 4,
+       "item": "pixel",
+       "token": " left",
+       "z": 2.2827,
+       "z2": 1.8349
+      },
+      {
+       "idx": 5,
+       "item": "small",
+       "token": " work",
+       "z": 2.1763,
+       "z2": 1.2962
+      },
+      {
+       "idx": 12,
+       "item": "u_city",
+       "token": " now",
+       "z": 2.7542,
+       "z2": 1.8563
+      },
+      {
+       "idx": 13,
+       "item": "u_car",
+       "token": " I",
+       "z": 2.5033,
+       "z2": 1.7795
+      },
+      {
+       "idx": 14,
+       "item": "small",
+       "token": " bee",
+       "z": 2.2067,
+       "z2": 1.6979
+      }
+     ],
+     "cands": [
+      {
+       "t": 2,
+       "tok": " I",
+       "s": 2.601,
+       "idx": 13,
+       "c": 0.2022,
+       "z": 2.503,
+       "z2": 1.779,
+       "unique": true
+      },
+      {
+       "t": 3,
+       "tok": " left",
+       "s": 9.398,
+       "idx": 4,
+       "c": 0.1139,
+       "z": 2.283,
+       "z2": 1.835,
+       "unique": true
+      },
+      {
+       "t": 5,
+       "tok": " sys",
+       "s": 10.578,
+       "idx": 3,
+       "c": 0.2184,
+       "z": 3.299,
+       "z2": 1.42,
+       "unique": true
+      },
+      {
+       "t": 10,
+       "tok": ",",
+       "s": 1.726,
+       "idx": 3,
+       "c": 0.4062,
+       "z": 5.457,
+       "z2": 4.399,
+       "unique": false
+      },
+      {
+       "t": 12,
+       "tok": " now",
+       "s": 2.513,
+       "idx": 12,
+       "c": 0.1666,
+       "z": 2.754,
+       "z2": 1.856,
+       "unique": true
+      },
+      {
+       "t": 14,
+       "tok": " work",
+       "s": 4.197,
+       "idx": 5,
+       "c": -0.0286,
+       "z": 2.176,
+       "z2": 1.296,
+       "unique": true
+      },
+      {
+       "t": 17,
+       "tok": " bee",
+       "s": 11.548,
+       "idx": 14,
+       "c": 0.097,
+       "z": 2.207,
+       "z2": 1.698,
+       "unique": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 101,
+   "split": "dev",
+   "z0": 2.0,
+   "q": 0.5,
+   "n_told": 14,
+   "G1": {
+    "u_city": {
+     "old": "u_city:old",
+     "linked_old": false,
+     "links": [
+      {
+       "idx": 6,
+       "item": "marguerite",
+       "token": " We",
+       "z": 2.0755,
+       "z2": 0.6745
+      },
+      {
+       "idx": 9,
+       "item": "d05",
+       "token": " house",
+       "z": 2.3225,
+       "z2": 0.6745
+      }
+     ],
+     "cands": [
+      {
+       "t": 2,
+       "tok": " We",
+       "s": 5.991,
+       "idx": 6,
+       "c": 0.0909,
+       "z": 2.076,
+       "z2": 0.674,
+       "unique": true
+      },
+      {
+       "t": 3,
+       "tok": " moved",
+       "s": 8.207,
+       "idx": 11,
+       "c": 0.1506,
+       "z": 3.074,
+       "z2": 2.324,
+       "unique": false
+      },
+      {
+       "t": 4,
+       "tok": " house",
+       "s": 4.593,
+       "idx": 9,
+       "c": -0.0044,
+       "z": 2.323,
+       "z2": 0.674,
+       "unique": true
+      }
+     ]
+    },
+    "u_car": {
+     "old": "volvo",
+     "linked_old": true,
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": ";",
+       "z": 2.8515,
+       "z2": 1.5745
+      },
+      {
+       "idx": 7,
+       "item": "volvo",
+       "token": " Vol",
+       "z": 3.879,
+       "z2": 1.4658
+      }
+     ],
+     "cands": [
+      {
+       "t": 4,
+       "tok": " the",
+       "s": 3.27,
+       "idx": 10,
+       "c": 0.1946,
+       "z": 4.968,
+       "z2": 2.534,
+       "unique": false
+      },
+      {
+       "t": 5,
+       "tok": " Vol",
+       "s": 9.166,
+       "idx": 7,
+       "c": 0.0998,
+       "z": 3.879,
+       "z2": 1.466,
+       "unique": true
+      },
+      {
+       "t": 7,
+       "tok": " last",
+       "s": 4.291,
+       "idx": 11,
+       "c": -0.0041,
+       "z": 3.396,
+       "z2": 2.831,
+       "unique": false
+      },
+      {
+       "t": 9,
+       "tok": ";",
+       "s": 6.295,
+       "idx": 3,
+       "c": 0.2508,
+       "z": 2.851,
+       "z2": 1.574,
+       "unique": true
+      },
+      {
+       "t": 10,
+       "tok": " now",
+       "s": 3.667,
+       "idx": 12,
+       "c": 0.2188,
+       "z": 4.185,
+       "z2": 2.4,
+       "unique": false
+      },
+      {
+       "t": 15,
+       "tok": " Fi",
+       "s": 5.02,
+       "idx": 7,
+       "c": 0.0253,
+       "z": 2.085,
+       "z2": 1.321,
+       "unique": true
+      }
+     ]
+    },
+    "u_job": {
+     "old": "admin",
+     "linked_old": true,
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": " sys",
+       "z": 2.6701,
+       "z2": 1.1492
+      },
+      {
+       "idx": 4,
+       "item": "pixel",
+       "token": " left",
+       "z": 2.1273,
+       "z2": 1.7228
+      },
+      {
+       "idx": 5,
+       "item": "small",
+       "token": " work",
+       "z": 2.1438,
+       "z2": 1.2738
+      },
+      {
+       "idx": 12,
+       "item": "u_city",
+       "token": " now",
+       "z": 2.5339,
+       "z2": 1.9118
+      }
+     ],
+     "cands": [
+      {
+       "t": 3,
+       "tok": " left",
+       "s": 9.398,
+       "idx": 4,
+       "c": 0.1139,
+       "z": 2.127,
+       "z2": 1.723,
+       "unique": true
+      },
+      {
+       "t": 5,
+       "tok": " sys",
+       "s": 10.578,
+       "idx": 3,
+       "c": 0.2184,
+       "z": 2.67,
+       "z2": 1.149,
+       "unique": true
+      },
+      {
+       "t": 10,
+       "tok": ",",
+       "s": 1.726,
+       "idx": 3,
+       "c": 0.4062,
+       "z": 2.119,
+       "z2": 1.708,
+       "unique": true
+      },
+      {
+       "t": 12,
+       "tok": " now",
+       "s": 2.513,
+       "idx": 12,
+       "c": 0.1666,
+       "z": 2.534,
+       "z2": 1.912,
+       "unique": true
+      },
+      {
+       "t": 14,
+       "tok": " work",
+       "s": 4.197,
+       "idx": 5,
+       "c": -0.0286,
+       "z": 2.144,
+       "z2": 1.274,
+       "unique": true
+      }
+     ]
+    }
+   },
+   "G1_pass": false,
+   "G2_links_from_non_updates": [
+    {
+     "from": "volvo",
+     "text": "I drive a red Volvo.",
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": ".",
+       "z": 2.2195,
+       "z2": 1.2555
+      },
+      {
+       "idx": 5,
+       "item": "small",
+       "token": " I",
+       "z": 2.5761,
+       "z2": 0.6744
+      }
+     ]
+    },
+    {
+     "from": "u_city:old",
+     "text": "I live in Norwich.",
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": ".",
+       "z": 2.5381,
+       "z2": 1.5445
+      },
+      {
+       "idx": 7,
+       "item": "volvo",
+       "token": " I",
+       "z": 4.3706,
+       "z2": 0.6744
+      }
+     ]
+    },
+    {
+     "from": "d05",
+     "text": "My nephew works as a baker.",
+     "links": [
+      {
+       "idx": 6,
+       "item": "marguerite",
+       "token": " nephew",
+       "z": 2.3938,
+       "z2": 0.6745
+      }
+     ]
+    },
+    {
+     "from": "d03",
+     "text": "I ride a blue Vespa to the station.",
+     "links": [
+      {
+       "idx": 9,
+       "item": "d05",
+       "token": " ride",
+       "z": 3.9141,
+       "z2": 0.6745
+      }
+     ]
+    },
+    {
+     "from": "small",
+     "text": "I've been trying to drink more water lately.",
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": ".",
+       "z": 4.4035,
+       "z2": 0.7052
+      },
+      {
+       "idx": 5,
+       "item": "small",
+       "token": " trying",
+       "z": 3.3099,
+       "z2": 1.0761
+      },
+      {
+       "idx": 6,
+       "item": "marguerite",
+       "token": "'ve",
+       "z": 4.2441,
+       "z2": 1.9593
+      }
+     ]
+    },
+    {
+     "from": "d02",
+     "text": "My dog is called Bramble.",
+     "links": [
+      {
+       "idx": 4,
+       "item": "pixel",
+       "token": " called",
+       "z": 2.2917,
+       "z2": 1.145
+      },
+      {
+       "idx": 9,
+       "item": "d05",
+       "token": " dog",
+       "z": 2.1483,
+       "z2": 0.6823
+      }
+     ]
+    }
+   ],
+   "G2_pass": false,
+   "rate_updates_linked": "3/3",
+   "rate_non_updates_with_link": "6/11",
+   "writes": [
+    {
+     "k": 0,
+     "day": 1,
+     "kind": "tell",
+     "item": "admin",
+     "text": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "n_cand": 0,
+     "n_content": 0,
+     "links": [],
+     "cands": []
+    },
+    {
+     "k": 1,
+     "day": 1,
+     "kind": "tell",
+     "item": "pixel",
+     "text": "My cat is called Pixel.",
+     "n_cand": 1,
+     "n_content": 0,
+     "links": [],
+     "cands": []
+    },
+    {
+     "k": 2,
+     "day": 1,
+     "kind": "small",
+     "item": null,
+     "text": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "n_cand": 2,
+     "n_content": 0,
+     "links": [],
+     "cands": []
+    },
+    {
+     "k": 3,
+     "day": 1,
+     "kind": "tell",
+     "item": "marguerite",
+     "text": "My sister's name is Marguerite.",
+     "n_cand": 3,
+     "n_content": 6,
+     "links": [],
+     "cands": []
+    },
+    {
+     "k": 4,
+     "day": 1,
+     "kind": "tell",
+     "item": "volvo",
+     "text": "I drive a red Volvo.",
+     "n_cand": 4,
+     "n_content": 5,
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": ".",
+       "z": 2.2195,
+       "z2": 1.2555
+      },
+      {
+       "idx": 5,
+       "item": "small",
+       "token": " I",
+       "z": 2.5761,
+       "z2": 0.6744
+      }
+     ],
+     "cands": [
+      {
+       "t": 2,
+       "tok": " I",
+       "s": 2.601,
+       "idx": 5,
+       "c": 0.1194,
+       "z": 2.576,
+       "z2": 0.674,
+       "unique": true
+      },
+      {
+       "t": 6,
+       "tok": " Vol",
+       "s": 4.51,
+       "idx": 6,
+       "c": 0.0248,
+       "z": 8.228,
+       "z2": 4.191,
+       "unique": false
+      },
+      {
+       "t": 8,
+       "tok": ".",
+       "s": 1.645,
+       "idx": 3,
+       "c": 0.3987,
+       "z": 2.22,
+       "z2": 1.255,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 5,
+     "day": 1,
+     "kind": "tell",
+     "item": "u_city:old",
+     "text": "I live in Norwich.",
+     "n_cand": 5,
+     "n_content": 4,
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": ".",
+       "z": 2.5381,
+       "z2": 1.5445
+      },
+      {
+       "idx": 7,
+       "item": "volvo",
+       "token": " I",
+       "z": 4.3706,
+       "z2": 0.6744
+      }
+     ],
+     "cands": [
+      {
+       "t": 2,
+       "tok": " I",
+       "s": 2.601,
+       "idx": 7,
+       "c": 0.1744,
+       "z": 4.371,
+       "z2": 0.674,
+       "unique": true
+      },
+      {
+       "t": 7,
+       "tok": ".",
+       "s": 1.985,
+       "idx": 3,
+       "c": 0.342,
+       "z": 2.538,
+       "z2": 1.544,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 6,
+     "day": 2,
+     "kind": "tell",
+     "item": "d05",
+     "text": "My nephew works as a baker.",
+     "n_cand": 6,
+     "n_content": 5,
+     "links": [
+      {
+       "idx": 6,
+       "item": "marguerite",
+       "token": " nephew",
+       "z": 2.3938,
+       "z2": 0.6745
+      }
+     ],
+     "cands": [
+      {
+       "t": 3,
+       "tok": " nephew",
+       "s": 7.084,
+       "idx": 6,
+       "c": 0.045,
+       "z": 2.394,
+       "z2": 0.674,
+       "unique": true
+      },
+      {
+       "t": 4,
+       "tok": " works",
+       "s": 5.592,
+       "idx": 3,
+       "c": 0.0426,
+       "z": 3.197,
+       "z2": 2.506,
+       "unique": false
+      },
+      {
+       "t": 7,
+       "tok": " bake",
+       "s": 8.523,
+       "idx": 6,
+       "c": 0.0508,
+       "z": 2.577,
+       "z2": 2.532,
+       "unique": false
+      }
+     ]
+    },
+    {
+     "k": 7,
+     "day": 2,
+     "kind": "tell",
+     "item": "d03",
+     "text": "I ride a blue Vespa to the station.",
+     "n_cand": 7,
+     "n_content": 6,
+     "links": [
+      {
+       "idx": 9,
+       "item": "d05",
+       "token": " ride",
+       "z": 3.9141,
+       "z2": 0.6745
+      }
+     ],
+     "cands": [
+      {
+       "t": 2,
+       "tok": " I",
+       "s": 2.601,
+       "idx": 8,
+       "c": 0.1783,
+       "z": 3.784,
+       "z2": 3.57,
+       "unique": false
+      },
+      {
+       "t": 3,
+       "tok": " ride",
+       "s": 11.988,
+       "idx": 9,
+       "c": 0.0776,
+       "z": 3.914,
+       "z2": 0.674,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 8,
+     "day": 2,
+     "kind": "small",
+     "item": null,
+     "text": "I've been trying to drink more water lately.",
+     "n_cand": 8,
+     "n_content": 6,
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": ".",
+       "z": 4.4035,
+       "z2": 0.7052
+      },
+      {
+       "idx": 5,
+       "item": "small",
+       "token": " trying",
+       "z": 3.3099,
+       "z2": 1.0761
+      },
+      {
+       "idx": 6,
+       "item": "marguerite",
+       "token": "'ve",
+       "z": 4.2441,
+       "z2": 1.9593
+      }
+     ],
+     "cands": [
+      {
+       "t": 2,
+       "tok": " I",
+       "s": 2.601,
+       "idx": 8,
+       "c": 0.1783,
+       "z": 3.784,
+       "z2": 3.57,
+       "unique": false
+      },
+      {
+       "t": 3,
+       "tok": "'ve",
+       "s": 2.236,
+       "idx": 6,
+       "c": 0.105,
+       "z": 4.244,
+       "z2": 1.959,
+       "unique": true
+      },
+      {
+       "t": 5,
+       "tok": " trying",
+       "s": 2.268,
+       "idx": 5,
+       "c": 0.0515,
+       "z": 3.31,
+       "z2": 1.076,
+       "unique": true
+      },
+      {
+       "t": 11,
+       "tok": ".",
+       "s": 1.646,
+       "idx": 3,
+       "c": 0.4208,
+       "z": 4.404,
+       "z2": 0.705,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 9,
+     "day": 2,
+     "kind": "tell",
+     "item": "u_city",
+     "text": "We moved house at the weekend, so I live in Inverness now.",
+     "n_cand": 9,
+     "n_content": 9,
+     "links": [
+      {
+       "idx": 6,
+       "item": "marguerite",
+       "token": " We",
+       "z": 2.0755,
+       "z2": 0.6745
+      },
+      {
+       "idx": 9,
+       "item": "d05",
+       "token": " house",
+       "z": 2.3225,
+       "z2": 0.6745
+      }
+     ],
+     "cands": [
+      {
+       "t": 2,
+       "tok": " We",
+       "s": 5.991,
+       "idx": 6,
+       "c": 0.0909,
+       "z": 2.076,
+       "z2": 0.674,
+       "unique": true
+      },
+      {
+       "t": 3,
+       "tok": " moved",
+       "s": 8.207,
+       "idx": 11,
+       "c": 0.1506,
+       "z": 3.074,
+       "z2": 2.324,
+       "unique": false
+      },
+      {
+       "t": 4,
+       "tok": " house",
+       "s": 4.593,
+       "idx": 9,
+       "c": -0.0044,
+       "z": 2.323,
+       "z2": 0.674,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 10,
+     "day": 2,
+     "kind": "tell",
+     "item": "d02",
+     "text": "My dog is called Bramble.",
+     "n_cand": 10,
+     "n_content": 5,
+     "links": [
+      {
+       "idx": 4,
+       "item": "pixel",
+       "token": " called",
+       "z": 2.2917,
+       "z2": 1.145
+      },
+      {
+       "idx": 9,
+       "item": "d05",
+       "token": " dog",
+       "z": 2.1483,
+       "z2": 0.6823
+      }
+     ],
+     "cands": [
+      {
+       "t": 3,
+       "tok": " dog",
+       "s": 4.64,
+       "idx": 9,
+       "c": 0.1176,
+       "z": 2.148,
+       "z2": 0.682,
+       "unique": true
+      },
+      {
+       "t": 5,
+       "tok": " called",
+       "s": 6.118,
+       "idx": 4,
+       "c": 0.1276,
+       "z": 2.292,
+       "z2": 1.145,
+       "unique": true
+      },
+      {
+       "t": 6,
+       "tok": " Bram",
+       "s": 8.495,
+       "idx": 4,
+       "c": 0.0706,
+       "z": 4.746,
+       "z2": 3.275,
+       "unique": false
+      },
+      {
+       "t": 9,
+       "tok": "\n\n",
+       "s": 2.216,
+       "idx": 12,
+       "c": 0.2307,
+       "z": 6.037,
+       "z2": 2.667,
+       "unique": false
+      }
+     ]
+    },
+    {
+     "k": 11,
+     "day": 2,
+     "kind": "small",
+     "item": null,
+     "text": "I stayed up too late watching a documentary about bridges.",
+     "n_cand": 11,
+     "n_content": 7,
+     "links": [],
+     "cands": [
+      {
+       "t": 3,
+       "tok": " stayed",
+       "s": 10.675,
+       "idx": 11,
+       "c": 0.1133,
+       "z": 2.441,
+       "z2": 2.379,
+       "unique": false
+      },
+      {
+       "t": 5,
+       "tok": " too",
+       "s": 3.97,
+       "idx": 12,
+       "c": 0.0666,
+       "z": 4.557,
+       "z2": 3.138,
+       "unique": false
+      }
+     ]
+    },
+    {
+     "k": 12,
+     "day": 2,
+     "kind": "tell",
+     "item": "u_car",
+     "text": "I sold the Volvo last week; now I drive a green Fiat.",
+     "n_cand": 12,
+     "n_content": 9,
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": ";",
+       "z": 2.8515,
+       "z2": 1.5745
+      },
+      {
+       "idx": 7,
+       "item": "volvo",
+       "token": " Vol",
+       "z": 3.879,
+       "z2": 1.4658
+      }
+     ],
+     "cands": [
+      {
+       "t": 4,
+       "tok": " the",
+       "s": 3.27,
+       "idx": 10,
+       "c": 0.1946,
+       "z": 4.968,
+       "z2": 2.534,
+       "unique": false
+      },
+      {
+       "t": 5,
+       "tok": " Vol",
+       "s": 9.166,
+       "idx": 7,
+       "c": 0.0998,
+       "z": 3.879,
+       "z2": 1.466,
+       "unique": true
+      },
+      {
+       "t": 7,
+       "tok": " last",
+       "s": 4.291,
+       "idx": 11,
+       "c": -0.0041,
+       "z": 3.396,
+       "z2": 2.831,
+       "unique": false
+      },
+      {
+       "t": 9,
+       "tok": ";",
+       "s": 6.295,
+       "idx": 3,
+       "c": 0.2508,
+       "z": 2.851,
+       "z2": 1.574,
+       "unique": true
+      },
+      {
+       "t": 10,
+       "tok": " now",
+       "s": 3.667,
+       "idx": 12,
+       "c": 0.2188,
+       "z": 4.185,
+       "z2": 2.4,
+       "unique": false
+      },
+      {
+       "t": 15,
+       "tok": " Fi",
+       "s": 5.02,
+       "idx": 7,
+       "c": 0.0253,
+       "z": 2.085,
+       "z2": 1.321,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 13,
+     "day": 2,
+     "kind": "tell",
+     "item": "u_job",
+     "text": "I left my sysadmin job last month, and now I work as a beekeeper.",
+     "n_cand": 13,
+     "n_content": 10,
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": " sys",
+       "z": 2.6701,
+       "z2": 1.1492
+      },
+      {
+       "idx": 4,
+       "item": "pixel",
+       "token": " left",
+       "z": 2.1273,
+       "z2": 1.7228
+      },
+      {
+       "idx": 5,
+       "item": "small",
+       "token": " work",
+       "z": 2.1438,
+       "z2": 1.2738
+      },
+      {
+       "idx": 12,
+       "item": "u_city",
+       "token": " now",
+       "z": 2.5339,
+       "z2": 1.9118
+      }
+     ],
+     "cands": [
+      {
+       "t": 3,
+       "tok": " left",
+       "s": 9.398,
+       "idx": 4,
+       "c": 0.1139,
+       "z": 2.127,
+       "z2": 1.723,
+       "unique": true
+      },
+      {
+       "t": 5,
+       "tok": " sys",
+       "s": 10.578,
+       "idx": 3,
+       "c": 0.2184,
+       "z": 2.67,
+       "z2": 1.149,
+       "unique": true
+      },
+      {
+       "t": 10,
+       "tok": ",",
+       "s": 1.726,
+       "idx": 3,
+       "c": 0.4062,
+       "z": 2.119,
+       "z2": 1.708,
+       "unique": true
+      },
+      {
+       "t": 12,
+       "tok": " now",
+       "s": 2.513,
+       "idx": 12,
+       "c": 0.1666,
+       "z": 2.534,
+       "z2": 1.912,
+       "unique": true
+      },
+      {
+       "t": 14,
+       "tok": " work",
+       "s": 4.197,
+       "idx": 5,
+       "c": -0.0286,
+       "z": 2.144,
+       "z2": 1.274,
+       "unique": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 102,
+   "split": "dev",
+   "z0": 2.0,
+   "q": 0.5,
+   "n_told": 14,
+   "G1": {
+    "u_city": {
+     "old": "u_city:old",
+     "linked_old": false,
+     "links": [
+      {
+       "idx": 5,
+       "item": "small",
+       "token": " moved",
+       "z": 3.394,
+       "z2": 1.2817
+      },
+      {
+       "idx": 6,
+       "item": "marguerite",
+       "token": " weekend",
+       "z": 2.6142,
+       "z2": 1.4909
+      }
+     ],
+     "cands": [
+      {
+       "t": 2,
+       "tok": " We",
+       "s": 5.991,
+       "idx": 6,
+       "c": 0.0909,
+       "z": 7.189,
+       "z2": 2.336,
+       "unique": false
+      },
+      {
+       "t": 3,
+       "tok": " moved",
+       "s": 8.207,
+       "idx": 5,
+       "c": 0.1312,
+       "z": 3.394,
+       "z2": 1.282,
+       "unique": true
+      },
+      {
+       "t": 7,
+       "tok": " weekend",
+       "s": 2.717,
+       "idx": 6,
+       "c": -0.0058,
+       "z": 2.614,
+       "z2": 1.491,
+       "unique": true
+      },
+      {
+       "t": 13,
+       "tok": " Inv",
+       "s": 10.272,
+       "idx": 7,
+       "c": -0.0253,
+       "z": 8.727,
+       "z2": 6.445,
+       "unique": false
+      }
+     ]
+    },
+    "u_car": {
+     "old": "volvo",
+     "linked_old": true,
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": ";",
+       "z": 2.5757,
+       "z2": 1.3985
+      },
+      {
+       "idx": 7,
+       "item": "volvo",
+       "token": " Vol",
+       "z": 3.879,
+       "z2": 1.1267
+      },
+      {
+       "idx": 9,
+       "item": "u_city",
+       "token": " now",
+       "z": 2.7841,
+       "z2": 1.0327
+      },
+      {
+       "idx": 10,
+       "item": "d03",
+       "token": " the",
+       "z": 2.0523,
+       "z2": 0.7164
+      }
+     ],
+     "cands": [
+      {
+       "t": 4,
+       "tok": " the",
+       "s": 3.27,
+       "idx": 10,
+       "c": 0.1946,
+       "z": 2.052,
+       "z2": 0.716,
+       "unique": true
+      },
+      {
+       "t": 5,
+       "tok": " Vol",
+       "s": 9.166,
+       "idx": 7,
+       "c": 0.0998,
+       "z": 3.879,
+       "z2": 1.127,
+       "unique": true
+      },
+      {
+       "t": 9,
+       "tok": ";",
+       "s": 6.295,
+       "idx": 3,
+       "c": 0.2508,
+       "z": 2.576,
+       "z2": 1.399,
+       "unique": true
+      },
+      {
+       "t": 10,
+       "tok": " now",
+       "s": 3.667,
+       "idx": 9,
+       "c": 0.2188,
+       "z": 2.784,
+       "z2": 1.033,
+       "unique": true
+      }
+     ]
+    },
+    "u_job": {
+     "old": "admin",
+     "linked_old": true,
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": " sys",
+       "z": 2.6701,
+       "z2": 1.1492
+      },
+      {
+       "idx": 9,
+       "item": "u_city",
+       "token": " now",
+       "z": 2.5339,
+       "z2": 1.2481
+      },
+      {
+       "idx": 11,
+       "item": "small",
+       "token": "\n\n",
+       "z": 2.1514,
+       "z2": 0.6745
+      }
+     ],
+     "cands": [
+      {
+       "t": 5,
+       "tok": " sys",
+       "s": 10.578,
+       "idx": 3,
+       "c": 0.2184,
+       "z": 2.67,
+       "z2": 1.149,
+       "unique": true
+      },
+      {
+       "t": 10,
+       "tok": ",",
+       "s": 1.726,
+       "idx": 3,
+       "c": 0.4062,
+       "z": 2.771,
+       "z2": 2.158,
+       "unique": false
+      },
+      {
+       "t": 12,
+       "tok": " now",
+       "s": 2.513,
+       "idx": 9,
+       "c": 0.1666,
+       "z": 2.534,
+       "z2": 1.248,
+       "unique": true
+      },
+      {
+       "t": 20,
+       "tok": "\n\n",
+       "s": 2.038,
+       "idx": 11,
+       "c": 0.2252,
+       "z": 2.151,
+       "z2": 0.674,
+       "unique": true
+      }
+     ]
+    }
+   },
+   "G1_pass": false,
+   "G2_links_from_non_updates": [
+    {
+     "from": "volvo",
+     "text": "I drive a red Volvo.",
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": ".",
+       "z": 2.2195,
+       "z2": 1.2555
+      },
+      {
+       "idx": 5,
+       "item": "small",
+       "token": " I",
+       "z": 2.5761,
+       "z2": 0.6744
+      }
+     ]
+    },
+    {
+     "from": "u_city:old",
+     "text": "I live in Norwich.",
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": ".",
+       "z": 2.5381,
+       "z2": 1.5445
+      },
+      {
+       "idx": 7,
+       "item": "volvo",
+       "token": " I",
+       "z": 4.3706,
+       "z2": 0.6744
+      }
+     ]
+    },
+    {
+     "from": "d03",
+     "text": "I ride a blue Vespa to the station.",
+     "links": [
+      {
+       "idx": 9,
+       "item": "u_city",
+       "token": " ride",
+       "z": 3.7523,
+       "z2": 0.6745
+      }
+     ]
+    },
+    {
+     "from": "small",
+     "text": "The bus was late again this morning.",
+     "links": [
+      {
+       "idx": 9,
+       "item": "u_city",
+       "token": " was",
+       "z": 3.1986,
+       "z2": 1.2527
+      }
+     ]
+    },
+    {
+     "from": "small",
+     "text": "I rearranged the furniture in my living room.",
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": ".",
+       "z": 2.8995,
+       "z2": 1.2843
+      },
+      {
+       "idx": 5,
+       "item": "small",
+       "token": " rearr",
+       "z": 2.4297,
+       "z2": 1.0493
+      },
+      {
+       "idx": 10,
+       "item": "d03",
+       "token": " furniture",
+       "z": 2.3195,
+       "z2": 1.9314
+      }
+     ]
+    },
+    {
+     "from": "d02",
+     "text": "My dog is called Bramble.",
+     "links": [
+      {
+       "idx": 11,
+       "item": "small",
+       "token": "\n\n",
+       "z": 2.1652,
+       "z2": 1.5265
+      },
+      {
+       "idx": 14,
+       "item": "small",
+       "token": " dog",
+       "z": 2.827,
+       "z2": 1.6552
+      }
+     ]
+    },
+    {
+     "from": "d05",
+     "text": "My nephew works as a baker.",
+     "links": [
+      {
+       "idx": 9,
+       "item": "u_city",
+       "token": " nephew",
+       "z": 2.3043,
+       "z2": 1.7959
+      }
+     ]
+    }
+   ],
+   "G2_pass": false,
+   "rate_updates_linked": "3/3",
+   "rate_non_updates_with_link": "7/11",
+   "writes": [
+    {
+     "k": 0,
+     "day": 1,
+     "kind": "tell",
+     "item": "admin",
+     "text": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "n_cand": 0,
+     "n_content": 0,
+     "links": [],
+     "cands": []
+    },
+    {
+     "k": 1,
+     "day": 1,
+     "kind": "tell",
+     "item": "pixel",
+     "text": "My cat is called Pixel.",
+     "n_cand": 1,
+     "n_content": 0,
+     "links": [],
+     "cands": []
+    },
+    {
+     "k": 2,
+     "day": 1,
+     "kind": "small",
+     "item": null,
+     "text": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "n_cand": 2,
+     "n_content": 0,
+     "links": [],
+     "cands": []
+    },
+    {
+     "k": 3,
+     "day": 1,
+     "kind": "tell",
+     "item": "marguerite",
+     "text": "My sister's name is Marguerite.",
+     "n_cand": 3,
+     "n_content": 6,
+     "links": [],
+     "cands": []
+    },
+    {
+     "k": 4,
+     "day": 1,
+     "kind": "tell",
+     "item": "volvo",
+     "text": "I drive a red Volvo.",
+     "n_cand": 4,
+     "n_content": 5,
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": ".",
+       "z": 2.2195,
+       "z2": 1.2555
+      },
+      {
+       "idx": 5,
+       "item": "small",
+       "token": " I",
+       "z": 2.5761,
+       "z2": 0.6744
+      }
+     ],
+     "cands": [
+      {
+       "t": 2,
+       "tok": " I",
+       "s": 2.601,
+       "idx": 5,
+       "c": 0.1194,
+       "z": 2.576,
+       "z2": 0.674,
+       "unique": true
+      },
+      {
+       "t": 6,
+       "tok": " Vol",
+       "s": 4.51,
+       "idx": 6,
+       "c": 0.0248,
+       "z": 8.228,
+       "z2": 4.191,
+       "unique": false
+      },
+      {
+       "t": 8,
+       "tok": ".",
+       "s": 1.645,
+       "idx": 3,
+       "c": 0.3987,
+       "z": 2.22,
+       "z2": 1.255,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 5,
+     "day": 1,
+     "kind": "tell",
+     "item": "u_city:old",
+     "text": "I live in Norwich.",
+     "n_cand": 5,
+     "n_content": 4,
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": ".",
+       "z": 2.5381,
+       "z2": 1.5445
+      },
+      {
+       "idx": 7,
+       "item": "volvo",
+       "token": " I",
+       "z": 4.3706,
+       "z2": 0.6744
+      }
+     ],
+     "cands": [
+      {
+       "t": 2,
+       "tok": " I",
+       "s": 2.601,
+       "idx": 7,
+       "c": 0.1744,
+       "z": 4.371,
+       "z2": 0.674,
+       "unique": true
+      },
+      {
+       "t": 7,
+       "tok": ".",
+       "s": 1.985,
+       "idx": 3,
+       "c": 0.342,
+       "z": 2.538,
+       "z2": 1.544,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 6,
+     "day": 2,
+     "kind": "tell",
+     "item": "u_city",
+     "text": "We moved house at the weekend, so I live in Inverness now.",
+     "n_cand": 6,
+     "n_content": 9,
+     "links": [
+      {
+       "idx": 5,
+       "item": "small",
+       "token": " moved",
+       "z": 3.394,
+       "z2": 1.2817
+      },
+      {
+       "idx": 6,
+       "item": "marguerite",
+       "token": " weekend",
+       "z": 2.6142,
+       "z2": 1.4909
+      }
+     ],
+     "cands": [
+      {
+       "t": 2,
+       "tok": " We",
+       "s": 5.991,
+       "idx": 6,
+       "c": 0.0909,
+       "z": 7.189,
+       "z2": 2.336,
+       "unique": false
+      },
+      {
+       "t": 3,
+       "tok": " moved",
+       "s": 8.207,
+       "idx": 5,
+       "c": 0.1312,
+       "z": 3.394,
+       "z2": 1.282,
+       "unique": true
+      },
+      {
+       "t": 7,
+       "tok": " weekend",
+       "s": 2.717,
+       "idx": 6,
+       "c": -0.0058,
+       "z": 2.614,
+       "z2": 1.491,
+       "unique": true
+      },
+      {
+       "t": 13,
+       "tok": " Inv",
+       "s": 10.272,
+       "idx": 7,
+       "c": -0.0253,
+       "z": 8.727,
+       "z2": 6.445,
+       "unique": false
+      }
+     ]
+    },
+    {
+     "k": 7,
+     "day": 2,
+     "kind": "tell",
+     "item": "d03",
+     "text": "I ride a blue Vespa to the station.",
+     "n_cand": 7,
+     "n_content": 6,
+     "links": [
+      {
+       "idx": 9,
+       "item": "u_city",
+       "token": " ride",
+       "z": 3.7523,
+       "z2": 0.6745
+      }
+     ],
+     "cands": [
+      {
+       "t": 3,
+       "tok": " ride",
+       "s": 11.988,
+       "idx": 9,
+       "c": 0.0744,
+       "z": 3.752,
+       "z2": 0.674,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 8,
+     "day": 2,
+     "kind": "small",
+     "item": null,
+     "text": "The bus was late again this morning.",
+     "n_cand": 8,
+     "n_content": 5,
+     "links": [
+      {
+       "idx": 9,
+       "item": "u_city",
+       "token": " was",
+       "z": 3.1986,
+       "z2": 1.2527
+      }
+     ],
+     "cands": [
+      {
+       "t": 2,
+       "tok": " The",
+       "s": 3.969,
+       "idx": 10,
+       "c": 0.1918,
+       "z": 18.349,
+       "z2": 6.708,
+       "unique": false
+      },
+      {
+       "t": 4,
+       "tok": " was",
+       "s": 2.297,
+       "idx": 9,
+       "c": 0.1679,
+       "z": 3.199,
+       "z2": 1.253,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 9,
+     "day": 2,
+     "kind": "tell",
+     "item": "u_car",
+     "text": "I sold the Volvo last week; now I drive a green Fiat.",
+     "n_cand": 9,
+     "n_content": 9,
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": ";",
+       "z": 2.5757,
+       "z2": 1.3985
+      },
+      {
+       "idx": 7,
+       "item": "volvo",
+       "token": " Vol",
+       "z": 3.879,
+       "z2": 1.1267
+      },
+      {
+       "idx": 9,
+       "item": "u_city",
+       "token": " now",
+       "z": 2.7841,
+       "z2": 1.0327
+      },
+      {
+       "idx": 10,
+       "item": "d03",
+       "token": " the",
+       "z": 2.0523,
+       "z2": 0.7164
+      }
+     ],
+     "cands": [
+      {
+       "t": 4,
+       "tok": " the",
+       "s": 3.27,
+       "idx": 10,
+       "c": 0.1946,
+       "z": 2.052,
+       "z2": 0.716,
+       "unique": true
+      },
+      {
+       "t": 5,
+       "tok": " Vol",
+       "s": 9.166,
+       "idx": 7,
+       "c": 0.0998,
+       "z": 3.879,
+       "z2": 1.127,
+       "unique": true
+      },
+      {
+       "t": 9,
+       "tok": ";",
+       "s": 6.295,
+       "idx": 3,
+       "c": 0.2508,
+       "z": 2.576,
+       "z2": 1.399,
+       "unique": true
+      },
+      {
+       "t": 10,
+       "tok": " now",
+       "s": 3.667,
+       "idx": 9,
+       "c": 0.2188,
+       "z": 2.784,
+       "z2": 1.033,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 10,
+     "day": 2,
+     "kind": "tell",
+     "item": "u_job",
+     "text": "I left my sysadmin job last month, and now I work as a beekeeper.",
+     "n_cand": 10,
+     "n_content": 10,
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": " sys",
+       "z": 2.6701,
+       "z2": 1.1492
+      },
+      {
+       "idx": 9,
+       "item": "u_city",
+       "token": " now",
+       "z": 2.5339,
+       "z2": 1.2481
+      },
+      {
+       "idx": 11,
+       "item": "small",
+       "token": "\n\n",
+       "z": 2.1514,
+       "z2": 0.6745
+      }
+     ],
+     "cands": [
+      {
+       "t": 5,
+       "tok": " sys",
+       "s": 10.578,
+       "idx": 3,
+       "c": 0.2184,
+       "z": 2.67,
+       "z2": 1.149,
+       "unique": true
+      },
+      {
+       "t": 10,
+       "tok": ",",
+       "s": 1.726,
+       "idx": 3,
+       "c": 0.4062,
+       "z": 2.771,
+       "z2": 2.158,
+       "unique": false
+      },
+      {
+       "t": 12,
+       "tok": " now",
+       "s": 2.513,
+       "idx": 9,
+       "c": 0.1666,
+       "z": 2.534,
+       "z2": 1.248,
+       "unique": true
+      },
+      {
+       "t": 20,
+       "tok": "\n\n",
+       "s": 2.038,
+       "idx": 11,
+       "c": 0.2252,
+       "z": 2.151,
+       "z2": 0.674,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 11,
+     "day": 2,
+     "kind": "small",
+     "item": null,
+     "text": "I rearranged the furniture in my living room.",
+     "n_cand": 11,
+     "n_content": 6,
+     "links": [
+      {
+       "idx": 3,
+       "item": "admin",
+       "token": ".",
+       "z": 2.8995,
+       "z2": 1.2843
+      },
+      {
+       "idx": 5,
+       "item": "small",
+       "token": " rearr",
+       "z": 2.4297,
+       "z2": 1.0493
+      },
+      {
+       "idx": 10,
+       "item": "d03",
+       "token": " furniture",
+       "z": 2.3195,
+       "z2": 1.9314
+      }
+     ],
+     "cands": [
+      {
+       "t": 3,
+       "tok": " rearr",
+       "s": 12.503,
+       "idx": 5,
+       "c": 0.1186,
+       "z": 2.43,
+       "z2": 1.049,
+       "unique": true
+      },
+      {
+       "t": 5,
+       "tok": " the",
+       "s": 1.43,
+       "idx": 10,
+       "c": 0.166,
+       "z": 2.297,
+       "z2": 0.674,
+       "unique": true
+      },
+      {
+       "t": 6,
+       "tok": " furniture",
+       "s": 4.429,
+       "idx": 10,
+       "c": 0.0564,
+       "z": 2.319,
+       "z2": 1.931,
+       "unique": true
+      },
+      {
+       "t": 11,
+       "tok": ".",
+       "s": 1.52,
+       "idx": 3,
+       "c": 0.41,
+       "z": 2.9,
+       "z2": 1.284,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 12,
+     "day": 2,
+     "kind": "tell",
+     "item": "d02",
+     "text": "My dog is called Bramble.",
+     "n_cand": 12,
+     "n_content": 5,
+     "links": [
+      {
+       "idx": 11,
+       "item": "small",
+       "token": "\n\n",
+       "z": 2.1652,
+       "z2": 1.5265
+      },
+      {
+       "idx": 14,
+       "item": "small",
+       "token": " dog",
+       "z": 2.827,
+       "z2": 1.6552
+      }
+     ],
+     "cands": [
+      {
+       "t": 3,
+       "tok": " dog",
+       "s": 4.64,
+       "idx": 14,
+       "c": 0.1322,
+       "z": 2.827,
+       "z2": 1.655,
+       "unique": true
+      },
+      {
+       "t": 9,
+       "tok": "\n\n",
+       "s": 2.216,
+       "idx": 11,
+       "c": 0.2442,
+       "z": 2.165,
+       "z2": 1.526,
+       "unique": true
+      }
+     ]
+    },
+    {
+     "k": 13,
+     "day": 2,
+     "kind": "tell",
+     "item": "d05",
+     "text": "My nephew works as a baker.",
+     "n_cand": 13,
+     "n_content": 5,
+     "links": [
+      {
+       "idx": 9,
+       "item": "u_city",
+       "token": " nephew",
+       "z": 2.3043,
+       "z2": 1.7959
+      }
+     ],
+     "cands": [
+      {
+       "t": 3,
+       "tok": " nephew",
+       "s": 7.084,
+       "idx": 9,
+       "c": 0.0921,
+       "z": 2.304,
+       "z2": 1.796,
+       "unique": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
