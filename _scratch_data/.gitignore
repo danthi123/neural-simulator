@@ -1,5 +1,13 @@
-# data blobs (lives, registry) stay off git; only the spec and schema are tracked
-*
-!.gitignore
-!LIFE_SPEC.md
-!life_schema.json
+# data blobs stay off git; small spec/schema .md/.json files at this level stay trackable
+lives/
+raw/
+*.jsonl
+*.pt
+*.npy
+*.bin
+*.parquet
+*.arrow
+*.gz
+*.zip
+*.tar
+*.tar.*
