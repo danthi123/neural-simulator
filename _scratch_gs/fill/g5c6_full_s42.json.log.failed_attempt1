@@ -1,0 +1,26 @@
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/brainv2/code/brain/experiments/growth_yardstick.py", line 827, in <module>
+    main()
+    ~~~~^^
+  File "/home/ubuntu/brainv2/code/brain/experiments/growth_yardstick.py", line 820, in main
+    out = run_net(D, fx, args)
+  File "/home/ubuntu/brainv2/code/brain/experiments/growth_yardstick.py", line 550, in run_net
+    ce = lrn.step(S[:, w * T: w * T + T + 1])
+  File "/home/ubuntu/brainv2/code/_scratch_gs/g5/../g3/mixcore.py", line 410, in step
+    c.learn(torch.exp(lw[..., i] + lps[..., i] - lpm) if c.resid else None)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/brainv2/code/_scratch_gs/g5/c6.py", line 160, in learn
+    super().learn(None)
+    ~~~~~~~~~~~~~^^^^^^
+  File "/home/ubuntu/brainv2/code/_scratch_gs/g5/../g3/mixcore.py", line 200, in learn
+    g["lr"] = T._lr()
+              ~~~~~^^
+  File "/home/ubuntu/brainv2/code/_scratch_gs/g5/../plugins/tfm.py", line 111, in _lr
+    return lr if self.cool is None else lr * self._cool_scale(self.cool, self.steps)
+                 ^^^^^^^^^
+AttributeError: 'SlotLearner' object has no attribute 'cool'
+# WHERE-RAN {"ami": "ami-00a808dd4c3271894", "aws": true, "brain_batch": "20261223-1144-1166670", "code_commit": "fabf17216a806c27a472e4b816a95add4177f341", "growth_batch": "full-1223b", "instance_id": "i-0aece83eb8b8fd6e7", "instance_k": 2, "instance_type": "g5.2xlarge", "pulled_at": "2026-12-23 13:04:53 EST", "region": "us-east-1"}
