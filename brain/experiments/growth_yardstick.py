@@ -18,6 +18,15 @@ Readouts at checkpoints 1, 2, 4, ..., 64M and the end of the stream:
     python -m brain.experiments.growth_yardstick net --arm bptt --n 1024 --data _scratch_gy/data.npz --out O.json
     python -m brain.experiments.growth_yardstick kn --data _scratch_gy/data.npz --out O.json
     python -m brain.experiments.growth_yardstick report O1.json O2.json ... --out R.json
+
+Search harness (additions, 12-22; every arm above is unchanged when these flags are off):
+    python -m brain.experiments.growth_yardstick net --arm plugin --plugin P.py [--plugin-kw '{"n": 1024}'] ...
+        a learner defined in a file (API: _scratch_gs/plugins/README.md; build(V, args, device) -> learner)
+    python -m brain.experiments.growth_yardstick prep_ts --data _scratch_gy/data.npz --out _scratch_gy/ts.npz
+        TinyStories in the SAME 16k vocab (OOV -> <unk>), last stories held out (never streamed)
+    --shift-tokens N  (net / kn; default 0 = off): R5 topic shift. After the main stream, keep streaming TinyStories
+        for N tokens; TinyStories held-out NLL at 0, 0.25M, 0.5M, 1M, 2M of shift, then WikiText held-out / first1M
+        / control again (retention).
 """
 from __future__ import annotations
 
@@ -49,6 +58,11 @@ CITIES = ("paris", "london", "berlin", "rome", "madrid", "vienna", "moscow", "to
 JOBS = ("farmer", "teacher", "soldier", "doctor", "lawyer", "painter", "sailor", "priest", "writer", "singer",
         "merchant", "engineer", "poet", "judge", "banker", "nurse", "carpenter", "architect", "musician", "pilot")
 PREQ_TOKENS = 1_000_000                      # prequential (score-then-learn) loss is binned per 1M stream tokens
+TS_TXT = "/home/dant123/Projects/sim/data/corpus/tinystories.txt"
+TS_HELDOUT_TOKENS = 262_144                  # R5: last whole stories, >= this many tokens, never streamed
+SHIFT_CKPTS = (0, 250_000, 500_000, 1_000_000, 2_000_000)
+TS_PREQ_TOKENS = 250_000
+NEW_ARGS_DEFAULT = {"plugin": None, "plugin_kw": None, "shift_tokens": 0, "ts": None, "ts_txt": None}
 
 
 # ------------------------------------------------------------------------------------------------ data
@@ -90,6 +104,128 @@ def prep(out):
             "unk_rate_train": float((train == unk).mean()), "unk_rate_heldout": float((heldout == unk).mean()),
             "sha": hashlib.sha256(train.tobytes() + heldout.tobytes()).hexdigest()[:16], "host": socket.gethostname()}
     json.dump(info, open(out + ".json", "w"), indent=1); print(json.dumps(info))
+
+
+def prep_ts(data, out, txt=TS_TXT, n_heldout=TS_HELDOUT_TOKENS):
+    """R5 data: TinyStories tokenized like WikiText (WORD_RE, lower case) into the yardstick's vocab (from `data`);
+    OOV -> <unk>. Stories are split on <|endoftext|>; the LAST whole stories totalling >= n_heldout tokens are the
+    held-out split, the rest (file order) is the shift stream."""
+    with np.load(data) as z:
+        i2w = [str(w) for w in z["i2w"]]
+    w2i = {w: i for i, w in enumerate(i2w)}
+    unk = w2i["<unk>"]
+    stories = [WORD_RE.findall(s.lower()) for s in open(txt, encoding="utf-8", errors="replace").read().split("<|endoftext|>")]
+    stories = [s for s in stories if s]
+    k, tot = len(stories), 0
+    while k > 0 and tot < n_heldout:
+        k -= 1; tot += len(stories[k])
+    train, heldout = encode(stories[:k], w2i, unk), encode(stories[k:], w2i, unk)
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    np.savez(out, train=train, heldout=heldout)
+    info = {"n_train": int(len(train)), "n_heldout": int(len(heldout)), "n_stories": len(stories),
+            "n_heldout_stories": len(stories) - k, "unk_rate_train": float((train == unk).mean()),
+            "unk_rate_heldout": float((heldout == unk).mean()), "src": os.path.abspath(txt),
+            "vocab_from": os.path.abspath(data), "sha": hashlib.sha256(train.tobytes() + heldout.tobytes()).hexdigest()[:16],
+            "host": socket.gethostname()}
+    json.dump(info, open(out + ".json", "w"), indent=1); print(json.dumps(info))
+    return info
+
+
+def ts_layout(path, shift_tokens, B=B_STREAMS, T=T_WIN):
+    """R5 shift stream: ts train cut into B contiguous shards (as the main stream), checkpoints in shift tokens."""
+    with np.load(path) as z:
+        tr, ho = z["train"], z["heldout"]
+    L = len(tr) // B
+    S = tr[:L * B].reshape(B, L).astype(np.int64)
+    w_per = lambda tok: max(1, round(tok / (B * T)))
+    cap = min(w_per(shift_tokens), (L - 1) // T)
+    ck = [(0, 0)] + [(t, w_per(t)) for t in SHIFT_CKPTS if t and w_per(t) < cap]
+    ck.append((cap * B * T, cap))
+    return {"S": S, "ckpts": ck, "cap": cap, "heldout": ho[:len(ho) // B * B].reshape(B, -1).astype(np.int64)}
+
+
+def _meta_args(args):
+    """vars(args) for the result meta; the search-harness flags are left out at their defaults so an old arm's json
+    is unchanged."""
+    return {k: v for k, v in vars(args).items()
+            if k != "files" and not (k in NEW_ARGS_DEFAULT and v == NEW_ARGS_DEFAULT[k])}
+
+
+def load_plugin(path):
+    import importlib.util
+    name = "gy_plugin_%s" % hashlib.sha256(os.path.abspath(path).encode()).hexdigest()[:10]
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+    return mod
+
+
+def build_plugin(args, dev):
+    """--arm plugin: build(V, args, device) from --plugin; args.kw = the parsed --plugin-kw dict."""
+    args.kw = json.loads(args.plugin_kw) if isinstance(args.plugin_kw, str) else dict(args.plugin_kw or {})
+    lrn = load_plugin(args.plugin).build(V, args, dev)
+    if getattr(lrn.net, "owner", None) is None:
+        lrn.net.owner = lrn
+    assert getattr(lrn.net, "sparse", False), "plugin learner.net must set sparse=True (eval routes to net.owner)"
+    return lrn
+
+
+def run_shift(lrn, D, args, dev, before):
+    """R5 for a net/plugin learner: stream TinyStories (score-then-learn, the learner's state carries over), eval TS
+    held-out at the shift checkpoints, then WikiText held-out / first1M / control again."""
+    import torch
+    TS = ts_layout(args.ts, args.shift_tokens)
+    S = torch.as_tensor(TS["S"], device=dev)
+    T, net, t0 = T_WIN, lrn.net, time.time()
+    ck = {w: tok for tok, w in TS["ckpts"]}
+    step = max(1, round(TS_PREQ_TOKENS / (B_STREAMS * T)))
+    recs, preq, acc, nacc = [], [], 0.0, 0
+    recs.append({"ts_tokens": 0, "ts_tokens_exact": 0, "ts_heldout": eval_mat(net, TS["heldout"])})
+    for w in range(TS["cap"]):
+        ce = lrn.step(S[:, w * T: w * T + T + 1])
+        acc += float(ce); nacc += 1
+        if (w + 1) % step == 0 or (w + 1) in ck:
+            preq.append({"ts_tokens": (w + 1) * T * B_STREAMS, "nll": acc / nacc}); acc, nacc = 0.0, 0
+        if (w + 1) in ck:
+            recs.append({"ts_tokens": ck[w + 1], "ts_tokens_exact": (w + 1) * T * B_STREAMS,
+                         "ts_heldout": eval_mat(net, TS["heldout"]), "secs": time.time() - t0})
+            print(json.dumps({"shift": recs[-1]}), flush=True)
+    after = {"heldout": eval_mat(net, D["heldout"]), "first1M": eval_mat(net, D["first1M"]),
+             "control": eval_mat(net, D["control"])}
+    return _shift_out(TS, recs, preq, before, after, args, time.time() - t0)
+
+
+def _shift_out(TS, recs, preq, before, after, args, secs):
+    return {"ts": os.path.abspath(args.ts), "ts_sha": json.load(open(args.ts + ".json"))["sha"],
+            "shift_tokens": args.shift_tokens, "windows": TS["cap"], "ckpts": recs, "preq": preq,
+            "wt_before": before, "wt_after": after,
+            "retention_loss_heldout": after["heldout"] - before["heldout"],
+            "retention_loss_first1M": after["first1M"] - before["first1M"],
+            "first1M_adv_before": before["control"] - before["first1M"],
+            "first1M_adv_after": after["control"] - after["first1M"], "secs": secs}
+
+
+def kn_shift(cnt, D, args):
+    """R5 for the KN trigram: TinyStories counts keep growing on top of the WikiText counts."""
+    TS = ts_layout(args.ts, args.shift_tokens)
+    S, T, t0 = TS["S"], T_WIN, time.time()
+    sc = kn_scorer(cnt)
+    before = {k: kn_nll(sc, D[k]) for k in ("heldout", "first1M", "control")}
+    recs, preq, done = [{"ts_tokens": 0, "ts_tokens_exact": 0, "ts_heldout": kn_nll(sc, TS["heldout"])}], [], 0
+    step = max(1, round(TS_PREQ_TOKENS / (B_STREAMS * T)))
+    ck = {w: tok for tok, w in TS["ckpts"]}
+    for wb in sorted(set(list(range(step, TS["cap"] + 1, step)) + [w for w in ck if w])):
+        lo, hi = done * T, wb * T
+        tg = ngram_keys(S, lo, hi, 3)
+        a, b, c = tg // (V * V), (tg // V) % V, tg % V
+        preq.append({"ts_tokens": wb * T * B_STREAMS, "nll": float(-np.log(np.maximum(sc(a, b, c), 1e-12)).mean())})
+        cnt.add_stream(S, lo, hi); done = wb
+        sc = kn_scorer(cnt)
+        if wb in ck:
+            recs.append({"ts_tokens": ck[wb], "ts_tokens_exact": wb * T * B_STREAMS,
+                         "ts_heldout": kn_nll(sc, TS["heldout"]), "secs": time.time() - t0})
+            print(json.dumps({"shift": recs[-1]}), flush=True)
+    after = {k: kn_nll(sc, D[k]) for k in ("heldout", "first1M", "control")}
+    return _shift_out(TS, recs, preq, before, after, args, time.time() - t0)
 
 
 def layout(train, heldout, i2w, max_tokens=None, B=B_STREAMS, T=T_WIN):
@@ -252,7 +388,10 @@ def run_kn(D, fx, args):
         rec["probes"]["later"] = kn_probe(kn_scorer(inj), P, cols, fx)
         rec["n_trigram_types"], rec["secs"] = int(len(cnt.k[3])), time.time() - t0
         ckpts.append(rec); print(json.dumps({k: v for k, v in rec.items() if k != "probes"}), flush=True)
-    return {"arm": "kn3", "n": None, "checkpoints": ckpts, "preq": preq, "secs": time.time() - t0}
+    out = {"arm": "kn3", "n": None, "checkpoints": ckpts, "preq": preq, "secs": time.time() - t0}
+    if getattr(args, "shift_tokens", 0):
+        out["shift"] = kn_shift(cnt, D, args)
+    return out
 
 
 # ------------------------------------------------------------------------------------------------ networks
@@ -395,6 +534,8 @@ def run_net(D, fx, args):
         lrn = SparseLearner(args.n, V, args.k, args.f, args.block, args.lr, args.wd, args.seed, dev, K=args.K,
                             store=store, logp_uni=np.full(V, -math.log(V)))
         lrn.net.owner = lrn
+    elif args.arm == "plugin":
+        lrn = build_plugin(args, dev)
     else:
         lrn = Learner(args.arm, args.n, args.lr, args.wd, args.seed, dev, K=args.K)
     t_init = time.time() - t0
@@ -438,6 +579,8 @@ def run_net(D, fx, args):
         rec["secs"] = time.time() - t0
         if args.arm == "eprop_kp_E_sparse":
             rec["dEin"], rec["dWrec"] = lrn.dEin(), 0.0                # W_rec is fixed by construction
+        elif args.arm == "plugin":
+            rec.update(lrn.stats() if hasattr(lrn, "stats") else {})
         else:
             rec["dEin"] = float((net.Ein.detach().cpu() - lrn.init_E).norm())
             rec["dWrec"] = float((net.Wrec.detach().cpu() - lrn.Wrec0).norm())
@@ -452,6 +595,13 @@ def run_net(D, fx, args):
     if args.arm == "eprop_kp_E_sparse":
         out.update({"k": args.k, "f": args.f, "block": args.block, "store": args.store, "active_frac": args.k / args.n,
                     "secs_per_Mtok": out["train_ms_per_Mtok"] / 1e3})
+    if args.arm == "plugin":
+        out.update({"plugin": os.path.abspath(args.plugin), "plugin_kw": args.kw,
+                    "name": getattr(lrn, "name", os.path.splitext(os.path.basename(args.plugin))[0]),
+                    "plugin_info": lrn.info() if hasattr(lrn, "info") else {},
+                    "secs_per_Mtok": out["train_ms_per_Mtok"] / 1e3})
+    if getattr(args, "shift_tokens", 0) and not nan:
+        out["shift"] = run_shift(lrn, D, args, dev, {k: ckpts[-1][k] for k in ("heldout", "first1M", "control")})
     if dev.type == "cuda":
         out["peak_vram_gb"] = torch.cuda.max_memory_allocated() / 2 ** 30
     return out
@@ -634,19 +784,25 @@ def load(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["prep", "net", "kn", "report"])
+    ap.add_argument("cmd", choices=["prep", "net", "kn", "report", "prep_ts"])
     ap.add_argument("files", nargs="*")
     ap.add_argument("--data"); ap.add_argument("--out")
-    ap.add_argument("--arm", choices=["bptt", "eprop_kp_E", "eprop_kp_E_sparse"]); ap.add_argument("--n", type=int, default=1024)
+    ap.add_argument("--arm", choices=["bptt", "eprop_kp_E", "eprop_kp_E_sparse", "plugin"]); ap.add_argument("--n", type=int, default=1024)
     ap.add_argument("--lr", type=float); ap.add_argument("--wd", type=float); ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--K", type=int, default=4); ap.add_argument("--tf32", type=int, default=1)
     ap.add_argument("--fork", type=int, default=1)
     ap.add_argument("--k", type=int, default=1024); ap.add_argument("--f", type=int, default=128)
     ap.add_argument("--block", type=int, default=64); ap.add_argument("--store", choices=["fp32", "bf16"], default="fp32")
     ap.add_argument("--max-tokens", type=int); ap.add_argument("--device", default="cuda")
+    ap.add_argument("--plugin"); ap.add_argument("--plugin-kw")
+    ap.add_argument("--shift-tokens", type=int, default=0); ap.add_argument("--ts"); ap.add_argument("--ts-txt")
     args = ap.parse_args()
     if args.cmd == "prep":
         return prep(args.out)
+    if args.cmd == "prep_ts":
+        return prep_ts(args.data, args.out, args.ts_txt or TS_TXT)
+    if args.shift_tokens and not args.ts:
+        args.ts = os.path.join(os.path.dirname(os.path.abspath(args.data)), "ts.npz")
     if args.cmd == "report":
         res = report(args.files, args.out)
         print(json.dumps(res["growth_alive_last3"]), res["verdict"]["status"], res["verdict"]["undefined_reasons"][:5])
@@ -656,12 +812,13 @@ def main():
     if args.cmd == "kn":
         out = run_kn(D, fx, args)
     else:
-        if args.lr is None:
+        assert args.arm != "plugin" or args.plugin, "--arm plugin needs --plugin <file.py>"
+        if args.arm != "plugin" and args.lr is None:
             args.lr, args.wd = (0.003, 0.01) if args.arm == "bptt" else (0.01, 0.05)
-        if args.wd is None:
+        if args.arm != "plugin" and args.wd is None:
             args.wd = 0.05
         out = run_net(D, fx, args)
-    out["meta"] = {**meta, **{k: v for k, v in vars(args).items() if k != "files"}}
+    out["meta"] = {**meta, **_meta_args(args)}
     json.dump(out, open(args.out, "w"), indent=1)
     print("DONE", args.out, round(out["secs"]), "s")
 
