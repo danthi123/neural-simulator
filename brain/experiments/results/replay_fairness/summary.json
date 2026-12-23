@@ -1,0 +1,103 @@
+{
+ "preconditions": {
+  "corpus": "WikiText-103 _scratch_gy/data.npz",
+  "data_npz_sha256": "efdf6c5a94a4548dac5f01fa7ae31f6f4c8e37fe7e894d50094aef57cc86a2f1",
+  "data_hash_in_runs": "a33422c859534eb5",
+  "code_sha_at_analysis": "7669e3d24748ea650c318727535763b863481a2c",
+  "code_sha_note": "runs do not record a code hash; AWS code copy unverified",
+  "seeds": {
+   "42": "all arms incl. cooldown and g3c3_norep",
+   "43": "g4c4 and tfm_replay constant lr only"
+  },
+  "six_seed_claim": false,
+  "hosts": {
+   "local_3090": "dant123-wk (fill/*, g4/*, baselines/*, g1/*)",
+   "aws_g5.2xlarge_A10G": "ctrl/* on 4 instances; cool/* on ip-172-31-44-90"
+  },
+  "yardstick": "brain/experiments/growth_yardstick.py",
+  "prior_art": "_scratch_arch/prior_art_replay_2026-12-23.md"
+ },
+ "per_file_meta": {
+  "baselines__tfm_small.json": {
+   "host": "dant123-wk",
+   "seed": 42,
+   "data_hash": null
+  },
+  "cool__g4c4_cool16M_s42.json": {
+   "host": "ip-172-31-44-90",
+   "seed": 42,
+   "data_hash": null
+  },
+  "cool__g4c4_cool_full_s42.json": {
+   "host": "ip-172-31-44-90",
+   "seed": 42,
+   "data_hash": null
+  },
+  "cool__tfm_replay_cool16M_s42.json": {
+   "host": "ip-172-31-44-90",
+   "seed": 42,
+   "data_hash": null
+  },
+  "cool__tfm_replay_cool_full_s42.json": {
+   "host": "ip-172-31-44-90",
+   "seed": 42,
+   "data_hash": null
+  },
+  "cool__tfm_small_cool16M_s42.json": {
+   "host": "ip-172-31-44-90",
+   "seed": 42,
+   "data_hash": null
+  },
+  "cool__tfm_small_cool_full_s42.json": {
+   "host": "ip-172-31-44-90",
+   "seed": 42,
+   "data_hash": null
+  },
+  "ctrl__g3c3_norep_s42.json": {
+   "host": "ip-172-31-46-42",
+   "seed": 42,
+   "data_hash": null
+  },
+  "ctrl__g4c4_s43.json": {
+   "host": "ip-172-31-27-105",
+   "seed": 43,
+   "data_hash": null
+  },
+  "ctrl__tfm_replay_s42.json": {
+   "host": "ip-172-31-24-124",
+   "seed": 42,
+   "data_hash": null
+  },
+  "ctrl__tfm_replay_s43.json": {
+   "host": "ip-172-31-20-56",
+   "seed": 43,
+   "data_hash": null
+  },
+  "fill__g1c3_full_s42.json": {
+   "host": "dant123-wk",
+   "seed": 42,
+   "data_hash": null
+  },
+  "fill__g4c4_full_s42.json": {
+   "host": "dant123-wk",
+   "seed": 42,
+   "data_hash": null
+  },
+  "fill__tfm_small_full_s42.json": {
+   "host": "dant123-wk",
+   "seed": 42,
+   "data_hash": null
+  },
+  "g1__g1c3.json": {
+   "host": "dant123-wk",
+   "seed": 42,
+   "data_hash": null
+  },
+  "g4__g4c4.json": {
+   "host": "dant123-wk",
+   "seed": 42,
+   "data_hash": null
+  }
+ },
+ "report": "REPLAY_FAIRNESS.md"
+}
