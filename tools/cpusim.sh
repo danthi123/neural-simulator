@@ -38,22 +38,33 @@ DDMB=0; [ -n "$DD" ] && DDMB=$(du -sm "$WT/$DD" 2>/dev/null | cut -f1)
 run_remote() {  # $1 node; returns command rc (or 254 = fall back to local)
   local node=$1 rel q err rc; shift
   rel="${PWD#/home/dant123/Projects/sim/}"
-  $SSH node@$node "mkdir -p $MIR/_scratch/wt-mixday && ln -sfn $NPY $MIR/.venv" || return 254
   local R="node@$node:$MIR/_scratch/wt-mixday"
-  rsync -a -e "$SSH" --include='*/' --include='*.py' --exclude='*' "$WT/brain/" "$R/brain/" >/dev/null 2>&1 || return 254
-  rsync -a -e "$SSH" "$WT/tools/" "$R/tools/" >/dev/null 2>&1
-  $SSH node@$node "mkdir -p $MIR/_scratch/wt-mixday/_scratch_gy $MIR/_scratch/wt-mixday/_scratch_arch/hybrid $MIR/_scratch/wt-mixday/_scratch_gs $MIR/_scratch/wt-mixday/$DD" || return 254
-  rsync -a -e "$SSH" "$WT/_scratch_gy/data.npz" "$WT/_scratch_gy/ts.npz" "$R/_scratch_gy/" >/dev/null 2>&1 || return 254
-  for top in _scratch_arch/hybrid _scratch_gs; do
-    [ -d "$WT/$top" ] && rsync -a -e "$SSH" --max-size=20M --include='*/' --include='*.py' --include='*.sh' --include='*.json' --exclude='*' "$WT/$top/" "$R/$top/" >/dev/null 2>&1
+  sync_up() {
+  $SSH node@$node "mkdir -p $MIR/_scratch/wt-mixday && ln -sfn $NPY $MIR/.venv" || return 1
+    R="node@$node:$MIR/_scratch/wt-mixday"
+    rsync -a -e "$SSH" --include='*/' --include='*.py' --exclude='*' "$WT/brain/" "$R/brain/" >/dev/null 2>&1 || return 1
+    rsync -a -e "$SSH" "$WT/tools/" "$R/tools/" >/dev/null 2>&1
+    $SSH node@$node "mkdir -p $MIR/_scratch/wt-mixday/_scratch_gy $MIR/_scratch/wt-mixday/_scratch_arch/hybrid $MIR/_scratch/wt-mixday/_scratch_gs $MIR/_scratch/wt-mixday/$DD" || return 1
+    rsync -a -e "$SSH" "$WT/_scratch_gy/data.npz" "$WT/_scratch_gy/ts.npz" "$R/_scratch_gy/" >/dev/null 2>&1 || return 1
+    for top in _scratch_arch/hybrid _scratch_gs; do
+      [ -d "$WT/$top" ] && rsync -a -e "$SSH" --max-size=20M --include='*/' --include='*.py' --include='*.sh' --include='*.json' --exclude='*' "$WT/$top/" "$R/$top/" >/dev/null 2>&1
+    done
+    { rsync -a --update -e "$SSH" "$WT/$DD/" "$R/$DD/" >/dev/null 2>&1; r=$?; [ $r = 0 ] || [ $r = 24 ]; } || return 1
+    return 0
+  }
+  local ok=0 t
+  for t in 1 2 3; do
+    if ( flock 7; sync_up ) 7>"$LOCKD/sync_$node"; then ok=1; break; fi
+    sleep $((t*5))
   done
-  rsync -a --update -e "$SSH" "$WT/$DD/" "$R/$DD/" >/dev/null 2>&1 || return 254
+  [ $ok = 1 ] || { echo "[cpusim] sync to $node failed 3x" >&2; return 254; }
   q="$(printf '%q ' "$@")"
   local inner
   inner="$(printf '%s\n' \
     'o=/tmp/oh_$$; mkdir -p $o && mount --bind /home $o && mount -t tmpfs none /home || exit 254' \
     'mkdir -p /home/node /home/dant123/Projects/sim && mount --bind $o/node /home/node || exit 254' \
     "mount --bind $MIR /home/dant123/Projects/sim && cd /home/dant123/Projects/sim/$rel || exit 254" \
+    "${PYTHONPATH:+export PYTHONPATH=$(printf %q "$PYTHONPATH")}" \
     "export OMP_NUM_THREADS=3 MKL_NUM_THREADS=3 OPENBLAS_NUM_THREADS=3 CUDA_VISIBLE_DEVICES= CPUSIM_HOST=$node" \
     "exec $q" | base64 -w0)"
   err="$(mktemp -p "$LOCKD" err.XXXXXX)"
