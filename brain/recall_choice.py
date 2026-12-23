@@ -368,6 +368,20 @@ def supersession(eps: list, j, near_idx) -> dict:
     return {"n_near_lived": len(lived), "superseded": bool(sup)}
 
 
+def chain_head(eps: list, a: int, near_idx) -> tuple:
+    """Co-reference version chain (Brain(corefer_supersede), r1_math2): follow the 'supersedes' edges (ep.supersedes,
+    [{"idx", ...}], written at the telling's store) from episode `a` to the newest superseder INSIDE the near set G
+    (`near_idx`). Several superseders in G: the newest created. -> (head, path); with no edge inside G, (a, [a])."""
+    G = [i for i in (near_idx or ())]
+    path, cur = [a], a
+    while True:
+        nxt = [i for i in G if i not in path and any(x.get("idx") == cur for x in (getattr(eps[i], "supersedes", None) or []))]
+        if not nxt:
+            return cur, path
+        cur = max(nxt, key=lambda i: (eps[i].created, i))
+        path.append(cur)
+
+
 class HwqChooser:
     """The Hippocampus.recall hook (Hippocampus.choice) of Brain(recall_choice=...). Holds the online statistics, a
     cache of episode / cue rows by text (adapters off from the fixed birth base: a text's rows never change), and the
@@ -385,6 +399,7 @@ class HwqChooser:
         self.cache_max = ROW_CACHE_MAX
         self._live, self._pruned = None, False   # choose(): the texts this choice reads; dropped once per choice
         self.bootstrapped = None     # Brain sets it via bootstrap(): {episodes, rows, cues} (None = statistics loaded)
+        self.chain = False           # Brain(corefer_supersede): resolve a fired choice to its version-chain head (choose)
         self.last = None
         self.active = False  # Brain.hear sets it around its own speaking turn; Hippocampus.recall consults it
         self.stats_missing = False   # Brain sets it: a lived home (turns > 0) opened without saved statistics
@@ -474,6 +489,12 @@ class HwqChooser:
             rec = self._asm_last = self.tie.consider(self, hippo, base, cue_text, speaker, exclude, j, info)
             if rec["fired"]:
                 j, info = rec["winner"], {**info, "why": None, "score": rec["winner_score"]}
+        if self.chain and j is not None and info.get("argmax") is not None:   # co-reference chain (default OFF: not run)
+            head, path = chain_head(eps, info["argmax"], info.get("near_idx"))
+            info = {**info, "chain": {"argmax": info["argmax"], "head": head, "path": path, "rule_d": j,
+                                      "moved": len(path) > 1 and head != j}}
+            if len(path) > 1:
+                j = head
         return j, info
 
     def recall(self, hippo, cortex, base, cue_text: str, speaker: str = "User", exclude=(), question: bool = True):
@@ -493,6 +514,8 @@ class HwqChooser:
                      "text": hippo.episodes[j].text if j is not None else None,
                      **{k: info.get(k) for k in ("why", "z", "near", "score", "second", "argmax", "n_cand", "mu_rows",
                                                  "history_rows")}}
+        if self.chain:   # Brain(corefer_supersede): the chain record of this choice (key only with the switch on)
+            self.last["chain"] = info.get("chain")
         if self.mode == "hwq_led":   # the request; Brain._speak_turn overwrites it with the reply's actual setting
             self.last.update(supersession(hippo.episodes, j, info.get("near_idx") or ()))
             self.last["adapters_on"] = took != "lived"

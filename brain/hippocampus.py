@@ -11,6 +11,7 @@ import math
 from dataclasses import dataclass, field
 
 import torch
+import torch.nn.functional as F
 
 from brain import clock
 
@@ -63,10 +64,12 @@ class Hippocampus:
         self.last_fetch = None         # gated / frozen recall only: the last competition's record (dict), else None
         self.last_gate = None          # surprise-gated store only: the last write's gate record (dict), else None
         self.last_supersede = None     # supersede store only: the last write's supersession record (dict), else None
+        self.last_corefer = None       # corefer store only: the last write's co-reference record (dict), else None
 
     def store(self, cortex, base, text: str, speaker: str = "User", salience: float = 1.0, permanent: bool = False,
               key_text: str | None = None, contrast: float = 0.0, contrast_speaker: str = "Assistant",
-              completion_of: str | None = None, surprise_gate: tuple | None = None, supersede: tuple | None = None):
+              completion_of: str | None = None, surprise_gate: tuple | None = None, supersede: tuple | None = None,
+              corefer: tuple | None = None):
         """key_text (default None = text): what the pattern-completion key is read from. The reinstated content (delta)
         is always read from text; a lived episode is indexed by what was heard and holds the whole exchange.
         contrast (default 0 = off): the stored content becomes d + contrast * (d - d_self), d_self = the change from
@@ -86,7 +89,13 @@ class Hippocampus:
         stored episode that is not permanent, not silent and not the brain's own words (source "self") with cosine
         >= sim_bar is superseded: silent=True (the night's replay skips it) and strength *= demote (recall favours the
         new telling). The new episode records them in ep.supersedes ([{"idx", "cos", "text"}]); the write's record is
-        in last_supersede. A permanent new episode supersedes nothing."""
+        in last_supersede. A permanent new episode supersedes nothing.
+        corefer (default None = off, the code below verbatim): (z0, q, boost, demote), co-reference supersession at write
+        (r1_math2, declared scaffold, SCAFFOLDS.md; corefer_links below). The telling (the text before any
+        "\n\nAssistant: " reply) is read token by token from base; a token that is a content token of the telling and
+        that exactly ONE stored episode owns through layer-0 synaptic co-activation links the new episode to it: the old
+        episode is made silent and its strength *= demote, the new episode's strength *= boost (the oracle REPLAY arm),
+        ep.supersedes = [{"idx", "token", "z"}]. The write's record is in last_corefer. Not with supersede."""
         _, st = cortex.read(f"{speaker}: {text}\n\n", base)
         delta = cortex.matrix_delta(st, base)
         if surprise_gate is not None:
@@ -118,6 +127,8 @@ class Hippocampus:
             ep.route_delta = plain   # routing (S_all) reads the plain change; reinstatement uses the contrasted one
         if supersede is not None:
             self._supersede(ep, supersede)
+        if corefer is not None:
+            self._corefer(cortex, base, ep, text, speaker, corefer)
         self.episodes.append(ep)
         return ep
 
@@ -145,6 +156,27 @@ class Hippocampus:
                     rec["superseded"].append({"idx": j, "cos": round(c, 6), "text": old.text[:120]})
         ep.supersedes = list(rec["superseded"])
         self.last_supersede = rec
+
+    def _corefer(self, cortex, base, ep: Episode, text: str, speaker: str, corefer):
+        """r1_math2 (see store): link the new episode `ep` to the stored episodes its telling co-refers to."""
+        z0, q, boost, demote = (float(x) for x in corefer)
+        telling = text.partition("\n\nAssistant: ")[0]
+        if ep.permanent:   # a permanent new episode supersedes nothing
+            self.last_corefer = {"text": ep.text[:120], "skipped": "permanent", "links": []}
+            ep.supersedes = []
+            return
+        links, rec = corefer_links(cortex, base, f"{speaker}: {telling}\n\n", self.episodes, z0, q)
+        rec["text"] = ep.text[:120]
+        for lk in links:
+            old = self.episodes[lk["idx"]]
+            old.silent = True
+            old.strength *= demote
+            lk["text"] = old.text[:120]
+        if links:
+            ep.strength *= boost
+        ep.supersedes = [{k: lk[k] for k in ("idx", "token", "z")} for lk in links]
+        rec["links"] = links
+        self.last_corefer = rec
 
     def effective_strength(self, ep: Episode, now: float | None = None) -> float:
         if ep.permanent:
@@ -326,6 +358,64 @@ def surprise_gated_delta(cortex, base, text: str, mode: str, x: float):
     rec = {"mode": mode, "x": x, "tokens": len(ids), "surprise_mean": float(s.mean()),
            "weight_max": float(w.max()), "top_tokens": [cortex.pipe.decode([ids[j]]) for j in top]}
     return out, rec
+
+
+def corefer_links(cortex, base, text: str, episodes: list, z0: float, q: float):
+    """Co-reference detector (r1_math2). Reads `text` from `base` one token at a time (as surprise_gated_delta) and keeps,
+    per token t, the layer-0 matrix-memory increment dS_t0 (layer 0's k, v are near token identity) and the cortex's own
+    surprise s_t = -log p(x_t | x_<t). Token t is a co-reference of stored episode j iff all three hold:
+      (i) content: s_t >= the q-quantile of this telling's own surprise (token 0, which no context predicts, is not content);
+      (ii) specific: c_tj = cos_F(dS_t0, D_j0) (D_j0 = the episode's stored layer-0 change) has a robust z (median / MAD
+           over the candidate episodes) >= z0;
+      (iii) unique owner: the runner-up episode's z for that token is < z0.
+    Candidates = stored episodes that are not permanent, not silent, not the brain's own words (source "self"), as L1.
+    No text is matched: only the brain's own synaptic change and prediction error. -> (links, record); links = one
+    {"idx", "token", "z", "z2"} per linked episode (its best token); fewer than 3 candidates -> no link (no spread)."""
+    ids = cortex.pipe.encode(text)
+    cand = [j for j, e in enumerate(episodes) if not e.permanent and not e.silent and e.source != "self"
+            and len(e.delta) > 1 and e.delta[1] is not None]
+    rec = {"tokens": len(ids), "n_cand": len(cand), "n_content": 0, "thr": None, "links": [], "cands": []}
+    if len(cand) < 3 or len(ids) < 2:
+        return [], rec
+    D = F.normalize(torch.stack([episodes[j].delta[1].flatten().float().cpu() for j in cand]), dim=1)
+    import copy
+    st = copy.deepcopy(base)
+    prev = st[1].float().clone()
+    nll, incs, logits = [], [], None
+    with torch.no_grad():
+        for tok in ids:
+            if logits is not None:
+                nll.append(-float(torch.log_softmax(logits.float().reshape(-1, logits.shape[-1])[-1], -1)[tok]))
+            logits, st = cortex.forward([tok], st)
+            cur = st[1].float().clone()
+            incs.append((cur - prev).flatten().cpu())
+            prev = cur
+    s = torch.tensor([float("-inf")] + nll)   # token 0 is never content
+    thr = float(torch.quantile(s[1:], q))
+    rec.update(n_content=int((s >= thr).sum()), thr=thr)
+    best = {}
+    for t in range(1, len(ids)):
+        if float(s[t]) < thr:
+            continue
+        dS = incs[t]
+        if float(dS.norm()) <= 1e-12:
+            continue
+        c = D @ F.normalize(dS, dim=0)
+        med = c.median()
+        mad = (c - med).abs().median()
+        z = (c - med) / (1.4826 * mad + 1e-6)
+        top = torch.topk(z, 2)
+        z1, z2 = float(top.values[0]), float(top.values[1])
+        k = int(top.indices[0])
+        if z1 >= z0:
+            rec["cands"].append({"t": t, "tok": cortex.pipe.decode([ids[t]]), "s": round(float(s[t]), 3),
+                                 "idx": cand[k], "c": round(float(c[k]), 4), "z": round(z1, 3), "z2": round(z2, 3),
+                                 "unique": z2 < z0})
+        if z1 >= z0 and z2 < z0:
+            j = cand[k]
+            if j not in best or z1 > best[j]["z"]:
+                best[j] = {"idx": j, "token": cortex.pipe.decode([ids[t]]), "z": round(z1, 4), "z2": round(z2, 4)}
+    return sorted(best.values(), key=lambda d: d["idx"]), rec
 
 
 def episode_bytes_for(n_layers: int, n_head: int, head_size: int, key_layers: int = 1) -> int:

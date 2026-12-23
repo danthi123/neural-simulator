@@ -158,13 +158,14 @@ class KeyedHippocampus(Hippocampus):
 
     def store(self, cortex, base, text: str, speaker: str = "User", salience: float = 1.0, permanent: bool = False,
               key_text: str | None = None, contrast: float = 0.0, completion_of: str | None = None,
-              supersede: tuple | None = None):
+              supersede: tuple | None = None, corefer: tuple | None = None):
         if key_text is not None and self.key_name != "S0":
             raise ValueError(f"key_text is only supported with the S0 key, not {self.key_name!r}")
         if (contrast or completion_of is not None) and self.key_name != "S0" and self._layers(cortex) is None:
             raise ValueError(f"contrast/completion need S0 or a key read from stored deltas, not {self.key_name!r}")
         ep = super().store(cortex, base, text, speaker, salience, permanent, key_text=key_text, contrast=contrast,
-                           completion_of=completion_of, **({} if supersede is None else {"supersede": supersede}))
+                           completion_of=completion_of, **({} if supersede is None else {"supersede": supersede}),
+                           **({} if corefer is None else {"corefer": corefer}))
         if self.key_name == "S0":
             return ep
         if self._layers(cortex) is not None:

@@ -46,6 +46,24 @@ def _check_supersede(v):
     return (bar, demote)
 
 
+COREFER_DEFAULT = {"z0": 2.0, "q": 0.5, "boost": 3.0, "demote": 0.333}   # r1_math2 host constants (SCAFFOLDS.md)
+
+
+def _check_corefer(v):
+    """Brain(corefer_supersede=...): None (off), True (the defaults) or a dict over {z0, q, boost, demote}. -> the full
+    dict or None. z0 > 0, q in (0, 1), boost >= 1, demote in [0, 1]."""
+    if v is None or v is False:
+        return None
+    if v is True:
+        v = {}
+    if not isinstance(v, dict) or set(v) - set(COREFER_DEFAULT):
+        raise ValueError(f"corefer_supersede must be None, True or a dict over {sorted(COREFER_DEFAULT)}, not {v!r}")
+    d = {**COREFER_DEFAULT, **{k: float(x) for k, x in v.items()}}
+    if not (d["z0"] > 0 and 0.0 < d["q"] < 1.0 and d["boost"] >= 1.0 and 0.0 <= d["demote"] <= 1.0):
+        raise ValueError(f"corefer_supersede: z0 > 0, q in (0, 1), boost >= 1, demote in [0, 1], not {v!r}")
+    return d
+
+
 IR_TURNS = ("all", "questions")      # Brain(inner_recollection): which heard turns take the two passes
 IR_SPEAKERS = ("carried", "fresh")  # ... and the state pass 2 speaks from (the carried conversation, or the birth state)
 IR_GATES = ("bstar",)               # Brain(inner_recollection={"mode": "blend"}): the gate that decides a blend turn
@@ -540,7 +558,7 @@ class Brain:
                  slept_gate: str | None = None, supersede=None, inner_recollection=DEFAULT,
                  recall_choice=DEFAULT, recall_led_gain=DEFAULT, recall_sup_gain: float | None = None,
                  recall_assembly_tie: bool = False, sleep_assembly_replay: int | None = None,
-                 sleep_rule: str | None = None, sleep_rule_kw: dict | None = None):
+                 sleep_rule: str | None = None, sleep_rule_kw: dict | None = None, corefer_supersede=None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -818,6 +836,17 @@ class Brain:
         info["supersede"] and appended to supersede_log; the new episode keeps ep.supersedes (in episodes.json when
         non-empty). Saved in meta.json when set, so a reopened home keeps it (a given value wins over the saved one).
         EXPLORE only: --brain-kw '{"supersede": [BAR, 0.25]}'.
+        corefer_supersede: (switch, default OFF = None: hear() calls Hippocampus.store exactly as before and the chooser
+        runs verbatim; meta.json and episodes.json carry no new key) r1_math2 co-reference version chains (declared
+        scaffold, SCAFFOLDS.md). True or a dict over {z0 2.0, q 0.5, boost 3.0, demote 0.333}. At the lived telling store
+        a token that is surprising for the telling and that exactly one stored episode owns through layer-0 synaptic
+        co-activation (hippocampus.corefer_links, robust z >= z0, runner-up < z0) links the new episode to it: the old one
+        becomes silent (the night skips it) with strength x demote, the new one x boost (the oracle REPLAY arm), and
+        ep.supersedes records the edge. At recall (HwqChooser.chain) a fired rule-D choice is replaced by the newest
+        superseder inside its near set G when an edge exists there; with no edge in G the choice is rule D's exactly.
+        Needs recall_choice 'hwq' or 'hwq_led' (resolved) and not supersede. Saved in meta.json when set (a given value
+        wins). Engagement: info["corefer"] (the write's record), corefer_log, recall_choice record "chain".
+        EXPLORE only: --brain-kw '{"corefer_supersede": {"z0": 2.0, "q": 0.5, "boost": 3.0, "demote": 0.333}}'.
         inner_recollection: (switch; default = THE DEFAULT STACK below since 12-18; None / False = OFF: hear()
         byte-identical to the pre-flip default; meta.json carries no key) IR, #1 Inner
         recollection (declared scaffold, SCAFFOLDS.md; brain/research/2026-12-17-voice-wall-research-round.md, Step 0
@@ -1030,6 +1059,13 @@ class Brain:
         self.expression_mode = expression_mode
         self.supersede = self._supersede_arg = _check_supersede(supersede)
         self.supersede_log = []   # one record per lived telling store while supersede is on
+        self.corefer_supersede = self._corefer_arg = _check_corefer(corefer_supersede)
+        self.corefer_log = []     # one record per lived telling store while corefer_supersede is on
+        if self.corefer_supersede is not None:
+            if self.supersede is not None:
+                raise ValueError("corefer_supersede is not with supersede (two supersession rules)")
+            if recall_choice not in ("hwq", "hwq_led"):
+                raise ValueError(f"corefer_supersede needs recall_choice 'hwq' or 'hwq_led' (resolved: {recall_choice!r})")
         if expression_window not in ("turn", "reply"):
             raise ValueError(f"expression_window must be 'turn' or 'reply', not {expression_window!r}")
         if expression_window == "reply" and expression_mode is None:
@@ -1442,6 +1478,7 @@ class Brain:
         self._bstar_turn = None   # know_rule "B": a B* read is cached for THIS turn only
         if self._rc is not None:   # Brain(recall_choice): the HWQ choice runs only inside this turn's speaking
             self._rc.last = None
+            self._rc.chain = self.corefer_supersede is not None   # r1_math2: resolve to the version-chain head
             self._rc.active = True
             rc_c0 = (self._rc.cost["read_s"], self._rc.cost["choose_s"])
         try:
@@ -1474,8 +1511,13 @@ class Brain:
             self.hippocampus.store(self.cortex, self.base, f"{text}\n\nAssistant: {reply.strip()}" if lived else text,
                                    speaker="User", key_text=text if lived and self.episode_format == "lived_key" else None,
                                    contrast=self.speaker_contrast,
-                                   **({} if self.supersede is None else {"supersede": self.supersede}))
+                                   **({} if self.supersede is None else {"supersede": self.supersede}),
+                                   **({} if self.corefer_supersede is None else
+                                      {"corefer": tuple(self.corefer_supersede[k] for k in ("z0", "q", "boost", "demote"))}))
             info["stored"] = True
+            if self.corefer_supersede is not None:   # r1_math2 engagement record (switch on only)
+                info["corefer"] = self.hippocampus.last_corefer
+                self.corefer_log.append(self.hippocampus.last_corefer)
             if self.supersede is not None:   # L1 engagement record (switch on only)
                 info["supersede"] = self.hippocampus.last_supersede
                 self.supersede_log.append(self.hippocampus.last_supersede)
@@ -3326,6 +3368,10 @@ class Brain:
             meta["supersede"] = list(self.supersede)
         else:
             meta.pop("supersede", None)
+        if self.corefer_supersede is not None:   # r1_math2: the value only when set (an OFF home has no key)
+            meta["corefer_supersede"] = dict(self.corefer_supersede)
+        else:
+            meta.pop("corefer_supersede", None)
         ds = getattr(self, "default_stack", None) or {}
         ir_default = ds.get("on") and "inner_recollection" in ds.get("defaulted", ())
         if self.inner_recollection is not None and not ir_default:   # IR: the value only when GIVEN (an OFF home, and
@@ -3491,6 +3537,8 @@ class Brain:
                              "uncoupled, sleep_frame_bind, replay_release or replay_priority")
         sp = meta.pop("supersede", None)   # L1: a given value wins, else the saved one
         self.supersede = self._supersede_arg if self._supersede_arg is not None else _check_supersede(sp)
+        cf = meta.pop("corefer_supersede", None)   # r1_math2: a given value wins, else the saved one
+        self.corefer_supersede = self._corefer_arg if self._corefer_arg is not None else _check_corefer(cf)
         ir = meta.pop("inner_recollection", None)   # IR: a given value (False = off) wins, else the saved one
         if self._ir_arg is None:
             self.inner_recollection = _check_inner_recollection(ir)
