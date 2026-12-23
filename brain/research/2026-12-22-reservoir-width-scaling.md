@@ -165,3 +165,17 @@ n=1024 lr0.001 no (+0.46 -> +0.38), sparse no. No arm meets more than one bar fa
 | 11 | One seed carrying anything | NARROWED | Claims 1, 3, 4, 6 rest on single-seed arms; only n=8192 and n=1024 lr0.01 (5.244/5.234/5.19) have 3 seeds. |
 
 Lenses. (a) Engagement: see 8-9; lesion/permutation not applicable, k-WTA and lazy-skip have no recorded counts (UNDEFINED, not PASS). (b) Answer-rate: not applicable, no default-on candidate or abstention probes in this packet (tools/answer_rate.py not run). (c) Where-ran: `python tools/where_ran.py` on the 11 run files reports host UNKNOWN for all 11 (no host field in the copied run JSONs); the full-stream sources under `_scratch_gy/full/` carry `meta.host = dant123-wk` (sparse 8192 checked), the PARTIAL sparse 65536 JSONs carry no host. Validity depends on the workstation-local `_scratch_gy/data.npz` (sha a33422c859534eb5), which the pool/AWS nodes do not hold.
+
+## Addendum 12-23 04:20: the lr-matched width curve (gap-fillers the skeptic named)
+
+Dense eprop_kp_E at lr 0.001, wd 0.05, full 81.8M stream, seed 42 (n=8192 is seed 42 of the 3-seed set), held-out NLL:
+
+| n | 8M | 16M | 32M | 64M | 81.8M |
+|---|---|---|---|---|---|
+| 1024 | 5.412 | 5.169 | 4.969 | 4.814 | 4.770 |
+| 2048 | 5.264 | 5.052 | 4.877 | 4.741 | 4.703 |
+| 4096 | 5.179 | 4.994 | 4.839 | 4.710 | 4.676 |
+| 8192 | - | - | - | - | 4.710 |
+
+Width helps a little and saturates: -0.067 (1024->2048), -0.027 (2048->4096), +0.034 (4096->8192). At matched lr the best
+width is about n=4096; 8x width buys under 0.1 nats. Single seed below n=8192. Results: `_scratch_gy/full/eprop_kp_E_n{2048,4096}_lr0.001_s42.json`.
