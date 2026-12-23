@@ -1,0 +1,13 @@
+[aws-growth] k0: pull
+  [k0] [aws-brain] results in /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch/brainv2/aws/20261223-1118-1082000:
+  [k0] 2026-12-23 16:25:21 start j000_tfm_small_2m_s42
+  [k0] 2026-12-23 16:26:43 end j000_tfm_small_2m_s42 rc 0
+  [k0] 2026-12-23 16:26:43 all done
+  [k0] {
+  [k0]     "Return": true,
+  [k0]     "GroupId": "sg-0b84ed3f6329bcc3d"
+  [k0] }
+  [k0] [aws-brain] terminated i-0ffc172a94f3f2427, deleted sg-0b84ed3f6329bcc3d
+pulled j000_tfm_small_2m_s42
+1/1 jobs pulled, 0 instance(s) live -- COMPLETE
+exit=0

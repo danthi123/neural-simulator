@@ -1,0 +1,8 @@
+✓ aws_budget: spend_today≈$0.00 (+$1.01 if launched) <= cap $50.00
+k0: 1 job(s), est 15 min, dead-man 44 min
+worst case (every dead-man fires): $0.77
+[aws-growth] batch smoke-tfm2m-1223: 0 project instance(s) already up, AMI ami-00a808dd4c3271894, type g5.xlarge; launching
+[aws-growth] k0: launching (i-00a808dd4c3271894)
+[aws-growth] k0: [aws-brain] running 2 job(s) on i-0ffc172a94f3f2427; it stops itself when done (dead-man 44 min).
+[aws-growth] 1 instance(s) running batch smoke-tfm2m-1223. Next: bash tools/aws_growth_batch.sh watch smoke-tfm2m-1223 (or pull)
+exit=0

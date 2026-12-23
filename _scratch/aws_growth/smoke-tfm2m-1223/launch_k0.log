@@ -1,0 +1,8 @@
+✓ aws_budget: spend_today≈$0.00 (+$1.01 if launched) <= cap $50.00
+[aws-brain] launched i-0ffc172a94f3f2427 (g5.xlarge), waiting for it to boot...
+Shutdown scheduled for Wed 2026-12-23 17:04:58 UTC, use 'shutdown -c' to cancel.
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+2.11.0+cu130 NVIDIA A10G
+[aws-brain] running 2 job(s) on i-0ffc172a94f3f2427; it stops itself when done (dead-man 44 min).
+[aws-brain] later: bash tools/aws_brain_batch.sh pull

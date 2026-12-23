@@ -1,0 +1,222 @@
+{
+ "arm": "plugin",
+ "n": 1024,
+ "lr": null,
+ "wd": null,
+ "seed": 42,
+ "K": 4,
+ "nan": false,
+ "checkpoints": [
+  {
+   "tokens": 1000000,
+   "window": 244,
+   "tokens_exact": 999424,
+   "heldout": 5.992534459783264,
+   "control": 5.9859292517319505,
+   "first1M": 5.76919769962486,
+   "probes": {
+    "pre": {
+     "A": {
+      "city": 10.08825590133667,
+      "job": 10.340860204696655
+     },
+     "B": {
+      "city": 9.982679252624513,
+      "job": 10.310460052490235
+     },
+     "C": {
+      "city": 10.018538570404052,
+      "job": 10.332911987304687
+     }
+    },
+    "inj": {
+     "A": {
+      "city": 9.025430316925048,
+      "job": 8.948764238357544
+     },
+     "B": {
+      "city": 8.865408573150635,
+      "job": 8.946178865432739
+     },
+     "C": {
+      "city": 8.982162714004517,
+      "job": 9.086408767700195
+     }
+    },
+    "later": {
+     "A": {
+      "city": 9.895044078826905,
+      "job": 9.218160800933838
+     },
+     "B": {
+      "city": 9.709202079772949,
+      "job": 9.151730031967164
+     },
+     "C": {
+      "city": 9.908939895629883,
+      "job": 9.574010105133057
+     }
+    }
+   },
+   "eval_secs": 24.782590627670288,
+   "secs": 39.392030477523804,
+   "steps": 244,
+   "lr_now": 0.001
+  },
+  {
+   "tokens": 1998848,
+   "window": 488,
+   "tokens_exact": 1998848,
+   "heldout": 5.701929808857381,
+   "control": 5.712047606289537,
+   "first1M": 5.699071030985843,
+   "probes": {
+    "pre": {
+     "A": {
+      "city": 10.605366363525391,
+      "job": 10.139450731277465
+     },
+     "B": {
+      "city": 10.432035484313964,
+      "job": 9.83432417869568
+     },
+     "C": {
+      "city": 10.689809341430664,
+      "job": 10.452586555480957
+     }
+    },
+    "inj": {
+     "A": {
+      "city": 9.24933985710144,
+      "job": 9.071998949050903
+     },
+     "B": {
+      "city": 9.018291463851929,
+      "job": 8.820362367630004
+     },
+     "C": {
+      "city": 9.312252731323243,
+      "job": 9.42457272529602
+     }
+    },
+    "later": {
+     "A": {
+      "city": 11.840836305618286,
+      "job": 9.158949604034424
+     },
+     "B": {
+      "city": 11.928028907775879,
+      "job": 9.260887622833252
+     },
+     "C": {
+      "city": 11.545260810852051,
+      "job": 9.32533205986023
+     }
+    }
+   },
+   "eval_secs": 24.717604875564575,
+   "secs": 78.42428731918335,
+   "steps": 488,
+   "lr_now": 0.001
+  }
+ ],
+ "preq": [
+  {
+   "tokens": 999424,
+   "nll": 6.377891843436195
+  },
+  {
+   "tokens": 1998848,
+   "nll": 5.675068454664262
+  }
+ ],
+ "secs": 78.42480802536011,
+ "init_secs": 1.2657811641693115,
+ "eval_secs": 49.50019550323486,
+ "train_secs": 28.924612522125244,
+ "windows": 488,
+ "tokens_streamed": 1998848,
+ "train_ms_per_Mtok": 14470.641350480499,
+ "plugin": "/home/ubuntu/brainv2/code/_scratch_gs/plugins/tfm.py",
+ "plugin_kw": {
+  "size": "small",
+  "lr": 0.001
+ },
+ "name": "tfm_small",
+ "plugin_info": {
+  "size": "small",
+  "lr": 0.001,
+  "wd": 0.1,
+  "warmup": 100,
+  "clip": 1.0,
+  "sched": "const",
+  "prefix": 64,
+  "d": 512,
+  "L": 8,
+  "H": 8,
+  "n_params": 33493632,
+  "context": 128
+ },
+ "secs_per_Mtok": 14.470641350480498,
+ "peak_vram_gb": 3.730485439300537,
+ "meta": {
+  "data": "_scratch_gy/data.npz",
+  "data_sha": "a33422c859534eb5",
+  "host": "ip-172-31-34-185",
+  "ckpts": [
+   [
+    1000000,
+    244
+   ],
+   [
+    1998848,
+    488
+   ]
+  ],
+  "cap_windows": 488,
+  "stream_tokens_total": 82820544,
+  "heldout_tokens": 376704,
+  "control_tokens": 1000000,
+  "first1M_tokens": 999488,
+  "names_unseen": true,
+  "n_cities": 20,
+  "n_jobs": 19,
+  "streams": 64,
+  "window": 64,
+  "cmd": "net",
+  "out": "/home/ubuntu/brainv2/results/j000_tfm_small_2m_s42.json",
+  "arm": "plugin",
+  "n": 1024,
+  "lr": null,
+  "wd": null,
+  "seed": 42,
+  "K": 4,
+  "tf32": 1,
+  "fork": 1,
+  "k": 1024,
+  "f": 128,
+  "block": 64,
+  "store": "fp32",
+  "max_tokens": 2000000,
+  "device": "cuda",
+  "plugin": "_scratch_gs/plugins/tfm.py",
+  "plugin_kw": "{\"size\":\"small\",\"lr\":0.001}",
+  "kw": {
+   "size": "small",
+   "lr": 0.001
+  },
+  "where_ran": {
+   "aws": true,
+   "instance_id": "i-0ffc172a94f3f2427",
+   "instance_type": "g5.xlarge",
+   "ami": "ami-00a808dd4c3271894",
+   "region": "us-east-1",
+   "brain_batch": "20261223-1118-1082000",
+   "growth_batch": "smoke-tfm2m-1223",
+   "instance_k": 0,
+   "code_commit": "0512f3a8bf8289fdfd3b0dfd492ca6bdf7ab6a88",
+   "pulled_at": "2026-12-23 11:40:43 EST",
+   "remote_host": "ip-172-31-34-185"
+  }
+ }
+}

@@ -41,7 +41,9 @@
 # dead-man fires) plus today's spend exceeds AWS_DAILY_CAP_USD (50). Dead-man per instance = 20 + 5 (preflight) +
 # 1.25 x its estimated minutes (AWS_GROWTH_FULL_MIN 90 per full-stream job, AWS_GROWTH_SCREEN_MIN 30 per job with
 # --max-tokens <= 32M), capped at 720; AWS_GROWTH_MAX_MIN overrides. AWS_GROWTH_GRACE_MIN (20) keeps an instance up
-# after its jobs so `pull`/`watch` copies results without a restart (a stopped g5 cannot always restart). A launch
+# after its jobs so `pull`/`watch` copies results without a restart (a stopped g5 cannot always restart).
+# The last 5 min of that grace refuse SSH (systemd writes /run/nologin 5 min before a scheduled shutdown), so keep
+# GRACE >= POLL + 5. Smoke 12-23: A10G ran tfm_small at 1.4-1.5x the 3090's s/Mtok; NLL matched within 0.006 nats. A launch
 # that fails before its jobs start is terminated at once (no results to keep).
 # Env: AWS_GROWTH_K, AWS_GROWTH_TYPE (g5.xlarge), AWS_GROWTH_AMI (pin; default the newest "Deep Learning OSS Nvidia
 # Driver AMI GPU PyTorch 2.11 (Ubuntu 24.04)", the local torch 2.11), AWS_GROWTH_OVERWRITE=1 (allow out paths that
@@ -131,7 +133,7 @@ launch)
     PID[$k]=$!
     # Stagger: the next launch (and its own budget check) starts once this one has its instance recorded.
     for _ in $(seq 1 120); do [ -f "$sf" ] && break; kill -0 "${PID[$k]}" 2>/dev/null || break; sleep 2; done
-    echo "[aws-growth] k$k: launching ($(grep -m1 -o 'i-[0-9a-f]*' "$sf" 2>/dev/null || echo 'no instance yet'))"
+    echo "[aws-growth] k$k: launching ($(sed -n 's/^instance=//p' "$sf" 2>/dev/null | grep . || echo 'no instance yet'))"
   done < <("$PY" "$LIB" instances --bdir "$BD")
   OK=0
   while IFS=$'\t' read -r k sf _jf _mm _up; do

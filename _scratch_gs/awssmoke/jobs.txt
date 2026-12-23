@@ -1,0 +1,1 @@
+/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gs/awssmoke/tfm_small_2m_s42.json /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gs/plugins/tfm.py net --arm plugin --plugin-kw '{"size": "small", "lr": 0.001}' --data _scratch_gy/data.npz --seed 42 --fork 1 --max-tokens 2000000

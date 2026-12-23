@@ -1,0 +1,3 @@
+# aws_growth_batch smoke-tfm2m-1223 instance k0: 1 job(s), est 15 min
+k0_preflight brain.experiments.growth_yardstick net --arm plugin --plugin-kw {"size":"small","lr":0.001} --data _scratch_gy/data.npz --seed 42 --fork 1 --plugin _scratch_gs/plugins/tfm.py --max-tokens 100000
+j000_tfm_small_2m_s42 brain.experiments.growth_yardstick net --arm plugin --plugin-kw {"size":"small","lr":0.001} --data _scratch_gy/data.npz --seed 42 --fork 1 --max-tokens 2000000 --plugin _scratch_gs/plugins/tfm.py
