@@ -7,7 +7,8 @@
 # Optional env: AWS_BRAIN_ENV="K=V ..." (exported for every job via ~/brainv2/env.sh), AWS_BRAIN_AMI=ami-... (pin the
 # image instead of the newest Deep Learning AMI), AWS_BRAIN_AMI_RECORD=1 (export AWS_AMI_ID in env.sh for life.py
 # provenance), AWS_BRAIN_UPLOAD (extra inputs), AWS_BRAIN_PULL_WORK=1 (pull also copies ~/brainv2/work/, e.g. life
-# homes). All unset = the old behaviour exactly (no env.sh is written).
+# homes), AWS_BRAIN_CODE_PATHSPEC (ship only this git pathspec of HEAD, not all of brain/). All unset = the old
+# behaviour exactly (no env.sh is written).
 # sync: while the instance runs, copy the results so far (no start, no terminate). Poll with `sync`, not `status`:
 # a stopped g6 cannot always restart (InsufficientInstanceCapacity, 2026-11-16), and the results live on its disk.
 # jobs.txt: the tools/brain_batch_run.sh format ("<name> <sleep_probe args>" or "<name> brain.<module> <args>",
@@ -76,7 +77,13 @@ launch)
   "${SSH[@]}" "${R[@]}" "sudo shutdown -h +$MAX_MIN" || { echo "⛔ could not arm the dead-man; stopping"; aws ec2 stop-instances --region "$REGION" --instance-ids "$IID" >/dev/null; exit 1; }
   "${SSH[@]}" "${R[@]}" "mkdir -p ~/brainv2/code ~/brainv2/models ~/brainv2/results && /opt/pytorch/bin/python -m pip -q install rwkv==0.8.32 && /opt/pytorch/bin/python -c 'import torch; assert torch.cuda.is_available(); print(torch.__version__, torch.cuda.get_device_name(0))'" \
     || { echo "⛔ provisioning failed; stopping the instance"; aws ec2 stop-instances --region "$REGION" --instance-ids "$IID" >/dev/null; exit 1; }
-  git archive HEAD brain | "${SSH[@]}" "${R[@]}" "tar -x -C ~/brainv2/code"
+  # Optional AWS_BRAIN_CODE_PATHSPEC (one git pathspec, e.g. ':(glob)brain/**/*.py': 8 MB instead of the 287 MB brain/
+  # tree with its results jsons). Unset = the whole brain/ tree, unchanged.
+  if [ -n "${AWS_BRAIN_CODE_PATHSPEC:-}" ]; then
+    git archive HEAD -- "$AWS_BRAIN_CODE_PATHSPEC" | "${SSH[@]}" "${R[@]}" "tar -x -C ~/brainv2/code"
+  else
+    git archive HEAD brain | "${SSH[@]}" "${R[@]}" "tar -x -C ~/brainv2/code"
+  fi
   # ~/brainv2/env.sh (run.sh sources it), only when AWS_BRAIN_ENV or AWS_BRAIN_AMI_RECORD is set: AWS_AMI_ID
   # (life.py provenance; record-only) if AWS_BRAIN_AMI_RECORD, then AWS_BRAIN_ENV. Both unset = no env.sh (unchanged).
   if [ -n "${AWS_BRAIN_ENV:-}" ] || [ -n "${AWS_BRAIN_AMI_RECORD:-}" ]; then
