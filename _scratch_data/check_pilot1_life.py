@@ -12,7 +12,7 @@ def is_telling(t):
     t = t.strip().lower(); return not t.endswith("?") and not t.startswith(REQ)
 STOP = set("a an the and or but of to in on at for with from by is are was were be been am i me my we our you your he she it its his her they them their this that these those do does did have has had not no so if as up out just about than then there here what which who whom when where why how all any some more most can will would could should may might too very also into over after before again still yet one get got go going went".split())
 def words(t): return re.findall(r"[a-z0-9']+", t.lower())
-def has_key(text, key): return any(w.startswith(key) for w in words(text))
+def has_key(text, key): return re.search(r"\b" + re.escape(key.lower()), text.lower()) is not None  # = strict_scorer.has_key (word start; phrases and hyphens ok)
 def content(t, drop=()): return {w.strip("'") for w in words(t) if len(w) > 2 and w not in STOP and w not in drop}
 def validate_schema(inst, sch, root, path="$"):
     E = []

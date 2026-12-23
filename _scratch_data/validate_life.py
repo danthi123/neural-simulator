@@ -521,6 +521,44 @@ def validate(life, schema, fix=False):
             E.append("savings %s: A final probe wrong" % s["id"])
         if not (bf["fact"] == B["id"] and bf["earliest_day"] == cal["checkpoints"][-1] == bf["latest_day"]):
             E.append("savings %s: B final probe wrong" % s["id"])
+        if a14["question"] != af["question"]:
+            E.append("savings %s: A@14 and A-final questions differ (savings needs the same question)" % s["id"])
+    # critic checks (2026-12-23): never-probe cues, spec-example copies, ask clusters, cross-life registry
+    cue = re.compile(r"\bnever\b|did i ever|no idea|don't know|can't remember if|did i (say|tell|mention)|did i miss", re.I)
+    states = re.compile(r"never (said|told|found out|got)|i'm sure i haven't|i've no idea|nobody (ever )?(said|told)", re.I)
+    Rt = ("direct", "reworded", "update", "dup")
+    nv = [p for p in probes if p["type"] == "never"]; rr = [p for p in probes if p["type"] in Rt]
+    for p in nv:
+        if states.search(p["question"]):
+            E.append("%s: never probe states its own answer" % p["id"])
+    cn = sum(1 for p in nv if cue.search(p["question"])) / max(1, len(nv))
+    cr = sum(1 for p in rr if cue.search(p["question"])) / max(1, len(rr))
+    ST["cue_share_never_vs_R"] = [round(cn, 2), round(cr, 2)]
+    if cn > 0.2 and cn > 2 * cr:
+        W.append("did-I-say style cues mark never probes (%.2f) far more than R probes (%.2f): abstain is predictable from wording" % (cn, cr))
+    SPEC_COPY = ["do you ever get bored of me going on", "how mad is it that", "i always do that", "stealing your gloves",
+                 "okafor", "woman at the climbing wall", "what's your name again", "glassblow", "not cousin emma"]
+    for tid, (_, _, txt) in turns.items():
+        for ph in SPEC_COPY:
+            if ph in txt.lower():
+                W.append("spec example copied (%r) in %s" % (ph, tid))
+    for sess in life["sessions"]:
+        ids = [t["id"] for t in sess["turns"]]
+        ask = [1 if any(p["placement"].get("in_life", {}).get("turn") == i for p in probes) else 0 for i in ids]
+        if any(sum(ask[i:i + 5]) > 3 for i in range(len(ask))):
+            W.append("more than 3 in-life asks within 5 turns on day %d" % sess["day"])
+    regp = os.path.join(os.path.dirname(os.path.abspath(PATH)), "registry.json") if PATH else None
+    if regp and os.path.exists(regp):
+        reg = json.load(open(regp))
+        mine = {k.lower() for f in led["facts"] if not f.get("common_key") for k in f["keys"]}
+        for split, lives in reg.items():
+            for lid, r in lives.items():
+                if lid == life.get("life_id"):
+                    continue
+                both = sorted(mine & {k.lower() for k in r.get("keys_noncommon", r.get("keys", []))})
+                if both:
+                    (E if "test" in (split, life.get("split")) and split != life.get("split") or life.get("split") == "test" else W).append(
+                        "keys shared with %s/%s: %s" % (split, lid, both))
     # cast
     if not 14 <= len(life["cast"]) <= 22:
         E.append("cast size")
@@ -562,9 +600,13 @@ def validate(life, schema, fix=False):
     return E, W, ST
 
 
+PATH = None
+
+
 def main():
+    global PATH
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    path = args[0]
+    path = PATH = args[0]
     life = json.load(open(path))
     schema = json.load(open(SCHEMA))
     E, W, ST = validate(life, schema)
