@@ -11,3 +11,5 @@ raw/
 *.zip
 *.tar
 *.tar.*
+dl_*/
+babylm/
