@@ -15,6 +15,8 @@ stream has no known horizon, as for the nets), grad-norm clip. bf16 autocast on 
 kw: size small (~33M learned params, about eprop n1024's 2*V*n = 32.8M) | medium (~90M) | tiny (tests);
     or explicit d, L, H. lr (default 1e-3), wd (0.1), warmup (windows, default 100 = 0.41M tokens), clip (1.0),
     sched const | invsqrt (lr * sqrt(warmup / step) after warmup).
+    cool_end (stream tokens, default absent = OFF, byte-identical) + cool_frac (0.2): linear cooldown of the lr to 0
+    over the last cool_frac * cool_end tokens (_scratch_gs/cooldown.py; window index = self.steps).
 """
 import copy
 import math
@@ -91,12 +93,22 @@ class TfmLearner:
         self.name = "tfm_%s" % (self.kw["size"] if not any(k in kw for k in ("d", "L", "H"))
                                 else "d%dL%dH%d" % (arch["d"], arch["L"], arch["H"]))
         self.n_params = sum(p.numel() for p in self.model.parameters())
+        self.cool = None
+        if self.kw.get("cool_end") is not None:                 # default OFF: no import, no attribute use below
+            import importlib.util, os
+            spec = importlib.util.spec_from_file_location(
+                "gs_cooldown", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cooldown.py"))
+            cd = importlib.util.module_from_spec(spec); spec.loader.exec_module(cd)
+            self.cool, self._cool_scale = cd.from_kw(self.kw), cd.scale   # a function deep-copies atomically (fork)
+            self.name += cd.tag(self.cool)
 
     def _lr(self):
         s, w = self.steps + 1, max(1, int(self.kw["warmup"]))
         if s <= w:
-            return self.kw["lr"] * s / w
-        return self.kw["lr"] * (math.sqrt(w / s) if self.kw["sched"] == "invsqrt" else 1.0)
+            lr = self.kw["lr"] * s / w
+        else:
+            lr = self.kw["lr"] * (math.sqrt(w / s) if self.kw["sched"] == "invsqrt" else 1.0)
+        return lr if self.cool is None else lr * self._cool_scale(self.cool, self.steps)
 
     def _logits(self, ids, keep_from):
         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=self.amp):
@@ -145,7 +157,10 @@ class TfmLearner:
         return {s: {nm: float(nl[c][fx[s]].mean()) for nm, c in zip(("city", "job"), cols)} for s in ("A", "B", "C")}
 
     def stats(self):
-        return {"steps": self.steps, "lr_now": self._lr()}
+        out = {"steps": self.steps, "lr_now": self._lr()}
+        if self.cool is not None:
+            out["cool_scale"] = self._cool_scale(self.cool, max(0, self.steps - 1))   # applied to the LAST update
+        return out
 
     def info(self):
         return {**self.kw, **self.arch, "n_params": self.n_params, "context": 2 * self.P}

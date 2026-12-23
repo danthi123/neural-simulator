@@ -7,7 +7,8 @@ rep=1.0, cap=4608. Only the mixture (eprop specialist, counts, gate) is absent: 
 log-probs and trained on its own CE, then takes the replay steps. Differences from tfm_small: replay only. Differences
 from g4c4's generalist: none in the transformer arm itself, but the init seed is args.seed (the tfm_small baseline's)
 rather than args.seed+1; the replay sampler is re-seeded to c4's value (args.seed+1+4242) so the draws match.
-kw: tsize (small), tlr (1e-3), twd (0.1), rep (1.0), cap (4608).
+kw: tsize (small), tlr (1e-3), twd (0.1), rep (1.0), cap (4608); cool_end / cool_frac (default absent = OFF,
+byte-identical): linear lr cooldown (_scratch_gs/cooldown.py), passed to tfm.py (its replay steps reuse that lr).
 """
 import importlib.util
 import os
@@ -39,11 +40,14 @@ class TfmReplay:
     def __init__(self, V, k, seed):
         self.V, self.k = V, k
         dev = torch.device(k["_device"])
-        self.comp = c4.ReplayTfm(V, {"size": k["tsize"], "lr": k["tlr"], "wd": k["twd"]}, seed, dev, k["rep"], k["cap"])
+        tkw = {"size": k["tsize"], "lr": k["tlr"], "wd": k["twd"]}
+        if k.get("cool_end") is not None:                     # default OFF
+            tkw.update({"cool_end": k["cool_end"], "cool_frac": k.get("cool_frac", 0.2)})
+        self.comp = c4.ReplayTfm(V, tkw, seed, dev, k["rep"], k["cap"])
         self.comp.gen = torch.Generator().manual_seed(seed + 1 + 4242)   # same sampler stream as g4c4 at this seed
         self.T = self.comp.T
         self.net = _Net(self)
-        self.name = "ctrl_tfm_%s_replay%g" % (k["tsize"], k["rep"])
+        self.name = "ctrl_tfm_%s_replay%g" % (k["tsize"], k["rep"]) + self.T.name[len("tfm_%s" % k["tsize"]):]
 
     def step(self, x):
         lg = self.comp.forward(x)
