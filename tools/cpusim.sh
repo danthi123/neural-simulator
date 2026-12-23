@@ -42,7 +42,7 @@ run_remote() {  # $1 node; returns command rc (or 254 = fall back to local)
   local R="node@$node:$MIR/_scratch/wt-mixday"
   rsync -a -e "$SSH" --include='*/' --include='*.py' --exclude='*' "$WT/brain/" "$R/brain/" >/dev/null 2>&1 || return 254
   rsync -a -e "$SSH" "$WT/tools/" "$R/tools/" >/dev/null 2>&1
-  $SSH node@$node "mkdir -p $MIR/_scratch/wt-mixday/_scratch_gy"
+  $SSH node@$node "mkdir -p $MIR/_scratch/wt-mixday/_scratch_gy $MIR/_scratch/wt-mixday/_scratch_arch/hybrid $MIR/_scratch/wt-mixday/_scratch_gs $MIR/_scratch/wt-mixday/$DD" || return 254
   rsync -a -e "$SSH" "$WT/_scratch_gy/data.npz" "$WT/_scratch_gy/ts.npz" "$R/_scratch_gy/" >/dev/null 2>&1 || return 254
   for top in _scratch_arch/hybrid _scratch_gs; do
     [ -d "$WT/$top" ] && rsync -a -e "$SSH" --max-size=20M --include='*/' --include='*.py' --include='*.sh' --include='*.json' --exclude='*' "$WT/$top/" "$R/$top/" >/dev/null 2>&1
