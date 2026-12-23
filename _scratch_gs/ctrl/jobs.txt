@@ -1,0 +1,4 @@
+/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gs/ctrl/tfm_replay_s42.json /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gs/ctrl/tfm_replay.py net --arm plugin --data _scratch_gy/data.npz --fork 1 --seed 42 --plugin-kw '{"rep": 1.0}'
+/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gs/ctrl/g3c3_norep_s42.json /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gs/g4/c4.py net --arm plugin --data _scratch_gy/data.npz --fork 1 --seed 42 --plugin-kw '{"rep": 0.0}'
+/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gs/ctrl/g4c4_s43.json /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gs/g4/c4.py net --arm plugin --data _scratch_gy/data.npz --fork 1 --seed 43 --plugin-kw '{"rep": 1.0}'
+/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gs/ctrl/tfm_replay_s43.json /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gs/ctrl/tfm_replay.py net --arm plugin --data _scratch_gy/data.npz --fork 1 --seed 43 --plugin-kw '{"rep": 1.0}'
