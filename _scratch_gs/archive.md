@@ -89,3 +89,11 @@ g5c6 | WILD: surprise-written episodic slots (512k ring, learned metric, tied-em
 - g4c4 minus e-prop 4.114 vs g4c4 4.105 at 81.8M: our network adds ~0.01. g4c4 medium (tlr1e-3) 4.083 vs tfm_medium(3e-4) 4.242 (const lr).
 - Anytime 16M screens: r1_math1 (CF 1.14/1.17/1.15) and r1_bio2 (CF 1.09/1.11/1.11) PASS the gate (CF>=0.6 at 4/8/16M, plasticity kept, beat EMA);
   EMA and schedule-free capture CF but wreck topic-shift plasticity (ts0.5 +1.5). Seed 42 screen only; judge/confirm/skeptic pending.
+
+## 12-23 ANYTIME COOLDOWN ROUND
+- 6 candidates screened (16M + 2M shift, seed 42). PASS: r1_math2 (CF 1.14/1.17/1.15, h16 4.761) and r1_bio2 (1.09/1.11/1.11, 4.768). NEAR: r1_dyn2, r1_bio1. FAIL: r1_dyn1, r1_math1. (Correction: the 18:30 line naming r1_math1 as a pass meant r1_math2.)
+- Mechanism: fixed-share mixture over raw + EMA twins; fixes EMA's shift lag (ts0.5 3.19 vs 4.75) and keeps ret (0.40 vs 1.94).
+- Confirm 81.8M s42: CF 0.94 vs EMA 0.91; margin over EMA only 0.010 (0.001-0.003 at 32/64M).
+- Skeptic: held-out gain is the slow EMA members (mixture 0.006 below best EMA 1M); a context-gated EMA ensemble, not a new cooldown; 4 forwards per read.
+- Caveats: seed 42 only; oracle on AWS A10G vs 3090 (CF error ~3-5%); ret is twin lag, fades on long shifts.
+- Next: one-forward version, members beyond EMA, long-shift test, six seeds. Note: brain/research/2026-12-23-anytime-cooldown.md
