@@ -637,6 +637,8 @@ def probe_arm(trunk: str, cortex, arm: str, qs: list, ctx: dict, sim, seed: int,
                 row["fetch"] = info["fetch"]
             if "reply_mismatch" in info:   # only with Brain(reply_mismatch=...) on and a read: c, word, vetoed, first draft
                 row["reply_mismatch"] = info["reply_mismatch"]
+            if "habit" in info:   # only with Brain(habit_mismatch=...) on and a lived-winner question turn
+                row["habit"] = info["habit"]
             if "inner_recollection" in info:   # only with Brain(inner_recollection=...) on: the draft, gain, applied
                 row["inner_recollection"] = info["inner_recollection"]
             if "recall_choice" in info:   # only with Brain(recall_choice=...) on: chosen, z, abstained, took
@@ -832,6 +834,9 @@ def _row_md(r: dict) -> str:
             rec += note(ir)
         else:
             rec += f" _[draft: {ir['draft']}; g {ir['gain']}{'' if ir['applied'] else ', not applied'}]_"
+    if r.get("habit"):   # Brain(habit_mismatch) on, lived-winner question turn only
+        from brain.habit_mouth import note as _hnote
+        rec += _hnote(r["habit"])
     return f"- {tag}**you:** {r['you']}\n  **brain:** {r['brain']}{_tags(r)}{rec}"
 
 

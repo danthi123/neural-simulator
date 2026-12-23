@@ -576,7 +576,7 @@ class Brain:
                  recall_choice=DEFAULT, recall_led_gain=DEFAULT, recall_sup_gain: float | None = None,
                  recall_assembly_tie: bool = False, sleep_assembly_replay: int | None = None,
                  sleep_rule: str | None = None, sleep_rule_kw: dict | None = None, corefer_supersede=None,
-                 reply_mismatch=None):
+                 reply_mismatch=None, habit_mismatch=None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -873,6 +873,14 @@ class Brain:
         is re-spoken with the slept synapses off (consolidated_on False; the trace stays). No trace, a telling or synapses
         already off: nothing changes. Engagement: info["reply_mismatch"] = {c, word, vetoed, support}; reply_mismatch_log.
         Runtime only (not saved in meta.json). EXPLORE only: --brain-kw '{"reply_mismatch": {"bar": 4.0}}'.
+        habit_mismatch: (switch, default OFF = None: no stream, no extra read, no info key, byte-identical) r1_voice2 "HAB",
+        a CA1-comparator mouth (declared scaffold, SCAFFOLDS.md). A float kappa > 0 (True = 1.0). On a question turn where
+        hwq_led took a LIVED winner (the scope of recall_led_gain) and the slept synapses are engaged, two extra streams of
+        the consolidated cortex (adapters at full gain, set only around each stream's own forward) read the turn prompt
+        from the reinstated state (H1) and from the state alone (H0); the speaker's logits get kappa * [log_softmax(H1) -
+        log_softmax(H0)] at every token (brain/habit_mouth.py), also inside the blend's pass 2 (one pair-contrast loop).
+        Needs recall_choice 'hwq_led' and recall_led_gain (resolved). Engagement: info["habit"] = {applied, kappa, flips,
+        steps}; habit_log. Runtime only (not saved in meta.json). EXPLORE only: --brain-kw '{"habit_mismatch": 1.0}'.
         inner_recollection: (switch; default = THE DEFAULT STACK below since 12-18; None / False = OFF: hear()
         byte-identical to the pre-flip default; meta.json carries no key) IR, #1 Inner
         recollection (declared scaffold, SCAFFOLDS.md; brain/research/2026-12-17-voice-wall-research-round.md, Step 0
@@ -1089,6 +1097,11 @@ class Brain:
         self.corefer_log = []     # one record per lived telling store while corefer_supersede is on
         self.reply_mismatch = _check_reply_mismatch(reply_mismatch)
         self.reply_mismatch_log = []   # one record per checked question turn while reply_mismatch is on
+        from brain import habit_mouth as _hm
+        self.habit_mismatch = _hm.check(habit_mismatch)
+        self.habit_log = []            # one record per habit-spoken question turn while habit_mismatch is on
+        if self.habit_mismatch is not None and (recall_choice != "hwq_led" or recall_led_gain is None):
+            raise ValueError("habit_mismatch needs recall_choice='hwq_led' and recall_led_gain")
         if self.corefer_supersede is not None:
             if self.supersede is not None:
                 raise ValueError("corefer_supersede is not with supersede (two supersession rules)")
@@ -1646,9 +1659,29 @@ class Brain:
             led.last["adapters_on"] = bool(on)
         if keep is not None:   # blend mode: pass 2 continues this exact speaking state (no second recall)
             keep["active"], keep["on"] = active, on
+            keep["state0"] = self.state
             if erm is not None and erm.get("mode") == "hwq_led":   # recall_led_gain: pass 2 speaks at the same gain
                 keep["led_erm"] = erm
+        if self.habit_mismatch is not None and self._habit_scope(text, led, led_pre, ep, on, erm):
+            from brain import habit_mouth as HM
+            with HM.HabitMouth(self, text, active, self.state, self.habit_mismatch) as hm:
+                reply = self._say_checked(text, info, active, on, erm, ep if keep is None else None)
+            if keep is None:   # a blend pass-1 draft is not recorded (pass 2 is)
+                self._habit_record(text, info, hm)
+            return reply, ep, carried
         return self._say_checked(text, info, active, on, erm, ep if keep is None else None), ep, carried
+
+    def _habit_scope(self, text, led, led_pre, ep, on, erm) -> bool:
+        """Brain(habit_mismatch): is this a question turn whose lived winner is spoken at the led gain (the scope of
+        recall_led_gain)? Permanent winners, abstentions, tellings and synapses-off turns are outside it."""
+        return bool(on and ep is not None and text.endswith("?") and led is not None and led.last is not None
+                    and led.last is not led_pre and led.last.get("took") == "lived" and erm is not None
+                    and erm.get("mode") == "hwq_led")
+
+    def _habit_record(self, text: str, info: dict, hm):
+        rec = hm.record()
+        info["habit"] = rec
+        self.habit_log.append({"q": text, **rec})
 
     def _sup_lower(self, rec: dict) -> bool:
         """Brain(recall_sup_gain): is this lived-winner turn spoken at the supersession gain? The chooser's own record
@@ -1902,8 +1935,19 @@ class Brain:
         self._recent_replies = [] if fresh else keep["recent"]
         info2 = {}
         try:
-            with BL.Blend(self, fu, f0, lam) as bl:
-                reply = self._say_checked(text, info2, cap["active"], cap["on"], cap.get("led_erm"), ep)
+            if self.habit_mismatch is not None and self._habit_scope_cap(text, cap, ep):
+                from brain import habit_mouth as HM
+                with HM.HabitMouth(self, text, cap["active"], cap["state0"], self.habit_mismatch,
+                                   blend=(fu, f0, lam)) as bl:
+                    reply = self._say_checked(text, info2, cap["active"], cap["on"], cap.get("led_erm"), ep)
+                hrec = bl.record()
+                info["habit"] = hrec
+                self.habit_log.append({"q": text, **hrec})
+                bl.stats = {"calls": [{"steps": c["steps"], "flips": c["flips"].get("blend", [])}
+                                      for c in bl.stats.get("calls", [])]}
+            else:
+                with BL.Blend(self, fu, f0, lam) as bl:
+                    reply = self._say_checked(text, info2, cap["active"], cap["on"], cap.get("led_erm"), ep)
         finally:
             self._recent_replies = keep["recent"]
         if "withheld" in info2:
@@ -1923,6 +1967,11 @@ class Brain:
         info["inner_recollection"] = rec
         self.inner_recollection_log.append({"q": text, **rec, "reply": reply})
         return reply, ep, None
+
+    def _habit_scope_cap(self, text, cap, ep) -> bool:
+        """Blend pass 2 of a habit-scoped turn: pass 1 kept its speaking state and led erm in `cap`."""
+        return bool(cap.get("on") and ep is not None and text.endswith("?") and cap.get("led_erm") is not None
+                    and cap["led_erm"].get("mode") == "hwq_led")
 
     # ---- expression mode (switch, default OFF; brain/erm.py) ----
     def _erm_load(self):
