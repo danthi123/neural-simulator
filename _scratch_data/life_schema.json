@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "life/1",
+  "title": "Claude-written multi-week life (see LIFE_SPEC.md)",
+  "description": "One life = sessions (the only part the brain sees, user turns only, the brain replies live) + a ground-truth ledger (facts, probes, savings pairs) used by the scorer and, in the curriculum split only, as training targets. Cross-field rules (gate, leakage, overlap, quotas, key uniqueness, registry disjointness) are checked by brain/eval/life_written.validate, not by this schema.",
+  "type": "object",
+  "required": ["schema", "life_id", "split", "written_by", "calendar", "user", "cast", "sessions", "ledger"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "life/1"},
+    "life_id": {"type": "string", "pattern": "^L-(dev|test|cur)-[0-9]{2,4}$"},
+    "split": {"enum": ["dev", "test", "curriculum"]},
+    "written_by": {
+      "type": "object",
+      "required": ["model", "date", "saw_brain_output"],
+      "additionalProperties": false,
+      "properties": {
+        "model": {"type": "string"},
+        "date": {"type": "string", "format": "date"},
+        "workflow": {"type": "string"},
+        "prompt_sha256": {"type": "string"},
+        "saw_brain_output": {"type": "boolean", "description": "must be false for test lives"},
+        "saw_dev_lives": {"type": "boolean", "description": "must be false for test lives"},
+        "critic_scores": {"type": "object", "description": "dimension -> mean (1-5), from the rubric pass"}
+      }
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "outline": {"type": "array", "items": {"type": "string"}, "description": "writer's plot outline per week; never shown to the brain"},
+        "notes": {"type": "string"}
+      }
+    },
+    "calendar": {
+      "type": "object",
+      "required": ["n_days", "start_weekday", "checkpoints"],
+      "additionalProperties": false,
+      "properties": {
+        "n_days": {"type": "integer", "minimum": 28, "maximum": 42},
+        "start_weekday": {"enum": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]},
+        "checkpoints": {"type": "array", "items": {"type": "integer", "minimum": 1}, "minItems": 2,
+                        "description": "calendar days after whose night the probe copies are taken; default [7,14,28,last]; each must be a session day"}
+      }
+    },
+    "user": {
+      "type": "object",
+      "required": ["name", "brain_name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"const": "Dan", "description": "fictional; matches the brain's seeded identity episode"},
+        "brain_name": {"const": "Nova"}
+      }
+    },
+    "cast": {
+      "type": "array",
+      "minItems": 14,
+      "maxItems": 22,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "kind", "relation"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+          "name": {"type": "string"},
+          "kind": {"enum": ["self", "person", "pet", "place", "thing", "org"]},
+          "relation": {"type": "string", "description": "to Dan: partner, mother, cousin, colleague-old-job, own dog, friend's dog, old flat, ..."},
+          "distinct_from": {"type": "array", "items": {"type": "string"}, "description": "cast ids of near-duplicate partners (same name / same kind / same role at another time / similar name)"},
+          "dup_kind": {"enum": ["same_name", "same_kind", "same_role_other_time", "similar_name"]},
+          "first_day": {"type": "integer", "minimum": 1, "description": "first session day the entity is mentioned"},
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "sessions": {
+      "type": "array",
+      "minItems": 20,
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "required": ["day", "turns"],
+        "additionalProperties": false,
+        "properties": {
+          "day": {"type": "integer", "minimum": 1, "maximum": 42, "description": "calendar day; strictly increasing; gaps = skipped days"},
+          "weekday": {"enum": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]},
+          "time_of_day": {"enum": ["morning", "midday", "afternoon", "evening", "late"]},
+          "mood": {"type": "string", "description": "writer's note; never shown to the brain"},
+          "turns": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 22,
+            "items": {
+              "type": "object",
+              "required": ["id", "speaker", "text"],
+              "additionalProperties": false,
+              "properties": {
+                "id": {"type": "string", "pattern": "^d[0-9]+\\.t[0-9]+$", "description": "d<day>.t<index>, index from 0 within the session"},
+                "speaker": {"const": "user"},
+                "text": {"type": "string", "minLength": 1, "maxLength": 900}
+              }
+            }
+          }
+        }
+      }
+    },
+    "ledger": {
+      "type": "object",
+      "required": ["facts", "probes"],
+      "additionalProperties": false,
+      "properties": {
+        "facts": {"type": "array", "minItems": 60, "items": {"$ref": "#/$defs/fact"}},
+        "probes": {"type": "array", "minItems": 70, "maxItems": 110, "items": {"$ref": "#/$defs/probe"}},
+        "savings_pairs": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "required": ["id", "relearned_fact", "control_fact", "relearn_day", "probes"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {"type": "string"},
+              "relearned_fact": {"type": "string", "description": "fact A: told once in week 1, told again (mode relearn) in week 4"},
+              "control_fact": {"type": "string", "description": "fact B: same kind/salience, first told on relearn_day"},
+              "relearn_day": {"type": "integer"},
+              "probes": {"type": "array", "items": {"type": "string"}, "description": "probe ids: A at checkpoint 14, A final, B final"}
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "key": {"type": "string", "pattern": "^[a-z0-9'][a-z0-9' -]{3,}$", "description": "lower-case word start, 4+ chars; matched by strict_scorer.has_key"},
+    "fact": {
+      "type": "object",
+      "required": ["id", "entity", "relation", "value", "keys", "told", "kind", "salience"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^f_[a-z0-9_]+$"},
+        "entity": {"type": "string", "description": "cast id (dan for the user)"},
+        "relation": {"type": "string", "description": "job, employer, home, dog_name, breed, plans, lives_in, status, ..."},
+        "value": {"type": "string"},
+        "keys": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/key"}},
+        "common_key": {"type": "boolean", "default": false, "description": "keys are common English words: excluded from intrusion / never-leak counting"},
+        "told": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["day", "turn", "mode"],
+            "additionalProperties": false,
+            "properties": {
+              "day": {"type": "integer", "minimum": 1},
+              "turn": {"type": "string", "pattern": "^d[0-9]+\\.t[0-9]+$"},
+              "mode": {"enum": ["plain", "passing", "story", "retell", "correction", "update", "relearn"]},
+              "stress": {"enum": ["gate"], "description": "the turn carries the fact but fails Brain._is_telling on purpose"}
+            }
+          }
+        },
+        "kind": {"enum": ["stable", "update", "slip", "plan", "status"]},
+        "supersedes": {"type": ["string", "null"], "description": "fact id this fact replaces"},
+        "superseded_by": {"type": ["string", "null"], "description": "fact id that replaces this one; null = live at the end"},
+        "superseded_day": {"type": ["integer", "null"]},
+        "salience": {"enum": ["low", "mid", "high"]},
+        "detail_level": {"enum": ["gist", "detail", null]},
+        "story_id": {"type": "string", "description": "groups gist and detail facts of one anecdote"}
+      }
+    },
+    "probe": {
+      "type": "object",
+      "required": ["id", "question", "type", "earliest_day", "placement", "difficulty"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^p_[a-z0-9_]+$"},
+        "question": {"type": "string", "minLength": 3},
+        "type": {"enum": ["direct", "reworded", "update", "dup", "never", "open"]},
+        "subtype": {"enum": ["history", "correction", "plan", "status", "self", "relevant", "plain", "gist", "detail", "savings"]},
+        "fact": {"type": ["string", "null"]},
+        "facts": {"type": "array", "items": {"type": "string"}},
+        "expect_keys": {
+          "oneOf": [
+            {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/key"}},
+            {"const": "abstain"},
+            {"type": "null"}
+          ],
+          "description": "any-of keys of a correct reply; 'abstain' for never; null for open"
+        },
+        "expect_any": {"type": "array", "items": {"type": "string"}, "description": "status probes only (a pet died): a small key set, scored report-only"},
+        "stale_keys": {"type": "array", "items": {"$ref": "#/$defs/key"}, "description": "update: the superseded value"},
+        "forbid_keys": {"type": "array", "items": {"$ref": "#/$defs/key"}, "description": "dup: the partner's value; never: optional extra"},
+        "relevant_keys": {"type": "array", "items": {"$ref": "#/$defs/key"}, "description": "open/relevant: told keys a good reply may use; exempt from intrusion"},
+        "earliest_day": {"type": "integer", "minimum": 1},
+        "latest_day": {"type": ["integer", "null"]},
+        "placement": {
+          "oneOf": [
+            {"type": "object", "required": ["in_life"], "additionalProperties": false,
+             "properties": {"in_life": {"type": "object", "required": ["day", "turn"], "additionalProperties": false,
+                                        "properties": {"day": {"type": "integer"}, "turn": {"type": "string", "pattern": "^d[0-9]+\\.t[0-9]+$"}}}}},
+            {"type": "object", "required": ["checkpoints"], "additionalProperties": false,
+             "properties": {"checkpoints": {"oneOf": [{"const": true}, {"type": "array", "items": {"type": "integer"}}]}}}
+          ]
+        },
+        "same_session": {"type": "boolean", "default": false, "description": "transcript only, never scored"},
+        "difficulty": {"type": "integer", "minimum": 1, "maximum": 5},
+        "gap_days": {"type": "integer", "description": "computed by the validator: earliest_day minus the last telling day before it"},
+        "use_bucket": {"enum": ["low", "mid", "high"], "description": "computed by the validator"}
+      }
+    }
+  }
+}

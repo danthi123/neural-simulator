@@ -1,0 +1,5 @@
+# data blobs (lives, registry) stay off git; only the spec and schema are tracked
+*
+!.gitignore
+!LIFE_SPEC.md
+!life_schema.json
