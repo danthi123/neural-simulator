@@ -1,0 +1,25 @@
+# g4c4 ablations (A1 nocounts, A2 noeprop) + transformer-scale controls (S1-S6), full stream (81.8M), seed 42, outs in _scratch_gs/abl/.
+# Order matters: aws_growth_lib.split gives instance b jobs b and b+4 when every job has the same estimate, so the 4 long
+# jobs (S3-S6) come first and each is paired with a short one: k0 {S3, A2}, k1 {S4, A1}, k2 {S5, S1}, k3 {S6, S2}.
+# Launch (after 'status' + describe-instances show 4 free slots and tools/aws_budget.sh check passes):
+#   AWS_GROWTH_TYPE=g5.2xlarge AWS_GROWTH_K=4 AWS_GROWTH_FULL_MIN=100 bash tools/aws_growth_batch.sh launch _scratch_gs/abl/jobs.txt
+# Estimates, A10G = 1.45 x 3090 (aws smoke 057b36093: 14.5 vs 9.9-10.4 s/Mtok). 3090 train s/Mtok from result jsons:
+#   tfm_small 10.4, tfm_medium 23.7 (baselines/tfm_medium.json, 16M), eprop n1024 6.36, g3c3 19.29 -> counts+gate ~2.5,
+#   g4c4 full 29.15 (= 2 x 10.4 + 6.36 + ~2.0). Eval: tfm_small full 144 s, g4c4 full 349 s, medium/small eval x2.26.
+#   S3/S4 g4c4 medium (2x23.7+6.36+2.0)*81.8 + 531 s eval = 85 min 3090 -> ~123 min A10G
+#   S5/S6 tfm_replay medium 2x23.7*81.8 + 326 s = 70 min -> ~102 min;  S1/S2 tfm medium 38 min -> ~55 min
+#   A1 nocounts (20.8+6.36)*81.8 + 234 s = 41 min -> ~60 min;  A2 noeprop (20.8+2.0)*81.8 + 259 s = 35 min -> ~51 min
+#   per instance: k0 174, k1 183, k2 157, k3 157 min + ~35 min provision/preflight/grace; g5.2xlarge $1.212/h -> ~$16.4
+#   total expected (all 8 kept, < $25); gate worst case (every dead-man fires at FULL_MIN=100) $23.84.
+# RAM: count tables live on the device; at 81.8M (g4c4 log) SlowCount 29.7M trigram + 6.4M context entries (~0.46 GB),
+#   FastCount pruned at ~3.4M; peak VRAM g4c4 small 9.19 GB + ~2.8 GB for medium (tfm_medium 6.54 vs tfm_small 3.73) ~12 of
+#   24 GB. Host: g4c4 small died at a 10 GB memcap and finished under 16 GB; transformer size is device-side, so the
+#   medium hybrids should need the same <= 16 GB host RAM (not measured directly) -> g5.2xlarge (32 GB).
+/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gs/abl/g4c4_tmed_tlr1e-3_full_s42.json /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gs/g4/c4.py net --arm plugin --data _scratch_gy/data.npz --fork 1 --seed 42 --plugin-kw '{"rep": 1.0, "tsize": "medium", "tlr": 0.001}'
+/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gs/abl/g4c4_tmed_tlr3e-4_full_s42.json /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gs/g4/c4.py net --arm plugin --data _scratch_gy/data.npz --fork 1 --seed 42 --plugin-kw '{"rep": 1.0, "tsize": "medium", "tlr": 0.0003}'
+/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gs/abl/tfm_replay_medium_lr1e-3_full_s42.json /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gs/ctrl/tfm_replay.py net --arm plugin --data _scratch_gy/data.npz --fork 1 --seed 42 --plugin-kw '{"rep": 1.0, "tsize": "medium", "tlr": 0.001}'
+/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gs/abl/tfm_replay_medium_lr3e-4_full_s42.json /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gs/ctrl/tfm_replay.py net --arm plugin --data _scratch_gy/data.npz --fork 1 --seed 42 --plugin-kw '{"rep": 1.0, "tsize": "medium", "tlr": 0.0003}'
+/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gs/abl/g4c4_noeprop_full_s42.json /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gs/g4/c4.py net --arm plugin --data _scratch_gy/data.npz --fork 1 --seed 42 --plugin-kw '{"rep": 1.0, "noeprop": true}'
+/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gs/abl/g4c4_nocounts_full_s42.json /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gs/g4/c4.py net --arm plugin --data _scratch_gy/data.npz --fork 1 --seed 42 --plugin-kw '{"rep": 1.0, "nocounts": true}'
+/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gs/abl/tfm_medium_lr1e-3_full_s42.json /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gs/plugins/tfm.py net --arm plugin --data _scratch_gy/data.npz --fork 1 --seed 42 --plugin-kw '{"size": "medium", "lr": 0.001}'
+/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gs/abl/tfm_medium_lr3e-4_full_s42.json /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gs/plugins/tfm.py net --arm plugin --data _scratch_gy/data.npz --fork 1 --seed 42 --plugin-kw '{"size": "medium", "lr": 0.0003}'

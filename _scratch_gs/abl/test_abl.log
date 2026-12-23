@@ -1,0 +1,15 @@
+[memcap] MemoryMax=6G MemoryHigh=infinity MemorySwapMax=0G :: /home/dant123/Projects/sim/.venv/bin/python -m pytest -q -s _scratch_gs/abl/test_abl.py
+off={}: CE [5.986592, 6.33237] identical, 36 tensors identical, components ['ReplayTfm', 'EpropComp', 'SlowCount', 'FastCount']
+.off={'nocounts': False, 'noeprop': False}: CE [5.986592, 6.33237] identical, 36 tensors identical, components ['ReplayTfm', 'EpropComp', 'SlowCount', 'FastCount']
+.on={'nocounts': True}: components ['ReplayTfm', 'EpropComp'], gate E=2 nf=5 gate_w [0.506, 0.494], name g4c4_g3c3_replay1_tfm_tiny_eprop_n16_nocounts, CE full 6.28207 vs abl 6.36022
+.on={'noeprop': True}: components ['ReplayTfm', 'SlowCount', 'FastCount'], gate E=3 nf=12 gate_w [0.3328, 0.3356, 0.3317], name g4c4_g3c3_replay1_tfm_tiny_eprop_n16_noeprop, CE full 6.28207 vs abl 6.02154
+.on={'nocounts': True, 'noeprop': True}: components ['ReplayTfm'], gate E=1 nf=3 gate_w [1.0], name g4c4_g3c3_replay1_tfm_tiny_eprop_n16_noeprop_nocounts, CE full 6.28207 vs abl 5.70898
+..{"tokens": 20480, "window": 5, "tokens_exact": 20480, "heldout": 4.6593338512485065, "control": 4.634468962748845, "first1M": 3.913872528882565, "eval_secs": 5.515544414520264, "secs": 8.475311994552612, "gate_w": [0.2411, 0.2357, 0.2618, 0.2614], "tfm_steps": 5, "replay_steps": 5, "buf_windows": 5, "tri_types": 17511, "ctx_types": 1632, "tokens_counted": 20480.0, "fast_tri": 17511, "fast_bi": 1600, "fast_ctx": 1632, "fast_N": 15730.477727003716}
+{"tokens": 20480, "window": 5, "tokens_exact": 20480, "heldout": 4.6593338512485065, "control": 4.634468962748845, "first1M": 3.913872528882565, "eval_secs": 5.5807044506073, "secs": 8.558770418167114, "gate_w": [0.2411, 0.2357, 0.2618, 0.2614], "tfm_steps": 5, "replay_steps": 5, "buf_windows": 5, "tri_types": 17511, "ctx_types": 1632, "tokens_counted": 20480.0, "fast_tri": 17511, "fast_bi": 1600, "fast_ctx": 1632, "fast_N": 15730.477727003716}
+{"tokens": 20480, "window": 5, "tokens_exact": 20480, "heldout": 9.654204101812455, "control": 9.653404127558073, "first1M": 9.657471332615128, "eval_secs": 5.40537691116333, "secs": 8.358332633972168, "gate_w": [0.5086, 0.4914], "tfm_steps": 5, "replay_steps": 5, "buf_windows": 5}
+runner on={'nocounts': True}: plugin_info.components ['ReplayTfm', 'EpropComp'], last gate_w [0.5086, 0.4914], heldout 9.65420 (off 4.65933)
+{"tokens": 20480, "window": 5, "tokens_exact": 20480, "heldout": 4.44276766058418, "control": 4.418293630952636, "first1M": 3.7043175634377645, "eval_secs": 3.304034948348999, "secs": 5.335101127624512, "gate_w": [0.3167, 0.3428, 0.3405], "tfm_steps": 5, "replay_steps": 5, "buf_windows": 5, "tri_types": 17511, "ctx_types": 1632, "tokens_counted": 20480.0, "fast_tri": 17511, "fast_bi": 1600, "fast_ctx": 1632, "fast_N": 15730.477727003716}
+runner on={'noeprop': True}: plugin_info.components ['ReplayTfm', 'SlowCount', 'FastCount'], last gate_w [0.3167, 0.3428, 0.3405], heldout 4.44277 (off 4.65933)
+runner off: cap 5 windows, result json identical to pre-change (14 keys)
+.
+7 passed in 37.72s

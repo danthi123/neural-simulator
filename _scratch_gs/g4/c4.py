@@ -17,6 +17,11 @@ cool_end / cool_frac (default absent = OFF, byte-identical): linear lr cooldown 
 of the arm: the transformer (passed to tfm.py, so its replay steps too), the e-prop AdamW opt + optB (lr) and the gate
 Adam (glr), all on the same window index. The count memories (SlowCount, FastCount) have no learning rate (exact
 counts / a fixed half-life decay) and are untouched.
+Ablations (default absent = OFF, byte-identical; _scratch_gs/abl/test_abl.py): "nocounts": true drops both count
+memories from the mixture (the gate runs over the nets only, nf = 2 * nets + 1); "noeprop": true drops the e-prop
+specialist (the gate runs over the transformer + the counts). Both together = the replay transformer alone under a
+1-expert gate. noeprop + cool_end is refused. The name gets "_noeprop" / "_nocounts"; plugin_info "components" shows
+what is in the gate.
 """
 import copy
 import importlib.util
@@ -138,15 +143,20 @@ def build(V, args, device):
     if cool:                                                   # default OFF: nothing below changes when absent
         tkw.update({"cool_end": k["cool_end"], "cool_frac": k.get("cool_frac", 0.2)})
     tfm = ReplayTfm(V, tkw, args.seed + 1, dev, k["rep"], k["cap"])
+    noeprop, nocounts = bool(k.get("noeprop", False)), bool(k.get("nocounts", False))   # ablations, default OFF
+    if noeprop and cool:
+        raise ValueError("noeprop with cool_end is not supported (CoolMix drives the e-prop optimisers)")
     torch.manual_seed(args.seed)
-    net = mc.EpropComp(V, k["n"], k["lr"], k["wd"], k["K"], args.seed, dev)
-    slow = mc.SlowCount(V, dev, k["D2"], k["D3"])
-    fast = mc.FastCount(V, dev, k["hl"], k["fk"])
+    net = None if noeprop else mc.EpropComp(V, k["n"], k["lr"], k["wd"], k["K"], args.seed, dev)
+    experts = [] if nocounts else [mc.SlowCount(V, dev, k["D2"], k["D3"]), mc.FastCount(V, dev, k["hl"], k["fk"])]
+    nets = [tfm] if noeprop else [tfm, net]
     name = "g4c4_g3c3_replay%g_tfm_%s_eprop_n%d" % (k["rep"], k["tsize"], k["n"])
+    name += "_noeprop" if noeprop else ""
+    name += "_nocounts" if nocounts else ""
     if not cool:
-        return mc.Mix(V, k, args, dev, [tfm, net], [slow, fast], name, gh=k["gh"], glr=k["glr"])
+        return mc.Mix(V, k, args, dev, nets, experts, name, gh=k["gh"], glr=k["glr"])
     cd = _load("g4c4_cooldown", os.path.join(HERE, "..", "cooldown.py"))
     cfg = cd.from_kw(k)
-    m = CoolMix(V, k, args, dev, [tfm, net], [slow, fast], name + cd.tag(cfg), gh=k["gh"], glr=k["glr"])
+    m = CoolMix(V, k, args, dev, nets, experts, name + cd.tag(cfg), gh=k["gh"], glr=k["glr"])
     m.setup_cool(cd, cfg, net, k["lr"], k["glr"])
     return m
