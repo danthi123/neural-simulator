@@ -54,3 +54,19 @@ that drives growth; no stored text; partial ordered surprise-weighted fragments;
 beats rehearsal; a gain at EQUAL COMPUTE; many updates per token without plasticity loss and without resets).
 Every candidate must report updates per stream token; any replay arm is judged against tfm_replay (same ratio) and at
 matched FLOPs, on the full stream.
+
+## Generation 5 (16M WikiText + 2M TinyStories shift, seed 42; parents g4c5 4.697 / g3c3 4.778; tfm_small 4.998; tfm_replay same ratio 4.611)
+g5c1 | EXPLOIT g4c5: memory-taught replay (1 extra KD step on 64 past (window,row) pairs, target q recomputed by CURRENT generalist+exact/decaying trigram+gate; eprop dropped) | 4.481 | -0.221 | +0.752 | rec1x 4.48->4.22 | TS2M 2.576 | ret +0.155 | 41.3 | BREAKTHROUGH-flagged, new best (-0.216 vs g4c5, -0.130 vs plain tfm_replay at same replay ratio). Replay with a memory-recomputed target cuts retention loss from +1.295 to +0.155 and lifts every early column; slope barely moves. Next: full stream, cheaper replay ratio (0.5), replay-weighted by surprise.
+g5c2 | EXPLORE lead 4: taught successor, tfm_medium joins at 3M with gate bias -4, learns from system q, small net frozen after takeover | 4.652 | -0.233 | +0.680 | rec1x 4.15->4.58 | TS2M 2.582 | ret +1.298 | 42.2 | Flagged. Only -0.045 vs g4c5 and slope steeper than parent (-0.233 vs -0.209) but the medium never overtakes by much; costs 42 s/Mtok and 12.6 GB. Ret unchanged, uptake worse (4.58). Teaching works as growth transfer but is too expensive for its gain; try spawn earlier or smaller newcomer.
+g5c3 | EXPLORE lead 4: depth-doubling stack L4->8->16 at 2M/6M with AdamW moments copied | 4.648 | -0.229 | +0.739 | rec1x 4.09->4.33 | TS2M 2.573 | ret +1.234 | 25.8 | Flagged. -0.049 vs g4c5 (no eprop), cheaper than c2, steeper slope; trained-block stacking avoided g2c5's zero-init failure. Ret not helped. Next: stack + c1 replay.
+g5c4 | EXPLOIT g4c5: drop eprop, add g4c2 long-context WB chain (4/6/8/12) as 4th expert and in KD teacher | 4.638 | -0.225 | +4.496 | rec1x 3.28->3.28 | TS2M 2.611 | ret +1.065 | 26.2 | Flagged. -0.059 vs g4c5, uptake and mem16 huge (chain is exact lookup, not network learning); ret still +1.07. Full-stream queued. Gain mostly from the lookup expert, not growth.
+g5c5 | EXPLORE lead 4: G_stack growth d512 L2->8 (1M) ->16 (6M), lr*(8/L)^0.5, rewarm, counts mixture | 4.786 | -0.260 | +0.893 | rec1x 3.87->4.27 | TS2M 2.729 | ret +1.261 | 17.3 | Flagged on slope (steepest of all, -0.260) but level equals g3c3 (4.778) at 17 vs 19 s/Mtok: grows well from a late start yet never catches fixed small net. Next: start from L4, grow earlier/more often.
+g5c6 | WILD: surprise-written episodic slots (512k ring, learned metric, tied-embedding read) in tfm_small | 4.792 | -0.193 | +0.904 | rec1x 4.07->4.67 | TS2M 2.725 | ret +1.307 | 45.7 | Not flagged (slope shallower). No gain vs g3c3 (4.778), slowest arm; read mass ~1.0 with null ~1e-4 means it reads always and gains nothing over counts. Verdict on this method only: slots written by mixture surprise do not add what the exact counts already hold.
+
+## 15:00 12-23 LR COOLDOWN IS BIG (owner's Hoffmann/Kaddour point confirmed)
+- Cooldown ending at the read point: tfm_small 4.477 -> 4.177 at 81.8M; tfm_replay 4.228 -> 3.869. At 16M: g4c4 cool 4.327 vs tfm_replay cool 4.374 (gap 0.047, was 0.094 constant-lr).
+- Cooldown helps ~0.3-0.36 nats: bigger than any architecture effect so far. Every comparison must use matched schedules. A
+  continually-growing learner has no known end, so "cooldown at the read point" is an oracle; designs that get the cooldown
+  benefit WITHOUT knowing the end (anytime) are a real gap.
+- tfm_medium lr1e-3 DIVERGES on the full stream (5.22 at 16M -> 5.98 at 81.8M); use lr 3e-4 for medium.
+- g5c4 full OOMed on the A10G (22 GB, count tables); re-queued on the 3090. g5c6 rerun hit its dead-man near the end.
