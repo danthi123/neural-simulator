@@ -1,0 +1,1 @@
+/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gs/fill/g5c6_full_s42.json /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gs/ctrl/c6_fixcool.py net --arm plugin --data _scratch_gy/data.npz --fork 1 --seed 42 --plugin-kw '{}'
