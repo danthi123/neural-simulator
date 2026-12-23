@@ -64,6 +64,7 @@ launch)
   aws ec2 authorize-security-group-ingress --region "$REGION" --group-id "$SG" --protocol tcp --port 22 --cidr "${MYIP}/32" >/dev/null
   IID=$(aws ec2 run-instances --region "$REGION" --image-id "$AMI" --instance-type "$TYPE" --key-name "$KEYNAME" \
     --security-group-ids "$SG" --subnet-id "$SUBNET" --instance-initiated-shutdown-behavior stop \
+    --user-data "$(printf '#!/bin/bash\nshutdown -h +%d\n' $((MAX_MIN + 15)))" \
     --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=claude-brain-batch},{Key=Project,Value=neural-sim}]' \
     --query 'Instances[0].InstanceId' --output text)
   [[ "$IID" == i-* ]] || { echo "run-instances failed; deleting SG $SG"; aws ec2 delete-security-group --region "$REGION" --group-id "$SG"; exit 1; }
@@ -73,7 +74,9 @@ launch)
   echo "[aws-brain] launched $IID ($TYPE), waiting for it to boot..."
   aws ec2 wait instance-status-ok --region "$REGION" --instance-ids "$IID"
   IP=$(ip_of "$IID"); R=(ubuntu@"$IP")
-  # Arm the dead-man first, so even a failed provisioning step cannot leave it running.
+  # Arm the dead-man first, so even a failed provisioning step cannot leave it running. (The --user-data above already
+  # schedules a boot-time shutdown at MAX_MIN+15, so a launcher killed before this point cannot leave it running forever;
+  # this later `shutdown -h +MAX_MIN` replaces it.)
   "${SSH[@]}" "${R[@]}" "sudo shutdown -h +$MAX_MIN" || { echo "⛔ could not arm the dead-man; stopping"; aws ec2 stop-instances --region "$REGION" --instance-ids "$IID" >/dev/null; exit 1; }
   "${SSH[@]}" "${R[@]}" "mkdir -p ~/brainv2/code ~/brainv2/models ~/brainv2/results && /opt/pytorch/bin/python -m pip -q install rwkv==0.8.32 && /opt/pytorch/bin/python -c 'import torch; assert torch.cuda.is_available(); print(torch.__version__, torch.cuda.get_device_name(0))'" \
     || { echo "⛔ provisioning failed; stopping the instance"; aws ec2 stop-instances --region "$REGION" --instance-ids "$IID" >/dev/null; exit 1; }
@@ -133,6 +136,10 @@ pull)
     aws ec2 start-instances --region "$REGION" --instance-ids "$IID" >/dev/null \
       || { echo "⛔ could not start $IID (capacity?); results stay on its disk. Retry pull later."; exit 1; }
     aws ec2 wait instance-status-ok --region "$REGION" --instance-ids "$IID"   # sshd up; a fixed sleep 30 was not enough (2026-11-16)
+    # A restart clears the scheduled shutdown (the dead-man died with the old boot): re-arm before anything can fail, so a
+    # failed rsync below cannot leave this instance running and billing. Cannot arm -> stop it again (results stay on disk).
+    "${SSH[@]}" ubuntu@"$(ip_of "$IID")" "sudo shutdown -h +${AWS_BRAIN_PULL_MIN:-45}" \
+      || { echo "⛔ could not re-arm a dead-man after restart; stopping $IID again"; aws ec2 stop-instances --region "$REGION" --instance-ids "$IID" >/dev/null; exit 1; }
   fi
   OUT="$ROOT/_scratch/brainv2/aws/$(get batch)"; mkdir -p "$OUT"
   rsync -a -e "${SSH[*]}" ubuntu@"$(ip_of "$IID")":brainv2/results/ ubuntu@"$(ip_of "$IID")":brainv2/run.log "$OUT/" \

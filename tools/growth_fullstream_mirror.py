@@ -55,7 +55,10 @@ def save_state(st):
 
 def sh(cmd, env=None, timeout=3600):
     e = dict(os.environ, PYTHON=PY, **(env or {}))
-    p = subprocess.run(cmd, cwd=ROOT, env=e, capture_output=True, text=True, timeout=timeout)
+    try:
+        p = subprocess.run(cmd, cwd=ROOT, env=e, capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired as ex:   # never let a hung launch/pull abort the cycle before its state is saved
+        return 124, "TIMEOUT after %ss: %s" % (timeout, " ".join(map(str, cmd))[:120]) + "\n" + str(ex.stdout or "")[-500:]
     return p.returncode, (p.stdout or "") + (p.stderr or "")
 
 
@@ -265,6 +268,7 @@ def try_launch(st, dry):
     for c in take:
         st["cands"][c]["status"] = "running"
     st["batches"][bn] = {"jobs": take, "t": now}
+    save_state(st)   # persist at once: a later exception in this cycle must not forget a live batch (it would be relaunched)
 
 
 def cycle(dry):
