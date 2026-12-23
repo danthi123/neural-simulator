@@ -79,3 +79,8 @@ g5c6 | WILD: surprise-written episodic slots (512k ring, learned metric, tied-em
   (16 -> 81.8M, slope16-64) and the 81.8M NLL against tfm_small (4.477) and, for any replay arm, against tfm_replay_s42
   (4.228, the "vs tfm_replay_s42" column). A 16M-only gain that flattens late is not a gain.
 - Caveats: A10G s/Mtok is ~1.4x the 3090; cooldown (~0.3 nats) is not applied, compare constant-lr rows only; daily cap 24 jobs.
+
+## 16:20 12-23 REPLAY FAIRNESS VERDICT (skeptic NARROWED)
+- Matched replay + matched cooldown: g4c4 vs tfm_replay ~0.01 at equal FLOPs; ~0.06 WORSE at equal wall-clock. The hybrid's novel parts
+  (counts + e-prop specialist + gate) earn ~nothing once replay and cooldown are matched. Do not propose more count/e-prop mixtures as
+  "wins" on held-out NLL; the remaining open targets are the owner's growth behaviours and the anytime-cooldown gap.
