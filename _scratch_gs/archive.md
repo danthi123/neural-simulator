@@ -45,3 +45,12 @@ g4c4 (replay 1.0) leads at 16M (4.517 vs tfm_small 4.998), but replay adds ~1 ex
 NOT compute-matched. Before it counts, run the fair control: tfm_small alone with the same replay (rep 1.0, same cap),
 and compare s/Mtok. Full-stream g4c4 is queued (fill/run_g4c4_full_s42.sh). Residual-on-counts (late lead 1) lost:
 81.8M 4.570 vs g1c3 4.524; unit usage shows no dead or saturated units, so recycling (lead 3) has nothing to fix.
+
+## 11:20 12-23 note (main session): OWNER REPLAY MAP — read `_scratch_arch/prior_art_replay_2026-12-23.md`
+Owner: "Treat it as ground to steer away from, not designs to borrow: novelty is the goal." A candidate whose mechanism
+reduces to raw/logit/generative replay, SRC-style Hebbian sleep, LR rewarm+replay, Mix-Review, forgetting-curve
+schedules, targeted rationed replay or high-replay-ratio+resets is NOT novel. Aim at the six open gaps instead (replay
+that drives growth; no stored text; partial ordered surprise-weighted fragments; local-rule offline consolidation that
+beats rehearsal; a gain at EQUAL COMPUTE; many updates per token without plasticity loss and without resets).
+Every candidate must report updates per stream token; any replay arm is judged against tfm_replay (same ratio) and at
+matched FLOPs, on the full stream.
