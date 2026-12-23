@@ -1,0 +1,3 @@
+cd /home/dant123/Projects/sim/_scratch/wt-mixday
+/home/dant123/Projects/sim/.venv/bin/python -u -m brain.experiments.growth_yardstick net --arm plugin --plugin /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gs/plugins/tfm.py --plugin-kw '{"size":"small","lr":0.001}' --data /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_data/babylm/data.npz --seed 42 --max-tokens 100000 --out /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_data/babylm/smoke.json > /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_data/babylm/smoke.log 2>&1
+echo "rc=$?" > /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_data/babylm/smoke.done
