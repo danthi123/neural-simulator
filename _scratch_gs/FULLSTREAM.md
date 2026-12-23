@@ -15,7 +15,7 @@ Held-out NLL (nats/word). slope = mean NLL change per doubling over 16/32/64M (m
 | g4c5_full_s42 | 4.882 | 4.693 | 4.489 | 4.313 | 4.249 (81.8M) | -0.190 | -0.229 | AHEAD of tfm_small | n/a | n/a | n/a | n/a |
 | g5c5_full_s42 | 5.014 | 4.786 | 4.541 | 4.332 | 4.259 (81.8M) | -0.227 | -0.218 | AHEAD of tfm_small | n/a | n/a | n/a | n/a |
 | g5c6_full_s42 | 4.964 | 4.787 | 4.567 | 4.370 | 4.305 (81.8M) | -0.208 | -0.172 | AHEAD of tfm_small | n/a | n/a | n/a | n/a |
-| g5c1_full_s42 (PARTIAL) | 5.525 | 5.525 | 5.525 | 5.525 | 5.525 (1.0M) | +0.000 | -0.473 | AHEAD of tfm_small | n/a | n/a | n/a | n/a |
+| g5c1_full_s42 (PARTIAL) | 4.673 | 4.487 | 4.298 | 4.298 | 4.298 (32.0M) | -0.094 | -0.442 | AHEAD of tfm_small | n/a | n/a | n/a | n/a |
 | g5c4_full_s42 (PARTIAL) | 4.838 | 4.637 | 4.415 | 4.415 | 4.415 (32.0M) | -0.111 | -0.325 | AHEAD of tfm_small | n/a | n/a | n/a | n/a |
 
 ## Summary (all runs incl. ctrl/ and AWS; s/Mtok = train secs per Mtok; NOT comparable across hosts, A10G ~1.4x slower than the 3090)
@@ -33,7 +33,7 @@ Held-out NLL (nats/word). slope = mean NLL change per doubling over 16/32/64M (m
 | g4c5_full_s42 | 4.693 | 4.489 | 4.313 | 4.249 | -0.190 | 31.7 | 3090 (local) | -0.229 | +0.020 |
 | g5c5_full_s42 | 4.786 | 4.541 | 4.332 | 4.259 | -0.227 | 28.4 | g5.2xlarge A10G | -0.218 | +0.031 |
 | g5c6_full_s42 | 4.787 | 4.567 | 4.370 | 4.305 | -0.208 | 58.0 | AWS A10G | -0.172 | +0.077 |
-| g5c1_full_s42 (PARTIAL) | 5.525 | 5.525 | nan | nan | +nan | n/a | 3090 (local) | +nan | +nan |
+| g5c1_full_s42 (PARTIAL) | 4.487 | 4.298 | nan | nan | +nan | n/a | 3090 (local) | +nan | +nan |
 | g5c4_full_s42 (PARTIAL) | 4.637 | 4.415 | nan | nan | +nan | n/a | AWS A10G | +nan | +nan |
 
 Notes (12-23 AWS batch, g5.2xlarge, seeds 42/43; tfm_small baseline exists for seed 42 only, so s43 rows are vs the s42 baseline).
