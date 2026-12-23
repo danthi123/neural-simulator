@@ -299,3 +299,5 @@ because part of that gap was lr; the lr-0.001 n=1024 control forgets less than t
 (2) sparse n=8192 k=1024 lands between dense n=1024 and dense n=8192 (about 4.8-5.1) with less forgetting than dense n=1024.
 (3) sparse n=65536 k=1024 beats sparse n=8192 by < 0.15 nats and stays above dense n=8192 (4.71); k=256 is worse than k=1024 by 0.1-0.3.
 (4) the first-1M forgetting of the sparse arms is smaller than the dense arms' at equal held-out NLL (lazy decay + sparse overlap).
+
+**Follow-up result (12-23):** the n=8192 gain was mostly learning rate (n=1024 at lr 0.001 ends 4.770 vs 4.710 at n=8192, 5.222 at lr 0.01); seeds 42/43/44 at n=8192 = 4.710/4.716/4.711; the sparse arm lost to dense at every size. See `2026-12-22-reservoir-width-scaling.md` (RESULT) and `brain/experiments/results/reservoir_width/`.

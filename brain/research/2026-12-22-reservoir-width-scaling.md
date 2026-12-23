@@ -50,3 +50,98 @@ and bf16 SR cost grow with n).
 **Decision rules.** Width helps = dense monotone gain at matched lr AND sparse 65536 < dense 1024 - 0.2. Parameters/compute only =
 sparse 65536 k=1024 within 0.1 of dense 1024. LR explains memory = n=1024 lr0.001 first-1M change within 0.1 of n=8192's.
 Extrapolation of any fitted curve beyond ~2x the largest dense n is not trusted.
+
+---
+
+# RESULT (2026-12-23, EXPLORE, one seed except n=8192 which has three)
+
+Numbers: `brain/experiments/results/reservoir_width/analysis.json` and `analysis.md` (built by
+`brain/experiments/reservoir_width_analyze.py` from the run files in `runs/`). Every figure below is read from those files.
+
+## Plain language
+1. **Most of the "n=8192 beats n=1024" gain was the learning rate, not width.** The old n=1024 run used lr 0.01 and ended at
+   5.222 (5.244 for seed 42). The same n=1024 network at lr 0.001, the rate n=8192 had, ends at **4.770**. n=8192 ends at 4.710.
+   So width bought 0.06 nats at 8x the parameters and compute; the learning rate bought 0.47.
+2. **That 4.770 also grows steeply and does not forget.** Slope over the last 3 checkpoints is -0.149 per doubling (n=8192:
+   -0.133), and BPTT n=1024 is still ahead on slope (-0.353). The n=1024 lr-0.001 run has not plateaued, so the 0.06 gap could
+   shrink or grow with more tokens; we do not know.
+3. **What width does buy is fact uptake at a slow learning rate.** At lr 0.001, 3 showings of a new name, tested 1M tokens later:
+   gain +0.38 nats at n=1024 against +3.12 at n=8192 (and +2.9 at seeds 43/44). A slow n=1024 network barely learns a new fact in
+   one pass; a wide one does. The fast n=1024 (lr 0.01) gets +5.39 but forgets and plateaus. Neither keeps specific early text
+   (specific memory at 81.8M is about 0 for every network arm).
+4. **n=8192 is not a fluke.** Seeds 42/43/44 end at 4.710 / 4.716 / 4.711 (range 0.006), same slope (-0.131 to -0.134), same
+   forgetting (+0.17 to +0.18). Three seeds; the six-seed rule still applies before any general claim.
+5. **Going wider in the dense network is not a clean curve.** n=2048 (lr 0.003) ended 4.852 and is slowing (slope -0.031);
+   n=4096 (lr 0.003) ended 5.144, rose after 16M and forgets (+1.04). Both used lr picked on the first 2M tokens, which favours
+   fast-and-then-stuck rates (the same trap as n=1024 lr 0.01), so they say "lr 0.003 is too high for long streams", not
+   "width hurts". The lr-matched width curve has only two points (n=1024 and n=8192 at lr 0.001), so no fit of
+   loss = a + b*n^-c is identifiable and no extrapolation to n >> 8192 is supported. Evidence for any gain beyond 8192 dense:
+   none; expect at most small returns (0.06 from 8x).
+6. **The sparse wide arm did not work in this form.** Sparse n=8192 (k=1024 active) ended 5.345, worse than dense n=1024 at either
+   lr. Sparse n=65536 k=1024 was stopped by the main session at 32M tokens (held-out 5.600, against 5.467 for sparse n=8192 and
+   4.888 for dense n=8192 at the same 32M). A second attempt (my requeue) was also stopped, at 16M. The k=256 run never ran.
+   So the sparse arm gives no width-at-constant-compute win here, and wider sparse was worse, not better, at 32M.
+7. **Cost per token did not stay flat for sparse and was not cheaper than dense.** Sparse k=1024: 43 s/Mtok at n=8192 and
+   115 s/Mtok at n=65536 (2.7x for 8x width). Dense n=1024 (same 1024 active units) cost 6 s/Mtok. Wall-clock here shares the
+   GPU with other sessions' jobs, so absolute values are rough; the ordering is large.
+
+## Tables (seed 42 unless noted; held-out NLL, nats/word)
+| run | n | lr | 81.8M NLL | slope/dbl last3 | first-1M right-after -> end | city 3x gain +1M | params M | active units | s/Mtok | VRAM GB (incl. fork) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| dense | 1024 | 0.01 | 5.244 | +0.019 | 4.39 -> 5.32 (+0.93) | +5.39 | 33 | 1024 | 6 | 2.8 |
+| dense | 1024 | 0.001 | **4.770** | -0.149 | 6.04 -> 4.84 (-1.20; still learning) | +0.38 | 33 | 1024 | 8 | 2.8 |
+| dense | 2048 | 0.003 | 4.852 | -0.031 | 4.77 -> 4.93 (+0.16) | +2.58 | 66 | 2048 | 11 | 4.6 |
+| dense | 4096 | 0.003 | 5.144 | +0.058 | 4.19 -> 5.23 (+1.04) | +4.66 | 131 | 4096 | 21 | 8.0 |
+| dense | 8192 | 0.001 | **4.710** (s43 4.716, s44 4.711) | -0.133 | 4.58 -> 4.75 (+0.17) | +3.12 (2.90, 2.88) | 262 | 8192 | 46 | 15.2 |
+| BPTT | 1024 | 0.0003 | 4.835 | -0.353 | 6.76 -> 4.91 | +0.36 | 33 | 1024 | 11 | 2.7 |
+| sparse | 8192 | 0.01 | 5.345 | -0.090 | 5.10 -> 5.41 (+0.31) | +0.60 | 262 | 1024 | 43 | 6.1 |
+| sparse (stopped, 32M) | 65536 | 0.01 | 5.600 at 32M | -0.123 (8-32M) | 5.38 -> 5.64 (+0.27) | +0.74 | 2097 | 1024 | 115 | not logged (nvidia-smi saw 10.2 GB for the process) |
+
+"Params" = 2*V*n learned weights (Ein + Wout, V=16000); Wrec and the sparse recurrence are fixed. The FLOPs estimate in
+`analysis.md` (12*V*active MFLOP per token) is crude and ignores recurrence and gather costs; use it for ratios only
+(n=8192 dense is 8x n=1024 dense and the sparse k=1024 arms equal n=1024 dense on paper, but not in measured time).
+
+Held-out at every checkpoint (mean of nothing; seed 42): see `analysis.md`. Matched tokens at 32M: dense n=1024 lr0.01 5.236,
+n=1024 lr0.001 4.969, n=2048 4.899, n=4096 5.075, n=8192 4.888, sparse 8192 5.467, sparse 65536 5.600, BPTT 5.300.
+
+Plateau points (from the checkpoint series): n=1024 lr0.01 stops improving at 8M (5.327 -> 5.244 by 81.8M); n=4096 lr0.003 at 16M
+(5.097, then rises); n=2048 lr0.003 flattens near 32M; n=8192 lr0.001 and n=1024 lr0.001 are still falling at 81.8M.
+
+## Prediction scorecard (predictions above, written before results)
+- Seeds within +-0.03: **yes** (0.006).
+- n=2048 ~5.05: **missed** (4.852, better). n=4096 ~4.88: **missed** (5.144, worse; lr 0.003 too high).
+- H3 "n=1024 lr0.001 ends ~5.10, first-1M change +0.3": **wrong in magnitude** (4.770; first-1M improved). H1's rule "lr0.001
+  n=1024 >= 4.95" **failed**: the lr explains most of the loss gap. H3 (lr explains the memory/forgetting difference) is
+  supported. H1's width claim survives only as a small (0.06) loss gain and a large fact-uptake gain at the slow lr.
+- Sparse n=8192 ~4.95: **wrong** (5.345). Sparse n=65536 k=1024 ~4.85, beats dense n=1024: **wrong** (5.60 at 32M vs dense
+  n=1024 5.24 at 32M). Prediction (4) lower forgetting for sparse at equal loss: not testable, the sparse arms never matched the dense loss
+  (sparse first-1M change +0.27 to +0.31 is modest but at a worse loss).
+- Decision rules: width helps = **partly** (dense 1024 -> 8192 at matched lr: 0.06 nats, large uptake gain; but the sparse
+  rule "65536 < dense 1024 - 0.2" failed). Parameters/compute only = not decided. LR explains memory = **yes**.
+
+## Scoring against the yardstick bars (81.8M, final checkpoint)
+| arm | B1 loss < 4.71 | B1 slope <= -0.13 | B2 first-1M change <= +0.17 | B2 specific memory > +0.5 | B3 city 1x/3x NLL <= 1.9/0.65 | B3 job 3x gain > 1.9 |
+|---|---|---|---|---|---|---|
+| dense 8192 lr0.001 (3 seeds) | no (4.710-4.716, ties) | yes (-0.131 to -0.134) | yes (+0.17,+0.18,+0.17; s43 at +0.18 is 0.01 over) | no (+0.01) | no (7.8/7.3) | no (+1.74) |
+| dense 1024 lr0.001 | no (4.770) | yes (-0.149) | yes (improved) | no (-0.03) | no (7.8/7.6) | no (+0.35) |
+| dense 1024 lr0.01 | no | no | no (+0.93) | no | no (5.0/4.1) | no (+1.82, seed 42) |
+| dense 2048 lr0.003 | no | no | yes (+0.16) | no | no | no (+1.27) |
+| dense 4096 lr0.003 | no | no | no (+1.04) | no | no | no (+1.75) |
+| sparse 8192 | no | no | no (+0.31) | no | no (5.6/4.6) | no |
+| sparse 65536 (32M only) | not reached | -0.123 over 8-32M | +0.27 | no | no (6.3/4.6) | no |
+Uptake rises with experience (B3 third bullet): dense n=1024 lr0.01 (+2.08 -> +5.39), n=8192 (+1.74 -> +3.12), n=2048, n=4096 yes;
+n=1024 lr0.001 no (+0.46 -> +0.38), sparse no. No arm meets more than one bar family; none beats the 4.71 bar.
+
+## Caveats
+- One seed for everything except dense n=8192. Sparse n=65536 never finished; k=256 never ran. Two runs of the same sparse n=65536
+  config (same seed) differ by up to 0.10 nats at 8M (5.846 vs 5.943): the sparse arm is not deterministic, so its noise floor is
+  far above the dense arm's 0.006.
+- The sparse arm also changes the optimiser (lazy factored RMS, clip 3), selection (blocks of 64) and, at 65536, storage precision
+  (bf16 + stochastic rounding), at the grid-edge lr 0.01. "Sparse lost" is a verdict on this method, not on sparse patterns.
+- n=2048/4096 used lr 0.003, so they are not lr-matched to n=8192 or the lr-0.001 n=1024 control. A lr-matched width series
+  (n=2048/4096 at lr 0.001) is the missing experiment for a real width curve.
+- "1M->end" is not forgetting for networks still learning (lr 0.001 n=1024 and BPTT improve it); specific memory is the cleaner
+  read-out and is about 0 for all.
+- Timings share the GPU with other jobs. Peak VRAM for dense arms includes the probe fork.
+- The first queued sparse n=65536 attempt (stopped 12-22 23:55 at 32M) and my requeue (stopped 12-23 01:38 at 16M) are both kept
+  as `runs/*_PARTIAL_a/b.json`; neither is a completed run.
