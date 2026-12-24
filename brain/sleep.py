@@ -805,7 +805,8 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
         if trace is not None:
             with torch.no_grad():
                 t_out["upd"].append(float(sum(((q - b0).float() ** 2).sum() for q, b0 in zip(t_params, t_before)) ** 0.5))
-        losses.append((float(replay), float(keep)))
+        # SPEED-EXACT X4: keep the two scalars on the device (no host sync per step); float() once at the end (same values)
+        losses.append(tuple(q.detach() if torch.is_tensor(q) else q for q in (replay, keep)))
         if log and step % 20 == 0:
             log(f"sleep step {step}: replay {float(replay):.3f} keep {float(keep):.4f}")
     if trace is not None:
@@ -855,7 +856,7 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
                                  "skipped_short": ws_rec["skipped_short"],
                                  "u_frac_mean": sum(ws_rec["u_frac"]) / n_, "frozen_frac_mean": sum(ws_rec["frozen_frac"]) / n_,
                                  "grad_norm": ws_rec["grad"]})
-    return losses
+    return [(float(a), float(b)) for a, b in losses]
 
 
 def _frame_bind_record(c, mode, weight, steps, ids, on, end, pre, hinge, active, masked, grad) -> dict:

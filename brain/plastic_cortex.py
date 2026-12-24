@@ -17,6 +17,8 @@ from __future__ import annotations
 
 import hashlib
 
+import os
+
 import torch
 import torch.nn.functional as F
 
@@ -130,6 +132,9 @@ class PlasticCortex(torch.nn.Module):
     # each layer, r the receptance query (T, H, N) the time-mix reads its matrix state with (state @ r[t]) for every
     # token read. Read-only instrument for brain/experiments/resonant_engram.py (RSE prereg 2026-12-03).
     r_tap = None
+    # SPEED-EXACT X1 (default OFF = the original per-token ops; BRAIN_HOIST_TMIX=1 or set the attribute): hoisted time loop,
+    # bit-identical outputs and grads (see _wkv_hoisted).
+    hoist_tmix = os.environ.get("BRAIN_HOIST_TMIX", "0") == "1"
     # Deposit tap (default None = off): a list; every forward on the deposit path then appends (layer, dv, k) with dv the
     # (T, C) deposit change of each token and k the (T, C) key its write uses (after k_a), so the state increment is
     # dv (x) k per head. Read-only instrument for the CDS attachment map (deposit_map below).
@@ -277,6 +282,8 @@ class PlasticCortex(torch.nn.Module):
                     self._gate_u[i] = torch.stack(us).to(x.dtype)
             else:
                 self._gate_u[i] = torch.stack(us).to(x.dtype)
+        elif dv is None and self.hoist_tmix:   # SPEED-EXACT X1 (default OFF): loop-invariant ops hoisted, same recurrence
+            outs, state = self._wkv_hoisted(v, k, kk, a, w, r, state, x.dtype)
         elif dv is None:
             for t in range(T):
                 vk = v[t].view(H, N, 1) @ k[t].view(H, 1, N)
@@ -294,6 +301,21 @@ class PlasticCortex(torch.nn.Module):
         y = F.group_norm(y, num_groups=H, weight=z[a_ + "ln_x.weight"], bias=z[a_ + "ln_x.bias"], eps=64e-5)
         y = y + ((r * k * z[a_ + "r_k"]).view(T, H, N).sum(dim=-1, keepdim=True) * v.view(T, H, N)).view(T, H * N)
         return (y * g) @ z[a_ + "output.weight"], x[-1, :], state, v_first
+
+    def _wkv_hoisted(self, v, k, kk, a, w, r, state, out_dtype):
+        """The default _tmix time loop with its loop-invariant ops batched over T (EXACT: every hoisted product is a K=1
+        outer product, one multiply per element, so batching cannot change an accumulation order; the recurrence
+        state*w + state@ab + vk and the read state@r are kept op for op). 3x fewer aten ops per layer; the T selects
+        become one unbind each. Proof: brain/tests/test_hoist_tmix.py (CPU, torch.equal) and the queued GPU job."""
+        T, H, N = v.shape[0], self.H, self.N
+        vk = (v.view(T, H, N, 1) @ k.view(T, H, 1, N)).float().unbind(0)
+        ab = ((-kk).view(T, H, N, 1) @ (kk * a).view(T, H, 1, N)).float().unbind(0)
+        w4, r4 = w.view(T, H, 1, N).unbind(0), r.view(T, H, N, 1).unbind(0)
+        outs = []
+        for t in range(T):
+            state = state * w4[t] + state @ ab[t] + vk[t]
+            outs.append((state.to(dtype=out_dtype) @ r4[t]).view(H * N))
+        return outs, state
 
     def _cmix(self, i, x, x_prev):
         f = f"blocks.{i}.ffn."
