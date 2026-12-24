@@ -219,12 +219,13 @@ class Hippocampus:
         j = int(score.argmax())
         return self.episodes[keep[j]], float(score[j])
 
-    def recall(self, cortex, base, cue_text: str, speaker: str = "User", question: bool = True, exclude=()):
+    def recall(self, cortex, base, cue_text: str, speaker: str = "User", question: bool = True, exclude=(), asks=None):
         """Pattern completion from a cue. Returns (episode, similarity) or (None, best_similarity).
-        exclude: episode indices that ordinary pattern completion never returns (an episode only a gate reinstates)."""
+        exclude: episode indices that ordinary pattern completion never returns (an episode only a gate reinstates).
+        asks: None = the HWQ choice gate fires on a trailing '?' (unchanged); a bool = the caller's act read (Brain act_read)."""
         if not self.enabled or not self.episodes:
             return None, 0.0
-        if self.choice is not None and self.choice.active and cue_text.strip().endswith("?"):
+        if self.choice is not None and self.choice.active and (cue_text.strip().endswith("?") if asks is None else asks):
             got = self.choice.recall(self, cortex, base, cue_text, speaker, exclude, question)
             if got is not None:
                 return got

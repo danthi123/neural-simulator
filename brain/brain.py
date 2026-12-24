@@ -582,7 +582,8 @@ class Brain:
                  sleep_write_stream: str | None = None, sleep_split: str = "uniform", heard_gain: float = 1.0,
                  sleep_rule: str | None = None, sleep_rule_kw: dict | None = None, corefer_supersede=None,
                  reply_mismatch=None, habit_mismatch=None, comparator_write: bool = False, recall_seq_k: int | None = None,
-                 sleep_dream_renorm: float | None = None, sleep_habit_contract: bool | None = None):
+                 sleep_dream_renorm: float | None = None, sleep_habit_contract: bool | None = None,
+                 act_read: str | None = None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -1156,6 +1157,16 @@ class Brain:
         self.supersede_log = []   # one record per lived telling store while supersede is on
         self.corefer_supersede = self._corefer_arg = _check_corefer(corefer_supersede)
         self.corefer_log = []     # one record per lived telling store while corefer_supersede is on
+        if act_read not in (None, "cae"):
+            raise ValueError(f"act_read must be None or 'cae', not {act_read!r}")
+        # act_read: (switch, default None = OFF: _turn_q / _turn_tell return exactly text.endswith('?') / _is_telling(text),
+        # no extra read, no 'act' info key, byte-identical) "cae" = the cortical act expectation (brain/act_read.py,
+        # _scratch_sa/DESIGN.md): the raw cortex's own expectation of how each clause closes decides ask vs tell; an
+        # abstain falls back to the host rule. Engagement: info["act"] per heard turn, act_log. Runtime only (not saved).
+        self.act_read = act_read
+        self.act_log = []
+        self._act_cache = {}
+        self._act_reader = None
         self.comparator_write = bool(comparator_write)
         self.comparator_log = []   # one record per lived telling store while comparator_write is on
         if self.comparator_write and recall_choice not in ("hwq", "hwq_led"):
@@ -1635,10 +1646,44 @@ class Brain:
         return {}, rec
 
     # ---- one turn ----
+    # ---- the act read (Brain(act_read=...)): ask vs tell for THIS turn ----
+    def _act(self, text: str):
+        """The cached CAE read of this turn's text (None with the switch off)."""
+        if self.act_read is None:
+            return None
+        text = text.strip()
+        rec = self._act_cache.get(text)
+        if rec is None:
+            if self._act_reader is None:
+                from brain.act_read import ActReader
+                self._act_reader = ActReader(self.raw_cortex, self.base)
+            rec = dict(self._act_reader.read(text))
+            rec["fell_back"] = rec["decision"] == "abstain"
+            self._act_cache[text] = rec
+            self.act_log.append({"text_len": len(text), **rec})
+        return rec
+
+    def _turn_q(self, text: str) -> bool:
+        """Does this turn ask (recall mode)? OFF: the trailing '?'. ON: the cortex's act read; abstain = the old rule."""
+        rec = self._act(text)
+        if rec is None or rec["decision"] == "abstain":
+            return text.endswith("?")
+        return rec["decision"] == "ask"
+
+    def _turn_tell(self, text: str) -> bool:
+        """Is this turn a telling (store mode)? OFF: _is_telling. ON: the act read; abstain = the old rule."""
+        rec = self._act(text)
+        if rec is None or rec["decision"] == "abstain":
+            return _is_telling(text)
+        return rec["decision"] == "tell"
+
     def hear(self, text: str):
         """Process one user turn; returns (reply, info). Memory returns as cortical state, never as text."""
         text = text.strip()
         info = {"recalled": None, "similarity": None, "stored": False}
+        if self.act_read is not None:   # engagement record: the read is made once, before anything else
+            self._act_cache = {}
+            info["act"] = dict(self._act(text))
         known = True
         if (getattr(self, "default_stack", None) or {}).get("on"):
             self._stack_turn_check()
@@ -1649,17 +1694,17 @@ class Brain:
             self._rc.active = True
             rc_c0 = (self._rc.cost["read_s"], self._rc.cost["choose_s"])
         try:
-            if self.abstain and not _is_telling(text):
+            if self.abstain and not self._turn_tell(text):
                 known, sig = self.knows(text)
                 info.update(sig, known=known)
-            routed = known and self.recollection_boundary is not None and text.endswith("?") \
+            routed = known and self.recollection_boundary is not None and self._turn_q(text) \
                 and self.hippocampus.enabled and bool(self.hippocampus.episodes)
             if routed and self.recollection_boundary == "selfmon":
                 reply, info, ep, carried = self._selfmon_turn(text, info)
             elif self.inner_recollection is not None and self.inner_recollection.get("mode") == "blend":
                 reply, ep, carried = self._blend_turn(text, info)
             elif self.inner_recollection is not None and (self.inner_recollection["turns"] == "all"
-                                                          or text.endswith("?")):
+                                                          or self._turn_q(text)):
                 reply, ep, carried = self._ir_turn(text, info)
             else:
                 reply, ep, carried = self._speak_turn(text, info, known, self.recollection_boundary if routed else None)
@@ -1673,7 +1718,7 @@ class Brain:
         else:
             self.state = self.commit_exchange(text, reply, self.state)
             self._recent_replies.append(reply)
-        if self.hippocampus.enabled and _is_telling(text):
+        if self.hippocampus.enabled and self._turn_tell(text):
             lived = self.episode_format in ("lived", "lived_key") and reply.strip()
             eo_kw = {}
             if self.comparator_write:   # r2_hip1: reactivate the best neighbour, encode over it
@@ -1699,11 +1744,11 @@ class Brain:
                 and reply.strip() and not _is_copy(reply, [ep.text, text]):
             self.hippocampus.store(self.cortex, self.base, f"{text}\n\nAssistant: {reply.strip()}", speaker="User")
             info["stored"] = "answer"
-        if self.slept_gate is not None and not _is_telling(text):   # ACS-2 day buffer: the heard text only
+        if self.slept_gate is not None and not self._turn_tell(text):   # ACS-2 day buffer: the heard text only
             self._lived_turns.append(text)
         if self._rc is not None:   # Brain(recall_choice): the turn is lived; its read joins the online statistics
             info["recall_choice"] = self._rc.last
-            obs = self._rc.observe(self.base, text, reply)   # ms: the update; the choice (its new row reads within)
+            obs = self._rc.observe(self.base, text, reply, **({} if self.act_read is None else {"asked": self._turn_q(text)}))   # ms: the update; the choice (its new row reads within)
             info["recall_choice_ms"] = {"observe": round(1e3 * obs, 2),
                                         "choose": round(1e3 * (self._rc.cost["choose_s"] - rc_c0[1]), 2),
                                         "reads": round(1e3 * (self._rc.cost["read_s"] - rc_c0[0]), 2)}
@@ -1730,7 +1775,7 @@ class Brain:
             if route is not None:
                 ep, sim, boundary = self._recollect(text, skip, info, mode=route, o=o)
             else:
-                if self.owner_recall is not None and text.endswith("?") and self.hippocampus.enabled \
+                if self.owner_recall is not None and self._turn_q(text) and self.hippocampus.enabled \
                         and self.hippocampus.episodes:   # owner-filtered native recall (selection only)
                     from brain import recollection as _rec
                     o_ = float(_rec.owner_score(self.raw_cortex, f"User: {text}"))
@@ -1738,7 +1783,8 @@ class Brain:
                     skip = tuple(sorted(set(skip) | {i for i, e in enumerate(self.hippocampus.episodes)
                                                      if bool(e.permanent) != mine}))
                     info["owner_recall"] = round(o_, 3)
-                ep, sim = self.hippocampus.recall(self.cortex, self.base, text, question=text.endswith("?"), exclude=skip)
+                ep, sim = self.hippocampus.recall(self.cortex, self.base, text, question=self._turn_q(text), exclude=skip,
+                                                  **({} if self.act_read is None else {"asks": self._turn_q(text)}))
                 if self.owner_recall == "boundary" and info.get("owner_recall", 0) > 0 and ep is not None:
                     self_event = True   # a question about the brain, answered from its identity in a fresh event
                     info["self_boundary"] = True
@@ -1764,7 +1810,7 @@ class Brain:
                 info["seq"] = led.last["seq"] = {"members": mem, "k": self.recall_seq_k, "z": led.last.get("z"),
                                                  "why": led.last.get("why"), "seps": len(mem) - 1}
                 self.seq_log.append(info["seq"])
-        elif self.inquiry is not None and _is_telling(text) and self.inquiry_episode() is not None and \
+        elif self.inquiry is not None and self._turn_tell(text) and self.inquiry_episode() is not None and \
                 self._novelty(text) > self.inquiry:
             # a word in what was heard is new to the cortex: its own surprise brings back the lived episode in which it
             # met an unknown word (an ordinary episode, reinstated as state; no reply text exists in the host)
@@ -1816,7 +1862,7 @@ class Brain:
     def _habit_scope(self, text, led, led_pre, ep, on, erm) -> bool:
         """Brain(habit_mismatch): is this a question turn whose lived winner is spoken at the led gain (the scope of
         recall_led_gain)? Permanent winners, abstentions, tellings and synapses-off turns are outside it."""
-        return bool(on and ep is not None and text.endswith("?") and led is not None and led.last is not None
+        return bool(on and ep is not None and self._turn_q(text) and led is not None and led.last is not None
                     and led.last is not led_pre and led.last.get("took") == "lived" and erm is not None
                     and erm.get("mode") == "hwq_led")
 
@@ -1834,7 +1880,7 @@ class Brain:
         """_say, then (Brain(reply_mismatch) only) the comparator: a reply the reinstated episode contradicts is discarded
         and the same speaking state re-speaks it with the slept synapses off. OFF: _say verbatim."""
         rm = self.reply_mismatch
-        if rm is None or not on or ep is None or not text.endswith("?"):
+        if rm is None or not on or ep is None or not self._turn_q(text):
             return self._say(text, info, active, on, erm)
         import copy
         from brain import reply_mismatch as RM
@@ -2036,7 +2082,7 @@ class Brain:
         Only a question ("?") with an enabled, non-empty hippocampus is read; anything else does not fire. B* reads the
         birth base, never self.state, so the gate is the same in the carried and the fresh geometry."""
         h = self.hippocampus
-        if not text.endswith("?") or not h.enabled or not h.episodes:
+        if not self._turn_q(text) or not h.enabled or not h.episodes:
             return {"read": False, "fired": False, "j": None, "rho": None}
         from brain import recollection
         skip = tuple(i for i, e in enumerate(h.episodes) if e.permanent) if self.recall_skip_permanent else ()
@@ -2122,7 +2168,7 @@ class Brain:
 
     def _habit_scope_cap(self, text, cap, ep) -> bool:
         """Blend pass 2 of a habit-scoped turn: pass 1 kept its speaking state and led erm in `cap`."""
-        return bool(cap.get("on") and ep is not None and text.endswith("?") and cap.get("led_erm") is not None
+        return bool(cap.get("on") and ep is not None and self._turn_q(text) and cap.get("led_erm") is not None
                     and cap["led_erm"].get("mode") == "hwq_led")
 
     # ---- expression mode (switch, default OFF; brain/erm.py) ----
@@ -2205,7 +2251,7 @@ class Brain:
         h = self.hippocampus
         sb = self._erm_kind == "hilsb"
         none_sb = {"fire_bstar": False, "fire_sb": False, "j_sb": None, "sim_sb": None, "rho_sb": None} if sb else {}
-        if not text.endswith("?"):
+        if not self._turn_q(text):
             return {"fire": False, "j": None, "rho": None, "bstar": "not a question", **none_sb}
         if not h.enabled or not h.episodes:
             return {"fire": False, "j": None, "rho": None, "bstar": "no hippocampus", **none_sb}
@@ -2383,7 +2429,7 @@ class Brain:
         if self.recollection_boundary != "plain":
             raise ValueError(f"know_rule 'B' is defined with recollection_boundary='plain' only, "
                              f"not {self.recollection_boundary!r}")
-        if not text.endswith("?"):
+        if not self._turn_q(text):
             return True, {"bstar": "not a question"}
         h = self.hippocampus
         if not h.enabled or not h.episodes:

@@ -244,7 +244,7 @@ class RecallStats:
         # (always so with the switch off: the saved file is then unchanged)
         self.schema = None
 
-    def add(self, rows: torch.Tensor, n_h: int, heard: str):
+    def add(self, rows: torch.Tensor, n_h: int, heard: str, asked=None):
         """One lived turn: rows = its (T, C) read (heard + said), n_h = its heard rows."""
         X = rows.double()
         s = X.sum(0)
@@ -252,7 +252,7 @@ class RecallStats:
         self.mu_n += int(X.shape[0])
         self.turns += 1
         t = heard.strip()
-        if t.endswith("?"):
+        if (t.endswith("?") if asked is None else asked):
             h = X[:n_h].sum(0)
             if t in self.cue:
                 c = self.cue[t]
@@ -471,12 +471,12 @@ class HwqChooser:
             self.stats.bootstrapped = dict(self.bootstrapped)
         return self.bootstrapped
 
-    def observe(self, base, heard: str, said: str):
+    def observe(self, base, heard: str, said: str, asked=None):
         """The online update after one lived turn (hear() calls it after the reply)."""
         t0 = time.perf_counter()
         ids, n_h = lived_ids(self.encode, heard, said, self.asst)
         rows = read_rows(self.plastic_of(), base, ids, self.layer)
-        self.stats.add(rows, n_h, heard)
+        self.stats.add(rows, n_h, heard, **({} if asked is None else {"asked": asked}))
         dt = time.perf_counter() - t0
         self.cost["observe_n"] += 1
         self.cost["observe_s"] += dt
