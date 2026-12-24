@@ -37,3 +37,24 @@ adapter_norm (sum over (layer, proj) of the Frobenius norm of the kept part = sq
 `life_long --night-log` (default OFF): after each night, `life_langguard.night_read(..., with_norm=True)` on a disk copy of the slept trunk, stored in
 `nights[i].night_log` = {kl, nll_on, nll_off, n_texts, seconds, adapter_norm}; `res["night_log"]=True`. Off: no read, no key (test
 `brain/tests/test_life_long_nightlog.py`: off result equals the flag-absent result and calls nothing; on adds only its keys). Pins: base commit ed12c7d18.
+
+## 3. Run record
+AWS g5.xlarge (host ip-172-31-93-178, NVIDIA A10G, us-east-1b), batch 20261224-1141-1553876, shipped commit a8e1d65cb (the JSON `commit` field is empty: no git on the node).
+Stamped: adapters sha256 62c40bca..., life sha256 6c81ea62..., held-out sha256 adc7d902.... Numbers from `_scratch_mn/r2_ablation_aws.json` (+ `.log`).
+Single ablations: 384 of 384 done, 6359 s (17 s each; no partial). Spend about $3 (first launch terminated after 15 min at 17 s/ablation to raise the time guard; one launch lost to capacity in us-east-1a; both before any ranking was read). No local GPU job was run (the local queue line was removed).
+Stage 3 (behaviour probe) did NOT run: five 1.4 GB trunk copies filled the node disk. No R / first-person generation number exists for the subsets. A rerun needs one copy at a time.
+
+## 4. Result (all from the JSON)
+P0 passes: C(full) = 588.5 nats, 47/48 spans improved; SVD re-parametrisation reproduces the loaded adapters (credit 588.52 vs 588.51, KL 2.7127 both within noise); all-off KL 0. Held-out KL of the full adapters 2.713 matches the local probe (2.71).
+| subset at norm <= 0.40 of full | k | retained credit | held-out KL | fp mass (off 0.066, full 0.163) |
+|---|---|---|---|---|
+| ratio ranking | 76 | 0.49 | 0.94 | 0.136 |
+| memory-only ranking | 86 | 0.71 | 1.16 | 0.097 |
+| singular-value top | 61 | 0.04 | 1.33 | 0.126 |
+| random (3 draws) | 79/85/82 | 0.19 / 0.15 / 0.22 | 0.68 / 0.94 / 0.66 | 0.12 / 0.11 / 0.14 |
+| uniform gain 0.397 (all components) | 384 | 0.72 | 0.73 | 0.128 |
+- P1 FAILS (0.49 < 0.80 at norm 0.397). P2 FAILS (ratio 0.49 vs uniform 0.72 and random mean 0.19 + margin; KL 0.94 > uniform 0.73). Verdict: NOT separable at this granularity.
+- Selection is worse than just scaling: uniform gain 0.4 keeps 72% of the memory credit at 27% of the KL. The ratio ranking needs 55% of the norm for 84% retained (k = 128, KL 1.32).
+- Credit is not additive: sum of single-component credits is 47 nats against 588 for the whole (209 of 384 singles are <= 0). Memory is a distributed, redundant code; removing one triplet barely moves it, which is why the single-ablation ranking transfers poorly to subsets. KL is nearly additive (sum of single d_kl 2.74 vs 2.71).
+- Where: credit and damage both sit in the late layers (layers 19-23 carry most positive credit; layers 17-23 most KL) and credit is mostly the v projection (62 vs -14 for k). Top 20% of components hold 81% of positive credit and 60% of the positive KL drop. Component Spearman(credit, d_kl) = 0.07 (independent at the single-component level), yet the two are co-located by layer.
+- Caveats: one trunk, one seed; credit is on the trained text (not question-form recall); fp is a next-token-mass proxy; no generated first-person or R number (stage 3 failed); the ratio ranking used singles that are weak predictors of joint effects. This is a verdict on rank-1 SVD ablation credit, not on separating memory from damage. A joint-effect method (e.g. learned subset mask, or group-level layer 17-23 vs rest) is the open next step; uniform scaling is the baseline to beat (0.72 retained at 0.40 norm).
