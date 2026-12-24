@@ -490,3 +490,10 @@ Accepted items are applied in the section named. Rejected or narrowed items carr
   brain-native question/telling read (a lived-learning target; it will show in the owner's real chats).
 - AWS credit is finite (~$190 total, owner 12-23): the local 3090 is the verdict device (nights ~4.6 min vs 12.4 on an A10G; a full life
   ~2.2 h). D1 wave 1 runs locally: L-dev-04 and L-dev-03, default vs --stack-off, seed 42, all four arms (queued after BH s42).
+
+
+## Addendum 12-24 06:55
+
+- D1 wave 1 (`_scratch_data/lives/runs/d1/`) is VOID as a measure of the default stack and the hippocampus: the checkpoint probe questions had no "?", so HWQ and the inner recollection (which need a trailing "?", `brain/hippocampus.py` recall, `brain/brain.py`) never ran (0 of 133 checkpoint rows have a recall_choice record; `_scratch_mn/DIAGNOSIS.md`). The speech collapse it shows is real and does not depend on the stack (adapter-driven, consolidated-off speaks normally).
+- Fix: every non-imperative probe question in all 11 lives now ends with "?" (452 changed; originals `_scratch_data/lives/_orig_qmark2/`). Re-run as D1b (`runs/d1b/`).
+- Brain defect (logged 12-23, now sharper): question detection is a trailing "?" in two places and a request-word list in `_is_telling`. A user who types questions without "?" gets no HWQ recall.
