@@ -97,3 +97,6 @@ g5c6 | WILD: surprise-written episodic slots (512k ring, learned metric, tied-em
 - Skeptic: held-out gain is the slow EMA members (mixture 0.006 below best EMA 1M); a context-gated EMA ensemble, not a new cooldown; 4 forwards per read.
 - Caveats: seed 42 only; oracle on AWS A10G vs 3090 (CF error ~3-5%); ret is twin lag, fades on long shifts.
 - Next: one-forward version, members beyond EMA, long-shift test, six seeds. Note: brain/research/2026-12-23-anytime-cooldown.md
+
+## 12-24 BORN-WITH-HIPPOCAMPUS ROUND 2 (C1 curriculum)
+- FAIL: C1 makes A0 bind in context (0.94-0.99 at 4-8M; (a),(e) pass at 16M) but B0(c) fails (A6 0.477/0.445 s42, 0.180/0.219 s102) and no arm recalls at g>=2 (<=0.03), so B1/B3/B4/B5 are not evaluable (floor, 95% abstention). Next: fix post-infancy sag, save 8M state, attach hippocampus to a binding A0. Note: brain/research/2026-12-23-born-with-hippocampus.md

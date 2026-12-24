@@ -96,3 +96,78 @@ Trajectory of A0 recall g=0: 0.070 at 4M, 0.000 at 8M, 0.008 at 16M.
 - Seeds: one (s42). No generalization claim; the rule needs six.
 - Code change: `episodes.py` reads `BH_R_INFANT`, `BH_INF_END`, `BH_RAMP_END` (defaults unchanged); JSONs do not record the overrides.
 - The shared GPU queue (a ~2 h 1.5B job ahead) caused most of the wall time.
+
+# Round 2 (12-24)
+Numbers come from `_scratch_bh/CONTROLS.md`, `REMEDY.md`, `RESULTS.md` and `results_r2/*.json`. Branch claude/gain-refit-1113. All runs on workstation dant123-wk.
+
+## R2.1 Controls (why round 1 failed)
+| Control | Setup | Learned? | recall_g0 |
+|---|---|---|---|
+| P0 oracle | Token parser on battery, control lives and round-1 stream | n/a, scores 1.000 | 1.000 |
+| P0 states | Round-1 A0 and B0fix1 end states, in-sample windows | no | 0.0078 (NLL 3.288 vs 3.272 in-sample) |
+| P1 | Pure induction, verbatim repeat, 4M | own form only | 0.086 |
+| P2 | Real tell frame, different real query frame, gap 0, share 0.64, 8M | yes (jump between 4M and 6M) | 0.703 |
+| P3 | P2 with answer weight x10 | yes, at 1M tokens | 0.648 |
+| P2 lr 3e-4, other seeds, share 0.019 to 0.19 | density and seed sweeps | yes | 0.695 to 0.789 |
+| P4 round-1 style | Mixed gen_stream, 16M | no | 0.055 |
+| P4_clean_near | Told, near, in-context queries only | yes on 3/3 seeds | 0.766 / 0.773 / 0.805 |
+| P4_near_full | Full event mix, near placement | 1 of 3 seeds | 0.289 / 0.578 / 0.266 |
+| P4_long_dense | Spec-like full mix | 0 of 3 seeds | 0.000 / 0.227 / 0.195 |
+
+- No harness bug found. The oracle agrees with the event table on 99.93% of told queries (125662/125745). The answer column is right (gold NLL 3.27 at the eval position, 10.3 and 17.4 at the neighbours).
+- The round-1 "4M to 8M collapse" is a metric artefact. Gold NLL is flat (3.204 to 3.251). P(unknown) overtakes the values. 0.070 is 9 of 128 items, which is chance.
+- Diagnosis: the plain cortex can bind. The round-1 curriculum was too dilute. Only about 20% of its queries were answerable in the 128-token context.
+- Limit of the controls: every P4 variant broke the language guard (heldout 5.078 to 5.125 against 5.058), because they ran 0.4 share to 8M.
+
+## R2.2 Remedy decision: RUN_TIER1, curriculum C1
+- Clean infancy to 8M tokens at share 0.18. Tells and near told queries only. Answer weight x8 on answers visible in context.
+- Ramp 8M to 11M. Share falls to 0.10. Never-told, twin, correction and relation-not-told events ramp in. The weight ramps to x1.
+- Spec mix with plain loss from 11M to 16M. Same stream for A0 to A4 and A6. Bars unchanged. New switches default off, so the old stream is byte-identical.
+- Controls added: A1-shuf (store values deranged across rows at read). Tests: 20/20 pass.
+- Fallbacks pre-stated (C2a, C2e). Neither was triggered.
+- Ran on the shared GPU queue, about 30 min of GPU. Seed 42: A0, A6, gate, then A1, A4, A2, A3, A1-shuf. Seed 102: A0 and A6.
+- Note: the task text said to stop if B0 fails. The REMEDY said a (c)-only failure does not stop the store arms. The gate followed the REMEDY. The store numbers are therefore extra.
+
+## R2.3 Results against the bars
+| Bar | Value | Status |
+|---|---|---|
+| B0(a) A0 recall_acc_0 >= 0.40 | s42 0.555, s102 0.430 | pass, pass |
+| B0(b) A0 g>=2 <= 0.10 | max 0.008 / 0 | pass (see skeptic: vacuous) |
+| B0(c) A6 recall_16 / _128 >= 0.60 | s42 0.477 / 0.445, s102 0.180 / 0.219 | FAIL |
+| B0(d) abstain_auroc 0.40 to 0.65 | 0.514 / 0.497 | pass |
+| B0(e) heldout_live <= 5.058 | 5.0537 / 5.0544 | pass, margin 0.004 |
+| B1 A1 recall_128 >= 0.50 | 0.016 (A0 0.008); recall_384 0.000 | FAIL |
+| B2 A1 live vs A0 | 5.040 vs 5.054 | pass (s42 only) |
+| B3 composite_C A1-A2 >= 0.15 | A1 0.0039, A2 0.0052, A3 0.0052 | FAIL |
+| B4 (hard stop) | A1 0.016, A4 0.016; sibling_confusion -0.020, new_rate 0.000, abstain_bal +0.002 | FAIL, uninformative |
+| B5 | unknown_rate_never 0.961, false_unknown 0.965, abstain_auroc 0.483 | FAIL |
+| B6 | not run | not run |
+
+- Verdict: FAIL. B0 fails only on (c). B1, B3, B4, B5 fail. B2 passes on s42.
+- A0 binds in context at 0.94 to 0.99 at 4M and 8M. It then sags to 0.555 (s42) and 0.430 (s102) at 16M. A6 fails (c) because it inherits that sag (A6 recall_acc_0 0.547).
+- No arm recalls across windows. A0 to A4 are at or below 0.03 at gap >= 2 at every checkpoint.
+- A1's in-context copy forms later than A0's (recall_acc_0 0.062 vs 0.938 at 4M). A1 hit_at_m_16 is 0.281 at 4M and 0.016 at 8M.
+- A1-shuf: recall_acc_0 0.594 (A1 0.641). recall_16 and recall_128 at or below 0.016. Held-out NLL with shuffled values 5.290, with empty store 5.157, live 5.040. The store helps wiki text only.
+
+## R2.4 Skeptic verdict (quoted)
+- "C1 fixed the round-1 B0 (a)/(e) failure on s42 and s102": NARROWED. "(a) and (e) pass at the final checkpoint, with a thin margin." A4 itself lands at 5.0603, above the (e) line.
+- "(b) holds, so memory is necessary": NARROWED, vacuous. A0 answers "unknown" on 95% of told and never-told items at 16M (false_unknown 0.949, s102 0.961). Recall 0.000 at g >= 2 "is therefore an abstention floor, below the 0.05 chance level."
+- "B0 FAIL on (c) only": CONFIRMED.
+- "No arm recalls at g >= 2, so B1 and B4 are not within reach": CONFIRMED, a floor effect. B4's hard-stop is "UNDEFINED as a verdict on the method class."
+- "A1-shuf shows no leak": NARROWED. "The control says nothing about whether the store carries facts."
+- "B2 passes": CONFIRMED with a caveat. s42 only.
+- "A6's (c) failure reflects the A0 end-state binding, not a RAG verdict": CONFIRMED.
+- Engagement: the store is used for language (A1 live vs empty gap 0.117). No lesion exists for any behaviour at g >= 2, so a behavioural claim is UNDEFINED.
+- Where-ran: all arms ran on dant123-wk. `tools/where_ran.py` reports the host as unknown because it reads a different field. Results are workstation-only and unreproduced elsewhere.
+
+## R2.5 Re-statement the skeptic recommends
+"On s42 and s102, C1 makes the plain cortex bind in context at 4M to 8M (0.94 to 0.99), and the language guard holds at 16M by a margin of about 0.004. B0 fails only on (c). That failure is bounded by A0's end-state binding, which sags to 0.55 and 0.43 with 95% abstention. No arm, including A4, shows recall at g >= 2 above chance. B1, B3, B4 and B5 are therefore not evaluable as method verdicts. B2 passes on s42 only. The A1-shuf control shows only that the harness does not leak, not that the store carries facts."
+
+This is a verdict on this curriculum, not on born-with-memory.
+
+## R2.6 Next method
+- Fix the post-infancy abstention collapse and the binding sag first. They hit A0, A6 and every store arm.
+- Then attach the hippocampus to an A0 that already binds (the P4_clean_near end state, about 0.98 at 8M) during continued pretraining. Compare co-trained against retrofit from that common point.
+- A new state must be saved at 8M. The saved states are at 14.4M and 16M, after the sag.
+- Open questions: why A1's in-context copy forms about 4M tokens later than A0's; why the cross-window read gets no usable gradient even with 15% gap 2-8 items in infancy; why binding sags after 11M on both seeds.
+- Timebox: this problem closes 12-25 (2-day cap). Judge the next method on EXPLORE seeds only until it shows recall at g >= 2 above chance.
