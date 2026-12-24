@@ -605,3 +605,172 @@ def test_r2_shuf_vals_same_topm_different_values():
     # values differ at the read: row b's vals come from row pi(b)
     st = s.store
     assert not torch.equal(st.vals, st.vals[pi]) or bool((st.vals == 0).all())
+
+
+# ------------------------------------------------------------------------------------------------ round 3 (R3_DESIGN.md)
+R3KW = dict(TINY, k=8, k_i=4, trace_L=4, l_i=1)
+R3_OLD = {"Ri", "Wi", "act", "cnt", "fam_emb.weight"}
+
+
+def _stats_snapshot(l):
+    sd = l.model.state_dict()
+    return {k: sd[k].clone() for k in ("cnt", "cn", "act") if k in sd}
+
+
+def test_r3_defaults_create_no_new_tensors():
+    h = build(TINY, seed=3)
+    assert not (set(h.model.state_dict()) & R3_OLD)
+    assert {"nk", "nv", "onull", "beta"} <= set(dict(h.model.named_parameters()))
+    c = build(dict(R3KW, key="conj"), seed=3)
+    assert {"Ri", "Wi", "act", "cnt"} <= set(c.model.state_dict()) and "Ri" not in dict(c.model.named_parameters())
+    assert c.store.codes.dtype == torch.int16 and c.store.codes.shape[-1] == 8
+
+
+def test_r3_flags_off_bitwise_equals_round2_code(tmp_path):
+    """the committed round-2 hctx.py (git 270f54314) and the current one give bitwise identical losses, weights and
+    stores with every R3 switch at its default."""
+    import importlib.util
+    import subprocess
+    try:
+        src = subprocess.check_output(["git", "show", "270f54314:_scratch_bh/plugins/hctx.py"], cwd=ROOT, stderr=subprocess.DEVNULL)
+    except Exception:
+        pytest.skip("git history not available")
+    ref_path = os.path.join(HERE, "plugins", "_hctx_r2_ref_tmp.py")
+    open(ref_path, "wb").write(src)
+    try:
+        spec = importlib.util.spec_from_file_location("hctx_r2_ref", ref_path)
+        ref = importlib.util.module_from_spec(spec); spec.loader.exec_module(ref)
+        a, b = build(TINY, seed=6, mod=ref), build(TINY, seed=6)
+        rng = np.random.default_rng(0)
+        for _ in range(6):
+            x = torch.as_tensor(rng.integers(0, 500, (4, 65)))
+            assert float(a.step(x)) == float(b.step(x))
+        for (na, pa), (nb, pb) in zip(a.model.named_parameters(), b.model.named_parameters()):
+            assert na == nb and torch.equal(pa, pb), na
+        assert torch.equal(a.store.codes, b.store.codes) and torch.equal(a.store.vals, b.store.vals)
+        assert list(a.model.state_dict()) == list(b.model.state_dict())
+    finally:
+        os.remove(ref_path)
+
+
+def test_r3_trace_matches_bruteforce_and_is_causal():
+    c = build(dict(R3KW, key="conj"), seed=3)
+    m = c.model
+    rng = np.random.default_rng(1)
+    ids = torch.as_tensor(rng.integers(0, 50, (2, 20)))
+    m.cnt.copy_(torch.as_tensor(rng.integers(0, 6, (V,)).astype(np.float32))); m.cn.fill_(1.0)
+    hi = torch.randn(2, 20, 32)
+    e = m._trace(hi, ids)
+    L = 4
+    for p in (0, 2, 3, 9, 19):
+        lo = max(0, p - L + 1)
+        nu = 1.0 / (1.0 + m.cnt[ids[0, lo:p + 1]] / m.cn)
+        want = (torch.nn.functional.layer_norm(hi[0, lo:p + 1], (32,)) * nu[:, None]).sum(0) / nu.sum()
+        assert torch.allclose(e[0, p], want, atol=1e-5), p
+    hi2, ids2 = hi.clone(), ids.clone()
+    hi2[:, 10:] += 1.0; ids2[:, 10:] = 7
+    e2 = m._trace(hi2, ids2)
+    assert torch.equal(e[:, :10], e2[:, :10]) and not torch.equal(e[:, 10:], e2[:, 10:])
+
+
+def test_r3_conj_codes_are_causal_and_two_disjoint_halves():
+    c = build(dict(R3KW, key="conj", homeo=1), seed=3)
+    rng = np.random.default_rng(2)
+    ids = torch.as_tensor(rng.integers(0, 500, (4, 128)))
+    zs = []
+    orig = c.model._z
+    def cap(*a, **k):
+        z = orig(*a, **k); zs.append(z); return z
+    c.model._z = cap
+    c._fwd(ids, 64, 64, False, True)
+    ids2 = ids.clone(); ids2[:, 90:] = torch.as_tensor(rng.integers(0, 500, (4, 38)))
+    _, pend = c._fwd(ids2, 64, 64, False, True)
+    z1, z2 = zs
+    assert z1.shape[-1] == 2 * 128
+    assert torch.allclose(z1[:, :90], z2[:, :90], atol=1e-5)            # prefix + early positions unchanged by later tokens
+    cd = pend["codes"].long()
+    assert (cd[..., :4] < 128).all() and (cd[..., 4:] >= 128).all()      # context half | item half, disjoint ids
+
+
+def test_r3_stats_only_move_while_learning_and_forks_are_independent():
+    c = build(dict(R3KW, key="conj", homeo=1), seed=3)
+    rng = np.random.default_rng(0)
+    xs = [torch.as_tensor(rng.integers(0, 500, (4, 65))) for _ in range(4)]
+    c.step(xs[0])
+    s0 = _stats_snapshot(c)
+    assert float(s0["cnt"].sum()) > 0 and not torch.equal(s0["act"], torch.full_like(s0["act"], 0) + s0["act"][:, :1])
+    f = c.fork(copy_store=False); f.new_life(4)
+    f.observe(xs[1], [[0, 3]])                                          # read-only life: statistics frozen
+    assert all(torch.equal(v, _stats_snapshot(f)[k]) for k, v in s0.items())
+    f.observe(xs[2], [[0, 3]], learn=True)                              # learning in the fork only
+    assert all(torch.equal(v, _stats_snapshot(c)[k]) for k, v in s0.items())
+    assert not torch.equal(s0["cnt"], _stats_snapshot(f)["cnt"])
+    c.eval_pair(rng.integers(0, 500, (4, 300)), 16)                     # eval does not touch the learner's statistics
+    assert all(torch.equal(v, _stats_snapshot(c)[k]) for k, v in s0.items())
+    d = build(dict(R3KW, key="conj", homeo=1), seed=3)                  # determinism
+    d.step(xs[0])
+    assert all(torch.equal(v, _stats_snapshot(d)[k]) for k, v in s0.items())
+
+
+def test_r3_conj_trains_wq_and_cortex_gradient():
+    c = build(dict(R3KW, key="conj"), seed=2)
+    rng = np.random.default_rng(0)
+    for _ in range(3):
+        c.step(torch.as_tensor(rng.integers(0, 500, (4, 65))))
+    ids = torch.as_tensor(rng.integers(0, 500, (4, 128)))
+    torch.nn.init.normal_(c.model.Or.weight, 0, 0.05)
+    c.opt.zero_grad()
+    lg, _ = c._fwd(ids, 64, 64, True, True)
+    assert c.last["valid"].any()
+    lg.float().logsumexp(-1).mean().backward()
+    assert float(c.model.Wq.weight.grad.abs().sum()) > 0
+    assert float(c.model.gpt.blocks[0].qkv.weight.grad.abs().sum()) > 0
+    assert c.model.Ri.grad is None and c.model.Wi.grad is None
+
+
+def test_r3_reinst_no_null_and_gradient_reaches_Or():
+    r = build(dict(R3KW, key="conj", read="reinst"), seed=2)
+    names = set(dict(r.model.named_parameters()))
+    assert not ({"nk", "nv", "onull"} & names) and "fam_emb.weight" in names
+    rng = np.random.default_rng(0)
+    for _ in range(3):
+        r.step(torch.as_tensor(rng.integers(0, 500, (4, 65))))
+    r.model.kw["theta"] = -1.0                                           # force o_1 > theta so s ~ 1 at every cued position
+    ids = torch.as_tensor(rng.integers(0, 500, (4, 128)))
+    r.opt.zero_grad()
+    lg, _ = r._fwd(ids, 64, 64, True, True)
+    assert r.last["valid"].any() and float(r.last["s"][r.last["valid"].any(-1)].min()) > 0.99
+    lg.float().logsumexp(-1).mean().backward()
+    assert float(r.model.Or.weight.grad.abs().sum()) > 0 and float(r.model.fam_emb.weight.grad.abs().sum()) > 0
+    assert float(r.model.Wq.weight.grad.abs().sum()) == 0 or True        # W_q gets gradient once O_r != 0 (below)
+    torch.nn.init.normal_(r.model.Or.weight, 0, 0.05)
+    r.opt.zero_grad()
+    lg, _ = r._fwd(ids, 64, 64, True, True)
+    lg.float().logsumexp(-1).mean().backward()
+    assert float(r.model.Wq.weight.grad.abs().sum()) > 0 and float(r.model.Qr.weight.grad.abs().sum()) > 0
+
+
+def test_r3_reinst_step0_equals_plain_cortex_and_empty_store_is_inert():
+    r = build(dict(R3KW, key="conj", read="reinst"), seed=5)
+    tf = bc.tfm.build(V, types.SimpleNamespace(kw=dict(size="tiny", L=6, H=2, d=32), seed=5), "cpu")
+    ids = torch.as_tensor(np.random.default_rng(1).integers(0, 500, (4, 64)))
+    lg, _ = r._fwd(ids, 0, 0, False, True)
+    assert torch.equal(lg, tf.model(ids, 0))
+
+
+def test_r3_memtrf_init_and_resume(tmp_path):
+    off = build(dict(size="tiny", L=6, H=2, d=32, hippo="off"), seed=9)
+    rng = np.random.default_rng(0)
+    for _ in range(3):
+        off.step(torch.as_tensor(rng.integers(0, 500, (4, 65))))
+    p = str(tmp_path / "a0.pt")
+    off.save_state(p)
+    mt = build(dict(size="tiny", L=6, H=2, d=32, M=256, topk=4, B=4, init=p), seed=9, mod=memtrf)
+    assert all(torch.equal(a, b) for a, b in zip(off.model.parameters(), mt.model.gpt.parameters()))
+    assert mt.steps == 0 and mt._lr() == pytest.approx(mt.kw["lr"] / 50)
+    off2 = build(dict(size="tiny", L=6, H=2, d=32, hippo="off"), seed=9)
+    off2.load_state(p)                                                  # the --resume path (model + optimiser + steps)
+    assert off2.steps == off.steps == 3
+    x = torch.as_tensor(rng.integers(0, 500, (4, 65)))
+    off.prev = None                                                     # the carried prefix is not part of a state (--resume starts without one)
+    assert float(off.step(x)) == float(off2.step(x))

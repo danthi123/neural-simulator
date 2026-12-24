@@ -25,7 +25,10 @@ from bhcommon import tfm                                       # noqa: E402
 DEF = {"hippo": "on", "sep": "rand", "wq": "learn", "age": 1, "null": 1, "gate": "all", "cortex_freeze": 0,
        "M": 16384, "N_exp": 2048, "k": 32, "m": 8, "l_w": 3, "l_r": 4, "qd": 128, "rb": 8, "gate_q": 0.10,
        "gate_cap": 16, "sleep_every": 0, "sleep_slots": 512, "sleep_steps": 200, "rekey": 1, "init": None,
-       "rwarm": 50, "hr_scale": 1, "debug": 0, "beta0": 8.0, "onull0": 0.1, "m_warm": 8, "m_warm_until": 0, "shuf_vals": 0}
+       "rwarm": 50, "hr_scale": 1, "debug": 0, "beta0": 8.0, "onull0": 0.1, "m_warm": 8, "m_warm_until": 0, "shuf_vals": 0,
+       # round 3 (R3_DESIGN.md); every knob below acts only with key=conj / read=reinst (defaults = byte-identical)
+       "key": "prev", "k_i": 16, "l_i": 1, "trace_L": 8, "nu": "hab", "n0": 1.0, "homeo": 0, "homeo_g": 1.0,
+       "homeo_decay": 0.99, "cnt_hl": 244, "read": "attn", "theta": 0.5, "kappa": 20.0, "fam": 1}
 
 
 # ------------------------------------------------------------------------------------------------ store
@@ -83,6 +86,7 @@ class HModel(nn.Module):
         self.seed = seed
         self.gpt = tfm.GPT(V, d, arch["L"], H, ctx=2 * int(kw["prefix"]))
         self.on = kw["hippo"] in ("on", "retrofit")
+        self.conj = self.reinst = False
         if not self.on:
             return
         qd, N = int(kw["qd"]), int(kw["N_exp"])
@@ -98,12 +102,30 @@ class HModel(nn.Module):
         nn.init.normal_(self.age.weight, 0, 0.02); nn.init.normal_(self.ov.weight, 0, 0.02)
         if int(kw["age"]) == 0:
             self.age.weight.requires_grad_(False); nn.init.zeros_(self.age.weight)
-        self.nk = nn.Parameter(torch.randn(d) * 0.02); self.nv = nn.Parameter(torch.randn(d) * 0.02)
-        self.beta = nn.Parameter(torch.full((), float(kw["beta0"])))
-        self.onull = nn.Parameter(torch.full((), float(kw["onull0"])))       # NULL's learned overlap threshold
-        if int(kw["null"]) == 0:
-            self.nk.requires_grad_(False); self.nv.requires_grad_(False)
-            nn.init.zeros_(self.nk); nn.init.zeros_(self.nv)
+        self.conj = kw["key"] == "conj"
+        self.reinst = kw["read"] == "reinst"
+        if not self.reinst:
+            self.nk = nn.Parameter(torch.randn(d) * 0.02); self.nv = nn.Parameter(torch.randn(d) * 0.02)
+            self.beta = nn.Parameter(torch.full((), float(kw["beta0"])))
+            self.onull = nn.Parameter(torch.full((), float(kw["onull0"])))       # NULL's learned overlap threshold
+            if int(kw["null"]) == 0:
+                self.nk.requires_grad_(False); self.nv.requires_grad_(False)
+                nn.init.zeros_(self.nk); nn.init.zeros_(self.nv)
+        else:                                                   # no NULL slot anywhere in the graph (R3 F2)
+            self.beta = nn.Parameter(torch.full((), float(kw["beta0"])))
+            self.fam_emb = nn.Embedding(16, d)                  # familiarity read-out; zero-init so step 0 == plain cortex
+            nn.init.zeros_(self.fam_emb.weight)
+            if not int(kw["fam"]):
+                self.fam_emb.weight.requires_grad_(False)
+        if self.conj:
+            assert int(kw["sleep_every"]) == 0 and kw["sep"] == "rand"
+            g2 = torch.Generator().manual_seed(seed * 31 + 11)       # separate generator: R / Wq draws are unchanged
+            self.register_buffer("Ri", torch.randn(N, qd, generator=g2) / math.sqrt(qd))
+            self.register_buffer("Wi", torch.randn(qd, d, generator=g2) / math.sqrt(d))
+            kc, ki = int(kw["k"]) - int(kw["k_i"]), int(kw["k_i"])
+            self.register_buffer("act", torch.stack([torch.full((N,), kc / N), torch.full((N,), ki / N)]))
+            self.register_buffer("cnt", torch.zeros(V))
+            self.register_buffer("cn", torch.zeros(()))                 # EMA normaliser (bias correction of cnt)
 
     @torch.no_grad()
     def encode(self, ids):
@@ -115,8 +137,39 @@ class HModel(nn.Module):
         return x, self._z(x)
 
     # ---- code
-    def _z(self, hw):
-        """soft/hard code logits z = R @ LN(Wq hw). fp32, outside autocast."""
+    def _trace(self, hi, ids):
+        """item trace e_p = sum_j nu_j LN(h_li[j]) / sum_j nu_j over j in (p-L, p] (causal), nu_j = 1/(1 + n(x_j)/n0)
+        (repetition suppression, n = EMA count of the token id over the learner's own input stream)."""
+        d = hi.shape[-1]
+        L = int(self.kw["trace_L"])
+        h = F.layer_norm(hi.float(), (d,))
+        if self.kw["nu"] == "hab":
+            nu = 1.0 / (1.0 + self.cnt[ids] / self.cn.clamp(min=1e-6) / float(self.kw["n0"]))
+        else:
+            nu = torch.ones(ids.shape, device=ids.device)
+        cs = torch.cumsum(h * nu.unsqueeze(-1), 1)
+        cw = torch.cumsum(nu, 1)
+        num = cs - F.pad(cs, (0, 0, L, 0))[:, :cs.shape[1]]
+        den = cw - F.pad(cw, (L, 0))[:, :cw.shape[1]]
+        return num / (den.unsqueeze(-1) + 1e-6)
+
+    def _hom(self, z, row):
+        """homeostatic k-WTA: z_n - g log(a_n / a*), the same fixed rule at write and read with the current a."""
+        if not int(self.kw["homeo"]):
+            return z
+        k = (int(self.kw["k"]) - int(self.kw["k_i"]), int(self.kw["k_i"]))[row]
+        a = self.act[row].clamp(min=1e-6)
+        return z - float(self.kw["homeo_g"]) * torch.log(a / (k / a.shape[0]))
+
+    def _z(self, hw, ids=None, hi=None):
+        """soft/hard code logits z = R @ LN(Wq hw). fp32, outside autocast. key=conj: [context half | item half] (2N units)."""
+        if self.conj:
+            with torch.autocast("cuda", enabled=False):
+                q = F.layer_norm(F.linear(hw.float(), self.Wq.weight.float()), (self.Wq.out_features,))
+                zc = self._hom(q @ self.R.t(), 0)
+                e = F.layer_norm(F.linear(self._trace(hi, ids), self.Wi), (self.Wi.shape[0],))
+                zi = self._hom(e @ self.Ri.t(), 1)
+                return torch.cat([zc, zi], -1)
         with torch.autocast("cuda", enabled=False):
             if self.kw["sep"] == "cos":
                 return F.normalize(F.layer_norm(self.Wq(hw.float()), (self.Wq.out_features,)), dim=-1)
@@ -129,12 +182,16 @@ class HModel(nn.Module):
         x = g.emb(ids) + g.pos(torch.arange(n, device=ids.device))
         L = len(g.blocks)
         lw, lr_ = int(kw["l_w"]), int(kw["l_r"])
-        hw, z, last = None, None, None
+        hw, z, last, hi = None, None, None, None
+        if self.conj and int(kw["l_i"]) == 0:
+            hi = x
         for i, b in enumerate(g.blocks):
             x = b(x)
+            if self.conj and i + 1 == int(kw["l_i"]):
+                hi = x
             if self.on and i + 1 == lw:
                 hw = x
-                z = self._z(hw)
+                z = self._z(hw, ids, hi) if self.conj else self._z(hw)
             if self.on and i + 1 == lr_:
                 x, last = self._read(x, z, npre, wnow, store, store_on, want_pos, tell_slot)
         self._last = last
@@ -142,7 +199,26 @@ class HModel(nn.Module):
         pend = None
         if self.on and store_on:
             pend = self._pend(ids, hw, z, lg, npre, keep_from)
+            if self.conj and learn and self.training:
+                self._upd_stats(ids, npre, pend)
         return lg, pend
+
+    @torch.no_grad()
+    def _upd_stats(self, ids, npre, pend):
+        """learner-owned statistics, updated AFTER the window was scored and only while learning (never in a
+        read-only battery life): token-count EMA (repetition suppression) and unit-rate EMA (homeostasis)."""
+        new = ids[:, npre:]
+        cnt = torch.bincount(new.reshape(-1), minlength=self.cnt.shape[0]).float() * (4096.0 / new.numel())
+        dc = 0.5 ** (1.0 / float(self.kw["cnt_hl"]))
+        self.cnt.mul_(dc).add_(cnt * (1 - dc))
+        self.cn.mul_(dc).add_(1 - dc)
+        N = self.act.shape[1]
+        kc = int(self.kw["k"]) - int(self.kw["k_i"])
+        c = pend["codes"].long()                                           # [B, P, k]
+        fc = torch.bincount(c[..., :kc].reshape(-1), minlength=N).float() / c[..., 0].numel()
+        fi = torch.bincount((c[..., kc:] - N).reshape(-1), minlength=N).float() / c[..., 0].numel()
+        da = float(self.kw["homeo_decay"])
+        self.act.mul_(da).add_(torch.stack([fc, fi]) * (1 - da))
 
     # ---- write payload (detached, fixed rule)
     @torch.no_grad()
@@ -163,6 +239,10 @@ class HModel(nn.Module):
         zk = z.detach()[ar, pos - 1]                                             # key = state at t-1
         if kw["sep"] == "cos":
             codes = zk.to(torch.float16)
+        elif self.conj:
+            Nn, ki = self.R.shape[0], int(kw["k_i"])
+            codes = torch.cat([zk[..., :Nn].topk(int(kw["k"]) - ki, -1).indices,
+                               zk[..., Nn:].topk(ki, -1).indices + Nn], -1).to(torch.int16)
         else:
             codes = zk.topk(int(kw["k"]), -1).indices.to(torch.int16)
         vals = hw.detach()[ar, pos].to(torch.bfloat16)
@@ -173,6 +253,26 @@ class HModel(nn.Module):
             ctxi = ids[ar.unsqueeze(-1), ci].to(torch.int16)
         return {"codes": codes, "vals": vals, "ctxi": ctxi}
 
+    def _ctil(self, z):
+        """soft query code from code logits z [..., N]: top-k units weighted by relu(z - (k+1)-th), normalised to 1
+        (key=conj: each half normalised to 0.5, so o in [0, 1] as before)."""
+        kw = self.kw
+        k = int(kw["k"])
+        if kw["sep"] == "cos":
+            return z
+        if self.conj:
+            Nn, ki = self.R.shape[0], int(kw["k_i"])
+            parts = []
+            for zz_, kh in ((z[..., :Nn], k - ki), (z[..., Nn:], ki)):
+                tv, ti = zz_.topk(kh + 1, -1)
+                c_ = torch.zeros_like(zz_).scatter(-1, ti[..., :kh], F.relu(tv[..., :kh] - tv[..., kh:kh + 1]))
+                parts.append(0.5 * c_ / (c_.sum(-1, keepdim=True) + 1e-6))
+            return torch.cat(parts, -1)
+        tv, ti = z.topk(k + 1, -1)
+        thr = tv[..., k:k + 1]
+        ctil = torch.zeros_like(z).scatter(-1, ti[..., :k], F.relu(tv[..., :k] - thr))
+        return ctil / (ctil.sum(-1, keepdim=True) + 1e-6)
+
     # ---- hippocampal read
     def _read(self, x, z, npre, wnow, store, store_on, want_pos, tell_slot):
         kw = self.kw
@@ -181,13 +281,7 @@ class HModel(nn.Module):
         k, m, N = int(kw["k"]), int(kw["m"]), z.shape[-1]
         H, dh = self.H, d // self.H
         with torch.autocast("cuda", enabled=False):
-            if kw["sep"] == "cos":
-                ctil = z
-            else:
-                tv, ti = z.topk(k + 1, -1)
-                thr = tv[..., k:k + 1]
-                ctil = torch.zeros_like(z).scatter(-1, ti[..., :k], F.relu(tv[..., :k] - thr))
-                ctil = ctil / (ctil.sum(-1, keepdim=True) + 1e-6)
+            ctil = self._ctil(z)
         posw = torch.full((n,), wnow, dtype=torch.int32, device=dev)
         posw[:npre] = wnow - 1
         mm = m
@@ -244,6 +338,9 @@ class HModel(nn.Module):
             o_top = torch.zeros(B, n, 0, device=dev)
             kk = vv = torch.zeros(B, n, 0, H, dh, device=dev)
             mm_eff = 0
+        if self.reinst:
+            x, last = self._reinst(x, kk, vv, o_top, valid, sel, have, mm_eff, want_pos, tell_slot)
+            return x, last
         nk = self.nk.view(1, 1, 1, H, dh)
         nv = self.nv.view(1, 1, 1, H, dh)
         kk = torch.cat([nk.expand(B, n, 1, H, dh).to(kk.dtype), kk], 2)
@@ -278,6 +375,47 @@ class HModel(nn.Module):
                 use = (am[..., 1:].max(-1).values > am[..., 0]) & valid.any(-1)
                 flat = (torch.arange(B, device=dev).view(B, 1) * store.cap + slot)[use]
                 store.rc.view(-1).index_add_(0, flat, torch.ones_like(flat, dtype=torch.int32))
+        return x, last
+
+    def _reinst(self, x, kk, vv, o_top, valid, sel, have, mm_eff, want_pos, tell_slot):
+        """read=reinst (R3 F2): cue-driven reinstatement. No NULL slot. Content selection among the m retrieved slots;
+        strength s = sigmoid(kappa (o_1 - theta)) is a fixed gate on the best match; FamEmb[bucket(o_1)] is the
+        cortex's only view of 'nothing matched'."""
+        kw = self.kw
+        B, n, d = x.shape
+        dev = x.device
+        H, dh = self.H, d // self.H
+        if True:
+            q = self.Qr(self.ln_r(x)).view(B, n, H, dh)
+            if have and mm_eff > 0:
+                lg = torch.einsum("bnhd,bnmhd->bnhm", q, kk).float() / math.sqrt(dh) + (self.beta * o_top.float()).unsqueeze(2)
+                a = torch.softmax(lg.masked_fill(~valid.unsqueeze(2), -1e4), -1)
+                out = torch.einsum("bnhm,bnmhd->bnhd", a.to(vv.dtype), vv).reshape(B, n, d)
+                o1 = o_top.float().max(-1).values
+                anyv = valid.any(-1)
+            else:
+                a = torch.zeros(B, n, H, 0, device=dev)
+                out = torch.zeros(B, n, d, device=dev, dtype=x.dtype)
+                o1 = torch.zeros(B, n, device=dev)
+                anyv = torch.zeros(B, n, dtype=torch.bool, device=dev)
+            s_ = torch.sigmoid(float(kw["kappa"]) * (o1 - float(kw["theta"]))) * anyv.float()
+            hr = self.Or(out) * s_.unsqueeze(-1).to(out.dtype)
+            if int(kw["hr_scale"]):
+                hr = hr * x.detach().float().pow(2).mean(-1, keepdim=True).sqrt().to(hr.dtype)
+        x = x + hr
+        if int(kw["fam"]):
+            bk = torch.floor(o1.detach().clamp(0, 0.999) * 16).long()
+            x = x + self.fam_emb(bk).to(x.dtype)
+        with torch.no_grad():
+            am = a.float().mean(2)                                        # [B,n,mm]
+            last = {"null": 1.0 - s_.detach(), "sel": sel, "valid": valid, "o_top": o_top.detach(),
+                    "attn": torch.cat([(1.0 - s_.detach()).unsqueeze(-1), am], -1), "s": s_.detach(), "o1": o1.detach()}
+            if want_pos is not None:
+                rows, pos = want_pos
+                last["w_null"] = 1.0 - s_.detach()[rows, pos]               # mass NOT reinstated (1 - s), the analogue of NULL mass
+                if tell_slot is not None and mm_eff > 0:
+                    ts = torch.as_tensor(tell_slot, device=dev)
+                    last["w_hit"] = ((sel[rows, pos] == ts.view(-1, 1)) & valid[rows, pos]).any(-1) & (ts >= 0)
         return x, last
 
     training_steps = 0

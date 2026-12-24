@@ -46,6 +46,11 @@ ARMS = {
     "A1-MTlike": ("hctx", {"sep": "cos", "age": 0, "null": 0}),
     "A1-gate": ("hctx", {"gate": "nll_q", "M": 4096}),
     "A1-sleep": ("hctx", {"sleep_every": 256}),
+    # round 3 (R3_DESIGN.md): retrofit arms start from an A0 state (--init), co-trained arms from scratch
+    "R3-conj": ("hctx", {"hippo": "retrofit", "cortex_freeze": 0, "key": "conj"}),
+    "R3-conj-reinst": ("hctx", {"hippo": "retrofit", "cortex_freeze": 0, "key": "conj", "read": "reinst"}),
+    "A1-conj": ("hctx", {"key": "conj"}),
+    "A1-conj-reinst": ("hctx", {"key": "conj", "read": "reinst"}),
     "A1-warm": ("hctx", {"m_warm": 32, "m_warm_until": 977 * 4096 // 4096}),      # remedy knob (risk 1)
 }
 
@@ -130,6 +135,10 @@ def do_train(args):
     cap = D["cap"]
     start = args.start_window
     lrn, kw = make_learner(args.arm, json.loads(args.kw) if args.kw else {}, args.seed, dev, init=args.init)
+    if args.resume:                                  # R3: continue an A0/A1 state (model + optimiser + steps) at --start-window
+        assert start > 0, "--resume needs --start-window"
+        lrn.load_state(args.resume)
+        assert lrn.steps == start, (lrn.steps, start)
     S = torch.as_tensor(S_ep, device=dev).long()
     cks = {w: t for w, t in ckpt_windows(cap, args.max_tokens).items() if w > start}
     bat_at = {int(float(x) * 1e6) for x in args.battery_at.split(",") if x}
@@ -300,7 +309,7 @@ def main():
     ap.add_argument("--battery-at", default="4,8,16"); ap.add_argument("--battery-last", type=int, default=1)
     ap.add_argument("--capacity", type=int, default=1); ap.add_argument("--sleep-life", type=int, default=1); ap.add_argument("--drift", type=int, default=1)
     ap.add_argument("--drift-windows", type=int, default=244)
-    ap.add_argument("--start-window", type=int, default=0); ap.add_argument("--init", default=None)
+    ap.add_argument("--resume", default=None); ap.add_argument("--start-window", type=int, default=0); ap.add_argument("--init", default=None)
     ap.add_argument("--save-at", type=int, default=0); ap.add_argument("--save-at-window", type=int, default=3515)
     ap.add_argument("--save-path", default=None)
     ap.add_argument("--ans-w", type=float, default=1.0); ap.add_argument("--ans-w-until", type=int, default=1953)

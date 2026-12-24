@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bhcommon as bc                                          # noqa: E402
 from bhcommon import tfm                                       # noqa: E402
 
-DEF = {"M": 16384, "topk": 32, "l_m": None, "rb": 8}
+DEF = {"M": 16384, "topk": 32, "l_m": None, "rb": 8, "init": None, "rwarm": 50}
 
 
 class MStore:
@@ -119,6 +119,16 @@ class MemTrfLearner(bc.BHLearner):
         super().__init__(V, self._kw0, seed, device)
         self.kw = {**DEF, **self.kw}
         self.name = "memtrf"
+        if self.kw["init"]:                                        # R3 retrofit: cortex weights of an A0 state, fresh optimiser
+            sd = torch.load(self.kw["init"], map_location=self.dev, weights_only=False)
+            self.model.gpt.load_state_dict(sd["model"])
+            self.steps = 0
+
+    def _lr(self):
+        if self.kw["init"]:
+            s, w = self.steps + 1, max(1, int(self.kw["rwarm"]))
+            return self.kw["lr"] * min(1.0, s / w)
+        return super()._lr()
 
     def _make_model(self):
         self.kw = {**self._kw0, **self.kw, "prefix": self.P}
