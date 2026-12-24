@@ -72,6 +72,8 @@ def _session(b: Brain, turns: list, lines: list, tag: str | None = None):
         if "erm" in info:
             g = info["erm"]["g"]
             rec += f" _[g {g:.3f}]_" if g is not None else " _[g -]_"
+        if "self_homeostat" in info:   # --self-homeostat only (switch off: no record, the line is unchanged)
+            IDH.setdefault(tag, []).append({"you": t, "reply": reply, **info["self_homeostat"]})
         if "inner_recollection" in info:   # --inner-recollection only: the silent pass-1 draft (switch off: unchanged)
             ir = info["inner_recollection"]
             IR.setdefault(tag, []).append({"you": t, "reply": reply, **ir})
@@ -88,6 +90,7 @@ SEED = {}  # --seed N -> {"sleep_seed": N}: the night's replay order (and torch/
 NIGHTS: list = []   # --reply-hold: one entry per night slept in this run (Brain.last_reply_hold_record + the arm); else empty
 ERM: dict = {}      # --expression-mode: conversation tag -> per-turn info["erm"] records; written to <out>.erm.json
 SHUF: dict = {}     # --expression-shuf-from: conversation tag -> the erm_r gains (an earlier run's <out>.erm.json)
+IDH: dict = {}      # --self-homeostat: conversation tag -> per-turn info["self_homeostat"]; <out>.idh.json
 IR: dict = {}       # --inner-recollection: conversation tag -> per-turn info["inner_recollection"]; <out>.ir.json
 
 
@@ -217,6 +220,8 @@ def main(argv=None, cortex: Cortex | None = None):
                          "run (both arms, the carried conversation). The transcript shows each turn's draft (blend: B* "
                          "rho, fired, draft, flips) and <out>.ir.json keeps the records. Unset = the Brain default "
                          "(the default stack's blend at 1.5B since 12-18; --stack-off for the pre-flip OFF run)")
+    ap.add_argument("--self-homeostat", action="store_true",
+                    help="switch (default OFF): Brain(self_homeostat=True), the identity homeostat (round 3 B1-IDH) on every Brain of the run; <out>.idh.json keeps the per-turn records")
     ap.add_argument("--recall-assembly-tie", action="store_true",
                     help="switch (default OFF): Brain(recall_assembly_tie=True) on every Brain of the run (brain/"
                          "assembly_tie.py; needs the default stack's recall choice, else off and noted)")
@@ -229,6 +234,7 @@ def main(argv=None, cortex: Cortex | None = None):
     ERM.clear()
     SHUF.clear()
     IR.clear()
+    IDH.clear()
     if a.inner_recollection is not None:
         from brain.brain import _check_inner_recollection
         try:
@@ -273,6 +279,8 @@ def main(argv=None, cortex: Cortex | None = None):
             else float(a.inquiry)
     if a.recall_assembly_tie:
         SEED["recall_assembly_tie"] = True
+    if a.self_homeostat:
+        SEED["self_homeostat"] = True
     key_note = f"; key {a.key} ({a.key_bar or 'default'} bar)" if a.key else ""
     if a.recall_assembly_tie:
         key_note += "; recall_assembly_tie on"
@@ -318,6 +326,9 @@ def main(argv=None, cortex: Cortex | None = None):
     if IR:   # --inner-recollection only: per conversation, every turn's draft, gain, applied and reply
         with open(a.out + ".ir.json", "w") as fh:
             json.dump(IR, fh, indent=1)
+    if IDH:   # --self-homeostat only: per conversation, every turn's drift, anchor and gate record
+        with open(a.out + ".idh.json", "w") as fh:
+            json.dump(IDH, fh, indent=1)
     hits = {k: sum(1 for l in lines if "✅" in l) for k in ("all",)}
     print("\n".join(lines))
     print(f"\nwrote {a.out}; ✅ total {hits['all']}")

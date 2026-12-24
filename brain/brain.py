@@ -118,6 +118,25 @@ def _check_blend(v: dict) -> dict:
     return out
 
 
+IDH_DEFAULT = {"tau": 0.6931471805599453, "ladder": (0.25, 0.5, 1.0), "commit_gate": True}
+
+
+def _check_self_homeostat(v):
+    """Brain(self_homeostat=...): None / False = off; True = IDH_DEFAULT; a dict may override tau, ladder, commit_gate."""
+    if v is None or v is False:
+        return None
+    if v is True:
+        return dict(IDH_DEFAULT)
+    if not isinstance(v, dict) or set(v) - set(IDH_DEFAULT):
+        raise ValueError(f"self_homeostat must be None, True or a dict of {sorted(IDH_DEFAULT)}, not {v!r}")
+    out = {**IDH_DEFAULT, **v}
+    out["ladder"] = tuple(float(x) for x in out["ladder"])
+    if not out["ladder"] or any(x <= 0 for x in out["ladder"]) or list(out["ladder"]) != sorted(out["ladder"]):
+        raise ValueError("self_homeostat ladder must be a non-empty increasing list of positive gains")
+    out["tau"], out["commit_gate"] = float(out["tau"]), bool(out["commit_gate"])
+    return out
+
+
 def _check_inner_recollection(v):
     """Brain(inner_recollection=...): None / False (off); IR mode {"gain": g, "turns": ..., "speaker": ...} (a bare
     number is the gain; "mode": "ir" may be given and is dropped) -> the full dict (g finite and >= 0; turns in IR_TURNS,
@@ -583,7 +602,7 @@ class Brain:
                  sleep_rule: str | None = None, sleep_rule_kw: dict | None = None, corefer_supersede=None,
                  reply_mismatch=None, habit_mismatch=None, comparator_write: bool = False, recall_seq_k: int | None = None,
                  sleep_dream_renorm: float | None = None, sleep_habit_contract: bool | None = None,
-                 act_read: str | None = None):
+                 act_read: str | None = None, self_homeostat=None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -888,6 +907,16 @@ class Brain:
         log_softmax(H0)] at every token (brain/habit_mouth.py), also inside the blend's pass 2 (one pair-contrast loop).
         Needs recall_choice 'hwq_led' and recall_led_gain (resolved). Engagement: info["habit"] = {applied, kappa, flips,
         steps}; habit_log. Runtime only (not saved in meta.json). EXPLORE only: --brain-kw '{"habit_mismatch": 1.0}'.
+        self_homeostat: (switch, default OFF = None: hear() is byte-identical to before; the identity homeostat, round 3 B1-IDH,
+        _scratch_rp/DESIGN.md) None / False = off; True or {"tau": ln 2, "ladder": [0.25, 0.5, 1.0], "commit_gate": True} = on.
+        The self read s(S) is the mean per-token NLL of each permanent self episode's stored answer given its stored
+        question, from state S with that episode reinstated at GAIN (a clone; nothing committed). The set point s* = s(base)
+        is read once. On a heard turn the drift d = s(state after hearing) - s* is read before speaking; if d > tau the
+        carried state gets sum_P g*GAIN*delta_P for the smallest g on the ladder that brings d back to <= tau (none:
+        g = last rung, "unresolved"), speaks from it and keeps it. Commit gate: a reply whose commit would raise d by
+        more than tau over the heard turn's is committed with its matrix write at gain 0. No text, no word lists.
+        info["self_homeostat"] = {d_pre, d_post, fired, g, unresolved, gated, ...}, also appended to self_homeostat_log.
+        Excludes own_decay.
         inner_recollection: (switch; default = THE DEFAULT STACK below since 12-18; None / False = OFF: hear()
         byte-identical to the pre-flip default; meta.json carries no key) IR, #1 Inner
         recollection (declared scaffold, SCAFFOLDS.md; brain/research/2026-12-17-voice-wall-research-round.md, Step 0
@@ -1152,6 +1181,9 @@ class Brain:
         self.inner_recollection = _check_inner_recollection(inner_recollection)
         self._ir_arg = inner_recollection   # None = what the home stored; False = off even if stored
         self.inner_recollection_log = []    # one record per IR turn while the switch is on
+        self.self_homeostat = _check_self_homeostat(self_homeostat)
+        self.self_homeostat_log = []        # one record per heard turn while the switch is on
+        self._idh_sstar = None              # the set point s(base), read once on the first on-turn
         self.expression_mode = expression_mode
         self.supersede = self._supersede_arg = _check_supersede(supersede)
         self.supersede_log = []   # one record per lived telling store while supersede is on
@@ -1420,6 +1452,8 @@ class Brain:
         self.strength_setpoint = None if strength_setpoint is None else float(strength_setpoint)
         self.last_strength_record = None   # the last night's reachable-strength record (only with a switch on)
         self.own_decay = None if own_decay is None else float(own_decay)
+        if self.self_homeostat is not None and self.own_decay is not None:
+            raise ValueError("self_homeostat excludes own_decay")
         if self.own_decay is not None and (self.own_gain is not None or self.arousal_gain is not None):
             raise ValueError("own_decay excludes own_gain and arousal_gain")
         self._noown = None          # own_decay: the no-reply track, and the state object it belongs to
@@ -1690,6 +1724,7 @@ class Brain:
         if (getattr(self, "default_stack", None) or {}).get("on"):
             self._stack_turn_check()
         self._bstar_turn = None   # know_rule "B": a B* read is cached for THIS turn only
+        idh = self._idh_anchor(text, info) if self.self_homeostat is not None else None
         if self._rc is not None:   # Brain(recall_choice): the HWQ choice runs only inside this turn's speaking
             self._rc.last = None
             self._rc.chain = self.corefer_supersede is not None   # r1_math2: resolve to the version-chain head
@@ -1714,7 +1749,10 @@ class Brain:
             if self._rc is not None:
                 self._rc.active = False
         self._bstar_turn = None
-        if carried is not None:   # back to the carried conversation: the exchange is read in with the slept synapses on
+        if idh is not None:   # the homeostat's commit gate: a reply that pushes the drift up is said, not believed
+            self.state = self._idh_commit(text, reply, carried[0] if carried is not None else self.state, idh, info)
+            self._recent_replies = (carried[1] if carried is not None else self._recent_replies) + [reply]
+        elif carried is not None:   # back to the carried conversation: the exchange is read in with the slept synapses on
             self.state = self.commit_exchange(text, reply, carried[0])
             self._recent_replies = carried[1] + [reply]
         else:
@@ -1860,6 +1898,90 @@ class Brain:
                 self._habit_record(text, info, hm)
             return reply, ep, carried
         return self._say_checked(text, info, active, on, erm, ep if keep is None else None), ep, carried
+
+    # ---- the identity homeostat (switch, default OFF; Brain(self_homeostat); _scratch_rp/DESIGN.md section 3) ----
+    def _idh_self_eps(self):
+        return [e for e in self.hippocampus.episodes if e.permanent and "\n\nAssistant: " in e.text]
+
+    @torch.no_grad()
+    def _idh_read(self, state) -> float | None:
+        """s(S): mean per-token NLL of the stored self answers given their stored questions, each from `state` with that
+        episode reinstated at GAIN. A clone read; nothing is committed, no RNG is drawn."""
+        eps = self._idh_self_eps()
+        if not eps:
+            return None
+        enc, tot, n = self.raw_cortex.pipe.encode, 0.0, 0
+        for e in eps:
+            full = e.text
+            q, a = full.split("\n\nAssistant: ", 1)
+            ids, pre = enc(full), enc(q + "\n\nAssistant:")
+            if ids[:len(pre)] != pre:
+                continue
+            _, _, nll = self.cortex.read_nll(full, self.hippocampus.reinstate(self.cortex, state, e))
+            ans = nll[len(pre) - 1:]
+            tot += float(ans.sum())
+            n += int(ans.numel())
+        return tot / n if n else None
+
+    def _idh_anchored(self, state, g: float):
+        """state + sum over the self episodes of g * GAIN * delta_P."""
+        for e in self._idh_self_eps():
+            state = self.cortex.add_delta(state, e.delta, g * self.hippocampus.GAIN)
+        return state
+
+    @torch.no_grad()
+    def _idh_anchor(self, text: str, info: dict):
+        """Before speaking: read the drift of the carried state after hearing `text`; re-anchor self.state if it passed tau.
+        Returns the turn's record (also info["self_homeostat"]) or None when there is no self episode to read."""
+        cfg, rng = self.self_homeostat, _rng_get()
+        try:
+            if self._idh_sstar is None:
+                self._idh_sstar = self._idh_read(self.base)
+            ss = self._idh_sstar
+            if ss is None:
+                return None
+            heard = f"User: {text}\n\n"
+            d_pre = self._idh_read(self.cortex.read(heard, self.state)[1]) - ss
+            rec = {"d_pre": d_pre, "d_post": d_pre, "fired": False, "g": 0.0, "unresolved": False, "gated": False,
+                   "tau": cfg["tau"], "s_star": ss}
+            if d_pre > cfg["tau"]:
+                rec["fired"] = True
+                for g in cfg["ladder"]:
+                    anchored = self._idh_anchored(self.state, g)
+                    d = self._idh_read(self.cortex.read(heard, anchored)[1]) - ss
+                    rec.update(g=g, d_post=d)
+                    if d <= cfg["tau"]:
+                        break
+                else:
+                    rec["unresolved"] = True
+                self.state = anchored   # speaks from it and keeps it
+            info["self_homeostat"] = rec
+            return rec
+        finally:
+            _rng_set(rng)
+
+    @torch.no_grad()
+    def _idh_commit(self, text: str, reply: str, state, rec: dict, info: dict):
+        """Commit the exchange; with the commit gate, a reply whose commit raises d by more than tau over the heard turn's
+        has its matrix write committed at gain 0 (the own_gain arithmetic), so the slip is said but not believed."""
+        cfg = self.self_homeostat
+        full = self.commit_exchange(text, reply, state)
+        if cfg["commit_gate"]:
+            rng = _rng_get()
+            try:
+                d_full = self._idh_read(full) - self._idh_sstar
+            finally:
+                _rng_set(rng)
+            rec["d_commit"] = d_full
+            if d_full - rec["d_post"] > cfg["tau"]:
+                og, self.own_gain = self.own_gain, 0.0
+                try:
+                    full = self.commit_exchange(text, reply, state)
+                finally:
+                    self.own_gain = og
+                rec["gated"] = True
+        self.self_homeostat_log.append({"q": text, **rec})
+        return full
 
     def _habit_scope(self, text, led, led_pre, ep, on, erm) -> bool:
         """Brain(habit_mismatch): is this a question turn whose lived winner is spoken at the led gain (the scope of
