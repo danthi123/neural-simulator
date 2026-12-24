@@ -134,7 +134,7 @@ class PlasticCortex(torch.nn.Module):
     r_tap = None
     # SPEED-EXACT X1 (default OFF = the original per-token ops; BRAIN_HOIST_TMIX=1 or set the attribute): hoisted time loop,
     # bit-identical outputs and grads (see _wkv_hoisted).
-    hoist_tmix = os.environ.get("BRAIN_HOIST_TMIX", "0") == "1"
+    hoist_tmix = os.environ.get("BRAIN_HOIST_TMIX", "1") == "1"   # ON 12-24: GPU proof PASS EXACT (adapters sha, losses, greedy replies equal; 2.30x)
     # Deposit tap (default None = off): a list; every forward on the deposit path then appends (layer, dv, k) with dv the
     # (T, C) deposit change of each token and k the (T, C) key its write uses (after k_a), so the state increment is
     # dv (x) k per head. Read-only instrument for the CDS attachment map (deposit_map below).

@@ -49,11 +49,14 @@ def test_hoisted_tmix_bit_identical_forward_state_grads(hoist, T):
     assert a[2].keys() == b[2].keys() and all(torch.equal(a[2][k], b[2][k]) for k in a[2])
 
 
-def test_hoisted_default_is_off_and_env_switch():
-    assert PlasticCortex.hoist_tmix is False
-    out = subprocess.run([sys.executable, "-c", "import brain.plastic_cortex as m; print(m.PlasticCortex.hoist_tmix)"],
-                         capture_output=True, text=True, cwd=ROOT, env={**__import__("os").environ, "BRAIN_HOIST_TMIX": "1"})
-    assert out.stdout.strip() == "True", out.stderr
+def test_hoisted_default_is_on_and_env_switch():
+    # Default ON since 12-24 (GPU proof PASS EXACT); BRAIN_HOIST_TMIX=0 restores the original per-token loop.
+    env = {k: v for k, v in __import__("os").environ.items() if k != "BRAIN_HOIST_TMIX"}
+    for val, want in ((None, "True"), ("0", "False"), ("1", "True")):
+        e = dict(env, **({"BRAIN_HOIST_TMIX": val} if val is not None else {}))
+        out = subprocess.run([sys.executable, "-c", "import brain.plastic_cortex as m; print(m.PlasticCortex.hoist_tmix)"],
+                             capture_output=True, text=True, cwd=ROOT, env=e)
+        assert out.stdout.strip() == want, (val, out.stderr)
 
 
 def _night(mod, steps=8):
