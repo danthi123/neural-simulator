@@ -45,3 +45,15 @@ start of day D+1, D in {7, 14, 21, 28, 40=full}):
 - Caveat fixed now: RecallStats (frame mean, cue history) are the full-life ones in every variant (not rebuilt per truncation).
 
 Host: stamped in the JSON (hostname, GPU, git sha). One short job, <= 30 min, via research/queue/gpu.queue.
+
+## STATUS (12-24 10:35): PROBE NOT RUN, BLOCKED ON THE GPU PAUSE
+
+- Probe `_scratch_mn/r2_retrieval.py` (smoke-tested on the 0.1b CPU trunk; no mutation of the day-40 trunk, it works on a disk copy) and
+  classifier `_scratch_mn/r2_classify.py` (applies section 0 unchanged) are committed. The job is line 1 of `research/queue/gpu.queue`
+  (memcap 10 GB, <= 5 min of GPU expected). Pre-insert queue backup: `_scratch_mn/gpu.queue.before-r2-1224`.
+- The queue is PAUSED (`research/queue/GPU_PAUSE`, created 09:04:58; the owner's game AION2 holds the card) and the D1b life job
+  (L-dev-04_on, stopped at day 14) is SIGSTOPped. The queue's residency guard also blocks any second brain process while the D1b life is resident.
+  The 1.5B cortex on CPU would exceed the 6 GB cpusim cap, so there is no CPU route. Nothing was killed, reordered or force-started.
+- To finish: when the pause lifts the job runs by itself; then `python _scratch_mn/r2_classify.py` prints the classes, ranks and
+  the truncation table; paste them below (sections 1+), commit, push.
+- No result numbers exist yet. Nothing here is a finding.
