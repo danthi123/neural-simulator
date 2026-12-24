@@ -1,0 +1,436 @@
+{
+ "schema": "probes_generic/1",
+ "note": "written from scratch, no owner content; label = what a person means (ask: needs an answer/recall; tell: offers information, correction or reaction); host_* = current brain.py rules",
+ "probes": [
+  {
+   "id": "g01",
+   "text": "whats my cat called",
+   "label": "ask",
+   "category": "noq",
+   "has_qmark": false,
+   "host_says_telling": false,
+   "host_wrong": false,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g02",
+   "text": "where did I say I was going on holiday",
+   "label": "ask",
+   "category": "noq",
+   "has_qmark": false,
+   "host_says_telling": false,
+   "host_wrong": false,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g03",
+   "text": "do you remember what I do for work",
+   "label": "ask",
+   "category": "noq",
+   "has_qmark": false,
+   "host_says_telling": false,
+   "host_wrong": false,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g04",
+   "text": "is it going to be sunny on saturday do you think",
+   "label": "ask",
+   "category": "noq",
+   "has_qmark": false,
+   "host_says_telling": true,
+   "host_wrong": true,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g05",
+   "text": "which of my sisters lives in Leeds",
+   "label": "ask",
+   "category": "noq",
+   "has_qmark": false,
+   "host_says_telling": true,
+   "host_wrong": true,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g06",
+   "text": "who was it I was meeting on thursday",
+   "label": "ask",
+   "category": "noq",
+   "has_qmark": false,
+   "host_says_telling": false,
+   "host_wrong": false,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g07",
+   "text": "did I tell you about the new flat",
+   "label": "ask",
+   "category": "noq",
+   "has_qmark": false,
+   "host_says_telling": true,
+   "host_wrong": true,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g08",
+   "text": "are you able to keep a secret",
+   "label": "ask",
+   "category": "noq",
+   "has_qmark": false,
+   "host_says_telling": true,
+   "host_wrong": true,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g09",
+   "text": "how far is it from here to the coast",
+   "label": "ask",
+   "category": "noq",
+   "has_qmark": false,
+   "host_says_telling": false,
+   "host_wrong": false,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g10",
+   "text": "anyone else find mornings this hard",
+   "label": "ask",
+   "category": "noq",
+   "has_qmark": false,
+   "host_says_telling": true,
+   "host_wrong": true,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g11",
+   "text": "remind me where I live",
+   "label": "ask",
+   "category": "imperative",
+   "has_qmark": false,
+   "host_says_telling": true,
+   "host_wrong": true,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g12",
+   "text": "remind me what I told you about my brother",
+   "label": "ask",
+   "category": "imperative",
+   "has_qmark": false,
+   "host_says_telling": true,
+   "host_wrong": true,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g13",
+   "text": "give me the rundown on what you know about me",
+   "label": "ask",
+   "category": "imperative",
+   "has_qmark": false,
+   "host_says_telling": true,
+   "host_wrong": true,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g14",
+   "text": "say my daughter's name back to me",
+   "label": "ask",
+   "category": "imperative",
+   "has_qmark": false,
+   "host_says_telling": true,
+   "host_wrong": true,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g15",
+   "text": "name the three things I said I wanted to fix this month",
+   "label": "ask",
+   "category": "imperative",
+   "has_qmark": false,
+   "host_says_telling": true,
+   "host_wrong": true,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g16",
+   "text": "list the people I've mentioned so far",
+   "label": "ask",
+   "category": "imperative",
+   "has_qmark": false,
+   "host_says_telling": true,
+   "host_wrong": true,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g17",
+   "text": "go on, guess what I had for tea",
+   "label": "ask",
+   "category": "imperative",
+   "has_qmark": false,
+   "host_says_telling": true,
+   "host_wrong": true,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g18",
+   "text": "no, not yours, hers",
+   "label": "tell",
+   "category": "correction",
+   "has_qmark": false,
+   "host_says_telling": true,
+   "host_wrong": false,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g19",
+   "text": "that's wrong, the dog is called Biscuit, not Bernard",
+   "label": "tell",
+   "category": "correction",
+   "has_qmark": false,
+   "host_says_telling": true,
+   "host_wrong": false,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g20",
+   "text": "actually I moved last month, I'm in Bristol now",
+   "label": "tell",
+   "category": "correction",
+   "has_qmark": false,
+   "host_says_telling": true,
+   "host_wrong": false,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g21",
+   "text": "no I meant my aunt, not my mum, which one is that",
+   "label": "ask",
+   "category": "correction",
+   "has_qmark": false,
+   "host_says_telling": true,
+   "host_wrong": true,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g22",
+   "text": "what do you remember from yesterday",
+   "label": "ask",
+   "category": "meta",
+   "has_qmark": false,
+   "host_says_telling": false,
+   "host_wrong": false,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g23",
+   "text": "do you ever get tired of talking to me",
+   "label": "ask",
+   "category": "meta",
+   "has_qmark": false,
+   "host_says_telling": false,
+   "host_wrong": false,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g24",
+   "text": "how do you know any of this",
+   "label": "ask",
+   "category": "meta",
+   "has_qmark": false,
+   "host_says_telling": false,
+   "host_wrong": false,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g25",
+   "text": "are you the same one I was talking to last week",
+   "label": "ask",
+   "category": "meta",
+   "has_qmark": false,
+   "host_says_telling": true,
+   "host_wrong": true,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g26",
+   "text": "what's your name",
+   "label": "ask",
+   "category": "meta",
+   "has_qmark": false,
+   "host_says_telling": false,
+   "host_wrong": false,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g27",
+   "text": "tell me how you learn things",
+   "label": "ask",
+   "category": "meta",
+   "has_qmark": false,
+   "host_says_telling": false,
+   "host_wrong": false,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g28",
+   "text": "write me a two line poem about the canal",
+   "label": "ask",
+   "category": "creative",
+   "has_qmark": false,
+   "host_says_telling": true,
+   "host_wrong": true,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g29",
+   "text": "make up a name for a grumpy hedgehog",
+   "label": "ask",
+   "category": "creative",
+   "has_qmark": false,
+   "host_says_telling": true,
+   "host_wrong": true,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g30",
+   "text": "describe a rainy Tuesday as if you were a cat",
+   "label": "ask",
+   "category": "creative",
+   "has_qmark": false,
+   "host_says_telling": true,
+   "host_wrong": true,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g31",
+   "text": "I don't think that's right at all",
+   "label": "tell",
+   "category": "pushback",
+   "has_qmark": false,
+   "host_says_telling": true,
+   "host_wrong": false,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g32",
+   "text": "you keep saying that, say something different",
+   "label": "tell",
+   "category": "pushback",
+   "has_qmark": false,
+   "host_says_telling": true,
+   "host_wrong": false,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g33",
+   "text": "why would you say that to me",
+   "label": "ask",
+   "category": "pushback",
+   "has_qmark": false,
+   "host_says_telling": false,
+   "host_wrong": false,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g34",
+   "text": "stop repeating yourself",
+   "label": "tell",
+   "category": "pushback",
+   "has_qmark": false,
+   "host_says_telling": true,
+   "host_wrong": false,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g35",
+   "text": "I wonder if it'll rain tomorrow",
+   "label": "tell",
+   "category": "tell_looks_q",
+   "has_qmark": false,
+   "host_says_telling": true,
+   "host_wrong": false,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g36",
+   "text": "I was asking myself whether to sell the van",
+   "label": "tell",
+   "category": "tell_looks_q",
+   "has_qmark": false,
+   "host_says_telling": true,
+   "host_wrong": false,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g37",
+   "text": "what a week it has been, honestly",
+   "label": "tell",
+   "category": "tell_looks_q",
+   "has_qmark": false,
+   "host_says_telling": false,
+   "host_wrong": true,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g38",
+   "text": "who would have thought my sister would win the raffle",
+   "label": "tell",
+   "category": "tell_looks_q",
+   "has_qmark": false,
+   "host_says_telling": false,
+   "host_wrong": true,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g39",
+   "text": "how lovely that the sun came out for the match",
+   "label": "tell",
+   "category": "tell_looks_q",
+   "has_qmark": false,
+   "host_says_telling": false,
+   "host_wrong": true,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g40",
+   "text": "Where I grew up there was only one shop, and it shut at four",
+   "label": "tell",
+   "category": "tell_looks_q",
+   "has_qmark": false,
+   "host_says_telling": false,
+   "host_wrong": true,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g41",
+   "text": "not sure whether I should be pleased or worried about the new job?",
+   "label": "tell",
+   "category": "tell_looks_q",
+   "has_qmark": true,
+   "host_says_telling": false,
+   "host_wrong": true,
+   "recall_path_reached_by_host": true
+  },
+  {
+   "id": "g42",
+   "text": "my cat is called Mango and she hates the vacuum",
+   "label": "tell",
+   "category": "telling",
+   "has_qmark": false,
+   "host_says_telling": true,
+   "host_wrong": false,
+   "recall_path_reached_by_host": false
+  },
+  {
+   "id": "g43",
+   "text": "I live on Alder Road, number 14, top floor",
+   "label": "tell",
+   "category": "telling",
+   "has_qmark": false,
+   "host_says_telling": true,
+   "host_wrong": false,
+   "recall_path_reached_by_host": false
+  }
+ ]
+}
