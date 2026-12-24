@@ -1,0 +1,1 @@
+r2abl brain.experiments.r2_ablation --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --trunk ../trunk --life ../lives/L-dev-04.json --work ../work/r2

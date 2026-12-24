@@ -22,7 +22,7 @@ OUT = "_scratch_mn/r2_ablation.json"
 WORK = "_scratch_mn/work"
 SEED, CP = 42, 40
 FP = re.compile(r"\s*(I\b|I'm|I've|My\b)")
-N_SPANS, SPAN_SEED, T_BUDGET_S = 48, 0, 27 * 60
+N_SPANS, SPAN_SEED, T_BUDGET_S = 48, 0, 125 * 60
 NORM_BAR, RETAIN_BAR, MARGIN = 0.40, 0.80, 0.10
 GRID = [8, 16, 24, 32, 48, 64, 96, 128, 192, 256, 320, 384]
 
@@ -310,6 +310,8 @@ def main():
         m[c], dkl[c], dfp[c] = full["credit"] - r["credit"], full["kl"] - r["kl"], full["fp"] - r["fp"]
         if n % 24 == 0:
             print(f"abl {n}/{len(order)} {time.time()-tt:.0f}s", flush=True)
+            json.dump({**out, "single_partial": [[c[0], c[1], c[2], m[c], dkl[c], dfp[c]] for c in m]},
+                      open(OUT if not a.smoke else OUT + ".smoke", "w"), indent=1)
         if time.time() - tt > T_BUDGET_S:
             out["partial"] = {"done": n + 1, "of": len(order)}
             break
@@ -329,7 +331,7 @@ def main():
         k40 = k_for_norm(abl, od, NORM_BAR, total_norm)
         kpts[name] = k40
         res = []
-        for k in sorted({x for x in GRID if x <= len(od)} | {k40}):
+        for k in sorted(({x for x in GRID if x <= len(od)} if not name.startswith("random") else set()) | {k40}):
             keep = set(od[:k])
             abl.install(keep)
             r = M.read()

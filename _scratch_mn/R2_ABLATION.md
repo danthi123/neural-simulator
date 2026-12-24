@@ -30,7 +30,7 @@ adapter_norm (sum over (layer, proj) of the Frobenius norm of the kept part = sq
   rank-1 SVD components of A B, memory read from stored tellings).
 - Stage 3 (descriptive, no bar): the day-40 50-question probe (hippocampus-off, as probe_collapse H0, no "?"), for full, ratio-k40, sv-k40, memory-k40, uniform-matched:
   R rows right (of 39), first-person starts (of 50), mean words, held-out KL, norm.
-- Time guard: the single-ablation loop stops at 27 min (then "partial"). Job: `_scratch_mn/r2_ablation.py`, output `_scratch_mn/r2_ablation.json`
+- Time guard: the single-ablation loop stops at 125 min (then "partial"; a partial run gives no verdict). Amended 12-24 after the first AWS launch measured 17 s per ablation (the python-loop plastic forward); that launch was terminated after stage 0 and 48 single ablations, whose values were not read. Random rankings are evaluated only at their k40 point. Job: `_scratch_mn/r2_ablation.py`, output `_scratch_mn/r2_ablation.json`
   (host, device, commit, adapter/life/heldout sha256 stamped).
 
 ## 2. Instrument (built, not run on a life yet)
