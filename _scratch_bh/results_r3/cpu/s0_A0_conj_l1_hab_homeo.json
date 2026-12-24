@@ -1,0 +1,181 @@
+{
+ "tag": "A0_8M_cpu",
+ "state": "_scratch_bh/states/r3_A0_s42_8M.pt",
+ "kind": "A0",
+ "rows": 12,
+ "warm_windows": 100,
+ "variants": {
+  "conj_l1_hab_homeo": {
+   "kw": {
+    "key": "conj",
+    "l_i": 1,
+    "nu": "hab",
+    "homeo": 1
+   },
+   "stats": {
+    "cnt_per_4096_name_pieces_train_median": 1.3337550163269043,
+    "cnt_value_tokens_median": 1.5546479225158691,
+    "cnt_max": 294.290283203125,
+    "act_max_ratio_ctx": 5.456908702850342,
+    "act_max_ratio_item": 7.495091915130615
+   },
+   "main": {
+    "recall_g2": {
+     "n": 48,
+     "n_alive": 48,
+     "hit8": 0.020833333333333332,
+     "hit1": 0.0,
+     "rank_median": 1270.5,
+     "chance_hit8": 0.00048828125,
+     "ov_told": 0.0390625,
+     "ov_chance": 0.005790551503499349,
+     "o_told": 0.04564606732067963,
+     "o_chance": 0.005863017227966338,
+     "o1_told": 0.4819416403770447
+    },
+    "recall_g16": {
+     "n": 48,
+     "n_alive": 48,
+     "hit8": 0.041666666666666664,
+     "hit1": 0.0,
+     "rank_median": 979.5,
+     "chance_hit8": 0.00048828125,
+     "ov_told": 0.046875,
+     "ov_chance": 0.005665302276611328,
+     "o_told": 0.04959816767950542,
+     "o_chance": 0.005855981929926202,
+     "o1_told": 0.4730769693851471
+    },
+    "recall_g128": {
+     "n": 48,
+     "n_alive": 48,
+     "hit8": 0.0,
+     "hit1": 0.0,
+     "rank_median": 1833.0,
+     "chance_hit8": 0.00048828125,
+     "ov_told": 0.034505208333333336,
+     "ov_chance": 0.005890846252441406,
+     "o_told": 0.033417615673291344,
+     "o_chance": 0.005981136758540136,
+     "o1_told": 0.4688706696033478
+    },
+    "recall_g384": {
+     "n": 48,
+     "n_alive": 0
+    },
+    "twin_g16": {
+     "n": 48,
+     "frac_margin_pos": 0.375,
+     "margin_mean": -0.0024563387802724415,
+     "frac_tie": 0.3333333333333333
+    },
+    "twin_g128": {
+     "n": 48,
+     "frac_margin_pos": 0.3333333333333333,
+     "margin_mean": -0.013901313353320196,
+     "frac_tie": 0.20833333333333334
+    },
+    "familiarity": {
+     "auroc_told_vs_never": 0.5163845486111112,
+     "o1_told_median": 0.4730769693851471,
+     "o1_never_median": 0.4575052261352539,
+     "n_told": 96,
+     "n_never": 96
+    },
+    "mixture_probe": {
+     "n": 144,
+     "acc_cv": 0.027777777777777776,
+     "chance": 0.05
+    },
+    "told_slot_probe": {
+     "n": 144,
+     "acc_cv": 0.1736111111111111,
+     "chance": 0.05
+    },
+    "secs": 1276.3500113487244,
+    "s_split_theta_dev": {
+     "theta": 0.5097904056310654,
+     "kappa": 20.0,
+     "s_told_median": 0.32435328350485376,
+     "s_never_median": 0.26005539658082455
+    }
+   },
+   "dev": {
+    "recall_g2": {
+     "n": 48,
+     "n_alive": 48,
+     "hit8": 0.0,
+     "hit1": 0.0,
+     "rank_median": 1477.5,
+     "chance_hit8": 0.00048828125,
+     "ov_told": 0.04296875,
+     "ov_chance": 0.005875905354817708,
+     "o_told": 0.04383329911312709,
+     "o_chance": 0.006397298818531756,
+     "o1_told": 0.5496147871017456
+    },
+    "recall_g16": {
+     "n": 48,
+     "n_alive": 48,
+     "hit8": 0.0,
+     "hit1": 0.0,
+     "rank_median": 1318.5,
+     "chance_hit8": 0.00048828125,
+     "ov_told": 0.045572916666666664,
+     "ov_chance": 0.005925496419270833,
+     "o_told": 0.04264856174692492,
+     "o_chance": 0.006075104562720905,
+     "o1_told": 0.5488919019699097
+    },
+    "recall_g128": {
+     "n": 48,
+     "n_alive": 48,
+     "hit8": 0.0,
+     "hit1": 0.0,
+     "rank_median": 2201.5,
+     "chance_hit8": 0.00048828125,
+     "ov_told": 0.029296875,
+     "ov_chance": 0.006149689356486003,
+     "o_told": 0.025729008128109854,
+     "o_chance": 0.00629823213967029,
+     "o1_told": 0.450040727853775
+    },
+    "recall_g384": {
+     "n": 48,
+     "n_alive": 0
+    },
+    "twin_g16": {
+     "n": 48,
+     "frac_margin_pos": 0.2916666666666667,
+     "margin_mean": 0.0003840178930355857,
+     "frac_tie": 0.3333333333333333
+    },
+    "twin_g128": {
+     "n": 48,
+     "frac_margin_pos": 0.25,
+     "margin_mean": -0.006248268618946895,
+     "frac_tie": 0.375
+    },
+    "familiarity": {
+     "auroc_told_vs_never": 0.5352647569444444,
+     "o1_told_median": 0.5185967683792114,
+     "o1_never_median": 0.5009840428829193,
+     "n_told": 96,
+     "n_never": 96
+    },
+    "mixture_probe": {
+     "n": 144,
+     "acc_cv": 0.0625,
+     "chance": 0.05
+    },
+    "told_slot_probe": {
+     "n": 144,
+     "acc_cv": 0.1388888888888889,
+     "chance": 0.05
+    },
+    "secs": 1246.7561628818512
+   },
+   "theta_dev": 0.5097904056310654
+  }
+ }
+}
