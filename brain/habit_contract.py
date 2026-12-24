@@ -25,6 +25,25 @@ def common_mode(deltas, rank=8):
     return {"rho": rho, "rho_t": rho_t, "vh": vh, "m_sq": m_sq, "d_sq": d_sq}
 
 
+def common_mode_factored(facts, rank=8):
+    """Same as common_mode, with each D_k given as a factor pair (U_k n x r_k, V_k r_k x m): D_k = U_k V_k. No dense n x m
+    matrix is formed (norms by the Gram trace, the SVD of M by two thin QRs and a small SVD)."""
+    K = len(facts)
+    F = [(u.double(), v.double()) for u, v in facts]
+    d_sq = sum(float(((u.T @ u) * (v @ v.T)).sum()) for u, v in F) / K
+    Uc, Vc = torch.cat([u / K for u, _ in F], 1), torch.cat([v for _, v in F], 0)
+    m_sq = float(((Uc.T @ Uc) * (Vc @ Vc.T)).sum())
+    rho = m_sq / d_sq if d_sq > 0 else 0.0
+    rho_t = min(max((rho - 1.0 / K) / (1.0 - 1.0 / K), 0.0), 1.0)
+    if m_sq > 0:
+        Qa, Ra = torch.linalg.qr(Uc)
+        Qb, Rb = torch.linalg.qr(Vc.T)
+        vh = (torch.linalg.svd(Ra @ Rb.T, full_matrices=False)[2] @ Qb.T)[:rank]
+    else:
+        vh = Vc.new_zeros((0, Vc.shape[1]))
+    return {"rho": rho, "rho_t": rho_t, "vh": vh, "m_sq": m_sq, "d_sq": d_sq}
+
+
 def products(plastic):
     """{(layer, proj): (A, B)} cloned to the CPU (float32)."""
     out = {}
@@ -39,8 +58,9 @@ def cycle_common_modes(snaps, rank=8):
     """snaps: [products before, after cycle 1, ..., after cycle K]. Per key the common mode of the K cycle changes."""
     res = {}
     for key in snaps[0]:
-        W = [(a @ b) for a, b in (s[key] for s in snaps)]
-        res[key] = common_mode([W[i + 1] - W[i] for i in range(len(W) - 1)], rank)
+        W = [s[key] for s in snaps]   # (A, B); D_i = A_{i+1} B_{i+1} - A_i B_i = [A_{i+1}, -A_i] [B_{i+1}; B_i]
+        res[key] = common_mode_factored([(torch.cat([W[i + 1][0], -W[i][0]], 1), torch.cat([W[i + 1][1], W[i][1]], 0))
+                                         for i in range(len(W) - 1)], rank)
     return res
 
 

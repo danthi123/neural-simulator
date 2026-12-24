@@ -24,6 +24,17 @@ def test_common_mode_math():
     assert opp["rho_t"] == 0.0
 
 
+def test_factored_equals_dense():
+    torch.manual_seed(1)
+    facts = [(torch.randn(50, 8), torch.randn(8, 40)) for _ in range(3)]
+    facts = [(u, v + facts[0][1] * 0.8) for u, v in facts]
+    a = HC.common_mode([u @ v for u, v in facts])
+    b = HC.common_mode_factored(facts)
+    assert abs(a["rho"] - b["rho"]) < 1e-9 and abs(a["d_sq"] - b["d_sq"]) < 1e-6 * a["d_sq"]
+    Pa, Pb = a["vh"].T @ a["vh"], b["vh"].T @ b["vh"]
+    assert float((Pa - Pb).abs().max()) < 1e-6
+
+
 def test_off_is_byte_identical_to_pre_change(tmp_path, cortex01):
     torch.manual_seed(0); np.random.seed(0); random.seed(0)
     home = str(tmp_path / "h")

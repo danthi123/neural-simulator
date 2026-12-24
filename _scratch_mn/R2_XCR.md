@@ -15,7 +15,7 @@ Part (a), `_scratch_mn/xcr_step0.py`:
 - PASS at matched norm: retained(X-match) >= retained(U) + 0.10 AND KL(X-match) <= KL(U) AND fp(X-match) <= fp(U).
 - KILL: retained(X-match) < retained(U) + 0.05 OR KL(X-match) > 1.1 x KL(U). Between: INCONCLUSIVE, stop.
 - Behaviour, only if PASS (descriptive; V1 '?' and hippocampus-off as written, 50 questions, R/39, first-person starts/50): X-match hippocampus-off R >= U's; first-person starts <= U - 3. Identity "What's your name?" must contain "Nova"; a failure is a KILL.
-- Part (b), only if PASS: from W40, one default night vs one XCR night on the same store (disk copies): credit (Meter, adapters on vs off over the night's result), KL, fp, norm. KILL if KL(XCR) > 0.6 x KL(default) is FALSE-side as follows: KILL if KL(XCR night) > 0.6 x KL(default night), or credit(XCR night) < 0.8 x credit(default night).
+- Part (b), only if PASS: from W40, one default night vs one XCR night on the same store (disk copies): credit (Meter, adapters on vs off over the night's result), KL, fp, norm. KILL if KL(XCR night) > 0.6 x KL(default night), or credit(XCR night) < 0.8 x credit(default night).
   (KL after the XCR night must be at most 0.6 x the default's; this is the design's bar and is applied as written.)
 - Time guard 40 min; spend: local 3090, no AWS.
 Caveat stated now: one trunk, one seed; credit is on trained text (not question-form recall); fp is a next-token-mass proxy.
