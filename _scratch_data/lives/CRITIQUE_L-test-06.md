@@ -102,10 +102,10 @@ Rubric: `LIFE_SPEC.md` §10. The checklist is the set of defect classes in `live
 
 **Diversity:**
 - "retired crabber" appeared 3 times, and "hauled pots for forty years" twice. Each is now worded differently.
-- "thirty years" fell from 6 uses to 4.
+- "thirty years" fell from 5 uses to 4.
 - "night night" fell from 8 session closers to 5.
 - "the whole street/bus clapped" was used three times and is now once.
-- "these days" fell from 5 probe questions to 1.
+- "these days" fell from 6 probe questions to 1.
 
 **Assistant tone:**
 - d28 (Mango's death) was announcer-formal: "Good afternoon, Nova. I have some very sad news." and "I shall not be able to talk for long, I hope you understand." It is now short and broken.
