@@ -47,8 +47,9 @@ the history), TF through turn 14 then free; 5 seeds per variant. Code and dumps:
 - FREE replay, exact reply match to the real replies: 5/37 and 11/37 (2 seeds); the first reply that differs is turn 3 (turns 1-2
   equal). Defects in FREE: name swap on the "your name" question 1/2 seeds (the other seed answers "My name is not important");
   first-person claim on the telling turn 0/2 (one seed answers with the partner's name as an address, "<partner>, nice to meet
-  you"); a repeated-sentence loop 2/2 (one seed a different sentence, "I'm not sure what you're referring to"); invented
-  "supervised/unsupervised" training claim 1/2 (the other seed does not reach that turn identically).
+  you"); a repeated-sentence loop 1/2 clear (>= 3 consecutive identical replies, with a different sentence, "I'm not sure what you're
+  referring to"; the other seed repeats the real chat's sentence on 2 consecutive turns); invented "supervised/unsupervised"
+  training claim 1/2.
 - TEACHER-FORCED (the real history): exact match 27-31/37 (median 28, 10 seeds). Defects at the same turns as the real chat, 10 seeds:
   D1 name swap on "your name" 10/10, on "her name" 10/10, on "yours" 10/10; D4 "I'm not your girlfriend" to the partner-name
   question 10/10; D3 loop (turns 28-31 the same sentence) 10/10; D2 first-person claim on the telling turn 5/10 (the others
