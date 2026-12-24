@@ -429,17 +429,17 @@ def train_answer_loss(l, steps, keys, vals, B=32, lr=3e-3, seed=0):
 
 
 def test_t7_overfit_toy_only_memory_has_the_fact():
-    """tiny BH, noise stream, NP key/value pairs told per window and asked GAP=3 windows later (out of context):
+    """tiny BH (random FROZEN cortex: only the read path learns, so there is no in-context route at all), noise stream, NP key/value pairs told per window and asked GAP=3 windows later (out of context):
     recall >= 0.8 with the store (GAP=3 windows: the tell is out of the 128-token context), chance with wipe_store() before the query, chance for the hippo=off arm."""
     global GAP, NP, NOISE
     GAP, NP, NOISE = 3, 1, 20
     torch.manual_seed(0)
     keys = list(range(300, 332)); vals = list(range(400, 408))
-    kw = dict(size="tiny", L=4, H=2, d=48, N_exp=128, k=8, qd=32, m=4, M=192, l_w=1, l_r=2, B=32)
+    kw = dict(size="tiny", L=4, H=2, d=48, N_exp=128, k=8, qd=32, m=4, M=192, l_w=1, l_r=2, B=32, cortex_freeze=1)
     h = build(kw, seed=3)
     off = build(dict(size="tiny", L=4, H=2, d=48, hippo="off"), seed=3)
     h.new_life(32); off.new_life(32)
-    train_answer_loss(h, 600, keys, vals)
+    train_answer_loss(h, 400, keys, vals)
     train_answer_loss(off, 200, keys, vals)
     acc = toy_recall(h, np.random.default_rng(1), keys, vals, n=40)
     acc_wipe = toy_recall(h, np.random.default_rng(1), keys, vals, n=40, wipe=True)

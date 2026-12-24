@@ -199,6 +199,8 @@ class LifeBuilder:
         tab["name"] = np.array([i["name"] for i in its], np.int64).reshape(-1, 2)
         order = np.argsort(tab["w"] * 1000 + tab["col"], kind="stable")
         tab = {k: v[order] for k, v in tab.items()}
+        far = (tab["g"] >= 2) & (tab["tell_win"] >= 0) & ~np.isin(tab["cell"], ("cap_first", "cap_last"))
+        assert (tab["w"][far] - tab["tell_win"][far] >= 2).all(), "a gap>=2 item has its tell inside the 128-token context"
         return {"S": self.S, "items": tab, "tells": self.tells, "W": self.W, "B": self.B, "extra": extra or {}}
 
 

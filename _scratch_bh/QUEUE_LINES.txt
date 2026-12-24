@@ -1,0 +1,54 @@
+# Queue-ready lines (NOT queued; the EXPLORE decision is the owner's). One line per job, add with:
+#   bash tools/gpu_queue.sh add '<line>'   (flock-appends to research/queue/gpu.queue)
+# Order (s42 first, then s102): A0 -> A1 -> A4 -> A2 -> A3 -> A5 -> A6 -> A7. Read B0 on A0 s42 BEFORE judging the rest (SPEC 8, S2).
+# est min = measured s/Mtok from the 1M smoke (results/smoke) x16M + eval seconds measured per checkpoint; the first real run corrects them.
+
+# A0 s42  est 5 min
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 10 -- bash /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_bh/runs/A0_s42.sh
+# A1 s42  est 12 min
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 10 -- bash /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_bh/runs/A1_s42.sh
+# A4 s42  est 16 min
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 10 -- bash /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_bh/runs/A4_s42.sh
+# A2 s42  est 3 min
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 10 -- bash /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_bh/runs/A2_s42.sh
+# A3 s42  est 3 min
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 10 -- bash /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_bh/runs/A3_s42.sh
+# A5 s42  est 2 min
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 10 -- bash /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_bh/runs/A5_s42.sh
+# A6 s42  est 1 min
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 10 -- bash /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_bh/runs/A6_s42.sh
+# A7 s42  est 3 min
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 10 -- bash /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_bh/runs/A7_s42.sh
+# A0 s102  est 5 min
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 10 -- bash /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_bh/runs/A0_s102.sh
+# A1 s102  est 12 min
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 10 -- bash /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_bh/runs/A1_s102.sh
+# A4 s102  est 16 min
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 10 -- bash /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_bh/runs/A4_s102.sh
+# A2 s102  est 3 min
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 10 -- bash /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_bh/runs/A2_s102.sh
+# A3 s102  est 3 min
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 10 -- bash /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_bh/runs/A3_s102.sh
+# A5 s102  est 2 min
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 10 -- bash /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_bh/runs/A5_s102.sh
+# A6 s102  est 1 min
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 10 -- bash /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_bh/runs/A6_s102.sh
+# A7 s102  est 3 min
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 10 -- bash /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_bh/runs/A7_s102.sh
+# Tier 2 (attribution, A1 variants; est 13 min each, local when free or AWS via tools/aws_growth_batch.sh, <=2 instances): 
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 10 -- bash /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_bh/runs/A1_cos_s42.sh
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 10 -- bash /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_bh/runs/A1_cos_s102.sh
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 10 -- bash /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_bh/runs/A1_age0_s42.sh
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 10 -- bash /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_bh/runs/A1_age0_s102.sh
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 10 -- bash /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_bh/runs/A1_null0_s42.sh
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 10 -- bash /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_bh/runs/A1_null0_s102.sh
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 10 -- bash /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_bh/runs/A1_wqfrozen_s42.sh
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 10 -- bash /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_bh/runs/A1_wqfrozen_s102.sh
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 10 -- bash /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_bh/runs/A1_MTlike_s42.sh
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 10 -- bash /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_bh/runs/A1_MTlike_s102.sh
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 10 -- bash /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_bh/runs/A1_gate_s42.sh
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 10 -- bash /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_bh/runs/A1_gate_s102.sh
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 10 -- bash /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_bh/runs/A1_sleep_s42.sh
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 10 -- bash /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_bh/runs/A1_sleep_s102.sh
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 10 -- bash /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_bh/runs/A1_warm_s42.sh
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 10 -- bash /home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_bh/runs/A1_warm_s102.sh
