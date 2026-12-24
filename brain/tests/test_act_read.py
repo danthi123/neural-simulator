@@ -198,3 +198,40 @@ def test_read_maths_synthetic():
     both = _P([[0.0, 0.0, 0.0, 0.0], [0.8, 0.1, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0], [0.0, 0.9, 0.0, 0.05]])
     assert AR.read_from_probs(both)["decision"] == "ask"
     assert AR.decide(0.65) == "ask" and AR.decide(0.35) == "tell" and AR.decide(0.5) == "abstain"
+
+
+def test_decide2_typed_mark_and_one_threshold():
+    assert AR.decide2("what is my cat called?", 0.0) == "ask"          # the typed '?' wins over the read
+    assert AR.decide2("whats my cat called", AR.THETA2) == "ask"
+    assert AR.decide2("whats my cat called", AR.THETA2 - 1e-4) == "tell"
+    assert AR.decide2("I live in Norwich.", 0.01) == "tell"             # never abstains
+
+
+def test_cae2_follows_threshold_and_typed_mark(tmp_path, monkeypatch):
+    _fake_night(monkeypatch)
+    _ticks()
+    b = Brain(str(tmp_path / "c2"), cortex=SampleStub(), **KW, act_read="cae2", recall_choice="hwq_led",
+              recall_led_gain=0.5, inner_recollection=BLEND_ALWAYS)
+
+    class _R2:
+        calls = 0
+
+        def read2(self, text):
+            _R2.calls += 1
+            s = {"whats my cat called": 0.9, "My cat is called Pixel.": 0.05}.get(text, 0.5)
+            if text.endswith("?"):
+                return {"s": None, "pos": -1, "decision": "ask", "typed": True}
+            return {"s": s, "pos": 0, "decision": AR.decide2(text, s), "typed": False}
+    b._act_reader = _R2()
+    try:
+        _, i = b.hear("My cat is called Pixel.")
+        assert i["stored"] is True and i["act"]["decision"] == "tell"
+        n = len(b.hippocampus.episodes)
+        _, i = b.hear("whats my cat called")
+        assert i["act"]["decision"] == "ask" and i["stored"] is False and len(b.hippocampus.episodes) == n
+        assert i["recall_choice"] is not None
+        _, i = b.hear("What is my cat called?")
+        assert i["act"]["typed"] and i["stored"] is False and len(b.hippocampus.episodes) == n
+        assert len(b.act_log) == 3 and _R2.calls == 3
+    finally:
+        b.release()

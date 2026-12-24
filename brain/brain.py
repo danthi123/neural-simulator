@@ -1157,12 +1157,13 @@ class Brain:
         self.supersede_log = []   # one record per lived telling store while supersede is on
         self.corefer_supersede = self._corefer_arg = _check_corefer(corefer_supersede)
         self.corefer_log = []     # one record per lived telling store while corefer_supersede is on
-        if act_read not in (None, "cae"):
-            raise ValueError(f"act_read must be None or 'cae', not {act_read!r}")
+        if act_read not in (None, "cae", "cae2"):
+            raise ValueError(f"act_read must be None, 'cae' or 'cae2', not {act_read!r}")
         # act_read: (switch, default None = OFF: _turn_q / _turn_tell return exactly text.endswith('?') / _is_telling(text),
         # no extra read, no 'act' info key, byte-identical) "cae" = the cortical act expectation (brain/act_read.py,
         # _scratch_sa/DESIGN.md): the raw cortex's own expectation of how each clause closes decides ask vs tell; an
-        # abstain falls back to the host rule. Engagement: info["act"] per heard turn, act_log. Runtime only (not saved).
+        # abstain falls back to the host rule; "cae2" = a typed trailing '?' stays ASK, else s* >= THETA2 (one dev-calibrated
+        # threshold, no abstain, no host fallback; brain/research/2026-12-24-cae2.md). Engagement: info["act"] per heard turn, act_log. Runtime only (not saved).
         self.act_read = act_read
         self.act_log = []
         self._act_cache = {}
@@ -1657,7 +1658,7 @@ class Brain:
             if self._act_reader is None:
                 from brain.act_read import ActReader
                 self._act_reader = ActReader(self.raw_cortex, self.base)
-            rec = dict(self._act_reader.read(text))
+            rec = dict(self._act_reader.read2(text) if self.act_read == "cae2" else self._act_reader.read(text))
             rec["fell_back"] = rec["decision"] == "abstain"
             self._act_cache[text] = rec
             self.act_log.append({"text_len": len(text), **rec})

@@ -15,6 +15,14 @@ CLOSE = 0.5
 ASK_BAR = 0.65
 TELL_BAR = 0.35
 MARKS = ("?", ".", "!", "\n")
+THETA2 = 0.2315   # cae2: the ONE threshold, calibrated on DEV only (_scratch_sa/calib_cae2.py, brain/research/2026-12-24-cae2.md)
+
+
+def decide2(text: str, s: float) -> str:
+    """cae2: a typed trailing '?' is ASK; otherwise ASK if s* >= THETA2 else TELL. No abstain."""
+    if text.strip().endswith("?"):
+        return "ask"
+    return "ask" if s >= THETA2 else "tell"
 
 
 def decide(s: float) -> str:
@@ -66,6 +74,15 @@ class ActReader:
         'prod': 1 - prod(1 - P_?) (report-only)}"""
         _, P = self.probs(text)
         return read_from_probs(P)
+
+    def read2(self, text: str) -> dict:
+        """cae2 per-turn record. A typed trailing '?' needs no read (decision 'ask', typed True)."""
+        if text.strip().endswith("?"):
+            return {"s": None, "pos": -1, "decision": "ask", "typed": True}
+        r = self.read(text)
+        r["decision"] = decide2(text, r["s"])
+        r["typed"] = False
+        return r
 
 
 def read_from_probs(P: torch.Tensor) -> dict:
