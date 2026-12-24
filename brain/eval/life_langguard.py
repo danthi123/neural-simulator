@@ -44,7 +44,8 @@ def measure(cortex, base, texts=None) -> dict:
             "seconds": round(time.time() - t0, 1)}
 
 
-def night_read(home: str, cortex, night: int, sim, brain_kw: dict, work: str, weekend: bool = False) -> dict:
+def night_read(home: str, cortex, night: int, sim, brain_kw: dict, work: str, weekend: bool = False,
+               with_norm: bool = False) -> dict:
     """The language guard of one trunk night: measure() on a disk copy of the slept trunk home (opened like a probe copy,
     sleep_on_restart=False), so the trunk, the shared cortex's adapter switch and the lived days are untouched. The copy
     is opened in its own world-clock morning and the global RNG state is restored afterwards."""
@@ -60,7 +61,10 @@ def night_read(home: str, cortex, night: int, sim, brain_kw: dict, work: str, we
     b = Brain(cp, cortex=cortex, lock=True, **{**brain_kw, "sleep_on_restart": False})
     try:
         assert not b.pending(), "the trunk has an unslept day: the language guard must read a slept home"
-        return measure(b.cortex, [x.float() for x in b.base])
+        m = measure(b.cortex, [x.float() for x in b.base])
+        if with_norm:      # --night-log only: the trunk's adapter norm (sum over layers of ||A B||), read-only
+            m["adapter_norm"] = round(b._plastic().adapter_norm(), 4) if b.cortex.plastic is not None else 0.0
+        return m
     finally:
         b.release()
         shutil.rmtree(cp, ignore_errors=True)

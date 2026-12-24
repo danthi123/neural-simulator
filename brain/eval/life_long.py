@@ -418,7 +418,8 @@ def _atomic_write(res: dict, out: str):
 
 
 def run(cortex, L: dict, seed: int, homes: str, out: str, arms=ARM_LIST, brain_kw: dict | None = None,
-        device: str = "cpu", max_day: int | None = None, fill: int = 0, model_load_s: float | None = None, log=print) -> dict:
+        device: str = "cpu", max_day: int | None = None, fill: int = 0, model_load_s: float | None = None, log=print,
+        night_log: bool = False) -> dict:
     t_all = time.time()
     for a in arms:
         if a not in ARM_LIST:
@@ -440,6 +441,8 @@ def run(cortex, L: dict, seed: int, homes: str, out: str, arms=ARM_LIST, brain_k
            "model": getattr(cortex, "model_name", None), "device": device, "host": socket.gethostname(),
            "brain_kw": brain_kw, "arms_run": list(arms), "max_day": max_day, "checkpoints": cps, "notes": cp_notes[:],
            "schedule": sched, "lived": [], "nights": [], "cp": {}, "inlife_rows": [], "provenance": life.provenance(cortex, device)}
+    if night_log:       # --night-log (default OFF = the run and its JSON unchanged): read-only per-night instrument
+        res["night_log"] = True
     ds = stack_record(brain_kw, getattr(cortex, "model_name", None))
     if ds is not None and ds["on"]:
         res["default_stack"] = ds
@@ -452,6 +455,10 @@ def run(cortex, L: dict, seed: int, homes: str, out: str, arms=ARM_LIST, brain_k
             log(f"[ll s{seed}] day {d} living ({len(day['turns'])} turns)")
             rows, info = life.live_day(trunk, cortex, day, ledger, sim, seed, brain_kw, True)
             LW.free_gpu()
+            if night_log:    # held-out KL/NLL vs the pretrained cortex + adapter norm of the slept trunk (a disk copy)
+                from brain.eval import life_langguard
+                info["night_log"] = life_langguard.night_read(trunk, cortex, d, sim, brain_kw, work, with_norm=True)
+                LW.free_gpu()
             lrows = []
             for t, r in zip(day["turns"], rows):
                 r["tid"] = t["tid"]
@@ -611,6 +618,9 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--smoke-fill", type=int, default=0, help="smokes: pad each checkpoint to N questions with unscored filler (timing)")
     ap.add_argument("--brain-kw", default=None)
     ap.add_argument("--stack-off", action="store_true")
+    ap.add_argument("--night-log", action="store_true",
+                    help="after each night: held-out KL/NLL of the slept trunk vs the pretrained cortex and the adapter norm "
+                         "(read-only, on a disk copy; default off = JSON unchanged)")
     return ap
 
 
@@ -630,7 +640,7 @@ def main(argv=None, cortex=None):
         from brain.cortex import Cortex, resolve_model
         cortex = Cortex(model_path=resolve_model(a.model), device=a.device, cuda_precision=a.cuda_precision)
     load_s = round(time.time() - t0, 1)
-    res = run(cortex, L, a.seed, homes, a.out, tuple(arms), kw, a.device, a.max_days, a.smoke_fill, load_s)
+    res = run(cortex, L, a.seed, homes, a.out, tuple(arms), kw, a.device, a.max_days, a.smoke_fill, load_s, night_log=a.night_log)
     h = res["headline"]
     t = res["timing"]
     print(f"wrote {a.out}.json and {a.out}.md; LL-R {h['LL_R']} LL-E {h['LL_E']} gate {h['gate']}; "
