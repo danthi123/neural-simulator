@@ -32,3 +32,35 @@ Oracle-ceiling table: for each signal, top1@5 and top1@10, with the M2 ceiling n
 Caveats fixed now: one synthetic life, one seed (42): this is anatomy of one miss, not a generalisation. 'Gold' is the told episode;
 a different episode saying the same fact would count as a miss.
 Job: one GPU job <= 30 min, memcap 16, 1.5B fp16 cuda. Script _scratch_rp/topk.py; output _scratch_rp/topk.json; analysis _scratch_rp/topk_analyze.py.
+
+## RESULT (12-24 16:45; dant123-wk RTX 3090, git 3ac5f1a2, 151 s GPU; _scratch_rp/topk.json via topk_analyze.py, bars unchanged)
+Ceiling (gold in top-k, any reordering): top-3 14/39, top-5 17/39, top-10 24/39. Baseline S0 top-1 = 8/39 here (pure pooled argmax;
+7/39 with the rule-D newest near-tie).
+```
+rows 39 ceiling gold-in-top-k {3: 14, 5: 17, 10: 24}
+G10 24 duel rows n_D 16
+sig      top1@5  top1@10   duel  meanGoldRank  verdict
+pooled        8        8   0.00          3.67  NULL
+a             7        7   0.38          3.54  NULL
+a2            6        7   0.38          3.17  NULL
+b1            6        3   0.38          5.42  NULL
+b2            7        6   0.25          4.25  NULL
+b3            5        5   0.31          3.50  NULL
+c1            4        1   0.88          4.17  NULL
+c2            5        2   0.75          4.21  NULL
+c3            8        5   0.47          4.38  NULL
+winner==prev_winner 25 / 39
+```
+Reading against the bars: NO signal is USEFUL; all nine fall in NULL. top1@10 (needs >=14): best 8 (pooled, c3@5), a/a2 7, b2 6,
+b3 5, b1 3 (rho picks the wrong candidate MORE often than chance within the top-10), c1 1, c2 2. The cortex's own read (b1,b2,b3)
+does not separate gold from winner (duel 0.25-0.38, below chance). The pooled "duel" 0.00 is by construction (D rows = gold below
+pooled top-1). The c1/c2 duel 0.88/0.75 vs the pooled top-1 is NOT a selector: picking the newest of ten is right 1/39 (c1) and
+the strongest of ten 2/39 (c2). It only says gold tends to be newer than the pooled top-1, so the pooled top-1 is an OLD
+distractor; the newest near-tie rule (rule D) already uses that, which is how 7-8 is reached.
+Post-hoc (topk_posthoc.py, not covered by the bars, labelled so): vs the ACTUAL rule-D winner (14 rows, gold and winner in top-10)
+duel: a 0.43, b1 0.43, b2 0.36, b3 0.43, c1 0.57, c2 0.57, c3 0.46; nothing above 0.57.
+Anatomy verdict: inside the top-10, gold and the winner are indistinguishable by relation-word overlap (median gold-minus-winner
+0), by the frozen cortex's answer likelihood gain, question gain or pairing PMI (medians <= 0), and by recency/strength. The miss
+is not a reranking problem for these signals; 15 of 39 rows have gold outside the top-10 (not reachable by any reordering). The
+reachable ceiling by reordering top-10 is 24/39 but none of the measured signals approaches it. n=39, one life, one seed: the
+verdict is on these signals, not on reranking in general.
