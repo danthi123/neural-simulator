@@ -90,3 +90,35 @@ KILL for cae2 at THETA2 (a verdict on this method, not on question detection). S
 fully fixes v1's K3 failure; what remains is imperative/creative requests = the memory-dependence idea (C) from the
 design. No LEAD, so no six-seed CONFIRM prereg was written (it would be seeds 42/43/44/100/101/102, no-'?' and fixed
 life files, life_weekly, reply-level lesion, answer-rate check).
+
+## v3 (12-24 late: cae3, reply-expectation second read): KILL at Step 0
+Build (`brain/act_read.py`, `brain/act_ack.json`, `brain/research/2026-12-24-cae3.md`; commit 8211b41ca, before any TEST read). `act_read='cae3'`,
+default OFF, byte-identical OFF (15 tests incl. OFF-identity under cpusim). cae2 first (typed '?' -> ASK; s* >= THETA2). On turns cae2 reads TELL, read the
+frozen cortex's next-token distribution after `User: <turn>\n\nAssistant:`; r3 = 1 - mass on the 8 highest-mass reply-start tokens (derived from DEV pilot
+tellings, no word list). ASK if r3 >= THETA3 = 0.7901, calibrated on DEV rows only (L-dev-03/04/05: ASK 0.946 -> 0.950, TELL 0.982 kept; +1 of 12 missed
+asks, 0 new false asks; ack16/32 and a distance variant did not win). Generic was not tuned on.
+
+### Step 0 (TEST; `_scratch_sa/step0_cae3.json`, commit 36c2b4b2e; bars identical to cae2)
+| Bar | cae3 | cae2 | Needed | Result |
+|---|---|---|---|---|
+| T1 ASK, no-'?' test asks (169) | 0.935 (158) | 0.929 (157) | >= 0.93 | pass |
+| T2 TELL, test tellings (632) | 0.968 (612) | 0.973 (615) | >= 0.97 | FAIL (613 needed) |
+| T3 typed-'?' test probes (454) | 1.000 | 1.000 | >= 0.99 | pass |
+| T4 generic accuracy (43) | 0.744 (32) | 0.744 (32) | >= 0.75 | FAIL (one short) |
+The second read adds +1 true ask and +3 false asks on test tellings, 0 on generic (imperative 3/7, creative 0/3 unchanged). On the 12 test asks cae2
+misses, r3 spans 0.41-0.86 while the top tellings sit at 0.76-0.85: the birth cortex's reply-start expectation is style tokens, not the speech act.
+
+### Explore
+Not run (gated on Step 0). No GPU lives queued, no AWS spend, owner transcript untouched. E1-E4 UNDEFINED. Planned only if bars are revisited: cae3 vs
+default, L-dev-04 seeds 42/102, `--max-days 14`, AWS, both arms one device.
+
+### Skeptic (quoted)
+"the cae3 KILL is upheld, not refuted." DEV-only calibration and commit order verified by file timestamps; bars identical; act_ack.json is brain-derived
+(caveat: the tellings used to derive it are chosen by the host `_is_telling` rule, a declared-scaffold dependency). Outcome is knife-edge (612 vs 613,
+32 vs 33); the KILL follows the committed bars. Answer-rate and lived-run arms UNDEFINED; host of the reads unrecorded (inferred: workstation GPU,
+unshipped local lives), so numbers are not re-derivable from committed files alone.
+
+### Verdict
+KILL for cae3 at THETA3 (a verdict on this method, not on question detection). Switch stays OFF. No LEAD, so no 2026-12-25-cae3-confirm-prereg.md was
+written. Remaining misses are imperative/creative requests: next method class is memory dependence for imperatives only, or calibration from the brain's
+own lived outcomes.

@@ -115,3 +115,6 @@ g5c6 | WILD: surprise-written episodic slots (512k ring, learned metric, tied-em
 
 ## 12-24 EVENING: cae2 (question detection v2) KILL; addressing read all NULL
 - cae2 (typed '?' = ASK else s* >= 0.2315): T1 0.929 and T4 0.744 each one item short, T2/T3 pass; EXPLORE not run, OFF. Addressing read (L-dev-04 s42): item-in-context, soft-min, generate-recognise, excitability all NULL (AB@1 12-17 vs 19, bar 24). Notes: brain/research/2026-12-24-question-detection.md, 2026-12-24-addressing-research-gate.md
+
+## 12-24 LATE: cae3 (reply-expectation second read) KILL at Step 0
+- cae3 (cae2 + r3 = 1 - ack-token mass, THETA3 DEV-calibrated): T1 0.935, T3 1.000 pass; T2 0.968 (612/632) and T4 0.744 fail; +1 true ask, +3 false asks; EXPLORE not run, OFF. Notes: brain/research/2026-12-24-question-detection.md (v3), 2026-12-24-cae3.md
