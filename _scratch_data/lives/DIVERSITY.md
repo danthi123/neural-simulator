@@ -35,7 +35,7 @@ Per-life validation after the fixes is unchanged: 0 errors in every life; the ea
 ## What was changed (text only)
 - 84 probe questions were reworded (the in-life ask turn is changed with its probe, the two stay equal). Savings A@14 and A-final pairs were kept identical to each other.
   - Stock recall routes were replaced by varied ones: job asks ("do for a living" became job, line of work, trade, occupation, earns his money), home asks ("where do I live" became address, whereabouts, front door), "what's the name of" (who is, what do they call, what does it go by), "what's changed for me" and "what do you know about me so far".
-  - Seven never probes that asked for a name or what something is called were reworded as who-questions, so the never slots are the same and the cue words are not.
+  - About 25 never probes that asked for a name or what something is called were reworded as who-questions, so the never slots are the same and the cue words are not.
   - Five "bet you can't tell me" asks across 5 lives were rewritten, plus "Quiz for you while I find a pen".
   - Rewrites were checked for new clashes: rewrites that created a frame shared by two lives (address am I at, what's different about my life, what do they call, who did I answer to) were varied again.
 - 22 non-ask turns were reworded for repeated idioms and similes: the car park cry, lying on the floor, the end of the month, the size of a tablecloth, a face like a disappointed X, a noise like a X, a lot of leaflets, the whole pub went quiet, a cup of tea and, no idea what, and others.
@@ -52,8 +52,8 @@ Both are 35 days from a Monday, checkpoints 7/14/28/35, 25 sessions, and a 5-day
 The validator records it as `SKELETON_EXEMPT` (a warning, not an error). Decision for the owner: keep pilot2 as a smoke and dev-only life (not evidence, not part of any 9-life claim), or have it rewritten with a new calendar. The eval set (3 dev and 6 test) uses only L-dev-03/04/05 and L-test-01..06, which share no skeleton signal pair.
 
 ## Remaining warnings (98), none blocking
-- 7 probe-question frames in exactly 3 lives (what does my dad; what even are you; do I take my; know about my family; if you were listening; I do for work; see if it stuck) and 1 in 3 lives for "was wrong with the".
-- Shared capitalised words in 17 pairs, all real-world words or generic place words (Italian, Victorian, Margaret, Fleetwood Mac).
+- 7 probe-question frames in exactly 3 lives (what does my dad; what even are you; do I take my; know about my family; I do for work; see if it stuck; was wrong with the).
+- Shared capitalised words in 16 pairs, all real-world words or generic place words (Italian, Victorian, Margaret, Fleetwood Mac).
 - 'surname' leans toward never probes (7.8% of never probes, none of the recall probes); 'long', 'many', 'people' each under 5%.
 - pilot1 has a never cue-phrase share of 0.21 vs 0.12 recall (under the error line).
 
