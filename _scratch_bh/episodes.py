@@ -9,6 +9,7 @@ uniformly per episode. No control tokens, no write markers (the hippocampus is b
 """
 from __future__ import annotations
 
+import os
 import math
 from collections import defaultdict
 
@@ -20,8 +21,8 @@ T = 64
 KIND = {"tell": 0, "query": 1, "correct": 2, "twin": 3, "never": 4, "relnot": 5}
 KIND_NAME = {v: k for k, v in KIND.items()}
 N_TRAIN_PIECES = 128
-INF_END, RAMP_END = 244, 977                    # windows (1M and 4M tokens of 4096)
-R_INFANT, R_DEFAULT = 0.25, 0.10
+INF_END, RAMP_END = int(os.environ.get('BH_INF_END',244)), int(os.environ.get('BH_RAMP_END',977))                    # windows (1M and 4M tokens of 4096)
+R_INFANT, R_DEFAULT = float(os.environ.get('BH_R_INFANT',0.25)), 0.10
 P_NQ = (0.2, 0.5, 0.2, 0.1)
 P_TWIN, P_CORR, P_RELNOT, R_NEVER = 0.15, 0.125, 0.10, 0.30      # per base tell (mix 40/6/5/4/12 of SPEC 2.3)
 P_UNCUED = 0.30

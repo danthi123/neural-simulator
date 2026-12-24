@@ -57,7 +57,7 @@ def sha_of(a):
 def load_stream(D, i2w, seed, voc, r=ep.R_DEFAULT, cache_dir=os.path.join(HERE, "streams")):
     """the mixed stream for this seed (cached): int32 [64, N_WIN_STREAM*64+1] + event table."""
     os.makedirs(cache_dir, exist_ok=True)
-    path = os.path.join(cache_dir, "s%d_r%g_n%d.npz" % (seed, r, N_WIN_STREAM))
+    path = os.path.join(cache_dir, "s%d_r%g_n%d%s.npz" % (seed, r, N_WIN_STREAM, ("_i%g_%d_%d" % (ep.R_INFANT, ep.INF_END, ep.RAMP_END)) if (ep.R_INFANT, ep.INF_END, ep.RAMP_END) != (0.25, 244, 977) else ""))
     if os.path.exists(path):
         z = np.load(path)
         return z["S"], {k[3:]: z[k] for k in z.files if k.startswith("ev_")}
