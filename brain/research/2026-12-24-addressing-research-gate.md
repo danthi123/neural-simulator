@@ -158,3 +158,35 @@ VALID only if the baseline reproduces R2 on 50/50 (rule-D winner and argmax vs `
 rule-D AB@1 16 (else a scorer difference is reported next to the table).
 Bars (as section 4, unchanged): USEFUL iff AB@1(argmax) >= 24 AND AB@10 >= 31 AND identity kept; NULL iff AB@1 <= 21 or identity lost; else partial.
 One seed, one life, 39 rows: a USEFUL is replicated on the d1b trunk before any switch; a NULL is a verdict on the method class as read here.
+
+## 7. RESULT (12-24, one GPU read, one seed, one life; all four classes NULL)
+
+Job `_scratch_ad/extract.py` (queued line at the head of the pending queue, 3090, memcap 16, about 1 min) then `_scratch_ad/score.py` (CPU). Artifacts:
+`_scratch_ad/score.json`, `score.log`, `extract.log` (the 138 MB `rows.pt` is not committed). VALID: the baseline reproduces R2 on 50/50 (rule-D winner and
+argmax) and the doc numbers exactly (argmax AB@1 19, AB@10 31, rule-D AB@1 16).
+
+| variant (39 R rows) | AB@1 argmax | AB@1 rule D | AB@10 | told@1 argmax / rule D | identity (rule D permanent) | never/open fires (of 11) | AB@1 on 14 unlinked | hub: max rows / episode, episodes winning >= 2 | verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| baseline | 19 | 16 | 31 | 8 / 7 | yes | 11 | 5 | 3, 5 | - |
+| r1 item-in-context (2 preceding turns) | 13 | 16 | 27 | 6 / 8 | yes | 11 | 3 | 2, 3 | NULL |
+| r1 secondary (1 preceding turn, report only) | 15 | 17 | 26 | 8 / 9 | yes | 11 | 3 | 2, 2 | (NULL) |
+| r2 conjunctive soft-min (m=3, tau=0.05) | 12 | 12 | 24 | 6 / 7 | yes | 11 | 3 | 2, 3 | NULL |
+| r3 generate-recognise (H0 draft joins cue) | 13 | 12 | 25 | 4 / 5 | yes | 11 | 4 | 4, 7 | NULL |
+| r4 excitability homeostasis (CSLS-like) | 17 | 17 | 30 | 8 / 10 | yes | 11 | 4 | 2, 7 | NULL |
+
+Bars (section 4/6, fixed before the read): USEFUL needs AB@1 >= 24 and AB@10 >= 31 and identity kept; NULL is AB@1 <= 21 or identity lost. Identity was kept by
+every variant; all four fail on AB@1 (12-17 vs the baseline 19, and nobody reaches 24), so all four are NULL as read. None is even a lift on the baseline.
+
+Reading (report-only splits, no bar):
+- r1: reading an episode after its preceding turns makes the key worse at top-1 (19 -> 13) and loses 4 of the top-10 (31 -> 27), while it does flatten hubs (3 -> 2 rows per
+  winner). The session-hub risk named in section 4 did not occur; the loss is that the episode's own rows are changed by the context (they no longer match the question's cold read).
+  The cue was read cold (deviation fixed in section 6), so the half of the conjunction that should repair the 9 context-linked golds was not tested: this NULL is for
+  episode-side context only, not for a cue that carries the conversation.
+- r2: soft-min over the top-3 salient rows loses 7 at top-1 and 7 at top-10; one badly-read facet vetoes the gold, the risk named in section 4. Not rescued by a larger m on this read (not tried; no new variant after seeing data).
+- r3: a draft helps when it is right (baseline 3/4 -> 4/4) and hurts when wrong (16/35 -> 9/35); the confabulated draft (35 of 39 rows) dominates, hubs grow (7 episodes win >= 2 rows).
+- r4: the closest to the baseline (17 / 17 / 30; rule-D told@1 10 vs 7, rule-D AB@1 17 vs 16) but no gain at argmax, which is the bar metric.
+- never/open rows: all 11 still fire under rule D in every variant, so no class fixes the false-fire problem either.
+
+Verdict on the four METHODS as specified here (one seed): none lifts the addressing metric at the key. The wall is not removed by changing the pooling, the episode key's context,
+the cue's completion, or per-episode excitability. What stays open: a cue carried in a live conversation (r1's untested half), a trained or learned key (H4), and the read loss (9 of 16 good
+addresses never become right replies), which this read does not touch. No switch, no default, no `brain/` change; no six-seed claim is made.
