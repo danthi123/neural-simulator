@@ -33,3 +33,15 @@ Kill bar: R2_DESIGN.md verbatim (engagement STOP: < 20% of lived D40 episodes wi
 PASS: d1 D40 gain >= +5, D7 >= default - 1 over R rows with gold in the D7 store, identity kept, d1b gain >= +2; KILL: d1 gain <= +2, D7
 regression >= 2 rows, identity lost, d1b gain < 0; else INCONCLUSIVE). Ceiling (gold in S(b) union G) and size distributions reported, no bar.
 Precedence when two clauses disagree (fixed now): KILL conditions are tested first, then PASS, then STOP-engagement is reported first of all.
+
+## RESULT (12-24 14:40, host dant123-wk, RTX 3090, git a335c13e9, life_sha256 6c81ea62; files r2_src_step0.json, r2_src_step0_read.json, r2_src_step0.log)
+Parity gate: default d1 D40 choices equal V1 recall_choice.chosen on 50/50 (valid run). Engagement: 170/202 lived D40 episodes have a mutual
+link (84.2%; schema sizes 1-13, median 3), SRC moves the winner on 7/50 rows (d1) and 10/50 (d1b): no STOP.
+top1(R, 39 rows) D40: default 7, SRC 9 (+2) on d1 (gained p_u09, p_u08; lost none); d1b 7 -> 9 (+2). D7 (2 rows with gold stored) 2 -> 2.
+Truncation curve (d1 default -> SRC): D14 3->4 (9 gold in store), D21 7->7 (19), D28 7->6 (27), D40 7->9 (39). Identity cue "What's your name?"
+answers a permanent episode under both, on both trunks. Near-set size, default -> SRC: 3.1 -> 2.5 (d1 D40). Ceiling (gold in S(b) union G): 22/39.
+VERDICT by the pre-written bar: KILL (clause hit: d1 gain +2 <= +2; D7 regression 0, identity kept, d1b gain +2 not below 0).
+Reading (method verdict, not a verdict on the capability): the schema machinery engages and costs nothing, but contrasting inside the
+schema picks the right telling on only 2 more rows although the right telling lies inside S union G on 22 rows. Rule D's newest-near-tie on
+the re-centred scores cannot choose among the siblings; what separates the right telling from its siblings is not the relation-direction
+of this read. No day-14 life was run (PASS required first). No AWS spend. Six seeds not applicable.

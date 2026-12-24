@@ -1,0 +1,400 @@
+{
+ "host": "dant123-wk",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "git": "a335c13e9109af099d99e5cae2394338fe97bdb9",
+ "life_sha256": "6c81ea62a631aab4b628b3b382aa3f75ce1b66af1259a6cb9081c1c744d75f02",
+ "parity": {
+  "match": 50,
+  "n": 50,
+  "mismatch": []
+ },
+ "d1": {
+  "D7": {
+   "n_ep": 50,
+   "n_lived": 47,
+   "n_with_link": 28,
+   "link_frac": 0.596,
+   "size_dist": {
+    "1": 17,
+    "2": 8,
+    "3": 3
+   },
+   "R_rows": 39,
+   "R_gold_in_store": 2,
+   "top1_R_default": 2,
+   "top1_R_src": 2,
+   "top1_inS_default": 2,
+   "top1_inS_src": 2,
+   "engaged": 28,
+   "moved_all50": 3,
+   "near_default_mean": 2.26,
+   "src_near_mean": 1.32,
+   "ceiling_gold_in_S_or_G": 2,
+   "gained": [],
+   "lost": [],
+   "identity": {
+    "def": 0,
+    "src": 0,
+    "def_perm": true,
+    "src_perm": true,
+    "engaged": false
+   }
+  },
+  "D14": {
+   "n_ep": 84,
+   "n_lived": 81,
+   "n_with_link": 57,
+   "link_frac": 0.704,
+   "size_dist": {
+    "1": 26,
+    "2": 11,
+    "3": 13,
+    "4": 6,
+    "5": 1
+   },
+   "R_rows": 39,
+   "R_gold_in_store": 9,
+   "top1_R_default": 3,
+   "top1_R_src": 4,
+   "top1_inS_default": 3,
+   "top1_inS_src": 4,
+   "engaged": 33,
+   "moved_all50": 5,
+   "near_default_mean": 2.1,
+   "src_near_mean": 1.76,
+   "ceiling_gold_in_S_or_G": 6,
+   "gained": [
+    "p_d06"
+   ],
+   "lost": [],
+   "identity": {
+    "def": 0,
+    "src": 0,
+    "def_perm": true,
+    "src_perm": true,
+    "engaged": false
+   }
+  },
+  "D21": {
+   "n_ep": 129,
+   "n_lived": 126,
+   "n_with_link": 108,
+   "link_frac": 0.857,
+   "size_dist": {
+    "1": 33,
+    "2": 26,
+    "3": 17,
+    "4": 11,
+    "5": 8,
+    "6": 6,
+    "7": 3,
+    "8": 1,
+    "9": 1,
+    "10": 1,
+    "12": 1
+   },
+   "R_rows": 39,
+   "R_gold_in_store": 19,
+   "top1_R_default": 7,
+   "top1_R_src": 7,
+   "top1_inS_default": 7,
+   "top1_inS_src": 7,
+   "engaged": 42,
+   "moved_all50": 7,
+   "near_default_mean": 2.46,
+   "src_near_mean": 1.98,
+   "ceiling_gold_in_S_or_G": 10,
+   "gained": [],
+   "lost": [],
+   "identity": {
+    "def": 0,
+    "src": 0,
+    "def_perm": true,
+    "src_perm": true,
+    "engaged": false
+   }
+  },
+  "D28": {
+   "n_ep": 154,
+   "n_lived": 151,
+   "n_with_link": 127,
+   "link_frac": 0.841,
+   "size_dist": {
+    "1": 38,
+    "2": 34,
+    "3": 17,
+    "4": 13,
+    "5": 9,
+    "6": 8,
+    "7": 4,
+    "8": 1,
+    "10": 2,
+    "12": 1
+   },
+   "R_rows": 39,
+   "R_gold_in_store": 27,
+   "top1_R_default": 7,
+   "top1_R_src": 6,
+   "top1_inS_default": 7,
+   "top1_inS_src": 6,
+   "engaged": 45,
+   "moved_all50": 9,
+   "near_default_mean": 2.62,
+   "src_near_mean": 2.0,
+   "ceiling_gold_in_S_or_G": 16,
+   "gained": [],
+   "lost": [
+    "p_u05"
+   ],
+   "identity": {
+    "def": 0,
+    "src": 0,
+    "def_perm": true,
+    "src_perm": true,
+    "engaged": false
+   }
+  },
+  "D40": {
+   "n_ep": 205,
+   "n_lived": 202,
+   "n_with_link": 170,
+   "link_frac": 0.842,
+   "size_dist": {
+    "1": 40,
+    "2": 37,
+    "3": 33,
+    "4": 18,
+    "5": 14,
+    "6": 11,
+    "7": 6,
+    "8": 6,
+    "9": 3,
+    "11": 1,
+    "13": 1
+   },
+   "R_rows": 39,
+   "R_gold_in_store": 39,
+   "top1_R_default": 7,
+   "top1_R_src": 9,
+   "top1_inS_default": 7,
+   "top1_inS_src": 9,
+   "engaged": 45,
+   "moved_all50": 7,
+   "near_default_mean": 3.1,
+   "src_near_mean": 2.49,
+   "ceiling_gold_in_S_or_G": 22,
+   "gained": [
+    "p_u09",
+    "p_u08"
+   ],
+   "lost": [],
+   "identity": {
+    "def": 0,
+    "src": 0,
+    "def_perm": true,
+    "src_perm": true,
+    "engaged": false
+   }
+  }
+ },
+ "d1b": {
+  "D7": {
+   "n_ep": 50,
+   "n_lived": 47,
+   "n_with_link": 28,
+   "link_frac": 0.596,
+   "size_dist": {
+    "1": 17,
+    "2": 8,
+    "3": 3
+   },
+   "R_rows": 39,
+   "R_gold_in_store": 2,
+   "top1_R_default": 2,
+   "top1_R_src": 2,
+   "top1_inS_default": 2,
+   "top1_inS_src": 2,
+   "engaged": 29,
+   "moved_all50": 3,
+   "near_default_mean": 2.22,
+   "src_near_mean": 1.31,
+   "ceiling_gold_in_S_or_G": 2,
+   "gained": [],
+   "lost": [],
+   "identity": {
+    "def": 0,
+    "src": 0,
+    "def_perm": true,
+    "src_perm": true,
+    "engaged": false
+   }
+  },
+  "D14": {
+   "n_ep": 84,
+   "n_lived": 81,
+   "n_with_link": 57,
+   "link_frac": 0.704,
+   "size_dist": {
+    "1": 26,
+    "2": 11,
+    "3": 13,
+    "4": 6,
+    "5": 1
+   },
+   "R_rows": 39,
+   "R_gold_in_store": 9,
+   "top1_R_default": 3,
+   "top1_R_src": 4,
+   "top1_inS_default": 3,
+   "top1_inS_src": 4,
+   "engaged": 34,
+   "moved_all50": 5,
+   "near_default_mean": 2.18,
+   "src_near_mean": 1.76,
+   "ceiling_gold_in_S_or_G": 6,
+   "gained": [
+    "p_d06"
+   ],
+   "lost": [],
+   "identity": {
+    "def": 0,
+    "src": 0,
+    "def_perm": true,
+    "src_perm": true,
+    "engaged": false
+   }
+  },
+  "D21": {
+   "n_ep": 129,
+   "n_lived": 126,
+   "n_with_link": 108,
+   "link_frac": 0.857,
+   "size_dist": {
+    "1": 33,
+    "2": 26,
+    "3": 17,
+    "4": 11,
+    "5": 8,
+    "6": 6,
+    "7": 3,
+    "8": 1,
+    "9": 1,
+    "10": 1,
+    "12": 1
+   },
+   "R_rows": 39,
+   "R_gold_in_store": 19,
+   "top1_R_default": 7,
+   "top1_R_src": 7,
+   "top1_inS_default": 7,
+   "top1_inS_src": 7,
+   "engaged": 42,
+   "moved_all50": 7,
+   "near_default_mean": 2.44,
+   "src_near_mean": 1.88,
+   "ceiling_gold_in_S_or_G": 10,
+   "gained": [],
+   "lost": [],
+   "identity": {
+    "def": 0,
+    "src": 0,
+    "def_perm": true,
+    "src_perm": true,
+    "engaged": false
+   }
+  },
+  "D28": {
+   "n_ep": 154,
+   "n_lived": 151,
+   "n_with_link": 127,
+   "link_frac": 0.841,
+   "size_dist": {
+    "1": 38,
+    "2": 35,
+    "3": 16,
+    "4": 13,
+    "5": 9,
+    "6": 8,
+    "7": 5,
+    "10": 2,
+    "12": 1
+   },
+   "R_rows": 39,
+   "R_gold_in_store": 27,
+   "top1_R_default": 7,
+   "top1_R_src": 6,
+   "top1_inS_default": 7,
+   "top1_inS_src": 6,
+   "engaged": 46,
+   "moved_all50": 10,
+   "near_default_mean": 2.6,
+   "src_near_mean": 1.89,
+   "ceiling_gold_in_S_or_G": 16,
+   "gained": [],
+   "lost": [
+    "p_u05"
+   ],
+   "identity": {
+    "def": 0,
+    "src": 0,
+    "def_perm": true,
+    "src_perm": true,
+    "engaged": false
+   }
+  },
+  "D40": {
+   "n_ep": 205,
+   "n_lived": 202,
+   "n_with_link": 170,
+   "link_frac": 0.842,
+   "size_dist": {
+    "1": 40,
+    "2": 37,
+    "3": 33,
+    "4": 18,
+    "5": 14,
+    "6": 11,
+    "7": 6,
+    "8": 6,
+    "9": 3,
+    "11": 1,
+    "13": 1
+   },
+   "R_rows": 39,
+   "R_gold_in_store": 39,
+   "top1_R_default": 7,
+   "top1_R_src": 9,
+   "top1_inS_default": 7,
+   "top1_inS_src": 9,
+   "engaged": 45,
+   "moved_all50": 10,
+   "near_default_mean": 3.16,
+   "src_near_mean": 2.22,
+   "ceiling_gold_in_S_or_G": 22,
+   "gained": [
+    "p_u09",
+    "p_u08"
+   ],
+   "lost": [],
+   "identity": {
+    "def": 0,
+    "src": 0,
+    "def_perm": true,
+    "src_perm": true,
+    "engaged": false
+   }
+  }
+ },
+ "verdict": {
+  "parity_ok": true,
+  "stop_not_engaged": false,
+  "d1_gain": 2,
+  "d7_regression_rows": 0,
+  "identity_kept": true,
+  "d1b_gain": 2,
+  "verdict": "KILL",
+  "kill_clauses_hit": [
+   "d1 gain <= +2"
+  ]
+ }
+}
