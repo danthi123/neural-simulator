@@ -109,3 +109,6 @@ g5c6 | WILD: surprise-written episodic slots (512k ring, learned metric, tied-em
 
 ## 12-24 MULTI-NIGHT COLLAPSE ROUND 2
 - A: wrong fetches 32 R rows = GOLD_UNRELATED 13, SCORE_OTHER 9, SIBLING 8, TIE 2; SRC KILL at boundary (7 to 9). B: rank-1 ablation selection fails (0.49 vs 0.80; uniform 0.72), XCR fresh-night KILL (rho~ 0.053, phi 0.021). No lives run. Note: brain/research/2026-12-24-multinight-collapse.md section 9
+
+## 12-24 QUESTION DETECTION (CAE, cortical act expectation, act_read switch): KILL at Step 0
+- K1 0.911, K3 0.939, K4 0.721 fail (K2 0.977, K5 0.017 pass); AUROC 0.98-0.99 but thresholds miss; EXPLORE not run, switch OFF. Next: C memory dependence for imperatives. Note: brain/research/2026-12-24-question-detection.md
