@@ -32,6 +32,11 @@ def save(res):
         json.dump(res, fh, indent=1, default=str)
 
 
+def save_to(path, res):
+    with open(path, "w") as fh:
+        json.dump(res, fh, indent=1, default=str)
+
+
 def open_brain(trunk, cortex, sim, name):
     cp = os.path.join(WORK, f"dcr_{name}")
     shutil.rmtree(cp, ignore_errors=True)
@@ -245,7 +250,11 @@ def main():
     try:
         b.release()
     finally:
-        LW.free_gpu(); shutil.rmtree(cp, ignore_errors=True)
+        shutil.rmtree(cp, ignore_errors=True)
+    # free every plastic copy (each Brain holds a float32 weight copy: three live brains OOM the 24 GB card)
+    import gc
+    del b, p, base, comps, orig, b1, p1
+    gc.collect(); LW.free_gpu()
     save(res)
     sep = res["separability"]
     print("separability", sep, flush=True)
