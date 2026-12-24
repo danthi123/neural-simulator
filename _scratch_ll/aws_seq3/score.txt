@@ -1,0 +1,11 @@
+seed 102 ss102: R 6 E 12  band R 10-12 E 7-9  R_up False E_down False other_in_band False  dR -5 dE +5 (vs _lw4_on_ss102_s102.json)
+      sub {'R_direct': 3, 'R_reworded': 3, 'update': 2, 'D': 1, 'H': 3, 'identity': 2, 'E_dup': 3, 'E_stale': 4, 'E_never': 3, 'E_open': 2}  kw {'sleep_seed': 102, 'recall_seq_k': 3}
+seed 102 ss1: R 7 E 11  band R 10-12 E 7-9  R_up False E_down False other_in_band False  dR -3 dE +2 (vs _lw4_on_ss1_s102.json)
+      sub {'R_direct': 4, 'R_reworded': 3, 'update': 3, 'D': 1, 'H': 3, 'identity': 2, 'E_dup': 3, 'E_stale': 3, 'E_never': 3, 'E_open': 2}  kw {'sleep_seed': 1, 'recall_seq_k': 3}
+seed 42 ss1: R 6 E 12  band R 10-11 E 6-11  R_up False E_down False other_in_band False  dR -4 dE +6 (vs _lw4_on_ss1_s42.json)
+      sub {'R_direct': 5, 'R_reworded': 1, 'update': 2, 'D': 2, 'H': 2, 'identity': 2, 'E_dup': 2, 'E_stale': 4, 'E_never': 3, 'E_open': 3}  kw {'sleep_seed': 1, 'recall_seq_k': 3}
+seed 42 ss42: R 6 E 16  band R 10-11 E 6-11  R_up False E_down False other_in_band False  dR -5 dE +5 (vs _lw4_on_ss42_s42.json)
+      sub {'R_direct': 3, 'R_reworded': 3, 'update': 1, 'D': 1, 'H': 4, 'identity': 2, 'E_dup': 4, 'E_stale': 5, 'E_never': 3, 'E_open': 4}  kw {'sleep_seed': 42, 'recall_seq_k': 3}
+seed 42: 2 life(s); every life clears (strict A2) = False; (no-harm reading) = False
+seed 102: 2 life(s); every life clears (strict A2) = False; (no-harm reading) = False
+A2 EXPLORE verdict: KILL   (a pass promotes to CONFIRM under CONFIRM-4 rules; every claim quotes the band)
