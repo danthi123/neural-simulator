@@ -168,3 +168,26 @@ method for that sub-class only.
 Fit to the owner's question about today's plan: this is the cheapest item that fixes a defect real users hit (the
 owner's own chats leave out "?"). It also makes every later recall measurement valid on natural text. Step 0 costs about
 30 GPU minutes, and a KILL is known before any life is spent.
+
+## 7. STEP 0 RESULT (12-24, GPU, 1.5B raw cortex, 127 s; `_scratch_sa/step0_cae.py`, data `step0_cae.json`)
+
+Verdict: **KILL** (K1, K3, K4 fail; K2 and K5 pass). Bars as committed in 9b23bd2d5; nothing fitted or changed after the read.
+
+| Bar | Value | Needed | Result |
+|---|---|---|---|
+| K1 ASK rate S1 (337 no-"?" life asks) | 0.911 (307 ASK / 20 TELL / 10 ABSTAIN) | >= 0.95 | FAIL |
+| K2 TELL rate S3 (560 stored tellings) | 0.977 (547 / 6 ASK / 7 ABSTAIN) | >= 0.97 | pass |
+| K3 ASK rate S2 (394 typed-"?" probes) | 0.939 (370 / 8 TELL / 16 ABSTAIN) | >= 0.97 | FAIL |
+| K4 generic accuracy S4 (with fallback) | 0.721 (31/43; host 0.488) | >= 0.80 | FAIL |
+| K5 abstain rate S1+S3+S5 | 0.017 | <= 0.10 | pass |
+
+Report-only: S1t 146/20/3, S3t 621 TELL of 632, S5 ASK share 0.026 (9 of 347; S5t 6 of 514). Accuracy with fallback: S1 0.917,
+S2 0.980, S3 0.989. AUROC of s*: S1 vs S3 0.986, S2 vs S3 0.995, S1t vs S3t 0.981, S4 0.886. Variants (never chosen): last
+position only S4 0.721, S1 acc 0.822; product form S4 0.581, S1 acc 0.674. Generic by category (CAE with fallback / host): noq 10/10 vs 5/10,
+imperative 0/7 vs 0/7 (ASK reads 0, 2 abstain), creative 0/3 vs 0/3, meta 6/6 vs 5/6, correction 4/4 vs 3/4, pushback 4/4,
+tell_looks_q 5/7 vs 2/7, telling 2/2. The 7 imperatives and 3 creative requests (10 items) account for 10 of the 12 misses; the
+discriminator itself is strong (AUROC 0.98-0.99), but the fixed bars are not met at the 1.5B birth read.
+Known deviations: S5 holds 347 turns (dev + pilots, other user turns not in S1/S2/S3), not about 1.8k; S5t 514 report-only.
+Read for the next round: 30 S1 and 34 S2 reads fall in 0.8-0.9, so a lower ASK bar would pass K1/K3, but the bars were fixed
+before the read and are not moved after it (that would be a new design). Imperatives and creative requests need C (memory
+dependence) as designed. The switch stays committed, default OFF, byte-identical, no EXPLORE run.
