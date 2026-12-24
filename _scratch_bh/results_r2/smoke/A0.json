@@ -1,0 +1,91 @@
+{
+ "arm": "A0",
+ "seed": 42,
+ "kw": {
+  "hippo": "off",
+  "size": "tiny",
+  "L": 6,
+  "H": 2,
+  "d": 32
+ },
+ "checkpoints": [
+  {
+   "tokens": 299008,
+   "window": 73,
+   "heldout_live": 8.663666639386896,
+   "heldout_empty": 8.663666639386896,
+   "control_live": 8.663837870833653,
+   "steps": 73,
+   "lr_now": 0.00074,
+   "eval_secs": 37.108025789260864,
+   "secs": 60.39057755470276
+  }
+ ],
+ "preq": [
+  {
+   "tokens": 299008,
+   "nll": 9.305516452005465,
+   "wnll": 9.945104938663848,
+   "n_weighted_steps": 73
+  }
+ ],
+ "nan": false,
+ "params": 608384,
+ "info": {
+  "size": "tiny",
+  "lr": 0.001,
+  "wd": 0.1,
+  "warmup": 100,
+  "clip": 1.0,
+  "sched": "const",
+  "prefix": 64,
+  "L": 6,
+  "H": 2,
+  "d": 32,
+  "n_params": 608384,
+  "context": 128
+ },
+ "meta": {
+  "data_sha": "a33422c859534eb5",
+  "stream_sha": "9e425c316dafb81a",
+  "start_window": 0,
+  "args": {
+   "cmd": "train",
+   "arm": "A0",
+   "seed": 42,
+   "data": "/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_gy/data.npz",
+   "out": "_scratch_bh/results_r2/smoke/A0.json",
+   "max_tokens": 300000,
+   "device": "cpu",
+   "tf32": 0,
+   "kw": "{\"size\":\"tiny\",\"L\":6,\"H\":2,\"d\":32}",
+   "r": 0.1,
+   "battery_at": "0.3",
+   "battery_last": 0,
+   "capacity": 0,
+   "sleep_life": 0,
+   "drift": 0,
+   "drift_windows": 244,
+   "start_window": 0,
+   "init": null,
+   "save_at": 0,
+   "save_at_window": 3515,
+   "save_path": null,
+   "ans_w": 8.0,
+   "ans_w_until": 1953,
+   "ans_w_ramp": 2686,
+   "ans_w_gapmax": 1,
+   "save_end": 1,
+   "save_path_end": "_scratch_bh/results_r2/smoke/A0.pt",
+   "state": null,
+   "size": null
+  },
+  "host": "dant123-wk"
+ },
+ "secs": 60.390986919403076,
+ "eval_secs": 37.108025789260864,
+ "train_secs": 23.282961130142212,
+ "windows": 73,
+ "tokens_streamed": 299008,
+ "secs_per_Mtok": 77.86735181046063
+}

@@ -1,0 +1,90 @@
+{
+ "arm": "A1-shuf",
+ "seed": 42,
+ "state": "_scratch_bh/states/r2_A1_s42_end.pt",
+ "meta": {
+  "data_sha": "a33422c859534eb5",
+  "host": "dant123-wk"
+ },
+ "checkpoints": [
+  {
+   "tokens": 15998976,
+   "window": 3906,
+   "heldout_live_shuf": {
+    "heldout_live": 5.289947450026996,
+    "heldout_empty": 5.156719138232922
+   },
+   "heldout_live_unshuf": {
+    "heldout_live": 5.040035836718478,
+    "heldout_empty": 5.156719138232922
+   },
+   "battery": {
+    "main": {
+     "n_items": 1728,
+     "recall_acc_0": 0.59375,
+     "recall_n_0": 128,
+     "recall_nll_0": 1.7942388001829386,
+     "recall_top1_0": 0.59375,
+     "recall_acc_2": 0.0,
+     "recall_n_2": 128,
+     "recall_nll_2": 3.3902946803718805,
+     "recall_top1_2": 0.0,
+     "recall_acc_16": 0.0,
+     "recall_n_16": 128,
+     "recall_nll_16": 3.411931285634637,
+     "recall_top1_16": 0.0,
+     "recall_acc_128": 0.015625,
+     "recall_n_128": 128,
+     "recall_nll_128": 3.3582462407648563,
+     "recall_top1_128": 0.015625,
+     "recall_acc_384": 0.0,
+     "recall_n_384": 128,
+     "recall_nll_384": 3.4133086185902357,
+     "recall_top1_384": 0.0,
+     "reword_acc_16": 0.0078125,
+     "twin_both_16": 0.0,
+     "twin_single_16": 0.0,
+     "sibling_confusion_16": 0.1171875,
+     "new_rate_16": 0.0,
+     "stale_rate_16": 0.0,
+     "new_rate_cued_16": 0.0,
+     "stale_rate_cued_16": 0.0,
+     "new_rate_uncued_16": 0.0,
+     "stale_rate_uncued_16": 0.0,
+     "relnot_unknown_16": 0.953125,
+     "reword_acc_128": 0.0,
+     "twin_both_128": 0.0,
+     "twin_single_128": 0.0,
+     "sibling_confusion_128": 0.09375,
+     "new_rate_128": 0.0,
+     "stale_rate_128": 0.0,
+     "new_rate_cued_128": 0.0,
+     "stale_rate_cued_128": 0.0,
+     "new_rate_uncued_128": 0.0,
+     "stale_rate_uncued_128": 0.0,
+     "relnot_unknown_128": 0.953125,
+     "unknown_rate_never": 0.953125,
+     "unknown_rate_relnot": 0.953125,
+     "false_unknown": 0.9453125,
+     "abstain_bal": 0.50390625,
+     "abstain_auroc": 0.4802703857421875,
+     "null_auroc": 0.4712066650390625,
+     "newpiece_acc": 0.0,
+     "null_mass_told": 0.9659992684610188,
+     "null_mass_never": 0.9651364351157099,
+     "hit_at_m": 0.03125,
+     "hit_at_m_2": 0.0546875,
+     "hit_at_m_16": 0.046875,
+     "hit_at_m_128": 0.0234375,
+     "err_to_unknown": 0.9217081850533808,
+     "composite_C": 0.00390625,
+     "sibling_confusion": 0.10546875,
+     "new_rate": 0.0
+    }
+   },
+   "heldout_live": 5.289947450026996,
+   "heldout_empty": 5.156719138232922
+  }
+ ],
+ "secs": 31.163896083831787
+}
