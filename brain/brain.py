@@ -576,7 +576,7 @@ class Brain:
                  recall_choice=DEFAULT, recall_led_gain=DEFAULT, recall_sup_gain: float | None = None,
                  recall_assembly_tie: bool = False, sleep_assembly_replay: int | None = None,
                  sleep_rule: str | None = None, sleep_rule_kw: dict | None = None, corefer_supersede=None,
-                 reply_mismatch=None, habit_mismatch=None):
+                 reply_mismatch=None, habit_mismatch=None, comparator_write: bool = False):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -926,6 +926,14 @@ class Brain:
         (tokens where the blend changed the argmax, all speak calls), reply_flips / reply_steps / first_flips (the spoken
         reply's), delta_norm[, draft_withheld]} on every heard turn, also appended to inner_recollection_log. EXPLORE only:
         --brain-kw '{"inner_recollection": {"mode": "blend", "lam": 1.0, "gain": 0.5, "gate": "bstar"}}'.
+        comparator_write: (switch, default OFF = False: hear() calls Hippocampus.store exactly as before, no extra read, no
+        RNG draw) r2_hip1, the CA1 comparator write (declared scaffold, SCAFFOLDS.md). On a lived telling the brain's own HWQ
+        cell (HwqChooser.choose, the telling as the cue, over stored episodes that are not permanent, silent or source
+        "self") reactivates its best neighbour j if the robust z >= Z0 (rule D's fire test, no new constant); the telling
+        and the reply are then encoded over base + GAIN * delta_j (Hippocampus.store encode_over), so only what the
+        neighbour does not already predict is written. Key, routing and HWQ reads unchanged. Needs recall_choice
+        (resolved). Engagement: info["comparator"] = {idx, z, old_text, norm_ratio} (None idx = no reactivation),
+        comparator_log. Runtime only (not saved in meta.json). EXPLORE: --brain-kw '{"comparator_write": true}'.
         recall_choice: (switch; default = THE DEFAULT STACK below since 12-18; None = OFF: hear(), Hippocampus.recall and
         the saved home are byte-identical to
         before; no recall_stats.pt is read or written) the hippocampal episode choice of rbench's bench winner S1_HWQ +
@@ -1095,6 +1103,10 @@ class Brain:
         self.supersede_log = []   # one record per lived telling store while supersede is on
         self.corefer_supersede = self._corefer_arg = _check_corefer(corefer_supersede)
         self.corefer_log = []     # one record per lived telling store while corefer_supersede is on
+        self.comparator_write = bool(comparator_write)
+        self.comparator_log = []   # one record per lived telling store while comparator_write is on
+        if self.comparator_write and recall_choice not in ("hwq", "hwq_led"):
+            raise ValueError(f"comparator_write needs recall_choice 'hwq' or 'hwq_led' (resolved: {recall_choice!r})")
         self.reply_mismatch = _check_reply_mismatch(reply_mismatch)
         self.reply_mismatch_log = []   # one record per checked question turn while reply_mismatch is on
         from brain import habit_mouth as _hm
@@ -1508,6 +1520,21 @@ class Brain:
                                    permanent=True, completion_of=q if self.self_completion else None,
                                    **({"key_text": q} if self.self_key == "question" else {}))
 
+    def _comparator_reactivate(self, text: str):
+        """r2_hip1: the HWQ cell with the telling as the cue over the stored lived episodes. -> (store kwargs, record)."""
+        from brain import recall_choice as _rcm
+        eps = self.hippocampus.episodes
+        ex = {i for i, e in enumerate(eps) if e.permanent or e.silent or e.source == "self"}
+        rec = {"idx": None, "z": None, "old_text": None, "norm_ratio": None}
+        if len(ex) < len(eps):
+            _, info = self._rc.choose(self.hippocampus, self.base, text, exclude=ex)
+            j, z = info.get("argmax"), info.get("z")
+            rec["z"] = None if z is None else float(z)
+            if j is not None and z is not None and float(z) >= _rcm.Z0:
+                rec.update(idx=int(j), old_text=eps[j].text[:160])
+                return {"encode_over": (eps[j].delta, self.hippocampus.GAIN)}, rec
+        return {}, rec
+
     # ---- one turn ----
     def hear(self, text: str):
         """Process one user turn; returns (reply, info). Memory returns as cortical state, never as text."""
@@ -1549,13 +1576,20 @@ class Brain:
             self._recent_replies.append(reply)
         if self.hippocampus.enabled and _is_telling(text):
             lived = self.episode_format in ("lived", "lived_key") and reply.strip()
+            eo_kw = {}
+            if self.comparator_write:   # r2_hip1: reactivate the best neighbour, encode over it
+                eo_kw, crec = self._comparator_reactivate(text)
+                info["comparator"] = crec
+                self.comparator_log.append(crec)
             self.hippocampus.store(self.cortex, self.base, f"{text}\n\nAssistant: {reply.strip()}" if lived else text,
                                    speaker="User", key_text=text if lived and self.episode_format == "lived_key" else None,
-                                   contrast=self.speaker_contrast,
+                                   contrast=self.speaker_contrast, **eo_kw,
                                    **({} if self.supersede is None else {"supersede": self.supersede}),
                                    **({} if self.corefer_supersede is None else
                                       {"corefer": tuple(self.corefer_supersede[k] for k in ("z0", "q", "boost", "demote"))}))
             info["stored"] = True
+            if self.comparator_write:
+                info["comparator"]["norm_ratio"] = (self.hippocampus.last_encode_over or {}).get("norm_ratio")
             if self.corefer_supersede is not None:   # r1_math2 engagement record (switch on only)
                 info["corefer"] = self.hippocampus.last_corefer
                 self.corefer_log.append(self.hippocampus.last_corefer)

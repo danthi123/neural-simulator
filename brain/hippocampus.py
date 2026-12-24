@@ -64,12 +64,13 @@ class Hippocampus:
         self.last_fetch = None         # gated / frozen recall only: the last competition's record (dict), else None
         self.last_gate = None          # surprise-gated store only: the last write's gate record (dict), else None
         self.last_supersede = None     # supersede store only: the last write's supersession record (dict), else None
+        self.last_encode_over = None   # comparator write only: the last write's record (dict), else None
         self.last_corefer = None       # corefer store only: the last write's co-reference record (dict), else None
 
     def store(self, cortex, base, text: str, speaker: str = "User", salience: float = 1.0, permanent: bool = False,
               key_text: str | None = None, contrast: float = 0.0, contrast_speaker: str = "Assistant",
               completion_of: str | None = None, surprise_gate: tuple | None = None, supersede: tuple | None = None,
-              corefer: tuple | None = None):
+              corefer: tuple | None = None, encode_over: tuple | None = None):
         """key_text (default None = text): what the pattern-completion key is read from. The reinstated content (delta)
         is always read from text; a lived episode is indexed by what was heard and holds the whole exchange.
         contrast (default 0 = off): the stored content becomes d + contrast * (d - d_self), d_self = the change from
@@ -90,6 +91,11 @@ class Hippocampus:
         >= sim_bar is superseded: silent=True (the night's replay skips it) and strength *= demote (recall favours the
         new telling). The new episode records them in ep.supersedes ([{"idx", "cos", "text"}]); the write's record is
         in last_supersede. A permanent new episode supersedes nothing.
+        encode_over (default None = off, the code below verbatim): (delta_j, gain), the CA1 comparator write (r2_hip1,
+        declared scaffold, SCAFFOLDS.md). The text is read from base + gain * delta_j (the reactivated neighbour
+        reinstated, Cortex.add_delta, the recall reinstatement) and the stored change is matrix_delta against THAT base,
+        rescaled to the norm of the plain change: the cortex's own delta rule leaves unwritten what the neighbour already
+        lets it predict. Key and ep.route_delta come from the plain change (routing unchanged). last_encode_over = record.
         corefer (default None = off, the code below verbatim): (z0, q, boost, demote), co-reference supersession at write
         (r1_math2, declared scaffold, SCAFFOLDS.md; corefer_links below). The telling (the text before any
         "\n\nAssistant: " reply) is read token by token from base; a token that is a content token of the telling and
@@ -106,6 +112,16 @@ class Hippocampus:
         else:
             key = cortex.key_of(delta).cpu()
         plain = None
+        plain_eo = None
+        if encode_over is not None:
+            plain_eo = [d.half().cpu() if d is not None else None for d in delta]   # routing reads the plain change
+            base_j = cortex.add_delta(base, encode_over[0], encode_over[1])
+            _, st_j = cortex.read(f"{speaker}: {text}\n\n", base_j)
+            dj = cortex.matrix_delta(st_j, base_j)
+            n_pl = torch.sqrt(sum((d.float() ** 2).sum() for d in delta if d is not None))
+            n_j = torch.sqrt(sum((d.float() ** 2).sum() for d in dj if d is not None)).clamp_min(1e-8)
+            delta = [None if d is None else d.float() * (n_pl / n_j) for d in dj]
+            self.last_encode_over = {"norm_ratio": float(n_j / n_pl.clamp_min(1e-8))}
         if completion_of is not None:
             plain = [d.half().cpu() if d is not None else None for d in delta]   # kept for keys read from deltas
             _, qst = cortex.read(f"{speaker}: {completion_of}\n\n", base)
@@ -123,7 +139,9 @@ class Hippocampus:
         # (adopt-1.5b plan step 5). Reinstatement moves the delta to the state's device (Cortex.add_delta).
         ep = Episode(text=f"{speaker}: {text}", delta=[d.half().cpu() if d is not None else None for d in delta],
                      key=key, strength=salience, permanent=permanent)
-        if plain is not None:
+        if plain_eo is not None:
+            ep.route_delta = plain_eo
+        elif plain is not None:
             ep.route_delta = plain   # routing (S_all) reads the plain change; reinstatement uses the contrasted one
         if supersede is not None:
             self._supersede(ep, supersede)
