@@ -8,6 +8,8 @@ ABSTAIN (the caller falls back to the host rule). The constants are fixed, never
 the read at the position BEFORE it is made without seeing it.
 """
 import copy
+import json
+import os
 
 import torch
 
@@ -15,6 +17,7 @@ CLOSE = 0.5
 ASK_BAR = 0.65
 TELL_BAR = 0.35
 MARKS = ("?", ".", "!", "\n")
+REPLY_FRAME = "\n\nAssistant:"
 THETA2 = 0.2315   # cae2: the ONE threshold, calibrated on DEV only (_scratch_sa/calib_cae2.py, brain/research/2026-12-24-cae2.md)
 
 
@@ -23,6 +26,29 @@ def decide2(text: str, s: float) -> str:
     if text.strip().endswith("?"):
         return "ask"
     return "ask" if s >= THETA2 else "tell"
+
+
+_ACK = None
+
+
+def ack():
+    """cae3: the derived acknowledgement token set + threshold (brain/act_ack.json, written by _scratch_sa/calib_cae3.py from DEV)."""
+    global _ACK
+    if _ACK is None:
+        _ACK = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "act_ack.json")))
+    return _ACK
+
+
+def reply_surprise(p: torch.Tensor, ack_ids) -> float:
+    """cae3 second read r3 = 1 - the reply-start mass the frozen cortex puts on its own acknowledgement tokens."""
+    return float(1.0 - p[list(ack_ids)].sum())
+
+
+def decide3(text: str, s: float, r3, theta3) -> str:
+    """cae3: typed '?' -> ASK; s* >= THETA2 -> ASK; else (cae2 reads TELL) r3 >= theta3 -> ASK, else TELL. theta3 None = never."""
+    if decide2(text, s) == "ask":
+        return "ask"
+    return "ask" if (theta3 is not None and r3 is not None and r3 >= theta3) else "tell"
 
 
 def decide(s: float) -> str:
@@ -75,6 +101,13 @@ class ActReader:
         _, P = self.probs(text)
         return read_from_probs(P)
 
+    def reply_probs(self, text: str):
+        """cae3: the cortex's next-token distribution (vocab,) after 'User: <text>\n\nAssistant:' from the birth base."""
+        ids = self.cx.pipe.encode("User: " + text + REPLY_FRAME)
+        with torch.no_grad():
+            lg, _ = self.cx.model.forward(ids, copy.deepcopy(self.base))
+        return torch.softmax(lg.float().reshape(-1), -1).cpu()
+
     def read2(self, text: str) -> dict:
         """cae2 per-turn record. A typed trailing '?' needs no read (decision 'ask', typed True)."""
         if text.strip().endswith("?"):
@@ -83,6 +116,20 @@ class ActReader:
         r["decision"] = decide2(text, r["s"])
         r["typed"] = False
         return r
+
+
+def _read3(self, text: str) -> dict:
+    """cae3 per-turn record: the cae2 read, plus (only when cae2 reads TELL) the reply-expectation read r3."""
+    r = self.read2(text)
+    r["r3"] = None
+    if r["decision"] == "tell":
+        a = ack()
+        r["r3"] = round(reply_surprise(self.reply_probs(text), a["ack_ids"]), 4)
+        r["decision"] = decide3(text, r["s"], r["r3"], a["theta3"])
+    return r
+
+
+ActReader.read3 = _read3
 
 
 def read_from_probs(P: torch.Tensor) -> dict:

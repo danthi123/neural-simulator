@@ -235,3 +235,42 @@ def test_cae2_follows_threshold_and_typed_mark(tmp_path, monkeypatch):
         assert len(b.act_log) == 3 and _R2.calls == 3
     finally:
         b.release()
+
+
+def test_decide3_second_read_only_on_cae2_tell():
+    t3 = 0.79
+    assert AR.decide3("what is it?", 0.0, 0.0, t3) == "ask"            # typed '?'
+    assert AR.decide3("whats my cat", AR.THETA2, None, t3) == "ask"    # stage 1 (cae2) ASK needs no second read
+    assert AR.decide3("write me a poem", 0.03, t3, t3) == "ask"        # cae2 TELL, r3 at the threshold -> ASK
+    assert AR.decide3("write me a poem", 0.03, t3 - 1e-4, t3) == "tell"
+    assert AR.decide3("I live in Norwich.", 0.03, 0.99, None) == "tell"   # theta3 None = second read never asks
+
+
+def test_ack_set_is_declared_and_capped():
+    a = AR.ack()
+    assert len(a["ack_ids"]) <= 32 and a["variant"].startswith("ack") and len(a["ack_ids"]) == int(a["variant"][3:])
+    p = torch.zeros(65536); p[a["ack_ids"][0]] = 0.6
+    assert AR.reply_surprise(p, a["ack_ids"]) == pytest.approx(0.4, abs=1e-6)
+
+
+def test_cae3_follows_second_read_and_off_for_other_modes(tmp_path, monkeypatch):
+    _fake_night(monkeypatch)
+    _ticks()
+    b = Brain(str(tmp_path / "c3"), cortex=SampleStub(), **KW, act_read="cae3", recall_choice="hwq_led",
+              recall_led_gain=0.5, inner_recollection=BLEND_ALWAYS)
+
+    class _R3:
+        def read3(self, text):
+            if text.endswith("?"):
+                return {"s": None, "pos": -1, "decision": "ask", "typed": True, "r3": None}
+            s, r3 = {"whats my cat called": (0.9, None), "write me a poem": (0.03, 0.95)}.get(text, (0.03, 0.1))
+            return {"s": s, "pos": 0, "decision": AR.decide3(text, s, r3, 0.79), "typed": False, "r3": r3}
+    b._act_reader = _R3()
+    try:
+        _, i = b.hear("My cat is called Pixel.")
+        assert i["stored"] is True and i["act"]["decision"] == "tell"
+        n = len(b.hippocampus.episodes)
+        _, i = b.hear("write me a poem")
+        assert i["act"]["decision"] == "ask" and i["stored"] is False and len(b.hippocampus.episodes) == n
+    finally:
+        b.release()
