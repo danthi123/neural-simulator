@@ -133,3 +133,28 @@ lesion work (PMC4812128, PMC3203372); Fountas et al. 2024 EM-LLM arXiv:2407.0945
 Wu et al. 2024 LongMemEval arXiv:2410.10813; Zep arXiv:2501.13956; Geva et al. 2023 arXiv:2304.14767; Hernandez et al. 2023 arXiv:2308.09124;
 "Relation Also Knows" AAAI 2025; SwitchIR arXiv:2611.15417; relation-guided pre-training arXiv:2109.10346; Tarder-Stoll & Jayakumar 2020
 (retrieval mode, prefrontal control of CA3 completion).
+
+## 6. The read: definitions and bars (written and committed BEFORE the GPU job is queued, 12-24)
+
+Job: `_scratch_ad/extract.py` (GPU, read-only, disk copy of the day-40 trunk, 1.5B fp16, memcap 16) dumps layer-8 adapters-off birth-base
+rows to `_scratch_ad/rows.pt`; `_scratch_ad/score.py` (CPU) does all scoring. No `brain/` change.
+Rows: (i) 205 episodes alone (as `choose`: `"{e.text}\n\n"`); (ii) the 202 lived episodes (unique match to a user turn of the life file; the 3
+permanent episodes stay alone) read after their PRECEDING 2 same-session user turns (`"User: <turn>\n\n"` each, ids concatenated like
+`lived_ids`), episode's own rows kept = primary `ctx2`; secondary `ctx1` (1 preceding turn, report only); a first turn of a session has no context;
+(iii) the 50 questions with '?', read ALONE (a checkpoint probe arrives cold, so the cue's carried context is empty: the conjunction acts on the
+episode side only; stated deviation from "same state carries the cue"); plus ONE identity cue "What's your name?" (no such question is among the 50);
+(iv) the 50 H0 drafts (probe_collapse H0 'brain', qmark False, hippocampus off) read as `"User: <draft>\n\n"`; (v) every lived '?' cue text in the trunk's
+RecallStats (for rank 4). Statistics (mu_H, leave-one-out cue history mQ) are the trunk's own `recall_stats.pt`.
+Arithmetic (= `recall_choice.decide`): centre on mu_H, subtract the all-episode row mean mE, L2 row-normalise; cue Qraw = (rows - mu) - mQ;
+s_i = sum_t pi_t max_u cos (pi = salience of ||Qraw||); rule D (z0 2.0, kap 1.0) unchanged for every variant.
+Variants: baseline (i)+(iii); r1 = (ii) with cue (iii); r2 = soft-min `-tau log sum exp(-B/tau)` over the top-3 salient cue rows (m=3, tau=0.05), episodes (i);
+r3 = cue rows plus draft rows (centred on mu_H, minus mQ, salience joint over all rows), episodes (i); rows with no draft use the cue alone;
+r4 = baseline s minus the episode's mean baseline s against every lived '?' cue whose text differs from the question (leave-one-out).
+Metrics on the 39 R rows (kind R-*): AB@1 = answer-bearing gold on the POOLED ARGMAX (the bar metric; rule-D pick also reported), AB@10, told-gold@1,
+identity = the rule-D pick for "What's your name?" is a permanent episode (argmax also reported), never/open rows (11): rule-D fires and z,
+report-only splits (14 lexically unlinked R rows; hub counts; baseline-entity-only rows; r3 by draft right/wrong).
+Gold: AB = the told gold episode or an episode text containing an expect key and no stale key (`rescore_answer_bearing.py`).
+VALID only if the baseline reproduces R2 on 50/50 (rule-D winner and argmax vs `r2_retrieval.json` D40); it should also give argmax AB@1 19, AB@10 31,
+rule-D AB@1 16 (else a scorer difference is reported next to the table).
+Bars (as section 4, unchanged): USEFUL iff AB@1(argmax) >= 24 AND AB@10 >= 31 AND identity kept; NULL iff AB@1 <= 21 or identity lost; else partial.
+One seed, one life, 39 rows: a USEFUL is replicated on the d1b trunk before any switch; a NULL is a verdict on the method class as read here.
