@@ -576,7 +576,7 @@ class Brain:
                  recall_choice=DEFAULT, recall_led_gain=DEFAULT, recall_sup_gain: float | None = None,
                  recall_assembly_tie: bool = False, sleep_assembly_replay: int | None = None,
                  sleep_rule: str | None = None, sleep_rule_kw: dict | None = None, corefer_supersede=None,
-                 reply_mismatch=None, habit_mismatch=None, comparator_write: bool = False):
+                 reply_mismatch=None, habit_mismatch=None, comparator_write: bool = False, recall_seq_k: int | None = None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -934,6 +934,13 @@ class Brain:
         neighbour does not already predict is written. Key, routing and HWQ reads unchanged. Needs recall_choice
         (resolved). Engagement: info["comparator"] = {idx, z, old_text, norm_ratio} (None idx = no reactivation),
         comparator_log. Runtime only (not saved in meta.json). EXPLORE: --brain-kw '{"comparator_write": true}'.
+        recall_seq_k: (switch, default None = OFF: the recalled episode is reinstated alone, no ranking is kept, no 'seq'
+        info key, byte-identical) r2_math1, SEQ-k (declared scaffold, SCAFFOLDS.md). When the recalled episode (chosen, or
+        the shipped fallback after an abstain) is LIVED, the k-1 best-scoring OTHER lived candidates of the same HWQ decide()
+        call join it; the set is reinstated in stored order (newest last), and between members the frozen birth cortex
+        reads the turn separator "\\n\\n" (brain/seq_reinstate.py). k=1 is exactly today's reinstatement. Needs
+        recall_choice 'hwq_led'. Engagement: info["seq"] = {members, z, why, seps}, seq_log. Runtime only. EXPLORE:
+        --brain-kw '{"recall_seq_k": 3}'.
         recall_choice: (switch; default = THE DEFAULT STACK below since 12-18; None = OFF: hear(), Hippocampus.recall and
         the saved home are byte-identical to
         before; no recall_stats.pt is read or written) the hippocampal episode choice of rbench's bench winner S1_HWQ +
@@ -1107,6 +1114,13 @@ class Brain:
         self.comparator_log = []   # one record per lived telling store while comparator_write is on
         if self.comparator_write and recall_choice not in ("hwq", "hwq_led"):
             raise ValueError(f"comparator_write needs recall_choice 'hwq' or 'hwq_led' (resolved: {recall_choice!r})")
+        if recall_seq_k is not None and (isinstance(recall_seq_k, bool) or not isinstance(recall_seq_k, int)
+                                         or recall_seq_k < 1):
+            raise ValueError(f"recall_seq_k must be None or an int >= 1, not {recall_seq_k!r}")
+        if recall_seq_k is not None and recall_choice != "hwq_led":
+            raise ValueError(f"recall_seq_k needs recall_choice='hwq_led' (resolved: {recall_choice!r})")
+        self.recall_seq_k = recall_seq_k
+        self.seq_log = []   # one record per SEQ-composed question turn while recall_seq_k is on
         self.reply_mismatch = _check_reply_mismatch(reply_mismatch)
         self.reply_mismatch_log = []   # one record per checked question turn while reply_mismatch is on
         from brain import habit_mouth as _hm
@@ -1402,6 +1416,7 @@ class Brain:
                 from brain import recall_choice as _rcm
                 self._rc = _rcm.HwqChooser(self.recall_choice, self._rc_plastic, self.raw_cortex.pipe.encode, self._asst,
                                            _rcm.RecallStats.load(home, _rcm.LAYER), _rcm.LAYER)
+                self._rc.seq_k = recall_seq_k
                 if self.assembly_tie is not None and self.assembly_tie["on"]:   # Brain(recall_assembly_tie)
                     from brain import assembly_tie as _at
                     self._rc.tie = _at.AssemblyTie("asm", use_night=True, keep=1)
@@ -1656,6 +1671,15 @@ class Brain:
         if ep is not None:
             active = self.hippocampus.reinstate(self.cortex, self.state, ep)
             info["recalled"] = ep.text
+            if self.recall_seq_k is not None and led is not None and led.last is not None and led.last is not led_pre \
+                    and not ep.permanent and led.last.get("seq_ranked") is not None:
+                from brain import seq_reinstate as _sq   # r2_math1: the recalled lived episode with its HWQ competitors
+                eps_ = self.hippocampus.episodes
+                mem = _sq.members(eps_, ep, led.last["seq_ranked"], self.recall_seq_k)
+                active = _sq.compose(self.raw_cortex, self.hippocampus, self.state, [eps_[i] for i in mem])
+                info["seq"] = led.last["seq"] = {"members": mem, "k": self.recall_seq_k, "z": led.last.get("z"),
+                                                 "why": led.last.get("why"), "seps": len(mem) - 1}
+                self.seq_log.append(info["seq"])
         elif self.inquiry is not None and _is_telling(text) and self.inquiry_episode() is not None and \
                 self._novelty(text) > self.inquiry:
             # a word in what was heard is new to the cortex: its own surprise brings back the lived episode in which it

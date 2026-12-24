@@ -327,7 +327,7 @@ class RecallStats:
 
 # ================================================================ the choice
 def decide(stats: RecallStats, ep_rows: list, created: list, cand: list, Xq: torch.Tensor, text: str,
-           z0: float = Z0, kap: float = KAP) -> tuple:
+           z0: float = Z0, kap: float = KAP, want_rank: bool = False) -> tuple:
     """The S1_HWQ choice for one cue from the online statistics. ep_rows: (T_i, C) rows of EVERY stored episode (the
     frame mean mE is over all of them, as rbench); created: every episode's created time; cand: candidate indices.
     -> (episode index or None, info)."""
@@ -352,6 +352,9 @@ def decide(stats: RecallStats, ep_rows: list, created: list, cand: list, Xq: tor
     near_idx = [cand[k] for k in range(len(s)) if float(s[k]) >= ranked[0] - kap * mad]   # rule D's near-tie set G
     info.update(z=(ranked[0] - med) / (1.4826 * mad + 1e-6), near=len(near_idx),
                 score=ranked[0], second=ranked[1] if len(ranked) > 1 else None, argmax=cand[b], near_idx=near_idx)
+    if want_rank:   # Brain(recall_seq_k): the candidates by pooled score, best first (stable; only with the switch on)
+        order = sorted(range(len(s)), key=lambda k: (-float(s[k]), k))
+        info["ranked"] = [cand[k] for k in order]
     if pos is None:
         return None, {**info, "why": "abstain"}
     return cand[pos], {**info, "why": None, "score": float(s[pos])}
@@ -407,6 +410,7 @@ class HwqChooser:
         # and recall() are exactly the code without it, and no record gains 'asm')
         self.tie = None
         self._asm_last = None
+        self.seq_k = None            # Brain(recall_seq_k): when set, decide() also ranks the candidates (record 'seq_ranked')
         self.cost = {"observe_n": 0, "observe_s": 0.0, "read_n": 0, "read_s": 0.0, "choose_n": 0, "choose_s": 0.0}
 
     def _read(self, base, text: str) -> torch.Tensor:
@@ -484,7 +488,8 @@ class HwqChooser:
             Xq = self._read(base, cue)
         finally:
             self._live = None
-        j, info = decide(self.stats, ep_rows, [float(e.created) for e in eps], cand, Xq, cue_text, self.z0, self.kap)
+        j, info = decide(self.stats, ep_rows, [float(e.created) for e in eps], cand, Xq, cue_text, self.z0, self.kap,
+                         **({} if self.seq_k is None else {"want_rank": True}))
         if self.tie is not None:   # Brain(recall_assembly_tie): a rule-D abstention on a linked lived pair -> its newest
             rec = self._asm_last = self.tie.consider(self, hippo, base, cue_text, speaker, exclude, j, info)
             if rec["fired"]:
@@ -519,6 +524,8 @@ class HwqChooser:
         if self.mode == "hwq_led":   # the request; Brain._speak_turn overwrites it with the reply's actual setting
             self.last.update(supersession(hippo.episodes, j, info.get("near_idx") or ()))
             self.last["adapters_on"] = took != "lived"
+        if self.seq_k is not None:   # r2_math1: the pooled-score ranking of this cue's candidates (key only with the switch on)
+            self.last["seq_ranked"] = info.get("ranked")
         if self.stats_missing:
             self.last["stats_missing"] = True
         if (self.bootstrapped and self.bootstrapped["episodes"]) or self.stats.bootstrapped:
