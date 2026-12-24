@@ -236,27 +236,56 @@ def build_stream(args, D, voc):
     info = {}
     if args.name == "P4":
         r_inf = args.r_infant
-        old = (ep.R_INFANT, ep.INF_END, ep.RAMP_END, ep.draw_gap)
+        old = (ep.R_INFANT, ep.INF_END, ep.RAMP_END, ep.draw_gap, ep.P_TWIN, ep.P_CORR, ep.P_RELNOT, ep.R_NEVER, ep.Placer.place)
         ep.R_INFANT, ep.INF_END, ep.RAMP_END = r_inf, args.inf_end, n_win
         orig = old[3]
-        p_ans = args.p_answerable
+        p_ans, p_gap0 = args.p_answerable, args.p_gap0
+        if args.clean:
+            ep.P_TWIN = ep.P_CORR = ep.P_RELNOT = ep.R_NEVER = 0.0
 
         def dg(rng, w):
             if w <= ep.INF_END:
-                return int(rng.integers(0, 2)) if rng.random() < p_ans else int(rng.integers(2, 9))
+                if rng.random() < p_ans:
+                    return 0 if (p_gap0 is not None and rng.random() < p_gap0) else int(rng.integers(0, 2))
+                return int(rng.integers(2, 9))
             return orig(rng, w)
         ep.draw_gap = dg
+        if args.near:
+            orig_place = old[8]
+
+            def place(self, rng, row, w, ln, min_col=0, pre=0):
+                if min_col <= 0:
+                    return orig_place(self, rng, row, w, ln, min_col=min_col, pre=pre)
+                a = max(0, w * T - pre)
+                seg = self.free[row, a:(w + 1) * T]
+                cs = np.concatenate([[0], np.cumsum(~seg)])
+                cands = np.arange(min_col, T - ln + 1)
+                if len(cands) == 0:
+                    return -1
+                lo = w * T + cands - pre - a
+                ok = ((cs[lo + ln + pre] - cs[lo]) == 0) & (lo >= 0)
+                cands = cands[ok][:6]                      # the 6 nearest free slots after the tell
+                if len(cands) == 0:
+                    return -1
+                s_ = int(cands[rng.integers(len(cands))])
+                self.free[row, w * T + s_ - pre:w * T + s_ + ln] = False
+                return s_
+            ep.Placer.place = place
         try:
-            S, evt = ep.gen_stream(base, voc, 42, n_win)
+            S, evt = ep.gen_stream(base, voc, args.seed, n_win)
         finally:
-            ep.R_INFANT, ep.INF_END, ep.RAMP_END, ep.draw_gap = old
+            (ep.R_INFANT, ep.INF_END, ep.RAMP_END, ep.draw_gap, ep.P_TWIN, ep.P_CORR, ep.P_RELNOT, ep.R_NEVER, ep.Placer.place) = old
         gap = evt["gap"]; kind = evt["kind"]
         q = kind == ep.KIND["query"]
-        info = {"n_events": int(len(kind)), "frac_queries_answerable_in_ctx": float(np.mean(gap[q] <= 1)),
+        a1 = q & (gap <= 1) & (evt["window"] < min(args.inf_end, n_win))
+        dist = (evt["window"][a1] * T + evt["col"][a1]) - (evt["tell_win"][a1] * T + evt["tell_col"][a1])
+        info = {"infancy_answerable_per_step": float(a1.sum() / max(1, min(args.inf_end, n_win))),
+                "infancy_tell_to_answer_dist_median": float(np.median(dist)), "infancy_dist_p90": float(np.percentile(dist, 90)),
+                "n_events": int(len(kind)), "frac_queries_answerable_in_ctx": float(np.mean(gap[q] <= 1)),
                 "n_query": int(q.sum()), "n_never": int((kind == ep.KIND["never"]).sum())}
         it = {"row": evt["row"][q], "w": evt["window"][q], "col": evt["col"][q], "rel": evt["rel"][q], "gold": evt["gold"][q]}
         return S, it, info
-    S, it, sp, share = gen_ctrl(base, voc, 42, n_win, args.name if args.name != "P3" else "P2", dens=args.dens)
+    S, it, sp, share = gen_ctrl(base, voc, args.seed, n_win, args.name if args.name != "P3" else "P2", dens=args.dens)
     info = {"episodic_share": share, "n_items": int(len(it["row"])), "n_windows": n_win}
     return S, it, info
 
@@ -273,8 +302,8 @@ def do_rung(args):
     kw = json.loads(args.kw) if args.kw else {}
     if args.size:
         kw["size"] = args.size
-    lrn = hctx.OffLearner(gy.V, kw, 42, dev)
-    ev = Evaluator(voc, D, 42)
+    lrn = hctx.OffLearner(gy.V, kw, args.seed, dev)
+    ev = Evaluator(voc, D, args.seed)
     S = torch.as_tensor(S_np, device=dev).long()
     wt = ans_weights(S_np.shape, items, args.ans_w, dev) if args.ans_w != 1.0 else None
     n_win = (S_np.shape[1] - 1) // T
@@ -298,7 +327,7 @@ def do_rung(args):
     out["secs"] = time.time() - t0
     if args.battery:
         old = bt.Q0
-        res, _ = bt.run_battery(lrn, voc, ev.fill, 42, cap_ks=())
+        res, _ = bt.run_battery(lrn, voc, ev.fill, args.seed, cap_ks=())
         out["battery"] = res["main"]
         log("battery recall_acc_0", res["main"]["recall_acc_0"], "nll0", res["main"]["recall_nll_0"],
             "heldout", lrn.eval_mat(D["heldout"], gy.SKIP))
@@ -545,7 +574,8 @@ def main():
     ap.add_argument("--eval-at", default="0.25,0.5,1,2,3,4,6,8,12")
     ap.add_argument("--battery", type=int, default=1)
     ap.add_argument("--r-infant", type=float, default=0.4); ap.add_argument("--inf-end", type=int, default=977)
-    ap.add_argument("--p-answerable", type=float, default=0.85)
+    ap.add_argument("--p-answerable", type=float, default=0.85); ap.add_argument("--p-gap0", type=float, default=None)
+    ap.add_argument("--clean", type=int, default=0); ap.add_argument("--near", type=int, default=0); ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--states", default="A0_s42_end.pt,B0fix1_A0_s42_end.pt")
     args = ap.parse_args()
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
