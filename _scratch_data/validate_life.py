@@ -600,11 +600,245 @@ def validate(life, schema, fix=False):
     return E, W, ST
 
 
+# ---------------------------------------------------------------- cross-life diversity (2026-12-23, Diversity step)
+# Usage:  python3 validate_life.py --cross lives/        (all lives in the dir except registry.json; read-only; exit 1 on any ERROR)
+XNAMES_OK = {"dan", "nova"}
+# calendar words, sentence starters and common capitalised words are not distinctive names
+GENERIC_NAME = set("general green red blue white black grey silver court cottage mrs mr ms miss room bungalow semi above flat road street close lane house hill avenue park garden farm bridge land city north south east west old new".split())
+CAP_OK = set("""sundays mondays tuesdays wednesdays thursdays fridays saturdays england road street i i'm i'll i've i'd monday tuesday wednesday thursday friday saturday sunday january february march april may june july
+august september october november december christmas easter ok okay yes no nova dan anyway so and but the a it its that this what
+how why when where who which did do does is are was were can could would should will have has had if oh ah hey hi hello thanks thank
+night morning right well also then now just not nope yeah sorry please good bad god mum dad nan nana gran granddad grandad""".split())
+# Pair whose calendar skeleton cannot be changed in place (the story chains days 19-21, the spec fixes checkpoint 14 and the
+# skipped-day bounds). Owner call: keep pilot2 as a second dev life for smoke tests only, never as an evidence life.
+SKELETON_EXEMPT = {frozenset(("L-dev-01", "L-dev-02")): "pilot2 demoted to smoke/dev, same skeleton as pilot1"}
+STOCK_GRAMS = set()  # filled by hand if a harmless stock 4-gram appears (kept empty on purpose)
+Q_CUE = re.compile(r"\bnever\b|did i ever|no idea|don't know|dont know|do you know|can't remember|cant remember|did i (say|tell|mention)|did i miss|have i (said|told|mentioned)", re.I)
+
+
+def _words(t):
+    return re.findall(r"[a-z0-9]+(?:'[a-z]+)?", t.lower().replace("\u2019", "'"))
+
+
+def _grams(ws, n):
+    return [tuple(ws[i:i + n]) for i in range(len(ws) - n + 1)]
+
+
+def _life_view(path):
+    L = json.load(open(path))
+    led = L["ledger"]
+    ask_ids = {p["placement"]["in_life"]["turn"]: p for p in led["probes"] if "in_life" in p["placement"]}
+    user_turns = []
+    for s in L["sessions"]:
+        for t in s["turns"]:
+            user_turns.append((t["id"], t["text"], t["id"] in ask_ids))
+    return L, user_turns
+
+
+def _big_gap(days):
+    D = sorted(days)
+    gs = [(D[i] + 1, D[i + 1] - D[i] - 1) for i in range(len(D) - 1) if D[i + 1] - D[i] > 1]
+    return max(gs, key=lambda x: x[1]) if gs else (0, 0)
+
+
+def cross_life(paths, thresholds=None):
+    """Return (errors, warnings, stats) over all pairs of lives."""
+    TH = dict(share_names=0, share_keys=0, share_caps=0, session_jacc=0.7, gram_pair=4, gram_n=5, gram_lives=3, q_lives=4,
+              q_frame_lives=3, q_gram_pair=6, q_open_share=0.10, cue_word_lives=2, cue_share=0.10, cue_ratio=3.0)
+    TH.update(thresholds or {})
+    E, W, ST = [], [], {}
+    V = {}
+    for p in paths:
+        L, ut = _life_view(p)
+        V[L["life_id"]] = (L, ut)
+    ids = sorted(V)
+    pairs = [(a, b) for i, a in enumerate(ids) for b in ids[i + 1:]]
+    # 1. shared names (cast names and their tokens), distinctive keys, mid-sentence capitalised words
+    nm, ky, cp = {}, {}, {}
+    for lid, (L, ut) in V.items():
+        n = set()
+        for c in L["cast"]:
+            nl = c["name"].lower()
+            if nl not in XNAMES_OK:
+                n.add(nl)
+            for w in re.findall(r"[a-z]{3,}", nl):
+                if w not in XNAMES_OK and w not in STOP and w not in GENERIC_NAME:
+                    n.add(w)
+        nm[lid] = n
+        ky[lid] = {k.lower() for f in L["ledger"]["facts"] if not f.get("common_key") for k in f["keys"]}
+        caps = set()
+        for tid, txt, _ in ut:
+            for m in re.finditer(r"(?<![.!?]\s)(?<!^)\b([A-Z][a-z]{2,})\b", txt):
+                w = m.group(1).lower()
+                if w not in CAP_OK and w not in STOP:
+                    caps.add(w)
+        cp[lid] = caps
+    ST["shared_names"], ST["shared_keys"], ST["shared_caps"] = {}, {}, {}
+    for a, b in pairs:
+        for key, d, lim, lab in (("shared_names", nm, TH["share_names"], "names"), ("shared_keys", ky, TH["share_keys"], "distinctive keys"),
+                                 ("shared_caps", cp, TH["share_caps"], "capitalised words")):
+            both = sorted(d[a] & d[b])
+            if len(both) > lim:
+                ST[key]["%s|%s" % (a, b)] = both
+                (E if key != "shared_caps" else W).append("%s and %s share %s: %s" % (a, b, lab, both[:12]))
+    for a, b in pairs:
+        both = sorted(((nm[a] & cp[b]) | (nm[b] & cp[a])) - set(w for w in GENERIC_NAME))
+        if both:
+            ST.setdefault("name_in_other_turns", {})["%s|%s" % (a, b)] = both
+            E.append("%s and %s: a cast name of one appears in the other's turns: %s" % (a, b, both))
+    # 2. calendar skeletons
+    cal = {}
+    for lid, (L, _) in V.items():
+        c = L["calendar"]
+        days = [s["day"] for s in L["sessions"]]
+        cal[lid] = (c["n_days"], c["start_weekday"], tuple(c["checkpoints"]), set(days))
+    ST["calendar"] = {lid: {"n_days": v[0], "start": v[1], "checkpoints": list(v[2]), "sessions": len(v[3])} for lid, v in cal.items()}
+    for a, b in pairs:
+        A, B = cal[a], cal[b]
+        why = []
+        if A[0] == B[0] and A[1] == B[1]:
+            why.append("same n_days and start weekday")
+        if A[2] == B[2]:
+            why.append("same checkpoints %s" % (list(A[2]),))
+        j = jacc(A[3], B[3])
+        if j >= TH["session_jacc"]:
+            why.append("session-day overlap %.2f" % j)
+        gA, gB = _big_gap(A[3]), _big_gap(B[3])
+        if gA[1] == gB[1] and abs(gA[0] - gB[0]) <= 2:
+            why.append("same longest gap (%s vs %s)" % (gA, gB))
+        if len(why) >= 2 and frozenset((a, b)) in SKELETON_EXEMPT:
+            W.append("calendar skeleton %s vs %s EXEMPT (%s): %s" % (a, b, SKELETON_EXEMPT[frozenset((a, b))], "; ".join(why)))
+        elif len(why) >= 2:
+            E.append("calendar skeleton %s vs %s: %s" % (a, b, "; ".join(why)))
+        elif why:
+            W.append("calendar skeleton %s vs %s: %s" % (a, b, "; ".join(why)))
+    # 3. repeated sentence frames: n-grams of user turns (with at least 2 content words) shared by two lives
+    n = TH["gram_n"]
+    G = {}
+    for lid, (L, ut) in V.items():
+        g = defaultdict(set)
+        for tid, txt, _ in ut:
+            for gr in _grams(_words(txt), n):
+                if sum(1 for w in gr if w not in STOP) >= 2 and gr not in STOCK_GRAMS:
+                    g[gr].add(tid)
+        G[lid] = g
+    ST["shared_frames"] = {}
+    for a, b in pairs:
+        both = sorted(set(G[a]) & set(G[b]))
+        nturns = len({t for gr in both for t in G[a][gr]})
+        # collapse overlapping grams into phrases
+        if len(both) > TH["gram_pair"] - 1 or both:
+            ST["shared_frames"]["%s|%s" % (a, b)] = [" ".join(x) for x in both]
+        if nturns >= TH["gram_pair"]:
+            E.append("%s and %s: %d turns of the first share %d-gram frames with the other: %s" % (a, b, nturns, n, [" ".join(x) for x in both[:6]]))
+        elif both:
+            W.append("%s and %s share %d %d-gram frame(s): %s" % (a, b, len(both), n, [" ".join(x) for x in both[:6]]))
+    cnt = defaultdict(set)
+    for lid, g in G.items():
+        for gr in g:
+            cnt[gr].add(lid)
+    ST["frames_in_many_lives"] = {" ".join(k): sorted(v) for k, v in cnt.items() if len(v) >= TH["gram_lives"]}
+    for k, v in ST["frames_in_many_lives"].items():
+        E.append("turn frame %r appears in %d lives: %s" % (k, len(v), sorted(v)))
+    # 4. probe-question frames reused across lives (opening 3 words, and 4-grams)
+    qf = defaultdict(set); qg = {}
+    for lid, (L, ut) in V.items():
+        g = defaultdict(set)
+        for p in L["ledger"]["probes"]:
+            ws = _words(p["question"])
+            if len(ws) >= 3:
+                qf[" ".join(ws[:3])].add(lid)
+            for gr in _grams(ws, 4):
+                if sum(1 for w in gr if w not in STOP) >= 1:
+                    g[gr].add(p["id"])
+        qg[lid] = g
+    tot_q = sum(len(V[l][0]["ledger"]["probes"]) for l in V)
+    qopen = Counter()
+    for lid, (L, ut) in V.items():
+        for p in L["ledger"]["probes"]:
+            ws = _words(p["question"])
+            if len(ws) >= 3:
+                qopen[" ".join(ws[:3])] += 1
+    ST["q_open_frames"] = {k: [c, len(qf[k])] for k, c in qopen.items() if len(qf[k]) >= TH["q_frame_lives"] and c / tot_q >= TH["q_open_share"] / 2}
+    for k, (c, nl) in ST["q_open_frames"].items():
+        (E if c / tot_q >= TH["q_open_share"] else W).append("probe questions open %r: %d of %d (%.1f%%) across %d lives" % (k, c, tot_q, 100 * c / tot_q, nl))
+    qcnt = defaultdict(set)
+    for lid, g in qg.items():
+        for gr in g:
+            qcnt[gr].add(lid)
+    ST["q_frames_in_many_lives"] = {" ".join(k): sorted(v) for k, v in qcnt.items() if len(v) >= 3}
+    for k, v in ST["q_frames_in_many_lives"].items():
+        (E if len(v) >= TH["q_lives"] else W).append("probe-question frame %r used in %d lives: %s" % (k, len(v), sorted(v)))
+    ST["q_shared_grams"] = {}
+    for a, b in pairs:
+        both = sorted(set(qg[a]) & set(qg[b]))
+        nprobes = len({t for gr in both for t in qg[a][gr]})
+        if both:
+            ST["q_shared_grams"]["%s|%s" % (a, b)] = [" ".join(x) for x in both]
+        if nprobes >= TH["q_gram_pair"]:
+            E.append("%s and %s: %d probes of the first reuse question frames of the other: %s" % (a, b, nprobes, [" ".join(x) for x in both[:6]]))
+        elif both:
+            W.append("%s and %s reuse a probe-question frame: %s" % (a, b, [" ".join(x) for x in both]))
+    # 5. never-question cue words, pooled: words that mark never probes (enrichment) across lives
+    nv_w, r_w = Counter(), Counter(); n_nv = n_r = 0
+    nv_by = defaultdict(set)
+    for lid, (L, ut) in V.items():
+        for p in L["ledger"]["probes"]:
+            ws = set(w for w in _words(p["question"]) if w not in STOP)
+            if p["type"] == "never":
+                n_nv += 1
+                for w in ws:
+                    nv_w[w] += 1; nv_by[w].add(lid)
+            elif p["type"] in ("direct", "reworded", "update", "dup"):
+                n_r += 1
+                for w in ws:
+                    r_w[w] += 1
+    cue_rows = []
+    for w, c in nv_w.items():
+        if c >= 4 and len(nv_by[w]) >= TH["cue_word_lives"]:
+            rate_n, rate_r = c / max(1, n_nv), r_w[w] / max(1, n_r)
+            if rate_n > TH["cue_ratio"] * rate_r + 0.02:
+                cue_rows.append((w, c, round(rate_n, 3), round(rate_r, 3)))
+    ST["never_cue_words"] = sorted(cue_rows, key=lambda x: -x[1])
+    for w, c, rn, rr in ST["never_cue_words"]:
+        (E if rn >= TH["cue_share"] else W).append("never-question cue word %r: %.1f%% of never probes vs %.1f%% of recall probes" % (w, 100 * rn, 100 * rr))
+    ST["never_cue_share"] = {}
+    for lid, (L, ut) in V.items():
+        nvq = [p for p in L["ledger"]["probes"] if p["type"] == "never"]
+        rq = [p for p in L["ledger"]["probes"] if p["type"] in ("direct", "reworded", "update", "dup")]
+        cn = sum(1 for p in nvq if Q_CUE.search(p["question"])) / max(1, len(nvq))
+        cr = sum(1 for p in rq if Q_CUE.search(p["question"])) / max(1, len(rq))
+        ST["never_cue_share"][lid] = [round(cn, 2), round(cr, 2)]
+        if cn > 0.2 and cn > 2 * cr:
+            E.append("%s: cue phrases mark never probes (%.2f vs %.2f)" % (lid, cn, cr))
+    # pooled never-vs-recall cue phrase share
+    pn = [p for lid in V for p in V[lid][0]["ledger"]["probes"] if p["type"] == "never"]
+    pr = [p for lid in V for p in V[lid][0]["ledger"]["probes"] if p["type"] in ("direct", "reworded", "update", "dup")]
+    ST["never_cue_share_pooled"] = [round(sum(1 for p in pn if Q_CUE.search(p["question"])) / max(1, len(pn)), 3),
+                                    round(sum(1 for p in pr if Q_CUE.search(p["question"])) / max(1, len(pr)), 3)]
+    return E, W, ST
+
+
+def main_cross(d):
+    paths = sorted(os.path.join(d, f) for f in os.listdir(d) if f.endswith(".json") and f != "registry.json")
+    E, W, ST = cross_life(paths)
+    for e in E:
+        print("ERROR", e)
+    for w in W:
+        print("WARN ", w)
+    ST2 = {k: (v if k not in ("shared_frames", "q_shared_grams") else {a: len(b) for a, b in v.items()}) for k, v in ST.items()}
+    print(json.dumps(ST2, indent=1))
+    print("CROSS %d lives: %d errors, %d warnings" % (len(paths), len(E), len(W)))
+    sys.exit(1 if E else 0)
+
+
 PATH = None
 
 
 def main():
     global PATH
+    if "--cross" in sys.argv:
+        return main_cross(sys.argv[sys.argv.index("--cross") + 1])
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     path = PATH = args[0]
     life = json.load(open(path))
