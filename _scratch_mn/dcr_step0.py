@@ -13,6 +13,7 @@ import torch
 import torch.nn.functional as F
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.getcwd())
 import probe_collapse as PC
 from brain import clock, dream_renorm as DR
 from brain.brain import Brain
