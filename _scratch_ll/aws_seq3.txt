@@ -1,0 +1,4 @@
+_ll_seq3_ss42_s42 brain.eval.life_weekly --seed 42 --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --split dev --arms intact --homes ../work/_ll_seq3_ss42_s42 --brain-kw {"sleep_seed":42,"recall_seq_k":3}
+_ll_seq3_ss1_s42 brain.eval.life_weekly --seed 42 --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --split dev --arms intact --homes ../work/_ll_seq3_ss1_s42 --brain-kw {"sleep_seed":1,"recall_seq_k":3}
+_ll_seq3_ss102_s102 brain.eval.life_weekly --seed 102 --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --split dev --arms intact --homes ../work/_ll_seq3_ss102_s102 --brain-kw {"sleep_seed":102,"recall_seq_k":3}
+_ll_seq3_ss1_s102 brain.eval.life_weekly --seed 102 --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth --split dev --arms intact --homes ../work/_ll_seq3_ss1_s102 --brain-kw {"sleep_seed":1,"recall_seq_k":3}
