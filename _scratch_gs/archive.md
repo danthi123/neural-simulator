@@ -103,3 +103,6 @@ g5c6 | WILD: surprise-written episodic slots (512k ring, learned metric, tied-em
 
 ## 12-24 MULTI-NIGHT COLLAPSE (D1 L-dev-04 s42, 29 nights)
 - Cause: adapter norm 979 (KL 2.71); half-scale keeps recall, cuts first person 28 to 16/50. HSW and DCR both KILLED at Step 0 (hip-off R 0 vs 6; DCR R 1 vs 5 at norm 593), no life run. Next: per-night KL/norm log, ablation-scored selective cut. Note: brain/research/2026-12-24-multinight-collapse.md
+
+## 12-24 BORN-WITH-HIPPOCAMPUS ROUND 3 (addressing, key=conj, read=reinst): KILL
+- Both fixes failed Step 0 (hit@8 <=0.086 vs 0.50 bar; familiarity AUROC 0.47-0.51); best arm CF1 recall_acc_16 0.148 (g2 0.273, g128 0.031, lesion 0.008) vs 0.30 bar, lexical s42 lead only. Next: reinstatement read in the live brain. Note: brain/research/2026-12-23-born-with-hippocampus.md

@@ -171,3 +171,44 @@ This is a verdict on this curriculum, not on born-with-memory.
 - A new state must be saved at 8M. The saved states are at 14.4M and 16M, after the sag.
 - Open questions: why A1's in-context copy forms about 4M tokens later than A0's; why the cross-window read gets no usable gradient even with 15% gap 2-8 items in infancy; why binding sags after 11M on both seeds.
 - Timebox: this problem closes 12-25 (2-day cap). Judge the next method on EXPLORE seeds only until it shows recall at g >= 2 above chance.
+
+
+# Round 3 (12-24/25): addressing diagnosis, item x context key, no-sink read
+All numbers are from `_scratch_bh/results_r3/*.json` (details and tables in `_scratch_bh/RESULTS.md`, Round 3; design in `R3_DESIGN.md`, diagnosis in `ADDRESSING.md`). s42 only. Bars in SPEC.md unchanged.
+
+## R3.1 Addressing numbers (A1 interface, told items, about 16384 visible slots)
+- A1 4M: told-slot code overlap 0.29-0.31 vs chance 0.03; rank median 20-24; hit@8 0.21-0.23. NULL slot takes 0.97-0.98 of attention, the told slot 0.001.
+- A1 8M: overlap 0.09 (chance 0.058), rank median 3400-4400, hit@8 0-0.016. A1 16M: overlap 0.14-0.17, rank median 1070-2090, hit@8 0.02-0.05.
+- A0 8M with a random interface: overlap equals chance (0.073-0.082 vs 0.072). The trained interface did the 4M addressing.
+- Forcing the told slot into the read set at query time (oracle) left accuracy unchanged at every checkpoint (0.03-0.08 at 4M, 0-0.016 at 16M). So the read path, not only addressing, ignored the store for told facts.
+- Census (A1-4M, old key): of 21405 slots outranking the told slot, 74.5% are ordinary wiki text, 25.4% other entities' event slots, 0.04% same entity. The design hypothesis (same-frame twins dominate) is not supported.
+
+## R3.2 Fixes built (default off, byte-identical off, 29 tests pass; one test compares against the round-2 hctx.py)
+- F1 `key=conj`: address = context half + item half (fixed random projection of the last 8 token embeddings, repetition-suppressed, with homeostasis).
+- F2 `read=reinst`: no NULL slot, fixed-strength reinstatement plus a familiarity embedding. Needs F1.
+- Step 0 (A0-8M cortex, random interface, 32 rows): chosen variant `conj_l0_hab_homeo` hit@8 0.055 / 0.086 / 0.047 at g2/16/128 (today's key 0.000 / 0.008 / 0.008; chance 0.0005). The strict F1 gate (hit@8 >= 0.50, hit@1 >= 0.25, twin >= 0.70) failed by 6-10x. The looser kill rule (>= 3x chance at g >= 16) passed, so the arms ran. F2 Step 0 failed on every variant (familiarity AUROC 0.47-0.51, needs 0.80).
+
+## R3.3 Results
+| arm | g0 | g2 | g16 | g128 | hit@m g16 |
+|---|---|---|---|---|---|
+| RF1 (retrofit, 12M) | 0.602 | 0.000 | 0.000 | 0.000 | 0.023 |
+| RF12 (retrofit) | 0.562 | 0.000 | 0.000 | 0.000 | 0.148 |
+| CF1 (co-trained, 16M) | 0.406 | 0.273 | 0.148 | 0.031 | 0.594 |
+| CF12 (co-trained) | 0.180 | 0.000 | 0.016 | 0.008 | 0.453 |
+- Round-2 A0/A1/A4 are 0.000 at g2 and g16. No arm reaches recall_acc_16 >= 0.30. B0 (c), B1, B4, B5 fail on every arm; B3 not evaluable; B2 passes on CF1 (4.999 vs 5.054), fails on CF12.
+- CF1 is the first arm with any cross-window read. Shuffling store values drops g2 0.273 to 0.008 and g16 0.148 to 0.008 (`CF1-shuf_s42.json`), so the recall comes from stored values. Reinstatement (F2) made things worse.
+
+## R3.4 Skeptic (quoted)
+- "CF1 survives only as 'lead, KILL stands'." Numbers match the JSONs; bars unchanged.
+- Baselines at 0.000 sit "below chance (about 0.05)" because they abstain (false_unknown 0.91-0.97); CF1's is 0.664, so part of the gain is fewer abstentions. Above chance still (19/128 vs 6.4 expected, about z 5).
+- At g128/g384 recall is 0.031 / 0.016 while hit@m is 0.578: the store is addressed but not used. Generalization fails: newpiece_acc 0.047 (chance), reword_acc_16 0.008, twin_both_16 0.016. In-context copy sagged (0.984 at 8M to 0.406).
+- Not a host shortcut: the key is a fixed 8-token window of token embeddings, no host-marked positions. It is effectively a lexical bag-of-tokens hash. About half of the lesion drop is increased abstention.
+- Correct claim: "a name-token-hash key gives short-gap cross-window recall above chance, s42 only, not a capability." Where-ran: workstation only (the tool misreads the nested host field); needs untracked data.npz and states.
+
+## R3.5 Prior art
+EM-LLM (Fountas 2024, event-segmented retrieval) and TRIME (Zhong 2022, in-batch memory training) were NOT searched this round (no search done; cited from memory only). The "pull query toward slots whose value matches the answer" rule was not used because it would repeat TRIME. A search is owed before any claim of novelty.
+
+## R3.6 Timebox call: KILL (pre-stated rule), one lead noted
+- Recall signal (recall_acc_16 >= 0.30, A0 <= 0.10, lesion <= 0.10) not met by any arm; best CF1 0.148. s102 not run (precondition recall_128 >= 0.30 not met, 0.031).
+- Banked: C1 curriculum (in-context binding at 4-8M); harness and battery; 16M negatives for A0/A1/A4; sink/competitor decomposition and census correction; both Step-0 results; `conj`/`reinst`/`init`/`resume` code behind off switches; 12M/16M states (gitignored).
+- Next method: the reinstatement/lexical-key read inside the live brain's hippocampus (1.5B cortex already binds). F2 as built here is not evidence for it. If the owner overrides: one run, CF1 on s102, 16M, about 11 min of 3090; success recall_acc_16 >= 0.30 with A0 <= 0.10 and lesion <= 0.10. Not queued.
