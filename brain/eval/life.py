@@ -531,6 +531,8 @@ def live_day(home: str, cortex, day: dict, ledger: dict, sim: SimClock, seed: in
         info["sleep_trace"] = b.last_sleep_trace
     if brain_kw.get("recall_assembly_tie") and getattr(b, "assembly_tie", None) is not None:   # the night's pair table
         info["assembly_tie"] = dict(b.assembly_tie)
+    if brain_kw.get("recall_schema") and getattr(b, "last_schema_record", None) is not None:   # SRC: the night's link table record
+        info["schema_night"] = b.last_schema_record
     if brain_kw.get("sleep_assembly_replay") is not None:   # SAR: pairs found, newer members boosted, extra replay count
         info["assembly_replay"] = getattr(b, "last_assembly_replay_record", None)
     if brain_kw.get("uncoupled") is not None and getattr(b, "last_uncoupled_record", None):

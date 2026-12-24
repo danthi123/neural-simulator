@@ -1947,6 +1947,8 @@ class Brain:
                 self.hippocampus.choice = None
             if getattr(self, "assembly_tie", None) is not None and self.assembly_tie["on"]:   # it rode on the chooser
                 self.assembly_tie.update(on=False, reason=f"recall_choice turned off with the default stack: {reason}")
+            if getattr(self, "recall_schema_info", None) is not None and self.recall_schema_info["on"]:   # likewise
+                self.recall_schema_info.update(on=False, reason=f"recall_choice turned off with the default stack: {reason}")
         if "recall_led_gain" in d:
             self.recall_led_gain = None
         if "inner_recollection" in d:

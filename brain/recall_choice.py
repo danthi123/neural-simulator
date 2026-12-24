@@ -240,6 +240,9 @@ class RecallStats:
         # Brain(recall_assembly_tie): the pair table the last night built (brain.assembly_tie.night_build; plain lists and
         # floats). None = none built (always so with the switch off: the saved file is then unchanged)
         self.assembly = None
+        # Brain(recall_schema): the night's schema links (brain.recall_schema.night_links; plain lists). None = none built
+        # (always so with the switch off: the saved file is then unchanged)
+        self.schema = None
 
     def add(self, rows: torch.Tensor, n_h: int, heard: str):
         """One lived turn: rows = its (T, C) read (heard + said), n_h = its heard rows."""
@@ -286,6 +289,7 @@ class RecallStats:
         o.cue = {k: [v[0].clone(), v[1], v[2]] for k, v in self.cue.items()}
         o.bootstrapped = None if self.bootstrapped is None else dict(self.bootstrapped)
         o.assembly = self.assembly   # never mutated in place (a night replaces it whole)
+        o.schema = self.schema       # likewise
         return o
 
     def state(self) -> dict:
@@ -294,7 +298,9 @@ class RecallStats:
                 # the bootstrap's record, only when it read an episode (a never-bootstrapped file is unchanged)
                 **({"bootstrapped": dict(self.bootstrapped)} if self.bootstrapped else {}),
                 # the night's pair table (Brain(recall_assembly_tie) only; a file without it is unchanged)
-                **({"assembly": self.assembly} if self.assembly is not None else {})}
+                **({"assembly": self.assembly} if self.assembly is not None else {}),
+                # the night's schema links (Brain(recall_schema) only; a file without it is unchanged)
+                **({"schema": self.schema} if self.schema is not None else {})}
 
     @classmethod
     def from_state(cls, d: dict) -> "RecallStats":
@@ -306,6 +312,7 @@ class RecallStats:
         o.cue = {c["text"]: [c["sum"].double(), int(c["n"]), int(c["count"])] for c in d["cue"]}
         o.bootstrapped = dict(d["bootstrapped"]) if d.get("bootstrapped") else None
         o.assembly = d.get("assembly")
+        o.schema = d.get("schema")
         return o
 
     def save(self, home: str):
@@ -410,6 +417,8 @@ class HwqChooser:
         # and recall() are exactly the code without it, and no record gains 'asm')
         self.tie = None
         self._asm_last = None
+        self.schema = False          # Brain(recall_schema): schema-relative contrast on a fired choice (False = off: choose() unchanged)
+        self._schema_last = None
         self.seq_k = None            # Brain(recall_seq_k): when set, decide() also ranks the candidates (record 'seq_ranked')
         self.cost = {"observe_n": 0, "observe_s": 0.0, "read_n": 0, "read_s": 0.0, "choose_n": 0, "choose_s": 0.0}
 
@@ -490,6 +499,15 @@ class HwqChooser:
             self._live = None
         j, info = decide(self.stats, ep_rows, [float(e.created) for e in eps], cand, Xq, cue_text, self.z0, self.kap,
                          **({} if self.seq_k is None else {"want_rank": True}))
+        if self.schema and j is not None:   # Brain(recall_schema): stage 2 of schema-relative contrast on a fired choice
+            from brain import recall_schema as _rs
+            srec = _rs.stage2(self.stats, ep_rows, [float(e.created) for e in eps], cand, Xq, cue_text, info,
+                              _rs.neighbours(self.stats.schema, eps), [bool(e.permanent) for e in eps], self.kap)
+            srec["stage1"] = j
+            if srec["engaged"]:
+                srec["moved"] = srec["winner"] != j
+                j = srec["winner"]
+            self._schema_last = srec
         if self.tie is not None:   # Brain(recall_assembly_tie): a rule-D abstention on a linked lived pair -> its newest
             rec = self._asm_last = self.tie.consider(self, hippo, base, cue_text, speaker, exclude, j, info)
             if rec["fired"]:
@@ -507,6 +525,7 @@ class HwqChooser:
         from brain import clock
         t0 = time.perf_counter()
         self._asm_last = None
+        self._schema_last = None
         j, info = self.choose(hippo, base, cue_text, speaker, exclude)
         self.cost["choose_n"] += 1
         self.cost["choose_s"] += time.perf_counter() - t0
@@ -526,6 +545,8 @@ class HwqChooser:
             self.last["adapters_on"] = took != "lived"
         if self.seq_k is not None:   # r2_math1: the pooled-score ranking of this cue's candidates (key only with the switch on)
             self.last["seq_ranked"] = info.get("ranked")
+        if self.schema:   # Brain(recall_schema): the stage-2 record of this choice (key only with the switch on)
+            self.last["schema"] = self._schema_last
         if self.stats_missing:
             self.last["stats_missing"] = True
         if (self.bootstrapped and self.bootstrapped["episodes"]) or self.stats.bootstrapped:

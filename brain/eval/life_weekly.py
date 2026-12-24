@@ -577,7 +577,22 @@ def recall_choice_engagement(rows: list) -> dict:
                           "z": r["recall_choice"].get("z"), "recalled": r.get("recalled")} for r in I],
             "stats_missing": any(t.get("stats_missing") for t in T),
             # Brain(recall_assembly_tie) on only (no key otherwise): where the tie fired and which table it used
-            **({"asm": asm_engagement(rows)} if any("asm" in t for t in T) else {})}
+            **({"asm": asm_engagement(rows)} if any("asm" in t for t in T) else {}),
+            # Brain(recall_schema) on only (no key otherwise): where stage 2 engaged and moved the winner
+            **({"schema": schema_engagement(rows)} if any("schema" in t for t in T) else {})}
+
+
+def schema_engagement(rows: list) -> dict:
+    """Brain(recall_schema) engagement over probe rows: question turns carrying the stage-2 record, the engaged turns, the
+    turns where stage 2 moved the winner (qid, kind, stage-1 winner, winner), and why the others did not engage."""
+    A = [r for r in rows if (r.get("recall_choice") or {}).get("schema") is not None]
+    sc = lambda r: r["recall_choice"]["schema"]
+    eng = [r for r in A if sc(r)["engaged"]]
+    mv = [r for r in eng if sc(r)["moved"]]
+    return {"schema_rows": len(A), "engaged": len(eng), "moved": len(mv),
+            "why_not": {str(k): v for k, v in sorted(Counter(sc(r)["why"] for r in A if not sc(r)["engaged"]).items(), key=lambda kv: str(kv[0]))},
+            "moved_rows": [{"qid": r["qid"], "kind": r.get("kind"), "ok": r.get("ok"), "stage1": sc(r)["stage1"], "winner": sc(r)["winner"],
+                            "S": sc(r)["S"], "C": sc(r)["C"]} for r in mv]}
 
 
 def asm_engagement(rows: list) -> dict:
@@ -652,6 +667,8 @@ def probe_arm(trunk: str, cortex, arm: str, qs: list, ctx: dict, sim, seed: int,
             out["recall_choice"] = recall_choice_engagement(rows)
         if getattr(b, "assembly_tie", None) is not None:   # Brain(recall_assembly_tie) given: on/off and why (else no key)
             out["assembly_tie"] = copy.deepcopy(b.assembly_tie)
+        if getattr(b, "recall_schema_info", None) is not None:   # Brain(recall_schema) given: on/off, why, nights built (else no key)
+            out["recall_schema"] = copy.deepcopy(b.recall_schema_info)
         return out
     finally:
         b.release()
