@@ -219,6 +219,8 @@ class HModel(nn.Module):
                     ov, oi = o.topk(mm, -1)
                     sel[sl], valid[sl] = oi, ov > -1.5
                     del o
+            if self._oracle is not None:                       # diagnostic only (addressing.py): force the told slot into the read set
+                self._apply_oracle(sel, valid)
             ar = torch.arange(B, device=dev)[:, None, None]
             ksel = store.codes[ar, sel]
             if cos:
@@ -280,6 +282,16 @@ class HModel(nn.Module):
 
     training_steps = 0
     _pis = None
+    _oracle = None                      # None = off (byte-identical); else (rows, pos, slots) long tensors, set by addressing.py only
+
+    def _apply_oracle(self, sel, valid):
+        rows, pos, slots = self._oracle
+        cur = sel[rows, pos]                                           # [n, mm]
+        has = (cur == slots.view(-1, 1)).any(-1)
+        j = torch.nonzero(~has).squeeze(-1)
+        if len(j):
+            sel[rows[j], pos[j], -1] = slots[j]
+            valid[rows[j], pos[j], -1] = True
 
     def _pi(self, B, dev):
         """fixed derangement of B rows seeded with seed+1000 (shuf_vals control)."""
