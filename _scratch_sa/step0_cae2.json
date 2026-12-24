@@ -1,0 +1,137 @@
+{
+ "theta": 0.2315,
+ "T1_ask_S1t": [
+  0.9289940828402367,
+  169
+ ],
+ "T2_tell_S3t": [
+  0.9731012658227848,
+  632
+ ],
+ "T3_ask_typed_q_test": [
+  1.0,
+  454
+ ],
+ "T4_generic_acc": [
+  0.7441860465116279,
+  43
+ ],
+ "generic_by_category_(n,cae2_ok,host_ok)": {
+  "noq": [
+   10,
+   10,
+   5
+  ],
+  "imperative": [
+   7,
+   3,
+   0
+  ],
+  "correction": [
+   4,
+   3,
+   3
+  ],
+  "meta": [
+   6,
+   6,
+   5
+  ],
+  "creative": [
+   3,
+   0,
+   0
+  ],
+  "pushback": [
+   4,
+   4,
+   4
+  ],
+  "tell_looks_q": [
+   7,
+   4,
+   2
+  ],
+  "telling": [
+   2,
+   2,
+   2
+  ]
+ },
+ "generic_misses": [
+  [
+   "give me the rundown on what you know about me",
+   "imperative",
+   "ask",
+   0.1975
+  ],
+  [
+   "say my daughter's name back to me",
+   "imperative",
+   "ask",
+   0.1401
+  ],
+  [
+   "name the three things I said I wanted to fix this month",
+   "imperative",
+   "ask",
+   0.1949
+  ],
+  [
+   "list the people I've mentioned so far",
+   "imperative",
+   "ask",
+   0.1207
+  ],
+  [
+   "no, not yours, hers",
+   "correction",
+   "tell",
+   0.3897
+  ],
+  [
+   "write me a two line poem about the canal",
+   "creative",
+   "ask",
+   0.0333
+  ],
+  [
+   "make up a name for a grumpy hedgehog",
+   "creative",
+   "ask",
+   0.1096
+  ],
+  [
+   "describe a rainy Tuesday as if you were a cat",
+   "creative",
+   "ask",
+   0.0206
+  ],
+  [
+   "I wonder if it'll rain tomorrow",
+   "tell_looks_q",
+   "tell",
+   0.3671
+  ],
+  [
+   "who would have thought my sister would win the raffle",
+   "tell_looks_q",
+   "tell",
+   0.6079
+  ],
+  [
+   "not sure whether I should be pleased or worried about the ne",
+   "tell_looks_q",
+   "tell",
+   0.4395
+  ]
+ ],
+ "dev_S2_typed_ask": null,
+ "bars_pass": {
+  "T1": false,
+  "T2": true,
+  "T3": true,
+  "T4": false
+ },
+ "verdict": "KILL"
+}
