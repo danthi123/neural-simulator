@@ -83,3 +83,34 @@ P7=1.00 Pfull=1.00 diff=+0.00
 top1 by gold age: {'d21-40': [2, 22], 'd8-20': [3, 15], 'd1-7': [2, 2]}
 ```
 Bar read: |S7| = 2 < 8, so the store-size question is INCONCLUSIVE by the pre-written rule (descriptive only: top1 on gold-in-store rows 2/2, 3/9, 7/19, 7/27, 7/39 at D7/14/21/28/40).
+
+## RESULT (classifier output, run 12-24 by the main session; probe JSON 15:15 on dant123-wk)
+
+```
+parity: 50 / 50
+D40: n=50 R rows=39 fetched=50 wrong_fetch=43 top1(R)=7 gold_stored(R)=39 abstain=0
+CLASSES of wrong fetches: {'GOLD_UNRELATED': 13, 'NA': 11, 'SCORE_OTHER': 9, 'SIBLING': 8, 'TIE_NEWEST': 2}
+
+## TIE_NEWEST (2)
+
+## GOLD_UNRELATED (13)
+
+## NA (11)
+
+## SIBLING (8)
+
+## SCORE_OTHER (9)
+
+flags among wrong: winner newer than gold 18 | gold in near 6 | gold rank<=5 10
+gold rank (R, stored): n 39 median 6 top1 8 <=3 14 <=5 17 <=10 24
+
+TRUNCATION (R rows whose gold lies in the store):
+|S7| = 2
+D7: n_ep=50 | gold-in-store rows 2 top1 2 abstain 0 median gold rank 1.0 | S7 rows 2 top1 2 abstain 0
+D14: n_ep=84 | gold-in-store rows 9 top1 3 abstain 0 median gold rank 3 | S7 rows 2 top1 2 abstain 0
+D21: n_ep=129 | gold-in-store rows 19 top1 7 abstain 0 median gold rank 4 | S7 rows 2 top1 2 abstain 0
+D28: n_ep=154 | gold-in-store rows 27 top1 7 abstain 0 median gold rank 5 | S7 rows 2 top1 2 abstain 0
+D40: n_ep=205 | gold-in-store rows 39 top1 7 abstain 0 median gold rank 6 | S7 rows 2 top1 2 abstain 0
+P7=1.00 Pfull=1.00 diff=+0.00
+top1 by gold age: {'d21-40': [2, 22], 'd8-20': [3, 15], 'd1-7': [2, 2]}
+```
