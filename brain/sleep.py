@@ -395,7 +395,7 @@ def _grad_norm(params) -> float | None:
 def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weight=1.0, seed=0, log=None, guard=(),
           guard_weight=None, trace=None, uncoupled=None, uncoupled_weight=1.0, uncoupled_out=None, uncoupled_foreign=None,
           hold=None, hold_out=None, frame_bind=None, frame_bind_weight=1.0, frame_bind_out=None, reply_hold=None,
-          reply_hold_out=None, gain_lr=None, slept_gate=None, gate_lr=None, slept_gate_out=None, extra_loss=None):
+          reply_hold_out=None, gain_lr=None, slept_gate=None, gate_lr=None, slept_gate_out=None, extra_loss=None, write_stream=None, write_stream_out=None):
     """episodes: list of (text, strength). generic: ordinary conversation texts. guard (default empty = off): extra
     texts held to the pretrained cortex by a SECOND KL term each step (the near-miss guard, brain/near_miss.py), weight
     guard_weight (None = kl_weight). With no guard the loop is unchanged. A guard item may be a (prefix, reply) pair:
@@ -634,6 +634,17 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
         rh = _reply_hold_prepare(c, reply_hold)
         hrng = random.Random(rh["seed"])   # own RNG: replay, keep and guard draws are unchanged
         rh_D, rh_reads, rh_steps = [], [], []
+    ws_rng, ws_rec = None, None
+    if write_stream is not None:   # HSW: the replay forward's slept terms act on the heard prefix only (own RNG fork)
+        on = {"reply_hold": reply_hold is not None, "uncoupled": uncoupled is not None,
+              "frame_bind": frame_bind is not None, "hold": hold is not None, "slept_gate": slept_gate is not None,
+              "trainable block gains": bool(gains)}
+        if any(on.values()):
+            raise ValueError(f"write_stream is a separate condition: not with {[k for k, v in on.items() if v]}")
+        ws_rng = random.Random(write_stream["seed"])   # the replay / keep / guard draws are unchanged
+        ws_rec = {"steps": 0, "masked": 0, "skipped_short": 0, "u_frac": [], "frozen_frac": [], "grad": {}}
+        ws_at = {0, steps // 2, steps - 1}
+        ws_params = [p for p in plastic.parameters() if p.requires_grad]
     losses = []
     for step in range(steps):
         if trace is not None and step in t_at:
@@ -679,9 +690,33 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
                 logits, _ = plastic(ids, base_state)
             finally:
                 plastic.gate_override = None
+        elif write_stream is not None:
+            n_ = len(ids)
+            if n_ >= 3:   # heard prefix ids[:u] (slept terms at heard_gain), frozen suffix ids[u:] (slept terms 0)
+                u_ = ws_rng.randint(1, n_ - 2)
+                m_ = torch.zeros(n_, 1, device=plastic.z["emb.weight"].device, dtype=plastic.A_k[str(plastic.layers[0])].dtype)
+                m_[:u_] = write_stream["heard_gain"]
+                plastic.expr_gain = m_
+                try:
+                    logits, _ = plastic(ids, base_state)
+                finally:
+                    plastic.expr_gain = None
+            else:
+                u_ = None
+                logits, _ = plastic(ids, base_state)
         else:
             logits, _ = plastic(ids, base_state)
-        if hold is not None and i_ep in h_cons:   # MSH: a consolidated episode is held to its k* snapshot
+        if write_stream is not None:
+            ws_rec["steps"] += 1
+        if write_stream is not None and u_ is not None:   # loss only on the frozen stream's positions (predicting ids[u+1:])
+            replay = F.cross_entropy(logits[u_:-1], torch.tensor(ids[u_ + 1:], device=logits.device))
+            ws_rec["masked"] += 1
+            ws_rec["u_frac"].append(u_ / len(ids))
+            ws_rec["frozen_frac"].append((len(ids) - 1 - u_) / len(ids))
+        elif write_stream is not None:   # too short to split: no replay term (never trains the producing stream)
+            replay = logits.sum() * 0.0
+            ws_rec["skipped_short"] += 1
+        elif hold is not None and i_ep in h_cons:   # MSH: a consolidated episode is held to its k* snapshot
             replay = F.kl_div(F.log_softmax(logits[:-1].float(), -1), h_snap[i_ep].to(logits.device), log_target=True,
                               reduction="batchmean")
             h_held.append(step)
@@ -756,6 +791,8 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
                 loss = loss + xl
         opt.zero_grad()
         loss.backward()
+        if write_stream is not None and step in ws_at:   # engagement: grad norm reaching the adapters at this step
+            ws_rec["grad"][str(step)] = _grad_norm(ws_params)
         if slept_gate is not None and sg is not None and step in (0, steps - 1):   # ACS-2: gate grad norms (read only)
             sg_grad[step] = {"W": _grad_norm(sg_w), "q": _grad_norm(sg_q) if sg_q else None}
         if trace is not None:
@@ -811,6 +848,13 @@ def sleep(plastic, base_state, episodes, generic, *, steps=200, lr=5e-4, kl_weig
             "hold_nonzero_last_half": sum(1 for v in late if v is not None and v > 0),
             "hold_mean_last_half": (statistics.fmean([v for v in late if v is not None])
                                     if any(v is not None for v in late) else None)})
+    if write_stream is not None and write_stream_out is not None:
+        n_ = max(len(ws_rec["u_frac"]), 1)
+        write_stream_out.update({"split": write_stream["split"], "heard_gain": write_stream["heard_gain"],
+                                 "steps": ws_rec["steps"], "masked_steps": ws_rec["masked"],
+                                 "skipped_short": ws_rec["skipped_short"],
+                                 "u_frac_mean": sum(ws_rec["u_frac"]) / n_, "frozen_frac_mean": sum(ws_rec["frozen_frac"]) / n_,
+                                 "grad_norm": ws_rec["grad"]})
     return losses
 
 

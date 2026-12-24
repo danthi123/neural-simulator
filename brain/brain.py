@@ -426,6 +426,7 @@ _ALLOW_TEST_ROUTES = False
 # UNG2_SEED_OFFSET: the noise-floor arms' sleep_seed shift (harness only).
 GATE_LR = 1e-3
 GATE_SEED_OFFSET = 179424673
+HSW_SEED_OFFSET = 32452843   # the 2,000,000th prime: HSW's own split-point RNG fork (seed constant, not behaviour)
 LIVED_FILE = "lived_turns.json"
 UNG2_SEED_OFFSET = 1000
 
@@ -575,8 +576,10 @@ class Brain:
                  slept_gate: str | None = None, supersede=None, inner_recollection=DEFAULT,
                  recall_choice=DEFAULT, recall_led_gain=DEFAULT, recall_sup_gain: float | None = None,
                  recall_assembly_tie: bool = False, sleep_assembly_replay: int | None = None,
+                 sleep_write_stream: str | None = None, sleep_split: str = "uniform", heard_gain: float = 1.0,
                  sleep_rule: str | None = None, sleep_rule_kw: dict | None = None, corefer_supersede=None,
-                 reply_mismatch=None, habit_mismatch=None, comparator_write: bool = False, recall_seq_k: int | None = None):
+                 reply_mismatch=None, habit_mismatch=None, comparator_write: bool = False, recall_seq_k: int | None = None,
+                 sleep_dream_renorm: float | None = None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -1063,6 +1066,31 @@ class Brain:
                                                   or sleep_assembly_replay < 1):
             raise ValueError(f"sleep_assembly_replay must be None or an int >= 1, not {sleep_assembly_replay!r}")
         self.sleep_assembly_replay = sleep_assembly_replay
+        # sleep_write_stream (switch, default None = Brain.sleep and _say byte-identical, no mask built; HSW, brain/research/
+        # 2026-12-24-hsw-heard-stream-write.md). "heard": the night's slept low-rank terms act only on the heard prefix of
+        # each replayed episode (tokens before a split u drawn from its own RNG fork, seed sleep_seed + sleeps +
+        # HSW_SEED_OFFSET), the loss is taken on the frozen suffix only (adapters off there, state carried), so the adapters
+        # learn only through the state the listening pass writes. Wake: the heard turn is read with the slept terms on
+        # (heard_gain), the reply frame and the reply are produced with them off (efference: the brain's own motor span).
+        # Not saved: pass it each time. Not with expression_mode, arousal_gain, sleep_rule or any other night variant.
+        if sleep_write_stream not in (None, "heard"):
+            raise ValueError(f"sleep_write_stream must be None or 'heard', not {sleep_write_stream!r}")
+        if sleep_write_stream is None and (sleep_split != "uniform" or heard_gain != 1.0):
+            raise ValueError("sleep_split / heard_gain need sleep_write_stream")
+        if sleep_split != "uniform":
+            raise ValueError(f"sleep_split must be 'uniform', not {sleep_split!r}")
+        self.sleep_write_stream, self.sleep_split, self.heard_gain = sleep_write_stream, sleep_split, float(heard_gain)
+        self.last_write_stream_record = None
+        self.hsw_wake = {"replies": 0}   # wake engagement counter (only with the switch on)
+        if sleep_write_stream is not None:
+            clash = {"expression_mode": expression_mode, "arousal_gain": arousal_gain, "sleep_rule": sleep_rule,
+                     "synapse_blocks": synapse_blocks, "sleep_route": sleep_route, "reply_hold": reply_hold,
+                     "sleep_frame_bind": sleep_frame_bind, "uncoupled": uncoupled, "sleep_hold": sleep_hold,
+                     "sleep_basin_homeostasis": sleep_basin_homeostasis, "sleep_assembly_replay": sleep_assembly_replay,
+                     "slept_gate": slept_gate}
+            on_ = [k for k, v in clash.items() if v is not None and v is not False]
+            if on_:
+                raise ValueError(f"sleep_write_stream is a separate night: not with {on_}")
         self.last_assembly_replay_record = None   # the last night's record (switch on only)
         # sleep_rule (switch, default None = Brain.sleep byte-identical: the gradient replay of brain/sleep.py). "kv" = the
         # write-layer EXPLORE (brain/research/2026-12-22-write-layer-explore-plan.md): the night does NOT run the gradient
@@ -1206,6 +1234,22 @@ class Brain:
         self._reply_hold = self._reply_hold_arg = reply_hold
         self.last_reply_hold_record = None   # the last night's SIRH record (only with reply_hold on)
         self.sleep_downscale = None if sleep_downscale is None else float(sleep_downscale)
+        # sleep_dream_renorm (DCR, switch, default None = Brain.sleep byte-identical: no dream sampling, no extra RNG draw,
+        # no SVD; brain/dream_renorm.py, _scratch_mn/JUDGE.md eng-1): kappa > 0 (1.0 pre-registered). After replay each night
+        # the plastic cortex dreams its own Assistant turns after stored lived lines; per SVD component of every adapter
+        # (A B) a drift tag (first-order KL removal effect on the dreams) is set against a recall tag (first-order NLL
+        # removal effect on the engram tokens of the stored episodes); sigma_i /= 1 + kappa max(d,0)/(max(r,0)+eps).
+        # Saved in meta.json; a home that slept without it refuses it (like keep_bank).
+        if sleep_dream_renorm is not None and (isinstance(sleep_dream_renorm, bool)
+                                               or not isinstance(sleep_dream_renorm, (int, float))
+                                               or not sleep_dream_renorm > 0):
+            raise ValueError(f"sleep_dream_renorm must be None or a number > 0, not {sleep_dream_renorm!r}")
+        if sleep_dream_renorm is not None and (self.sleep_downscale is not None or synapse_blocks is not None
+                                               or sleep_rule is not None):
+            raise ValueError("sleep_dream_renorm is a separate night condition: not with sleep_downscale, synapse_blocks "
+                             "or sleep_rule")
+        self.sleep_dream_renorm = self._dream_renorm_arg = None if sleep_dream_renorm is None else float(sleep_dream_renorm)
+        self.last_dream_renorm_record = None
         if downscale_factors not in ("B", "AB"):
             raise ValueError(f"downscale_factors must be 'B' or 'AB', not {downscale_factors!r}")
         self.downscale_factors = downscale_factors
@@ -1790,7 +1834,15 @@ class Brain:
                                            "does not scale (only the _cmix slept terms are)")
                     if self.expression_window == "turn":
                         p_.expr_gain = erm["g"]
-            if self.arousal_gain is None:
+            if self.sleep_write_stream is not None and self.cortex.plastic is not None:   # HSW wake: listen / produce
+                p_ = self.cortex.plastic
+                p_.expr_gain = None if self.heard_gain == 1.0 else self.heard_gain
+                _, su = self.cortex.read(f"User: {text}\n\n", active)
+                p_.expr_gain = 0.0   # the reply frame and the reply are the brain's own production (efference); the
+                logits, st = self.cortex.read(self._asst, su)   # finally below restores None after the reply is spoken
+                self.hsw_wake["replies"] += 1
+                info["hsw"] = {"reply_gain": 0.0, "heard_gain": self.heard_gain}
+            elif self.arousal_gain is None:
                 logits, st = self.cortex.read(f"User: {text}\n\n{self._asst}", active)
             else:   # heard turn read split, with the cortex's own prediction error; its write at the arousal gain
                 from brain.affect import top2_mean
@@ -1814,7 +1866,7 @@ class Brain:
                 info["withheld"] = withheld
         finally:
             self.cortex.consolidated_on = retrieval
-            if erm is not None and self.cortex.plastic is not None:
+            if (erm is not None or self.sleep_write_stream is not None) and self.cortex.plastic is not None:
                 self.cortex.plastic.expr_gain = None
         return reply
 
@@ -2627,6 +2679,11 @@ class Brain:
                 for a, k in enumerate(nonp):
                     donors[k] = nonp[(a + 1) % len(nonp)]
             g_kw = {"slept_gate": {"mode": mode, "donors": donors}, "gate_lr": GATE_LR, "slept_gate_out": {}}
+        ws_kw = {}
+        if self.sleep_write_stream is not None:   # HSW: own RNG fork for the split points (replay/keep/guard draws unchanged)
+            ws_kw = {"write_stream": {"split": self.sleep_split, "heard_gain": self.heard_gain,
+                                      "seed": self.sleep_seed + self.meta.get("sleeps", 0) + HSW_SEED_OFFSET},
+                     "write_stream_out": {}}
         replay, b_rec = replay_into_cortex, None
         if self.sleep_rule is not None:   # write-layer EXPLORE: the forward-only rule replaces the gradient night
             if guard or trace is not None:
@@ -2644,7 +2701,12 @@ class Brain:
                                         lr=self.sleep_cfg["lr"], kl_weight=self.sleep_cfg["kl_weight"],
                                         seed=self.sleep_seed + self.meta.get("sleeps", 0),
                                         log=self.sleep_log, guard=guard, trace=trace, **u_kw, **h_kw, **f_kw, **r_kw,
-                                        **({"gain_lr": GAIN_LR} if self.synapse_blocks is not None else {}), **g_kw)
+                                        **({"gain_lr": GAIN_LR} if self.synapse_blocks is not None else {}), **g_kw, **ws_kw)
+        if ws_kw:   # HSW: the night's engagement record (read-out file, never loaded)
+            self.last_write_stream_record = {"night": self.meta.get("sleeps", 0) + 1, "n_steps": n_steps,
+                                             **ws_kw["write_stream_out"]}
+            self._write_json(f"write_stream_night{self.last_write_stream_record['night']}.json",
+                             self.last_write_stream_record)
         if g_kw:   # ACS-2: the night's record (read-out file, never loaded); the day buffer is consumed
             self.last_slept_gate_record = self._slept_gate_record(neg_rec, g_kw["slept_gate_out"], n_steps)
             self._write_json(f"slept_gate_night{self.last_slept_gate_record['night']}.json", self.last_slept_gate_record)
@@ -2700,6 +2762,8 @@ class Brain:
             self.meta["adapter_budget"] = self.sleep_downscale * plastic.adapter_norm()   # first slept night sets it
         if self.sleep_downscale is not None and self.downscale_when == "end":   # M-scale-E: the cut after replay (no RNG)
             self._night_budget(plastic)
+        if self.sleep_dream_renorm is not None:   # DCR: dream-contrast renormalisation, own RNG fork (default OFF: never entered)
+            self._dream_renorm_night(plastic, base)
         self.meta["sleeps"] = self.meta.get("sleeps", 0) + 1
         self.meta["last_sleep"] = clock.now()
         if self.synapse_blocks == "night":   # the night's synapses become structure; fresh factors from their own generator
@@ -3319,6 +3383,45 @@ class Brain:
         self.last_replay_weights = rows
         return [(f"{e.text}\n\n", r["weight"]) for e, r in zip(night_eps, rows)]
 
+    def _dream_renorm_night(self, plastic, base, kappa=None, apply=True):
+        """DCR (Brain(sleep_dream_renorm=kappa)): see brain/dream_renorm.py. Reads the stored lived lines, dreams, tags the
+        SVD components and rewrites the adapters. Record: last_dream_renorm_record and <home>/dream_renorm_night<N>.json.
+        kappa/apply are for the Step-0 harness only (apply=False: read the tags, rewrite nothing, write no file)."""
+        import time
+        from brain import dream_renorm as DR
+        t0 = time.time()
+        night = self.meta.get("sleeps", 0) + 1
+        lines = []
+        for e in self.hippocampus.episodes:
+            if e.permanent or not e.text.startswith("User: "):
+                continue
+            t = e.text.split("\n\n")[0].removeprefix("User: ").strip()
+            if t:
+                lines.append(t)
+        pipe = plastic.cortex.pipe
+        ep_ids = [pipe.encode(f"{e.text}\n\n") for e in self.hippocampus.episodes]
+        was = plastic.enabled
+        grad_was = torch.is_grad_enabled()
+        try:
+            dreams = DR.dream_items(self, plastic, base, lines, self.sleep_seed + night - 1 + DR.DCR_OFFSET)
+            torch.set_grad_enabled(True)
+            rec = DR.renormalise(plastic, base, dreams, ep_ids, self.sleep_dream_renorm if kappa is None else kappa,
+                                 apply=apply)
+            rec["_dreams"] = dreams if not apply else None
+        finally:
+            plastic.enabled = was
+            torch.set_grad_enabled(grad_was)
+        rec.update(night=night, n_lines=len(lines), seconds=round(time.time() - t0, 1),
+                   engaged=rec["n_cut"] > 0)
+        if not apply:
+            return rec
+        rec.pop("_dreams", None)
+        self.last_dream_renorm_record = rec
+        self._write_json(f"dream_renorm_night{night}.json", rec)
+        if self.sleep_log:
+            self.sleep_log(f"DCR: night {night} cut {rec['n_cut']}/{rec['n_components']} norm "
+                           f"{rec['norm_before']:.1f}->{rec['norm_after']:.1f} dreams {rec['n_dreams']}")
+
     def _night_budget(self, plastic):
         """M-scale at the start of a night: n = adapter norm; with a budget b and n > b, B *= b / n. Records
         norm_pre_night and downscale_g in meta. A home that has adapters but no budget takes the current norm as its
@@ -3506,6 +3609,10 @@ class Brain:
             meta["uncoupled"] = self._uncoupled
         else:
             meta.pop("uncoupled", None)
+        if self.sleep_dream_renorm is not None:
+            meta["sleep_dream_renorm"] = self.sleep_dream_renorm
+        else:
+            meta.pop("sleep_dream_renorm", None)
         if self._frame_bind is not None:
             meta["sleep_frame_bind"] = self._frame_bind
         else:
@@ -3644,6 +3751,14 @@ class Brain:
             raise ValueError(f"resume: {self.home} slept {meta['sleeps']} night(s) with keep_bank={kb!r}; a life keeps one "
                              f"condition (keep_bank={self._keep_bank_arg!r} refused)")
         self._keep_bank_mode = self._keep_bank_arg or kb
+        dcr = meta.pop("sleep_dream_renorm", None)
+        if self._dream_renorm_arg is not None and dcr is None and meta.get("sleeps", 0) > 0:
+            raise ValueError(f"resume: {self.home} slept {meta['sleeps']} night(s) without sleep_dream_renorm; a life keeps "
+                             f"one condition (sleep_dream_renorm={self._dream_renorm_arg!r} refused)")
+        if self._dream_renorm_arg is not None and dcr is not None and dcr != self._dream_renorm_arg and meta.get("sleeps", 0) > 0:
+            raise ValueError(f"resume: {self.home} slept {meta['sleeps']} night(s) with sleep_dream_renorm={dcr!r}; a life "
+                             f"keeps one condition (sleep_dream_renorm={self._dream_renorm_arg!r} refused)")
+        self.sleep_dream_renorm = self._dream_renorm_arg if self._dream_renorm_arg is not None else dcr
         uc = meta.pop("uncoupled", None)
         if uc not in UNCOUPLED_MODES:
             raise ValueError(f"uncoupled in {self.home}/meta.json must be 'store' or 'free', not {uc!r}")
