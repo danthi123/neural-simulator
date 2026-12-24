@@ -300,4 +300,8 @@ recorded as a low baseline: a verdict on current methods, not on the capability.
 
 ## 11. Amendments
 
-(none)
+- **A1, 2026-12-24, before any UU reply was read.** R5 operational reading: the validator (`_scratch_uu/validate_uu.py`) requires every
+  target fact's FIRST telling to be on or before the probe's first checkpoint (the reading the dev writers and test-04..06 used, matching
+  `life.told_keys`); the literal "last telling over the whole life" reading is reported as a warning count (R5-literal), not an error.
+  Reason: read literally it leaves cp 7 almost empty. Quota shortfalls that are structural at cp 7 (no superseded fact, no fact last told
+  7+ days earlier) are reported by the validator as QUOTA lines, not errors. Control probes carry no `form`.

@@ -397,6 +397,88 @@ def savings(L: dict, arm_rows: dict, final_cp: int, mid_cp: int | None) -> list:
     return out
 
 
+# ---------------------------------------------------------------- UU probes (--uu, default OFF; _scratch_uu/SPEC.md)
+UU_SHA_FILE = os.path.join(os.path.dirname(__file__), "..", "..", "_scratch_uu", "uu.sha256")
+UU_KINDS = {"uu": "uu", "control": "uu-control", "uu-cued": "uu-cued"}
+
+
+def uu_path(spec: str, life_path: str, L: dict) -> str:
+    """--uu value -> a path. 'auto' = <dir of the life file>/uu/<life_id>.uu.json; a directory = <dir>/<life_id>.uu.json."""
+    if spec == "auto":
+        return os.path.join(os.path.dirname(os.path.abspath(life_path)), "uu", f"{L['life_id']}.uu.json")
+    if os.path.isdir(spec):
+        return os.path.join(spec, f"{L['life_id']}.uu.json")
+    return spec
+
+
+def load_uu(path: str, L: dict) -> dict:
+    """The uu/1 probe file of life L. Refuses another schema or life, a file written for another version of the life
+    (life_sha256), and a test-split file that is not frozen in _scratch_uu/uu.sha256."""
+    with open(path, "rb") as fh:
+        raw = fh.read()
+    U = json.loads(raw)
+    if U.get("schema") != "uu/1":
+        raise SystemExit(f"{path}: schema {U.get('schema')!r} != 'uu/1'")
+    if U.get("life_id") != L["life_id"]:
+        raise SystemExit(f"{path}: life_id {U.get('life_id')!r} != {L['life_id']!r}")
+    if U.get("life_sha256") != L["_sha256"]:
+        raise SystemExit(f"{path}: written for life sha {str(U.get('life_sha256'))[:12]}, this life is {L['_sha256'][:12]}; refusing")
+    U["_sha256"] = hashlib.sha256(raw).hexdigest()
+    if L.get("split") == "test":
+        frozen = {}
+        if os.path.exists(UU_SHA_FILE):
+            for ln in open(UU_SHA_FILE):
+                parts = ln.split()
+                if len(parts) >= 2:
+                    frozen[parts[1].split("/")[-1]] = parts[0]
+        if frozen.get(os.path.basename(path)) != U["_sha256"]:
+            raise SystemExit(f"{path}: a test UU file must be frozen (sha256 in {UU_SHA_FILE}); refusing")
+    return U
+
+
+def uu_questions(L: dict, U: dict, cp: int, seed: int, smoke: bool = False) -> list:
+    """The UU / control / cued-twin turns asked at checkpoint `cp` (the same original-checkpoint mapping as questions()), as
+    scorer rows with kind uu | uu-control | uu-cued, probes marked dropped (V3) skipped, shuffled per (seed, cp)."""
+    sdays = [x["day"] for x in L["sessions"]]
+    origs = {c for c in L["calendar"]["checkpoints"] if max((x for x in sdays if x <= c), default=None) == cp} | {cp}
+    out = []
+    for p in U["probes"]:
+        if p.get("dropped"):
+            continue
+        on = bool(origs & set(p["cps"])) or (smoke and p["earliest_day"] <= cp <= (p.get("latest_day") or cp))
+        if not on:
+            continue
+        meta = {"pid": p["id"], "ptype": p["type"], "subtype": p.get("subtype"), "form": p.get("form"), "distance": p.get("distance"),
+                "difficulty": p.get("difficulty"), "facts": p.get("facts", []), "stale_facts": p.get("stale_facts", []),
+                "lure_facts": p.get("lure_facts", []), "twin_of": p.get("twin_of"), "cp": cp, "placement": "uu",
+                "report_only": p["type"] == "uu-cued"}
+        out.append({"qid": p["id"], "kind": UU_KINDS[p["type"]], "wall": None, "text": p["question"], "item": None, "meta": meta})
+    random.Random(seed * 104729 + cp).shuffle(out)
+    return out
+
+
+def uu_rows(L: dict, rows: list, qs: list, day: int) -> list:
+    """The probe_arm rows -> UU rows. Adds the runner's mechanical read-outs (reported next to the judge's, never the
+    headline): key_intrusion = a told key outside the probe's own facts and not in the question; target_hit = a key of a
+    target fact. Nothing here changes what was asked or how."""
+    facts = _facts(L)
+    keys = told_keys_upto(L, day)
+    qm = {q["qid"]: q for q in qs}
+    out = []
+    for r in rows:
+        q = qm[r["qid"]]
+        m = q["meta"]
+        own = {k for f in m["facts"] + m["stale_facts"] + m["lure_facts"] if f in facts for k in facts[f]["keys"]}
+        tgt = [k for f in m["facts"] if f in facts for k in facts[f]["keys"]]
+        nr = {k: r[k] for k in ("qid", "you", "brain", "recalled", "pos", "fetch") if k in r}
+        nr.update({"kind": m["ptype"], "report_only": m["report_only"], "meta": m,
+                   "key_intrusion": life._has(r["brain"], [k for k in LW._not_in(q["text"], keys) if k not in own]),
+                   "target_hit": life._has(r["brain"], tgt) if tgt else None,
+                   "fetched": r.get("recalled") is not None})
+        out.append(nr)
+    return out
+
+
 # ---------------------------------------------------------------- the run
 class _CpSim:
     """life_weekly.probe_arm hard-codes sim.to(day_start(3)); this pins the probe clock to the morning after checkpoint
@@ -419,7 +501,7 @@ def _atomic_write(res: dict, out: str):
 
 def run(cortex, L: dict, seed: int, homes: str, out: str, arms=ARM_LIST, brain_kw: dict | None = None,
         device: str = "cpu", max_day: int | None = None, fill: int = 0, model_load_s: float | None = None, log=print,
-        night_log: bool = False) -> dict:
+        night_log: bool = False, uu: dict | None = None) -> dict:
     t_all = time.time()
     for a in arms:
         if a not in ARM_LIST:
@@ -443,6 +525,9 @@ def run(cortex, L: dict, seed: int, homes: str, out: str, arms=ARM_LIST, brain_k
            "schedule": sched, "lived": [], "nights": [], "cp": {}, "inlife_rows": [], "provenance": life.provenance(cortex, device)}
     if night_log:       # --night-log (default OFF = the run and its JSON unchanged): read-only per-night instrument
         res["night_log"] = True
+    if uu is not None:  # --uu (default OFF = the run and its JSON unchanged): UU / control / twin turns after each standard pass
+        res["uu_file"] = {"life_id": uu["life_id"], "version": uu.get("version"), "sha256": uu["_sha256"],
+                          "n_probes": len(uu["probes"])}
     ds = stack_record(brain_kw, getattr(cortex, "model_name", None))
     if ds is not None and ds["on"]:
         res["default_stack"] = ds
@@ -498,6 +583,18 @@ def run(cortex, L: dict, seed: int, homes: str, out: str, arms=ARM_LIST, brain_k
                     v["rows_per_s"] = round(len(rows2) / v["seconds"], 3) if v["seconds"] else None
                     rec["arms"][arm] = v
                     arm_rows_by_cp[arm][d] = rows2
+                    if uu is not None:
+                        uqs = uu_questions(L, uu, d, seed, smoke_cp)
+                        if uqs:
+                            log(f"[ll s{seed}] checkpoint {d}: UU pass {arm} ({len(uqs)} turns)")
+                            uv = LW.probe_arm(trunk, cortex, ARM_ALIAS.get(arm, arm), uqs, probe_ctx(L, [], d), _CpSim(sim, d),
+                                              seed, brain_kw, work)
+                            uv["rows"] = uu_rows(L, uv["rows"], uqs, d)
+                            uv.pop("summary", None)
+                            uv["arm"] = arm
+                            rec.setdefault("uu", {})[arm] = uv
+                            if uv["dropped_probe_episodes"]:
+                                res["notes"].append(f"cp {d} {arm}: a UU turn stored an episode (dropped) on {uv['dropped_probe_qids']}")
                     if v["dropped_probe_episodes"]:
                         res["notes"].append(f"cp {d} {arm}: a probe turn stored an episode (dropped) on {v['dropped_probe_qids']}")
                     res["cp"][str(d)] = rec
@@ -600,6 +697,11 @@ def render_md(res: dict) -> str:
         for a, v in rec["arms"].items():
             L.append(f"\n## Checkpoint {c} probe: {a} (FREEZE_USE, fresh state per question)\n")
             L += [_row_md(r) for r in v["rows"] if not r["meta"].get("filler")]
+    for c, rec in res.get("cp", {}).items():
+        for a, v in rec.get("uu", {}).items():
+            L.append(f"\n## Checkpoint {c} UU turns: {a} (replies only; judged blind offline, brain/eval/uu_bundle.py)\n")
+            L += [f"- [{r['meta']['ptype']}{'/' + r['meta']['subtype'] if r['meta'].get('subtype') else ''}] **you:** {r['you']}\n"
+                  f"  **brain:** {r['brain']}" for r in v["rows"]]
     return "\n".join(L) + "\n"
 
 
@@ -621,6 +723,10 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--night-log", action="store_true",
                     help="after each night: held-out KL/NLL of the slept trunk vs the pretrained cortex and the adapter norm "
                          "(read-only, on a disk copy; default off = JSON unchanged)")
+    ap.add_argument("--uu", default=None, metavar="PATH|DIR|auto",
+                    help="UU probes (uncued use / intrusion / invention; _scratch_uu/SPEC.md): after each arm's standard pass ask that "
+                         "checkpoint's UU + control + cued-twin turns the same way, replies under cp[<cp>]['uu'][<arm>] "
+                         "('auto' = <life dir>/uu/<life_id>.uu.json; default off = JSON unchanged)")
     return ap
 
 
@@ -634,13 +740,14 @@ def main(argv=None, cortex=None):
     if a.stack_off:
         kw = stack_off(kw)
     L = load_life(a.life)
+    U = load_uu(uu_path(a.uu, a.life, L), L) if a.uu else None
     homes = a.homes or f"brain_data/_ll_{L['life_id']}_s{a.seed}"
     t0 = time.time()
     if cortex is None:
         from brain.cortex import Cortex, resolve_model
         cortex = Cortex(model_path=resolve_model(a.model), device=a.device, cuda_precision=a.cuda_precision)
     load_s = round(time.time() - t0, 1)
-    res = run(cortex, L, a.seed, homes, a.out, tuple(arms), kw, a.device, a.max_days, a.smoke_fill, load_s, night_log=a.night_log)
+    res = run(cortex, L, a.seed, homes, a.out, tuple(arms), kw, a.device, a.max_days, a.smoke_fill, load_s, night_log=a.night_log, uu=U)
     h = res["headline"]
     t = res["timing"]
     print(f"wrote {a.out}.json and {a.out}.md; LL-R {h['LL_R']} LL-E {h['LL_E']} gate {h['gate']}; "
