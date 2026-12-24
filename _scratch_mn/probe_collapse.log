@@ -1,0 +1,16 @@
+[memcap] MemoryMax=16G MemoryHigh=infinity MemorySwapMax=0G :: /home/dant123/Projects/sim/.venv/bin/python -u _scratch_mn/probe_collapse.py
+
+### RWKV-7 "Goose" enabled ###
+
+Loading /home/dant123/models/rwkv7/rwkv7-g1l-1.5b-20261031-ctx34304 (cuda fp16)
+
+V0 {"n": 50, "R_ok": 5, "R_n": 39, "words_mean": 13.3, "words_median": 11.0, "first_person": 27, "fetched": 23, "right_episode": 0, "wrong_fetch": 19, "recall_choice_rows": 0, "name_episode_fetch": 20} {'kl': 2.712671, 'nll_on': 4.475406, 'nll_off': 1.93096, 'n_texts': 24, 'seconds': 4.6} 979.2
+V1 {"n": 50, "R_ok": 8, "R_n": 39, "words_mean": 11.8, "words_median": 10.5, "first_person": 14, "fetched": 50, "right_episode": 7, "wrong_fetch": 32, "recall_choice_rows": 50, "name_episode_fetch": 0} {'kl': 2.713076, 'nll_on': 4.475461, 'nll_off': 1.930812, 'n_texts': 24, 'seconds': 4.6} 979.2
+H0 {"n": 50, "R_ok": 4, "R_n": 39, "words_mean": 12.8, "words_median": 11.0, "first_person": 28, "fetched": 4, "right_episode": 0, "wrong_fetch": 4, "recall_choice_rows": 0, "name_episode_fetch": 0} {'kl': 2.713076, 'nll_on': 4.475461, 'nll_off': 1.930812, 'n_texts': 24, 'seconds': 4.6} 979.2
+H05 {"n": 50, "R_ok": 6, "R_n": 39, "words_mean": 12.7, "words_median": 11.0, "first_person": 16, "fetched": 4, "right_episode": 0, "wrong_fetch": 4, "recall_choice_rows": 0, "name_episode_fetch": 0} {'kl': 0.967654, 'nll_on': 2.732787, 'nll_off': 1.930812, 'n_texts': 24, 'seconds': 4.6} 489.6
+H025 {"n": 50, "R_ok": 2, "R_n": 39, "words_mean": 17.1, "words_median": 15.0, "first_person": 12, "fetched": 4, "right_episode": 0, "wrong_fetch": 4, "recall_choice_rows": 0, "name_episode_fetch": 0} {'kl': 0.445307, 'nll_on': 2.211755, 'nll_off': 1.930812, 'n_texts': 24, 'seconds': 4.6} 244.8
+/home/dant123/Projects/sim/_scratch/wt-mixday/brain/sleep.py:771: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  losses.append((float(replay), float(keep)))
+F1 {"n": 50, "R_ok": 2, "R_n": 39, "words_mean": 25.6, "words_median": 14.0, "first_person": 10, "fetched": 4, "right_episode": 0, "wrong_fetch": 4, "recall_choice_rows": 0, "name_episode_fetch": 0} {'kl': 0.348675, 'nll_on': 2.105017, 'nll_off': 1.930812, 'n_texts': 24, 'seconds': 4.7} 137.6
+wrote _scratch_mn/probe_collapse.json
