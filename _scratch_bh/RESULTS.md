@@ -255,7 +255,7 @@ EXPLORE_GO: FAIL for every arm.
 
 ## Decision rule (R3_DESIGN section 5, stated before the data)
 Recall signal = recall_acc_16 >= 0.30 at the arm's last checkpoint with A0 <= 0.10 and the shuffled-values lesion <= 0.10. Best arm CF1: recall_acc_16 0.148 (g2 0.273). Not met by any arm.
-s102 not run (precondition recall_128 >= 0.30 not met: 0.031). Lesion on the CF1 end state queued only as information (see below).
+s102 not run (precondition recall_128 >= 0.30 not met: 0.031). Lesion on the CF1 end state (information only): g16 0.008 (<= 0.10 holds); the signal bar fails on recall_acc_16 alone.
 
 ## Verdict: KILL by the pre-stated rule (BH problem, closes 12-25). Banked + one lead.
 What the round shows:
@@ -263,9 +263,10 @@ What the round shows:
    the familiarity signal that F2 was built on has AUROC 0.47-0.51, so reinstatement strength cannot separate told from never-told cues. The census shows the dominant competitors are ordinary text slots (75%), not frame twins.
 2. In retrofit (4M tokens from the binding A0 state) nothing recalls across windows (RF1, RF12, RA3 all 0.000 at g >= 2), as A4 does not either.
 3. LEAD, not a pass: co-trained `key=conj` (CF1) is the first arm in the whole BH problem with a cross-window read: recall_acc_2 0.273 and recall_acc_16 0.148 (A0 0.000, A1 0.000, A4 0.000 at 16M), hit@m 0.59 (round-2 A1: 0.05),
-   NULL mass 0.80 (A1 0.99), heldout_live 5.000 (best of all arms). It is far below the bar (0.30 at g16, 0.50 at g128), g128 is still 0.031, and its in-context copy sagged (g0 0.406). The store-specific lesion is pending (below).
+   NULL mass 0.80 (A1 0.99), heldout_live 5.000 (best of all arms). It is far below the bar (0.30 at g16, 0.50 at g128), g128 is still 0.031, and its in-context copy sagged (g0 0.406). Lesion (`results_r3/CF1-shuf_s42.json`, store values deranged across rows at read, same state): recall_acc_2 0.273 -> 0.008, g16 0.148 -> 0.008, g128 0.000, g0 0.406 -> 0.344, heldout_live 5.000 -> 5.214 (empty 5.107). The cross-window recall is carried by the store values, not by a leak.
    The reinstatement read (F2) hurt: CF12 is worse than CF1 on every cell and fails B2.
-New limit, if the owner overrides the KILL: ONE run only, CF1 continued to 32M tokens on s42 (about 22 min of 3090, same flags, `--resume` from `states/r3_CF1_s42_16M.pt` needs the 16M stream window), success = recall_acc_16 >= 0.30 with A0 <= 0.10 and lesion <= 0.10; else the method is closed. Not queued.
+New limit, if the owner overrides the KILL: ONE run only, CF1 on s102 (co-trained, 16M, about 11 min of 3090 plus the A0 s102 baseline already in `results_r2/A0_s102.json`; the stream holds 16M tokens, so a 32M continuation is not possible without regenerating it),
+success = recall_acc_16 >= 0.30 on s102 with A0 <= 0.10 and lesion <= 0.10 (replication of the lead at the bar); else the method is closed. Not queued.
 Banked: the C1 curriculum, the harness and battery, the 16M negatives, the sink/competitor decomposition (and its census correction), Step-0 numbers for both fixes, the `conj`/`reinst`/`init`/`resume` code behind off-by-default switches, states `r3_*_12M.pt` / `r3_CF*_16M.pt`.
 Verdict scope: a fixed one-shot store with a learned read at 33.5M / 16M tokens, not the capability. Next method named: the reinstatement read inside the live brain's hippocampus (1.5B cortex already binds); F2 as built here is not evidence for it (its Step 0 failed).
 Prior-art search for EM-LLM and TRIME is still owed before any write-up (not done in this round).
