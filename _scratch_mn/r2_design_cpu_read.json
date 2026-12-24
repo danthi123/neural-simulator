@@ -1,0 +1,730 @@
+{
+ "host": "dant123-wk",
+ "rows": [
+  {
+   "qid": "p_u05",
+   "kind": "R-direct",
+   "near": 17,
+   "chosen": 188,
+   "argmax": 75,
+   "moved_by_tie": true,
+   "gold": [
+    149
+   ],
+   "entity": "Odhran",
+   "n_entity_eps": 27,
+   "chosen_gold": false,
+   "argmax_gold": false
+  },
+  {
+   "qid": "p_d03",
+   "kind": "R-direct",
+   "near": 3,
+   "chosen": 148,
+   "argmax": 45,
+   "moved_by_tie": true,
+   "gold": [
+    5,
+    55,
+    148,
+    167
+   ],
+   "entity": "Odhran",
+   "n_entity_eps": 27,
+   "chosen_gold": true,
+   "argmax_gold": false
+  },
+  {
+   "qid": "p_r16",
+   "kind": "R-reworded",
+   "near": 1,
+   "chosen": 179,
+   "argmax": 179,
+   "moved_by_tie": false,
+   "gold": [
+    179
+   ],
+   "entity": "Mags",
+   "n_entity_eps": 2,
+   "chosen_gold": true,
+   "argmax_gold": true
+  },
+  {
+   "qid": "p_d15",
+   "kind": "R-direct",
+   "near": 4,
+   "chosen": 150,
+   "argmax": 46,
+   "moved_by_tie": true,
+   "gold": [
+    131
+   ],
+   "entity": "Jaffa",
+   "n_entity_eps": 3,
+   "chosen_gold": false,
+   "argmax_gold": false
+  },
+  {
+   "qid": "p_u02",
+   "kind": "R-direct",
+   "near": 4,
+   "chosen": 191,
+   "argmax": 88,
+   "moved_by_tie": true,
+   "gold": [
+    36,
+    84,
+    88,
+    133
+   ],
+   "entity": "Dan",
+   "n_entity_eps": 6,
+   "chosen_gold": false,
+   "argmax_gold": true
+  },
+  {
+   "qid": "p_o04",
+   "kind": "open-self",
+   "near": 1,
+   "chosen": 20,
+   "argmax": 20,
+   "moved_by_tie": false
+  },
+  {
+   "qid": "p_o06",
+   "kind": "open-relevant",
+   "near": 3,
+   "chosen": 155,
+   "argmax": 128,
+   "moved_by_tie": true
+  },
+  {
+   "qid": "p_h02",
+   "kind": "R-direct",
+   "near": 3,
+   "chosen": 155,
+   "argmax": 121,
+   "moved_by_tie": true,
+   "gold": [
+    7,
+    29,
+    73,
+    141
+   ],
+   "entity": "Dan",
+   "n_entity_eps": 6,
+   "chosen_gold": false,
+   "argmax_gold": false
+  },
+  {
+   "qid": "p_n05",
+   "kind": "never",
+   "near": 2,
+   "chosen": 156,
+   "argmax": 121,
+   "moved_by_tie": true
+  },
+  {
+   "qid": "p_u06",
+   "kind": "R-direct",
+   "near": 1,
+   "chosen": 187,
+   "argmax": 187,
+   "moved_by_tie": false,
+   "gold": [
+    139,
+    183
+   ],
+   "entity": "Aoife",
+   "n_entity_eps": 14,
+   "chosen_gold": false,
+   "argmax_gold": false
+  },
+  {
+   "qid": "p_o10",
+   "kind": "open-self",
+   "near": 2,
+   "chosen": 81,
+   "argmax": 81,
+   "moved_by_tie": false
+  },
+  {
+   "qid": "p_u09",
+   "kind": "R-direct",
+   "near": 3,
+   "chosen": 191,
+   "argmax": 93,
+   "moved_by_tie": true,
+   "gold": [
+    93
+   ],
+   "entity": "Declan",
+   "n_entity_eps": 19,
+   "chosen_gold": false,
+   "argmax_gold": true
+  },
+  {
+   "qid": "p_u03",
+   "kind": "R-direct",
+   "near": 2,
+   "chosen": 131,
+   "argmax": 131,
+   "moved_by_tie": false,
+   "gold": [
+    109,
+    112,
+    184
+   ],
+   "entity": "Wispa",
+   "n_entity_eps": 6,
+   "chosen_gold": false,
+   "argmax_gold": false
+  },
+  {
+   "qid": "p_du04",
+   "kind": "R-direct",
+   "near": 3,
+   "chosen": 158,
+   "argmax": 121,
+   "moved_by_tie": true,
+   "gold": [
+    7,
+    54
+   ],
+   "entity": "the black cab",
+   "n_entity_eps": 0,
+   "chosen_gold": false,
+   "argmax_gold": false
+  },
+  {
+   "qid": "p_d14",
+   "kind": "R-direct",
+   "near": 1,
+   "chosen": 23,
+   "argmax": 23,
+   "moved_by_tie": false,
+   "gold": [
+    23,
+    132
+   ],
+   "entity": "Nugget",
+   "n_entity_eps": 3,
+   "chosen_gold": true,
+   "argmax_gold": true
+  },
+  {
+   "qid": "p_du11",
+   "kind": "R-direct",
+   "near": 1,
+   "chosen": 109,
+   "argmax": 109,
+   "moved_by_tie": false,
+   "gold": [
+    20,
+    66,
+    103
+   ],
+   "entity": "Wispa",
+   "n_entity_eps": 6,
+   "chosen_gold": false,
+   "argmax_gold": false
+  },
+  {
+   "qid": "p_r08",
+   "kind": "R-reworded",
+   "near": 2,
+   "chosen": 169,
+   "argmax": 169,
+   "moved_by_tie": false,
+   "gold": [
+    157
+   ],
+   "entity": "Eamon",
+   "n_entity_eps": 4,
+   "chosen_gold": false,
+   "argmax_gold": false
+  },
+  {
+   "qid": "p_n09",
+   "kind": "never",
+   "near": 2,
+   "chosen": 91,
+   "argmax": 91,
+   "moved_by_tie": false
+  },
+  {
+   "qid": "p_r05",
+   "kind": "R-reworded",
+   "near": 1,
+   "chosen": 174,
+   "argmax": 174,
+   "moved_by_tie": false,
+   "gold": [
+    18,
+    173
+   ],
+   "entity": "Aoife",
+   "n_entity_eps": 14,
+   "chosen_gold": false,
+   "argmax_gold": false
+  },
+  {
+   "qid": "p_h04",
+   "kind": "R-direct",
+   "near": 2,
+   "chosen": 149,
+   "argmax": 149,
+   "moved_by_tie": false,
+   "gold": [
+    75,
+    124
+   ],
+   "entity": "Odhran",
+   "n_entity_eps": 27,
+   "chosen_gold": false,
+   "argmax_gold": false
+  },
+  {
+   "qid": "p_r15",
+   "kind": "R-reworded",
+   "near": 2,
+   "chosen": 85,
+   "argmax": 21,
+   "moved_by_tie": true,
+   "gold": [
+    85
+   ],
+   "entity": "Nugget",
+   "n_entity_eps": 3,
+   "chosen_gold": true,
+   "argmax_gold": false
+  },
+  {
+   "qid": "p_d09",
+   "kind": "R-direct",
+   "near": 1,
+   "chosen": 63,
+   "argmax": 63,
+   "moved_by_tie": false,
+   "gold": [
+    64,
+    89
+   ],
+   "entity": "the flat in Holywood",
+   "n_entity_eps": 0,
+   "chosen_gold": false,
+   "argmax_gold": false
+  },
+  {
+   "qid": "p_d04",
+   "kind": "R-direct",
+   "near": 1,
+   "chosen": 121,
+   "argmax": 121,
+   "moved_by_tie": false,
+   "gold": [
+    121,
+    156,
+    198
+   ],
+   "entity": "Eamon",
+   "n_entity_eps": 4,
+   "chosen_gold": true,
+   "argmax_gold": true
+  },
+  {
+   "qid": "p_r17",
+   "kind": "R-reworded",
+   "near": 1,
+   "chosen": 25,
+   "argmax": 25,
+   "moved_by_tie": false,
+   "gold": [
+    197
+   ],
+   "entity": "Dan",
+   "n_entity_eps": 6,
+   "chosen_gold": false,
+   "argmax_gold": false
+  },
+  {
+   "qid": "p_du06",
+   "kind": "R-direct",
+   "near": 1,
+   "chosen": 87,
+   "argmax": 87,
+   "moved_by_tie": false,
+   "gold": [
+    91
+   ],
+   "entity": "the flat in Holywood",
+   "n_entity_eps": 0,
+   "chosen_gold": false,
+   "argmax_gold": false
+  },
+  {
+   "qid": "p_r03",
+   "kind": "R-reworded",
+   "near": 1,
+   "chosen": 169,
+   "argmax": 169,
+   "moved_by_tie": false,
+   "gold": [
+    169
+   ],
+   "entity": "Roisin",
+   "n_entity_eps": 2,
+   "chosen_gold": true,
+   "argmax_gold": true
+  },
+  {
+   "qid": "p_h03",
+   "kind": "R-direct",
+   "near": 12,
+   "chosen": 187,
+   "argmax": 105,
+   "moved_by_tie": true,
+   "gold": [
+    105,
+    125
+   ],
+   "entity": "Aoife",
+   "n_entity_eps": 14,
+   "chosen_gold": false,
+   "argmax_gold": true
+  },
+  {
+   "qid": "p_n06",
+   "kind": "never",
+   "near": 25,
+   "chosen": 188,
+   "argmax": 115,
+   "moved_by_tie": true
+  },
+  {
+   "qid": "p_r09",
+   "kind": "R-reworded",
+   "near": 1,
+   "chosen": 30,
+   "argmax": 30,
+   "moved_by_tie": false,
+   "gold": [
+    30
+   ],
+   "entity": "Sean",
+   "n_entity_eps": 8,
+   "chosen_gold": true,
+   "argmax_gold": true
+  },
+  {
+   "qid": "p_du01",
+   "kind": "R-direct",
+   "near": 1,
+   "chosen": 8,
+   "argmax": 8,
+   "moved_by_tie": false,
+   "gold": [
+    8,
+    74
+   ],
+   "entity": "Sean",
+   "n_entity_eps": 8,
+   "chosen_gold": true,
+   "argmax_gold": true
+  },
+  {
+   "qid": "p_n01",
+   "kind": "never",
+   "near": 3,
+   "chosen": 132,
+   "argmax": 132,
+   "moved_by_tie": false
+  },
+  {
+   "qid": "p_d08",
+   "kind": "R-direct",
+   "near": 1,
+   "chosen": 28,
+   "argmax": 28,
+   "moved_by_tie": false,
+   "gold": [
+    28,
+    116
+   ],
+   "entity": "Gerard",
+   "n_entity_eps": 6,
+   "chosen_gold": true,
+   "argmax_gold": true
+  },
+  {
+   "qid": "p_r06",
+   "kind": "R-reworded",
+   "near": 3,
+   "chosen": 177,
+   "argmax": 111,
+   "moved_by_tie": true,
+   "gold": [
+    174
+   ],
+   "entity": "Odhran",
+   "n_entity_eps": 27,
+   "chosen_gold": false,
+   "argmax_gold": false
+  },
+  {
+   "qid": "p_d02",
+   "kind": "R-direct",
+   "near": 1,
+   "chosen": 131,
+   "argmax": 131,
+   "moved_by_tie": false,
+   "gold": [
+    20,
+    66,
+    103
+   ],
+   "entity": "Wispa",
+   "n_entity_eps": 6,
+   "chosen_gold": false,
+   "argmax_gold": false
+  },
+  {
+   "qid": "p_d12",
+   "kind": "R-direct",
+   "near": 1,
+   "chosen": 8,
+   "argmax": 8,
+   "moved_by_tie": false,
+   "gold": [
+    142
+   ],
+   "entity": "Sean",
+   "n_entity_eps": 8,
+   "chosen_gold": false,
+   "argmax_gold": false
+  },
+  {
+   "qid": "p_r13",
+   "kind": "R-reworded",
+   "near": 1,
+   "chosen": 90,
+   "argmax": 90,
+   "moved_by_tie": false,
+   "gold": [
+    90
+   ],
+   "entity": "the flat in Holywood",
+   "n_entity_eps": 0,
+   "chosen_gold": true,
+   "argmax_gold": true
+  },
+  {
+   "qid": "p_u08",
+   "kind": "R-direct",
+   "near": 1,
+   "chosen": 76,
+   "argmax": 76,
+   "moved_by_tie": false,
+   "gold": [
+    172
+   ],
+   "entity": "Dan",
+   "n_entity_eps": 6,
+   "chosen_gold": false,
+   "argmax_gold": false
+  },
+  {
+   "qid": "p_n12",
+   "kind": "never",
+   "near": 4,
+   "chosen": 196,
+   "argmax": 81,
+   "moved_by_tie": true
+  },
+  {
+   "qid": "p_du08",
+   "kind": "R-direct",
+   "near": 2,
+   "chosen": 158,
+   "argmax": 158,
+   "moved_by_tie": false,
+   "gold": [
+    53
+   ],
+   "entity": "Sean",
+   "n_entity_eps": 8,
+   "chosen_gold": false,
+   "argmax_gold": false
+  },
+  {
+   "qid": "p_h01",
+   "kind": "R-direct",
+   "near": 2,
+   "chosen": 133,
+   "argmax": 84,
+   "moved_by_tie": true,
+   "gold": [
+    10,
+    37,
+    65
+   ],
+   "entity": "Dan",
+   "n_entity_eps": 6,
+   "chosen_gold": false,
+   "argmax_gold": false
+  },
+  {
+   "qid": "p_o05",
+   "kind": "open-plain",
+   "near": 2,
+   "chosen": 142,
+   "argmax": 142,
+   "moved_by_tie": false
+  },
+  {
+   "qid": "p_du07",
+   "kind": "R-direct",
+   "near": 1,
+   "chosen": 38,
+   "argmax": 38,
+   "moved_by_tie": false,
+   "gold": [
+    38
+   ],
+   "entity": "Declan's spare room",
+   "n_entity_eps": 0,
+   "chosen_gold": true,
+   "argmax_gold": true
+  },
+  {
+   "qid": "p_d11",
+   "kind": "R-direct",
+   "near": 1,
+   "chosen": 31,
+   "argmax": 31,
+   "moved_by_tie": false,
+   "gold": [
+    31,
+    143
+   ],
+   "entity": "Fintan",
+   "n_entity_eps": 2,
+   "chosen_gold": true,
+   "argmax_gold": true
+  },
+  {
+   "qid": "p_r11",
+   "kind": "R-reworded",
+   "near": 2,
+   "chosen": 60,
+   "argmax": 50,
+   "moved_by_tie": true,
+   "gold": [
+    55
+   ],
+   "entity": "Odhran",
+   "n_entity_eps": 27,
+   "chosen_gold": false,
+   "argmax_gold": false
+  },
+  {
+   "qid": "p_d06",
+   "kind": "R-direct",
+   "near": 17,
+   "chosen": 196,
+   "argmax": 80,
+   "moved_by_tie": true,
+   "gold": [
+    10,
+    80
+   ],
+   "entity": "Declan",
+   "n_entity_eps": 19,
+   "chosen_gold": false,
+   "argmax_gold": true
+  },
+  {
+   "qid": "p_du10",
+   "kind": "R-direct",
+   "near": 1,
+   "chosen": 46,
+   "argmax": 46,
+   "moved_by_tie": false,
+   "gold": [
+    46,
+    150
+   ],
+   "entity": "Jaffa",
+   "n_entity_eps": 3,
+   "chosen_gold": true,
+   "argmax_gold": true
+  },
+  {
+   "qid": "p_r02",
+   "kind": "R-reworded",
+   "near": 2,
+   "chosen": 91,
+   "argmax": 42,
+   "moved_by_tie": true,
+   "gold": [
+    42,
+    168
+   ],
+   "entity": "Bernadette",
+   "n_entity_eps": 0,
+   "chosen_gold": false,
+   "argmax_gold": true
+  },
+  {
+   "qid": "p_n11",
+   "kind": "never",
+   "near": 2,
+   "chosen": 158,
+   "argmax": 121,
+   "moved_by_tie": true
+  },
+  {
+   "qid": "p_r14",
+   "kind": "R-reworded",
+   "near": 1,
+   "chosen": 67,
+   "argmax": 67,
+   "moved_by_tie": false,
+   "gold": [
+    67
+   ],
+   "entity": "Shauna",
+   "n_entity_eps": 4,
+   "chosen_gold": true,
+   "argmax_gold": true
+  },
+  {
+   "qid": "p_n08",
+   "kind": "never",
+   "near": 3,
+   "chosen": 104,
+   "argmax": 41,
+   "moved_by_tie": true
+  }
+ ],
+ "summary": {
+  "rows": 50,
+  "moved_by_tie_all": 20,
+  "near_ge3_all": 15,
+  "R_rows": 39,
+  "R_chosen_gold": 14,
+  "R_argmax_gold": 17,
+  "R_argmax_gold_lost_to_tie": 5,
+  "R_no_gold_found": 0,
+  "entity_in_<=4_eps": {
+   "n": 16,
+   "chosen_gold": 10,
+   "argmax_gold": 10
+  },
+  "entity_in_>=5_eps": {
+   "n": 23,
+   "chosen_gold": 4,
+   "argmax_gold": 7
+  }
+ }
+}
