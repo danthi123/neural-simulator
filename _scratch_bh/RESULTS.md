@@ -196,3 +196,76 @@ Both stay at the A0 level on facts (g >= 16 <= 0.023). Language: A2 4.973 and A3
 - Pre-stated REMEDY fallbacks: (a) and (e) both held, so the "fallback" (C2a or C2e) is not triggered. The line named in REMEDY for "attach the hippocampus to an A0 that already binds (the P4_clean_near end state)" is the
   natural next step: A0 at 8M has recall_acc_0 0.98 (states are saved only at 14.4M and 16M, when it has sagged to 0.55; an 8M state is not saved), so the next step needs a run that saves the 8M state.
 - Open items for the next round (not done, timebox): (1) why A1's in-context copy forms 4M later than A0's; (2) why the cross-window read gets no gradient even with 15% gap 2-8 and 80% gap >= 2 after 11M (hit@m 0.28 at 4M then 0.02: a window of useful selection that the cortex never uses); (3) the sag of the in-context binding after 11M for both seeds.
+
+
+# Round 3 (2026-12-24): item x context key (F1 `key=conj`) and no-sink reinstatement read (F2 `read=reinst`), s42 only
+Design: `R3_DESIGN.md` (committed before any run). SPEC bars unchanged. All numbers below are read from `results_r3/*.json` (Step 0: `step0_A0.json`, `step0_A1_4M.json`,
+`step0_A1_8M.json`, gate `step0.json`; arms: `RA0/RA3/RA4/RF1/RF12_s42_12M.json`, `CF1/CF12_s42_16M.json`; bar tables `bars_*.json`).
+Code: `plugins/hctx.py` (conj, reinst), `plugins/memtrf.py` (`init`), `bh_run.py` (`--resume`, arms R3-conj*, A1-conj*), `r3_step0.py`, `r3_gate.py`. 29 tests pass under `tools/cpusim.sh`
+(9 new; one compares the new hctx.py with the round-2 hctx.py of commit 270f54314: losses, weights, stores bitwise equal with every switch at its default).
+Two deviations from the design, both recorded: FamEmb is zero-initialised (not N(0, 0.02)) so step 0 of `reinst` equals the plain cortex; the token-count EMA is bias-corrected.
+Chosen variant (dev life, fixed before the main life was read): `conj_l0_hab_homeo` (item trace from the token embedding, repetition suppression, homeostasis); kw `{"key":"conj","l_i":0,"nu":"hab","homeo":1}`; theta (dev) 0.324.
+
+## Step 0 (no training, A0-8M cortex, interface at its random init; 32 rows, GPU) - told-slot rank among about 16k visible slots, chance hit@8 0.0005
+| variant | hit@8 g2 / g16 / g128 | hit@1 g16 | rank median g16 | twin margin>0 g16 / g128 | familiarity AUROC |
+|---|---|---|---|---|---|
+| prev (today's key) | 0.000 / 0.008 / 0.008 | 0.000 | 8832 | 0.34 / 0.32 | 0.476 |
+| conj l0 hab | 0.039 / 0.031 / 0.008 | 0.016 | 3762 | 0.60 / 0.51 | 0.476 |
+| conj l1 hab | 0.000 / 0.016 / 0.016 | 0.000 | 1672 | 0.55 / 0.47 | 0.467 |
+| conj l1 flat | 0.008 / 0.000 / 0.008 | 0.000 | 1773 | 0.52 / 0.45 | 0.471 |
+| conj l1 hab homeo | 0.008 / 0.023 / 0.000 | 0.000 | 1106 | 0.34 / 0.38 | 0.474 |
+| **conj l0 hab homeo (chosen)** | 0.055 / 0.086 / 0.047 | 0.031 | 811 | 0.45 / 0.52 | 0.470 |
+Strict design gate (F1: hit@8 >= 0.50 and hit@1 >= 0.25 at g16 and g128, twin >= 0.70): FAIL by 6-10x on every variant. Task kill rule (>= 3x chance at g >= 16, i.e. hit@8 >= 0.0015):
+met by the chosen variant, so the arms were run. F2-S0 (AUROC >= 0.80, mixture probe >= 0.25 vs chance 0.05, s split 0.5 / 0.2): FAIL on every variant (AUROC 0.47-0.51; mixture probe 0.02-0.07;
+median s told/never 0.48 / 0.56 for the chosen variant: the familiarity signal does not separate told from never-told). Reference, trained interface (A1 states, same life): A1-4M prev hit@8 0.22 / 0.24 / 0.23,
+A1-8M prev 0.016 / 0.008 / 0.000, A1-8M conj l1 hab homeo 0.016 / 0.039 / 0.008 (a trained W_q does not rescue the item half). Told-slot ridge probe 0.27-0.38 (chance 0.05).
+Also measured: name pieces occur about 1.3 times per 4096 training tokens (so n0 = 1 gives them nu 0.43, not about 1; the suppression is weak for names), the unit-rate max/mean ratio is 27-53 without homeostasis and 5-7 with it.
+CPU Step 0 on 12 rows (`results_r3/cpu/`, run while the GPU was paused) agrees: chosen-variant hit@8 0.083 / 0.104 / 0.021, all strict gates fail, familiarity AUROC 0.50.
+
+**Competitor census (A1-4M, old key, 369 told items, 21405 slots outranking the told slot):** 74.5% are wiki slots, 25.4% are event slots of other entities, 0.04% are slots of the same entity.
+The R3_DESIGN hypothesis (same-frame slots of other entities dominate) is not supported as stated: most outranking slots are ordinary text; the share of event slots is far above their share of the store, so
+frame-matching exists, but it is the minority. (Event-span labels: tells exactly, queries as the 15 tokens up to the answer.)
+
+## Arms (s42, same C1 stream sha, same answer-weight flags). Retrofit: A0 8M state + 4M tokens, battery at 12M. Co-trained: 16M.
+| arm | g0 | g2 | g16 | g128 | g384 | hit@m (g16 / g128) | NULL (1-s) mass told | heldout live / empty | s/Mtok |
+|---|---|---|---|---|---|---|---|---|---|
+| RA0 (A0 resumed) | 0.602 | 0.000 | 0.000 | 0.000 | 0.000 | | | 5.164 / 5.164 | 9.9 |
+| RA3 (BH as is) | 0.625 | 0.000 | 0.000 | 0.000 | 0.000 | 0.047 / 0.008 | 0.965 | 5.110 / 5.203 | 23.9 |
+| RA4 (MemTrf attached) | 0.453 | 0.000 | 0.000 | 0.000 | 0.000 | | | 5.163 / 5.168 | 30.9 |
+| RF1 (conj) | 0.602 | 0.000 | 0.000 | 0.000 | 0.000 | 0.023 / 0.062 | 0.981 | 5.111 / 5.194 | 32.1 |
+| RF12 (conj + reinst) | 0.562 | 0.000 | 0.000 | 0.000 | 0.000 | 0.148 / 0.078 | 0.428 | 5.146 / 5.208 | 31.8 |
+| A0 (round 2, 16M) | 0.555 | 0.000 | 0.000 | 0.008 | 0.000 | | | 5.054 / 5.054 | 10.4 |
+| A1 (round 2, 16M) | 0.641 | 0.000 | 0.000 | 0.016 | 0.000 | 0.047 / 0.023 | 0.987 | 5.040 / 5.157 | 24.5 |
+| A4 (round 2, 16M) | 0.820 | 0.000 | 0.000 | 0.016 | 0.008 | | | 5.060 / 5.079 | 32.1 |
+| **CF1 (conj, 16M)** | 0.406 | **0.273** | **0.148** | 0.031 | 0.016 | **0.594 / 0.578** | 0.797 | 5.000 / 5.107 | 32.1 |
+| CF12 (conj + reinst, 16M) | 0.180 | 0.000 | 0.016 | 0.008 | 0.023 | 0.453 / 0.484 | 0.290 | 5.102 / 5.186 | 31.9 |
+CF1 trajectory (g0 / g2 / g16 / g128 / hit@m): 4M 0.938 / 0.055 / 0.023 / 0.070 / 0.191; 8M 0.984 / 0.055 / 0.055 / 0.055 / 0.109; 16M 0.406 / 0.273 / 0.148 / 0.031 / 0.443.
+CF12: 4M 0.914 / 0.094 / 0.039 / 0.062; 8M 0.977 / 0.086 / 0.086 / 0.086; 16M 0.180 / 0.000 / 0.016 / 0.008. (g0 at the end is low for both: the in-context copy sags at 16M in A0 too, 0.555.)
+
+## Bar table (report.py; s42; A0 / A4 / A6 are the matched baselines: round-2 files for co-trained, RA0 / RA4 for retrofit; B3 needs A2/A3 from the 14.4M state, not evaluable)
+| bar | CF1 | CF12 | RF1 | RF12 | RA3 (control) |
+|---|---|---|---|---|---|
+| B0 (A0 side, unchanged inputs) | FAIL (c: A6 0.477 / 0.445) | FAIL (c) | FAIL (c; e is a 16M guard, A0 here is 12M: 5.164) | FAIL | FAIL |
+| B1 recall_128 >= 0.50, >= A0 + 0.30, 384 <= 0.10 | **FAIL** (0.031 vs A0 0.008; 384 0.016) | FAIL (0.008) | FAIL (0.000) | FAIL (0.000) | FAIL (0.000) |
+| B2 heldout_live <= A0 + 0.03 | PASS (4.999 vs 5.054) | FAIL (5.102 vs 5.054) | PASS (5.111 vs 5.164) | PASS (5.146 vs 5.164) | PASS (5.110) |
+| B3 interface language | not evaluable | not evaluable | not evaluable | not evaluable | not evaluable |
+| B4 hard stop vs MemTrf (recall ok and a gain >= 0.15) | FAIL (sib. -0.090, new +0.031, abstain +0.086) | FAIL (+0.035, 0.000, +0.018) | FAIL (-0.020, 0.000, +0.004) | FAIL (0.000, 0.000, +0.004) | FAIL |
+| B5 abstention (never >= 0.60, false_unk <= 0.20, AUROC >= 0.80) | FAIL (0.828, 0.664, 0.601) | FAIL (0.926, 0.898, 0.535) | FAIL (0.988, 0.996, 0.538) | FAIL (0.984, 0.992, 0.532) | FAIL (0.992, 0.988, 0.513) |
+EXPLORE_GO: FAIL for every arm.
+
+## Decision rule (R3_DESIGN section 5, stated before the data)
+Recall signal = recall_acc_16 >= 0.30 at the arm's last checkpoint with A0 <= 0.10 and the shuffled-values lesion <= 0.10. Best arm CF1: recall_acc_16 0.148 (g2 0.273). Not met by any arm.
+s102 not run (precondition recall_128 >= 0.30 not met: 0.031). Lesion on the CF1 end state queued only as information (see below).
+
+## Verdict: KILL by the pre-stated rule (BH problem, closes 12-25). Banked + one lead.
+What the round shows:
+1. Step 0 killed the premise of both fixes as designed: a fixed random item half (token embedding or layer-1 trace, repetition-suppressed) puts the told slot in the top 8 for 3-9% of items (design needs 50%) and twin separation is at chance (0.45-0.6);
+   the familiarity signal that F2 was built on has AUROC 0.47-0.51, so reinstatement strength cannot separate told from never-told cues. The census shows the dominant competitors are ordinary text slots (75%), not frame twins.
+2. In retrofit (4M tokens from the binding A0 state) nothing recalls across windows (RF1, RF12, RA3 all 0.000 at g >= 2), as A4 does not either.
+3. LEAD, not a pass: co-trained `key=conj` (CF1) is the first arm in the whole BH problem with a cross-window read: recall_acc_2 0.273 and recall_acc_16 0.148 (A0 0.000, A1 0.000, A4 0.000 at 16M), hit@m 0.59 (round-2 A1: 0.05),
+   NULL mass 0.80 (A1 0.99), heldout_live 5.000 (best of all arms). It is far below the bar (0.30 at g16, 0.50 at g128), g128 is still 0.031, and its in-context copy sagged (g0 0.406). The store-specific lesion is pending (below).
+   The reinstatement read (F2) hurt: CF12 is worse than CF1 on every cell and fails B2.
+New limit, if the owner overrides the KILL: ONE run only, CF1 continued to 32M tokens on s42 (about 22 min of 3090, same flags, `--resume` from `states/r3_CF1_s42_16M.pt` needs the 16M stream window), success = recall_acc_16 >= 0.30 with A0 <= 0.10 and lesion <= 0.10; else the method is closed. Not queued.
+Banked: the C1 curriculum, the harness and battery, the 16M negatives, the sink/competitor decomposition (and its census correction), Step-0 numbers for both fixes, the `conj`/`reinst`/`init`/`resume` code behind off-by-default switches, states `r3_*_12M.pt` / `r3_CF*_16M.pt`.
+Verdict scope: a fixed one-shot store with a learned read at 33.5M / 16M tokens, not the capability. Next method named: the reinstatement read inside the live brain's hippocampus (1.5B cortex already binds); F2 as built here is not evidence for it (its Step 0 failed).
+Prior-art search for EM-LLM and TRIME is still owed before any write-up (not done in this round).

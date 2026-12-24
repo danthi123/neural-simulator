@@ -1,0 +1,94 @@
+{
+ "tag": "A1_4M_census",
+ "state": "_scratch_bh/states/r3_A1_s42_4M.pt",
+ "kind": "A1",
+ "rows": 32,
+ "warm_windows": 250,
+ "variants": {
+  "prev": {
+   "kw": {},
+   "main": {
+    "recall_g2": {
+     "n": 128,
+     "n_alive": 128,
+     "hit8": 0.21875,
+     "hit1": 0.0390625,
+     "rank_median": 19.0,
+     "chance_hit8": 0.00048828125,
+     "ov_told": 0.319580078125,
+     "ov_chance": 0.029658660292625427,
+     "o_told": 0.41099855763604864,
+     "o_chance": 0.03886027207772713,
+     "o1_told": 0.8009613454341888
+    },
+    "recall_g16": {
+     "n": 128,
+     "n_alive": 128,
+     "hit8": 0.2421875,
+     "hit1": 0.0546875,
+     "rank_median": 18.0,
+     "chance_hit8": 0.00048828125,
+     "ov_told": 0.329345703125,
+     "ov_chance": 0.02977725863456726,
+     "o_told": 0.4283792420756072,
+     "o_chance": 0.03936240177426953,
+     "o1_told": 0.8132559359073639
+    },
+    "recall_g128": {
+     "n": 128,
+     "n_alive": 128,
+     "hit8": 0.234375,
+     "hit1": 0.0234375,
+     "rank_median": 19.5,
+     "chance_hit8": 0.00048828125,
+     "ov_told": 0.312744140625,
+     "ov_chance": 0.029526665806770325,
+     "o_told": 0.4054285765159875,
+     "o_chance": 0.038921742961974815,
+     "o1_told": 0.8224688768386841
+    },
+    "recall_g384": {
+     "n": 128,
+     "n_alive": 0
+    },
+    "twin_g16": {
+     "n": 128,
+     "frac_margin_pos": 0.546875,
+     "margin_mean": 0.01424060705176089,
+     "frac_tie": 0.0078125
+    },
+    "twin_g128": {
+     "n": 128,
+     "frac_margin_pos": 0.5078125,
+     "margin_mean": 0.012039921843097545,
+     "frac_tie": 0.0
+    },
+    "familiarity": {
+     "auroc_told_vs_never": 0.4785614013671875,
+     "o1_told_median": 0.819432944059372,
+     "o1_never_median": 0.8313292860984802,
+     "n_told": 256,
+     "n_never": 256
+    },
+    "mixture_probe": {
+     "n": 384,
+     "acc_cv": 0.059895833333333336,
+     "chance": 0.05
+    },
+    "told_slot_probe": {
+     "n": 384,
+     "acc_cv": 0.375,
+     "chance": 0.05
+    },
+    "census": {
+     "n_items": 369,
+     "n_outranking_slots": 21405,
+     "other_entity": 0.2541462275169353,
+     "same_entity": 0.0003737444522307872,
+     "wiki": 0.7454800280308339
+    },
+    "secs": 21.17748260498047
+   }
+  }
+ }
+}

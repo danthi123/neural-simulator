@@ -1,0 +1,24 @@
+{
+ "dev_hit8_g16": {
+  "conj_l0_hab": 0.03125,
+  "conj_l1_hab": 0.0,
+  "conj_l1_flat": 0.0,
+  "conj_l1_hab_homeo": 0.03125,
+  "conj_l0_hab_homeo": 0.046875
+ },
+ "chosen": "conj_l0_hab_homeo",
+ "f1_loose": true,
+ "f1_strict": false,
+ "f2_strict": false,
+ "twin_frac": [
+  0.4453125,
+  0.515625
+ ],
+ "theta": 0.32368261367082596,
+ "kw": {
+  "key": "conj",
+  "l_i": 0,
+  "nu": "hab",
+  "homeo": 1
+ }
+}

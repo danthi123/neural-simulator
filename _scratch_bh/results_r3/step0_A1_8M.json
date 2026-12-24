@@ -1,0 +1,267 @@
+{
+ "tag": "A1_8M",
+ "state": "_scratch_bh/states/r3_A1_s42_8M.pt",
+ "kind": "A1",
+ "rows": 32,
+ "warm_windows": 250,
+ "variants": {
+  "prev": {
+   "kw": {},
+   "main": {
+    "recall_g2": {
+     "n": 128,
+     "n_alive": 128,
+     "hit8": 0.015625,
+     "hit1": 0.0,
+     "rank_median": 4167.5,
+     "chance_hit8": 0.00048828125,
+     "ov_told": 0.09619140625,
+     "ov_chance": 0.05744977295398712,
+     "o_told": 0.1172537440384076,
+     "o_chance": 0.0625684970873408,
+     "o1_told": 0.6502401828765869
+    },
+    "recall_g16": {
+     "n": 128,
+     "n_alive": 128,
+     "hit8": 0.0078125,
+     "hit1": 0.0,
+     "rank_median": 3106.0,
+     "chance_hit8": 0.00048828125,
+     "ov_told": 0.097900390625,
+     "ov_chance": 0.05573315918445587,
+     "o_told": 0.1231519409188877,
+     "o_chance": 0.059625970461638644,
+     "o1_told": 0.6701171398162842
+    },
+    "recall_g128": {
+     "n": 128,
+     "n_alive": 128,
+     "hit8": 0.0,
+     "hit1": 0.0,
+     "rank_median": 3433.0,
+     "chance_hit8": 0.00048828125,
+     "ov_told": 0.096435546875,
+     "ov_chance": 0.05585333704948425,
+     "o_told": 0.1108478026130797,
+     "o_chance": 0.059816054825205356,
+     "o1_told": 0.6602469086647034
+    },
+    "recall_g384": {
+     "n": 128,
+     "n_alive": 0
+    },
+    "twin_g16": {
+     "n": 128,
+     "frac_margin_pos": 0.484375,
+     "margin_mean": 0.009693351514385995,
+     "frac_tie": 0.2421875
+    },
+    "twin_g128": {
+     "n": 128,
+     "frac_margin_pos": 0.390625,
+     "margin_mean": 0.005963121410673011,
+     "frac_tie": 0.234375
+    },
+    "familiarity": {
+     "auroc_told_vs_never": 0.4939727783203125,
+     "o1_told_median": 0.668925940990448,
+     "o1_never_median": 0.6724371612071991,
+     "n_told": 256,
+     "n_never": 256
+    },
+    "mixture_probe": {
+     "n": 384,
+     "acc_cv": 0.049479166666666664,
+     "chance": 0.05
+    },
+    "told_slot_probe": {
+     "n": 384,
+     "acc_cv": 0.2994791666666667,
+     "chance": 0.05
+    },
+    "secs": 21.194806814193726
+   }
+  },
+  "conj_l1_hab_homeo": {
+   "kw": {
+    "key": "conj",
+    "l_i": 1,
+    "nu": "hab",
+    "homeo": 1
+   },
+   "stats": {
+    "cnt_per_4096_name_pieces_train_median": 1.333929181098938,
+    "cnt_value_tokens_median": 1.5463993549346924,
+    "cnt_max": 294.9789733886719,
+    "act_max_ratio_ctx": 5.196466445922852,
+    "act_max_ratio_item": 9.602757453918457
+   },
+   "main": {
+    "recall_g2": {
+     "n": 128,
+     "n_alive": 128,
+     "hit8": 0.015625,
+     "hit1": 0.0,
+     "rank_median": 784.5,
+     "chance_hit8": 0.00048828125,
+     "ov_told": 0.04833984375,
+     "ov_chance": 0.005762413144111633,
+     "o_told": 0.05928828585820156,
+     "o_chance": 0.0057817861106741475,
+     "o1_told": 0.3789033591747284
+    },
+    "recall_g16": {
+     "n": 128,
+     "n_alive": 128,
+     "hit8": 0.0390625,
+     "hit1": 0.0078125,
+     "rank_median": 909.5,
+     "chance_hit8": 0.00048828125,
+     "ov_told": 0.04931640625,
+     "ov_chance": 0.005437716841697693,
+     "o_told": 0.061984583107005164,
+     "o_chance": 0.005549751596845454,
+     "o1_told": 0.42108842730522156
+    },
+    "recall_g128": {
+     "n": 128,
+     "n_alive": 128,
+     "hit8": 0.0078125,
+     "hit1": 0.0,
+     "rank_median": 763.0,
+     "chance_hit8": 0.00048828125,
+     "ov_told": 0.0419921875,
+     "ov_chance": 0.005588099360466003,
+     "o_told": 0.05282065545452497,
+     "o_chance": 0.005514229551408789,
+     "o1_told": 0.39499856531620026
+    },
+    "recall_g384": {
+     "n": 128,
+     "n_alive": 0
+    },
+    "twin_g16": {
+     "n": 128,
+     "frac_margin_pos": 0.4453125,
+     "margin_mean": 0.010848821754734672,
+     "frac_tie": 0.21875
+    },
+    "twin_g128": {
+     "n": 128,
+     "frac_margin_pos": 0.34375,
+     "margin_mean": 0.002478635884472169,
+     "frac_tie": 0.3046875
+    },
+    "familiarity": {
+     "auroc_told_vs_never": 0.4882965087890625,
+     "o1_told_median": 0.3995092958211899,
+     "o1_never_median": 0.40962637960910797,
+     "n_told": 256,
+     "n_never": 256
+    },
+    "mixture_probe": {
+     "n": 384,
+     "acc_cv": 0.06770833333333333,
+     "chance": 0.05
+    },
+    "told_slot_probe": {
+     "n": 384,
+     "acc_cv": 0.2994791666666667,
+     "chance": 0.05
+    },
+    "secs": 31.312745094299316
+   }
+  },
+  "conj_l1_hab": {
+   "kw": {
+    "key": "conj",
+    "l_i": 1,
+    "nu": "hab",
+    "homeo": 0
+   },
+   "stats": {
+    "cnt_per_4096_name_pieces_train_median": 1.333929181098938,
+    "cnt_value_tokens_median": 1.5463993549346924,
+    "cnt_max": 294.9789733886719,
+    "act_max_ratio_ctx": 28.53435516357422,
+    "act_max_ratio_item": 92.74329376220703
+   },
+   "main": {
+    "recall_g2": {
+     "n": 128,
+     "n_alive": 128,
+     "hit8": 0.0234375,
+     "hit1": 0.0078125,
+     "rank_median": 1452.0,
+     "chance_hit8": 0.00048828125,
+     "ov_told": 0.12109375,
+     "ov_chance": 0.05901236832141876,
+     "o_told": 0.14973651621926365,
+     "o_chance": 0.06377546865405748,
+     "o1_told": 0.5689687132835388
+    },
+    "recall_g16": {
+     "n": 128,
+     "n_alive": 128,
+     "hit8": 0.015625,
+     "hit1": 0.0,
+     "rank_median": 1279.5,
+     "chance_hit8": 0.00048828125,
+     "ov_told": 0.12939453125,
+     "ov_chance": 0.06032520532608032,
+     "o_told": 0.1532597982477455,
+     "o_chance": 0.06334137447993271,
+     "o1_told": 0.6045094132423401
+    },
+    "recall_g128": {
+     "n": 128,
+     "n_alive": 128,
+     "hit8": 0.0,
+     "hit1": 0.0,
+     "rank_median": 2369.0,
+     "chance_hit8": 0.00048828125,
+     "ov_told": 0.10205078125,
+     "ov_chance": 0.06268398463726044,
+     "o_told": 0.11222062998558613,
+     "o_chance": 0.06605402034620056,
+     "o1_told": 0.5763893127441406
+    },
+    "recall_g384": {
+     "n": 128,
+     "n_alive": 0
+    },
+    "twin_g16": {
+     "n": 128,
+     "frac_margin_pos": 0.5703125,
+     "margin_mean": 0.02051589083748695,
+     "frac_tie": 0.0390625
+    },
+    "twin_g128": {
+     "n": 128,
+     "frac_margin_pos": 0.453125,
+     "margin_mean": 0.005255526676592126,
+     "frac_tie": 0.0703125
+    },
+    "familiarity": {
+     "auroc_told_vs_never": 0.4586029052734375,
+     "o1_told_median": 0.5851521492004395,
+     "o1_never_median": 0.5926540493965149,
+     "n_told": 256,
+     "n_never": 256
+    },
+    "mixture_probe": {
+     "n": 384,
+     "acc_cv": 0.057291666666666664,
+     "chance": 0.05
+    },
+    "told_slot_probe": {
+     "n": 384,
+     "acc_cv": 0.2994791666666667,
+     "chance": 0.05
+    },
+    "secs": 30.867377758026123
+   }
+  }
+ }
+}
