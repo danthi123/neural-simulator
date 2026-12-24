@@ -499,6 +499,8 @@ class HwqChooser:
             self._live = None
         j, info = decide(self.stats, ep_rows, [float(e.created) for e in eps], cand, Xq, cue_text, self.z0, self.kap,
                          **({} if self.seq_k is None else {"want_rank": True}))
+        if self.schema:
+            self._schema_last = None
         if self.schema and j is not None:   # Brain(recall_schema): stage 2 of schema-relative contrast on a fired choice
             from brain import recall_schema as _rs
             srec = _rs.stage2(self.stats, ep_rows, [float(e.created) for e in eps], cand, Xq, cue_text, info,
