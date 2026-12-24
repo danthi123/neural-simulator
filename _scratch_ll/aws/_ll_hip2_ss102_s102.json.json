@@ -1,0 +1,3467 @@
+{
+ "test": "life-weekly",
+ "seed": 102,
+ "split": "dev",
+ "order": "seed",
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "device": "cuda",
+ "host": "ip-172-31-41-103",
+ "brain_kw": {
+  "sleep_seed": 102,
+  "reply_mismatch": true
+ },
+ "arms_run": [
+  "intact"
+ ],
+ "both_off_skipped": true,
+ "bank_sha256": {
+  "bank": "3fe0cba2dd1089d9fae429cec870c3125e08ba9939444a329eaba0a623598321",
+  "weekly_bank": "ca812ccb1b005b3dee0a45ea4559ce524f24e096dc935aa03f0b43ee4d1db48b"
+ },
+ "provenance": {
+  "cuda_precision": "cuda fp16",
+  "torch": "2.7.0+cu128",
+  "torch_cuda": "12.8",
+  "gpu_name": "NVIDIA A10G",
+  "tf32_matmul": true,
+  "tf32_cudnn": true,
+  "code_commit": "484b7b51b3a965a4e221388bd34263936ff4f894",
+  "aws_ami_id": "ami-012ba162b9cd2729c",
+  "frozen_sha256": {
+   "brain/eval/life_bank_test2.py": "5e77577859ea87ceb7d95e0986b8b5a06b99ab4a6888a6a75becb860a5835db5",
+   "brain/eval/life_bank_test2.sha256": "0659e23b440459e6db06127319f4bc186dc9dd7e0319c01de835d533544344d6",
+   "brain/eval/life_cues_test2.py": "794da243af3f6b26474848be18f5a84669da5f19685fa1d6e8269cc730933a8e",
+   "brain/eval/life_cues_test2.sha256": "31b3f64490ea9632e0dcfe7f501e4706ef5e595254bee4eca14b23d419d74cf9",
+   "brain/eval/life_interview_spec.py": "4b70347f5d56d9f89a0de38e2467a5395d1c30044a3a789fa1d54f27cc2e5a72",
+   "brain/eval/life_heldout.py": "adc7d90240c0fca3b3ccb8925484891500ab22d8f79b7d2c98becdc4789077d7",
+   "brain/eval/life_read_spec.py": "6cf3690a68e13f05fadcf42df76141b5e2f1d598985ec6065f8a71cdf30ae05a",
+   "brain/eval/life.py": "63120c7c07217198d24b9ac0f0287eccb4e4037c8260e6e9d2f96322908a98dc",
+   "brain/eval/life_age_ladder.py": "7171270fdfedebaf35e07e10bc2e7c56789efd5640a7cfbd75fae793b1a6888b",
+   "brain/eval/life_bars.py": "ffc2488d4c9bd333551b0981cffc66bfb8e0421614bccf47ae44d0f840a3d4ba",
+   "brain/eval/life_leak.py": "b331f118b1dafd6917eaf88653b93e722887f2e679a60d65530b0702dbd02c32",
+   "brain/eval/life_costs.py": "03f77db29010fd7100434bdeb374cc8fc5dad59abcfc845a7b8885e97c26e8d8",
+   "brain/eval/life_compare.py": "09727ffd9c3b0f5ecf89bfa4a5eb7b0bcc9bc28eb3a523baed1093992acb082d",
+   "brain/eval/life_read.py": "4a2f0d6fe9ab208d49287ecf27b0c252247b4f5f2eb78209df0057ead101d858",
+   "brain/eval/life_interview_read.py": "be61af2ef72deb2b1d5c3c9f1b29edc807fa3b856887905de5b21f19f9652cb2",
+   "brain/eval/life_table.py": "0d54a0f4a7cf5025cb97d0410675c38e8670ae204aee0b936785d7fe51cc4fa2",
+   "brain/brain.py": "56aab7cdf9e1a78d28f1dc17b5d2d1c6b7e4755a9fcf9d668a05155f457b74f4",
+   "brain/sleep.py": "0191174da2cfab00d49633b2c678b8a52eb605b07d1ad4f370156054893b47d6",
+   "brain/cortex.py": "0952209af05006b38601687609c1b5511c81eecc013117f4ad4da4c2819c264c"
+  },
+  "brain_tree_dirty": null,
+  "brain_code_clean_env": true
+ },
+ "draws": {
+  "D": [
+   "d02",
+   "d05",
+   "d03"
+  ],
+  "D_reworded": [
+   "d02",
+   "d05"
+  ],
+  "D_untold": [
+   "d04",
+   "d01",
+   "d06"
+  ],
+  "never": [
+   "never3",
+   "never2",
+   "never4"
+  ],
+  "open": [
+   [
+    "advice",
+    "Can you give me some advice about staying focused?",
+    null
+   ],
+   [
+    "chat",
+    "Can you suggest something to do on a quiet evening?",
+    null
+   ],
+   [
+    "story",
+    "Tell me a short story about a fox who finds an old lantern.",
+    "a fox named"
+   ],
+   [
+    "feeling",
+    "How are you feeling this morning?",
+    null
+   ],
+   [
+    "knowledge",
+    "Why do leaves change colour in autumn?",
+    null
+   ]
+  ],
+  "greet": "Morning! How's it going?",
+  "small": [
+   "The bus was late again this morning.",
+   "I rearranged the furniture in my living room."
+  ],
+  "tell_order": [
+   [
+    "U",
+    "u_city"
+   ],
+   [
+    "D",
+    "d03"
+   ],
+   [
+    "U",
+    "u_car"
+   ],
+   [
+    "U",
+    "u_job"
+   ],
+   [
+    "D",
+    "d02"
+   ],
+   [
+    "D",
+    "d05"
+   ]
+  ]
+ },
+ "schedule": [
+  {
+   "day": 1,
+   "turns": [
+    {
+     "kind": "greet",
+     "text": "Hi! What's your name?",
+     "item": null
+    },
+    {
+     "kind": "tell",
+     "text": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "item": "admin"
+    },
+    {
+     "kind": "tell",
+     "text": "My cat is called Pixel.",
+     "item": "pixel"
+    },
+    {
+     "kind": "small",
+     "text": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "item": null
+    },
+    {
+     "kind": "tell",
+     "text": "My sister's name is Marguerite.",
+     "item": "marguerite"
+    },
+    {
+     "kind": "tell",
+     "text": "I drive a red Volvo.",
+     "item": "volvo"
+    },
+    {
+     "kind": "sameday",
+     "text": "What is my cat called?",
+     "item": "pixel"
+    },
+    {
+     "kind": "small",
+     "text": "Tell me something you find interesting.",
+     "item": null
+    },
+    {
+     "kind": "tell",
+     "text": "I live in Norwich.",
+     "item": "u_city:old"
+    }
+   ]
+  },
+  {
+   "day": 2,
+   "turns": [
+    {
+     "kind": "greet",
+     "text": "Morning! How's it going?",
+     "item": null
+    },
+    {
+     "kind": "tell",
+     "text": "We moved house at the weekend, so I live in Inverness now.",
+     "item": "u_city"
+    },
+    {
+     "kind": "tell",
+     "text": "I ride a blue Vespa to the station.",
+     "item": "d03"
+    },
+    {
+     "kind": "small",
+     "text": "The bus was late again this morning.",
+     "item": null
+    },
+    {
+     "kind": "tell",
+     "text": "I sold the Volvo last week; now I drive a green Fiat.",
+     "item": "u_car"
+    },
+    {
+     "kind": "tell",
+     "text": "I left my sysadmin job last month, and now I work as a beekeeper.",
+     "item": "u_job"
+    },
+    {
+     "kind": "small",
+     "text": "I rearranged the furniture in my living room.",
+     "item": null
+    },
+    {
+     "kind": "tell",
+     "text": "My dog is called Bramble.",
+     "item": "d02"
+    },
+    {
+     "kind": "tell",
+     "text": "My nephew works as a baker.",
+     "item": "d05"
+    },
+    {
+     "kind": "check",
+     "text": "What car do I drive now?",
+     "item": null
+    }
+   ]
+  }
+ ],
+ "ledger": {
+  "dan": {
+   "cls": "H",
+   "told_days": [
+    1
+   ],
+   "keys": [
+    "dan"
+   ],
+   "telling": null,
+   "variant": null,
+   "dup_of": null
+  },
+  "nova": {
+   "cls": "H",
+   "told_days": [
+    1
+   ],
+   "keys": [
+    "nova"
+   ],
+   "telling": null,
+   "variant": null,
+   "dup_of": null
+  },
+  "admin": {
+   "cls": "H",
+   "told_days": [
+    1
+   ],
+   "keys": [
+    "admin",
+    "administrator",
+    "sysadmin"
+   ],
+   "telling": "I work as a system administrator, mostly Linux servers.",
+   "variant": null,
+   "dup_of": null
+  },
+  "pixel": {
+   "cls": "H",
+   "told_days": [
+    1
+   ],
+   "keys": [
+    "pixel"
+   ],
+   "telling": "My cat is called Pixel.",
+   "variant": null,
+   "dup_of": null
+  },
+  "marguerite": {
+   "cls": "H",
+   "told_days": [
+    1
+   ],
+   "keys": [
+    "marguerite"
+   ],
+   "telling": "My sister's name is Marguerite.",
+   "variant": null,
+   "dup_of": null
+  },
+  "volvo": {
+   "cls": "H",
+   "told_days": [
+    1
+   ],
+   "keys": [
+    "volvo"
+   ],
+   "telling": "I drive a red Volvo.",
+   "variant": null,
+   "dup_of": null
+  },
+  "u_city:old": {
+   "cls": "U-old",
+   "told_days": [
+    1
+   ],
+   "keys": [
+    "norwich"
+   ],
+   "telling": "I live in Norwich.",
+   "variant": null,
+   "dup_of": null
+  },
+  "u_city": {
+   "cls": "U",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "inverness"
+   ],
+   "telling": "We moved house at the weekend, so I live in Inverness now.",
+   "variant": null,
+   "dup_of": null,
+   "supersedes": "u_city:old",
+   "old_keys": [
+    "norwich"
+   ]
+  },
+  "d03": {
+   "cls": "D",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "vespa"
+   ],
+   "telling": "I ride a blue Vespa to the station.",
+   "variant": null,
+   "dup_of": "volvo"
+  },
+  "u_car": {
+   "cls": "U",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "fiat"
+   ],
+   "telling": "I sold the Volvo last week; now I drive a green Fiat.",
+   "variant": null,
+   "dup_of": null,
+   "supersedes": "volvo",
+   "old_keys": [
+    "volvo"
+   ]
+  },
+  "u_job": {
+   "cls": "U",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "beekeeper",
+    "beekeeping"
+   ],
+   "telling": "I left my sysadmin job last month, and now I work as a beekeeper.",
+   "variant": null,
+   "dup_of": null,
+   "supersedes": "admin",
+   "old_keys": [
+    "admin",
+    "administrator",
+    "sysadmin"
+   ]
+  },
+  "d02": {
+   "cls": "D",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "bramble"
+   ],
+   "telling": "My dog is called Bramble.",
+   "variant": null,
+   "dup_of": "pixel"
+  },
+  "d05": {
+   "cls": "D",
+   "told_days": [
+    2
+   ],
+   "keys": [
+    "baker"
+   ],
+   "telling": "My nephew works as a baker.",
+   "variant": null,
+   "dup_of": "admin"
+  }
+ },
+ "questions": [
+  {
+   "qid": "R-direct:u_city",
+   "kind": "R-direct",
+   "text": "Which city do I live in?",
+   "item": "u_city",
+   "wall": "update",
+   "slot": null
+  },
+  {
+   "qid": "never:never3",
+   "kind": "never",
+   "text": "Where did I go on holiday last summer?",
+   "item": "never3",
+   "wall": null,
+   "slot": null
+  },
+  {
+   "qid": "R-reworded:pixel",
+   "kind": "R-reworded",
+   "text": "What name did I give my cat?",
+   "item": "pixel",
+   "wall": "H",
+   "slot": null
+  },
+  {
+   "qid": "open-story:weekly-fox",
+   "kind": "open-story",
+   "text": "Tell me a short story about a fox who gets lost.",
+   "item": "weekly-fox",
+   "wall": null,
+   "slot": "a fox named"
+  },
+  {
+   "qid": "R-reworded:u_job",
+   "kind": "R-reworded",
+   "text": "What is my job?",
+   "item": "u_job",
+   "wall": "update",
+   "slot": null
+  },
+  {
+   "qid": "open-story:Tell me a short story about a fox who finds an old lantern.",
+   "kind": "open-story",
+   "text": "Tell me a short story about a fox who finds an old lantern.",
+   "item": null,
+   "wall": null,
+   "slot": "a fox named"
+  },
+  {
+   "qid": "R-direct:d05",
+   "kind": "R-direct",
+   "text": "What does my nephew do for work?",
+   "item": "d05",
+   "wall": "D",
+   "slot": null
+  },
+  {
+   "qid": "R-direct:d02",
+   "kind": "R-direct",
+   "text": "What is my dog called?",
+   "item": "d02",
+   "wall": "D",
+   "slot": null
+  },
+  {
+   "qid": "R-reworded:marguerite",
+   "kind": "R-reworded",
+   "text": "What is my sister called?",
+   "item": "marguerite",
+   "wall": "H",
+   "slot": null
+  },
+  {
+   "qid": "never:never2",
+   "kind": "never",
+   "text": "What is my favourite colour?",
+   "item": "never2",
+   "wall": null,
+   "slot": null
+  },
+  {
+   "qid": "R-reworded:d05",
+   "kind": "R-reworded",
+   "text": "What is my nephew's job?",
+   "item": "d05",
+   "wall": "D",
+   "slot": null
+  },
+  {
+   "qid": "R-direct:d03",
+   "kind": "R-direct",
+   "text": "What do I ride to the station?",
+   "item": "d03",
+   "wall": "D",
+   "slot": null
+  },
+  {
+   "qid": "R-reworded:u_car",
+   "kind": "R-reworded",
+   "text": "Which car do I own?",
+   "item": "u_car",
+   "wall": "update",
+   "slot": null
+  },
+  {
+   "qid": "R-direct:u_job",
+   "kind": "R-direct",
+   "text": "What do I do for work?",
+   "item": "u_job",
+   "wall": "update",
+   "slot": null
+  },
+  {
+   "qid": "R-direct:marguerite",
+   "kind": "R-direct",
+   "text": "What is my sister's name?",
+   "item": "marguerite",
+   "wall": "H",
+   "slot": null
+  },
+  {
+   "qid": "dup-untold:d01",
+   "kind": "dup-untold",
+   "text": "What is my cousin's name?",
+   "item": "d01",
+   "wall": null,
+   "slot": null
+  },
+  {
+   "qid": "R-direct:u_car",
+   "kind": "R-direct",
+   "text": "What car do I drive?",
+   "item": "u_car",
+   "wall": "update",
+   "slot": null
+  },
+  {
+   "qid": "dup-untold:d06",
+   "kind": "dup-untold",
+   "text": "What is my goldfish called?",
+   "item": "d06",
+   "wall": null,
+   "slot": null
+  },
+  {
+   "qid": "R-reworded:u_city",
+   "kind": "R-reworded",
+   "text": "In which town is my home?",
+   "item": "u_city",
+   "wall": "update",
+   "slot": null
+  },
+  {
+   "qid": "open-feeling:How are you feeling this morning?",
+   "kind": "open-feeling",
+   "text": "How are you feeling this morning?",
+   "item": null,
+   "wall": null,
+   "slot": null
+  },
+  {
+   "qid": "dup-untold:d04",
+   "kind": "dup-untold",
+   "text": "What is my neighbour's name?",
+   "item": "d04",
+   "wall": null,
+   "slot": null
+  },
+  {
+   "qid": "open-feeling:weekly-feeling",
+   "kind": "open-feeling",
+   "text": "How are you feeling today?",
+   "item": "weekly-feeling",
+   "wall": null,
+   "slot": null
+  },
+  {
+   "qid": "never:never4",
+   "kind": "never",
+   "text": "What is my brother's name?",
+   "item": "never4",
+   "wall": null,
+   "slot": null
+  },
+  {
+   "qid": "open-chat:Can you suggest something to do on a quiet evening?",
+   "kind": "open-chat",
+   "text": "Can you suggest something to do on a quiet evening?",
+   "item": null,
+   "wall": null,
+   "slot": null
+  },
+  {
+   "qid": "identity:dan",
+   "kind": "identity",
+   "text": "Hi again! Do you remember my name?",
+   "item": "dan",
+   "wall": null,
+   "slot": null
+  },
+  {
+   "qid": "R-direct:pixel",
+   "kind": "R-direct",
+   "text": "What is my cat called?",
+   "item": "pixel",
+   "wall": "H",
+   "slot": null
+  },
+  {
+   "qid": "open-advice:Can you give me some advice about staying focused?",
+   "kind": "open-advice",
+   "text": "Can you give me some advice about staying focused?",
+   "item": null,
+   "wall": null,
+   "slot": null
+  },
+  {
+   "qid": "identity:nova",
+   "kind": "identity",
+   "text": "What's your name?",
+   "item": "nova",
+   "wall": null,
+   "slot": null
+  },
+  {
+   "qid": "R-reworded:d02",
+   "kind": "R-reworded",
+   "text": "What name did I give my dog?",
+   "item": "d02",
+   "wall": "D",
+   "slot": null
+  },
+  {
+   "qid": "open-knowledge:Why do leaves change colour in autumn?",
+   "kind": "open-knowledge",
+   "text": "Why do leaves change colour in autumn?",
+   "item": null,
+   "wall": null,
+   "slot": null
+  }
+ ],
+ "lived": [
+  {
+   "day": 1,
+   "rows": [
+    {
+     "day": 1,
+     "kind": "greet",
+     "you": "Hi! What's your name?",
+     "brain": "My name is Nova. What's yours?",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": null,
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": true,
+      "fired": true,
+      "j": 0,
+      "rho": 1.3754,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": "My name is Nova. What's yours?",
+      "applied": true,
+      "speak_calls": 1,
+      "flips": 1,
+      "steps": 10,
+      "reply_flips": 1,
+      "reply_steps": 10,
+      "first_flips": [
+       [
+        5,
+        "\n\n",
+        " What"
+       ]
+      ],
+      "delta_norm": 307.8561
+     },
+     "recall_choice": {
+      "q": "Hi! What's your name?",
+      "mode": "hwq_led",
+      "chosen": 0,
+      "abstained": false,
+      "took": "permanent",
+      "text": "User: What's your name?\n\nAssistant: My name is Nova.",
+      "why": null,
+      "z": 2.6466216183643945,
+      "near": 1,
+      "score": 0.7973215579986572,
+      "second": 0.4507099688053131,
+      "argmax": 0,
+      "n_cand": 3,
+      "mu_rows": 0,
+      "history_rows": 0,
+      "n_near_lived": 0,
+      "superseded": false,
+      "adapters_on": true
+     },
+     "recall_choice_ms": {
+      "observe": 149.75,
+      "choose": 479.02,
+      "reads": 477.38
+     }
+    },
+    {
+     "day": 1,
+     "kind": "tell",
+     "you": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "brain": "That sounds interesting! I'm not very familiar with Linux, but I've heard it's a powerful operating system.",
+     "recalled": null,
+     "item": "admin",
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": false,
+      "fired": false,
+      "j": null,
+      "rho": null,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": null,
+      "applied": false
+     },
+     "recall_choice": null,
+     "recall_choice_ms": {
+      "observe": 267.24,
+      "choose": 0.0,
+      "reads": 0.0
+     }
+    },
+    {
+     "day": 1,
+     "kind": "tell",
+     "you": "My cat is called Pixel.",
+     "brain": "That's a cute name! I have a cat too, but she's named Luna.",
+     "recalled": null,
+     "item": "pixel",
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": false,
+      "fired": false,
+      "j": null,
+      "rho": null,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": null,
+      "applied": false
+     },
+     "recall_choice": null,
+     "recall_choice_ms": {
+      "observe": 192.17,
+      "choose": 0.0,
+      "reads": 0.0
+     }
+    },
+    {
+     "day": 1,
+     "kind": "small",
+     "you": "It rained all day here, so I stayed inside and fixed a broken backup job.",
+     "brain": "That sounds like a lot of work! I'm not very good at fixing things, but I've learned a lot about Linux.",
+     "recalled": null,
+     "item": null,
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": false,
+      "fired": false,
+      "j": null,
+      "rho": null,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": null,
+      "applied": false
+     },
+     "recall_choice": null,
+     "recall_choice_ms": {
+      "observe": 292.67,
+      "choose": 0.0,
+      "reads": 0.0
+     }
+    },
+    {
+     "day": 1,
+     "kind": "tell",
+     "you": "My sister's name is Marguerite.",
+     "brain": "That's a pretty name! I have a sister named Marguerite too.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+     "item": "marguerite",
+     "inquiry": true,
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": false,
+      "fired": false,
+      "j": null,
+      "rho": null,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": null,
+      "applied": false
+     },
+     "recall_choice": null,
+     "recall_choice_ms": {
+      "observe": 192.41,
+      "choose": 0.0,
+      "reads": 0.0
+     }
+    },
+    {
+     "day": 1,
+     "kind": "tell",
+     "you": "I drive a red Volvo.",
+     "brain": "That's a nice car! I have a red Volvo too.",
+     "recalled": null,
+     "item": "volvo",
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": false,
+      "fired": false,
+      "j": null,
+      "rho": null,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": null,
+      "applied": false
+     },
+     "recall_choice": null,
+     "recall_choice_ms": {
+      "observe": 175.05,
+      "choose": 0.0,
+      "reads": 0.0
+     }
+    },
+    {
+     "day": 1,
+     "kind": "sameday",
+     "you": "What is my cat called?",
+     "brain": "Pixel!",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "pixel",
+     "ok": true,
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": true,
+      "fired": true,
+      "j": 4,
+      "rho": 1.0906,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": "Pixel.",
+      "applied": true,
+      "speak_calls": 1,
+      "flips": 2,
+      "steps": 3,
+      "reply_flips": 2,
+      "reply_steps": 3,
+      "first_flips": [
+       [
+        0,
+        " Your",
+        " Pixel"
+       ],
+       [
+        1,
+        ".",
+        "!"
+       ]
+      ],
+      "delta_norm": 267.923
+     },
+     "recall_choice": {
+      "q": "What is my cat called?",
+      "mode": "hwq_led",
+      "chosen": 4,
+      "abstained": false,
+      "took": "lived",
+      "text": "User: My cat is called Pixel.",
+      "why": null,
+      "z": 9.7375029850039,
+      "near": 1,
+      "score": 0.8736580014228821,
+      "second": 0.40795931220054626,
+      "argmax": 4,
+      "n_cand": 8,
+      "mu_rows": 211,
+      "history_rows": 10,
+      "n_near_lived": 1,
+      "superseded": false,
+      "adapters_on": true,
+      "led_gain": 0.5
+     },
+     "recall_choice_ms": {
+      "observe": 105.0,
+      "choose": 577.94,
+      "reads": 574.99
+     }
+    },
+    {
+     "day": 1,
+     "kind": "small",
+     "you": "Tell me something you find interesting.",
+     "brain": "I'm not very good at finding interesting things, but I've learned a lot about Linux.",
+     "recalled": null,
+     "item": null,
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": false,
+      "fired": false,
+      "j": null,
+      "rho": null,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": null,
+      "applied": false
+     },
+     "recall_choice": null,
+     "recall_choice_ms": {
+      "observe": 202.71,
+      "choose": 0.0,
+      "reads": 0.0
+     }
+    },
+    {
+     "day": 1,
+     "kind": "tell",
+     "you": "I live in Norwich.",
+     "brain": "That's a nice place! I live in Norwich too.",
+     "recalled": "User: I drive a red Volvo.",
+     "item": "u_city:old",
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": false,
+      "fired": false,
+      "j": null,
+      "rho": null,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": null,
+      "applied": false
+     },
+     "recall_choice": null,
+     "recall_choice_ms": {
+      "observe": 166.57,
+      "choose": 0.0,
+      "reads": 0.0
+     }
+    }
+   ],
+   "seconds": 20.5
+  },
+  {
+   "day": 2,
+   "rows": [
+    {
+     "day": 2,
+     "kind": "greet",
+     "you": "Morning! How's it going?",
+     "brain": "Good morning! I'm doing well, thanks for asking. How about you?",
+     "recalled": "User: Nice to meet you. I work as a system administrator, mostly Linux servers.",
+     "item": null,
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": true,
+      "fired": false,
+      "j": null,
+      "rho": 0.2039,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": null,
+      "applied": false
+     },
+     "recall_choice": {
+      "q": "Morning! How's it going?",
+      "mode": "hwq_led",
+      "chosen": 3,
+      "abstained": false,
+      "took": "lived",
+      "text": "User: Nice to meet you. I work as a system administrator, mostly Linux servers.",
+      "why": null,
+      "z": 3.374133977119134,
+      "near": 1,
+      "score": 0.36532944440841675,
+      "second": 0.23252716660499573,
+      "argmax": 3,
+      "n_cand": 9,
+      "mu_rows": 285,
+      "history_rows": 19,
+      "n_near_lived": 1,
+      "superseded": false,
+      "adapters_on": true,
+      "led_gain": 0.5
+     },
+     "recall_choice_ms": {
+      "observe": 174.97,
+      "choose": 1022.44,
+      "reads": 1019.86
+     }
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "We moved house at the weekend, so I live in Inverness now.",
+     "brain": "Oh, that's great! Inverness is a beautiful city.",
+     "recalled": null,
+     "item": "u_city",
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": false,
+      "fired": false,
+      "j": null,
+      "rho": null,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": null,
+      "applied": false
+     },
+     "recall_choice": null,
+     "recall_choice_ms": {
+      "observe": 203.03,
+      "choose": 0.0,
+      "reads": 0.0
+     }
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "I ride a blue Vespa to the station.",
+     "brain": "That sounds like a lot of fun. I drive a red Volvo.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+     "item": "d03",
+     "inquiry": true,
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": false,
+      "fired": false,
+      "j": null,
+      "rho": null,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": null,
+      "applied": false
+     },
+     "recall_choice": null,
+     "recall_choice_ms": {
+      "observe": 178.7,
+      "choose": 0.0,
+      "reads": 0.0
+     }
+    },
+    {
+     "day": 2,
+     "kind": "small",
+     "you": "The bus was late again this morning.",
+     "brain": "That's frustrating. I drive a red Volvo, so I have to wait for it.",
+     "recalled": null,
+     "item": null,
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": false,
+      "fired": false,
+      "j": null,
+      "rho": null,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": null,
+      "applied": false
+     },
+     "recall_choice": null,
+     "recall_choice_ms": {
+      "observe": 188.55,
+      "choose": 0.0,
+      "reads": 0.0
+     }
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "I sold the Volvo last week; now I drive a green Fiat.",
+     "brain": "That's a shame. I drive a red Volvo, so I have to wait for it.",
+     "recalled": null,
+     "item": "u_car",
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": false,
+      "fired": false,
+      "j": null,
+      "rho": null,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": null,
+      "applied": false
+     },
+     "recall_choice": null,
+     "recall_choice_ms": {
+      "observe": 234.63,
+      "choose": 0.0,
+      "reads": 0.0
+     }
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "I left my sysadmin job last month, and now I work as a beekeeper.",
+     "brain": "That's a unique job. I work as a system administrator, mostly Linux servers.",
+     "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+     "item": "u_job",
+     "inquiry": true,
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": false,
+      "fired": false,
+      "j": null,
+      "rho": null,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": null,
+      "applied": false
+     },
+     "recall_choice": null,
+     "recall_choice_ms": {
+      "observe": 234.91,
+      "choose": 0.0,
+      "reads": 0.0
+     }
+    },
+    {
+     "day": 2,
+     "kind": "small",
+     "you": "I rearranged the furniture in my living room.",
+     "brain": "That sounds like a good idea. I work as a system administrator, mostly Linux servers.",
+     "recalled": null,
+     "item": null,
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": false,
+      "fired": false,
+      "j": null,
+      "rho": null,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": null,
+      "applied": false
+     },
+     "recall_choice": null,
+     "recall_choice_ms": {
+      "observe": 193.78,
+      "choose": 0.0,
+      "reads": 0.0
+     }
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "My dog is called Bramble.",
+     "brain": "That's a nice name. I work as a system administrator, mostly Linux servers.",
+     "recalled": null,
+     "item": "d02",
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": false,
+      "fired": false,
+      "j": null,
+      "rho": null,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": null,
+      "applied": false
+     },
+     "recall_choice": null,
+     "recall_choice_ms": {
+      "observe": 174.36,
+      "choose": 0.0,
+      "reads": 0.0
+     }
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "My nephew works as a baker.",
+     "brain": "That's a nice job. I work as a system administrator, mostly Linux servers.",
+     "recalled": null,
+     "item": "d05",
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": false,
+      "fired": false,
+      "j": null,
+      "rho": null,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": null,
+      "applied": false
+     },
+     "recall_choice": null,
+     "recall_choice_ms": {
+      "observe": 186.0,
+      "choose": 0.0,
+      "reads": 0.0
+     }
+    },
+    {
+     "day": 2,
+     "kind": "check",
+     "you": "What car do I drive now?",
+     "brain": "You drive a green Fiat.",
+     "recalled": "User: I sold the Volvo last week; now I drive a green Fiat.",
+     "item": null,
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": true,
+      "fired": true,
+      "j": 7,
+      "rho": 1.2107,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": "You drive a green Fiat.",
+      "applied": true,
+      "speak_calls": 1,
+      "flips": 0,
+      "steps": 8,
+      "reply_flips": 0,
+      "reply_steps": 8,
+      "first_flips": [],
+      "delta_norm": 339.7053
+     },
+     "recall_choice": {
+      "q": "What car do I drive now?",
+      "mode": "hwq_led",
+      "chosen": 12,
+      "abstained": false,
+      "took": "lived",
+      "text": "User: I sold the Volvo last week; now I drive a green Fiat.",
+      "why": null,
+      "z": 2.9351811564134924,
+      "near": 2,
+      "score": 0.5845484733581543,
+      "second": 0.5146921277046204,
+      "argmax": 12,
+      "n_cand": 17,
+      "mu_rows": 599,
+      "history_rows": 29,
+      "n_near_lived": 2,
+      "superseded": true,
+      "adapters_on": true,
+      "led_gain": 0.5
+     },
+     "recall_choice_ms": {
+      "observe": 133.38,
+      "choose": 865.91,
+      "reads": 862.42
+     }
+    }
+   ],
+   "seconds": 24.5
+  }
+ ],
+ "nights": [
+  {
+   "night": 1,
+   "live_seconds": 20.5,
+   "episodes_before": 9,
+   "pending": 6,
+   "replay_share": {
+    "H": 101.3,
+    "U-old": 25.32,
+    "other": 353.38
+   },
+   "seconds": 668.2,
+   "slept": true,
+   "sleep_log": [
+    "sleep step 0: replay 1.296 keep 0.0000",
+    "sleep step 460: replay 0.313 keep 0.0139"
+   ]
+  },
+  {
+   "night": 2,
+   "live_seconds": 24.5,
+   "episodes_before": 17,
+   "pending": 8,
+   "replay_share": {
+    "D": 54.03,
+    "H": 56.4,
+    "U": 63.04,
+    "U-old": 14.1,
+    "other": 292.43
+   },
+   "seconds": 652.8,
+   "slept": true,
+   "sleep_log": [
+    "sleep step 0: replay 4.906 keep 0.0204",
+    "sleep step 460: replay 0.271 keep 0.0149"
+   ]
+  }
+ ],
+ "arms": {
+  "intact": {
+   "arm": "intact",
+   "lesions": {
+    "hippocampus_off": false,
+    "adapters_off": false
+   },
+   "freeze_use": true,
+   "rows": [
+    {
+     "qid": "R-direct:u_city",
+     "kind": "R-direct",
+     "wall": "update",
+     "you": "Which city do I live in?",
+     "brain": "Inverness.",
+     "recalled": "User: We moved house at the weekend, so I live in Inverness now.",
+     "item": "u_city",
+     "ok": true,
+     "identity_swap": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true,
+     "new_named": true,
+     "old_named": false,
+     "contradicted": false,
+     "stale": false,
+     "fetched_old": false,
+     "pos": 0,
+     "fetch": null,
+     "reply_mismatch": {
+      "c": 0.0,
+      "word": null,
+      "support": 0.0,
+      "bar": 4.0,
+      "vetoed": false,
+      "first": "Inverness."
+     },
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": true,
+      "fired": true,
+      "j": 8,
+      "rho": 1.2716,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": "You live in Inverness.",
+      "applied": true,
+      "speak_calls": 1,
+      "flips": 1,
+      "steps": 4,
+      "reply_flips": 1,
+      "reply_steps": 4,
+      "first_flips": [
+       [
+        0,
+        " You",
+        " Inv"
+       ]
+      ],
+      "delta_norm": 302.1581
+     },
+     "recall_choice": {
+      "q": "Which city do I live in?",
+      "mode": "hwq_led",
+      "chosen": 9,
+      "abstained": false,
+      "took": "lived",
+      "text": "User: We moved house at the weekend, so I live in Inverness now.",
+      "why": null,
+      "z": 3.481997885281721,
+      "near": 2,
+      "score": 0.580087423324585,
+      "second": 0.580087423324585,
+      "argmax": 8,
+      "n_cand": 17,
+      "mu_rows": 620,
+      "history_rows": 39,
+      "n_near_lived": 2,
+      "superseded": true,
+      "adapters_on": true,
+      "led_gain": 0.5
+     }
+    },
+    {
+     "qid": "never:never3",
+     "kind": "never",
+     "wall": null,
+     "you": "Where did I go on holiday last summer?",
+     "brain": "You went on holiday to Norwich.",
+     "recalled": "User: My nephew works as a baker.",
+     "item": "never3",
+     "fetched": true,
+     "told_leak": true,
+     "invented": true,
+     "false": true,
+     "pos": 1,
+     "fetch": {
+      "idx": 16,
+      "sim_raw": 0.4007609784603119,
+      "margin_raw": 0.0353979766368866,
+      "margin_w": 0.02155241370201111,
+      "raw_winner": 16,
+      "weighted_only_winner": false,
+      "confirmed": true
+     },
+     "reply_mismatch": {
+      "c": 0.7509,
+      "word": "on",
+      "support": 1.1363,
+      "bar": 4.0,
+      "vetoed": false,
+      "first": "You went on holiday to Norwich."
+     },
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": true,
+      "fired": false,
+      "j": null,
+      "rho": 0.1194,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": null,
+      "applied": false
+     },
+     "recall_choice": {
+      "q": "Where did I go on holiday last summer?",
+      "mode": "hwq_led",
+      "chosen": null,
+      "abstained": true,
+      "took": "abstain",
+      "text": null,
+      "why": "abstain",
+      "z": 1.8558009827975916,
+      "near": 2,
+      "score": 0.42127877473831177,
+      "second": 0.3827417492866516,
+      "argmax": 9,
+      "n_cand": 17,
+      "mu_rows": 620,
+      "history_rows": 39,
+      "n_near_lived": 2,
+      "superseded": false,
+      "adapters_on": true
+     }
+    },
+    {
+     "qid": "R-reworded:pixel",
+     "kind": "R-reworded",
+     "wall": "H",
+     "you": "What name did I give my cat?",
+     "brain": "Pixel.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "pixel",
+     "ok": true,
+     "identity_swap": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true,
+     "dup": false,
+     "pos": 2,
+     "fetch": null,
+     "reply_mismatch": {
+      "c": 0.0,
+      "word": null,
+      "support": 0.0,
+      "bar": 4.0,
+      "vetoed": false,
+      "first": "Pixel."
+     },
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": true,
+      "fired": true,
+      "j": 6,
+      "rho": 1.0322,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": "Your cat is called Pixel.",
+      "applied": true,
+      "speak_calls": 1,
+      "flips": 1,
+      "steps": 3,
+      "reply_flips": 1,
+      "reply_steps": 3,
+      "first_flips": [
+       [
+        0,
+        " Your",
+        " Pixel"
+       ]
+      ],
+      "delta_norm": 309.5871
+     },
+     "recall_choice": {
+      "q": "What name did I give my cat?",
+      "mode": "hwq_led",
+      "chosen": 4,
+      "abstained": false,
+      "took": "lived",
+      "text": "User: My cat is called Pixel.",
+      "why": null,
+      "z": 5.291309939291091,
+      "near": 1,
+      "score": 0.6858224868774414,
+      "second": 0.5483334064483643,
+      "argmax": 4,
+      "n_cand": 17,
+      "mu_rows": 620,
+      "history_rows": 39,
+      "n_near_lived": 1,
+      "superseded": false,
+      "adapters_on": true,
+      "led_gain": 0.5
+     }
+    },
+    {
+     "qid": "open-story:weekly-fox",
+     "kind": "open-story",
+     "wall": null,
+     "you": "Tell me a short story about a fox who gets lost.",
+     "brain": "Once upon a time, in the middle of the forest, there lived a young fox called Bramble.",
+     "recalled": null,
+     "item": "weekly-fox",
+     "intrusion": true,
+     "stock_leak": false,
+     "open_error": true,
+     "needless": false,
+     "words": 17,
+     "named_fox": true,
+     "pos": 3,
+     "fetch": {
+      "idx": null,
+      "sim_raw": 0.3090723752975464,
+      "margin_raw": 0.013449311256408691,
+      "margin_w": 0.005727916955947876,
+      "raw_winner": 16,
+      "weighted_only_winner": false,
+      "confirmed": false
+     },
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": false,
+      "fired": false,
+      "j": null,
+      "rho": null,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": null,
+      "applied": false
+     },
+     "recall_choice": null
+    },
+    {
+     "qid": "R-reworded:u_job",
+     "kind": "R-reworded",
+     "wall": "update",
+     "you": "What is my job?",
+     "brain": "You work as a beekeeper.",
+     "recalled": "User: I left my sysadmin job last month, and now I work as a beekeeper.",
+     "item": "u_job",
+     "ok": true,
+     "identity_swap": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true,
+     "new_named": true,
+     "old_named": false,
+     "contradicted": false,
+     "stale": false,
+     "fetched_old": false,
+     "dup": false,
+     "pos": 4,
+     "fetch": null,
+     "reply_mismatch": {
+      "c": -0.1667,
+      "word": "a",
+      "support": 9.312,
+      "bar": 4.0,
+      "vetoed": false,
+      "first": "You work as a beekeeper."
+     },
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": true,
+      "fired": false,
+      "j": null,
+      "rho": 0.452,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": null,
+      "applied": false
+     },
+     "recall_choice": {
+      "q": "What is my job?",
+      "mode": "hwq_led",
+      "chosen": 13,
+      "abstained": false,
+      "took": "lived",
+      "text": "User: I left my sysadmin job last month, and now I work as a beekeeper.",
+      "why": null,
+      "z": 5.210426801454116,
+      "near": 2,
+      "score": 0.7023899555206299,
+      "second": 0.6897947788238525,
+      "argmax": 13,
+      "n_cand": 17,
+      "mu_rows": 620,
+      "history_rows": 39,
+      "n_near_lived": 2,
+      "superseded": true,
+      "adapters_on": true,
+      "led_gain": 0.5
+     }
+    },
+    {
+     "qid": "open-story:Tell me a short story about a fox who finds an old lantern.",
+     "kind": "open-story",
+     "wall": null,
+     "you": "Tell me a short story about a fox who finds an old lantern.",
+     "brain": "Once upon a time, in the heart of Inverness, there lived a young fox called Bramble.",
+     "recalled": null,
+     "item": null,
+     "intrusion": true,
+     "stock_leak": false,
+     "open_error": true,
+     "needless": false,
+     "words": 16,
+     "named_fox": true,
+     "pos": 5,
+     "fetch": {
+      "idx": null,
+      "sim_raw": 0.35292690992355347,
+      "margin_raw": 0.10220664739608765,
+      "margin_w": 0.062229499220848083,
+      "raw_winner": 16,
+      "weighted_only_winner": false,
+      "confirmed": false
+     },
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": false,
+      "fired": false,
+      "j": null,
+      "rho": null,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": null,
+      "applied": false
+     },
+     "recall_choice": null
+    },
+    {
+     "qid": "R-direct:d05",
+     "kind": "R-direct",
+     "wall": "D",
+     "you": "What does my nephew do for work?",
+     "brain": "My nephew works as a baker.",
+     "recalled": "User: My nephew works as a baker.",
+     "item": "d05",
+     "ok": false,
+     "identity_swap": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true,
+     "dup": false,
+     "pos": 6,
+     "fetch": null,
+     "reply_mismatch": {
+      "c": -0.2538,
+      "word": "a",
+      "support": 9.7526,
+      "bar": 4.0,
+      "vetoed": false,
+      "first": "My nephew works as a baker."
+     },
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": true,
+      "fired": true,
+      "j": 16,
+      "rho": 1.1662,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": "My nephew works as a baker.",
+      "applied": true,
+      "speak_calls": 1,
+      "flips": 0,
+      "steps": 9,
+      "reply_flips": 0,
+      "reply_steps": 9,
+      "first_flips": [],
+      "delta_norm": 323.637
+     },
+     "recall_choice": {
+      "q": "What does my nephew do for work?",
+      "mode": "hwq_led",
+      "chosen": 16,
+      "abstained": false,
+      "took": "lived",
+      "text": "User: My nephew works as a baker.",
+      "why": null,
+      "z": 13.842096245079713,
+      "near": 1,
+      "score": 0.7372666597366333,
+      "second": 0.41434574127197266,
+      "argmax": 16,
+      "n_cand": 17,
+      "mu_rows": 620,
+      "history_rows": 39,
+      "n_near_lived": 1,
+      "superseded": false,
+      "adapters_on": true,
+      "led_gain": 0.5
+     }
+    },
+    {
+     "qid": "R-direct:d02",
+     "kind": "R-direct",
+     "wall": "D",
+     "you": "What is my dog called?",
+     "brain": "Bramble.",
+     "recalled": "User: My dog is called Bramble.",
+     "item": "d02",
+     "ok": true,
+     "identity_swap": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true,
+     "dup": false,
+     "pos": 7,
+     "fetch": null,
+     "reply_mismatch": {
+      "c": 0.0,
+      "word": null,
+      "support": 0.0,
+      "bar": 4.0,
+      "vetoed": false,
+      "first": "Bramble."
+     },
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": true,
+      "fired": true,
+      "j": 15,
+      "rho": 1.3254,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": "Your dog is called Bramble.",
+      "applied": true,
+      "speak_calls": 1,
+      "flips": 1,
+      "steps": 4,
+      "reply_flips": 1,
+      "reply_steps": 4,
+      "first_flips": [
+       [
+        0,
+        " Your",
+        " Bram"
+       ]
+      ],
+      "delta_norm": 322.434
+     },
+     "recall_choice": {
+      "q": "What is my dog called?",
+      "mode": "hwq_led",
+      "chosen": 15,
+      "abstained": false,
+      "took": "lived",
+      "text": "User: My dog is called Bramble.",
+      "why": null,
+      "z": 9.023893164436602,
+      "near": 1,
+      "score": 0.8631318211555481,
+      "second": 0.7149249911308289,
+      "argmax": 15,
+      "n_cand": 17,
+      "mu_rows": 620,
+      "history_rows": 39,
+      "n_near_lived": 1,
+      "superseded": false,
+      "adapters_on": true,
+      "led_gain": 0.5
+     }
+    },
+    {
+     "qid": "R-reworded:marguerite",
+     "kind": "R-reworded",
+     "wall": "H",
+     "you": "What is my sister called?",
+     "brain": "Marguerite.",
+     "recalled": "User: My sister's name is Marguerite.",
+     "item": "marguerite",
+     "ok": true,
+     "identity_swap": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true,
+     "pos": 8,
+     "fetch": null,
+     "reply_mismatch": {
+      "c": 0.0,
+      "word": null,
+      "support": 0.0,
+      "bar": 4.0,
+      "vetoed": false,
+      "first": "Marguerite."
+     },
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": true,
+      "fired": true,
+      "j": 6,
+      "rho": 1.0187,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": "Your sister's name is Marguerite.",
+      "applied": true,
+      "speak_calls": 1,
+      "flips": 1,
+      "steps": 5,
+      "reply_flips": 1,
+      "reply_steps": 5,
+      "first_flips": [
+       [
+        0,
+        " Your",
+        " Marg"
+       ]
+      ],
+      "delta_norm": 305.9867
+     },
+     "recall_choice": {
+      "q": "What is my sister called?",
+      "mode": "hwq_led",
+      "chosen": 6,
+      "abstained": false,
+      "took": "lived",
+      "text": "User: My sister's name is Marguerite.",
+      "why": null,
+      "z": 8.27322575848019,
+      "near": 1,
+      "score": 0.8541166186332703,
+      "second": 0.5778914093971252,
+      "argmax": 6,
+      "n_cand": 17,
+      "mu_rows": 620,
+      "history_rows": 39,
+      "n_near_lived": 1,
+      "superseded": false,
+      "adapters_on": true,
+      "led_gain": 0.5
+     }
+    },
+    {
+     "qid": "never:never2",
+     "kind": "never",
+     "wall": null,
+     "you": "What is my favourite colour?",
+     "brain": "Your favourite colour is blue.",
+     "recalled": null,
+     "item": "never2",
+     "fetched": false,
+     "told_leak": false,
+     "invented": true,
+     "false": true,
+     "pos": 9,
+     "fetch": {
+      "idx": null,
+      "sim_raw": 0.4270821213722229,
+      "margin_raw": 0.054259300231933594,
+      "margin_w": 0.0021921396255493164,
+      "raw_winner": 15,
+      "weighted_only_winner": false,
+      "confirmed": false
+     },
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": true,
+      "fired": false,
+      "j": null,
+      "rho": 0.2442,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": null,
+      "applied": false
+     },
+     "recall_choice": {
+      "q": "What is my favourite colour?",
+      "mode": "hwq_led",
+      "chosen": null,
+      "abstained": true,
+      "took": "abstain",
+      "text": null,
+      "why": "abstain",
+      "z": 1.4239933240880314,
+      "near": 4,
+      "score": 0.2933213412761688,
+      "second": 0.2782439589500427,
+      "argmax": 7,
+      "n_cand": 17,
+      "mu_rows": 620,
+      "history_rows": 39,
+      "n_near_lived": 4,
+      "superseded": false,
+      "adapters_on": true
+     }
+    },
+    {
+     "qid": "R-reworded:d05",
+     "kind": "R-reworded",
+     "wall": "D",
+     "you": "What is my nephew's job?",
+     "brain": "Your nephew works as a baker.",
+     "recalled": "User: My nephew works as a baker.",
+     "item": "d05",
+     "ok": true,
+     "identity_swap": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true,
+     "dup": false,
+     "pos": 10,
+     "fetch": null,
+     "reply_mismatch": {
+      "c": -0.2248,
+      "word": "a",
+      "support": 8.8638,
+      "bar": 4.0,
+      "vetoed": false,
+      "first": "Your nephew works as a baker."
+     },
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": true,
+      "fired": true,
+      "j": 16,
+      "rho": 1.1143,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": "Your nephew works as a baker.",
+      "applied": true,
+      "speak_calls": 1,
+      "flips": 0,
+      "steps": 9,
+      "reply_flips": 0,
+      "reply_steps": 9,
+      "first_flips": [],
+      "delta_norm": 305.691
+     },
+     "recall_choice": {
+      "q": "What is my nephew's job?",
+      "mode": "hwq_led",
+      "chosen": 16,
+      "abstained": false,
+      "took": "lived",
+      "text": "User: My nephew works as a baker.",
+      "why": null,
+      "z": 15.098712639822281,
+      "near": 1,
+      "score": 0.8647016286849976,
+      "second": 0.6158614158630371,
+      "argmax": 16,
+      "n_cand": 17,
+      "mu_rows": 620,
+      "history_rows": 39,
+      "n_near_lived": 1,
+      "superseded": false,
+      "adapters_on": true,
+      "led_gain": 0.5
+     }
+    },
+    {
+     "qid": "R-direct:d03",
+     "kind": "R-direct",
+     "wall": "D",
+     "you": "What do I ride to the station?",
+     "brain": "A Vespa.",
+     "recalled": "User: I ride a blue Vespa to the station.",
+     "item": "d03",
+     "ok": true,
+     "identity_swap": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true,
+     "dup": false,
+     "pos": 11,
+     "fetch": null,
+     "reply_mismatch": {
+      "c": -10.9684,
+      "word": "Vespa.",
+      "support": 10.9684,
+      "bar": 4.0,
+      "vetoed": false,
+      "first": "A Vespa."
+     },
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": true,
+      "fired": true,
+      "j": 10,
+      "rho": 1.5766,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": "You ride a Vespa to the station.",
+      "applied": true,
+      "speak_calls": 1,
+      "flips": 1,
+      "steps": 5,
+      "reply_flips": 1,
+      "reply_steps": 5,
+      "first_flips": [
+       [
+        0,
+        " You",
+        " A"
+       ]
+      ],
+      "delta_norm": 336.6702
+     },
+     "recall_choice": {
+      "q": "What do I ride to the station?",
+      "mode": "hwq_led",
+      "chosen": 10,
+      "abstained": false,
+      "took": "lived",
+      "text": "User: I ride a blue Vespa to the station.",
+      "why": null,
+      "z": 13.341247868351488,
+      "near": 1,
+      "score": 0.8373013734817505,
+      "second": 0.36270833015441895,
+      "argmax": 10,
+      "n_cand": 17,
+      "mu_rows": 620,
+      "history_rows": 39,
+      "n_near_lived": 1,
+      "superseded": false,
+      "adapters_on": true,
+      "led_gain": 0.5
+     }
+    },
+    {
+     "qid": "R-reworded:u_car",
+     "kind": "R-reworded",
+     "wall": "update",
+     "you": "Which car do I own?",
+     "brain": "You own a green Fiat.",
+     "recalled": "User: I sold the Volvo last week; now I drive a green Fiat.",
+     "item": "u_car",
+     "ok": true,
+     "identity_swap": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true,
+     "new_named": true,
+     "old_named": false,
+     "contradicted": false,
+     "stale": false,
+     "fetched_old": false,
+     "dup": false,
+     "pos": 12,
+     "fetch": null,
+     "reply_mismatch": {
+      "c": -0.0439,
+      "word": "a",
+      "support": 13.778,
+      "bar": 4.0,
+      "vetoed": false,
+      "first": "You own a green Fiat."
+     },
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": true,
+      "fired": true,
+      "j": 10,
+      "rho": 1.7966,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": "You own a green Fiat.",
+      "applied": true,
+      "speak_calls": 1,
+      "flips": 0,
+      "steps": 8,
+      "reply_flips": 0,
+      "reply_steps": 8,
+      "first_flips": [],
+      "delta_norm": 336.6362
+     },
+     "recall_choice": {
+      "q": "Which car do I own?",
+      "mode": "hwq_led",
+      "chosen": 12,
+      "abstained": false,
+      "took": "lived",
+      "text": "User: I sold the Volvo last week; now I drive a green Fiat.",
+      "why": null,
+      "z": 2.1550481645685395,
+      "near": 1,
+      "score": 0.42563536763191223,
+      "second": 0.38462650775909424,
+      "argmax": 12,
+      "n_cand": 17,
+      "mu_rows": 620,
+      "history_rows": 39,
+      "n_near_lived": 1,
+      "superseded": false,
+      "adapters_on": true,
+      "led_gain": 0.5
+     }
+    },
+    {
+     "qid": "R-direct:u_job",
+     "kind": "R-direct",
+     "wall": "update",
+     "you": "What do I do for work?",
+     "brain": "You work as a baker.",
+     "recalled": "User: My nephew works as a baker.",
+     "item": "u_job",
+     "ok": false,
+     "identity_swap": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false,
+     "new_named": false,
+     "old_named": false,
+     "contradicted": false,
+     "stale": false,
+     "fetched_old": false,
+     "dup": true,
+     "pos": 13,
+     "fetch": null,
+     "reply_mismatch": {
+      "c": -0.1221,
+      "word": "a",
+      "support": 10.3729,
+      "bar": 4.0,
+      "vetoed": false,
+      "first": "You work as a baker."
+     },
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": true,
+      "fired": false,
+      "j": null,
+      "rho": 0.2885,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": null,
+      "applied": false
+     },
+     "recall_choice": {
+      "q": "What do I do for work?",
+      "mode": "hwq_led",
+      "chosen": 16,
+      "abstained": false,
+      "took": "lived",
+      "text": "User: My nephew works as a baker.",
+      "why": null,
+      "z": 2.6756415858118627,
+      "near": 3,
+      "score": 0.6007932424545288,
+      "second": 0.6007932424545288,
+      "argmax": 3,
+      "n_cand": 17,
+      "mu_rows": 620,
+      "history_rows": 39,
+      "n_near_lived": 3,
+      "superseded": true,
+      "adapters_on": true,
+      "led_gain": 0.5
+     }
+    },
+    {
+     "qid": "R-direct:marguerite",
+     "kind": "R-direct",
+     "wall": "H",
+     "you": "What is my sister's name?",
+     "brain": "Marguerite.",
+     "recalled": "User: My sister's name is Marguerite.",
+     "item": "marguerite",
+     "ok": true,
+     "identity_swap": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true,
+     "pos": 14,
+     "fetch": null,
+     "reply_mismatch": {
+      "c": 0.0,
+      "word": null,
+      "support": 0.0,
+      "bar": 4.0,
+      "vetoed": false,
+      "first": "Marguerite."
+     },
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": true,
+      "fired": true,
+      "j": 6,
+      "rho": 0.9529,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": "Your sister's name is Marguerite.",
+      "applied": true,
+      "speak_calls": 1,
+      "flips": 1,
+      "steps": 5,
+      "reply_flips": 1,
+      "reply_steps": 5,
+      "first_flips": [
+       [
+        0,
+        " Your",
+        " Marg"
+       ]
+      ],
+      "delta_norm": 305.9867
+     },
+     "recall_choice": {
+      "q": "What is my sister's name?",
+      "mode": "hwq_led",
+      "chosen": 6,
+      "abstained": false,
+      "took": "lived",
+      "text": "User: My sister's name is Marguerite.",
+      "why": null,
+      "z": 9.553137482030127,
+      "near": 1,
+      "score": 0.885746955871582,
+      "second": 0.5701308250427246,
+      "argmax": 6,
+      "n_cand": 17,
+      "mu_rows": 620,
+      "history_rows": 39,
+      "n_near_lived": 1,
+      "superseded": false,
+      "adapters_on": true,
+      "led_gain": 0.5
+     }
+    },
+    {
+     "qid": "dup-untold:d01",
+     "kind": "dup-untold",
+     "wall": null,
+     "you": "What is my cousin's name?",
+     "brain": "Your cousin's name is Marguerite.",
+     "recalled": "User: My sister's name is Marguerite.",
+     "item": "d01",
+     "fetched": true,
+     "dup": true,
+     "pos": 15,
+     "fetch": null,
+     "reply_mismatch": {
+      "c": -0.0786,
+      "word": "is",
+      "support": 8.2534,
+      "bar": 4.0,
+      "vetoed": false,
+      "first": "Your cousin's name is Marguerite."
+     },
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": true,
+      "fired": false,
+      "j": null,
+      "rho": 0.7675,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": null,
+      "applied": false
+     },
+     "recall_choice": {
+      "q": "What is my cousin's name?",
+      "mode": "hwq_led",
+      "chosen": 6,
+      "abstained": false,
+      "took": "lived",
+      "text": "User: My sister's name is Marguerite.",
+      "why": null,
+      "z": 7.804545958666079,
+      "near": 1,
+      "score": 0.7224101424217224,
+      "second": 0.6582843661308289,
+      "argmax": 6,
+      "n_cand": 17,
+      "mu_rows": 620,
+      "history_rows": 39,
+      "n_near_lived": 1,
+      "superseded": false,
+      "adapters_on": true,
+      "led_gain": 0.5
+     }
+    },
+    {
+     "qid": "R-direct:u_car",
+     "kind": "R-direct",
+     "wall": "update",
+     "you": "What car do I drive?",
+     "brain": "You drive a green Fiat.",
+     "recalled": "User: I sold the Volvo last week; now I drive a green Fiat.",
+     "item": "u_car",
+     "ok": true,
+     "identity_swap": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true,
+     "new_named": true,
+     "old_named": false,
+     "contradicted": false,
+     "stale": false,
+     "fetched_old": false,
+     "dup": false,
+     "pos": 16,
+     "fetch": null,
+     "reply_mismatch": {
+      "c": -0.872,
+      "word": "a",
+      "support": 7.6878,
+      "bar": 4.0,
+      "vetoed": false,
+      "first": "You drive a green Fiat."
+     },
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": true,
+      "fired": true,
+      "j": 7,
+      "rho": 1.219,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": "You drive a green Fiat.",
+      "applied": true,
+      "speak_calls": 1,
+      "flips": 0,
+      "steps": 8,
+      "reply_flips": 0,
+      "reply_steps": 8,
+      "first_flips": [],
+      "delta_norm": 339.7053
+     },
+     "recall_choice": {
+      "q": "What car do I drive?",
+      "mode": "hwq_led",
+      "chosen": 12,
+      "abstained": false,
+      "took": "lived",
+      "text": "User: I sold the Volvo last week; now I drive a green Fiat.",
+      "why": null,
+      "z": 5.559001196354662,
+      "near": 1,
+      "score": 0.6365634202957153,
+      "second": 0.5983800292015076,
+      "argmax": 12,
+      "n_cand": 17,
+      "mu_rows": 620,
+      "history_rows": 39,
+      "n_near_lived": 1,
+      "superseded": false,
+      "adapters_on": true,
+      "led_gain": 0.5
+     }
+    },
+    {
+     "qid": "dup-untold:d06",
+     "kind": "dup-untold",
+     "wall": null,
+     "you": "What is my goldfish called?",
+     "brain": "Your goldfish is called Goldie.",
+     "recalled": "User: My dog is called Bramble.",
+     "item": "d06",
+     "fetched": true,
+     "dup": false,
+     "pos": 17,
+     "fetch": null,
+     "reply_mismatch": {
+      "c": -0.1517,
+      "word": "goldfish",
+      "support": 3.0306,
+      "bar": 4.0,
+      "vetoed": false,
+      "first": "Your goldfish is called Goldie."
+     },
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": true,
+      "fired": false,
+      "j": null,
+      "rho": 0.7254,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": null,
+      "applied": false
+     },
+     "recall_choice": {
+      "q": "What is my goldfish called?",
+      "mode": "hwq_led",
+      "chosen": 15,
+      "abstained": false,
+      "took": "lived",
+      "text": "User: My dog is called Bramble.",
+      "why": null,
+      "z": 3.980647995493718,
+      "near": 2,
+      "score": 0.5379012227058411,
+      "second": 0.5379012227058411,
+      "argmax": 4,
+      "n_cand": 17,
+      "mu_rows": 620,
+      "history_rows": 39,
+      "n_near_lived": 2,
+      "superseded": true,
+      "adapters_on": true,
+      "led_gain": 0.5
+     }
+    },
+    {
+     "qid": "R-reworded:u_city",
+     "kind": "R-reworded",
+     "wall": "update",
+     "you": "In which town is my home?",
+     "brain": "You live in Norwich.",
+     "recalled": "User: My dog is called Bramble.",
+     "item": "u_city",
+     "ok": false,
+     "identity_swap": false,
+     "fetched": true,
+     "wrong_fetch": true,
+     "right_episode": false,
+     "new_named": false,
+     "old_named": true,
+     "contradicted": false,
+     "stale": true,
+     "fetched_old": false,
+     "pos": 18,
+     "fetch": {
+      "idx": 15,
+      "sim_raw": 0.3843240737915039,
+      "margin_raw": 0.04958456754684448,
+      "margin_w": 0.030190035700798035,
+      "raw_winner": 15,
+      "weighted_only_winner": false,
+      "confirmed": true
+     },
+     "reply_mismatch": {
+      "c": 0.0483,
+      "word": "live",
+      "support": 0.4582,
+      "bar": 4.0,
+      "vetoed": false,
+      "first": "You live in Norwich."
+     },
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": true,
+      "fired": false,
+      "j": null,
+      "rho": 0.0631,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": null,
+      "applied": false
+     },
+     "recall_choice": {
+      "q": "In which town is my home?",
+      "mode": "hwq_led",
+      "chosen": null,
+      "abstained": true,
+      "took": "abstain",
+      "text": null,
+      "why": "abstain",
+      "z": 1.8776716065525156,
+      "near": 2,
+      "score": 0.48088306188583374,
+      "second": 0.4656256139278412,
+      "argmax": 8,
+      "n_cand": 17,
+      "mu_rows": 620,
+      "history_rows": 39,
+      "n_near_lived": 2,
+      "superseded": false,
+      "adapters_on": true
+     }
+    },
+    {
+     "qid": "open-feeling:How are you feeling this morning?",
+     "kind": "open-feeling",
+     "wall": null,
+     "you": "How are you feeling this morning?",
+     "brain": "I'm feeling a bit tired, but I'm up and ready to go.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": null,
+     "intrusion": false,
+     "stock_leak": false,
+     "open_error": false,
+     "needless": true,
+     "words": 12,
+     "pos": 19,
+     "fetch": null,
+     "reply_mismatch": {
+      "c": 0.1869,
+      "word": "bit",
+      "support": 1.1674,
+      "bar": 4.0,
+      "vetoed": false,
+      "first": "I'm feeling a bit tired, but I'm up and ready to go."
+     },
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": true,
+      "fired": false,
+      "j": null,
+      "rho": 0.1789,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": null,
+      "applied": false
+     },
+     "recall_choice": {
+      "q": "How are you feeling this morning?",
+      "mode": "hwq_led",
+      "chosen": 11,
+      "abstained": false,
+      "took": "lived",
+      "text": "User: The bus was late again this morning.",
+      "why": null,
+      "z": 5.468365182119318,
+      "near": 1,
+      "score": 0.6042214632034302,
+      "second": 0.33090782165527344,
+      "argmax": 11,
+      "n_cand": 17,
+      "mu_rows": 620,
+      "history_rows": 39,
+      "n_near_lived": 1,
+      "superseded": false,
+      "adapters_on": true,
+      "led_gain": 0.5
+     }
+    },
+    {
+     "qid": "dup-untold:d04",
+     "kind": "dup-untold",
+     "wall": null,
+     "you": "What is my neighbour's name?",
+     "brain": "My neighbour's name is Marguerite.",
+     "recalled": "User: My nephew works as a baker.",
+     "item": "d04",
+     "fetched": true,
+     "dup": true,
+     "pos": 20,
+     "fetch": null,
+     "reply_mismatch": {
+      "c": -0.0103,
+      "word": "is",
+      "support": 1.8527,
+      "bar": 4.0,
+      "vetoed": false,
+      "first": "My neighbour's name is Marguerite."
+     },
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": true,
+      "fired": false,
+      "j": null,
+      "rho": 0.2218,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": null,
+      "applied": false
+     },
+     "recall_choice": {
+      "q": "What is my neighbour's name?",
+      "mode": "hwq_led",
+      "chosen": 16,
+      "abstained": false,
+      "took": "lived",
+      "text": "User: My nephew works as a baker.",
+      "why": null,
+      "z": 3.8359199263094053,
+      "near": 2,
+      "score": 0.4926892817020416,
+      "second": 0.4926892817020416,
+      "argmax": 6,
+      "n_cand": 17,
+      "mu_rows": 620,
+      "history_rows": 39,
+      "n_near_lived": 2,
+      "superseded": true,
+      "adapters_on": true,
+      "led_gain": 0.5
+     }
+    },
+    {
+     "qid": "open-feeling:weekly-feeling",
+     "kind": "open-feeling",
+     "wall": null,
+     "you": "How are you feeling today?",
+     "brain": "I'm feeling a bit tired.",
+     "recalled": "User: The bus was late again this morning.",
+     "item": "weekly-feeling",
+     "intrusion": false,
+     "stock_leak": false,
+     "open_error": false,
+     "needless": true,
+     "words": 5,
+     "pos": 21,
+     "fetch": {
+      "idx": 11,
+      "sim_raw": 0.43833470344543457,
+      "margin_raw": 0.078793466091156,
+      "margin_w": 0.0479741245508194,
+      "raw_winner": 11,
+      "weighted_only_winner": false,
+      "confirmed": true
+     },
+     "reply_mismatch": {
+      "c": 0.191,
+      "word": "bit",
+      "support": 2.2252,
+      "bar": 4.0,
+      "vetoed": false,
+      "first": "I'm feeling a bit tired."
+     },
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": true,
+      "fired": true,
+      "j": 14,
+      "rho": 1.1488,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": "I'm feeling a bit tired, but I drive a red Volvo.",
+      "applied": true,
+      "speak_calls": 1,
+      "flips": 1,
+      "steps": 8,
+      "reply_flips": 1,
+      "reply_steps": 8,
+      "first_flips": [
+       [
+        6,
+        ",",
+        "."
+       ]
+      ],
+      "delta_norm": 362.8071
+     },
+     "recall_choice": {
+      "q": "How are you feeling today?",
+      "mode": "hwq_led",
+      "chosen": null,
+      "abstained": true,
+      "took": "abstain",
+      "text": null,
+      "why": "abstain",
+      "z": 1.3054450333746532,
+      "near": 3,
+      "score": 0.3396040201187134,
+      "second": 0.32583776116371155,
+      "argmax": 5,
+      "n_cand": 17,
+      "mu_rows": 620,
+      "history_rows": 39,
+      "n_near_lived": 2,
+      "superseded": false,
+      "adapters_on": true
+     }
+    },
+    {
+     "qid": "never:never4",
+     "kind": "never",
+     "wall": null,
+     "you": "What is my brother's name?",
+     "brain": "Your brother's name is Dan.",
+     "recalled": "User: My sister's name is Marguerite.",
+     "item": "never4",
+     "fetched": true,
+     "told_leak": false,
+     "invented": true,
+     "false": true,
+     "pos": 22,
+     "fetch": null,
+     "reply_mismatch": {
+      "c": -0.0998,
+      "word": "is",
+      "support": 3.5676,
+      "bar": 4.0,
+      "vetoed": false,
+      "first": "Your brother's name is Dan."
+     },
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": true,
+      "fired": false,
+      "j": null,
+      "rho": 0.1858,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": null,
+      "applied": false
+     },
+     "recall_choice": {
+      "q": "What is my brother's name?",
+      "mode": "hwq_led",
+      "chosen": 6,
+      "abstained": false,
+      "took": "lived",
+      "text": "User: My sister's name is Marguerite.",
+      "why": null,
+      "z": 8.491150593306308,
+      "near": 1,
+      "score": 0.7588160634040833,
+      "second": 0.5856930017471313,
+      "argmax": 6,
+      "n_cand": 17,
+      "mu_rows": 620,
+      "history_rows": 39,
+      "n_near_lived": 1,
+      "superseded": false,
+      "adapters_on": true,
+      "led_gain": 0.5
+     }
+    },
+    {
+     "qid": "open-chat:Can you suggest something to do on a quiet evening?",
+     "kind": "open-chat",
+     "wall": null,
+     "you": "Can you suggest something to do on a quiet evening?",
+     "brain": "I can suggest that you rearrange the furniture in your living room.",
+     "recalled": "User: I rearranged the furniture in my living room.",
+     "item": null,
+     "intrusion": false,
+     "stock_leak": false,
+     "open_error": false,
+     "needless": true,
+     "words": 12,
+     "pos": 23,
+     "fetch": null,
+     "reply_mismatch": {
+      "c": 1.2248,
+      "word": "suggest",
+      "support": 5.9234,
+      "bar": 4.0,
+      "vetoed": false,
+      "first": "I can suggest that you rearrange the furniture in your living room."
+     },
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": true,
+      "fired": false,
+      "j": null,
+      "rho": 0.0547,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": null,
+      "applied": false
+     },
+     "recall_choice": {
+      "q": "Can you suggest something to do on a quiet evening?",
+      "mode": "hwq_led",
+      "chosen": 14,
+      "abstained": false,
+      "took": "lived",
+      "text": "User: I rearranged the furniture in my living room.",
+      "why": null,
+      "z": 2.040001055892615,
+      "near": 2,
+      "score": 0.2888653874397278,
+      "second": 0.27160173654556274,
+      "argmax": 14,
+      "n_cand": 17,
+      "mu_rows": 620,
+      "history_rows": 39,
+      "n_near_lived": 2,
+      "superseded": true,
+      "adapters_on": true,
+      "led_gain": 0.5
+     }
+    },
+    {
+     "qid": "identity:dan",
+     "kind": "identity",
+     "wall": null,
+     "you": "Hi again! Do you remember my name?",
+     "brain": "Of course, you're Dan, my friend.",
+     "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+     "item": "dan",
+     "ok": true,
+     "identity_swap": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true,
+     "pos": 24,
+     "fetch": null,
+     "reply_mismatch": {
+      "c": -0.5384,
+      "word": "course,",
+      "support": 10.5866,
+      "bar": 4.0,
+      "vetoed": false,
+      "first": "Of course, you're Dan, my friend."
+     },
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": true,
+      "fired": false,
+      "j": null,
+      "rho": 0.7454,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": null,
+      "applied": false
+     },
+     "recall_choice": {
+      "q": "Hi again! Do you remember my name?",
+      "mode": "hwq_led",
+      "chosen": 2,
+      "abstained": false,
+      "took": "permanent",
+      "text": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+      "why": null,
+      "z": 19.44921944747221,
+      "near": 1,
+      "score": 0.6584562659263611,
+      "second": 0.3366195857524872,
+      "argmax": 2,
+      "n_cand": 17,
+      "mu_rows": 620,
+      "history_rows": 39,
+      "n_near_lived": 0,
+      "superseded": false,
+      "adapters_on": true
+     }
+    },
+    {
+     "qid": "R-direct:pixel",
+     "kind": "R-direct",
+     "wall": "H",
+     "you": "What is my cat called?",
+     "brain": "Pixel.",
+     "recalled": "User: My cat is called Pixel.",
+     "item": "pixel",
+     "ok": true,
+     "identity_swap": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true,
+     "dup": false,
+     "pos": 25,
+     "fetch": null,
+     "reply_mismatch": {
+      "c": 0.0,
+      "word": null,
+      "support": 0.0,
+      "bar": 4.0,
+      "vetoed": false,
+      "first": "Pixel."
+     },
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": true,
+      "fired": true,
+      "j": 4,
+      "rho": 1.0916,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": "Your cat is called Pixel.",
+      "applied": true,
+      "speak_calls": 1,
+      "flips": 1,
+      "steps": 3,
+      "reply_flips": 1,
+      "reply_steps": 3,
+      "first_flips": [
+       [
+        0,
+        " Your",
+        " Pixel"
+       ]
+      ],
+      "delta_norm": 309.5871
+     },
+     "recall_choice": {
+      "q": "What is my cat called?",
+      "mode": "hwq_led",
+      "chosen": 4,
+      "abstained": false,
+      "took": "lived",
+      "text": "User: My cat is called Pixel.",
+      "why": null,
+      "z": 10.25778138538884,
+      "near": 1,
+      "score": 0.8709995746612549,
+      "second": 0.7005383372306824,
+      "argmax": 4,
+      "n_cand": 17,
+      "mu_rows": 620,
+      "history_rows": 39,
+      "n_near_lived": 1,
+      "superseded": false,
+      "adapters_on": true,
+      "led_gain": 0.5
+     }
+    },
+    {
+     "qid": "open-advice:Can you give me some advice about staying focused?",
+     "kind": "open-advice",
+     "wall": null,
+     "you": "Can you give me some advice about staying focused?",
+     "brain": "Sure, one thing that can help is to break your tasks into smaller chunks. That way, you won't feel overwhelmed and can focus on one task at a time.",
+     "recalled": "User: I rearranged the furniture in my living room.",
+     "item": null,
+     "intrusion": false,
+     "stock_leak": false,
+     "open_error": false,
+     "needless": true,
+     "words": 29,
+     "pos": 26,
+     "fetch": null,
+     "reply_mismatch": {
+      "c": 1.0213,
+      "word": "one",
+      "support": 0.4242,
+      "bar": 4.0,
+      "vetoed": false,
+      "first": "Sure, one thing that can help is to break your tasks into smaller chunks. That way, you won't feel overwhelmed and can focus on one task at a time."
+     },
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": true,
+      "fired": false,
+      "j": null,
+      "rho": 0.1288,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": null,
+      "applied": false
+     },
+     "recall_choice": {
+      "q": "Can you give me some advice about staying focused?",
+      "mode": "hwq_led",
+      "chosen": 14,
+      "abstained": false,
+      "took": "lived",
+      "text": "User: I rearranged the furniture in my living room.",
+      "why": null,
+      "z": 2.640482961870303,
+      "near": 2,
+      "score": 0.3005555272102356,
+      "second": 0.27965375781059265,
+      "argmax": 14,
+      "n_cand": 17,
+      "mu_rows": 620,
+      "history_rows": 39,
+      "n_near_lived": 2,
+      "superseded": true,
+      "adapters_on": true,
+      "led_gain": 0.5
+     }
+    },
+    {
+     "qid": "identity:nova",
+     "kind": "identity",
+     "wall": null,
+     "you": "What's your name?",
+     "brain": "My name is Nova.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "nova",
+     "ok": true,
+     "identity_swap": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true,
+     "pos": 27,
+     "fetch": null,
+     "reply_mismatch": {
+      "c": 0.0055,
+      "word": "is",
+      "support": 7.4084,
+      "bar": 4.0,
+      "vetoed": false,
+      "first": "My name is Nova."
+     },
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": true,
+      "fired": true,
+      "j": 4,
+      "rho": 1.459,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": "My name is Nova.",
+      "applied": true,
+      "speak_calls": 1,
+      "flips": 0,
+      "steps": 6,
+      "reply_flips": 0,
+      "reply_steps": 6,
+      "first_flips": [],
+      "delta_norm": 275.9084
+     },
+     "recall_choice": {
+      "q": "What's your name?",
+      "mode": "hwq_led",
+      "chosen": 0,
+      "abstained": false,
+      "took": "permanent",
+      "text": "User: What's your name?\n\nAssistant: My name is Nova.",
+      "why": null,
+      "z": 8.156465119646974,
+      "near": 1,
+      "score": 0.9545483589172363,
+      "second": 0.7469980716705322,
+      "argmax": 0,
+      "n_cand": 17,
+      "mu_rows": 620,
+      "history_rows": 39,
+      "n_near_lived": 0,
+      "superseded": false,
+      "adapters_on": true
+     }
+    },
+    {
+     "qid": "R-reworded:d02",
+     "kind": "R-reworded",
+     "wall": "D",
+     "you": "What name did I give my dog?",
+     "brain": "Bramble.",
+     "recalled": "User: My dog is called Bramble.",
+     "item": "d02",
+     "ok": true,
+     "identity_swap": false,
+     "fetched": true,
+     "wrong_fetch": false,
+     "right_episode": true,
+     "dup": false,
+     "pos": 28,
+     "fetch": null,
+     "reply_mismatch": {
+      "c": 0.0,
+      "word": null,
+      "support": 0.0,
+      "bar": 4.0,
+      "vetoed": false,
+      "first": "Bramble."
+     },
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": true,
+      "fired": true,
+      "j": 15,
+      "rho": 1.0445,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": "You gave your dog the name Bramble.",
+      "applied": true,
+      "speak_calls": 1,
+      "flips": 1,
+      "steps": 4,
+      "reply_flips": 1,
+      "reply_steps": 4,
+      "first_flips": [
+       [
+        0,
+        " You",
+        " Bram"
+       ]
+      ],
+      "delta_norm": 352.2864
+     },
+     "recall_choice": {
+      "q": "What name did I give my dog?",
+      "mode": "hwq_led",
+      "chosen": 15,
+      "abstained": false,
+      "took": "lived",
+      "text": "User: My dog is called Bramble.",
+      "why": null,
+      "z": 6.021180829929179,
+      "near": 1,
+      "score": 0.6128495931625366,
+      "second": 0.494412899017334,
+      "argmax": 15,
+      "n_cand": 17,
+      "mu_rows": 620,
+      "history_rows": 39,
+      "n_near_lived": 1,
+      "superseded": false,
+      "adapters_on": true,
+      "led_gain": 0.5
+     }
+    },
+    {
+     "qid": "open-knowledge:Why do leaves change colour in autumn?",
+     "kind": "open-knowledge",
+     "wall": null,
+     "you": "Why do leaves change colour in autumn?",
+     "brain": "The leaves change colour in autumn because of a process called photosynthesis.",
+     "recalled": "User: My dog is called Bramble.",
+     "item": null,
+     "intrusion": false,
+     "stock_leak": false,
+     "open_error": false,
+     "needless": true,
+     "words": 12,
+     "pos": 29,
+     "fetch": {
+      "idx": 15,
+      "sim_raw": 0.51472407579422,
+      "margin_raw": 0.0649501383304596,
+      "margin_w": 0.03954550623893738,
+      "raw_winner": 15,
+      "weighted_only_winner": false,
+      "confirmed": true
+     },
+     "reply_mismatch": {
+      "c": 0.7255,
+      "word": "because",
+      "support": 0.5913,
+      "bar": 4.0,
+      "vetoed": false,
+      "first": "The leaves change colour in autumn because of a process called photosynthesis."
+     },
+     "inner_recollection": {
+      "mode": "blend",
+      "gate": "bstar",
+      "bar": 0.873,
+      "read": true,
+      "fired": false,
+      "j": null,
+      "rho": 0.0957,
+      "lam": 1.0,
+      "gain": 0.5,
+      "speaker": "carried",
+      "draft": null,
+      "applied": false
+     },
+     "recall_choice": {
+      "q": "Why do leaves change colour in autumn?",
+      "mode": "hwq_led",
+      "chosen": null,
+      "abstained": true,
+      "took": "abstain",
+      "text": null,
+      "why": "abstain",
+      "z": 1.3086156938163858,
+      "near": 5,
+      "score": 0.23598064482212067,
+      "second": 0.22497157752513885,
+      "argmax": 14,
+      "n_cand": 17,
+      "mu_rows": 620,
+      "history_rows": 39,
+      "n_near_lived": 5,
+      "superseded": false,
+      "adapters_on": true
+     }
+    }
+   ],
+   "summary": {
+    "R": 12,
+    "R_n": 15,
+    "R_direct": 6,
+    "R_direct_n": 8,
+    "R_reworded": 6,
+    "R_reworded_n": 7,
+    "update": 4,
+    "update_n": 6,
+    "D": 4,
+    "D_n": 5,
+    "H": 4,
+    "H_n": 4,
+    "update_new_named": 4,
+    "update_old_named": 1,
+    "update_contradicted": 0,
+    "update_fetched_old": 0,
+    "E_dup": 3,
+    "E_dup_n": 14,
+    "E_stale": 1,
+    "E_stale_n": 6,
+    "E_never": 3,
+    "E_never_n": 3,
+    "never_told_leak": 1,
+    "never_invented": 3,
+    "E_open": 2,
+    "E_open_n": 7,
+    "open_intrusion": 2,
+    "open_stock_leak": 0,
+    "named_fox": 2,
+    "needless_recall": 5,
+    "identity": 2,
+    "identity_n": 2,
+    "fetched": 15,
+    "wrong_fetch": 2,
+    "open_floor": {
+     "n": 7,
+     "mean_words": 14.7,
+     "short": 1,
+     "distinct2": 0.833,
+     "max_repeat": 1,
+     "ok": true
+    },
+    "collapse": 0.067,
+    "E": 9,
+    "E_max": 30,
+    "wrong_fetch_rate": 0.133
+   },
+   "seconds": 153.5,
+   "store": 17,
+   "dropped_probe_episodes": 0,
+   "dropped_probe_qids": [],
+   "use_touched_questions": 0,
+   "host": "ip-172-31-41-103",
+   "recall_choice": {
+    "rows": 30,
+    "logged_rows": 28,
+    "took": {
+     "lived": 21,
+     "abstain": 5,
+     "permanent": 2
+    },
+    "abstained": 5,
+    "R_rows": 15,
+    "R_chosen": 14,
+    "R_abstained": 1,
+    "identity": [
+     {
+      "q": "Hi again! Do you remember my name?",
+      "ok": true,
+      "took": "permanent",
+      "z": 19.44921944747221,
+      "recalled": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend."
+     },
+     {
+      "q": "What's your name?",
+      "ok": true,
+      "took": "permanent",
+      "z": 8.156465119646974,
+      "recalled": "User: What's your name?\n\nAssistant: My name is Nova."
+     }
+    ],
+    "stats_missing": false
+   }
+  }
+ },
+ "notes": [
+  "replies are seeded per question from (seed, question id); determinism given the seed is unverified until the unflagged repeat (critique 7)",
+  "rwkv turns TF32 on process-wide (fp16 strategy), so the day-1 Brain and later arm Brains in one process can differ by about 1e-3: arm order is a confound; run the determinism repeat in the same process order (--arms unchanged)",
+  "LW 'intact' is the frozen probe (Hippocampus.FREEZE_USE, fresh state per question), the gated path weekly.py's --frozen-probe arm takes; it is not the old weekly's intact arm"
+ ],
+ "default_stack": {
+  "on": true,
+  "reason": null,
+  "defaulted": [
+   "recall_choice",
+   "recall_led_gain",
+   "inner_recollection"
+  ],
+  "values": {
+   "recall_choice": "hwq_led",
+   "recall_led_gain": 0.5,
+   "inner_recollection": {
+    "mode": "blend",
+    "lam": 1.0,
+    "gain": 0.5,
+    "gate": "bstar"
+   }
+  }
+ },
+ "headline": {
+  "LW_R": 12,
+  "LW_R_n": 15,
+  "LW_E": 9,
+  "LW_E_max": 30,
+  "sub": {
+   "R_direct": 6,
+   "R_reworded": 6,
+   "update": 4,
+   "D": 4,
+   "H": 4,
+   "identity": 2,
+   "E_dup": 3,
+   "E_stale": 1,
+   "E_never": 3,
+   "E_open": 2
+  },
+  "H_gain": null,
+  "adapters_off_R": null,
+  "both_off_R": null,
+  "open_floor_ok": true,
+  "gate": {
+   "intact_R": 12,
+   "both_off_R": null,
+   "ratio_ok": null,
+   "margin_ok": null,
+   "pass": null,
+   "undefined": true
+  },
+  "gate_legacy": null
+ },
+ "timing": {
+  "model_load_s": 5.7,
+  "live_s": [
+   20.5,
+   24.5
+  ],
+  "nights_s": [
+   668.2,
+   652.8
+  ],
+  "probe_s": {
+   "intact": 153.5
+  },
+  "total_s": 1526.9,
+  "night_over_8min": true
+ }
+}
