@@ -57,7 +57,10 @@ def sha_of(a):
 def load_stream(D, i2w, seed, voc, r=ep.R_DEFAULT, cache_dir=os.path.join(HERE, "streams")):
     """the mixed stream for this seed (cached): int32 [64, N_WIN_STREAM*64+1] + event table."""
     os.makedirs(cache_dir, exist_ok=True)
-    path = os.path.join(cache_dir, "s%d_r%g_n%d%s.npz" % (seed, r, N_WIN_STREAM, ("_i%g_%d_%d" % (ep.R_INFANT, ep.INF_END, ep.RAMP_END)) if (ep.R_INFANT, ep.INF_END, ep.RAMP_END) != (0.25, 244, 977) else ""))
+    c1 = (ep.CLEAN_INF, ep.INF_PANS, ep.INF_GAP0, ep.NEAR) != (0, -1.0, 1.0, 0)
+    path = os.path.join(cache_dir, "s%d_r%g_n%d%s%s.npz" % (
+        seed, r, N_WIN_STREAM, ("_i%g_%d_%d" % (ep.R_INFANT, ep.INF_END, ep.RAMP_END)) if (ep.R_INFANT, ep.INF_END, ep.RAMP_END) != (0.25, 244, 977) else "",
+        ("_c%d_p%g_g%g_nr%d" % (ep.CLEAN_INF, ep.INF_PANS, ep.INF_GAP0, ep.NEAR)) if c1 else ""))
     if os.path.exists(path):
         z = np.load(path)
         return z["S"], {k[3:]: z[k] for k in z.files if k.startswith("ev_")}
@@ -65,6 +68,29 @@ def load_stream(D, i2w, seed, voc, r=ep.R_DEFAULT, cache_dir=os.path.join(HERE, 
     np.savez(path + ".tmp.npz", S=S2, **{"ev_" + k: v for k, v in ev.items()})
     os.replace(path + ".tmp.npz", path)
     return S2, ev
+
+
+def ans_weight_fn(ev, ans_w, until, ramp_end, gapmax, dev):
+    """teacher-side loss mask (REMEDY C1): wt(w) -> [B_STREAMS, T] float32 or None (plain loss). Weight ans_w on the answer
+    tokens of told queries with 0 <= gap <= gapmax, until window `until`, linear to 1 at `ramp_end`, then None."""
+    import torch
+    if ans_w == 1.0 or not len(ev["row"]):
+        return lambda w: None
+    sel = (ev["kind"] == ep.KIND["query"]) & (ev["gap"] >= 0) & (ev["gap"] <= gapmax)
+    win, row, col = ev["window"][sel], ev["row"][sel], ev["col"][sel]
+    o = np.argsort(win, kind="stable"); win, row, col = win[o], row[o], col[o]
+
+    def fn(w):
+        if w >= ramp_end:
+            return None
+        a = ans_w if w <= until else 1.0 + (ans_w - 1.0) * (ramp_end - w) / float(ramp_end - until)
+        if a == 1.0:
+            return None
+        i0, i1 = np.searchsorted(win, w, "left"), np.searchsorted(win, w, "right")
+        wt = np.ones((B_STREAMS, T), np.float32)
+        wt[row[i0:i1], col[i0:i1] - 1] = a
+        return torch.as_tensor(wt, device=dev)
+    return fn
 
 
 def make_learner(arm, kw_extra, seed, dev, init=None):
@@ -113,15 +139,23 @@ def do_train(args):
            "params": getattr(lrn, "n_params", None), "info": lrn.info() if hasattr(lrn, "info") else {},
            "meta": {"data_sha": meta["data_sha"], "stream_sha": sha_of(S_ep[:, :N_WIN_STREAM * 4096 // 64]),
                     "start_window": start, "args": vars(args), "host": meta["host"]}}
+    wfn = ans_weight_fn(ev, args.ans_w, args.ans_w_until, args.ans_w_ramp, args.ans_w_gapmax, dev)
     acc, nacc = torch.zeros((), device=dev, dtype=torch.float64), 0
+    wacc, wn = 0.0, 0
     step_p = max(1, round(gy.PREQ_TOKENS / (B_STREAMS * T)))
     path_partial = args.out + ".partial"
     for w in range(start, cap):
-        ce = lrn.step(S[:, w * T: w * T + T + 1])
+        wt = wfn(w)
+        if wt is None:
+            ce = lrn.step(S[:, w * T: w * T + T + 1])
+        else:
+            ce = lrn.step(S[:, w * T: w * T + T + 1], wt=wt)
+            wacc += float(lrn.last_wloss); wn += 1
         acc += ce.double(); nacc += 1
         if (w + 1) % step_p == 0 or (w + 1) in cks:
             m = float(acc / nacc); acc.zero_(); nacc = 0
-            out["preq"].append({"tokens": (w + 1) * T * B_STREAMS, "nll": m})
+            out["preq"].append({"tokens": (w + 1) * T * B_STREAMS, "nll": m, "wnll": (wacc / wn) if wn else None, "n_weighted_steps": wn})
+            wacc, wn = 0.0, 0
             if not math.isfinite(m):
                 out["nan"] = True; break
         if args.save_at and (w + 1) == int(args.save_at_window) and args.save_path:
@@ -199,11 +233,12 @@ def do_battery(args):
         i2w = [str(w) for w in z["i2w"]]
     voc = ep.build_vocab(i2w)
     fill = bt.make_filler(D["heldout"], D["control"])
-    base = hctx.OffLearner(gy.V, {**({"size": args.size} if args.size else {}), **(json.loads(args.kw) if args.kw else {})}, args.seed, dev)
-    base.load_state(args.state)
+    if args.arm != "A1-shuf":
+        base = hctx.OffLearner(gy.V, {**({"size": args.size} if args.size else {}), **(json.loads(args.kw) if args.kw else {})}, args.seed, dev)
+        base.load_state(args.state)
     t0 = time.time()
     out = {"arm": args.arm, "seed": args.seed, "state": args.state, "meta": {"data_sha": meta["data_sha"], "host": meta["host"]}}
-    cp = {"tokens": base.steps * T * B_STREAMS, "window": base.steps}
+    cp = {"tokens": 0, "window": 0}
     if args.arm == "A5":
         class Fac:
             def __call__(self, lam):
@@ -212,7 +247,19 @@ def do_battery(args):
         lrn = KnnLM(base, lam=lam)
         out["picked"] = {"lam": lam, "dev": dev_scores}
         res, life = bt.run_battery(lrn, voc, fill, args.seed, fork=True)
+    elif args.arm == "A1-shuf":
+        # shuffled-memory control: the A1 end state, store VALUES deranged across rows at every read (REMEDY 3)
+        lrn = hctx.HCtxLearner(gy.V, {**({"size": args.size} if args.size else {}), **(json.loads(args.kw) if args.kw else {}), "shuf_vals": 1}, args.seed, dev)
+        lrn.load_state(args.state)
+        base = lrn
+        cp.update({"tokens": base.steps * T * B_STREAMS, "window": base.steps})
+        res, life = bt.run_battery(lrn, voc, fill, args.seed, cap_ks=(), fork=True)
+        cp["heldout_live_shuf"] = lrn.eval_pair(D["heldout"], gy.SKIP)
+        lrn.model.kw["shuf_vals"] = 0
+        cp["heldout_live_unshuf"] = lrn.eval_pair(D["heldout"], gy.SKIP)
+        lrn.model.kw["shuf_vals"] = 1
     elif args.arm == "A6":
+        cp.update({"tokens": base.steps * T * B_STREAMS, "window": base.steps})
         life = bt.build_main_life(voc, fill, args.seed + 1000)
         S_rag = bt.rag_stream(life, voc)
         f = base.fork(); f.new_life(bt.B_LIFE)
@@ -231,7 +278,10 @@ def do_battery(args):
     else:
         raise SystemExit("unknown battery arm " + args.arm)
     cp["battery"] = res
-    cp["heldout_live"] = cp["heldout_empty"] = base.eval_mat(D["heldout"], gy.SKIP)
+    if args.arm == "A1-shuf":
+        cp.update(cp["heldout_live_shuf"])
+    else:
+        cp["heldout_live"] = cp["heldout_empty"] = base.eval_mat(D["heldout"], gy.SKIP)
     out["checkpoints"] = [cp]
     out["secs"] = time.time() - t0
     json.dump(out, open(args.out, "w"), indent=1)
@@ -253,6 +303,8 @@ def main():
     ap.add_argument("--start-window", type=int, default=0); ap.add_argument("--init", default=None)
     ap.add_argument("--save-at", type=int, default=0); ap.add_argument("--save-at-window", type=int, default=3515)
     ap.add_argument("--save-path", default=None)
+    ap.add_argument("--ans-w", type=float, default=1.0); ap.add_argument("--ans-w-until", type=int, default=1953)
+    ap.add_argument("--ans-w-ramp", type=int, default=2686); ap.add_argument("--ans-w-gapmax", type=int, default=1)
     ap.add_argument("--save-end", type=int, default=0); ap.add_argument("--save-path-end", default=None)
     ap.add_argument("--state", default=None); ap.add_argument("--size", default=None)
     args = ap.parse_args()

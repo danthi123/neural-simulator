@@ -25,7 +25,7 @@ from bhcommon import tfm                                       # noqa: E402
 DEF = {"hippo": "on", "sep": "rand", "wq": "learn", "age": 1, "null": 1, "gate": "all", "cortex_freeze": 0,
        "M": 16384, "N_exp": 2048, "k": 32, "m": 8, "l_w": 3, "l_r": 4, "qd": 128, "rb": 8, "gate_q": 0.10,
        "gate_cap": 16, "sleep_every": 0, "sleep_slots": 512, "sleep_steps": 200, "rekey": 1, "init": None,
-       "rwarm": 50, "hr_scale": 1, "debug": 0, "beta0": 8.0, "onull0": 0.1, "m_warm": 8, "m_warm_until": 0}
+       "rwarm": 50, "hr_scale": 1, "debug": 0, "beta0": 8.0, "onull0": 0.1, "m_warm": 8, "m_warm_until": 0, "shuf_vals": 0}
 
 
 # ------------------------------------------------------------------------------------------------ store
@@ -80,6 +80,7 @@ class HModel(nn.Module):
         super().__init__()
         d, H = arch["d"], arch["H"]
         self.kw, self.arch, self.H, self.d = kw, arch, H, d
+        self.seed = seed
         self.gpt = tfm.GPT(V, d, arch["L"], H, ctx=2 * int(kw["prefix"]))
         self.on = kw["hippo"] in ("on", "retrofit")
         if not self.on:
@@ -225,7 +226,10 @@ class HModel(nn.Module):
             else:
                 o_top = ctil.gather(-1, ksel.long().reshape(B, n, mm * k)).view(B, n, mm, k).sum(-1)
             o_top = torch.where(valid, o_top, torch.zeros_like(o_top))
-            vals = store.vals[ar, sel]
+            if int(kw.get("shuf_vals", 0)):                # control (REMEDY 3): row b reads row pi(b)'s VALUES at the same slots
+                vals = store.vals[self._pi(B, dev)[:, None, None], sel]
+            else:
+                vals = store.vals[ar, sel]
             age = (posw.view(1, n, 1) - store.sw[ar, sel]).clamp(min=1).float()
             ab = torch.floor(torch.log2(age)).clamp(0, 15).long()
             ob = torch.floor(o_top.detach().clamp(min=0).sqrt() * 8).clamp(0, 7).long()
@@ -275,6 +279,20 @@ class HModel(nn.Module):
         return x, last
 
     training_steps = 0
+    _pis = None
+
+    def _pi(self, B, dev):
+        """fixed derangement of B rows seeded with seed+1000 (shuf_vals control)."""
+        if self._pis is None:
+            self._pis = {}
+        if B not in self._pis:
+            rs = np.random.RandomState(int(self.seed) + 1000)
+            while True:
+                p = rs.permutation(B)
+                if not (p == np.arange(B)).any():
+                    break
+            self._pis[B] = torch.as_tensor(p, device=dev)
+        return self._pis[B]
 
 
 # ------------------------------------------------------------------------------------------------ learners
@@ -340,8 +358,8 @@ class HCtxLearner(bc.BHLearner):
     def hit_slot(self, win, col):
         return slot_of(win, col, self.store.cap)
 
-    def step(self, x):
-        ce = super().step(x)
+    def step(self, x, wt=None):
+        ce = super().step(x, wt)
         se = int(self.kw["sleep_every"])
         if se and self.win % se == 0:
             self.sleep()
@@ -397,6 +415,26 @@ class OffLearner(tfm.TfmLearner):
 
     def wipe_store(self):
         pass
+
+    def step(self, x, wt=None):
+        """wt=None: the tfm step, byte-identical. wt [B, T]: loss = (ce * wt).mean() (REMEDY C1), returns unweighted CE."""
+        if wt is None:
+            return super().step(x)
+        inp, tgt = x[:, :-1], x[:, 1:]
+        ctx = inp if self.prev is None or self.prev.shape[0] != inp.shape[0] else torch.cat([self.prev, inp], 1)
+        lg = self._logits(ctx, ctx.shape[1] - inp.shape[1])
+        ce = F.cross_entropy(lg.float().reshape(-1, self.V), tgt.reshape(-1), reduction="none").view(tgt.shape)
+        loss = (ce * wt).mean()
+        self.last_wloss = loss.detach()
+        self.opt.zero_grad(set_to_none=True)
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(self.model.parameters(), self.kw["clip"])
+        for g in self.opt.param_groups:
+            g["lr"] = self._lr()
+        self.opt.step()
+        self.steps += 1
+        self.prev = inp[:, -self.P:].detach().clone()
+        return ce.mean().detach()
 
     def hidden(self, ids, keep_from):
         """final (post-lnf) hidden [B, n-keep, d] and logits, no grad."""

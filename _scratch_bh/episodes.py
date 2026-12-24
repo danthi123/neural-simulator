@@ -26,6 +26,20 @@ R_INFANT, R_DEFAULT = float(os.environ.get('BH_R_INFANT',0.25)), 0.10
 P_NQ = (0.2, 0.5, 0.2, 0.1)
 P_TWIN, P_CORR, P_RELNOT, R_NEVER = 0.15, 0.125, 0.10, 0.30      # per base tell (mix 40/6/5/4/12 of SPEC 2.3)
 P_UNCUED = 0.30
+# Round-2 curriculum C1 (REMEDY.md). All OFF by default: with none of these set the stream is byte-identical to round 1.
+CLEAN_INF = int(os.environ.get('BH_CLEAN_INF', 0))          # twin/corr/relnot/never kinds x f(w): 0 in infancy, linear to 1 at RAMP_END
+INF_PANS = float(os.environ.get('BH_INF_PANS', -1))          # >=0: infancy gap mix = P(answerable) else gap 2-8
+INF_GAP0 = float(os.environ.get('BH_INF_GAP0', 1.0))         # P(gap 0 | answerable) in that infancy mix
+NEAR = int(os.environ.get('BH_NEAR', 0))                     # gap-0 queries go to the 6 nearest free starts after the tell
+
+
+def kind_scale(w):
+    """f(w) of the clean-infancy curriculum (1.0 when off)."""
+    if not CLEAN_INF or w >= RAMP_END:
+        return 1.0
+    if w <= INF_END:
+        return 0.0
+    return (w - INF_END) / float(RAMP_END - INF_END)
 NAME_REUSE_WINDOWS = 512
 TABLE_FIELDS = ("row", "window", "start", "col", "kind", "ent", "rel", "gold", "alt", "alt2", "split", "gap", "cued",
                 "tell_win", "tell_col", "partner", "n1", "n2")
@@ -117,6 +131,8 @@ class Placer:
         ok = (cs[lo + ln + pre] - cs[lo]) == 0
         ok &= (lo >= 0)
         cands = cands[ok]
+        if NEAR and min_col > 0:
+            cands = cands[:6]
         if len(cands) == 0:
             return -1
         s = int(cands[rng.integers(len(cands))])
@@ -158,6 +174,10 @@ def draw_gap(rng, w):
     """windows between a write and its query: SPEC 2.3 (infancy mix fades out with the ramp)."""
     pinf = 1.0 if w <= INF_END else max(0.0, (RAMP_END - w) / (RAMP_END - INF_END))
     if rng.random() < pinf:
+        if INF_PANS >= 0:
+            if rng.random() < INF_PANS:
+                return 0 if rng.random() < INF_GAP0 else int(rng.integers(0, 2))
+            return int(rng.integers(2, 9))
         u = rng.random()
         if u < 0.30:
             return int(rng.integers(0, 2))
@@ -167,10 +187,11 @@ def draw_gap(rng, w):
     return int(min(256, math.floor(math.exp(rng.uniform(math.log(2), math.log(257))))))
 
 
-def tokens_per_root(voc):
+def tokens_per_root(voc, f=1.0):
     Lt, Lq, Lc = voc.mean_len("tell"), voc.mean_len("query"), voc.mean_len("corr")
     nq = sum(i * p for i, p in enumerate(P_NQ))
-    return (Lt + nq * Lq + P_TWIN * (Lt + nq * Lq + Lq) + P_CORR * (Lc + 1.3 * Lq) + P_RELNOT * Lq + R_NEVER * Lq)
+    pt, pc, pr, rn = P_TWIN * f, P_CORR * f, P_RELNOT * f, R_NEVER * f
+    return (Lt + nq * Lq + pt * (Lt + nq * Lq + Lq) + pc * (Lc + 1.3 * Lq) + pr * Lq + rn * Lq)
 
 
 def gen_stream(S, voc, seed, n_win, r=R_DEFAULT, rate_mult=1.0, quiet=True):
@@ -272,6 +293,8 @@ def gen_stream(S, voc, seed, n_win, r=R_DEFAULT, rate_mult=1.0, quiet=True):
     def other_val(cur):
         v = int(rng.integers(19)); return v + (v >= cur)
 
+    fcur = [1.0]
+
     def do_root(row, w):
         p = fresh_name(row, w)
         rel = int(rng.integers(3))
@@ -280,11 +303,11 @@ def gen_stream(S, voc, seed, n_win, r=R_DEFAULT, rate_mult=1.0, quiet=True):
         if end < 0:
             ents[row].pop(); return
         sched_queries(e, row, w, end_col=end)
-        if rng.random() < P_TWIN:
+        if rng.random() < P_TWIN * fcur[0]:
             sched(row, w + int(rng.integers(1, 9)), "twin", e)
-        if rng.random() < P_CORR:
+        if rng.random() < P_CORR * fcur[0]:
             sched(row, w + int(min(128, math.floor(math.exp(rng.uniform(math.log(4), math.log(129)))))), "corr", e)
-        if rng.random() < P_RELNOT:
+        if rng.random() < P_RELNOT * fcur[0]:
             sched(row, w + max(1, draw_gap(rng, w)), "relnot", e)
 
     def run_pending(row, w):
@@ -320,9 +343,11 @@ def gen_stream(S, voc, seed, n_win, r=R_DEFAULT, rate_mult=1.0, quiet=True):
 
     base_etok = etok
     for w in range(n_win):
-        lam = rate_schedule(w, r) * T / base_etok * rate_mult
+        fcur[0] = kind_scale(w)
+        et = base_etok if not CLEAN_INF else tokens_per_root(voc, fcur[0])
+        lam = rate_schedule(w, r) * T / et * rate_mult
         k_roots = rng.poisson(lam, B)
-        k_never = rng.poisson(lam * R_NEVER, B)
+        k_never = rng.poisson(lam * R_NEVER * fcur[0], B)
         for row in range(B):
             run_pending(row, w)
             for _ in range(int(k_roots[row])):

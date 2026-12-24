@@ -113,16 +113,23 @@ class BHLearner:
         self.steps += 1
 
     # -- streaming
-    def step(self, x):
+    def step(self, x, wt=None):
+        """wt [B, T] per-token loss weights (teacher-side curriculum scaffold, REMEDY C1); None = plain loss, byte-identical.
+        Returns the UNWEIGHTED mean CE; the weighted loss is in self.last_wloss."""
         inp, tgt = x[:, :-1], x[:, 1:]
         ctx, npre = self._ctx(inp)
         lg, pend = self._fwd(ctx, npre, ctx.shape[1] - inp.shape[1], True, True)
-        loss = F.cross_entropy(lg.float().reshape(-1, self.V), tgt.reshape(-1))
+        if wt is None:
+            loss = F.cross_entropy(lg.float().reshape(-1, self.V), tgt.reshape(-1))
+        else:
+            ce = F.cross_entropy(lg.float().reshape(-1, self.V), tgt.reshape(-1), reduction="none").view(tgt.shape)
+            loss = (ce * wt).mean()
+            self.last_wloss = loss.detach()
         self._update(loss)
         self.store.commit(pend, self.win)
         self.win += 1
         self.prev = inp[:, -self.P:].detach().clone()
-        return loss.detach()
+        return loss.detach() if wt is None else ce.mean().detach()
 
     def observe(self, x, want, learn=False, tell_slot=None):
         """x [B, 65]; want = [[row, col]] TARGET positions (col in 1..64 of x). Returns log-probs [n, V] (computed

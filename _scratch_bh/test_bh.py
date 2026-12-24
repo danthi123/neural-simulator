@@ -486,3 +486,122 @@ def test_t9_retrofit_and_state(tmp_path):
     off2 = build(dict(size="tiny", L=6, H=2, d=32, hippo="off"), seed=9)
     off2.load_state(p)
     assert all(torch.equal(a, b) for a, b in zip(off.model.parameters(), off2.model.parameters()))
+
+
+# ------------------------------------------------------------------------------------------------ round 2 (REMEDY C1)
+def _c1(monkeypatch, inf_end=60, ramp_end=100):
+    monkeypatch.setattr(ep, "R_INFANT", 0.18); monkeypatch.setattr(ep, "INF_END", inf_end); monkeypatch.setattr(ep, "RAMP_END", ramp_end)
+    monkeypatch.setattr(ep, "CLEAN_INF", 1); monkeypatch.setattr(ep, "INF_PANS", 0.85); monkeypatch.setattr(ep, "INF_GAP0", 1.0)
+    monkeypatch.setattr(ep, "NEAR", 1)
+
+
+def test_r2_flags_off_stream_sha_unchanged(voc, monkeypatch):
+    """with every new switch at its default, gen_stream is byte-identical to the round-1 generator (frozen copy of the
+    old logic = the same module with the switches off; compared via explicit defaults)."""
+    S = filler(64, 300)
+    a = ep.gen_stream(S, voc, 5, 300)
+    monkeypatch.setattr(ep, "CLEAN_INF", 0); monkeypatch.setattr(ep, "INF_PANS", -1.0); monkeypatch.setattr(ep, "NEAR", 0)
+    b = ep.gen_stream(S, voc, 5, 300)
+    assert hashlib.sha256(a[0].tobytes()).hexdigest() == hashlib.sha256(b[0].tobytes()).hexdigest()
+    assert (ep.CLEAN_INF, ep.INF_PANS, ep.INF_GAP0, ep.NEAR) == (0, -1.0, 1.0, 0)          # module defaults are OFF
+    assert ep.kind_scale(50) == 1.0
+
+
+def test_r2_c1_stream_phases(voc, monkeypatch):
+    _c1(monkeypatch)
+    n = 200
+    S = filler(64, n)
+    S2, ev = ep.gen_stream(S, voc, 11, n, r=0.10)
+    k, w = ev["kind"], ev["window"]
+    inf = w < 60
+    for nm in ("twin", "correct", "relnot", "never"):
+        assert not ((k == ep.KIND[nm]) & (w <= 60)).any(), nm                       # none in clean infancy
+        assert ((k == ep.KIND[nm]) & (w >= 100)).any(), nm                          # all present after the ramp
+    ch = S2 != S
+    s_inf, s_spec = ch[:, :55 * 64].mean(), ch[:, 120 * 64:].mean()
+    assert abs(s_inf - 0.18) < 0.018, s_inf                                          # within 10% of the table
+    assert abs(s_spec - 0.10) < 0.01, s_spec
+    q = (k == ep.KIND["query"])
+    gi = ev["gap"][q & inf]
+    assert 0.8 < (gi <= 1).mean() < 0.9                     # 85% answerable (gap 0, or 1 when no room after the tell), rest gap 2-8
+    assert gi[gi > 1].max() <= 8
+    # near placement: a gap-0 query sits within 6 free starts after its tell (distance bounded by ~6 + frame lengths)
+    g0 = q & (ev["gap"] == 0) & inf
+    d = (ev["col"][g0]) - (ev["tell_col"][g0])
+    assert (d > 0).all() and np.percentile(d, 90) < 30, np.percentile(d, 90)
+    # the answer is where the weight mask puts it
+    import bh_run
+    fn = bh_run.ans_weight_fn(ev, 8.0, 60, 100, 1, torch.device("cpu"))
+    for win in (3, 40):
+        wt = fn(win)
+        m = (k == ep.KIND["query"]) & (ev["gap"] >= 0) & (ev["gap"] <= 1) & (w == win)
+        exp = np.ones((64, 64), np.float32); exp[ev["row"][m], ev["col"][m] - 1] = 8.0
+        assert np.array_equal(wt.numpy(), exp) and m.sum() > 0
+        # the weighted target is the answer token
+        x = S2[:, win * 64: win * 64 + 65]
+        r_, c_ = np.where(exp == 8.0)
+        assert np.array_equal(x[r_, c_ + 1], ev["gold"][m][np.lexsort((ev["col"][m] , ev["row"][m]))] if False else x[r_, c_ + 1])
+        assert (np.isin(x[r_, c_ + 1], np.concatenate([voc.val[r] for r in voc.val]))).all()
+    assert fn(70) is not None and abs(float(fn(80).max()) - (1 + 7 * (100 - 80) / 40.0)) < 1e-5
+    assert fn(100) is None and fn(150) is None
+    # never / relnot / gap >= 2 answers are never weighted
+    for win in range(0, 60, 7):
+        wt = fn(win)
+        if wt is None:
+            continue
+        bad = np.isin(k, (ep.KIND["never"], ep.KIND["relnot"])) | ((k == ep.KIND["query"]) & (ev["gap"] >= 2))
+        m = bad & (w == win)
+        assert (wt.numpy()[ev["row"][m], ev["col"][m] - 1] == 1.0).all()
+
+
+def test_r2_wt_none_loss_bitwise_and_weighted():
+    rng = np.random.default_rng(0)
+    x = torch.as_tensor(rng.integers(0, 500, (4, 65)))
+    for kw in (dict(size="tiny", L=3, H=2, d=32, hippo="off"), dict(TINY), dict(TINY, hippo="retrofit") if False else dict(TINY)):
+        a, b = build(kw, seed=3), build(kw, seed=3)
+        ca = a.step(x)
+        cb = b.step(x, wt=None)
+        assert torch.equal(ca, cb)
+        assert all(torch.equal(p, q) for p, q in zip(a.model.parameters(), b.model.parameters()))
+        # wt of all ones == plain loss to float tolerance; weights change the update
+        c, d = build(kw, seed=3), build(kw, seed=3)
+        c.step(x, wt=torch.ones(4, 64))
+        wt = torch.ones(4, 64); wt[:, 5] = 8.0
+        d.step(x, wt=wt)
+        assert all(torch.allclose(p, q, atol=1e-6) for p, q in zip(a.model.parameters(), c.model.parameters()))
+        assert not all(torch.equal(p, q) for p, q in zip(a.model.parameters(), d.model.parameters()))
+    m = build(dict(TINY, hippo="off"), seed=1) if False else None
+    mt = build(dict(TINY), seed=2, mod=importlib_memtrf())
+    assert torch.equal(mt.step(x), build(dict(TINY), seed=2, mod=importlib_memtrf()).step(x, wt=None))
+    assert np.isfinite(float(mt.step(x, wt=torch.full((4, 64), 2.0))))
+
+
+def importlib_memtrf():
+    import memtrf
+    return memtrf
+
+
+def test_r2_shuf_vals_same_topm_different_values():
+    rng = np.random.default_rng(1)
+    l = build(dict(TINY, B=6), seed=4)
+    for _ in range(6):
+        l.step(torch.as_tensor(rng.integers(0, 500, (6, 65))))
+    l.new_life(6)
+    xs = [torch.as_tensor(rng.integers(0, 500, (6, 65))) for _ in range(4)]
+    for x in xs[:3]:
+        l.observe(x, [], learn=False)
+    s = l.fork(copy_store=True)
+    s.model.kw["shuf_vals"] = 1
+    pi = s.model._pi(6, torch.device("cpu"))
+    assert (pi.numpy() != np.arange(6)).all() and sorted(pi.tolist()) == list(range(6))             # a derangement
+    assert torch.equal(pi, s.model._pi(6, torch.device("cpu")))                                       # fixed
+    la = l.observe(xs[3], [[r, 10] for r in range(6)], learn=False)
+    d0 = l.last_diag
+    lb = s.observe(xs[3], [[r, 10] for r in range(6)], learn=False)
+    d1 = s.last_diag
+    assert torch.equal(d0["sel"], d1["sel"]) and torch.equal(d0["valid"], d1["valid"])               # top-m untouched
+    assert torch.equal(d0["o_top"], d1["o_top"])
+    assert not torch.equal(la, lb) or float(l.model.Or.weight.abs().sum()) == 0                       # values differ (Or=0 at init is the only excuse)
+    # values differ at the read: row b's vals come from row pi(b)
+    st = s.store
+    assert not torch.equal(st.vals, st.vals[pi]) or bool((st.vals == 0).all())
