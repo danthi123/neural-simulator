@@ -1,0 +1,19 @@
+[memcap] MemoryMax=16G MemoryHigh=infinity MemorySwapMax=0G :: /home/dant123/Projects/sim/.venv/bin/python -u _scratch_speed/prove_exact_gpu_v2.py
+
+### RWKV-7 "Goose" enabled ###
+
+Loading /home/dant123/models/rwkv7/rwkv7-g1l-1.5b-20261031-ctx34304 (cuda fp16)
+
+old: 675 ms per fwd+bwd step (2 sequences, 30+44 tokens)
+new: 296 ms per fwd+bwd step (2 sequences, 30+44 tokens)
+old: 676 ms per fwd+bwd step (2 sequences, 30+44 tokens)
+new: 294 ms per fwd+bwd step (2 sequences, 30+44 tokens)
+logits+state+grads bit-equal (old vs new): True
+/home/dant123/Projects/sim/.claude/worktrees/wf_ebb40197-224-6/_scratch_speed/_base_sleep.py:808: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  losses.append((float(replay), float(keep)))
+old: sleep() 24 steps 12.7 s, adapters sha f06eeef93bd441ad, reply "User: Thanks.\n\nAssistant: You're welcome.\n\nUser: I sold the "
+new: sleep() 24 steps 5.5 s, adapters sha f06eeef93bd441ad, reply "User: Thanks.\n\nAssistant: You're welcome.\n\nUser: I sold the "
+sleep() losses equal: True  adapters sha equal: True  greedy replies equal: True
+peak VRAM GB: 10.9
+PASS EXACT ; step speed-up 2.30x, sleep() 2.32x
