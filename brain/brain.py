@@ -458,6 +458,8 @@ def _is_copy(reply: str, earlier: list[str]) -> bool:
     return False
 
 
+XCR_CYCLES, XCR_SEED_OFFSET, XCR_CYCLE_STRIDE = 3, 32452843, 1000003   # XCR (sleep_habit_contract): cycles, own-RNG prime, per-cycle seed step
+
 class BrainBusy(RuntimeError):
     """Another process (chat or night) holds this brain home."""
 
@@ -576,10 +578,11 @@ class Brain:
                  slept_gate: str | None = None, supersede=None, inner_recollection=DEFAULT,
                  recall_choice=DEFAULT, recall_led_gain=DEFAULT, recall_sup_gain: float | None = None,
                  recall_assembly_tie: bool = False, sleep_assembly_replay: int | None = None,
+                 recall_schema: bool | None = None,
                  sleep_write_stream: str | None = None, sleep_split: str = "uniform", heard_gain: float = 1.0,
                  sleep_rule: str | None = None, sleep_rule_kw: dict | None = None, corefer_supersede=None,
                  reply_mismatch=None, habit_mismatch=None, comparator_write: bool = False, recall_seq_k: int | None = None,
-                 sleep_dream_renorm: float | None = None):
+                 sleep_dream_renorm: float | None = None, sleep_habit_contract: bool | None = None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -1052,6 +1055,21 @@ class Brain:
             self.assembly_tie = {"on": ok_, "reason": None if ok_ else
                                  f"needs recall_choice 'hwq' or 'hwq_led' (resolved: {recall_choice!r})",
                                  "nights_built": 0, "night": None}
+        # recall_schema (SRC, switch, default None = byte-identical: no link pass, no key in recall_stats.pt, HwqChooser.choose
+        # unchanged; brain/recall_schema.py, _scratch_mn/R2_DESIGN.md + R2_SRC.md): each night links every lived episode to the
+        # lived episodes it mutually retrieves (the store's own trace-to-trace completion, robust z >= Z0); on a question turn whose
+        # stage-1 choice (today's, unchanged) fires on an episode that has links, the schema's mean is subtracted from the cue and the
+        # candidates and rule D's newest-near-tie runs again inside the schema. Needs recall_choice 'hwq' / 'hwq_led' (resolved);
+        # otherwise OFF and self.recall_schema_info records why. Record: chooser.last['schema'], last_schema_record (the night's).
+        if recall_schema not in (None, True, False):
+            raise ValueError(f"recall_schema must be None or True, not {recall_schema!r}")
+        self.recall_schema = recall_schema or None
+        self.recall_schema_info = None   # the switch's record (None = switch not given)
+        self.last_schema_record = None
+        if recall_schema:
+            ok_s = recall_choice in ("hwq", "hwq_led")
+            self.recall_schema_info = {"on": ok_s, "reason": None if ok_s else
+                                       f"needs recall_choice 'hwq' or 'hwq_led' (resolved: {recall_choice!r})", "nights_built": 0}
         # sleep_assembly_replay (switch, default None = byte-identical; brain/research/2026-12-20-asm-test3u-prereg.md
         # RESULT, the night-side follow-up): at the START of each night the store's assembly pair table is built from the
         # brain's own recall statistics (assembly_tie.store_table: mutual-NN lived pairs, pair z >= Z0, the same table
@@ -1250,6 +1268,26 @@ class Brain:
                              "or sleep_rule")
         self.sleep_dream_renorm = self._dream_renorm_arg = None if sleep_dream_renorm is None else float(sleep_dream_renorm)
         self.last_dream_renorm_record = None
+        # sleep_habit_contract (XCR, switch, default None = Brain.sleep byte-identical: one replay call, no partition, no snapshot;
+        # brain/habit_contract.py, _scratch_mn/R2_DESIGN.md). True: the night's steps run as 3 sequential cycles, each replaying a
+        # disjoint seeded third of the non-permanent episodes (permanent texts and sleep_extra in every cycle); per (layer, proj) the
+        # change of A B over each cycle is read, the part that all cycles write alike (consistency rho~, measured) is contracted out
+        # of B on its top-rank output singular vectors. Record: last_habit_contract_record and <home>/habit_contract_night<N>.json.
+        # Not saved: pass it each time. Not with another night variant.
+        if sleep_habit_contract not in (None, True):
+            raise ValueError(f"sleep_habit_contract must be None or True, not {sleep_habit_contract!r}")
+        self.sleep_habit_contract = sleep_habit_contract
+        self.last_habit_contract_record = None
+        if sleep_habit_contract:
+            clash = {"expression_mode": expression_mode, "arousal_gain": arousal_gain, "sleep_rule": sleep_rule,
+                     "synapse_blocks": synapse_blocks, "sleep_route": sleep_route, "reply_hold": reply_hold,
+                     "sleep_frame_bind": sleep_frame_bind, "uncoupled": uncoupled, "sleep_hold": sleep_hold,
+                     "sleep_basin_homeostasis": sleep_basin_homeostasis, "sleep_assembly_replay": sleep_assembly_replay,
+                     "slept_gate": slept_gate, "sleep_write_stream": sleep_write_stream, "sleep_dream_renorm": sleep_dream_renorm,
+                     "sleep_downscale": self.sleep_downscale}
+            on_ = [k for k, v in clash.items() if v is not None and v is not False]
+            if on_:
+                raise ValueError(f"sleep_habit_contract is a separate night: not with {on_}")
         if downscale_factors not in ("B", "AB"):
             raise ValueError(f"downscale_factors must be 'B' or 'AB', not {downscale_factors!r}")
         self.downscale_factors = downscale_factors
@@ -1464,6 +1502,8 @@ class Brain:
                 if self.assembly_tie is not None and self.assembly_tie["on"]:   # Brain(recall_assembly_tie)
                     from brain import assembly_tie as _at
                     self._rc.tie = _at.AssemblyTie("asm", use_night=True, keep=1)
+                if self.recall_schema_info is not None and self.recall_schema_info["on"]:   # Brain(recall_schema)
+                    self._rc.schema = True
                 rc_had_stats = os.path.exists(os.path.join(home, _rcm.STATS_FILE))
             self.hippocampus = self._make_hippocampus(key or "S0")
             self.sleep_on_restart = sleep_on_restart
@@ -2696,7 +2736,13 @@ class Brain:
                 self, basin_meter.night_seed(self.sleep_seed, self.meta.get("sleeps", 0))), b_rec)
         if self.sleep_wrap is not None:   # harness diagnostic only (ORACLE arms); None = the night unchanged
             replay = self.sleep_wrap(replay)
-        with torch.random.fork_rng(devices=[]):
+        if self.sleep_habit_contract:   # XCR: the cycles (default OFF: never entered)
+            if guard or trace is not None or replay is not replay_into_cortex:
+                raise RuntimeError("sleep_habit_contract: the night has guard texts, a trace or a replaced replay")
+            with torch.random.fork_rng(devices=[]):
+                losses = self._habit_contract_night(plastic, base, eps, night_eps, generic, n_steps)
+        else:
+          with torch.random.fork_rng(devices=[]):
             losses = replay(plastic, base, u_eps if u_kw else f_eps if f_kw else eps, generic, steps=n_steps,
                                         lr=self.sleep_cfg["lr"], kl_weight=self.sleep_cfg["kl_weight"],
                                         seed=self.sleep_seed + self.meta.get("sleeps", 0),
@@ -2784,6 +2830,49 @@ class Brain:
             self.assembly_tie["night"] = self._rc.tie.night_build(self._rc, self.hippocampus, self.base,
                                                                   self.meta["sleeps"])
             self.assembly_tie["nights_built"] += 1
+        if self._rc is not None and self._rc.schema:   # Brain(recall_schema): the night links the lived episodes (no RNG)
+            from brain import recall_schema as _rs
+            self.last_schema_record = _rs.night_links(self._rc, self.hippocampus, self.base, self.meta["sleeps"])
+            self.recall_schema_info["nights_built"] += 1
+        return losses
+
+    def _habit_contract_night(self, plastic, base, eps, night_eps, generic, n_steps):
+        """Brain(sleep_habit_contract=True): the night as XCR_CYCLES sequential replay cycles over disjoint seeded thirds of the
+        non-permanent episodes (permanent texts and sleep_extra in every cycle), then the habit contraction
+        (brain/habit_contract.py). The partition draws from its own Random (seed sleep_seed + sleeps + XCR_SEED_OFFSET)."""
+        from brain import habit_contract as HC
+        n_ep, K = len(night_eps), XCR_CYCLES
+        if len(eps) - len(self.sleep_extra) != n_ep or any(eps[k][0] != f"{night_eps[k].text}\n\n" for k in range(n_ep)):
+            raise RuntimeError("sleep_habit_contract: the replay list is not aligned with the night's episodes")
+        if n_steps < K:
+            raise ValueError(f"sleep_habit_contract needs at least {K} steps")
+        nonp = [k for k in range(n_ep) if not night_eps[k].permanent]
+        if len(nonp) < K:
+            raise ValueError(f"sleep_habit_contract needs at least {K} non-permanent episodes")
+        nonp = random.Random(self.sleep_seed + self.meta.get("sleeps", 0) + XCR_SEED_OFFSET).sample(nonp, len(nonp))
+        parts = [sorted(nonp[c::K]) for c in range(K)]
+        always = [k for k in range(n_ep) if night_eps[k].permanent]
+        seed0 = self.sleep_seed + self.meta.get("sleeps", 0)
+        per = n_steps // K
+        snaps, losses = [HC.products(plastic)], []
+        for c in range(K):
+            idx = sorted(parts[c] + always)
+            sub = [eps[k] for k in idx] + list(eps[n_ep:])
+            steps_c = per if c < K - 1 else n_steps - per * (K - 1)
+            losses += replay_into_cortex(plastic, base, sub, generic, steps=steps_c, lr=self.sleep_cfg["lr"],
+                                         kl_weight=self.sleep_cfg["kl_weight"], seed=seed0 + c * XCR_CYCLE_STRIDE,
+                                         log=self.sleep_log)
+            snaps.append(HC.products(plastic))
+        modes = HC.cycle_common_modes(snaps, plastic.rank if hasattr(plastic, "rank") else 8)
+        norm_before = plastic.adapter_norm()
+        crec = HC.contract(plastic, modes)
+        s_ = HC.summary(modes)
+        self.last_habit_contract_record = {
+            "night": self.meta.get("sleeps", 0) + 1, "cycles": K, "steps": n_steps, "cycle_sizes": [len(p) for p in parts],
+            "n_permanent": len(always), "norm_before": norm_before, "norm_after": plastic.adapter_norm(),
+            "rho_overall": s_["rho_overall"], "rho_t_weighted": s_["rho_t_weighted"], "rho_t_mean": s_["rho_t_mean"],
+            "engaged": s_["rho_t_mean"] > 0, "per_key": s_["per_key"]}
+        self._write_json(f"habit_contract_night{self.last_habit_contract_record['night']}.json", self.last_habit_contract_record)
         return losses
 
     def _kv_night(self, plastic, base, eps, generic, *, steps, seed, log=None, **_unused):
