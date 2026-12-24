@@ -1,0 +1,47 @@
+# R2 Track A: hippocampal retrieval at scale (12-24/25)
+
+## 0. DEFINITIONS (written and committed BEFORE the probe is run or read)
+
+Object: saved day-40 L-dev-04 s42 trunk (`brain_data/_d1_L-dev-04_on_s42/trunk`, 205 episodes, copied, never mutated),
+default stack (recall_choice hwq_led), the 50 day-40 checkpoint questions of `_scratch_data/lives/L-dev-04.json`
+(seed 42, `LL.questions`), each asked WITH a trailing '?' (as V1 in probe_collapse.json). No reply is generated:
+the probe calls `HwqChooser.choose` (the exact call `Hippocampus.recall` makes on a '?' cue) and captures the pooled
+score vector `s` over the candidates by wrapping `recall_choice.pool_scores` (read-only instrument).
+Parity gate: the chosen index per question must equal `recall_choice.chosen` of the V1 rows of `probe_collapse.json`
+(if it does not, the run is void and is reported as such).
+
+Terms (fixed here):
+- gold set G(q): stored episodes whose text contains the question's scorer-item telling (the last telling of the
+  fact on or before day 40, `LL.make_item`; the same match `life.episode_is_source` uses). Empty if no such episode.
+- winner w: the index `choose` returns (None = abstain). top1(q) = w in G(q).
+- rank(q): 1-based rank of the best gold member of G in `s` (descending, over all candidates); score gap = s(w) - s(gold).
+- near set: the candidates with s >= s_best - 1.0*MAD (rule D's set); recency tie-break = rule D takes the newest created in it.
+- content tokens of a text: lowercase alphabetic tokens of >= 3 letters that appear in fewer than 10% of the 205 episode texts
+  (frame words are the ones at or above 10%). Entity tokens: capitalised tokens that are not sentence-initial-only
+  and not frame words.
+- hub line: a non-permanent winner whose text (after the 'User:' tag) occurs >= 3 times in the store verbatim, or has <= 4 words.
+
+Population: all 50 questions. Rows of kind never / open-* have no gold by construction (class NA); R rows are the 39 R-direct/R-reworded.
+The "32 wrong fetches" of V1 = rows with fetched and not right_episode; each is classified into ONE class, tested in this order
+(first match wins), on the winner w of that row:
+1. NA        question kind never / open-* (no gold exists; an intrusion, not a retrieval miss)
+2. NOT_STORED  R row with G empty (telling not detected or never written as its own episode)
+3. PERMANENT   w is a permanent (seeded identity) episode
+4. HUB         w is a hub line
+5. SIBLING     w and gold share >= 1 entity token that also occurs in the question (same-entity different telling)
+6. GOLD_UNRELATED  gold has 0 content tokens in common with the question (stored, but its text bears no wording link to the question)
+7. TIE_NEWEST  gold is in the near set and w is created later than gold (rule D's newest-wins tie-break picks the wrong one)
+8. SCORE_OTHER the rest (gold shares wording, is outside the near set, a non-hub non-sibling episode outscored it:
+               key/pooling collision)
+Non-exclusive flags are also reported: winner newer than gold; gold in the near set; gold rank <= 5.
+"Recency/strength artefact" is read as class 7 plus the flag. Plain-recall strength decay is NOT in this probe (chooser path does not use strength); it is cited from probe_collapse (V0).
+
+Store-size comparison (same 50 questions, same stats and cortex; `hippo.episodes` truncated in memory to the episodes created before the
+start of day D+1, D in {7, 14, 21, 28, 40=full}):
+- S7 = R questions whose gold lies wholly in days 1-7 (some gold member has created < start of day 8).
+- Primary metric: top1 rate on S7 under the 1-7 store (P7) vs under the full store (Pfull). Pre-registered reading:
+  accuracy FALLS WITH STORE SIZE if P7 - Pfull >= 0.20 and |S7| >= 8; FLAT if |P7 - Pfull| < 0.10; otherwise inconclusive.
+- Also reported (descriptive): top1 and abstain rate on each truncation over the questions whose gold is in that truncation; gold rank median.
+- Caveat fixed now: RecallStats (frame mean, cue history) are the full-life ones in every variant (not rebuilt per truncation).
+
+Host: stamped in the JSON (hostname, GPU, git sha). One short job, <= 30 min, via research/queue/gpu.queue.
