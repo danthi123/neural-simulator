@@ -62,7 +62,8 @@ TS_TXT = "/home/dant123/Projects/sim/data/corpus/tinystories.txt"
 TS_HELDOUT_TOKENS = 262_144                  # R5: last whole stories, >= this many tokens, never streamed
 SHIFT_CKPTS = (0, 250_000, 500_000, 1_000_000, 2_000_000)
 TS_PREQ_TOKENS = 250_000
-NEW_ARGS_DEFAULT = {"plugin": None, "plugin_kw": None, "shift_tokens": 0, "ts": None, "ts_txt": None}
+NEW_ARGS_DEFAULT = {"plugin": None, "plugin_kw": None, "shift_tokens": 0, "ts": None, "ts_txt": None,
+                    "ckpts": None}
 
 
 # ------------------------------------------------------------------------------------------------ data
@@ -228,10 +229,13 @@ def kn_shift(cnt, D, args):
     return _shift_out(TS, recs, preq, before, after, args, time.time() - t0)
 
 
-def layout(train, heldout, i2w, max_tokens=None, B=B_STREAMS, T=T_WIN):
+def layout(train, heldout, i2w, max_tokens=None, B=B_STREAMS, T=T_WIN, ckpts_m=None):
     """THE stream order, shared by every arm. The stream is train[:-CONTROL] cut into B contiguous shards read in
     parallel; window w = S[:, wT : wT+T+1]. Returns S, checkpoints [(label_tokens, window)], cap window, and the
-    eval matrices. max_tokens caps how far the MAIN run streams (smoke); the layout itself never changes."""
+    eval matrices. max_tokens caps how far the MAIN run streams (smoke); the layout itself never changes.
+    ckpts_m (SPEED-EXACT X2, default None = every CKPTS_M checkpoint): keep only these checkpoints (millions of tokens, a
+    subset of CKPTS_M) plus the final cap one; each kept checkpoint's window and records are identical to a full run's
+    (the stream and the training do not depend on which checkpoints are scored; scoring is read-only). For explore runs."""
     stream, control = train[:-CONTROL_TOKENS], train[-CONTROL_TOKENS:]
     L = len(stream) // B
     S = stream[:L * B].reshape(B, L).astype(np.int64)
@@ -240,7 +244,8 @@ def layout(train, heldout, i2w, max_tokens=None, B=B_STREAMS, T=T_WIN):
     cap = total_w - w_per(LATER_TOKENS) - 3                              # room for the last checkpoint's fork
     if max_tokens:
         cap = min(cap, w_per(max_tokens))
-    ck = [(m * 1_000_000, w_per(m * 1_000_000)) for m in CKPTS_M if w_per(m * 1_000_000) < cap]
+    ck = [(m * 1_000_000, w_per(m * 1_000_000)) for m in CKPTS_M if w_per(m * 1_000_000) < cap
+          and (ckpts_m is None or m in ckpts_m)]
     ck.append((cap * B * T, cap))
     w1 = w_per(1_000_000)
     first = S[:, :w1 * T + 1]                                            # exactly the tokens streamed by the 1M ckpt
@@ -768,7 +773,10 @@ def tables(summ):
 def load(args):
     with np.load(args.data) as z:
         i2w = [str(w) for w in z["i2w"]]
-        D = layout(z["train"], z["heldout"], i2w, args.max_tokens)
+        cm = getattr(args, "ckpts", None)
+        cm = None if cm is None else {int(x) for x in str(cm).split(",") if x}
+        assert cm is None or cm <= set(CKPTS_M), "--ckpts must be a subset of %s" % (CKPTS_M,)
+        D = layout(z["train"], z["heldout"], i2w, args.max_tokens, ckpts_m=cm)
     fx = facts(i2w)
     nm = set(D["names"].tolist())
     unseen = not (np.isin(D["S"], list(nm)).any() or np.isin(D["heldout"], list(nm)).any()
@@ -791,6 +799,7 @@ def main():
     ap.add_argument("--lr", type=float); ap.add_argument("--wd", type=float); ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--K", type=int, default=4); ap.add_argument("--tf32", type=int, default=1)
     ap.add_argument("--fork", type=int, default=1)
+    ap.add_argument("--ckpts", default=None, help="explore runs: comma list of checkpoints in M tokens (subset of %s); default all" % (CKPTS_M,))
     ap.add_argument("--k", type=int, default=1024); ap.add_argument("--f", type=int, default=128)
     ap.add_argument("--block", type=int, default=64); ap.add_argument("--store", choices=["fp32", "bf16"], default="fp32")
     ap.add_argument("--max-tokens", type=int); ap.add_argument("--device", default="cuda")
