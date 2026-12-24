@@ -112,3 +112,6 @@ g5c6 | WILD: surprise-written episodic slots (512k ring, learned metric, tied-em
 
 ## 12-24 QUESTION DETECTION (CAE, cortical act expectation, act_read switch): KILL at Step 0
 - K1 0.911, K3 0.939, K4 0.721 fail (K2 0.977, K5 0.017 pass); AUROC 0.98-0.99 but thresholds miss; EXPLORE not run, switch OFF. Next: C memory dependence for imperatives. Note: brain/research/2026-12-24-question-detection.md
+
+## 12-24 EVENING: cae2 (question detection v2) KILL; addressing read all NULL
+- cae2 (typed '?' = ASK else s* >= 0.2315): T1 0.929 and T4 0.744 each one item short, T2/T3 pass; EXPLORE not run, OFF. Addressing read (L-dev-04 s42): item-in-context, soft-min, generate-recognise, excitability all NULL (AB@1 12-17 vs 19, bar 24). Notes: brain/research/2026-12-24-question-detection.md, 2026-12-24-addressing-research-gate.md

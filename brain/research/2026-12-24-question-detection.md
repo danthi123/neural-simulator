@@ -54,3 +54,39 @@ requests. Next method classes (a new design, new prereg): (i) C memory dependenc
 ## 8. Six-seed CONFIRM outline
 Not applicable (no LEAD). Were a successor to pass Step 0: seeds 42/43/44/100/101/102, both life files
 (fixed and no-'?'), life_weekly, reply-level lesion (act forced TELL must reproduce default), answer-rate check.
+
+## v2 (12-24 evening)
+Method: `Brain(act_read='cae2')`, default OFF. A typed trailing '?' is ASK; otherwise the CAE read s* decides with one
+threshold (ASK if s* >= THETA2, else TELL). No abstain band, no host fallback. Design, TEST bars and the EXPLORE bar
+were committed (52a5e7086) before THETA2 was chosen; THETA2 = 0.2315 was calibrated on DEV only (S1-dev 337 no-'?' asks
+vs S3-dev 560 tellings, max balanced accuracy at TELL >= 0.97) and committed with the code (a13927283) before any test
+row was scored. Off-identity tests (12, incl. byte-identical OFF vs 9b23bd2d5) pass under cpusim.
+
+### Step 0 (TEST; `_scratch_sa/step0_cae2.json`, commit fb0ecf53c)
+| Bar | Value | Needed | Result |
+|---|---|---|---|
+| T1 ASK, no-'?' test asks (169) | 0.929 (157/169) | >= 0.93 | FAIL (158 needed) |
+| T2 TELL, test tellings (632) | 0.973 | >= 0.97 | pass |
+| T3 ASK, typed-'?' probes (454) | 1.000 | >= 0.99 | pass (true by construction) |
+| T4 generic accuracy (43) | 0.744 (32/43; host 0.488) | >= 0.75 | FAIL (33 needed) |
+Generic remaining misses: imperatives 3/7, creative 0/3, one correction, tell_looks_q 4/7. Calibration held (ASK 0.955
+dev -> 0.929 test; TELL 0.971 -> 0.973). Disclosure: test s* values came from the earlier CAE Step 0 read (same raw
+1.5B cortex), aggregate test counts at the old bars were seen before THETA2; no test row chose anything.
+
+### Explore
+Not run (gated on Step 0). No GPU lines, no AWS spend, no owner transcript touched. E1-E4 are UNDEFINED. Planned, only
+if bars are ever revisited: AWS, both arms one device, own AWS_BRAIN_STATE, <= $10; L-dev-04 (no-'?') seeds 42/102 and
+the fixed L-dev-04 seed 42, cae2 vs default, `--max-days 14`; E1 R >= default+2 per seed, E2 recall engaged on >= 90%
+of no-'?' probe rows, E3 no rise in E, E4 fixed file R >= default-1.
+
+### Skeptic (quoted)
+"CONFIRMED as a KILL. It is not refuted, and no positive claim survives." Commit order clean; theta used dev rows only.
+T3 "is true by construction and tests nothing"; the read does work only on no-'?' turns (T1, T4), each missed by one
+item, which is within sampling noise: a KILL by the committed rule, not a verdict on the capability. Answer-rate effect
+UNDEFINED (flag-on never run; any flip needs tools/answer_rate.py and a Claude ruling). Host of the CAE s* reads unrecorded.
+
+### Verdict
+KILL for cae2 at THETA2 (a verdict on this method, not on question detection). Switch stays OFF. The typed-'?' rule
+fully fixes v1's K3 failure; what remains is imperative/creative requests = the memory-dependence idea (C) from the
+design. No LEAD, so no six-seed CONFIRM prereg was written (it would be seeds 42/43/44/100/101/102, no-'?' and fixed
+life files, life_weekly, reply-level lesion, answer-rate check).
