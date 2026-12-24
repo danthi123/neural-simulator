@@ -106,3 +106,6 @@ g5c6 | WILD: surprise-written episodic slots (512k ring, learned metric, tied-em
 
 ## 12-24 BORN-WITH-HIPPOCAMPUS ROUND 3 (addressing, key=conj, read=reinst): KILL
 - Both fixes failed Step 0 (hit@8 <=0.086 vs 0.50 bar; familiarity AUROC 0.47-0.51); best arm CF1 recall_acc_16 0.148 (g2 0.273, g128 0.031, lesion 0.008) vs 0.30 bar, lexical s42 lead only. Next: reinstatement read in the live brain. Note: brain/research/2026-12-23-born-with-hippocampus.md
+
+## 12-24 MULTI-NIGHT COLLAPSE ROUND 2
+- A: wrong fetches 32 R rows = GOLD_UNRELATED 13, SCORE_OTHER 9, SIBLING 8, TIE 2; SRC KILL at boundary (7 to 9). B: rank-1 ablation selection fails (0.49 vs 0.80; uniform 0.72), XCR fresh-night KILL (rho~ 0.053, phi 0.021). No lives run. Note: brain/research/2026-12-24-multinight-collapse.md section 9
