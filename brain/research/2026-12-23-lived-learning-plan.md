@@ -481,3 +481,12 @@ Accepted items are applied in the section named. Rejected or narrowed items carr
 | REALTALK proxy | ACCEPT: no change |
 | Closed rounds | ACCEPT: no change |
 | Missing prior art (Engram, BEAM, MEMFAIL, Memory Mosaics) | ACCEPT into step 9; NOT added to the maps as facts yet, because they come from search snippets only |
+
+## Addendum 12-23 21:15 (Claude)
+- Instrument fix before D1: 138 in-life probe turns across the 11 lives had no "?" and no request word, so `Brain._is_telling` (a host
+  heuristic: telling = not ending in "?" and not starting with a request word) would have stored them as episodes. Text-only fix: a "?"
+  appended to those turns and their probe questions (originals in `_scratch_data/lives/_orig_qmark/`); per-life and cross validators 0 errors.
+- BRAIN DEFECT logged (not fixed): speech-act detection is a crude host rule; real people (the owner) often ask without "?". Candidate for a
+  brain-native question/telling read (a lived-learning target; it will show in the owner's real chats).
+- AWS credit is finite (~$190 total, owner 12-23): the local 3090 is the verdict device (nights ~4.6 min vs 12.4 on an A10G; a full life
+  ~2.2 h). D1 wave 1 runs locally: L-dev-04 and L-dev-03, default vs --stack-off, seed 42, all four arms (queued after BH s42).
