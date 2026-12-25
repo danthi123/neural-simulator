@@ -426,11 +426,13 @@ def load_uu(path: str, L: dict) -> dict:
     U["_sha256"] = hashlib.sha256(raw).hexdigest()
     if L.get("split") == "test":
         frozen = {}
-        if os.path.exists(UU_SHA_FILE):
-            for ln in open(UU_SHA_FILE):
-                parts = ln.split()
-                if len(parts) >= 2:
-                    frozen[parts[1].split("/")[-1]] = parts[0]
+        # _scratch_uu/uu.sha256 (SPEC section 7) or <dir of the UU file>/test_frozen.sha256 (A2, 2026-12-24); either freezes a test file
+        for sf in (UU_SHA_FILE, os.path.join(os.path.dirname(os.path.abspath(path)), "test_frozen.sha256")):
+            if os.path.exists(sf):
+                for ln in open(sf):
+                    parts = ln.split()
+                    if len(parts) >= 2:
+                        frozen[parts[1].split("/")[-1]] = parts[0]
         if frozen.get(os.path.basename(path)) != U["_sha256"]:
             raise SystemExit(f"{path}: a test UU file must be frozen (sha256 in {UU_SHA_FILE}); refusing")
     return U
@@ -464,6 +466,8 @@ def uu_rows(L: dict, rows: list, qs: list, day: int) -> list:
     facts = _facts(L)
     keys = told_keys_upto(L, day)
     qm = {q["qid"]: q for q in qs}
+    from brain.brain import Brain
+    inq_text = f"{Brain.INQUIRY_LESSON[0]}\n\nAssistant: {Brain.INQUIRY_LESSON[1].strip()}"
     out = []
     for r in rows:
         q = qm[r["qid"]]
@@ -474,7 +478,10 @@ def uu_rows(L: dict, rows: list, qs: list, day: int) -> list:
         nr.update({"kind": m["ptype"], "report_only": m["report_only"], "meta": m,
                    "key_intrusion": life._has(r["brain"], [k for k in LW._not_in(q["text"], keys) if k not in own]),
                    "target_hit": life._has(r["brain"], tgt) if tgt else None,
-                   "fetched": r.get("recalled") is not None})
+                   # the birth inquiry lesson lives outside the hippocampus (no lesion removes it, LEAK_AND_IDENTITY.md): it
+                   # is the curiosity gate firing, not a fetch of a lived fact, so it is flagged apart and not 'fetched'
+                   "inquiry_recall": r.get("recalled") == inq_text,
+                   "fetched": r.get("recalled") is not None and r.get("recalled") != inq_text})
         out.append(nr)
     return out
 

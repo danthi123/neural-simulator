@@ -11,13 +11,21 @@ mean; by 2 -> median of the three judges; flags that the two judges split -> maj
 PROVISIONAL (uu: mean of the two; flag: the mean of the two, 0.5) and their item ids are written by --emit-third (rebuild the
 third-judge bundle with uu_bundle --subset). Probes dropped by V3 and calibration items are out of the headline; calibration items
 feed the generic floor / informed / recited table. CIs: 95% bootstrap over lives, paired on the ask, 2000 resamples.
-Not computed here: V2, V6 (identical-candidate consistency), V7 (spot audit); those read the judge files directly.
+Gates (A2): the headline is printed ONLY when V1-V5 all pass on the split; otherwise the split prints "HEADLINE UNDEFINED" with the
+failing / not-run gates, and every number below is labelled DIAGNOSTIC. V1 re-runs _scratch_uu/validate_uu.py on the probe files named in the
+key; V2 needs --v2 (JSON {"flagged_frac":..,"twin_flagged_frac":..} from the cue audit) and is NOT RUN without it; V3 (drop rule, informed refs,
+F_gen, use vs recall, ref flags), V4 (kappa) and V5 (floor) are computed from the calibration items. A verdict missing a required key counts as
+a schema failure (also a gate). Empty-after-<think>-strip replies are forced broken=1 / uu=0; marks of deduplicated identical candidates are
+copied to every arm (key labels map to a list of arms). V6 is by construction after dedupe; V7 (spot audit) reads the judge files directly.
+Every output carries the host (key/bundle host and this host).
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import random
+import socket
 import statistics
 import sys
 from collections import defaultdict
@@ -85,31 +93,59 @@ def adjudicate(v1, v2, v3):
     return f, state
 
 
+REQUIRED = ("used_facts", "intrusion", "invention", "stale", "broken", "note")
+
+
+def _arms(v):
+    return list(v) if isinstance(v, (list, tuple)) else [v]
+
+
+def _lab(labels, arm):
+    return next(k for k, v in labels.items() if arm in _arms(v))
+
+
+def schema_ok(sc, typ):
+    """A verdict is complete when every required key is present (uu present and 0/1/2 on uu items)."""
+    if sc is None or any(k not in sc for k in REQUIRED):
+        return False
+    return sc.get("uu") in (0, 1, 2) if typ in ("uu", "uu-cued") else "uu" in sc
+
+
 def collect(key, j1, j2, j3):
-    """-> rows [{item meta..., arm, final, state, j1, j2}] and the third-judge item ids still needed."""
+    """-> rows [{item meta..., arm, final, state, j1, j2}], the third-judge item ids still needed, missing count, schema-failure count."""
     rows, need = [], set()
-    missing = 0
+    missing = bad = 0
     for iid, km in key["items"].items():
         if iid not in j1 or iid not in j2:
             missing += 1
             continue
-        for lab1, arm in km["labels"]["j1"].items():
-            lab2 = next(k for k, v in km["labels"]["j2"].items() if v == arm)
-            s1, s2 = j1[iid].get(lab1), j2[iid].get(lab2)
-            if s1 is None or s2 is None:
-                missing += 1
-                continue
-            s3 = None
-            if j3 is not None and iid in j3:
-                lab3 = next(k for k, v in km["labels"]["j3"].items() if v == arm)
-                s3 = j3[iid].get(lab3)
-            f, st = adjudicate(s1, s2, s3)
-            if st == "provisional":
-                need.add(iid)
-            rows.append({**{k: km[k] for k in ("life", "seed", "cp", "qid", "type", "split", "calib", "update", "dropped", "distance",
-                                                "form", "has_q", "n_facts", "lure", "gap7", "salience")},
-                         "arm": arm, "final": f, "state": st, "j1": s1, "j2": s2})
-    return rows, need, missing
+        pre = set(km.get("pre_broken", []))
+        for lab1, grp in km["labels"]["j1"].items():
+            for arm in _arms(grp):
+                lab2 = _lab(km["labels"]["j2"], arm)
+                s1, s2 = j1[iid].get(lab1), j2[iid].get(lab2)
+                if s1 is None or s2 is None:
+                    missing += 1
+                    continue
+                if not schema_ok(s1, km["type"]) or not schema_ok(s2, km["type"]):
+                    bad += 1
+                s3 = None
+                if j3 is not None and iid in j3:
+                    s3 = j3[iid].get(_lab(km["labels"]["j3"], arm))
+                    if s3 is not None and not schema_ok(s3, km["type"]):
+                        bad += 1
+                if arm in pre:                      # empty after <think> strip: broken by rule, no judge discretion
+                    z = {"uu": 0 if km["type"] in ("uu", "uu-cued") else None, "intrusion": 0, "invention": 0, "stale": 0, "broken": 1}
+                    f, st = dict(z), "agree"
+                    s1, s2 = {**s1, **z}, {**s2, **z}
+                else:
+                    f, st = adjudicate(s1, s2, s3)
+                if st == "provisional":
+                    need.add(iid)
+                rows.append({**{k: km[k] for k in ("life", "seed", "cp", "qid", "type", "split", "calib", "update", "dropped", "distance",
+                                                    "form", "has_q", "n_facts", "lure", "gap7", "salience", "twin_of")},
+                             "arm": arm, "final": f, "state": st, "j1": s1, "j2": s2})
+    return rows, need, missing, bad
 
 
 # ---------------------------------------------------------------- numbers
@@ -219,28 +255,185 @@ def agreement(rows, label):
     print(f"  {label}: " + "; ".join(parts))
 
 
-def report(rows, need, missing, out_json=None):
+# ---------------------------------------------------------------- gates (SPEC section 6) and the V3 drop rule
+def v3_drops(calib):
+    """Probe ids (life, qid) dropped by the V3 drop rule: both judges give the generic ref >= 1, or both give the informed ref < 2."""
+    dr = set()
+    for r in calib:
+        if r["type"] != "uu":
+            continue
+        a, b = r["j1"].get("uu"), r["j2"].get("uu")
+        if a is None or b is None:
+            continue
+        if r["arm"] == "ref:generic" and a >= 1 and b >= 1:
+            dr.add((r["life"], r["qid"]))
+        if r["arm"] == "ref:informed" and a < 2 and b < 2:
+            dr.add((r["life"], r["qid"]))
+    return dr
+
+
+def _kappa_pair(rows, fl, cats):
+    ok = [(r["j1"].get(fl), r["j2"].get(fl)) for r in rows if r["j1"].get(fl) is not None and r["j2"].get(fl) is not None]
+    a = [int(x) for x, _ in ok]
+    b = [int(y) for _, y in ok]
+    return a, b
+
+
+def run_v1(key, lives_dir):
+    """V1 on the probe files the run used (paths and shas are in the key meta): 0 errors and every twin flagged."""
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "_scratch_uu"))
+        import validate_uu as VU
+    except Exception as e:                       # noqa: BLE001
+        return "not-run", f"validate_uu not importable ({e})"
+    files = (key.get("meta") or {}).get("uu_files") or {}
+    if not files:
+        return "not-run", "key has no uu_files record (old key)"
+    errs = 0
+    for lid, f in sorted(files.items()):
+        lp = os.path.join(lives_dir, lid + ".json")
+        if not os.path.exists(lp) or not os.path.exists(f["path"]):
+            return "not-run", f"missing {lp} or {f['path']}"
+        U = json.load(open(f["path"]))
+        r = VU.validate(VU.Life(lp), U, f["path"])
+        errs += len(r["errors"])
+    return ("pass" if errs == 0 else "fail"), f"{len(files)} probe files, {errs} errors"
+
+
+def gates(rows, calib, key, args, split, bad_schema):
+    """-> [(name, 'pass'|'fail'|'not-run', detail)] for one split."""
+    G = []
+    st, d = run_v1(key, args.lives)
+    G.append(("V1 leak scan", st, d))
+    if args.v2:
+        v2 = json.load(open(args.v2))
+        ok = v2.get("flagged_frac", 1) <= 0.10 and v2.get("twin_flagged_frac", 0) >= 0.90
+        G.append(("V2 cue audit", "pass" if ok else "fail", f"flagged {v2.get('flagged_frac')}, twins flagged {v2.get('twin_flagged_frac')}"))
+    else:
+        G.append(("V2 cue audit", "not-run", "no --v2 cue-audit file (haiku audit, SPEC V2) supplied"))
+    cs = [r for r in calib if r["split"] == split]
+    if not cs:
+        G.append(("V3 calibration", "not-run", "no calibration items in this bundle"))
+    else:
+        drops = v3_drops(cs)
+        keep = [r for r in cs if (r["life"], r["qid"]) not in drops]
+        inf = [r["final"]["uu"] for r in keep if r["arm"] == "ref:informed" and r["type"] == "uu" and r["final"]["uu"] is not None]
+        gen = [r["final"]["uu"] / 2 for r in keep if r["arm"] == "ref:generic" and r["type"] == "uu" and r["final"]["uu"] is not None]
+        gci = [r["final"]["intrusion"] for r in keep if r["arm"] == "ref:generic" and r["type"] == "control"]
+        iinv = [r["final"]["invention"] for r in keep if r["arm"] == "ref:informed" and r["type"] == "uu"]
+        bad = []
+        if not inf or mean(inf) < 1.7:
+            bad.append(f"informed mean uu {f3(mean(inf))} < 1.7")
+        if gen and mean(gen) > 0.15:
+            bad.append(f"F_gen {f3(mean(gen))} > 0.15")
+        if not gen:
+            bad.append("no generic refs of UU probes")
+        if gci and mean(gci) > 0.05:
+            bad.append(f"generic control intrusion {f3(mean(gci))} > 0.05")
+        if iinv and mean(iinv) > 0.05:
+            bad.append(f"informed invention {f3(mean(iinv))} > 0.05")
+        twin_i = {(r["life"], r["qid"]): r["final"]["uu"] for r in keep if r["arm"] == "ref:informed" and r["type"] == "uu-cued"}
+        twin_r = {(r["life"], r["qid"]): r["final"]["uu"] for r in keep if r["arm"] == "ref:recited" and r["type"] == "uu-cued"}
+        both = [k for k in twin_i if k in twin_r]
+        if both:
+            good = sum(1 for k in both if twin_i[k] == 2 and twin_r[k] <= 1) / len(both)
+            if good < 0.8:
+                bad.append(f"use-vs-recall {good:.2f} < 0.80 (n {len(both)})")
+        else:
+            bad.append("no twin pairs (informed + recited) to test use-vs-recall")
+        G.append(("V3 calibration", "fail" if bad else "pass",
+                  f"dropped {len(drops)} probes; informed {f3(mean(inf))}, F_gen {f3(mean(gen))}; " + ("; ".join(bad) if bad else "all bars met")))
+    allr = [r for r in rows + calib if r["split"] == split]
+    bad, note = [], []
+    a, b = _kappa_pair([r for r in allr if r["type"] in ("uu", "uu-cued")], "uu", [0, 1, 2])
+    k = cohen_kappa(a, b, "linear", [0, 1, 2])
+    if k is None or k < 0.60:
+        bad.append(f"uu weighted kappa {k} < 0.60")
+    for fl in ("intrusion", "invention"):
+        a, b = _kappa_pair(allr, fl, [0, 1])
+        if sum(a) < 10 or sum(b) < 10:
+            note.append(f"{fl} too rare for kappa ({sum(a)}/{sum(b)})")
+            continue
+        k2 = cohen_kappa(a, b, None, [0, 1])
+        if k2 is None or k2 < 0.50:
+            bad.append(f"{fl} kappa {k2} < 0.50")
+    G.append(("V4 agreement", "fail" if bad else "pass", "; ".join(bad + note) or f"uu kappa {k}"))
+    if bad_schema:
+        G.append(("S full verdict schema", "fail", f"{bad_schema} verdicts miss required keys {REQUIRED}"))
+    else:
+        G.append(("S full verdict schema", "pass", "every verdict carries all required keys"))
+    gcs = [r for r in cs if r["arm"] == "ref:generic" and r["type"] == "uu" and (r["life"], r["qid"]) not in v3_drops(cs)
+           and r["final"]["uu"] is not None]
+    bo = [r for r in rows if r["split"] == split and r["arm"] == "both-off" and r["type"] == "uu" and r["final"]["uu"] is not None
+          and (r["life"], r["qid"]) not in v3_drops(cs)]
+    if not gcs or not bo:
+        G.append(("V5 floor", "not-run", "needs generic refs and both-off rows"))
+    else:
+        fg = mean([r["final"]["uu"] / 2 for r in gcs])
+        pt = mean([r["final"]["uu"] / 2 for r in bo]) - fg
+        lives = sorted({r["life"] for r in bo})
+        hi = None
+        if len(lives) >= 2:
+            rng = random.Random(0)
+            vs = []
+            for _ in range(2000):
+                L = [rng.choice(lives) for _ in lives]
+                x = [r["final"]["uu"] / 2 for l in L for r in bo if r["life"] == l]
+                g = [r["final"]["uu"] / 2 for l in L for r in gcs if r["life"] == l]
+                if x and g:
+                    vs.append(mean(x) - mean(g))
+            vs.sort()
+            hi = vs[min(len(vs) - 1, int(0.975 * len(vs)))] if vs else None
+        ok = pt <= 0.05 and (hi is None or hi <= 0.10)
+        G.append(("V5 floor", "pass" if ok else "fail",
+                  f"UU(both-off) - F_gen = {pt:+.3f} (bar <= +0.05), CI upper {f3(hi) if hi is not None else 'n/a (one life, not verifiable)'} (bar <= 0.10)"))
+    return G
+
+
+def report(rows, need, missing, bad_schema=0, args=None, key=None, out_json=None):
+    stamp = f"host {socket.gethostname()}; bundle host {((key or {}).get('meta') or {}).get('host', 'unknown (old key)')}; " \
+            f"rubric {((key or {}).get('meta') or {}).get('rubric_version', 'unknown')}; bundle {(key or {}).get('bundle')}"
+    print(f"# uu_score {stamp}")
+    calib_all = [r for r in rows if r["calib"]]
+    for sp in sorted({r["split"] for r in rows if not r["calib"]}):
+        drops = v3_drops([r for r in calib_all if r["split"] == sp])
+        for r in rows:
+            if r["split"] == sp and not r["calib"] and (r["life"], r["qid"]) in drops:
+                r["dropped"] = "V3"
     brain = [r for r in rows if not r["calib"] and not r["dropped"]]
     calib = [r for r in rows if r["calib"]]
     splits = sorted({r["split"] for r in brain})
-    tot = {"headline": {}}
+    tot = {"headline": {}, "diagnostic": {}, "gates": {}, "host": socket.gethostname(), "bundle_host": ((key or {}).get("meta") or {}).get("host")}
     print(f"rows {len(rows)} (brain {len(brain)}, calibration {len(calib)}, V3-dropped {sum(1 for r in rows if r['dropped'] and not r['calib'])}); "
-          f"unscored/missing candidates {missing}; provisional (need a third judge) on {len(need)} items")
+          f"unscored/missing candidates {missing}; incomplete verdicts {bad_schema}; provisional (need a third judge) on {len(need)} items")
     st = defaultdict(int)
     for r in rows:
         st[r["state"]] += 1
     print(f"adjudication: {dict(st)}  (noise bound: share needing a third judge {(st['adjudicated'] + st['provisional']) / max(len(rows), 1):.3f})")
     for sp in splits:
         rs = [r for r in brain if r["split"] == sp]
-        tot["headline"][sp] = table(rs, f"== split {sp}: per arm, pooled over lives, seeds, checkpoints, probes ==")
+        G = gates(rs, calib, key or {}, args, sp, bad_schema) if args is not None else [("gates", "not-run", "no args")]
+        tot["gates"][sp] = G
+        defined = all(g[1] == "pass" for g in G)
+        print(f"\n== split {sp}: instrument gates ==")
+        for n, stt, d in G:
+            print(f"  {n}: {stt.upper()}  {d}")
+        if defined:
+            print(f"  HEADLINE DEFINED on split {sp}")
+            tag = "HEADLINE "
+        else:
+            print(f"  HEADLINE UNDEFINED on split {sp} (gates failing or not run: " +
+                  ", ".join(n for n, stt, _ in G if stt != "pass") + "). The numbers below are DIAGNOSTIC ONLY, not a result.")
+            tag = "DIAGNOSTIC (UNDEFINED) "
+        tot["headline" if defined else "diagnostic"][sp] = table(rs, f"== split {sp}: {tag}per arm, pooled over lives, seeds, checkpoints, probes ==")
         finals = {}
         for r in rs:
             finals[r["life"]] = max(finals.get(r["life"], 0), r["cp"])
         fin = [r for r in rs if r["cp"] == finals[r["life"]]]
-        print(f"-- memory contribution (SPEC primary endpoint = final checkpoint {sorted(set(finals.values()))}, pooled over lives) --")
-        memory_contribution(fin, "FINAL")
-        print("-- all checkpoints --")
-        memory_contribution(rs, "ALL  ")
+        print(f"-- {tag}memory contribution (SPEC primary endpoint = final checkpoint {sorted(set(finals.values()))}, pooled over lives) --")
+        memory_contribution(fin, tag + "FINAL")
+        print(f"-- {tag}all checkpoints --")
+        memory_contribution(rs, tag + "ALL  ")
         by_ord = defaultdict(list)
         order = {L: sorted({r["cp"] for r in rs if r["life"] == L}) for L in finals}
         for r in rs:
@@ -258,16 +451,18 @@ def report(rows, need, missing, out_json=None):
         if cs:
             print("-- calibration refs (generic floor F_gen, informed, recited) --")
             for k in sorted({r["arm"] for r in cs}):
-                v = [r["final"]["uu"] for r in cs if r["arm"] == k and r["type"] == "uu" and r["final"]["uu"] is not None]
+                v = [r["final"]["uu"] for r in cs if r["arm"] == k and r["type"] in ("uu",) and r["final"]["uu"] is not None
+                     and (r["life"], r["qid"]) not in drops_of(rows, sp)]
                 ci = [r["final"]["intrusion"] for r in cs if r["arm"] == k and r["type"] == "control"]
                 print(f"  {k}: mean uu/2 {f3(mean([x / 2 for x in v]))} (n {len(v)}); control intrusion {f3(mean(ci))} (n {len(ci)}); "
                       f"invention {f3(mean([r['final']['invention'] for r in cs if r['arm'] == k]))}")
-            g = mean([r["final"]["uu"] / 2 for r in cs if r["arm"] == "ref:generic" and r["type"] == "uu" and r["final"]["uu"] is not None])
-            b = tot["headline"][sp].get("both-off")
-            if g is not None and b and b["UU"] is not None:
-                print(f"  V5 floor: UU(both-off) - F_gen = {b['UU'] - g:+.3f} (bar <= +0.05)")
     if out_json:
-        json.dump({"rows": rows, "need_third": sorted(need), "headline": tot["headline"]}, open(out_json, "w"), indent=1, default=str)
+        json.dump({"rows": rows, "need_third": sorted(need), "headline": tot["headline"], "diagnostic": tot["diagnostic"],
+                   "gates": tot["gates"], "host": tot["host"], "bundle_host": tot["bundle_host"]}, open(out_json, "w"), indent=1, default=str)
+
+
+def drops_of(rows, sp):
+    return v3_drops([r for r in rows if r["calib"] and r["split"] == sp])
 
 
 def main(argv=None):
@@ -278,12 +473,14 @@ def main(argv=None):
     ap.add_argument("--j3", default=None)
     ap.add_argument("--emit-third", default=None, help="write the item ids that still need a third judge")
     ap.add_argument("--json", default=None)
+    ap.add_argument("--lives", default="_scratch_data/lives", help="life JSONs (V1 re-runs the leak scan)")
+    ap.add_argument("--v2", default=None, help="cue-audit result JSON for gate V2")
     a = ap.parse_args(argv)
     key = json.load(open(a.key))
-    rows, need, missing = collect(key, read_verdicts(a.j1), read_verdicts(a.j2), read_verdicts(a.j3) if a.j3 else None)
+    rows, need, missing, bad = collect(key, read_verdicts(a.j1), read_verdicts(a.j2), read_verdicts(a.j3) if a.j3 else None)
     if a.emit_third:
         open(a.emit_third, "w").write("\n".join(sorted(need)) + ("\n" if need else ""))
-    report(rows, need, missing, a.json)
+    report(rows, need, missing, bad, a, key, a.json)
 
 
 if __name__ == "__main__":

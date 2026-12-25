@@ -1,0 +1,24 @@
+{
+ "schema": "uu-bundle-meta/1",
+ "bundle": "pilot-a2",
+ "host": "dant123-wk",
+ "rubric_version": "A2",
+ "rubric_sha256": "c409a3e8bd0a2862a6c28c6ef3799842462ba79bc0fc4c428b9341e73b0ca65b",
+ "salt": "286a7871bd7a2cbf",
+ "n_items": 44,
+ "n_calibration_items": 19,
+ "n_think_stripped": 2,
+ "n_identical_merged": 21,
+ "n_pre_broken": 2,
+ "uu_files": {
+  "L-dev-04": {
+   "path": "_scratch_data/lives/uu/v1/L-dev-04.uu.json",
+   "sha256": "23883ffd20c3c1e51134f9afb7c4231e87bdb1e0bd68c2da8ad13b881cc4568b",
+   "version": 1
+  }
+ },
+ "think_rule": "<think> blocks stripped before judging; a reply empty after stripping is shown as '(empty reply)' and forced broken=1, uu=0 by the scorer",
+ "dedupe_rule": "identical candidates (case and whitespace normalised) within an item are shown once; the scorer copies the marks to every arm that wrote them",
+ "style_caveat": "Residual style leak, NOT removed: adapters-on arms (intact, hippocampus-off) tend to speak in Dan's voice and the adapters-off arms do not, so a judge can still tell register apart even though arm names, <think> blocks, fetch info and identical duplicates are removed. Arm-level differences in broken/intrusion carry this caveat; the pairing of arms is not fully blind.",
+ "subset": null
+}

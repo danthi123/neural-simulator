@@ -245,7 +245,9 @@ def validate(life: Life, U: dict, path: str = "") -> dict:
             Q.append(f"{tag}: {len(uu)} UU (need 8)")
         if len(ctl) != 4 or sum(p.get("subtype") == "plain" for p in ctl) != 2:
             Q.append(f"{tag}: controls {len(ctl)} (plain {sum(p.get('subtype') == 'plain' for p in ctl)}), need 4 = 2 plain + 2 lure")
-        if tw == [] and c >= 14:
+        if U.get("split") == "dev" and len(tw) < 3:
+            Q.append(f"{tag}: {len(tw)} cued twins (A2: >= 3 per checkpoint on dev)")
+        elif U.get("split") != "dev" and tw == [] and c >= 14:
             Q.append(f"{tag}: no cued twin (needed from day 14)")
         chk = [("D2", sum(p.get("distance") == "D2" for p in uu), 3), ("non-question", sum("?" not in p["question"] for p in uu), 3),
                ("two-fact", sum(len(p["facts"]) >= 2 for p in uu), 2),

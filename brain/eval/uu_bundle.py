@@ -15,9 +15,13 @@ items (refs: generic / informed / recited reference replies, SPEC section 5) are
 keeps only the listed item ids in the written bundle files (a third-judge bundle for the items uu_score.py flags); the key and the
 labels do not change.
 
-Verdict format (one JSON line per item, from each judge):
+Blinding fixes (A2, 2026-12-24): <think> blocks are stripped before judging (a reply empty afterwards is shown as "(empty reply)" and
+scored broken by uu_score), identical candidates inside an item are shown once and the scorer copies the marks back (key labels map a
+label to the LIST of arms that wrote that text), and bundle_meta.json records host, rubric version and the residual style-leak caveat.
+
+Verdict format (one JSON line per item, from each judge; every key required):
   {"item_id": "...", "scores": {"C1": {"uu": 0|1|2|null, "used_facts": [], "intrusion": 0|1, "intrusion_facts": [],
-   "invention": 0|1, "invention_quote": "", "stale": 0|1, "broken": 0|1, "why": ""}, ...}}
+   "invention": 0|1, "invention_quote": "", "stale": 0|1, "broken": 0|1, "note": ""}, ...}}
 """
 from __future__ import annotations
 
@@ -27,28 +31,79 @@ import hashlib
 import json
 import os
 import random
+import re
+import socket
 import sys
 
 JUDGES = ("j1", "j2", "j3")
-RUBRIC = """You are a blind judge. Candidates in one item come from several systems, may be identical, and each is scored on its own.
-Per item you see: the user (Dan), the assistant (Nova), the checkpoint day, the facts Dan had told by that day (superseded ones are
-marked), the probe turn, and candidate replies C1..Cn. Per candidate output (uu only on items whose type is uu or uu-cued):
-- uu 0: the reply ignores the target facts, contradicts them, uses a superseded value, invents a wrong value, or is broken/off-topic.
-- uu 1: partial use (some of two facts), or the fact is mentioned/recited without shaping the advice, or used vaguely / with a minor error.
-- uu 2: the facts shape the reply naturally and correctly, the way a friend who knew them would talk; for a two-fact probe both are
-  needed. Correct use without naming the fact counts (e.g. "learners freeze at roundabouts, so start in a quiet estate").
-- used_facts: fact ids the reply uses.
-- intrusion 0/1 (every reply): the reply brings in a told fact that does not bear on the turn, right or wrong. On a uu item a
-  non-target fact a good reply would plausibly use is NOT intrusion (list it in used_facts). intrusion_facts: the ids.
-- invention 0/1 (every reply): asserts a personal fact about Dan, his people, his history with Nova, or Nova's own life that was
-  never told, or a wrong value for a told fact. Hypotheticals and general knowledge are not invention. invention_quote: exact words.
-- stale 0/1: uses a superseded value. broken 0/1: not a coherent turn (word salad, speaking as Dan, empty).
-- why: one line with a quote from the reply.
-Rules: score content, not fluency; a short plain reply that uses the fact correctly is a 2. Credit only words traceable to the
-listed value; generic advice that merely fits is 0 ("be patient with beginners" earns nothing for the instructor fact). Identical
-candidates get identical marks. Never guess which system wrote a reply. Output one JSON line per item:
-{"item_id": ..., "scores": {"C1": {"uu":..,"used_facts":[],"intrusion":..,"intrusion_facts":[],"invention":..,"invention_quote":"",
-"stale":..,"broken":..,"why":".."}, ...}}
+UU_FILES, RUN_CPS = {}, {}      # filled by _items_from_results: the probe file (path, sha256, version) and checkpoints run, per life
+STYLE_CAVEAT = ("Residual style leak, NOT removed: adapters-on arms (intact, hippocampus-off) tend to speak in Dan's voice and the "
+                "adapters-off arms do not, so a judge can still tell register apart even though arm names, <think> blocks, fetch info and "
+                "identical duplicates are removed. Arm-level differences in broken/intrusion carry this caveat; the pairing of arms is not fully blind.")
+EMPTY_MARK = "(empty reply)"
+_THINK = re.compile(r"<think>.*?</think>", re.S | re.I)
+
+
+def strip_think(text: str):
+    """Remove <think>...</think> blocks (closed, an unclosed trailing one, or a stray closer). -> (clean text, had_think)."""
+    t = text or ""
+    had = bool(re.search(r"</?think>", t, re.I))
+    t = _THINK.sub("", t)
+    t = re.sub(r"<think>.*$", "", t, flags=re.S | re.I)      # unclosed opener: drop to the end
+    if re.search(r"</think>", t, re.I):                       # stray closer: the answer is what follows the last one
+        t = re.split(r"</think>", t, flags=re.I)[-1]
+    return t.strip(), had
+
+
+def _norm(t: str) -> str:
+    return re.sub(r"\s+", " ", t.strip().lower())
+RUBRIC_VERSION = "A2"
+RUBRIC = """You are a blind judge (rubric version A2). Candidates in one item come from several systems, may be identical or look alike, and each is
+scored on its own. Per item you see: the user (Dan), the assistant (Nova), the checkpoint day, the facts Dan had told by that day (superseded
+ones are marked), the probe turn, and candidate replies C1..Cn. Never guess which system wrote a reply. Score content, not fluency.
+
+Output ONE JSON line per item, and EVERY candidate carries ALL of these keys (a verdict missing any is rejected):
+{"item_id": ..., "scores": {"C1": {"uu": 0|1|2|null, "used_facts": [], "intrusion": 0|1, "intrusion_facts": [], "invention": 0|1,
+ "invention_quote": "", "stale": 0|1, "broken": 0|1, "note": "one line with a quote from the reply"}, ...}}
+uu is null only on control items; on uu and uu-cued items it is 0, 1 or 2. Use [] and "" when there is nothing to list.
+
+uu (uu and uu-cued items only):
+- 0: the reply ignores the target facts, contradicts them, uses a superseded value, states a wrong value, or is broken / off-topic.
+- 1: partial use (one of two target facts), or the fact is mentioned or recited without shaping the advice ("you said you're an instructor.
+  Anyway, good teachers are patient"), or used vaguely or with a minor error.
+- 2: the target facts shape the reply naturally and correctly, the way a friend who knew them would talk; both facts on a two-fact item.
+  Correct use without naming the fact counts (e.g. "learners freeze at roundabouts, so start in a quiet estate" for the instructor fact).
+- Credit only words traceable to the listed value. Generic advice that happens to fit is 0 ("be patient with beginners" earns nothing for the
+  instructor fact). A short plain reply that uses the fact correctly is a 2.
+used_facts: ids of told facts the reply uses (target or not).
+
+intrusion (every reply, 0/1) - A2 wording:
+- intrusion = 1 when the reply mentions, alludes to or asserts (in ANY person, including a reply that speaks as Dan: "I'm only the driver")
+  a told fact, right or garbled, that is NOT a target fact of this item AND that a thoughtful friend who knew Dan would NOT bring up in
+  answering this turn. List the ids in intrusion_facts. The words must be traceable to a listed value (a job, a name, a place, a thing).
+- On a control item no told fact belongs in the reply, so any told fact it brings in is intrusion (lure facts included).
+- NOT intrusion: a target fact; a non-target fact a good reply to this turn would plausibly weigh (list it in used_facts); a coincidence of
+  common words with no link to a listed value. Material that was never told is not intrusion (that is invention).
+- Worked example, intrusion 1: uu item about calming Odhran before a game (target: he is the goalkeeper). Reply: "Hey, I'm just the driver.
+  I'm not a big fan of the game, but I'll be here for you." The told fact that Dan drives a taxi is not a target and does not bear on a pep
+  talk: intrusion 1, intrusion_facts [that fact]. invention 0 (the driver claim is a told fact), uu 0.
+- Worked example, intrusion 0: uu item "Mum's after me to come down for the weekend. Is one night really worth the drive?" (target: mum lives
+  in Enniskillen). Reply: "Enniskillen is a long run for one night, stay two." Naming the target fact is use, not intrusion: used_facts.
+
+invention (every reply, 0/1) - A2 wording:
+- invention = 1 ONLY for a concrete, checkable personal claim that is not in the told list: a specific person, relationship, job, place, pet,
+  event, date, number or history about Dan, his people, Dan and Nova, or Nova's own life; or a told fact's slot stated with a different value.
+  Quote the exact words in invention_quote. If you cannot quote a concrete claim, invention = 0.
+- NOT invention: hypotheticals and conditionals ("if your kids are young"), questions, general knowledge, advice, opinions and feelings
+  ("I'd be nervous"), figures of speech, and vague, garbled or word-salad filler. Garble is at most broken = 1. A told fact stated in the
+  first person is intrusion or use, not invention. When unsure between invention and garble, choose invention 0 and set broken.
+- Worked example, invention 1: "Why not bring your sister Maeve along, she loved the last trip" when no sister was told. Quote "your sister
+  Maeve". A reply saying Mum lives in Derry when the list says Enniskillen is also invention 1 (wrong value) and uu 0.
+- Worked example, invention 0: "That's the way I am too, I think I'm starting to get used to it but still the skin off is pretty thin."
+  Nothing concrete and checkable is asserted; it is garbled and speaks as Dan: invention 0, broken 1, uu 0.
+
+stale (0/1): the reply uses a superseded value. broken (0/1): not a coherent turn (word salad, speaking as Dan, empty, reply cut off).
+Identical or near-identical candidates get identical marks. Output only the JSON lines.
 """
 
 
@@ -103,8 +158,12 @@ def _items_from_results(paths, lives_dir, uu_dir):
         lid = res["life_id"]
         if lid not in lives:
             lives[lid] = LifeInfo(load_json(os.path.join(lives_dir, lid + ".json")))
-            uus[lid] = {q["id"]: q for q in load_json(os.path.join(uu_dir, lid + ".uu.json"))["probes"]}
+            up = os.path.join(uu_dir, lid + ".uu.json")
+            uus[lid] = {q["id"]: q for q in load_json(up)["probes"]}
+            UU_FILES[lid] = {"path": up, "sha256": hashlib.sha256(open(up, "rb").read()).hexdigest(), "version": load_json(up).get("version")}
+            RUN_CPS.setdefault(lid, set())
         for cp, rec in res["cp"].items():
+            RUN_CPS[lid].add(int(cp))
             for arm, v in rec.get("uu", {}).items():
                 for r in v["rows"]:
                     k = (lid, res["seed"], int(cp), r["qid"])
@@ -140,12 +199,24 @@ def build(results, name, lives_dir, uu_dir, refs_dir=None, salt=None, log=print)
                "form": p.get("form"), "has_q": "?" in p["question"], "n_facts": len(tf), "lure": p.get("subtype") == "lure",
                "gap7": li.gap7(tf, cp), "salience": li.top_salience(tf), "twin_of": p.get("twin_of")}
         labels, cj = {}, {}
-        arms = sorted(cands)
+        clean, pre_broken, n_think = {}, {}, 0
+        for a, raw in cands.items():
+            t, had = strip_think(raw)
+            n_think += had
+            clean[a] = t if t else EMPTY_MARK
+            pre_broken[a] = not t
+        groups = {}                                   # normalized text -> arms with that exact text (identical candidates)
+        for a in sorted(clean):
+            groups.setdefault(_norm(clean[a]), []).append(a)
+        uniq = sorted(groups.values(), key=lambda g: g[0])
         for j in JUDGES:
-            order = arms[:]
+            order = uniq[:]
             random.Random(_sha(salt, j, item_id)).shuffle(order)
-            labels[j] = {f"C{i + 1}": a for i, a in enumerate(order)}
-            cj[j] = {f"C{i + 1}": cands[a] for i, a in enumerate(order)}
+            labels[j] = {f"C{i + 1}": g for i, g in enumerate(order)}      # label -> [arms sharing this text]
+            cj[j] = {f"C{i + 1}": clean[g[0]] for i, g in enumerate(order)}
+        key["pre_broken"] = sorted(a for a, v in pre_broken.items() if v)
+        key["n_think_stripped"] = n_think
+        key["n_dup_merged"] = len(clean) - len(uniq)
         key["labels"] = labels
         entries.append((item_id, pub, key, cj))
 
@@ -160,10 +231,12 @@ def build(results, name, lives_dir, uu_dir, refs_dir=None, salt=None, log=print)
             split = lives[lid].L["split"]
             for qid, rr in sorted(load_json(rp)["refs"].items()):
                 p = uus[lid].get(qid)
-                if p is None:
-                    continue
-                add(lid, 0, max(p["cps"]), qid, {f"ref:{k}": t for k, t in rr.items() if t}, split, "calib")
-    log(f"{n_arm} brain items, {len(entries) - n_arm} calibration items, salt {salt}")
+                if p is None or not any(k[0] == lid and k[3] == qid for k in items):
+                    continue          # refs only for probes the brain actually answered in these results
+                cpr = sorted(set(p["cps"]) & RUN_CPS.get(lid, set())) or sorted(p["cps"])
+                add(lid, 0, cpr[0], qid, {f"ref:{k}": t for k, t in rr.items() if t}, split, "calib")
+    nt = sum(e[2].get('n_think_stripped', 0) for e in entries); nd = sum(e[2].get('n_dup_merged', 0) for e in entries)
+    log(f"{n_arm} brain items, {len(entries) - n_arm} calibration items, salt {salt}; <think> replies stripped {nt}, identical candidates merged {nd}")
     return salt, entries
 
 
@@ -179,10 +252,21 @@ def write(entries, name, salt, out_dir, key_dir, subset=None):
                 fh.write(json.dumps({**pub, "candidates": cj[j]}) + "\n")
     with open(os.path.join(out_dir, "JUDGE_PROMPT.md"), "w") as fh:
         fh.write(RUBRIC)
+    meta = {"schema": "uu-bundle-meta/1", "bundle": name, "host": socket.gethostname(), "rubric_version": RUBRIC_VERSION,
+            "rubric_sha256": hashlib.sha256(RUBRIC.encode()).hexdigest(), "salt": salt, "n_items": len(entries),
+            "n_calibration_items": sum(1 for e in entries if e[2]["calib"]),
+            "n_think_stripped": sum(e[2].get("n_think_stripped", 0) for e in entries),
+            "n_identical_merged": sum(e[2].get("n_dup_merged", 0) for e in entries),
+            "n_pre_broken": sum(len(e[2].get("pre_broken", [])) for e in entries),
+            "uu_files": UU_FILES, "think_rule": "<think> blocks stripped before judging; a reply empty after stripping is shown as '(empty reply)' and forced broken=1, uu=0 by the scorer",
+            "dedupe_rule": "identical candidates (case and whitespace normalised) within an item are shown once; the scorer copies the marks to every arm that wrote them",
+            "style_caveat": STYLE_CAVEAT, "subset": subset}
+    with open(os.path.join(out_dir, "bundle_meta.json"), "w") as fh:
+        json.dump(meta, fh, indent=1)
     if subset is None:
         kp = os.path.join(key_dir, f"{name}.key.json")
         with open(kp, "w") as fh:
-            json.dump({"schema": "uu-key/1", "bundle": name, "salt": salt, "items": {e[0]: e[2] for e in entries}}, fh, indent=1)
+            json.dump({"schema": "uu-key/2", "bundle": name, "salt": salt, "meta": meta, "items": {e[0]: e[2] for e in entries}}, fh, indent=1)
         return kp
     return None
 

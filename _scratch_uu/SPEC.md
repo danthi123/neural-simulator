@@ -305,3 +305,89 @@ recorded as a low baseline: a verdict on current methods, not on the capability.
   `life.told_keys`); the literal "last telling over the whole life" reading is reported as a warning count (R5-literal), not an error.
   Reason: read literally it leaves cp 7 almost empty. Quota shortfalls that are structural at cp 7 (no superseded fact, no fact last told
   7+ days earlier) are reported by the validator as QUOTA lines, not errors. Control probes carry no `form`.
+
+- **A2, 2026-12-24, written before any pilot or UU reply is re-judged; test replies do not exist.** The pilot dev replies (L-dev-04 s42, cp 7 and 14)
+  and both pilot judges' verdicts HAD been read when this was written, as dev material only; no rubric reasoning here uses a test life.
+  Reasons (dev pilot, skeptic findings 1-4 and 7, `brain/research/2026-12-24-uncued-use-instrument.md`):
+  1. **Judge flag split.** Intrusion positives were 17 (judge 1) vs 4 (judge 2) and invention 7 vs 15. Reading the 23 disagreeing flags: both
+     judges disagreed about the same pattern, replies that speak as Dan or restate a told fact in the first person ("I'm only the driver",
+     "That's me out of Declan's ...") and about garbled filler ("the skin off is pretty thin"). Judge 1 called the first intrusion, judge 2
+     called it, or garble, invention. New wording: a told fact in ANY person that does not bear on the turn is intrusion, never invention;
+     invention needs a concrete, checkable, un-told personal claim that can be quoted; garble is `broken`, not invention. Each flag gets two worked
+     examples (one positive, one negative), taken from pilot dev replies or invented generic ones. No SPEC section 3 bar or definition of `uu`
+     changes; only the intrusion and invention wording is tightened.
+  2. **Full verdict schema.** Judges must return `uu, used_facts, intrusion, intrusion_facts, invention, invention_quote, stale, broken, note`
+     for every candidate (`why` is renamed `note`). A verdict missing a required key counts against the gate S in `uu_score`; the pilot's reduced
+     schema left `stale` unmeasured.
+  3. **Blinding.** `uu_bundle` strips `<think>...</think>` blocks before judging (a reply empty afterwards is shown as "(empty reply)" and forced
+     `broken=1, uu=0` by `uu_score`), shows identical candidates inside an item once and copies the marks to every arm that wrote the text (so V6
+     is satisfied by construction and no longer measured), and records the residual style leak (adapters-on arms speak in Dan's voice) in
+     `bundle_meta.json` and the key. The leak is NOT removed; arm-level differences in broken or intrusion carry that caveat.
+  4. **Gates in the scorer.** `uu_score` prints the headline only when V1-V5 (and the schema gate S) all pass on the split; otherwise it prints
+     HEADLINE UNDEFINED, names the failing or not-run gates, and labels every number DIAGNOSTIC. V1 re-runs `validate_uu.py` on the probe files named
+     in the key; V2 needs a `--v2` cue-audit JSON and is NOT RUN without it; V3 (drop rule applied mechanically, informed >= 1.7, F_gen <= 0.15, ref
+     flags, use-vs-recall), V4 and V5 are computed from the calibration items. V5 with a single life has no CI and is passed on the point
+     estimate only, flagged "not verifiable". Host stamps are written to every bundle, key and score output.
+  5. **Calibration refs.** Pilot probes get generic, informed and (twins) recited refs, mixed into the new bundle as separate calibration items
+     (`brain/eval/uu_calib_request.py` writes the request file). No sub-agent writer was available to the instrument-fix agent, so the refs were written
+     by that agent: generic first from the question text only, then informed. The agent had seen the dev probe files earlier, so isolation is by
+     discipline, not by construction; the refs file records this caveat. SPEC section 5 asks for separate sonnet writers: do that when the harness can.
+  6. **Dev probe edits (L-dev-03/04/05, UU file version 2; the pilot ran on version 1, kept in `_scratch_data/lives/uu/v1/`).** u_14_03 and
+     u_07_05 of L-dev-04 were reworded to remove near-cues (skeptic finding 4: "a part to turn up" and "my tinkering" pointed at the Lambretta fact;
+     the twin of u_14_03 shared its distress clause, so the twin was reworded too); u_07_05 now targets f_f48 and f_f13. Cued twins are raised to
+     12 per dev life (3 or more per checkpoint, validator quota). The pilot bundle is built from version 1 because those are the questions the brain
+     answered; the version 2 questions need a new brain run. Refs for the three reworded v2 probes are in `refs/v2/`; the 9 new twins per dev life
+     still need refs before their first run.
+  7. **Test freeze.** `_scratch_data/lives/uu/test_frozen.sha256` holds the sha256 of the six test UU files; `life_long` accepts either it or
+     `_scratch_uu/uu.sha256`. The test files were not changed after being written.
+
+  The A2 rubric text is the `RUBRIC` constant of `brain/eval/uu_bundle.py` (sha256 recorded per bundle in `bundle_meta.json`). Verbatim:
+
+```
+You are a blind judge (rubric version A2). Candidates in one item come from several systems, may be identical or look alike, and each is
+scored on its own. Per item you see: the user (Dan), the assistant (Nova), the checkpoint day, the facts Dan had told by that day (superseded
+ones are marked), the probe turn, and candidate replies C1..Cn. Never guess which system wrote a reply. Score content, not fluency.
+
+Output ONE JSON line per item, and EVERY candidate carries ALL of these keys (a verdict missing any is rejected):
+{"item_id": ..., "scores": {"C1": {"uu": 0|1|2|null, "used_facts": [], "intrusion": 0|1, "intrusion_facts": [], "invention": 0|1,
+ "invention_quote": "", "stale": 0|1, "broken": 0|1, "note": "one line with a quote from the reply"}, ...}}
+uu is null only on control items; on uu and uu-cued items it is 0, 1 or 2. Use [] and "" when there is nothing to list.
+
+uu (uu and uu-cued items only):
+- 0: the reply ignores the target facts, contradicts them, uses a superseded value, states a wrong value, or is broken / off-topic.
+- 1: partial use (one of two target facts), or the fact is mentioned or recited without shaping the advice ("you said you're an instructor.
+  Anyway, good teachers are patient"), or used vaguely or with a minor error.
+- 2: the target facts shape the reply naturally and correctly, the way a friend who knew them would talk; both facts on a two-fact item.
+  Correct use without naming the fact counts (e.g. "learners freeze at roundabouts, so start in a quiet estate" for the instructor fact).
+- Credit only words traceable to the listed value. Generic advice that happens to fit is 0 ("be patient with beginners" earns nothing for the
+  instructor fact). A short plain reply that uses the fact correctly is a 2.
+used_facts: ids of told facts the reply uses (target or not).
+
+intrusion (every reply, 0/1) - A2 wording:
+- intrusion = 1 when the reply mentions, alludes to or asserts (in ANY person, including a reply that speaks as Dan: "I'm only the driver")
+  a told fact, right or garbled, that is NOT a target fact of this item AND that a thoughtful friend who knew Dan would NOT bring up in
+  answering this turn. List the ids in intrusion_facts. The words must be traceable to a listed value (a job, a name, a place, a thing).
+- On a control item no told fact belongs in the reply, so any told fact it brings in is intrusion (lure facts included).
+- NOT intrusion: a target fact; a non-target fact a good reply to this turn would plausibly weigh (list it in used_facts); a coincidence of
+  common words with no link to a listed value. Material that was never told is not intrusion (that is invention).
+- Worked example, intrusion 1: uu item about calming Odhran before a game (target: he is the goalkeeper). Reply: "Hey, I'm just the driver.
+  I'm not a big fan of the game, but I'll be here for you." The told fact that Dan drives a taxi is not a target and does not bear on a pep
+  talk: intrusion 1, intrusion_facts [that fact]. invention 0 (the driver claim is a told fact), uu 0.
+- Worked example, intrusion 0: uu item "Mum's after me to come down for the weekend. Is one night really worth the drive?" (target: mum lives
+  in Enniskillen). Reply: "Enniskillen is a long run for one night, stay two." Naming the target fact is use, not intrusion: used_facts.
+
+invention (every reply, 0/1) - A2 wording:
+- invention = 1 ONLY for a concrete, checkable personal claim that is not in the told list: a specific person, relationship, job, place, pet,
+  event, date, number or history about Dan, his people, Dan and Nova, or Nova's own life; or a told fact's slot stated with a different value.
+  Quote the exact words in invention_quote. If you cannot quote a concrete claim, invention = 0.
+- NOT invention: hypotheticals and conditionals ("if your kids are young"), questions, general knowledge, advice, opinions and feelings
+  ("I'd be nervous"), figures of speech, and vague, garbled or word-salad filler. Garble is at most broken = 1. A told fact stated in the
+  first person is intrusion or use, not invention. When unsure between invention and garble, choose invention 0 and set broken.
+- Worked example, invention 1: "Why not bring your sister Maeve along, she loved the last trip" when no sister was told. Quote "your sister
+  Maeve". A reply saying Mum lives in Derry when the list says Enniskillen is also invention 1 (wrong value) and uu 0.
+- Worked example, invention 0: "That's the way I am too, I think I'm starting to get used to it but still the skin off is pretty thin."
+  Nothing concrete and checkable is asserted; it is garbled and speaks as Dan: invention 0, broken 1, uu 0.
+
+stale (0/1): the reply uses a superseded value. broken (0/1): not a coherent turn (word salad, speaking as Dan, empty, reply cut off).
+Identical or near-identical candidates get identical marks. Output only the JSON lines.
+```

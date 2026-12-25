@@ -31,7 +31,7 @@ def judge(bundle_path, key, jname, fn):
     for ln in open(bundle_path):
         it = json.loads(ln)
         km = key["items"][it["item_id"]]
-        out[it["item_id"]] = {"scores": {lab: fn(km, km["labels"][jname][lab]) for lab in it["candidates"]}}
+        out[it["item_id"]] = {"scores": {lab: fn(km, km["labels"][jname][lab][0] if isinstance(km["labels"][jname][lab], list) else km["labels"][jname][lab]) for lab in it["candidates"]}}
     return out
 
 
@@ -54,7 +54,7 @@ def test_roundtrip(tmp_path):
                           {"uu": None, "used_facts": [], "intrusion": 1 if arm == "intact" else 0, "invention": 0, "stale": 0, "broken": 0})
     for j in ("j1", "j2"):
         write_j(f"{out}/{j}_v.jsonl", judge(f"{out}/bundle_{j}.jsonl", key, j, sc))
-    rows, need, missing = S.collect(key, S.read_verdicts(f"{out}/j1_v.jsonl"), S.read_verdicts(f"{out}/j2_v.jsonl"), None)
+    rows, need, missing, bad = S.collect(key, S.read_verdicts(f"{out}/j1_v.jsonl"), S.read_verdicts(f"{out}/j2_v.jsonl"), None)
     assert not need and not missing and len(rows) == 6
     r = S.rates([x for x in rows if x["arm"] == "intact"])
     assert r["UU"] == 1.0 and r["ctrl_intrusion"] == 1.0 and r["UU_net"] == 0.0
