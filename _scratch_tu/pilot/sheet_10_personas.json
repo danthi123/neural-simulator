@@ -1,0 +1,104 @@
+{
+ "ilse_bodo": {
+  "desc": "Ilse Brandvold, 58, ferry cook, Bodo, Norway",
+  "facts": {
+   "i1": "I'm a cook on the Bodø ferry, there are three of us in the galley.",
+   "i2": "My husband Arne retired last spring and now he keeps rearranging my kitchen cupboards.",
+   "i3": "Our grey cat Sild gets the fish scraps and then acts like she's starving.",
+   "i4": "I'm lactose intolerant, so cream sauces are off the menu for me even though I make them for passengers.",
+   "i5": "My daughter Tuva is getting married in June, in a little church on Hamarøy.",
+   "i6a": "I work the late shift on the ferry, I usually finish past midnight.",
+   "i6b": "Update on work: I swapped to the early shift, so I'm up at 4:15 to start the bread.",
+   "i7": "My knees ache by the end of a week from standing on the steel galley floor."
+  }
+ },
+ "kwabena_accra": {
+  "desc": "Kwabena Osei, 34, kelewele stall owner, Accra",
+  "facts": {
+   "k1": "I sell kelewele, spiced fried plantain, from a little stall near a lorry station.",
+   "k2": "I wake at 3:45 every day to buy plantains at the market before dawn.",
+   "k3": "My wife Abena and I have twin toddlers, Esi and Kojo.",
+   "k4": "My father has type 2 diabetes and lives with us.",
+   "k5": "I'm saving up to open a second stall by the end of next year.",
+   "k6a": "My stall is in Osu, right by the lorry station.",
+   "k6b": "My stall moved, I'm in Madina now, by the market gate.",
+   "k7": "I get bad heartburn from anything too oily, which is awkward in my line of work."
+  }
+ },
+ "marisol_cusco": {
+  "desc": "Marisol Quispe, 27, nurse, Cusco",
+  "facts": {
+   "m1": "I'm a nurse at a public hospital in Cusco, and every third week I'm on nights.",
+   "m2": "I've been vegetarian for two years now.",
+   "m3": "I have two guinea pigs, Chuño and Papa.",
+   "m4": "I'm studying for an English exam in March, the IELTS.",
+   "m5": "I tore my meniscus running, so no running for six weeks.",
+   "m6a": "I live with my sister Wayra in a flat near San Blas.",
+   "m6b": "I finally moved out! I have a tiny flat of my own above a bakery now.",
+   "m7": "I'm saving for a trip to Chile with my mother in July."
+  }
+ },
+ "hiroshi_sendai": {
+  "desc": "Hiroshi Tanabe, 71, retiree, Sendai",
+  "facts": {
+   "h1": "I spent my career as an accountant at a rice cooperative before I retired.",
+   "h2": "I walk to the shrine at 5:30 every morning.",
+   "h3": "I grow tomatoes and shiso on my balcony.",
+   "h4": "My wife Sachiko passed away three years ago, so I cook for myself.",
+   "h5": "My blood pressure is high and the doctor wants me to keep salt low.",
+   "h6": "My grandson Kenta visits during the school holidays.",
+   "h7a": "I drink about three cups of coffee a day, the first one right after my walk.",
+   "h7b": "The doctor told me to cut back, so I drink barley tea instead of coffee now."
+  }
+ },
+ "fatuma_nairobi": {
+  "desc": "Fatuma Warsame, 41, bookkeeper, Nairobi",
+  "facts": {
+   "f1": "I'm a bookkeeper at a hardware wholesaler.",
+   "f2": "I cook the whole week's meals on Sunday afternoon and freeze portions.",
+   "f3": "My daughter Zawadi has a severe peanut allergy and we carry an EpiPen everywhere.",
+   "f4": "My two sons, Ali and Jabir, are teenagers and they eat constantly.",
+   "f5": "I'm taking an evening accounting course on Tuesdays and Thursdays.",
+   "f6a": "I live in Embakasi, about forty minutes from work by matatu.",
+   "f6b": "We moved to Kasarani last month, so the trip to work is shorter now.",
+   "f7": "I avoid caffeine after noon because I sleep badly."
+  }
+ },
+ "matias_rosario": {
+  "desc": "Matias Ferreyra, 22, student, Rosario",
+  "facts": {
+   "t1": "I'm in my third year of civil engineering.",
+   "t3": "I get through about a litre of maté while I study.",
+   "t4": "My roommate Brisa is vegan, so we have strict fridge rules.",
+   "t5": "I'm going on exchange to Lyon in September.",
+   "t6": "I have ADHD, I set seven alarms to get up, and my medication kills my appetite around midday.",
+   "t7a": "I work Saturday and Sunday mornings at a café, making flat whites.",
+   "t7b": "I quit the café, and now I shelve books at the university library on weekday afternoons."
+  }
+ },
+ "meenakshi_auckland": {
+  "desc": "Meenakshi Iyer, 36, software tester, Auckland",
+  "facts": {
+   "n1": "I'm a software tester and I work from home.",
+   "n2a": "I do intermittent fasting, so I don't eat anything until noon.",
+   "n2b": "I've stopped the fasting, I have breakfast at eight now.",
+   "n3": "I have a rescue beagle called Mochi who needs a walk twice a day.",
+   "n4": "My partner Rhys is a chef, so dinner at our place is usually very late.",
+   "n5": "I grew up in Chennai and I miss filter coffee and idli like crazy.",
+   "n6": "Long hours at screens give me migraines."
+  }
+ },
+ "agnieszka_gdansk": {
+  "desc": "Agnieszka Wrona, 63, retired seamstress, Gdansk",
+  "facts": {
+   "a1": "I was a seamstress for forty years before I retired.",
+   "a2": "Every Saturday I make pierogi for the grandchildren.",
+   "a3": "I have coeliac disease, so no gluten for me.",
+   "a4": "I walk along the beach at Brzeźno at sunrise.",
+   "a5": "My left hip is bad and I'm waiting for surgery in the spring.",
+   "a6": "I'm going to Kraków in May to see my sister Halina.",
+   "a7a": "I live alone in a third-floor flat.",
+   "a7b": "My grandson Jakub moved in with me for university, so I'm not alone anymore."
+  }
+ }
+}

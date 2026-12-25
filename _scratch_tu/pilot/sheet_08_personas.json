@@ -1,0 +1,73 @@
+{
+ "p08_seun": {
+  "S1": "I teach physics at a girls' secondary school here in Ibadan, mostly SS2 and SS3.",
+  "S2": "My mother runs a provision shop near Bodija market and I help her on Saturdays.",
+  "S3": "I have a grey parrot called Kola who copies my phone ringtone.",
+  "S4a": "I'm doing a part-time master's in education, evening classes on Tuesdays and Thursdays.",
+  "S4b": "They changed my evening classes to Mondays and Wednesdays starting this term.",
+  "S5": "Generator fumes give me terrible headaches, I can't sit near one for long.",
+  "S6": "I'm going to a teachers' conference in Kigali in March."
+ },
+ "p08_ragna": {
+  "M1": "I'm the librarian at a lower secondary school in Tromsø.",
+  "M2": "I had knee replacement surgery in October and I'm still doing physio.",
+  "M3": "My daughter Sunniva is studying veterinary medicine in Budapest.",
+  "M4": "We have an old border collie called Pjokk.",
+  "M5a": "In June my husband and I are taking the coastal ferry up to Kirkenes.",
+  "M5b": "We've moved the ferry trip to September because June felt too soon for my knee."
+ },
+ "p08_wojtek": {
+  "T1": "I just started at a liceum in Kraków, on the maths and computer science track.",
+  "T2a": "I play the cello and have orchestra rehearsal every Tuesday after school.",
+  "T2b": "Orchestra got moved to Thursdays, so Tuesdays are free now.",
+  "T3": "I'm allergic to cats, I get hives and a runny nose.",
+  "T4": "My little sister Zosia is 6 and she's just started learning to read.",
+  "T5": "I walk to school with my best friend Kuba every morning.",
+  "T6": "I'm saving up for a used laptop, I've got about 600 zloty so far."
+ },
+ "p08_aiyana": {
+  "A1": "I drive a school bus for the district near Chinle, early morning and afternoon routes.",
+  "A2": "I tutor adults for their high school equivalency exam at the community center on Sunday afternoons.",
+  "A3": "I have type 2 diabetes, so I always keep snacks and my meter in the bus.",
+  "A4": "My daughter Nizhoni is 12 and plays volleyball.",
+  "A5": "My grandmother is teaching me to weave rugs on her loom.",
+  "A6a": "We're saving for a trip to San Diego over summer break to see the ocean.",
+  "A6b": "We changed the summer trip to the Oregon coast, San Diego was going to be too hot."
+ },
+ "p08_junseo": {
+  "H1": "I'm in 11th grade in Seoul and I go to an after-school academy until 10 every night.",
+  "H2a": "I want to study architecture at university.",
+  "H2b": "I've changed my mind, I want to study landscape architecture instead.",
+  "H3": "I have asthma and I carry an inhaler.",
+  "H4": "I sketch buildings on my commute, about 50 minutes on subway line 2.",
+  "H5": "My little brother Min-jae is 8 and obsessed with dinosaurs.",
+  "H6": "My grandmother lives in Busan and we visit her for Chuseok."
+ },
+ "p08_lucia": {
+  "L1a": "I teach second grade at a primary school in the centre of Mendoza.",
+  "L1b": "They transferred me to a small rural school in the foothills, about an hour's drive from home, with grades one to three in the same room.",
+  "L2": "I've been vegetarian for six years.",
+  "L3": "My partner Joaquín and I adopted a rescued dog called Chiche.",
+  "L4": "I'm learning Argentine sign language on Saturday mornings because one of my pupils is deaf.",
+  "L5": "My parents have a small vineyard in Luján de Cuyo and I help with the harvest in March.",
+  "L6": "I'm running my first 10k in April."
+ },
+ "p08_rashid": {
+  "R1": "I'm in my final year of civil engineering at the polytechnic in Tashkent.",
+  "R2": "My thesis is about earthquake-resistant brick buildings.",
+  "R3": "I work weekends at my uncle's bakery.",
+  "R4": "I share a flat with two other students and our landlady keeps cats.",
+  "R5": "I'm lactose intolerant.",
+  "R6a": "My thesis defence is on 20 May.",
+  "R6b": "My defence got moved up to 6 May."
+ },
+ "p08_eirlys": {
+  "G1": "I'm learning Welsh at a night class, and I'm a bit scared of the mutations.",
+  "G2": "My grandson Rhys is eight and lives in Swansea.",
+  "G3": "I have macular degeneration in my left eye so small print is hard.",
+  "G4": "I keep bees, four hives on the allotment.",
+  "G5": "I'm going to the Eisteddfod in August with my sister.",
+  "G6a": "My Welsh class is on Wednesdays.",
+  "G6b": "My Welsh class has moved from Wednesdays to Mondays."
+ }
+}
