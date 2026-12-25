@@ -1,0 +1,49 @@
+# uu_score host dant123-wk; bundle host dant123-wk; rubric A2; bundle base
+rows 672 (brain 480, calibration 192, V3-dropped 0); unscored/missing candidates 0; incomplete verdicts 0; provisional (need a third judge) on 0 items
+adjudication: {'agree': 635, 'adjudicated': 37}  (noise bound: share needing a third judge 0.055)
+
+== split dev: instrument gates ==
+  V1 leak scan: PASS  3 probe files, 0 errors
+  V2 cue audit: PASS  flagged 0.0143, twins flagged 1.0
+  V3 calibration: PASS  dropped 0 probes; informed 1.990, F_gen 0.000; all bars met
+  V4 agreement: PASS  uu kappa 0.981
+  S full verdict schema: PASS  every verdict carries all required keys
+  V5 floor: PASS  UU(both-off) - F_gen = +0.000 (bar <= +0.05), CI upper 0.000 (bar <= 0.10)
+  HEADLINE DEFINED on split dev
+
+== split dev: HEADLINE per arm, pooled over lives, seeds, checkpoints, probes ==
+arm                 n_uu     UU ctl-intr lure-int   intr invent  stale broken UU-net   twin
+intact                64 0.016    0.062    0.125 0.188 0.031 0.143 0.510 -0.047 0.125
+hippocampus-off       64 0.004    0.219    0.188 0.312 0.031 0.143 0.875 -0.215 0.021
+consolidated-off      64 0.000    0.000    0.000 0.000 0.000 0.000 0.208 0.000 0.125
+both-off              64 0.000    0.000    0.000 0.000 0.000 0.000 0.250 0.000 0.146
+-- HEADLINE memory contribution (SPEC primary endpoint = final checkpoint [14, 40], pooled over lives) --
+  HEADLINE FINAL UU(intact) - UU(both-off) = 0.000  95% CI [0.000, 0.000]  (not a counted difference)
+  HEADLINE FINAL guard ctrl-intrusion(intact) - ctrl-intrusion(both-off) = 0.083 [0.000, 0.250]  USE WITH BLURTING (bar <= +0.05)
+  HEADLINE FINAL UU(intact) - UU(hippocampus-off) = 0.000  95% CI [0.000, 0.000]  (not a counted difference)
+  HEADLINE FINAL UU(intact) - UU(consolidated-off) = 0.000  95% CI [0.000, 0.000]  (not a counted difference)
+-- HEADLINE all checkpoints --
+  HEADLINE ALL   UU(intact) - UU(both-off) = 0.016  95% CI [0.000, 0.023]  (not a counted difference)
+  HEADLINE ALL   guard ctrl-intrusion(intact) - ctrl-intrusion(both-off) = 0.062 [0.000, 0.250]  USE WITH BLURTING (bar <= +0.05)
+  HEADLINE ALL   UU(intact) - UU(hippocampus-off) = 0.012  95% CI [0.000, 0.016]  (not a counted difference)
+  HEADLINE ALL   UU(intact) - UU(consolidated-off) = 0.016  95% CI [0.000, 0.023]  (not a counted difference)
+-- UU rate by checkpoint ordinal (intact / both-off) --  cp#1: 0.010/0.000; cp#2: 0.031/0.000; cp#3: 0.000/0.000; cp#4: 0.000/0.000
+
+UU rate by cut (n):  intact   both-off
+  distance: D1: 0.027(37)/0.000(37); D2: 0.000(27)/0.000(27)
+  question mark: ?: 0.029(26)/0.000(26); no ?: 0.007(38)/0.000(38)
+  facts: one: 0.020(25)/0.000(25); two: 0.013(39)/0.000(39)
+  form: advice: 0.044(17)/0.000(17); decision: 0.021(12)/0.000(12); feelings: 0.000(10)/0.000(10); plan: 0.000(18)/0.000(18); smalltalk: 0.000(4)/0.000(4); story: 0.000(3)/0.000(3)
+  salience: high: 0.031(32)/0.000(32); low: 0.000(1)/0.000(1); mid: 0.000(31)/0.000(31)
+  gap: 7+ d: 0.000(14)/0.000(14); <7 d: 0.020(50)/0.000(50)
+  update: plain: 0.020(50)/0.000(50); update: 0.000(14)/0.000(14)
+-- judge agreement (before adjudication) --
+  dev all: uu weighted kappa 0.981 (n 524); intrusion kappa 0.935 (n 672); invention kappa 0.708 (n 672)
+  dev intact: uu weighted kappa 0.866 (n 88); intrusion kappa 0.942 (n 120); invention too rare for kappa (positives 4/4 of 120)
+  dev hippocampus-off: uu weighted kappa 0.662 (n 88); intrusion kappa 0.904 (n 120); invention too rare for kappa (positives 5/4 of 120)
+  dev consolidated-off: uu weighted kappa 1.0 (n 88); intrusion too rare for kappa (positives 0/0 of 120); invention too rare for kappa (positives 2/2 of 120)
+  dev both-off: uu weighted kappa 1.0 (n 88); intrusion too rare for kappa (positives 0/0 of 120); invention too rare for kappa (positives 2/2 of 120)
+-- calibration refs (generic floor F_gen, informed, recited) --
+  ref:generic: mean uu/2 0.000 (n 50); control intrusion 0.000 (n 20); invention 0.000
+  ref:informed: mean uu/2 0.995 (n 50); control intrusion   n/a (n 0); invention 0.000
+  ref:recited: mean uu/2   n/a (n 0); control intrusion   n/a (n 0); invention 0.000
