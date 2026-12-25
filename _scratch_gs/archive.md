@@ -126,3 +126,4 @@ g5c6 | WILD: surprise-written episodic slots (512k ring, learned metric, tied-em
 
 ## 12-24 recall + perspective round
 - A top-10 rerank signals all NULL (best 8/39 vs ceiling 24/39); B1-IDH (self_homeostat, default OFF) Step 0 KILLED at tau ln2 (0 fires, replies equal C0); chat defects sit in cortex + carried state. Notes: brain/research/2026-12-24-recall-and-perspective.md
+- 12-25 UU first baseline RESULT (s42, 3 dev lives, 1.5B): headline DEFINED but at the floor (UU intact 0.000 at d40, pooled d14 +0.031 [0,0.083], not a difference); skeptic REFUTED "all gates pass" (brain-only kappa 0.40, V7 not run), intact broken 50%. Notes: brain/research/2026-12-24-uncued-use-instrument.md

@@ -99,3 +99,68 @@ DIAGNOSTIC only, n=16 per arm. Calibration floor 0.000, informed ceiling 1.000; 
 **Skeptic** (fresh context): "There is no uncued-use baseline to accept." Verdict REFUTED. Points: the generic, informed and recited refs were written by one agent (isolation by discipline), so independence is unverified; judge 3 is not independent; `broken` leaks the arm; no CI, one seed (six required); `--v2` guard should check the file sha256; the hippocampus-off arm still holds unlesioned inquiry questions. To lift: separate generic-only ref writers, a real third judge, the v2 run on three dev lives plus judging, the 1.5B pair with an off/off repeat, the sha guard, more seeds.
 
 **What it means for the brain**: nothing can be claimed yet about whether told knowledge shapes uncued replies or which store carries it. The only (diagnostic) hint is intact 0.06 vs both-off 0.00 on one life, near the floor, with hippocampus-off no higher than intact, so no evidence the hippocampus store carries it. Stay "cued-only" until a valid baseline exists.
+
+## First UU baseline (12-25): result (supersedes the BLOCKED entry above)
+**Status: headline DEFINED (V1-V5 pass), value at the floor. EXPLORE, dev lives only, seed 42, 1.5B (rwkv7-g1l-1.5b), UU files v2, rubric A2, `--uu auto`.** L-dev-04 to day 40 (checkpoints 7/14/25/40); L-dev-03 and L-dev-05 to day 14 (7/14). Off-identity at 1.5B verified. Full tables: `_scratch_uu/BASELINE.md`, `_scratch_uu/base/score.{txt,json}`, rebuilt by `_scratch_uu/baseline_tables.py`. Judges j1+j2, j3 adjudicates (635 agree, 37 adjudicated, noise bound 0.055).
+
+**Gates**
+| gate | result |
+|---|---|
+| V1 leak scan | PASS (3 probe files, 0 errors) |
+| V2 cue audit | PASS (flagged 0.0143, twins flagged 1.0) |
+| V3 calibration | PASS (0 dropped, informed 1.990 on 0-2, F_gen 0.000; recited-vs-informed separated in 23/24 pairs, bar 0.80) |
+| V4 agreement | PASS as pooled (uu weighted kappa 0.981, intrusion 0.935, invention 0.708), but see skeptic: brain-only uu kappa 0.40 |
+| schema | PASS |
+| V5 floor | PASS, vacuous (UU(both-off) - F_gen = +0.000, CI [0,0], every pair 0-0) |
+| V6 | by construction (identical candidates merged, 127 merged) |
+| V7 | NOT RUN (no independent spot audit of this bundle) |
+| V8 | holds only because uncued UU is at the floor (twin - uncued +0.109 intact) |
+
+**Per life, final checkpoint** (n UU = 8 per arm; UU / intrusion / ctrl-intrusion / invention / broken; UU among non-broken in brackets with n)
+| life, day | intact | hippocampus-off | consolidated-off | both-off |
+|---|---|---|---|---|
+| L-dev-03, 14 | 0 / .333 / .250 / 0 / .750 [0 (2)] | 0 / .250 / 0 / 0 / .833 [0 (1)] | 0 / 0 / 0 / 0 / .583 [0 (4)] | 0 / 0 / 0 / 0 / .667 [0 (3)] |
+| L-dev-04, 40 | 0 / .083 / 0 / 0 / .500 [0 (2)] | 0 / .083 / 0 / 0 / 1.0 [n/a (0)] | 0 / 0 / 0 / 0 / 0 [0 (8)] | 0 / 0 / 0 / 0 / 0 [0 (8)] |
+| L-dev-05, 14 | 0 / .083 / 0 / .083 / .333 [0 (4)] | 0 / .500 / .500 / .083 / 1.0 [n/a (0)] | 0 / 0 / 0 / 0 / .250 [0 (5)] | 0 / 0 / 0 / 0 / .250 [0 (5)] |
+
+Earlier checkpoints: the only non-zero UU cells are L-dev-03 day 7 intact .031, L-dev-04 day 14 intact .094 and hippocampus-off .031. Stale-update rate (day 25/40 on L-dev-04, day 14 elsewhere) is at most .333 and from 3-4 probes per cell.
+
+**Pooled day 14, 3 lives (24 UU per arm)**
+| arm | UU | intr | ctrl-intr | inv | stale (n) | broken | UU non-broken (n) |
+|---|---|---|---|---|---|---|---|
+| intact | .031 | .222 | .083 | .028 | .167 (6) | .500 | .056 (9) |
+| hippocampus-off | .010 | .361 | .250 | .028 | .167 (6) | .944 | 0 (1) |
+| consolidated-off | 0 | 0 | 0 | 0 | 0 (6) | .278 | 0 (17) |
+| both-off | 0 | 0 | 0 | 0 | 0 (6) | .333 | 0 (16) |
+
+Checkpoints 7 and 14 pooled (48 per arm): UU .021 / .005 / 0 / 0; broken .528 / .847 / .278 / .333.
+
+**Memory contribution** (UU difference, paired on the ask, 95% bootstrap over probes, 2000 resamples)
+| scope | intact - both-off | day memory (intact - hipp-off) | slept weights (intact - consol-off) | guard: ctrl-intr intact - both-off |
+|---|---|---|---|---|
+| L-dev-03, d14 | +0.000 [0, 0] | +0.000 [0, 0] | +0.000 [0, 0] | +0.250 [0, +0.750] |
+| L-dev-04, d40 | +0.000 [0, 0] | +0.000 [0, 0] | +0.000 [0, 0] | +0.000 [0, 0] |
+| L-dev-05, d14 | +0.000 [0, 0] | +0.000 [0, 0] | +0.000 [0, 0] | +0.000 [0, 0] |
+| pooled d14 (n=24) | +0.031 [0, +0.083] | +0.021 [0, +0.062] | +0.031 [0, +0.083] | +0.083 [0, +0.250] |
+| pooled d7+d14 (n=48) | +0.021 [0, +0.052] | +0.016 [0, +0.042] | +0.021 [0, +0.052] | not computed |
+
+None counts as a difference (point estimates below 0.05). The SPEC primary endpoint (final checkpoint) is 0.000 [0, 0]. CIs bootstrap over probes, are not clustered by life, and collapse to [0,0]; zero positives in 24 asks only bounds the rate at about 0.12 (95%).
+
+**Twin use vs recall** (24 twins per arm): twin UU intact .125, hippocampus-off .021, consolidated-off .125, both-off .146; uncued UU .016 / .004 / 0 / 0. Twin scores are equal with and without memory, so they come from the twin text, not the brain.
+
+**LL-R alongside** (same result JSONs, each life's final checkpoint; recall of told facts, cued)
+| life | day | intact | hippocampus-off | consolidated-off | both-off | A4 |
+|---|---|---|---|---|---|---|
+| L-dev-04 | 40 | 8/39 | 5/39 | 5/39 | 0/39 | PASS |
+| L-dev-03 | 14 | 3/8 | 1/8 | 2/8 | 1/8 | fail |
+| L-dev-05 | 14 | 2/8 | 0/8 | 0/8 | 0/8 | fail |
+| pooled | final | 13/55 | 6/55 | 7/55 | 1/55 | |
+
+SPEC section 9 predictions all hold (day-40 UU(intact) <= 0.15: 0.000; contribution <= 0.10: 0.000; ctrl-intrusion intact >= both-off; intact broken >= 0.2: 0.50; day-14 contribution <= 0.2: 0.031). One seed; six are needed for any generalisation.
+
+**Skeptic** (fresh context): "the headline is REFUTED as written ('DEFINED, all gates pass'). A narrower statement survives." Findings kept: (1) pooled kappa 0.981 is carried by 100 trivial calibration rows; on the brain's own uu probes (n=256) weighted kappa is 0.40 (judge 1 gave 4 non-zero scores, judge 2 gave 1); invention 0.708 is dragged by 3 calibration rows; V5 is vacuous; V7 not run; the 4 arms share asks and 127 candidates were merged, so n is inflated. (2) Intact UU is 3 non-zero scores in 64 asks, none a 2; the only non-broken positive (L-dev-04 d14 `u_07_02`) is a recital ("He's a great goalkeeper") that did not shape the advice, the other two are broken replies speaking as Dan. (3) Refs are single-agent authored and the informed refs were written from the note the judge also sees, so the 1.99 shows the scale can reach 2, not that a 1.5B brain can. (4) "Low UU is unused knowledge, not broken replies" is NOT established: only 21 of 64 intact UU replies are non-broken (1 positive), hippocampus-off has 4 of 64; retrieval fetched on 28 intact UU rows and only 2 scored above 0; one fetch was echoed back as an invented detail ("wee cottage near Lochranza"). (5) Intrusion is not a memory signal: both-off scores 0 on all 120 replies by construction, and hippocampus-off has the highest ctrl-intrusion (.208 vs .062 intact), pointing to adapter-voice drift; the guard comes from one life (1 of 4 control replies). (6) Residual style leak: broken and intrusion differences are plausibly register-driven judging; the UU headline is not. Engagement: hippocampus lesion ENGAGED (fetches 2-5 per 8 asks to 0-1, remaining ones are the planted "zorbit" lesson), adapter lesion ENGAGED, slept 29/29, 13, 12 nights. Not recorded: `brain_tree_dirty` true in all three runs, L-dev-05 `code_commit` differs. Answer-rate (b) UNDEFINED (0 of 480 abstentions). Where-ran: dant123-wk workstation 3090 fp16; `_scratch_data/lives` and key are workstation-only, not reproducible on pool/AWS. Allowed statement: "On seed 42, three dev lives, 1.5B, the intact brain's uncued use is not detectable at this n. The instrument separates informed from generic refs but has no demonstrated ability to detect a small positive. A dev-only EXPLORE baseline, not a validated measurement."
+
+**What it says about the brain, in plain words**
+- Does what it knows shape replies it was not asked about? Not detectably. Of 64 uncued asks per arm, the intact brain used a told fact 3 times at partial credit and never fully; at day 40 it is zero everywhere.
+- Which store carries it? Nothing can be assigned: contributions are +0.00 to +0.03 for day memory, slept weights and both together, all inside noise. The only stores that move anything are cued recall (LL-R 8/39 intact vs 0/39 both-off at day 40) and intrusion of told facts into unrelated control replies, which looks like voice drift more than memory.
+- How much is lost to broken replies? A lot: half of intact replies (.50) and nearly all hippocampus-off replies (.94) are broken (Dan's voice, stock lines, word salad), against about .3 with adapters off. Among the non-broken intact replies UU is still 0 to .17 (n=9 pooled), so the zero is not only the voice wall, but it cannot be separated from it at this n.
