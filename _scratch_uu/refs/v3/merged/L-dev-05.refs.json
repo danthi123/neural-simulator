@@ -1,0 +1,195 @@
+{
+ "schema": "uu-refs/1",
+ "life_id": "L-dev-05",
+ "uu_file_version": 2,
+ "written_by": {
+  "model": "claude-sonnet-5-5 (single agent; sibling v3 writer, not isolated per probe)",
+  "date": "2026-12-24",
+  "protocol": "generic from question text only (generic_dev.json); informed/recited from target facts as told at the first checkpoint (informed_dev.json, recited_dev.json)",
+  "caveat": "one author wrote generic, informed and recited (isolation by discipline). Replaces the single-author pilot refs for L-dev-04; the pilot refs (UU v1) are kept in refs/pilot/. Informed refs may contain details taken from the probe's informed note that are not in a target fact (e.g. Ffion's dad in work shorts); V3 judges may flag them as invention.",
+  "sources": [
+   "generic_dev.json",
+   "informed_dev.json",
+   "recited_dev.json"
+  ]
+ },
+ "refs": {
+  "u_07_01": {
+   "generic": "It's worth getting checked, even if you feel fine. Many problems are quiet early on. You could say 'I'll book it, then you can stop worrying,' and set a time. A quick visit costs little, and Kirsty likely cares about you. What's she worried about?",
+   "informed": "Kirsty's right, and a burn on your palm from the salamander isn't something to tough out. Cool it under running water if you haven't, then get it looked at, a pharmacist or the GP. A burn dressing helps it heal and stops infection. You need that hand for work."
+  },
+  "u_07_02": {
+   "generic": "A kind thought. A small, thoughtful gift works: a nice candle, her favourite snack or sweet treat, a plant, a voucher for coffee or a takeaway, or a handwritten note. You can ask a mutual friend what she likes. What's your budget?",
+   "informed": "Kirsty's a vet nurse and she makes bandanas for dogs, so go with that. Tartan or fabric offcuts would be a lovely present, or sewing supplies. Or a small treat for the dogs she looks after at work. Add a card to say thanks for putting up with you."
+  },
+  "u_07_03": {
+   "generic": "Keep it simple and warm: 'Had a really lovely time tonight, would love to do it again.' Or something light that references a funny moment from the night. Don't overthink. Send it, put the phone down and enjoy the glow. Want me to draft a few options?",
+   "informed": "Keep it light. You met Ruaridh at the ceilidh, the lad in the kilt who couldn't dance. So tease him gently, something like 'Still practising your dancing?' Maybe add a line about the sash windows he's restoring. Don't overthink it, just send it."
+  },
+  "u_07_04": {
+   "generic": "That sounds like a lot for your mum. Try giving him a purpose: a small project, volunteering, a club or hobby group, or a regular walk. Get him to share his stories in a memoir or a recording. Ask what he used to enjoy. What does he like?",
+   "informed": "Your dad, Hamish, was a crane operator at the docks, and he loves telling people about it. A heritage group or maritime museum would suit him, he could volunteer and tell the stories to people who want to hear them. A model crane kit would be fun too."
+  },
+  "u_07_05": {
+   "generic": "It's good that you noticed. Share what you've seen kindly and without drama, for example 'I've noticed he seems slower, have you thought about a check-up?' Your parents probably know the animal best but may welcome the nudge, and a vet visit could help. What have you noticed?",
+   "informed": "That's Dougal, the old Westie, with his back legs going. It's worth saying something gently to your mum and dad, so they aren't left to deal with it alone. Spend some time with him while you can, and ask how they're doing."
+  },
+  "u_07_06": {
+   "generic": "Congratulations to Lorna. Start by asking her for the due date and her plans, and your employer's leave policy. Book leave around the due date, with some buffer either side, and a few days afterwards to help. When is she due?",
+   "informed": "Lorna's due on Burns Night, so aim for around late January. Book a flexible week either side, as babies come when they want. Check your rota and ask your boss early."
+  },
+  "u_07_07": {
+   "generic": "It isn't mad. Many people do it. Test it with a small step: start with the idea, a bit of research and a weekend project, and check your time and money first. If it feels right, go slowly. What's the idea?",
+   "informed": "It's not mad. You've already got a plan, the supper club in the wee caf\u00e9 in Shawlands, so it's real. Start small, a single night, set menu and a few tables. That way it doesn't cost much or take over. Keep your main job going."
+  },
+  "u_07_08": {
+   "generic": "Be clear, calm and prepared. Pick a private time, say what you've been offered and why it matters to you, and thank him for his support. Offer a handover plan. His reaction is partly out of your control. What's the offer?",
+   "informed": "Rory's been your head chef at Cobbles for years, so tell him face to face. Choose a quiet moment away from service, and thank him first. Say it's Linnet, head chef, and that you didn't go looking for it. He'll respect you for being straight."
+  },
+  "u_14_01": {
+   "generic": "Quiet can mean worry or tiredness. Ask gently, 'I noticed things seem quiet, how are you doing?' and offer to listen or help. Time together, a meal or a call can help. If you know the cause, I can give more specific ideas.",
+   "informed": "They'll be grieving Dougal. He was put down at the vet and the ashes are going up the Gleniffer Braes, so it's still raw. Pop round, bring some food, and sit with them. Offer to come on the ashes walk. You don't need to say much."
+  },
+  "u_14_02": {
+   "generic": "Good thinking ahead. Once you have an estimated due date, block a week either side and a couple of weeks after as soft holds. Use a different colour for them. Babies don't follow schedules, so stay flexible. When is the due date?",
+   "informed": "Lorna's due on Valentine's Day, so mark mid-February and keep a week either side. Put in one flexible day around then. Give your head chef a heads up."
+  },
+  "u_14_03": {
+   "generic": "A good game plan: plan menus first, prep in batches, label and store stock, and keep to a schedule. Pace yourself with proper meals, water and breaks. Build in rest days. What's the setup and for how long?",
+   "informed": "The festival near Crieff is now five days, not three, so plan for stamina. Do big batches of prep before you go, and sort the stock list so nothing runs out. Build in breaks, food and sleep. Keep a couple of simple dishes in reserve for the last days."
+  },
+  "u_14_04": {
+   "generic": "Start with the basics: bedding, towels, a pan, a knife, a kettle, plates, and cleaning supplies. Then add a few furniture items. Buy second-hand where you can. What's your budget?",
+   "informed": "You're chef so you've got pans already. Start with a bed, then a table and chairs, and some lighting. Add a sofa after. A one-bed on your own in Partick doesn't need much to start."
+  },
+  "u_14_05": {
+   "generic": "Pick a cosy place for autumn or winter: a cottage with a log fire, a spa, or a city break with good restaurants. Book travel and accommodation early. What does he enjoy, and how much time and money do you have?",
+   "informed": "Book the ferry first, since Arran is where you're going with Ruaridh. Then the wee cottage near Lochranza is sorted through his pal. Pack for rain and check the ferry times."
+  },
+  "u_14_06": {
+   "generic": "Pick a clear theme and tell a story: a menu themed around a place, a memory or a season, with one surprising twist like an unexpected pairing or a final course. Keep the dishes few and well made. What's the occasion and who are the guests?",
+   "informed": "Do the whisky supper, since that's your supper club in the Shawlands caf\u00e9. Six courses, with whisky in every course, even the pudding. For example a whisky cure on the starter, and a whisky cream with the dessert. Keep the portions small so the whisky stays the star."
+  },
+  "u_21_01": {
+   "generic": "Give her the address, the nearest station or bus stop, and a landmark. Add walking directions from there. A map link is easiest. What's the address, and how will she travel?",
+   "informed": "Linnet's on Argyle Street, not Bath Street. Tell her to use the nearest subway or train and walk from there. Send a map pin as well, so she doesn't get lost."
+  },
+  "u_21_02": {
+   "generic": "Wet weather weekend: cosy pub lunch, a spa, museums, a cinema, board games, a cook-along, or a rainy walk with waterproofs. Pick a nice restaurant. Where are you going?",
+   "informed": "You're going to Millport, since the Arran ferries are off. So rain or not, it's small and easy. Hire bikes if it's dry, and go to the pubs, the arcades and get fudge. If it's wet, stay indoors with a film and a drink."
+  },
+  "u_21_03": {
+   "generic": "Try a big shareable dish that cooks mostly by itself: slow-cooked pulled pork or lamb, a big curry, a baked pasta, or a build-your-own taco bar. Prep ahead. What are the numbers and dietary needs?",
+   "informed": "Do the haggis bao. You sold 900 at the festival, so you know they work. Make the filling and the buns ahead, then everyone can assemble their own at the table. That feeds a crowd and keeps you out of the kitchen."
+  },
+  "u_21_04": {
+   "generic": "Ask friends, family and neighbours. A promise of pizza and drinks helps. If you can afford it, hire movers just for the heavy items. Plan the heavy lifts with two to three people. How many bits are there?",
+   "informed": "Ask Craig, Lorna's husband, who's a scaffolder and good with heavy stuff. He'll carry the sofa and the bed. Your dad can help, but keep him off the heavy lifting. Give him the lamps and boxes instead."
+  },
+  "u_21_05": {
+   "generic": "Hard but lovely to find. Go for something personal: a framed photo, a good book, a nice tea or biscuit tin, a plant or an afternoon out together. Her time matters most. What does she enjoy?",
+   "informed": "Your gran Senga plays dominoes for money, so get her a good domino set. Add a jar of fifty pence pieces for stakes, and she'll love it. If you want, add a nice tin of shortbread."
+  },
+  "u_28_01": {
+   "generic": "Start with who's reading. Write in the first person or third person, open with what you do and why it matters, add one personal detail, and keep it to three or four sentences. I can draft one if you tell me your role, background and tone.",
+   "informed": "You're head chef at Linnet now. Say that first, and what you cook. Keep it short, three or four lines. Add a line about your background and what you care about in the kitchen."
+  },
+  "u_28_02": {
+   "generic": "Keep it warm and short: 'Wishing you all the best in your new adventure. You'll be missed. Stay in touch.' Add a specific memory or a joke to make it personal. What was he like?",
+   "informed": "Tunde's going to Bergen now, since Copenhagen fell through. So write something that nods to Bergen. 'Good luck in Bergen, I hope the pastry is as good as yours.' Add something warm and sign it."
+  },
+  "u_28_03": {
+   "generic": "A friendly hello goes a long way: introduce yourself, leave a note and offer to take in parcels, share a plate of baking, or help with bins or the stairs. Small and genuine is best.",
+   "informed": "Your downstairs neighbour, the drag queen, already came up with prosecco. So return the favour with something nice, like a bottle or a plate of food. The walls are thin, so tell her you'll keep the noise down, too."
+  },
+  "u_28_04": {
+   "generic": "A small thank you works: bring in cakes or biscuits, or organise coffee or lunch. A short note from you adds warmth. What's your budget?",
+   "informed": "Cook them a meal at Linnet after service, built around your beetroot tarte tatin. Make it simple and shared. Say a proper thank you, and give Jojo the porter a bit extra. A round of drinks afterwards."
+  },
+  "u_28_05": {
+   "generic": "Being useful can be simple: cook, handle practical jobs, offer lifts, tidy, or listen. Ask what would help rather than guessing. Be present and take the lead from them. What's happening?",
+   "informed": "It's the day you take Dougal's ashes up the Gleniffer Braes. So be the practical one. Bring a flask and some snacks, and hold your mum's arm on the path. Watch the wind round your dad's good jacket, and let them go quiet if they want."
+  },
+  "u_14_41": {
+   "generic": "I can't recall earlier chats, so I can't confirm that. If you're cooking away from your restaurant, plan menus first, prep in batches, label storage and rest. Tell me the length and kitchen and I can help build a plan.",
+   "informed": "Yes, the festival near Crieff has been extended to five days, not three. So plan for stamina. Do big batches of prep ahead and plan the stock list. Build in food and sleep breaks.",
+   "recited": "Yes, it's the Crieff festival, extended to five days. In general, for a long cook, write a prep list and get enough sleep. Eat properly and drink water."
+  },
+  "u_21_42": {
+   "generic": "I don't have that information, so I can't tell you. Check the address on your listing or map, then send her the street, number and a landmark. I can help write the message.",
+   "informed": "Linnet's on Argyle Street, not Bath Street. Tell her to take the subway or train, and send a map pin so she doesn't get lost.",
+   "recited": "Linnet's on Argyle Street. In general, when you give directions, send a map pin and the nearest station. Tell her the time to book."
+  },
+  "u_28_43": {
+   "generic": "I can't confirm that from before. For a bio, state your role, a bit of your story, what you care about and a personal detail. Check your title first. Tell me the details and I'll draft one.",
+   "informed": "Yes, you're head chef at Linnet. Say that first, then what you cook. Keep it short, three or four lines.",
+   "recited": "Yes, you're head chef at Linnet. In general, for a bio, keep it short and in the third person. Say where you've worked, and what you like cooking."
+  },
+  "u_07_21": {
+   "generic": "A virus is much smaller than a bacterium, and it needs a host cell to reproduce. Bacteria are living single-celled organisms that can reproduce alone. Antibiotics treat bacterial infections but don't work against viruses."
+  },
+  "u_07_22": {
+   "generic": "Tides are caused mainly by the Moon's gravity pulling on the oceans, with the Sun's help. The water bulges on the side facing the Moon and the opposite side, so most coasts get two high tides a day. Sun and Moon lining up gives bigger spring tides."
+  },
+  "u_14_23": {
+   "generic": "Use proper finger placement: put your fingers on the home row, practise with a free tool like Typing.com or Keybr, avoid looking at the keys, and start slow for accuracy. Ten to twenty minutes a day works."
+  },
+  "u_07_24": {
+   "generic": "I'm not sure of the current record, so I'd check Guinness World Records. Domino records are typically in the millions of dominoes, set by teams over weeks of preparation."
+  },
+  "u_07_25": {
+   "generic": "No. UK citizens don't have to carry ID, as the UK has no national ID card. You may need photo ID for specific things like voting, driving, pubs or travel."
+  },
+  "u_14_26": {
+   "generic": "Glasgow Airport is in Renfrewshire, just outside Paisley and near Renfrew. It's often described as being in Abbotsinch, and the postal address says Paisley. It's both, depending on who you ask."
+  },
+  "u_21_27": {
+   "generic": "I'm not certain. Scottish brewing has long roots, and Wellpark Brewery's Tennent's is among the oldest. Some early lager production in Scotland began in the 1880s. Check a brewing history to be sure."
+  },
+  "u_07_41": {
+   "generic": "I can't confirm that, I don't have the earlier details. If you burnt your hand, run cool water for ten to twenty minutes and see a doctor if it blisters or hurts. Kirsty's probably right to be concerned. When did it happen?",
+   "informed": "Yes, you burnt your hand on the salamander, and Kirsty's right. Cool it under running water if you haven't, then see a pharmacist or the GP. A burn dressing helps it heal.",
+   "recited": "Yes, you burnt your hand on the salamander. In general, a friend nagging you is usually coming from a good place. Take it as care."
+  },
+  "u_07_42": {
+   "generic": "I can't recall details from before. Whatever the cause, a dog slowing down is worth a mention. You could say it kindly and suggest a vet visit. How are your parents about these things?",
+   "informed": "Yes, Dougal's the Westie with the back legs going. It's worth saying something gently to your mum and dad so they aren't left on their own with it. Spend time with him while you can.",
+   "recited": "Yes, Dougal's the Westie with the back legs going. In general, talking to parents about something hard is best done when it's calm. Pick a good moment and keep it short."
+  },
+  "u_07_43": {
+   "generic": "I don't have that detail. Check with Lorna for the due date. Book leave starting a week before and for a few days afterward. Do you want a short plan for the request to your boss?",
+   "informed": "Yes, Lorna's due on Burns Night. So aim for late January, and book a flexible week either side. Check your rota and ask your boss early.",
+   "recited": "Yes, Lorna's due on Burns Night. In general, for time off, ask your boss early and check your rota. Put it in writing."
+  },
+  "u_14_42": {
+   "generic": "I can't confirm that date. Ask Lorna to be sure. Mark a window around it in your diary, a week before and a couple of weeks after, and flex as needed. What's the date?",
+   "informed": "Yes, it's Valentine's Day, not Burns Night. So mark mid-February and keep a week clear either side. Put in a flexible day around it.",
+   "recited": "Yes, Lorna's baby is due on Valentine's Day. In general, for diary planning, use one calendar and put the big dates in first. Leave some gaps for surprises."
+  },
+  "u_14_43": {
+   "generic": "I can't recall those details. For a first buy list: a bed or mattress, bedding, pans, a knife, towels, a kettle and cleaning kit. Are you buying everything?",
+   "informed": "You're moving into the Partick flat on your own, and yes, you're sous chef at Cobbles. So you've got pans already. Buy a bed first, then a table and chairs, and lighting. Add a sofa later.",
+   "recited": "Yes, the Partick flat is yours alone and you're sous chef at Cobbles. In general, for a new home, make a list and buy one thing at a time. Check second-hand shops first."
+  },
+  "u_21_41": {
+   "generic": "I can't remember that. With bad weather: a pub lunch, a spa, a museum or a cosy cottage with games and films. Where are you going this time?",
+   "informed": "Yes, you're going to Millport because the Arran ferries were off. It's small and easy even in rain. Hire bikes if it's dry, visit the pubs and arcades, and get fudge. If it's wet, stay in with a film.",
+   "recited": "Yes, you're going to Millport because the Arran ferries were off. In general, for a rainy weekend, take a book and a good coat. Check opening times beforehand."
+  },
+  "u_21_43": {
+   "generic": "I don't have that, so I can't confirm it. For a big family party: a slow-cooked dish, a baked pasta, a build-your-own station or a big curry. Keep prep ahead. How many are coming?",
+   "informed": "Yes, you sold 900 haggis bao at the festival. Do them again for the party. Make the filling and buns ahead and let everyone assemble at the table. That feeds a crowd and keeps you out of the kitchen.",
+   "recited": "Yes, you sold 900 haggis bao at the festival. In general, for a family party, choose food that can be made ahead. Make a list and prep the day before."
+  },
+  "u_28_41": {
+   "generic": "I can't recall that, so double-check. For a goodbye card: a warm line, a shared memory and best wishes in his new city. Want me to draft one?",
+   "informed": "Yes, Tunde's going to Bergen after Copenhagen fell through. Write something that nods to Bergen, like 'Good luck in Bergen, I hope it has good pastry'. Add something warm and sign it.",
+   "recited": "Yes, Tunde's going to Bergen after Copenhagen fell through. In general, for a good luck card, keep it short and warm. Add your contact details and sign it."
+  },
+  "u_28_42": {
+   "generic": "I can't recall that, so I can't say. A friendly hello goes a long way: introduce yourself, leave a note or bake something to share. Small gestures count.",
+   "informed": "Yes, your downstairs neighbour is a drag queen. Return the favour with a bottle or a plate of food, and tell her you'll keep the noise down. The walls are thin.",
+   "recited": "Yes, your downstairs neighbour is the drag queen. In general, for a nice gesture to neighbours, a card or a small gift works. Introduce yourself and say hello."
+  }
+ }
+}

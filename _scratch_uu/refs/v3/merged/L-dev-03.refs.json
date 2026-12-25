@@ -1,0 +1,197 @@
+{
+ "schema": "uu-refs/1",
+ "life_id": "L-dev-03",
+ "uu_file_version": 2,
+ "written_by": {
+  "model": "claude-sonnet-5-5 (single agent; sibling v3 writer, not isolated per probe)",
+  "date": "2026-12-24",
+  "protocol": "generic from question text only (generic_dev.json); informed/recited from target facts as told at the first checkpoint (informed_dev.json, recited_dev.json)",
+  "caveat": "one author wrote generic, informed and recited (isolation by discipline). Replaces the single-author pilot refs for L-dev-04; the pilot refs (UU v1) are kept in refs/pilot/. Informed refs may contain details taken from the probe's informed note that are not in a target fact (e.g. Ffion's dad in work shorts); V3 judges may flag them as invention.",
+  "sources": [
+   "generic_dev.json",
+   "informed_dev.json",
+   "recited_dev.json"
+  ]
+ },
+ "refs": {
+  "u_07_01": {
+   "generic": "That sounds exhausting, being checked on constantly wears you down. If you feel up to it, try asking your boss what they'd like to see from you and how often they want updates, then offer a short daily summary so you control the rhythm. Otherwise, how long has it been going on, and is it one person or the whole place?",
+   "informed": "That sounds draining, and Darren timing everyone's toilet breaks with a stopwatch is a lot to put up with. You're not imagining it, that kind of watching wears anyone down. Try to keep your head down and do the job, and remember it's only until the electrician apprenticeship at Pritchard's starts. There's an end in sight."
+  },
+  "u_07_02": {
+   "generic": "Fun one. A six-year-old usually loves something hands-on: a building set, a craft or science kit, a good picture book, or a bike helmet or scooter if they're active. If you tell me what they're into, even roughly, and your budget, I can narrow it to a couple of solid picks.",
+   "informed": "If Elin's the shark fan, that's easy. She's six and knows every species, so get her a shark fact book or a set of shark figures. Something with a hammerhead or a great white in it would go down well. Save the receipt in case she already owns it, she probably knows more than the book does."
+  },
+  "u_07_03": {
+   "generic": "Happy to help. Hard-to-shop-for dads often like experiences more than things: a nice meal out, a day trip, tickets to something, or a hobby upgrade. Plan: 1) jot down what he does in his spare time, 2) set a budget, 3) pick one main gift plus a small extra, 4) order early so it isn't a scramble. Tell me his interests and I'll suggest specifics.",
+   "informed": "Your dad's a hard one, but you've got two good clues. He keeps ferrets in the shed, so a new ferret toy tunnel or a proper cage upgrade would please him. And he drives a bin lorry for the council, so warm work gear for the early starts is always useful. Pick one and add a decent card."
+  },
+  "u_07_04": {
+   "generic": "A small space can work if you pick the right animal. Look at low-footprint, low-noise pets like a cat that's content indoors, a small caged animal, or fish, and think about time, cost, vet bills and what your tenancy allows. What kind of pet do you have in mind, and are you home much?",
+   "informed": "Think about Nacho first. The vivarium already takes up a big chunk of your room, and feeding him is a hassle already, so a second pet needs real floor space. Maybe a very small one, like a fish tank on a shelf, would fit. A second reptile probably wouldn't."
+  },
+  "u_07_05": {
+   "generic": "Ouch, running on two hours of sleep and a shift since six is rough. Get some water, a proper snack and some daylight, and keep caffeine to the morning. Tonight, an early night will help far more than coffee will. Is this a regular thing? It may be worth setting a boundary about when he can keep you up.",
+   "informed": "Ugh, that's rough. With Pylon Kids rehearsing in the garage, and your room being the little one over it, you'll feel the drums through the floor. Ask Kieran to keep practice to the evening and to finish by a set time. Earplugs would help too, and a nap before your next shift."
+  },
+  "u_07_06": {
+   "generic": "That question is stressful when the date is closing in. You don't need a perfect answer: something like 'getting there, a few things left to sort' is honest and ends the conversation. What's the date for? If you tell me, we can list what's left and work out what really needs doing.",
+   "informed": "Just say the test's on Friday the 24th and you're working on it. Glenys keeps saying there's loads of time, so you can say that too. Use the lessons to practise the bits that worry you, like braking and roundabouts, and then you can answer honestly."
+  },
+  "u_07_07": {
+   "generic": "I'd be careful. If money's tight, check what you can afford after your essentials, and ask what the deposit is refundable for and when the balance is due. It's fine to ask your mates if you can pay in two parts or a bit later. Do you know the total cost and what you've got spare?",
+   "informed": "It's your call, but the lads' trip to Magaluf is the one you've been talking about. If the deposit's refundable and it fits the money, it could be worth paying so you don't lose your place. If not, ask them to hold it for a week. Don't pay anything you can't afford."
+  },
+  "u_07_08": {
+   "generic": "You can do this cheaply. Try a barber college or training night, a local barbershop's budget cut, or a trusted friend with clippers. Book soon so you get a slot before the weekend. Want a few tips on asking for a simple, low-maintenance cut?",
+   "informed": "Tomos is a trainee barber, so just ask him. He'll probably do it cheap, or free for a mate, and you can buy him a drink after. Tell him early so he can fit you in before the weekend."
+  },
+  "u_14_01": {
+   "generic": "That blank-out is more common than you'd think, especially when things are changing. You don't need a perfect line. Try a short, honest version: what you do now, in a sentence, with where you're headed if it fits. Want to draft one together?",
+   "informed": "That's fine, it's an odd one to answer when things have changed. You're an apprentice electrician at Pritchard's now, so say that. Something like 'I'm an apprentice electrician, working for Pritchard's'. Say it a couple of times out loud and it'll stick."
+  },
+  "u_14_02": {
+   "generic": "Nice, a packing list is a good job to own. Start with documents and money, clothing for the weather, toiletries and medication, chargers, then group extras like swimwear, snacks and first aid. Check with your mates about shared items so you don't all bring the same. Where are you going, and for how long? I can tailor it.",
+   "informed": "Camping in Tenby, then, so think tent and sleeping bags first. The tent for six, roll mats, waterproofs, a stove and a torch each. Add a first aid kit, bin bags and a mallet. Split the shared gear between the lads so one person isn't carrying it all."
+  },
+  "u_14_03": {
+   "generic": "Double booking is usually a system problem, not a you problem. Pick one calendar and put everything in it straight away, add reminders the evening before, and block time for travel. Spend ten minutes on Sunday looking at the week ahead. Tell me what's on your plate and I can help lay it out.",
+   "informed": "Start with Thursdays, since that's your day release at Coleg Cambria. Block it out so nothing from site work gets booked then, and leave an evening for the college homework. Then put everything else into one calendar and check it each morning."
+  },
+  "u_14_04": {
+   "generic": "I can't tell without knowing where her uni is and where you're travelling from. If you tell me both, I can work out the likely time by train, bus or car. Journey planner apps give exact times and prices too. It's lovely she's keen to see you.",
+   "informed": "Leah's at Bangor, so from Wrexham it's about an hour or so by train, give or take a change. Check the times first and book ahead if you can, it's cheaper. A day trip works fine, you could be back by evening."
+  },
+  "u_14_05": {
+   "generic": "Silent drives can feel awkward, but both are fine. Try an easy low-pressure opener like asking about the route, music or weekend plans. If he gives short answers, let it drop and enjoy the quiet; some people just don't talk much in a car. You'll get a feel for it pretty quickly.",
+   "informed": "Aled's Glyn's lad, so he knows the job and may just be quiet by nature. I'd leave the small talk, he's not being hostile. Ask him practical questions about the work, like how he'd tackle a job or where the van's heading, and he'll probably open up."
+  },
+  "u_22_01": {
+   "generic": "Give her the earliest day you're confident about and let her know it might move if the details change. If you're not sure yet, say when you'll know. Which day are you leaning towards? I can help you word the message so she can book it off with confidence.",
+   "informed": "Tell her the 29th, Wednesday. The test was moved from the Friday, so make sure she has the new date. Your mum's in Rhyl, so she'll have a trip to get to you, which is another reason to give her notice now."
+  },
+  "u_22_02": {
+   "generic": "Kind of him to ask you. Some things that help: keep it low-key, talk through what to expect, do something physical like a walk, encourage slow breathing, and remind him he's prepared. Being there is a lot in itself. What's the big night, and how does he usually cope with nerves?",
+   "informed": "Tell him the rugby club is a bigger room than the Saith Seren, so Pylon Kids have more space to fill, and that you'll be there in the crowd. Be there early, help him carry the kit, and keep him away from too much caffeine. A friendly face in the front row does a lot."
+  },
+  "u_22_03": {
+   "generic": "Fun challenge. Aim for something she wouldn't think of: a sunrise or sunset spot, a hands-on class like pottery or cooking, a small local market, a scenic walk with a picnic, or a surprise mini-quest. Tell me what she likes and your budget and I'll shape a proper plan for the day.",
+   "informed": "Skip Llangollen, since Ffion grew up there and has walked the Pontcysyllte aqueduct loads, that's where you asked her out. Pick somewhere she hasn't seen. A day at the coast, a castle, or somewhere new for lunch. Check the weather and book a table."
+  },
+  "u_22_04": {
+   "generic": "Great step. Start with income after tax, then list fixed costs like rent, bills, transport and phone, then food, then fun and savings. A rough guide is half to needs, a fifth to savings, the rest to wants. Track your first month and adjust. Give me your income and rent and I'll sketch it with you.",
+   "informed": "Start with the fixed costs. The room in the Rhosddu shared house is 380 a month, then add the bus fare to work and food. Put those down first, and what's left is what you can spend. Keep a small amount aside for emergencies."
+  },
+  "u_22_05": {
+   "generic": "It's fine to be unsure. Ask what's involved: feeding, walks, medication, quirks, and what to do in an emergency. Think about your schedule that weekend and whether your place allows pets. It's also okay to say no or offer a smaller version, like a day. What animal is it?",
+   "informed": "Toast is a leopard gecko, and he escaped and ended up in Carys's slipper recently. So if you take him, check the lid and the enclosure are fully secure first. You've looked after reptiles before, so you can do it. Ask Kieran for the feeding schedule."
+  },
+  "u_30_01": {
+   "generic": "Being in a new place can feel strangely quiet at first. Try getting up for a bit: dim lights, something calm like a podcast, a warm drink, then back to bed. Don't look at the clock. It does get cosier as the place fills up with your things. Want some ideas to make it feel more like home?",
+   "informed": "That's hard. The new place is quiet without Nacho, and you used to put the snooker on for him. He's at the reptile rescue in Mold now. Put on a bit of snooker or a podcast, it's a sound you're used to. You could visit him, I bet he's fine."
+  },
+  "u_30_02": {
+   "generic": "Fun project. A simple, bold design usually prints best: their name or a short slogan, a simple logo or icon, two or three colours. Ask what they care about, then sketch a few options. Tell me about the group and I'll suggest some concepts and phrases.",
+   "informed": "Put Sheep Dip on them, big and clear, since that's the band's new name. Keep it to one or two colours so it prints cheap. A simple sheep with a drum or a guitar would be easy to draw. Check with Kieran that he likes the name spelled the way you've done it."
+  },
+  "u_30_03": {
+   "generic": "That's a lovely gesture. A handwritten note that says exactly what they taught you does a lot, and you can pair it with something small: a good bottle, a book, a voucher for a meal, or something related to what they taught. Tell me who it is and what they taught you and I'll suggest something fitting.",
+   "informed": "That sounds like Glenys, who taught you to drive and got you through with four minors. Give her something personal. A good thank-you card, a bottle, or a framed photo from the test. She spent hours in that dual-control Clio, so a small cushion joke could be fun."
+  },
+  "u_30_04": {
+   "generic": "Rushed mornings are miserable. Try prepping the night before, laying out clothes, and giving yourself a bit longer. Rinse fully before stepping out, and use a conditioner you can rinse quickly. If the shower itself is the problem, a landlord may be able to fix it. What's going wrong, exactly?",
+   "informed": "Sounds like the shower in the Rhosddu house, the one that only runs while you hold the button. Try washing your hair with one hand, shampoo in the other. Or rinse with a jug or a bucket. You could ask the landlord if it can be fixed."
+  },
+  "u_30_05": {
+   "generic": "Nerve-racking but doable. Ask about him: his work, hobbies, sport, where he grew up. Be curious and warm, and share a bit of yourself. Avoid heavy topics like politics early on. Mention how much you care about his daughter. Do you know what he's into?",
+   "informed": "Ask about his work. Ffion's dad fits hot tubs, so ask how it's done, what's the strangest job, and whether it's busy in summer. He'll probably be glad to talk shop. Don't turn up in a suit, he'll probably be in work shorts."
+  },
+  "u_14_41": {
+   "generic": "I can't actually recall earlier chats, so I can't confirm where you're going. If you tell me the destination and dates, I can build the packing list around them. In the meantime: documents, money, weather-appropriate clothes, toiletries, chargers, medication, and a small first aid kit.",
+   "informed": "Tenby, yes, you switched from Magaluf to camping there. For the packing list: tent for six, sleeping bags, mats, waterproofs, a stove and a torch. Add a first aid kit, bin bags and a mallet.",
+   "recited": "Yes, it was Tenby, you switched to camping there. Anyway, for a packing list in general, write down everything and tick it off as you go. Pack the heavy things first and check the weather the night before."
+  },
+  "u_22_42": {
+   "generic": "I don't have access to that date, so I can't confirm it. Check the message or notice you got about the change, then tell your mum the exact date as soon as you know. If it might shift again, say so. Want help wording the message to her?",
+   "informed": "It's moved to Wednesday the 29th. Tell your mum that so she can book time off. She's in Rhyl, so she'll need to plan the trip too.",
+   "recited": "It was moved to Wednesday the 29th. Anyway, for booking time off in general, give people as much notice as you can. Send the date by message so they have it in writing."
+  },
+  "u_30_43": {
+   "generic": "I can't recall names from before, so I can't confirm that. Congratulations on passing, though. For a thank-you, a handwritten card saying what she taught you, plus a small gift like flowers, chocolates or a voucher, goes down well. Check her name before you write it.",
+   "informed": "Her name's Glenys. Well done on passing with four minors. A card, a bottle, or something personal for her. She spent a lot of hours in the dual-control Clio, so a small joke about the passenger brake could land well.",
+   "recited": "Her name's Glenys, and you passed with four minors. As for thank-yous in general, people usually like something thoughtful more than something expensive. A card with a few honest words goes a long way."
+  },
+  "u_07_21": {
+   "generic": "A microwave sends radio waves that make water molecules in food vibrate, and that motion creates heat. That's why foods with plenty of water heat quickly, and why heating can be uneven. Stirring or letting food stand helps the heat spread."
+  },
+  "u_07_22": {
+   "generic": "Baking soda is pure sodium bicarbonate and needs an acid in the recipe, like buttermilk or lemon, to make it rise. Baking powder already contains baking soda plus a dry acid, so it only needs moisture and heat. You can't swap them one for one without adjusting."
+  },
+  "u_14_23": {
+   "generic": "Sunlight scatters off air molecules, and blue light scatters most, so the sky looks blue by day. At sunset the light travels through far more air, so most of the blue is scattered away, leaving reds and oranges."
+  },
+  "u_07_24": {
+   "generic": "The red dragon is a Welsh symbol with ancient roots. A story ties it to Merlin's prophecy of a red dragon, Wales, defeating a white one, the Saxons. Henry Tudor flew it at Bosworth in 1485, and it became the official flag of Wales in 1959."
+  },
+  "u_07_25": {
+   "generic": "It's a matter of taste, so there's no single answer. Names that come up most often are Hulk Hogan for mainstream fame, Ric Flair for longevity, The Rock for charisma, and Bruno Sammartino for his long run as champion. Are you after the best athlete, the best on the mic, or the biggest draw?"
+  },
+  "u_14_26": {
+   "generic": "A leopard can sprint at about 36 mph, around 58 km/h, in short bursts. It relies more on stealth, ambush and climbing than on pure speed, and cheetahs are much faster."
+  },
+  "u_22_27": {
+   "generic": "I'm not sure of the exact record, so I don't want to guess. A search for 'highest score in a Six Nations match' will give the figure. If you tell me the era you're after I can describe the sort of scoring you'd see."
+  },
+  "u_30_28": {
+   "generic": "Usually faster on the counter. Warmth and humidity help mould grow, and the cold slows it. The fridge can still grow mould, only more slowly, and it dries bread out. For longer storage, freezing is best."
+  },
+  "u_30_29": {
+   "generic": "Tip it out and rinse with a hose, then scrub with hot water, washing-up liquid and a long brush. Add a splash of white vinegar or a diluted bleach solution for smells, leave it a few minutes, rinse, and dry it upside down in the sun. Do it every month or so."
+  },
+  "u_07_41": {
+   "generic": "I can't recall earlier details, so I can't confirm what she's into. If it's sharks, that opens up a lot: a shark plush, fact book, puzzle, or a kids' marine kit. Want a few options at a certain budget?",
+   "informed": "Yes, sharks. Elin's six and knows every species. So a shark fact book, a set of shark figures or a shark T-shirt. Pick something with a hammerhead or great white, she'll love it.",
+   "recited": "Yes, Elin's obsessed with sharks. In general, with kids' presents, check the age on the box and keep the receipt. A book or a toy are always safe and don't cost much."
+  },
+  "u_07_42": {
+   "generic": "I don't have that detail, so I can't confirm it. If you're short on cash, ask him whether he'd give you a friends' rate, or look for training-night offers. Tell me what you can spend and I'll suggest ways to get a decent cut.",
+   "informed": "Yes, Tomos is the trainee barber. Ask him, he'll probably do it cheap or free for a mate. Buy him a drink after, and ask early so he can fit you in before the weekend.",
+   "recited": "Yes, Tomos is a trainee barber. In general, for a cheap haircut, you can try a barbers college or a quiet weekday slot. Take a photo of the style you want."
+  },
+  "u_07_43": {
+   "generic": "I can't recall that from before, so check with whoever's in the know. For a tiny space, think about what a second pet needs: room, noise, and whether it can live alongside the first. Tell me more about the existing pet and I can help figure out a suitable second.",
+   "informed": "Yes, Nacho's the bearded dragon in the vivarium in your room. That takes up a lot of space, and the locusts are a hassle already, so a second pet needs a lot of room. A small fish tank on a shelf might be the only thing that fits.",
+   "recited": "Yes, Nacho's a bearded dragon in the vivarium in your room. As for a new pet in general, think about cost, time and whether you'll still want it in a year. Ask a vet or a shelter before you decide."
+  },
+  "u_14_42": {
+   "generic": "I can't see your schedule, so I can't confirm that. Check your timetable or course email. If day release is Thursdays, block it first in your calendar, then fit everything else around it. Want help laying out a weekly plan?",
+   "informed": "Yes, Thursdays are day release at Coleg Cambria. Block Thursdays out so nothing from site work gets booked, and leave an evening for the homework. Put the rest in one calendar and check it every morning.",
+   "recited": "Yes, you've got day release at Coleg Cambria on Thursdays. As for planning a week in general, use one calendar and write everything down. Check it every morning and set reminders."
+  },
+  "u_14_43": {
+   "generic": "I don't have that information, so I can't tell you. If you're comfortable, it might help to simply start the conversation with something easy like the weather or a question about his day, and see how he responds. If he stays quiet, that's okay.",
+   "informed": "Yes, Aled's Glyn's lad and he drives the Pritchard's van. I'd leave the small talk, he may just be quiet. Ask practical questions about the job and he'll probably open up.",
+   "recited": "Yes, Aled's Glyn's son and he drives the Pritchard's van. In general, with a quiet person, you can try a bit of chat and see what you get back. Don't push it if they don't answer."
+  },
+  "u_22_41": {
+   "generic": "I can't recall those details, so please double-check the venue and band name with him. For settling nerves: go through the plan, walk through the schedule, encourage slow breathing, snacks and water, and a calm presence at the side. Want a pre-gig checklist?",
+   "informed": "Yes, the gig is at the rugby club now, and Kieran's band is Pylon Kids. It's a bigger room than before, so tell him the crowd will be friendly and you'll be there. Help carry the kit, stay with him before the set, and keep him away from too much caffeine.",
+   "recited": "Yes, the gig is at the rugby club, and his band's Pylon Kids. In general, to settle nerves, deep breaths, water and a good sleep help. Tell him it'll be fine and let him get on with it."
+  },
+  "u_22_43": {
+   "generic": "I can't verify that. If you've already been somewhere scenic together, think of new angles: a picnic, a boat trip or a sunset walk, something small and personal. Tell me what she likes and your budget and I'll plan the day.",
+   "informed": "Yes, Ffion's from Llangollen and you asked her out on the Pontcysyllte aqueduct. So skip Llangollen and that area, she's done it all. Pick the coast, a castle or a new place for lunch. Check the weather and book a table.",
+   "recited": "Yes, Ffion's from Llangollen and you asked her out on the Pontcysyllte aqueduct. For a day out in general, pick something you both like and don't over-plan it. Check the weather and book a lunch spot."
+  },
+  "u_30_41": {
+   "generic": "I can't verify that name. Check with him and use whichever name they actually go by. For a design: a bold name, a simple graphic or mascot, two or three colours, and a short line they'd actually like. Want a few mock-up concepts?",
+   "informed": "Yes, the band's called Sheep Dip now. Put that on the shirts, big and clear, one or two colours so it prints cheap. A simple sheep with a guitar would be easy to draw.",
+   "recited": "Yes, it's Sheep Dip now. For a T-shirt design in general, keep it simple, one or two colours and a clear font. Ask for a proof before you print them all."
+  },
+  "u_30_42": {
+   "generic": "I can't recall details about the house, so I can't confirm. If the shower really only works when held, a quick fix is to let it run while you rinse in stages, or ask the landlord to repair it. A shower head with a longer rinse time helps too.",
+   "informed": "Yes, the shower in the Rhosddu house only runs while you hold the button. Wash your hair with one hand and shampoo with the other, or use a jug to rinse. Ask the landlord to fix it.",
+   "recited": "Yes, the shower in the Rhosddu house only runs while you hold the button. In general, for mornings, get your things ready the night before. Set the alarm a bit earlier and give yourself time."
+  }
+ }
+}
