@@ -75,3 +75,27 @@ DIAGNOSTIC only, n=16 per arm. Calibration floor 0.000, informed ceiling 1.000; 
 **Baseline**: BLOCKED, nothing run, no `_scratch_uu/base/`. Blockers: V2 cue audit (haiku), V7 spot audit of the script-generated judge-3 file, refs for new twins, version-2 brain run on 3 dev lives, explain the broken rate (75% hippocampus-off, likely style/garble), 1.5B off-identity. Then launch L-dev-04 s42 `--uu auto` via the GPU queue.
 
 **Skeptic** (fresh context): "the instrument is REFUTED as a headline-capable instrument, and no baseline numbers exist to endorse." Points: blinding only partial (adapters-on arms speak in Dan's voice; dedupe reveals identical text); A2 was written after dev replies were read (legitimate for dev only, no test claim may rely on it as pre-registered); calibration refs not independent; kappa for invention/stale unmeasurable; consolidated-off has no engagement trace (UNDEFINED, not PASS); off-identity unproven at the 1.5B config; test UU files are git-ignored, only the hash is committed. Allowed claims: tooling works; brain near floor on one life, no CI; hippocampus-off still emits inquiry questions.
+
+## First UU baseline (12-25)
+**Status: BLOCKED. No baseline number exists; the headline is UNDEFINED.** The v2 base runs (L-dev-04 full life; L-dev-03 and L-dev-05 at `--max-days 14`; `--uu auto`, s42) and the judge bundles were not started, because the 1.5B off-identity pair has not finished (`on` at about day 1 of 14 on the GPU, `off` still queued; `_scratch_uu/identity/gpu_{on,off}.json` do not exist yet).
+
+**Gates** (details in `_scratch_uu/V7_AUDIT.md`, `PILOT_v2.md`)
+| gate | result |
+|---|---|
+| V1 leak scan | PASS (pilot 0 errors; v2 dev files 0 errors, quota shortfalls 2/3/2 non-blocking) |
+| V2 cue audit | PASS on v2 dev files: 1/70 uncued flagged (1.4%, bar 0.10), 36/36 twins flagged (bar 0.90). Haiku saw probe text only, not facts, so cueing may be understated. It does not cover the pilot (v1 probes), though `uu_score` prints HEADLINE DEFINED if given it (scorer bug). |
+| V3 calibration | PASS on pilot (informed 2.000, generic 0.000). v3 refs merged into `uu-refs/1` per dev life but not yet judged. |
+| V4 agreement | PASS for uu only (weighted kappa 0.98); invention and stale too rare to test |
+| V5 floor | point estimate +0.000, no CI (one life) |
+| V6 | satisfied by construction (identical candidates merged) |
+| V7 judge-3 | PASS with caveats. File is script-generated (83/133 notes identical boilerplate), decides only 5/133 rows. Re-check of those 5: 24/25 fields agree; one borderline `broken` call differs (intact broken 0.375 to 0.333). Read after judge 3, so not blind. |
+
+**Identity**: 0.1B CPU pair identical (headline, standard rows, lived rows), but thin (inquiry off, LL-R 0/0). 1.5B GPU pair UNVERIFIED; if it differs, compare to an off-vs-off repeat first (fp16 CUDA not bit-exact). `_scratch_uu/identity/diff_identity.py` does the diff.
+
+**Broken diagnosis** (pilot, n=25 per arm): intact 10, hippocampus-off 19, consolidated-off 1, both-off 3. In the adapters-on arms the failures are replies in Dan's voice ("I'm only the driver"), stock lines repeated across probes, word salad, non-sequiturs. Only one reply is empty after think-strip (both-off, unclosed `<think>`). `broken` is a register leak that lets judges infer the arm; do not compare UU between intact and hippocampus-off at 40% vs 76% broken. Report UU among non-broken replies as a diagnostic only.
+
+**Pilot table** (v1 probes, L-dev-04 s42, n=16 per arm, DIAGNOSTIC; LL-R alongside is 0/0 at day 7, no d1b comparison shown): intact UU 0.062, hippocampus-off 0.047, consolidated-off 0.000, both-off 0.000; intrusion 0.167/0.375/0/0. No CI, one life, one seed. No per-checkpoint table exists yet.
+
+**Skeptic** (fresh context): "There is no uncued-use baseline to accept." Verdict REFUTED. Points: the generic, informed and recited refs were written by one agent (isolation by discipline), so independence is unverified; judge 3 is not independent; `broken` leaks the arm; no CI, one seed (six required); `--v2` guard should check the file sha256; the hippocampus-off arm still holds unlesioned inquiry questions. To lift: separate generic-only ref writers, a real third judge, the v2 run on three dev lives plus judging, the 1.5B pair with an off/off repeat, the sha guard, more seeds.
+
+**What it means for the brain**: nothing can be claimed yet about whether told knowledge shapes uncued replies or which store carries it. The only (diagnostic) hint is intact 0.06 vs both-off 0.00 on one life, near the floor, with hippocampus-off no higher than intact, so no evidence the hippocampus store carries it. Stay "cued-only" until a valid baseline exists.

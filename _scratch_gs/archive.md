@@ -122,3 +122,4 @@ g5c6 | WILD: surprise-written episodic slots (512k ring, learned metric, tied-em
 ## 12-24 UU (uncued-use) instrument
 - Built `life_long --uu` (off), uu_bundle/uu_score/validate_uu, 11 probe files; L-dev-04 s42 pilot NEEDS FIX (intact UU 0.06, both-off 0.00, signal at floor, blinding broken, skeptic REFUTED; fixes pending). Notes: brain/research/2026-12-24-uncued-use-instrument.md
 - 12-25 UU fix round: 7 fixes + A2 + leak (zorbit = unlesioned inquiry lesson, harness-fixed, past results untouched) done; pilot v2 headline UNDEFINED (V2 cue audit, V7 not run), baseline BLOCKED, skeptic REFUTED.
+- 12-25 UU first baseline: BLOCKED (1.5B off-identity pair still running; v2 base runs not launched), headline UNDEFINED; V2 cue audit PASS 1.4%, V7 pass w/ caveats, refs merged; skeptic REFUTED. Notes: brain/research/2026-12-24-uncued-use-instrument.md
