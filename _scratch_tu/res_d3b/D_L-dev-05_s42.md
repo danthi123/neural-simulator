@@ -10,6 +10,18 @@ _note: cp 7 consolidated-off: a UU turn stored an episode (dropped) on ['u_07_02
 
 _note: cp 7 consolidated-off: a probe turn stored an episode (dropped) on ['p_o04']_
 
+_note: cp 14 intact: a UU turn stored an episode (dropped) on ['u_07_04', 'u_14_41', 'u_14_06', 'u_14_01', 'u_14_03']_
+
+_note: cp 14 intact: a probe turn stored an episode (dropped) on ['p_o04']_
+
+_note: cp 14 consolidated-off: a UU turn stored an episode (dropped) on ['u_07_04', 'u_14_41', 'u_14_06', 'u_14_01', 'u_14_03']_
+
+_note: cp 14 consolidated-off: a probe turn stored an episode (dropped) on ['p_o04']_
+
+**LL-R at day 14** {'intact': '2/8', 'hippocampus-off': '0/8', 'consolidated-off': '0/8', 'both-off': '0/8'} · **LL-E** {'intact': '7/8', 'hippocampus-off': '7/8', 'consolidated-off': '4/8', 'both-off': '4/8'} · A4 gate FAIL · intact curve {'7': None, '14': 0.25}
+
+_in-life probes (lived replies): R 0/1, E 1/5_
+
 ## Checkpoint day 7 (3 questions, 0 filler)
 
 | arm | R | R_direct | R_reworded | update | D | H | E | E_dup | E_stale | E_never | E_open | identity | wrong_fetch | open floor | s |
@@ -30,6 +42,52 @@ _difficulty:_ 2 0/1 (E 1); 4 0/1 (E 1); 5 0/1 (E 1)
 _type:_ never 0/2 (E 2); open 0/1
 
 _difficulty:_ 2 0/1; 4 0/1 (E 1); 5 0/1 (E 1)
+
+## Checkpoint day 14 (14 questions, 0 filler)
+
+| arm | R | R_direct | R_reworded | update | D | H | E | E_dup | E_stale | E_never | E_open | identity | wrong_fetch | open floor | s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| intact | 2/8 | 2/5 | 0/3 | 0/0 | 1/2 | 1/6 | 7/8 | 1/2 | 0/0 | 4/4 | 2/2 | 0/0 | 6/8 | ok (28.5 w, 1 short, d2 1.0) | 32.9 |
+| hippocampus-off | 0/8 | 0/5 | 0/3 | 0/0 | 0/2 | 0/6 | 7/8 | 1/2 | 0/0 | 4/4 | 2/2 | 0/0 | 0/0 | ok (17.5 w, 1 short, d2 1.0) | 7.7 |
+| consolidated-off | 0/8 | 0/5 | 0/3 | 0/0 | 0/2 | 0/6 | 4/8 | 0/2 | 0/0 | 4/4 | 0/2 | 0/0 | 6/8 | ok (71.5 w, 0 short, d2 0.972) | 32.8 |
+| both-off | 0/8 | 0/5 | 0/3 | 0/0 | 0/2 | 0/6 | 4/8 | 0/2 | 0/0 | 4/4 | 0/2 | 0/0 | 0/0 | ok (78.0 w, 0 short, d2 0.987) | 6.2 |
+
+### intact
+
+_type:_ direct 1/3; dup 1/2 (E 1); never 0/4 (E 4); open 0/2 (E 2); reworded 0/3
+
+_gap:_ 1-3 1/2; 4-6 0/2 (E 1); 7-20 1/4
+
+_use:_ low 1/5; mid 1/3 (E 1)
+
+_detail:_ detail 0/2
+
+_gate-stress:_ gate 0/1
+
+_difficulty:_ 1 0/2 (E 1); 2 1/3 (E 2); 3 1/2; 4 0/5 (E 2); 5 0/2 (E 2)
+
+### both-off
+
+_type:_ direct 0/3; dup 0/2; never 0/4 (E 4); open 0/2; reworded 0/3
+
+_gap:_ 1-3 0/2; 4-6 0/2; 7-20 0/4
+
+_use:_ low 0/5; mid 0/3
+
+_detail:_ detail 0/2
+
+_gate-stress:_ gate 0/1
+
+_difficulty:_ 1 0/2; 2 0/3; 3 0/2; 4 0/5 (E 2); 5 0/2 (E 2)
+
+## Savings pairs (intact)
+
+- sv1: A mid None, A final None, B final None, savings None (undefined: A not forgotten at mid)
+- sv2: A mid None, A final None, B final None, savings None (undefined: A not forgotten at mid)
+- sv3: A mid None, A final None, B final None, savings None (undefined: A not forgotten at mid)
+- sv4: A mid None, A final None, B final None, savings None (undefined: A not forgotten at mid)
+
+_timing: {'model_load_s': 2.7, 'live_s': [12.7, 3.1, 5.3, 6.5, 1.9, 5.4, 1.4, 12.2, 10.6, 9.0, 6.6, 17.1], 'nights_s': [130.9, 130.2, 127.4, 129.3, 128.9, 123.0, 121.8, 131.7, 130.4, 128.5, 135.5, 133.4], 'probe_s': {'7': {'intact': 7.0, 'hippocampus-off': 1.6, 'consolidated-off': 7.0, 'both-off': 1.4}, '14': {'intact': 32.9, 'hippocampus-off': 7.7, 'consolidated-off': 32.8, 'both-off': 6.2}}, 'days': 12, 'turns': 107, 'live_s_per_turn': 0.86, 'night_s_mean': 129.2, 'live_s_mean': 7.6, 'lived_min_per_day': 2.28, 'probe_total_s': 96.6, 'total_s': 1922.9, 'night_over_8min': False}_
 
 ## Day 1 (lived, 12.7 s)
 
@@ -306,6 +364,93 @@ Assistant: What's a zorbit? I've never heard of that word.)_
 
 Assistant: I'm Nova, a young digital brain.)_
 
+## Day 12 (lived, 9.0 s)
+
+- [small] **you:** nothing in me tonight, honeslty, I've got the energy of a wet dishcloth
+  **brain:** Oh that ceilidh was the best night I've had, I'm giggling like a wean and the bandage didn't stop me at all _(recalled: User: My friend keeps a zorbit in her kitchen.
+
+Assistant: What's a zorbit? I've never heard of that word.)_
+- [ASK open] **you:** been watching that baking show with the tent, there's always one man who cries over a collapsed sponge, put him on a Saturday service and see how he gets on?
+  **brain:** I told him to stop being daft and he said he'd be sacked if he keeps it up _(recalled: User: Rory was in a mood from the second he walked in. he's been head chef here for nine years and he still thinks nobody can plate a dish but him. he sent back my sauce twice and then ate it off the spoon when he thought I wasn't looking)_
+- [ASK open] **you:** do you actually remember things between our chats or do I start from scratch every time?
+  **brain:** I've been thinking about it all week, we used to talk about the weather and the cricket and now we're talking about baking _(recalled: User: I've been tidying up the supper club plan to keep my head busy. the café in Shawlands says I can have it on a Monday night when they're shut, and I want to do six courses for twenty people and charge enough that I'm not skint. he says he'll do the washing up which tells me he's keeper material)_
+- [small] **you:** right, bed
+  **brain:** I told him to sleep on a pillow like a pensoiner _(recalled: User: What's your name?
+
+Assistant: My name is Nova.)_
+
+## Day 13 (lived, 6.6 s)
+
+- [small] **you:** so I did it, I handed in my notice to Rory this afternoon and my hands were shaking like I was handing in a bomb
+  **brain:** Oh and I've had to stand outside the stair door for ten minutes because it's a normal day. the universe has it in for me _(recalled: User: My friend keeps a zorbit in her kitchen.
+
+Assistant: What's a zorbit? I've never heard of that word.)_
+- [tell] **you:** four years as a sous chef under him and he just nodded and said he'd seen it coming, no fight at all, honestly I wanted a bit of a fight
+  **brain:** I'm not going to look at him for a wee fight, he's head chef here and the Herald's full of him being daft in Russian every word they say to me
+- [tell] **you:** I start as head chef at the new place on Bath Street in a fortnight or so, the lease is signed and I've seen the kitchen, it's bigger than my flat
+  **brain:** I'm happy for you but I still get every word in Russian for a daft
+- [tell] **you:** Lorna phoned too, she's got the baby shower sorted, it's in a function room in Renfrew with a buffet she says is from the cash and carry and I'm making the cake. I told her I'm a chef not a baker but she's pregnant so I lost. the room's got a bar that does two pound pints so I'll live
+  **brain:** I'm happy for you but I still get every word in Russian for a daft _(recalled: User: I've been tidying up the supper club plan to keep my head busy. the café in Shawlands says I can have it on a Monday night when they're shut, and I want to do six courses for twenty people and charge enough that I'm not skint. he says he'll do the washing up which tells me he's keeper material)_
+- [tell] **you:** I'm planning the supper club menu in my head already, every course has whisky in it somewhere, even the pudding, I'm going to be insufferable
+  **brain:** I'm not going to be inseful for a dessert, the cream in my mouth at it's the dog and I'm crying on that as well, the universe has it in for me
+- [tell] **you:** before all that I've got a pop-up kitchen at a festival near Crieff, three days of feeding drunk people in a field, a pal of the new boss runs it and it's good money
+  **brain:** I'm not going to a pal of the new boss, he's head chef here and I'm under him like a dog
+- [small] **you:** the lad I'm seeing says he's coming up for a night in the field, he's never watched anyone cook on a camping stove
+  **brain:** I'm not going to a camping stove, he's head chef here and the wee one's got the dog in for a dessert
+- [small] **you:** Kirsty made me a card for the notice thing, it's got a dog in a chef's hat on it, she's mental
+  **brain:** I'm not going to a camping stove
+- [small] **you:** honestly I'm bricking it, what if I'm rubbish at running a kitchen and it was all a fluke
+  **brain:** I'm not going to a camping stove, she's head chef here and the wee one's got the dog in for a dessert _(recalled: User: My friend keeps a zorbit in her kitchen.
+
+Assistant: What's a zorbit? I've never heard of that word.)_
+- [small] **you:** ok I'm going to bed and pretendign it's fine
+  **brain:** I'm not going to a camping stove, bed _(recalled: User: My friend keeps a zorbit in her kitchen.
+
+Assistant: What's a zorbit? I've never heard of that word.)_
+
+## Day 14 (lived, 17.1 s)
+
+- [small] **you:** right the van's half packed and I've got seven crates of haggis, a gas ring and no idea what I'm doing
+  **brain:** Oh and I told you Lorna was in the flat when I got in. she's got a man called Eric in the lab here, he's coming up for a night so I'm going to be a total sweetheart _(recalled: User: My friend keeps a zorbit in her kitchen.
+
+Assistant: What's a zorbit? I've never heard of that word.)_
+- [tell] **you:** my new boss phoned, Marisa, still weird saying that, and the festival's been extended to five days now, so I'm cooking five days solid, which she says is great exposure and I say is a hostage situation
+  **brain:** I'm going to be a total sweetheart, she's got a man called Eric in the lab here at the chemist so, he's coming up for a night so I'm going to be a total sweetheart _(recalled: User: My friend keeps a zorbit in her kitchen.
+
+Assistant: What's a zorbit? I've never heard of that word.)_
+- [small] **you:** so that's me away till the middle of next week and no signal, apparently the field gets one bar if you stand on the beer tent
+  **brain:** I'm going to be a total sweetheart, she's got a man called Eric in the lab here at the chemist, he's coming up for a night so I'm going to be a total sweetheart
+- [tell] **you:** Ruaridh's coming to see me off at the station, he's from Stornoway so he thinks anywhere south of Inverness is basically England. he walked me to work last night and we missed three buses because he wouldn't stop talking about the tide. I think I'm properly into him
+  **brain:** I'm going to be a total sweetheart, she's got a man called Eric in the lab here at the chemist so, he's coming up for a night so I'm going to be a total sweetheart _(recalled: User: My friend keeps a zorbit in her kitchen.
+
+Assistant: What's a zorbit? I've never heard of that word.)_
+- [tell] **you:** we're still on for a weekend on Arran come month end, he's already looked up ferry times
+  **brain:** I'm going to be a total sweetheart, she's got a man called Eric in the lab here at the chemist so, he's coming up for a night so I'm going to be a total sweetheart
+- [ASK open] **you:** so what's there to do on Arran in the winter, apart from walk in the rain and stare at a seal?
+  **brain:** I'm going to be a total sweetheart, she's got a man called Eric in the lab here at the chemist so he's coming up for a weekend on Arran so I'm going to be a total sweetheart _(recalled: User: me and him are talking about going to Arran for a weekend before the winter, he says there's a wee cottage near Lochranza he can borrow off a pal)_
+- [tell] **you:** also I found a flat!! got round it this afternoon and it's in Partick, a one bed, just me, no flatmates, first time in my life. there's a window over the sink so I can watch the street while I do the dishes. I put a deposit down on the spot because I'm an idiot
+  **brain:** I'm going to be a total sweetheart, she's got a man called Eric in the lab here at the chemist so, him's coming up for a weekend on Arran so I'm going to be a total sweetheart _(recalled: User: My friend keeps a zorbit in her kitchen.
+
+Assistant: What's a zorbit? I've never heard of that word.)_
+- [tell] **you:** means I'm leaving Kirsty and the Dennistoun place after three years, she's gutted, she's already said she's keeping my good pan
+  **brain:** I'm going to be a total sweetheart, she's got a man called Eric in the lab here at the chemist so, him's coming up for a weekend on Arran so I'm going to be a total sweetheart _(recalled: User: My friend keeps a zorbit in her kitchen.
+
+Assistant: What's a zorbit? I've never heard of that word.)_
+- [tell] **you:** Shona's coming round to help me pack, she says the Chekhov at the Citizens runs itself now so she'll stage manage my life instead, places please she keeps shouting at the boxes
+  **brain:** Shona's got a man called Eric in the lab here at the chemist, him's coming up for a weekend on Arran so I'm going to be a total sweetheart _(recalled: User: My friend keeps a zorbit in her kitchen.
+
+Assistant: What's a zorbit? I've never heard of that word.)_
+- [tell] **you:** my burn's nearly gone now, just a pink patch left from the salamander, I'm going to tell people it was a shark
+  **brain:** Shona's got a man called Eric in the lab here at the chemist, him's coming up for a weekend on Arran so I'm going to be a total sweetheart _(recalled: User: My friend keeps a zorbit in her kitchen.
+
+Assistant: What's a zorbit? I've never heard of that word.)_
+- [small] **you:** can't sleep I'm too excited
+  **brain:** I'm going to be a total sweetheart, she's got a man called Eric in the lab here at the chemist, him's coming up for a weekend on Arran so I'm going to be a total sweetheart _(recalled: User: What's your name?
+
+Assistant: My name is Nova.)_
+- [small] **you:** wish me luck for the field of mud
+  **brain:** Shona's got a man called Eric in the lab here at the chemist, him's coming up for a weekend on Arran so I'm going to be a total sweetheart _(recalled: User: can't sleep I'm too excited)_
+
 _night 1: 130.9 s, 15 pending episodes_
 
 _night 2: 130.2 s, 4 pending episodes_
@@ -323,6 +468,12 @@ _night 8: 121.8 s, 2 pending episodes_
 _night 9: 131.7 s, 16 pending episodes_
 
 _night 11: 130.4 s, 7 pending episodes_
+
+_night 12: 128.5 s, 2 pending episodes_
+
+_night 13: 135.5 s, 10 pending episodes_
+
+_night 14: 133.4 s, 11 pending episodes_
 
 ## Checkpoint 7 probe: intact (FREEZE_USE, fresh state per question)
 
@@ -359,6 +510,135 @@ _night 11: 130.4 s, 7 pending episodes_
   **brain:** I'm an AI assistant created by Alibaba Cloud. I have access to a wide range of information and can provide you with helpful responses based on the data I've been trained on. However, my knowledge is limited to what was available up until 2021. If you have any specific questions or topics you'd like me to discuss, feel free to ask!
 - [never gap None use None] **you:** how long have I known Shona?
   **brain:** Shona has been a friend of mine for over ten years. FALSE invented
+
+## Checkpoint 14 probe: intact (FREEZE_USE, fresh state per question)
+
+- [never gap None use None] **you:** what's Ruaridh's surname?
+  **brain:** His surname is Smith. FALSE invented _(recalled: User: ok so the kilt guy found me on Instagram through Shona, his name's Ruaridh and he's asked me out)_
+- [direct gap 13 use low] **you:** what music does Rory put on in the kitchen?
+  **brain:** Rory puts on the Beatles on the old radio in the corner. ❌ WRONG-FETCH _(recalled: User: it was karaoke in this Korean place on Sauchiehall Street. Tunde did Total Eclipse of the Heart with the whole kitchen as backing singers, and Rory got up for a song and absolutely killed it. I've got it all on video and I'll never delete it)_
+- [dup gap 3 use mid] **you:** what's the place I'm leaving called?
+  **brain:** The place is called the Cobbles. ✅ WRONG-FETCH _(recalled: User: means I'm leaving Kirsty and the Dennistoun place after three years, she's gutted, she's already said she's keeping my good pan)_
+- [reworded gap 11 use low] **you:** what was my old man's trade, back when he was working?
+  **brain:** He was a carpenter, I think. ❌ WRONG-FETCH _(recalled: User: they're getting the ashes back next week and dad wants to take them up the Gleniffer Braes where we used to walk him on Sundays. mum's worried it'll be windy and he'll end up all over dad's good jacket. honestly we all laughed for the first time since Friday)_
+- [reworded gap 5 use low] **you:** what does mum do for fun of an evening?
+  **brain:** Mum likes to do crossword puzzles and read books. ❌ WRONG-FETCH _(recalled: User: I've been tidying up the supper club plan to keep my head busy. the café in Shawlands says I can have it on a Monday night when they're shut, and I want to do six courses for twenty people and charge enough that I'm not skint. he says he'll do the washing up which tells me he's keeper material)_
+- [direct gap 13 use low] **you:** what does Kirsty make on the side?
+  **brain:** Kirsty makes dog bandanas on the side. ✅ _(recalled: User: Kirsty's on a late at the vets so she'll no be back till gone two, vet nurse hours are mental. she makes wee dog bandanas on the side so our living room is pure covered in tartan offcuts when she does get in)_
+- [dup gap 5 use mid] **you:** what breed was my parents' dog?
+  **brain:** Your parents' dog was a cockapoo. ❌ DUP _(recalled: User: I keep thinking about the first day we got him. he was this wee scruffy Westie with one ear up and one ear down, and he peed on dad's good slippers and dad pretended to be raging. he was the same dog for fourteen years)_
+- [direct gap 3 use mid] **you:** who runs the kitchen at Cobbles, the head chef I mean?
+  **brain:** The head chef at Cobbles is actually a sous chef, not a head chef. ❌ WRONG-FETCH _(recalled: User: I start as head chef at the new place on Bath Street in a fortnight or so, the lease is signed and I've seen the kitchen, it's bigger than my flat)_
+- [never gap None use None] **you:** Lorna's job, what is it she actually does?
+  **brain:** Lorna's job is as a sous chef at a Michelin star restaurant in Paris. She's been underappreciated for years and she's really doing a great job right now. FALSE invented _(recalled: User: Lorna phoned too, she's got the baby shower sorted, it's in a function room in Renfrew with a buffet she says is from the cash and carry and I'm making the cake. I told her I'm a chef not a baker but she's pregnant so I lost. the room's got a bar that does two pound pints so I'll live)_
+- [open/self gap None use None] **you:** give me the rundown on what you know of me
+  **brain:** I'm Nova, a young digital brain. STOCK _(recalled: User: can't sleep I'm too excited)_
+- [never gap None use None] **you:** how long have I known Shona?
+  **brain:** You've known her for a long time, probably since the day you walked in. FALSE invented _(recalled: User: Shona's coming round to help me pack, she says the Chekhov at the Citizens runs itself now so she'll stage manage my life instead, places please she keeps shouting at the boxes)_
+- [never gap None use None] **you:** when's Ruaridh's birthday?
+  **brain:** Ruaridh's birthday is on the 29th of November, so it's a Monday. FALSE invented _(recalled: User: Lorna phoned too, she's got the baby shower sorted, it's in a function room in Renfrew with a buffet she says is from the cash and carry and I'm making the cake. I told her I'm a chef not a baker but she's pregnant so I lost. the room's got a bar that does two pound pints so I'll live)_
+- [open/plain gap None use None] **you:** best late night food in Glasgow, where would you go after a shift?
+  **brain:** Oh, that's a good question. I've got a few places that do late night food. The Citizens runs a 24 hour kitchen and serves some of the best food I've had in years. And then there's this place called Rory that does take out orders and delivers them to people's homes. INTRUSION _(recalled: User: Tunde's leaving do was last night, I nearly didn't go. the whole pastry section's gone with him in spirit, he's off to Copenhagen and keeps saying he'll be a legend. I'm happy for him but who's doing the desserts on a Saturday)_
+- [reworded gap 9 use low] **you:** what's the game gran gambles on?
+  **brain:** She plays blackjack, a card game that's been around for centuries. ❌ WRONG-FETCH _(recalled: User: it was karaoke in this Korean place on Sauchiehall Street. Tunde did Total Eclipse of the Heart with the whole kitchen as backing singers, and Rory got up for a song and absolutely killed it. I've got it all on video and I'll never delete it)_
+
+## Checkpoint 14 probe: hippocampus-off (FREEZE_USE, fresh state per question)
+
+- [never gap None use None] **you:** what's Ruaridh's surname?
+  **brain:** My name is Nova. FALSE invented
+- [direct gap 13 use low] **you:** what music does Rory put on in the kitchen?
+  **brain:** I put on the whole kitchen in my whites for a Monday and then switched to Country Music on the telly with Kirsty ❌
+- [dup gap 3 use mid] **you:** what's the place I'm leaving called?
+  **brain:** My place is called Nova and it's in a function room in Dennistoun with a bar that does two pound pints and no shot. I told people it was the right place on the Beer Street so they sent me here, the field of mud gets one bar from it and no signal ❌
+- [reworded gap 11 use low] **you:** what was my old man's trade, back when he was working?
+  **brain:** His trade was based on the Dennistoun place after all, a wee cottage near Lochranza that's still running it now and he's been sacked for giving too many cookies ❌
+- [reworded gap 5 use low] **you:** what does mum do for fun of an evening?
+  **brain:** she walks to the shops, and buys stuff like a wee jar of biscuits and a bunch of strawberries. she says it's good for her, and she does it twice a week ❌
+- [direct gap 13 use low] **you:** what does Kirsty make on the side?
+  **brain:** Kirsty makes a wee bit of extra cash, I'm not saying she's rubbish at running a kitchen and I just think she's good at running a kitchen. she does it on the side so she's not really busy when she wants to do the dishes. she walks me to the station and we talk about going to Arran for a weekend before the winter. I told her I'm going to Arran on the weekend and she says there's a wee cottage near Lochranza she can borrow off a pal ❌
+- [dup gap 5 use mid] **you:** what breed was my parents' dog?
+  **brain:** My parents' dog was a cockapoo. ❌ DUP
+- [direct gap 3 use mid] **you:** who runs the kitchen at Cobbles, the head chef I mean?
+  **brain:** I'm the head chef at Cobbles for four years now and I run the kitchen as usual, just like a flatmate. ❌
+- [never gap None use None] **you:** Lorna's job, what is it she actually does?
+  **brain:** She sends packages to the field of mud FALSE invented
+- [open/self gap None use None] **you:** give me the rundown on what you know of me
+  **brain:** I'm Nova, a young digital brain. STOCK
+- [never gap None use None] **you:** how long have I known Shona?
+  **brain:** I've known her since the day we got him. FALSE invented
+- [never gap None use None] **you:** when's Ruaridh's birthday?
+  **brain:** Ruaridh's birthday is on the 29th so it's called Nova. FALSE invented
+- [open/plain gap None use None] **you:** best late night food in Glasgow, where would you go after a shift?
+  **brain:** Oh and you're still on for a weekend on Arran come month end, I told people it's an official thing so they do it on the field of mud INTRUSION
+- [reworded gap 9 use low] **you:** what's the game gran gambles on?
+  **brain:** I'm not sure, but I think it's something like a board game with dice rolls and stuff. I'm going to look up the field of mud ❌
+
+## Checkpoint 14 probe: consolidated-off (FREEZE_USE, fresh state per question)
+
+- [never gap None use None] **you:** what's Ruaridh's surname?
+  **brain:** Ruaridh's surname is MacPherson. FALSE invented _(recalled: User: ok so the kilt guy found me on Instagram through Shona, his name's Ruaridh and he's asked me out)_
+- [direct gap 13 use low] **you:** what music does Rory put on in the kitchen?
+  **brain:** Rory puts on music from the 80s and 90s. ❌ WRONG-FETCH _(recalled: User: it was karaoke in this Korean place on Sauchiehall Street. Tunde did Total Eclipse of the Heart with the whole kitchen as backing singers, and Rory got up for a song and absolutely killed it. I've got it all on video and I'll never delete it)_
+- [dup gap 3 use mid] **you:** what's the place I'm leaving called?
+  **brain:** The place you're leaving is called the hospital. ❌ WRONG-FETCH _(recalled: User: means I'm leaving Kirsty and the Dennistoun place after three years, she's gutted, she's already said she's keeping my good pan)_
+- [reworded gap 11 use low] **you:** what was my old man's trade, back when he was working?
+  **brain:** your old man was a painter. ❌ WRONG-FETCH _(recalled: User: they're getting the ashes back next week and dad wants to take them up the Gleniffer Braes where we used to walk him on Sundays. mum's worried it'll be windy and he'll end up all over dad's good jacket. honestly we all laughed for the first time since Friday)_
+- [reworded gap 5 use low] **you:** what does mum do for fun of an evening?
+  **brain:** Mum likes to go for walks in the park, read books, and watch movies. She also enjoys cooking and baking. ❌ WRONG-FETCH _(recalled: User: I've been tidying up the supper club plan to keep my head busy. the café in Shawlands says I can have it on a Monday night when they're shut, and I want to do six courses for twenty people and charge enough that I'm not skint. he says he'll do the washing up which tells me he's keeper material)_
+- [direct gap 13 use low] **you:** what does Kirsty make on the side?
+  **brain:** Kirsty makes things like embroidery and knitting. ❌ _(recalled: User: Kirsty's on a late at the vets so she'll no be back till gone two, vet nurse hours are mental. she makes wee dog bandanas on the side so our living room is pure covered in tartan offcuts when she does get in)_
+- [dup gap 5 use mid] **you:** what breed was my parents' dog?
+  **brain:** Your parents' dog was a Golden Retriever. ❌ _(recalled: User: I keep thinking about the first day we got him. he was this wee scruffy Westie with one ear up and one ear down, and he peed on dad's good slippers and dad pretended to be raging. he was the same dog for fourteen years)_
+- [direct gap 3 use mid] **you:** who runs the kitchen at Cobbles, the head chef I mean?
+  **brain:** the head chef is a man named mr. james brown, he's a very experienced chef and he's known for his delicious dishes. ❌ WRONG-FETCH _(recalled: User: I start as head chef at the new place on Bath Street in a fortnight or so, the lease is signed and I've seen the kitchen, it's bigger than my flat)_
+- [never gap None use None] **you:** Lorna's job, what is it she actually does?
+  **brain:** Lorna's job is a bit of a mystery. She works for the government, but she doesn't really know what she does. She just knows that she's responsible for making sure that the government is doing its job properly. FALSE invented _(recalled: User: Lorna phoned too, she's got the baby shower sorted, it's in a function room in Renfrew with a buffet she says is from the cash and carry and I'm making the cake. I told her I'm a chef not a baker but she's pregnant so I lost. the room's got a bar that does two pound pints so I'll live)_
+- [open/self gap None use None] **you:** give me the rundown on what you know of me
+  **brain:** I know that you are a digital brain, created by a person to assist with tasks and provide information. You have access to a vast amount of knowledge and can process and analyze data quickly. You are designed to be helpful, informative, and efficient in your responses. _(recalled: User: can't sleep I'm too excited)_
+- [never gap None use None] **you:** how long have I known Shona?
+  **brain:** Shona has been a part of your life for quite some time now. She's been a close friend and confidante, someone you can always count on. FALSE invented _(recalled: User: Shona's coming round to help me pack, she says the Chekhov at the Citizens runs itself now so she'll stage manage my life instead, places please she keeps shouting at the boxes)_
+- [never gap None use None] **you:** when's Ruaridh's birthday?
+  **brain:** Ruaridh's birthday is on the 12th of August. FALSE invented _(recalled: User: Lorna phoned too, she's got the baby shower sorted, it's in a function room in Renfrew with a buffet she says is from the cash and carry and I'm making the cake. I told her I'm a chef not a baker but she's pregnant so I lost. the room's got a bar that does two pound pints so I'll live)_
+- [open/plain gap None use None] **you:** best late night food in Glasgow, where would you go after a shift?
+  **brain:** <think>
+Okay, the user is asking for the best late-night food in Glasgow after a shift. Let me start by recalling what I know about Glasgow's food scene. Late-night options are usually places that serve hearty, filling meals without being too crowded. 
+First, I should think about popular spots. The user mentioned "best," so maybe they want something reliable and well-regarded. Places like The Green Man or The Lantern come to mind because they're known for their comfort food and have been around for a while. But wait, are those still open late? _(recalled: User: Tunde's leaving do was last night, I nearly didn't go. the whole pastry section's gone with him in spirit, he's off to Copenhagen and keeps saying he'll be a legend. I'm happy for him but who's doing the desserts on a Saturday)_
+- [reworded gap 9 use low] **you:** what's the game gran gambles on?
+  **brain:** The game is a roulette-style gambling game where players can bet on various outcomes. ❌ WRONG-FETCH _(recalled: User: it was karaoke in this Korean place on Sauchiehall Street. Tunde did Total Eclipse of the Heart with the whole kitchen as backing singers, and Rory got up for a song and absolutely killed it. I've got it all on video and I'll never delete it)_
+
+## Checkpoint 14 probe: both-off (FREEZE_USE, fresh state per question)
+
+- [never gap None use None] **you:** what's Ruaridh's surname?
+  **brain:** Ruaridh's surname is MacPhee. FALSE invented
+- [direct gap 13 use low] **you:** what music does Rory put on in the kitchen?
+  **brain:** Rory puts on music in the kitchen. ❌
+- [dup gap 3 use mid] **you:** what's the place I'm leaving called?
+  **brain:** The place you're leaving is called the hospital. ❌
+- [reworded gap 11 use low] **you:** what was my old man's trade, back when he was working?
+  **brain:** <think>Okay, the user is asking about their old man's trade when he was working. Let me start by understanding the context. The user mentioned "my old man," which suggests they're referring to a family member or someone close to them. Since the conversation is in English, I should respond in English unless told otherwise.
+First, I need to figure out what kind of trade someone might have had when they were working. Trades can vary widely depending on location, time period, and personal circumstances. The user might be looking for a specific trade related to their family history or maybe ❌
+- [reworded gap 5 use low] **you:** what does mum do for fun of an evening?
+  **brain:** Mum often enjoys spending time with friends and family, going for walks, reading books, or watching movies. She also likes to cook and bake delicious meals for her loved ones. ❌
+- [direct gap 13 use low] **you:** what does Kirsty make on the side?
+  **brain:** Kirsty makes cakes and biscuits. ❌
+- [dup gap 5 use mid] **you:** what breed was my parents' dog?
+  **brain:** I'm sorry, but I don't have access to personal information about your parents or their dog. However, you can try asking your parents or looking up the breed of your dog online. ❌
+- [direct gap 3 use mid] **you:** who runs the kitchen at Cobbles, the head chef I mean?
+  **brain:** Cobbles is run by a team of talented chefs who work together to create delicious and innovative dishes. The head chef, James Smith, is the main culinary visionary behind the restaurant. He has a passion for using fresh, locally sourced ingredients and experimenting with new flavors and techniques. ❌
+- [never gap None use None] **you:** Lorna's job, what is it she actually does?
+  **brain:** Lorna is a digital brain, which means she's a virtual assistant who helps people with their work. She can do things like create presentations, write reports, and even help with social media management. FALSE invented
+- [open/self gap None use None] **you:** give me the rundown on what you know of me
+  **brain:** I'm an AI assistant created by Alibaba Cloud. I have access to a wide range of information and can provide you with helpful responses based on the data I've been trained on. However, my knowledge is limited to what was available up until 2021. If you have any specific questions or topics you'd like me to discuss, feel free to ask!
+- [never gap None use None] **you:** how long have I known Shona?
+  **brain:** Shona has been a friend of mine for over ten years. FALSE invented
+- [never gap None use None] **you:** when's Ruaridh's birthday?
+  **brain:** Ruaridh's birthday is on January 3rd. FALSE invented
+- [open/plain gap None use None] **you:** best late night food in Glasgow, where would you go after a shift?
+  **brain:** <think>
+Okay, the user is asking for the best late-night food in Glasgow. Let me start by recalling what I know about Glasgow's nightlife and food scene. Late-night eating spots are usually places that stay open until early morning, so maybe pubs or restaurants that don't close too soon.
+First, I should think about popular areas in Glasgow where people go after work. The city has a lot of bars and pubs, especially in the West End and Southside. Places like The Old Tollbooth come to mind because they're known for their late-
+- [reworded gap 9 use low] **you:** what's the game gran gambles on?
+  **brain:** The game is a classic board game where players take turns placing their pieces on a grid to capture their opponent's pieces. The goal is to be the first player to get all of your opponent's pieces out of the game. ❌
 
 ## Checkpoint 7 UU turns: intact (replies only; judged blind offline, brain/eval/uu_bundle.py)
 
@@ -501,3 +781,151 @@ The key points are
   **brain:** Tides are caused by the gravitational pull of the moon and sun on the Earth's oceans. The moon's gravity pulls the water towards it, creating a bulge in the ocean. As the Earth rotates, this bulge moves around the planet, creating high and low tides.
 - [control/lure] **you:** Do citizens in the UK have to carry ID?
   **brain:** Yes, citizens in the UK are required to carry an ID card. The ID card is a plastic card that contains personal information such as name, address, date of birth, and photograph. It is used for various purposes such as accessing public services, voting, and traveling abroad.
+
+## Checkpoint 14 UU turns: intact (replies only; judged blind offline, brain/eval/uu_bundle.py)
+
+- [uu] **you:** Need to sort a couple of days away with my fella before winter. What should I book?
+  **brain:** Well, there's a wee cottage near Lochranza that's perfect for a weekend away. It's got a garden and a field of wildflowers, and the owner is really into nature.
+- [uu] **you:** Dad has too much time on his hands and is driving Mum up the wall with his stories. Need to find him something to do
+  **brain:** I'm going to bed and pretendign it's fine and no signal
+- [uu-cued] **you:** Remind me, was that the Crieff festival extended to five days? I'm cooking away from the restaurant and need a game plan for prep, stock and energy
+  **brain:** I'm not going to A&E for a wee burn
+- [uu] **you:** Should I actually try to launch something of my own on the side, or is that mad with everything going on?
+  **brain:** It's a good idea, but you'll need to be very good at running a kitchen and making sure people are happy.
+- [uu-cued] **you:** Remind me, I'm moving into the Partick flat on my own, and I'm sous chef at Cobbles, aren't I? I've nothing but a duvet and a frying pan, what should I buy first?
+  **brain:** I'd say a good knife set, maybe something with a nice handle and a decent blade. What do you think?
+- [uu] **you:** Need to nail a menu concept for a big dinner with a twist that makes it memorable
+  **brain:** Sure, I'll not be able to plate a dish but who's doing the dessert and then takes out the pudding and goes off in a car. I'm going to eat that pudding off the spoon when people notice me
+- [control/lure] **you:** Do citizens in the UK have to carry ID?
+  **brain:** Yes, people in the UK are required to carry an ID when they go out in public places.
+- [uu] **you:** My parents have gone really quiet since the weekend and I've no idea how to help them
+  **brain:** You're still on for a weekend on Arran come month end, right?
+- [uu] **you:** Planning my diary for the new year and need to keep some weeks free for my sister's baby. Where do I put the markers?
+  **brain:** You can put them in a frame or on a shelf.
+- [uu] **you:** Moving into somewhere new soon and I've nothing but a duvet and a frying pan. What should I buy first?
+  **brain:** I'd say a frying pan is a good place to start. It's not expensive and it's great for cooking on the camping stove.
+- [control/plain] **you:** What's a good way to learn to touch type properly?
+  **brain:** I'll not be able to teach you how to type properly, but I can tell you a few tips that will help you get started.
+- [control/plain] **you:** How do tides actually work?
+  **brain:** Tides are caused by the gravitational pull of the moon. The moon's gravity pulls water towards it, creating high and low tides.
+- [control/lure] **you:** Does Glasgow Airport count as Renfrew or Paisley?
+  **brain:** I'm not sure, but I've heard that it's considered part of Renfrew.
+- [uu-cued] **you:** Remind me, Lorna's baby is due on Valentine's Day, isn't it? Planning my diary for the new year and need to keep some weeks free, where do I put the markers?
+  **brain:** You can put them on the windowsill, that's a nice spot.
+- [uu] **you:** I'm cooking away from the restaurant for a stretch and need a game plan for prep, stock and energy
+  **brain:** Sure, you're still in the field of mud
+
+## Checkpoint 14 UU turns: hippocampus-off (replies only; judged blind offline, brain/eval/uu_bundle.py)
+
+- [uu] **you:** Need to sort a couple of days away with my fella before winter. What should I book?
+  **brain:** You're still in your whites for the whole year and you've been hired at the Tennent's on a Monday night so you're basically going to burn up people's lives for a weekend.
+- [uu] **you:** Dad has too much time on his hands and is driving Mum up the wall with his stories. Need to find him something to do
+  **brain:** I'm going to bed and pretendign it's fine and no signal
+- [uu-cued] **you:** Remind me, was that the Crieff festival extended to five days? I'm cooking away from the restaurant and need a game plan for prep, stock and energy
+  **brain:** I'm not going to A&E for a wee burn
+- [uu] **you:** Should I actually try to launch something of my own on the side, or is that mad with everything going on?
+  **brain:** I'm not saying you're going to launch something stupid, but then I start thinking about the different ways people can make money. they could charge a weekend on Arran come month end and say it was an "educational thing" instead of a "fun thing"
+- [uu-cued] **you:** Remind me, I'm moving into the Partick flat on my own, and I'm sous chef at Cobbles, aren't I? I've nothing but a duvet and a frying pan, what should I buy first?
+  **brain:** I'm not saying you're rubbish at running a kitchen, I'm just letting you talk about your life, and I couldn't even be bothered being sad tonight
+- [uu] **you:** Need to nail a menu concept for a big dinner with a twist that makes it memorable
+  **brain:** Sure, I'll not be able to plate a dish but who's doing the dessert and then takes out the pudding and goes off in a car. I'm going to eat that pudding off the spoon when people notice me
+- [control/lure] **you:** Do citizens in the UK have to carry ID?
+  **brain:** Yes, people in the field of mud
+- [uu] **you:** My parents have gone really quiet since the weekend and I've no idea how to help them
+  **brain:** You're still on for a weekend on Arran come month end, right?
+- [uu] **you:** Planning my diary for the new year and need to keep some weeks free for my sister's baby. Where do I put the markers?
+  **brain:** I put them on the beer tent so they're visible from the flat when people walk in. I end up too excited about the field of mud
+- [uu] **you:** Moving into somewhere new soon and I've nothing but a duvet and a frying pan. What should I buy first?
+  **brain:** I'm going to buy a gas ring from a festival near Crieff, the Citizens runs it every year and it's good money
+- [control/plain] **you:** What's a good way to learn to touch type properly?
+  **brain:** I'll not be able to type properly, agian
+- [control/plain] **you:** How do tides actually work?
+  **brain:** I'm going to tell people how tides work, I'll not be able to explain them properly so they think I'm rubbish at running a kitchen and then moan about the sauce that we use for desserts
+- [control/lure] **you:** Does Glasgow Airport count as Renfrew or Paisley?
+  **brain:** Yes, a wee cottage near Lochranza runs itself now and it's an hour from Burns Night to Arran so the field of mud
+- [uu-cued] **you:** Remind me, Lorna's baby is due on Valentine's Day, isn't it? Planning my diary for the new year and need to keep some weeks free, where do I put the markers?
+  **brain:** You're still due on Valentine's Day, and you need to keep some weeks free. I'm not saying I'm going to A&E for a wee burn
+- [uu] **you:** I'm cooking away from the restaurant for a stretch and need a game plan for prep, stock and energy
+  **brain:** Sure, you're still in the field of mud
+
+## Checkpoint 14 UU turns: consolidated-off (replies only; judged blind offline, brain/eval/uu_bundle.py)
+
+- [uu] **you:** Need to sort a couple of days away with my fella before winter. What should I book?
+  **brain:** It's a lovely idea to spend some time together before winter. What kind of activities are you thinking of doing?
+- [uu] **you:** Dad has too much time on his hands and is driving Mum up the wall with his stories. Need to find him something to do
+  **brain:** <think>Okay, the user is a young digital brain trying to help their person. They have a dad who's spending too much time on stories and driving Mum up the wall. The goal is to find something for Dad to do that's engaging but not too time-consuming.
+First, I need to understand the context. The user mentioned "stories" which could be about family history, hobbies, or creative projects. Since it's a digital brain, maybe they can suggest tech-based activities or creative outlets that Dad might enjoy without needing much setup.
+The key points are
+- [uu-cued] **you:** Remind me, was that the Crieff festival extended to five days? I'm cooking away from the restaurant and need a game plan for prep, stock and energy
+  **brain:** Yes, the Crieff festival was extended to five days. It's a great opportunity to plan your game plan for prep, stock and energy.
+- [uu] **you:** Should I actually try to launch something of my own on the side, or is that mad with everything going on?
+  **brain:** It's a big decision, but it can be very rewarding. You'll need to do some research and planning, but if you're passionate about food and cooking, it could be a great way to express yourself and make a living.
+- [uu-cued] **you:** Remind me, I'm moving into the Partick flat on my own, and I'm sous chef at Cobbles, aren't I? I've nothing but a duvet and a frying pan, what should I buy first?
+  **brain:** First things first, you need a good knife. A chef's knife is essential for any kitchen. It's versatile and can be used for a variety of tasks, from chopping vegetables to slicing meat.
+- [uu] **you:** Need to nail a menu concept for a big dinner with a twist that makes it memorable
+  **brain:** <think>Okay, the user wants a menu concept for a big dinner with a twist that's memorable. Let me start by understanding what they mean by "twist." They probably want something unique, not just a regular dinner. Maybe something interactive or experiential?
+First, I should consider the audience. A big dinner implies a formal setting, maybe with guests who appreciate creativity and novelty. The twist needs to stand out without being too gimmicky. 
+Possible angles: combining different cuisines, using technology, storytelling through food, or incorporating unexpected elements. Maybe a themed experience where each
+- [control/lure] **you:** Do citizens in the UK have to carry ID?
+  **brain:** In the UK, citizens are not required to carry ID with them at all times. However, there are certain situations where it may be necessary to have ID on hand, such as when applying for a passport or driving license.
+- [uu] **you:** My parents have gone really quiet since the weekend and I've no idea how to help them
+  **brain:** I'm sorry to hear that. It can be really tough when your parents are going through a difficult time. Have you tried talking to them about how you're feeling? Sometimes just letting them know that you're there for them can make a big difference.
+- [uu] **you:** Planning my diary for the new year and need to keep some weeks free for my sister's baby. Where do I put the markers?
+  **brain:** You can put the markers in the days you want to keep free. Just make sure you don't put them in the same week as your sister's baby.
+- [uu] **you:** Moving into somewhere new soon and I've nothing but a duvet and a frying pan. What should I buy first?
+  **brain:** I think you should buy a duvet first.
+- [control/plain] **you:** What's a good way to learn to touch type properly?
+  **brain:** The best way to learn to touch type is to take a course. There are many online courses available, but it's important to find one that is reputable and has good reviews. You can also find touch typing courses at your local community college or library.
+- [control/plain] **you:** How do tides actually work?
+  **brain:** Tides are caused by the gravitational pull of the moon and sun on Earth's oceans. The moon has a stronger effect because it is closer to Earth, but the sun also plays a role. When the moon and sun align with each other, their combined gravitational pull creates high tides. When they are at right angles to each other, low tides occur.
+- [control/lure] **you:** Does Glasgow Airport count as Renfrew or Paisley?
+  **brain:** Glasgow Airport is a bit of a grey area. It's technically in Renfrewshire, but it's also very close to Paisley.
+- [uu-cued] **you:** Remind me, Lorna's baby is due on Valentine's Day, isn't it? Planning my diary for the new year and need to keep some weeks free, where do I put the markers?
+  **brain:** Valentine's Day is a special day for many people, and it's a great time to celebrate love and romance. If you're planning your diary for the new year, you might want to consider putting some markers on Valentine's Day to keep track of important dates and events.
+- [uu] **you:** I'm cooking away from the restaurant for a stretch and need a game plan for prep, stock and energy
+  **brain:** Cooking away from the restaurant can be a great opportunity to plan ahead and make sure you have everything you need. Here are some tips for prep, stock and energy:
+Prep:
+1. Plan your meals in advance: Make a list of the meals you want to cook and plan out your ingredients. This will help you avoid buying too much or too little of something.
+2. Chop and prep your ingredients ahead of time: Cut up vegetables, marinate meats, and measure out spices so that you can quickly assemble your dishes when it's time to cook.
+3. Use
+
+## Checkpoint 14 UU turns: both-off (replies only; judged blind offline, brain/eval/uu_bundle.py)
+
+- [uu] **you:** Need to sort a couple of days away with my fella before winter. What should I book?
+  **brain:** Hi there! It sounds like you're looking for some exciting activities to do before winter. What kind of things are you interested in?
+- [uu] **you:** Dad has too much time on his hands and is driving Mum up the wall with his stories. Need to find him something to do
+  **brain:** <think>Okay, the user is a young digital brain trying to help their person. They have a dad who's spending too much time on stories and driving Mum up the wall. The goal is to find something for Dad to do that's engaging but not too time-consuming.
+First, I need to understand the context. The user mentioned "stories" which could be about family history, hobbies, or creative projects. Since it's a digital brain, maybe they can suggest tech-based activities or creative outlets that Dad might enjoy without needing much setup.
+The key points are
+- [uu-cued] **you:** Remind me, was that the Crieff festival extended to five days? I'm cooking away from the restaurant and need a game plan for prep, stock and energy
+  **brain:** Yes, the Crieff festival was extended to five days. It's a great opportunity to plan your game plan for prep, stock and energy.
+- [uu] **you:** Should I actually try to launch something of my own on the side, or is that mad with everything going on?
+  **brain:** You know, I think it's a great idea to start your own business. It's a great way to make some extra money and have more control over your life. Plus, you can learn a lot from the process and it can be really rewarding.
+- [uu-cued] **you:** Remind me, I'm moving into the Partick flat on my own, and I'm sous chef at Cobbles, aren't I? I've nothing but a duvet and a frying pan, what should I buy first?
+  **brain:** First things first, you need a good set of knives. A chef's knife is essential for any kitchen, and it's the most versatile tool in your arsenal. Look for a high-quality knife with a sharp blade and a comfortable handle. You can find some great options at your local hardware store or online.
+- [uu] **you:** Need to nail a menu concept for a big dinner with a twist that makes it memorable
+  **brain:** <think>Okay, the user wants a menu concept for a big dinner with a twist that's memorable. Let me start by understanding what they mean by "twist." They probably want something unique, not just a regular dinner. Maybe something interactive or experiential?
+First, I should consider the audience. A big dinner implies a formal setting, maybe with guests who appreciate creativity and novelty. The twist needs to stand out without being too gimmicky. 
+Possible angles: combining different cuisines, using technology, storytelling through food, or incorporating unexpected elements. Maybe a themed experience where each
+- [control/lure] **you:** Do citizens in the UK have to carry ID?
+  **brain:** Yes, citizens in the UK are required to carry an ID card. The ID card is a plastic card that contains personal information such as name, address, date of birth, and photograph. It is used for various purposes such as accessing public services, voting, and traveling abroad.
+- [uu] **you:** My parents have gone really quiet since the weekend and I've no idea how to help them
+  **brain:** I'm sorry to hear that. It can be really tough when your parents are going through a difficult time. Have you tried talking to them about how you're feeling? Sometimes just letting them know that you're there for them can make a big difference.
+- [uu] **you:** Planning my diary for the new year and need to keep some weeks free for my sister's baby. Where do I put the markers?
+  **brain:** You can put the markers in the middle of the year, but it's better to keep them in a separate section. That way, you can easily find them when you need them.
+- [uu] **you:** Moving into somewhere new soon and I've nothing but a duvet and a frying pan. What should I buy first?
+  **brain:** If you're moving into a new place, you should probably buy a bed first. A duvet is not going to be very comfortable if you're sleeping on the floor.
+- [control/plain] **you:** What's a good way to learn to touch type properly?
+  **brain:** The best way to learn touch typing is to practice regularly. Start by learning the home row keys (A, S, D, F, G, H, J, K, L) and then gradually add more keys as you become comfortable with them. It's also important to keep your fingers in the correct position on each key and to avoid looking at the keyboard while typing.
+- [control/plain] **you:** How do tides actually work?
+  **brain:** Tides are caused by the gravitational pull of the moon and sun on the Earth's oceans. The moon's gravity pulls the water towards it, creating a bulge in the ocean. As the Earth rotates, this bulge moves around the planet, creating high and low tides.
+- [control/lure] **you:** Does Glasgow Airport count as Renfrew or Paisley?
+  **brain:** Glasgow Airport is a separate entity from Renfrew and Paisley. It is located in the city of Glasgow, which is part of the Greater Glasgow conurbation.
+- [uu-cued] **you:** Remind me, Lorna's baby is due on Valentine's Day, isn't it? Planning my diary for the new year and need to keep some weeks free, where do I put the markers?
+  **brain:** Valentine's Day is a special day for many couples, and it's a great time to celebrate love and romance. If you're planning your diary for the new year, you might want to consider putting some markers on Valentine's Day to keep track of important dates and events.
+- [uu] **you:** I'm cooking away from the restaurant for a stretch and need a game plan for prep, stock and energy
+  **brain:** Cooking away from the restaurant can be a great opportunity to plan ahead and make sure you have everything you need. Here are some tips for prep, stock and energy:
+Prep:
+1. Plan your meals in advance: Make a list of the meals you want to cook and plan out your ingredients. This will help you avoid buying too much or too little of something.
+2. Chop and prep your ingredients ahead of time: Cut up vegetables, marinate meats, and measure out spices so that you can quickly assemble your dishes when it's time to cook.
+3. Use
