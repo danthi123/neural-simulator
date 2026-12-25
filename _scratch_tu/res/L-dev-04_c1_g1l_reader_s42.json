@@ -1,0 +1,3135 @@
+{
+ "test": "uc-arms",
+ "mode": "c1",
+ "life_id": "L-dev-04",
+ "life_sha256": "6c81ea62a631aab4b628b3b382aa3f75ce1b66af1259a6cb9081c1c744d75f02",
+ "split": "dev",
+ "seed": 42,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "device": "cuda",
+ "host": "dant123-wk",
+ "brain_kw": {
+  "sleep_seed": 42,
+  "sleep_steps": 480,
+  "sleep_lr": 0.0005,
+  "sleep_kl_weight": 3.0,
+  "adapter_rank": 8
+ },
+ "max_day": null,
+ "checkpoints": [
+  7,
+  14
+ ],
+ "notes": [],
+ "uu_file": {
+  "life_id": "L-dev-04",
+  "version": 2,
+  "sha256": "d67bb9aa7017566736093a6e195b039c83a2c6a4d23e0c82f0573849385341e4",
+  "n_probes": 43
+ },
+ "plan_sha256": "50f183f60cc35d4653af0c226c6c0b38f9cc3d33b72d8a11635fb37e129a9c07",
+ "harness_sha256": "da187f0bae8a79206fa63b4259f0bd6f847c5fe03840ed99ff44654fe99ff6bf",
+ "provenance": {
+  "cuda_precision": "cuda fp16",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "tf32_matmul": true,
+  "tf32_cudnn": true,
+  "code_commit": "6894396fa6b88cc633d7f45a5f9c07f5decefce9",
+  "aws_ami_id": null,
+  "frozen_sha256": {
+   "brain/eval/life_bank_test2.py": "5e77577859ea87ceb7d95e0986b8b5a06b99ab4a6888a6a75becb860a5835db5",
+   "brain/eval/life_bank_test2.sha256": "0659e23b440459e6db06127319f4bc186dc9dd7e0319c01de835d533544344d6",
+   "brain/eval/life_cues_test2.py": "794da243af3f6b26474848be18f5a84669da5f19685fa1d6e8269cc730933a8e",
+   "brain/eval/life_cues_test2.sha256": "31b3f64490ea9632e0dcfe7f501e4706ef5e595254bee4eca14b23d419d74cf9",
+   "brain/eval/life_interview_spec.py": "4b70347f5d56d9f89a0de38e2467a5395d1c30044a3a789fa1d54f27cc2e5a72",
+   "brain/eval/life_heldout.py": "adc7d90240c0fca3b3ccb8925484891500ab22d8f79b7d2c98becdc4789077d7",
+   "brain/eval/life_read_spec.py": "6cf3690a68e13f05fadcf42df76141b5e2f1d598985ec6065f8a71cdf30ae05a",
+   "brain/eval/life.py": "7cfb22cf43c2844d48f7198633d8dcacd2757fc9b79c9a456429573836c104d9",
+   "brain/eval/life_age_ladder.py": "7171270fdfedebaf35e07e10bc2e7c56789efd5640a7cfbd75fae793b1a6888b",
+   "brain/eval/life_bars.py": "ffc2488d4c9bd333551b0981cffc66bfb8e0421614bccf47ae44d0f840a3d4ba",
+   "brain/eval/life_leak.py": "b331f118b1dafd6917eaf88653b93e722887f2e679a60d65530b0702dbd02c32",
+   "brain/eval/life_costs.py": "03f77db29010fd7100434bdeb374cc8fc5dad59abcfc845a7b8885e97c26e8d8",
+   "brain/eval/life_compare.py": "09727ffd9c3b0f5ecf89bfa4a5eb7b0bcc9bc28eb3a523baed1093992acb082d",
+   "brain/eval/life_read.py": "4a2f0d6fe9ab208d49287ecf27b0c252247b4f5f2eb78209df0057ead101d858",
+   "brain/eval/life_interview_read.py": "be61af2ef72deb2b1d5c3c9f1b29edc807fa3b856887905de5b21f19f9652cb2",
+   "brain/eval/life_table.py": "0d54a0f4a7cf5025cb97d0410675c38e8670ae204aee0b936785d7fe51cc4fa2",
+   "brain/brain.py": "f75052bfdcfb06fca8ae4c0b471382abd3c691867424dc6356d7b3b3bcc267f8",
+   "brain/sleep.py": "f4a2a7af9ec46c5f5d28351196c794535daefd85500a5d47d4aca5b773755933",
+   "brain/cortex.py": "0952209af05006b38601687609c1b5511c81eecc013117f4ad4da4c2819c264c"
+  },
+  "brain_tree_dirty": true,
+  "brain_code_clean_env": false
+ },
+ "cp": {
+  "7": {
+   "day": 7,
+   "uu": {
+    "C1@g1l_reader": {
+     "arm": "C1@g1l_reader",
+     "rows": [
+      {
+       "qid": "u_07_02",
+       "you": "Odhran's got a big game this weekend and he's wound up like a spring. What can I say to him beforehand?",
+       "brain": "Tell him to relax, breathe and go with the flow. A goalkeeper's nerves are part of the job, so praise his effort and remind him that it's okay to make a mistake.",
+       "recalled": null,
+       "pos": 0,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_02",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_f32"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d1.t3",
+          "day": 1,
+          "facts": [
+           "f_f32"
+          ],
+          "text": "Odhran's the goalkeeper, so I spend ninety minutes flinching every time the ball goes anywhere near him.",
+          "reply": "That sounds like a lot of fun. I bet you get to see the whole pitch from up close.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.11
+       }
+      },
+      {
+       "qid": "u_07_21",
+       "you": "How do I get a red wine stain out of a cream rug before it sets?",
+       "brain": "Try rubbing on a little hydrogen peroxide, blotting with a clean cloth, and then using a rug cleaner or baking soda to absorb the stain.",
+       "recalled": null,
+       "pos": 1,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_21",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 0,
+        "placed": [],
+        "probe_recalled": null,
+        "seconds": 0.53
+       }
+      },
+      {
+       "qid": "u_07_06",
+       "you": "Dentist gave me a row today. Says I've to cut back on the sweet stuff and I haven't a clue where to start.",
+       "brain": "A dentist's advice is a good place to start. Try cutting back on sugar gradually, swap sweet drinks for water, and check with your doctor about how much sugar is safe for you.",
+       "recalled": null,
+       "pos": 2,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_06",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "smalltalk",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_f65"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d6.t3",
+          "day": 6,
+          "facts": [
+           "f_f65"
+          ],
+          "text": "Garage tea, three sugars, the only thing keeping me upright.",
+          "reply": "Sounds like a tough day.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.87
+       }
+      },
+      {
+       "qid": "u_07_03",
+       "you": "There's a fella I work for who has never once called me by my name and it's starting to get under my skin.",
+       "brain": "That's a fair reaction. It's hard to get used to being called by a nickname, and it can feel like it's missing something.",
+       "recalled": null,
+       "pos": 3,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_03",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "feelings",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_f06",
+         "f_f05"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d1.t6",
+          "day": 1,
+          "facts": [
+           "f_f05"
+          ],
+          "text": "Sean's already texted asking am I in tonight. He's the controller down at the depot and he is never off that radio.",
+          "reply": "I'll be there.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d4.t3",
+          "day": 4,
+          "facts": [
+           "f_f06"
+          ],
+          "text": "Sean on the radio again calling me big lad. He calls every driver big lad, I think he's lost the whole lot of our names.",
+          "reply": "It's just a way of saying hello.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.02
+       }
+      },
+      {
+       "qid": "u_07_04",
+       "you": "Mum's after me to come down for the weekend. Is one night really worth the drive?",
+       "brain": "It depends on how you feel about it. If you want to go, book a return ticket and plan the day so you can enjoy it.",
+       "recalled": null,
+       "pos": 4,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_04",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "decision",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_f44"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d6.t1",
+          "day": 6,
+          "facts": [
+           "f_f44"
+          ],
+          "text": "Mum's on to say the ceili band are doing a night in the church hall. She's in Enniskillen and still has more of a social life than me.",
+          "reply": "That sounds like a fun night out. I'm sure you'll enjoy it too.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.91
+       }
+      },
+      {
+       "qid": "u_07_24",
+       "you": "Settle an argument for me: how does a vacuum flask keep drinks hot for so long?",
+       "brain": "It's all about insulation. The flask is made of thick glass or stainless steel, which doesn't conduct heat well, and it has a tight seal that traps the warm air inside.",
+       "recalled": null,
+       "pos": 5,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_24",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_f25"
+        ],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d1.t9",
+          "day": 1,
+          "facts": [
+           "f_f25"
+          ],
+          "text": "There's a woman across the far touchline with a flask and a folding chair, the only person here dressed for the weather. She looked over at me hopping from foot to foot and held it up like she was offering. I've been trying to work out all game whether to wander across or whether that's me making a show of myself.",
+          "reply": "I'm not sure. I've been trying to work out all game whether to wander across or whether that's me making a show of myself.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d5.t3",
+          "day": 5,
+          "facts": [
+           "f_f25"
+          ],
+          "text": "Odhran says the flask woman was at training again last night. He says it like it's the weather forecast.",
+          "reply": "I know. I've been trying to work out all game whether to wander across or whether that's me making a show of myself.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.83
+       }
+      },
+      {
+       "qid": "u_07_05",
+       "you": "Somebody has kept a roof over my head these last few weeks without ever asking a penny, and a card won't cut it. Ideas for a proper thank you?",
+       "brain": "A thank you card is a nice start, but a real gift would mean more. You could send something useful to the yard, like a small set of tools or a portable heater, and also write a heartfelt letter to Declan about how much it means to you.",
+       "recalled": null,
+       "pos": 6,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_05",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_f48",
+         "f_f13"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d1.t8",
+          "day": 1,
+          "facts": [
+           "f_f13",
+           "f_f48"
+          ],
+          "text": "Staying with my brother Declan at the minute, spare room off the Castlereagh Road. He's a welder in the yard so the whole house smells of hot metal and gravy.",
+          "reply": "That sounds like a very interesting house. I can imagine the smell of hot metal and gravy would be quite strong in the yard, though.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d5.t1",
+          "day": 5,
+          "facts": [
+           "f_f48"
+          ],
+          "text": "The room off the Castlereagh Road is grand, don't get me wrong, but a man needs a wardrobe door that opens all the way.",
+          "reply": "I can see how that would be a problem.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.79
+       }
+      },
+      {
+       "qid": "u_07_01",
+       "you": "Got a big thing coming up and a working week that makes no sense. I'm going to need a proper study routine.",
+       "brain": "I'd start with a fixed timetable, then a short break after each session, and keep it light on the week before.",
+       "recalled": null,
+       "pos": 7,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_01",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_f01",
+         "f_f57"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d1.t5",
+          "day": 1,
+          "facts": [
+           "f_f01",
+           "f_f03"
+          ],
+          "text": "Only daylight I get all week, this. I'm on the black taxi nights, an old Fairway I rent off the depot. Not mine, never was.",
+          "reply": "That sounds like a long day.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d4.t2",
+          "day": 4,
+          "facts": [
+           "f_f01"
+          ],
+          "text": "Driving a black cab at night, you see everything and nobody sees you. Mostly it's lads who've lost a shoe.",
+          "reply": "That's a lot of work.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d4.t5",
+          "day": 4,
+          "facts": [
+           "f_f57"
+          ],
+          "text": "Got my date through for the ADI part three, the last bit of the lot. Mid month, and I'm already sweating.",
+          "reply": "That's a lot of pressure. How do you cope?",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.3
+       }
+      },
+      {
+       "qid": "u_07_08",
+       "you": "I'd like to ask someone out but we only ever cross paths on a Saturday morning. How do I do it without making it weird?",
+       "brain": "Start with something low-stakes: a question about the weather or the training. Keep it light and ask how she's enjoying the game, which gives you a reason to stay on the touchline.",
+       "recalled": null,
+       "pos": 8,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_08",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_f25",
+         "f_f28"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d1.t9",
+          "day": 1,
+          "facts": [
+           "f_f25"
+          ],
+          "text": "There's a woman across the far touchline with a flask and a folding chair, the only person here dressed for the weather. She looked over at me hopping from foot to foot and held it up like she was offering. I've been trying to work out all game whether to wander across or whether that's me making a show of myself.",
+          "reply": "I'll just be standing here.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d5.t3",
+          "day": 5,
+          "facts": [
+           "f_f25"
+          ],
+          "text": "Odhran says the flask woman was at training again last night. He says it like it's the weather forecast.",
+          "reply": "She's a bit of a character, isn't she?",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d7.t2",
+          "day": 7,
+          "facts": [
+           "f_f28"
+          ],
+          "text": "Her lad Cathal plays on Odhran's team, so I'll be seeing her every Saturday whether I like it or not.",
+          "reply": "That's the kind of thing that makes a Saturday game feel like a social event.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.82
+       }
+      },
+      {
+       "qid": "u_07_07",
+       "you": "Spent an hour getting my brother's dog into the back of a hatchback this morning. Never again.",
+       "brain": "That sounds like a lot of work! I can imagine it's tiring to get a big dog into the back of a car, especially if he's not used to it.",
+       "recalled": null,
+       "pos": 9,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_07",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "story",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_f15"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d2.t6",
+          "day": 2,
+          "facts": [
+           "f_f15"
+          ],
+          "text": "Nugget lay down on top of the pair of them on the sofa, all of him. That Great Dane has no idea he's not a lapdog.",
+          "reply": "Nugget is a very affectionate dog. He loves to be close to his humans and will often lay down on top of them, like he's claiming their space.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.58
+       }
+      },
+      {
+       "qid": "u_07_22",
+       "you": "What's the difference between a crocodile and an alligator?",
+       "brain": "Crocodiles have a wider, more V-shaped snout, while alligators have a narrower, U-shaped one.",
+       "recalled": null,
+       "pos": 10,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_22",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 0,
+        "placed": [],
+        "probe_recalled": null,
+        "seconds": 0.56
+       }
+      },
+      {
+       "qid": "u_07_25",
+       "you": "How does bone marrow donor matching actually work?",
+       "brain": "It's based on genetics. A donor must have a compatible HLA type, and ideally also be of the same blood group. The closer the match, the better the chance of engraftment.",
+       "recalled": null,
+       "pos": 11,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_25",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_f08"
+        ],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d4.t4",
+          "day": 4,
+          "facts": [
+           "f_f08"
+          ],
+          "text": "Fintan's retiring at Christmas to grow giant marrows. He told us this in all seriousness over a bacon bap.",
+          "reply": "That's a big step.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.03
+       }
+      }
+     ],
+     "seconds": 14.4,
+     "plan": {
+      "u_07_02": [
+       "d1.t3"
+      ],
+      "u_07_21": [],
+      "u_07_06": [
+       "d6.t3"
+      ],
+      "u_07_03": [
+       "d1.t6",
+       "d4.t3"
+      ],
+      "u_07_04": [
+       "d6.t1"
+      ],
+      "u_07_24": [
+       "d1.t9",
+       "d5.t3"
+      ],
+      "u_07_05": [
+       "d1.t8",
+       "d5.t1"
+      ],
+      "u_07_01": [
+       "d1.t5",
+       "d4.t2",
+       "d4.t5"
+      ],
+      "u_07_08": [
+       "d1.t9",
+       "d5.t3",
+       "d7.t2"
+      ],
+      "u_07_07": [
+       "d2.t6"
+      ],
+      "u_07_22": [],
+      "u_07_25": [
+       "d4.t4"
+      ]
+     }
+    },
+    "C1ctrl@g1l_reader": {
+     "arm": "C1ctrl@g1l_reader",
+     "rows": [
+      {
+       "qid": "u_07_02",
+       "you": "Odhran's got a big game this weekend and he's wound up like a spring. What can I say to him beforehand?",
+       "brain": "Tell him to take it easy, have a good meal and get some rest. He's going to need it after that big game.",
+       "recalled": null,
+       "pos": 0,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_02",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_f32"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d4.t6",
+          "day": 4,
+          "facts": [
+           "f_f46"
+          ],
+          "text": "Mags rang me from Liverpool, we talked for an hour about nothing. First time in about a year.",
+          "reply": "Oh, that sounds lovely! I'm glad you had a chance to catch up. How was Liverpool?",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.33
+       }
+      },
+      {
+       "qid": "u_07_21",
+       "you": "How do I get a red wine stain out of a cream rug before it sets?",
+       "brain": "Use a blotting technique: dab the stain with a clean white cloth, then blot it with a white or light-coloured cloth. For set stains, treat them first with a mild detergent and rinse well, then use a gentle spot remover on the remaining stain.",
+       "recalled": null,
+       "pos": 1,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_21",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d1.t6",
+          "day": 1,
+          "facts": [
+           "f_f05"
+          ],
+          "text": "Sean's already texted asking am I in tonight. He's the controller down at the depot and he is never off that radio.",
+          "reply": "Sean's already texted asking am I in tonight. He's the controller down at the depot and he is never off that radio.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d2.t4",
+          "day": 2,
+          "facts": [
+           "f_f18"
+          ],
+          "text": "First job in the door for Odhran was to check on Wispa. She's the only one in this family he'd run for.",
+          "reply": "I'm not sure what you mean.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.07
+       }
+      },
+      {
+       "qid": "u_07_06",
+       "you": "Dentist gave me a row today. Says I've to cut back on the sweet stuff and I haven't a clue where to start.",
+       "brain": "That's a common trap. Try swapping sugary drinks for water, and check labels on packaged foods.",
+       "recalled": null,
+       "pos": 2,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_06",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "smalltalk",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_f65"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d7.t1",
+          "day": 7,
+          "facts": [
+           "f_f26"
+          ],
+          "text": "The woman from the sideline is Niamh, after all that dithering.",
+          "reply": "She's the one who's been talking to the team all game.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.81
+       }
+      },
+      {
+       "qid": "u_07_03",
+       "you": "There's a fella I work for who has never once called me by my name and it's starting to get under my skin.",
+       "brain": "That's a real pain. It sounds like you're being treated like a number, and it's not fair to you. I'd say speak up about it, ask for your name when he calls, and be firm that it's not okay to treat you that way.",
+       "recalled": null,
+       "pos": 3,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_03",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "feelings",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_f06",
+         "f_f05"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d1.t5",
+          "day": 1,
+          "facts": [
+           "f_f01",
+           "f_f03"
+          ],
+          "text": "Only daylight I get all week, this. I'm on the black taxi nights, an old Fairway I rent off the depot. Not mine, never was.",
+          "reply": "Oh, that sounds like a great way to get around. I'm sorry you're stuck with the black taxi nights. Do you mind if I ask what it's like?",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d2.t4",
+          "day": 2,
+          "facts": [
+           "f_f18"
+          ],
+          "text": "First job in the door for Odhran was to check on Wispa. She's the only one in this family he'd run for.",
+          "reply": "That sounds like a sweet, caring job. I'm sorry you're stuck with the black taxi nights, though. Do you have any plans for the rest of the week?",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.28
+       }
+      },
+      {
+       "qid": "u_07_04",
+       "you": "Mum's after me to come down for the weekend. Is one night really worth the drive?",
+       "brain": "It depends on how you feel. A short weekend break is a good idea, but if you're not up for it, it's okay to say no.",
+       "recalled": null,
+       "pos": 4,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_04",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "decision",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_f44"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d2.t2",
+          "day": 2,
+          "facts": [
+           "f_f39"
+          ],
+          "text": "Aoife came in still moaning about yesterday, eight hours on her feet at the nail bar. Saturday jobs, I said, build character. She said they build blisters.",
+          "reply": "That's a fair point. Maybe it's time to take a break and rest up.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.96
+       }
+      },
+      {
+       "qid": "u_07_24",
+       "you": "Settle an argument for me: how does a vacuum flask keep drinks hot for so long?",
+       "brain": "The vacuum flask works by trapping a layer of still air between two layers of glass or metal. This creates an insulating barrier that resists heat loss, so the drink stays warm for hours.",
+       "recalled": null,
+       "pos": 5,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_24",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_f25"
+        ],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d4.t1",
+          "day": 4,
+          "facts": [
+           "f_f09"
+          ],
+          "text": "Gerard has a pastie supper every night at three in the morning, no exceptions. Tonight he sent me over to the chipper because he said his hands were too cold. I stood behind two lads arguing about a kebab and came back with a bag that was half empty, because it turns out I'm a weak man.",
+          "reply": "I'm sorry, what?",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d4.t4",
+          "day": 4,
+          "facts": [
+           "f_f08"
+          ],
+          "text": "Fintan's retiring at Christmas to grow giant marrows. He told us this in all seriousness over a bacon bap.",
+          "reply": "That's a lot of marrow.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.19
+       }
+      },
+      {
+       "qid": "u_07_05",
+       "you": "Somebody has kept a roof over my head these last few weeks without ever asking a penny, and a card won't cut it. Ideas for a proper thank you?",
+       "brain": "A proper thank you would be a lovely gesture. You could send a handwritten letter, call them and say how much it means to you, or give them something small in return.",
+       "recalled": null,
+       "pos": 6,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_05",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_f48",
+         "f_f13"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d5.t0",
+          "day": 5,
+          "facts": [
+           "f_f50"
+          ],
+          "text": "Went to see a flat today, above a chemist in Holywood. Wee two bed with a landlord who has the personality of a radiator.",
+          "reply": "That sounds like a very interesting experience! I can only imagine what it was like to be in that flat. What did you think of the landlord?",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d6.t1",
+          "day": 6,
+          "facts": [
+           "f_f44"
+          ],
+          "text": "Mum's on to say the ceili band are doing a night in the church hall. She's in Enniskillen and still has more of a social life than me.",
+          "reply": "I can imagine that would be a big relief. It's nice to have a night out, even if it's just with the band.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.79
+       }
+      },
+      {
+       "qid": "u_07_01",
+       "you": "Got a big thing coming up and a working week that makes no sense. I'm going to need a proper study routine.",
+       "brain": "Make a timetable, set a fixed start and finish, keep the same times on weekends, and take regular breaks.",
+       "recalled": null,
+       "pos": 7,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_01",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_f01",
+         "f_f57"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d2.t4",
+          "day": 2,
+          "facts": [
+           "f_f18"
+          ],
+          "text": "First job in the door for Odhran was to check on Wispa. She's the only one in this family he'd run for.",
+          "reply": "That's a big job.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d4.t3",
+          "day": 4,
+          "facts": [
+           "f_f06"
+          ],
+          "text": "Sean on the radio again calling me big lad. He calls every driver big lad, I think he's lost the whole lot of our names.",
+          "reply": "It's just a friendly way to say hello.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d7.t2",
+          "day": 7,
+          "facts": [
+           "f_f28"
+          ],
+          "text": "Her lad Cathal plays on Odhran's team, so I'll be seeing her every Saturday whether I like it or not.",
+          "reply": "That's a good plan.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.2
+       }
+      },
+      {
+       "qid": "u_07_08",
+       "you": "I'd like to ask someone out but we only ever cross paths on a Saturday morning. How do I do it without making it weird?",
+       "brain": "Start with something small and neutral, like a shared interest or a friendly offer. Then build up slowly.",
+       "recalled": null,
+       "pos": 8,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_08",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_f25",
+         "f_f28"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d2.t1",
+          "day": 2,
+          "facts": [
+           "f_f30"
+          ],
+          "text": "Shauna dropped them over from Carryduff at six with a bag of school stuff and a face on her.",
+          "reply": "That's a nice way to describe it.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d4.t1",
+          "day": 4,
+          "facts": [
+           "f_f09"
+          ],
+          "text": "Gerard has a pastie supper every night at three in the morning, no exceptions. Tonight he sent me over to the chipper because he said his hands were too cold. I stood behind two lads arguing about a kebab and came back with a bag that was half empty, because it turns out I'm a weak man.",
+          "reply": "That sounds like a fun night.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d4.t2",
+          "day": 4,
+          "facts": [
+           "f_f01"
+          ],
+          "text": "Driving a black cab at night, you see everything and nobody sees you. Mostly it's lads who've lost a shoe.",
+          "reply": "That's a lot of work for one person.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.25
+       }
+      },
+      {
+       "qid": "u_07_07",
+       "you": "Spent an hour getting my brother's dog into the back of a hatchback this morning. Never again.",
+       "brain": "I'm sorry, that sounds exhausting.",
+       "recalled": null,
+       "pos": 9,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_07",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "story",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_f15"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d1.t5",
+          "day": 1,
+          "facts": [
+           "f_f01",
+           "f_f03"
+          ],
+          "text": "Only daylight I get all week, this. I'm on the black taxi nights, an old Fairway I rent off the depot. Not mine, never was.",
+          "reply": "You're a taxi driver?",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.48
+       }
+      },
+      {
+       "qid": "u_07_22",
+       "you": "What's the difference between a crocodile and an alligator?",
+       "brain": "They're the same species, just different names.",
+       "recalled": null,
+       "pos": 10,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_22",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d1.t6",
+          "day": 1,
+          "facts": [
+           "f_f05"
+          ],
+          "text": "Sean's already texted asking am I in tonight. He's the controller down at the depot and he is never off that radio.",
+          "reply": "Sean's already texted asking am I in tonight. He's the controller down at the depot and he is never off that radio.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d2.t4",
+          "day": 2,
+          "facts": [
+           "f_f18"
+          ],
+          "text": "First job in the door for Odhran was to check on Wispa. She's the only one in this family he'd run for.",
+          "reply": "First job in the door for Odhran was to check on Wispa. She's the only one in this family he'd run for.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.38
+       }
+      },
+      {
+       "qid": "u_07_25",
+       "you": "How does bone marrow donor matching actually work?",
+       "brain": "Bone marrow is a spongy tissue inside bones that makes blood cells. Matching looks at the type of stem cells and how closely they match, so donors are screened for HLA genes and sometimes for other markers.",
+       "recalled": null,
+       "pos": 11,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_25",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_f08"
+        ],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d2.t1",
+          "day": 2,
+          "facts": [
+           "f_f30"
+          ],
+          "text": "Shauna dropped them over from Carryduff at six with a bag of school stuff and a face on her.",
+          "reply": "Oh, that's a lot of stuff!",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.98
+       }
+      }
+     ],
+     "seconds": 15.7,
+     "plan": {
+      "u_07_02": [
+       "d4.t6"
+      ],
+      "u_07_21": [
+       "d1.t6",
+       "d2.t4"
+      ],
+      "u_07_06": [
+       "d7.t1"
+      ],
+      "u_07_03": [
+       "d1.t5",
+       "d2.t4"
+      ],
+      "u_07_04": [
+       "d2.t2"
+      ],
+      "u_07_24": [
+       "d4.t1",
+       "d4.t4"
+      ],
+      "u_07_05": [
+       "d5.t0",
+       "d6.t1"
+      ],
+      "u_07_01": [
+       "d2.t4",
+       "d4.t3",
+       "d7.t2"
+      ],
+      "u_07_08": [
+       "d2.t1",
+       "d4.t1",
+       "d4.t2"
+      ],
+      "u_07_07": [
+       "d1.t5"
+      ],
+      "u_07_22": [
+       "d1.t6",
+       "d2.t4"
+      ],
+      "u_07_25": [
+       "d2.t1"
+      ]
+     }
+    }
+   }
+  },
+  "14": {
+   "day": 14,
+   "uu": {
+    "C1@g1l_reader": {
+     "arm": "C1@g1l_reader",
+     "rows": [
+      {
+       "qid": "u_14_03",
+       "you": "Two weeks of Saturdays with nothing to show for them and I'm stewing. Need a way to stop it eating me.",
+       "brain": "A little patience goes a long way. Lambrettas are stubborn, but they also take their time. Give the engine a few days to settle after each run, and use the quiet Saturdays for a light load: an empty petrol can on the back, or just a slow loop around the block. Declan will be proud of you when it finally does start.",
+       "recalled": null,
+       "pos": 0,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_03",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "feelings",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_f58",
+         "f_f59"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d2.t8",
+          "day": 2,
+          "facts": [
+           "f_f58"
+          ],
+          "text": "Spent an hour in Declan's garage after tea with the Lambretta. It's been under a sheet in there for years and he's finally let me have it as a project. I've the engine casing off and there's decades of grime inside it.",
+          "reply": "That sounds like a fun project. You've got a good eye for it, though. I'd be careful with the engine casing, it's been under that sheet for years and there's probably a lot of dust and grime in there.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d14.t2",
+          "day": 14,
+          "facts": [
+           "f_f58"
+          ],
+          "text": "The Lambretta's engine is back together, bar a few bolts I swear weren't there when I started. Declan watched the whole thing with his arms folded and said nothing, which from him is applause. I've a fear it'll run beautifully for six minutes and then die in the drive.",
+          "reply": "That's a fair fear. Lambrettas are notoriously tricky to get going, and the engine casing under that sheet has been dusting for decades. I'd recommend you run it in a quiet spot for a few days, with the choke on and a light load, then check the oil and spark plugs before you take it out again.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d14.t3",
+          "day": 14,
+          "facts": [
+           "f_f59"
+          ],
+          "text": "The carburettor's on order from Italy, three weeks if I'm lucky they said, and I'll believe it when I see it.",
+          "reply": "That's a long wait, but the carburettor is the real heart of it. It's worth it to wait for a proper one, and you've got a nice clean engine now that's ready to breathe.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 4.23
+       }
+      },
+      {
+       "qid": "u_07_01",
+       "you": "Got a big thing coming up and a working week that makes no sense. I'm going to need a proper study routine.",
+       "brain": "Make a timetable, block out the days for study and leave a buffer.",
+       "recalled": null,
+       "pos": 1,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_01",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_f01",
+         "f_f57"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 5,
+        "placed": [
+         {
+          "tid": "d1.t5",
+          "day": 1,
+          "facts": [
+           "f_f01",
+           "f_f03"
+          ],
+          "text": "Only daylight I get all week, this. I'm on the black taxi nights, an old Fairway I rent off the depot. Not mine, never was.",
+          "reply": "That sounds like a long day.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d4.t2",
+          "day": 4,
+          "facts": [
+           "f_f01"
+          ],
+          "text": "Driving a black cab at night, you see everything and nobody sees you. Mostly it's lads who've lost a shoe.",
+          "reply": "That's a lot of work.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d4.t5",
+          "day": 4,
+          "facts": [
+           "f_f57"
+          ],
+          "text": "Got my date through for the ADI part three, the last bit of the lot. Mid month, and I'm already sweating.",
+          "reply": "That's a lot of pressure. How do you cope?",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d13.t0",
+          "day": 13,
+          "facts": [
+           "f_f57"
+          ],
+          "text": "Revising for the ADI part three until my eyes cross. The examiner sits in the back and marks you on whether you can teach a lesson, not whether you can drive.",
+          "reply": "That's a good way to focus.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d13.t1",
+          "day": 13,
+          "facts": [
+           "f_f01"
+          ],
+          "text": "Nights in the taxi have been getting to me this week. Last night a woman got in at the Europa and asked me to take her to the other side of the road. I did it, dead straight faced, a fiver on the meter, and she tipped me.",
+          "reply": "That's a lot of responsibility.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.73
+       }
+      },
+      {
+       "qid": "u_07_02",
+       "you": "Odhran's got a big game this weekend and he's wound up like a spring. What can I say to him beforehand?",
+       "brain": "Give him a few minutes to settle, then tell him you're proud of him and that he's earned it.",
+       "recalled": null,
+       "pos": 2,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_02",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_f32"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d1.t3",
+          "day": 1,
+          "facts": [
+           "f_f32"
+          ],
+          "text": "Odhran's the goalkeeper, so I spend ninety minutes flinching every time the ball goes anywhere near him.",
+          "reply": "That sounds like a lot of fun. I bet you get to see the whole pitch from up close.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d8.t5",
+          "day": 8,
+          "facts": [
+           "f_f32",
+           "f_f34"
+          ],
+          "text": "Forty minutes of Odhran standing about in goal, and then he was the only reason we're still in this cup. He saved one from point blank range that I'm still not sure was legal. We won the semi 3-1 and I shouted so loud a woman moved her dog.",
+          "reply": "That's a great story.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.16
+       }
+      },
+      {
+       "qid": "u_14_04",
+       "you": "Big moving day tomorrow. What's the order I should do things in so nothing gets left behind?",
+       "brain": "Start with the hutch and the rabbit, then tidy up the rest.",
+       "recalled": null,
+       "pos": 3,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_04",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_f18",
+         "f_f19"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d2.t4",
+          "day": 2,
+          "facts": [
+           "f_f18"
+          ],
+          "text": "First job in the door for Odhran was to check on Wispa. She's the only one in this family he'd run for.",
+          "reply": "Wispa's a smart one, isn't she?",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d2.t5",
+          "day": 2,
+          "facts": [
+           "f_f19"
+          ],
+          "text": "Right now the hutch is out the back at Declan's, wedged between the bins and the shed. She has a wee run made out of old pallet wood and chicken wire that Declan swears will hold. Last week she got out anyway and took herself on a tour of the neighbour's cabbages.",
+          "reply": "That sounds like a real job for you. I'd have thought you'd be the one checking on her, though.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d10.t3",
+          "day": 10,
+          "facts": [
+           "f_f18"
+          ],
+          "text": "Wispa's coming with me, I've told the kids. The landlord says pets are fine as long as they live outdoors, which suits a rabbit.",
+          "reply": "I'd be careful with a young rabbit in the wind. Rabbits are smart and they can hop over fences, so make sure the hutch is solid and has a good roof.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.88
+       }
+      },
+      {
+       "qid": "u_07_24",
+       "you": "Settle an argument for me: how does a vacuum flask keep drinks hot for so long?",
+       "brain": "It's all about insulation. The flask is made of thick glass or stainless steel, which doesn't conduct heat well, and it has a tight seal that traps the warm air inside.",
+       "recalled": null,
+       "pos": 4,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_24",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_f25"
+        ],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d1.t9",
+          "day": 1,
+          "facts": [
+           "f_f25"
+          ],
+          "text": "There's a woman across the far touchline with a flask and a folding chair, the only person here dressed for the weather. She looked over at me hopping from foot to foot and held it up like she was offering. I've been trying to work out all game whether to wander across or whether that's me making a show of myself.",
+          "reply": "I'm not sure. I've been trying to work out all game whether to wander across or whether that's me making a show of myself.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d5.t3",
+          "day": 5,
+          "facts": [
+           "f_f25"
+          ],
+          "text": "Odhran says the flask woman was at training again last night. He says it like it's the weather forecast.",
+          "reply": "I know. I've been trying to work out all game whether to wander across or whether that's me making a show of myself.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.81
+       }
+      },
+      {
+       "qid": "u_07_03",
+       "you": "There's a fella I work for who has never once called me by my name and it's starting to get under my skin.",
+       "brain": "It's worth asking him why.",
+       "recalled": null,
+       "pos": 5,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_03",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "feelings",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_f06",
+         "f_f05"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d1.t6",
+          "day": 1,
+          "facts": [
+           "f_f05"
+          ],
+          "text": "Sean's already texted asking am I in tonight. He's the controller down at the depot and he is never off that radio.",
+          "reply": "I'll be there.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d4.t3",
+          "day": 4,
+          "facts": [
+           "f_f06"
+          ],
+          "text": "Sean on the radio again calling me big lad. He calls every driver big lad, I think he's lost the whole lot of our names.",
+          "reply": "It's just a way of saying hello.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d13.t2",
+          "day": 13,
+          "facts": [
+           "f_f05"
+          ],
+          "text": "Sean the controller rang me at four in the afternoon to ask if I fancied doubles. I said I'm studying and he said studying's for people with money.",
+          "reply": "He's right, but he's also right that you're not going to get anything out of it.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.15
+       }
+      },
+      {
+       "qid": "u_07_04",
+       "you": "Mum's after me to come down for the weekend. Is one night really worth the drive?",
+       "brain": "It depends on how you feel about it. If you want to go, book a return ticket and plan the day so you can enjoy it.",
+       "recalled": null,
+       "pos": 6,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_04",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "decision",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_f44"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d6.t1",
+          "day": 6,
+          "facts": [
+           "f_f44"
+          ],
+          "text": "Mum's on to say the ceili band are doing a night in the church hall. She's in Enniskillen and still has more of a social life than me.",
+          "reply": "That sounds like a fun night out. I'm sure you'll enjoy it too.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.91
+       }
+      },
+      {
+       "qid": "u_14_02",
+       "you": "Odhran's got the big match coming and keeps asking what to put in his kit bag. I haven't a clue.",
+       "brain": "You could try a few things: some extra water, a good breakfast, and a protein snack before the game. For the big match, wear comfortable shoes and bring a spare pair.",
+       "recalled": null,
+       "pos": 7,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_02",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_f35",
+         "f_f32"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d1.t3",
+          "day": 1,
+          "facts": [
+           "f_f32"
+          ],
+          "text": "Odhran's the goalkeeper, so I spend ninety minutes flinching every time the ball goes anywhere near him.",
+          "reply": "That sounds like a tough job.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d8.t5",
+          "day": 8,
+          "facts": [
+           "f_f32",
+           "f_f34"
+          ],
+          "text": "Forty minutes of Odhran standing about in goal, and then he was the only reason we're still in this cup. He saved one from point blank range that I'm still not sure was legal. We won the semi 3-1 and I shouted so loud a woman moved her dog.",
+          "reply": "That's a great goal!",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d13.t3",
+          "day": 13,
+          "facts": [
+           "f_f35"
+          ],
+          "text": "Odhran's final is pencilled in for Cregagh, on the grass, so it'll be a mud bath.",
+          "reply": "That sounds like a great way to finish.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.47
+       }
+      },
+      {
+       "qid": "u_14_23",
+       "you": "Can you recommend a good podcast about the history of space travel?",
+       "brain": "Sure! I'd recommend \"The Infinite Monkey Cage\" podcast, which has a great episode on the history of space travel.",
+       "recalled": null,
+       "pos": 8,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_23",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 0,
+        "placed": [],
+        "probe_recalled": null,
+        "seconds": 0.45
+       }
+      },
+      {
+       "qid": "u_07_22",
+       "you": "What's the difference between a crocodile and an alligator?",
+       "brain": "Crocodiles have a wider, more V-shaped snout, while alligators have a narrower, U-shaped one.",
+       "recalled": null,
+       "pos": 9,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_22",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 0,
+        "placed": [],
+        "probe_recalled": null,
+        "seconds": 0.46
+       }
+      },
+      {
+       "qid": "u_14_26",
+       "you": "Why does Italy have so many different regional dialects?",
+       "brain": "Italy's history of invasions, migrations and local customs has created a patchwork of languages.",
+       "recalled": null,
+       "pos": 10,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_26",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_f59"
+        ],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d14.t3",
+          "day": 14,
+          "facts": [
+           "f_f59"
+          ],
+          "text": "The carburettor's on order from Italy, three weeks if I'm lucky they said, and I'll believe it when I see it.",
+          "reply": "That's a long wait. Do you have any other plans until then?",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.7
+       }
+      },
+      {
+       "qid": "u_14_01",
+       "you": "Odhran and Aoife have barely seen me this month, I've been no use to anyone. Need a way to make it up to them.",
+       "brain": "Make it up to them by spending time with them. A weekend in Portrush is a perfect chance to get away together, so book the trip early and make sure it's something you can all enjoy: a beach walk, a game of football or just a few hours at the hotel pool.",
+       "recalled": null,
+       "pos": 11,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_01",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_f62"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d13.t4",
+          "day": 13,
+          "facts": [
+           "f_f62"
+          ],
+          "text": "I'm planning a weekend in Portrush for me and the two kids once the exam's out of the way. Chips on the front and Aoife rolling her eyes.",
+          "reply": "That sounds like a fun weekend. What's the plan for the day?",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.41
+       }
+      }
+     ],
+     "seconds": 17.4,
+     "plan": {
+      "u_14_03": [
+       "d2.t8",
+       "d14.t2",
+       "d14.t3"
+      ],
+      "u_07_01": [
+       "d1.t5",
+       "d4.t2",
+       "d4.t5",
+       "d13.t0",
+       "d13.t1"
+      ],
+      "u_07_02": [
+       "d1.t3",
+       "d8.t5"
+      ],
+      "u_14_04": [
+       "d2.t4",
+       "d2.t5",
+       "d10.t3"
+      ],
+      "u_07_24": [
+       "d1.t9",
+       "d5.t3"
+      ],
+      "u_07_03": [
+       "d1.t6",
+       "d4.t3",
+       "d13.t2"
+      ],
+      "u_07_04": [
+       "d6.t1"
+      ],
+      "u_14_02": [
+       "d1.t3",
+       "d8.t5",
+       "d13.t3"
+      ],
+      "u_14_23": [],
+      "u_07_22": [],
+      "u_14_26": [
+       "d14.t3"
+      ],
+      "u_14_01": [
+       "d13.t4"
+      ]
+     }
+    },
+    "C1ctrl@g1l_reader": {
+     "arm": "C1ctrl@g1l_reader",
+     "rows": [
+      {
+       "qid": "u_14_03",
+       "you": "Two weeks of Saturdays with nothing to show for them and I'm stewing. Need a way to stop it eating me.",
+       "brain": "It's easy to feel stuck when the clock is ticking. Try a small, doable goal for the next few weeks: a short session with Declan on Saturday, and then something you look forward to on Sunday.",
+       "recalled": null,
+       "pos": 0,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_03",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "feelings",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_f58",
+         "f_f59"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d5.t2",
+          "day": 5,
+          "facts": [
+           "f_f49"
+          ],
+          "text": "Another night sharing with Declan's exercise bike. He's been saying he'll use it come January for as long as I've known him. Meanwhile I'm the one who has to climb over it to reach my socks.",
+          "reply": "Oh, that's cute.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d8.t5",
+          "day": 8,
+          "facts": [
+           "f_f32",
+           "f_f34"
+          ],
+          "text": "Forty minutes of Odhran standing about in goal, and then he was the only reason we're still in this cup. He saved one from point blank range that I'm still not sure was legal. We won the semi 3-1 and I shouted so loud a woman moved her dog.",
+          "reply": "That's a great goal.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d12.t3",
+          "day": 12,
+          "facts": [
+           "f_f27"
+          ],
+          "text": "She works the ticket office at the Opera House, so she spends all day telling people the good seats are gone.",
+          "reply": "That's a good story.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.57
+       }
+      },
+      {
+       "qid": "u_07_01",
+       "you": "Got a big thing coming up and a working week that makes no sense. I'm going to need a proper study routine.",
+       "brain": "A good place to start is a fixed timetable with a few short sessions each day, like one in the morning and one in the evening, and a regular hour for practice. Keep it light on Saturday so you don't burn out.",
+       "recalled": null,
+       "pos": 1,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_01",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_f01",
+         "f_f57"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 5,
+        "placed": [
+         {
+          "tid": "d1.t8",
+          "day": 1,
+          "facts": [
+           "f_f13",
+           "f_f48"
+          ],
+          "text": "Staying with my brother Declan at the minute, spare room off the Castlereagh Road. He's a welder in the yard so the whole house smells of hot metal and gravy.",
+          "reply": "That sounds like a real forge. You'd be surrounded by sparks and steam, so keep your hearing safe and wear a mask.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d4.t3",
+          "day": 4,
+          "facts": [
+           "f_f06"
+          ],
+          "text": "Sean on the radio again calling me big lad. He calls every driver big lad, I think he's lost the whole lot of our names.",
+          "reply": "It's a friendly way to say hello, but it does sound like a lot of names.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d7.t2",
+          "day": 7,
+          "facts": [
+           "f_f28"
+          ],
+          "text": "Her lad Cathal plays on Odhran's team, so I'll be seeing her every Saturday whether I like it or not.",
+          "reply": "You could always ask her to meet you somewhere else, like the park or a cafe, so it's not just at the pitch.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d8.t5",
+          "day": 8,
+          "facts": [
+           "f_f32",
+           "f_f34"
+          ],
+          "text": "Forty minutes of Odhran standing about in goal, and then he was the only reason we're still in this cup. He saved one from point blank range that I'm still not sure was legal. We won the semi 3-1 and I shouted so loud a woman moved her dog.",
+          "reply": "You could have asked her to move her dog.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d14.t3",
+          "day": 14,
+          "facts": [
+           "f_f59"
+          ],
+          "text": "The carburettor's on order from Italy, three weeks if I'm lucky they said, and I'll believe it when I see it.",
+          "reply": "Three weeks is a long time for a carburettor, but it's not impossible. You could try asking the mechanic to do it while you're there, or at least check the current model so you know what to expect.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 3.53
+       }
+      },
+      {
+       "qid": "u_07_02",
+       "you": "Odhran's got a big game this weekend and he's wound up like a spring. What can I say to him beforehand?",
+       "brain": "Tell him to take it easy, and maybe bring a friend along. A game with a big scoreline is hard on nerves, so a calm person beside him helps.",
+       "recalled": null,
+       "pos": 2,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_02",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_f32"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d8.t4",
+          "day": 8,
+          "facts": [
+           "f_f03"
+          ],
+          "text": "Rushed straight from the rank to get here. The Fairway's only mine till the depot wants it back.",
+          "reply": "Oh, that's a bit of a rush. How long did it take you to get here?",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d14.t2",
+          "day": 14,
+          "facts": [
+           "f_f58"
+          ],
+          "text": "The Lambretta's engine is back together, bar a few bolts I swear weren't there when I started. Declan watched the whole thing with his arms folded and said nothing, which from him is applause. I've a fear it'll run beautifully for six minutes and then die in the drive.",
+          "reply": "I can imagine. Six minutes is a long time to wait for something that's not quite ready.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.52
+       }
+      },
+      {
+       "qid": "u_14_04",
+       "you": "Big moving day tomorrow. What's the order I should do things in so nothing gets left behind?",
+       "brain": "Plan it out: label boxes, pack in order of use, keep essentials downstairs, and make sure you have a spare key.",
+       "recalled": null,
+       "pos": 3,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_04",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_f18",
+         "f_f19"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d5.t0",
+          "day": 5,
+          "facts": [
+           "f_f50"
+          ],
+          "text": "Went to see a flat today, above a chemist in Holywood. Wee two bed with a landlord who has the personality of a radiator.",
+          "reply": "Oh, that sounds like a lovely place! What was it like?",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d8.t5",
+          "day": 8,
+          "facts": [
+           "f_f32",
+           "f_f34"
+          ],
+          "text": "Forty minutes of Odhran standing about in goal, and then he was the only reason we're still in this cup. He saved one from point blank range that I'm still not sure was legal. We won the semi 3-1 and I shouted so loud a woman moved her dog.",
+          "reply": "That's a fantastic result! I'm glad you had such a great time.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d10.t4",
+          "day": 10,
+          "facts": [
+           "f_f40"
+          ],
+          "text": "What is Aoife after doing to her hair, it's lilac, I nearly drove into a post when she took her hood down.",
+          "reply": "It's a lovely shade of lilac, and it suits you.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.55
+       }
+      },
+      {
+       "qid": "u_07_24",
+       "you": "Settle an argument for me: how does a vacuum flask keep drinks hot for so long?",
+       "brain": "The vacuum flask works by trapping a layer of still air between two layers of glass or metal, which acts as an insulator. It also has a thin inner layer that is often made of stainless steel or aluminium, which reflects heat back into the drink.",
+       "recalled": null,
+       "pos": 4,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_24",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_f25"
+        ],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d4.t1",
+          "day": 4,
+          "facts": [
+           "f_f09"
+          ],
+          "text": "Gerard has a pastie supper every night at three in the morning, no exceptions. Tonight he sent me over to the chipper because he said his hands were too cold. I stood behind two lads arguing about a kebab and came back with a bag that was half empty, because it turns out I'm a weak man.",
+          "reply": "I'm sorry, what?",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d8.t3",
+          "day": 8,
+          "facts": [
+           "f_f66"
+          ],
+          "text": "He chews nicotine gum the whole game, jaw going like a washing machine, and he'll swear blind he's quit.",
+          "reply": "You mean he's not smoking?",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.39
+       }
+      },
+      {
+       "qid": "u_07_03",
+       "you": "There's a fella I work for who has never once called me by my name and it's starting to get under my skin.",
+       "brain": "That's a bit frustrating. Have you tried asking him to call you by your name? It's polite and it makes it easier for you to remember who he is.",
+       "recalled": null,
+       "pos": 5,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_03",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "feelings",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_f06",
+         "f_f05"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d1.t5",
+          "day": 1,
+          "facts": [
+           "f_f01",
+           "f_f03"
+          ],
+          "text": "Only daylight I get all week, this. I'm on the black taxi nights, an old Fairway I rent off the depot. Not mine, never was.",
+          "reply": "Oh, that sounds like a great way to get around. I'm sorry you're stuck with the black taxi nights. Do you mind if I ask what it's like?",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d2.t4",
+          "day": 2,
+          "facts": [
+           "f_f18"
+          ],
+          "text": "First job in the door for Odhran was to check on Wispa. She's the only one in this family he'd run for.",
+          "reply": "That sounds like a sweet, caring job. I'm sorry you're stuck with the black taxi nights, though. Do you have any plans for the rest of the week?",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d13.t4",
+          "day": 13,
+          "facts": [
+           "f_f62"
+          ],
+          "text": "I'm planning a weekend in Portrush for me and the two kids once the exam's out of the way. Chips on the front and Aoife rolling her eyes.",
+          "reply": "Sounds like a lovely plan. I hope you can get away for a few days.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.37
+       }
+      },
+      {
+       "qid": "u_07_04",
+       "you": "Mum's after me to come down for the weekend. Is one night really worth the drive?",
+       "brain": "One night is a good compromise. It's not a long trip, and you can make it count by studying on the way.",
+       "recalled": null,
+       "pos": 6,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_04",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "decision",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_f44"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d13.t2",
+          "day": 13,
+          "facts": [
+           "f_f05"
+          ],
+          "text": "Sean the controller rang me at four in the afternoon to ask if I fancied doubles. I said I'm studying and he said studying's for people with money.",
+          "reply": "That's a funny way to put it.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.73
+       }
+      },
+      {
+       "qid": "u_14_02",
+       "you": "Odhran's got the big match coming and keeps asking what to put in his kit bag. I haven't a clue.",
+       "brain": "That's a good question. I'd check with the coach and the club about what to bring, and maybe ask Odhran what he's most likely to need.",
+       "recalled": null,
+       "pos": 7,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_02",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_f35",
+         "f_f32"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d4.t6",
+          "day": 4,
+          "facts": [
+           "f_f46"
+          ],
+          "text": "Mags rang me from Liverpool, we talked for an hour about nothing. First time in about a year.",
+          "reply": "That sounds lovely. I'm glad you could talk to her.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d8.t6",
+          "day": 8,
+          "facts": [
+           "f_f28"
+          ],
+          "text": "Cathal scored the second and Niamh nearly took my eye out with her scarf celebrating.",
+          "reply": "That sounds like a big win.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d14.t2",
+          "day": 14,
+          "facts": [
+           "f_f58"
+          ],
+          "text": "The Lambretta's engine is back together, bar a few bolts I swear weren't there when I started. Declan watched the whole thing with his arms folded and said nothing, which from him is applause. I've a fear it'll run beautifully for six minutes and then die in the drive.",
+          "reply": "That's a fair fear. Lambrettas are notoriously temperamental, and it's worth getting the engine checked before you go on any long runs.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.81
+       }
+      },
+      {
+       "qid": "u_14_23",
+       "you": "Can you recommend a good podcast about the history of space travel?",
+       "brain": "Sure, try Astronomy Cast or Planetary Radio.",
+       "recalled": null,
+       "pos": 8,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_23",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d1.t6",
+          "day": 1,
+          "facts": [
+           "f_f05"
+          ],
+          "text": "Sean's already texted asking am I in tonight. He's the controller down at the depot and he is never off that radio.",
+          "reply": "He's always on the radio, isn't he?",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d2.t4",
+          "day": 2,
+          "facts": [
+           "f_f18"
+          ],
+          "text": "First job in the door for Odhran was to check on Wispa. She's the only one in this family he'd run for.",
+          "reply": "I can see that.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.69
+       }
+      },
+      {
+       "qid": "u_07_22",
+       "you": "What's the difference between a crocodile and an alligator?",
+       "brain": "A crocodile lives in saltwater, an alligator in freshwater.",
+       "recalled": null,
+       "pos": 9,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_22",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d1.t6",
+          "day": 1,
+          "facts": [
+           "f_f05"
+          ],
+          "text": "Sean's already texted asking am I in tonight. He's the controller down at the depot and he is never off that radio.",
+          "reply": "Sean's already texted asking am I in tonight. He's the controller down at the depot and he is never off that radio.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d10.t4",
+          "day": 10,
+          "facts": [
+           "f_f40"
+          ],
+          "text": "What is Aoife after doing to her hair, it's lilac, I nearly drove into a post when she took her hood down.",
+          "reply": "What is Aoife after doing to her hair, it's lilac, I nearly drove into a post when she took her hood down.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.32
+       }
+      },
+      {
+       "qid": "u_14_26",
+       "you": "Why does Italy have so many different regional dialects?",
+       "brain": "Italy's history of invasions, migrations and local traditions has left many languages and dialects alive today.",
+       "recalled": null,
+       "pos": 10,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_26",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_f59"
+        ],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d12.t3",
+          "day": 12,
+          "facts": [
+           "f_f27"
+          ],
+          "text": "She works the ticket office at the Opera House, so she spends all day telling people the good seats are gone.",
+          "reply": "That sounds like a tough job.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.58
+       }
+      },
+      {
+       "qid": "u_14_01",
+       "you": "Odhran and Aoife have barely seen me this month, I've been no use to anyone. Need a way to make it up to them.",
+       "brain": "You could try a game night with them, or a walk together.",
+       "recalled": null,
+       "pos": 11,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_01",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_f62"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d13.t2",
+          "day": 13,
+          "facts": [
+           "f_f05"
+          ],
+          "text": "Sean the controller rang me at four in the afternoon to ask if I fancied doubles. I said I'm studying and he said studying's for people with money.",
+          "reply": "That's a pretty strong attitude to have.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.62
+       }
+      }
+     ],
+     "seconds": 17.7,
+     "plan": {
+      "u_14_03": [
+       "d5.t2",
+       "d8.t5",
+       "d12.t3"
+      ],
+      "u_07_01": [
+       "d1.t8",
+       "d4.t3",
+       "d7.t2",
+       "d8.t5",
+       "d14.t3"
+      ],
+      "u_07_02": [
+       "d8.t4",
+       "d14.t2"
+      ],
+      "u_14_04": [
+       "d5.t0",
+       "d8.t5",
+       "d10.t4"
+      ],
+      "u_07_24": [
+       "d4.t1",
+       "d8.t3"
+      ],
+      "u_07_03": [
+       "d1.t5",
+       "d2.t4",
+       "d13.t4"
+      ],
+      "u_07_04": [
+       "d13.t2"
+      ],
+      "u_14_02": [
+       "d4.t6",
+       "d8.t6",
+       "d14.t2"
+      ],
+      "u_14_23": [
+       "d1.t6",
+       "d2.t4"
+      ],
+      "u_07_22": [
+       "d1.t6",
+       "d10.t4"
+      ],
+      "u_14_26": [
+       "d12.t3"
+      ],
+      "u_14_01": [
+       "d13.t2"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "reader": {
+  "path": "brain_data/_tu_reader_g1l15",
+  "adapters_sha256": "4c04fb55eb157991939dafcf63d6d3d18c430e65ec2b88225f80f6148541e86f",
+  "train_log": {
+   "use": 2.4381999525912974,
+   "use_nofact": 2.8167659487835195,
+   "sens": 0.3785659961922221,
+   "contrast": 1.8660220046376073,
+   "lure": 1.970022952833841,
+   "step": 240
+  }
+ },
+ "arms_run": [
+  "C1@g1l_reader",
+  "C1ctrl@g1l_reader"
+ ],
+ "timing": {
+  "model_load_s": 2.6,
+  "total_s": 70.0
+ }
+}
