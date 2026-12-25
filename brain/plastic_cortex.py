@@ -160,6 +160,12 @@ class PlasticCortex(torch.nn.Module):
     gate_tap = None
     gate_override_count = 0
     _gate_override_used = False
+    # Tonic bank (TU B1, default OFF = None: _tmix is byte-identical; _scratch_tu/PLAN.md section 4). bank = {str(layer):
+    # fp32 (H, N, N)}, bank_gain = fp32 (L,) one scalar per layer. When set, every _tmix adds g_l * (B_l @ r_t) to the
+    # time-mix read y_t (before the group norm), on every token, with no gate. B is never written by the recurrence or the
+    # decay. Built by brain/tonic_bank.py; no parameter, no state_dict key.
+    bank = None
+    bank_gain = None
 
     def __init__(self, cortex, rank: int = 8, layers=None, dtype=torch.float32, deposit_rank: int | None = None,
                  deposit_seed: int | None = None, deposit_mode: str = "deposit"):
@@ -298,6 +304,9 @@ class PlasticCortex(torch.nn.Module):
                 outs.append((state.to(dtype=x.dtype) @ r[t].view(H, N, 1)).view(H * N))
                 state = state + (dv[t].view(H, N, 1) @ k[t].view(H, 1, N)).float()
         y = torch.stack(outs)
+        bank = self.bank
+        if bank is not None and str(i) in bank:   # TU B1 tonic bank (default OFF: never entered)
+            y = y + (self.bank_gain[i] * torch.einsum("hij,thj->thi", bank[str(i)], r.view(T, H, N).float())).to(y.dtype).reshape(T, H * N)
         y = F.group_norm(y, num_groups=H, weight=z[a_ + "ln_x.weight"], bias=z[a_ + "ln_x.bias"], eps=64e-5)
         y = y + ((r * k * z[a_ + "r_k"]).view(T, H, N).sum(dim=-1, keepdim=True) * v.view(T, H, N)).view(T, H * N)
         return (y * g) @ z[a_ + "output.weight"], x[-1, :], state, v_first
