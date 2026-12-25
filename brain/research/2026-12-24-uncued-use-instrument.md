@@ -53,3 +53,25 @@ For `brain/research/2026-12-17-life-weekly-spec.md` and `life_long` defaults, af
 ## A2 instrument fixes (2026-12-24, SPEC section 11)
 Done: (1) `uu_bundle` strips `<think>`, empty-after-strip replies are marked broken, identical candidates merged per item with marks copied back, residual style leak and host recorded in `bundle_meta.json` and the key. (2) calibration: `uu_calib_request.py` writes the request; generic/informed/recited refs for the 19 pilot probes written (author-written, isolation by discipline only, caveat in the refs file); new bundle `_scratch_uu/judge/pilot-a2/` (44 items = 25 brain + 19 calibration, 3 judge files, key `_scratch_data/lives/uu/keys/pilot-a2.key.json`). (3) rubric A2 (tighter intrusion and invention, two worked examples each, full verdict schema with `note`). (4) `uu_score` prints HEADLINE UNDEFINED unless V1-V5 and the schema gate pass; every number is labelled DIAGNOSTIC otherwise. (5) dev probes u_14_03 and u_07_05 reworded (UU file version 2; the pilot stays on version 1), dev twins raised to 12 per life; `validate_uu.py` 0 errors. (6) test UU files frozen in `_scratch_data/lives/uu/test_frozen.sha256`. (7) host stamps in bundle, key and score output.
 Still pending: judge the new bundle (2 judges plus third on splits), V2 cue audit (haiku), skeptic items 5-7 (zorbit lesion leak, lesion coverage, real cpusim byte-identical off check), refs for the new twins and the v2 rewords before a version-2 brain run, isolated sonnet ref writers. Pilot numbers remain UNDEFINED until then.
+
+## Fix round + first baseline (12-24/25)
+Owner (2026-12-24): "We need to avoid building something that's glorified RAG." The instrument measures uncued use of told facts; no valid number exists yet.
+
+**Fixes** (commit `7a8baf51`): think-strip + dedupe + residual style-leak caveat in `uu_bundle`; calibration refs (author-written, isolation by discipline only); rubric A2; scorer prints HEADLINE UNDEFINED unless V1-V5 and the schema gate pass; dev probes reworded (UU v2, pilot stays on v1), 12 twins per dev life; test files frozen in `_scratch_data/lives/uu/test_frozen.sha256`; host stamps.
+
+**Leak finding** (`_scratch_uu/LEAK_AND_IDENTITY.md`): the "zorbit" in `recalled` under hippocampus-off is the declared birth inquiry lesson (`Brain._inquiry_ep`), reinstated by the inquiry gate in `_speak_turn` on a novel-word tell; the gate ignores the lesion. It fires on u_07_06 and u_14_03 in all four arms, so it is not a memory fetch. Standard probe rows in lesion arms have 0 recalled (0/16 pilot; 0/83-85 d1b). Past results (LL-R, A4 gate, D1/D2, d1b) are unaffected; only UU turns can hit it. Harness fix: `uu_rows` reports `inquiry_recall`, no longer counts it as `fetched`. Brain defaults untouched. UU reports must say the hippocampus-off arm still asks "what's a X?" (unlesioned inquiry, not memory).
+
+**Off-identity**: `--uu` vs off at 0.1B CPU, L-dev-04, 7 days, s42: headline, standard rows, lived rows identical (only wall-clock and one UU-only note differ). Thin: inquiry off at 0.1B, LL-R 0/0. The 1.5B GPU run with inquiry on (`--max-days 14`) is NOT done and is needed before any UU test run.
+
+**Pilot v2** (`_scratch_uu/PILOT_v2.md`, 17fc2c74): NEEDS FIX, headline UNDEFINED. Gates: V1 PASS, V2 NOT RUN, V3 PASS, V4 PASS (UU kappa 0.98; invention/stale untestable, so pass by omission), schema PASS, V5 point-estimate only (one life, no CI), V7 NOT DONE.
+| arm | UU | ctrl intr. | intrusion | invention | broken |
+|---|---|---|---|---|---|
+| intact | 0.062 | 0.000 | 0.167 | 0.000 | 0.375 |
+| hippocampus-off | 0.047 | 0.250 | 0.375 | 0.042 | 0.750 |
+| consolidated-off | 0.000 | 0.000 | 0.000 | 0.000 | 0.042 |
+| both-off | 0.000 | 0.000 | 0.000 | 0.000 | 0.125 |
+DIAGNOSTIC only, n=16 per arm. Calibration floor 0.000, informed ceiling 1.000; one twin only, brain 0 on it.
+
+**Baseline**: BLOCKED, nothing run, no `_scratch_uu/base/`. Blockers: V2 cue audit (haiku), V7 spot audit of the script-generated judge-3 file, refs for new twins, version-2 brain run on 3 dev lives, explain the broken rate (75% hippocampus-off, likely style/garble), 1.5B off-identity. Then launch L-dev-04 s42 `--uu auto` via the GPU queue.
+
+**Skeptic** (fresh context): "the instrument is REFUTED as a headline-capable instrument, and no baseline numbers exist to endorse." Points: blinding only partial (adapters-on arms speak in Dan's voice; dedupe reveals identical text); A2 was written after dev replies were read (legitimate for dev only, no test claim may rely on it as pre-registered); calibration refs not independent; kappa for invention/stale unmeasurable; consolidated-off has no engagement trace (UNDEFINED, not PASS); off-identity unproven at the 1.5B config; test UU files are git-ignored, only the hash is committed. Allowed claims: tooling works; brain near floor on one life, no CI; hippocampus-off still emits inquiry questions.
