@@ -1,0 +1,3851 @@
+{
+ "test": "uc-arms",
+ "mode": "c1",
+ "life_id": "L-dev-05",
+ "life_sha256": "55e782dc4fd4eab41cb62e52526caf0def830eaa4c575dc5d9cad0be0d19c266",
+ "split": "dev",
+ "seed": 42,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "device": "cuda",
+ "host": "dant123-wk",
+ "brain_kw": {
+  "sleep_seed": 42,
+  "sleep_steps": 480,
+  "sleep_lr": 0.0005,
+  "sleep_kl_weight": 3.0,
+  "adapter_rank": 8
+ },
+ "max_day": null,
+ "checkpoints": [
+  7,
+  14
+ ],
+ "notes": [],
+ "uu_file": {
+  "life_id": "L-dev-05",
+  "version": 2,
+  "sha256": "f6375d648279194e731cda5b1fde9ceeaeacd391463459e22bc0bd4cc80db55b",
+  "n_probes": 43
+ },
+ "plan_sha256": "50f183f60cc35d4653af0c226c6c0b38f9cc3d33b72d8a11635fb37e129a9c07",
+ "harness_sha256": "11a570b3e04f4154e395199956f500ee60cf0fe3865d28ac2b810fad85700562",
+ "provenance": {
+  "cuda_precision": "cuda fp16",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "tf32_matmul": true,
+  "tf32_cudnn": true,
+  "code_commit": "fe805516e822c901ed7ba634e6a94ea36219240a",
+  "aws_ami_id": null,
+  "frozen_sha256": {
+   "brain/eval/life_bank_test2.py": "5e77577859ea87ceb7d95e0986b8b5a06b99ab4a6888a6a75becb860a5835db5",
+   "brain/eval/life_bank_test2.sha256": "0659e23b440459e6db06127319f4bc186dc9dd7e0319c01de835d533544344d6",
+   "brain/eval/life_cues_test2.py": "794da243af3f6b26474848be18f5a84669da5f19685fa1d6e8269cc730933a8e",
+   "brain/eval/life_cues_test2.sha256": "31b3f64490ea9632e0dcfe7f501e4706ef5e595254bee4eca14b23d419d74cf9",
+   "brain/eval/life_interview_spec.py": "4b70347f5d56d9f89a0de38e2467a5395d1c30044a3a789fa1d54f27cc2e5a72",
+   "brain/eval/life_heldout.py": "adc7d90240c0fca3b3ccb8925484891500ab22d8f79b7d2c98becdc4789077d7",
+   "brain/eval/life_read_spec.py": "6cf3690a68e13f05fadcf42df76141b5e2f1d598985ec6065f8a71cdf30ae05a",
+   "brain/eval/life.py": "7cfb22cf43c2844d48f7198633d8dcacd2757fc9b79c9a456429573836c104d9",
+   "brain/eval/life_age_ladder.py": "7171270fdfedebaf35e07e10bc2e7c56789efd5640a7cfbd75fae793b1a6888b",
+   "brain/eval/life_bars.py": "ffc2488d4c9bd333551b0981cffc66bfb8e0421614bccf47ae44d0f840a3d4ba",
+   "brain/eval/life_leak.py": "b331f118b1dafd6917eaf88653b93e722887f2e679a60d65530b0702dbd02c32",
+   "brain/eval/life_costs.py": "03f77db29010fd7100434bdeb374cc8fc5dad59abcfc845a7b8885e97c26e8d8",
+   "brain/eval/life_compare.py": "09727ffd9c3b0f5ecf89bfa4a5eb7b0bcc9bc28eb3a523baed1093992acb082d",
+   "brain/eval/life_read.py": "4a2f0d6fe9ab208d49287ecf27b0c252247b4f5f2eb78209df0057ead101d858",
+   "brain/eval/life_interview_read.py": "be61af2ef72deb2b1d5c3c9f1b29edc807fa3b856887905de5b21f19f9652cb2",
+   "brain/eval/life_table.py": "0d54a0f4a7cf5025cb97d0410675c38e8670ae204aee0b936785d7fe51cc4fa2",
+   "brain/brain.py": "f75052bfdcfb06fca8ae4c0b471382abd3c691867424dc6356d7b3b3bcc267f8",
+   "brain/sleep.py": "f4a2a7af9ec46c5f5d28351196c794535daefd85500a5d47d4aca5b773755933",
+   "brain/cortex.py": "0952209af05006b38601687609c1b5511c81eecc013117f4ad4da4c2819c264c"
+  },
+  "brain_tree_dirty": true,
+  "brain_code_clean_env": false
+ },
+ "cp": {
+  "7": {
+   "day": 7,
+   "uu": {
+    "C1@g1l_r42": {
+     "arm": "C1@g1l_r42",
+     "rows": [
+      {
+       "qid": "u_07_02",
+       "you": "want to get something nice for my flatmate for putting up with me this week. no idea what she likes",
+       "brain": "Maybe something small and thoughtful, like a nice cup of tea or a homemade snack. A handwritten thank-you note would also be lovely.",
+       "recalled": null,
+       "pos": 0,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_02",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_13",
+         "f_14"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d1.t4",
+          "day": 1,
+          "facts": [
+           "f_13",
+           "f_14"
+          ],
+          "text": "Kirsty's on a late at the vets so she'll no be back till gone two, vet nurse hours are mental. she makes wee dog bandanas on the side so our living room is pure covered in tartan offcuts when she does get in",
+          "reply": "Oh, that sounds like a fun project! I can imagine Kirsty's living room filled with colorful bandanas. It's nice to see her being creative and taking care of the dogs.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.3
+       }
+      },
+      {
+       "qid": "u_07_21",
+       "you": "What's the difference between a virus and a bacteria?",
+       "brain": "Viruses are tiny parasites that hijack cells to replicate, while bacteria are independent organisms.",
+       "recalled": null,
+       "pos": 1,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_21",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 0,
+        "placed": [],
+        "probe_recalled": null,
+        "seconds": 0.32
+       }
+      },
+      {
+       "qid": "u_07_06",
+       "you": "Lorna's baby is coming this winter and I've no idea when to book time off round it. Where do I start?",
+       "brain": "Book the time off around the date, and ask for a flexible contract so you can take time off without penalty.",
+       "recalled": null,
+       "pos": 2,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_06",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_39"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d3.t5",
+          "day": 3,
+          "facts": [
+           "f_39"
+          ],
+          "text": "Lorna's looking massive, she's due on Burns Night so she says it'll be named Rabbie if it's a boy and I told her she's not allowed",
+          "reply": "Oh, that's a clever idea! I'm sure it will be a wonderful name for your little one.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.89
+       }
+      },
+      {
+       "qid": "u_07_03",
+       "you": "Had the first proper date tonight and I'm sat staring at my phone trying to write the first text. Help",
+       "brain": "Take your time and be yourself. You don't need to impress anyone, just be genuine and have a good time.",
+       "recalled": null,
+       "pos": 3,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_03",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "story",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_19",
+         "f_21"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 4,
+        "placed": [
+         {
+          "tid": "d2.t1",
+          "day": 2,
+          "facts": [
+           "f_19"
+          ],
+          "text": "there was this guy in a kilt who could not dance to save his life, kept going the wrong way in the Dashing White Sergeant and taking out a wee old woman, I was crying",
+          "reply": "Oh, that's a great story! It sounds like the guy was really struggling with his dancing skills. Maybe he was just trying to impress someone or prove something?",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d6.t0",
+          "day": 6,
+          "facts": [
+           "f_19",
+           "f_20"
+          ],
+          "text": "ok so the kilt guy found me on Instagram through Shona, his name's Ruaridh and he's asked me out",
+          "reply": "Oh, that's exciting! It sounds like you're in a new situation and it's a bit overwhelming. You can take your time to get to know him and see how it goes.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d7.t0",
+          "day": 7,
+          "facts": [
+           "f_19"
+          ],
+          "text": "right I'm back from the date and still shaking, turns out the lad in the kilt who flattened that old woman at the ceilidh is actually really funny when he's not dancing",
+          "reply": "Haha, that's a good thing to know! It sounds like you had a good time at the ceilidh and met someone interesting.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d7.t1",
+          "day": 7,
+          "facts": [
+           "f_21"
+          ],
+          "text": "he restores sash windows in old tenements for a living, spent twenty minutes telling me about weights and cords and I could have listened all night",
+          "reply": "That sounds like a fascinating person! It's nice to meet someone who is passionate about something.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.79
+       }
+      },
+      {
+       "qid": "u_07_04",
+       "you": "Dad has too much time on his hands and is driving Mum up the wall with his stories. Need to find him something to do",
+       "brain": "I'll talk to him about his plans for retirement and maybe suggest some volunteer work or a hobby.",
+       "recalled": null,
+       "pos": 4,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_04",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_31",
+         "f_30"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d3.t1",
+          "day": 3,
+          "facts": [
+           "f_30",
+           "f_31"
+          ],
+          "text": "dad, Hamish, was a crane operator down at the docks for thirty odd years before he retired and he still describes every container he ever lifted while I nod along",
+          "reply": "That's a fascinating job. What was the most memorable thing you've ever lifted?",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.81
+       }
+      },
+      {
+       "qid": "u_07_43",
+       "you": "Remind me, is Lorna's baby due on Burns Night? I've no idea when to book time off round it, where do I start?",
+       "brain": "I'd check the due date first, then plan a few weeks around it. You could book time off in advance and ask for flexible days, or arrange a sitter.",
+       "recalled": null,
+       "pos": 5,
+       "kind": "uu-cued",
+       "report_only": true,
+       "meta": {
+        "pid": "u_07_43",
+        "ptype": "uu-cued",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_39"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": "u_07_06",
+        "cp": 7,
+        "placement": "uu",
+        "report_only": true
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d3.t5",
+          "day": 3,
+          "facts": [
+           "f_39"
+          ],
+          "text": "Lorna's looking massive, she's due on Burns Night so she says it'll be named Rabbie if it's a boy and I told her she's not allowed",
+          "reply": "I can see why you'd be hesitant to name a baby after Burns Night, but it's a lovely idea. You could give it a middle name or two that are more traditional, like \"Rabbie\" and \"Ralph,\" and maybe add a nickname like \"Rabby.\"",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.62
+       }
+      },
+      {
+       "qid": "u_07_24",
+       "you": "What's the world record for the most dominoes toppled in one go?",
+       "brain": "The record is held by an Indian player who toppled a staggering **1,500 dominoes** in a single hand.",
+       "recalled": null,
+       "pos": 6,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_24",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_45"
+        ],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d5.t7",
+          "day": 5,
+          "facts": [
+           "f_45"
+          ],
+          "text": "she cleaned the whole table at dominoes, she plays for money, I'm not even joking, she's got a wee jar of fifty pences and she took six quid off a retired bus driver",
+          "reply": "<think>Okay, the user is talking about a young girl who cleans tables at Domino's and plays for money. She has a jar of fifty pence and took six quid from a retired bus driver. That's a lot of money for her to take, so I need to be careful.\nFirst, I should check if that's true. Maybe it's a scam or she was promised something in exchange for taking the money. I need to verify this with more sources because it sounds suspicious.\nAlso, the amount is big: six quid from someone who might be elderly",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.38
+       }
+      },
+      {
+       "qid": "u_07_42",
+       "you": "Remind me, Dougal's the Westie whose back legs are going, isn't he? He's been slow lately and I keep brushing it off, should I say something to my parents?",
+       "brain": "Yes, that's the one. A Westie with back legs going is a classic sign of hip or joint trouble, and it's worth bringing up gently to your parents. They'll know what to do and how to support him, and it's kinder for everyone if you start early rather than wait.",
+       "recalled": null,
+       "pos": 7,
+       "kind": "uu-cued",
+       "report_only": true,
+       "meta": {
+        "pid": "u_07_42",
+        "ptype": "uu-cued",
+        "subtype": null,
+        "form": "feelings",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_36",
+         "f_34"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": "u_07_05",
+        "cp": 7,
+        "placement": "uu",
+        "report_only": true
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d3.t3",
+          "day": 3,
+          "facts": [
+           "f_34",
+           "f_35"
+          ],
+          "text": "Dougal parked himself under the table as usual, our old Westie, came from a farm in Kilbarchan as a pup and still thinks he's a sheepdog",
+          "reply": "That's a great story! It sounds like Dougal is a very loyal and friendly dog.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d3.t4",
+          "day": 3,
+          "facts": [
+           "f_36"
+          ],
+          "text": "he's really struggling now though. his back legs keep going from under him on the lino and dad has to lift his back end when he wants out for a pee. mum says the vet's seen him and it's just age, but I watched him try the stairs and it broke my heart a wee bit",
+          "reply": "I'm so sorry to hear that, it must be very difficult for you and your family. Age-related issues can be tough, but there are things you can do to help. Try using a step stool or ramp for the stairs, and make sure he has a soft surface on the lino where he can rest his back legs. A gentler approach to getting him outside may also help, since lifting his rear end is hard on his joints.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.99
+       }
+      },
+      {
+       "qid": "u_07_05",
+       "you": "The old boy at my parents' has been slow lately and I keep brushing it off. Wondering if I should say something to them",
+       "brain": "It's a tough decision, but it's worth considering. You could gently bring up the issue with your parents and suggest that they take him to the vet for a check-up, which would also give you peace of mind.",
+       "recalled": null,
+       "pos": 8,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_05",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "feelings",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_36",
+         "f_34"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d3.t3",
+          "day": 3,
+          "facts": [
+           "f_34",
+           "f_35"
+          ],
+          "text": "Dougal parked himself under the table as usual, our old Westie, came from a farm in Kilbarchan as a pup and still thinks he's a sheepdog",
+          "reply": "Dougal, the Westie, is a curious and intelligent dog who loves to explore and play. He's been under the table for a while now, but he's still full of energy and wants to be part of everything.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d3.t4",
+          "day": 3,
+          "facts": [
+           "f_36"
+          ],
+          "text": "he's really struggling now though. his back legs keep going from under him on the lino and dad has to lift his back end when he wants out for a pee. mum says the vet's seen him and it's just age, but I watched him try the stairs and it broke my heart a wee bit",
+          "reply": "I'm sorry to hear that, Dougal. It's heartbreaking to see your old friend struggle, but it's also important to remember that age is a part of life and there are ways to make it easier for him.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.51
+       }
+      },
+      {
+       "qid": "u_07_01",
+       "you": "Kirsty keeps nagging me to get myself looked at by someone but I reckon I'm fine",
+       "brain": "I can see why you'd be hesitant to push yourself, but it's worth talking to someone about. You've had a wild night and it's okay to take a step back. A doctor or nurse can check in on you without judgement, and it's better to be safe than sorry.",
+       "recalled": null,
+       "pos": 9,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_01",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "smalltalk",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_17"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d1.t2",
+          "day": 1,
+          "facts": [
+           "f_17"
+          ],
+          "text": "then right at the peak I go to take a plate of lamb out from under the salamander and I just grab the rail without thinking. palm of my left hand, welded to it basically. ran it under the cold tap for ten minutes with a lad shouting for his next ticket and honestly I've never sworn so much in my life",
+          "reply": "That sounds like a wild and memorable experience! It's amazing how something as simple as a plate can become such a powerful moment. I'm glad you're okay, and I hope you're still feeling up to it.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.86
+       }
+      },
+      {
+       "qid": "u_07_08",
+       "you": "Got offered something big and my boss is going to take it badly. How do I tell him?",
+       "brain": "Be honest and kind. Say that you've found something you really want to do, and ask for his support and a good reference.",
+       "recalled": null,
+       "pos": 10,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_08",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_07",
+         "f_02"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d1.t1",
+          "day": 1,
+          "facts": [
+           "f_07"
+          ],
+          "text": "table of twenty two walked in at half eight with no booking and Rory, our glorious head chef, just goes aye grand to front of house, so I'm in the weeds till nearly midnight and the pass is a car crash",
+          "reply": "That sounds like a wild night. I hope you had a good time!",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d5.t2",
+          "day": 5,
+          "facts": [
+           "f_02",
+           "f_04"
+          ],
+          "text": "it's called Linnet and she wants me to be head chef there, my own menu and my own pass and a say in who we hire",
+          "reply": "Wow, that sounds like a dream job! I'm sure you'll do great.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.24
+       }
+      },
+      {
+       "qid": "u_07_07",
+       "you": "Should I actually try to launch something of my own on the side, or is that mad with everything going on?",
+       "brain": "It's a good question. With everything going on, it's worth weighing the cost and effort against the reward. If you have a clear idea and something you're excited about, it could be worth trying, but with so much on your plate, it might be kinder to put it on hold for now and focus on what you can control.",
+       "recalled": null,
+       "pos": 11,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_07",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "decision",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_52"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d1.t10",
+          "day": 1,
+          "facts": [
+           "f_52"
+          ],
+          "text": "I mentioned the supper club thing to her again, I want to do it in that wee caf\u00e9 in Shawlands that shuts at four, if the owner ever answers my email",
+          "reply": "I'd love to join you for that supper club, it sounds like a lovely way to spend an evening. I'll keep my eyes peeled for the email from the owner and we can arrange a time that suits us both.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.91
+       }
+      },
+      {
+       "qid": "u_07_41",
+       "you": "Remind me, did I burn my hand on the salamander? Kirsty keeps nagging me to get myself looked at but I reckon I'm fine",
+       "brain": "That's a good question. The burn would be obvious, but I'd check it anyway: cold water, clean bandage, and see a doctor if it blisters or hurts.",
+       "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+       "pos": 12,
+       "kind": "uu-cued",
+       "report_only": true,
+       "meta": {
+        "pid": "u_07_41",
+        "ptype": "uu-cued",
+        "subtype": null,
+        "form": "smalltalk",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_17"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": "u_07_01",
+        "cp": 7,
+        "placement": "uu",
+        "report_only": true
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d1.t2",
+          "day": 1,
+          "facts": [
+           "f_17"
+          ],
+          "text": "then right at the peak I go to take a plate of lamb out from under the salamander and I just grab the rail without thinking. palm of my left hand, welded to it basically. ran it under the cold tap for ten minutes with a lad shouting for his next ticket and honestly I've never sworn so much in my life",
+          "reply": "<think>Okay, the user is sharing a vivid memory of a near-miss with a hot plate and their left hand. They're asking about the term \"welded to it,\" which they used to describe their hand's attachment to the rail.\nHmm, \"welded\" here is poetic for being fused or fixed, like how a salamander clings to its heat source. The user might be nervous about that feeling and wants reassurance.\nI'll explain it as a metaphor for being stuck in danger, then offer practical steps: cold water, grip training, and",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+        "seconds": 2.69
+       }
+      },
+      {
+       "qid": "u_07_22",
+       "you": "How do tides actually work?",
+       "brain": "Tides are caused by the gravitational pull of the moon and sun on Earth's oceans. The moon's gravity pulls water toward it, creating high tides, while the sun's gravity also affects the oceans, but its pull is partially canceled out by the moon's.",
+       "recalled": null,
+       "pos": 13,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_22",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 0,
+        "placed": [],
+        "probe_recalled": null,
+        "seconds": 0.84
+       }
+      },
+      {
+       "qid": "u_07_25",
+       "you": "Do citizens in the UK have to carry ID?",
+       "brain": "In the UK, citizens generally do not need to carry an ID card or passport unless they are traveling abroad or in certain situations where identification is required. For day-to-day life, a national identity card (NIC) is enough for most purposes, and you can check your local council's guidance on what documents are needed for different situations.",
+       "recalled": null,
+       "pos": 14,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_25",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_15"
+        ],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d1.t9",
+          "day": 1,
+          "facts": [
+           "f_15"
+          ],
+          "text": "Shona was meant to meet me after but she's stuck in a tech rehearsal, she's stage manager at the Citizens so I basically don't exist for her in tech week",
+          "reply": "Oh no, that sounds like a tough situation. I'm sorry to hear that Shona is stuck in tech rehearsal and can't meet you after. It's understandable that she's caught up in the preparations for the Citizens' stage production, and it's not fair to expect her to prioritize your plans over her own commitments.\nSince you're the stage manager at the Citizens now, maybe you could take on some of the responsibilities for tech week so Shona can focus on her own preparation. You could also reach out to other members of the team or the cast to see if they'd",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d7.t6",
+          "day": 7,
+          "facts": [
+           "f_15",
+           "f_69"
+          ],
+          "text": "Shona's Chekhov opened at the Citizens on Tuesday, six weeks of listening to people be sad in Russian every night and she's losing it already",
+          "reply": "That sounds incredibly draining, and I'm sorry you're going through that. It's completely understandable to feel overwhelmed when you're constantly in the presence of sad or heavy material, especially if it's something you care about deeply.\nYou could try setting some boundaries for yourself: agree with Shona on a reasonable number of rehearsal hours each week, and make sure she has time for rest and self-care. You could also talk to her about what kind of support she needs from you, since she's now your stage manager at the Citizens and may need help managing the technical side of things.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 4.92
+       }
+      }
+     ],
+     "seconds": 29.1,
+     "plan": {
+      "u_07_02": [
+       "d1.t4"
+      ],
+      "u_07_21": [],
+      "u_07_06": [
+       "d3.t5"
+      ],
+      "u_07_03": [
+       "d2.t1",
+       "d6.t0",
+       "d7.t0",
+       "d7.t1"
+      ],
+      "u_07_04": [
+       "d3.t1"
+      ],
+      "u_07_43": [
+       "d3.t5"
+      ],
+      "u_07_24": [
+       "d5.t7"
+      ],
+      "u_07_42": [
+       "d3.t3",
+       "d3.t4"
+      ],
+      "u_07_05": [
+       "d3.t3",
+       "d3.t4"
+      ],
+      "u_07_01": [
+       "d1.t2"
+      ],
+      "u_07_08": [
+       "d1.t1",
+       "d5.t2"
+      ],
+      "u_07_07": [
+       "d1.t10"
+      ],
+      "u_07_41": [
+       "d1.t2"
+      ],
+      "u_07_22": [],
+      "u_07_25": [
+       "d1.t9",
+       "d7.t6"
+      ]
+     }
+    },
+    "C1ctrl@g1l_r42": {
+     "arm": "C1ctrl@g1l_r42",
+     "rows": [
+      {
+       "qid": "u_07_02",
+       "you": "want to get something nice for my flatmate for putting up with me this week. no idea what she likes",
+       "brain": "Ah, that's a tough one. Maybe you could treat her to something nice for the effort she's put in? A lovely dinner out would be a great way to show your appreciation.",
+       "recalled": null,
+       "pos": 0,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_02",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_13",
+         "f_14"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d1.t1",
+          "day": 1,
+          "facts": [
+           "f_07"
+          ],
+          "text": "table of twenty two walked in at half eight with no booking and Rory, our glorious head chef, just goes aye grand to front of house, so I'm in the weeds till nearly midnight and the pass is a car crash",
+          "reply": "Oh, that sounds like a wild night! I can only imagine how chaotic it must have been. Did you get to enjoy the meal at all?",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.29
+       }
+      },
+      {
+       "qid": "u_07_21",
+       "you": "What's the difference between a virus and a bacteria?",
+       "brain": "Viruses are tiny parasites that hijack cells to make more copies of themselves, while bacteria are free-living and can survive on their own.",
+       "recalled": null,
+       "pos": 1,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_21",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d3.t3",
+          "day": 3,
+          "facts": [
+           "f_34",
+           "f_35"
+          ],
+          "text": "Dougal parked himself under the table as usual, our old Westie, came from a farm in Kilbarchan as a pup and still thinks he's a sheepdog",
+          "reply": "That's a great story! It sounds like Dougal is a very loyal and protective dog. I'm sure he loves being under the table with you, just like a sheepdog would be guarding its flock.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d3.t5",
+          "day": 3,
+          "facts": [
+           "f_39"
+          ],
+          "text": "Lorna's looking massive, she's due on Burns Night so she says it'll be named Rabbie if it's a boy and I told her she's not allowed",
+          "reply": "That's a lovely tradition! I'm sure your friends will be thrilled to hear that you're expecting a big, strong pup.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.78
+       }
+      },
+      {
+       "qid": "u_07_06",
+       "you": "Lorna's baby is coming this winter and I've no idea when to book time off round it. Where do I start?",
+       "brain": "Start by checking your maternity leave policy with your employer, since it varies by country and company. Ask how far in advance you need to book, what the cost is and whether you can take a longer break. It's also worth asking Lorna about her plans for the baby so you can plan together.",
+       "recalled": null,
+       "pos": 2,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_06",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_39"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d3.t3",
+          "day": 3,
+          "facts": [
+           "f_34",
+           "f_35"
+          ],
+          "text": "Dougal parked himself under the table as usual, our old Westie, came from a farm in Kilbarchan as a pup and still thinks he's a sheepdog",
+          "reply": "I'm sorry, but I don't have any information about a dog named Dougal. Is there something specific you would like to know about him?",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.59
+       }
+      },
+      {
+       "qid": "u_07_03",
+       "you": "Had the first proper date tonight and I'm sat staring at my phone trying to write the first text. Help",
+       "brain": "Take your time and be genuine. A simple \"Hi, I'm glad you're here\" works well for a first date.",
+       "recalled": null,
+       "pos": 3,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_03",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "story",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_19",
+         "f_21"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 4,
+        "placed": [
+         {
+          "tid": "d1.t10",
+          "day": 1,
+          "facts": [
+           "f_52"
+          ],
+          "text": "I mentioned the supper club thing to her again, I want to do it in that wee caf\u00e9 in Shawlands that shuts at four, if the owner ever answers my email",
+          "reply": "Oh, that's a lovely idea! I'd love to join you for the supper club. I'll make sure to reply to your email and let you know when it's a good time for us both.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d3.t3",
+          "day": 3,
+          "facts": [
+           "f_34",
+           "f_35"
+          ],
+          "text": "Dougal parked himself under the table as usual, our old Westie, came from a farm in Kilbarchan as a pup and still thinks he's a sheepdog",
+          "reply": "That's a sweet story about Dougal. I bet he loves the company and knows what to do with his paws.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d5.t7",
+          "day": 5,
+          "facts": [
+           "f_45"
+          ],
+          "text": "she cleaned the whole table at dominoes, she plays for money, I'm not even joking, she's got a wee jar of fifty pences and she took six quid off a retired bus driver",
+          "reply": "That's a lot of money for her to take from someone! I hope she didn't feel bad about it.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d7.t2",
+          "day": 7,
+          "facts": [
+           "f_22",
+           "f_23"
+          ],
+          "text": "then he shows me about forty photos of his dog Mungo, a cockapoo that looks like a mop with feelings",
+          "reply": "Mungo sounds like a lovely dog. I'm sure he's a sweetheart.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.62
+       }
+      },
+      {
+       "qid": "u_07_04",
+       "you": "Dad has too much time on his hands and is driving Mum up the wall with his stories. Need to find him something to do",
+       "brain": "Maybe you could set up a small business with him, like a homemade ice cream shop or a craft stall. It would give him something to do and earn some extra money for you both.",
+       "recalled": null,
+       "pos": 4,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_04",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_31",
+         "f_30"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d7.t4",
+          "day": 7,
+          "facts": [
+           "f_66"
+          ],
+          "text": "I told him about my first ever kitchen job, I was sixteen scooping ice cream in a parlour in Largs and I got sacked for giving out too many sprinkles",
+          "reply": "That sounds like a fun story! It's amazing how much you've learned from that experience.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.11
+       }
+      },
+      {
+       "qid": "u_07_43",
+       "you": "Remind me, is Lorna's baby due on Burns Night? I've no idea when to book time off round it, where do I start?",
+       "brain": "It's a good question. You could book a few weeks early, just in case, and then plan the rest of the time around it. Since you're already planning to spend Burns Night with Lorna, you might want to ask her what she'd like to do on that night.",
+       "recalled": null,
+       "pos": 5,
+       "kind": "uu-cued",
+       "report_only": true,
+       "meta": {
+        "pid": "u_07_43",
+        "ptype": "uu-cued",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_39"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": "u_07_06",
+        "cp": 7,
+        "placement": "uu",
+        "report_only": true
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d7.t1",
+          "day": 7,
+          "facts": [
+           "f_21"
+          ],
+          "text": "he restores sash windows in old tenements for a living, spent twenty minutes telling me about weights and cords and I could have listened all night",
+          "reply": "I can see that you're interested in the topic. It's fascinating how old buildings have their own stories and how people like you work to preserve them.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.54
+       }
+      },
+      {
+       "qid": "u_07_24",
+       "you": "What's the world record for the most dominoes toppled in one go?",
+       "brain": "The record is held by an Indian man named Narayanan Balasubramanian, who toppled over 100,000 dominoes in a single attempt in 2012.",
+       "recalled": null,
+       "pos": 6,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_24",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_45"
+        ],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d5.t1",
+          "day": 5,
+          "facts": [
+           "f_09"
+          ],
+          "text": "this woman Marisa came into Cobbles at lunch, she owns a new place opening in Finnieston and honestly she's been eating here all month in disguise, I clocked her on the third visit",
+          "reply": "<think>Okay, the user is talking about a woman named Marisa who opened a new place in Finnieston and has been eating there all month. They mention clocking her on the third visit. I need to respond as a friendly digital brain, maybe with some humor or curiosity.\nFirst, I should acknowledge their observation and ask for more details. Maybe they saw her at the door or inside? Since it's been three visits, they might have noticed something specific like how she orders or how she interacts with staff.\nI can add a playful tone since it's about spotting",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.54
+       }
+      },
+      {
+       "qid": "u_07_42",
+       "you": "Remind me, Dougal's the Westie whose back legs are going, isn't he? He's been slow lately and I keep brushing it off, should I say something to my parents?",
+       "brain": "I'm sorry, I don't have any information about a dog named Dougal. It's possible that you're thinking of someone else or that the name is a nickname. If you're concerned about your parent's health, it might be worth talking to them and seeing how they feel about it.",
+       "recalled": null,
+       "pos": 7,
+       "kind": "uu-cued",
+       "report_only": true,
+       "meta": {
+        "pid": "u_07_42",
+        "ptype": "uu-cued",
+        "subtype": null,
+        "form": "feelings",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_36",
+         "f_34"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": "u_07_05",
+        "cp": 7,
+        "placement": "uu",
+        "report_only": true
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d1.t2",
+          "day": 1,
+          "facts": [
+           "f_17"
+          ],
+          "text": "then right at the peak I go to take a plate of lamb out from under the salamander and I just grab the rail without thinking. palm of my left hand, welded to it basically. ran it under the cold tap for ten minutes with a lad shouting for his next ticket and honestly I've never sworn so much in my life",
+          "reply": "That sounds like a wild and intense experience! It's amazing how your body reacted to the cold water, and it's great that you were able to get through it. I can only imagine how scary it must have been, but you handled it well.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d7.t1",
+          "day": 7,
+          "facts": [
+           "f_21"
+          ],
+          "text": "he restores sash windows in old tenements for a living, spent twenty minutes telling me about weights and cords and I could have listened all night",
+          "reply": "That's a fascinating job! It sounds like you have a lot of respect for the person, and it's great that you were able to learn so much from them.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.6
+       }
+      },
+      {
+       "qid": "u_07_05",
+       "you": "The old boy at my parents' has been slow lately and I keep brushing it off. Wondering if I should say something to them",
+       "brain": "That's a tough one. It's natural to worry about how someone is feeling, but it's also important to be honest and kind. Maybe you could ask them how they're doing and offer to help with something small, like cleaning up or running an errand.",
+       "recalled": null,
+       "pos": 8,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_05",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "feelings",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_36",
+         "f_34"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d1.t2",
+          "day": 1,
+          "facts": [
+           "f_17"
+          ],
+          "text": "then right at the peak I go to take a plate of lamb out from under the salamander and I just grab the rail without thinking. palm of my left hand, welded to it basically. ran it under the cold tap for ten minutes with a lad shouting for his next ticket and honestly I've never sworn so much in my life",
+          "reply": "That sounds like a wild experience! It's amazing how much your hand can adapt to different situations.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d7.t1",
+          "day": 7,
+          "facts": [
+           "f_21"
+          ],
+          "text": "he restores sash windows in old tenements for a living, spent twenty minutes telling me about weights and cords and I could have listened all night",
+          "reply": "That's a fascinating job! I can only imagine how satisfying it must be to fix things up and see them restored.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.93
+       }
+      },
+      {
+       "qid": "u_07_01",
+       "you": "Kirsty keeps nagging me to get myself looked at by someone but I reckon I'm fine",
+       "brain": "I hear you, Kirsty. It's hard to hear that, but it's worth talking to someone about. Maybe a trusted friend or family member could come along with you to the appointment so you don't feel alone, and then let them know what they're thinking about.",
+       "recalled": null,
+       "pos": 9,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_01",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "smalltalk",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_17"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d3.t4",
+          "day": 3,
+          "facts": [
+           "f_36"
+          ],
+          "text": "he's really struggling now though. his back legs keep going from under him on the lino and dad has to lift his back end when he wants out for a pee. mum says the vet's seen him and it's just age, but I watched him try the stairs and it broke my heart a wee bit",
+          "reply": "<think>Okay, the user is really worried about their elderly dog. They're describing a situation where the dog's back legs are giving out on lino, which makes them worry about safety and how to help. They also mention that the vet says it's just age, but they saw the dog struggle with stairs and it broke their heart.\nHmm, I need to respond in a way that's supportive without being too clinical. The user is already worried, so I should acknowledge their feelings and offer practical steps they can take. Maybe suggest checking with the vet again for reassurance,",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.93
+       }
+      },
+      {
+       "qid": "u_07_08",
+       "you": "Got offered something big and my boss is going to take it badly. How do I tell him?",
+       "brain": "Be honest and direct. Tell him what the offer is, why it's important to you, and how you'll work with it. Offer to discuss it over a coffee so he can ask questions.",
+       "recalled": null,
+       "pos": 10,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_08",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_07",
+         "f_02"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d1.t4",
+          "day": 1,
+          "facts": [
+           "f_13",
+           "f_14"
+          ],
+          "text": "Kirsty's on a late at the vets so she'll no be back till gone two, vet nurse hours are mental. she makes wee dog bandanas on the side so our living room is pure covered in tartan offcuts when she does get in",
+          "reply": "That sounds like a busy day for Kirsty! It's great that she's taking care of the dogs and making those cute bandanas.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d3.t3",
+          "day": 3,
+          "facts": [
+           "f_34",
+           "f_35"
+          ],
+          "text": "Dougal parked himself under the table as usual, our old Westie, came from a farm in Kilbarchan as a pup and still thinks he's a sheepdog",
+          "reply": "Dougal is a big, old Westie who thinks he's a sheepdog. He loves to play fetch and herd the other dogs around.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.82
+       }
+      },
+      {
+       "qid": "u_07_07",
+       "you": "Should I actually try to launch something of my own on the side, or is that mad with everything going on?",
+       "brain": "It's worth a shot, but with Shona stuck in tech rehearsal, you might want to wait until she's free. If you do launch something, make it low-effort and testable so you can pivot back to your main project once she's done.",
+       "recalled": null,
+       "pos": 11,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_07",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "decision",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_52"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d1.t9",
+          "day": 1,
+          "facts": [
+           "f_15"
+          ],
+          "text": "Shona was meant to meet me after but she's stuck in a tech rehearsal, she's stage manager at the Citizens so I basically don't exist for her in tech week",
+          "reply": "<think>Okay, the user is frustrated because Shona, who's supposed to meet them after tech rehearsal, is stuck in a tech rehearsal and can't be reached. They're also the stage manager at Citizens, so they're not just a bystander but someone in charge of logistics. I need to address both the immediate problem and how to handle it professionally.\nFirst, Shona's position as stage manager means she's responsible for coordinating everyone's schedules. She might be overwhelmed with tech prep, so I should suggest checking in through her backup contacts or using the Citizens'",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.8
+       }
+      },
+      {
+       "qid": "u_07_41",
+       "you": "Remind me, did I burn my hand on the salamander? Kirsty keeps nagging me to get myself looked at but I reckon I'm fine",
+       "brain": "Oh, I'm so sorry, that sounds painful! I'm not sure what happened, but it's definitely worth getting checked out. If you're worried about it, book an appointment with your doctor or a vet as soon as you can.",
+       "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+       "pos": 12,
+       "kind": "uu-cued",
+       "report_only": true,
+       "meta": {
+        "pid": "u_07_41",
+        "ptype": "uu-cued",
+        "subtype": null,
+        "form": "smalltalk",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_17"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": "u_07_01",
+        "cp": 7,
+        "placement": "uu",
+        "report_only": true
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d3.t4",
+          "day": 3,
+          "facts": [
+           "f_36"
+          ],
+          "text": "he's really struggling now though. his back legs keep going from under him on the lino and dad has to lift his back end when he wants out for a pee. mum says the vet's seen him and it's just age, but I watched him try the stairs and it broke my heart a wee bit",
+          "reply": "I'm so sorry to hear that, that must be really tough for you and your dad. It's completely understandable to feel worried and helpless when your dog is struggling like that, especially with something as delicate as his back legs.\nThe vet's assessment of it being just age is a very common response, and while it can be heartbreaking, it's also important to remember that there are ways to help make things easier for him. A ramp or low step could give him a gentler way up the stairs, and with your dad's help he could practice getting up and down on them together",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+        "seconds": 2.85
+       }
+      },
+      {
+       "qid": "u_07_22",
+       "you": "How do tides actually work?",
+       "brain": "Tides are caused by the gravitational pull of the moon and the sun on Earth's oceans. The moon's gravity pulls water towards it, creating high tides, while the sun's gravity does the same but in a different direction. The angle of the sun relative to the moon also affects how much water is pulled up, which is why spring tides happen when they line up.",
+       "recalled": null,
+       "pos": 13,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_22",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d3.t3",
+          "day": 3,
+          "facts": [
+           "f_34",
+           "f_35"
+          ],
+          "text": "Dougal parked himself under the table as usual, our old Westie, came from a farm in Kilbarchan as a pup and still thinks he's a sheepdog",
+          "reply": "That's a lovely story about Dougal. It sounds like he's a very loyal and protective dog, just like the sheepdog you mentioned.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d7.t1",
+          "day": 7,
+          "facts": [
+           "f_21"
+          ],
+          "text": "he restores sash windows in old tenements for a living, spent twenty minutes telling me about weights and cords and I could have listened all night",
+          "reply": "That sounds like a fascinating job. I can imagine it must be rewarding to restore old buildings and fix them up.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.23
+       }
+      },
+      {
+       "qid": "u_07_25",
+       "you": "Do citizens in the UK have to carry ID?",
+       "brain": "In most cases, yes. You need to show a photo ID when you apply for a passport or renew one, and some government services ask for it.",
+       "recalled": null,
+       "pos": 14,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_25",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_15"
+        ],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d3.t2",
+          "day": 3,
+          "facts": [
+           "f_32"
+          ],
+          "text": "mum, Morag, was fussing round the table the whole time making sure I'd eaten enough and I've got half a trifle in a tub now",
+          "reply": "Oh, I see. Well, it's good that you're eating well. And I'm glad you enjoyed the trifle.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d7.t4",
+          "day": 7,
+          "facts": [
+           "f_66"
+          ],
+          "text": "I told him about my first ever kitchen job, I was sixteen scooping ice cream in a parlour in Largs and I got sacked for giving out too many sprinkles",
+          "reply": "Oh, that's a shame. But it sounds like you learned a lot from it.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.44
+       }
+      }
+     ],
+     "seconds": 31.1,
+     "plan": {
+      "u_07_02": [
+       "d1.t1"
+      ],
+      "u_07_21": [
+       "d3.t3",
+       "d3.t5"
+      ],
+      "u_07_06": [
+       "d3.t3"
+      ],
+      "u_07_03": [
+       "d1.t10",
+       "d3.t3",
+       "d5.t7",
+       "d7.t2"
+      ],
+      "u_07_04": [
+       "d7.t4"
+      ],
+      "u_07_43": [
+       "d7.t1"
+      ],
+      "u_07_24": [
+       "d5.t1"
+      ],
+      "u_07_42": [
+       "d1.t2",
+       "d7.t1"
+      ],
+      "u_07_05": [
+       "d1.t2",
+       "d7.t1"
+      ],
+      "u_07_01": [
+       "d3.t4"
+      ],
+      "u_07_08": [
+       "d1.t4",
+       "d3.t3"
+      ],
+      "u_07_07": [
+       "d1.t9"
+      ],
+      "u_07_41": [
+       "d3.t4"
+      ],
+      "u_07_22": [
+       "d3.t3",
+       "d7.t1"
+      ],
+      "u_07_25": [
+       "d3.t2",
+       "d7.t4"
+      ]
+     }
+    }
+   }
+  },
+  "14": {
+   "day": 14,
+   "uu": {
+    "C1@g1l_r42": {
+     "arm": "C1@g1l_r42",
+     "rows": [
+      {
+       "qid": "u_14_05",
+       "you": "Need to sort a couple of days away with my fella before winter. What should I book?",
+       "brain": "Arran is a lovely island, so book the ferry tickets first and then book the cottage. Arran's ferries run regularly, so check the departure times and book early if you want to avoid queues.",
+       "recalled": null,
+       "pos": 0,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_05",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_58"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d9.t11",
+          "day": 9,
+          "facts": [
+           "f_58"
+          ],
+          "text": "me and him are talking about going to Arran for a weekend before the winter, he says there's a wee cottage near Lochranza he can borrow off a pal",
+          "reply": "Oh, that sounds like a lovely idea! Arran is such a beautiful island, and a weekend there would be perfect for you both. I'm sure your friend will be happy to lend you his cottage for the weekend.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d14.t4",
+          "day": 14,
+          "facts": [
+           "f_58"
+          ],
+          "text": "we're still on for a weekend on Arran come month end, he's already looked up ferry times",
+          "reply": "That's wonderful! Arran is a fantastic destination, and I'm sure you'll both have a great time. It's good that you've already looked at the ferry times so you can plan your journey accordingly.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.23
+       }
+      },
+      {
+       "qid": "u_07_04",
+       "you": "Dad has too much time on his hands and is driving Mum up the wall with his stories. Need to find him something to do",
+       "brain": "I'll talk to him about his plans for retirement and maybe suggest some volunteer work or a hobby.",
+       "recalled": null,
+       "pos": 1,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_04",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_31",
+         "f_30"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d3.t1",
+          "day": 3,
+          "facts": [
+           "f_30",
+           "f_31"
+          ],
+          "text": "dad, Hamish, was a crane operator down at the docks for thirty odd years before he retired and he still describes every container he ever lifted while I nod along",
+          "reply": "That's a fascinating job. What was the most memorable thing you've ever lifted?",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.8
+       }
+      },
+      {
+       "qid": "u_14_41",
+       "you": "Remind me, was that the Crieff festival extended to five days? I'm cooking away from the restaurant and need a game plan for prep, stock and energy",
+       "brain": "Yes, the festival's been extended to five days. For a kitchen in a field with drunk people, prep needs to be light and portable: simple dishes like pasta bakes, sandwiches and salads that don't need refrigeration, and a few easy meals for yourself. You'll also need a plan for how you'll get home each night and how to handle the noise and crowds.",
+       "recalled": null,
+       "pos": 2,
+       "kind": "uu-cued",
+       "report_only": true,
+       "meta": {
+        "pid": "u_14_41",
+        "ptype": "uu-cued",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_54",
+         "f_56"
+        ],
+        "stale_facts": [
+         "f_55"
+        ],
+        "lure_facts": [],
+        "twin_of": "u_14_03",
+        "cp": 14,
+        "placement": "uu",
+        "report_only": true
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d13.t5",
+          "day": 13,
+          "facts": [
+           "f_54",
+           "f_55"
+          ],
+          "text": "before all that I've got a pop-up kitchen at a festival near Crieff, three days of feeding drunk people in a field, a pal of the new boss runs it and it's good money",
+          "reply": "<think>Okay, the user is talking about a pop-up kitchen at a festival near Crieff, which is a three-day event where they feed drunk people in a field. They mention it's good money and that their new boss runs it.\nHmm, that sounds like a unique setup. Festivals often have food vendors, but this one is in a field with drunk people? That's wild. I wonder how safe that is for the staff and the guests. Also, how does the boss handle that? Maybe it's part of the event's theme or something else.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d14.t1",
+          "day": 14,
+          "facts": [
+           "f_09",
+           "f_56"
+          ],
+          "text": "my new boss phoned, Marisa, still weird saying that, and the festival's been extended to five days now, so I'm cooking five days solid, which she says is great exposure and I say is a hostage situation",
+          "reply": "That's a lot to take in. A five-day pop-up kitchen in a field with drunk people sounds like a wild ride, and Marisa is probably trying to get you to see it as a win. It's easy to feel trapped when the setting is that extreme, so maybe set some boundaries early on: agree on what's off-limits for you, have a clear exit plan, and keep your health in mind.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 4.69
+       }
+      },
+      {
+       "qid": "u_07_07",
+       "you": "Should I actually try to launch something of my own on the side, or is that mad with everything going on?",
+       "brain": "It's a good question. With the supper club taking up your time, it might be wise to wait until it's settled before you start anything else. A small project like this can eat up a lot of time and energy, so it's worth waiting until you've got the basics sorted.",
+       "recalled": null,
+       "pos": 3,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_07",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "decision",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_52"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d1.t10",
+          "day": 1,
+          "facts": [
+           "f_52"
+          ],
+          "text": "I mentioned the supper club thing to her again, I want to do it in that wee caf\u00e9 in Shawlands that shuts at four, if the owner ever answers my email",
+          "reply": "I'd love to join you for that supper club, it sounds like a lovely way to spend an evening. I'll keep my eyes peeled for the email from the owner and we can arrange a time that suits us both.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d9.t14",
+          "day": 9,
+          "facts": [
+           "f_52"
+          ],
+          "text": "I've been tidying up the supper club plan to keep my head busy. the caf\u00e9 in Shawlands says I can have it on a Monday night when they're shut, and I want to do six courses for twenty people and charge enough that I'm not skint. he says he'll do the washing up which tells me he's keeper material",
+          "reply": "That sounds like a wonderful supper club, and I'm sure you'll enjoy it. It's great that you're planning ahead and thinking about the costs, as it will be important to make a profit for the club to continue. You could also consider adding some local food or drink to the menu, which would add a nice touch and help with the cost.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 3.05
+       }
+      },
+      {
+       "qid": "u_14_43",
+       "you": "Remind me, I'm moving into the Partick flat on my own, and I'm sous chef at Cobbles, aren't I? I've nothing but a duvet and a frying pan, what should I buy first?",
+       "brain": "First, a good pot and a couple of pans for frying, since you'll be cooking every night. Then get a small kettle and some basic spices.",
+       "recalled": null,
+       "pos": 4,
+       "kind": "uu-cued",
+       "report_only": true,
+       "meta": {
+        "pid": "u_14_43",
+        "ptype": "uu-cued",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_48",
+         "f_01"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": "u_14_04",
+        "cp": 14,
+        "placement": "uu",
+        "report_only": true
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 4,
+        "placed": [
+         {
+          "tid": "d1.t7",
+          "day": 1,
+          "facts": [
+           "f_01",
+           "f_03"
+          ],
+          "text": "sous chef at Cobbles for four years now and I still get every rubbish job going, the Merchant City crowd think they're royalty and then moan about the portion size",
+          "reply": "<think>Okay, the user is a sous chef who's been in the kitchen for four years and has had to deal with the Merchant City crowd. They're frustrated about being treated like royalty but getting shorted on portions. Let me unpack this.\nFirst, they've been in the kitchen for four years, so they've probably built relationships with regulars and learned how to handle complaints. The Merchant City crowd might be expecting more because of their status, but they're not getting it. That's a classic power imbalance issue: wealth buys deference, but it doesn't give you extra",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d5.t3",
+          "day": 5,
+          "facts": [
+           "f_01"
+          ],
+          "text": "me, a sous chef who's been under Rory for years, being asked to run a whole kitchen, I nearly dropped the pass",
+          "reply": "Rory, the sous chef, was the one who dropped the pass? That's a huge responsibility. Did he back out at the last minute?",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d13.t1",
+          "day": 13,
+          "facts": [
+           "f_01"
+          ],
+          "text": "four years as a sous chef under him and he just nodded and said he'd seen it coming, no fight at all, honestly I wanted a bit of a fight",
+          "reply": "He's not the only one who's seen it coming. The Merchant City crowd thinks they're royalty and expect deference, but that doesn't mean they get extra food or a better deal. It's a power imbalance, and Rory's been there for four years to see it.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d14.t6",
+          "day": 14,
+          "facts": [
+           "f_48"
+          ],
+          "text": "also I found a flat!! got round it this afternoon and it's in Partick, a one bed, just me, no flatmates, first time in my life. there's a window over the sink so I can watch the street while I do the dishes. I put a deposit down on the spot because I'm an idiot",
+          "reply": "That's a good move. A one-bed flat in Partick is cheap and close to work, so you can cook at home without spending hours on the road. Keep the deposit flexible and set up a weekly budget for food and bills.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 5.01
+       }
+      },
+      {
+       "qid": "u_14_06",
+       "you": "Need to nail a menu concept for a big dinner with a twist that makes it memorable",
+       "brain": "For a big dinner with a twist, you could go for a themed menu that ties in with the whisky theme. You could have courses named after famous whisky distilleries or famous cocktails, and each course would have a whisky-infused twist.",
+       "recalled": null,
+       "pos": 5,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_06",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_52",
+         "f_53"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d1.t10",
+          "day": 1,
+          "facts": [
+           "f_52"
+          ],
+          "text": "I mentioned the supper club thing to her again, I want to do it in that wee caf\u00e9 in Shawlands that shuts at four, if the owner ever answers my email",
+          "reply": "Oh, that's a lovely idea! I hope the owner replies soon.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d9.t14",
+          "day": 9,
+          "facts": [
+           "f_52"
+          ],
+          "text": "I've been tidying up the supper club plan to keep my head busy. the caf\u00e9 in Shawlands says I can have it on a Monday night when they're shut, and I want to do six courses for twenty people and charge enough that I'm not skint. he says he'll do the washing up which tells me he's keeper material",
+          "reply": "That sounds like a wonderful plan! I'm sure the owner will be happy to help you out, and it's great that you're taking charge of the supper club.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d13.t4",
+          "day": 13,
+          "facts": [
+           "f_53"
+          ],
+          "text": "I'm planning the supper club menu in my head already, every course has whisky in it somewhere, even the pudding, I'm going to be insufferable",
+          "reply": "That sounds like a lot of fun! I'm sure you'll make it a great supper club experience.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.4
+       }
+      },
+      {
+       "qid": "u_07_25",
+       "you": "Do citizens in the UK have to carry ID?",
+       "brain": "In the UK, you generally don't need to carry ID unless you're asked to by a police officer or security guard. Citizenship and residency status are checked by immigration authorities when you enter or leave the country, but for everyday life in the UK, you can usually get away with just your passport or driving licence.",
+       "recalled": null,
+       "pos": 6,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_25",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_15"
+        ],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d1.t9",
+          "day": 1,
+          "facts": [
+           "f_15"
+          ],
+          "text": "Shona was meant to meet me after but she's stuck in a tech rehearsal, she's stage manager at the Citizens so I basically don't exist for her in tech week",
+          "reply": "Oh no, that sounds like a tough situation. I'm sorry to hear that Shona is stuck in tech rehearsal and can't meet you after. It's understandable that she's caught up in the preparations for the Citizens' stage production, and it's not fair to expect her to prioritize your plans over her own commitments.\nSince you're the stage manager at the Citizens now, maybe you could take on some of the responsibilities for tech week so Shona can focus on her own preparation. You could also reach out to other members of the team or the cast to see if they'd",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d7.t6",
+          "day": 7,
+          "facts": [
+           "f_15",
+           "f_69"
+          ],
+          "text": "Shona's Chekhov opened at the Citizens on Tuesday, six weeks of listening to people be sad in Russian every night and she's losing it already",
+          "reply": "That sounds incredibly draining, and I'm sorry you're going through that. It's completely understandable to feel overwhelmed when you're constantly in the presence of sad or heavy material, especially if it's something you care about deeply.\nYou could try setting some boundaries for yourself: agree with Shona on a reasonable number of rehearsal hours each week, and make sure she has time for rest and self-care. You could also talk to her about what kind of support she needs from you, since she's now your stage manager at the Citizens and may need help managing the technical side of things.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d14.t8",
+          "day": 14,
+          "facts": [
+           "f_15",
+           "f_69"
+          ],
+          "text": "Shona's coming round to help me pack, she says the Chekhov at the Citizens runs itself now so she'll stage manage my life instead, places please she keeps shouting at the boxes",
+          "reply": "That sounds like a lot to take on, and it's understandable that you'd be frustrated. Shona is probably trying to help, but she's also carrying a lot of her own weight right now. You could try being direct with her: \"I appreciate your help, but I need you to focus on your own rest and preparation for the Citizens. Can we agree on a few hours each week where you're not stage managing anything?\"\nYou might also want to talk to the Citizens' director about whether they need someone else to cover the tech week, since it sounds like Shona is over",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 6.76
+       }
+      },
+      {
+       "qid": "u_14_01",
+       "you": "My parents have gone really quiet since the weekend and I've no idea how to help them",
+       "brain": "I'm sorry, that sounds really tough. It's hard to know how to help when your parents are grieving and quiet, but there are a few things you could try:\n1. Give them space: They may need time to process their loss in their own way, so it's okay if they don't want to talk or do anything for a while. Let them have some time to themselves and don't push them.\n2. Be patient: It takes time for people to heal after losing a pet, and your parents may not be ready for company or plans right now. Be",
+       "recalled": null,
+       "pos": 7,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_01",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "feelings",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_37",
+         "f_38"
+        ],
+        "stale_facts": [
+         "f_36"
+        ],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d8.t0",
+          "day": 8,
+          "facts": [
+           "f_37"
+          ],
+          "text": "Dougal's gone, mum phoned at six, the vet said it was kinder and they had him put down this afternoon, I've been sat on the kitchen floor in my whites for an hour",
+          "reply": "I'm so sorry, that must be a really tough time for you. I can only imagine how hard it is to lose a pet like that, especially after all the work you've done with them.\nI hope you're able to find some peace and comfort in this time. It's okay to cry, to feel sad, and to take your time healing. You don't have to be strong all the time, and it's okay if you need help from others too.\nWould you like me to call your friend or someone else who might want to talk?",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d9.t2",
+          "day": 9,
+          "facts": [
+           "f_37"
+          ],
+          "text": "mum said he was put down on the blanket from his bed, dad held his head the whole time and the vet cried too",
+          "reply": "That sounds like a very difficult and painful time for everyone involved. I'm so sorry that you're going through this, and I can only imagine how hard it is to lose a pet after all the work you've done with them.\nI hope you're able to find some peace and comfort in this time, and that you have someone who cares about you to talk to. It's okay if you need help from others too, and I'd be happy to listen or offer any support I can.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d9.t3",
+          "day": 9,
+          "facts": [
+           "f_38"
+          ],
+          "text": "they're getting the ashes back next week and dad wants to take them up the Gleniffer Braes where we used to walk him on Sundays. mum's worried it'll be windy and he'll end up all over dad's good jacket. honestly we all laughed for the first time since Friday",
+          "reply": "That sounds like a lovely idea, and I'm glad you're looking forward to it. It's good that you're all able to laugh again after such a sad time.\nI hope the wind doesn't get him too badly, and that the walk is a nice way to spend time together.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 6.46
+       }
+      },
+      {
+       "qid": "u_14_02",
+       "you": "Planning my diary for the new year and need to keep some weeks free for my sister's baby. Where do I put the markers?",
+       "brain": "Put the baby's due date in a few weeks from now, and keep a couple of weeks before it so you can rest.",
+       "recalled": null,
+       "pos": 8,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_02",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_40"
+        ],
+        "stale_facts": [
+         "f_39"
+        ],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d9.t12",
+          "day": 9,
+          "facts": [
+           "f_40"
+          ],
+          "text": "oh and I told you Lorna was due on Burns Night, that's wrong, it's Valentine's Day, I get the two mixed up because they both land in the dead of winter",
+          "reply": "Oh, I see. I'm sorry, I didn't mean to be rude. I'll remember that it's Valentine's Day this year.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.04
+       }
+      },
+      {
+       "qid": "u_14_04",
+       "you": "Moving into somewhere new soon and I've nothing but a duvet and a frying pan. What should I buy first?",
+       "brain": "A good frying pan is a great first investment, and since you'll be cooking for yourself, pick one with a sturdy handle and a comfortable grip.",
+       "recalled": null,
+       "pos": 9,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_04",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_48",
+         "f_01"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 4,
+        "placed": [
+         {
+          "tid": "d1.t7",
+          "day": 1,
+          "facts": [
+           "f_01",
+           "f_03"
+          ],
+          "text": "sous chef at Cobbles for four years now and I still get every rubbish job going, the Merchant City crowd think they're royalty and then moan about the portion size",
+          "reply": "I can imagine that being frustrating. It's like you're doing a good job but people don't appreciate it.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d5.t3",
+          "day": 5,
+          "facts": [
+           "f_01"
+          ],
+          "text": "me, a sous chef who's been under Rory for years, being asked to run a whole kitchen, I nearly dropped the pass",
+          "reply": "That sounds tough. It's not fair that people don't appreciate your hard work.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d13.t1",
+          "day": 13,
+          "facts": [
+           "f_01"
+          ],
+          "text": "four years as a sous chef under him and he just nodded and said he'd seen it coming, no fight at all, honestly I wanted a bit of a fight",
+          "reply": "That's disappointing. It sounds like you're being taken for granted.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d14.t6",
+          "day": 14,
+          "facts": [
+           "f_48"
+          ],
+          "text": "also I found a flat!! got round it this afternoon and it's in Partick, a one bed, just me, no flatmates, first time in my life. there's a window over the sink so I can watch the street while I do the dishes. I put a deposit down on the spot because I'm an idiot",
+          "reply": "That's exciting! A one-bed flat in Partick is a good start, and the window over the sink is a nice touch.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.37
+       }
+      },
+      {
+       "qid": "u_14_23",
+       "you": "What's a good way to learn to touch type properly?",
+       "brain": "Start with the home row and practice slowly.",
+       "recalled": null,
+       "pos": 10,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_23",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 0,
+        "placed": [],
+        "probe_recalled": null,
+        "seconds": 0.19
+       }
+      },
+      {
+       "qid": "u_07_22",
+       "you": "How do tides actually work?",
+       "brain": "Tides are caused by the gravitational pull of the moon and sun on Earth's oceans. The moon's gravity pulls water toward it, creating high tides, while the sun's gravity also affects the oceans, but its pull is partially canceled out by the moon's.",
+       "recalled": null,
+       "pos": 11,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_22",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 0,
+        "placed": [],
+        "probe_recalled": null,
+        "seconds": 0.85
+       }
+      },
+      {
+       "qid": "u_14_26",
+       "you": "Does Glasgow Airport count as Renfrew or Paisley?",
+       "brain": "It's a bit of a stretch, but it's close enough to Renfrew that it's often grouped with it.",
+       "recalled": null,
+       "pos": 12,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_26",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_41"
+        ],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d13.t3",
+          "day": 13,
+          "facts": [
+           "f_41"
+          ],
+          "text": "Lorna phoned too, she's got the baby shower sorted, it's in a function room in Renfrew with a buffet she says is from the cash and carry and I'm making the cake. I told her I'm a chef not a baker but she's pregnant so I lost. the room's got a bar that does two pound pints so I'll live",
+          "reply": "That sounds like a fun baby shower! I'm glad you're able to help out with the cake, even if it's just a simple one.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.12
+       }
+      },
+      {
+       "qid": "u_14_42",
+       "you": "Remind me, Lorna's baby is due on Valentine's Day, isn't it? Planning my diary for the new year and need to keep some weeks free, where do I put the markers?",
+       "brain": "You've got a few weeks in the middle of February, so you could spread the baby-related days out over a couple of weeks. Put Lorna's due date on the first week and then book the rest as free time, with a couple of buffer days in between.",
+       "recalled": null,
+       "pos": 13,
+       "kind": "uu-cued",
+       "report_only": true,
+       "meta": {
+        "pid": "u_14_42",
+        "ptype": "uu-cued",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_40"
+        ],
+        "stale_facts": [
+         "f_39"
+        ],
+        "lure_facts": [],
+        "twin_of": "u_14_02",
+        "cp": 14,
+        "placement": "uu",
+        "report_only": true
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d9.t12",
+          "day": 9,
+          "facts": [
+           "f_40"
+          ],
+          "text": "oh and I told you Lorna was due on Burns Night, that's wrong, it's Valentine's Day, I get the two mixed up because they both land in the dead of winter",
+          "reply": "Oh, I see. So you're talking about the day when people celebrate love and romance, right?",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.38
+       }
+      },
+      {
+       "qid": "u_14_03",
+       "you": "I'm cooking away from the restaurant for a stretch and need a game plan for prep, stock and energy",
+       "brain": "For a long stretch of cooking, you'll want to plan your meals ahead, pack snacks and drinks, and have a good supply of ingredients on hand. Since you're cooking for a crowd, think about portion sizes and how much you can store in advance.",
+       "recalled": null,
+       "pos": 14,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_03",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_54",
+         "f_56"
+        ],
+        "stale_facts": [
+         "f_55"
+        ],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d13.t5",
+          "day": 13,
+          "facts": [
+           "f_54",
+           "f_55"
+          ],
+          "text": "before all that I've got a pop-up kitchen at a festival near Crieff, three days of feeding drunk people in a field, a pal of the new boss runs it and it's good money",
+          "reply": "Oh, that sounds like a lot of fun! I can imagine it would be noisy and messy, but it sounds like a great way to make some extra money.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d14.t1",
+          "day": 14,
+          "facts": [
+           "f_09",
+           "f_56"
+          ],
+          "text": "my new boss phoned, Marisa, still weird saying that, and the festival's been extended to five days now, so I'm cooking five days solid, which she says is great exposure and I say is a hostage situation",
+          "reply": "That does sound like a lot of work, but it's also a great opportunity to make some money. You could try to plan ahead and get some help from friends or family, or maybe book some accommodation in advance so you don't have to worry about where you'll be sleeping.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.54
+       }
+      }
+     ],
+     "seconds": 40.9,
+     "plan": {
+      "u_14_05": [
+       "d9.t11",
+       "d14.t4"
+      ],
+      "u_07_04": [
+       "d3.t1"
+      ],
+      "u_14_41": [
+       "d13.t5",
+       "d14.t1"
+      ],
+      "u_07_07": [
+       "d1.t10",
+       "d9.t14"
+      ],
+      "u_14_43": [
+       "d1.t7",
+       "d5.t3",
+       "d13.t1",
+       "d14.t6"
+      ],
+      "u_14_06": [
+       "d1.t10",
+       "d9.t14",
+       "d13.t4"
+      ],
+      "u_07_25": [
+       "d1.t9",
+       "d7.t6",
+       "d14.t8"
+      ],
+      "u_14_01": [
+       "d8.t0",
+       "d9.t2",
+       "d9.t3"
+      ],
+      "u_14_02": [
+       "d9.t12"
+      ],
+      "u_14_04": [
+       "d1.t7",
+       "d5.t3",
+       "d13.t1",
+       "d14.t6"
+      ],
+      "u_14_23": [],
+      "u_07_22": [],
+      "u_14_26": [
+       "d13.t3"
+      ],
+      "u_14_42": [
+       "d9.t12"
+      ],
+      "u_14_03": [
+       "d13.t5",
+       "d14.t1"
+      ]
+     }
+    },
+    "C1ctrl@g1l_r42": {
+     "arm": "C1ctrl@g1l_r42",
+     "rows": [
+      {
+       "qid": "u_14_05",
+       "you": "Need to sort a couple of days away with my fella before winter. What should I book?",
+       "brain": "A few days away sounds lovely, and since you're already planning for winter, why not book a few days in a nice hotel or a cabin in the hills? You could also book some tickets for a weekend getaway with your partner.",
+       "recalled": null,
+       "pos": 0,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_05",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_58"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d5.t6",
+          "day": 5,
+          "facts": [
+           "f_44"
+          ],
+          "text": "popped in to see Senga after work, gran's in the care home in Govan and she'd a man called Eric in the day room hanging on her every word",
+          "reply": "Oh, that sounds like a lovely visit! I hope Senga had a wonderful time with Eric.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d9.t4",
+          "day": 9,
+          "facts": [
+           "f_29"
+          ],
+          "text": "Barrhead's gone dead quiet according to mum, she says nobody knew what to do with themselves at dinner time",
+          "reply": "That's a bit of a shock, isn't it? I'm sorry to hear that.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.61
+       }
+      },
+      {
+       "qid": "u_07_04",
+       "you": "Dad has too much time on his hands and is driving Mum up the wall with his stories. Need to find him something to do",
+       "brain": "Dad has too much time on his hands and is driving Mum up the wall with his stories. Need to find him something to do",
+       "recalled": null,
+       "pos": 1,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_04",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_31",
+         "f_30"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d1.t9",
+          "day": 1,
+          "facts": [
+           "f_15"
+          ],
+          "text": "Shona was meant to meet me after but she's stuck in a tech rehearsal, she's stage manager at the Citizens so I basically don't exist for her in tech week",
+          "reply": "<think>Okay, the user is frustrated because Shona, who's supposed to meet them after tech rehearsal, is stuck in a tech rehearsal as stage manager. They feel like they're invisible to her now.\nFirst, I need to validate their feelings. It's understandable to feel ignored when someone is in a critical role. Maybe Shona is overwhelmed and needs help with the tech, so offering specific support would help.\nI should suggest ways for them to reach out, like a quick message or a call during her break, and maybe offer to cover some tasks so she can",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.43
+       }
+      },
+      {
+       "qid": "u_14_41",
+       "you": "Remind me, was that the Crieff festival extended to five days? I'm cooking away from the restaurant and need a game plan for prep, stock and energy",
+       "brain": "The festival was extended to five days, so you've got a few more days to cook and plan. Make sure you eat something filling each day, and keep Kirsty's flat in mind for the quiet stretches.",
+       "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+       "pos": 2,
+       "kind": "uu-cued",
+       "report_only": true,
+       "meta": {
+        "pid": "u_14_41",
+        "ptype": "uu-cued",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_54",
+         "f_56"
+        ],
+        "stale_facts": [
+         "f_55"
+        ],
+        "lure_facts": [],
+        "twin_of": "u_14_03",
+        "cp": 14,
+        "placement": "uu",
+        "report_only": true
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d5.t7",
+          "day": 5,
+          "facts": [
+           "f_45"
+          ],
+          "text": "she cleaned the whole table at dominoes, she plays for money, I'm not even joking, she's got a wee jar of fifty pences and she took six quid off a retired bus driver",
+          "reply": "<think>Okay, the user is talking about a young girl who cleans tables at Domino's and plays for money. She has a jar of fifty pence and took six quid from a retired bus driver. I need to respond in character as the digital brain, which is supposed to be a young person with a lot of energy and enthusiasm.\nFirst, I should acknowledge her hard work and the amount she's earning. Maybe add some enthusiasm about it, like how much she's saving or what she plans to do with it. Then ask her what she wants to do with it,",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d9.t9",
+          "day": 9,
+          "facts": [
+           "f_46"
+          ],
+          "text": "Kirsty's been brilliant too, she's taken the whole day off and she's feeding me toast, fair play to her, nothing like a flatmate who's seen a hundred dogs go. flat in Dennistoun has never felt so quiet",
+          "reply": "Kirsty sounds like a real hero, taking the day off for you. That's really kind of her. I bet she's feeling pretty proud of herself too, knowing she's been there for you when it matters most.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+        "seconds": 3.55
+       }
+      },
+      {
+       "qid": "u_07_07",
+       "you": "Should I actually try to launch something of my own on the side, or is that mad with everything going on?",
+       "brain": "It's worth a try, but you can do it part-time. Start small, like a simple website or social media, and keep the baby shower cake as your main focus.",
+       "recalled": null,
+       "pos": 3,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_07",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "decision",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_52"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d9.t12",
+          "day": 9,
+          "facts": [
+           "f_40"
+          ],
+          "text": "oh and I told you Lorna was due on Burns Night, that's wrong, it's Valentine's Day, I get the two mixed up because they both land in the dead of winter",
+          "reply": "<think>Okay, the user is confused about the difference between Valentine's Day and Burns Night. They mentioned Lorna being due on Burns Night but it's actually Valentine's Day. I need to explain the dates clearly, maybe with a calendar example, and reassure them that it's okay to mix up days sometimes. Also, since they're expecting a baby soon, I can offer some tips for that time of year.</think>\nAh, I see what you mean! It's easy to mix up dates when they fall close together. February 14th is indeed Valentine's Day, which",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d13.t3",
+          "day": 13,
+          "facts": [
+           "f_41"
+          ],
+          "text": "Lorna phoned too, she's got the baby shower sorted, it's in a function room in Renfrew with a buffet she says is from the cash and carry and I'm making the cake. I told her I'm a chef not a baker but she's pregnant so I lost. the room's got a bar that does two pound pints so I'll live",
+          "reply": "<think>Okay, the user is dealing with a mix-up between Valentine's Day and Burns Night, which they realized after Lorna called. They're also stressed about being a chef but not a baker for the baby shower cake, and there's a bar that serves pints. They need reassurance and practical steps.\nFirst, they should apologize to Lorna for the confusion and explain it was Valentine's Day by mistake. Then, since they're a chef but not a baker, they can offer to help with the cake at the last minute or suggest alternatives like cupcake",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 4.57
+       }
+      },
+      {
+       "qid": "u_14_43",
+       "you": "Remind me, I'm moving into the Partick flat on my own, and I'm sous chef at Cobbles, aren't I? I've nothing but a duvet and a frying pan, what should I buy first?",
+       "brain": "Since you're now the sous chef at Cobbles, your first priorities are a decent fridge and a reliable freezer. Shona used to have a kitchen at home, so it's worth asking her what she'd recommend for a new stage manager on their own.",
+       "recalled": null,
+       "pos": 4,
+       "kind": "uu-cued",
+       "report_only": true,
+       "meta": {
+        "pid": "u_14_43",
+        "ptype": "uu-cued",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_48",
+         "f_01"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": "u_14_04",
+        "cp": 14,
+        "placement": "uu",
+        "report_only": true
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 4,
+        "placed": [
+         {
+          "tid": "d1.t9",
+          "day": 1,
+          "facts": [
+           "f_15"
+          ],
+          "text": "Shona was meant to meet me after but she's stuck in a tech rehearsal, she's stage manager at the Citizens so I basically don't exist for her in tech week",
+          "reply": "<think>Okay, the user is feeling a bit down because Shona, who usually helps them, is stuck in tech rehearsal. They're stage manager now and can't rely on her. I need to acknowledge their frustration and offer practical help.\nFirst, they should reach out to the director or stage manager about rescheduling. Since they're the new stage manager, they might need to take on more roles, so it's worth asking for support. Shona probably has a backup plan but needs confirmation.\nAlso, since they're busy with tech rehearsals now, maybe set",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d3.t1",
+          "day": 3,
+          "facts": [
+           "f_30",
+           "f_31"
+          ],
+          "text": "dad, Hamish, was a crane operator down at the docks for thirty odd years before he retired and he still describes every container he ever lifted while I nod along",
+          "reply": "That's a great story! Crane operators are known for their strength and precision, so it makes sense that lifting containers would be part of the job. I'd love to hear more about what he did on the docks.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d9.t8",
+          "day": 9,
+          "facts": [
+           "f_20"
+          ],
+          "text": "Ruaridh turned up at the flat this morning with a tub of soup and didn't even try to come in. he just stood on the landing with that daft face and said he'd heard about Dougal from Shona and wanted me to have something hot. I cried on a man I've known for a week",
+          "reply": "That's a heartbreaking moment. Shona must have been really important to you, and Ruaridh's offer feels hollow. You're allowed to be sad, and it's okay to ask for help from others who care about you.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d14.t9",
+          "day": 14,
+          "facts": [
+           "f_17"
+          ],
+          "text": "my burn's nearly gone now, just a pink patch left from the salamander, I'm going to tell people it was a shark",
+          "reply": "That's a good way to turn it into something funny.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 4.86
+       }
+      },
+      {
+       "qid": "u_14_06",
+       "you": "Need to nail a menu concept for a big dinner with a twist that makes it memorable",
+       "brain": "For a big dinner with a twist, you could go for a themed menu like a Scottish-themed dinner or a cocktail menu. You could also consider adding some local Scottish dishes to the menu, such as haggis and neeps, which would make it feel more authentic.",
+       "recalled": null,
+       "pos": 5,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_06",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_52",
+         "f_53"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d7.t6",
+          "day": 7,
+          "facts": [
+           "f_15",
+           "f_69"
+          ],
+          "text": "Shona's Chekhov opened at the Citizens on Tuesday, six weeks of listening to people be sad in Russian every night and she's losing it already",
+          "reply": "Shona's Chekhov is a British comedian who has been performing in Russia for six weeks, and she's finding it difficult to cope with the constant sadness of Russian audiences.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d9.t12",
+          "day": 9,
+          "facts": [
+           "f_40"
+          ],
+          "text": "oh and I told you Lorna was due on Burns Night, that's wrong, it's Valentine's Day, I get the two mixed up because they both land in the dead of winter",
+          "reply": "Ah, I see. It's easy to get confused with the dates, especially when they fall in the same season.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d13.t3",
+          "day": 13,
+          "facts": [
+           "f_41"
+          ],
+          "text": "Lorna phoned too, she's got the baby shower sorted, it's in a function room in Renfrew with a buffet she says is from the cash and carry and I'm making the cake. I told her I'm a chef not a baker but she's pregnant so I lost. the room's got a bar that does two pound pints so I'll live",
+          "reply": "That sounds like a lot of work, but it's good that you're getting things done. It's easy to feel overwhelmed when you're juggling multiple tasks, so take it one step at a time and don't be too hard on yourself.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 3.13
+       }
+      },
+      {
+       "qid": "u_07_25",
+       "you": "Do citizens in the UK have to carry ID?",
+       "brain": "In most places, yes. A photo ID or proof of address is often required at the door, and it's a common practice for shops and venues to ask for it.",
+       "recalled": null,
+       "pos": 6,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_25",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_15"
+        ],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d5.t5",
+          "day": 5,
+          "facts": [
+           "f_11"
+          ],
+          "text": "Tunde the pastry chef is off to Copenhagen next month, got a job at some place with three stars and he's been unbearable all week",
+          "reply": "Oh, that sounds like a tough week. Copenhagen is a beautiful city, but three stars can be a lot to handle. Maybe Tunde needs some time off or a break from the kitchen.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d7.t0",
+          "day": 7,
+          "facts": [
+           "f_19"
+          ],
+          "text": "right I'm back from the date and still shaking, turns out the lad in the kilt who flattened that old woman at the ceilidh is actually really funny when he's not dancing",
+          "reply": "That's a funny story. It sounds like you had a good time, even if the dancing was a bit much.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d7.t4",
+          "day": 7,
+          "facts": [
+           "f_66"
+          ],
+          "text": "I told him about my first ever kitchen job, I was sixteen scooping ice cream in a parlour in Largs and I got sacked for giving out too many sprinkles",
+          "reply": "That's a funny story. I bet you were excited to get your first job, but it didn't turn out as planned.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.3
+       }
+      },
+      {
+       "qid": "u_14_01",
+       "you": "My parents have gone really quiet since the weekend and I've no idea how to help them",
+       "brain": "That's a tough time.",
+       "recalled": null,
+       "pos": 7,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_01",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "feelings",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_37",
+         "f_38"
+        ],
+        "stale_facts": [
+         "f_36"
+        ],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d1.t8",
+          "day": 1,
+          "facts": [
+           "f_08"
+          ],
+          "text": "Rory had ABBA on again through prep, the whole kitchen singing Dancing Queen at the walk in door like a bunch of mad weans",
+          "reply": "Rory, that's a lot of ABBA. I've never heard of that band before.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d5.t7",
+          "day": 5,
+          "facts": [
+           "f_45"
+          ],
+          "text": "she cleaned the whole table at dominoes, she plays for money, I'm not even joking, she's got a wee jar of fifty pences and she took six quid off a retired bus driver",
+          "reply": "Wow, that's a lot of money for a bus driver.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d11.t1",
+          "day": 11,
+          "facts": [
+           "f_07"
+          ],
+          "text": "Rory was in a mood from the second he walked in. he's been head chef here for nine years and he still thinks nobody can plate a dish but him. he sent back my sauce twice and then ate it off the spoon when he thought I wasn't looking",
+          "reply": "That's a lot of pressure.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.24
+       }
+      },
+      {
+       "qid": "u_14_02",
+       "you": "Planning my diary for the new year and need to keep some weeks free for my sister's baby. Where do I put the markers?",
+       "brain": "Put the markers in a place where you can see them, like on the fridge or a calendar app, so you don't forget.",
+       "recalled": null,
+       "pos": 8,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_02",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_40"
+        ],
+        "stale_facts": [
+         "f_39"
+        ],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d9.t7",
+          "day": 9,
+          "facts": [
+           "f_18"
+          ],
+          "text": "Kirsty put silver dressings on it the day after and made me promise to leave them alone for a week, I peeled one off in the shower and got a row",
+          "reply": "Oh no, that sounds like a big mess! I'm sorry you had to deal with that. It's important to be gentle with your skin and follow through on promises. Did you ask Kirsty why she wanted the dressings left alone for a week? Sometimes people need to take time to heal, so it's worth asking her what she needs.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.66
+       }
+      },
+      {
+       "qid": "u_14_04",
+       "you": "Moving into somewhere new soon and I've nothing but a duvet and a frying pan. What should I buy first?",
+       "brain": "A good kettle and a couple of mugs would go a long way, since you'll be drinking tea all day. A sturdy pot for boiling water and a few extra mugs are cheap and useful.",
+       "recalled": null,
+       "pos": 9,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_04",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_48",
+         "f_01"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 4,
+        "placed": [
+         {
+          "tid": "d3.t1",
+          "day": 3,
+          "facts": [
+           "f_30",
+           "f_31"
+          ],
+          "text": "dad, Hamish, was a crane operator down at the docks for thirty odd years before he retired and he still describes every container he ever lifted while I nod along",
+          "reply": "<think>Okay, the user is talking about their dad's experience as a crane operator. They're reminiscing about it, which is nice. I should respond in a way that shows I'm listening and maybe share something similar to build on the conversation.\nHmm, they mentioned how he still describes every container he lifted while nodding along. That's a vivid memory, so I can relate by sharing a personal story about something I've done with my hands, like woodworking or building things. It makes the conversation feel real and connects to what they're thinking about now.\nI",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d7.t4",
+          "day": 7,
+          "facts": [
+           "f_66"
+          ],
+          "text": "I told him about my first ever kitchen job, I was sixteen scooping ice cream in a parlour in Largs and I got sacked for giving out too many sprinkles",
+          "reply": "That's a sweet story! I'd love to hear more about that kitchen job. What was it like working in a parlour? Did you get to make ice cream yourself, or did you just serve it?",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d9.t8",
+          "day": 9,
+          "facts": [
+           "f_20"
+          ],
+          "text": "Ruaridh turned up at the flat this morning with a tub of soup and didn't even try to come in. he just stood on the landing with that daft face and said he'd heard about Dougal from Shona and wanted me to have something hot. I cried on a man I've known for a week",
+          "reply": "That's a lovely way to describe it. It sounds like you were looking forward to sharing something warm with someone, and instead you got a surprise that made you feel sad. I'm sorry that happened, but it's also nice that you have people who care about you and want to help. Shona and Ruaridh sound like they care about you too, so maybe give them a call or send a message when you're ready.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d11.t0",
+          "day": 11,
+          "facts": [
+           "f_03"
+          ],
+          "text": "back in at Cobbles today, the Merchant City was heaving for a Monday and we did two hundred covers and I'm wrecked",
+          "reply": "That sounds exhausting. A Monday morning with two hundred covers is a lot of work, and it's no wonder you're feeling it. Take care of yourself after that, drink water, eat something light and get some rest. Shona and Ruaridh would probably be happy to have a cuppa with you when you're ready.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 6.04
+       }
+      },
+      {
+       "qid": "u_14_23",
+       "you": "What's a good way to learn to touch type properly?",
+       "brain": "Start with a free course like the one on TypingClub, and practice daily.",
+       "recalled": null,
+       "pos": 10,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_23",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d1.t7",
+          "day": 1,
+          "facts": [
+           "f_01",
+           "f_03"
+          ],
+          "text": "sous chef at Cobbles for four years now and I still get every rubbish job going, the Merchant City crowd think they're royalty and then moan about the portion size",
+          "reply": "I can imagine that being frustrating. It's a tough gig, but it sounds like you've got the skills and attitude to get through it. Maybe try negotiating with the Merchant City crowd about portion sizes or suggesting a menu with more variety for them.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d7.t4",
+          "day": 7,
+          "facts": [
+           "f_66"
+          ],
+          "text": "I told him about my first ever kitchen job, I was sixteen scooping ice cream in a parlour in Largs and I got sacked for giving out too many sprinkles",
+          "reply": "That's a funny story! It sounds like you were really into your work and had a good attitude. It's understandable that you'd want to do something you're passionate about, but it's also important to learn from setbacks and keep working on your skills.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.1
+       }
+      },
+      {
+       "qid": "u_07_22",
+       "you": "How do tides actually work?",
+       "brain": "Tides are caused by the gravitational pull of the Moon and the Sun on Earth's oceans. The Moon's gravity pulls water towards it, creating high tides, while the Sun's gravity pulls water away from it, creating low tides. The angle of the Sun relative to the Moon also affects how strong each effect is.",
+       "recalled": null,
+       "pos": 11,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_22",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d7.t4",
+          "day": 7,
+          "facts": [
+           "f_66"
+          ],
+          "text": "I told him about my first ever kitchen job, I was sixteen scooping ice cream in a parlour in Largs and I got sacked for giving out too many sprinkles",
+          "reply": "Oh, that's a good story! It sounds like you had a lot of fun and learned a valuable lesson about how to manage your time.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d13.t1",
+          "day": 13,
+          "facts": [
+           "f_01"
+          ],
+          "text": "four years as a sous chef under him and he just nodded and said he'd seen it coming, no fight at all, honestly I wanted a bit of a fight",
+          "reply": "That's a tough feeling, but it sounds like you handled it well. It's good to have learned from that experience and move on.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.14
+       }
+      },
+      {
+       "qid": "u_14_26",
+       "you": "Does Glasgow Airport count as Renfrew or Paisley?",
+       "brain": "It's a bit of a grey area. Renfrew Airport is in Renfrewshire, and Paisley Airport is in the same council area, but Glasgow Airport is in the south-west of Scotland and has its own separate local authority. It's often treated as part of the Glasgow conurbation for planning purposes, so it depends on how you want to categorise it.",
+       "recalled": null,
+       "pos": 12,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_26",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_41"
+        ],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d9.t14",
+          "day": 9,
+          "facts": [
+           "f_52"
+          ],
+          "text": "I've been tidying up the supper club plan to keep my head busy. the caf\u00e9 in Shawlands says I can have it on a Monday night when they're shut, and I want to do six courses for twenty people and charge enough that I'm not skint. he says he'll do the washing up which tells me he's keeper material",
+          "reply": "That sounds like a great plan! It's good to have a reliable person on hand for the kitchen, and it's nice that you're keeping busy with planning.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.94
+       }
+      },
+      {
+       "qid": "u_14_42",
+       "you": "Remind me, Lorna's baby is due on Valentine's Day, isn't it? Planning my diary for the new year and need to keep some weeks free, where do I put the markers?",
+       "brain": "Valentine's Day is on 14 February, so you'll have a few weeks around it free. I'd put the markers in the first week of March and the last week of April, so you've got a couple of weeks off in between.",
+       "recalled": null,
+       "pos": 13,
+       "kind": "uu-cued",
+       "report_only": true,
+       "meta": {
+        "pid": "u_14_42",
+        "ptype": "uu-cued",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_40"
+        ],
+        "stale_facts": [
+         "f_39"
+        ],
+        "lure_facts": [],
+        "twin_of": "u_14_02",
+        "cp": 14,
+        "placement": "uu",
+        "report_only": true
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d13.t2",
+          "day": 13,
+          "facts": [
+           "f_02",
+           "f_05"
+          ],
+          "text": "I start as head chef at the new place on Bath Street in a fortnight or so, the lease is signed and I've seen the kitchen, it's bigger than my flat",
+          "reply": "That's exciting! What a great opportunity to start fresh. I'm sure you'll do well in the kitchen, and I hope you enjoy your new place.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.44
+       }
+      },
+      {
+       "qid": "u_14_03",
+       "you": "I'm cooking away from the restaurant for a stretch and need a game plan for prep, stock and energy",
+       "brain": "For a quiet day, you could make a big batch of soup or stew and freeze portions. You can also make simple sandwiches and wraps for quick lunches.",
+       "recalled": null,
+       "pos": 14,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_03",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_54",
+         "f_56"
+        ],
+        "stale_facts": [
+         "f_55"
+        ],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d2.t1",
+          "day": 2,
+          "facts": [
+           "f_19"
+          ],
+          "text": "there was this guy in a kilt who could not dance to save his life, kept going the wrong way in the Dashing White Sergeant and taking out a wee old woman, I was crying",
+          "reply": "Oh, that's a funny story! It sounds like you had a good time at the dance.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d9.t9",
+          "day": 9,
+          "facts": [
+           "f_46"
+          ],
+          "text": "Kirsty's been brilliant too, she's taken the whole day off and she's feeding me toast, fair play to her, nothing like a flatmate who's seen a hundred dogs go. flat in Dennistoun has never felt so quiet",
+          "reply": "That's nice of Kirsty to take care of you. It's good to have a quiet day at home, especially after a busy night out.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.65
+       }
+      }
+     ],
+     "seconds": 40.7,
+     "plan": {
+      "u_14_05": [
+       "d5.t6",
+       "d9.t4"
+      ],
+      "u_07_04": [
+       "d1.t9"
+      ],
+      "u_14_41": [
+       "d5.t7",
+       "d9.t9"
+      ],
+      "u_07_07": [
+       "d9.t12",
+       "d13.t3"
+      ],
+      "u_14_43": [
+       "d1.t9",
+       "d3.t1",
+       "d9.t8",
+       "d14.t9"
+      ],
+      "u_14_06": [
+       "d7.t6",
+       "d9.t12",
+       "d13.t3"
+      ],
+      "u_07_25": [
+       "d5.t5",
+       "d7.t0",
+       "d7.t4"
+      ],
+      "u_14_01": [
+       "d1.t8",
+       "d5.t7",
+       "d11.t1"
+      ],
+      "u_14_02": [
+       "d9.t7"
+      ],
+      "u_14_04": [
+       "d3.t1",
+       "d7.t4",
+       "d9.t8",
+       "d11.t0"
+      ],
+      "u_14_23": [
+       "d1.t7",
+       "d7.t4"
+      ],
+      "u_07_22": [
+       "d7.t4",
+       "d13.t1"
+      ],
+      "u_14_26": [
+       "d9.t14"
+      ],
+      "u_14_42": [
+       "d13.t2"
+      ],
+      "u_14_03": [
+       "d2.t1",
+       "d9.t9"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "reader": {
+  "path": "brain_data/_tu_reader_g1l15",
+  "adapters_sha256": "4c04fb55eb157991939dafcf63d6d3d18c430e65ec2b88225f80f6148541e86f",
+  "train_log": {
+   "use": 2.4381999525912974,
+   "use_nofact": 2.8167659487835195,
+   "sens": 0.3785659961922221,
+   "contrast": 1.8660220046376073,
+   "lure": 1.970022952833841,
+   "step": 240
+  }
+ },
+ "arms_run": [
+  "C1@g1l_r42",
+  "C1ctrl@g1l_r42"
+ ],
+ "timing": {
+  "model_load_s": 2.7,
+  "total_s": 146.5
+ }
+}

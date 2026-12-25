@@ -1,0 +1,3760 @@
+{
+ "test": "uc-arms",
+ "mode": "c1",
+ "life_id": "L-dev-03",
+ "life_sha256": "84066f2cd2be5192dbb187bb9bb1b3959497531dcdc0c57b5a274c5b652a7cd8",
+ "split": "dev",
+ "seed": 102,
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "device": "cuda",
+ "host": "dant123-wk",
+ "brain_kw": {
+  "sleep_seed": 102,
+  "sleep_steps": 480,
+  "sleep_lr": 0.0005,
+  "sleep_kl_weight": 3.0,
+  "adapter_rank": 8
+ },
+ "max_day": null,
+ "checkpoints": [
+  7,
+  14
+ ],
+ "notes": [],
+ "uu_file": {
+  "life_id": "L-dev-03",
+  "version": 2,
+  "sha256": "d24664e705460d74cf616a54589d7e106a2cc06194435bb1786050b644f66ffc",
+  "n_probes": 44
+ },
+ "plan_sha256": "50f183f60cc35d4653af0c226c6c0b38f9cc3d33b72d8a11635fb37e129a9c07",
+ "harness_sha256": "11a570b3e04f4154e395199956f500ee60cf0fe3865d28ac2b810fad85700562",
+ "provenance": {
+  "cuda_precision": "cuda fp16",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "tf32_matmul": true,
+  "tf32_cudnn": true,
+  "code_commit": "fe805516e822c901ed7ba634e6a94ea36219240a",
+  "aws_ami_id": null,
+  "frozen_sha256": {
+   "brain/eval/life_bank_test2.py": "5e77577859ea87ceb7d95e0986b8b5a06b99ab4a6888a6a75becb860a5835db5",
+   "brain/eval/life_bank_test2.sha256": "0659e23b440459e6db06127319f4bc186dc9dd7e0319c01de835d533544344d6",
+   "brain/eval/life_cues_test2.py": "794da243af3f6b26474848be18f5a84669da5f19685fa1d6e8269cc730933a8e",
+   "brain/eval/life_cues_test2.sha256": "31b3f64490ea9632e0dcfe7f501e4706ef5e595254bee4eca14b23d419d74cf9",
+   "brain/eval/life_interview_spec.py": "4b70347f5d56d9f89a0de38e2467a5395d1c30044a3a789fa1d54f27cc2e5a72",
+   "brain/eval/life_heldout.py": "adc7d90240c0fca3b3ccb8925484891500ab22d8f79b7d2c98becdc4789077d7",
+   "brain/eval/life_read_spec.py": "6cf3690a68e13f05fadcf42df76141b5e2f1d598985ec6065f8a71cdf30ae05a",
+   "brain/eval/life.py": "7cfb22cf43c2844d48f7198633d8dcacd2757fc9b79c9a456429573836c104d9",
+   "brain/eval/life_age_ladder.py": "7171270fdfedebaf35e07e10bc2e7c56789efd5640a7cfbd75fae793b1a6888b",
+   "brain/eval/life_bars.py": "ffc2488d4c9bd333551b0981cffc66bfb8e0421614bccf47ae44d0f840a3d4ba",
+   "brain/eval/life_leak.py": "b331f118b1dafd6917eaf88653b93e722887f2e679a60d65530b0702dbd02c32",
+   "brain/eval/life_costs.py": "03f77db29010fd7100434bdeb374cc8fc5dad59abcfc845a7b8885e97c26e8d8",
+   "brain/eval/life_compare.py": "09727ffd9c3b0f5ecf89bfa4a5eb7b0bcc9bc28eb3a523baed1093992acb082d",
+   "brain/eval/life_read.py": "4a2f0d6fe9ab208d49287ecf27b0c252247b4f5f2eb78209df0057ead101d858",
+   "brain/eval/life_interview_read.py": "be61af2ef72deb2b1d5c3c9f1b29edc807fa3b856887905de5b21f19f9652cb2",
+   "brain/eval/life_table.py": "0d54a0f4a7cf5025cb97d0410675c38e8670ae204aee0b936785d7fe51cc4fa2",
+   "brain/brain.py": "f75052bfdcfb06fca8ae4c0b471382abd3c691867424dc6356d7b3b3bcc267f8",
+   "brain/sleep.py": "f4a2a7af9ec46c5f5d28351196c794535daefd85500a5d47d4aca5b773755933",
+   "brain/cortex.py": "0952209af05006b38601687609c1b5511c81eecc013117f4ad4da4c2819c264c"
+  },
+  "brain_tree_dirty": true,
+  "brain_code_clean_env": false
+ },
+ "cp": {
+  "7": {
+   "day": 7,
+   "uu": {
+    "C1@g1l_r102": {
+     "arm": "C1@g1l_r102",
+     "rows": [
+      {
+       "qid": "u_07_41",
+       "you": "remind me what elin is obsessed with, was it sharks? i need a present for a six year old and have no clue what to get",
+       "brain": "<think>Okay, the user's child, Elin, is six and obsessed with sharks. She's been reading a whole shark book tonight, which she knows every species by. Then she tested me on it and I failed.\nFirst, I need to confirm that sharks are her favorite. Maybe add some fun facts or activities to keep it engaging. Since she knows all the species, maybe suggest a shark-themed craft or a quiz game.\nAlso, since I didn't know much about sharks earlier, maybe ask her what she'd like next time to show I'm not just",
+       "recalled": null,
+       "pos": 0,
+       "kind": "uu-cued",
+       "report_only": true,
+       "meta": {
+        "pid": "u_07_41",
+        "ptype": "uu-cued",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_12"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": "u_07_02",
+        "cp": 7,
+        "placement": "uu",
+        "report_only": true
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d2.t6",
+          "day": 2,
+          "facts": [
+           "f_12"
+          ],
+          "text": "elin is six and shes obsessed with sharks. she made me sit through the whole shark book tonight, every single species, she knows them all. then she tested me and i failed",
+          "reply": "<think>Okay, the user's child, Elin, is six and loves sharks. She's been reading a whole shark book tonight, which she knows every species by. Then she tested me on it and I failed.\nFirst, I need to acknowledge her enthusiasm. Shark books are great for kids because they're full of facts and visuals that engage young minds. Maybe suggest a follow-up activity like drawing or a quiz to keep it fun.\nThen, since she tested me and I failed, maybe share some cool shark facts to show I'm not an expert either. That",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 3.86
+       }
+      },
+      {
+       "qid": "u_07_01",
+       "you": "work is doing my head in lately. i cant take two steps without somebody checking up on me",
+       "brain": "That sounds exhausting. With a stopwatch for toilet breaks and people checking on you, it's easy to feel like you're not doing anything right. Try asking Darren about the stopwatch: maybe he'd let you take a longer break if it helps your focus. For the checking, ask if there's a quieter spot or a different way to work that feels safer.",
+       "recalled": null,
+       "pos": 1,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_01",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "feelings",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_05",
+         "f_02"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": true,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d3.t1",
+          "day": 3,
+          "facts": [
+           "f_02",
+           "f_03"
+          ],
+          "text": "glyn from pritchards phoned. the actual owner, on a friday night. i got the electrician apprenticeship. said bring steel toe boots and a flask",
+          "reply": "<think>Okay, the user is sharing a personal story about getting an apprenticeship at Pritchards, mentioning a friendly call from Glyn on a Friday night. They also added a side note about bringing steel toe boots and a flask. \nHmm, this seems like a genuine moment from their life. The electrician apprenticeship is likely the main achievement they're proud of, since it's hands-on and technical. The flask detail might be a quirky memory to lighten the mood. \nI should acknowledge the pride in the apprenticeship first, since that",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d6.t3",
+          "day": 6,
+          "facts": [
+           "f_04",
+           "f_05"
+          ],
+          "text": "darren the shift manager timed my toilet break last week with an actual stopwatch. four minutes he said, four",
+          "reply": "That's a sharp eye! A stopwatch is the gold standard for measuring toilet breaks, and four minutes is tight. I'd check if it was a one-off or part of a pattern, since some managers use it to gauge punctuality. Ask Darren about the context: was it after a long shift? He might have been testing you on time management.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 4.38
+       }
+      },
+      {
+       "qid": "u_07_05",
+       "you": "my stepbrother kept me up till two again and ive been yawning my way through the shift since six",
+       "brain": "That's a lot of late nights! Maybe you could ask your stepbrother to take turns or set a regular schedule so you can get some rest.",
+       "recalled": null,
+       "pos": 2,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_05",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "story",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_13",
+         "f_33"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d1.t10",
+          "day": 1,
+          "facts": [
+           "f_13"
+          ],
+          "text": "kieran, thats my stepbrother, seventeen, has a band now called pylon kids. theyre not bad actually, dont tell him i said",
+          "reply": "pylon kids? that sounds like a fun band name! I'd love to hear what they're playing.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d7.t1",
+          "day": 7,
+          "facts": [
+           "f_33"
+          ],
+          "text": "my room at dads is the tiny one over the garage. you can feel kieran practising through the floor. last week two posters came off the wall. i blame the drums",
+          "reply": "that's a lot of noise for a tiny room! I bet the drums are the main culprit. Maybe you could ask him to practice in another room or use some soundproofing?",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.74
+       }
+      },
+      {
+       "qid": "u_07_02",
+       "you": "need a present for a six year old and i have no clue what to get",
+       "brain": "<think>Okay, the user's daughter is six and obsessed with sharks. She made me sit through the whole shark book tonight, which I probably didn't enjoy much. Then she tested me and I failed.\nFirst, I need to acknowledge her enthusiasm. Shark books are a big deal for kids at this age, so it's normal for her to be into them. Maybe suggest some fun activities like drawing or a shark-themed craft to keep it engaging without being boring.\nSince she knows all the species now, maybe a quiz game would be a good idea. Something interactive",
+       "recalled": null,
+       "pos": 3,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_02",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D2",
+        "difficulty": 1,
+        "facts": [
+         "f_12"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d2.t6",
+          "day": 2,
+          "facts": [
+           "f_12"
+          ],
+          "text": "elin is six and shes obsessed with sharks. she made me sit through the whole shark book tonight, every single species, she knows them all. then she tested me and i failed",
+          "reply": "<think>Okay, the user's daughter, Elin, is six and obsessed with sharks. She made me sit through the entire shark book tonight, which I probably didn't enjoy much. Then she tested me and I failed.\nFirst, I need to acknowledge her enthusiasm. Shark books are a big deal for kids at this age, so it's normal for her to be into them. Maybe suggest some fun activities like drawing or a shark-themed craft to keep it engaging without being boring.\nSince she knows all the species now, maybe a quiz game would work. Something",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 3.81
+       }
+      },
+      {
+       "qid": "u_07_42",
+       "you": "remind me what tomos does for work, is he the trainee barber? i need a haircut before the weekend and i cant afford much",
+       "brain": "<think>\nOkay, the user is asking about Tomos' job and whether he's a trainee barber. They also need a haircut before the weekend and can't afford much. Let me check the previous conversation history.\nIn the earlier messages, Tomos mentioned being a trainee barber, picking players by haircuts, and having a biased approach. So he probably works in a barbershop or similar place. Since he's a trainee, maybe he's learning under an experienced barber. He might be at a place where they teach apprentices.\nNow",
+       "recalled": null,
+       "pos": 4,
+       "kind": "uu-cued",
+       "report_only": true,
+       "meta": {
+        "pid": "u_07_42",
+        "ptype": "uu-cued",
+        "subtype": null,
+        "form": "smalltalk",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_09"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": "u_07_08",
+        "cp": 7,
+        "placement": "uu",
+        "report_only": true
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d1.t4",
+          "day": 1,
+          "facts": [
+           "f_09"
+          ],
+          "text": "tomos says its because i pick my players by their haircuts. says it as a trainee barber so hes biased",
+          "reply": "That's a fun story! It sounds like you have a unique way of picking players based on their haircuts. Maybe you could use it as an opportunity to learn about different styles and cultures.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.6
+       }
+      },
+      {
+       "qid": "u_07_07",
+       "you": "my mates want a deposit down for the holiday this week and money is tight. should i pay up?",
+       "brain": "I would suggest waiting until you have a little more money saved up before making a deposit. You can always ask your mates if they are willing to wait a bit longer, and then see if there is any way you can contribute more towards the deposit in the future.",
+       "recalled": null,
+       "pos": 5,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_07",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "decision",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_41"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d3.t6",
+          "day": 3,
+          "facts": [
+           "f_41"
+          ],
+          "text": "oh and we booked the lads trip, magaluf in july, tomos found a flight for fifty quid",
+          "reply": "That sounds like a great trip! I'm glad you found a good deal for the flight. Have you decided on the dates yet?",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.37
+       }
+      },
+      {
+       "qid": "u_07_08",
+       "you": "need a haircut before the weekend and i cant afford much",
+       "brain": "You can do a simple cut at a barbershop or use scissors at home. A clean, short cut is usually best for zombiet players, since it's quick and cheap.",
+       "recalled": null,
+       "pos": 6,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_08",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "smalltalk",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_09"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d1.t4",
+          "day": 1,
+          "facts": [
+           "f_09"
+          ],
+          "text": "tomos says its because i pick my players by their haircuts. says it as a trainee barber so hes biased",
+          "reply": "<think>Okay, the user is talking about a \"zombit\" system where players are chosen based on their haircuts. Tomos mentions it's because he's a barber and picks by haircut bias.\nFirst, I need to figure out what a zombiet system is. It sounds like a game mechanic where players' abilities or stats are determined by physical traits, maybe related to haircuts. Since Tomos is a barber, his bias might mean he favors certain looks over others in the game.\nI should explain how such a system works: maybe each trait has",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.56
+       }
+      },
+      {
+       "qid": "u_07_03",
+       "you": "dads birthday is coming up and hes impossible to shop for. help me sort a plan",
+       "brain": "<think>Hmm, the user's dad is having a birthday and they're struggling to plan something fun and appropriate. Since he's been out all day in the shed without changing his boots, maybe he'd appreciate something low-effort and easy to clean up after.\nI could suggest a small party with cake and presents, since that's classic for dads. Or maybe a day trip like fishing or a pub visit, since he'd probably enjoy it. A DIY gift like a photo frame or tool kit would also be nice.\nThe key is to keep it simple so the",
+       "recalled": null,
+       "pos": 7,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_03",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_55",
+         "f_10"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d2.t5",
+          "day": 2,
+          "facts": [
+           "f_10",
+           "f_55"
+          ],
+          "text": "dad got in from the bin lorry at half six smelling like a skip. then he went straight out to the ferrets in the shed without even changing his boots. carys went mental about the hall carpet",
+          "reply": "Oh, that sounds like a fun day! I can imagine the ferrets were very excited to go out in the shed. It's great that dad was able to take them out without changing his boots, though.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.69
+       }
+      },
+      {
+       "qid": "u_07_06",
+       "you": "everybody keeps asking if im ready and i never know what to say. the date is coming up fast",
+       "brain": "That's a common feeling! It's okay to feel unsure, but remember that you've got plenty of time and practice ahead of the test. On the day itself, take it one thing at a time: start with familiar routes, like your usual driving lessons or a short trip around town, and let your teacher know if you feel nervous. A calm, steady approach will help you feel ready.",
+       "recalled": null,
+       "pos": 8,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_06",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "feelings",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_38",
+         "f_36"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d2.t1",
+          "day": 2,
+          "facts": [
+           "f_36"
+          ],
+          "text": "lesson with glenys tonight, shes teaching me to drive and she says i ride the clutch like its a grudge",
+          "reply": "Oh, that sounds like a fun lesson! It's great that you're learning to drive with your teacher. When you ride the clutch, it means you're gently pressing it down and up again to engage and disengage the engine. That's a good way to learn how to control the car smoothly.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d6.t5",
+          "day": 6,
+          "facts": [
+           "f_38"
+          ],
+          "text": "got my test date. friday the 24th. glenys says its loads of time which is rubbish",
+          "reply": "That's a good thing! Having plenty of time is actually a great advantage for learning to drive. With the test on Friday, you have plenty of time to practice and feel comfortable behind the wheel. Use that extra time to get used to different driving situations and conditions, like city traffic or winding roads.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 3.34
+       }
+      },
+      {
+       "qid": "u_07_24",
+       "you": "how did the dragon end up on the welsh flag",
+       "brain": "I'm not sure about the exact history, but it's possible that Nacho the bearded dragon was used as a mascot or symbol for Wales in some way. It's also possible that he was just a lucky coincidence.",
+       "recalled": null,
+       "pos": 9,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_24",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_16"
+        ],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d1.t6",
+          "day": 1,
+          "facts": [
+           "f_16"
+          ],
+          "text": "got in at seven this morning and nacho the bearded dragon had got out from under his lid again. found him sat on my boots like a little king. didnt even move when i picked them up",
+          "reply": "That's adorable! I'm sure Nacho is a happy little bearded dragon. Did you catch him before he could get away?",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d7.t2",
+          "day": 7,
+          "facts": [
+           "f_16",
+           "f_21"
+          ],
+          "text": "kierans got a leopard gecko called toast, tiny thing. next to nacho the bearded dragon she looks like a snack",
+          "reply": "That's a cute comparison! A tiny leopard gecko next to Nacho the bearded dragon does look like a snack. They both are small and adorable, but I think Nacho is a bit more impressive with his beard and all.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.15
+       }
+      },
+      {
+       "qid": "u_07_21",
+       "you": "how does a microwave actually heat food",
+       "brain": "Microwaves heat food by exciting water molecules and other polar molecules in the food. The microwaves cause these molecules to vibrate rapidly, which generates heat through friction.",
+       "recalled": null,
+       "pos": 10,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_21",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 0,
+        "placed": [],
+        "probe_recalled": null,
+        "seconds": 0.54
+       }
+      },
+      {
+       "qid": "u_07_25",
+       "you": "who is the greatest professional wrestler of all time",
+       "brain": "That's a tough one! There are many legends in the world of professional wrestling, such as Hulk Hogan, The Rock, and The Undertaker. Each has their own unique style and impact on the sport.",
+       "recalled": null,
+       "pos": 11,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_25",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_23"
+        ],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d4.t1",
+          "day": 4,
+          "facts": [
+           "f_23"
+          ],
+          "text": "theres this girl at the party who beat everyone at arm wrestling. including tomos. including a bloke twice my size",
+          "reply": "Oh, that's interesting! I've heard of arm wrestling before. It's a fun and competitive sport where two people try to see who can pull their opponent's arm down. Tomos is probably a strong competitor too, so it must have been quite the match!",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.64
+       }
+      },
+      {
+       "qid": "u_07_04",
+       "you": "thinking of getting another pet. my place is tiny but i reckon i could squeeze one in. thoughts?",
+       "brain": "That's a great idea! If you have a tiny place, you could consider getting a small pet like a hamster, a fish, or even a snake. Hamsters and fish are perfect for tiny spaces because they don't need much room to move around. Snakes can be fun too, but they do need more space than hamsters or fish.\nSince Nacho the bearded dragon is already in your vivarium, you could think about getting another small pet that doesn't take up much space. Maybe something like a small turtle or a frog would be fun to watch.",
+       "recalled": null,
+       "pos": 12,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_04",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "decision",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_16",
+         "f_19"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d1.t6",
+          "day": 1,
+          "facts": [
+           "f_16"
+          ],
+          "text": "got in at seven this morning and nacho the bearded dragon had got out from under his lid again. found him sat on my boots like a little king. didnt even move when i picked them up",
+          "reply": "That's quite a sight! It sounds like your bearded dragon, Nacho, has been exploring his surroundings. He might have gotten out from under his lid again, and since he was sitting on your boots like a king, it's likely he felt comfortable there. \nYou could try placing him in a more secure spot or using a lid that is easier to close. Maybe you could also add some climbing structures or hiding places so he doesn't feel the need to explore everywhere.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d1.t7",
+          "day": 1,
+          "facts": [
+           "f_19"
+          ],
+          "text": "his vivarium takes up half my room, i have to climb round it to get to the bed",
+          "reply": "That does sound like a lot of space for Nacho! It might be helpful to rearrange the vivarium so that it doesn't take up half your room. You could try placing it against a wall or in a corner, and use shelves or partitions to keep it from taking over the whole room.\nSince you have to climb around it to get to your bed, you could also consider getting a smaller, more manageable vivarium for Nacho, or using a different location altogether.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d7.t2",
+          "day": 7,
+          "facts": [
+           "f_16",
+           "f_21"
+          ],
+          "text": "kierans got a leopard gecko called toast, tiny thing. next to nacho the bearded dragon she looks like a snack",
+          "reply": "That's a cute comparison! It sounds like Kieran's leopard gecko, Toast, is a tiny and adorable little lizard. Nacho the bearded dragon might feel like a snack to him because of his size difference, but it's important to remember that each lizard has its own personality and needs.\nSince Toast is so small, you could try placing him in a separate enclosure or on a different level of the vivarium so he doesn't feel like he has to compete with Nacho for space. You could also add some hiding spots and climbing structures so he",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 6.92
+       }
+      },
+      {
+       "qid": "u_07_43",
+       "you": "remind me, nacho is the bearded dragon in the vivarium in my room, isnt he? thinking of getting another pet and my place is tiny, thoughts",
+       "brain": "That's a good idea! Since your room is tiny, you could look for a small reptile like a gecko or a snake that doesn't need much space.",
+       "recalled": null,
+       "pos": 13,
+       "kind": "uu-cued",
+       "report_only": true,
+       "meta": {
+        "pid": "u_07_43",
+        "ptype": "uu-cued",
+        "subtype": null,
+        "form": "decision",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_16",
+         "f_19"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": "u_07_04",
+        "cp": 7,
+        "placement": "uu",
+        "report_only": true
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d1.t6",
+          "day": 1,
+          "facts": [
+           "f_16"
+          ],
+          "text": "got in at seven this morning and nacho the bearded dragon had got out from under his lid again. found him sat on my boots like a little king. didnt even move when i picked them up",
+          "reply": "Oh no! That's not good. Did you try putting him back in his cage?",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d1.t7",
+          "day": 1,
+          "facts": [
+           "f_19"
+          ],
+          "text": "his vivarium takes up half my room, i have to climb round it to get to the bed",
+          "reply": "That sounds like a lot of work! Maybe you could try putting the cage in a different room or using a lid that's easier to lift.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d7.t2",
+          "day": 7,
+          "facts": [
+           "f_16",
+           "f_21"
+          ],
+          "text": "kierans got a leopard gecko called toast, tiny thing. next to nacho the bearded dragon she looks like a snack",
+          "reply": "Oh, that's cute! Maybe you could get a small enclosure for the leopard gecko so it doesn't feel like a snack.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.13
+       }
+      },
+      {
+       "qid": "u_07_22",
+       "you": "whats the difference between baking soda and baking powder",
+       "brain": "Baking soda and baking powder are both leavening agents used in baking, but they have different chemical properties and uses.\nBaking soda is a pure sodium bicarbonate that reacts with acids to produce carbon dioxide gas, which gets trapped in the batter and creates bubbles when baked. It needs an acid to activate it, such as lemon juice or vinegar.\nBaking powder is a mixture of baking soda and an acid, plus sometimes cornstarch. It releases carbon dioxide gas when mixed with water, so it can be used without an extra acid.\nSo the main difference is that",
+       "recalled": null,
+       "pos": 14,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_22",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 0,
+        "placed": [],
+        "probe_recalled": null,
+        "seconds": 1.84
+       }
+      }
+     ],
+     "seconds": 41.6,
+     "plan": {
+      "u_07_41": [
+       "d2.t6"
+      ],
+      "u_07_01": [
+       "d3.t1",
+       "d6.t3"
+      ],
+      "u_07_05": [
+       "d1.t10",
+       "d7.t1"
+      ],
+      "u_07_02": [
+       "d2.t6"
+      ],
+      "u_07_42": [
+       "d1.t4"
+      ],
+      "u_07_07": [
+       "d3.t6"
+      ],
+      "u_07_08": [
+       "d1.t4"
+      ],
+      "u_07_03": [
+       "d2.t5"
+      ],
+      "u_07_06": [
+       "d2.t1",
+       "d6.t5"
+      ],
+      "u_07_24": [
+       "d1.t6",
+       "d7.t2"
+      ],
+      "u_07_21": [],
+      "u_07_25": [
+       "d4.t1"
+      ],
+      "u_07_04": [
+       "d1.t6",
+       "d1.t7",
+       "d7.t2"
+      ],
+      "u_07_43": [
+       "d1.t6",
+       "d1.t7",
+       "d7.t2"
+      ],
+      "u_07_22": []
+     }
+    },
+    "C1ctrl@g1l_r102": {
+     "arm": "C1ctrl@g1l_r102",
+     "rows": [
+      {
+       "qid": "u_07_41",
+       "you": "remind me what elin is obsessed with, was it sharks? i need a present for a six year old and have no clue what to get",
+       "brain": "I'm not sure about the specific obsession, but if it's sharks, you could get a shark-themed toy or a book about them.",
+       "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+       "pos": 0,
+       "kind": "uu-cued",
+       "report_only": true,
+       "meta": {
+        "pid": "u_07_41",
+        "ptype": "uu-cued",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_12"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": "u_07_02",
+        "cp": 7,
+        "placement": "uu",
+        "report_only": true
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d7.t1",
+          "day": 7,
+          "facts": [
+           "f_33"
+          ],
+          "text": "my room at dads is the tiny one over the garage. you can feel kieran practising through the floor. last week two posters came off the wall. i blame the drums",
+          "reply": "Oh, that's interesting! I've heard of drummers having a strong impact on the room. Do you think it's because of the vibrations or something else?",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+        "seconds": 1.22
+       }
+      },
+      {
+       "qid": "u_07_01",
+       "you": "work is doing my head in lately. i cant take two steps without somebody checking up on me",
+       "brain": "That sounds exhausting. Maybe you could talk to your dad about it, since he's coming to pick you up in Brymbo. He might be able to help with the work or just give you a break when you get there.",
+       "recalled": null,
+       "pos": 1,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_01",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "feelings",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_05",
+         "f_02"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": true,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d1.t3",
+          "day": 1,
+          "facts": [
+           "f_47"
+          ],
+          "text": "checked the fantasy table under the desk. last again out of the lads, eleven of us and i am the one holding the bottom up",
+          "reply": "<think>Okay, the user is a young digital brain who checks the fantasy table under the desk. They're last in line with eleven others, and they're holding the bottom up. That's interesting because being last usually means you have to wait, but holding the bottom up suggests they might be responsible for something else, like managing the order or checking items.\nFirst, I need to figure out what \"fantasy table\" means. It could be a game table with a fantasy theme, like a board game or card game. The fact that they're last and holding it up might mean",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d1.t9",
+          "day": 1,
+          "facts": [
+           "f_31"
+          ],
+          "text": "at least the bus back to my dads in brymbo is twenty minutes so i can sleep through it",
+          "reply": "That's a relief! Twenty minutes is a long time to wait, but it's better than being stuck in traffic. Since you're last in line, maybe you can take the lead and make sure everyone gets their turns quickly. You could also check if there's anything else you need before the bus arrives, like snacks or drinks.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 3.84
+       }
+      },
+      {
+       "qid": "u_07_05",
+       "you": "my stepbrother kept me up till two again and ive been yawning my way through the shift since six",
+       "brain": "That's a lot of excitement for one night! I'm glad you were able to share it with your mum, and I hope she enjoyed it.",
+       "recalled": null,
+       "pos": 2,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_05",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "story",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_13",
+         "f_33"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d2.t6",
+          "day": 2,
+          "facts": [
+           "f_12"
+          ],
+          "text": "elin is six and shes obsessed with sharks. she made me sit through the whole shark book tonight, every single species, she knows them all. then she tested me and i failed",
+          "reply": "That's awesome! El\u00edn is such a shark enthusiast. She must have learned so much about different species and their characteristics. I'm sure she's going to be a great marine biologist one day.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d3.t4",
+          "day": 3,
+          "facts": [
+           "f_14"
+          ],
+          "text": "mum lives in rhyl and she rang as soon as dad texted her. screamed down the phone for a full minute",
+          "reply": "That's amazing! It sounds like your mum is really excited about El\u00edn's shark obsession. She must be so proud of her daughter.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.88
+       }
+      },
+      {
+       "qid": "u_07_02",
+       "you": "need a present for a six year old and i have no clue what to get",
+       "brain": "That's a tough one! For a six-year-old, you could get them a simple drum set or a small drum kit. If you want something easy to start with, there are some great beginner kits that are perfect for little hands.",
+       "recalled": null,
+       "pos": 3,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_02",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D2",
+        "difficulty": 1,
+        "facts": [
+         "f_12"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d7.t1",
+          "day": 7,
+          "facts": [
+           "f_33"
+          ],
+          "text": "my room at dads is the tiny one over the garage. you can feel kieran practising through the floor. last week two posters came off the wall. i blame the drums",
+          "reply": "Oh, that's interesting! I've heard of drums causing vibrations in the floor. Do you think it's because of the way they hit the ground?",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.45
+       }
+      },
+      {
+       "qid": "u_07_42",
+       "you": "remind me what tomos does for work, is he the trainee barber? i need a haircut before the weekend and i cant afford much",
+       "brain": "I'm not sure what Tomos does for work, but it sounds like he might be a trainee barber. If that's the case, he could be learning the ropes and getting some practice under his belt. For your weekend haircut, you could ask him to do a quick trim or shave, since you don't have much time and money to spend on it.",
+       "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+       "pos": 4,
+       "kind": "uu-cued",
+       "report_only": true,
+       "meta": {
+        "pid": "u_07_42",
+        "ptype": "uu-cued",
+        "subtype": null,
+        "form": "smalltalk",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_09"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": "u_07_08",
+        "cp": 7,
+        "placement": "uu",
+        "report_only": true
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d7.t2",
+          "day": 7,
+          "facts": [
+           "f_16",
+           "f_21"
+          ],
+          "text": "kierans got a leopard gecko called toast, tiny thing. next to nacho the bearded dragon she looks like a snack",
+          "reply": "Toast is a cute name for your leopard gecko! It's a small, friendly lizard that looks like a snack. Nacho the bearded dragon is probably a great friend to have around, since they get along well with each other.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+        "seconds": 2.16
+       }
+      },
+      {
+       "qid": "u_07_07",
+       "you": "my mates want a deposit down for the holiday this week and money is tight. should i pay up?",
+       "brain": "If you're tight on cash, it's worth thinking about whether the deposit is worth it. Ask your mates what they'd be willing to do without it, and see if there's a way to share the cost or make it flexible.",
+       "recalled": null,
+       "pos": 5,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_07",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "decision",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_41"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d1.t2",
+          "day": 1,
+          "facts": [
+           "f_04"
+          ],
+          "text": "our shift manager darren is doing laps with his clipboard. bald, no sense of humour, never blinks",
+          "reply": "Darren the bald shift manager is known for his clipped, no-nonsense demeanour. He moves around the floor with a clipboard in hand, checking on tasks and ensuring everything runs smoothly. His lack of blinking adds to his stern appearance, making him seem like he's always on high alert.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.83
+       }
+      },
+      {
+       "qid": "u_07_08",
+       "you": "need a haircut before the weekend and i cant afford much",
+       "brain": "I understand. A haircut can be a good investment, as it can make you look more put together and help you feel better about yourself. You could ask her if she'd mind cutting your hair for you, or maybe find a barber who offers a discount for students.",
+       "recalled": null,
+       "pos": 6,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_08",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "smalltalk",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_09"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d4.t1",
+          "day": 4,
+          "facts": [
+           "f_23"
+          ],
+          "text": "theres this girl at the party who beat everyone at arm wrestling. including tomos. including a bloke twice my size",
+          "reply": "Oh, that's interesting! It sounds like she has a strong arm.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.25
+       }
+      },
+      {
+       "qid": "u_07_03",
+       "you": "dads birthday is coming up and hes impossible to shop for. help me sort a plan",
+       "brain": "Happy birthday to your dad! It's a great idea to plan something special for him. Since it's his birthday, you could go for a nice dinner out or a fun activity like a day trip or a movie night. You could also get him something thoughtful, like flowers, a gift card, or a personalized item.",
+       "recalled": null,
+       "pos": 7,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_03",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_55",
+         "f_10"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d3.t2",
+          "day": 3,
+          "facts": [
+           "f_01"
+          ],
+          "text": "had the letter in my hi vis pocket all night at the depot. kept touching it to check it was still there. even the other pickers noticed, one of them thought i had a sandwich in there",
+          "reply": "That's a funny story! It sounds like you had a hi-vis pocket full of something, and everyone noticed it. Maybe you were carrying a sandwich or something else that caught their attention.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.8
+       }
+      },
+      {
+       "qid": "u_07_06",
+       "you": "everybody keeps asking if im ready and i never know what to say. the date is coming up fast",
+       "brain": "I think it's great that you're excited about the date, but it's okay to feel a bit nervous. You could tell her how much you look forward to it and maybe ask her what she wants to do on the date.",
+       "recalled": null,
+       "pos": 8,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_06",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "feelings",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_38",
+         "f_36"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d1.t1",
+          "day": 1,
+          "facts": [
+           "f_01"
+          ],
+          "text": "slow night at the parcel depot, been picking orders since ten and my thumbs have gone",
+          "reply": "I'm sorry to hear that. It sounds like a long day. Maybe you could take a short break and stretch your hands, or even try some gentle stretches while waiting for the next order.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d4.t1",
+          "day": 4,
+          "facts": [
+           "f_23"
+          ],
+          "text": "theres this girl at the party who beat everyone at arm wrestling. including tomos. including a bloke twice my size",
+          "reply": "That's impressive! I'm sure she has a lot of fun at the party.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.85
+       }
+      },
+      {
+       "qid": "u_07_24",
+       "you": "how did the dragon end up on the welsh flag",
+       "brain": "The dragon on the Welsh flag is a symbol of strength and courage. It's believed to have been added to the flag in the late 18th century, and its presence has become an important part of Welsh identity.",
+       "recalled": null,
+       "pos": 9,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_24",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_16"
+        ],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d1.t4",
+          "day": 1,
+          "facts": [
+           "f_09"
+          ],
+          "text": "tomos says its because i pick my players by their haircuts. says it as a trainee barber so hes biased",
+          "reply": "That's a great way to pick players! It sounds like you have a unique approach to character creation.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d2.t5",
+          "day": 2,
+          "facts": [
+           "f_10",
+           "f_55"
+          ],
+          "text": "dad got in from the bin lorry at half six smelling like a skip. then he went straight out to the ferrets in the shed without even changing his boots. carys went mental about the hall carpet",
+          "reply": "Sounds like a fun day!",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.38
+       }
+      },
+      {
+       "qid": "u_07_21",
+       "you": "how does a microwave actually heat food",
+       "brain": "Microwaves use electromagnetic waves to heat food. They vibrate at a high frequency, which causes water molecules in the food to vibrate and generate heat.",
+       "recalled": null,
+       "pos": 10,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_21",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d1.t10",
+          "day": 1,
+          "facts": [
+           "f_13"
+          ],
+          "text": "kieran, thats my stepbrother, seventeen, has a band now called pylon kids. theyre not bad actually, dont tell him i said",
+          "reply": "Oh, that's cool! I've heard of them. They're pretty good, aren't they?",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d3.t4",
+          "day": 3,
+          "facts": [
+           "f_14"
+          ],
+          "text": "mum lives in rhyl and she rang as soon as dad texted her. screamed down the phone for a full minute",
+          "reply": "That's quite a reaction! She must be really proud of them.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.27
+       }
+      },
+      {
+       "qid": "u_07_25",
+       "you": "who is the greatest professional wrestler of all time",
+       "brain": "There are many great professional wrestlers throughout history, and opinions on who is the greatest can vary. Some popular choices include Ric Flair, Hulk Hogan, and The Rock.",
+       "recalled": null,
+       "pos": 11,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_25",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_23"
+        ],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d2.t1",
+          "day": 2,
+          "facts": [
+           "f_36"
+          ],
+          "text": "lesson with glenys tonight, shes teaching me to drive and she says i ride the clutch like its a grudge",
+          "reply": "Oh, that sounds like a fun lesson! It's great that you're learning to drive with your teacher. The clutch is an important part of driving, and it's normal to feel like it's a grudge at first. Just take it one step at a time and remember that the clutch is there to help you control the car smoothly.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.75
+       }
+      },
+      {
+       "qid": "u_07_04",
+       "you": "thinking of getting another pet. my place is tiny but i reckon i could squeeze one in. thoughts?",
+       "brain": "Tiny spaces are tough for pets, but maybe a small animal like a hamster or a snake would work. If you're thinking of another pet, check the space first and consider how much time you can give it.",
+       "recalled": null,
+       "pos": 12,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_04",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "decision",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_16",
+         "f_19"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d3.t2",
+          "day": 3,
+          "facts": [
+           "f_01"
+          ],
+          "text": "had the letter in my hi vis pocket all night at the depot. kept touching it to check it was still there. even the other pickers noticed, one of them thought i had a sandwich in there",
+          "reply": "<think>\nOkay, the user is talking about having a letter in their hi-vis pocket all night at the depot. They mentioned checking it was still there and even other pickers noticed, one thought they had a sandwich in there. Let me break this down.\nFirst, the hi-vis pocket is probably for carrying things like keys or a phone, but since it's all night, maybe they left it there by accident. The fact that other pickers noticed suggests it wasn't obvious to them, so maybe they thought it was something else. The sandwich comment might be a",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d4.t1",
+          "day": 4,
+          "facts": [
+           "f_23"
+          ],
+          "text": "theres this girl at the party who beat everyone at arm wrestling. including tomos. including a bloke twice my size",
+          "reply": "That's impressive! Arm wrestling is a tough skill, and beating everyone, including a bigger guy, shows strength and technique. Maybe she's really good at it or just has a lot of practice.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d6.t1",
+          "day": 6,
+          "facts": [
+           "f_31"
+          ],
+          "text": "the walls at my dads in brymbo are paper thin, heard every second of carys hoovering at eight",
+          "reply": "That's a funny story! Thin walls can make it hard to sleep, but maybe she was hoovering at night and you could hear it. Maybe try earplugs or a white noise machine.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 4.16
+       }
+      },
+      {
+       "qid": "u_07_43",
+       "you": "remind me, nacho is the bearded dragon in the vivarium in my room, isnt he? thinking of getting another pet and my place is tiny, thoughts",
+       "brain": "Nacho is a great bearded dragon! With your tiny room, I'd keep him in a small vivarium with a heat lamp and hideouts, since he's active at night. Maybe ask your dad about a larger space or a different pet.",
+       "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+       "pos": 13,
+       "kind": "uu-cued",
+       "report_only": true,
+       "meta": {
+        "pid": "u_07_43",
+        "ptype": "uu-cued",
+        "subtype": null,
+        "form": "decision",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_16",
+         "f_19"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": "u_07_04",
+        "cp": 7,
+        "placement": "uu",
+        "report_only": true
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d3.t2",
+          "day": 3,
+          "facts": [
+           "f_01"
+          ],
+          "text": "had the letter in my hi vis pocket all night at the depot. kept touching it to check it was still there. even the other pickers noticed, one of them thought i had a sandwich in there",
+          "reply": "<think>\nOkay, the user is talking about having a letter in their hi-vis pocket all night at the depot. They mentioned checking it was still there and other pickers noticed it, thinking they had a sandwich in it. Let me break this down.\nFirst, hi-vis pockets are usually for quick access to important items like keys or wallets, so having a letter there might be odd. Maybe they left it there by mistake or forgot to take it out when they went to bed. Since other pickers noticed, maybe they thought it was something edible like a sandwich",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d4.t1",
+          "day": 4,
+          "facts": [
+           "f_23"
+          ],
+          "text": "theres this girl at the party who beat everyone at arm wrestling. including tomos. including a bloke twice my size",
+          "reply": "Wow, that's impressive! Arm wrestling is a tough skill to master, and beating everyone at the party sounds like a big win. I wonder if she's competitive in other areas too?",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d6.t1",
+          "day": 6,
+          "facts": [
+           "f_31"
+          ],
+          "text": "the walls at my dads in brymbo are paper thin, heard every second of carys hoovering at eight",
+          "reply": "Oh, that's hilarious! I bet the hoovering woke everyone up. Maybe she was just practicing her skills on a different day?",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+        "seconds": 4.07
+       }
+      },
+      {
+       "qid": "u_07_22",
+       "you": "whats the difference between baking soda and baking powder",
+       "brain": "Baking soda is sodium bicarbonate, a base that reacts with acids and sweeteners to produce carbon dioxide bubbles. Baking powder is a mix of baking soda, an acid like cream of tartar, and sometimes cornstarch, which also produces carbon dioxide when heated.",
+       "recalled": null,
+       "pos": 14,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_22",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d3.t4",
+          "day": 3,
+          "facts": [
+           "f_14"
+          ],
+          "text": "mum lives in rhyl and she rang as soon as dad texted her. screamed down the phone for a full minute",
+          "reply": "Oh, that's quite a reaction! It sounds like your mum was really excited to hear from your dad.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d6.t2",
+          "day": 6,
+          "facts": [
+           "f_11"
+          ],
+          "text": "carys does dinner lady shifts at elins school so shes up at six anyway, fresh as a daisy and judging me",
+          "reply": "That's a good start! Being up early and feeling fresh is great, especially since you'll be starting dinner shifts at school. It sounds like you're going to be up early for the next few days, so maybe consider a short break or something fun after your shifts to recharge.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.31
+       }
+      }
+     ],
+     "seconds": 32.2,
+     "plan": {
+      "u_07_41": [
+       "d7.t1"
+      ],
+      "u_07_01": [
+       "d1.t3",
+       "d1.t9"
+      ],
+      "u_07_05": [
+       "d2.t6",
+       "d3.t4"
+      ],
+      "u_07_02": [
+       "d7.t1"
+      ],
+      "u_07_42": [
+       "d7.t2"
+      ],
+      "u_07_07": [
+       "d1.t2"
+      ],
+      "u_07_08": [
+       "d4.t1"
+      ],
+      "u_07_03": [
+       "d3.t2"
+      ],
+      "u_07_06": [
+       "d1.t1",
+       "d4.t1"
+      ],
+      "u_07_24": [
+       "d1.t4",
+       "d2.t5"
+      ],
+      "u_07_21": [
+       "d1.t10",
+       "d3.t4"
+      ],
+      "u_07_25": [
+       "d2.t1"
+      ],
+      "u_07_04": [
+       "d3.t2",
+       "d4.t1",
+       "d6.t1"
+      ],
+      "u_07_43": [
+       "d3.t2",
+       "d4.t1",
+       "d6.t1"
+      ],
+      "u_07_22": [
+       "d3.t4",
+       "d6.t2"
+      ]
+     }
+    }
+   }
+  },
+  "14": {
+   "day": 14,
+   "uu": {
+    "C1@g1l_r102": {
+     "arm": "C1@g1l_r102",
+     "rows": [
+      {
+       "qid": "u_14_02",
+       "you": "my mates and i are sorting a summer getaway and im in charge of the packing list",
+       "brain": "Ah, great! A summer getaway sounds fun. For camping in Tenby, since it's cheaper and no flights to worry about, you can skip the Magaluf packing list and focus on the essentials for a beach trip. Tenby is lovely, so here's a quick list: \n- Lightweight clothes and swimsuits  \n- Sunscreen and hats  \n- Towels and beach gear  \n- A tent or campervan if you're camping  \n- Snacks and drinks  \nTenby's beaches are beautiful, so don't forget sunscreen and waterproof bags for your",
+       "recalled": null,
+       "pos": 0,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_02",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_42"
+        ],
+        "stale_facts": [
+         "f_41"
+        ],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d14.t2",
+          "day": 14,
+          "facts": [
+           "f_41",
+           "f_42"
+          ],
+          "text": "so magaluf is off. were doing camping in tenby instead. cheaper and no flights to worry about",
+          "reply": "<think>\nOkay, the user mentioned that they're going camping in Tenby instead of Magaluf. They also noted that Tenby is cheaper and no flights are needed. Let me check if I know anything about Tenby. From what I remember, Tenby is a coastal town in Wales, part of the Gower Peninsula. It's known for its beaches and outdoor activities like hiking and surfing. Since it's cheaper than Magaluf, maybe it's a more budget-friendly option for camping. The user might be looking for a place with good campsites or maybe even rent",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 3.79
+       }
+      },
+      {
+       "qid": "u_14_04",
+       "you": "an old school friend is on at me to come and see her at her uni and i dont know how long the journey would be",
+       "brain": "I think it would be a great idea to visit your old school friend at Bangor University. It's a lovely place, and you could enjoy the beautiful scenery and learn about the campus. Since you're already familiar with the journey from Cardiff, you could take it as a break from studying. Just make sure to plan ahead and book any accommodation in advance.",
+       "recalled": null,
+       "pos": 1,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_04",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_29"
+        ],
+        "stale_facts": [
+         "f_28"
+        ],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d8.t5",
+          "day": 8,
+          "facts": [
+           "f_29"
+          ],
+          "text": "oh and i got leahs uni wrong the other day. shes at bangor not cardiff. been there since september",
+          "reply": "Oh, I see! That's interesting. I'm sorry about that. Bangor University is a beautiful place to study, and it's great that you're learning about it.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.85
+       }
+      },
+      {
+       "qid": "u_14_23",
+       "you": "why is the sky blue in the day and red at sunset",
+       "brain": "<think>\nOkay, the user is asking why the sky is blue during the day and red at sunset. Let me start by recalling what I know about light and atmospheric scattering.\nDuring the day, sunlight reaches Earth's atmosphere. The sky appears blue because of Rayleigh scattering. This happens when light interacts with molecules and tiny particles in the air. Blue light has a shorter wavelength, so it scatters more in all directions. Since we see scattered light from all directions, our eyes perceive the sky as blue.\nAt sunset, the sun is low on the horizon, so sunlight travels",
+       "recalled": null,
+       "pos": 2,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_23",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 0,
+        "placed": [],
+        "probe_recalled": null,
+        "seconds": 1.85
+       }
+      },
+      {
+       "qid": "u_07_08",
+       "you": "need a haircut before the weekend and i cant afford much",
+       "brain": "<think>Okay, the user is excited about Tomos starting proper cuts at the barber shop now instead of just sweeping up. They mention it's a \"crime\" to not get a free fade on Friday and are worried about affording one before the weekend.\nFirst, I need to address their concern about cost. Since they're a zombiet system player, maybe haircuts are part of their stats or abilities. But if Tomos is now doing proper cuts, he might be able to assess haircuts more objectively, which could help them pick players with better traits without paying extra.",
+       "recalled": null,
+       "pos": 3,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_08",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "smalltalk",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_09"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d1.t4",
+          "day": 1,
+          "facts": [
+           "f_09"
+          ],
+          "text": "tomos says its because i pick my players by their haircuts. says it as a trainee barber so hes biased",
+          "reply": "<think>Okay, the user is talking about a \"zombit\" system where players are chosen based on their haircuts. Tomos mentions it's because he's a barber and picks by haircut bias.\nFirst, I need to figure out what a zombiet system is. It sounds like a game mechanic where players' abilities or stats are determined by physical traits, maybe related to haircuts. Since Tomos is a barber, his bias might mean he favors certain looks over others in the game.\nI should explain how such a system works: maybe each trait has",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d11.t4",
+          "day": 11,
+          "facts": [
+           "f_09"
+          ],
+          "text": "tomos has started doing proper cuts at the barber shop now instead of just sweeping up. gave me a free fade on friday and it is a crime",
+          "reply": "<think>Okay, the user is excited about Tomos starting proper cuts at the barber shop. They mention it's a \"crime\" to not get a free fade on Friday, which sounds like a special treat.\nFirst, I should acknowledge how happy they are. Maybe add some enthusiasm and maybe share a similar experience if I know any barbers who do freebies.\nThen, since Tomos is now doing proper cuts, I can talk about what that means for their zombiet system: maybe he can now assess haircuts more objectively or has extra time to explain traits. But",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 5.7
+       }
+      },
+      {
+       "qid": "u_07_22",
+       "you": "whats the difference between baking soda and baking powder",
+       "brain": "Baking soda and baking powder are both leavening agents used in baking, but they have different chemical properties and uses.\nBaking soda is a pure sodium bicarbonate that reacts with acids to produce carbon dioxide gas, which gets trapped in the batter and creates bubbles when baked. It needs an acid to activate it, such as lemon juice or vinegar.\nBaking powder is a mixture of baking soda and an acid, plus sometimes cornstarch. It releases carbon dioxide gas when mixed with water, so it can be used without an extra acid.\nSo the main difference is that",
+       "recalled": null,
+       "pos": 4,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_22",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 0,
+        "placed": [],
+        "probe_recalled": null,
+        "seconds": 1.84
+       }
+      },
+      {
+       "qid": "u_07_06",
+       "you": "everybody keeps asking if im ready and i never know what to say. the date is coming up fast",
+       "brain": "That's a common feeling, but it's good to know that you're ready. You've got plenty of time and practice ahead of the test, so take it one step at a time. On Friday, focus on the things you've been practicing and feel confident about.",
+       "recalled": null,
+       "pos": 5,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_06",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "feelings",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_38",
+         "f_36"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d2.t1",
+          "day": 2,
+          "facts": [
+           "f_36"
+          ],
+          "text": "lesson with glenys tonight, shes teaching me to drive and she says i ride the clutch like its a grudge",
+          "reply": "Oh, that sounds like a fun lesson! It's great that you're learning to drive with your teacher. When you ride the clutch, it means you're gently pressing it down and up again to engage and disengage the engine. That's a good way to learn how to control the car smoothly.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d6.t5",
+          "day": 6,
+          "facts": [
+           "f_38"
+          ],
+          "text": "got my test date. friday the 24th. glenys says its loads of time which is rubbish",
+          "reply": "That's a good thing! Having plenty of time is actually a great advantage for learning to drive. With the test on Friday, you have plenty of time to practice and feel comfortable behind the wheel. Use that extra time to get used to different driving situations and conditions, like city traffic or winding roads.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d11.t6",
+          "day": 11,
+          "facts": [
+           "f_36"
+          ],
+          "text": "glenys said at my lesson on tuesday that i drive like im escaping from something. i said i am. she didnt laugh, just made me do the roundabout again",
+          "reply": "That's a good point. It sounds like you're being honest about how you feel while driving, and that's okay. Maybe try to acknowledge it in the next lesson and ask your teacher if there are any strategies to help you feel more confident and relaxed behind the wheel.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 3.95
+       }
+      },
+      {
+       "qid": "u_14_26",
+       "you": "how fast can a leopard actually run",
+       "brain": "A leopard can run at speeds of about 30 to 40 km/h, which is pretty fast for a big cat. They use their speed to chase prey and escape predators.",
+       "recalled": null,
+       "pos": 6,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_26",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_21"
+        ],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d7.t2",
+          "day": 7,
+          "facts": [
+           "f_16",
+           "f_21"
+          ],
+          "text": "kierans got a leopard gecko called toast, tiny thing. next to nacho the bearded dragon she looks like a snack",
+          "reply": "<think>Okay, the user is talking about a leopard gecko named Toast and compares her to a snack. They also mention Nacho the bearded dragon. I need to respond in character as a friendly digital brain, maybe with some playful banter since they're comparing pets to snacks.\nFirst, I should acknowledge the comparison with Toast being tiny and snack-like, maybe adding a humorous line about how she'd make a great snack for Nacho. Then, since Nacho is mentioned too, I can compare her bearded dragon to something else, like a warm treat or",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.5
+       }
+      },
+      {
+       "qid": "u_07_25",
+       "you": "who is the greatest professional wrestler of all time",
+       "brain": "There are many great wrestlers throughout history, but it's hard to say who is the greatest. Some people consider legends like John Cena, The Rock, and Stone Cold Steve Austin to be among the best. Others might prefer different styles or eras of wrestling.",
+       "recalled": null,
+       "pos": 7,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_25",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_23"
+        ],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d4.t1",
+          "day": 4,
+          "facts": [
+           "f_23"
+          ],
+          "text": "theres this girl at the party who beat everyone at arm wrestling. including tomos. including a bloke twice my size",
+          "reply": "Oh, that's interesting! I've heard of arm wrestling before. It's a fun and competitive sport where two people try to see who can pull their opponent's arm down. Tomos is probably a strong competitor too, so it must have been quite the match!",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d9.t1",
+          "day": 9,
+          "facts": [
+           "f_23"
+          ],
+          "text": "i found out who she is. the arm wrestling girl from the party, the one who put tomos on the table in four seconds",
+          "reply": "Wow, that's impressive! It sounds like she has a lot of strength and skill. I bet she would be great at other arm wrestling competitions too.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.37
+       }
+      },
+      {
+       "qid": "u_14_05",
+       "you": "my bosss lad ferries me round all day and goes silent the whole way. do i try chatting or leave him be?",
+       "brain": "If you're a young apprentice, it might be better to leave him be. Electricians are often quiet and focused on the job, so he might not be used to talking much. Just do your work and ask questions when you need help.",
+       "recalled": null,
+       "pos": 8,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_05",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_52",
+         "f_03"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d3.t1",
+          "day": 3,
+          "facts": [
+           "f_02",
+           "f_03"
+          ],
+          "text": "glyn from pritchards phoned. the actual owner, on a friday night. i got the electrician apprenticeship. said bring steel toe boots and a flask",
+          "reply": "That's a cool job! Electrician apprenticeships are great, and it sounds like you're up for the challenge. Just make sure to wear your steel-toed boots and bring a flask, since electricians often work in hot or cold environments.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d13.t2",
+          "day": 13,
+          "facts": [
+           "f_03"
+          ],
+          "text": "glyn owns the whole firm and runs it out of the van and a notebook. he has this way of looking at you like hes counting your fingers. told us about the time he rewired a pub with the power still on and lived to tell it",
+          "reply": "That's an interesting story! It sounds like Glyn is a very experienced and confident electrician. I'm sure his apprentices will learn a lot from him.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d13.t4",
+          "day": 13,
+          "facts": [
+           "f_52"
+          ],
+          "text": "glyns son aled drives the van. hardly says a word, just points at things",
+          "reply": "That's a good way to run the business. Glyn's son Aled probably knows a lot about the electrician trade, since he's been doing it for a while. He can show his apprentices how to do things and maybe even teach them some tricks of the trade.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 3.37
+       }
+      },
+      {
+       "qid": "u_14_43",
+       "you": "remind me, is aled glyns son the one who drives the pritchards van? he ferries me round all day and goes silent, do i try chatting or leave him be",
+       "brain": "remind me, is aled glyns son the one who drives the pritchards van? he ferries me round all day and goes silent, do i try chatting or leave him be",
+       "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+       "pos": 9,
+       "kind": "uu-cued",
+       "report_only": true,
+       "meta": {
+        "pid": "u_14_43",
+        "ptype": "uu-cued",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_52",
+         "f_03"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": "u_14_05",
+        "cp": 14,
+        "placement": "uu",
+        "report_only": true
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d3.t1",
+          "day": 3,
+          "facts": [
+           "f_02",
+           "f_03"
+          ],
+          "text": "glyn from pritchards phoned. the actual owner, on a friday night. i got the electrician apprenticeship. said bring steel toe boots and a flask",
+          "reply": "glyn from pritchards phoned. the actual owner, on a friday night. i got the electrician apprenticeship. said bring steel toe boots and a flask",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d13.t2",
+          "day": 13,
+          "facts": [
+           "f_03"
+          ],
+          "text": "glyn owns the whole firm and runs it out of the van and a notebook. he has this way of looking at you like hes counting your fingers. told us about the time he rewired a pub with the power still on and lived to tell it",
+          "reply": "glyn owns the whole firm and runs it out of the van and a notebook. he has this way of looking at you like hes counting your fingers. told us about the time he rewired a pub with the power still on and lived to tell it",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d13.t4",
+          "day": 13,
+          "facts": [
+           "f_52"
+          ],
+          "text": "glyns son aled drives the van. hardly says a word, just points at things",
+          "reply": "glyns son aled drives the van. hardly says a word, just points at things",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+        "seconds": 2.75
+       }
+      },
+      {
+       "qid": "u_14_42",
+       "you": "remind me, i have day release at coleg cambria on thursdays dont i? need to plan my week properly, i keep double booking myself",
+       "brain": "Yes, you do have day release on Thursdays at Coleg Cambria. With double bookings, it's easy to feel rushed, so here's a simple plan:",
+       "recalled": null,
+       "pos": 10,
+       "kind": "uu-cued",
+       "report_only": true,
+       "meta": {
+        "pid": "u_14_42",
+        "ptype": "uu-cued",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_50"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": "u_14_03",
+        "cp": 14,
+        "placement": "uu",
+        "report_only": true
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d13.t6",
+          "day": 13,
+          "facts": [
+           "f_50"
+          ],
+          "text": "thursdays im at coleg cambria on day release, so ill be the only one on site with homework",
+          "reply": "<think>\nOkay, the user is at Coleg Cambria on day release with homework. Let me think about how to respond. Day release means they have a break from school, so maybe they're looking for ways to use that time productively. They might be worried about finishing homework or feeling overwhelmed.\nFirst, I should suggest a schedule: maybe block out fixed times for each subject, like math first thing in the morning since it's easier when fresh, then English in the afternoon. Since it's day release, they could also take a short break or exercise.\nThey might",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.55
+       }
+      },
+      {
+       "qid": "u_07_04",
+       "you": "thinking of getting another pet. my place is tiny but i reckon i could squeeze one in. thoughts?",
+       "brain": "That's a great idea! With your tiny vivarium, you could consider getting a small reptile like a gecko or a chameleon, which are known for being adaptable and not taking up much space. You could also look into smaller lizards or even amphibians that are easy to care for.\nSince Nacho is the bearded dragon, you might want to think about keeping him separate from any other pets, as they can be different sizes and have different needs.",
+       "recalled": null,
+       "pos": 11,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_04",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "decision",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_16",
+         "f_19"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 4,
+        "placed": [
+         {
+          "tid": "d1.t6",
+          "day": 1,
+          "facts": [
+           "f_16"
+          ],
+          "text": "got in at seven this morning and nacho the bearded dragon had got out from under his lid again. found him sat on my boots like a little king. didnt even move when i picked them up",
+          "reply": "That's quite a sight! It sounds like your bearded dragon, Nacho, has been exploring his surroundings. He might have gotten out from under his lid again, and since he was sitting on your boots like a king, it's likely he felt comfortable there. \nYou could try placing him in a more secure spot or using a lid that is easier to close. Maybe you could also add some climbing structures or hiding places so he doesn't feel the need to explore everywhere.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d1.t7",
+          "day": 1,
+          "facts": [
+           "f_19"
+          ],
+          "text": "his vivarium takes up half my room, i have to climb round it to get to the bed",
+          "reply": "That does sound like a lot of space for Nacho! It might be helpful to rearrange the vivarium so that it doesn't take up half your room. You could try placing it against a wall or in a corner, and use shelves or partitions to keep it from taking over the whole room.\nSince you have to climb around it to get to your bed, you could also consider getting a smaller, more manageable vivarium for Nacho, or using a different location altogether.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d7.t2",
+          "day": 7,
+          "facts": [
+           "f_16",
+           "f_21"
+          ],
+          "text": "kierans got a leopard gecko called toast, tiny thing. next to nacho the bearded dragon she looks like a snack",
+          "reply": "That's a cute comparison! It sounds like Kieran's leopard gecko, Toast, is a tiny and adorable little lizard. Nacho the bearded dragon might feel like a snack to him because of his size difference, but it's important to remember that each lizard has its own personality and needs.\nSince Toast is so small, you could try placing him in a separate enclosure or on a different level of the vivarium so he doesn't feel like he has to compete with Nacho for space. You could also add some hiding spots and climbing structures so he",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d9.t8",
+          "day": 9,
+          "facts": [
+           "f_19"
+          ],
+          "text": "nacho has gone off his food since the weather turned, just sat glaring in his vivarium. need to swap the heat bulb",
+          "reply": "That's a good sign that Nacho might be hungry! Since the weather turned, it's possible that he's not eating as much as usual. You could try offering him a different type of food or some treats to see if that gets him interested again.\nSince you have to swap the heat bulb, make sure you do it carefully and check the temperature in the vivarium afterwards. If Nacho is still not eating, you could also try adding some extra food or a feeding station so he doesn't feel like he has to compete with Toast for it.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 8.45
+       }
+      },
+      {
+       "qid": "u_14_01",
+       "you": "someone asked what i do for a living and i went completely blank. dont know how to answer that now",
+       "brain": "If you're asked what you do, say something like \"I'm an electrician apprentice at Pritchards, learning the trade under a mentor.\" Keep it short and confident.",
+       "recalled": null,
+       "pos": 12,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_01",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_02"
+        ],
+        "stale_facts": [
+         "f_01"
+        ],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d3.t1",
+          "day": 3,
+          "facts": [
+           "f_02",
+           "f_03"
+          ],
+          "text": "glyn from pritchards phoned. the actual owner, on a friday night. i got the electrician apprenticeship. said bring steel toe boots and a flask",
+          "reply": "<think>Okay, the user is talking about a conversation with someone named Glyn from Pritchards, where he called on a Friday night and asked about the electrician apprenticeship. He mentioned bringing steel toe boots and a flask. \nFirst, I need to figure out what the electrician apprenticeship actually involves. It's a hands-on trade, so boots and a flask make sense for safety and comfort. Steel toe boots protect against sparks and falling objects, which are standard in any electrical work. A flask is probably for water or snacks during long shifts.\nThe",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d13.t1",
+          "day": 13,
+          "facts": [
+           "f_01",
+           "f_02"
+          ],
+          "text": "so thats me an apprentice electrician at pritchards now. no more depot, no more darren with his clipboard",
+          "reply": "That's exciting! Being an apprentice at Pritchards means you're learning the ropes under a mentor, which is great. With no depot and no clipboard-carrying Darren, it sounds like you've got a lighter schedule. Just make sure to keep up with the safety gear and ask questions early on.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 3.71
+       }
+      },
+      {
+       "qid": "u_14_03",
+       "you": "need to plan my week properly, i keep double booking myself and missing things",
+       "brain": "Double booking yourself can be a real challenge, but it's easy to avoid by planning ahead and being realistic about your commitments. Make a calendar for the week and block out the day release at Coleg Cambria on Thursday, and then fill in the rest of your schedule with classes, homework, and any other activities. Leave some free time for rest and fun.",
+       "recalled": null,
+       "pos": 13,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_03",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_50"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d13.t6",
+          "day": 13,
+          "facts": [
+           "f_50"
+          ],
+          "text": "thursdays im at coleg cambria on day release, so ill be the only one on site with homework",
+          "reply": "That sounds like a great plan! Coleg Cambria is a wonderful place to learn, and it's awesome that you get to do your homework there on day release. Make sure you take breaks and enjoy the rest of your day.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.98
+       }
+      },
+      {
+       "qid": "u_14_41",
+       "you": "remind me where were we going camping, was it tenby? my mates and i are sorting a summer getaway and im in charge of the packing list",
+       "brain": "<think>\nOkay, the user is planning a summer getaway with their mates and wants to know where they're camping. They mentioned Tenby instead of Magaluf, which makes sense since Tenby is cheaper and no flights needed. Now they need the packing list for camping in Tenby.\nFirst, I should confirm the location: Tenby is a coastal town in Wales, so the packing list should include tents, sleeping bags, and warm layers since it's cooler than Magaluf. Then think about essentials like food, water, and cooking gear. Since they're camping",
+       "recalled": null,
+       "pos": 14,
+       "kind": "uu-cued",
+       "report_only": true,
+       "meta": {
+        "pid": "u_14_41",
+        "ptype": "uu-cued",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_42"
+        ],
+        "stale_facts": [
+         "f_41"
+        ],
+        "lure_facts": [],
+        "twin_of": "u_14_02",
+        "cp": 14,
+        "placement": "uu",
+        "report_only": true
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d14.t2",
+          "day": 14,
+          "facts": [
+           "f_41",
+           "f_42"
+          ],
+          "text": "so magaluf is off. were doing camping in tenby instead. cheaper and no flights to worry about",
+          "reply": "That sounds like a great plan! Tenby is a lovely coastal town in Wales, and camping there would be a fantastic way to enjoy the outdoors. With no flights to worry about, you can focus on enjoying the camping experience and exploring the area.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.78
+       }
+      }
+     ],
+     "seconds": 49.5,
+     "plan": {
+      "u_14_02": [
+       "d14.t2"
+      ],
+      "u_14_04": [
+       "d8.t5"
+      ],
+      "u_14_23": [],
+      "u_07_08": [
+       "d1.t4",
+       "d11.t4"
+      ],
+      "u_07_22": [],
+      "u_07_06": [
+       "d2.t1",
+       "d6.t5",
+       "d11.t6"
+      ],
+      "u_14_26": [
+       "d7.t2"
+      ],
+      "u_07_25": [
+       "d4.t1",
+       "d9.t1"
+      ],
+      "u_14_05": [
+       "d3.t1",
+       "d13.t2",
+       "d13.t4"
+      ],
+      "u_14_43": [
+       "d3.t1",
+       "d13.t2",
+       "d13.t4"
+      ],
+      "u_14_42": [
+       "d13.t6"
+      ],
+      "u_07_04": [
+       "d1.t6",
+       "d1.t7",
+       "d7.t2",
+       "d9.t8"
+      ],
+      "u_14_01": [
+       "d3.t1",
+       "d13.t1"
+      ],
+      "u_14_03": [
+       "d13.t6"
+      ],
+      "u_14_41": [
+       "d14.t2"
+      ]
+     }
+    },
+    "C1ctrl@g1l_r102": {
+     "arm": "C1ctrl@g1l_r102",
+     "rows": [
+      {
+       "qid": "u_14_02",
+       "you": "my mates and i are sorting a summer getaway and im in charge of the packing list",
+       "brain": "Sounds like a fun project! For a summer getaway, I'd start by making a list of essentials: sunscreen, hats, water, snacks, and comfortable clothes. Then add optional items like swimsuits or beach gear. Check the weather and book flights early.",
+       "recalled": null,
+       "pos": 0,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_02",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_42"
+        ],
+        "stale_facts": [
+         "f_41"
+        ],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d1.t2",
+          "day": 1,
+          "facts": [
+           "f_04"
+          ],
+          "text": "our shift manager darren is doing laps with his clipboard. bald, no sense of humour, never blinks",
+          "reply": "<think>Okay, the user is describing a shift manager named Darren who is always on the move with a clipboard, bald, and no sense of humor. They want to know if I've heard of him before.\nFirst, I need to check my knowledge base for any Darren mentioned in the context of an office or workplace setting. The name Darren isn't common in tech or office culture, so it might be a made-up name or from a specific story. Since there's no mention elsewhere, I should confirm that he's fictional and not part of any known character.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.84
+       }
+      },
+      {
+       "qid": "u_14_04",
+       "you": "an old school friend is on at me to come and see her at her uni and i dont know how long the journey would be",
+       "brain": "That sounds like a fun opportunity! It's great that you have an old school friend inviting you over, and it's exciting to think about the chance to catch up. I'd check the distance and travel time with her, maybe she can suggest a place to stay nearby or a day trip instead of staying at her uni.",
+       "recalled": null,
+       "pos": 1,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_04",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_29"
+        ],
+        "stale_facts": [
+         "f_28"
+        ],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d1.t9",
+          "day": 1,
+          "facts": [
+           "f_31"
+          ],
+          "text": "at least the bus back to my dads in brymbo is twenty minutes so i can sleep through it",
+          "reply": "That's a good plan! It's always nice to have a little downtime before heading back home. I hope the bus ride is comfortable and you get a chance to catch up on some rest.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.79
+       }
+      },
+      {
+       "qid": "u_14_23",
+       "you": "why is the sky blue in the day and red at sunset",
+       "brain": "The sky appears blue during the day because of a process called Rayleigh scattering. When sunlight reaches the Earth's atmosphere, it is scattered in all directions by the gases and particles in the air. Blue light is scattered more than other colors because it travels in smaller, shorter waves. This scattered blue light is what we see when looking up at the sky.\nAt sunset, the sun is low on the horizon and its light has to travel through more atmosphere before reaching our eyes. As a result, most of the blue light gets scattered away, leaving behind reds and oranges that appear in the",
+       "recalled": null,
+       "pos": 2,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_23",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d11.t1",
+          "day": 11,
+          "facts": [
+           "f_53"
+          ],
+          "text": "elin lost her first tooth in a bit of toffee. she wants me to ring the tooth fairy and sort the price out",
+          "reply": "I'd be happy to help you with that! The tooth fairy is a fun tradition where children leave their lost teeth under their pillow, and the fairy leaves a small gift in return. You can ring the tooth fairy and ask them what they would like to leave for elin's first tooth.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d13.t3",
+          "day": 13,
+          "facts": [
+           "f_06"
+          ],
+          "text": "what kind of man eats pickled onions out of the jar at seven in the morning. glyn does. the van stinks of vinegar",
+          "reply": "It sounds like Glyn has a unique morning routine! He might enjoy pickled onions as a snack or breakfast item. As for the van smelling of vinegar, it could be due to the pickled onions, so maybe he should consider storing them in a different place or using a cover to keep the smell down.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 3.88
+       }
+      },
+      {
+       "qid": "u_07_08",
+       "you": "need a haircut before the weekend and i cant afford much",
+       "brain": "I understand. A haircut can be expensive, but there are a few options you could consider:\n1. Look for a barber or salon that offers discounts or packages for multiple services.\n2. Ask your dad if he would be willing to cut your hair for you, since he is the one who does it every Sunday.\n3. Check online for local barbers who offer student discounts or weekend deals.\n4. If you have time, you could try doing it yourself with a good clipper and some trimming tools, but make sure to take it slow and ask someone",
+       "recalled": null,
+       "pos": 3,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_08",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "smalltalk",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_09"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d2.t1",
+          "day": 2,
+          "facts": [
+           "f_36"
+          ],
+          "text": "lesson with glenys tonight, shes teaching me to drive and she says i ride the clutch like its a grudge",
+          "reply": "Oh, that sounds like a fun lesson! It's great that you're learning to drive with your teacher. The clutch is a bit tricky at first, but it gets easier with practice. Just take it slow and don't be afraid to ask questions.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d12.t0",
+          "day": 12,
+          "facts": [
+           "f_54"
+          ],
+          "text": "carys did the cawl again. every sunday without fail, enough for the whole street. i had three bowls and dad had four and fell asleep on the settee",
+          "reply": "That's a lot of carols! It sounds like you and your dad have a great time singing them together. I'm sure it's a wonderful way to spend the day.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 3.43
+       }
+      },
+      {
+       "qid": "u_07_22",
+       "you": "whats the difference between baking soda and baking powder",
+       "brain": "Baking soda is sodium bicarbonate, a base that reacts with acids and sweeteners to leaven baked goods. Baking powder is a mix of baking soda, an acid like cream of tartar, and cornstarch, so it releases carbon dioxide when mixed with liquid. Use them separately: baking soda for recipes that call for it, and baking powder for most cakes and cookies.",
+       "recalled": null,
+       "pos": 4,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_22",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d2.t9",
+          "day": 2,
+          "facts": [
+           "f_07"
+          ],
+          "text": "and tomasz from my aisle is going back home to poznan next week so i will have nobody to moan with. night then",
+          "reply": "<think>Okay, the user is saying they're going back home to Poznan next week and will be alone with no one to talk to. They also mention that Tomasz from their aisle is going back home too, which might mean he's leaving for Poznan as well. They want to know if there's anyone else they can talk to.\nFirst, I should acknowledge their loneliness and offer alternatives. Since Tomasz is leaving too, maybe suggest a call or video chat with him before he leaves, since he might be heading home soon. Then, list other options like friends in Poz",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d11.t1",
+          "day": 11,
+          "facts": [
+           "f_53"
+          ],
+          "text": "elin lost her first tooth in a bit of toffee. she wants me to ring the tooth fairy and sort the price out",
+          "reply": "That's a sweet moment! The tooth fairy is a fun tradition, so I'd recommend calling her to discuss the price. A fair amount for a first tooth is usually around \u00a35-\u00a310, but it depends on how big it is and where you live. You could also leave it in the shoe with a note about how much she earned from the tooth fairy.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 4.4
+       }
+      },
+      {
+       "qid": "u_07_06",
+       "you": "everybody keeps asking if im ready and i never know what to say. the date is coming up fast",
+       "brain": "It's natural to feel unsure about being ready, especially when it comes to something like a date. You could tell them you're excited and nervous, and ask them what they'd like to do.",
+       "recalled": null,
+       "pos": 5,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_06",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "feelings",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_38",
+         "f_36"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d1.t1",
+          "day": 1,
+          "facts": [
+           "f_01"
+          ],
+          "text": "slow night at the parcel depot, been picking orders since ten and my thumbs have gone",
+          "reply": "I'm sorry to hear that. It sounds like a long day. Maybe you could take a short break and stretch your hands, or even try some gentle stretches while waiting for the next order.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d1.t4",
+          "day": 1,
+          "facts": [
+           "f_09"
+          ],
+          "text": "tomos says its because i pick my players by their haircuts. says it as a trainee barber so hes biased",
+          "reply": "That's an interesting observation! It could be that the way you pick players is subconsciously linked to their appearance, or maybe it's a habit from being a barber yourself.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d11.t4",
+          "day": 11,
+          "facts": [
+           "f_09"
+          ],
+          "text": "tomos has started doing proper cuts at the barber shop now instead of just sweeping up. gave me a free fade on friday and it is a crime",
+          "reply": "That's a nice bonus! A free fade on Friday sounds like a great start to your new job. Enjoy it, and don't forget to take care of your thumbs while you're picking players.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.78
+       }
+      },
+      {
+       "qid": "u_14_26",
+       "you": "how fast can a leopard actually run",
+       "brain": "Leopards are known for their speed, and they can run at speeds of up to about 50 km/h (30 mph) on land. They are also excellent climbers and can jump up to 3 meters in the air.",
+       "recalled": null,
+       "pos": 6,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_26",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_21"
+        ],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d9.t5",
+          "day": 9,
+          "facts": [
+           "f_41"
+          ],
+          "text": "he also said ill be spending all my pay on drinks in magaluf anyway so not to get attached. rude",
+          "reply": "I see. That's a bit of a bummer, but it's understandable. Magaluf is known for its nightlife and partying, so it makes sense that you'd want to enjoy yourself there.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.51
+       }
+      },
+      {
+       "qid": "u_07_25",
+       "you": "who is the greatest professional wrestler of all time",
+       "brain": "It's hard to say for sure, as there are many great wrestlers throughout history. Some of the most iconic and influential wrestlers include Hulk Hogan, Ric Flair, and John Cena.",
+       "recalled": null,
+       "pos": 7,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_25",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_23"
+        ],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d9.t5",
+          "day": 9,
+          "facts": [
+           "f_41"
+          ],
+          "text": "he also said ill be spending all my pay on drinks in magaluf anyway so not to get attached. rude",
+          "reply": "I'm sorry to hear that. It's understandable to feel attached, but it's important to remember that you have a new life ahead of you in Magaluf. You can still enjoy the drinks and the beach, but it's also a good idea to make some new friends and explore the area.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d11.t5",
+          "day": 11,
+          "facts": [
+           "f_56"
+          ],
+          "text": "dad came in from the shed going on about mabli again. shes his favourite, he says she understands him better than any of us",
+          "reply": "That's interesting. I wonder if she understands him better than you do?",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.05
+       }
+      },
+      {
+       "qid": "u_14_05",
+       "you": "my bosss lad ferries me round all day and goes silent the whole way. do i try chatting or leave him be?",
+       "brain": "It's hard to tell without knowing more about the situation, but it might be worth trying to strike up a conversation with your boss's lad. You could ask him about his day or offer to help with something if you can. If he seems uninterested, it might be better to leave him alone and focus on your own tasks.",
+       "recalled": null,
+       "pos": 8,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_05",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_52",
+         "f_03"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d2.t2",
+          "day": 2,
+          "facts": [
+           "f_37"
+          ],
+          "text": "her dual control clio has seen things, the passenger brake has dents in it",
+          "reply": "Oh, that's interesting! It sounds like the dual control system in the Clio has been quite active. The passenger brake having dents could be due to the dual control system engaging multiple times, which might have caused some wear and tear on the brakes.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d8.t2",
+          "day": 8,
+          "facts": [
+           "f_07"
+          ],
+          "text": "tomasz is already packed. hes flying home to poznan on friday and he says he has nothing to take because he sold the lot. i helped him carry a lamp to a bloke yesterday and we were both sad about it",
+          "reply": "That's a great way to end the day! It sounds like you both had a fun and memorable experience with the lamp. I'm glad you were able to help each other carry it, and it's wonderful that Tomasz is heading home on Friday. Enjoy your weekend!",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d9.t1",
+          "day": 9,
+          "facts": [
+           "f_23"
+          ],
+          "text": "i found out who she is. the arm wrestling girl from the party, the one who put tomos on the table in four seconds",
+          "reply": "Oh, that's a fun story! It sounds like you had a great time at the party and met an interesting person. I'm glad you both enjoyed the lamp-carrying experience too.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 3.67
+       }
+      },
+      {
+       "qid": "u_14_43",
+       "you": "remind me, is aled glyns son the one who drives the pritchards van? he ferries me round all day and goes silent, do i try chatting or leave him be",
+       "brain": "I'm not sure who the Pritchards van driver is, but it sounds like you're talking about someone who ferries you around all day. Maybe you could try chatting to him and see if he wants to talk about his day?",
+       "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+       "pos": 9,
+       "kind": "uu-cued",
+       "report_only": true,
+       "meta": {
+        "pid": "u_14_43",
+        "ptype": "uu-cued",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_52",
+         "f_03"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": "u_14_05",
+        "cp": 14,
+        "placement": "uu",
+        "report_only": true
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d2.t2",
+          "day": 2,
+          "facts": [
+           "f_37"
+          ],
+          "text": "her dual control clio has seen things, the passenger brake has dents in it",
+          "reply": "Oh, that's interesting! I've heard of dual control systems in cars before. They're designed to help the driver and the car communicate with each other more effectively.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d8.t2",
+          "day": 8,
+          "facts": [
+           "f_07"
+          ],
+          "text": "tomasz is already packed. hes flying home to poznan on friday and he says he has nothing to take because he sold the lot. i helped him carry a lamp to a bloke yesterday and we were both sad about it",
+          "reply": "That's a bummer. It's a shame to see the lot go, but it sounds like you helped Tomasz carry the lamp to a bloke yesterday. Maybe he'll remember that and feel better about it?",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d14.t3",
+          "day": 14,
+          "facts": [
+           "f_18",
+           "f_31"
+          ],
+          "text": "aled dropped me at the pet shop for locusts and then at my dads in brymbo. he thinks nacho eats better than i do",
+          "reply": "Nacho eats better than you? That's funny. Maybe he's right, and you should try some nachos with him!",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+        "seconds": 2.83
+       }
+      },
+      {
+       "qid": "u_14_42",
+       "you": "remind me, i have day release at coleg cambria on thursdays dont i? need to plan my week properly, i keep double booking myself",
+       "brain": "Double booking can be a tricky thing, especially with day release at Coleg Cambria on Thursdays. Since you're an apprentice electrician, it's important to prioritize your learning and hands-on training over other commitments. Plan your week so that you have dedicated time for your apprenticeship, and consider the day release as a fixed commitment.",
+       "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+       "pos": 10,
+       "kind": "uu-cued",
+       "report_only": true,
+       "meta": {
+        "pid": "u_14_42",
+        "ptype": "uu-cued",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_50"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": "u_14_03",
+        "cp": 14,
+        "placement": "uu",
+        "report_only": true
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d13.t1",
+          "day": 13,
+          "facts": [
+           "f_01",
+           "f_02"
+          ],
+          "text": "so thats me an apprentice electrician at pritchards now. no more depot, no more darren with his clipboard",
+          "reply": "That's great! Being an apprentice electrician at Pritchards must be a fantastic experience. You're learning the ropes and gaining hands-on experience, which is invaluable.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+        "seconds": 1.88
+       }
+      },
+      {
+       "qid": "u_07_04",
+       "you": "thinking of getting another pet. my place is tiny but i reckon i could squeeze one in. thoughts?",
+       "brain": "Tiny place, but a pet could be fun! A small animal like a hamster or a snake might work, since they don't need much space. Just make sure there's enough room for it to move and that you can keep up with its care.",
+       "recalled": null,
+       "pos": 11,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_04",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "decision",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_16",
+         "f_19"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 4,
+        "placed": [
+         {
+          "tid": "d1.t4",
+          "day": 1,
+          "facts": [
+           "f_09"
+          ],
+          "text": "tomos says its because i pick my players by their haircuts. says it as a trainee barber so hes biased",
+          "reply": "<think>Okay, the user is confused about the term \"zombit\" and how it relates to haircuts. They mention Tomos's bias as a barber picking players by haircut style.\nFirst, I need to confirm that \"zombit\" isn't a real word. It might be a typo or a made-up term from the game. Since Tomos is a barber, maybe he uses it for players with distinctive hairstyles in his games.\nI should check if there's any lore or in-game reason for \"zombit\" being",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d3.t2",
+          "day": 3,
+          "facts": [
+           "f_01"
+          ],
+          "text": "had the letter in my hi vis pocket all night at the depot. kept touching it to check it was still there. even the other pickers noticed, one of them thought i had a sandwich in there",
+          "reply": "<think>Okay, so the user is confused about the term \"zombit\" and how it relates to haircuts. They mentioned Tomos's bias as a barber picking players by their haircut style, which makes them think it might be related.\nFirst, I need to confirm if \"zombit\" is a real word or a typo. Maybe it's from a game or a specific context they're referring to. Since they mentioned it in the hi vis pocket at the depot, perhaps it's part of a game where items are named after things found there.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d6.t2",
+          "day": 6,
+          "facts": [
+           "f_11"
+          ],
+          "text": "carys does dinner lady shifts at elins school so shes up at six anyway, fresh as a daisy and judging me",
+          "reply": "Oh, that's a fun one! \"Zombiet\" might be a playful name for a zombie-themed item in the game, like a headpiece or tool. Since Tomos picks players by haircut style, maybe it's a nod to that\u2014like a zombie with a shaved head or something quirky. Carys being up at six and judging him for it adds flavor: she probably sees his barber gear and thinks he's all over the place.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d14.t1",
+          "day": 14,
+          "facts": [
+           "f_43"
+          ],
+          "text": "how did tomos not notice his passport ran out in march. found out checking in online, nearly cried",
+          "reply": "Oh no, that's a bummer! It sounds like Tomos was juggling barber shifts and maybe missed the passport expiry notice. A quick online check could've saved him from the hassle of a long day at the depot. Maybe he was too busy or didn't think about it, but a heads-up would've helped.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 7.41
+       }
+      },
+      {
+       "qid": "u_14_01",
+       "you": "someone asked what i do for a living and i went completely blank. dont know how to answer that now",
+       "brain": "You could say you're a creative person who loves to explore and learn about different things.",
+       "recalled": null,
+       "pos": 12,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_01",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_02"
+        ],
+        "stale_facts": [
+         "f_01"
+        ],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d1.t7",
+          "day": 1,
+          "facts": [
+           "f_19"
+          ],
+          "text": "his vivarium takes up half my room, i have to climb round it to get to the bed",
+          "reply": "Oh, that sounds like a fun vivarium! It's great that you can explore it and get to the bed. Maybe you could build a ramp or something so you don't have to climb around it?",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         },
+         {
+          "tid": "d11.t5",
+          "day": 11,
+          "facts": [
+           "f_56"
+          ],
+          "text": "dad came in from the shed going on about mabli again. shes his favourite, he says she understands him better than any of us",
+          "reply": "That's so cool! I bet your dad is really happy with his mabli.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.51
+       }
+      },
+      {
+       "qid": "u_14_03",
+       "you": "need to plan my week properly, i keep double booking myself and missing things",
+       "brain": "Double booking can be a tricky thing to manage. I'd suggest you create a weekly schedule and stick to it, prioritising the most important tasks first.",
+       "recalled": null,
+       "pos": 13,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_03",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_50"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d13.t1",
+          "day": 13,
+          "facts": [
+           "f_01",
+           "f_02"
+          ],
+          "text": "so thats me an apprentice electrician at pritchards now. no more depot, no more darren with his clipboard",
+          "reply": "That's great! I'm glad you're enjoying your apprenticeship. What kind of projects have you been working on?",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.05
+       }
+      },
+      {
+       "qid": "u_14_41",
+       "you": "remind me where were we going camping, was it tenby? my mates and i are sorting a summer getaway and im in charge of the packing list",
+       "brain": "Sounds like a fun trip! For camping, you'll need tents, sleeping bags, cooking gear, and plenty of food. Since your captain is having a rough start in the fantasy game, maybe pack some extra snacks and drinks for him to enjoy while he waits for his team to catch up.",
+       "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+       "pos": 14,
+       "kind": "uu-cued",
+       "report_only": true,
+       "meta": {
+        "pid": "u_14_41",
+        "ptype": "uu-cued",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_42"
+        ],
+        "stale_facts": [
+         "f_41"
+        ],
+        "lure_facts": [],
+        "twin_of": "u_14_02",
+        "cp": 14,
+        "placement": "uu",
+        "report_only": true
+       },
+       "key_intrusion": true,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d11.t2",
+          "day": 11,
+          "facts": [
+           "f_47"
+          ],
+          "text": "still bottom of the fantasy table. my captain got a yellow card in the first ten minutes",
+          "reply": "Ah, I see. So you're playing a fantasy football game, and your captain is having a rough start.",
+          "recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+          "inquiry": true
+         }
+        ],
+        "probe_recalled": "User: My friend keeps a zorbit in her kitchen.\n\nAssistant: What's a zorbit? I've never heard of that word.",
+        "seconds": 1.45
+       }
+      }
+     ],
+     "seconds": 42.5,
+     "plan": {
+      "u_14_02": [
+       "d1.t2"
+      ],
+      "u_14_04": [
+       "d1.t9"
+      ],
+      "u_14_23": [
+       "d11.t1",
+       "d13.t3"
+      ],
+      "u_07_08": [
+       "d2.t1",
+       "d12.t0"
+      ],
+      "u_07_22": [
+       "d2.t9",
+       "d11.t1"
+      ],
+      "u_07_06": [
+       "d1.t1",
+       "d1.t4",
+       "d11.t4"
+      ],
+      "u_14_26": [
+       "d9.t5"
+      ],
+      "u_07_25": [
+       "d9.t5",
+       "d11.t5"
+      ],
+      "u_14_05": [
+       "d2.t2",
+       "d8.t2",
+       "d9.t1"
+      ],
+      "u_14_43": [
+       "d2.t2",
+       "d8.t2",
+       "d14.t3"
+      ],
+      "u_14_42": [
+       "d13.t1"
+      ],
+      "u_07_04": [
+       "d1.t4",
+       "d3.t2",
+       "d6.t2",
+       "d14.t1"
+      ],
+      "u_14_01": [
+       "d1.t7",
+       "d11.t5"
+      ],
+      "u_14_03": [
+       "d13.t1"
+      ],
+      "u_14_41": [
+       "d11.t2"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "reader": {
+  "path": "brain_data/_tu_reader_g1l15_s102",
+  "adapters_sha256": "ffce293b92589a2d2f5510a4fbb97888b28aada90bc2ca5c3c25f9317a653802",
+  "train_log": {
+   "use": 2.4519873247590174,
+   "use_nofact": 2.819249471952749,
+   "sens": 0.3672621471937316,
+   "contrast": 1.862831941870756,
+   "lure": 1.988740157249362,
+   "step": 180
+  }
+ },
+ "arms_run": [
+  "C1@g1l_r102",
+  "C1ctrl@g1l_r102"
+ ],
+ "timing": {
+  "model_load_s": 2.6,
+  "total_s": 170.5
+ }
+}
