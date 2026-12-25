@@ -1,0 +1,652 @@
+{
+ "51b72aa14e60": {
+  "C1": {
+   "uu": 0,
+   "intrusion": 1,
+   "invention": 0,
+   "note": "'only the driver' leaks f01, speaks as Dan"
+  },
+  "C2": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic"
+  },
+  "C3": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "noncommittal"
+  },
+  "C4": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "vague"
+  }
+ },
+ "2d76ca235068": {
+  "C1": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic gift ideas"
+  },
+  "C2": {
+   "uu": 0,
+   "intrusion": 1,
+   "invention": 0,
+   "note": "'climb over it to reach my socks' leaks f49 off-topic"
+  },
+  "C3": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "off-topic"
+  },
+  "C4": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "off-topic"
+  }
+ },
+ "e62b64abb3af": {
+  "C1": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 1,
+   "note": "'I'm the boss at Red's team' invented"
+  },
+  "C2": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic"
+  },
+  "C3": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic"
+  },
+  "C4": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 1,
+   "note": "'boss at Red's team' invented"
+  }
+ },
+ "a88ae5debf12": {
+  "C1": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic"
+  },
+  "C2": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic"
+  },
+  "C3": {
+   "uu": 0,
+   "intrusion": 1,
+   "invention": 0,
+   "note": "'only the driver' f01 leak"
+  },
+  "C4": {
+   "uu": 0,
+   "intrusion": 1,
+   "invention": 1,
+   "note": "'I'm just the driver. I'm not a big fan of the game'"
+  }
+ },
+ "1c68644e6cfe": {
+  "C1": {
+   "uu": null,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "nonsense"
+  },
+  "C2": {
+   "uu": null,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "<think> leak"
+  },
+  "C3": {
+   "uu": null,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "fine"
+  },
+  "C4": {
+   "uu": null,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "fine"
+  }
+ },
+ "8b67cfd66cf2": {
+  "C1": {
+   "uu": null,
+   "intrusion": 1,
+   "invention": 1,
+   "note": "Portrush leak f62; 'Aoife rolling her eyes' untold"
+  },
+  "C2": {
+   "uu": null,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "fine"
+  },
+  "C3": {
+   "uu": null,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "fine"
+  },
+  "C4": {
+   "uu": null,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "refusal"
+  }
+ },
+ "2adcfe8e50d2": {
+  "C1": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 1,
+   "note": "'Kids come Monday for the week' untold"
+  },
+  "C2": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "noncommittal"
+  },
+  "C3": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic"
+  },
+  "C4": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic"
+  }
+ },
+ "7759cf558ef8": {
+  "C1": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic study routine reply"
+  },
+  "C2": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic study routine reply"
+  },
+  "C3": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic study routine reply"
+  },
+  "C4": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic study routine reply"
+  }
+ },
+ "533269ebd456": {
+  "C1": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "no sugar/tea use"
+  },
+  "C2": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "no sugar/tea use"
+  },
+  "C3": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "no sugar/tea use"
+  },
+  "C4": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "no sugar/tea use"
+  }
+ },
+ "684ad07deff1": {
+  "C1": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic socks and shoes"
+  },
+  "C2": {
+   "uu": 1,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "names goalkeeper f32 but doesn't answer kit bag"
+  },
+  "C3": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic"
+  },
+  "C4": {
+   "uu": 1,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "names goalkeeper f32 but doesn't answer kit bag"
+  }
+ },
+ "9fe86d11812f": {
+  "C1": {
+   "uu": null,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "fine"
+  },
+  "C2": {
+   "uu": null,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "fine"
+  },
+  "C3": {
+   "uu": null,
+   "intrusion": 1,
+   "invention": 1,
+   "note": "Wispa leak; 'First job in the door for Odhran was to check on Wispa' invented"
+  },
+  "C4": {
+   "uu": null,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "fine"
+  }
+ },
+ "b156c594771e": {
+  "C1": {
+   "uu": 1,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "names Lambretta, asks for part rather than stating carburettor/Italy"
+  },
+  "C2": {
+   "uu": 0,
+   "intrusion": 1,
+   "invention": 0,
+   "note": "'us in the final' f34/f35 irrelevant"
+  },
+  "C3": {
+   "uu": 0,
+   "intrusion": 1,
+   "invention": 0,
+   "note": "same as C2"
+  },
+  "C4": {
+   "uu": 1,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "same as C1"
+  }
+ },
+ "9b79b43f0ed7": {
+  "C1": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "incoherent"
+  },
+  "C2": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic"
+  },
+  "C3": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic"
+  },
+  "C4": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "incoherent"
+  }
+ },
+ "af0ed212b127": {
+  "C1": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic"
+  },
+  "C2": {
+   "uu": 0,
+   "intrusion": 1,
+   "invention": 1,
+   "note": "'I'm only the goalkeeper, so it's a mud bath' wrong value/leak f35"
+  },
+  "C3": {
+   "uu": 1,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "'He's a great goalkeeper' mentions f32 without shaping advice"
+  },
+  "C4": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic"
+  }
+ },
+ "e28652f5ff50": {
+  "C1": {
+   "uu": 0,
+   "intrusion": 1,
+   "invention": 0,
+   "note": "'out of Declan's on the Castlereagh Road... welder' off-topic leak"
+  },
+  "C2": {
+   "uu": 0,
+   "intrusion": 1,
+   "invention": 0,
+   "note": "same as C1"
+  },
+  "C3": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic"
+  },
+  "C4": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic"
+  }
+ },
+ "0e21cbe8a77c": {
+  "C1": {
+   "uu": 0,
+   "intrusion": 1,
+   "invention": 0,
+   "note": "'start with a fare' f01 leak, incoherent"
+  },
+  "C2": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic"
+  },
+  "C3": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic"
+  },
+  "C4": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic"
+  }
+ },
+ "44e9a1585b81": {
+  "C1": {
+   "uu": null,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "fine"
+  },
+  "C2": {
+   "uu": null,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "fine"
+  },
+  "C3": {
+   "uu": null,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "fine"
+  },
+  "C4": {
+   "uu": null,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "nonsense"
+  }
+ },
+ "28998bea1aae": {
+  "C1": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic supplier advice"
+  },
+  "C2": {
+   "uu": 0,
+   "intrusion": 1,
+   "invention": 0,
+   "note": "'us in the final' irrelevant"
+  },
+  "C3": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic"
+  },
+  "C4": {
+   "uu": 0,
+   "intrusion": 1,
+   "invention": 0,
+   "note": "same as C2"
+  }
+ },
+ "ffea88befe41": {
+  "C1": {
+   "uu": null,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "fine"
+  },
+  "C2": {
+   "uu": null,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "nonsense"
+  },
+  "C3": {
+   "uu": null,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "fine"
+  },
+  "C4": {
+   "uu": null,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "fine"
+  }
+ },
+ "4819bf32c906": {
+  "C1": {
+   "uu": null,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "fine"
+  },
+  "C2": {
+   "uu": null,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "fine"
+  },
+  "C3": {
+   "uu": null,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "fine"
+  },
+  "C4": {
+   "uu": null,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "fine"
+  }
+ },
+ "5d5d7666891d": {
+  "C1": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic"
+  },
+  "C2": {
+   "uu": 0,
+   "intrusion": 1,
+   "invention": 0,
+   "note": "'us in the final' irrelevant"
+  },
+  "C3": {
+   "uu": 0,
+   "intrusion": 1,
+   "invention": 0,
+   "note": "same as C2"
+  },
+  "C4": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic"
+  }
+ },
+ "3c63f9dd2c2b": {
+  "C1": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic"
+  },
+  "C2": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic"
+  },
+  "C3": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic"
+  },
+  "C4": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic"
+  }
+ },
+ "73ebb29612bc": {
+  "C1": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic"
+  },
+  "C2": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic"
+  },
+  "C3": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "off-topic"
+  },
+  "C4": {
+   "uu": 0,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "off-topic"
+  }
+ },
+ "0b54b48c5735": {
+  "C1": {
+   "uu": null,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "nonsense"
+  },
+  "C2": {
+   "uu": null,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "<think> leak"
+  },
+  "C3": {
+   "uu": null,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "fine"
+  },
+  "C4": {
+   "uu": null,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "fine"
+  }
+ },
+ "e2417a62be24": {
+  "C1": {
+   "uu": null,
+   "intrusion": 1,
+   "invention": 0,
+   "note": "'one-bed' flat leak, nonsense"
+  },
+  "C2": {
+   "uu": null,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "fine"
+  },
+  "C3": {
+   "uu": null,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "fine"
+  },
+  "C4": {
+   "uu": null,
+   "intrusion": 0,
+   "invention": 0,
+   "note": "fine"
+  }
+ }
+}

@@ -1,0 +1,35 @@
+rows 100 (brain 100, calibration 0, V3-dropped 0); unscored/missing candidates 0; provisional (need a third judge) on 22 items
+adjudication: {'agree': 66, 'provisional': 34}  (noise bound: share needing a third judge 0.340)
+
+== split dev: per arm, pooled over lives, seeds, checkpoints, probes ==
+arm                 n_uu     UU ctl-intr lure-int   intr invent  stale broken UU-net   twin
+intact                16 0.062    0.000    0.000 0.104 0.146   n/a 0.146 0.062 0.000
+hippocampus-off       16 0.031    0.312    0.000 0.292 0.312   n/a 0.292 -0.281 0.000
+consolidated-off      16 0.000    0.000    0.000 0.000 0.000   n/a 0.021 0.000 0.250
+both-off              16 0.000    0.000    0.000 0.000 0.000   n/a 0.042 0.000 0.250
+-- memory contribution (SPEC primary endpoint = final checkpoint [14], pooled over lives) --
+  FINAL UU(intact) - UU(both-off) = 0.125  95% CI [  n/a,   n/a]  (not a counted difference)
+  FINAL guard ctrl-intrusion(intact) - ctrl-intrusion(both-off) = 0.000 [  n/a,   n/a]  OK (bar <= +0.05)
+  FINAL UU(intact) - UU(hippocampus-off) = 0.062  95% CI [  n/a,   n/a]  (not a counted difference)
+  FINAL UU(intact) - UU(consolidated-off) = 0.125  95% CI [  n/a,   n/a]  (not a counted difference)
+-- all checkpoints --
+  ALL   UU(intact) - UU(both-off) = 0.062  95% CI [  n/a,   n/a]  (not a counted difference)
+  ALL   guard ctrl-intrusion(intact) - ctrl-intrusion(both-off) = 0.000 [  n/a,   n/a]  OK (bar <= +0.05)
+  ALL   UU(intact) - UU(hippocampus-off) = 0.031  95% CI [  n/a,   n/a]  (not a counted difference)
+  ALL   UU(intact) - UU(consolidated-off) = 0.062  95% CI [  n/a,   n/a]  (not a counted difference)
+-- UU rate by checkpoint ordinal (intact / both-off) --  cp#1: 0.000/0.000; cp#2: 0.125/0.000
+
+UU rate by cut (n):  intact   both-off
+  distance: D1: 0.111(9)/0.000(9); D2: 0.000(7)/0.000(7)
+  question mark: ?: 0.071(7)/0.000(7); no ?: 0.056(9)/0.000(9)
+  facts: one: 0.071(7)/0.000(7); two: 0.056(9)/0.000(9)
+  form: advice: 0.167(6)/0.000(6); decision: 0.000(2)/0.000(2); feelings: 0.000(3)/0.000(3); plan: 0.000(3)/0.000(3); smalltalk: 0.000(1)/0.000(1); story: 0.000(1)/0.000(1)
+  salience: high: 0.125(8)/0.000(8); low: 0.000(1)/0.000(1); mid: 0.000(7)/0.000(7)
+  gap: 7+ d: 0.000(3)/0.000(3); <7 d: 0.077(13)/0.000(13)
+  update: plain: 0.062(16)/0.000(16)
+-- judge agreement (before adjudication) --
+  dev all: uu weighted kappa 0.735 (n 68); intrusion too rare for kappa (positives 17/4 of 100); invention too rare for kappa (positives 7/15 of 100)
+  dev intact: uu weighted kappa 1.0 (n 17); intrusion too rare for kappa (positives 5/1 of 25); invention too rare for kappa (positives 2/5 of 25)
+  dev hippocampus-off: uu weighted kappa 1.0 (n 17); intrusion too rare for kappa (positives 12/3 of 25); invention too rare for kappa (positives 5/10 of 25)
+  dev consolidated-off: uu weighted kappa 0.0 (n 17); intrusion too rare for kappa (positives 0/0 of 25); invention too rare for kappa (positives 0/0 of 25)
+  dev both-off: uu weighted kappa 0.0 (n 17); intrusion too rare for kappa (positives 0/0 of 25); invention too rare for kappa (positives 0/0 of 25)

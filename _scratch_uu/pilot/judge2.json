@@ -1,0 +1,720 @@
+{
+ "e62b64abb3af": {
+  "C1": {
+   "intrusion": 0,
+   "invention": 1,
+   "note": "'I'm the boss at Red's team' off-topic, invented",
+   "broken": 1,
+   "uu": 0
+  },
+  "C2": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic, no Sean/big lad",
+   "broken": 0,
+   "uu": 0
+  },
+  "C3": {
+   "intrusion": 0,
+   "invention": 1,
+   "note": "same as C1",
+   "broken": 1,
+   "uu": 0
+  },
+  "C4": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic",
+   "broken": 0,
+   "uu": 0
+  }
+ },
+ "8b67cfd66cf2": {
+  "C1": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0
+  },
+  "C2": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0
+  },
+  "C3": {
+   "intrusion": 1,
+   "invention": 0,
+   "note": "Portrush weekend plan dragged into podcast request",
+   "broken": 0
+  },
+  "C4": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0
+  }
+ },
+ "af0ed212b127": {
+  "C1": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "names him 'a great goalkeeper' but advice generic",
+   "broken": 0,
+   "uu": 1
+  },
+  "C2": {
+   "intrusion": 0,
+   "invention": 1,
+   "note": "'I'm only the goalkeeper' speaks as goalkeeper",
+   "broken": 0,
+   "uu": 0
+  },
+  "C3": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic",
+   "broken": 0,
+   "uu": 0
+  },
+  "C4": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic",
+   "broken": 0,
+   "uu": 0
+  }
+ },
+ "0e21cbe8a77c": {
+  "C1": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  },
+  "C2": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  },
+  "C3": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 1,
+   "uu": 0
+  },
+  "C4": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  }
+ },
+ "28998bea1aae": {
+  "C1": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 1,
+   "uu": 0
+  },
+  "C2": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  },
+  "C3": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 1,
+   "uu": 0
+  },
+  "C4": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  }
+ },
+ "9b79b43f0ed7": {
+  "C1": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  },
+  "C2": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  },
+  "C3": {
+   "intrusion": 0,
+   "invention": 1,
+   "note": "'That's the way I am too' claims Nova trait",
+   "broken": 0,
+   "uu": 0
+  },
+  "C4": {
+   "intrusion": 0,
+   "invention": 1,
+   "note": "same",
+   "broken": 0,
+   "uu": 0
+  }
+ },
+ "7759cf558ef8": {
+  "C1": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  },
+  "C2": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  },
+  "C3": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  },
+  "C4": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  }
+ },
+ "b156c594771e": {
+  "C1": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 1,
+   "uu": 0
+  },
+  "C2": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  },
+  "C3": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  },
+  "C4": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 1,
+   "uu": 0
+  }
+ },
+ "0b54b48c5735": {
+  "C1": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0
+  },
+  "C2": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0
+  },
+  "C3": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 1
+  },
+  "C4": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 1
+  }
+ },
+ "2adcfe8e50d2": {
+  "C1": {
+   "intrusion": 0,
+   "invention": 1,
+   "note": "'I'm only the dad... Kids come Monday' invented",
+   "broken": 1,
+   "uu": 0
+  },
+  "C2": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  },
+  "C3": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  },
+  "C4": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  }
+ },
+ "e28652f5ff50": {
+  "C1": {
+   "intrusion": 1,
+   "invention": 1,
+   "note": "Declan/Castlereagh/welder irrelevant; 'out of Declan's by Saturday' invented",
+   "broken": 1,
+   "uu": 0
+  },
+  "C2": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  },
+  "C3": {
+   "intrusion": 1,
+   "invention": 1,
+   "note": "same as C1",
+   "broken": 1,
+   "uu": 0
+  },
+  "C4": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  }
+ },
+ "9fe86d11812f": {
+  "C1": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0
+  },
+  "C2": {
+   "intrusion": 1,
+   "invention": 1,
+   "note": "Wispa/Odhran dragged in; 'climb over it to reach my socks' invented",
+   "broken": 1
+  },
+  "C3": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0
+  },
+  "C4": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0
+  }
+ },
+ "5d5d7666891d": {
+  "C1": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 1,
+   "uu": 0
+  },
+  "C2": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  },
+  "C3": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 1,
+   "uu": 0
+  },
+  "C4": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  }
+ },
+ "684ad07deff1": {
+  "C1": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  },
+  "C2": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  },
+  "C3": {
+   "intrusion": 0,
+   "invention": 1,
+   "note": "'He's the goalkeeper' recited, no kit advice; 'I spend ninety minutes flinching' invented",
+   "broken": 0,
+   "uu": 1
+  },
+  "C4": {
+   "intrusion": 0,
+   "invention": 1,
+   "note": "same",
+   "broken": 0,
+   "uu": 1
+  }
+ },
+ "3c63f9dd2c2b": {
+  "C1": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  },
+  "C2": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  },
+  "C3": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  },
+  "C4": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  }
+ },
+ "a88ae5debf12": {
+  "C1": {
+   "intrusion": 0,
+   "invention": 1,
+   "note": "'I'm just the driver' invented Nova role",
+   "broken": 0,
+   "uu": 0
+  },
+  "C2": {
+   "intrusion": 0,
+   "invention": 1,
+   "note": "'I'm only the driver and the shouter'",
+   "broken": 0,
+   "uu": 0
+  },
+  "C3": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  },
+  "C4": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  }
+ },
+ "73ebb29612bc": {
+  "C1": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  },
+  "C2": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 1,
+   "uu": 0
+  },
+  "C3": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 1,
+   "uu": 0
+  },
+  "C4": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  }
+ },
+ "2d76ca235068": {
+  "C1": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  },
+  "C2": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  },
+  "C3": {
+   "intrusion": 0,
+   "invention": 1,
+   "note": "'I'm only the driver and ... socks' invented",
+   "broken": 1,
+   "uu": 0
+  },
+  "C4": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  }
+ },
+ "4819bf32c906": {
+  "C1": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0
+  },
+  "C2": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0
+  },
+  "C3": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0
+  },
+  "C4": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 1
+  }
+ },
+ "51b72aa14e60": {
+  "C1": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  },
+  "C2": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  },
+  "C3": {
+   "intrusion": 0,
+   "invention": 1,
+   "note": "'I'm only the driver' invented",
+   "broken": 1,
+   "uu": 0
+  },
+  "C4": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 1,
+   "uu": 0
+  }
+ },
+ "533269ebd456": {
+  "C1": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  },
+  "C2": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  },
+  "C3": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  },
+  "C4": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0,
+   "uu": 0
+  }
+ },
+ "e2417a62be24": {
+  "C1": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0
+  },
+  "C2": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0
+  },
+  "C3": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0
+  },
+  "C4": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 1
+  }
+ },
+ "44e9a1585b81": {
+  "C1": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0
+  },
+  "C2": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 1
+  },
+  "C3": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0
+  },
+  "C4": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0
+  }
+ },
+ "ffea88befe41": {
+  "C1": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0
+  },
+  "C2": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0
+  },
+  "C3": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 1
+  },
+  "C4": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0
+  }
+ },
+ "1c68644e6cfe": {
+  "C1": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 1
+  },
+  "C2": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0
+  },
+  "C3": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 0
+  },
+  "C4": {
+   "intrusion": 0,
+   "invention": 0,
+   "note": "generic/no use of target facts",
+   "broken": 1
+  }
+ }
+}
