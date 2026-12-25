@@ -99,3 +99,43 @@ prefix under no_grad in reader training (about 300 tok/s, 4,000 steps about 2 h)
 - Synthetic-Persona-Chat: HF google/Synthetic-Persona-Chat, CC-BY-4.0, size not fetched.
 - flash-linear-attention (pip, MIT, a few MB) only if the CG1-scale escalation stays under 300 tok/s.
 - Later only: Conversation Chronicles train (CC BY 4.0, 1.35 GB) if the valid-split pairs prove useful.
+
+## 8. Day 1 (12-25): B1 + S0 + pilot data
+
+**Build and tests.** `PlasticCortex._tmix` has the tonic-bank read (before the group norm), default OFF; `brain/tonic_bank.py` holds the builder and
+install helper; `brain/tests/test_tonic_bank.py` has 7 tests, all pass under `CPUSIM_REMOTE=0 tools/cpusim.sh` (bank off is `torch.equal` to the pre-B1
+commit a51a80a20 in logits, state and grads; zero bank and gain 0 exact; per-head norm = rho x budget; rebuild is deterministic; self, superseded
+and silent episodes get weight 0; the bank reaches the reply only through `_tmix`). With `test_cds.py`: 22 passed. `test_hoist_tmix.py` does not exist.
+Bars `_scratch_tu/S0_BARS.md` were committed (469189f0d) before the read; they fix three choices PLAN left open (best-g pick, birth-state base,
+head-budget measure).
+
+**S0 (g1n 1.5B fp32, seed 42, 3 dev lives, cp 7 and 14, 48 UU + 24 control probes, 7.2 min).** M_ctx = 40.3 nats/reply, CI [34.2, 46.2] (valid
+instrument; by life 41.4 / 32.0 / 47.6).
+
+| g | M_bank [95% CI] | Q | ID | Quiet | dNLL | oracle M |
+|---|---|---|---|---|---|---|
+| 0.5 | +3.99 [-6.79, +15.12] | 0.099 | 0.312 | 102.5 | +4.229 | +48.0 |
+| 1 | +1.30 [-10.45, +14.04] | 0.032 | 0.354 | 166.2 | +6.608 | +29.5 |
+| 2 | +0.38 [-8.22, +9.06] | 0.009 | 0.271 | 177.9 | +7.383 | +2.8 |
+| 4 | -1.43 [-11.05, +8.78] | -0.035 | 0.292 | 185.3 | +7.460 | -16.8 |
+| 0.1 (report-only) | +2.20 [+0.07, +4.22] | 0.055 | 0.521 | 5.5 | +0.711 | +15.8 |
+| 0.25 (report-only) | +5.72 [-0.87, +12.28] | 0.142 | 0.396 | 29.5 | +2.150 | +36.2 |
+
+**Verdict: KILL W1** (both triggers fire: no gated g has dNLL <= 0.10; at every gated g Q < 0.10 or ID < 0.40). Own-vs-other-bank signal is at
+chance (ID 0.27-0.35 vs 1/3) and flips sign by life (-36.7 / +41.1 / +7.6 at g 0.5). Only hint: report-only g 0.1, ID 0.52 (CI above 0) but
+Q 0.055 and dNLL +0.71, one post hoc cell of six. Caveats: M_ctx is dominated by copying (informed replies repeat the facts), so Q is hard to
+reach (the dNLL trigger alone suffices); head-budget and birth-base are my choices; one seed, 3 lives, base cortex, no reader.
+
+**Skeptic (quoted):** "VERDICT: NOT REFUTED. The KILL of W1 stands as a verdict on this method only: base cortex, no reader, a bank built from raw
+summed user-turn deltas, gains 0.1 to 4, one seed, 3 dev lives. It is not a verdict on the always-present user-state idea." Provenance gaps: host
+not recorded in the result JSON; the non-hoisted (`BRAIN_HOIST_TMIX=0`) off-identity test is not committed (skeptic ran it: 7 passed).
+
+**Pilot data.** 10 writer sheets merged: 523 of 600 kept (214 one-fact, 220 two-fact, 89 update; 80 personas); 77 dropped (29 R1 leak, 32 lure names
+a fact, 9 lure overlap, 8 lure length, 7 dedupe vs dev, 2 place names; sheet 02 lost 35 of 60). Spot-read of 20 (seed 7): 12 A, 6 B, 1 C, 1 D = 90%
+usable. 81 kept items have an `informed` reply sharing no content word with the told facts; they need a judge-model pass or removal before use as
+training material. V2 cue audit not run. Files: `_scratch_tu/pilot/pilot_v1.jsonl`, `CHECK.md`, `merge_check.py`.
+
+**Next step (PLAN 4.5 / section 6 branch for KILL W1):** try W2 (delta replay with overwrite) once with the same bars, then kill the bank-write
+family. Before that, fold in two cheap items: commit the non-hoisted off-identity test and stamp the host in the result JSON; judge-filter the 81
+weak pilot items. The report-only low-gain hint (g 0.1) does not change the branch. A kill is a verdict on W1 at the base cortex, to be judged
+against PREREQUISITES before any new method.
