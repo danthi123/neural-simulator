@@ -602,7 +602,7 @@ class Brain:
                  sleep_rule: str | None = None, sleep_rule_kw: dict | None = None, corefer_supersede=None,
                  reply_mismatch=None, habit_mismatch=None, comparator_write: bool = False, recall_seq_k: int | None = None,
                  sleep_dream_renorm: float | None = None, sleep_habit_contract: bool | None = None,
-                 act_read: str | None = None, self_homeostat=None):
+                 act_read: str | None = None, self_homeostat=None, reader_path: str | None = None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -907,6 +907,13 @@ class Brain:
         log_softmax(H0)] at every token (brain/habit_mouth.py), also inside the blend's pass 2 (one pair-contrast loop).
         Needs recall_choice 'hwq_led' and recall_led_gain (resolved). Engagement: info["habit"] = {applied, kappa, flips,
         steps}; habit_log. Runtime only (not saved in meta.json). EXPLORE only: --brain-kw '{"habit_mismatch": 1.0}'.
+        reader_path: (switch, default OFF = None: nothing here runs, the cortex, meta.json and every output are byte-identical to before;
+        brain/reader_merge.py, _scratch_tu/D3_BARS.md section B) a trained reader (a dir holding cortex_adapters.pt, or the file; rank-r
+        channel-mix LoRA from _scratch_tu/train_reader.py) merged ONCE into the frozen cortex weights (raw_cortex.model.z, in place) before
+        the birth state is read. Nightly sleep then trains its own adapters from zero on top of the reader-merged base and its KL guard
+        (adapters off) references that base, so sleep neither erases nor fights the reader; the consolidated_off lesion leaves it on;
+        raw-cortex reads (inner recollection, B*, HWQ off-pass, blend) see it. Refused: a Cortex already merged with another reader (or a
+        default Brain on a merged Cortex), a home made without / with another reader. meta.json records meta["reader"] when on.
         self_homeostat: (switch, default OFF = None: hear() is byte-identical to before; the identity homeostat, round 3 B1-IDH,
         _scratch_rp/DESIGN.md) None / False = off; True or {"tau": ln 2, "ladder": [0.25, 0.5, 1.0], "commit_gate": True} = on.
         The self read s(S) is the mean per-token NLL of each permanent self episode's stored answer given its stored
@@ -1509,6 +1516,10 @@ class Brain:
             self.sleep_wrap = None
             self.raw_cortex = cortex or Cortex(model_path=resolve_model(cortex_model), device=device)
             self.cortex_model = getattr(self.raw_cortex, "model_name", None)   # None for a test mock
+            self.reader_path, self.reader_info = reader_path, None
+            if reader_path is not None or vars(self.raw_cortex).get("reader_merge") is not None \
+                    or os.path.exists(os.path.join(home, "meta.json")):
+                self._merge_reader(reader_path)   # TU D3-B (default OFF: reader_path None, no merge, no record, no home key)
             self.cortex = LiveCortex(self.raw_cortex)
             if self.recollection_boundary is not None:   # the B* bar is fitted per cortex size; no row = an error
                 from brain import recollection
@@ -3905,6 +3916,10 @@ class Brain:
             meta["supersede"] = list(self.supersede)
         else:
             meta.pop("supersede", None)
+        if self.reader_info is not None:   # TU D3-B: the merged reader's identity, only when set (an OFF home has no key)
+            meta["reader"] = {k: self.reader_info[k] for k in ("sha256", "path", "rank", "layers", "lost_max", "lost_mean", "dtype")}
+        else:
+            meta.pop("reader", None)
         if self.corefer_supersede is not None:   # r1_math2: the value only when set (an OFF home has no key)
             meta["corefer_supersede"] = dict(self.corefer_supersede)
         else:
@@ -3973,6 +3988,33 @@ class Brain:
             self._legacy_key = blob.get("key")   # a non-S0 key the old home stored (now kept in meta.json)
             return [Episode(**e) for e in blob["episodes"]]
         return None
+
+    def _merge_reader(self, reader_path):
+        """Brain(reader_path): merge the reader into raw_cortex (once), or refuse a mismatch between this Brain, its Cortex and its home.
+        Called only when a reader is given, the Cortex carries one, or the home has a meta.json (then it only checks)."""
+        from brain import reader_merge as RM
+        saved = None
+        mp = os.path.join(self.home, "meta.json")
+        if os.path.exists(mp):
+            with open(mp) as fh:
+                saved = json.load(fh).get("reader")
+        have = vars(self.raw_cortex).get("reader_merge")
+        if reader_path is None:
+            if have is not None:
+                raise ValueError(f"this Cortex carries reader {have['sha256'][:12]} (merged in place): a Brain with reader_path=None "
+                                 f"would silently run on it; pass reader_path or build the Brain on an unmerged Cortex")
+            if saved is not None:
+                raise ValueError(f"{self.home} was made on a reader-merged cortex (reader {saved['sha256'][:12]}); open it with reader_path")
+            return
+        sha = RM.file_sha(reader_path)
+        if saved is not None and saved["sha256"] != sha:
+            raise ValueError(f"{self.home} was made with reader {saved['sha256'][:12]}, not {sha[:12]}")
+        if saved is None and os.path.exists(mp):
+            raise ValueError(f"{self.home} was made without a reader: its episodes and adapters are on the unmerged base")
+        self.reader_info = RM.merge(self.raw_cortex, reader_path)
+        if self.reader_info["merged_now"]:
+            print(f"[reader] merged {self.reader_info['sha256'][:12]} rank {self.reader_info['rank']} into the {self.reader_info['dtype']} cortex "
+                  f"(rounding lost: max {self.reader_info['lost_max']:.4f} mean {self.reader_info['lost_mean']:.4f} of the delta)", flush=True)
 
     def _check_cortex(self, saved: str | None):
         """Refuse a home made with another cortex: by recorded name, and (homes older than the record) by the shape

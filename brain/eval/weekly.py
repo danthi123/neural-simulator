@@ -225,6 +225,11 @@ def main(argv=None, cortex: Cortex | None = None):
     ap.add_argument("--recall-assembly-tie", action="store_true",
                     help="switch (default OFF): Brain(recall_assembly_tie=True) on every Brain of the run (brain/"
                          "assembly_tie.py; needs the default stack's recall choice, else off and noted)")
+    ap.add_argument("--reader-path", default=None,
+                    help="switch (default OFF): Brain(reader_path=...), a trained reader (dir with cortex_adapters.pt) merged into the frozen "
+                         "cortex of every Brain of the run (brain/reader_merge.py); note it in the transcript header")
+    ap.add_argument("--cuda-precision", choices=("fp16", "fp32"), default="fp16",
+                    help="Cortex precision on cuda (default fp16 = unchanged); fp32 makes a reader merge exact")
     ap.add_argument("--stack-off", action="store_true",
                     help="the default recall/speech stack (brain.brain.DEFAULT_STACK: hwq_led, led gain 0.5, B*-gated "
                          "blend; on at 1.5B since 12-18) explicitly OFF (parts no other flag sets): the pre-flip brain")
@@ -281,6 +286,8 @@ def main(argv=None, cortex: Cortex | None = None):
         SEED["recall_assembly_tie"] = True
     if a.self_homeostat:
         SEED["self_homeostat"] = True
+    if a.reader_path is not None:
+        SEED["reader_path"] = a.reader_path
     key_note = f"; key {a.key} ({a.key_bar or 'default'} bar)" if a.key else ""
     if a.recall_assembly_tie:
         key_note += "; recall_assembly_tie on"
@@ -288,8 +295,11 @@ def main(argv=None, cortex: Cortex | None = None):
         SEED.update(stack_off(SEED))
     ir_note = "" if a.inner_recollection is None else f"; inner recollection {SEED['inner_recollection']}"
     sc_on = inspect.signature(Brain.__init__).parameters["self_completion"].default if a.self_completion is None else a.self_completion
-    cortex = cortex or Cortex(model_path=resolve_model(a.model), device=a.device)
+    cortex = cortex or Cortex(model_path=resolve_model(a.model), device=a.device, cuda_precision=a.cuda_precision)
     ds = stack_record(SEED, getattr(cortex, "model_name", None))
+    if a.reader_path is not None:   # noted only when on (an OFF run's transcript is unchanged)
+        from brain.reader_merge import file_sha
+        ir_note += f"; reader merged into the cortex ({a.reader_path}, sha256 {file_sha(a.reader_path)[:12]})"
     if ds is not None and ds["on"]:   # noted only when on (an OFF run's transcript is unchanged)
         ir_note += f"; default recall/speech stack ON {ds['values']}"
     lines = [f"# Weekly conversation test, {datetime.date.today()}"]
