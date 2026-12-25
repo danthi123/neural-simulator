@@ -139,3 +139,47 @@ training material. V2 cue audit not run. Files: `_scratch_tu/pilot/pilot_v1.json
 family. Before that, fold in two cheap items: commit the non-hoisted off-identity test and stamp the host in the result JSON; judge-filter the 81
 weak pilot items. The report-only low-gain hint (g 0.1) does not change the branch. A kill is a verdict on W1 at the base cortex, to be judged
 against PREREQUISITES before any new method.
+
+## 9. Day 2 (12-25): W2 and the reader
+
+Owner (12-24): the ideal AGI would not recall specific facts on demand; it should take told facts into account even where nothing cues recall. Avoid glorified RAG. Both
+day-2 pieces are therefore judged as state/skill questions (does the cortex use background facts), not lookup.
+
+**W2 (delta replay with overwrite, g1n 1.5B fp32, seed 42, dev lives 03/04/05, cp 7 and 14; same bars as S0; 7.3 min; M_ctx 40.33 [34.2, 46.2]).** Verdict KILL W2 (dNLL cap
+fails at every gated g; Q <= 0 and ID < 0.40, g 4 has ID 0.417 but Q -0.014). M_bank by g: 0.5 -0.65, 1 -5.99, 2 -7.12, 4 -0.56 (all CIs span 0 except g 2, negative).
+Much quieter than W1 (dNLL +1.1 vs +4.2 at g 0.5) but no person-specific signal; per-life sign flips again. Oracle bank (relevant tellings only) moves the informed reply
++25 to +37 nats at g 0.5-2: the bank holds the content, the base cortex cannot tell whose it is = reader missing. Code: `replay_text`, `common_mode_w2`, `bank_w2`
+in `brain/tonic_bank.py`, `kv_tap` in `brain/plastic_cortex.py`, default OFF; non-hoisted off-identity test and host/gpu/commit stamping added (skeptic fixes). Files:
+`_scratch_tu/S0_W2_{BARS,RESULT}.md`, `_scratch_tu/res/s0w2_g1n15_s42.json`. Skeptic: W2 KILL stands for this method only; "bank-write family killed" is OVERREACH
+(one write, one seed, 3 lives); retry the bank once a reader exists.
+
+**Reader (CG1-lite).** Rank-8 channel-mix adapters on the brain's `PlasticCortex` (`_scratch_tu/train_reader.py`), 449 pilot items (492 after filter_v2; 65 train / 7
+dev personas), fact prefix without gradient, loss on reply tokens, mix 50% use / 25% contrast (no facts) / 25% lure, KL to base on spoken text weight 3.0, early stop on
+pilot-dev use-reply NLL; best step 240 of 336, about 13 min each, bars `D2_BARS.md` committed before any training or read. Training sensitivity (no-fact NLL minus fact NLL)
+rose only +0.04 g1n and +0.09 g1l, yet C1 moved a lot (poor predictor). Held-out spoken NLL delta (on minus off) Switchboard / BNC: g1n +0.009 / +0.010, g1l -0.028 / -0.027
+(bar <= +0.05, pass). Adapters: `brain_data/_tu_reader_g1n15`, `_g1l15` (workstation only).
+
+**C1 on held-out dev lives (3 blind judges, 129 items each, UU kappa 0.854, intrusion 0.878, broken 0.584; 48 UU + 24 control probes per arm).**
+
+| arm | UU [CI over lives] | ctrl intrusion | broken |
+|---|---|---|---|
+| g1n no reader (matched, fake_think) | 0.094 [0.047, 0.156] | 0.083 | 0.597 |
+| g1n reader | 0.359 [0.297, 0.391] | 0.042 | 0.000 |
+| g1n old base (no fake_think) | 0.115 [0.047, 0.172] | 0.083 | 0.292 |
+| g1l no reader (older uc-scale1 run) | 0.068 [0.016, 0.125] | 0.167 | 0.111 |
+| g1l reader | 0.255 [0.203, 0.312] | 0.042 | 0.028 |
+
+C1ctrl (irrelevant tellings) with reader: g1n 0.000, g1l 0.005 (bar 0.05). Gain: g1n +0.266 [+0.141, +0.344] (+0.245 vs the unmatched old base), g1l +0.188 [+0.125, +0.250],
+6/6 cells improve each. Identity: not instrumented (bare cortex never says "Nova"; names flip between ChatGPT/Qwen/generic with the reader on and off); must be repeated on
+the weekly home before any adoption. A2 gates V2 cue audit, V3 use-vs-recall twins and V5 not run, so the headline is not fully instrumented.
+
+**Verdict.** Bars formally: g1n at SUCCESS thresholds, g1l READER LEAD; method not killed. After the skeptic, the honest label for both is **READER LEAD**.
+
+**Skeptic (quoted):** "The reader gain is real as a direction. The headline size and the g1n 'SUCCESS' label are not supported as stated." And: "The judged gain for g1n (+0.266) is
+therefore mostly the base arm failing, not the reader using more facts." (host `target_hit` 11/48 with vs 11/48 without for g1n; g1l 10 vs 2; matched g1n base refuses 13/48.)
+Also: guards are partly in-distribution (lure training; one control probe is verbatim a training lure), blinding partial, g1l no-reader arm is an older unmatched run,
+"None of this is a lived-memory result." Bars-before-reads and training/dev disjointness stand.
+
+**Next (PLAN branch READER LEAD).** Day 3 = reader plus a memory path in lived lives, scored by UU (S3: dev lives to day 14, arms with/without reader, store-deletion lesion), with the
+bank retried once on the reader cortex (verdict on W1/W2 was method-only). First fold in the skeptic's cheap items: a matched plain (no fake_think) g1n baseline, a same-run
+adapters-off arm, V2 cue audit with V3 twins, then seeds 43-102 and identity on the weekly home. CG1-scale (r32 with time-mix, more sheets) for g1l if the lived read stays in the LEAD band.
