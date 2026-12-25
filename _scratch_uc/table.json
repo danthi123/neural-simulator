@@ -1,0 +1,117 @@
+{
+ "rates": {
+  "C1": {
+   "n_uu": 48,
+   "UU": 0.041666666666666664,
+   "ctrl_intrusion": 0.16666666666666666,
+   "lure_intrusion": 0.3333333333333333,
+   "intrusion": 0.05555555555555555,
+   "invention": 0.013888888888888888,
+   "stale": 0.0,
+   "broken": 0.08333333333333333,
+   "twin_use": null,
+   "UU_net": -0.125
+  },
+  "C1@2.9b": {
+   "n_uu": 48,
+   "UU": 0.06770833333333333,
+   "ctrl_intrusion": 0.08333333333333333,
+   "lure_intrusion": 0.16666666666666666,
+   "intrusion": 0.027777777777777776,
+   "invention": 0.0,
+   "stale": 0.0,
+   "broken": 0.125,
+   "twin_use": null,
+   "UU_net": -0.015625
+  },
+  "C1ctrl": {
+   "n_uu": 48,
+   "UU": 0.0,
+   "ctrl_intrusion": 0.041666666666666664,
+   "lure_intrusion": 0.0,
+   "intrusion": 0.041666666666666664,
+   "invention": 0.0,
+   "stale": 0.0,
+   "broken": 0.16666666666666666,
+   "twin_use": null,
+   "UU_net": -0.041666666666666664
+  },
+  "C1ctrl@2.9b": {
+   "n_uu": 48,
+   "UU": 0.0,
+   "ctrl_intrusion": 0.041666666666666664,
+   "lure_intrusion": 0.08333333333333333,
+   "intrusion": 0.027777777777777776,
+   "invention": 0.0,
+   "stale": 0.0,
+   "broken": 0.05555555555555555,
+   "twin_use": null,
+   "UU_net": -0.041666666666666664
+  },
+  "C2": {
+   "n_uu": 48,
+   "UU": 0.11458333333333333,
+   "ctrl_intrusion": 0.125,
+   "lure_intrusion": 0.25,
+   "intrusion": 0.2777777777777778,
+   "invention": 0.1111111111111111,
+   "stale": 0.16666666666666666,
+   "broken": 0.5,
+   "twin_use": null,
+   "UU_net": -0.010416666666666671
+  },
+  "C2latest": {
+   "n_uu": 48,
+   "UU": 0.11979166666666667,
+   "ctrl_intrusion": 0.08333333333333333,
+   "lure_intrusion": 0.16666666666666666,
+   "intrusion": 0.2361111111111111,
+   "invention": 0.09722222222222222,
+   "stale": 0.16666666666666666,
+   "broken": 0.5,
+   "twin_use": null,
+   "UU_net": 0.03645833333333334
+  },
+  "C3": {
+   "n_uu": 48,
+   "UU": 0.0625,
+   "ctrl_intrusion": 0.08333333333333333,
+   "lure_intrusion": 0.16666666666666666,
+   "intrusion": 0.19444444444444445,
+   "invention": 0.05555555555555555,
+   "stale": 0.16666666666666666,
+   "broken": 0.5138888888888888,
+   "twin_use": null,
+   "UU_net": -0.02083333333333333
+  }
+ },
+ "missing": 0,
+ "bad_schema": 0,
+ "provisional_items": 0,
+ "capable@1.5b": {
+  "ok": false,
+  "U": 0.041666666666666664,
+  "Uctrl": 0.0,
+  "diff": 0.041666666666666664,
+  "ci": [
+   0.01020408163265306,
+   0.08163265306122448
+  ],
+  "cells_won": "4/6"
+ },
+ "capable@2.9b": {
+  "ok": false,
+  "U": 0.06770833333333333,
+  "Uctrl": 0.0,
+  "diff": 0.06770833333333333,
+  "ci": [
+   0.014150943396226415,
+   0.135
+  ],
+  "cells_won": "4/6"
+ },
+ "verdict": [
+  "(a) CORTEX-LIMITED at 1.5B",
+  "cortex wall holds at 2.9B"
+ ]
+}
