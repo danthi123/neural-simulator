@@ -1,0 +1,4 @@
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 16 -- bash _scratch_sc/run_size.sh g1n15 /home/dant123/models/rwkv7/dl_g1n/rwkv7-g1n-1.5b-20261212-ctx65536.pth - yes
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && bash tools/memcap.sh 16 -- bash _scratch_sc/run_size.sh g1l29 /home/dant123/models/rwkv7/rwkv7-g1l-2.9b-20261031-ctx34304.pth - yes
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && until bash tools/mem_ok.sh 26; do sleep 120; done; bash tools/memcap.sh 28 -- bash _scratch_sc/run_size.sh g1n72 /home/dant123/models/rwkv7/dl_g1n/rwkv7-g1n-7.2b-20261212-ctx65536.pth - no
+cd /home/dant123/Projects/sim/_scratch/wt-mixday && until bash tools/mem_ok.sh 26; do sleep 120; done; bash tools/memcap.sh 28 -- bash _scratch_sc/run_size.sh g1n72g1 /home/dant123/models/rwkv7/dl_g1n/rwkv7-g1n-7.2b-20261212-ctx65536.pth 1.0 no
