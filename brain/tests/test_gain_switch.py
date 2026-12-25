@@ -10,6 +10,10 @@ from brain.tests.test_brain_key_switch import KW, StubCortex
 from brain.tests.test_key_bar_switch import Stub15
 
 
+class Stub29(StubCortex):
+    model_name = "rwkv7-g1l-2.9b-20261031-ctx34304"
+
+
 class Stub01(StubCortex):
     model_name = "rwkv7-g1d-0.1b-20260129-ctx8192"
 
@@ -54,3 +58,15 @@ def test_errors(tmp_path):
         Brain(str(tmp_path / "a"), cortex=StubCortex(), **KW, gain="size")   # no size in the name
     with pytest.raises(ValueError):
         Brain(str(tmp_path / "b"), cortex=Stub15(), **KW, gain="0.5")
+
+
+def test_29b_row_and_15b_untouched(tmp_path):
+    """12-25: 2.9B has its own row (1.0; the unfitted 4.0 gave empty replies); 1.5B stays 0.5; 7.2B has no row (4.0);
+    gain='fixed' is the flag-off arm at every size."""
+    assert Brain.GAIN_BY_SIZE == {"1.5b": 0.5, "2.9b": 1.0}
+    b = Brain(str(tmp_path / "a"), cortex=Stub29(), **KW)
+    assert b.hippocampus.GAIN == 1.0 and _alpha(b) == 1.0
+    b = Brain(str(tmp_path / "b"), cortex=Stub29(), **KW, gain="fixed")
+    assert b.hippocampus.GAIN == 4.0
+    b = Brain(str(tmp_path / "c"), cortex=Stub15(), **KW)
+    assert b.hippocampus.GAIN == 0.5

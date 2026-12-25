@@ -38,3 +38,7 @@
 - **AFTER A W REBOOT:** re-arm `tools/attention_watch.py --loop`.
   - Ack chronic keys: minipc-idle-pool40/41/42, s-pool-empty. s-pi-silent and s-driver-silent are silenced until 2100 in sim-rev/watch/attention_state.json (Pi and Hermes driver retired 12-17; delete the keys to re-enable).
 - **OWNER WORDS (2026-11-02, verbatim):** "All I really care about is us making meaningful progress on this project, which has stalled for way too long as I continue to spend money on AI to drive it."
+
+
+## 12-25 2.9B empty replies (_scratch_sc/EMPTY_DIAGNOSIS.md)
+Cause: 2.9B had no GAIN_BY_SIZE row (reinstatement gain 4.0 vs 1.5B 0.5): first-token mass on EOT/newline after a reinstated episode. Fix: GAIN_BY_SIZE['2.9b']=1.0 (dev-fit). Owner-chat replays: empty 21->0 free, 7->0 tf; weekly not run; 7.2B has no row.

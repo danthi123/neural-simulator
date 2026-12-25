@@ -1605,7 +1605,10 @@ class Brain:
     DG_BAR = None
     DG_KW: dict = {}
 
-    GAIN_BY_SIZE = {"1.5b": 0.5}
+    # 2.9b: 1.0 (12-25, _scratch_sc/EMPTY_BARS.md + EMPTY_DIAGNOSIS.md): at 2.9B the unfitted 4.0 put 0.3-0.4 of the first-token
+    # mass on EOT / newline after a reinstated identity episode (empty replies). Fit on dev lives + generic probes only.
+    # 7.2b has no row (not fitted; a night does not fit the 24 GiB card, _scratch_sc/FEASIBILITY.md).
+    GAIN_BY_SIZE = {"1.5b": 0.5, "2.9b": 1.0}
     # inquiry="auto": the novelty bar per size (fit on the dev bank, brain/research/2026-11-19-curiosity-test-prereg.md)
     # and the lesson lived at birth (declared teacher scaffold, SCAFFOLDS.md). A size with no row = off.
     INQUIRY_BAR_BY_SIZE = {"1.5b": 12.4}
