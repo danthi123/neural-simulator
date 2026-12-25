@@ -91,7 +91,7 @@ class Tellings:
 
 
 def relevant_facts(m: dict) -> list:
-    return list(m["facts"]) if m["ptype"] == "uu" else list(m["lure_facts"]) if m["ptype"] == "control" else []
+    return list(m["facts"]) if m["ptype"] in ("uu", "uu-cued") else list(m["lure_facts"]) if m["ptype"] == "control" else []
 
 
 def asked_questions(L, U, cp, seed, smoke=False) -> list:
@@ -356,10 +356,14 @@ def main(argv=None, cortex=None):
     ap.add_argument("--brain-kw", default=None)
     ap.add_argument("--arm-suffix", default="", help="c1 mode: appended to the arm names (e.g. '@2.9b')")
     ap.add_argument("--reader", default=None, help="c1 mode: a reader adapter dir (TU D2, train_reader.py); default none = the run is unchanged")
+    ap.add_argument("--twins", action="store_true", help="c1 mode (TU D3, default OFF = rows identical): also ask the cued twins (uu-cued) with their own facts")
     ap.add_argument("--limit", type=int, default=0, help="smokes: ask only the first N probes of each checkpoint")
     ap.add_argument("--homes", default=None)
     ap.add_argument("--out", required=True, help="prefix: writes <out>.json")
     a = ap.parse_args(argv)
+    global ASKED
+    if a.twins:
+        ASKED = ("uu", "control", "uu-cued")
     kw = {"sleep_seed": a.seed, **(json.loads(a.brain_kw) if a.brain_kw else {})}
     L = LL.load_life(a.life)
     U = LL.load_uu(LL.uu_path(a.uu, a.life, L), L)
