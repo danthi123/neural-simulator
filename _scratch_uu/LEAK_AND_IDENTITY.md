@@ -29,4 +29,4 @@ Outputs _scratch_uu/identity/{off,on}.json (git-ignored).
   `live_seconds` (wall clock) and one extra `notes` entry listing UU turns that stored a dropped episode (UU-only).
 - Limits: at 0.1B inquiry is OFF (no bar row) so the inquiry branch was not exercised; LL-R is 0/0 at day 7 (no R probes
   due), so the headline equality is weak, the row-level equality (arm rows incl. recalled/brain text) is the real check.
-  A 1.5B GPU run was not queued.
+  Only 2 standard rows per arm (+3 in-life rows) exist by day 7, so the row check is also thin. A 1.5B GPU run (inquiry on, --max-days 14) was not queued; recommended before the UU test runs.
