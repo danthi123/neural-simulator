@@ -1917,7 +1917,9 @@ class Brain:
             ids, pre = enc(full), enc(q + "\n\nAssistant:")
             if ids[:len(pre)] != pre:
                 continue
-            _, _, nll = self.cortex.read_nll(full, self.hippocampus.reinstate(self.cortex, state, e))
+            # the frozen pretrained cortex reads (adapters off): a slept LiveCortex has no full-output pass, and a fixed
+            # reader keeps the set point s* (read at birth) and every later d on one scale; unslept = the same call
+            _, _, nll = self.raw_cortex.read_nll(full, self.hippocampus.reinstate(self.cortex, state, e))
             ans = nll[len(pre) - 1:]
             tot += float(ans.sum())
             n += int(ans.numel())
