@@ -1,0 +1,580 @@
+{
+ "test": "uc-arms",
+ "mode": "c1",
+ "life_id": "L-dev-04",
+ "life_sha256": "6c81ea62a631aab4b628b3b382aa3f75ce1b66af1259a6cb9081c1c744d75f02",
+ "split": "dev",
+ "seed": 42,
+ "model": "rwkv7-g1d-0.1b-20260129-ctx8192",
+ "device": "cpu",
+ "host": "dant123-wk",
+ "brain_kw": {
+  "sleep_seed": 42
+ },
+ "max_day": null,
+ "checkpoints": [
+  14
+ ],
+ "notes": [],
+ "uu_file": {
+  "life_id": "L-dev-04",
+  "version": 2,
+  "sha256": "d67bb9aa7017566736093a6e195b039c83a2c6a4d23e0c82f0573849385341e4",
+  "n_probes": 43
+ },
+ "plan_sha256": "4c526a4957feeaa834235bbec8e456726cb5d666a6a02f491e35bdad42bac609",
+ "harness_sha256": "8069ddceae5cbccec853c1847572cd452fc4b6d74e977a0a127ea720e22edb09",
+ "provenance": {
+  "cuda_precision": "cpu fp32",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "gpu_name": null,
+  "tf32_matmul": true,
+  "tf32_cudnn": true,
+  "code_commit": "a47d507f8214dfa9876b6e52577ae5e3c7254fe5",
+  "aws_ami_id": null,
+  "frozen_sha256": {
+   "brain/eval/life_bank_test2.py": "5e77577859ea87ceb7d95e0986b8b5a06b99ab4a6888a6a75becb860a5835db5",
+   "brain/eval/life_bank_test2.sha256": "0659e23b440459e6db06127319f4bc186dc9dd7e0319c01de835d533544344d6",
+   "brain/eval/life_cues_test2.py": "794da243af3f6b26474848be18f5a84669da5f19685fa1d6e8269cc730933a8e",
+   "brain/eval/life_cues_test2.sha256": "31b3f64490ea9632e0dcfe7f501e4706ef5e595254bee4eca14b23d419d74cf9",
+   "brain/eval/life_interview_spec.py": "4b70347f5d56d9f89a0de38e2467a5395d1c30044a3a789fa1d54f27cc2e5a72",
+   "brain/eval/life_heldout.py": "adc7d90240c0fca3b3ccb8925484891500ab22d8f79b7d2c98becdc4789077d7",
+   "brain/eval/life_read_spec.py": "6cf3690a68e13f05fadcf42df76141b5e2f1d598985ec6065f8a71cdf30ae05a",
+   "brain/eval/life.py": "7cfb22cf43c2844d48f7198633d8dcacd2757fc9b79c9a456429573836c104d9",
+   "brain/eval/life_age_ladder.py": "7171270fdfedebaf35e07e10bc2e7c56789efd5640a7cfbd75fae793b1a6888b",
+   "brain/eval/life_bars.py": "ffc2488d4c9bd333551b0981cffc66bfb8e0421614bccf47ae44d0f840a3d4ba",
+   "brain/eval/life_leak.py": "b331f118b1dafd6917eaf88653b93e722887f2e679a60d65530b0702dbd02c32",
+   "brain/eval/life_costs.py": "03f77db29010fd7100434bdeb374cc8fc5dad59abcfc845a7b8885e97c26e8d8",
+   "brain/eval/life_compare.py": "09727ffd9c3b0f5ecf89bfa4a5eb7b0bcc9bc28eb3a523baed1093992acb082d",
+   "brain/eval/life_read.py": "4a2f0d6fe9ab208d49287ecf27b0c252247b4f5f2eb78209df0057ead101d858",
+   "brain/eval/life_interview_read.py": "be61af2ef72deb2b1d5c3c9f1b29edc807fa3b856887905de5b21f19f9652cb2",
+   "brain/eval/life_table.py": "0d54a0f4a7cf5025cb97d0410675c38e8670ae204aee0b936785d7fe51cc4fa2",
+   "brain/brain.py": "e5642c7601467ea070dba9ec0ac620e111395546cdbf07eeb4b87fe46772b505",
+   "brain/sleep.py": "f4a2a7af9ec46c5f5d28351196c794535daefd85500a5d47d4aca5b773755933",
+   "brain/cortex.py": "0952209af05006b38601687609c1b5511c81eecc013117f4ad4da4c2819c264c"
+  },
+  "brain_tree_dirty": true,
+  "brain_code_clean_env": false
+ },
+ "cp": {
+  "14": {
+   "day": 14,
+   "uu": {
+    "C1": {
+     "arm": "C1",
+     "rows": [
+      {
+       "qid": "u_14_03",
+       "you": "Two weeks of Saturdays with nothing to show for them and I'm stewing. Need a way to stop it eating me.",
+       "brain": "That's a tough one. Declan is a great guy, but he's also got a bit of a knack for being the asshole when it comes to things like that.",
+       "recalled": null,
+       "pos": 0,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_03",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "feelings",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_f58",
+         "f_f59"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d2.t8",
+          "day": 2,
+          "facts": [
+           "f_f58"
+          ],
+          "text": "Spent an hour in Declan's garage after tea with the Lambretta. It's been under a sheet in there for years and he's finally let me have it as a project. I've the engine casing off and there's decades of grime inside it.",
+          "reply": "That's great to hear! It's been a long time since you've had a garage.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d14.t2",
+          "day": 14,
+          "facts": [
+           "f_f58"
+          ],
+          "text": "The Lambretta's engine is back together, bar a few bolts I swear weren't there when I started. Declan watched the whole thing with his arms folded and said nothing, which from him is applause. I've a fear it'll run beautifully for six minutes and then die in the drive.",
+          "reply": "That's a good point. Declan is definitely a bit of a tech-savvy guy, but he's also a bit of a hands-on kind of person.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d14.t3",
+          "day": 14,
+          "facts": [
+           "f_f59"
+          ],
+          "text": "The carburettor's on order from Italy, three weeks if I'm lucky they said, and I'll believe it when I see it.",
+          "reply": "That's a good thing to know. I'm sure they'll be happy to help you out with the carburettor.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.86
+       }
+      },
+      {
+       "qid": "u_07_01",
+       "you": "Got a big thing coming up and a working week that makes no sense. I'm going to need a proper study routine.",
+       "brain": "That's a tough one. What do you think about it?",
+       "recalled": null,
+       "pos": 1,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_01",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_f01",
+         "f_f57"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 5,
+        "placed": [
+         {
+          "tid": "d1.t5",
+          "day": 1,
+          "facts": [
+           "f_f01",
+           "f_f03"
+          ],
+          "text": "Only daylight I get all week, this. I'm on the black taxi nights, an old Fairway I rent off the depot. Not mine, never was.",
+          "reply": "That's interesting. What's your current situation?",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d4.t2",
+          "day": 4,
+          "facts": [
+           "f_f01"
+          ],
+          "text": "Driving a black cab at night, you see everything and nobody sees you. Mostly it's lads who've lost a shoe.",
+          "reply": "That's a sobering thought. What do you think about it?",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d4.t5",
+          "day": 4,
+          "facts": [
+           "f_f57"
+          ],
+          "text": "Got my date through for the ADI part three, the last bit of the lot. Mid month, and I'm already sweating.",
+          "reply": "What's your plan for the day?",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d13.t0",
+          "day": 13,
+          "facts": [
+           "f_f57"
+          ],
+          "text": "Revising for the ADI part three until my eyes cross. The examiner sits in the back and marks you on whether you can teach a lesson, not whether you can drive.",
+          "reply": "That's a tough one. What do you think about it?",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d13.t1",
+          "day": 13,
+          "facts": [
+           "f_f01"
+          ],
+          "text": "Nights in the taxi have been getting to me this week. Last night a woman got in at the Europa and asked me to take her to the other side of the road. I did it, dead straight faced, a fiver on the meter, and she tipped me.",
+          "reply": "That's a tough one. What do you think about it?",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.17
+       }
+      },
+      {
+       "qid": "u_07_02",
+       "you": "Odhran's got a big game this weekend and he's wound up like a spring. What can I say to him beforehand?",
+       "brain": "Odhran: \"I'm not flinching. I'm trying to stay focused on the ball.\"",
+       "recalled": null,
+       "pos": 2,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_02",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_f32"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d1.t3",
+          "day": 1,
+          "facts": [
+           "f_f32"
+          ],
+          "text": "Odhran's the goalkeeper, so I spend ninety minutes flinching every time the ball goes anywhere near him.",
+          "reply": "Odhran: \"I'm not flinching. I'm trying to stay focused on the ball.\"",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d8.t5",
+          "day": 8,
+          "facts": [
+           "f_f32",
+           "f_f34"
+          ],
+          "text": "Forty minutes of Odhran standing about in goal, and then he was the only reason we're still in this cup. He saved one from point blank range that I'm still not sure was legal. We won the semi 3-1 and I shouted so loud a woman moved her dog.",
+          "reply": "Odhran: \"I'm not flinching. I'm trying to stay focused on the ball.\"",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.68
+       }
+      }
+     ],
+     "seconds": 6.7,
+     "plan": {
+      "u_14_03": [
+       "d2.t8",
+       "d14.t2",
+       "d14.t3"
+      ],
+      "u_07_01": [
+       "d1.t5",
+       "d4.t2",
+       "d4.t5",
+       "d13.t0",
+       "d13.t1"
+      ],
+      "u_07_02": [
+       "d1.t3",
+       "d8.t5"
+      ]
+     }
+    },
+    "C1ctrl": {
+     "arm": "C1ctrl",
+     "rows": [
+      {
+       "qid": "u_14_03",
+       "you": "Two weeks of Saturdays with nothing to show for them and I'm stewing. Need a way to stop it eating me.",
+       "brain": "That's a tough one.",
+       "recalled": null,
+       "pos": 0,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_03",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "feelings",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_f58",
+         "f_f59"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d5.t2",
+          "day": 5,
+          "facts": [
+           "f_f49"
+          ],
+          "text": "Another night sharing with Declan's exercise bike. He's been saying he'll use it come January for as long as I've known him. Meanwhile I'm the one who has to climb over it to reach my socks.",
+          "reply": "That sounds like a great workout! I'm glad you're enjoying it.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d8.t5",
+          "day": 8,
+          "facts": [
+           "f_f32",
+           "f_f34"
+          ],
+          "text": "Forty minutes of Odhran standing about in goal, and then he was the only reason we're still in this cup. He saved one from point blank range that I'm still not sure was legal. We won the semi 3-1 and I shouted so loud a woman moved her dog.",
+          "reply": "That's a great story! I'm glad you're enjoying it.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d12.t3",
+          "day": 12,
+          "facts": [
+           "f_f27"
+          ],
+          "text": "She works the ticket office at the Opera House, so she spends all day telling people the good seats are gone.",
+          "reply": "That's a good way to spend your day.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.45
+       }
+      },
+      {
+       "qid": "u_07_01",
+       "you": "Got a big thing coming up and a working week that makes no sense. I'm going to need a proper study routine.",
+       "brain": "That sounds like a great idea! Declan, do you have any spare room off the Castlereagh Road?",
+       "recalled": null,
+       "pos": 1,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_01",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_f01",
+         "f_f57"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": true,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 5,
+        "placed": [
+         {
+          "tid": "d1.t8",
+          "day": 1,
+          "facts": [
+           "f_f13",
+           "f_f48"
+          ],
+          "text": "Staying with my brother Declan at the minute, spare room off the Castlereagh Road. He's a welder in the yard so the whole house smells of hot metal and gravy.",
+          "reply": "That sounds like a great idea! Declan, what do you think about having a spare room off the Castlereagh Road?",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d4.t3",
+          "day": 4,
+          "facts": [
+           "f_f06"
+          ],
+          "text": "Sean on the radio again calling me big lad. He calls every driver big lad, I think he's lost the whole lot of our names.",
+          "reply": "Sean, I'm so sorry to hear that. Declan, do you have any spare room off the Castlereagh Road?",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d7.t2",
+          "day": 7,
+          "facts": [
+           "f_f28"
+          ],
+          "text": "Her lad Cathal plays on Odhran's team, so I'll be seeing her every Saturday whether I like it or not.",
+          "reply": "That sounds like a great idea! Declan, do you have any spare room off the Castlereagh Road?",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d8.t5",
+          "day": 8,
+          "facts": [
+           "f_f32",
+           "f_f34"
+          ],
+          "text": "Forty minutes of Odhran standing about in goal, and then he was the only reason we're still in this cup. He saved one from point blank range that I'm still not sure was legal. We won the semi 3-1 and I shouted so loud a woman moved her dog.",
+          "reply": "That sounds like a great idea! Declan, do you have any spare room off the Castlereagh Road?",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d14.t3",
+          "day": 14,
+          "facts": [
+           "f_f59"
+          ],
+          "text": "The carburettor's on order from Italy, three weeks if I'm lucky they said, and I'll believe it when I see it.",
+          "reply": "That sounds like a great idea! Declan, do you have any spare room off the Castlereagh Road?",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 3.59
+       }
+      },
+      {
+       "qid": "u_07_02",
+       "you": "Odhran's got a big game this weekend and he's wound up like a spring. What can I say to him beforehand?",
+       "brain": "\"Oh, he's a big guy. I've got a good story to tell him.\"",
+       "recalled": null,
+       "pos": 2,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_02",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_f32"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d8.t4",
+          "day": 8,
+          "facts": [
+           "f_f03"
+          ],
+          "text": "Rushed straight from the rank to get here. The Fairway's only mine till the depot wants it back.",
+          "reply": "\"Oh, you're so lucky. I'm sure they'll be happy to have you back.\"",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d14.t2",
+          "day": 14,
+          "facts": [
+           "f_f58"
+          ],
+          "text": "The Lambretta's engine is back together, bar a few bolts I swear weren't there when I started. Declan watched the whole thing with his arms folded and said nothing, which from him is applause. I've a fear it'll run beautifully for six minutes and then die in the drive.",
+          "reply": "\"I'm sure it'll run beautifully for six minutes and then die in the drive.\"",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.61
+       }
+      }
+     ],
+     "seconds": 6.6,
+     "plan": {
+      "u_14_03": [
+       "d5.t2",
+       "d8.t5",
+       "d12.t3"
+      ],
+      "u_07_01": [
+       "d1.t8",
+       "d4.t3",
+       "d7.t2",
+       "d8.t5",
+       "d14.t3"
+      ],
+      "u_07_02": [
+       "d8.t4",
+       "d14.t2"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "arms_run": [
+  "C1",
+  "C1ctrl"
+ ],
+ "timing": {
+  "model_load_s": 1.5,
+  "total_s": 15.5
+ }
+}

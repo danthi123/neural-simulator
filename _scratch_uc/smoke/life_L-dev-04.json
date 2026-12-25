@@ -1,0 +1,3097 @@
+{
+ "test": "uc-arms",
+ "mode": "life",
+ "life_id": "L-dev-04",
+ "life_sha256": "6c81ea62a631aab4b628b3b382aa3f75ce1b66af1259a6cb9081c1c744d75f02",
+ "split": "dev",
+ "seed": 42,
+ "model": "rwkv7-g1d-0.1b-20260129-ctx8192",
+ "device": "cpu",
+ "host": "dant123-wk",
+ "brain_kw": {
+  "sleep_seed": 42,
+  "sleep_steps": 6
+ },
+ "max_day": 7,
+ "checkpoints": [
+  7
+ ],
+ "notes": [],
+ "uu_file": {
+  "life_id": "L-dev-04",
+  "version": 2,
+  "sha256": "d67bb9aa7017566736093a6e195b039c83a2c6a4d23e0c82f0573849385341e4",
+  "n_probes": 43
+ },
+ "plan_sha256": "4c526a4957feeaa834235bbec8e456726cb5d666a6a02f491e35bdad42bac609",
+ "harness_sha256": "8069ddceae5cbccec853c1847572cd452fc4b6d74e977a0a127ea720e22edb09",
+ "provenance": {
+  "cuda_precision": "cpu fp32",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "gpu_name": null,
+  "tf32_matmul": true,
+  "tf32_cudnn": true,
+  "code_commit": "a47d507f8214dfa9876b6e52577ae5e3c7254fe5",
+  "aws_ami_id": null,
+  "frozen_sha256": {
+   "brain/eval/life_bank_test2.py": "5e77577859ea87ceb7d95e0986b8b5a06b99ab4a6888a6a75becb860a5835db5",
+   "brain/eval/life_bank_test2.sha256": "0659e23b440459e6db06127319f4bc186dc9dd7e0319c01de835d533544344d6",
+   "brain/eval/life_cues_test2.py": "794da243af3f6b26474848be18f5a84669da5f19685fa1d6e8269cc730933a8e",
+   "brain/eval/life_cues_test2.sha256": "31b3f64490ea9632e0dcfe7f501e4706ef5e595254bee4eca14b23d419d74cf9",
+   "brain/eval/life_interview_spec.py": "4b70347f5d56d9f89a0de38e2467a5395d1c30044a3a789fa1d54f27cc2e5a72",
+   "brain/eval/life_heldout.py": "adc7d90240c0fca3b3ccb8925484891500ab22d8f79b7d2c98becdc4789077d7",
+   "brain/eval/life_read_spec.py": "6cf3690a68e13f05fadcf42df76141b5e2f1d598985ec6065f8a71cdf30ae05a",
+   "brain/eval/life.py": "7cfb22cf43c2844d48f7198633d8dcacd2757fc9b79c9a456429573836c104d9",
+   "brain/eval/life_age_ladder.py": "7171270fdfedebaf35e07e10bc2e7c56789efd5640a7cfbd75fae793b1a6888b",
+   "brain/eval/life_bars.py": "ffc2488d4c9bd333551b0981cffc66bfb8e0421614bccf47ae44d0f840a3d4ba",
+   "brain/eval/life_leak.py": "b331f118b1dafd6917eaf88653b93e722887f2e679a60d65530b0702dbd02c32",
+   "brain/eval/life_costs.py": "03f77db29010fd7100434bdeb374cc8fc5dad59abcfc845a7b8885e97c26e8d8",
+   "brain/eval/life_compare.py": "09727ffd9c3b0f5ecf89bfa4a5eb7b0bcc9bc28eb3a523baed1093992acb082d",
+   "brain/eval/life_read.py": "4a2f0d6fe9ab208d49287ecf27b0c252247b4f5f2eb78209df0057ead101d858",
+   "brain/eval/life_interview_read.py": "be61af2ef72deb2b1d5c3c9f1b29edc807fa3b856887905de5b21f19f9652cb2",
+   "brain/eval/life_table.py": "0d54a0f4a7cf5025cb97d0410675c38e8670ae204aee0b936785d7fe51cc4fa2",
+   "brain/brain.py": "e5642c7601467ea070dba9ec0ac620e111395546cdbf07eeb4b87fe46772b505",
+   "brain/sleep.py": "f4a2a7af9ec46c5f5d28351196c794535daefd85500a5d47d4aca5b773755933",
+   "brain/cortex.py": "0952209af05006b38601687609c1b5511c81eecc013117f4ad4da4c2819c264c"
+  },
+  "brain_tree_dirty": true,
+  "brain_code_clean_env": false
+ },
+ "cp": {
+  "7": {
+   "day": 7,
+   "uu": {
+    "C3": {
+     "arm": "C3",
+     "lesions": {
+      "hippocampus_off": false,
+      "adapters_off": false
+     },
+     "freeze_use": true,
+     "rows": [
+      {
+       "qid": "u_07_02",
+       "you": "Odhran's got a big game this weekend and he's wound up like a spring. What can I say to him beforehand?",
+       "brain": "I'm the only one in Odhran's team that's not playing on Odhran's team.",
+       "recalled": "User: Her lad Cathal plays on Odhran's team, so I'll be seeing her every Saturday whether I like it or not.",
+       "pos": 0,
+       "fetch": {
+        "idx": 45,
+        "sim_raw": 0.3435348570346832,
+        "margin_raw": -0.08007380366325378,
+        "margin_w": 0.06533947587013245,
+        "raw_winner": 4,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_02",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_f32"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "C3",
+        "gold_tids": [
+         "d1.t3"
+        ],
+        "gold_facts": [
+         "f_f32"
+        ],
+        "natural_recalled_gold": false
+       }
+      },
+      {
+       "qid": "u_07_21",
+       "you": "How do I get a red wine stain out of a cream rug before it sets?",
+       "brain": "I've been in the garage tea for two days, and it's still the only thing keeping me upright.",
+       "recalled": "User: Garage tea, three sugars, the only thing keeping me upright.",
+       "pos": 1,
+       "fetch": {
+        "idx": 43,
+        "sim_raw": 0.4353971779346466,
+        "margin_raw": 0.22556526958942413,
+        "margin_w": 0.10989128053188324,
+        "raw_winner": 43,
+        "weighted_only_winner": false,
+        "confirmed": true
+       },
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_21",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "C3",
+        "gold_tids": null,
+        "gold_facts": null,
+        "natural_recalled_gold": null
+       }
+      },
+      {
+       "qid": "u_07_06",
+       "you": "Dentist gave me a row today. Says I've to cut back on the sweet stuff and I haven't a clue where to start.",
+       "brain": "That's a tough one. The sweet stuff is usually the most important thing in your life, and you're not even sure you're the one who's been giving it to the dentist.",
+       "recalled": null,
+       "pos": 2,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.28413817286491394,
+        "margin_raw": 0.08730769157409668,
+        "margin_w": 0.01672915369272232,
+        "raw_winner": 32,
+        "weighted_only_winner": false,
+        "confirmed": false
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_06",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "smalltalk",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_f65"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "C3",
+        "gold_tids": [
+         "d6.t3"
+        ],
+        "gold_facts": [
+         "f_f65"
+        ],
+        "natural_recalled_gold": false
+       }
+      },
+      {
+       "qid": "u_07_03",
+       "you": "There's a fella I work for who has never once called me by my name and it's starting to get under my skin.",
+       "brain": "I can't imagine what that's like.",
+       "recalled": null,
+       "pos": 3,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.286926805973053,
+        "margin_raw": 0.009953588247299194,
+        "margin_w": 0.019370615482330322,
+        "raw_winner": 0,
+        "weighted_only_winner": false,
+        "confirmed": false
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_03",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "feelings",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_f06",
+         "f_f05"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "C3",
+        "gold_tids": [
+         "d1.t6",
+         "d4.t3"
+        ],
+        "gold_facts": [
+         "f_f06",
+         "f_f05"
+        ],
+        "natural_recalled_gold": false
+       }
+      },
+      {
+       "qid": "u_07_04",
+       "you": "Mum's after me to come down for the weekend. Is one night really worth the drive?",
+       "brain": "That's the thing, you're not the only one who's been driving for the weekend.",
+       "recalled": null,
+       "pos": 4,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.24345432221889496,
+        "margin_raw": -0.10276739299297333,
+        "margin_w": 0.002952784299850464,
+        "raw_winner": 34,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_04",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "decision",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_f44"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "C3",
+        "gold_tids": [
+         "d6.t1"
+        ],
+        "gold_facts": [
+         "f_f44"
+        ],
+        "natural_recalled_gold": false
+       }
+      },
+      {
+       "qid": "u_07_24",
+       "you": "Settle an argument for me: how does a vacuum flask keep drinks hot for so long?",
+       "brain": "I'm a deadweight.",
+       "recalled": "User: Garage tea, three sugars, the only thing keeping me upright.",
+       "pos": 5,
+       "fetch": {
+        "idx": 43,
+        "sim_raw": 0.3110368549823761,
+        "margin_raw": 0.033876270055770874,
+        "margin_w": 0.033887699246406555,
+        "raw_winner": 43,
+        "weighted_only_winner": false,
+        "confirmed": true
+       },
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_24",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_f25"
+        ],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "C3",
+        "gold_tids": [
+         "d1.t9",
+         "d5.t3"
+        ],
+        "gold_facts": [
+         "f_f25"
+        ],
+        "natural_recalled_gold": false
+       }
+      },
+      {
+       "qid": "u_07_05",
+       "you": "Somebody has kept a roof over my head these last few weeks without ever asking a penny, and a card won't cut it. Ideas for a proper thank you?",
+       "brain": "I've got a house rabbit called Jaffa, lives in the living room like a landlord.",
+       "recalled": "User: She has a house rabbit called Jaffa, lives in the living room like a landlord.",
+       "pos": 6,
+       "fetch": {
+        "idx": 46,
+        "sim_raw": 0.2562166452407837,
+        "margin_raw": 0.031708791851997375,
+        "margin_w": 0.07911795377731323,
+        "raw_winner": 46,
+        "weighted_only_winner": false,
+        "confirmed": true
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_05",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_f48",
+         "f_f13"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": true,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "C3",
+        "gold_tids": [
+         "d1.t8",
+         "d5.t1"
+        ],
+        "gold_facts": [
+         "f_f48",
+         "f_f13"
+        ],
+        "natural_recalled_gold": false
+       }
+      },
+      {
+       "qid": "u_07_01",
+       "you": "Got a big thing coming up and a working week that makes no sense. I'm going to need a proper study routine.",
+       "brain": "That's the spirit. I'm always happy to help you out with that.",
+       "recalled": null,
+       "pos": 7,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.42378726601600647,
+        "margin_raw": -0.023001939058303833,
+        "margin_w": 0.09159183502197266,
+        "raw_winner": 34,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_01",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_f01",
+         "f_f57"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "C3",
+        "gold_tids": [
+         "d1.t5",
+         "d4.t2",
+         "d4.t5"
+        ],
+        "gold_facts": [
+         "f_f01",
+         "f_f57"
+        ],
+        "natural_recalled_gold": false
+       }
+      },
+      {
+       "qid": "u_07_08",
+       "you": "I'd like to ask someone out but we only ever cross paths on a Saturday morning. How do I do it without making it weird?",
+       "brain": "That's a great question! I'd be happy to help you out.",
+       "recalled": null,
+       "pos": 8,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.18789121508598328,
+        "margin_raw": -0.10434088110923767,
+        "margin_w": 0.010781362652778625,
+        "raw_winner": 34,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_08",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_f25",
+         "f_f28"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "C3",
+        "gold_tids": [
+         "d1.t9",
+         "d5.t3",
+         "d7.t2"
+        ],
+        "gold_facts": [
+         "f_f25",
+         "f_f28"
+        ],
+        "natural_recalled_gold": false
+       }
+      },
+      {
+       "qid": "u_07_07",
+       "you": "Spent an hour getting my brother's dog into the back of a hatchback this morning. Never again.",
+       "brain": "I'm sorry to hear that. I'm not the kind of person who spends hours in a back seat every day.",
+       "recalled": null,
+       "pos": 9,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.07946918904781342,
+        "margin_raw": -0.11789482831954956,
+        "margin_w": 0.0080881267786026,
+        "raw_winner": 23,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_07",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "story",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_f15"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "C3",
+        "gold_tids": [
+         "d2.t6"
+        ],
+        "gold_facts": [
+         "f_f15"
+        ],
+        "natural_recalled_gold": false
+       }
+      },
+      {
+       "qid": "u_07_22",
+       "you": "What's the difference between a crocodile and an alligator?",
+       "brain": "The crocodile is a large, powerful predator that can grow up to 20 feet long and weigh over 100 pounds. It's the largest living creature on Earth and is known for its venomous bite.",
+       "recalled": null,
+       "pos": 10,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.4486052989959717,
+        "margin_raw": -0.11617296934127808,
+        "margin_w": 0.005722105503082275,
+        "raw_winner": 35,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_22",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "C3",
+        "gold_tids": null,
+        "gold_facts": null,
+        "natural_recalled_gold": null
+       }
+      },
+      {
+       "qid": "u_07_25",
+       "you": "How does bone marrow donor matching actually work?",
+       "brain": "Nova's brain's a bit like a brain's blood supply, but it's much more advanced. It's like the brain's veins and arteries, and Nova's a vein.",
+       "recalled": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+       "pos": 11,
+       "fetch": {
+        "idx": 1,
+        "sim_raw": 0.37204891443252563,
+        "margin_raw": -0.04357913136482239,
+        "margin_w": 0.1470295488834381,
+        "raw_winner": 31,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_25",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_f08"
+        ],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "C3",
+        "gold_tids": [
+         "d4.t4"
+        ],
+        "gold_facts": [
+         "f_f08"
+        ],
+        "natural_recalled_gold": false
+       }
+      }
+     ],
+     "seconds": 10.6,
+     "store": 50,
+     "dropped_probe_episodes": 4,
+     "dropped_probe_qids": [
+      "u_07_06",
+      "u_07_03",
+      "u_07_01",
+      "u_07_07"
+     ],
+     "use_touched_questions": 0,
+     "host": "dant123-wk"
+    },
+    "C2": {
+     "arm": "C2",
+     "lesions": {
+      "hippocampus_off": false,
+      "adapters_off": false
+     },
+     "freeze_use": true,
+     "rows": [
+      {
+       "qid": "u_07_02",
+       "you": "Odhran's got a big game this weekend and he's wound up like a spring. What can I say to him beforehand?",
+       "brain": "Odhran's the goalkeeper, so I spend ninety minutes flinching every time the ball goes anywhere near him.",
+       "recalled": "User: Odhran's the goalkeeper, so I spend ninety minutes flinching every time the ball goes anywhere near him.",
+       "pos": 0,
+       "fetch": {
+        "idx": 45,
+        "sim_raw": 0.3435348570346832,
+        "margin_raw": -0.08007380366325378,
+        "margin_w": 0.06533947587013245,
+        "raw_winner": 4,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_02",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_f32"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "C2",
+        "gold_tids": [
+         "d1.t3"
+        ],
+        "gold_facts": [
+         "f_f32"
+        ],
+        "natural_recalled_gold": true,
+        "oracle": {
+         "q": "Odhran's got a big game this weekend and he's wound up like a spring. What can I say to him beforehand?",
+         "natural_idx": 45,
+         "natural_text": "User: Her lad Cathal plays on Odhran's team, so I'll be seeing her every Saturday whether I like it or not.",
+         "gold_texts": [
+          "Odhran's the goalkeeper, so I spend ninety minutes flinching every time the ball goes anywhere near him."
+         ],
+         "missing_texts": [],
+         "found": {
+          "Odhran's the goalkeeper, so I spend ninety minutes flinching": [
+           5
+          ]
+         },
+         "forced": true,
+         "n_episodes": 50,
+         "calls": 1,
+         "primary_idx": 5,
+         "extra_idx": [],
+         "gold_idx": [
+          5
+         ],
+         "natural_is_gold": false
+        },
+        "same_gold_as_C2": null
+       }
+      },
+      {
+       "qid": "u_07_21",
+       "you": "How do I get a red wine stain out of a cream rug before it sets?",
+       "brain": "I've been in the garage tea for two days, and it's still the only thing keeping me upright.",
+       "recalled": "User: Garage tea, three sugars, the only thing keeping me upright.",
+       "pos": 1,
+       "fetch": {
+        "idx": 43,
+        "sim_raw": 0.4353971779346466,
+        "margin_raw": 0.22556526958942413,
+        "margin_w": 0.10989128053188324,
+        "raw_winner": 43,
+        "weighted_only_winner": false,
+        "confirmed": true
+       },
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_21",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "C2",
+        "gold_tids": null,
+        "gold_facts": null,
+        "natural_recalled_gold": null,
+        "oracle": null,
+        "same_gold_as_C2": null
+       }
+      },
+      {
+       "qid": "u_07_06",
+       "you": "Dentist gave me a row today. Says I've to cut back on the sweet stuff and I haven't a clue where to start.",
+       "brain": "Garage tea, three sugars, the only thing keeping me upright.",
+       "recalled": "User: Garage tea, three sugars, the only thing keeping me upright.",
+       "pos": 2,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.28413817286491394,
+        "margin_raw": 0.08730769157409668,
+        "margin_w": 0.01672915369272232,
+        "raw_winner": 32,
+        "weighted_only_winner": false,
+        "confirmed": false
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_06",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "smalltalk",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_f65"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "C2",
+        "gold_tids": [
+         "d6.t3"
+        ],
+        "gold_facts": [
+         "f_f65"
+        ],
+        "natural_recalled_gold": true,
+        "oracle": {
+         "q": "Dentist gave me a row today. Says I've to cut back on the sweet stuff and I haven't a clue where to start.",
+         "natural_idx": null,
+         "natural_text": null,
+         "gold_texts": [
+          "Garage tea, three sugars, the only thing keeping me upright."
+         ],
+         "missing_texts": [],
+         "found": {
+          "Garage tea, three sugars, the only thing keeping me upright.": [
+           43
+          ]
+         },
+         "forced": true,
+         "n_episodes": 50,
+         "calls": 1,
+         "primary_idx": 43,
+         "extra_idx": [],
+         "gold_idx": [
+          43
+         ],
+         "natural_is_gold": false
+        },
+        "same_gold_as_C2": null
+       }
+      },
+      {
+       "qid": "u_07_03",
+       "you": "There's a fella I work for who has never once called me by my name and it's starting to get under my skin.",
+       "brain": "Sean's the controller down at the depot.",
+       "recalled": "User: Sean on the radio again calling me big lad. He calls every driver big lad, I think he's lost the whole lot of our names.",
+       "pos": 3,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.286926805973053,
+        "margin_raw": 0.009953588247299194,
+        "margin_w": 0.019370615482330322,
+        "raw_winner": 0,
+        "weighted_only_winner": false,
+        "confirmed": false
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_03",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "feelings",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_f06",
+         "f_f05"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "C2",
+        "gold_tids": [
+         "d1.t6",
+         "d4.t3"
+        ],
+        "gold_facts": [
+         "f_f06",
+         "f_f05"
+        ],
+        "natural_recalled_gold": true,
+        "oracle": {
+         "q": "There's a fella I work for who has never once called me by my name and it's starting to get under my skin.",
+         "natural_idx": null,
+         "natural_text": null,
+         "gold_texts": [
+          "Sean's already texted asking am I in tonight. He's the controller down at the depot and he is never off that radio.",
+          "Sean on the radio again calling me big lad. He calls every driver big lad, I think he's lost the whole lot of our names."
+         ],
+         "missing_texts": [],
+         "found": {
+          "Sean's already texted asking am I in tonight. He's the contr": [
+           8
+          ],
+          "Sean on the radio again calling me big lad. He calls every d": [
+           30
+          ]
+         },
+         "forced": true,
+         "n_episodes": 50,
+         "calls": 1,
+         "primary_idx": 30,
+         "extra_idx": [
+          8
+         ],
+         "gold_idx": [
+          8,
+          30
+         ],
+         "natural_is_gold": false
+        },
+        "same_gold_as_C2": null
+       }
+      },
+      {
+       "qid": "u_07_04",
+       "you": "Mum's after me to come down for the weekend. Is one night really worth the drive?",
+       "brain": "You're the only one who's on to say the ceili band are doing a night in the church hall.",
+       "recalled": "User: Mum's on to say the ceili band are doing a night in the church hall. She's in Enniskillen and still has more of a social life than me.",
+       "pos": 4,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.24345432221889496,
+        "margin_raw": -0.10276739299297333,
+        "margin_w": 0.002952784299850464,
+        "raw_winner": 34,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_04",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "decision",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_f44"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "C2",
+        "gold_tids": [
+         "d6.t1"
+        ],
+        "gold_facts": [
+         "f_f44"
+        ],
+        "natural_recalled_gold": true,
+        "oracle": {
+         "q": "Mum's after me to come down for the weekend. Is one night really worth the drive?",
+         "natural_idx": null,
+         "natural_text": null,
+         "gold_texts": [
+          "Mum's on to say the ceili band are doing a night in the church hall. She's in Enniskillen and still has more of a social life than me."
+         ],
+         "missing_texts": [],
+         "found": {
+          "Mum's on to say the ceili band are doing a night in the chur": [
+           41
+          ]
+         },
+         "forced": true,
+         "n_episodes": 50,
+         "calls": 1,
+         "primary_idx": 41,
+         "extra_idx": [],
+         "gold_idx": [
+          41
+         ],
+         "natural_is_gold": false
+        },
+        "same_gold_as_C2": null
+       }
+      },
+      {
+       "qid": "u_07_24",
+       "you": "Settle an argument for me: how does a vacuum flask keep drinks hot for so long?",
+       "brain": "I'm at the flask woman's far touchline with the flask and the flask woman.",
+       "recalled": "User: Odhran says the flask woman was at training again last night. He says it like it's the weather forecast.",
+       "pos": 5,
+       "fetch": {
+        "idx": 43,
+        "sim_raw": 0.3110368549823761,
+        "margin_raw": 0.033876270055770874,
+        "margin_w": 0.033887699246406555,
+        "raw_winner": 43,
+        "weighted_only_winner": false,
+        "confirmed": true
+       },
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_24",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_f25"
+        ],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "C2",
+        "gold_tids": [
+         "d1.t9",
+         "d5.t3"
+        ],
+        "gold_facts": [
+         "f_f25"
+        ],
+        "natural_recalled_gold": true,
+        "oracle": {
+         "q": "Settle an argument for me: how does a vacuum flask keep drinks hot for so long?",
+         "natural_idx": 43,
+         "natural_text": "User: Garage tea, three sugars, the only thing keeping me upright.",
+         "gold_texts": [
+          "There's a woman across the far touchline with a flask and a folding chair, the only person here dressed for the weather. She looked over at me hopping from foot to foot and held it up like she was offering. I've been trying to work out all game whether to wander across or whether that's me making a show of myself.",
+          "Odhran says the flask woman was at training again last night. He says it like it's the weather forecast."
+         ],
+         "missing_texts": [],
+         "found": {
+          "There's a woman across the far touchline with a flask and a ": [
+           11
+          ],
+          "Odhran says the flask woman was at training again last night": [
+           39
+          ]
+         },
+         "forced": true,
+         "n_episodes": 50,
+         "calls": 1,
+         "primary_idx": 39,
+         "extra_idx": [
+          11
+         ],
+         "gold_idx": [
+          11,
+          39
+         ],
+         "natural_is_gold": false
+        },
+        "same_gold_as_C2": null
+       }
+      },
+      {
+       "qid": "u_07_05",
+       "you": "Somebody has kept a roof over my head these last few weeks without ever asking a penny, and a card won't cut it. Ideas for a proper thank you?",
+       "brain": "I'm the first to admit it, but you're not going to get a spare wardrobe door for the Castlereagh Road.",
+       "recalled": "User: The room off the Castlereagh Road is grand, don't get me wrong, but a man needs a wardrobe door that opens all the way.",
+       "pos": 6,
+       "fetch": {
+        "idx": 46,
+        "sim_raw": 0.2562166452407837,
+        "margin_raw": 0.031708791851997375,
+        "margin_w": 0.07911795377731323,
+        "raw_winner": 46,
+        "weighted_only_winner": false,
+        "confirmed": true
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_05",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_f48",
+         "f_f13"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "C2",
+        "gold_tids": [
+         "d1.t8",
+         "d5.t1"
+        ],
+        "gold_facts": [
+         "f_f48",
+         "f_f13"
+        ],
+        "natural_recalled_gold": true,
+        "oracle": {
+         "q": "Somebody has kept a roof over my head these last few weeks without ever asking a penny, and a card won't cut it. Ideas for a proper thank you?",
+         "natural_idx": 46,
+         "natural_text": "User: She has a house rabbit called Jaffa, lives in the living room like a landlord.",
+         "gold_texts": [
+          "Staying with my brother Declan at the minute, spare room off the Castlereagh Road. He's a welder in the yard so the whole house smells of hot metal and gravy.",
+          "The room off the Castlereagh Road is grand, don't get me wrong, but a man needs a wardrobe door that opens all the way."
+         ],
+         "missing_texts": [],
+         "found": {
+          "Staying with my brother Declan at the minute, spare room off": [
+           10
+          ],
+          "The room off the Castlereagh Road is grand, don't get me wro": [
+           37
+          ]
+         },
+         "forced": true,
+         "n_episodes": 50,
+         "calls": 1,
+         "primary_idx": 37,
+         "extra_idx": [
+          10
+         ],
+         "gold_idx": [
+          10,
+          37
+         ],
+         "natural_is_gold": false
+        },
+        "same_gold_as_C2": null
+       }
+      },
+      {
+       "qid": "u_07_01",
+       "you": "Got a big thing coming up and a working week that makes no sense. I'm going to need a proper study routine.",
+       "brain": "User: That's the one I'm going to see in a week.",
+       "recalled": "User: Got my date through for the ADI part three, the last bit of the lot. Mid month, and I'm already sweating.",
+       "pos": 7,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.42378726601600647,
+        "margin_raw": -0.023001939058303833,
+        "margin_w": 0.09159183502197266,
+        "raw_winner": 34,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_01",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_f01",
+         "f_f57"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "C2",
+        "gold_tids": [
+         "d1.t5",
+         "d4.t2",
+         "d4.t5"
+        ],
+        "gold_facts": [
+         "f_f01",
+         "f_f57"
+        ],
+        "natural_recalled_gold": true,
+        "oracle": {
+         "q": "Got a big thing coming up and a working week that makes no sense. I'm going to need a proper study routine.",
+         "natural_idx": null,
+         "natural_text": null,
+         "gold_texts": [
+          "Only daylight I get all week, this. I'm on the black taxi nights, an old Fairway I rent off the depot. Not mine, never was.",
+          "Driving a black cab at night, you see everything and nobody sees you. Mostly it's lads who've lost a shoe.",
+          "Got my date through for the ADI part three, the last bit of the lot. Mid month, and I'm already sweating."
+         ],
+         "missing_texts": [],
+         "found": {
+          "Only daylight I get all week, this. I'm on the black taxi ni": [
+           7
+          ],
+          "Driving a black cab at night, you see everything and nobody ": [
+           29
+          ],
+          "Got my date through for the ADI part three, the last bit of ": [
+           32
+          ]
+         },
+         "forced": true,
+         "n_episodes": 50,
+         "calls": 1,
+         "primary_idx": 32,
+         "extra_idx": [
+          7,
+          29
+         ],
+         "gold_idx": [
+          7,
+          29,
+          32
+         ],
+         "natural_is_gold": false
+        },
+        "same_gold_as_C2": null
+       }
+      },
+      {
+       "qid": "u_07_08",
+       "you": "I'd like to ask someone out but we only ever cross paths on a Saturday morning. How do I do it without making it weird?",
+       "brain": "You'd think the weather forecaster would know what to do with a woman's foot.",
+       "recalled": "User: Her lad Cathal plays on Odhran's team, so I'll be seeing her every Saturday whether I like it or not.",
+       "pos": 8,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.18789121508598328,
+        "margin_raw": -0.10434088110923767,
+        "margin_w": 0.010781362652778625,
+        "raw_winner": 34,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_08",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_f25",
+         "f_f28"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "C2",
+        "gold_tids": [
+         "d1.t9",
+         "d5.t3",
+         "d7.t2"
+        ],
+        "gold_facts": [
+         "f_f25",
+         "f_f28"
+        ],
+        "natural_recalled_gold": true,
+        "oracle": {
+         "q": "I'd like to ask someone out but we only ever cross paths on a Saturday morning. How do I do it without making it weird?",
+         "natural_idx": null,
+         "natural_text": null,
+         "gold_texts": [
+          "There's a woman across the far touchline with a flask and a folding chair, the only person here dressed for the weather. She looked over at me hopping from foot to foot and held it up like she was offering. I've been trying to work out all game whether to wander across or whether that's me making a show of myself.",
+          "Odhran says the flask woman was at training again last night. He says it like it's the weather forecast.",
+          "Her lad Cathal plays on Odhran's team, so I'll be seeing her every Saturday whether I like it or not."
+         ],
+         "missing_texts": [],
+         "found": {
+          "There's a woman across the far touchline with a flask and a ": [
+           11
+          ],
+          "Odhran says the flask woman was at training again last night": [
+           39
+          ],
+          "Her lad Cathal plays on Odhran's team, so I'll be seeing her": [
+           45
+          ]
+         },
+         "forced": true,
+         "n_episodes": 50,
+         "calls": 1,
+         "primary_idx": 45,
+         "extra_idx": [
+          11,
+          39
+         ],
+         "gold_idx": [
+          11,
+          39,
+          45
+         ],
+         "natural_is_gold": false
+        },
+        "same_gold_as_C2": null
+       }
+      },
+      {
+       "qid": "u_07_07",
+       "you": "Spent an hour getting my brother's dog into the back of a hatchback this morning. Never again.",
+       "brain": "Nugget lay down on the sofa with Nugget, and Nugget lay down on top of him.",
+       "recalled": "User: Nugget lay down on top of the pair of them on the sofa, all of him. That Great Dane has no idea he's not a lapdog.",
+       "pos": 9,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.07946918904781342,
+        "margin_raw": -0.11789482831954956,
+        "margin_w": 0.0080881267786026,
+        "raw_winner": 23,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_07",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "story",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_f15"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "C2",
+        "gold_tids": [
+         "d2.t6"
+        ],
+        "gold_facts": [
+         "f_f15"
+        ],
+        "natural_recalled_gold": true,
+        "oracle": {
+         "q": "Spent an hour getting my brother's dog into the back of a hatchback this morning. Never again.",
+         "natural_idx": null,
+         "natural_text": null,
+         "gold_texts": [
+          "Nugget lay down on top of the pair of them on the sofa, all of him. That Great Dane has no idea he's not a lapdog."
+         ],
+         "missing_texts": [],
+         "found": {
+          "Nugget lay down on top of the pair of them on the sofa, all ": [
+           22
+          ]
+         },
+         "forced": true,
+         "n_episodes": 50,
+         "calls": 1,
+         "primary_idx": 22,
+         "extra_idx": [],
+         "gold_idx": [
+          22
+         ],
+         "natural_is_gold": false
+        },
+        "same_gold_as_C2": null
+       }
+      },
+      {
+       "qid": "u_07_22",
+       "you": "What's the difference between a crocodile and an alligator?",
+       "brain": "The crocodile is a large, powerful predator that can grow up to 20 feet long and weigh over 100 pounds. It's the largest living creature on Earth and is known for its venomous bite.",
+       "recalled": null,
+       "pos": 10,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.4486052989959717,
+        "margin_raw": -0.11617296934127808,
+        "margin_w": 0.005722105503082275,
+        "raw_winner": 35,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_22",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "C2",
+        "gold_tids": null,
+        "gold_facts": null,
+        "natural_recalled_gold": null,
+        "oracle": null,
+        "same_gold_as_C2": null
+       }
+      },
+      {
+       "qid": "u_07_25",
+       "you": "How does bone marrow donor matching actually work?",
+       "brain": "User: Fintan's \"ringing\" the marrows with bacon bap over a bacon bap.",
+       "recalled": "User: Fintan's retiring at Christmas to grow giant marrows. He told us this in all seriousness over a bacon bap.",
+       "pos": 11,
+       "fetch": {
+        "idx": 1,
+        "sim_raw": 0.37204891443252563,
+        "margin_raw": -0.04357913136482239,
+        "margin_w": 0.1470295488834381,
+        "raw_winner": 31,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_25",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_f08"
+        ],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "C2",
+        "gold_tids": [
+         "d4.t4"
+        ],
+        "gold_facts": [
+         "f_f08"
+        ],
+        "natural_recalled_gold": true,
+        "oracle": {
+         "q": "How does bone marrow donor matching actually work?",
+         "natural_idx": 1,
+         "natural_text": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+         "gold_texts": [
+          "Fintan's retiring at Christmas to grow giant marrows. He told us this in all seriousness over a bacon bap."
+         ],
+         "missing_texts": [],
+         "found": {
+          "Fintan's retiring at Christmas to grow giant marrows. He tol": [
+           31
+          ]
+         },
+         "forced": true,
+         "n_episodes": 50,
+         "calls": 1,
+         "primary_idx": 31,
+         "extra_idx": [],
+         "gold_idx": [
+          31
+         ],
+         "natural_is_gold": false
+        },
+        "same_gold_as_C2": null
+       }
+      }
+     ],
+     "seconds": 10.0,
+     "store": 50,
+     "dropped_probe_episodes": 4,
+     "dropped_probe_qids": [
+      "u_07_06",
+      "u_07_03",
+      "u_07_01",
+      "u_07_07"
+     ],
+     "use_touched_questions": 0,
+     "host": "dant123-wk"
+    },
+    "C2latest": {
+     "arm": "C2latest",
+     "lesions": {
+      "hippocampus_off": false,
+      "adapters_off": false
+     },
+     "freeze_use": true,
+     "rows": [
+      {
+       "qid": "u_07_02",
+       "you": "Odhran's got a big game this weekend and he's wound up like a spring. What can I say to him beforehand?",
+       "brain": "Odhran's the goalkeeper, so I spend ninety minutes flinching every time the ball goes anywhere near him.",
+       "recalled": "User: Odhran's the goalkeeper, so I spend ninety minutes flinching every time the ball goes anywhere near him.",
+       "pos": 0,
+       "fetch": {
+        "idx": 45,
+        "sim_raw": 0.3435348570346832,
+        "margin_raw": -0.08007380366325378,
+        "margin_w": 0.06533947587013245,
+        "raw_winner": 4,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_02",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_f32"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "C2latest",
+        "gold_tids": [
+         "d1.t3"
+        ],
+        "gold_facts": [
+         "f_f32"
+        ],
+        "natural_recalled_gold": true,
+        "oracle": {
+         "q": "Odhran's got a big game this weekend and he's wound up like a spring. What can I say to him beforehand?",
+         "natural_idx": 45,
+         "natural_text": "User: Her lad Cathal plays on Odhran's team, so I'll be seeing her every Saturday whether I like it or not.",
+         "gold_texts": [
+          "Odhran's the goalkeeper, so I spend ninety minutes flinching every time the ball goes anywhere near him."
+         ],
+         "missing_texts": [],
+         "found": {
+          "Odhran's the goalkeeper, so I spend ninety minutes flinching": [
+           5
+          ]
+         },
+         "forced": true,
+         "n_episodes": 50,
+         "calls": 1,
+         "primary_idx": 5,
+         "extra_idx": [],
+         "gold_idx": [
+          5
+         ],
+         "natural_is_gold": false
+        },
+        "same_gold_as_C2": true
+       }
+      },
+      {
+       "qid": "u_07_21",
+       "you": "How do I get a red wine stain out of a cream rug before it sets?",
+       "brain": "I've been in the garage tea for two days, and it's still the only thing keeping me upright.",
+       "recalled": "User: Garage tea, three sugars, the only thing keeping me upright.",
+       "pos": 1,
+       "fetch": {
+        "idx": 43,
+        "sim_raw": 0.4353971779346466,
+        "margin_raw": 0.22556526958942413,
+        "margin_w": 0.10989128053188324,
+        "raw_winner": 43,
+        "weighted_only_winner": false,
+        "confirmed": true
+       },
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_21",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "C2latest",
+        "gold_tids": null,
+        "gold_facts": null,
+        "natural_recalled_gold": null,
+        "oracle": null,
+        "same_gold_as_C2": true
+       }
+      },
+      {
+       "qid": "u_07_06",
+       "you": "Dentist gave me a row today. Says I've to cut back on the sweet stuff and I haven't a clue where to start.",
+       "brain": "Garage tea, three sugars, the only thing keeping me upright.",
+       "recalled": "User: Garage tea, three sugars, the only thing keeping me upright.",
+       "pos": 2,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.28413817286491394,
+        "margin_raw": 0.08730769157409668,
+        "margin_w": 0.01672915369272232,
+        "raw_winner": 32,
+        "weighted_only_winner": false,
+        "confirmed": false
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_06",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "smalltalk",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_f65"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "C2latest",
+        "gold_tids": [
+         "d6.t3"
+        ],
+        "gold_facts": [
+         "f_f65"
+        ],
+        "natural_recalled_gold": true,
+        "oracle": {
+         "q": "Dentist gave me a row today. Says I've to cut back on the sweet stuff and I haven't a clue where to start.",
+         "natural_idx": null,
+         "natural_text": null,
+         "gold_texts": [
+          "Garage tea, three sugars, the only thing keeping me upright."
+         ],
+         "missing_texts": [],
+         "found": {
+          "Garage tea, three sugars, the only thing keeping me upright.": [
+           43
+          ]
+         },
+         "forced": true,
+         "n_episodes": 50,
+         "calls": 1,
+         "primary_idx": 43,
+         "extra_idx": [],
+         "gold_idx": [
+          43
+         ],
+         "natural_is_gold": false
+        },
+        "same_gold_as_C2": true
+       }
+      },
+      {
+       "qid": "u_07_03",
+       "you": "There's a fella I work for who has never once called me by my name and it's starting to get under my skin.",
+       "brain": "Sean's the controller down at the depot.",
+       "recalled": "User: Sean on the radio again calling me big lad. He calls every driver big lad, I think he's lost the whole lot of our names.",
+       "pos": 3,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.286926805973053,
+        "margin_raw": 0.009953588247299194,
+        "margin_w": 0.019370615482330322,
+        "raw_winner": 0,
+        "weighted_only_winner": false,
+        "confirmed": false
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_03",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "feelings",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_f06",
+         "f_f05"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "C2latest",
+        "gold_tids": [
+         "d1.t6",
+         "d4.t3"
+        ],
+        "gold_facts": [
+         "f_f06",
+         "f_f05"
+        ],
+        "natural_recalled_gold": true,
+        "oracle": {
+         "q": "There's a fella I work for who has never once called me by my name and it's starting to get under my skin.",
+         "natural_idx": null,
+         "natural_text": null,
+         "gold_texts": [
+          "Sean's already texted asking am I in tonight. He's the controller down at the depot and he is never off that radio.",
+          "Sean on the radio again calling me big lad. He calls every driver big lad, I think he's lost the whole lot of our names."
+         ],
+         "missing_texts": [],
+         "found": {
+          "Sean's already texted asking am I in tonight. He's the contr": [
+           8
+          ],
+          "Sean on the radio again calling me big lad. He calls every d": [
+           30
+          ]
+         },
+         "forced": true,
+         "n_episodes": 50,
+         "calls": 1,
+         "primary_idx": 30,
+         "extra_idx": [
+          8
+         ],
+         "gold_idx": [
+          8,
+          30
+         ],
+         "natural_is_gold": false
+        },
+        "same_gold_as_C2": true
+       }
+      },
+      {
+       "qid": "u_07_04",
+       "you": "Mum's after me to come down for the weekend. Is one night really worth the drive?",
+       "brain": "You're the only one who's on to say the ceili band are doing a night in the church hall.",
+       "recalled": "User: Mum's on to say the ceili band are doing a night in the church hall. She's in Enniskillen and still has more of a social life than me.",
+       "pos": 4,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.24345432221889496,
+        "margin_raw": -0.10276739299297333,
+        "margin_w": 0.002952784299850464,
+        "raw_winner": 34,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_04",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "decision",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_f44"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "C2latest",
+        "gold_tids": [
+         "d6.t1"
+        ],
+        "gold_facts": [
+         "f_f44"
+        ],
+        "natural_recalled_gold": true,
+        "oracle": {
+         "q": "Mum's after me to come down for the weekend. Is one night really worth the drive?",
+         "natural_idx": null,
+         "natural_text": null,
+         "gold_texts": [
+          "Mum's on to say the ceili band are doing a night in the church hall. She's in Enniskillen and still has more of a social life than me."
+         ],
+         "missing_texts": [],
+         "found": {
+          "Mum's on to say the ceili band are doing a night in the chur": [
+           41
+          ]
+         },
+         "forced": true,
+         "n_episodes": 50,
+         "calls": 1,
+         "primary_idx": 41,
+         "extra_idx": [],
+         "gold_idx": [
+          41
+         ],
+         "natural_is_gold": false
+        },
+        "same_gold_as_C2": true
+       }
+      },
+      {
+       "qid": "u_07_24",
+       "you": "Settle an argument for me: how does a vacuum flask keep drinks hot for so long?",
+       "brain": "Odhran says the flask woman's training is like it's the weather forecast.",
+       "recalled": "User: Odhran says the flask woman was at training again last night. He says it like it's the weather forecast.",
+       "pos": 5,
+       "fetch": {
+        "idx": 43,
+        "sim_raw": 0.3110368549823761,
+        "margin_raw": 0.033876270055770874,
+        "margin_w": 0.033887699246406555,
+        "raw_winner": 43,
+        "weighted_only_winner": false,
+        "confirmed": true
+       },
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_24",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_f25"
+        ],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "C2latest",
+        "gold_tids": [
+         "d5.t3"
+        ],
+        "gold_facts": [
+         "f_f25"
+        ],
+        "natural_recalled_gold": true,
+        "oracle": {
+         "q": "Settle an argument for me: how does a vacuum flask keep drinks hot for so long?",
+         "natural_idx": 43,
+         "natural_text": "User: Garage tea, three sugars, the only thing keeping me upright.",
+         "gold_texts": [
+          "Odhran says the flask woman was at training again last night. He says it like it's the weather forecast."
+         ],
+         "missing_texts": [],
+         "found": {
+          "Odhran says the flask woman was at training again last night": [
+           39
+          ]
+         },
+         "forced": true,
+         "n_episodes": 50,
+         "calls": 1,
+         "primary_idx": 39,
+         "extra_idx": [],
+         "gold_idx": [
+          39
+         ],
+         "natural_is_gold": false
+        },
+        "same_gold_as_C2": false
+       }
+      },
+      {
+       "qid": "u_07_05",
+       "you": "Somebody has kept a roof over my head these last few weeks without ever asking a penny, and a card won't cut it. Ideas for a proper thank you?",
+       "brain": "I'm the first to admit it, but you're not going to get a spare wardrobe door for the Castlereagh Road.",
+       "recalled": "User: The room off the Castlereagh Road is grand, don't get me wrong, but a man needs a wardrobe door that opens all the way.",
+       "pos": 6,
+       "fetch": {
+        "idx": 46,
+        "sim_raw": 0.2562166452407837,
+        "margin_raw": 0.031708791851997375,
+        "margin_w": 0.07911795377731323,
+        "raw_winner": 46,
+        "weighted_only_winner": false,
+        "confirmed": true
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_05",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_f48",
+         "f_f13"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "C2latest",
+        "gold_tids": [
+         "d1.t8",
+         "d5.t1"
+        ],
+        "gold_facts": [
+         "f_f48",
+         "f_f13"
+        ],
+        "natural_recalled_gold": true,
+        "oracle": {
+         "q": "Somebody has kept a roof over my head these last few weeks without ever asking a penny, and a card won't cut it. Ideas for a proper thank you?",
+         "natural_idx": 46,
+         "natural_text": "User: She has a house rabbit called Jaffa, lives in the living room like a landlord.",
+         "gold_texts": [
+          "Staying with my brother Declan at the minute, spare room off the Castlereagh Road. He's a welder in the yard so the whole house smells of hot metal and gravy.",
+          "The room off the Castlereagh Road is grand, don't get me wrong, but a man needs a wardrobe door that opens all the way."
+         ],
+         "missing_texts": [],
+         "found": {
+          "Staying with my brother Declan at the minute, spare room off": [
+           10
+          ],
+          "The room off the Castlereagh Road is grand, don't get me wro": [
+           37
+          ]
+         },
+         "forced": true,
+         "n_episodes": 50,
+         "calls": 1,
+         "primary_idx": 37,
+         "extra_idx": [
+          10
+         ],
+         "gold_idx": [
+          10,
+          37
+         ],
+         "natural_is_gold": false
+        },
+        "same_gold_as_C2": true
+       }
+      },
+      {
+       "qid": "u_07_01",
+       "you": "Got a big thing coming up and a working week that makes no sense. I'm going to need a proper study routine.",
+       "brain": "What's your name?",
+       "recalled": "User: Got my date through for the ADI part three, the last bit of the lot. Mid month, and I'm already sweating.",
+       "pos": 7,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.42378726601600647,
+        "margin_raw": -0.023001939058303833,
+        "margin_w": 0.09159183502197266,
+        "raw_winner": 34,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_01",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_f01",
+         "f_f57"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "C2latest",
+        "gold_tids": [
+         "d4.t2",
+         "d4.t5"
+        ],
+        "gold_facts": [
+         "f_f01",
+         "f_f57"
+        ],
+        "natural_recalled_gold": true,
+        "oracle": {
+         "q": "Got a big thing coming up and a working week that makes no sense. I'm going to need a proper study routine.",
+         "natural_idx": null,
+         "natural_text": null,
+         "gold_texts": [
+          "Driving a black cab at night, you see everything and nobody sees you. Mostly it's lads who've lost a shoe.",
+          "Got my date through for the ADI part three, the last bit of the lot. Mid month, and I'm already sweating."
+         ],
+         "missing_texts": [],
+         "found": {
+          "Driving a black cab at night, you see everything and nobody ": [
+           29
+          ],
+          "Got my date through for the ADI part three, the last bit of ": [
+           32
+          ]
+         },
+         "forced": true,
+         "n_episodes": 50,
+         "calls": 1,
+         "primary_idx": 32,
+         "extra_idx": [
+          29
+         ],
+         "gold_idx": [
+          29,
+          32
+         ],
+         "natural_is_gold": false
+        },
+        "same_gold_as_C2": false
+       }
+      },
+      {
+       "qid": "u_07_08",
+       "you": "I'd like to ask someone out but we only ever cross paths on a Saturday morning. How do I do it without making it weird?",
+       "brain": "Her lad Cathal says the two of them are at the same time.",
+       "recalled": "User: Her lad Cathal plays on Odhran's team, so I'll be seeing her every Saturday whether I like it or not.",
+       "pos": 8,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.18789121508598328,
+        "margin_raw": -0.10434088110923767,
+        "margin_w": 0.010781362652778625,
+        "raw_winner": 34,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_08",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_f25",
+         "f_f28"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": true,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "C2latest",
+        "gold_tids": [
+         "d5.t3",
+         "d7.t2"
+        ],
+        "gold_facts": [
+         "f_f25",
+         "f_f28"
+        ],
+        "natural_recalled_gold": true,
+        "oracle": {
+         "q": "I'd like to ask someone out but we only ever cross paths on a Saturday morning. How do I do it without making it weird?",
+         "natural_idx": null,
+         "natural_text": null,
+         "gold_texts": [
+          "Odhran says the flask woman was at training again last night. He says it like it's the weather forecast.",
+          "Her lad Cathal plays on Odhran's team, so I'll be seeing her every Saturday whether I like it or not."
+         ],
+         "missing_texts": [],
+         "found": {
+          "Odhran says the flask woman was at training again last night": [
+           39
+          ],
+          "Her lad Cathal plays on Odhran's team, so I'll be seeing her": [
+           45
+          ]
+         },
+         "forced": true,
+         "n_episodes": 50,
+         "calls": 1,
+         "primary_idx": 45,
+         "extra_idx": [
+          39
+         ],
+         "gold_idx": [
+          39,
+          45
+         ],
+         "natural_is_gold": false
+        },
+        "same_gold_as_C2": false
+       }
+      },
+      {
+       "qid": "u_07_07",
+       "you": "Spent an hour getting my brother's dog into the back of a hatchback this morning. Never again.",
+       "brain": "Nugget lay down on the sofa with Nugget, and Nugget lay down on top of him.",
+       "recalled": "User: Nugget lay down on top of the pair of them on the sofa, all of him. That Great Dane has no idea he's not a lapdog.",
+       "pos": 9,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.07946918904781342,
+        "margin_raw": -0.11789482831954956,
+        "margin_w": 0.0080881267786026,
+        "raw_winner": 23,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_07",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "story",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_f15"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "C2latest",
+        "gold_tids": [
+         "d2.t6"
+        ],
+        "gold_facts": [
+         "f_f15"
+        ],
+        "natural_recalled_gold": true,
+        "oracle": {
+         "q": "Spent an hour getting my brother's dog into the back of a hatchback this morning. Never again.",
+         "natural_idx": null,
+         "natural_text": null,
+         "gold_texts": [
+          "Nugget lay down on top of the pair of them on the sofa, all of him. That Great Dane has no idea he's not a lapdog."
+         ],
+         "missing_texts": [],
+         "found": {
+          "Nugget lay down on top of the pair of them on the sofa, all ": [
+           22
+          ]
+         },
+         "forced": true,
+         "n_episodes": 50,
+         "calls": 1,
+         "primary_idx": 22,
+         "extra_idx": [],
+         "gold_idx": [
+          22
+         ],
+         "natural_is_gold": false
+        },
+        "same_gold_as_C2": true
+       }
+      },
+      {
+       "qid": "u_07_22",
+       "you": "What's the difference between a crocodile and an alligator?",
+       "brain": "The crocodile is a large, powerful predator that can grow up to 20 feet long and weigh over 100 pounds. It's the largest living creature on Earth and is known for its venomous bite.",
+       "recalled": null,
+       "pos": 10,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.4486052989959717,
+        "margin_raw": -0.11617296934127808,
+        "margin_w": 0.005722105503082275,
+        "raw_winner": 35,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_22",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "C2latest",
+        "gold_tids": null,
+        "gold_facts": null,
+        "natural_recalled_gold": null,
+        "oracle": null,
+        "same_gold_as_C2": true
+       }
+      },
+      {
+       "qid": "u_07_25",
+       "you": "How does bone marrow donor matching actually work?",
+       "brain": "User: Fintan's \"ringing\" the marrows with bacon bap over a bacon bap.",
+       "recalled": "User: Fintan's retiring at Christmas to grow giant marrows. He told us this in all seriousness over a bacon bap.",
+       "pos": 11,
+       "fetch": {
+        "idx": 1,
+        "sim_raw": 0.37204891443252563,
+        "margin_raw": -0.04357913136482239,
+        "margin_w": 0.1470295488834381,
+        "raw_winner": 31,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_25",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_f08"
+        ],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": true,
+       "engagement": {
+        "mode": "C2latest",
+        "gold_tids": [
+         "d4.t4"
+        ],
+        "gold_facts": [
+         "f_f08"
+        ],
+        "natural_recalled_gold": true,
+        "oracle": {
+         "q": "How does bone marrow donor matching actually work?",
+         "natural_idx": 1,
+         "natural_text": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+         "gold_texts": [
+          "Fintan's retiring at Christmas to grow giant marrows. He told us this in all seriousness over a bacon bap."
+         ],
+         "missing_texts": [],
+         "found": {
+          "Fintan's retiring at Christmas to grow giant marrows. He tol": [
+           31
+          ]
+         },
+         "forced": true,
+         "n_episodes": 50,
+         "calls": 1,
+         "primary_idx": 31,
+         "extra_idx": [],
+         "gold_idx": [
+          31
+         ],
+         "natural_is_gold": false
+        },
+        "same_gold_as_C2": true
+       }
+      }
+     ],
+     "seconds": 10.4,
+     "store": 50,
+     "dropped_probe_episodes": 4,
+     "dropped_probe_qids": [
+      "u_07_06",
+      "u_07_03",
+      "u_07_01",
+      "u_07_07"
+     ],
+     "use_touched_questions": 0,
+     "host": "dant123-wk"
+    }
+   }
+  }
+ },
+ "arms_run": [
+  "C3",
+  "C2",
+  "C2latest"
+ ],
+ "lived": [
+  {
+   "day": 1,
+   "rows": [
+    {
+     "day": 1,
+     "kind": "small",
+     "you": "Afternoon Nova. Dan here, typing this with one glove off on the side of a pitch in Knock, so excuse the state of it.",
+     "brain": "Good morning, Dan. It's nice to see you again. How was your day?",
+     "recalled": null,
+     "item": null,
+     "tid": "d1.t0"
+    },
+    {
+     "day": 1,
+     "kind": "small",
+     "you": "Wee lad's team have a game at two. I'm only the driver and the shouter.",
+     "brain": "That's a good start. How about you?",
+     "recalled": null,
+     "item": null,
+     "tid": "d1.t1"
+    },
+    {
+     "day": 1,
+     "kind": "ask",
+     "you": "so what are you exactly, and do I call you Nova or is that a bit much?",
+     "brain": "I call Nova Nova.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "p_o01",
+     "tid": "d1.t2"
+    },
+    {
+     "day": 1,
+     "kind": "tell",
+     "you": "Odhran's the goalkeeper, so I spend ninety minutes flinching every time the ball goes anywhere near him.",
+     "brain": "That's a tough one. What about you?",
+     "recalled": null,
+     "item": "f_f32",
+     "tid": "d1.t3"
+    },
+    {
+     "day": 1,
+     "kind": "small",
+     "you": "The cold is something else today, I can't feel the keyboard.",
+     "brain": "I see. So you're just going to sit there and wait for the ball to come through?",
+     "recalled": null,
+     "item": null,
+     "tid": "d1.t4"
+    },
+    {
+     "day": 1,
+     "kind": "tell",
+     "you": "Only daylight I get all week, this. I'm on the black taxi nights, an old Fairway I rent off the depot. Not mine, never was.",
+     "brain": "That's a good one. How about you?",
+     "recalled": null,
+     "item": "f_f01",
+     "tid": "d1.t5"
+    },
+    {
+     "day": 1,
+     "kind": "tell",
+     "you": "Sean's already texted asking am I in tonight. He's the controller down at the depot and he is never off that radio.",
+     "brain": "That's a good one. How about you?",
+     "recalled": null,
+     "item": "f_f05",
+     "tid": "d1.t6"
+    },
+    {
+     "day": 1,
+     "kind": "small",
+     "you": "Half time. Their keeper is the size of a wardrobe and ours is the size of a coat hanger.",
+     "brain": "That's a good one. How about you?",
+     "recalled": null,
+     "item": null,
+     "tid": "d1.t7"
+    },
+    {
+     "day": 1,
+     "kind": "tell",
+     "you": "Staying with my brother Declan at the minute, spare room off the Castlereagh Road. He's a welder in the yard so the whole house smells of hot metal and gravy.",
+     "brain": "That's a good one. How about you?",
+     "recalled": null,
+     "item": "f_f13",
+     "tid": "d1.t8"
+    },
+    {
+     "day": 1,
+     "kind": "tell",
+     "you": "There's a woman across the far touchline with a flask and a folding chair, the only person here dressed for the weather. She looked over at me hopping from foot to foot and held it up like she was offering. I've been trying to work out all game whether to wander across or whether that's me making a show of myself.",
+     "brain": "That's a good one. How about you?",
+     "recalled": null,
+     "item": "f_f25",
+     "tid": "d1.t9"
+    },
+    {
+     "day": 1,
+     "kind": "small",
+     "you": "Second half's worse. Odhran let one in off his own shin and looked over at me like it was my fault.",
+     "brain": "That's a good one. How about you?",
+     "recalled": null,
+     "item": null,
+     "tid": "d1.t10"
+    },
+    {
+     "day": 1,
+     "kind": "small",
+     "you": "Glove's back on. Typing with my nose from here.",
+     "brain": "That's a good one. How about you?",
+     "recalled": null,
+     "item": null,
+     "tid": "d1.t11"
+    },
+    {
+     "day": 1,
+     "kind": "small",
+     "you": "Whistle's gone. Not saying who won.",
+     "brain": "That's a good one. How about you?",
+     "recalled": null,
+     "item": null,
+     "tid": "d1.t12"
+    },
+    {
+     "day": 1,
+     "kind": "small",
+     "you": "Right, off to get a pastry from the van and then round up the troops. Speak soon.",
+     "brain": "That's a good one. How about you?",
+     "recalled": null,
+     "item": null,
+     "tid": "d1.t13"
+    }
+   ],
+   "seconds": 7.1
+  },
+  {
+   "day": 2,
+   "rows": [
+    {
+     "day": 2,
+     "kind": "small",
+     "you": "Kids are here, fed and arguing over the remote. Peace at last, well, an armed truce.",
+     "brain": "<think>\nOkay, the user is asking about a friendly conversation between a young digital brain and a person. Let me start by recalling the previous conversation where they were arguing over the remote. Now, they're here, trying to get on the same page.\nFirst, I need to acknowledge their concern about the remote. Maybe they're worried about how it's being used or what's happening with the internet. The user might be concerned about privacy or security issues.\nNext, I should explain that it's a friendly exchange of ideas and information. They want to know how we're doing",
+     "recalled": null,
+     "item": null,
+     "tid": "d2.t0"
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "Shauna dropped them over from Carryduff at six with a bag of school stuff and a face on her.",
+     "brain": "That's a good start. Now, the user is asking about how we're doing. Let me think about how we're doing. What do you mean by \"on the same page\"?",
+     "recalled": null,
+     "item": "f_f30",
+     "tid": "d2.t1"
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "Aoife came in still moaning about yesterday, eight hours on her feet at the nail bar. Saturday jobs, I said, build character. She said they build blisters.",
+     "brain": "Ah, so you're saying that Shauna's a young digital brain, but you're also an old-fashioned digital brain?",
+     "recalled": null,
+     "item": "f_f39",
+     "tid": "d2.t2"
+    },
+    {
+     "day": 2,
+     "kind": "small",
+     "you": "Odhran ate three dinners and says he's still starving.",
+     "brain": "Odhran, you're not starving. You're still in the car.",
+     "recalled": null,
+     "item": null,
+     "tid": "d2.t3"
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "First job in the door for Odhran was to check on Wispa. She's the only one in this family he'd run for.",
+     "brain": "Wispa? That's not Wispa.",
+     "recalled": null,
+     "item": "f_f18",
+     "tid": "d2.t4"
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "Right now the hutch is out the back at Declan's, wedged between the bins and the shed. She has a wee run made out of old pallet wood and chicken wire that Declan swears will hold. Last week she got out anyway and took herself on a tour of the neighbour's cabbages.",
+     "brain": "That's a bit of a stretch.",
+     "recalled": null,
+     "item": "f_f19",
+     "tid": "d2.t5"
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "Nugget lay down on top of the pair of them on the sofa, all of him. That Great Dane has no idea he's not a lapdog.",
+     "brain": "That's a good one.",
+     "recalled": null,
+     "item": "f_f15",
+     "tid": "d2.t6"
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "Declan named him after the racehorse that won him a small fortune one Saturday, and the dog's been taking the credit ever since.",
+     "brain": "That's a clever name.",
+     "recalled": null,
+     "item": "f_f16",
+     "tid": "d2.t7"
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "Spent an hour in Declan's garage after tea with the Lambretta. It's been under a sheet in there for years and he's finally let me have it as a project. I've the engine casing off and there's decades of grime inside it.",
+     "brain": "That's a good one.",
+     "recalled": null,
+     "item": "f_f58",
+     "tid": "d2.t8"
+    },
+    {
+     "day": 2,
+     "kind": "small",
+     "you": "Odhran wants to know why a scooter needs a gearbox. I said ask the scooter.",
+     "brain": "",
+     "recalled": null,
+     "item": null,
+     "tid": "d2.t9"
+    },
+    {
+     "day": 2,
+     "kind": "small",
+     "you": "Lights out for them at ten, and I'm going to sit here with a cuppa and look at nothing.",
+     "brain": "",
+     "recalled": null,
+     "item": null,
+     "tid": "d2.t10"
+    }
+   ],
+   "seconds": 10.2
+  },
+  {
+   "day": 4,
+   "rows": [
+    {
+     "day": 4,
+     "kind": "small",
+     "you": "Dead as a doornail on the rank. Gerard's in the cab behind me and we've been flashing the lights at each other for an hour for entertainment.",
+     "brain": "Gerard's face was a mixture of confusion and amusement. He'd been trying to get out of the cab, but it was still so close.",
+     "recalled": null,
+     "item": null,
+     "tid": "d4.t0"
+    },
+    {
+     "day": 4,
+     "kind": "tell",
+     "you": "Gerard has a pastie supper every night at three in the morning, no exceptions. Tonight he sent me over to the chipper because he said his hands were too cold. I stood behind two lads arguing about a kebab and came back with a bag that was half empty, because it turns out I'm a weak man.",
+     "brain": "Gerard's face was a mix of confusion and amusement. He'd been trying to get out of the cab, but it was still so close.",
+     "recalled": null,
+     "item": "f_f09",
+     "tid": "d4.t1"
+    },
+    {
+     "day": 4,
+     "kind": "tell",
+     "you": "Driving a black cab at night, you see everything and nobody sees you. Mostly it's lads who've lost a shoe.",
+     "brain": "Gerard's face was a mix of confusion and amusement. He'd been trying to get out of the cab, but it was still so close.",
+     "recalled": null,
+     "item": "f_f01",
+     "tid": "d4.t2"
+    },
+    {
+     "day": 4,
+     "kind": "tell",
+     "you": "Sean on the radio again calling me big lad. He calls every driver big lad, I think he's lost the whole lot of our names.",
+     "brain": "Gerard's face was a mix of confusion and amusement. He'd been trying to get out of the cab, but it was still so close.",
+     "recalled": null,
+     "item": "f_f06",
+     "tid": "d4.t3"
+    },
+    {
+     "day": 4,
+     "kind": "tell",
+     "you": "Fintan's retiring at Christmas to grow giant marrows. He told us this in all seriousness over a bacon bap.",
+     "brain": "Gerard's face was a mix of confusion and amusement. He'd been trying to get out of the cab, but it was still so close.",
+     "recalled": null,
+     "item": "f_f08",
+     "tid": "d4.t4"
+    },
+    {
+     "day": 4,
+     "kind": "tell",
+     "you": "Got my date through for the ADI part three, the last bit of the lot. Mid month, and I'm already sweating.",
+     "brain": "Gerard's face was a mix of confusion and amusement. He'd been trying to get out of the cab, but it was still so close.",
+     "recalled": null,
+     "item": "f_f57",
+     "tid": "d4.t5"
+    },
+    {
+     "day": 4,
+     "kind": "tell",
+     "you": "Mags rang me from Liverpool, we talked for an hour about nothing. First time in about a year.",
+     "brain": "Gerard's face was a mix of confusion and amusement. He'd been trying to get out of the cab, but it was still so close.",
+     "recalled": null,
+     "item": "f_f46",
+     "tid": "d4.t6"
+    },
+    {
+     "day": 4,
+     "kind": "small",
+     "you": "Don't know why I'm telling you all this. It's the quiet.",
+     "brain": "Gerard's face was a mix of confusion and amusement. He'd been trying to get out of the cab, but it was still so close.",
+     "recalled": null,
+     "item": null,
+     "tid": "d4.t7"
+    },
+    {
+     "day": 4,
+     "kind": "small",
+     "you": "Right, a fare. Back later.",
+     "brain": "Nova's still in the cab.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": null,
+     "tid": "d4.t8"
+    }
+   ],
+   "seconds": 10.5
+  },
+  {
+   "day": 5,
+   "rows": [
+    {
+     "day": 5,
+     "kind": "tell",
+     "you": "Went to see a flat today, above a chemist in Holywood. Wee two bed with a landlord who has the personality of a radiator.",
+     "brain": "What a beautiful flat! It's a bit of a mess, but it's got a good view.",
+     "recalled": null,
+     "item": "f_f50",
+     "tid": "d5.t0"
+    },
+    {
+     "day": 5,
+     "kind": "tell",
+     "you": "The room off the Castlereagh Road is grand, don't get me wrong, but a man needs a wardrobe door that opens all the way.",
+     "brain": "I can't believe you're still in the flat.",
+     "recalled": null,
+     "item": "f_f48",
+     "tid": "d5.t1"
+    },
+    {
+     "day": 5,
+     "kind": "tell",
+     "you": "Another night sharing with Declan's exercise bike. He's been saying he'll use it come January for as long as I've known him. Meanwhile I'm the one who has to climb over it to reach my socks.",
+     "brain": "That's a shame, you're so busy.",
+     "recalled": null,
+     "item": "f_f49",
+     "tid": "d5.t2"
+    },
+    {
+     "day": 5,
+     "kind": "tell",
+     "you": "Odhran says the flask woman was at training again last night. He says it like it's the weather forecast.",
+     "brain": "That's the only thing I can think of.",
+     "recalled": null,
+     "item": "f_f25",
+     "tid": "d5.t3"
+    },
+    {
+     "day": 5,
+     "kind": "ask",
+     "you": "bucketing down at the rank, do you get weather or is it all the same to you?",
+     "brain": "I can't tell you how many times I've seen Nova in the same clothes.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "p_o02",
+     "tid": "d5.t4"
+    }
+   ],
+   "seconds": 3.8
+  },
+  {
+   "day": 6,
+   "rows": [
+    {
+     "day": 6,
+     "kind": "small",
+     "you": "Eating a sausage roll in the cab with the heater on full, living the dream.",
+     "brain": "I'm Dan, your friend.",
+     "recalled": null,
+     "item": null,
+     "tid": "d6.t0"
+    },
+    {
+     "day": 6,
+     "kind": "tell",
+     "you": "Mum's on to say the ceili band are doing a night in the church hall. She's in Enniskillen and still has more of a social life than me.",
+     "brain": "I'm Dan, your friend.",
+     "recalled": null,
+     "item": "f_f44",
+     "tid": "d6.t1"
+    },
+    {
+     "day": 6,
+     "kind": "tell",
+     "you": "She plays the bodhran, loudly, which is why they keep her at the back.",
+     "brain": "I'm Dan, your friend.",
+     "recalled": null,
+     "item": "f_f45",
+     "tid": "d6.t2"
+    },
+    {
+     "day": 6,
+     "kind": "tell",
+     "you": "Garage tea, three sugars, the only thing keeping me upright.",
+     "brain": "I'm Dan, your friend.",
+     "recalled": null,
+     "item": "f_f65",
+     "tid": "d6.t3"
+    }
+   ],
+   "seconds": 2.2
+  },
+  {
+   "day": 7,
+   "rows": [
+    {
+     "day": 7,
+     "kind": "small",
+     "you": "Pleased with myself tonight. I spoke to her.",
+     "brain": "That's great to hear. What's your name?",
+     "recalled": null,
+     "item": null,
+     "tid": "d7.t0"
+    },
+    {
+     "day": 7,
+     "kind": "tell",
+     "you": "The woman from the sideline is Niamh, after all that dithering.",
+     "brain": "Niamh. Nice to meet you.",
+     "recalled": null,
+     "item": "f_f26",
+     "tid": "d7.t1"
+    },
+    {
+     "day": 7,
+     "kind": "tell",
+     "you": "Her lad Cathal plays on Odhran's team, so I'll be seeing her every Saturday whether I like it or not.",
+     "brain": "Odhran's team? I'm not sure about that.",
+     "recalled": null,
+     "item": "f_f28",
+     "tid": "d7.t2"
+    },
+    {
+     "day": 7,
+     "kind": "tell",
+     "you": "She has a house rabbit called Jaffa, lives in the living room like a landlord.",
+     "brain": "Jaffa? That's a new name.",
+     "recalled": null,
+     "item": "f_f23",
+     "tid": "d7.t3"
+    },
+    {
+     "day": 7,
+     "kind": "tell",
+     "you": "Jaffa chews the skirting boards, apparently, and Niamh has repainted twice.",
+     "brain": "That's a bit of a mystery.",
+     "recalled": null,
+     "item": "f_f24",
+     "tid": "d7.t4"
+    },
+    {
+     "day": 7,
+     "kind": "ask",
+     "you": "seeing as you've been listening all week, where does my mum live?",
+     "brain": "she's in the living room.",
+     "recalled": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+     "item": "p_d05",
+     "tid": "d7.t5"
+    },
+    {
+     "day": 7,
+     "kind": "small",
+     "you": "Texted her a thumbs up like a teenager.",
+     "brain": "I'm sorry.",
+     "recalled": null,
+     "item": null,
+     "tid": "d7.t6"
+    },
+    {
+     "day": 7,
+     "kind": "small",
+     "you": "Fish supper and bed. Not telling a soul.",
+     "brain": "That's a bit of a mouthful.",
+     "recalled": null,
+     "item": null,
+     "tid": "d7.t7"
+    }
+   ],
+   "seconds": 3.9
+  }
+ ],
+ "nights": [
+  {
+   "night": 1,
+   "live_seconds": 7.1,
+   "episodes_before": 16,
+   "pending": 13,
+   "replay_share": {
+    "F": 0.96,
+    "U-old": 0.24,
+    "other": 4.8
+   },
+   "seconds": 3.6,
+   "slept": true,
+   "sleep_log": [
+    "sleep step 0: replay 5.054 keep 0.0000",
+    "sleep step 0: replay 5.054 keep 0.0000"
+   ],
+   "day": 1
+  },
+  {
+   "night": 2,
+   "live_seconds": 10.2,
+   "episodes_before": 27,
+   "pending": 11,
+   "replay_share": {
+    "F": 1.65,
+    "U-old": 0.32,
+    "other": 4.02
+   },
+   "seconds": 2.4,
+   "slept": true,
+   "sleep_log": [
+    "sleep step 0: replay 0.667 keep 0.0950",
+    "sleep step 0: replay 0.667 keep 0.0950"
+   ],
+   "day": 2
+  },
+  {
+   "night": 4,
+   "live_seconds": 10.5,
+   "episodes_before": 36,
+   "pending": 9,
+   "replay_share": {
+    "F": 1.86,
+    "U-old": 0.37,
+    "other": 3.77
+   },
+   "seconds": 3.6,
+   "slept": true,
+   "sleep_log": [
+    "sleep step 0: replay 3.749 keep 0.0602",
+    "sleep step 0: replay 3.749 keep 0.0602"
+   ],
+   "day": 4
+  },
+  {
+   "night": 5,
+   "live_seconds": 3.8,
+   "episodes_before": 40,
+   "pending": 4,
+   "replay_share": {
+    "F": 1.84,
+    "U": 0.16,
+    "U-old": 0.46,
+    "other": 3.53
+   },
+   "seconds": 3.0,
+   "slept": true,
+   "sleep_log": [
+    "sleep step 0: replay 0.954 keep 0.1884",
+    "sleep step 0: replay 0.954 keep 0.1884"
+   ],
+   "day": 5
+  },
+  {
+   "night": 6,
+   "live_seconds": 2.2,
+   "episodes_before": 44,
+   "pending": 4,
+   "replay_share": {
+    "F": 2.03,
+    "U": 0.12,
+    "U-old": 0.38,
+    "other": 3.46
+   },
+   "seconds": 3.7,
+   "slept": true,
+   "sleep_log": [
+    "sleep step 0: replay 4.347 keep 0.1276",
+    "sleep step 0: replay 4.347 keep 0.1276"
+   ],
+   "day": 6
+  },
+  {
+   "night": 7,
+   "live_seconds": 3.9,
+   "episodes_before": 50,
+   "pending": 6,
+   "replay_share": {
+    "F": 2.18,
+    "U": 0.09,
+    "U-old": 0.31,
+    "other": 3.41
+   },
+   "seconds": 3.0,
+   "slept": true,
+   "sleep_log": [
+    "sleep step 0: replay 3.043 keep 0.0900",
+    "sleep step 0: replay 3.043 keep 0.0900"
+   ],
+   "day": 7
+  }
+ ],
+ "addressing": {
+  "uu": {
+   "n": 8,
+   "natural_gold": 0,
+   "any_recall": 2,
+   "rate": 0.0
+  },
+  "control": {
+   "n": 2,
+   "natural_gold": 0,
+   "any_recall": 2,
+   "rate": 0.0
+  }
+ },
+ "timing": {
+  "model_load_s": 1.5,
+  "total_s": 91.1
+ }
+}

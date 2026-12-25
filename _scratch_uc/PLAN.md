@@ -81,3 +81,9 @@ Notation: U1 = UU(C1), U1c = UU(C1ctrl), U2 = UU(C2), U2l = UU(C2latest), U3 = U
    C3, C2, C2latest on copies of the trunk (default stack, seed 42, same kw as the baseline: `{"sleep_seed": 42}`).
 4. `uu_bundle.py --results <all result JSONs> --name uc-dev1 --refs _scratch_data/lives/uu/refs` -> blind judges (agents, tiered) ->
    `uc_table.py` (verdict against section 4). Judging is a later step, not part of the harness build.
+
+## 6. Harness status (dated amendment 2026-12-24, no arm reply of a real run read)
+`run_arms.py` and `uc_table.py` built; smoked on CPU 0.1B (c1 mode, 3 probes at cp 14; life mode to day 7 with sleep_steps=6, all three
+life arms, forced oracle in 10 of 12 probes, bundle built by uu_bundle.py, uc_table.py run on synthetic judge files). Smoke replies are 0.1B
+noise and are not results. Estimated GPU: 3 life jobs ~30 min each (nights ~2 min x 11-13 days, probes ~3 min), C1 1.5B ~15 min,
+C1 2.9B ~30 min: about 2.4 GPU-hours, serial.
