@@ -1,0 +1,5 @@
+# C6 six-seed in-context confirm (bars _scratch_tu/C6_BARS.md): one job per seed, train reader S then C1/C1ctrl base+reader on L-dev-03/04/05 at cp 7,14
+c6_s43 brain.c6_job --seed 43 --par 2 --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth
+c6_s44 brain.c6_job --seed 44 --par 2 --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth
+c6_s100 brain.c6_job --seed 100 --par 2 --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth
+c6_s101 brain.c6_job --seed 101 --par 2 --model ../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth
