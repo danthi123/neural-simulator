@@ -118,3 +118,6 @@ g5c6 | WILD: surprise-written episodic slots (512k ring, learned metric, tied-em
 
 ## 12-24 LATE: cae3 (reply-expectation second read) KILL at Step 0
 - cae3 (cae2 + r3 = 1 - ack-token mass, THETA3 DEV-calibrated): T1 0.935, T3 1.000 pass; T2 0.968 (612/632) and T4 0.744 fail; +1 true ask, +3 false asks; EXPLORE not run, OFF. Notes: brain/research/2026-12-24-question-detection.md (v3), 2026-12-24-cae3.md
+
+## 12-24 UU (uncued-use) instrument
+- Built `life_long --uu` (off), uu_bundle/uu_score/validate_uu, 11 probe files; L-dev-04 s42 pilot NEEDS FIX (intact UU 0.06, both-off 0.00, signal at floor, blinding broken, skeptic REFUTED; fixes pending). Notes: brain/research/2026-12-24-uncued-use-instrument.md
