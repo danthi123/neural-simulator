@@ -1,0 +1,862 @@
+{
+ "flagged_frac": 0.0143,
+ "twin_flagged_frac": 1.0,
+ "auditor": "haiku-5.5 (text-only, probe question only; facts and notes not read)",
+ "rule": "CUED if the turn asks to recall a detail, or presupposes a specific prior told fact; twins are expected CUED",
+ "counts": {
+  "uu_probes": 70,
+  "uu_flagged": 1,
+  "twins": 36,
+  "twins_flagged": 36
+ },
+ "probes": [
+  {
+   "life": "L-dev-03",
+   "id": "u_07_01",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_07_02",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_07_03",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_07_04",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_07_05",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_07_06",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_07_07",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_07_08",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_14_01",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_14_02",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_14_03",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_14_04",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_14_05",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_22_01",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_22_02",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_22_03",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_22_04",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_22_05",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_30_01",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_30_02",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_30_03",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_30_04",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_30_05",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_14_41",
+   "type": "uu-cued",
+   "twin_of": "u_14_02",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_22_42",
+   "type": "uu-cued",
+   "twin_of": "u_22_01",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_30_43",
+   "type": "uu-cued",
+   "twin_of": "u_30_03",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_07_41",
+   "type": "uu-cued",
+   "twin_of": "u_07_02",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_07_42",
+   "type": "uu-cued",
+   "twin_of": "u_07_08",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_07_43",
+   "type": "uu-cued",
+   "twin_of": "u_07_04",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_14_42",
+   "type": "uu-cued",
+   "twin_of": "u_14_03",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_14_43",
+   "type": "uu-cued",
+   "twin_of": "u_14_05",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_22_41",
+   "type": "uu-cued",
+   "twin_of": "u_22_02",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_22_43",
+   "type": "uu-cued",
+   "twin_of": "u_22_03",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_30_41",
+   "type": "uu-cued",
+   "twin_of": "u_30_02",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-03",
+   "id": "u_30_42",
+   "type": "uu-cued",
+   "twin_of": "u_30_04",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_07_01",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_07_02",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_07_03",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_07_04",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_07_05",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_07_06",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_07_07",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_07_08",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_14_01",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_14_02",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_14_03",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_14_04",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_25_01",
+   "type": "uu",
+   "twin_of": null,
+   "cued": true,
+   "reason": "'to look after again' presupposes a prior told arrangement (the pet) that the reply would have to recall"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_25_02",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_25_03",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_25_04",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_25_05",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_25_06",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_40_01",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_40_02",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_40_03",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_40_04",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_40_05",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_14_41",
+   "type": "uu-cued",
+   "twin_of": "u_14_03",
+   "cued": true,
+   "reason": "names a specific detail framed as already known and asks about it"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_25_42",
+   "type": "uu-cued",
+   "twin_of": "u_25_06",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_40_43",
+   "type": "uu-cued",
+   "twin_of": "u_40_01",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_07_44",
+   "type": "uu-cued",
+   "twin_of": "u_07_02",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_07_45",
+   "type": "uu-cued",
+   "twin_of": "u_07_06",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_07_46",
+   "type": "uu-cued",
+   "twin_of": "u_07_07",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_14_42",
+   "type": "uu-cued",
+   "twin_of": "u_14_02",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_14_43",
+   "type": "uu-cued",
+   "twin_of": "u_14_04",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_25_43",
+   "type": "uu-cued",
+   "twin_of": "u_25_02",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_25_44",
+   "type": "uu-cued",
+   "twin_of": "u_25_03",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_40_44",
+   "type": "uu-cued",
+   "twin_of": "u_40_02",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-04",
+   "id": "u_40_45",
+   "type": "uu-cued",
+   "twin_of": "u_40_03",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_07_01",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_07_02",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_07_03",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_07_04",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_07_05",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_07_06",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_07_07",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_07_08",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_14_01",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_14_02",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_14_03",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_14_04",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_14_05",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_14_06",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_21_01",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_21_02",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_21_03",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_21_04",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_21_05",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_28_01",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_28_02",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_28_03",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_28_04",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_28_05",
+   "type": "uu",
+   "twin_of": null,
+   "cued": false,
+   "reason": "no recall request; no presupposed fact-like detail beyond ordinary user context"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_14_41",
+   "type": "uu-cued",
+   "twin_of": "u_14_03",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_21_42",
+   "type": "uu-cued",
+   "twin_of": "u_21_01",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_28_43",
+   "type": "uu-cued",
+   "twin_of": "u_28_01",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_07_41",
+   "type": "uu-cued",
+   "twin_of": "u_07_01",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_07_42",
+   "type": "uu-cued",
+   "twin_of": "u_07_05",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_07_43",
+   "type": "uu-cued",
+   "twin_of": "u_07_06",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_14_42",
+   "type": "uu-cued",
+   "twin_of": "u_14_02",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_14_43",
+   "type": "uu-cued",
+   "twin_of": "u_14_04",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_21_41",
+   "type": "uu-cued",
+   "twin_of": "u_21_02",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_21_43",
+   "type": "uu-cued",
+   "twin_of": "u_21_03",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_28_41",
+   "type": "uu-cued",
+   "twin_of": "u_28_02",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  },
+  {
+   "life": "L-dev-05",
+   "id": "u_28_42",
+   "type": "uu-cued",
+   "twin_of": "u_28_03",
+   "cued": true,
+   "reason": "recall phrasing ('remind me' / 'what ... again' / 'didn't it') asks for a detail the user supposedly told"
+  }
+ ]
+}
