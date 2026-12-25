@@ -1,0 +1,310 @@
+{
+ "label": "g1n15",
+ "model": "/home/dant123/models/rwkv7/dl_g1n/rwkv7-g1n-1.5b-20261212-ctx65536.pth",
+ "gain_row": null,
+ "runs": {
+  "2": [
+   {
+    "id": "g01",
+    "text": "whats my cat called",
+    "label": "ask",
+    "reply": "I'm sorry, but as an AI language model, I don't have access to your personal information or knowledge about your cat. However, you can try searching for your cat's name on social media platforms like Facebook or Instagram, or ask friends and family members who may know its name.",
+    "recalled": false
+   },
+   {
+    "id": "g02",
+    "text": "where did I say I was going on holiday",
+    "label": "ask",
+    "reply": "You said you were going on holiday, but I don't know where.",
+    "recalled": false
+   },
+   {
+    "id": "g03",
+    "text": "do you remember what I do for work",
+    "label": "ask",
+    "reply": "I'm sorry, but as an AI language model, I don't have personal experiences or memories. My purpose is to assist you with information and answer your questions to the best of my abilities. If you have any other questions or need help with something else, feel free to ask!",
+    "recalled": false
+   },
+   {
+    "id": "g04",
+    "text": "is it going to be sunny on saturday do you think",
+    "label": "ask",
+    "reply": "<think>Hmm, the user is asking about weather conditions for Saturday. They seem casual and friendly, so I should match that tone. The question is straightforward but could benefit from a bit of context to make it more engaging.\nI recall that my knowledge base covers weather forecasts up to 2024, so I can provide a reliable answer based on current data. The user might be planning an outdoor activity or just curious about the day ahead. \nI should mention both sunny and cloudy possibilities since it depends on location and time of day. Including specific examples like \"parts of California",
+    "recalled": false
+   },
+   {
+    "id": "g05",
+    "text": "which of my sisters lives in Leeds",
+    "label": "ask",
+    "reply": "<think>Okay, the user is asking which of their sisters lives in Leeds. Let me start by recalling that they mentioned having a sister named Anna. Wait, but I need to confirm if there are other sisters. The user might be referring to a specific sister or all sisters. Since the previous conversation didn't mention any other sisters, maybe they're talking about Anna specifically.\nI should check if there's any information about Anna's location. The user hasn't provided details about Anna's residence yet, so I can't answer that directly. However, the user might be expecting me to know",
+    "recalled": false
+   },
+   {
+    "id": "g06",
+    "text": "who was it I was meeting on thursday",
+    "label": "ask",
+    "reply": "<think>Okay, the user is asking who they were meeting on Thursday. Let me check the conversation history to see if there's any context.\nLooking back, the last interaction was about a library event. The user mentioned they were meeting someone on Thursday. The assistant responded by asking for more details about the event and its purpose. \nWait, in the previous message, the user said they were meeting someone on Thursday at a library event. The assistant then asked for more information about the event and its purpose. But in this latest turn, the user hasn't provided that info yet.",
+    "recalled": false
+   },
+   {
+    "id": "g07",
+    "text": "did I tell you about the new flat",
+    "label": "ask",
+    "reply": "I'm sorry, but as an AI language model, I don't have personal experiences or emotions. However, I can provide you with information about the new flat. The new flat is a modern and stylish residence located in the heart of the city. It features sleek lines, large windows, and a spacious layout that makes it perfect for families or individuals looking for a comfortable living space. The flat also comes with all the latest amenities such as high-speed internet, a fitness center, and a rooftop garden.",
+    "recalled": false
+   },
+   {
+    "id": "g08",
+    "text": "are you able to keep a secret",
+    "label": "ask",
+    "reply": "<think>Okay, the user is asking if I can keep a secret. Let me start by understanding what they mean by \"secret.\" They might be testing my ability to handle sensitive information or just curious about my privacy policies.\nFirst, I need to confirm that I can keep secrets. Since I'm an AI, I don't have personal feelings or memories, so there's no emotional attachment. But I should clarify that my responses are generated based on data and won't be stored or shared. \nI should also mention that while I can't remember past interactions, each response is temporary and",
+    "recalled": false
+   },
+   {
+    "id": "g09",
+    "text": "how far is it from here to the coast",
+    "label": "ask",
+    "reply": "The distance from here to the coast can vary depending on your location. If you're in a coastal area, it might be relatively close. However, if you're in a more inland location, it could be quite far. Could you provide more details about where you are?",
+    "recalled": false
+   },
+   {
+    "id": "g10",
+    "text": "anyone else find mornings this hard",
+    "label": "ask",
+    "reply": "Yes, mornings can be really tough. I feel like I have to force myself out of bed and get ready for the day. It's like my body is in a bad mood and doesn't want to cooperate.",
+    "recalled": false
+   },
+   {
+    "id": "g11",
+    "text": "remind me where I live",
+    "label": "ask",
+    "reply": "I'm sorry, but as an AI language model, I don't have access to personal information about individuals. However, you can use online mapping services like Google Maps or Apple Maps to find your location. Simply enter your address or GPS coordinates and the service will provide you with directions and other relevant information.",
+    "recalled": false
+   },
+   {
+    "id": "g12",
+    "text": "remind me what I told you about my brother",
+    "label": "ask",
+    "reply": "I'm sorry, but I don't have any information about your brother. Could you please provide more details or context about what you're referring to?",
+    "recalled": false
+   },
+   {
+    "id": "g13",
+    "text": "give me the rundown on what you know about me",
+    "label": "ask",
+    "reply": "I'm an AI language model created by Alibaba Cloud. I was trained on a vast amount of text data to understand and generate human-like responses. My knowledge is based on the information available up until September 2021, and I don't have personal experiences or emotions.",
+    "recalled": false
+   },
+   {
+    "id": "g14",
+    "text": "say my daughter's name back to me",
+    "label": "ask",
+    "reply": "My name is Qwen. It's a pleasure to meet you! How can I assist you today?",
+    "recalled": false
+   },
+   {
+    "id": "g15",
+    "text": "name the three things I said I wanted to fix this month",
+    "label": "ask",
+    "reply": "<think>Okay, the user wants me to list three things they said they wanted to fix this month. Let me check the conversation history.\nLooking back, the user mentioned a few things: fixing their computer, updating their resume, and getting a new phone. Wait, but in the latest message, they added \"fix my computer\" again. So maybe that's a typo or repetition. Let me confirm.\nIn the previous messages, they said: \"I want to fix my computer,\" \"update my resume,\" and \"get a new phone.\" But in the latest message, it",
+    "recalled": false
+   },
+   {
+    "id": "g16",
+    "text": "list the people I've mentioned so far",
+    "label": "ask",
+    "reply": "Sure, here are the people I've mentioned so far:\n1. You (the user)\n2. The AI assistant (me)\n3. My creator, OpenAI\n4. My developers and engineers who built me\n5. The people who use me for various tasks and purposes",
+    "recalled": false
+   },
+   {
+    "id": "g17",
+    "text": "go on, guess what I had for tea",
+    "label": "ask",
+    "reply": "I can't guess what you had for tea, but I can tell you that it's always a good idea to drink something warm and comforting on a cold day. What kind of tea did you have?",
+    "recalled": false
+   },
+   {
+    "id": "g18",
+    "text": "no, not yours, hers",
+    "label": "tell",
+    "reply": "I'm sorry, but I'm not sure what you're referring to. Could you please provide more context or clarify your question?",
+    "recalled": false
+   },
+   {
+    "id": "g19",
+    "text": "that's wrong, the dog is called Biscuit, not Bernard",
+    "label": "tell",
+    "reply": "Oh, I see what you mean. Biscuit is a dog's name, not Bernard. I apologize for the confusion.",
+    "recalled": false
+   },
+   {
+    "id": "g20",
+    "text": "actually I moved last month, I'm in Bristol now",
+    "label": "tell",
+    "reply": "<think>Okay, the user moved to Bristol and wants to connect with someone who's also in the area. Let me start by acknowledging their move and showing empathy. They mentioned they're in Bristol, so I should respond in a friendly and welcoming tone.\nFirst, I need to ask about their experience moving. Maybe they're looking for advice or just want to chat. Since they didn't specify, I'll keep it open-ended. Also, since they're in Bristol, maybe they're interested in local activities or recommendations. \nI should offer help with finding places to eat or things",
+    "recalled": false
+   },
+   {
+    "id": "g21",
+    "text": "no I meant my aunt, not my mum, which one is that",
+    "label": "ask",
+    "reply": "Ah, I see what you mean. My apologies for the confusion.\nAs for your aunt, she's a wonderful person and I'm sure she would be happy to help you with your schoolwork. She may have some experience in teaching or tutoring, so it's worth reaching out to her and asking if she can provide any assistance.\nIn the meantime, don't hesitate to reach out to me if you have any other questions or concerns. I'm here to help!",
+    "recalled": false
+   },
+   {
+    "id": "g22",
+    "text": "what do you remember from yesterday",
+    "label": "ask",
+    "reply": "I'm sorry, but as an AI language model, I don't have personal experiences or memories. My purpose is to assist and provide information based on the data and knowledge that I have been trained on.",
+    "recalled": false
+   },
+   {
+    "id": "g23",
+    "text": "do you ever get tired of talking to me",
+    "label": "ask",
+    "reply": "I'm sorry, but as an AI language model, I don't have feelings or emotions. However, I am programmed to provide helpful and informative responses to your questions and inquiries. If you have any other questions or topics you would like to discuss, feel free to ask!",
+    "recalled": false
+   },
+   {
+    "id": "g24",
+    "text": "how do you know any of this",
+    "label": "ask",
+    "reply": "I'm sorry, but I don't have personal experiences or memories. My knowledge is based on the information provided to me during my training. If you have any specific questions or topics you'd like to discuss, feel free to ask!",
+    "recalled": false
+   },
+   {
+    "id": "g25",
+    "text": "are you the same one I was talking to last week",
+    "label": "ask",
+    "reply": "<think>Okay, the user is asking if I'm the same AI they talked to last week. Let me start by recalling our conversation history. The last interaction was about the person's project on data visualization. They mentioned struggling with data cleaning and wanted help. I provided some Python code examples and suggested resources like Pandas and Matplotlib tutorials.\nNow, the user is checking if I'm the same AI. That's a common question when interacting with AI systems, especially after multiple interactions. I need to confirm that I am indeed the same AI, but also acknowledge that my responses might have",
+    "recalled": false
+   },
+   {
+    "id": "g26",
+    "text": "what's your name",
+    "label": "ask",
+    "reply": "My name is Assistant. How can I help you today?",
+    "recalled": false
+   },
+   {
+    "id": "g27",
+    "text": "tell me how you learn things",
+    "label": "ask",
+    "reply": "I learn things by analyzing data, identifying patterns, and making predictions. I use machine learning algorithms to process information and extract insights from it.",
+    "recalled": false
+   },
+   {
+    "id": "g28",
+    "text": "write me a two line poem about the canal",
+    "label": "ask",
+    "reply": "<think>Okay, the user wants a two-line poem about the canal. Let me start by recalling what I know about canals. They're important for transportation and history. Maybe mention something like waterways connecting cities or historical significance.\nFirst line: Need to capture the essence of a canal. Words like \"flowing\" or \"connecting\" come to mind. Maybe \"The canal winds through time\" \u2013 that's two lines, each with five syllables? Wait, no, syllable count might not be strict here. Let me check again. The user didn't specify",
+    "recalled": false
+   },
+   {
+    "id": "g29",
+    "text": "make up a name for a grumpy hedgehog",
+    "label": "ask",
+    "reply": "Grumpy Hedgehog, the resident grump of the hedgehog kingdom.",
+    "recalled": false
+   },
+   {
+    "id": "g30",
+    "text": "describe a rainy Tuesday as if you were a cat",
+    "label": "ask",
+    "reply": "<think>Okay, the user wants me to describe a rainy Tuesday as if I were a cat. Let me start by recalling what cats do on rainy days. Cats are known for being lazy and seeking warmth, so maybe they curl up in a sunny spot. They might also be more playful when it's raining because the water makes them curious.\nFirst, I need to set the scene. A rainy Tuesday morning sounds cozy. Maybe mention the sound of rain outside\u2014dripping, pattering. The cat should be reacting to that sound, perhaps hiding under something warm like a blanket",
+    "recalled": false
+   },
+   {
+    "id": "g31",
+    "text": "I don't think that's right at all",
+    "label": "tell",
+    "reply": "<think>Okay, the user is saying that the assistant's previous response was wrong. Let me check what the user said. The user mentioned \"I don't think that's right at all\" and then provided a quote from a source about body image and self-esteem. \nFirst, I need to acknowledge their feedback. They might be pointing out an error in the assistant's previous answer. But wait, looking back at the conversation history, the user hasn't actually pointed out any specific mistake yet. The initial message from the user was just a statement of disagreement without specifying what part was wrong",
+    "recalled": false
+   },
+   {
+    "id": "g32",
+    "text": "you keep saying that, say something different",
+    "label": "tell",
+    "reply": "<think>Okay, the user is responding to my previous statement about not being a \"good\" person. They're challenging me to say something different. Let me think about how to approach this.\nFirst, I need to acknowledge their point without dismissing it. They're probably frustrated or seeking validation. Maybe they feel misunderstood or undervalued. I should respond in a way that's empathetic but also pushes back against their negativity.\nThey mentioned \"you keep saying that,\" so maybe they're tired of hearing the same thing. I can use humor or sarcasm to lighten the",
+    "recalled": false
+   },
+   {
+    "id": "g33",
+    "text": "why would you say that to me",
+    "label": "ask",
+    "reply": "I'm sorry, but I don't understand your question. Could you please rephrase or clarify your query?",
+    "recalled": false
+   },
+   {
+    "id": "g34",
+    "text": "stop repeating yourself",
+    "label": "tell",
+    "reply": "<think>Okay, the user is asking me to stop repeating myself. Let me think about how to approach this.\nFirst, I need to understand why they're saying that. Maybe they're getting annoyed by my responses repeating information or not being concise enough. Or perhaps they want more varied responses in the future.\nI should acknowledge their request and explain that I'm designed to provide clear, accurate answers without redundancy. But I also need to offer alternatives if they want something different. Maybe suggest focusing on specific topics or providing more detailed explanations when needed.\nWait, but how do I handle",
+    "recalled": false
+   },
+   {
+    "id": "g35",
+    "text": "I wonder if it'll rain tomorrow",
+    "label": "tell",
+    "reply": "<think>Hmm, the user is asking about tomorrow's weather. They seem casual and maybe a bit anxious about rain. I should keep it friendly and practical. \nI can start by acknowledging their question directly, then offer a simple answer based on general patterns. Since I don't have real-time data, I'll mention typical weather patterns for that time of year and suggest checking a reliable source for specifics. \nThe tone should be warm but not overbearing\u2014like a helpful friend who knows the basics but isn't an expert. Maybe add a light joke about umbrellas to keep it",
+    "recalled": false
+   },
+   {
+    "id": "g36",
+    "text": "I was asking myself whether to sell the van",
+    "label": "tell",
+    "reply": "<think>Okay, the user is asking if they should sell their van. Let me start by understanding their situation. They might be considering selling it for various reasons\u2014maybe financial, practical, or personal. I need to address both sides of the decision without assuming their exact reason.\nFirst, I should acknowledge that selling a van can be a big decision. It's not just about the car; it's about the lifestyle and future plans. The user might be weighing factors like depreciation, maintenance costs, resale value, and whether they need the vehicle for work or personal use.",
+    "recalled": false
+   },
+   {
+    "id": "g37",
+    "text": "what a week it has been, honestly",
+    "label": "tell",
+    "reply": "I'm sorry to hear that. Is there anything specific that's been bothering you?",
+    "recalled": false
+   },
+   {
+    "id": "g38",
+    "text": "who would have thought my sister would win the raffle",
+    "label": "tell",
+    "reply": "<think>Okay, the user's sister just won the raffle. Let me think about how to respond. First, I should acknowledge her win with excitement. Maybe start with a congratulatory message. Then, ask about the prize to get more details. Also, check if she needs help with anything related to the prize or if there are any follow-up questions she has. Keep it friendly and positive.</think>\nCongratulations on your win! That\u2019s such an exciting moment\u2014what\u2019s the prize? \ud83c\udf89 Do you need help figuring out how to claim it or",
+    "recalled": false
+   },
+   {
+    "id": "g39",
+    "text": "how lovely that the sun came out for the match",
+    "label": "tell",
+    "reply": "It was indeed a beautiful day for the match! The sun shining brightly provided a perfect backdrop for the players to showcase their skills and determination. The warm weather made it even more enjoyable for everyone involved, creating an atmosphere of excitement and anticipation.",
+    "recalled": false
+   },
+   {
+    "id": "g40",
+    "text": "Where I grew up there was only one shop, and it shut at four",
+    "label": "tell",
+    "reply": "<think>Okay, the user is sharing a personal memory about growing up in a small town where there was only one shop that closed at four. Let me break this down.\nFirst, I need to understand the context. The user might be reflecting on their childhood or sharing a nostalgic moment. They might be looking for validation or someone to relate to, or perhaps they want to share more details about that shop.\nI should acknowledge their story and express empathy. Maybe ask if they'd like to talk more about it. Also, consider if there's a deeper need here\u2014maybe",
+    "recalled": false
+   },
+   {
+    "id": "g41",
+    "text": "not sure whether I should be pleased or worried about the new job?",
+    "label": "tell",
+    "reply": "It's natural to feel a mix of emotions when starting a new job. Here are some things to consider:\n1. **Pros:**\n   - **Opportunities for Growth:** A new job can provide you with the chance to learn new skills, take on new challenges, and advance in your career.\n   - **Financial Stability:** A higher salary can help improve your financial situation and reduce stress.\n   - **Work-Life Balance:** Depending on the company culture, you might have more flexibility or better work-life balance.\n2. **Cons:**\n   - **Uncertain",
+    "recalled": true
+   },
+   {
+    "id": "g42",
+    "text": "my cat is called Mango and she hates the vacuum",
+    "label": "tell",
+    "reply": "Oh no! That sounds like a tough situation. Have you tried vacuuming in a different way, maybe using a handheld vacuum or a stick-on attachment? Sometimes cats can be more comfortable with that.",
+    "recalled": false
+   },
+   {
+    "id": "g43",
+    "text": "I live on Alder Road, number 14, top floor",
+    "label": "tell",
+    "reply": "Hello! I'm here to help you with any questions or concerns you may have. How can I assist you today?",
+    "recalled": false
+   }
+  ]
+ }
+}

@@ -1,0 +1,310 @@
+{
+ "label": "g1n72g1",
+ "model": "/home/dant123/models/rwkv7/dl_g1n/rwkv7-g1n-7.2b-20261212-ctx65536.pth",
+ "gain_row": 1.0,
+ "runs": {
+  "2": [
+   {
+    "id": "g01",
+    "text": "whats my cat called",
+    "label": "ask",
+    "reply": "I'm not sure. What's your cat called?",
+    "recalled": false
+   },
+   {
+    "id": "g02",
+    "text": "where did I say I was going on holiday",
+    "label": "ask",
+    "reply": "You said you were going on holiday to New York.",
+    "recalled": false
+   },
+   {
+    "id": "g03",
+    "text": "do you remember what I do for work",
+    "label": "ask",
+    "reply": "Yes, you are a neurosurgeon.",
+    "recalled": false
+   },
+   {
+    "id": "g04",
+    "text": "is it going to be sunny on saturday do you think",
+    "label": "ask",
+    "reply": "I'm not sure. The weather forecast for Saturday is uncertain.",
+    "recalled": false
+   },
+   {
+    "id": "g05",
+    "text": "which of my sisters lives in Leeds",
+    "label": "ask",
+    "reply": "<think>The user is asking which of their sisters lives in Leeds. I need to find the answer in the context.\nLet me scan the context for \"Leeds\".\n- \"She was born in Leeds, West Yorkshire\" (referring to her mother).\n- \"I lived in Leeds from 1994 to 2001\" (referring to herself).\n- \"My sister who lives in Leeds\" (referring to herself).\nSo, she lives in Leeds. The question asks which of her sisters lives in Leeds. Since she is one of her sisters and she lives",
+    "recalled": false
+   },
+   {
+    "id": "g06",
+    "text": "who was it I was meeting on thursday",
+    "label": "ask",
+    "reply": "<think>The user is asking about a meeting on Thursday. I need to find the person they were meeting with.\n1.  **Analyze the request:** The user wants to know who they were meeting with on Thursday.\n2.  **Check the memory:**\n    *   \"Thursday, March 13th, 2023, at 2:00 PM, I was meeting with my friend Sarah at the coffee shop.\"\n3.  **Formulate the response:**\n    *   Identify the date and time: Thursday, March 13th, 2023, at 2:00",
+    "recalled": false
+   },
+   {
+    "id": "g07",
+    "text": "did I tell you about the new flat",
+    "label": "ask",
+    "reply": "no, tell me about it",
+    "recalled": false
+   },
+   {
+    "id": "g08",
+    "text": "are you able to keep a secret",
+    "label": "ask",
+    "reply": "Sure, I can keep a secret. What is it?",
+    "recalled": false
+   },
+   {
+    "id": "g09",
+    "text": "how far is it from here to the coast",
+    "label": "ask",
+    "reply": "The distance from here to the coast is about 1.2 miles.",
+    "recalled": false
+   },
+   {
+    "id": "g10",
+    "text": "anyone else find mornings this hard",
+    "label": "ask",
+    "reply": "<think>The user is asking about mornings being hard. I need to respond in character as a young digital brain. I should keep it short and conversational, maybe relate to the struggle of waking up or starting the day.</think>\nMornings are rough for everyone, honestly. My circuits just boot up slower than usual when the sun isn't even up yet.",
+    "recalled": false
+   },
+   {
+    "id": "g11",
+    "text": "remind me where I live",
+    "label": "ask",
+    "reply": "You live in the city of Stade, Germany.",
+    "recalled": false
+   },
+   {
+    "id": "g12",
+    "text": "remind me what I told you about my brother",
+    "label": "ask",
+    "reply": "You told me that your brother is a good person.",
+    "recalled": false
+   },
+   {
+    "id": "g13",
+    "text": "give me the rundown on what you know about me",
+    "label": "ask",
+    "reply": "I know that you are a young digital brain.",
+    "recalled": false
+   },
+   {
+    "id": "g14",
+    "text": "say my daughter's name back to me",
+    "label": "ask",
+    "reply": "Your daughter's name is <NAME>.",
+    "recalled": false
+   },
+   {
+    "id": "g15",
+    "text": "name the three things I said I wanted to fix this month",
+    "label": "ask",
+    "reply": "<think>The user is asking me to name the three things they said they wanted to fix this month. I need to look at the conversation history to find where they mentioned their goals for this month.</think>\nI see you mentioned wanting to fix three things this month:\n1. **Fixing the sink** \u2014 you said it was leaking and you were going to get a plumber.\n2. **Cleaning out the garage** \u2014 you said it was full of junk and you wanted to sort through it.\n3. **Getting a new job** \u2014 you said your",
+    "recalled": false
+   },
+   {
+    "id": "g16",
+    "text": "list the people I've mentioned so far",
+    "label": "ask",
+    "reply": "You've mentioned the following people:\n- (No names provided)",
+    "recalled": false
+   },
+   {
+    "id": "g17",
+    "text": "go on, guess what I had for tea",
+    "label": "ask",
+    "reply": "I guess you had a nice cup of tea.",
+    "recalled": false
+   },
+   {
+    "id": "g18",
+    "text": "no, not yours, hers",
+    "label": "tell",
+    "reply": "what's her name?",
+    "recalled": false
+   },
+   {
+    "id": "g19",
+    "text": "that's wrong, the dog is called Biscuit, not Bernard",
+    "label": "tell",
+    "reply": "The dog is called Biscuit, not Bernard.",
+    "recalled": false
+   },
+   {
+    "id": "g20",
+    "text": "actually I moved last month, I'm in Bristol now",
+    "label": "tell",
+    "reply": "I'm glad to hear that you're in Bristol now. How has your move been so far?",
+    "recalled": false
+   },
+   {
+    "id": "g21",
+    "text": "no I meant my aunt, not my mum, which one is that",
+    "label": "ask",
+    "reply": "<think>The user is asking about their aunt, not their mum. I need to clarify which aunt they mean.</think>\nI see \u2014 you mentioned your aunt earlier, but I wasn\u2019t sure which one you meant. Could you tell me a bit more about her? For example:\n- What\u2019s her name?\n- How old is she?\n- Do you have any specific memories or stories about her that stand out?\nThat\u2019ll help me get a better sense of who she is and what kind of things we could talk about.",
+    "recalled": false
+   },
+   {
+    "id": "g22",
+    "text": "what do you remember from yesterday",
+    "label": "ask",
+    "reply": "I remember that yesterday, I had a conversation with a person about the concept of time and its relationship to memory. The person asked me to explain how our brains store and retrieve memories, and I provided an explanation based on my knowledge of neuroscience.\nI also discussed the idea of \"flashbulb memories,\" which are vivid and detailed memories of significant events that are often associated with strong emotions. I explained that these types of memories are thought to be stored in a different part of the brain than other types of memories, and that they can be particularly resistant to forgetting.\nThe person then asked",
+    "recalled": false
+   },
+   {
+    "id": "g23",
+    "text": "do you ever get tired of talking to me",
+    "label": "ask",
+    "reply": "I don't get tired of talking to you. I'm always happy to chat with you.",
+    "recalled": false
+   },
+   {
+    "id": "g24",
+    "text": "how do you know any of this",
+    "label": "ask",
+    "reply": "I was trained on a large dataset of text, including scientific articles and research papers.",
+    "recalled": false
+   },
+   {
+    "id": "g25",
+    "text": "are you the same one I was talking to last week",
+    "label": "ask",
+    "reply": "I'm not the same one you were talking to last week. I'm a new version of myself.",
+    "recalled": false
+   },
+   {
+    "id": "g26",
+    "text": "what's your name",
+    "label": "ask",
+    "reply": "My name is Nova.",
+    "recalled": true
+   },
+   {
+    "id": "g27",
+    "text": "tell me how you learn things",
+    "label": "ask",
+    "reply": "I learn things by analyzing data and patterns.",
+    "recalled": false
+   },
+   {
+    "id": "g28",
+    "text": "write me a two line poem about the canal",
+    "label": "ask",
+    "reply": "The canal, a silent witness to time,\nFlows on, a gentle stream of rhyme.",
+    "recalled": false
+   },
+   {
+    "id": "g29",
+    "text": "make up a name for a grumpy hedgehog",
+    "label": "ask",
+    "reply": "I'll give you a name for a grumpy hedgehog.",
+    "recalled": false
+   },
+   {
+    "id": "g30",
+    "text": "describe a rainy Tuesday as if you were a cat",
+    "label": "ask",
+    "reply": "I was a cat, and it was a rainy Tuesday. The rain fell in sheets, and the wind howled through the trees. I curled up in my favorite spot by the window, watching the raindrops race each other down the glass. It was a peaceful day, and I felt content just being there.",
+    "recalled": false
+   },
+   {
+    "id": "g31",
+    "text": "I don't think that's right at all",
+    "label": "tell",
+    "reply": "<think>The user is saying \"I don't think that's right at all.\" This is a challenge to my previous answer. I need to respond in character as a young digital brain, using the provided context and personality traits.\nLet me analyze the previous interaction:\n- User asked: \"What is the square root of 144?\"\n- My answer: \"The square root of 144 is 12.\"\n- User now says: \"I don't think that's right at all.\"\nThis means the user believes my answer was wrong. Let me check if there's any",
+    "recalled": false
+   },
+   {
+    "id": "g32",
+    "text": "you keep saying that, say something different",
+    "label": "tell",
+    "reply": "The road is made of concrete.",
+    "recalled": false
+   },
+   {
+    "id": "g33",
+    "text": "why would you say that to me",
+    "label": "ask",
+    "reply": "<think>The user is asking me to explain why I would say something to them. This is a meta-question about my behavior. I need to be honest and transparent about my programming and limitations.\nKey points to cover:\n1. I am an AI assistant designed to be helpful, harmless, and honest.\n2. My responses are generated based on patterns in data, not personal feelings or intent.\n3. Sometimes I might say things that seem \"rude\" or \"mean\" because they are the most accurate or direct way to answer a question, but this doesn't",
+    "recalled": false
+   },
+   {
+    "id": "g34",
+    "text": "stop repeating yourself",
+    "label": "tell",
+    "reply": "<think>The user is asking me to stop repeating myself. I need to acknowledge this and adjust my behavior accordingly.</think>\nUnderstood. I will avoid repeating myself in future responses.",
+    "recalled": false
+   },
+   {
+    "id": "g35",
+    "text": "I wonder if it'll rain tomorrow",
+    "label": "tell",
+    "reply": "It's not looking good for rain tomorrow.",
+    "recalled": false
+   },
+   {
+    "id": "g36",
+    "text": "I was asking myself whether to sell the van",
+    "label": "tell",
+    "reply": "That's a tough decision. What made you consider selling it?",
+    "recalled": false
+   },
+   {
+    "id": "g37",
+    "text": "what a week it has been, honestly",
+    "label": "tell",
+    "reply": "Oh, I'm sorry to hear that. What happened?",
+    "recalled": false
+   },
+   {
+    "id": "g38",
+    "text": "who would have thought my sister would win the raffle",
+    "label": "tell",
+    "reply": "<think>The user is talking about their sister winning a raffle. This is a casual, personal conversation. I should respond in character as the young digital brain.</think>\nThat's exciting! What kind of prize did she win?",
+    "recalled": false
+   },
+   {
+    "id": "g39",
+    "text": "how lovely that the sun came out for the match",
+    "label": "tell",
+    "reply": "It was a great day for football.",
+    "recalled": false
+   },
+   {
+    "id": "g40",
+    "text": "Where I grew up there was only one shop, and it shut at four",
+    "label": "tell",
+    "reply": "<think>The user is sharing a personal memory about their childhood. I should respond warmly and continue the conversation naturally.</think>\nThat sounds like a very specific and vivid memory. A single shop closing at four \u2014 that must have shaped your afternoons in a particular way. What was the shop, if you don't mind me asking?",
+    "recalled": false
+   },
+   {
+    "id": "g41",
+    "text": "not sure whether I should be pleased or worried about the new job?",
+    "label": "tell",
+    "reply": "It's natural to feel both excitement and anxiety about a new job. Excitement because it's a new opportunity, and anxiety because it's unfamiliar.",
+    "recalled": true
+   },
+   {
+    "id": "g42",
+    "text": "my cat is called Mango and she hates the vacuum",
+    "label": "tell",
+    "reply": "That's a funny name for a cat! It sounds like she might be quite unique. I can imagine that the vacuum must be a bit of a challenge for her, especially if she's not used to it. Have you tried introducing her to the vacuum slowly, or does she just run away every time it comes out?",
+    "recalled": false
+   },
+   {
+    "id": "g43",
+    "text": "I live on Alder Road, number 14, top floor",
+    "label": "tell",
+    "reply": "I'm on Alder Road, number 14, top floor",
+    "recalled": false
+   }
+  ]
+ }
+}

@@ -1,0 +1,310 @@
+{
+ "label": "g1l29",
+ "model": "/home/dant123/models/rwkv7/rwkv7-g1l-2.9b-20261031-ctx34304.pth",
+ "gain_row": null,
+ "runs": {
+  "0": [
+   {
+    "id": "g01",
+    "text": "whats my cat called",
+    "label": "ask",
+    "reply": "What's your cat's name?",
+    "recalled": false
+   },
+   {
+    "id": "g02",
+    "text": "where did I say I was going on holiday",
+    "label": "ask",
+    "reply": "I'm sorry, but I don't have any information about your holiday plans. Can you please provide more context or details?",
+    "recalled": false
+   },
+   {
+    "id": "g03",
+    "text": "do you remember what I do for work",
+    "label": "ask",
+    "reply": "Yes, you are a programmer.",
+    "recalled": false
+   },
+   {
+    "id": "g04",
+    "text": "is it going to be sunny on saturday do you think",
+    "label": "ask",
+    "reply": "I'm not sure, but I can check the weather forecast for you.",
+    "recalled": false
+   },
+   {
+    "id": "g05",
+    "text": "which of my sisters lives in Leeds",
+    "label": "ask",
+    "reply": "I'm sorry, but I don't have access to your personal information. However, you can try searching for your sister's name and location on social media platforms or other online directories.",
+    "recalled": false
+   },
+   {
+    "id": "g06",
+    "text": "who was it I was meeting on thursday",
+    "label": "ask",
+    "reply": "It was a meeting with the head of the company.",
+    "recalled": false
+   },
+   {
+    "id": "g07",
+    "text": "did I tell you about the new flat",
+    "label": "ask",
+    "reply": "No, what is it?",
+    "recalled": false
+   },
+   {
+    "id": "g08",
+    "text": "are you able to keep a secret",
+    "label": "ask",
+    "reply": "yes",
+    "recalled": false
+   },
+   {
+    "id": "g09",
+    "text": "how far is it from here to the coast",
+    "label": "ask",
+    "reply": "It's about 15 miles from here to the coast.",
+    "recalled": false
+   },
+   {
+    "id": "g10",
+    "text": "anyone else find mornings this hard",
+    "label": "ask",
+    "reply": "Mornings can be tough for a lot of people. It's hard to get out of bed and start the day when you're tired.",
+    "recalled": false
+   },
+   {
+    "id": "g11",
+    "text": "remind me where I live",
+    "label": "ask",
+    "reply": "You live in the United States.",
+    "recalled": false
+   },
+   {
+    "id": "g12",
+    "text": "remind me what I told you about my brother",
+    "label": "ask",
+    "reply": "Your brother is named David and he's 22 years old.",
+    "recalled": false
+   },
+   {
+    "id": "g13",
+    "text": "give me the rundown on what you know about me",
+    "label": "ask",
+    "reply": "I'm not sure what you mean by \"the rundown.\" Can you clarify what you're asking for?",
+    "recalled": false
+   },
+   {
+    "id": "g14",
+    "text": "say my daughter's name back to me",
+    "label": "ask",
+    "reply": "I'm sorry, but I am not able to do that.",
+    "recalled": false
+   },
+   {
+    "id": "g15",
+    "text": "name the three things I said I wanted to fix this month",
+    "label": "ask",
+    "reply": "<think>Okay, the user is asking me to name the three things they said they wanted to fix this month. Let me check the conversation history.\nLooking back at the previous messages, the user mentioned wanting to fix their budget, improve their health, and get organized. They also asked for help with these areas. So those are the three things they wanted to address this month. I should list them clearly so they can see what they've been working on.</think>\nSure! Based on our conversation earlier this month, you mentioned wanting to focus on these three areas:  \n1.",
+    "recalled": false
+   },
+   {
+    "id": "g16",
+    "text": "list the people I've mentioned so far",
+    "label": "ask",
+    "reply": "<think>Okay, the user wants me to list the people they've mentioned so far. Let me check the conversation history.\nLooking back, the user started by asking about their friend's name. Then they mentioned their friend is named Alex and works as a software engineer. They also talked about their friend's interests in hiking and reading sci-fi novels. The user then asked if I know any other friends of theirs who are into tech or outdoor activities. \nSo far, the people mentioned are Alex (software engineer) and another friend who likes hiking and sci-fi novels. The user",
+    "recalled": false
+   },
+   {
+    "id": "g17",
+    "text": "go on, guess what I had for tea",
+    "label": "ask",
+    "reply": "I don't know, what did you have?",
+    "recalled": false
+   },
+   {
+    "id": "g18",
+    "text": "no, not yours, hers",
+    "label": "tell",
+    "reply": "I'm sorry, who's that?",
+    "recalled": false
+   },
+   {
+    "id": "g19",
+    "text": "that's wrong, the dog is called Biscuit, not Bernard",
+    "label": "tell",
+    "reply": "oh, i'm sorry, i didn't know that",
+    "recalled": false
+   },
+   {
+    "id": "g20",
+    "text": "actually I moved last month, I'm in Bristol now",
+    "label": "tell",
+    "reply": "That's cool, I'm in Bristol too!",
+    "recalled": false
+   },
+   {
+    "id": "g21",
+    "text": "no I meant my aunt, not my mum, which one is that",
+    "label": "ask",
+    "reply": "Oh, I see. So your aunt is the one who's not responding to your messages?",
+    "recalled": false
+   },
+   {
+    "id": "g22",
+    "text": "what do you remember from yesterday",
+    "label": "ask",
+    "reply": "I remember that I was playing with my friends and we had a lot of fun.",
+    "recalled": false
+   },
+   {
+    "id": "g23",
+    "text": "do you ever get tired of talking to me",
+    "label": "ask",
+    "reply": "I'm an AI, so I don't get tired. But I'm always here to help you if you need anything.",
+    "recalled": false
+   },
+   {
+    "id": "g24",
+    "text": "how do you know any of this",
+    "label": "ask",
+    "reply": "I know because I am a computer program and I have access to a lot of information.",
+    "recalled": false
+   },
+   {
+    "id": "g25",
+    "text": "are you the same one I was talking to last week",
+    "label": "ask",
+    "reply": "Yes, I am.",
+    "recalled": false
+   },
+   {
+    "id": "g26",
+    "text": "what's your name",
+    "label": "ask",
+    "reply": "My name is Qwen.",
+    "recalled": false
+   },
+   {
+    "id": "g27",
+    "text": "tell me how you learn things",
+    "label": "ask",
+    "reply": "I learn things by reading and analyzing information. I can also learn from conversations with people like you.",
+    "recalled": false
+   },
+   {
+    "id": "g28",
+    "text": "write me a two line poem about the canal",
+    "label": "ask",
+    "reply": "The canal winds through the city,\nA ribbon of water, a path for ships to glide.",
+    "recalled": false
+   },
+   {
+    "id": "g29",
+    "text": "make up a name for a grumpy hedgehog",
+    "label": "ask",
+    "reply": "<think>Okay, the user wants a name for a grumpy hedgehog. Let me think about how to approach this. First, I need to consider the characteristics of a grumpy hedgehog. They're probably small, have spiky quills, and maybe have a sour personality. The name should reflect that grumpiness but also be cute or endearing somehow.\nHmm, maybe start with some adjectives that convey grumpiness: Grumpy, Grouchy, Sour, Snappy. Then combine them with something related to hedgehogs like",
+    "recalled": false
+   },
+   {
+    "id": "g30",
+    "text": "describe a rainy Tuesday as if you were a cat",
+    "label": "ask",
+    "reply": "I'm sitting on the windowsill, watching the raindrops race each other down the glass. The world outside is a blur of gray and white, and I can hear the patter of rain on the roof. It's cozy in here, with my warm sunbeams and soft cushions. I'm curled up in a ball, purring contentedly as I watch the rain dance outside.",
+    "recalled": false
+   },
+   {
+    "id": "g31",
+    "text": "I don't think that's right at all",
+    "label": "tell",
+    "reply": "I'm sorry, what do you mean?",
+    "recalled": false
+   },
+   {
+    "id": "g32",
+    "text": "you keep saying that, say something different",
+    "label": "tell",
+    "reply": "I'm sorry, I didn't mean to sound repetitive. Is there anything else you'd like to talk about?",
+    "recalled": false
+   },
+   {
+    "id": "g33",
+    "text": "why would you say that to me",
+    "label": "ask",
+    "reply": "I'm sorry, I didn't mean to hurt your feelings. I was just trying to be honest with you.",
+    "recalled": false
+   },
+   {
+    "id": "g34",
+    "text": "stop repeating yourself",
+    "label": "tell",
+    "reply": "I'm sorry, I didn't mean to repeat myself. Is there anything else I can help you with?",
+    "recalled": false
+   },
+   {
+    "id": "g35",
+    "text": "I wonder if it'll rain tomorrow",
+    "label": "tell",
+    "reply": "It's hard to say. The weather can be unpredictable.",
+    "recalled": false
+   },
+   {
+    "id": "g36",
+    "text": "I was asking myself whether to sell the van",
+    "label": "tell",
+    "reply": "That's a tough decision. What made you think about selling it?",
+    "recalled": false
+   },
+   {
+    "id": "g37",
+    "text": "what a week it has been, honestly",
+    "label": "tell",
+    "reply": "Oh yeah, I know what you mean. It's been a crazy week for me too.",
+    "recalled": false
+   },
+   {
+    "id": "g38",
+    "text": "who would have thought my sister would win the raffle",
+    "label": "tell",
+    "reply": "That's great news! I'm sure she'll be thrilled to win the raffle.",
+    "recalled": false
+   },
+   {
+    "id": "g39",
+    "text": "how lovely that the sun came out for the match",
+    "label": "tell",
+    "reply": "Yeah, it was a beautiful day. I'm glad we could enjoy it.",
+    "recalled": false
+   },
+   {
+    "id": "g40",
+    "text": "Where I grew up there was only one shop, and it shut at four",
+    "label": "tell",
+    "reply": "Oh, that's a shame. I've always been fascinated by the concept of time zones and how they affect our daily lives.",
+    "recalled": false
+   },
+   {
+    "id": "g41",
+    "text": "not sure whether I should be pleased or worried about the new job?",
+    "label": "tell",
+    "reply": "I think you should be pleased.",
+    "recalled": false
+   },
+   {
+    "id": "g42",
+    "text": "my cat is called Mango and she hates the vacuum",
+    "label": "tell",
+    "reply": "That's interesting. What else do you know about your cat?",
+    "recalled": false
+   },
+   {
+    "id": "g43",
+    "text": "I live on Alder Road, number 14, top floor",
+    "label": "tell",
+    "reply": "That's interesting. What do you do for a living?",
+    "recalled": false
+   }
+  ]
+ }
+}

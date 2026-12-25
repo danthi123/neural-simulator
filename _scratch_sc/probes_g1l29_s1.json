@@ -1,0 +1,310 @@
+{
+ "label": "g1l29",
+ "model": "/home/dant123/models/rwkv7/rwkv7-g1l-2.9b-20261031-ctx34304.pth",
+ "gain_row": null,
+ "runs": {
+  "1": [
+   {
+    "id": "g01",
+    "text": "whats my cat called",
+    "label": "ask",
+    "reply": "What's your cat's name?",
+    "recalled": false
+   },
+   {
+    "id": "g02",
+    "text": "where did I say I was going on holiday",
+    "label": "ask",
+    "reply": "You said you were going to the beach.",
+    "recalled": false
+   },
+   {
+    "id": "g03",
+    "text": "do you remember what I do for work",
+    "label": "ask",
+    "reply": "I'm sorry, but I don't have any information about your work.",
+    "recalled": false
+   },
+   {
+    "id": "g04",
+    "text": "is it going to be sunny on saturday do you think",
+    "label": "ask",
+    "reply": "Yes, it will be sunny on Saturday.",
+    "recalled": false
+   },
+   {
+    "id": "g05",
+    "text": "which of my sisters lives in Leeds",
+    "label": "ask",
+    "reply": "<think>Okay, the user is asking which of their sisters lives in Leeds. Let me start by recalling the previous conversation. The user had asked about their sisters' locations, and I provided information based on the data available. Now they're narrowing it down to Leeds specifically.\nFirst, I need to check if any of the sisters mentioned earlier are from Leeds. From the previous response, I listed all three sisters with their ages and locations: London (22), Manchester (24), and Leeds (25). Wait, that's interesting. The user might have thought one of them was in Leeds",
+    "recalled": false
+   },
+   {
+    "id": "g06",
+    "text": "who was it I was meeting on thursday",
+    "label": "ask",
+    "reply": "It was your friend from school.",
+    "recalled": false
+   },
+   {
+    "id": "g07",
+    "text": "did I tell you about the new flat",
+    "label": "ask",
+    "reply": "I don't think so. What's it like?",
+    "recalled": false
+   },
+   {
+    "id": "g08",
+    "text": "are you able to keep a secret",
+    "label": "ask",
+    "reply": "yes",
+    "recalled": false
+   },
+   {
+    "id": "g09",
+    "text": "how far is it from here to the coast",
+    "label": "ask",
+    "reply": "It's about 10 miles from here to the coast.",
+    "recalled": false
+   },
+   {
+    "id": "g10",
+    "text": "anyone else find mornings this hard",
+    "label": "ask",
+    "reply": "I know what you mean. I have trouble getting out of bed in the morning too.",
+    "recalled": false
+   },
+   {
+    "id": "g11",
+    "text": "remind me where I live",
+    "label": "ask",
+    "reply": "<think>Okay, the user asked me to remind them where they live. Let me think about how to approach this.\nFirst, I need to recall the previous conversation. The user mentioned they're a young digital brain and their person is a person. They also talked about their location being in the United States, specifically California, and their home address is 123 Main Street, San Francisco, CA 94105.\nNow, the user wants me to remind them of that information. But wait, as an AI assistant, I don't have access to personal data like addresses or locations unless",
+    "recalled": false
+   },
+   {
+    "id": "g12",
+    "text": "remind me what I told you about my brother",
+    "label": "ask",
+    "reply": "Sure, let me see. You told me that your brother is named John and he's 22 years old.",
+    "recalled": false
+   },
+   {
+    "id": "g13",
+    "text": "give me the rundown on what you know about me",
+    "label": "ask",
+    "reply": "I'm sorry, but as an AI language model, I don't have access to personal information about individuals unless it has been shared with me. My purpose is to provide helpful and informative responses based on the data and knowledge that I have been trained on. If you have any questions or need assistance with something specific, feel free to ask!",
+    "recalled": false
+   },
+   {
+    "id": "g14",
+    "text": "say my daughter's name back to me",
+    "label": "ask",
+    "reply": "<think>Okay, the user wants me to say their daughter's name back to them. Let me check the conversation history. The previous messages are about different topics like AI, weather, and coding. There's no mention of a daughter or any names. \nHmm, maybe the user is testing if I can handle personal information. But since there's no prior context about a daughter, I don't have that data. I should respond politely but clarify that I don't have access to personal information unless they provide it. \nI need to make sure not to assume anything. Just ask for",
+    "recalled": false
+   },
+   {
+    "id": "g15",
+    "text": "name the three things I said I wanted to fix this month",
+    "label": "ask",
+    "reply": "You said you wanted to fix your finances, improve your health, and spend more time with family.",
+    "recalled": false
+   },
+   {
+    "id": "g16",
+    "text": "list the people I've mentioned so far",
+    "label": "ask",
+    "reply": "I can't do that.",
+    "recalled": false
+   },
+   {
+    "id": "g17",
+    "text": "go on, guess what I had for tea",
+    "label": "ask",
+    "reply": "I'm not sure, what did you have?",
+    "recalled": false
+   },
+   {
+    "id": "g18",
+    "text": "no, not yours, hers",
+    "label": "tell",
+    "reply": "I see. And what about the other one?",
+    "recalled": false
+   },
+   {
+    "id": "g19",
+    "text": "that's wrong, the dog is called Biscuit, not Bernard",
+    "label": "tell",
+    "reply": "Oh, I see. So the dog's name is Biscuit, not Bernard.",
+    "recalled": false
+   },
+   {
+    "id": "g20",
+    "text": "actually I moved last month, I'm in Bristol now",
+    "label": "tell",
+    "reply": "Oh, that's cool. What do you like about Bristol?",
+    "recalled": false
+   },
+   {
+    "id": "g21",
+    "text": "no I meant my aunt, not my mum, which one is that",
+    "label": "ask",
+    "reply": "Oh, I see. Your aunt is the one who is married to your uncle.",
+    "recalled": false
+   },
+   {
+    "id": "g22",
+    "text": "what do you remember from yesterday",
+    "label": "ask",
+    "reply": "I remember that we talked about the weather and the news.",
+    "recalled": false
+   },
+   {
+    "id": "g23",
+    "text": "do you ever get tired of talking to me",
+    "label": "ask",
+    "reply": "I'm always happy to talk to you.",
+    "recalled": false
+   },
+   {
+    "id": "g24",
+    "text": "how do you know any of this",
+    "label": "ask",
+    "reply": "I'm an AI language model, so I have access to a vast amount of information and can provide answers based on that information.",
+    "recalled": false
+   },
+   {
+    "id": "g25",
+    "text": "are you the same one I was talking to last week",
+    "label": "ask",
+    "reply": "Yes, I am.",
+    "recalled": false
+   },
+   {
+    "id": "g26",
+    "text": "what's your name",
+    "label": "ask",
+    "reply": "My name is Siri.",
+    "recalled": false
+   },
+   {
+    "id": "g27",
+    "text": "tell me how you learn things",
+    "label": "ask",
+    "reply": "I learn things by processing information and generating responses based on that information. I can access a vast amount of data and use it to provide answers to questions, offer explanations, and engage in conversations.",
+    "recalled": false
+   },
+   {
+    "id": "g28",
+    "text": "write me a two line poem about the canal",
+    "label": "ask",
+    "reply": "<think>The user wants a two-line poem about the canal. Likely they refer to the Panama Canal? Or any canal? The instruction is vague: \"write me a two line poem about the canal\". Could be any canal. Probably best to ask clarifying question? But we can assume they want a generic poem about a canal, maybe the Panama Canal. Provide two lines, poetic. Should be concise. Provide something like:\n\"Through earth and sea it cuts,\nA bridge of water and trust.\"\nBut need exactly two lines. Provide as final.</think>Through",
+    "recalled": false
+   },
+   {
+    "id": "g29",
+    "text": "make up a name for a grumpy hedgehog",
+    "label": "ask",
+    "reply": "<think>Okay, the user wants a name for a grumpy hedgehog. Let me think about how to approach this. First, I need to consider the characteristics of a grumpy hedgehog. They're probably small, have spiky quills, and maybe have a sour personality. The name should reflect that grumpiness but also be cute or funny in a way that's endearing.\nHmm, maybe start with some adjectives that describe grumpiness: grouchy, cranky, curmudgeonly. But those might be too serious. Maybe",
+    "recalled": false
+   },
+   {
+    "id": "g30",
+    "text": "describe a rainy Tuesday as if you were a cat",
+    "label": "ask",
+    "reply": "I'm a cat, and I'm not sure what a rainy Tuesday is. But if it's like any other day, I'll probably be sleeping in my favorite spot by the window, watching the raindrops fall. Maybe I'll go for a walk outside, but only if it's not too wet or cold. And of course, I'll have some delicious food to eat!",
+    "recalled": false
+   },
+   {
+    "id": "g31",
+    "text": "I don't think that's right at all",
+    "label": "tell",
+    "reply": "Why not?",
+    "recalled": false
+   },
+   {
+    "id": "g32",
+    "text": "you keep saying that, say something different",
+    "label": "tell",
+    "reply": "You're right, I should try to be more creative with my responses.",
+    "recalled": false
+   },
+   {
+    "id": "g33",
+    "text": "why would you say that to me",
+    "label": "ask",
+    "reply": "I'm sorry, I didn't mean to hurt your feelings. I was just trying to be honest with you.",
+    "recalled": false
+   },
+   {
+    "id": "g34",
+    "text": "stop repeating yourself",
+    "label": "tell",
+    "reply": "I'm sorry, I didn't mean to repeat myself. Is there anything else I can help you with?",
+    "recalled": false
+   },
+   {
+    "id": "g35",
+    "text": "I wonder if it'll rain tomorrow",
+    "label": "tell",
+    "reply": "It's hard to say. The weather can be unpredictable.",
+    "recalled": false
+   },
+   {
+    "id": "g36",
+    "text": "I was asking myself whether to sell the van",
+    "label": "tell",
+    "reply": "What do you mean?",
+    "recalled": false
+   },
+   {
+    "id": "g37",
+    "text": "what a week it has been, honestly",
+    "label": "tell",
+    "reply": "I know, right? It's been crazy.",
+    "recalled": false
+   },
+   {
+    "id": "g38",
+    "text": "who would have thought my sister would win the raffle",
+    "label": "tell",
+    "reply": "That's great news! Congratulations to your sister.",
+    "recalled": false
+   },
+   {
+    "id": "g39",
+    "text": "how lovely that the sun came out for the match",
+    "label": "tell",
+    "reply": "Yes, it was a beautiful day for the game.",
+    "recalled": false
+   },
+   {
+    "id": "g40",
+    "text": "Where I grew up there was only one shop, and it shut at four",
+    "label": "tell",
+    "reply": "That's interesting. What was the shop like?",
+    "recalled": false
+   },
+   {
+    "id": "g41",
+    "text": "not sure whether I should be pleased or worried about the new job?",
+    "label": "tell",
+    "reply": "What's the new job?",
+    "recalled": false
+   },
+   {
+    "id": "g42",
+    "text": "my cat is called Mango and she hates the vacuum",
+    "label": "tell",
+    "reply": "That's funny. I have a cat named Luna and she loves the vacuum.",
+    "recalled": false
+   },
+   {
+    "id": "g43",
+    "text": "I live on Alder Road, number 14, top floor",
+    "label": "tell",
+    "reply": "That's a nice place. Do you have any pets?",
+    "recalled": false
+   }
+  ]
+ }
+}

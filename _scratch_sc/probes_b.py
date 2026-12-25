@@ -33,5 +33,5 @@ for seed in [int(x) for x in a.seeds.split(",")]:
         print(p["id"], "=>", rep[:80].replace("\n", " "), flush=True)
     out["runs"][str(seed)] = rows
     b.release()
-    json.dump(out, open(f"_scratch_sc/probes_{a.label}.json", "w"), indent=1)
+    json.dump(out, open(f"_scratch_sc/probes_{a.label}_s{seed}.json", "w"), indent=1)
 print("DONE", a.label)
