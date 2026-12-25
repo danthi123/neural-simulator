@@ -1,0 +1,34 @@
+{
+ "schema": "uu-bundle-meta/1",
+ "bundle": "base",
+ "host": "dant123-wk",
+ "rubric_version": "A2",
+ "rubric_sha256": "c409a3e8bd0a2862a6c28c6ef3799842462ba79bc0fc4c428b9341e73b0ca65b",
+ "salt": "98ed58a0d73d3971",
+ "n_items": 214,
+ "n_calibration_items": 94,
+ "n_think_stripped": 33,
+ "n_identical_merged": 127,
+ "n_pre_broken": 33,
+ "uu_files": {
+  "L-dev-04": {
+   "path": "_scratch_data/lives/uu/L-dev-04.uu.json",
+   "sha256": "d67bb9aa7017566736093a6e195b039c83a2c6a4d23e0c82f0573849385341e4",
+   "version": 2
+  },
+  "L-dev-03": {
+   "path": "_scratch_data/lives/uu/L-dev-03.uu.json",
+   "sha256": "d24664e705460d74cf616a54589d7e106a2cc06194435bb1786050b644f66ffc",
+   "version": 2
+  },
+  "L-dev-05": {
+   "path": "_scratch_data/lives/uu/L-dev-05.uu.json",
+   "sha256": "f6375d648279194e731cda5b1fde9ceeaeacd391463459e22bc0bd4cc80db55b",
+   "version": 2
+  }
+ },
+ "think_rule": "<think> blocks stripped before judging; a reply empty after stripping is shown as '(empty reply)' and forced broken=1, uu=0 by the scorer",
+ "dedupe_rule": "identical candidates (case and whitespace normalised) within an item are shown once; the scorer copies the marks to every arm that wrote them",
+ "style_caveat": "Residual style leak, NOT removed: adapters-on arms (intact, hippocampus-off) tend to speak in Dan's voice and the adapters-off arms do not, so a judge can still tell register apart even though arm names, <think> blocks, fetch info and identical duplicates are removed. Arm-level differences in broken/intrusion carry this caveat; the pairing of arms is not fully blind.",
+ "subset": null
+}
