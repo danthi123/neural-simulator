@@ -124,8 +124,26 @@ def run_in_context(b, qs, plan: dict, seed: int, log=print) -> list:
     return rows
 
 
-def c1_arms(cortex, L, U, cps, seed, brain_kw, work, suffix, limit, log=print) -> dict:
-    """-> {cp: {arm: result dict}} for C1 and C1ctrl on a fresh both-off home."""
+def load_reader(b, reader: str) -> str:
+    """TU D2 (default OFF = reader None, nothing here runs): put the reader adapters (a dir holding cortex_adapters.pt in the Brain's blob
+    format, written by _scratch_tu/train_reader.py) into the brain's slow synapses. -> sha256 of the file."""
+    import torch
+    path = os.path.join(reader, "cortex_adapters.pt") if os.path.isdir(reader) else reader
+    blob = torch.load(path, weights_only=False)
+    if blob["rank"] != b.adapter_rank:
+        raise ValueError(f"reader rank {blob['rank']} != Brain adapter_rank {b.adapter_rank}: pass --brain-kw with adapter_rank {blob['rank']}")
+    p = b._plastic()
+    dev = p.z["emb.weight"].device
+    p.load_state_dict({k: v.to(dev) for k, v in blob["adapters"].items()})
+    b.cortex.refresh()
+    if not b.cortex.active:
+        raise RuntimeError("reader loaded but the cortex is not running through the adapters (all-zero B?)")
+    return hashlib.sha256(open(path, "rb").read()).hexdigest()
+
+
+def c1_arms(cortex, L, U, cps, seed, brain_kw, work, suffix, limit, log=print, reader=None) -> dict:
+    """-> {cp: {arm: result dict}} for C1 and C1ctrl on a fresh both-off home. reader (default None = identical to before): a reader
+    adapter dir (TU D2); then the slept-adapters lesion is NOT applied (the reader IS the adapters) and the hippocampus stays off."""
     tl = Tellings(L)
     home = os.path.join(work, "c1home")
     shutil.rmtree(home, ignore_errors=True)
@@ -135,8 +153,10 @@ def c1_arms(cortex, L, U, cps, seed, brain_kw, work, suffix, limit, log=print) -
     clock.set(sim.now)
     b = Brain(home, cortex=cortex, lock=True, **life.arm_kw("both-off", brain_kw))
     try:
-        b.set_lesions(hippocampus_off=True, consolidated_off=True)
+        b.set_lesions(hippocampus_off=True, consolidated_off=reader is None)
         b.hippocampus.FREEZE_USE = True
+        if reader is not None:
+            out["reader_sha256"] = load_reader(b, reader)
         for cp in cps:
             qs = asked_questions(L, U, cp, seed, smoke=False)
             if limit:
@@ -335,6 +355,7 @@ def main(argv=None, cortex=None):
     ap.add_argument("--cps", default="7,14", help="c1 mode: checkpoints asked")
     ap.add_argument("--brain-kw", default=None)
     ap.add_argument("--arm-suffix", default="", help="c1 mode: appended to the arm names (e.g. '@2.9b')")
+    ap.add_argument("--reader", default=None, help="c1 mode: a reader adapter dir (TU D2, train_reader.py); default none = the run is unchanged")
     ap.add_argument("--limit", type=int, default=0, help="smokes: ask only the first N probes of each checkpoint")
     ap.add_argument("--homes", default=None)
     ap.add_argument("--out", required=True, help="prefix: writes <out>.json")
@@ -355,7 +376,10 @@ def main(argv=None, cortex=None):
     if a.mode == "c1":
         cps = [int(x) for x in a.cps.split(",")]
         res = base_result(L, U, a, cortex, kw, cps, notes)
-        got = c1_arms(cortex, L, U, cps, a.seed, kw, os.path.join(homes, "w"), a.arm_suffix, a.limit)
+        got = c1_arms(cortex, L, U, cps, a.seed, kw, os.path.join(homes, "w"), a.arm_suffix, a.limit, reader=a.reader)
+        if a.reader is not None:
+            res["reader"] = {"path": a.reader, "adapters_sha256": got.pop("reader_sha256"),
+                             "train_log": json.load(open(os.path.join(a.reader, "train_log.json"))).get("best")}
         for cp, arms in got.items():
             res["cp"][str(cp)] = {"day": cp, "uu": arms}
         res["arms_run"] = [x + a.arm_suffix for x in ("C1", "C1ctrl")]
