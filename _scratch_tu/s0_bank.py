@@ -164,6 +164,7 @@ def main(argv=None):
     ap.add_argument("--limit", type=int, default=0, help="probes per (life, cp) cell (0 = all); also shrinks the mu/budget/held-out samples")
     ap.add_argument("--rho", type=float, default=1.0)
     ap.add_argument("--write", default="w1", choices=["w1", "w2"], help="w1 = summed centred deltas; w2 = delta-rule replay with overwrite (decay 1)")
+    ap.add_argument("--reader-path", default=None, help="D3-B: merge this reader into the frozen cortex before anything is read (default off = unchanged)")
     a = ap.parse_args(argv)
     t00 = time.time()
     gs_gate = [float(x) for x in a.g.split(",")]
@@ -173,6 +174,12 @@ def main(argv=None):
     n_mu, n_bud, n_hold = (20, 8, 6) if smoke else (500, 200, 200)
 
     cortex = Cortex(model_path=a.model, device=a.device, cuda_precision=a.precision) if a.device == "cuda" else Cortex(model_path=a.model, device="cpu")
+    rtag = ""
+    if a.reader_path:
+        import brain.reader_merge as RM
+        rec = RM.merge(cortex, a.reader_path)
+        rtag = "_rd" + rec["sha256"][:8]
+        print("reader merged", {k: rec[k] for k in ("sha256", "rank", "layers", "lost_max", "dtype")}, flush=True)
     pl = PlasticCortex(cortex, rank=1, dtype=torch.float16 if (a.device == "cuda" and a.precision == "fp16") else torch.float32)
     pl.eval()
     dev = pl.z["emb.weight"].device
@@ -183,7 +190,7 @@ def main(argv=None):
 
     # ---- mu and budget (cached)
     os.makedirs(CACHE, exist_ok=True)
-    ck = os.path.join(CACHE, f"mubud_{model_name(a.model)}_{a.precision}_{n_mu}_{n_bud}.pt")
+    ck = os.path.join(CACHE, f"mubud_{model_name(a.model)}{rtag}_{a.precision}_{n_mu}_{n_bud}.pt")
     mu_lines, hold_lines = switchboard_lines(n_mu, n_hold)
     if os.path.exists(ck):
         c = torch.load(ck, map_location=dev)
@@ -197,7 +204,7 @@ def main(argv=None):
     budget = {k: v.to(dev) for k, v in budget.items()}
     w2 = a.write == "w2"
     if w2:   # mu_W2: the mean replay of one generic line (cached); the W1 budget is reused unchanged
-        ck2 = os.path.join(CACHE, f"muw2_{model_name(a.model)}_{a.precision}_{n_mu}.pt")
+        ck2 = os.path.join(CACHE, f"muw2_{model_name(a.model)}{rtag}_{a.precision}_{n_mu}.pt")
         if os.path.exists(ck2):
             mu2 = torch.load(ck2, map_location=dev)
         else:
@@ -336,7 +343,7 @@ def main(argv=None):
     except Exception:
         commit = None
     res = {"write": a.write, "host": socket.gethostname(), "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
-           "git_commit": commit, "model": model_name(a.model), "precision": a.precision, "device": str(dev), "seed": a.seed, "g": gs, "g_gated": gs_gate, "cps": cps, "smoke": smoke,
+           "git_commit": commit, "model": model_name(a.model), "precision": a.precision, "reader": (rec if a.reader_path else None), "device": str(dev), "seed": a.seed, "g": gs, "g_gated": gs_gate, "cps": cps, "smoke": smoke,
            "n_uu": len(uu), "n_ctrl": len(ctrl), "M_ctx": m_ctx, "M_ctx_ci": boot_ci(m_ctx_each) if m_ctx_each else None,
            "M_ctx_by_life": {lid: mean(x for x, r in zip(m_ctx_each, uu) if r["life"] == lid) for lid in LIVES},
            "per_g": {str(g): v for g, v in per_g.items()}, "detail": {str(g): v for g, v in detail.items()},
