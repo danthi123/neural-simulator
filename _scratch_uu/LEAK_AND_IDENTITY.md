@@ -30,3 +30,9 @@ Outputs _scratch_uu/identity/{off,on}.json (git-ignored).
 - Limits: at 0.1B inquiry is OFF (no bar row) so the inquiry branch was not exercised; LL-R is 0/0 at day 7 (no R probes
   due), so the headline equality is weak, the row-level equality (arm rows incl. recalled/brain text) is the real check.
   Only 2 standard rows per arm (+3 in-life rows) exist by day 7, so the row check is also thin. A 1.5B GPU run (inquiry on, --max-days 14) was not queued; recommended before the UU test runs.
+
+## 1.5B GPU identity (12-24 22:58, main session)
+L-dev-04 s42 --max-days 14, same HEAD, --uu auto vs without (`_scratch_uu/identity/gpu_on|gpu_off.json`, dant123-wk 3090).
+diff_identity.py: headline, nights, inlife_rows, schedule, checkpoints, both checkpoints' questions and all four arms' rows
+IDENTICAL. The only differences: 99 lived-row `recall_choice_ms` wall-clock timings, and the ON-only notes listing UU turns
+that stored a dropped episode. Verdict: --uu is behaviour-identical when off (timing fields excluded) at 1.5B with the inquiry gate on.
