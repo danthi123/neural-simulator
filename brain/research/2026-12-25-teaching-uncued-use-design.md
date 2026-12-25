@@ -183,3 +183,58 @@ Also: guards are partly in-distribution (lure training; one control probe is ver
 **Next (PLAN branch READER LEAD).** Day 3 = reader plus a memory path in lived lives, scored by UU (S3: dev lives to day 14, arms with/without reader, store-deletion lesion), with the
 bank retried once on the reader cortex (verdict on W1/W2 was method-only). First fold in the skeptic's cheap items: a matched plain (no fake_think) g1n baseline, a same-run
 adapters-off arm, V2 cue audit with V3 twins, then seeds 43-102 and identity on the weekly home. CG1-scale (r32 with time-mix, more sheets) for g1l if the lived read stays in the LEAD band.
+
+## 10. Day 3 (12-25/26): reader firmed up and lived
+
+Owner (12-24): "the ideal AGI wouldn't be recalling specific facts on demand ... We need to avoid building something that's glorified RAG." Day 3 asked whether the day-2 reader
+is real (D3-A, C1 in-context, bars `_scratch_tu/D3_BARS.md` A, committed before any seed-102 training or twin read), whether it can live in the brain (D3-B, section B bars),
+and whether the bank carrier works on the reader cortex (S0 retry). Host for all runs: dant123-wk (3090). Write-up: `_scratch_tu/D3_RESULTS.md`.
+
+**Firm-up table (D3-A, 3 blind judges, 3 dev lives, cp 7 and 14, UU = mean uu/2 over 48 probes).**
+
+| arm | eval s42 UU | eval s102 UU | gain [95% CI] s42 / s102 |
+|---|---|---|---|
+| g1l base | 0.068 | 0.125 | - |
+| g1l reader r42 (D2) | 0.255 | 0.359 | +0.188 [+0.068, +0.310] / +0.234 [+0.107, +0.360] |
+| g1l reader r102 (new) | 0.458 | 0.406 | +0.391 [+0.256, +0.516] / +0.281 [+0.150, +0.417] |
+| g1n base / reader, no fake_think | 0.135 / 0.281 | - | +0.146 [-0.016, +0.328] |
+| g1n base / reader, fake_think | 0.073 / 0.385 | - | +0.312 [+0.156, +0.424] |
+
+C1ctrl uncued UU 0.000 in every arm but one probe (g1n reader), invention 0.000, control intrusion at most 0.083, Switchboard NLL delta (new reader) -0.023. Bars: A1 pass
+(reproduces D2 exactly), A2 not firm (both reader trainings gain on both seeds with CI above 0, but |G102-G42| = 0.203 at s42 vs limit 0.10), A3 not firm (g1n gain on the
+matched no-fake_think base has CI lower bound -0.016; the D2 +0.266 was inflated by the base arm failing), A4 pass, A6 pass, A5 weakened (V3 calibration fails, judges score
+recited twins ~1.5; twin UU is echo-inflated, C1ctrl twins 0.40-0.51; net of echo the twin gain is ~0 while uncued gain is +0.19 to +0.39, so A5 rests on C1ctrl).
+**D3-A verdict: NARROWED.** Instrument prints HEADLINE UNDEFINED; kappa on uu 0.816.
+
+**Integration design.** `Brain(reader_path=None)` (default OFF, byte-identical off; commit 6f27ce784, `brain/reader_merge.py`). The reader (rank 8) is merged once into the frozen
+cortex `ffn.key/value` weights before `base` is read; nightly adapters keep the sleep slots and start at zero on top of the merged base; the KL guard and raw reads use the
+merged cortex; meta.json records the reader hash; wrong/missing-reader homes are refused. Tests: 6 new, 51 neighbours pass, also with `BRAIN_HOIST_TMIX=0`. **B0 gate: pass**
+(KL 1.09e-05 nats vs adapter path, top-1 1.0, fp16 rounding loss 0.4%; reader itself moves output KL 0.146), so fp16 cortex is fine.
+
+**Lived table (D3-B, 14-day dev lives, reader R vs default D).** NOT YET READ. As of 13:57 on 12-25, 7 of 16 lived/weekly queue runs are done (seed-42 lives 03/04/05 for R and D,
+plus R-03 seed 102 in flight); seed-102 lives and the four weekly runs are queued, about 5 hours out. Partial, not a bar read: LL-R day-14 intact, seed 42, R vs D: L-dev-03 5/8
+vs 3/8, L-dev-04 5/8 vs 6/8, L-dev-05 1/8 vs 2/8 (no life more than 1 below D). BL1-BL3, BL5, BL6 (judge bundle `_scratch_tu/judge_d3b/`, built by
+`bash _scratch_tu/d3b_bundle.sh` once all runs finish) and BL4 (needs both seeds) are unread. Lived verdict: **UNDEFINED**.
+
+**Weekly identity and recall.** Not produced (the four `weekly_{R,D}_s{42,102}.md` are queued). BW1 (Nova name row, total identity) and BW2 (recall) are unread; identity stays
+uninstrumented until then. Open instrument gap: the R json `reader` field is None, so engagement rests on the log line "[reader] merged 4c04fb55eb15 rank 8" and brain_kw; and
+both-off keeps the reader by design, so M = intact minus both-off cannot separate memory-path gain from reader gain (needs a reader-off lesion arm).
+
+**Bank on the reader (S0 retry, g1l-1.5B + merged reader, s42, same S0 bars).** KILL W1 again. Valid instrument (M_ctx 42.7 nats [36.1, 48.6]); no gated gain keeps held-out
+NLL within +0.10 (best dNLL +3.70, g 0.5: M_bank +5.12 [-5.12, +14.88], Q 0.120, ID 0.354). The reader does not make the bank quieter or more person-specific. Verdict on W1 as a
+carrier, one seed.
+
+**Skeptic (quoted).** "the day-3 headline is REFUTED as worded. Only a narrowed claim stands: 'the in-context reader raises uncued use of told facts on g1l-1.5B'." On the
+instrument: "V3 calibration fails: use-vs-recall 0.06 against a 0.80 bar, so the headline prints UNDEFINED. Every number is a bar comparison, not a validated read." On the living
+brain: "UNDEFINED, which is a fail for this claim." Also: blinding partial (style leak between adapter and base replies), 3 dev lives = 3 clusters, six-seed unsupported.
+
+**KEEP/KILL for TUB.**
+- KILL the bank carrier (the "tonic user bank" as W1 delta replay): three negatives (g1n base W1, W2 delta replay, W1 on the reader cortex). Verdict on the method, not the
+  capability (oracle bank moves replies +25..37 nats, so the lever exists; the carriers tested are not it).
+- KEEP the reader (CG1-lite) as **LEAD, narrowed**: replicated direction on g1l across two eval seeds and two training seeds, no blurting, no intrusion or broken rise, held-out
+  NLL flat. Not a result for the living brain, not six-seed, g1n gain not firm.
+- Next step (hard call is end of 12-27): finish the 16 D3-B queue lines, run `d3b_bundle.sh`, dispatch 3 blind judges, `uu_score`, read BL1-BL6 and the weekly BW1/BW2 rows
+  with a reader-off lesion. If lived LEAD (memory contribution M at least 0.15 with intact UU at least 0.20, reader beats default by at least +0.05 with BL4/BW1/BW2 not worse),
+  write `brain/research/2026-12-27-reader-confirm-prereg.md`: seeds 42/43/44/100/101/102, dev plus frozen TEST lives, weekly, reply-level lesion (reader off), answer-rate
+  check. If lived is flat or worse than default, KILL the reader as an in-brain method and return to design (PDN dream nights).
+- No brain default changed; the reader is default OFF.
