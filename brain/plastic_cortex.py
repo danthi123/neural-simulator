@@ -132,6 +132,7 @@ class PlasticCortex(torch.nn.Module):
     # each layer, r the receptance query (T, H, N) the time-mix reads its matrix state with (state @ r[t]) for every
     # token read. Read-only instrument for brain/experiments/resonant_engram.py (RSE prereg 2026-12-03).
     r_tap = None
+    kv_tap = None   # TU W2 (default None = off, byte-identical): a list; every forward appends (layer, v, k, kk, a), each (T, H*N), for the replay write
     # SPEED-EXACT X1 (default OFF = the original per-token ops; BRAIN_HOIST_TMIX=1 or set the attribute): hoisted time loop,
     # bit-identical outputs and grads (see _wkv_hoisted).
     hoist_tmix = os.environ.get("BRAIN_HOIST_TMIX", "1") == "1"   # ON 12-24: GPU proof PASS EXACT (adapters sha, losses, greedy replies equal; 2.30x)
@@ -266,6 +267,9 @@ class PlasticCortex(torch.nn.Module):
         else:
             v = v + (v_first - v) * torch.sigmoid(z[a_ + "v0"] + (xv @ z[a_ + "v1"]) @ z[a_ + "v2"])
         w = torch.exp(-0.606531 * torch.sigmoid((z[a_ + "w0"] + w).float()))
+        kvt = getattr(self, "kv_tap", None)
+        if kvt is not None:   # TU W2 replay tap (default OFF: never entered): the write-side tensors of this layer
+            kvt.append((i, v.detach().clone(), k.detach().clone(), kk.detach().clone(), a.detach().clone()))
         outs = []
         sg = getattr(self, "slept_gate", None)
         if sg is not None and self.enabled and self.gate_feature == "wkv":   # ACS-2 (default OFF: never entered)

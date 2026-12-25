@@ -182,3 +182,57 @@ def test_from_hippocampus_and_episode_delta(cortex01):
     dp = TB.episode_delta(pl, "My cat is called Pixel.", base)
     for k in d:
         assert torch.allclose(d[k], dp[k], atol=1e-2 * max(1.0, d[k].abs().max().item()))
+
+
+def test_off_is_byte_identical_non_hoisted(cortex01, monkeypatch):
+    """Same as the off-identity test, with BRAIN_HOIST_TMIX=0 (the original per-token loop): bank None and kv_tap None change nothing."""
+    ref = _ref_plastic_module()
+    monkeypatch.setattr(ref.PlasticCortex, "hoist_tmix", False)
+    monkeypatch.setattr(PlasticCortex, "hoist_tmix", False)
+    ids = torch.tensor(cortex01.pipe.encode("User: my cat is called Pixel.\n\nAssistant:"))
+    outs = []
+    for cls in (ref.PlasticCortex, PlasticCortex):
+        pl = _plastic(cortex01, cls)
+        assert getattr(pl, "bank", None) is None and getattr(pl, "kv_tap", None) is None
+        for p in pl.B_v.values():
+            torch.nn.init.normal_(p, std=0.01)
+        logits, st = pl(ids)
+        torch.log_softmax(logits[:-1], -1).gather(1, ids[1:, None]).mean().backward()
+        outs.append((logits.detach(), [s.detach() for s in st], {k: p.grad.clone() for k, p in pl.B_v.items()}))
+    (l0, s0, g0), (l1, s1, g1) = outs
+    assert torch.equal(l0, l1) and all(torch.equal(a, b) for a, b in zip(s0, s1)) and all(torch.equal(g0[k], g1[k]) for k in g0)
+
+
+def test_kv_tap_is_read_only_and_w2_replay(cortex01):
+    pl = _plastic(cortex01)
+    ids = torch.tensor(cortex01.pipe.encode("User: I drive a red Volvo.\n\n"))
+    l0, s0 = pl(ids)
+    pl.kv_tap = []
+    l1, s1 = pl(ids)
+    assert len(pl.kv_tap) == pl.L and torch.equal(l0, l1) and all(torch.equal(a, b) for a, b in zip(s0, s1))   # the tap changes nothing
+    pl.kv_tap = None
+    # W2: with decay 1 and an empty B the replay of a short text equals the cortex's own matrix state when w is forced to 1 only
+    # for the delta rule; here we check the properties the bars rely on: deterministic, input B untouched, order matters (overwrite)
+    a = TB.replay_text(pl, "I drive a red Volvo.")
+    a2 = TB.replay_text(pl, "I drive a red Volvo.")
+    assert all(torch.equal(a[k], a2[k]) for k in a) and pl.kv_tap is None
+    B0 = {k: v.clone() for k, v in a.items()}
+    b = TB.replay_text(pl, "I moved to Lisbon last spring.", a)
+    assert all(torch.equal(a[k], B0[k]) for k in a)                      # input not modified
+    assert any(not torch.equal(b[k], a[k]) for k in a)
+    c = TB.replay_text(pl, "I moved to Lisbon last spring.")
+    ab = TB.replay_text(pl, "I drive a red Volvo.", c)
+    assert any(not torch.allclose(b[k], ab[k]) for k in b)               # later telling is not interchangeable with earlier
+    assert all(torch.isfinite(v).all() for v in b.values())
+
+
+def test_w2_bank_norm_and_zero(cortex01):
+    pl = _plastic(cortex01)
+    raw = TB.replay_text(pl, "My sister runs a bakery.")
+    mu = TB.common_mode_w2(pl, ["It was a long day.", "We went out to eat."])
+    budget = {str(i): 1.0 + torch.rand(pl.H) for i in range(pl.L)}
+    B = TB.bank_w2(raw, mu, budget, 0.5)
+    for k in B:
+        assert torch.allclose(B[k].flatten(1).norm(dim=1), 0.5 * budget[k], atol=1e-4)
+    Z = TB.bank_w2(mu, mu, budget, 1.0)   # raw == mu -> zero bank, any gain exact
+    assert all(float(v.abs().max()) == 0.0 for v in Z.values())

@@ -14,6 +14,8 @@ import json
 import math
 import os
 import random
+import socket
+import subprocess
 import sys
 import time
 
@@ -161,6 +163,7 @@ def main(argv=None):
     ap.add_argument("--cps", default="7,14")
     ap.add_argument("--limit", type=int, default=0, help="probes per (life, cp) cell (0 = all); also shrinks the mu/budget/held-out samples")
     ap.add_argument("--rho", type=float, default=1.0)
+    ap.add_argument("--write", default="w1", choices=["w1", "w2"], help="w1 = summed centred deltas; w2 = delta-rule replay with overwrite (decay 1)")
     a = ap.parse_args(argv)
     t00 = time.time()
     gs_gate = [float(x) for x in a.g.split(",")]
@@ -192,6 +195,16 @@ def main(argv=None):
         torch.save({"mu": mu, "budget": budget}, ck)
         log("mu/budget built", ck)
     budget = {k: v.to(dev) for k, v in budget.items()}
+    w2 = a.write == "w2"
+    if w2:   # mu_W2: the mean replay of one generic line (cached); the W1 budget is reused unchanged
+        ck2 = os.path.join(CACHE, f"muw2_{model_name(a.model)}_{a.precision}_{n_mu}.pt")
+        if os.path.exists(ck2):
+            mu2 = torch.load(ck2, map_location=dev)
+        else:
+            mu2 = TB.common_mode_w2(pl, mu_lines)
+            torch.save(mu2, ck2)
+        mu2 = {k: v.to(dev) for k, v in mu2.items()}
+        log("mu_W2 ready", ck2)
 
     # ---- per life: telling deltas, running sums at each cp, questions
     lives = {}
@@ -199,25 +212,32 @@ def main(argv=None):
         L, U = load_life(lid)
         tl = Tellings(L)
         sums, snaps, tdelta = None, {}, {}
+        Braw = None   # W2 running replay bank
         turns = [(s["day"], t) for s in L["sessions"] for t in s["turns"] if t.get("speaker", "user") == "user"]
         turns.sort(key=lambda x: x[0])
         n = 0
         pending = sorted(cps)
         for day, t in turns:
             while pending and day > pending[0]:
-                snaps[pending[0]] = ({k: v.clone() for k, v in sums.items()}, n)
+                snaps[pending[0]] = ({k: v.clone() for k, v in (Braw if w2 else sums).items()}, n)
                 pending.pop(0)
             if day > max(cps):
                 break
-            d = TB.episode_delta(pl, t["text"], base)
-            sums = d if sums is None else {k: sums[k] + d[k] for k in sums}
+            if w2:
+                Braw = TB.replay_text(pl, t["text"], Braw)
+            else:
+                d = TB.episode_delta(pl, t["text"], base)
+                sums = d if sums is None else {k: sums[k] + d[k] for k in sums}
             n += 1
-            if t["id"] in tl.carry:
+            if (not w2) and t["id"] in tl.carry:
                 tdelta[t["id"]] = {k: v.half().cpu() for k, v in d.items()}
         while pending:
-            snaps[pending[0]] = ({k: v.clone() for k, v in sums.items()}, n)
+            snaps[pending[0]] = ({k: v.clone() for k, v in (Braw if w2 else sums).items()}, n)
             pending.pop(0)
-        banks = {cp: TB.bank_from_sum(snaps[cp][0], float(snaps[cp][1]), mu, budget, a.rho) for cp in cps}
+        if w2:
+            banks = {cp: TB.bank_w2(snaps[cp][0], mu2, budget, a.rho) for cp in cps}
+        else:
+            banks = {cp: TB.bank_from_sum(snaps[cp][0], float(snaps[cp][1]), mu, budget, a.rho) for cp in cps}
         lives[lid] = {"L": L, "U": U, "tl": tl, "banks": banks, "n_turns": {cp: snaps[cp][1] for cp in cps}, "tdelta": tdelta}
         log(f"{lid}: turns<=cp {lives[lid]['n_turns']}, told turns cached {len(tdelta)}")
 
@@ -246,16 +266,24 @@ def main(argv=None):
 
                 TB.install(pl, None)
                 put("B0", sc.refs(pre, refs))
+                orc_bank = None
+                if is_uu:
+                    rel0 = lv["tl"].of_facts(relevant_facts(m), cp)
+                    if w2:   # replay the relevant tellings in time order into an empty B
+                        rb = None
+                        for r in rel0:
+                            rb = TB.replay_text(pl, r["text"], rb)
+                        orc_bank = TB.bank_w2(rb, mu2, budget, a.rho) if rb is not None else None
+                    else:
+                        ds = [{k: v.to(dev).float() for k, v in lv["tdelta"][r["tid"]].items()} for r in rel0 if r["tid"] in lv["tdelta"]]
+                        orc_bank = TB.build_w1(ds, [1.0] * len(ds), mu, budget, a.rho) if ds else None
                 for g in gs:
                     for tag, src in (("own", lid), ("o1", others[0]), ("o2", others[1])):
                         TB.install(pl, lives[src]["banks"][cp], g)
                         put(f"{tag}@{g}", sc.refs(pre, refs))
-                    if is_uu:   # oracle bank: the relevant tellings only (report-only diagnostic)
-                        rel = lv["tl"].of_facts(relevant_facts(m), cp)
-                        ds = [{k: v.to(dev).float() for k, v in lv["tdelta"][r["tid"]].items()} for r in rel if r["tid"] in lv["tdelta"]]
-                        if ds:
-                            TB.install(pl, TB.build_w1(ds, [1.0] * len(ds), mu, budget, a.rho), g)
-                            put(f"orc@{g}", sc.refs(pre, refs))
+                    if is_uu and orc_bank is not None:   # oracle bank: the relevant tellings only (report-only diagnostic)
+                        TB.install(pl, orc_bank, g)
+                        put(f"orc@{g}", sc.refs(pre, refs))
                 TB.install(pl, None)
                 if is_uu:
                     rel = lv["tl"].of_facts(relevant_facts(m), cp)
@@ -302,7 +330,13 @@ def main(argv=None):
                      "dilution_cp_last_over_first": (by_cp[cps[-1]] / by_cp[cps[0]]) if len(cps) > 1 and by_cp[cps[0]] else None,
                      "own_vs_B0_delta": mean(D(r, f"own@{g}") - D(r, "B0") for r in uu)}
     dec = decide(m_ctx, {g: per_g[g] for g in gs_gate})
-    res = {"model": model_name(a.model), "precision": a.precision, "device": str(dev), "seed": a.seed, "g": gs, "g_gated": gs_gate, "cps": cps, "smoke": smoke,
+    dec["verdict"] = dec["verdict"].replace("W1", a.write.upper())
+    try:
+        commit = subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
+    except Exception:
+        commit = None
+    res = {"write": a.write, "host": socket.gethostname(), "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
+           "git_commit": commit, "model": model_name(a.model), "precision": a.precision, "device": str(dev), "seed": a.seed, "g": gs, "g_gated": gs_gate, "cps": cps, "smoke": smoke,
            "n_uu": len(uu), "n_ctrl": len(ctrl), "M_ctx": m_ctx, "M_ctx_ci": boot_ci(m_ctx_each) if m_ctx_each else None,
            "M_ctx_by_life": {lid: mean(x for x, r in zip(m_ctx_each, uu) if r["life"] == lid) for lid in LIVES},
            "per_g": {str(g): v for g, v in per_g.items()}, "detail": {str(g): v for g, v in detail.items()},

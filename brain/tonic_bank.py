@@ -133,6 +133,52 @@ def from_hippocampus(hc, cortex, mu: dict, budget: dict, rho: float = 1.0) -> di
     return build_w1(deltas, episode_weights(hc.episodes), mu, budget, rho)
 
 
+# ---------------------------------------------------------------- W2: delta-rule replay with overwrite (decay forced to 1)
+@torch.no_grad()
+def replay_text(plastic, text: str, B: dict | None = None, speaker: str = "User") -> dict:
+    """W2 write. Read `speaker: text` through the cortex from the birth state with the write tap on, then replay every
+    token's write into B (per layer, (H, N, N) fp32) with the cortex's own delta rule and the decay forced to 1:
+        B <- B + B @ (-kk (x) (kk * a)) + v (x) k        (the cortex's  S*w + S@ab + vk  with w = 1)
+    so a later telling with the same key overwrites an earlier value (the rule's own erase term) and B never decays.
+    Returns a new dict (B is not modified); B None = start from zero."""
+    H, N = plastic.H, plastic.N
+    dev = plastic.z["emb.weight"].device
+    out = {str(i): (torch.zeros(H, N, N, device=dev) if B is None else B[str(i)].float().to(dev).clone()) for i in range(plastic.L)}
+    taps = []
+    plastic.kv_tap = taps
+    try:
+        plastic(torch.tensor(plastic.cortex.pipe.encode(f"{speaker}: {text}\n\n"), device=dev), plastic.zero_state())
+    finally:
+        plastic.kv_tap = None
+    for i, v, k, kk, a in taps:
+        T = v.shape[0]
+        vk = (v.view(T, H, N, 1) @ k.view(T, H, 1, N)).float()
+        ab = ((-kk).view(T, H, N, 1) @ (kk * a).view(T, H, 1, N)).float()
+        b = out[str(i)]
+        for t in range(T):
+            b = b + b @ ab[t] + vk[t]
+        out[str(i)] = b
+    return out
+
+
+@torch.no_grad()
+def common_mode_w2(plastic, lines) -> dict:
+    """mu_W2: the mean replay of ONE generic line from an empty bank (the cortex's response to being spoken to). Subtracted
+    once, not n times: with overwrite the common keys saturate instead of accumulating."""
+    mu, n = None, 0
+    for line in lines:
+        d = replay_text(plastic, line)
+        mu = d if mu is None else {k: mu[k] + d[k] for k in mu}
+        n += 1
+    return {k: v / max(n, 1) for k, v in mu.items()}
+
+
+def bank_w2(raw: dict, mu: dict, budget: dict, rho: float = 1.0) -> dict:
+    """B = rho * budget * N(raw_replay - mu_W2), per-head Frobenius normalised, same budget and rho as W1."""
+    return {k: rho * budget[k].to(v.device).float().view(-1, 1, 1) * head_normalise(v.float() - mu[k].to(v.device).float())
+            for k, v in raw.items()}
+
+
 def install(plastic, bank: dict | None, gain: float | torch.Tensor = 1.0) -> None:
     """Attach (or with bank None, remove) a bank on a PlasticCortex. gain: one scalar for all layers or a (L,) tensor."""
     if bank is None:
