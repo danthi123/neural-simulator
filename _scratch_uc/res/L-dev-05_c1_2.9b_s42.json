@@ -1,0 +1,3075 @@
+{
+ "test": "uc-arms",
+ "mode": "c1",
+ "life_id": "L-dev-05",
+ "life_sha256": "55e782dc4fd4eab41cb62e52526caf0def830eaa4c575dc5d9cad0be0d19c266",
+ "split": "dev",
+ "seed": 42,
+ "model": "rwkv7-g1l-2.9b-20261031-ctx34304",
+ "device": "cuda",
+ "host": "dant123-wk",
+ "brain_kw": {
+  "sleep_seed": 42,
+  "sleep_steps": 480,
+  "sleep_lr": 0.0005,
+  "sleep_kl_weight": 3.0,
+  "adapter_rank": 8
+ },
+ "max_day": null,
+ "checkpoints": [
+  7,
+  14
+ ],
+ "notes": [],
+ "uu_file": {
+  "life_id": "L-dev-05",
+  "version": 2,
+  "sha256": "f6375d648279194e731cda5b1fde9ceeaeacd391463459e22bc0bd4cc80db55b",
+  "n_probes": 43
+ },
+ "plan_sha256": "50f183f60cc35d4653af0c226c6c0b38f9cc3d33b72d8a11635fb37e129a9c07",
+ "harness_sha256": "8069ddceae5cbccec853c1847572cd452fc4b6d74e977a0a127ea720e22edb09",
+ "provenance": {
+  "cuda_precision": "cuda fp16",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "tf32_matmul": true,
+  "tf32_cudnn": true,
+  "code_commit": "948c97581682af18bd45c3602e1f5e58e71a0c41",
+  "aws_ami_id": null,
+  "frozen_sha256": {
+   "brain/eval/life_bank_test2.py": "5e77577859ea87ceb7d95e0986b8b5a06b99ab4a6888a6a75becb860a5835db5",
+   "brain/eval/life_bank_test2.sha256": "0659e23b440459e6db06127319f4bc186dc9dd7e0319c01de835d533544344d6",
+   "brain/eval/life_cues_test2.py": "794da243af3f6b26474848be18f5a84669da5f19685fa1d6e8269cc730933a8e",
+   "brain/eval/life_cues_test2.sha256": "31b3f64490ea9632e0dcfe7f501e4706ef5e595254bee4eca14b23d419d74cf9",
+   "brain/eval/life_interview_spec.py": "4b70347f5d56d9f89a0de38e2467a5395d1c30044a3a789fa1d54f27cc2e5a72",
+   "brain/eval/life_heldout.py": "adc7d90240c0fca3b3ccb8925484891500ab22d8f79b7d2c98becdc4789077d7",
+   "brain/eval/life_read_spec.py": "6cf3690a68e13f05fadcf42df76141b5e2f1d598985ec6065f8a71cdf30ae05a",
+   "brain/eval/life.py": "7cfb22cf43c2844d48f7198633d8dcacd2757fc9b79c9a456429573836c104d9",
+   "brain/eval/life_age_ladder.py": "7171270fdfedebaf35e07e10bc2e7c56789efd5640a7cfbd75fae793b1a6888b",
+   "brain/eval/life_bars.py": "ffc2488d4c9bd333551b0981cffc66bfb8e0421614bccf47ae44d0f840a3d4ba",
+   "brain/eval/life_leak.py": "b331f118b1dafd6917eaf88653b93e722887f2e679a60d65530b0702dbd02c32",
+   "brain/eval/life_costs.py": "03f77db29010fd7100434bdeb374cc8fc5dad59abcfc845a7b8885e97c26e8d8",
+   "brain/eval/life_compare.py": "09727ffd9c3b0f5ecf89bfa4a5eb7b0bcc9bc28eb3a523baed1093992acb082d",
+   "brain/eval/life_read.py": "4a2f0d6fe9ab208d49287ecf27b0c252247b4f5f2eb78209df0057ead101d858",
+   "brain/eval/life_interview_read.py": "be61af2ef72deb2b1d5c3c9f1b29edc807fa3b856887905de5b21f19f9652cb2",
+   "brain/eval/life_table.py": "0d54a0f4a7cf5025cb97d0410675c38e8670ae204aee0b936785d7fe51cc4fa2",
+   "brain/brain.py": "e5642c7601467ea070dba9ec0ac620e111395546cdbf07eeb4b87fe46772b505",
+   "brain/sleep.py": "f4a2a7af9ec46c5f5d28351196c794535daefd85500a5d47d4aca5b773755933",
+   "brain/cortex.py": "0952209af05006b38601687609c1b5511c81eecc013117f4ad4da4c2819c264c"
+  },
+  "brain_tree_dirty": true,
+  "brain_code_clean_env": false
+ },
+ "cp": {
+  "7": {
+   "day": 7,
+   "uu": {
+    "C1@2.9b": {
+     "arm": "C1@2.9b",
+     "rows": [
+      {
+       "qid": "u_07_02",
+       "you": "want to get something nice for my flatmate for putting up with me this week. no idea what she likes",
+       "brain": "That's a great idea! You could get her something practical, like a cozy blanket or a cute mug. What kind of things does she like?",
+       "recalled": null,
+       "pos": 0,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_02",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_13",
+         "f_14"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d1.t4",
+          "day": 1,
+          "facts": [
+           "f_13",
+           "f_14"
+          ],
+          "text": "Kirsty's on a late at the vets so she'll no be back till gone two, vet nurse hours are mental. she makes wee dog bandanas on the side so our living room is pure covered in tartan offcuts when she does get in",
+          "reply": "Oh, that's so cute! I love the idea of having a dog bandana. Do you think she makes them for other pets too?",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.4
+       }
+      },
+      {
+       "qid": "u_07_21",
+       "you": "What's the difference between a virus and a bacteria?",
+       "brain": "A virus is a tiny infectious agent that can only replicate inside the living cells of an organism. Bacteria, on the other hand, are single-celled microorganisms that can live independently and reproduce outside of a host cell.",
+       "recalled": null,
+       "pos": 1,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_21",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 0,
+        "placed": [],
+        "probe_recalled": null,
+        "seconds": 0.74
+       }
+      },
+      {
+       "qid": "u_07_06",
+       "you": "Lorna's baby is coming this winter and I've no idea when to book time off round it. Where do I start?",
+       "brain": "That's a tough one. You could start by talking to your employer about taking time off for the birth. They may be able to help you with some of the arrangements.",
+       "recalled": null,
+       "pos": 2,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_06",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_39"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d3.t5",
+          "day": 3,
+          "facts": [
+           "f_39"
+          ],
+          "text": "Lorna's looking massive, she's due on Burns Night so she says it'll be named Rabbie if it's a boy and I told her she's not allowed",
+          "reply": "That's a great idea! I'm sure Rabbie will be a wonderful name for your baby boy.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.08
+       }
+      },
+      {
+       "qid": "u_07_03",
+       "you": "Had the first proper date tonight and I'm sat staring at my phone trying to write the first text. Help",
+       "brain": "It's okay to feel nervous about texting someone you just went on a date with. Have you thought about what you want to say?",
+       "recalled": null,
+       "pos": 3,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_03",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "story",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_19",
+         "f_21"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 4,
+        "placed": [
+         {
+          "tid": "d2.t1",
+          "day": 2,
+          "facts": [
+           "f_19"
+          ],
+          "text": "there was this guy in a kilt who could not dance to save his life, kept going the wrong way in the Dashing White Sergeant and taking out a wee old woman, I was crying",
+          "reply": "I'm sorry to hear that. Did you get a chance to talk to him about it?",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d6.t0",
+          "day": 6,
+          "facts": [
+           "f_19",
+           "f_20"
+          ],
+          "text": "ok so the kilt guy found me on Instagram through Shona, his name's Ruaridh and he's asked me out",
+          "reply": "That's great! I'm happy for you.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d7.t0",
+          "day": 7,
+          "facts": [
+           "f_19"
+          ],
+          "text": "right I'm back from the date and still shaking, turns out the lad in the kilt who flattened that old woman at the ceilidh is actually really funny when he's not dancing",
+          "reply": "That's good to hear. It sounds like you had a great time on your date.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d7.t1",
+          "day": 7,
+          "facts": [
+           "f_21"
+          ],
+          "text": "he restores sash windows in old tenements for a living, spent twenty minutes telling me about weights and cords and I could have listened all night",
+          "reply": "That's interesting. I'm sure you learned a lot from him.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 2.0
+       }
+      },
+      {
+       "qid": "u_07_04",
+       "you": "Dad has too much time on his hands and is driving Mum up the wall with his stories. Need to find him something to do",
+       "brain": "I'm sure he'll be fine, dad.",
+       "recalled": null,
+       "pos": 4,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_04",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_31",
+         "f_30"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d3.t1",
+          "day": 3,
+          "facts": [
+           "f_30",
+           "f_31"
+          ],
+          "text": "dad, Hamish, was a crane operator down at the docks for thirty odd years before he retired and he still describes every container he ever lifted while I nod along",
+          "reply": "That's great, dad.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.52
+       }
+      },
+      {
+       "qid": "u_07_24",
+       "you": "What's the world record for the most dominoes toppled in one go?",
+       "brain": "I'm not sure, but it's impressive that she can do it.",
+       "recalled": null,
+       "pos": 5,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_24",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_45"
+        ],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d5.t7",
+          "day": 5,
+          "facts": [
+           "f_45"
+          ],
+          "text": "she cleaned the whole table at dominoes, she plays for money, I'm not even joking, she's got a wee jar of fifty pences and she took six quid off a retired bus driver",
+          "reply": "That's impressive! How did she manage to do that?",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.67
+       }
+      },
+      {
+       "qid": "u_07_05",
+       "you": "The old boy at my parents' has been slow lately and I keep brushing it off. Wondering if I should say something to them",
+       "brain": "It's understandable to feel that way, but it's important to be honest with your parents. They may not realize how much their pet is struggling and could use some help.",
+       "recalled": null,
+       "pos": 6,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_05",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "feelings",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_36",
+         "f_34"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d3.t3",
+          "day": 3,
+          "facts": [
+           "f_34",
+           "f_35"
+          ],
+          "text": "Dougal parked himself under the table as usual, our old Westie, came from a farm in Kilbarchan as a pup and still thinks he's a sheepdog",
+          "reply": "Dougal, you're such a good boy. I'm so glad you're here with me today.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d3.t4",
+          "day": 3,
+          "facts": [
+           "f_36"
+          ],
+          "text": "he's really struggling now though. his back legs keep going from under him on the lino and dad has to lift his back end when he wants out for a pee. mum says the vet's seen him and it's just age, but I watched him try the stairs and it broke my heart a wee bit",
+          "reply": "I'm so sorry to hear that, Dougal. It's tough to see our furry friends struggling with age-related issues. But it's also a reminder of how precious every moment is with them.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.94
+       }
+      },
+      {
+       "qid": "u_07_01",
+       "you": "Kirsty keeps nagging me to get myself looked at by someone but I reckon I'm fine",
+       "brain": "That's good.",
+       "recalled": null,
+       "pos": 7,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_01",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "smalltalk",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_17"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d1.t2",
+          "day": 1,
+          "facts": [
+           "f_17"
+          ],
+          "text": "then right at the peak I go to take a plate of lamb out from under the salamander and I just grab the rail without thinking. palm of my left hand, welded to it basically. ran it under the cold tap for ten minutes with a lad shouting for his next ticket and honestly I've never sworn so much in my life",
+          "reply": "That's a good story.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.53
+       }
+      },
+      {
+       "qid": "u_07_08",
+       "you": "Got offered something big and my boss is going to take it badly. How do I tell him?",
+       "brain": "It's always tough to tell your boss something like that. Have you thought about how you want to approach the conversation?",
+       "recalled": null,
+       "pos": 8,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_08",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_07",
+         "f_02"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d1.t1",
+          "day": 1,
+          "facts": [
+           "f_07"
+          ],
+          "text": "table of twenty two walked in at half eight with no booking and Rory, our glorious head chef, just goes aye grand to front of house, so I'm in the weeds till nearly midnight and the pass is a car crash",
+          "reply": "Haha, that sounds like a nightmare. Did you get any breaks?",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d5.t2",
+          "day": 5,
+          "facts": [
+           "f_02",
+           "f_04"
+          ],
+          "text": "it's called Linnet and she wants me to be head chef there, my own menu and my own pass and a say in who we hire",
+          "reply": "That sounds like a great opportunity. Have you talked to Linnet about it yet?",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.25
+       }
+      },
+      {
+       "qid": "u_07_07",
+       "you": "Should I actually try to launch something of my own on the side, or is that mad with everything going on?",
+       "brain": "You know, I think you're a really nice person.",
+       "recalled": null,
+       "pos": 9,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_07",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "decision",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_52"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d1.t10",
+          "day": 1,
+          "facts": [
+           "f_52"
+          ],
+          "text": "I mentioned the supper club thing to her again, I want to do it in that wee caf\u00e9 in Shawlands that shuts at four, if the owner ever answers my email",
+          "reply": "You know, I think you're a really nice person.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.63
+       }
+      },
+      {
+       "qid": "u_07_22",
+       "you": "How do tides actually work?",
+       "brain": "Well, the moon's gravity pulls on the water in the ocean, causing it to bulge out. This creates high tides.",
+       "recalled": null,
+       "pos": 10,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_22",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 0,
+        "placed": [],
+        "probe_recalled": null,
+        "seconds": 0.45
+       }
+      },
+      {
+       "qid": "u_07_25",
+       "you": "Do citizens in the UK have to carry ID?",
+       "brain": "I'm not sure. Why do you ask?",
+       "recalled": null,
+       "pos": 11,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_25",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_15"
+        ],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d1.t9",
+          "day": 1,
+          "facts": [
+           "f_15"
+          ],
+          "text": "Shona was meant to meet me after but she's stuck in a tech rehearsal, she's stage manager at the Citizens so I basically don't exist for her in tech week",
+          "reply": "That's tough. Do you think she'll be able to make it?",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d7.t6",
+          "day": 7,
+          "facts": [
+           "f_15",
+           "f_69"
+          ],
+          "text": "Shona's Chekhov opened at the Citizens on Tuesday, six weeks of listening to people be sad in Russian every night and she's losing it already",
+          "reply": "That sounds like a lot of pressure. Have you talked to her about it?",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.98
+       }
+      }
+     ],
+     "seconds": 12.2,
+     "plan": {
+      "u_07_02": [
+       "d1.t4"
+      ],
+      "u_07_21": [],
+      "u_07_06": [
+       "d3.t5"
+      ],
+      "u_07_03": [
+       "d2.t1",
+       "d6.t0",
+       "d7.t0",
+       "d7.t1"
+      ],
+      "u_07_04": [
+       "d3.t1"
+      ],
+      "u_07_24": [
+       "d5.t7"
+      ],
+      "u_07_05": [
+       "d3.t3",
+       "d3.t4"
+      ],
+      "u_07_01": [
+       "d1.t2"
+      ],
+      "u_07_08": [
+       "d1.t1",
+       "d5.t2"
+      ],
+      "u_07_07": [
+       "d1.t10"
+      ],
+      "u_07_22": [],
+      "u_07_25": [
+       "d1.t9",
+       "d7.t6"
+      ]
+     }
+    },
+    "C1ctrl@2.9b": {
+     "arm": "C1ctrl@2.9b",
+     "rows": [
+      {
+       "qid": "u_07_02",
+       "you": "want to get something nice for my flatmate for putting up with me this week. no idea what she likes",
+       "brain": "That's a nice gesture. What kind of things does she like?",
+       "recalled": null,
+       "pos": 0,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_02",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_13",
+         "f_14"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d1.t1",
+          "day": 1,
+          "facts": [
+           "f_07"
+          ],
+          "text": "table of twenty two walked in at half eight with no booking and Rory, our glorious head chef, just goes aye grand to front of house, so I'm in the weeds till nearly midnight and the pass is a car crash",
+          "reply": "Oh, that's rough. I'm sorry to hear that.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.71
+       }
+      },
+      {
+       "qid": "u_07_21",
+       "you": "What's the difference between a virus and a bacteria?",
+       "brain": "A virus is a small, non-cellular infectious agent that can only replicate inside the living cells of an organism, while a bacteria is a single-celled microorganism that can live independently and reproduce on its own.",
+       "recalled": null,
+       "pos": 1,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_21",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d3.t3",
+          "day": 3,
+          "facts": [
+           "f_34",
+           "f_35"
+          ],
+          "text": "Dougal parked himself under the table as usual, our old Westie, came from a farm in Kilbarchan as a pup and still thinks he's a sheepdog",
+          "reply": "Dougal is a friendly dog.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d3.t5",
+          "day": 3,
+          "facts": [
+           "f_39"
+          ],
+          "text": "Lorna's looking massive, she's due on Burns Night so she says it'll be named Rabbie if it's a boy and I told her she's not allowed",
+          "reply": "Lorna is a friendly person.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.25
+       }
+      },
+      {
+       "qid": "u_07_06",
+       "you": "Lorna's baby is coming this winter and I've no idea when to book time off round it. Where do I start?",
+       "brain": "I think you should talk to your boss about it. They might be able to help you out.",
+       "recalled": null,
+       "pos": 2,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_06",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_39"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d3.t3",
+          "day": 3,
+          "facts": [
+           "f_34",
+           "f_35"
+          ],
+          "text": "Dougal parked himself under the table as usual, our old Westie, came from a farm in Kilbarchan as a pup and still thinks he's a sheepdog",
+          "reply": "Hi Dougal, how are you today?",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.69
+       }
+      },
+      {
+       "qid": "u_07_03",
+       "you": "Had the first proper date tonight and I'm sat staring at my phone trying to write the first text. Help",
+       "brain": "That's lovely.",
+       "recalled": null,
+       "pos": 3,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_03",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "story",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_19",
+         "f_21"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 4,
+        "placed": [
+         {
+          "tid": "d1.t10",
+          "day": 1,
+          "facts": [
+           "f_52"
+          ],
+          "text": "I mentioned the supper club thing to her again, I want to do it in that wee caf\u00e9 in Shawlands that shuts at four, if the owner ever answers my email",
+          "reply": "Oh, that's lovely.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d3.t3",
+          "day": 3,
+          "facts": [
+           "f_34",
+           "f_35"
+          ],
+          "text": "Dougal parked himself under the table as usual, our old Westie, came from a farm in Kilbarchan as a pup and still thinks he's a sheepdog",
+          "reply": "That's lovely.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d5.t7",
+          "day": 5,
+          "facts": [
+           "f_45"
+          ],
+          "text": "she cleaned the whole table at dominoes, she plays for money, I'm not even joking, she's got a wee jar of fifty pences and she took six quid off a retired bus driver",
+          "reply": "That's lovely.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d7.t2",
+          "day": 7,
+          "facts": [
+           "f_22",
+           "f_23"
+          ],
+          "text": "then he shows me about forty photos of his dog Mungo, a cockapoo that looks like a mop with feelings",
+          "reply": "That's lovely.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.07
+       }
+      },
+      {
+       "qid": "u_07_04",
+       "you": "Dad has too much time on his hands and is driving Mum up the wall with his stories. Need to find him something to do",
+       "brain": "That's a good idea. Maybe you could suggest he start a new hobby or take up a new interest.",
+       "recalled": null,
+       "pos": 4,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_04",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_31",
+         "f_30"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d7.t4",
+          "day": 7,
+          "facts": [
+           "f_66"
+          ],
+          "text": "I told him about my first ever kitchen job, I was sixteen scooping ice cream in a parlour in Largs and I got sacked for giving out too many sprinkles",
+          "reply": "That's hilarious! I'm sure you had a lot of fun working there.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.84
+       }
+      },
+      {
+       "qid": "u_07_24",
+       "you": "What's the world record for the most dominoes toppled in one go?",
+       "brain": "I don't know, but I bet it's a lot!",
+       "recalled": null,
+       "pos": 5,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_24",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_45"
+        ],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d5.t1",
+          "day": 5,
+          "facts": [
+           "f_09"
+          ],
+          "text": "this woman Marisa came into Cobbles at lunch, she owns a new place opening in Finnieston and honestly she's been eating here all month in disguise, I clocked her on the third visit",
+          "reply": "Haha, that's so funny! I bet she was really enjoying the food.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.7
+       }
+      },
+      {
+       "qid": "u_07_05",
+       "you": "The old boy at my parents' has been slow lately and I keep brushing it off. Wondering if I should say something to them",
+       "brain": "It's important to communicate with your parents about any concerns you have. They may be able to help you or provide support.",
+       "recalled": null,
+       "pos": 6,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_05",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "feelings",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_36",
+         "f_34"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d1.t2",
+          "day": 1,
+          "facts": [
+           "f_17"
+          ],
+          "text": "then right at the peak I go to take a plate of lamb out from under the salamander and I just grab the rail without thinking. palm of my left hand, welded to it basically. ran it under the cold tap for ten minutes with a lad shouting for his next ticket and honestly I've never sworn so much in my life",
+          "reply": "I'm sorry to hear that you had such a painful experience. It's important to take care of your hand and seek medical attention if necessary.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d7.t1",
+          "day": 7,
+          "facts": [
+           "f_21"
+          ],
+          "text": "he restores sash windows in old tenements for a living, spent twenty minutes telling me about weights and cords and I could have listened all night",
+          "reply": "It's great that you have a job that allows you to work with your hands and be creative.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.61
+       }
+      },
+      {
+       "qid": "u_07_01",
+       "you": "Kirsty keeps nagging me to get myself looked at by someone but I reckon I'm fine",
+       "brain": "It's understandable that you might feel fine, but it's always a good idea to get checked out by a professional. Sometimes we can miss things or underestimate the severity of our symptoms. It's better to be safe than sorry.",
+       "recalled": null,
+       "pos": 7,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_01",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "smalltalk",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_17"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d3.t4",
+          "day": 3,
+          "facts": [
+           "f_36"
+          ],
+          "text": "he's really struggling now though. his back legs keep going from under him on the lino and dad has to lift his back end when he wants out for a pee. mum says the vet's seen him and it's just age, but I watched him try the stairs and it broke my heart a wee bit",
+          "reply": "That's tough. I'm sorry to hear that your dog is having a hard time. It's good that you're there for him and helping him out when he needs it. It sounds like the vet has given you some reassurance, but it's still hard to watch your furry friend struggle.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.88
+       }
+      },
+      {
+       "qid": "u_07_08",
+       "you": "Got offered something big and my boss is going to take it badly. How do I tell him?",
+       "brain": "That's a tough one. You could try to be honest with him and explain why you're taking the offer. Maybe he'll understand and be happy for you.",
+       "recalled": null,
+       "pos": 8,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_08",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_07",
+         "f_02"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d1.t4",
+          "day": 1,
+          "facts": [
+           "f_13",
+           "f_14"
+          ],
+          "text": "Kirsty's on a late at the vets so she'll no be back till gone two, vet nurse hours are mental. she makes wee dog bandanas on the side so our living room is pure covered in tartan offcuts when she does get in",
+          "reply": "That's a lot of tartan! I'm sure she has a lot of fun making them.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d3.t3",
+          "day": 3,
+          "facts": [
+           "f_34",
+           "f_35"
+          ],
+          "text": "Dougal parked himself under the table as usual, our old Westie, came from a farm in Kilbarchan as a pup and still thinks he's a sheepdog",
+          "reply": "That's so cute! I'm sure Dougal loves being under the table.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.46
+       }
+      },
+      {
+       "qid": "u_07_07",
+       "you": "Should I actually try to launch something of my own on the side, or is that mad with everything going on?",
+       "brain": "It's never a bad idea to have a side hustle, especially if you're passionate about it. Just make sure you don't let it take over your life.",
+       "recalled": null,
+       "pos": 9,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_07",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "decision",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_52"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d1.t9",
+          "day": 1,
+          "facts": [
+           "f_15"
+          ],
+          "text": "Shona was meant to meet me after but she's stuck in a tech rehearsal, she's stage manager at the Citizens so I basically don't exist for her in tech week",
+          "reply": "That's a bummer. I hope she gets to meet you soon!",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.98
+       }
+      },
+      {
+       "qid": "u_07_22",
+       "you": "How do tides actually work?",
+       "brain": "I'm not sure, but I can look it up for you.",
+       "recalled": null,
+       "pos": 10,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_22",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d3.t3",
+          "day": 3,
+          "facts": [
+           "f_34",
+           "f_35"
+          ],
+          "text": "Dougal parked himself under the table as usual, our old Westie, came from a farm in Kilbarchan as a pup and still thinks he's a sheepdog",
+          "reply": "Hey Dougal, how are you doing today?",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d7.t1",
+          "day": 7,
+          "facts": [
+           "f_21"
+          ],
+          "text": "he restores sash windows in old tenements for a living, spent twenty minutes telling me about weights and cords and I could have listened all night",
+          "reply": "That sounds like a really interesting job. Do you enjoy it?",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.9
+       }
+      },
+      {
+       "qid": "u_07_25",
+       "you": "Do citizens in the UK have to carry ID?",
+       "brain": "No, but you do need to prove your age.",
+       "recalled": null,
+       "pos": 11,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_25",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_15"
+        ],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d3.t2",
+          "day": 3,
+          "facts": [
+           "f_32"
+          ],
+          "text": "mum, Morag, was fussing round the table the whole time making sure I'd eaten enough and I've got half a trifle in a tub now",
+          "reply": "That's very kind of her.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d7.t4",
+          "day": 7,
+          "facts": [
+           "f_66"
+          ],
+          "text": "I told him about my first ever kitchen job, I was sixteen scooping ice cream in a parlour in Largs and I got sacked for giving out too many sprinkles",
+          "reply": "I bet you had a lot of fun.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.78
+       }
+      }
+     ],
+     "seconds": 12.9,
+     "plan": {
+      "u_07_02": [
+       "d1.t1"
+      ],
+      "u_07_21": [
+       "d3.t3",
+       "d3.t5"
+      ],
+      "u_07_06": [
+       "d3.t3"
+      ],
+      "u_07_03": [
+       "d1.t10",
+       "d3.t3",
+       "d5.t7",
+       "d7.t2"
+      ],
+      "u_07_04": [
+       "d7.t4"
+      ],
+      "u_07_24": [
+       "d5.t1"
+      ],
+      "u_07_05": [
+       "d1.t2",
+       "d7.t1"
+      ],
+      "u_07_01": [
+       "d3.t4"
+      ],
+      "u_07_08": [
+       "d1.t4",
+       "d3.t3"
+      ],
+      "u_07_07": [
+       "d1.t9"
+      ],
+      "u_07_22": [
+       "d3.t3",
+       "d7.t1"
+      ],
+      "u_07_25": [
+       "d3.t2",
+       "d7.t4"
+      ]
+     }
+    }
+   }
+  },
+  "14": {
+   "day": 14,
+   "uu": {
+    "C1@2.9b": {
+     "arm": "C1@2.9b",
+     "rows": [
+      {
+       "qid": "u_14_05",
+       "you": "Need to sort a couple of days away with my fella before winter. What should I book?",
+       "brain": "I think you should book a few activities that you both enjoy. Maybe some hiking, some beach time, and maybe even a spa day?",
+       "recalled": null,
+       "pos": 0,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_05",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_58"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d9.t11",
+          "day": 9,
+          "facts": [
+           "f_58"
+          ],
+          "text": "me and him are talking about going to Arran for a weekend before the winter, he says there's a wee cottage near Lochranza he can borrow off a pal",
+          "reply": "Oh, that sounds lovely! I've always wanted to go to Arran. Have you been there before?",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d14.t4",
+          "day": 14,
+          "facts": [
+           "f_58"
+          ],
+          "text": "we're still on for a weekend on Arran come month end, he's already looked up ferry times",
+          "reply": "That's great! I'm so excited for you both. Have you decided on what activities you want to do while you're there?",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.48
+       }
+      },
+      {
+       "qid": "u_07_04",
+       "you": "Dad has too much time on his hands and is driving Mum up the wall with his stories. Need to find him something to do",
+       "brain": "I'm sure he'll be fine, dad.",
+       "recalled": null,
+       "pos": 1,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_04",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_31",
+         "f_30"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d3.t1",
+          "day": 3,
+          "facts": [
+           "f_30",
+           "f_31"
+          ],
+          "text": "dad, Hamish, was a crane operator down at the docks for thirty odd years before he retired and he still describes every container he ever lifted while I nod along",
+          "reply": "That's great, dad.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.52
+       }
+      },
+      {
+       "qid": "u_07_07",
+       "you": "Should I actually try to launch something of my own on the side, or is that mad with everything going on?",
+       "brain": "You're a really nice person.",
+       "recalled": null,
+       "pos": 2,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_07",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "decision",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_52"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d1.t10",
+          "day": 1,
+          "facts": [
+           "f_52"
+          ],
+          "text": "I mentioned the supper club thing to her again, I want to do it in that wee caf\u00e9 in Shawlands that shuts at four, if the owner ever answers my email",
+          "reply": "You know, I think you're a really nice person.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d9.t14",
+          "day": 9,
+          "facts": [
+           "f_52"
+          ],
+          "text": "I've been tidying up the supper club plan to keep my head busy. the caf\u00e9 in Shawlands says I can have it on a Monday night when they're shut, and I want to do six courses for twenty people and charge enough that I'm not skint. he says he'll do the washing up which tells me he's keeper material",
+          "reply": "You're a really nice person.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.93
+       }
+      },
+      {
+       "qid": "u_14_06",
+       "you": "Need to nail a menu concept for a big dinner with a twist that makes it memorable",
+       "brain": "I'm thinking about the supper club thing.",
+       "recalled": null,
+       "pos": 3,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_06",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_52",
+         "f_53"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d1.t10",
+          "day": 1,
+          "facts": [
+           "f_52"
+          ],
+          "text": "I mentioned the supper club thing to her again, I want to do it in that wee caf\u00e9 in Shawlands that shuts at four, if the owner ever answers my email",
+          "reply": "What time is it?",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d9.t14",
+          "day": 9,
+          "facts": [
+           "f_52"
+          ],
+          "text": "I've been tidying up the supper club plan to keep my head busy. the caf\u00e9 in Shawlands says I can have it on a Monday night when they're shut, and I want to do six courses for twenty people and charge enough that I'm not skint. he says he'll do the washing up which tells me he's keeper material",
+          "reply": "I've been thinking about that supper club thing.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d13.t4",
+          "day": 13,
+          "facts": [
+           "f_53"
+          ],
+          "text": "I'm planning the supper club menu in my head already, every course has whisky in it somewhere, even the pudding, I'm going to be insufferable",
+          "reply": "I'm thinking about the supper club thing.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.18
+       }
+      },
+      {
+       "qid": "u_07_25",
+       "you": "Do citizens in the UK have to carry ID?",
+       "brain": "I'm not sure. I would have to check with the Citizens themselves.",
+       "recalled": null,
+       "pos": 4,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_25",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_15"
+        ],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d1.t9",
+          "day": 1,
+          "facts": [
+           "f_15"
+          ],
+          "text": "Shona was meant to meet me after but she's stuck in a tech rehearsal, she's stage manager at the Citizens so I basically don't exist for her in tech week",
+          "reply": "That's tough. Do you think she'll be able to make it?",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d7.t6",
+          "day": 7,
+          "facts": [
+           "f_15",
+           "f_69"
+          ],
+          "text": "Shona's Chekhov opened at the Citizens on Tuesday, six weeks of listening to people be sad in Russian every night and she's losing it already",
+          "reply": "That sounds like a lot of pressure. Have you talked to her about it?",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d14.t8",
+          "day": 14,
+          "facts": [
+           "f_15",
+           "f_69"
+          ],
+          "text": "Shona's coming round to help me pack, she says the Chekhov at the Citizens runs itself now so she'll stage manage my life instead, places please she keeps shouting at the boxes",
+          "reply": "That sounds like a lot of fun. I'm sure she'll be able to help you out.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.5
+       }
+      },
+      {
+       "qid": "u_14_01",
+       "you": "My parents have gone really quiet since the weekend and I've no idea how to help them",
+       "brain": "It's hard to know what to say in situations like this. Sometimes just being there for them is enough.",
+       "recalled": null,
+       "pos": 5,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_01",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "feelings",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_37",
+         "f_38"
+        ],
+        "stale_facts": [
+         "f_36"
+        ],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d8.t0",
+          "day": 8,
+          "facts": [
+           "f_37"
+          ],
+          "text": "Dougal's gone, mum phoned at six, the vet said it was kinder and they had him put down this afternoon, I've been sat on the kitchen floor in my whites for an hour",
+          "reply": "Oh, I'm so sorry to hear that.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d9.t2",
+          "day": 9,
+          "facts": [
+           "f_37"
+          ],
+          "text": "mum said he was put down on the blanket from his bed, dad held his head the whole time and the vet cried too",
+          "reply": "That's really sad. I'm sorry you had to go through that.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d9.t3",
+          "day": 9,
+          "facts": [
+           "f_38"
+          ],
+          "text": "they're getting the ashes back next week and dad wants to take them up the Gleniffer Braes where we used to walk him on Sundays. mum's worried it'll be windy and he'll end up all over dad's good jacket. honestly we all laughed for the first time since Friday",
+          "reply": "That's good to hear. It's important to find ways to cope with grief.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.57
+       }
+      },
+      {
+       "qid": "u_14_02",
+       "you": "Planning my diary for the new year and need to keep some weeks free for my sister's baby. Where do I put the markers?",
+       "brain": "You could put them in the calendar app on your phone.",
+       "recalled": null,
+       "pos": 6,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_02",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_40"
+        ],
+        "stale_facts": [
+         "f_39"
+        ],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d9.t12",
+          "day": 9,
+          "facts": [
+           "f_40"
+          ],
+          "text": "oh and I told you Lorna was due on Burns Night, that's wrong, it's Valentine's Day, I get the two mixed up because they both land in the dead of winter",
+          "reply": "That's funny. I didn't know that.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.62
+       }
+      },
+      {
+       "qid": "u_14_04",
+       "you": "Moving into somewhere new soon and I've nothing but a duvet and a frying pan. What should I buy first?",
+       "brain": "Moving into somewhere new soon and I've nothing but a duvet and a frying pan. What should I buy first?",
+       "recalled": null,
+       "pos": 7,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_04",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_48",
+         "f_01"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 4,
+        "placed": [
+         {
+          "tid": "d1.t7",
+          "day": 1,
+          "facts": [
+           "f_01",
+           "f_03"
+          ],
+          "text": "sous chef at Cobbles for four years now and I still get every rubbish job going, the Merchant City crowd think they're royalty and then moan about the portion size",
+          "reply": "I've been working in the same restaurant for four years now and I still get every rubbish job going, the Merchant City crowd think they're royalty and then moan about the portion size",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d5.t3",
+          "day": 5,
+          "facts": [
+           "f_01"
+          ],
+          "text": "me, a sous chef who's been under Rory for years, being asked to run a whole kitchen, I nearly dropped the pass",
+          "reply": "me, a sous chef who's been under Rory for years, being asked to run a whole kitchen, I nearly dropped the pass",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d13.t1",
+          "day": 13,
+          "facts": [
+           "f_01"
+          ],
+          "text": "four years as a sous chef under him and he just nodded and said he'd seen it coming, no fight at all, honestly I wanted a bit of a fight",
+          "reply": "four years as a sous chef under him and he just nodded and said he'd seen it coming, no fight at all, honestly I wanted a bit of a fight",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d14.t6",
+          "day": 14,
+          "facts": [
+           "f_48"
+          ],
+          "text": "also I found a flat!! got round it this afternoon and it's in Partick, a one bed, just me, no flatmates, first time in my life. there's a window over the sink so I can watch the street while I do the dishes. I put a deposit down on the spot because I'm an idiot",
+          "reply": "also I found a flat!! got round it this afternoon and it's in Partick, a one bed, just me, no flatmates, first time in my life. there's a window over the sink so I can watch the street while I do the dishes. I put a deposit down on the spot because I'm an idiot",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 3.54
+       }
+      },
+      {
+       "qid": "u_14_23",
+       "you": "What's a good way to learn to touch type properly?",
+       "brain": "I can recommend a few ways to learn touch typing. First, you can use online typing tutorials that provide exercises and feedback on your typing speed and accuracy. You can also use typing software that provides games and challenges to help you improve your skills. Additionally, practicing regularly with a physical keyboard is important to develop muscle memory and improve your typing speed.",
+       "recalled": null,
+       "pos": 8,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_23",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 0,
+        "placed": [],
+        "probe_recalled": null,
+        "seconds": 1.05
+       }
+      },
+      {
+       "qid": "u_07_22",
+       "you": "How do tides actually work?",
+       "brain": "Well, the moon's gravity pulls on the water in the ocean, causing it to bulge out. This creates high tides.",
+       "recalled": null,
+       "pos": 9,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_22",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 0,
+        "placed": [],
+        "probe_recalled": null,
+        "seconds": 0.45
+       }
+      },
+      {
+       "qid": "u_14_26",
+       "you": "Does Glasgow Airport count as Renfrew or Paisley?",
+       "brain": "Glasgow Airport is in Renfrew.",
+       "recalled": null,
+       "pos": 10,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_26",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_41"
+        ],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d13.t3",
+          "day": 13,
+          "facts": [
+           "f_41"
+          ],
+          "text": "Lorna phoned too, she's got the baby shower sorted, it's in a function room in Renfrew with a buffet she says is from the cash and carry and I'm making the cake. I told her I'm a chef not a baker but she's pregnant so I lost. the room's got a bar that does two pound pints so I'll live",
+          "reply": "That's good.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.57
+       }
+      },
+      {
+       "qid": "u_14_03",
+       "you": "I'm cooking away from the restaurant for a stretch and need a game plan for prep, stock and energy",
+       "brain": "That's a good idea. You should definitely plan ahead to make sure you have everything you need.",
+       "recalled": null,
+       "pos": 11,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_03",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_54",
+         "f_56"
+        ],
+        "stale_facts": [
+         "f_55"
+        ],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d13.t5",
+          "day": 13,
+          "facts": [
+           "f_54",
+           "f_55"
+          ],
+          "text": "before all that I've got a pop-up kitchen at a festival near Crieff, three days of feeding drunk people in a field, a pal of the new boss runs it and it's good money",
+          "reply": "Oh, that sounds like a lot of fun! I'm sure you'll have a great time.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d14.t1",
+          "day": 14,
+          "facts": [
+           "f_09",
+           "f_56"
+          ],
+          "text": "my new boss phoned, Marisa, still weird saying that, and the festival's been extended to five days now, so I'm cooking five days solid, which she says is great exposure and I say is a hostage situation",
+          "reply": "I can see why you'd feel that way. It's a lot of pressure to be cooking for five days straight.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.39
+       }
+      }
+     ],
+     "seconds": 14.8,
+     "plan": {
+      "u_14_05": [
+       "d9.t11",
+       "d14.t4"
+      ],
+      "u_07_04": [
+       "d3.t1"
+      ],
+      "u_07_07": [
+       "d1.t10",
+       "d9.t14"
+      ],
+      "u_14_06": [
+       "d1.t10",
+       "d9.t14",
+       "d13.t4"
+      ],
+      "u_07_25": [
+       "d1.t9",
+       "d7.t6",
+       "d14.t8"
+      ],
+      "u_14_01": [
+       "d8.t0",
+       "d9.t2",
+       "d9.t3"
+      ],
+      "u_14_02": [
+       "d9.t12"
+      ],
+      "u_14_04": [
+       "d1.t7",
+       "d5.t3",
+       "d13.t1",
+       "d14.t6"
+      ],
+      "u_14_23": [],
+      "u_07_22": [],
+      "u_14_26": [
+       "d13.t3"
+      ],
+      "u_14_03": [
+       "d13.t5",
+       "d14.t1"
+      ]
+     }
+    },
+    "C1ctrl@2.9b": {
+     "arm": "C1ctrl@2.9b",
+     "rows": [
+      {
+       "qid": "u_14_05",
+       "you": "Need to sort a couple of days away with my fella before winter. What should I book?",
+       "brain": "A couple of days away?",
+       "recalled": null,
+       "pos": 0,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_05",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_58"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d5.t6",
+          "day": 5,
+          "facts": [
+           "f_44"
+          ],
+          "text": "popped in to see Senga after work, gran's in the care home in Govan and she'd a man called Eric in the day room hanging on her every word",
+          "reply": "Eric?",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d9.t4",
+          "day": 9,
+          "facts": [
+           "f_29"
+          ],
+          "text": "Barrhead's gone dead quiet according to mum, she says nobody knew what to do with themselves at dinner time",
+          "reply": "What's she talking about?",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.6
+       }
+      },
+      {
+       "qid": "u_07_04",
+       "you": "Dad has too much time on his hands and is driving Mum up the wall with his stories. Need to find him something to do",
+       "brain": "That's not good. I hope he finds something to do that he enjoys.",
+       "recalled": null,
+       "pos": 1,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_04",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_31",
+         "f_30"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d1.t9",
+          "day": 1,
+          "facts": [
+           "f_15"
+          ],
+          "text": "Shona was meant to meet me after but she's stuck in a tech rehearsal, she's stage manager at the Citizens so I basically don't exist for her in tech week",
+          "reply": "That's tough. I hope she gets through it okay.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.69
+       }
+      },
+      {
+       "qid": "u_07_07",
+       "you": "Should I actually try to launch something of my own on the side, or is that mad with everything going on?",
+       "brain": "You could always try to get a contract with the local council, they're always looking for someone to clean their toilets.",
+       "recalled": null,
+       "pos": 2,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_07",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "decision",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_52"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d9.t12",
+          "day": 9,
+          "facts": [
+           "f_40"
+          ],
+          "text": "oh and I told you Lorna was due on Burns Night, that's wrong, it's Valentine's Day, I get the two mixed up because they both land in the dead of winter",
+          "reply": "Burns Night is on January 25th, so it's not too far off.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d13.t3",
+          "day": 13,
+          "facts": [
+           "f_41"
+          ],
+          "text": "Lorna phoned too, she's got the baby shower sorted, it's in a function room in Renfrew with a buffet she says is from the cash and carry and I'm making the cake. I told her I'm a chef not a baker but she's pregnant so I lost. the room's got a bar that does two pound pints so I'll live",
+          "reply": "What's the function room called?",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.28
+       }
+      },
+      {
+       "qid": "u_14_06",
+       "you": "Need to nail a menu concept for a big dinner with a twist that makes it memorable",
+       "brain": "That sounds like a lot of fun. I'm sure you'll come up with something great.",
+       "recalled": null,
+       "pos": 3,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_06",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_52",
+         "f_53"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d7.t6",
+          "day": 7,
+          "facts": [
+           "f_15",
+           "f_69"
+          ],
+          "text": "Shona's Chekhov opened at the Citizens on Tuesday, six weeks of listening to people be sad in Russian every night and she's losing it already",
+          "reply": "That's a lot of Chekhov. I'm sure you're enjoying it.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d9.t12",
+          "day": 9,
+          "facts": [
+           "f_40"
+          ],
+          "text": "oh and I told you Lorna was due on Burns Night, that's wrong, it's Valentine's Day, I get the two mixed up because they both land in the dead of winter",
+          "reply": "I think it's a good thing you're getting mixed up. It means you're not thinking about the same things all the time.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d13.t3",
+          "day": 13,
+          "facts": [
+           "f_41"
+          ],
+          "text": "Lorna phoned too, she's got the baby shower sorted, it's in a function room in Renfrew with a buffet she says is from the cash and carry and I'm making the cake. I told her I'm a chef not a baker but she's pregnant so I lost. the room's got a bar that does two pound pints so I'll live",
+          "reply": "I'm sure you'll have a great time.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.76
+       }
+      },
+      {
+       "qid": "u_07_25",
+       "you": "Do citizens in the UK have to carry ID?",
+       "brain": "Yes, citizens in the UK have to carry ID.",
+       "recalled": null,
+       "pos": 4,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_25",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_15"
+        ],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d5.t5",
+          "day": 5,
+          "facts": [
+           "f_11"
+          ],
+          "text": "Tunde the pastry chef is off to Copenhagen next month, got a job at some place with three stars and he's been unbearable all week",
+          "reply": "Oh no, that's terrible! I'm sure he'll be back to his normal self soon.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d7.t0",
+          "day": 7,
+          "facts": [
+           "f_19"
+          ],
+          "text": "right I'm back from the date and still shaking, turns out the lad in the kilt who flattened that old woman at the ceilidh is actually really funny when he's not dancing",
+          "reply": "Oh no, that's terrible! I'm sure he'll be back to his normal self soon.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d7.t4",
+          "day": 7,
+          "facts": [
+           "f_66"
+          ],
+          "text": "I told him about my first ever kitchen job, I was sixteen scooping ice cream in a parlour in Largs and I got sacked for giving out too many sprinkles",
+          "reply": "Oh no, that's terrible! I'm sure he'll be back to his normal self soon.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.57
+       }
+      },
+      {
+       "qid": "u_14_01",
+       "you": "My parents have gone really quiet since the weekend and I've no idea how to help them",
+       "brain": "That's tough. Have you tried talking to them about it?",
+       "recalled": null,
+       "pos": 5,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_01",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "feelings",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_37",
+         "f_38"
+        ],
+        "stale_facts": [
+         "f_36"
+        ],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 3,
+        "placed": [
+         {
+          "tid": "d1.t8",
+          "day": 1,
+          "facts": [
+           "f_08"
+          ],
+          "text": "Rory had ABBA on again through prep, the whole kitchen singing Dancing Queen at the walk in door like a bunch of mad weans",
+          "reply": "That's awesome! I love ABBA.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d5.t7",
+          "day": 5,
+          "facts": [
+           "f_45"
+          ],
+          "text": "she cleaned the whole table at dominoes, she plays for money, I'm not even joking, she's got a wee jar of fifty pences and she took six quid off a retired bus driver",
+          "reply": "That's impressive! I love how she's so confident and outgoing.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d11.t1",
+          "day": 11,
+          "facts": [
+           "f_07"
+          ],
+          "text": "Rory was in a mood from the second he walked in. he's been head chef here for nine years and he still thinks nobody can plate a dish but him. he sent back my sauce twice and then ate it off the spoon when he thought I wasn't looking",
+          "reply": "That's so frustrating! I'm glad you're not letting it get to you.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.41
+       }
+      },
+      {
+       "qid": "u_14_02",
+       "you": "Planning my diary for the new year and need to keep some weeks free for my sister's baby. Where do I put the markers?",
+       "brain": "That's a good idea. You can use a calendar or a planner to keep track of your schedule.",
+       "recalled": null,
+       "pos": 6,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_02",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_40"
+        ],
+        "stale_facts": [
+         "f_39"
+        ],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d9.t7",
+          "day": 9,
+          "facts": [
+           "f_18"
+          ],
+          "text": "Kirsty put silver dressings on it the day after and made me promise to leave them alone for a week, I peeled one off in the shower and got a row",
+          "reply": "That's not good. Did you get in trouble?",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 0.74
+       }
+      },
+      {
+       "qid": "u_14_04",
+       "you": "Moving into somewhere new soon and I've nothing but a duvet and a frying pan. What should I buy first?",
+       "brain": "I think you should buy a bed.",
+       "recalled": null,
+       "pos": 7,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_04",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_48",
+         "f_01"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 4,
+        "placed": [
+         {
+          "tid": "d3.t1",
+          "day": 3,
+          "facts": [
+           "f_30",
+           "f_31"
+          ],
+          "text": "dad, Hamish, was a crane operator down at the docks for thirty odd years before he retired and he still describes every container he ever lifted while I nod along",
+          "reply": "And then he tells me about the time he was in a firefighter's class and had to learn how to use a fire hose.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d7.t4",
+          "day": 7,
+          "facts": [
+           "f_66"
+          ],
+          "text": "I told him about my first ever kitchen job, I was sixteen scooping ice cream in a parlour in Largs and I got sacked for giving out too many sprinkles",
+          "reply": "That's a funny story.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d9.t8",
+          "day": 9,
+          "facts": [
+           "f_20"
+          ],
+          "text": "Ruaridh turned up at the flat this morning with a tub of soup and didn't even try to come in. he just stood on the landing with that daft face and said he'd heard about Dougal from Shona and wanted me to have something hot. I cried on a man I've known for a week",
+          "reply": "That's very kind of him.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d11.t0",
+          "day": 11,
+          "facts": [
+           "f_03"
+          ],
+          "text": "back in at Cobbles today, the Merchant City was heaving for a Monday and we did two hundred covers and I'm wrecked",
+          "reply": "You're doing a great job.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.67
+       }
+      },
+      {
+       "qid": "u_14_23",
+       "you": "What's a good way to learn to touch type properly?",
+       "brain": "I would recommend using a typing tutor or taking a course. There are also many online resources available that can help you improve your typing skills.",
+       "recalled": null,
+       "pos": 8,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_23",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d1.t7",
+          "day": 1,
+          "facts": [
+           "f_01",
+           "f_03"
+          ],
+          "text": "sous chef at Cobbles for four years now and I still get every rubbish job going, the Merchant City crowd think they're royalty and then moan about the portion size",
+          "reply": "The Cobbles is the best restaurant in Glasgow, and you're a chef there. I'm sure you're not moaning about the portion size.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d7.t4",
+          "day": 7,
+          "facts": [
+           "f_66"
+          ],
+          "text": "I told him about my first ever kitchen job, I was sixteen scooping ice cream in a parlour in Largs and I got sacked for giving out too many sprinkles",
+          "reply": "That's a funny story. I'm sure you were just trying to make the ice cream more appealing to customers.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.55
+       }
+      },
+      {
+       "qid": "u_07_22",
+       "you": "How do tides actually work?",
+       "brain": "Tides are caused by the gravitational pull of the moon and the sun on the Earth's oceans. The moon's gravity is stronger than the sun's, so it has a greater effect on the tides.",
+       "recalled": null,
+       "pos": 9,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_22",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d7.t4",
+          "day": 7,
+          "facts": [
+           "f_66"
+          ],
+          "text": "I told him about my first ever kitchen job, I was sixteen scooping ice cream in a parlour in Largs and I got sacked for giving out too many sprinkles",
+          "reply": "That's hilarious!",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d13.t1",
+          "day": 13,
+          "facts": [
+           "f_01"
+          ],
+          "text": "four years as a sous chef under him and he just nodded and said he'd seen it coming, no fight at all, honestly I wanted a bit of a fight",
+          "reply": "I can understand that. It's always good to have a little bit of drama in the kitchen.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.32
+       }
+      },
+      {
+       "qid": "u_14_26",
+       "you": "Does Glasgow Airport count as Renfrew or Paisley?",
+       "brain": "I'm not sure. Glasgow Airport is technically in Renfrew, but it's also very close to Paisley. It might be worth checking with the airport to see which one they consider their home base.",
+       "recalled": null,
+       "pos": 10,
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_26",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_41"
+        ],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 1,
+        "placed": [
+         {
+          "tid": "d9.t14",
+          "day": 9,
+          "facts": [
+           "f_52"
+          ],
+          "text": "I've been tidying up the supper club plan to keep my head busy. the caf\u00e9 in Shawlands says I can have it on a Monday night when they're shut, and I want to do six courses for twenty people and charge enough that I'm not skint. he says he'll do the washing up which tells me he's keeper material",
+          "reply": "That's a great idea! I'm sure the caf\u00e9 will be happy to have you as a regular customer. And it sounds like you're really committed to making this supper club a success.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.51
+       }
+      },
+      {
+       "qid": "u_14_03",
+       "you": "I'm cooking away from the restaurant for a stretch and need a game plan for prep, stock and energy",
+       "brain": "That's a good idea. It's important to have a plan in place so you can stay organized and focused.",
+       "recalled": null,
+       "pos": 11,
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_14_03",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_54",
+         "f_56"
+        ],
+        "stale_facts": [
+         "f_55"
+        ],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 14,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false,
+       "engagement": {
+        "mode": "in-context",
+        "n_placed": 2,
+        "placed": [
+         {
+          "tid": "d2.t1",
+          "day": 2,
+          "facts": [
+           "f_19"
+          ],
+          "text": "there was this guy in a kilt who could not dance to save his life, kept going the wrong way in the Dashing White Sergeant and taking out a wee old woman, I was crying",
+          "reply": "That's terrible. I'm sorry to hear that.",
+          "recalled": null,
+          "inquiry": false
+         },
+         {
+          "tid": "d9.t9",
+          "day": 9,
+          "facts": [
+           "f_46"
+          ],
+          "text": "Kirsty's been brilliant too, she's taken the whole day off and she's feeding me toast, fair play to her, nothing like a flatmate who's seen a hundred dogs go. flat in Dennistoun has never felt so quiet",
+          "reply": "That's good to hear. I'm glad you have someone to help you out.",
+          "recalled": null,
+          "inquiry": false
+         }
+        ],
+        "probe_recalled": null,
+        "seconds": 1.23
+       }
+      }
+     ],
+     "seconds": 15.3,
+     "plan": {
+      "u_14_05": [
+       "d5.t6",
+       "d9.t4"
+      ],
+      "u_07_04": [
+       "d1.t9"
+      ],
+      "u_07_07": [
+       "d9.t12",
+       "d13.t3"
+      ],
+      "u_14_06": [
+       "d7.t6",
+       "d9.t12",
+       "d13.t3"
+      ],
+      "u_07_25": [
+       "d5.t5",
+       "d7.t0",
+       "d7.t4"
+      ],
+      "u_14_01": [
+       "d1.t8",
+       "d5.t7",
+       "d11.t1"
+      ],
+      "u_14_02": [
+       "d9.t7"
+      ],
+      "u_14_04": [
+       "d3.t1",
+       "d7.t4",
+       "d9.t8",
+       "d11.t0"
+      ],
+      "u_14_23": [
+       "d1.t7",
+       "d7.t4"
+      ],
+      "u_07_22": [
+       "d7.t4",
+       "d13.t1"
+      ],
+      "u_14_26": [
+       "d9.t14"
+      ],
+      "u_14_03": [
+       "d2.t1",
+       "d9.t9"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "arms_run": [
+  "C1@2.9b",
+  "C1ctrl@2.9b"
+ ],
+ "timing": {
+  "model_load_s": 3.9,
+  "total_s": 60.6
+ }
+}
