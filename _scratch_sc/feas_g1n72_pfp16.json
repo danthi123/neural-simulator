@@ -1,0 +1,51 @@
+{
+ "tag": "g1n72_pfp16",
+ "model": "/home/dant123/models/rwkv7/dl_g1n/rwkv7-g1n-7.2b-20261212-ctx65536.pth",
+ "steps": 480,
+ "rank": 8,
+ "load_s": 9.8,
+ "vram_after_load_GiB": 13.91,
+ "hoist_tmix": true,
+ "nvsmi_note": "torch max_memory_allocated (GiB)",
+ "decode_ms_per_token_raw": 25.3,
+ "turns": [
+  {
+   "user": "Hi, my sister is called Maya and she lives in Leeds.",
+   "reply": "Hi, my name is Daniel. I live in Leeds.",
+   "n_tok": 12,
+   "s": 0.55
+  },
+  {
+   "user": "What do you like to do on a rainy day?",
+   "reply": "Hi, my sister is called Maya and she lives in Leeds.",
+   "n_tok": 13,
+   "s": 0.46
+  },
+  {
+   "user": "I work as a nurse and I love long walks.",
+   "reply": "Hi, my name is Daniel. I live in Leeds.",
+   "n_tok": 12,
+   "s": 0.46
+  },
+  {
+   "user": "Do you remember where my sister lives?",
+   "reply": "Hi, my sister is called Maya and she lives in Leeds.",
+   "n_tok": 13,
+   "s": 0.43
+  },
+  {
+   "user": "Tell me something interesting about the sea.",
+   "reply": "Hi, my name is Daniel. I live in Leeds. I work as a nurse and I love long walks.",
+   "n_tok": 23,
+   "s": 0.68
+  }
+ ],
+ "turn_s_mean": 0.52,
+ "tok_total": 73,
+ "empty_replies": 0,
+ "vram_peak_chat_GiB": 13.68,
+ "episodes": 5,
+ "sleep_ok": false,
+ "sleep_error": "RuntimeError('expected mat1 and mat2 to have the same dtype, but got: float != c10::Half') ^^^^^^^^^\n  File \"/home/dant123/Projects/sim/_scratch/wt-mixday/brain/plastic_cortex.py\", line 415, in _forward\n    xx, state[i * 3], state[i * 3 + 1], v_first = self._tmix(i, xx, state[i * 3], v_first, state[i * 3 + 1])\n                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/dant123/Projects/sim/_scratch/wt-mixday/brain/plastic_cortex.py\", line 240, in _tmix\n    r = xr @ z[a_ + \"receptance.weight\"]\n        ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nRuntimeError: expected mat1 and mat2 to have the same dtype, but got: float != c10::Half\n",
+ "vram_peak_sleep_GiB": 13.6
+}

@@ -1,0 +1,52 @@
+{
+ "tag": "smoke",
+ "model": "0.1b",
+ "steps": 6,
+ "rank": 8,
+ "load_s": 1.8,
+ "vram_after_load_GiB": null,
+ "hoist_tmix": true,
+ "decode_ms_per_token_raw": 15.8,
+ "turns": [
+  {
+   "user": "Hi, my sister is called Maya and she lives in Leeds.",
+   "reply": "Hello, I'm glad you're visiting. How can I help you today?",
+   "n_tok": 16,
+   "s": 0.47
+  },
+  {
+   "user": "What do you like to do on a rainy day?",
+   "reply": "I love to read, write, and play games.",
+   "n_tok": 11,
+   "s": 0.33
+  },
+  {
+   "user": "I work as a nurse and I love long walks.",
+   "reply": "That's great! I'm glad you're enjoying your time off.",
+   "n_tok": 14,
+   "s": 0.42
+  },
+  {
+   "user": "Do you remember where my sister lives?",
+   "reply": "No, I don't. But I do know that she lives in Leeds.",
+   "n_tok": 16,
+   "s": 0.41
+  },
+  {
+   "user": "Tell me something interesting about the sea.",
+   "reply": "The sea is amazing! It's full of life and has many different species.",
+   "n_tok": 16,
+   "s": 0.41
+  }
+ ],
+ "turn_s_mean": 0.41,
+ "tok_total": 73,
+ "empty_replies": 0,
+ "vram_peak_chat_GiB": null,
+ "episodes": 5,
+ "sleep_s": 2.7,
+ "vram_peak_sleep_GiB": null,
+ "sleep_steps_run": 6,
+ "sleep_ok": false,
+ "sleep_error": "TypeError(\"float() argument must be a string or a real number, not 'tuple'\") Traceback (most recent call last):\n  File \"/home/dant123/Projects/sim/_scratch/wt-mixday/_scratch_sc/feas.py\", line 60, in <module>\n    R[\"loss_first\"] = float(losses[0]) if len(losses) else None; R[\"loss_last\"] = float(losses[-1]) if len(losses) else None\n                      ^^^^^^^^^^^^^^^^\nTypeError: float() argument must be a string or a real number, not 'tuple'\n"
+}

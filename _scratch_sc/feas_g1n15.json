@@ -1,0 +1,55 @@
+{
+ "tag": "g1n15",
+ "model": "/home/dant123/models/rwkv7/dl_g1n/rwkv7-g1n-1.5b-20261212-ctx65536.pth",
+ "steps": 480,
+ "rank": 8,
+ "load_s": 5.5,
+ "vram_after_load_GiB": 8.7,
+ "hoist_tmix": true,
+ "nvsmi_note": "torch max_memory_allocated (GiB)",
+ "decode_ms_per_token_raw": 7.2,
+ "turns": [
+  {
+   "user": "Hi, my sister is called Maya and she lives in Leeds.",
+   "reply": "Hi, my sister is called Maya and she lives in Leeds.",
+   "n_tok": 13,
+   "s": 0.31
+  },
+  {
+   "user": "What do you like to do on a rainy day?",
+   "reply": "I like to read books and watch movies.",
+   "n_tok": 9,
+   "s": 1.33
+  },
+  {
+   "user": "I work as a nurse and I love long walks.",
+   "reply": "I love long walks too.",
+   "n_tok": 6,
+   "s": 0.24
+  },
+  {
+   "user": "Do you remember where my sister lives?",
+   "reply": "Yes, I remember where my sister lives.",
+   "n_tok": 9,
+   "s": 1.49
+  },
+  {
+   "user": "Tell me something interesting about the sea.",
+   "reply": "The sea is full of fish and other marine animals.",
+   "n_tok": 11,
+   "s": 0.21
+  }
+ ],
+ "turn_s_mean": 0.72,
+ "tok_total": 48,
+ "empty_replies": 0,
+ "vram_peak_chat_GiB": 8.71,
+ "episodes": 5,
+ "sleep_s": 117.6,
+ "vram_peak_sleep_GiB": 10.63,
+ "sleep_steps_run": 480,
+ "loss_first": "(3.2108871936798096, 0.0)",
+ "loss_last": "(0.14027591049671173, 0.01409934088587761)",
+ "sleep_ok": true,
+ "post_sleep_reply": "My sister lives in Leeds."
+}

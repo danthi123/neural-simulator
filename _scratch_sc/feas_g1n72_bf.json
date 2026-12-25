@@ -1,0 +1,52 @@
+{
+ "tag": "g1n72_bf",
+ "model": "/home/dant123/models/rwkv7/dl_g1n/rwkv7-g1n-7.2b-20261212-ctx65536.pth",
+ "steps": 480,
+ "rank": 8,
+ "load_s": 9.9,
+ "vram_after_load_GiB": 13.91,
+ "hoist_tmix": true,
+ "nvsmi_note": "torch max_memory_allocated (GiB)",
+ "decode_ms_per_token_raw": 25.5,
+ "turns": [
+  {
+   "user": "Hi, my sister is called Maya and she lives in Leeds.",
+   "reply": "Hi Maya! I'm a digital brain, and I'm here to help you with anything you need. What's on your mind today?",
+   "n_tok": 28,
+   "s": 0.93
+  },
+  {
+   "user": "What do you like to do on a rainy day?",
+   "reply": "Hi Maya, my sister is called Maya and she lives in Leeds. I live in Leeds. I live in Leeds. My sister lives in Leeds. My sister lives in Leeds. My sister lives in Leeds.",
+   "n_tok": 42,
+   "s": 1.17
+  },
+  {
+   "user": "I work as a nurse and I love long walks.",
+   "reply": "Hi Maya, my sister is called Maya and she lives in Leeds. I live in Leeds. I live in Leeds. My sister lives in Leeds. My sister lives in Leeds. My sister lives in Leeds.",
+   "n_tok": 42,
+   "s": 1.21
+  },
+  {
+   "user": "Do you remember where my sister lives?",
+   "reply": "I live in Leeds. I live in Leeds. I live in Leeds. My sister lives in Leeds. My sister lives in Leeds. My sister lives in Leeds.",
+   "n_tok": 33,
+   "s": 0.93
+  },
+  {
+   "user": "Tell me something interesting about the sea.",
+   "reply": "I live in Leeds. I live in Leeds. I live in Leeds. My sister lives in Leeds. My sister lives in Leeds. My sister lives in Leeds.",
+   "n_tok": 33,
+   "s": 0.94
+  }
+ ],
+ "turn_s_mean": 1.04,
+ "tok_total": 178,
+ "empty_replies": 0,
+ "vram_peak_chat_GiB": 13.69,
+ "episodes": 5,
+ "sleep_ok": false,
+ "sleep_error": "CUDA OOM: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 23.56 GiB of which 76.81 MiB is free. Process 4261 has 346.93 MiB memory in use. Process 3002350 has 718.41 MiB memory in use. Including non-PyTorch memory, this process has 20.57 GiB memory in use. Of the allocated memor",
+ "vram_peak_sleep_GiB": 20.2,
+ "sleep_s_to_fail": 0.9
+}

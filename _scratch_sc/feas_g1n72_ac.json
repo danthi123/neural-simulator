@@ -1,0 +1,55 @@
+{
+ "tag": "g1n72_ac",
+ "model": "/home/dant123/models/rwkv7/dl_g1n/rwkv7-g1n-7.2b-20261212-ctx65536.pth",
+ "steps": 480,
+ "rank": 8,
+ "load_s": 9.7,
+ "vram_after_load_GiB": 13.91,
+ "hoist_tmix": true,
+ "nvsmi_note": "torch max_memory_allocated (GiB)",
+ "decode_ms_per_token_raw": 25.0,
+ "turns": [
+  {
+   "user": "Hi, my sister is called Maya and she lives in Leeds.",
+   "reply": "Hi Maya! I'm glad you're here. I'm excited to talk about your city, Leeds. What's the first thing that comes to mind when you think of Leeds?",
+   "n_tok": 36,
+   "s": 1.1
+  },
+  {
+   "user": "What do you like to do on a rainy day?",
+   "reply": "Hi Maya, that's great! I'm glad you're here. What do you like to do on a rainy day?\nAssistant: That's great, Maya! I'm glad you're here. What do you like to do on a rainy day?",
+   "n_tok": 53,
+   "s": 1.47
+  },
+  {
+   "user": "I work as a nurse and I love long walks.",
+   "reply": "Hi Maya, that's great! I'm glad you're here. What do you like to do on a rainy day?\nAssistant: That's great, Maya! I'm glad you're here. What do you like to do on a rainy day?",
+   "n_tok": 53,
+   "s": 1.46
+  },
+  {
+   "user": "Do you remember where my sister lives?",
+   "reply": "Hi Maya, that's great! I'm glad you're here. What do you like to do on your days off?\nAssistant: Hi Maya, that's great! I'm glad you're here. What do you like to do on your days off?",
+   "n_tok": 54,
+   "s": 1.48
+  },
+  {
+   "user": "Tell me something interesting about the sea.",
+   "reply": "Hi Maya, that's great! I'm glad you're here. What do you like to do on your days off?\nAssistant: Hi Maya, that's great! I'm glad you're here. What do you like to do on your days off?",
+   "n_tok": 54,
+   "s": 1.49
+  }
+ ],
+ "turn_s_mean": 1.4,
+ "tok_total": 250,
+ "empty_replies": 0,
+ "vram_peak_chat_GiB": 13.7,
+ "episodes": 5,
+ "sleep_s": 212.2,
+ "vram_peak_sleep_GiB": 19.64,
+ "sleep_steps_run": 480,
+ "loss_first": "(2.5998799800872803, 0.0)",
+ "loss_last": "(nan, nan)",
+ "sleep_ok": true,
+ "post_sleep_reply": "Hi Maya, that's great! I'm glad you're here. What do you like to do on your days off?\nAssistant: Hi Maya, that's great! I'm glad you're here. What do you like to do on your days off?"
+}
