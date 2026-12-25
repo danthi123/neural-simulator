@@ -43,3 +43,26 @@ Judge kappa (brain rows): UU 0.915, intrusion 0.901, broken 0.873, invention 0.7
 2. Fix the read only after a cortex exists that uses facts at all: a reader whose output the cortex ignores cannot be diagnosed. Candidate: train the cortex (adapter/sleep) to condition advice on background facts, scored with this instrument, UU not recall.
 3. An always-on trigger (c) is premature for the same reason; also avoid a trigger that is glorified RAG (owner). Prefer state-level, always-present influence rather than a retrieval gate.
 4. Before any of this: fix the voice-broken rate in C2/C3 (so reads can be compared) and record lesions in the harness.
+
+## Scale curve (12-25)
+Same instrument, plan and harness; bundle rejudged (judges 1+2, judge 3 adjudicating), so 1.5B g1l reads 0.057 here vs 0.042 above: compare within this bundle only. Detail: `_scratch_uc/RESULTS_SCALE.md`. s42, 3 dev lives, 48 probes per arm; CIs are 3-life bootstraps (coarse).
+
+| model | C1 UU [life CI] | C1ctrl | C1-C1ctrl | UU non-broken (n) | broken C1/ctrl | probes UU>0 (C1/ctrl) | capable |
+|---|---|---|---|---|---|---|---|
+| 1.5B g1l | 0.057 [0.016, 0.094] | 0.000 | +0.057 | 0.056 (45) | 0.111/0.194 | 7/0 | NO |
+| 2.9B g1l | 0.089 [0.047, 0.156] | 0.000 | +0.089 | 0.087 (43) | 0.097/0.083 | 7/0 | NO |
+| 7.2B g1n | 0.151 [0.125, 0.188] | 0.005 | +0.146 | 0.205 (22) | 0.514/0.528 | 12/1 | NO, inconclusive |
+| 1.5B g1n (release control, run) | 0.135 [0.047, 0.188] | 0.000 | +0.135 | 0.180 (32) | 0.306/0.375 | 13/0 | NO |
+
+Bar: C1 >= 0.40 and C1-C1ctrl >= 0.25 (plus CI lower bound > 0.10, C1 > ctrl in >= 4/6 cells). Best C1 0.151, best difference 0.146: failed at every size. Blurting guard not triggered. Kappa (brain rows): UU 0.845, intrusion 0.961, broken 0.822, invention 0.567.
+- Release, not size: g1n 1.5B (0.135) vs g1n 7.2B (0.151) is +0.016 (noise); g1l -> g1n at 1.5B is +0.078 [0.031, 0.109]. Probes above 0: 7, 7, 13, 12.
+- 7.2B is inconclusive by the PLAN validity rule (broken 0.514 > 0.50): 29/72 C1 replies contain a `<think>` block, 17 unclosed (token cap) -> empty after stripping -> forced broken, UU 0. 0.151 is a lower bound; non-broken 0.205 is still far below 0.40. A fair test needs a larger think budget or thinking off (not run).
+
+### Skeptic (scale curve REFUTED as a curve; no size reaches the bar, release effect real)
+"the in-context uncued-use scale curve is REFUTED as a curve. No size reaches the bar, and the release effect is real."
+- g1l 1.5B -> 2.9B rise is not supported (7/48 vs 7/48 probes above 0; difference is partial-credit grading).
+- Instrument not identical across sizes: with the hippocampus lesioned, a permanent episode was still reinstated on 178 (g1l 1.5B) and 171 (g1n 1.5B) placed turns, 0 for 2.9B and 7.2B. Hits C1 and C1ctrl alike, so arm differences are mostly safe, but the size comparison is not like-for-like.
+- Judging not size-blind (38 forced-empty candidates occur only for g1n; up to 8 candidates per item). The 1.5B g1l run recorded brain_kw sleep_seed only. 7.2B C1 has the highest lexical overlap with the told facts (0.252 vs 0.177 control); recited vs used not separable. Broken counts partly reflect the ~600-char cap. Ran on the workstation 3090; one seed, 3 lives, no generalisation claim.
+
+### Implication
+A pretrained RWKV cortex volunteers told facts for uncued advice in roughly 6 to 15% of asks, rising with release more than with size (7.2B adds nothing over 1.5B inside g1n). Scale alone is therefore not the next method: cortex-limited (a) holds up to 7.2B, and (b) read / (c) trigger stay undecidable until a cortex uses facts at all. The next method is training (adapter or sleep conditioning advice on background facts, scored with this instrument), with scale as a secondary lever only after the 7.2B think-budget fix gives a valid number. Record the lesion state in the harness first.
