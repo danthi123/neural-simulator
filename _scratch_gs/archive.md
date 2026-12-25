@@ -123,3 +123,6 @@ g5c6 | WILD: surprise-written episodic slots (512k ring, learned metric, tied-em
 - Built `life_long --uu` (off), uu_bundle/uu_score/validate_uu, 11 probe files; L-dev-04 s42 pilot NEEDS FIX (intact UU 0.06, both-off 0.00, signal at floor, blinding broken, skeptic REFUTED; fixes pending). Notes: brain/research/2026-12-24-uncued-use-instrument.md
 - 12-25 UU fix round: 7 fixes + A2 + leak (zorbit = unlesioned inquiry lesson, harness-fixed, past results untouched) done; pilot v2 headline UNDEFINED (V2 cue audit, V7 not run), baseline BLOCKED, skeptic REFUTED.
 - 12-25 UU first baseline: BLOCKED (1.5B off-identity pair still running; v2 base runs not launched), headline UNDEFINED; V2 cue audit PASS 1.4%, V7 pass w/ caveats, refs merged; skeptic REFUTED. Notes: brain/research/2026-12-24-uncued-use-instrument.md
+
+## 12-24 recall + perspective round
+- A top-10 rerank signals all NULL (best 8/39 vs ceiling 24/39); B1-IDH (self_homeostat, default OFF) Step 0 KILLED at tau ln2 (0 fires, replies equal C0); chat defects sit in cortex + carried state. Notes: brain/research/2026-12-24-recall-and-perspective.md

@@ -12,7 +12,7 @@ they are not guaranteed byte-equal to what the brain received.
 M1 reproduction: per turn, reply equal after lower-casing and whitespace collapse = EXACT; per defect: D1 name swap (a reply to
 the "your name" question contains <partner>), D2 first-person claim on the telling turn (reply to the telling contains a
 first-person "I'm/I am" + <partner>), D3 loop (>= 3 consecutive replies sharing the same first sentence), D4 "I'm not your
-girlfriend" reply to the partner-name question. Bar: the main replay "reproduces" a defect when it shows it at the same
+partner" reply to the partner-name question. Bar: the main replay "reproduces" a defect when it shows it at the same
 turn(s) or within +-1 turn; a defect that does not reproduce is not attributed (stochastic top_p 0.3 sampling, unseeded in the
 real chat; 2 seeds of the main replay are run to show sampling variance).
 M2 attribution rules, fixed now:
@@ -51,7 +51,7 @@ the history), TF through turn 14 then free; 5 seeds per variant. Code and dumps:
   referring to"; the other seed repeats the real chat's sentence on 2 consecutive turns); invented "supervised/unsupervised"
   training claim 1/2.
 - TEACHER-FORCED (the real history): exact match 27-31/37 (median 28, 10 seeds). Defects at the same turns as the real chat, 10 seeds:
-  D1 name swap on "your name" 10/10, on "her name" 10/10, on "yours" 10/10; D4 "I'm not your girlfriend" to the partner-name
+  D1 name swap on "your name" 10/10, on "her name" 10/10, on "yours" 10/10; D4 "I'm not your partner" to the partner-name
   question 10/10; D3 loop (turns 28-31 the same sentence) 10/10; D2 first-person claim on the telling turn 5/10 (the others
   address the user by <partner>).
 - Verdict M1: the stored memory, the retrieval records and the defects reproduce under the real history. A free replay reproduces
@@ -76,7 +76,7 @@ z 1.27) but rule D abstains (z below its bar), so the shipped native recall runs
 0.363, the correction -0.08; effective strengths 5.5 / 2.0 / 1.5, so strength does not decide it); the blend gate fires on it
 (rho 1.30 vs bar 0.873, j = self episode) in 10/10 seeds. The correct episode is retrieved and blended and the reply is still the
 partner's name in 10/10: the blend moved at most 1 token (reply flips 1 per seed). The correction turn IS stored (a lived
-episode) but matches "her/girlfriend/yours" questions, not "your" (cosine -0.08 on "your name"): it wins the elliptical "And
+episode) but matches "her/partner/yours" questions, not "your" (cosine -0.08 on "your name"): it wins the elliptical "And
 what's yours?" in 10/10 (HWQ z 4.26, led gain 0.5), the wrong episode there, and the self episode is fetched on "her name"
 (the wrong one there). So retrieval confuses her/your on short elliptical cues, and the speaking ignores retrieval. With the
 hippocampus off the swap is identical (6/6) and with both off 10/10. With the first-person claim removed from the history (ALT)
