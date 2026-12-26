@@ -509,6 +509,8 @@ def live_day(home: str, cortex, day: dict, ledger: dict, sim: SimClock, seed: in
         if "recall_choice" in info:     # only with Brain(recall_choice=...) on: chosen, z, abstained, took
             row["recall_choice"] = info["recall_choice"]
             row["recall_choice_ms"] = info.get("recall_choice_ms")   # the online update's and the choice's cost
+        if "carry_state" in info:     # only with Brain(carry_state=True): state source, tokens, nights (CS engagement)
+            row["carry_state"] = info["carry_state"]
         rows.append(row)
     b.save()
     live_s = round(time.time() - t0, 1)

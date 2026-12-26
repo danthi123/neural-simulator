@@ -350,6 +350,7 @@ ADAPTERS = "cortex_adapters.pt"
 EPISODES = "episodes"            # one file per episode (tensors), written once
 EPISODE_INDEX = "episodes.json"  # text + strength/uses/times per episode, rewritten after a turn (small)
 INQUIRY_FILE = "inquiry_episode.pt"   # the inquiry lesson (outside the episode list), written once
+CARRY_FILE = "carried_state.pt"   # Brain(carry_state=True) only: the working state + recent replies at the last save
 LOCK = ".lock"
 
 # Sleep settings per cortex size (adopt-1.5b plan step 8), keyed by Cortex.model_name's size tag. No silent fallback:
@@ -602,7 +603,8 @@ class Brain:
                  sleep_rule: str | None = None, sleep_rule_kw: dict | None = None, corefer_supersede=None,
                  reply_mismatch=None, habit_mismatch=None, comparator_write: bool = False, recall_seq_k: int | None = None,
                  sleep_dream_renorm: float | None = None, sleep_habit_contract: bool | None = None,
-                 act_read: str | None = None, self_homeostat=None, reader_path: str | None = None):
+                 act_read: str | None = None, self_homeostat=None, reader_path: str | None = None,
+                 carry_state: bool = False):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -914,6 +916,16 @@ class Brain:
         (adapters off) references that base, so sleep neither erases nor fights the reader; the consolidated_off lesion leaves it on;
         raw-cortex reads (inner recollection, B*, HWQ off-pass, blend) see it. Refused: a Cortex already merged with another reader (or a
         default Brain on a merged Cortex), a home made without / with another reader. meta.json records meta["reader"] when on.
+        carry_state: (switch, default OFF = False: nothing here runs, no file, no info key; every session starts from the birth
+        state exactly as before; _scratch_cs/BARS.md) the working context persists. In an RWKV cortex the conversation's
+        context IS the recurrent state; on, save() also writes self.state (every tensor exactly, dtype kept, on CPU) and the
+        recent-reply list to <home>/carried_state.pt, and opening an existing home loads them back (before the restart night),
+        so the next session goes on from where the last one ended, through the nights. No retrieval and no gate: the state is
+        read on every token of every turn; consolidation still runs at night (the state was written by the cortex of before
+        that night). A home with no carried file (born now, or lived with the switch off) starts from birth. carry_reset()
+        puts the loaded state back (a probe question starts from a clone of it and commits nothing). Engagement:
+        info["carry_state"] = {source: carried | birth, tokens (read into this state since it began, before the turn),
+        tokens_since_load, nights (slept since the state began)}. Runtime only (meta.json unchanged); pass it each time.
         self_homeostat: (switch, default OFF = None: hear() is byte-identical to before; the identity homeostat, round 3 B1-IDH,
         _scratch_rp/DESIGN.md) None / False = off; True or {"tau": ln 2, "ladder": [0.25, 0.5, 1.0], "commit_gate": True} = on.
         The self read s(S) is the mean per-token NLL of each permanent self episode's stored answer given its stored
@@ -1517,6 +1529,7 @@ class Brain:
             self.raw_cortex = cortex or Cortex(model_path=resolve_model(cortex_model), device=device)
             self.cortex_model = getattr(self.raw_cortex, "model_name", None)   # None for a test mock
             self.reader_path, self.reader_info = reader_path, None
+            self.carry_state = bool(carry_state)   # CS (default OFF: no file read or written, no info key)
             if reader_path is not None or vars(self.raw_cortex).get("reader_merge") is not None \
                     or os.path.exists(os.path.join(home, "meta.json")):
                 self._merge_reader(reader_path)   # TU D3-B (default OFF: reader_path None, no merge, no record, no home key)
@@ -1578,6 +1591,8 @@ class Brain:
             self.meta = {"name": name, "friend": friend, "born": clock.now(), "turns": 0, "sleeps": 0, "last_sleep": 0.0,
                          "cortex_model": self.cortex_model}
             loaded = self.load()
+            if self.carry_state:   # CS: the working state of the last save (else the birth state), before the restart night
+                self._carry_load(loaded)
             if loaded and self._rc is not None and not rc_had_stats:
                 # BEFORE the restart night: its save() then writes the bootstrapped statistics (bootstrapping after it
                 # left an EMPTY recall_stats.pt on disk, so the next open neither loaded nor rebuilt them) and the
@@ -1731,6 +1746,8 @@ class Brain:
         """Process one user turn; returns (reply, info). Memory returns as cortical state, never as text."""
         text = text.strip()
         info = {"recalled": None, "similarity": None, "stored": False}
+        if self.carry_state:   # CS engagement: the state this reply is spoken from (before the turn)
+            info["carry_state"] = self.carry_record()
         if self.act_read is not None:   # engagement record: the read is made once, before anything else
             self._act_cache = {}
             info["act"] = dict(self._act(text))
@@ -1809,6 +1826,10 @@ class Brain:
         self.meta["turns"] += 1
         if self.arousal is not None:
             info["arousal"] = self.arousal.readout()
+        if self.carry_state:   # CS: what the exchange read into the carried state (the turn's record was taken before speaking)
+            n = self._carry_count(text, reply)
+            self._carry_tokens += n
+            self._carry_since += n
         return reply, info
 
     def _speak_turn(self, text: str, info: dict, known: bool, route, o=None, keep: dict | None = None):
@@ -3932,6 +3953,8 @@ class Brain:
         else:
             meta.pop("inner_recollection", None)
         self._write_json("meta.json", meta)
+        if self.carry_state:   # CS: the working state goes with the home (never written with the switch off)
+            self._carry_save()
         if self.slept_gate is not None:   # ACS-2 day buffer (heard text only); never written with the switch off
             self._write_json(LIVED_FILE, list(self._lived_turns))
         if self._rc is not None:   # Brain(recall_choice): the online statistics (never written with the switch off)
@@ -3954,6 +3977,50 @@ class Brain:
             self._adapters_dirty = False
 
     _adapters_dirty = False
+    carry_state = False   # class default: an object built without __init__ (a test stub) is OFF
+
+    # ---- carried working state (Brain(carry_state=True); _scratch_cs/BARS.md) ----
+    def _carry_load(self, loaded: bool):
+        """The working state and recent replies of the last save, if this home has them (else the birth state already in
+        self.state). Keeps a private copy for carry_reset(). Refuses a file whose tensors do not match the birth base."""
+        self._carry_source, self._carry_tokens, self._carry_nights0 = "birth", 0, int(self.meta.get("sleeps", 0))
+        p = os.path.join(self.home, CARRY_FILE)
+        if loaded and os.path.exists(p):
+            blob = torch.load(p, map_location="cpu", weights_only=True)
+            st = blob["state"]
+            if len(st) != len(self.base) or any((x is None) != (b is None) or (x is not None and x.shape != b.shape)
+                                                for x, b in zip(st, self.base)):
+                raise ValueError(f"{p}: the carried state does not match this cortex's birth state (shapes)")
+            self.state = [None if x is None else x.to(b.device) for x, b in zip(st, self.base)]
+            self._recent_replies = list(blob["recent"])
+            self._carry_source, self._carry_tokens = "carried", int(blob["tokens"])
+            self._carry_nights0 = int(blob["nights0"])
+        self._carry_since = 0
+        self._carry0 = ([None if x is None else x.clone() for x in self.state], list(self._recent_replies), self._carry_tokens)
+
+    def _carry_save(self):
+        p = os.path.join(self.home, CARRY_FILE)
+        blob = {"state": [None if x is None else x.detach().cpu().clone() for x in self.state],
+                "recent": list(self._recent_replies), "tokens": int(self._carry_tokens), "nights0": int(self._carry_nights0),
+                "sleeps": int(self.meta.get("sleeps", 0)), "turns": int(self.meta.get("turns", 0)), "saved": float(clock.now())}
+        torch.save(blob, p + ".tmp")
+        os.replace(p + ".tmp", p)
+
+    def carry_reset(self):
+        """Back to the state loaded at open (a clone), its recent replies and token count: a probe question starts here."""
+        st, rec, tok = self._carry0
+        self.state = [None if x is None else x.clone() for x in st]
+        self._recent_replies = list(rec)
+        self._carry_tokens, self._carry_since = tok, 0
+
+    def carry_record(self) -> dict:
+        return {"source": self._carry_source, "tokens": int(self._carry_tokens), "tokens_since_load": int(self._carry_since),
+                "nights": int(self.meta.get("sleeps", 0)) - self._carry_nights0}
+
+    def _carry_count(self, text: str, reply: str) -> int:
+        """Tokens of the exchange as commit_exchange reads it (the heard turn, the reply prompt, the reply)."""
+        head, sep = ("Assistant: <think></think>", "") if self.fake_think else ("Assistant:", " ")
+        return len(self.raw_cortex.pipe.encode(f"User: {text}\n\n{head}{sep}{reply}\n\n"))
 
     def _write_json(self, name, obj):
         tmp = os.path.join(self.home, name + ".tmp")

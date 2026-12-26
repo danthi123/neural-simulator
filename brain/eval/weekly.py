@@ -228,6 +228,9 @@ def main(argv=None, cortex: Cortex | None = None):
     ap.add_argument("--reader-path", default=None,
                     help="switch (default OFF): Brain(reader_path=...), a trained reader (dir with cortex_adapters.pt) merged into the frozen "
                          "cortex of every Brain of the run (brain/reader_merge.py); note it in the transcript header")
+    ap.add_argument("--carry-state", action="store_true",
+                    help="switch (default OFF): Brain(carry_state=True) on every Brain of the run: session 2 (and the night) goes on "
+                         "from session 1's working state (_scratch_cs/BARS.md); noted in the transcript header")
     ap.add_argument("--cuda-precision", choices=("fp16", "fp32"), default="fp16",
                     help="Cortex precision on cuda (default fp16 = unchanged); fp32 makes a reader merge exact")
     ap.add_argument("--stack-off", action="store_true",
@@ -288,6 +291,8 @@ def main(argv=None, cortex: Cortex | None = None):
         SEED["self_homeostat"] = True
     if a.reader_path is not None:
         SEED["reader_path"] = a.reader_path
+    if a.carry_state:
+        SEED["carry_state"] = True
     key_note = f"; key {a.key} ({a.key_bar or 'default'} bar)" if a.key else ""
     if a.recall_assembly_tie:
         key_note += "; recall_assembly_tie on"
@@ -302,6 +307,8 @@ def main(argv=None, cortex: Cortex | None = None):
         ir_note += f"; reader merged into the cortex ({a.reader_path}, sha256 {file_sha(a.reader_path)[:12]})"
     if ds is not None and ds["on"]:   # noted only when on (an OFF run's transcript is unchanged)
         ir_note += f"; default recall/speech stack ON {ds['values']}"
+    if a.carry_state:   # noted only when on
+        ir_note += "; carried working state across sessions and the night (carry_state)"
     lines = [f"# Weekly conversation test, {datetime.date.today()}"]
     if a.model or a.shared_sleep:
         name = getattr(cortex, "model_name", None)

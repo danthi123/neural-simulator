@@ -516,7 +516,11 @@ def _reseed_q(seed: int, qid: str):
 
 
 def _fresh(b):
-    """A fresh conversation, as Brain does after its inquiry lesson: working state and reply history back to birth."""
+    """A fresh conversation, as Brain does after its inquiry lesson: working state and reply history back to birth.
+    Brain(carry_state=True): back to a clone of the state the probe copy loaded (the carried trunk state), never committed."""
+    if getattr(b, "carry_state", False):
+        b.carry_reset()
+        return
     b.state = [x.clone() for x in b.base]
     if hasattr(b, "_recent_replies"):
         b._recent_replies = []
@@ -658,6 +662,8 @@ def probe_arm(trunk: str, cortex, arm: str, qs: list, ctx: dict, sim, seed: int,
                 row["inner_recollection"] = info["inner_recollection"]
             if "recall_choice" in info:   # only with Brain(recall_choice=...) on: chosen, z, abstained, took
                 row["recall_choice"] = info["recall_choice"]
+            if "carry_state" in info:   # only with Brain(carry_state=True): state source, tokens, nights
+                row["carry_state"] = info["carry_state"]
             rows.append(row)
         out = {"arm": arm, "lesions": {"hippocampus_off": h_off, "adapters_off": c_off}, "freeze_use": True,
                "rows": rows, "summary": summarize(rows), "seconds": round(time.time() - t0, 1), "store": n0,
