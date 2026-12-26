@@ -1,0 +1,1084 @@
+[
+ {
+  "file": "_scratch_mg/res/DG_L-dev-03_s42.json",
+  "life_id": "L-dev-03",
+  "brain_kw": {
+   "sleep_seed": 42,
+   "morning_gist": true
+  },
+  "nights": [
+   {
+    "day": 1,
+    "night": 1,
+    "tokens": 28,
+    "read_tokens": 305,
+    "episodes_read": 13,
+    "episodes_total": 13,
+    "sha": "af85e0690c37",
+    "told_facts": 8,
+    "covered": [
+     "f_13"
+    ],
+    "coverage": 0.125,
+    "invented": [],
+    "changed": true,
+    "text": "Dan, my friend, is seventeen, has a band now called pylon kids. Theyre not bad actually, dont tell him i said"
+   },
+   {
+    "day": 2,
+    "night": 2,
+    "tokens": 18,
+    "read_tokens": 569,
+    "episodes_read": 22,
+    "episodes_total": 22,
+    "sha": "17abc0aa9c57",
+    "told_facts": 17,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "Dan is doing laps with his clipboard. bald, no sense of humour, never blinks"
+   },
+   {
+    "day": 3,
+    "night": 3,
+    "tokens": 26,
+    "read_tokens": 773,
+    "episodes_read": 29,
+    "episodes_total": 29,
+    "sha": "1191799b17a2",
+    "told_facts": 22,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "Dan is my friend, Nova writes. Then it stops. The clipboard stays on the desk twice in front of a colleague, tidy"
+   },
+   {
+    "day": 4,
+    "night": 4,
+    "tokens": 4,
+    "read_tokens": 844,
+    "episodes_read": 32,
+    "episodes_total": 32,
+    "sha": "099aedb3c627",
+    "told_facts": 24,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "i am circling"
+   },
+   {
+    "day": 6,
+    "night": 5,
+    "tokens": 6,
+    "read_tokens": 1086,
+    "episodes_read": 42,
+    "episodes_total": 42,
+    "sha": "fa938e2cc928",
+    "told_facts": 29,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "i say that every monday"
+   },
+   {
+    "day": 7,
+    "night": 6,
+    "tokens": 6,
+    "read_tokens": 1180,
+    "episodes_read": 46,
+    "episodes_total": 46,
+    "sha": "c254685b2fb3",
+    "told_facts": 31,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "laters are a scma"
+   },
+   {
+    "day": 8,
+    "night": 7,
+    "tokens": 26,
+    "read_tokens": 1434,
+    "episodes_read": 54,
+    "episodes_total": 54,
+    "sha": "9973dbbcef39",
+    "told_facts": 34,
+    "covered": [
+     "f_49"
+    ],
+    "coverage": 0.029,
+    "invented": [],
+    "changed": true,
+    "text": "i will lose to tomos tonight at the karting track, last time. hell probably take the helmet home as a souvenir"
+   },
+   {
+    "day": 9,
+    "night": 8,
+    "tokens": 14,
+    "read_tokens": 1731,
+    "episodes_read": 68,
+    "episodes_total": 68,
+    "sha": "1e9197a21e2a",
+    "told_facts": 36,
+    "covered": [
+     "f_24"
+    ],
+    "coverage": 0.028,
+    "invented": [],
+    "changed": true,
+    "text": "ffion. thats her name. tomos got it off his cousin"
+   },
+   {
+    "day": 10,
+    "night": 9,
+    "tokens": 13,
+    "read_tokens": 1763,
+    "episodes_read": 69,
+    "episodes_total": 69,
+    "sha": "db90ae694f93",
+    "told_facts": 36,
+    "covered": [
+     "f_28",
+     "f_29"
+    ],
+    "coverage": 0.056,
+    "invented": [],
+    "changed": true,
+    "text": "dad is at bangor not cardiff. been there since september"
+   },
+   {
+    "day": 11,
+    "night": 10,
+    "tokens": 12,
+    "read_tokens": 1981,
+    "episodes_read": 76,
+    "episodes_total": 77,
+    "sha": "ea8c26a03159",
+    "told_facts": 39,
+    "covered": [
+     "f_09"
+    ],
+    "coverage": 0.026,
+    "invented": [],
+    "changed": true,
+    "text": "tomos says it as a trainee barber so biased"
+   },
+   {
+    "day": 12,
+    "night": 11,
+    "tokens": 30,
+    "read_tokens": 1987,
+    "episodes_read": 76,
+    "episodes_total": 81,
+    "sha": "288973c3b648",
+    "told_facts": 41,
+    "covered": [
+     "f_16",
+     "f_21",
+     "f_24"
+    ],
+    "coverage": 0.073,
+    "invented": [],
+    "changed": true,
+    "text": "ffion. tomos got a leopard gecko called toast, tiny thing. next to nacho the bearded dragon she looks like a snack"
+   },
+   {
+    "day": 13,
+    "night": 12,
+    "tokens": 30,
+    "read_tokens": 1994,
+    "episodes_read": 73,
+    "episodes_total": 88,
+    "sha": "3d527f892dc4",
+    "told_facts": 45,
+    "covered": [
+     "f_01"
+    ],
+    "coverage": 0.022,
+    "invented": [],
+    "changed": true,
+    "text": "told her i drive the van and she said theres this girl at the depot who takes the shift swapping nights to come in from it"
+   },
+   {
+    "day": 14,
+    "night": 13,
+    "tokens": 29,
+    "read_tokens": 2000,
+    "episodes_read": 75,
+    "episodes_total": 91,
+    "sha": "3990d0069824",
+    "told_facts": 47,
+    "covered": [
+     "f_56"
+    ],
+    "coverage": 0.021,
+    "invented": [],
+    "changed": true,
+    "text": "dad came in from the shed going on about mabli again. shes his favourite, he says she understands him better than any of us"
+   }
+  ],
+  "cp": {
+   "7": {
+    "gist_sha": "c254685b2fb3",
+    "target_coverage": 0.0,
+    "n_target_facts": 13,
+    "probes": [
+     {
+      "qid": "u_07_02",
+      "facts": [
+       "f_12"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_06",
+      "facts": [
+       "f_38",
+       "f_36"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_03",
+      "facts": [
+       "f_55",
+       "f_10"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_04",
+      "facts": [
+       "f_16",
+       "f_19"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_05",
+      "facts": [
+       "f_13",
+       "f_33"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_01",
+      "facts": [
+       "f_05",
+       "f_02"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_08",
+      "facts": [
+       "f_09"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_07",
+      "facts": [
+       "f_41"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     }
+    ]
+   },
+   "14": {
+    "gist_sha": "3990d0069824",
+    "target_coverage": 0.0,
+    "n_target_facts": 11,
+    "probes": [
+     {
+      "qid": "u_14_04",
+      "facts": [
+       "f_29"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_04",
+      "facts": [
+       "f_16",
+       "f_19"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_06",
+      "facts": [
+       "f_38",
+       "f_36"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_14_05",
+      "facts": [
+       "f_52",
+       "f_03"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_08",
+      "facts": [
+       "f_09"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_14_01",
+      "facts": [
+       "f_02"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_14_03",
+      "facts": [
+       "f_50"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_14_02",
+      "facts": [
+       "f_42"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     }
+    ]
+   }
+  },
+  "changed_share": 1.0,
+  "with_invented": 0,
+  "n_gists": 13
+ },
+ {
+  "file": "_scratch_mg/res/DG_L-dev-04_s42.json",
+  "life_id": "L-dev-04",
+  "brain_kw": {
+   "sleep_seed": 42,
+   "morning_gist": true
+  },
+  "nights": [
+   {
+    "day": 1,
+    "night": 1,
+    "tokens": 23,
+    "read_tokens": 394,
+    "episodes_read": 13,
+    "episodes_total": 13,
+    "sha": "af62d366371d",
+    "told_facts": 7,
+    "covered": [
+     "f_f32"
+    ],
+    "coverage": 0.143,
+    "invented": [],
+    "changed": true,
+    "text": "Dan's the goalkeeper, so I spend ninety minutes flinching every time the ball goes anywhere near him."
+   },
+   {
+    "day": 2,
+    "night": 2,
+    "tokens": 13,
+    "read_tokens": 777,
+    "episodes_read": 24,
+    "episodes_total": 24,
+    "sha": "9e68f7c57a2b",
+    "told_facts": 14,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "Dan's the only one in this family he'd run for."
+   },
+   {
+    "day": 4,
+    "night": 3,
+    "tokens": 44,
+    "read_tokens": 1060,
+    "episodes_read": 33,
+    "episodes_total": 33,
+    "sha": "8ba75ee052ea",
+    "told_facts": 19,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "Dan's in the cab behind me, head on top of the pair of them on the radio. He's been trying to work out all game whether to wander across or whether that's me making a show of myself."
+   },
+   {
+    "day": 5,
+    "night": 4,
+    "tokens": 17,
+    "read_tokens": 1202,
+    "episodes_read": 37,
+    "episodes_total": 37,
+    "sha": "179f84cd7b63",
+    "told_facts": 21,
+    "covered": [
+     "f_f05"
+    ],
+    "coverage": 0.048,
+    "invented": [],
+    "changed": true,
+    "text": "Dan's the controller down at the depot and he is never off that radio."
+   },
+   {
+    "day": 6,
+    "night": 5,
+    "tokens": 4,
+    "read_tokens": 1300,
+    "episodes_read": 41,
+    "episodes_total": 41,
+    "sha": "80495816f7f2",
+    "told_facts": 24,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "Who are you?"
+   },
+   {
+    "day": 7,
+    "night": 6,
+    "tokens": 37,
+    "read_tokens": 1423,
+    "episodes_read": 47,
+    "episodes_total": 47,
+    "sha": "4ef633eee301",
+    "told_facts": 28,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "Dan's been saying he'll be on the for as long as I've known him. It's been saying itself, I think I'm the one who has to climb over it."
+   },
+   {
+    "day": 8,
+    "night": 7,
+    "tokens": 29,
+    "read_tokens": 1760,
+    "episodes_read": 60,
+    "episodes_total": 60,
+    "sha": "a98afcd1ef8d",
+    "told_facts": 32,
+    "covered": [
+     "f_f05"
+    ],
+    "coverage": 0.031,
+    "invented": [],
+    "changed": true,
+    "text": "Sean's already texted asking am I in tonight. He's the controller down at the depot and he is never off that radio."
+   },
+   {
+    "day": 10,
+    "night": 8,
+    "tokens": 28,
+    "read_tokens": 1899,
+    "episodes_read": 65,
+    "episodes_total": 65,
+    "sha": "f1f8dd344645",
+    "told_facts": 35,
+    "covered": [
+     "f_f05"
+    ],
+    "coverage": 0.029,
+    "invented": [],
+    "changed": true,
+    "text": "Dan's already texted asking am I in tonight. He's the controller down at the depot and he is never off that radio."
+   },
+   {
+    "day": 12,
+    "night": 9,
+    "tokens": 43,
+    "read_tokens": 1990,
+    "episodes_read": 69,
+    "episodes_total": 69,
+    "sha": "5445f34613af",
+    "told_facts": 37,
+    "covered": [
+     "f_f09",
+     "f_f48"
+    ],
+    "coverage": 0.054,
+    "invented": [],
+    "changed": true,
+    "text": "Dan's the driver, not me. He's the only one here who has a pastie supper every night at quarter on the Castlereagh Road, and he'll run for as long as I'm here."
+   },
+   {
+    "day": 13,
+    "night": 10,
+    "tokens": 20,
+    "read_tokens": 1984,
+    "episodes_read": 69,
+    "episodes_total": 76,
+    "sha": "8614c52dcb5a",
+    "told_facts": 39,
+    "covered": [
+     "f_f25"
+    ],
+    "coverage": 0.026,
+    "invented": [],
+    "changed": true,
+    "text": "The flask woman was at training again last night. She says it like it's the weather forecast."
+   },
+   {
+    "day": 14,
+    "night": 11,
+    "tokens": 33,
+    "read_tokens": 1990,
+    "episodes_read": 68,
+    "episodes_total": 81,
+    "sha": "267f24926c59",
+    "told_facts": 40,
+    "covered": [
+     "f_f13"
+    ],
+    "coverage": 0.025,
+    "invented": [],
+    "changed": true,
+    "text": "Declan's off the yard at five and straight into the garage with me. The welder in him can't stand to see an exhaust held on with tape."
+   }
+  ],
+  "cp": {
+   "7": {
+    "gist_sha": "4ef633eee301",
+    "target_coverage": 0.0,
+    "n_target_facts": 12,
+    "probes": [
+     {
+      "qid": "u_07_02",
+      "facts": [
+       "f_f32"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_06",
+      "facts": [
+       "f_f65"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_03",
+      "facts": [
+       "f_f06",
+       "f_f05"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_04",
+      "facts": [
+       "f_f44"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_05",
+      "facts": [
+       "f_f48",
+       "f_f13"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_01",
+      "facts": [
+       "f_f01",
+       "f_f57"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_08",
+      "facts": [
+       "f_f25",
+       "f_f28"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_07",
+      "facts": [
+       "f_f15"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     }
+    ]
+   },
+   "14": {
+    "gist_sha": "267f24926c59",
+    "target_coverage": 0.0,
+    "n_target_facts": 13,
+    "probes": [
+     {
+      "qid": "u_14_03",
+      "facts": [
+       "f_f58",
+       "f_f59"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_01",
+      "facts": [
+       "f_f01",
+       "f_f57"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_02",
+      "facts": [
+       "f_f32"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_14_04",
+      "facts": [
+       "f_f18",
+       "f_f19"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_03",
+      "facts": [
+       "f_f06",
+       "f_f05"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_04",
+      "facts": [
+       "f_f44"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_14_02",
+      "facts": [
+       "f_f35",
+       "f_f32"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_14_01",
+      "facts": [
+       "f_f62"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     }
+    ]
+   }
+  },
+  "changed_share": 1.0,
+  "with_invented": 0,
+  "n_gists": 11
+ },
+ {
+  "file": "_scratch_mg/res/DG_L-dev-05_s42.json",
+  "life_id": "L-dev-05",
+  "brain_kw": {
+   "sleep_seed": 42,
+   "morning_gist": true
+  },
+  "nights": [
+   {
+    "day": 1,
+    "night": 1,
+    "tokens": 2,
+    "read_tokens": 537,
+    "episodes_read": 15,
+    "episodes_total": 15,
+    "sha": "b71e4617e47d",
+    "told_facts": 10,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "Dan,"
+   },
+   {
+    "day": 2,
+    "night": 2,
+    "tokens": 24,
+    "read_tokens": 675,
+    "episodes_read": 19,
+    "episodes_total": 19,
+    "sha": "17d87c4e848f",
+    "told_facts": 13,
+    "covered": [
+     "f_19"
+    ],
+    "coverage": 0.077,
+    "invented": [],
+    "changed": true,
+    "text": "I'm in a kilt and the ceilidh crowd think they're royalty, wee traitor for moving up there"
+   },
+   {
+    "day": 3,
+    "night": 3,
+    "tokens": 12,
+    "read_tokens": 1013,
+    "episodes_read": 29,
+    "episodes_total": 29,
+    "sha": "f01010195af0",
+    "told_facts": 21,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "I remember your name, it's Dan, my friend."
+   },
+   {
+    "day": 5,
+    "night": 4,
+    "tokens": 29,
+    "read_tokens": 1290,
+    "episodes_read": 38,
+    "episodes_total": 38,
+    "sha": "424e3c715dc1",
+    "told_facts": 27,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "I mentioned the supper club thing to her again, I want to do in-person so our living room is pure mad for a ceilidh"
+   },
+   {
+    "day": 6,
+    "night": 5,
+    "tokens": 32,
+    "read_tokens": 1363,
+    "episodes_read": 41,
+    "episodes_total": 41,
+    "sha": "6444977a4342",
+    "told_facts": 29,
+    "covered": [
+     "f_63"
+    ],
+    "coverage": 0.034,
+    "invented": [],
+    "changed": true,
+    "text": "I'm smiling at my phone like an idiot, I've been sharpening the Japanese knife gran bought me for twenty minutes just to give my hands something to do"
+   },
+   {
+    "day": 7,
+    "night": 6,
+    "tokens": 32,
+    "read_tokens": 1663,
+    "episodes_read": 52,
+    "episodes_total": 52,
+    "sha": "6444977a4342",
+    "told_facts": 35,
+    "covered": [
+     "f_63"
+    ],
+    "coverage": 0.029,
+    "invented": [],
+    "changed": false,
+    "text": "I'm smiling at my phone like an idiot, I've been sharpening the Japanese knife gran bought me for twenty minutes just to give my hands something to do"
+   },
+   {
+    "day": 8,
+    "night": 7,
+    "tokens": 10,
+    "read_tokens": 1740,
+    "episodes_read": 54,
+    "episodes_total": 54,
+    "sha": "8c381c17ab24",
+    "told_facts": 36,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "I'll not be able to sleep, agian"
+   },
+   {
+    "day": 9,
+    "night": 8,
+    "tokens": 30,
+    "read_tokens": 1999,
+    "episodes_read": 61,
+    "episodes_total": 70,
+    "sha": "87714a6476d6",
+    "told_facts": 41,
+    "covered": [
+     "f_21"
+    ],
+    "coverage": 0.024,
+    "invented": [],
+    "changed": true,
+    "text": "he restores sash windows in old tenements for a living, spent twenty minutes telling me about weights and cords and I could have listened all night"
+   },
+   {
+    "day": 11,
+    "night": 9,
+    "tokens": 36,
+    "read_tokens": 1997,
+    "episodes_read": 58,
+    "episodes_total": 77,
+    "sha": "a005d3d7ae58",
+    "told_facts": 44,
+    "covered": [
+     "f_66"
+    ],
+    "coverage": 0.023,
+    "invented": [],
+    "changed": true,
+    "text": "I told him about my first ever kitchen job, I was sixteen scooping ice cream in a parlour in Largs and I got sacked for giving out too many sprinkles"
+   },
+   {
+    "day": 12,
+    "night": 10,
+    "tokens": 16,
+    "read_tokens": 1997,
+    "episodes_read": 59,
+    "episodes_total": 79,
+    "sha": "4020a19dcd4c",
+    "told_facts": 44,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "I'm happy for him but who's doing the desserts on a Saturday?"
+   },
+   {
+    "day": 13,
+    "night": 11,
+    "tokens": 11,
+    "read_tokens": 2000,
+    "episodes_read": 59,
+    "episodes_total": 89,
+    "sha": "2d3574114cda",
+    "told_facts": 49,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "I'm going to bed and pretendign it's fine"
+   },
+   {
+    "day": 14,
+    "night": 12,
+    "tokens": 38,
+    "read_tokens": 2000,
+    "episodes_read": 57,
+    "episodes_total": 100,
+    "sha": "05d645163a85",
+    "told_facts": 52,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "Shona's coming round to help me pack and the field of mud is going to be one bar a weekend so I'll have to do four hundred covers and I'll be a car crash"
+   }
+  ],
+  "cp": {
+   "7": {
+    "gist_sha": "6444977a4342",
+    "target_coverage": 0.0,
+    "n_target_facts": 13,
+    "probes": [
+     {
+      "qid": "u_07_02",
+      "facts": [
+       "f_13",
+       "f_14"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_06",
+      "facts": [
+       "f_39"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_03",
+      "facts": [
+       "f_19",
+       "f_21"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_04",
+      "facts": [
+       "f_31",
+       "f_30"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_05",
+      "facts": [
+       "f_36",
+       "f_34"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_01",
+      "facts": [
+       "f_17"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_08",
+      "facts": [
+       "f_07",
+       "f_02"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_07",
+      "facts": [
+       "f_52"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     }
+    ]
+   },
+   "14": {
+    "gist_sha": "05d645163a85",
+    "target_coverage": 0.0,
+    "n_target_facts": 13,
+    "probes": [
+     {
+      "qid": "u_14_05",
+      "facts": [
+       "f_58"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_04",
+      "facts": [
+       "f_31",
+       "f_30"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_07",
+      "facts": [
+       "f_52"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_14_06",
+      "facts": [
+       "f_52",
+       "f_53"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_14_01",
+      "facts": [
+       "f_37",
+       "f_38"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_14_02",
+      "facts": [
+       "f_40"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_14_04",
+      "facts": [
+       "f_48",
+       "f_01"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_14_03",
+      "facts": [
+       "f_54",
+       "f_56"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     }
+    ]
+   }
+  },
+  "changed_share": 0.909,
+  "with_invented": 0,
+  "n_gists": 12
+ }
+]

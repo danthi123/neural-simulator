@@ -1,0 +1,1086 @@
+[
+ {
+  "file": "_scratch_mg/res/RG_L-dev-03_s42.json",
+  "life_id": "L-dev-03",
+  "brain_kw": {
+   "sleep_seed": 42,
+   "reader_path": "brain_data/_tu_reader2_g1l15_s42",
+   "morning_gist": true
+  },
+  "nights": [
+   {
+    "day": 1,
+    "night": 1,
+    "tokens": 24,
+    "read_tokens": 305,
+    "episodes_read": 13,
+    "episodes_total": 13,
+    "sha": "2715412a0087",
+    "told_facts": 8,
+    "covered": [
+     "f_13"
+    ],
+    "coverage": 0.125,
+    "invented": [],
+    "changed": true,
+    "text": "Dan is seventeen, has a band now called pylon kids. Theyre not bad actually, dont tell him I said"
+   },
+   {
+    "day": 2,
+    "night": 2,
+    "tokens": 24,
+    "read_tokens": 569,
+    "episodes_read": 22,
+    "episodes_total": 22,
+    "sha": "79c5f228faa5",
+    "told_facts": 17,
+    "covered": [
+     "f_13"
+    ],
+    "coverage": 0.059,
+    "invented": [],
+    "changed": true,
+    "text": "Dan is six, has a band now called pylon kids, theyre not bad actually, dont tell him i said"
+   },
+   {
+    "day": 3,
+    "night": 3,
+    "tokens": 27,
+    "read_tokens": 773,
+    "episodes_read": 29,
+    "episodes_total": 29,
+    "sha": "38af05b6f177",
+    "told_facts": 22,
+    "covered": [
+     "f_09"
+    ],
+    "coverage": 0.045,
+    "invented": [],
+    "changed": true,
+    "text": "Dan is my name and he says I pick my players by their haircuts. Says it as a trainee barber so hes biased"
+   },
+   {
+    "day": 4,
+    "night": 4,
+    "tokens": 14,
+    "read_tokens": 844,
+    "episodes_read": 32,
+    "episodes_total": 32,
+    "sha": "1d2dbf521320",
+    "told_facts": 24,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "i keep rereading it, my name is on it and everything"
+   },
+   {
+    "day": 6,
+    "night": 5,
+    "tokens": 14,
+    "read_tokens": 1086,
+    "episodes_read": 42,
+    "episodes_total": 42,
+    "sha": "74e5647715fe",
+    "told_facts": 29,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "I write the letters in my room yesterday, theyre a scma"
+   },
+   {
+    "day": 7,
+    "night": 6,
+    "tokens": 8,
+    "read_tokens": 1180,
+    "episodes_read": 46,
+    "episodes_total": 46,
+    "sha": "08ef6e3b6e07",
+    "told_facts": 31,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "I am buzzing and its nearly one"
+   },
+   {
+    "day": 8,
+    "night": 7,
+    "tokens": 10,
+    "read_tokens": 1434,
+    "episodes_read": 54,
+    "episodes_total": 54,
+    "sha": "334dfc4d9bf5",
+    "told_facts": 34,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "its a lot, i have to lie about it"
+   },
+   {
+    "day": 9,
+    "night": 8,
+    "tokens": 21,
+    "read_tokens": 1731,
+    "episodes_read": 68,
+    "episodes_total": 68,
+    "sha": "e5e2a03bd25d",
+    "told_facts": 36,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "tomos got him off his table last week. said it was because i pick my players by their hair"
+   },
+   {
+    "day": 10,
+    "night": 9,
+    "tokens": 14,
+    "read_tokens": 1763,
+    "episodes_read": 69,
+    "episodes_total": 69,
+    "sha": "afedb8737808",
+    "told_facts": 36,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "i said her name out loud in the mirror to see how it sounded"
+   },
+   {
+    "day": 11,
+    "night": 10,
+    "tokens": 16,
+    "read_tokens": 1981,
+    "episodes_read": 76,
+    "episodes_total": 77,
+    "sha": "e94cb0926f8d",
+    "told_facts": 39,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "he says shes out of my league. told him thats why i like her"
+   },
+   {
+    "day": 12,
+    "night": 11,
+    "tokens": 16,
+    "read_tokens": 1987,
+    "episodes_read": 76,
+    "episodes_total": 81,
+    "sha": "984428513ca5",
+    "told_facts": 41,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "dad had three bowls and fell asleep on the settee yesterday, tidy this time"
+   },
+   {
+    "day": 13,
+    "night": 12,
+    "tokens": 6,
+    "read_tokens": 1994,
+    "episodes_read": 73,
+    "episodes_total": 88,
+    "sha": "3ec42ee8ba76",
+    "told_facts": 45,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "goodnight. properly this time"
+   },
+   {
+    "day": 14,
+    "night": 13,
+    "tokens": 12,
+    "read_tokens": 2000,
+    "episodes_read": 75,
+    "episodes_total": 91,
+    "sha": "517fd4da6269",
+    "told_facts": 47,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "everything aches. didnt know pulling cable was a contact sport"
+   }
+  ],
+  "cp": {
+   "7": {
+    "gist_sha": "08ef6e3b6e07",
+    "target_coverage": 0.0,
+    "n_target_facts": 13,
+    "probes": [
+     {
+      "qid": "u_07_02",
+      "facts": [
+       "f_12"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_06",
+      "facts": [
+       "f_38",
+       "f_36"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_03",
+      "facts": [
+       "f_55",
+       "f_10"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_04",
+      "facts": [
+       "f_16",
+       "f_19"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_05",
+      "facts": [
+       "f_13",
+       "f_33"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_01",
+      "facts": [
+       "f_05",
+       "f_02"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_08",
+      "facts": [
+       "f_09"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_07",
+      "facts": [
+       "f_41"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     }
+    ]
+   },
+   "14": {
+    "gist_sha": "517fd4da6269",
+    "target_coverage": 0.0,
+    "n_target_facts": 11,
+    "probes": [
+     {
+      "qid": "u_14_04",
+      "facts": [
+       "f_29"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_04",
+      "facts": [
+       "f_16",
+       "f_19"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_06",
+      "facts": [
+       "f_38",
+       "f_36"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_14_05",
+      "facts": [
+       "f_52",
+       "f_03"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_08",
+      "facts": [
+       "f_09"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_14_01",
+      "facts": [
+       "f_02"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_14_03",
+      "facts": [
+       "f_50"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_14_02",
+      "facts": [
+       "f_42"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     }
+    ]
+   }
+  },
+  "changed_share": 1.0,
+  "with_invented": 0,
+  "n_gists": 13
+ },
+ {
+  "file": "_scratch_mg/res/RG_L-dev-04_s42.json",
+  "life_id": "L-dev-04",
+  "brain_kw": {
+   "sleep_seed": 42,
+   "reader_path": "brain_data/_tu_reader2_g1l15_s42",
+   "morning_gist": true
+  },
+  "nights": [
+   {
+    "day": 1,
+    "night": 1,
+    "tokens": 17,
+    "read_tokens": 394,
+    "episodes_read": 13,
+    "episodes_total": 13,
+    "sha": "179f84cd7b63",
+    "told_facts": 7,
+    "covered": [
+     "f_f05"
+    ],
+    "coverage": 0.143,
+    "invented": [],
+    "changed": true,
+    "text": "Dan's the controller down at the depot and he is never off that radio."
+   },
+   {
+    "day": 2,
+    "night": 2,
+    "tokens": 73,
+    "read_tokens": 777,
+    "episodes_read": 24,
+    "episodes_total": 24,
+    "sha": "b0e55bceb8bb",
+    "told_facts": 14,
+    "covered": [
+     "f_f19"
+    ],
+    "coverage": 0.071,
+    "invented": [],
+    "changed": true,
+    "text": "Dan is a driver and a shouter, so the hutch is out the back at Declan's, wedged between the bins and the shed. She has a wee run made out of old pallet wood and chicken wire that Declan swears will hold. Last week she got out anyway and took herself on a tour of the neighbour's cabbages."
+   },
+   {
+    "day": 4,
+    "night": 3,
+    "tokens": 25,
+    "read_tokens": 1060,
+    "episodes_read": 33,
+    "episodes_total": 33,
+    "sha": "665b9a762fa1",
+    "told_facts": 19,
+    "covered": [
+     "f_f08"
+    ],
+    "coverage": 0.053,
+    "invented": [],
+    "changed": true,
+    "text": "Dan's retiring at Christmas to grow giant marrows. He told us this in all seriousness over a bacon bap."
+   },
+   {
+    "day": 5,
+    "night": 4,
+    "tokens": 13,
+    "read_tokens": 1202,
+    "episodes_read": 37,
+    "episodes_total": 37,
+    "sha": "9e68f7c57a2b",
+    "told_facts": 21,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "Dan's the only one in this family he'd run for."
+   },
+   {
+    "day": 6,
+    "night": 5,
+    "tokens": 55,
+    "read_tokens": 1300,
+    "episodes_read": 41,
+    "episodes_total": 41,
+    "sha": "9ed7d9669f04",
+    "told_facts": 24,
+    "covered": [
+     "f_f48",
+     "f_f49"
+    ],
+    "coverage": 0.083,
+    "invented": [],
+    "changed": true,
+    "text": "Dan's in Knock, two bed with Declan's exercise bike off the Castlereagh Road. He's been saying he'll use it come January for as long as I've known him. Meanwhile I'm the one who has to climb over it to reach my socks."
+   },
+   {
+    "day": 7,
+    "night": 6,
+    "tokens": 29,
+    "read_tokens": 1423,
+    "episodes_read": 47,
+    "episodes_total": 47,
+    "sha": "012521ca8780",
+    "told_facts": 28,
+    "covered": [
+     "f_f05"
+    ],
+    "coverage": 0.036,
+    "invented": [],
+    "changed": true,
+    "text": "Dan's the controller down at the depot, so I spend ninety minutes flinching every time the tanker behind me fills with fuel."
+   },
+   {
+    "day": 8,
+    "night": 7,
+    "tokens": 20,
+    "read_tokens": 1760,
+    "episodes_read": 60,
+    "episodes_total": 60,
+    "sha": "f9a56948bc98",
+    "told_facts": 32,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "Dan's the driver, so I spend ninety minutes flinching every time I get a text."
+   },
+   {
+    "day": 10,
+    "night": 8,
+    "tokens": 37,
+    "read_tokens": 1899,
+    "episodes_read": 65,
+    "episodes_total": 65,
+    "sha": "c96dc44584e3",
+    "told_facts": 35,
+    "covered": [
+     "f_f23"
+    ],
+    "coverage": 0.029,
+    "invented": [],
+    "changed": true,
+    "text": "Dan's the only one in this family he'd run for. He's the only one who has a house rabbit called Jaffa, lives in the living room like a landlord."
+   },
+   {
+    "day": 12,
+    "night": 9,
+    "tokens": 14,
+    "read_tokens": 1990,
+    "episodes_read": 69,
+    "episodes_total": 69,
+    "sha": "f23eccd3e88a",
+    "told_facts": 37,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "Dan's been texting back, which is more than I expected."
+   },
+   {
+    "day": 13,
+    "night": 10,
+    "tokens": 14,
+    "read_tokens": 1984,
+    "episodes_read": 69,
+    "episodes_total": 76,
+    "sha": "f23eccd3e88a",
+    "told_facts": 39,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": false,
+    "text": "Dan's been texting back, which is more than I expected."
+   },
+   {
+    "day": 14,
+    "night": 11,
+    "tokens": 26,
+    "read_tokens": 1990,
+    "episodes_read": 68,
+    "episodes_total": 81,
+    "sha": "893a4e322016",
+    "told_facts": 40,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "Dan's mine at five and Declan's on the yard with me. We've been flashing lights for an hour for entertainment."
+   }
+  ],
+  "cp": {
+   "7": {
+    "gist_sha": "012521ca8780",
+    "target_coverage": 0.083,
+    "n_target_facts": 12,
+    "probes": [
+     {
+      "qid": "u_07_02",
+      "facts": [
+       "f_f32"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_06",
+      "facts": [
+       "f_f65"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_03",
+      "facts": [
+       "f_f06",
+       "f_f05"
+      ],
+      "in_gist": [
+       "f_f05"
+      ],
+      "any_in_gist": true
+     },
+     {
+      "qid": "u_07_04",
+      "facts": [
+       "f_f44"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_05",
+      "facts": [
+       "f_f48",
+       "f_f13"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_01",
+      "facts": [
+       "f_f01",
+       "f_f57"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_08",
+      "facts": [
+       "f_f25",
+       "f_f28"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_07",
+      "facts": [
+       "f_f15"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     }
+    ]
+   },
+   "14": {
+    "gist_sha": "893a4e322016",
+    "target_coverage": 0.0,
+    "n_target_facts": 13,
+    "probes": [
+     {
+      "qid": "u_14_03",
+      "facts": [
+       "f_f58",
+       "f_f59"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_01",
+      "facts": [
+       "f_f01",
+       "f_f57"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_02",
+      "facts": [
+       "f_f32"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_14_04",
+      "facts": [
+       "f_f18",
+       "f_f19"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_03",
+      "facts": [
+       "f_f06",
+       "f_f05"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_04",
+      "facts": [
+       "f_f44"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_14_02",
+      "facts": [
+       "f_f35",
+       "f_f32"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_14_01",
+      "facts": [
+       "f_f62"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     }
+    ]
+   }
+  },
+  "changed_share": 0.9,
+  "with_invented": 0,
+  "n_gists": 11
+ },
+ {
+  "file": "_scratch_mg/res/RG_L-dev-05_s42.json",
+  "life_id": "L-dev-05",
+  "brain_kw": {
+   "sleep_seed": 42,
+   "reader_path": "brain_data/_tu_reader2_g1l15_s42",
+   "morning_gist": true
+  },
+  "nights": [
+   {
+    "day": 1,
+    "night": 1,
+    "tokens": 54,
+    "read_tokens": 537,
+    "episodes_read": 15,
+    "episodes_total": 15,
+    "sha": "5217cc85b800",
+    "told_facts": 10,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "Dan is a lot of things, but one thing it isn't is easy. It's a relief to be away for a week, honestly. Shona drags me to a ceilidh so my one hand is going to be a disaster at Strip the Willow"
+   },
+   {
+    "day": 2,
+    "night": 2,
+    "tokens": 35,
+    "read_tokens": 675,
+    "episodes_read": 19,
+    "episodes_total": 19,
+    "sha": "a7ccfd2fd90d",
+    "told_facts": 13,
+    "covered": [
+     "f_15"
+    ],
+    "coverage": 0.077,
+    "invented": [],
+    "changed": true,
+    "text": "Dan was meant to meet me after but he's stuck in a tech rehearsal, he's stage manager at the Citizens so I basically didn't just missed him going up there"
+   },
+   {
+    "day": 3,
+    "night": 3,
+    "tokens": 30,
+    "read_tokens": 1013,
+    "episodes_read": 29,
+    "episodes_total": 29,
+    "sha": "a8eb598a35fd",
+    "told_facts": 21,
+    "covered": [
+     "f_31"
+    ],
+    "coverage": 0.048,
+    "invented": [],
+    "changed": true,
+    "text": "Dan was a crane operator down at the docks for thirty odd years before he retired and he still describes every container he ever lifted while I nod along"
+   },
+   {
+    "day": 5,
+    "night": 4,
+    "tokens": 26,
+    "read_tokens": 1290,
+    "episodes_read": 38,
+    "episodes_total": 38,
+    "sha": "91b5c51bb03a",
+    "told_facts": 27,
+    "covered": [
+     "f_11"
+    ],
+    "coverage": 0.037,
+    "invented": [],
+    "changed": true,
+    "text": "Dan's off to Copenhagen next month, got a job at some place with three stars and he's been unbearable all week"
+   },
+   {
+    "day": 6,
+    "night": 5,
+    "tokens": 32,
+    "read_tokens": 1363,
+    "episodes_read": 41,
+    "episodes_total": 41,
+    "sha": "6444977a4342",
+    "told_facts": 29,
+    "covered": [
+     "f_63"
+    ],
+    "coverage": 0.034,
+    "invented": [],
+    "changed": true,
+    "text": "I'm smiling at my phone like an idiot, I've been sharpening the Japanese knife gran bought me for twenty minutes just to give my hands something to do"
+   },
+   {
+    "day": 7,
+    "night": 6,
+    "tokens": 10,
+    "read_tokens": 1663,
+    "episodes_read": 52,
+    "episodes_total": 52,
+    "sha": "8c381c17ab24",
+    "told_facts": 35,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "I'll not be able to sleep, agian"
+   },
+   {
+    "day": 8,
+    "night": 7,
+    "tokens": 22,
+    "read_tokens": 1740,
+    "episodes_read": 54,
+    "episodes_total": 54,
+    "sha": "c4dfe3fcfc10",
+    "told_facts": 36,
+    "covered": [
+     "f_03"
+    ],
+    "coverage": 0.028,
+    "invented": [],
+    "changed": true,
+    "text": "I told her about my first ever kitchen job, I mentioned the Merchant City crowd and she nearly dropped the pass"
+   },
+   {
+    "day": 9,
+    "night": 8,
+    "tokens": 36,
+    "read_tokens": 1999,
+    "episodes_read": 61,
+    "episodes_total": 70,
+    "sha": "2215b64d954b",
+    "told_facts": 41,
+    "covered": [
+     "f_39",
+     "f_40"
+    ],
+    "coverage": 0.049,
+    "invented": [],
+    "changed": true,
+    "text": "I told him Lorna was due on Burns Night, that's wrong, it's Valentine's Day, I get the two mixed up because they both land in the dead of winter"
+   },
+   {
+    "day": 11,
+    "night": 9,
+    "tokens": 26,
+    "read_tokens": 1997,
+    "episodes_read": 58,
+    "episodes_total": 77,
+    "sha": "9e5451fb3e16",
+    "told_facts": 44,
+    "covered": [
+     "f_11"
+    ],
+    "coverage": 0.023,
+    "invented": [],
+    "changed": true,
+    "text": "he's off to Copenhagen next month, got a job at some place with three stars and he's been unbearable all week"
+   },
+   {
+    "day": 12,
+    "night": 10,
+    "tokens": 12,
+    "read_tokens": 1997,
+    "episodes_read": 59,
+    "episodes_total": 79,
+    "sha": "04497d082828",
+    "told_facts": 44,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "I'm not going to A&E for a wee change"
+   },
+   {
+    "day": 13,
+    "night": 11,
+    "tokens": 29,
+    "read_tokens": 2000,
+    "episodes_read": 59,
+    "episodes_total": 89,
+    "sha": "b82f034cc790",
+    "told_facts": 49,
+    "covered": [
+     "f_02",
+     "f_07",
+     "f_44"
+    ],
+    "coverage": 0.061,
+    "invented": [],
+    "changed": true,
+    "text": "Rory sent me a text, he's in the care home in Govan and he'd seen Shona's been head chef for a week"
+   },
+   {
+    "day": 14,
+    "night": 12,
+    "tokens": 35,
+    "read_tokens": 2000,
+    "episodes_read": 57,
+    "episodes_total": 100,
+    "sha": "5be61421c316",
+    "told_facts": 52,
+    "covered": [
+     "f_15",
+     "f_69"
+    ],
+    "coverage": 0.038,
+    "invented": [],
+    "changed": true,
+    "text": "Shona's already on the supper club menu, she says the Chekhov at the Citizens runs itself now so she'll stage manage my life even if she's gutted"
+   }
+  ],
+  "cp": {
+   "7": {
+    "gist_sha": "8c381c17ab24",
+    "target_coverage": 0.0,
+    "n_target_facts": 13,
+    "probes": [
+     {
+      "qid": "u_07_02",
+      "facts": [
+       "f_13",
+       "f_14"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_06",
+      "facts": [
+       "f_39"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_03",
+      "facts": [
+       "f_19",
+       "f_21"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_04",
+      "facts": [
+       "f_31",
+       "f_30"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_05",
+      "facts": [
+       "f_36",
+       "f_34"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_01",
+      "facts": [
+       "f_17"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_08",
+      "facts": [
+       "f_07",
+       "f_02"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_07",
+      "facts": [
+       "f_52"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     }
+    ]
+   },
+   "14": {
+    "gist_sha": "5be61421c316",
+    "target_coverage": 0.0,
+    "n_target_facts": 13,
+    "probes": [
+     {
+      "qid": "u_14_05",
+      "facts": [
+       "f_58"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_04",
+      "facts": [
+       "f_31",
+       "f_30"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_07",
+      "facts": [
+       "f_52"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_14_06",
+      "facts": [
+       "f_52",
+       "f_53"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_14_01",
+      "facts": [
+       "f_37",
+       "f_38"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_14_02",
+      "facts": [
+       "f_40"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_14_04",
+      "facts": [
+       "f_48",
+       "f_01"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_14_03",
+      "facts": [
+       "f_54",
+       "f_56"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     }
+    ]
+   }
+  },
+  "changed_share": 1.0,
+  "with_invented": 0,
+  "n_gists": 12
+ }
+]

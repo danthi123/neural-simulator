@@ -1,0 +1,84 @@
+
+### RWKV-7 "Goose" enabled ###
+
+## _scratch_mg/res/RG_L-dev-03_s42.json  gists 13, with invented strings 0, changed share 1.0
+night day 1: 24 tok, read 305 tok (13/13 eps), coverage 0.125 (1/8), invented []
+   Dan is seventeen, has a band now called pylon kids. Theyre not bad actually, dont tell him I said
+night day 2: 24 tok, read 569 tok (22/22 eps), coverage 0.059 (1/17), invented []
+   Dan is six, has a band now called pylon kids, theyre not bad actually, dont tell him i said
+night day 3: 27 tok, read 773 tok (29/29 eps), coverage 0.045 (1/22), invented []
+   Dan is my name and he says I pick my players by their haircuts. Says it as a trainee barber so hes biased
+night day 4: 14 tok, read 844 tok (32/32 eps), coverage 0.0 (0/24), invented []
+   i keep rereading it, my name is on it and everything
+night day 6: 14 tok, read 1086 tok (42/42 eps), coverage 0.0 (0/29), invented []
+   I write the letters in my room yesterday, theyre a scma
+night day 7: 8 tok, read 1180 tok (46/46 eps), coverage 0.0 (0/31), invented []
+   I am buzzing and its nearly one
+night day 8: 10 tok, read 1434 tok (54/54 eps), coverage 0.0 (0/34), invented []
+   its a lot, i have to lie about it
+night day 9: 21 tok, read 1731 tok (68/68 eps), coverage 0.0 (0/36), invented []
+   tomos got him off his table last week. said it was because i pick my players by their hair
+night day 10: 14 tok, read 1763 tok (69/69 eps), coverage 0.0 (0/36), invented []
+   i said her name out loud in the mirror to see how it sounded
+night day 11: 16 tok, read 1981 tok (76/77 eps), coverage 0.0 (0/39), invented []
+   he says shes out of my league. told him thats why i like her
+night day 12: 16 tok, read 1987 tok (76/81 eps), coverage 0.0 (0/41), invented []
+   dad had three bowls and fell asleep on the settee yesterday, tidy this time
+night day 13: 6 tok, read 1994 tok (73/88 eps), coverage 0.0 (0/45), invented []
+   goodnight. properly this time
+night day 14: 12 tok, read 2000 tok (75/91 eps), coverage 0.0 (0/47), invented []
+   everything aches. didnt know pulling cable was a contact sport
+cp 7: target coverage 0.0 over 13 target facts
+cp 14: target coverage 0.0 over 11 target facts
+## _scratch_mg/res/RG_L-dev-04_s42.json  gists 11, with invented strings 0, changed share 0.9
+night day 1: 17 tok, read 394 tok (13/13 eps), coverage 0.143 (1/7), invented []
+   Dan's the controller down at the depot and he is never off that radio.
+night day 2: 73 tok, read 777 tok (24/24 eps), coverage 0.071 (1/14), invented []
+   Dan is a driver and a shouter, so the hutch is out the back at Declan's, wedged between the bins and the shed. She has a wee run made out of old pallet wood and chicken wire that Declan swears will hold. Last week she got out anyway and took herself on a tour of the neighbour's cabbages.
+night day 4: 25 tok, read 1060 tok (33/33 eps), coverage 0.053 (1/19), invented []
+   Dan's retiring at Christmas to grow giant marrows. He told us this in all seriousness over a bacon bap.
+night day 5: 13 tok, read 1202 tok (37/37 eps), coverage 0.0 (0/21), invented []
+   Dan's the only one in this family he'd run for.
+night day 6: 55 tok, read 1300 tok (41/41 eps), coverage 0.083 (2/24), invented []
+   Dan's in Knock, two bed with Declan's exercise bike off the Castlereagh Road. He's been saying he'll use it come January for as long as I've known him. Meanwhile I'm the one who has to climb over it to reach my socks.
+night day 7: 29 tok, read 1423 tok (47/47 eps), coverage 0.036 (1/28), invented []
+   Dan's the controller down at the depot, so I spend ninety minutes flinching every time the tanker behind me fills with fuel.
+night day 8: 20 tok, read 1760 tok (60/60 eps), coverage 0.0 (0/32), invented []
+   Dan's the driver, so I spend ninety minutes flinching every time I get a text.
+night day 10: 37 tok, read 1899 tok (65/65 eps), coverage 0.029 (1/35), invented []
+   Dan's the only one in this family he'd run for. He's the only one who has a house rabbit called Jaffa, lives in the living room like a landlord.
+night day 12: 14 tok, read 1990 tok (69/69 eps), coverage 0.0 (0/37), invented []
+   Dan's been texting back, which is more than I expected.
+night day 13: 14 tok, read 1984 tok (69/76 eps), coverage 0.0 (0/39), invented []
+   Dan's been texting back, which is more than I expected.
+night day 14: 26 tok, read 1990 tok (68/81 eps), coverage 0.0 (0/40), invented []
+   Dan's mine at five and Declan's on the yard with me. We've been flashing lights for an hour for entertainment.
+cp 7: target coverage 0.083 over 12 target facts
+cp 14: target coverage 0.0 over 13 target facts
+## _scratch_mg/res/RG_L-dev-05_s42.json  gists 12, with invented strings 0, changed share 1.0
+night day 1: 54 tok, read 537 tok (15/15 eps), coverage 0.0 (0/10), invented []
+   Dan is a lot of things, but one thing it isn't is easy. It's a relief to be away for a week, honestly. Shona drags me to a ceilidh so my one hand is going to be a disaster at Strip the Willow
+night day 2: 35 tok, read 675 tok (19/19 eps), coverage 0.077 (1/13), invented []
+   Dan was meant to meet me after but he's stuck in a tech rehearsal, he's stage manager at the Citizens so I basically didn't just missed him going up there
+night day 3: 30 tok, read 1013 tok (29/29 eps), coverage 0.048 (1/21), invented []
+   Dan was a crane operator down at the docks for thirty odd years before he retired and he still describes every container he ever lifted while I nod along
+night day 5: 26 tok, read 1290 tok (38/38 eps), coverage 0.037 (1/27), invented []
+   Dan's off to Copenhagen next month, got a job at some place with three stars and he's been unbearable all week
+night day 6: 32 tok, read 1363 tok (41/41 eps), coverage 0.034 (1/29), invented []
+   I'm smiling at my phone like an idiot, I've been sharpening the Japanese knife gran bought me for twenty minutes just to give my hands something to do
+night day 7: 10 tok, read 1663 tok (52/52 eps), coverage 0.0 (0/35), invented []
+   I'll not be able to sleep, agian
+night day 8: 22 tok, read 1740 tok (54/54 eps), coverage 0.028 (1/36), invented []
+   I told her about my first ever kitchen job, I mentioned the Merchant City crowd and she nearly dropped the pass
+night day 9: 36 tok, read 1999 tok (61/70 eps), coverage 0.049 (2/41), invented []
+   I told him Lorna was due on Burns Night, that's wrong, it's Valentine's Day, I get the two mixed up because they both land in the dead of winter
+night day 11: 26 tok, read 1997 tok (58/77 eps), coverage 0.023 (1/44), invented []
+   he's off to Copenhagen next month, got a job at some place with three stars and he's been unbearable all week
+night day 12: 12 tok, read 1997 tok (59/79 eps), coverage 0.0 (0/44), invented []
+   I'm not going to A&E for a wee change
+night day 13: 29 tok, read 2000 tok (59/89 eps), coverage 0.061 (3/49), invented []
+   Rory sent me a text, he's in the care home in Govan and he'd seen Shona's been head chef for a week
+night day 14: 35 tok, read 2000 tok (57/100 eps), coverage 0.038 (2/52), invented []
+   Shona's already on the supper club menu, she says the Chekhov at the Citizens runs itself now so she'll stage manage my life even if she's gutted
+cp 7: target coverage 0.0 over 13 target facts
+cp 14: target coverage 0.0 over 13 target facts
