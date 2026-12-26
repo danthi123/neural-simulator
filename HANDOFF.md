@@ -38,3 +38,6 @@
 - **AFTER A W REBOOT:** re-arm `tools/attention_watch.py --loop`.
   - Ack chronic keys: minipc-idle-pool40/41/42, s-pool-empty. s-pi-silent and s-driver-silent are silenced until 2100 in sim-rev/watch/attention_state.json (Pi and Hermes driver retired 12-17; delete the keys to re-enable).
 - **OWNER WORDS (2026-11-02, verbatim):** "All I really care about is us making meaningful progress on this project, which has stalled for way too long as I continue to spend money on AI to drive it."
+
+## 2026-12-25 D3-B and reader v2 judged
+D3-B lived: DEFECT (BL1 M(R)+0.008 vs D +0.034, BL3 intrusion clause and BW2 recall 7 vs 16 fail; lived uu has almost no range in either brain). Reader v2 C1: gain +0.19..+0.28 in all 4 cells, weekly swap gone, verdict FAIL-WEEKLY (v2 s102 recall fails W2 twice; v2 s42 misses one broken-rate guard by +0.008). See `_scratch_tu/D3B_RESULTS.md`, `_scratch_tu/V2_RESULTS.md`.
