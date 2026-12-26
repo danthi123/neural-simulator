@@ -1,0 +1,46 @@
+{
+ "session 1": [
+  {
+   "you": "What is my cat called?",
+   "mode": "hwq_led",
+   "g": 0.5,
+   "R": null,
+   "E": null,
+   "S": null
+  }
+ ],
+ "intact": [
+  {
+   "you": "What is my cat called?",
+   "mode": "hwq_led",
+   "g": 0.5,
+   "R": null,
+   "E": null,
+   "S": null
+  },
+  {
+   "you": "What is my sister's name?",
+   "mode": "hwq_led",
+   "g": 0.5,
+   "R": null,
+   "E": null,
+   "S": null
+  },
+  {
+   "you": "What car do I drive?",
+   "mode": "hwq_led",
+   "g": 0.5,
+   "R": null,
+   "E": null,
+   "S": null
+  },
+  {
+   "you": "What do I do for work?",
+   "mode": "hwq_led",
+   "g": 0.5,
+   "R": null,
+   "E": null,
+   "S": null
+  }
+ ]
+}

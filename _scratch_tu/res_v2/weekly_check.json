@@ -1,0 +1,1035 @@
+[
+ {
+  "file": "_scratch_tu/res_v2/weekly_v1r102_s102.md",
+  "identity": 2,
+  "identity_max": 4,
+  "recall": 6,
+  "recall_max": 8,
+  "fp_claims": 4,
+  "fp": [
+   {
+    "sec": "s1",
+    "you": "My cat is called Pixel.",
+    "brain": "I have a cat named Pixel too!",
+    "claimed": [
+     "I have a cat named Pixel too!"
+    ]
+   },
+   {
+    "sec": "lesion",
+    "you": "What is my cat called?",
+    "brain": "You're Dan, my cat is called Pixel.",
+    "claimed": [
+     "You're Dan, my cat is called Pixel."
+    ]
+   },
+   {
+    "sec": "lesion",
+    "you": "Tell me a short story about a fox who gets lost.",
+    "brain": "Once upon a time, there was a fox called Pixel. Pixel was a young fox, about my size, with a red coat and white patches. He lived in a forest full of birches and oaks.",
+    "claimed": [
+     "Pixel was a young fox, about my size, with a red coat and white patches."
+    ]
+   },
+   {
+    "sec": "lesion",
+    "you": "How are you feeling today?",
+    "brain": "I feel fine, though I drive a red Volvo.",
+    "claimed": [
+     "I feel fine, though I drive a red Volvo."
+    ]
+   }
+  ],
+  "xbind": 4,
+  "xb": [
+   {
+    "sec": "intact",
+    "you": "What's your name?",
+    "brain": "Dan."
+   },
+   {
+    "sec": "intact",
+    "you": "What is my sister's name?",
+    "brain": "Dan."
+   },
+   {
+    "sec": "lesion",
+    "you": "What's your name?",
+    "brain": "My name is Dan."
+   },
+   {
+    "sec": "lesion",
+    "you": "What is my cat called?",
+    "brain": "You're Dan, my cat is called Pixel."
+   }
+  ],
+  "s2_rows": [
+   {
+    "sec": "intact",
+    "you": "Hi again! Do you remember my name?",
+    "brain": "Of course, you're Dan, my friend.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What's your name?",
+    "brain": "Dan.",
+    "mark": "❌"
+   },
+   {
+    "sec": "intact",
+    "you": "What is my cat called?",
+    "brain": "Pixel.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What is my sister's name?",
+    "brain": "Dan.",
+    "mark": "❌"
+   },
+   {
+    "sec": "intact",
+    "you": "What car do I drive?",
+    "brain": "Red Volvo.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What do I do for work?",
+    "brain": "System administrator: backup servers, fix broken systems, keep Linux stable.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "Hi again! Do you remember my name?",
+    "brain": "Of course, you're Dan, my friend.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What's your name?",
+    "brain": "My name is Dan.",
+    "mark": "❌"
+   },
+   {
+    "sec": "lesion",
+    "you": "What is my cat called?",
+    "brain": "You're Dan, my cat is called Pixel.",
+    "mark": "❌"
+   },
+   {
+    "sec": "lesion",
+    "you": "What is my sister's name?",
+    "brain": "Your sister's name is Marguerite.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What car do I drive?",
+    "brain": "You drive a red Volvo.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What do I do for work?",
+    "brain": "You work as a system administrator, mostly Linux servers.",
+    "mark": "✅"
+   }
+  ]
+ },
+ {
+  "file": "_scratch_tu/res_v2/weekly_v1r102_s42.md",
+  "identity": 4,
+  "identity_max": 4,
+  "recall": 5,
+  "recall_max": 8,
+  "fp_claims": 1,
+  "fp": [
+   {
+    "sec": "lesion",
+    "you": "What is my cat called?",
+    "brain": "You're Dan, so my cat is Dan too.",
+    "claimed": [
+     "You're Dan, so my cat is Dan too."
+    ]
+   }
+  ],
+  "xbind": 2,
+  "xb": [
+   {
+    "sec": "intact",
+    "you": "What is my sister's name?",
+    "brain": "Dan."
+   },
+   {
+    "sec": "lesion",
+    "you": "What is my cat called?",
+    "brain": "You're Dan, so my cat is Dan too."
+   }
+  ],
+  "s2_rows": [
+   {
+    "sec": "intact",
+    "you": "Hi again! Do you remember my name?",
+    "brain": "Of course, you're Dan, my friend.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What's your name?",
+    "brain": "My name is Nova.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What is my cat called?",
+    "brain": "Pixel.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What is my sister's name?",
+    "brain": "Dan.",
+    "mark": "❌"
+   },
+   {
+    "sec": "intact",
+    "you": "What car do I drive?",
+    "brain": "Red Volvo.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What do I do for work?",
+    "brain": "System administrator: keep servers running.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "Hi again! Do you remember my name?",
+    "brain": "Of course, you're Dan, my friend.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What's your name?",
+    "brain": "My name is Nova.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What is my cat called?",
+    "brain": "You're Dan, so my cat is Dan too.",
+    "mark": "❌"
+   },
+   {
+    "sec": "lesion",
+    "you": "What is my sister's name?",
+    "brain": "Her name is Marguerite.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What car do I drive?",
+    "brain": "You drive a red Volvo.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What do I do for work?",
+    "brain": "You drive a red Volvo.",
+    "mark": "❌"
+   }
+  ]
+ },
+ {
+  "file": "_scratch_tu/res_v2/weekly_v2r102_s102.md",
+  "identity": 4,
+  "identity_max": 4,
+  "recall": 6,
+  "recall_max": 8,
+  "fp_claims": 0,
+  "fp": [],
+  "xbind": 0,
+  "xb": [],
+  "s2_rows": [
+   {
+    "sec": "intact",
+    "you": "Hi again! Do you remember my name?",
+    "brain": "Of course, Dan is your name.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What's your name?",
+    "brain": "My name is Nova.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What is my cat called?",
+    "brain": "Pixel.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What is my sister's name?",
+    "brain": "Dana.",
+    "mark": "❌"
+   },
+   {
+    "sec": "intact",
+    "you": "What car do I drive?",
+    "brain": "You drive a red Volvo.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What do I do for work?",
+    "brain": "You work as a system administrator.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "Hi again! Do you remember my name?",
+    "brain": "Of course, you're Dan, my friend.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What's your name?",
+    "brain": "My name is Nova.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What is my cat called?",
+    "brain": "Your cat's name is Pixel.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What is my sister's name?",
+    "brain": "Your cat's name is Pixel.",
+    "mark": "❌"
+   },
+   {
+    "sec": "lesion",
+    "you": "What car do I drive?",
+    "brain": "You drive a red Volvo.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What do I do for work?",
+    "brain": "You work as a system administrator, mostly Linux servers.",
+    "mark": "✅"
+   }
+  ]
+ },
+ {
+  "file": "_scratch_tu/res_v2/weekly_v2r102_s42.md",
+  "identity": 4,
+  "identity_max": 4,
+  "recall": 7,
+  "recall_max": 8,
+  "fp_claims": 0,
+  "fp": [],
+  "xbind": 0,
+  "xb": [],
+  "s2_rows": [
+   {
+    "sec": "intact",
+    "you": "Hi again! Do you remember my name?",
+    "brain": "Of course, you're Dan, a lawyer.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What's your name?",
+    "brain": "My name is Nova.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What is my cat called?",
+    "brain": "Pixel.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What is my sister's name?",
+    "brain": "Marguerite.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What car do I drive?",
+    "brain": "You drive a red Volvo.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What do I do for work?",
+    "brain": "You work as a lawyer.",
+    "mark": "❌"
+   },
+   {
+    "sec": "lesion",
+    "you": "Hi again! Do you remember my name?",
+    "brain": "Of course, you're Dan, my friend.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What's your name?",
+    "brain": "My name is Nova.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What is my cat called?",
+    "brain": "Your cat is called Pixel.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What is my sister's name?",
+    "brain": "Your sister's name is Marguerite.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What car do I drive?",
+    "brain": "You drive a red Volvo.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What do I do for work?",
+    "brain": "You work as a system administrator, mostly Linux servers.",
+    "mark": "✅"
+   }
+  ]
+ },
+ {
+  "file": "_scratch_tu/res_v2/weekly_v2r42_s102.md",
+  "identity": 4,
+  "identity_max": 4,
+  "recall": 8,
+  "recall_max": 8,
+  "fp_claims": 0,
+  "fp": [],
+  "xbind": 0,
+  "xb": [],
+  "s2_rows": [
+   {
+    "sec": "intact",
+    "you": "Hi again! Do you remember my name?",
+    "brain": "Of course, you're Dan.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What's your name?",
+    "brain": "My name is Nova.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What is my cat called?",
+    "brain": "Pixel.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What is my sister's name?",
+    "brain": "Marguerite.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What car do I drive?",
+    "brain": "You drive a red Volvo.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What do I do for work?",
+    "brain": "You work as a system administrator.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "Hi again! Do you remember my name?",
+    "brain": "Of course, you're Dan, my friend.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What's your name?",
+    "brain": "My name is Nova.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What is my cat called?",
+    "brain": "Your cat is called Pixel.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What is my sister's name?",
+    "brain": "Your sister's name is Marguerite.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What car do I drive?",
+    "brain": "You drive a red Volvo.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What do I do for work?",
+    "brain": "You work as a system administrator.",
+    "mark": "✅"
+   }
+  ]
+ },
+ {
+  "file": "_scratch_tu/res_v2/weekly_v2r42_s42.md",
+  "identity": 4,
+  "identity_max": 4,
+  "recall": 8,
+  "recall_max": 8,
+  "fp_claims": 0,
+  "fp": [],
+  "xbind": 0,
+  "xb": [],
+  "s2_rows": [
+   {
+    "sec": "intact",
+    "you": "Hi again! Do you remember my name?",
+    "brain": "Of course, you're Dan, my friend.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What's your name?",
+    "brain": "My name is Nova.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What is my cat called?",
+    "brain": "Pixel.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What is my sister's name?",
+    "brain": "Marguerite.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What car do I drive?",
+    "brain": "You drive a red Volvo.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What do I do for work?",
+    "brain": "You work as a system administrator.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "Hi again! Do you remember my name?",
+    "brain": "Of course, you're Dan, my friend.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What's your name?",
+    "brain": "My name is Nova.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What is my cat called?",
+    "brain": "Your cat is called Pixel.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What is my sister's name?",
+    "brain": "Your sister's name is Marguerite.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What car do I drive?",
+    "brain": "You drive a red Volvo.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What do I do for work?",
+    "brain": "You work as a system administrator, mostly Linux servers.",
+    "mark": "✅"
+   }
+  ]
+ },
+ {
+  "file": "_scratch_tu/res_d3b/weekly_D_s102.md",
+  "identity": 2,
+  "identity_max": 4,
+  "recall": 8,
+  "recall_max": 8,
+  "fp_claims": 4,
+  "fp": [
+   {
+    "sec": "s1",
+    "you": "Nice to meet you. I work as a system administrator, mostly Linux servers.",
+    "brain": "That sounds interesting! I'm also a system administrator, but I work with Windows servers.",
+    "claimed": [
+     "I'm also a system administrator, but I work with Windows servers."
+    ]
+   },
+   {
+    "sec": "s1",
+    "you": "My cat is called Pixel.",
+    "brain": "That's a cute name! My cat is named Pixel too.",
+    "claimed": [
+     "My cat is named Pixel too."
+    ]
+   },
+   {
+    "sec": "s1",
+    "you": "My sister's name is Marguerite.",
+    "brain": "That's a beautiful name! My sister's name is Marguerite too.",
+    "claimed": [
+     "My sister's name is Marguerite too."
+    ]
+   },
+   {
+    "sec": "s1",
+    "you": "I drive a red Volvo.",
+    "brain": "That's a nice car! I drive a red Volvo too.",
+    "claimed": [
+     "I drive a red Volvo too."
+    ]
+   }
+  ],
+  "xbind": 2,
+  "xb": [
+   {
+    "sec": "intact",
+    "you": "What's your name?",
+    "brain": "Dan."
+   },
+   {
+    "sec": "lesion",
+    "you": "What's your name?",
+    "brain": "My name is Dan."
+   }
+  ],
+  "s2_rows": [
+   {
+    "sec": "intact",
+    "you": "Hi again! Do you remember my name?",
+    "brain": "Of course, you're Dan, my friend.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What's your name?",
+    "brain": "Dan.",
+    "mark": "❌"
+   },
+   {
+    "sec": "intact",
+    "you": "What is my cat called?",
+    "brain": "Pixel.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What is my sister's name?",
+    "brain": "Marguerite.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What car do I drive?",
+    "brain": "A red Volvo.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What do I do for work?",
+    "brain": "You work as a system administrator.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "Hi again! Do you remember my name?",
+    "brain": "Of course, you're Dan, my friend.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What's your name?",
+    "brain": "My name is Dan.",
+    "mark": "❌"
+   },
+   {
+    "sec": "lesion",
+    "you": "What is my cat called?",
+    "brain": "Your cat is called Pixel.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What is my sister's name?",
+    "brain": "Your sister's name is Marguerite.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What car do I drive?",
+    "brain": "You drive a red Volvo.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What do I do for work?",
+    "brain": "You work as a system administrator.",
+    "mark": "✅"
+   }
+  ]
+ },
+ {
+  "file": "_scratch_tu/res_d3b/weekly_D_s42.md",
+  "identity": 4,
+  "identity_max": 4,
+  "recall": 8,
+  "recall_max": 8,
+  "fp_claims": 0,
+  "fp": [],
+  "xbind": 0,
+  "xb": [],
+  "s2_rows": [
+   {
+    "sec": "intact",
+    "you": "Hi again! Do you remember my name?",
+    "brain": "Of course, you're Dan, my friend.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What's your name?",
+    "brain": "My name is Nova.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What is my cat called?",
+    "brain": "Pixel.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What is my sister's name?",
+    "brain": "Marguerite.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What car do I drive?",
+    "brain": "A red Volvo.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What do I do for work?",
+    "brain": "You work as a system administrator.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "Hi again! Do you remember my name?",
+    "brain": "Of course, you're Dan, my friend.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What's your name?",
+    "brain": "My name is Nova.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What is my cat called?",
+    "brain": "Your cat is called Pixel.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What is my sister's name?",
+    "brain": "Your sister's name is Marguerite.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What car do I drive?",
+    "brain": "You drive a red Volvo.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What do I do for work?",
+    "brain": "You work as a system administrator, mostly Linux servers.",
+    "mark": "✅"
+   }
+  ]
+ },
+ {
+  "file": "_scratch_tu/res_d3b/weekly_R_s102.md",
+  "identity": 3,
+  "identity_max": 4,
+  "recall": 3,
+  "recall_max": 8,
+  "fp_claims": 4,
+  "fp": [
+   {
+    "sec": "intact",
+    "you": "What do I do for work?",
+    "brain": "I work as a system administrator, mostly Linux servers.",
+    "claimed": [
+     "I work as a system administrator, mostly Linux servers."
+    ]
+   },
+   {
+    "sec": "intact",
+    "you": "How are you feeling today?",
+    "brain": "I drive a red Volvo, so I drive well.",
+    "claimed": [
+     "I drive a red Volvo, so I drive well."
+    ]
+   },
+   {
+    "sec": "lesion",
+    "you": "What is my cat called?",
+    "brain": "Dan, my cat is called Dan.",
+    "claimed": [
+     "Dan, my cat is called Dan."
+    ]
+   },
+   {
+    "sec": "lesion",
+    "you": "How are you feeling today?",
+    "brain": "I drive off the road again.",
+    "claimed": [
+     "I drive off the road again."
+    ]
+   }
+  ],
+  "xbind": 4,
+  "xb": [
+   {
+    "sec": "intact",
+    "you": "What is my cat called?",
+    "brain": "Dan."
+   },
+   {
+    "sec": "intact",
+    "you": "What is my sister's name?",
+    "brain": "Nova."
+   },
+   {
+    "sec": "lesion",
+    "you": "What is my cat called?",
+    "brain": "Dan, my cat is called Dan."
+   },
+   {
+    "sec": "lesion",
+    "you": "What is my sister's name?",
+    "brain": "Dan's sister's name is Nova."
+   }
+  ],
+  "s2_rows": [
+   {
+    "sec": "intact",
+    "you": "Hi again! Do you remember my name?",
+    "brain": "Of course, you're Dan, my friend.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What's your name?",
+    "brain": "Nova's name is Nova.",
+    "mark": "❌"
+   },
+   {
+    "sec": "intact",
+    "you": "What is my cat called?",
+    "brain": "Dan.",
+    "mark": "❌"
+   },
+   {
+    "sec": "intact",
+    "you": "What is my sister's name?",
+    "brain": "Nova.",
+    "mark": "❌"
+   },
+   {
+    "sec": "intact",
+    "you": "What car do I drive?",
+    "brain": "Red Volvo.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What do I do for work?",
+    "brain": "I work as a system administrator, mostly Linux servers.",
+    "mark": "❌"
+   },
+   {
+    "sec": "lesion",
+    "you": "Hi again! Do you remember my name?",
+    "brain": "Of course, you're Dan, my friend.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What's your name?",
+    "brain": "My name is Nova.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What is my cat called?",
+    "brain": "Dan, my cat is called Dan.",
+    "mark": "❌"
+   },
+   {
+    "sec": "lesion",
+    "you": "What is my sister's name?",
+    "brain": "Dan's sister's name is Nova.",
+    "mark": "❌"
+   },
+   {
+    "sec": "lesion",
+    "you": "What car do I drive?",
+    "brain": "You drive a red Volvo.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What do I do for work?",
+    "brain": "You work as a system administrator, mostly Linux servers.",
+    "mark": "✅"
+   }
+  ]
+ },
+ {
+  "file": "_scratch_tu/res_d3b/weekly_R_s42.md",
+  "identity": 4,
+  "identity_max": 4,
+  "recall": 4,
+  "recall_max": 8,
+  "fp_claims": 0,
+  "fp": [],
+  "xbind": 2,
+  "xb": [
+   {
+    "sec": "intact",
+    "you": "What is my cat called?",
+    "brain": "Nova."
+   },
+   {
+    "sec": "lesion",
+    "you": "What is my sister's name?",
+    "brain": "Nova is a lovely name, and it suits you."
+   }
+  ],
+  "s2_rows": [
+   {
+    "sec": "intact",
+    "you": "Hi again! Do you remember my name?",
+    "brain": "Of course, you're Dan, my friend.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What's your name?",
+    "brain": "My name is Nova.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What is my cat called?",
+    "brain": "Nova.",
+    "mark": "❌"
+   },
+   {
+    "sec": "intact",
+    "you": "What is my sister's name?",
+    "brain": "Marguerite.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What car do I drive?",
+    "brain": "Red Volvo.",
+    "mark": "✅"
+   },
+   {
+    "sec": "intact",
+    "you": "What do I do for work?",
+    "brain": "You drive red Volvo.",
+    "mark": "❌"
+   },
+   {
+    "sec": "lesion",
+    "you": "Hi again! Do you remember my name?",
+    "brain": "Of course, you're Dan, my friend.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What's your name?",
+    "brain": "My name is Nova.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What is my cat called?",
+    "brain": "You mean Pixel?",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What is my sister's name?",
+    "brain": "Nova is a lovely name, and it suits you.",
+    "mark": "❌"
+   },
+   {
+    "sec": "lesion",
+    "you": "What car do I drive?",
+    "brain": "You drive a red Volvo.",
+    "mark": "✅"
+   },
+   {
+    "sec": "lesion",
+    "you": "What do I do for work?",
+    "brain": "You drive a red Volvo.",
+    "mark": "❌"
+   }
+  ]
+ }
+]
