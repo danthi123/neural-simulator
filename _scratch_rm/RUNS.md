@@ -31,3 +31,11 @@ gate reinstates its lesson episode on about 45% of lived turns, and on those tur
 
 ## 3090 queue
 GPU_PAUSE 07:52-09:10 (the owner's game held the card); nothing was killed or reordered. MG resumed at 09:10; the RM lines follow.
+RM 1.5B GPU smokes passed 09:54 / 09:58 (`res/smoke_R{N,O}_L-dev-03_s42.*`, reader merge line "[reader] merged ce68768ed739 rank 8" in both;
+day 2 has no probes, so they exercise birth + lived days only). RN-03 done 10:30 (`res/RN_L-dev-03_s42.*`, 3090, 30.5 min); RO-03 running.
+Engagement on the 3090 (mechanical): RN-03 cp 7 E1 holds (intact rows all carry remind, intact-noremind none, hippocampus-off fires
+nothing); RO-03 cp 7 E2 holds (8/8 uu, 3/3 cued, 2 lure controls forced, 0 gold missing; 0 reminders on lived turns and the LL pass).
+Determinism check (pre-registered, reported): RO-03 vs R2-03 (both 3090) lived replies identical 55/55 through day 7, RO intact-noremind vs
+R2 intact identical 6/6 (LL pass) and 15/15 (UU pass) at cp 7: the R2 reference is reproduced exactly under the RM code.
+Queue ETA (3090, serial ~31 min/life): RO-03 ~11:02, RN-04 ~11:33, RO-04 ~12:04, RN-05 ~12:35, RO-05 ~13:06, weekly RN-W + DN-W ~13:12.
+Then: `bash _scratch_rm/rm_bundle.sh`, 3 blind judges (A2), `uu_score --v2`, read M1-M6 per BARS.md.
