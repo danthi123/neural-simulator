@@ -20,3 +20,14 @@ default stack ON and the birth inquiry lesson heard in `__init__` (the path that
   and 2 of 4 control turns fired; intact-noremind rows carry no key. Hub check at 0.1B: one episode took 4 of 6 UU reminders.
 - oracle: 0 reminders on lived turns and on the LL pass (LL-pass replies identical to intact-noremind); UU pass 8/8 uu, 3/3 cued and
   the 2 lure controls forced with every gold telling found (0 missing); plain controls identical to intact-noremind.
+
+## AWS DN + D (done 12-26 09:20-09:45; pulled, all three instances terminated, about $9.05 of the $10 cap)
+`res_aws/{DN,D}_L-dev-0{3,4,5}_s42.{json,md,log}` (+ `run_<batch>.log`), host ip-172-31-*, NVIDIA A10G, torch 2.7.0, AMI ami-012ba162b9cd2729c,
+code 70bd636c6 (BRAIN_CODE_COMMIT). A 14-day life takes about 78 min on the A10G (nights about 5.8 min vs 2 min on the 3090).
+Engagement (`res_aws/engagement_DN.txt`, mechanical, no reply read): E1 holds for DN (every intact LL/UU/lived row carries remind, every
+intact-noremind row none); E4 holds for the D rerun (no remind key). Observation fixed by the bars' rule: at 1.5B the inquiry (novelty)
+gate reinstates its lesson episode on about 45% of lived turns, and on those turns no reminder runs. UU-pass gold addressing at cp 14
+(DN, recall + reminder): 0/8, 2/8, 3/8 by life.
+
+## 3090 queue
+GPU_PAUSE 07:52-09:10 (the owner's game held the card); nothing was killed or reordered. MG resumed at 09:10; the RM lines follow.

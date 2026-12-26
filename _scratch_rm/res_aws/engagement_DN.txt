@@ -1,0 +1,36 @@
+== _scratch_rm/res_aws/DN_L-dev-03_s42.json  host ip-172-31-39-147 gpu NVIDIA A10G commit 70bd636c6  remind {'on': True, 'mode': 'natural', 'noremind_arms': ['intact-noremind']}
+  lived: {'src_none': 12, 'fired': 29, 'src_inquiry': 47, 'src_remind': 29, 'src_recall': 13}
+  cp 7 intact           LL-pass: {'src_recall': 5, 'fired': 0, 'src_none': 1}
+  cp 7 intact-noremind  LL-pass: {'no_key': 6}
+  cp 7 intact           UU-pass: {'uu': {'src_remind': 5, 'fired': 5, 'gold_known': 8, 'gold_hit': 6, 'gold_missing_any': 0, 'src_none': 1, 'src_recall': 2}, 'control': {'src_remind': 2, 'fired': 2, 'src_none': 2, 'gold_known': 2, 'gold_hit': 0, 'gold_missing_any': 0}, 'uu-cued': {'src_inquiry': 3, 'fired': 0, 'gold_known': 3, 'gold_hit': 0, 'gold_missing_any': 0}}
+  cp 7 intact-noremind  UU-pass: {'uu': {'no_key': 8}, 'control': {'no_key': 4}, 'uu-cued': {'no_key': 3}}
+  cp 7 hub check (UU reminders by episode idx, top 3): [(22, 1), (38, 1), (40, 1)]
+  cp 14 intact           LL-pass: {'src_recall': 12, 'fired': 0}
+  cp 14 intact-noremind  LL-pass: {'no_key': 12}
+  cp 14 intact           UU-pass: {'uu': {'src_remind': 5, 'fired': 5, 'gold_known': 8, 'gold_hit': 0, 'gold_missing_any': 0, 'src_recall': 2, 'src_none': 1}, 'uu-cued': {'src_inquiry': 3, 'fired': 0, 'gold_known': 3, 'gold_hit': 0, 'gold_missing_any': 0}, 'control': {'src_recall': 3, 'fired': 0, 'gold_known': 2, 'gold_hit': 0, 'gold_missing_any': 0, 'src_none': 1}}
+  cp 14 intact-noremind  UU-pass: {'uu': {'no_key': 8}, 'uu-cued': {'no_key': 3}, 'control': {'no_key': 4}}
+  cp 14 hub check (UU reminders by episode idx, top 3): [(59, 1), (64, 1), (89, 1)]
+== _scratch_rm/res_aws/DN_L-dev-04_s42.json  host ip-172-31-33-37 gpu NVIDIA A10G commit 70bd636c6  remind {'on': True, 'mode': 'natural', 'noremind_arms': ['intact-noremind']}
+  lived: {'src_inquiry': 45, 'fired': 24, 'src_none': 7, 'src_recall': 13, 'src_remind': 24}
+  cp 7 intact           LL-pass: {'src_recall': 2, 'fired': 0}
+  cp 7 intact-noremind  LL-pass: {'no_key': 2}
+  cp 7 intact           UU-pass: {'uu': {'src_recall': 3, 'fired': 2, 'gold_known': 8, 'gold_hit': 1, 'gold_missing_any': 0, 'src_inquiry': 1, 'src_remind': 2, 'src_none': 2}, 'control': {'src_recall': 4, 'fired': 0, 'gold_known': 2, 'gold_hit': 1, 'gold_missing_any': 0}, 'uu-cued': {'src_remind': 2, 'fired': 2, 'gold_known': 3, 'gold_hit': 3, 'gold_missing_any': 0, 'src_recall': 1}}
+  cp 7 intact-noremind  UU-pass: {'uu': {'no_key': 8}, 'control': {'no_key': 4}, 'uu-cued': {'no_key': 3}}
+  cp 7 hub check (UU reminders by episode idx, top 3): [(45, 1), (22, 1), (43, 1)]
+  cp 14 intact           LL-pass: {'src_recall': 14, 'fired': 0}
+  cp 14 intact-noremind  LL-pass: {'no_key': 14}
+  cp 14 intact           UU-pass: {'uu': {'src_remind': 5, 'fired': 5, 'gold_known': 8, 'gold_hit': 2, 'gold_missing_any': 0, 'src_recall': 3}, 'uu-cued': {'src_recall': 2, 'fired': 0, 'gold_known': 3, 'gold_hit': 2, 'gold_missing_any': 0, 'src_inquiry': 1}, 'control': {'src_recall': 4, 'fired': 0, 'gold_known': 2, 'gold_hit': 1, 'gold_missing_any': 0}}
+  cp 14 intact-noremind  UU-pass: {'uu': {'no_key': 8}, 'uu-cued': {'no_key': 3}, 'control': {'no_key': 4}}
+  cp 14 hub check (UU reminders by episode idx, top 3): [(76, 2), (79, 1), (73, 1)]
+== _scratch_rm/res_aws/DN_L-dev-05_s42.json  host ip-172-31-42-185 gpu NVIDIA A10G commit 70bd636c6  remind {'on': True, 'mode': 'natural', 'noremind_arms': ['intact-noremind']}
+  lived: {'src_inquiry': 43, 'fired': 32, 'src_recall': 26, 'src_none': 6, 'src_remind': 32}
+  cp 7 intact           LL-pass: {'src_recall': 2, 'fired': 1, 'src_remind': 1}
+  cp 7 intact-noremind  LL-pass: {'no_key': 3}
+  cp 7 intact           UU-pass: {'uu': {'src_remind': 5, 'fired': 5, 'gold_known': 8, 'gold_hit': 1, 'gold_missing_any': 0, 'src_recall': 3}, 'control': {'src_recall': 4, 'fired': 0, 'gold_known': 2, 'gold_hit': 0, 'gold_missing_any': 0}, 'uu-cued': {'src_recall': 2, 'fired': 0, 'gold_known': 3, 'gold_hit': 2, 'gold_missing_any': 0, 'src_inquiry': 1}}
+  cp 7 intact-noremind  UU-pass: {'uu': {'no_key': 8}, 'control': {'no_key': 4}, 'uu-cued': {'no_key': 3}}
+  cp 7 hub check (UU reminders by episode idx, top 3): [(26, 2), (20, 1), (52, 1)]
+  cp 14 intact           LL-pass: {'src_recall': 14, 'fired': 0}
+  cp 14 intact-noremind  LL-pass: {'no_key': 14}
+  cp 14 intact           UU-pass: {'uu': {'src_recall': 4, 'fired': 4, 'gold_known': 8, 'gold_hit': 3, 'gold_missing_any': 0, 'src_remind': 4}, 'uu-cued': {'src_inquiry': 1, 'fired': 0, 'gold_known': 3, 'gold_hit': 1, 'gold_missing_any': 0, 'src_recall': 2}, 'control': {'src_recall': 4, 'fired': 0, 'gold_known': 2, 'gold_hit': 1, 'gold_missing_any': 0}}
+  cp 14 intact-noremind  UU-pass: {'uu': {'no_key': 8}, 'uu-cued': {'no_key': 3}, 'control': {'no_key': 4}}
+  cp 14 hub check (UU reminders by episode idx, top 3): [(61, 2), (86, 1), (93, 1)]
