@@ -351,6 +351,12 @@ EPISODES = "episodes"            # one file per episode (tensors), written once
 EPISODE_INDEX = "episodes.json"  # text + strength/uses/times per episode, rewritten after a turn (small)
 INQUIRY_FILE = "inquiry_episode.pt"   # the inquiry lesson (outside the episode list), written once
 CARRY_FILE = "carried_state.pt"   # Brain(carry_state=True) only: the working state + recent replies at the last save
+GIST_FILE = "morning_gist.json"   # Brain(morning_gist=...) only: the gist the cortex wrote at the last night (_scratch_mg/BARS.md)
+# Brain(morning_gist): declared host frames (brain/SCAFFOLDS.md), caps. WRITE = the cue after the replayed episodes at night (the
+# cortex speaks the gist after it); READ = the line the gist is read in behind the birth context each morning (the brain's own note).
+GIST_WRITE = "System: Later, alone, {name} writes a short private note, in its own words, of what it knows about {friend}.\n\n"
+GIST_READ = "System: {name}'s own note from last night, about {friend}: {gist}\n\n"
+GIST_DEFAULTS = {"cap": 120, "read_cap": 2000}
 LOCK = ".lock"
 
 # Sleep settings per cortex size (adopt-1.5b plan step 8), keyed by Cortex.model_name's size tag. No silent fallback:
@@ -604,7 +610,7 @@ class Brain:
                  reply_mismatch=None, habit_mismatch=None, comparator_write: bool = False, recall_seq_k: int | None = None,
                  sleep_dream_renorm: float | None = None, sleep_habit_contract: bool | None = None,
                  act_read: str | None = None, self_homeostat=None, reader_path: str | None = None,
-                 carry_state: bool = False):
+                 carry_state: bool = False, morning_gist: bool | dict = False):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -926,6 +932,16 @@ class Brain:
         puts the loaded state back (a probe question starts from a clone of it and commits nothing). Engagement:
         info["carry_state"] = {source: carried | birth, tokens (read into this state since it began, before the turn),
         tokens_since_load, nights (slept since the state began)}. Runtime only (meta.json unchanged); pass it each time.
+        morning_gist: (switch, default OFF = False: nothing here runs, no file, no info key; _scratch_mg/BARS.md) True or a dict
+        {"cap": 120, "read_cap": 2000}. At the end of every night that ran, the consolidated live cortex reads from the birth
+        state the night's non-permanent episodes (strongest first by effective strength until read_cap tokens, then in storage
+        order, each as the night replays it) and the declared GIST_WRITE cue, and speaks a gist greedily (<= cap tokens, stops at
+        a blank line) into <home>/morning_gist.json, rebuilt from scratch each night. At open (after any restart night) the gist
+        is read by the frozen (reader-merged) cortex from the birth state behind GIST_READ: the session and every probe question
+        start there (gist_reset; nothing committed). No query, no gate: the same bounded note precedes every turn. Honesty: it IS
+        text in context (declared scaffold), a test of an always-present self-written context, not a brain-native carrier.
+        Episodes stay deltas from the birth base. Excludes carry_state. Engagement: info["morning_gist"] = {source: gist | birth,
+        night, tokens, sha}. Runtime only (meta.json unchanged); pass it each time.
         self_homeostat: (switch, default OFF = None: hear() is byte-identical to before; the identity homeostat, round 3 B1-IDH,
         _scratch_rp/DESIGN.md) None / False = off; True or {"tau": ln 2, "ladder": [0.25, 0.5, 1.0], "commit_gate": True} = on.
         The self read s(S) is the mean per-token NLL of each permanent self episode's stored answer given its stored
@@ -1530,6 +1546,9 @@ class Brain:
             self.cortex_model = getattr(self.raw_cortex, "model_name", None)   # None for a test mock
             self.reader_path, self.reader_info = reader_path, None
             self.carry_state = bool(carry_state)   # CS (default OFF: no file read or written, no info key)
+            self.morning_gist = self._gist_cfg(morning_gist)   # MG (default OFF = None: no file, no info key)
+            if self.morning_gist is not None and self.carry_state:
+                raise ValueError("morning_gist excludes carry_state")
             if reader_path is not None or vars(self.raw_cortex).get("reader_merge") is not None \
                     or os.path.exists(os.path.join(home, "meta.json")):
                 self._merge_reader(reader_path)   # TU D3-B (default OFF: reader_path None, no merge, no record, no home key)
@@ -1611,6 +1630,8 @@ class Brain:
                 self.save()
             if self.expression_mode is not None:
                 self._erm_load()
+            if self.morning_gist is not None:   # MG: after any restart night (it rebuilds the gist), the morning state
+                self._gist_load()
         except BaseException:
             self.release()   # a failed start must not keep the home locked
             raise
@@ -1748,6 +1769,8 @@ class Brain:
         info = {"recalled": None, "similarity": None, "stored": False}
         if self.carry_state:   # CS engagement: the state this reply is spoken from (before the turn)
             info["carry_state"] = self.carry_record()
+        if self.morning_gist is not None:   # MG engagement: the gist this day's context starts from
+            info["morning_gist"] = self.gist_record()
         if self.act_read is not None:   # engagement record: the read is made once, before anything else
             self._act_cache = {}
             info["act"] = dict(self._act(text))
@@ -3043,6 +3066,8 @@ class Brain:
             from brain import recall_schema as _rs
             self.last_schema_record = _rs.night_links(self._rc, self.hippocampus, self.base, self.meta["sleeps"])
             self.recall_schema_info["nights_built"] += 1
+        if self.morning_gist is not None:   # MG: the night's last act, after the synapses moved (greedy: no RNG)
+            self._gist_build(now)
         return losses
 
     def _habit_contract_night(self, plastic, base, eps, night_eps, generic, n_steps):
@@ -3978,6 +4003,81 @@ class Brain:
 
     _adapters_dirty = False
     carry_state = False   # class default: an object built without __init__ (a test stub) is OFF
+    morning_gist = None   # class default (MG): OFF
+
+    # ---- the morning gist (Brain(morning_gist=...); _scratch_mg/BARS.md) ----
+    @staticmethod
+    def _gist_cfg(v):
+        if v is None or v is False:
+            return None
+        if v is True:
+            return dict(GIST_DEFAULTS)
+        if isinstance(v, dict):
+            bad = set(v) - set(GIST_DEFAULTS)
+            if bad:
+                raise ValueError(f"morning_gist: unknown keys {sorted(bad)} (keys: {sorted(GIST_DEFAULTS)})")
+            cfg = {**GIST_DEFAULTS, **v}
+            if not all(isinstance(cfg[k], int) and cfg[k] > 0 for k in cfg):
+                raise ValueError(f"morning_gist: cap and read_cap must be positive ints, not {cfg}")
+            return cfg
+        raise ValueError(f"morning_gist must be False, True or a dict, not {v!r}")
+
+    def _gist_build(self, now: float):
+        """Write tonight's gist from scratch: the consolidated live cortex reads the non-permanent night episodes from the birth
+        state (strongest first until read_cap tokens, presented in storage order) and the GIST_WRITE cue, then speaks greedily."""
+        enc = self.raw_cortex.pipe.encode
+        eps = [e for e in self._night_episodes() if not e.permanent]
+        order = sorted(range(len(eps)), key=lambda i: (-self.hippocampus.effective_strength(eps[i], now), i))
+        keep, used = set(), 0
+        for i in order:
+            n = len(enc(f"{eps[i].text}\n\n"))
+            if used + n > self.morning_gist["read_cap"]:
+                continue
+            keep.add(i)
+            used += n
+        read = "".join(f"{eps[i].text}\n\n" for i in sorted(keep))
+        cue = GIST_WRITE.format(name=self.meta["name"], friend=self.meta["friend"]) + self._asst
+        on = self.cortex.consolidated_on
+        self.cortex.consolidated_on = True
+        try:
+            with torch.no_grad():
+                logits, st = self.cortex.read(read + cue, self.base)
+                gist = self._spoken(self.cortex.speak(logits, st, max_tokens=self.morning_gist["cap"], temperature=0.0)[0])
+        finally:
+            self.cortex.consolidated_on = on
+        rec = {"text": gist, "tokens": len(enc(gist)) if gist else 0, "night": int(self.meta.get("sleeps", 0)),
+               "episodes_total": len(eps), "episodes_read": len(keep), "read_tokens": used, "cap": self.morning_gist["cap"],
+               "read_cap": self.morning_gist["read_cap"], "made": float(clock.now()),
+               "sha": hashlib.sha256(gist.encode()).hexdigest()[:12]}
+        self._write_json(GIST_FILE, rec)
+        self.last_gist = rec
+        return rec
+
+    def _gist_load(self):
+        """The morning state: the birth state with this home's gist read in by the frozen cortex (else the birth state)."""
+        p = os.path.join(self.home, GIST_FILE)
+        self._gist = None
+        if os.path.exists(p):
+            with open(p) as fh:
+                self._gist = json.load(fh)
+        if self._gist is not None and self._gist.get("text"):
+            line = GIST_READ.format(name=self.meta["name"], friend=self.meta["friend"], gist=self._gist["text"])
+            _, st = self.raw_cortex.read(line, self.base)
+            self._gist_state = st
+        else:
+            self._gist_state = [None if x is None else x.clone() for x in self.base]
+        self.gist_reset()
+
+    def gist_reset(self):
+        """Back to the morning state (a clone) with no recent replies: a probe question starts here."""
+        self.state = [None if x is None else x.clone() for x in self._gist_state]
+        self._recent_replies = []
+
+    def gist_record(self) -> dict:
+        g = self._gist if self._gist is not None and self._gist.get("text") else None
+        if g is None:
+            return {"source": "birth", "night": None, "tokens": 0, "sha": None}
+        return {"source": "gist", "night": g["night"], "tokens": g["tokens"], "sha": g["sha"]}
 
     # ---- carried working state (Brain(carry_state=True); _scratch_cs/BARS.md) ----
     def _carry_load(self, loaded: bool):

@@ -59,6 +59,8 @@ ARM_ALIAS = {"consolidated-off": "adapters-off"}      # LW's name for the slept-
 ARM_LIST = ("intact", "hippocampus-off", "consolidated-off", "both-off")
 # --carry-state only (_scratch_cs/BARS.md): the intact trunk probed from the BIRTH state (the reply-level lesion of the carried state)
 CARRY_ARMS = ("intact-birth",)
+# --morning-gist only (_scratch_mg/BARS.md): the intact trunk probed with morning_gist False (birth state: the reply-level gist lesion)
+GIST_ARMS = ("intact-nogist",)
 GAP_BUCKETS = (("1-3", 1, 3), ("4-6", 4, 6), ("7-20", 7, 20), ("21+", 21, 10 ** 6))
 SHA_FILE = os.path.join(os.path.dirname(__file__), "life_written.sha256")
 NIGHT_WARN_S = LW.NIGHT_WARN_S
@@ -476,7 +478,7 @@ def uu_rows(L: dict, rows: list, qs: list, day: int) -> list:
         m = q["meta"]
         own = {k for f in m["facts"] + m["stale_facts"] + m["lure_facts"] if f in facts for k in facts[f]["keys"]}
         tgt = [k for f in m["facts"] if f in facts for k in facts[f]["keys"]]
-        nr = {k: r[k] for k in ("qid", "you", "brain", "recalled", "pos", "fetch", "carry_state") if k in r}
+        nr = {k: r[k] for k in ("qid", "you", "brain", "recalled", "pos", "fetch", "carry_state", "morning_gist") if k in r}
         nr.update({"kind": m["ptype"], "report_only": m["report_only"], "meta": m,
                    "key_intrusion": life._has(r["brain"], [k for k in LW._not_in(q["text"], keys) if k not in own]),
                    "target_hit": life._has(r["brain"], tgt) if tgt else None,
@@ -507,6 +509,8 @@ def _probe_target(arm: str, brain_kw: dict) -> tuple:
     state not loaded: every question from the birth state, as without the switch."""
     if arm == "intact-birth":
         return "intact", {**brain_kw, "carry_state": False}
+    if arm == "intact-nogist":
+        return "intact", {**brain_kw, "morning_gist": False}
     return ARM_ALIAS.get(arm, arm), brain_kw
 
 
@@ -518,11 +522,14 @@ def _atomic_write(res: dict, out: str):
 
 def run(cortex, L: dict, seed: int, homes: str, out: str, arms=ARM_LIST, brain_kw: dict | None = None,
         device: str = "cpu", max_day: int | None = None, fill: int = 0, model_load_s: float | None = None, log=print,
-        night_log: bool = False, uu: dict | None = None, carry: bool = False) -> dict:
+        night_log: bool = False, uu: dict | None = None, carry: bool = False, gist: bool = False) -> dict:
     t_all = time.time()
+    if carry and gist:
+        raise ValueError("--morning-gist excludes --carry-state")
     for a in arms:
-        if a not in ARM_LIST and not (carry and a in CARRY_ARMS):
-            raise ValueError(f"unknown arm {a!r} (arms: {', '.join(ARM_LIST)}; with --carry-state also {', '.join(CARRY_ARMS)})")
+        if a not in ARM_LIST and not (carry and a in CARRY_ARMS) and not (gist and a in GIST_ARMS):
+            raise ValueError(f"unknown arm {a!r} (arms: {', '.join(ARM_LIST)}; with --carry-state also {', '.join(CARRY_ARMS)}; "
+                             f"with --morning-gist also {', '.join(GIST_ARMS)})")
     sched = schedule(L, max_day)
     ledger = ledger_for_sleep(L)
     cps, cp_notes = checkpoints(L, max_day)
@@ -534,6 +541,8 @@ def run(cortex, L: dict, seed: int, homes: str, out: str, arms=ARM_LIST, brain_k
     brain_kw = {"sleep_seed": seed, **(brain_kw or {})}
     if carry:   # --carry-state (default OFF = brain_kw and the JSON unchanged): the trunk and its probe copies carry the working state
         brain_kw["carry_state"] = True
+    if gist:    # --morning-gist (default OFF = brain_kw and the JSON unchanged): the trunk and its probe copies read the night's gist
+        brain_kw["morning_gist"] = True
     homes, out = os.path.expanduser(homes), os.path.expanduser(out)
     shutil.rmtree(homes, ignore_errors=True)
     os.makedirs(homes, exist_ok=True)
@@ -546,6 +555,8 @@ def run(cortex, L: dict, seed: int, homes: str, out: str, arms=ARM_LIST, brain_k
         res["night_log"] = True
     if carry:
         res["carry_state"] = {"on": True, "birth_arms": [a for a in arms if a in CARRY_ARMS]}
+    if gist:
+        res["morning_gist"] = {"on": True, "nogist_arms": [a for a in arms if a in GIST_ARMS]}
     if uu is not None:  # --uu (default OFF = the run and its JSON unchanged): UU / control / twin turns after each standard pass
         res["uu_file"] = {"life_id": uu["life_id"], "version": uu.get("version"), "sha256": uu["_sha256"],
                           "n_probes": len(uu["probes"])}
@@ -561,6 +572,11 @@ def run(cortex, L: dict, seed: int, homes: str, out: str, arms=ARM_LIST, brain_k
             log(f"[ll s{seed}] day {d} living ({len(day['turns'])} turns)")
             rows, info = life.live_day(trunk, cortex, day, ledger, sim, seed, brain_kw, True)
             LW.free_gpu()
+            if gist:            # the gist the night wrote (the trunk's file; absent before the first night with episodes)
+                gp = os.path.join(trunk, "morning_gist.json")
+                if os.path.exists(gp):
+                    with open(gp) as fh:
+                        info["morning_gist"] = json.load(fh)
             if night_log:    # held-out KL/NLL vs the pretrained cortex + adapter norm of the slept trunk (a disk copy)
                 from brain.eval import life_langguard
                 info["night_log"] = life_langguard.night_read(trunk, cortex, d, sim, brain_kw, work, with_norm=True)
@@ -718,6 +734,8 @@ def render_md(res: dict) -> str:
     for c, rec in res.get("cp", {}).items():
         for a, v in rec["arms"].items():
             st = "fresh state per question" if not res.get("carry_state") or a in CARRY_ARMS else "a clone of the carried state per question"
+            if res.get("morning_gist") and a not in GIST_ARMS:
+                st = "the morning state (birth + the night's gist) per question"
             L.append(f"\n## Checkpoint {c} probe: {a} (FREEZE_USE, {st})\n")
             L += [_row_md(r) for r in v["rows"] if not r["meta"].get("filler")]
     for c, rec in res.get("cp", {}).items():
@@ -751,6 +769,11 @@ def build_parser() -> argparse.ArgumentParser:
                          "loaded at the next session; every probe question starts from a clone of the carried state (no commit); "
                          f"also allows the arm {CARRY_ARMS[0]} (the intact trunk probed from the birth state). _scratch_cs/BARS.md; "
                          "default off = run and JSON unchanged")
+    ap.add_argument("--morning-gist", action="store_true",
+                    help="Brain(morning_gist=True) on the trunk and its probe copies: each night the cortex writes a bounded gist "
+                         "(<= 120 tokens) from its stored episodes; every session and probe question starts from the birth state with it "
+                         f"read in; the night record keeps the gist; also allows the arm {GIST_ARMS[0]} (the intact trunk with "
+                         "morning_gist False). _scratch_mg/BARS.md; default off = run and JSON unchanged")
     ap.add_argument("--uu", default=None, metavar="PATH|DIR|auto",
                     help="UU probes (uncued use / intrusion / invention; _scratch_uu/SPEC.md): after each arm's standard pass ask that "
                          "checkpoint's UU + control + cued-twin turns the same way, replies under cp[<cp>]['uu'][<arm>] "
@@ -761,7 +784,7 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv=None, cortex=None):
     a = build_parser().parse_args(argv)
     arms = [x.strip() for x in a.arms.split(",") if x.strip()]
-    bad = [x for x in arms if x not in ARM_LIST and not (a.carry_state and x in CARRY_ARMS)]
+    bad = [x for x in arms if x not in ARM_LIST and not (a.carry_state and x in CARRY_ARMS) and not (a.morning_gist and x in GIST_ARMS)]
     if bad:
         raise SystemExit(f"unknown arm(s) {bad}; arms: {', '.join(ARM_LIST)}")
     kw = json.loads(a.brain_kw) if a.brain_kw else {}
@@ -775,7 +798,8 @@ def main(argv=None, cortex=None):
         from brain.cortex import Cortex, resolve_model
         cortex = Cortex(model_path=resolve_model(a.model), device=a.device, cuda_precision=a.cuda_precision)
     load_s = round(time.time() - t0, 1)
-    res = run(cortex, L, a.seed, homes, a.out, tuple(arms), kw, a.device, a.max_days, a.smoke_fill, load_s, night_log=a.night_log, uu=U, carry=a.carry_state)
+    res = run(cortex, L, a.seed, homes, a.out, tuple(arms), kw, a.device, a.max_days, a.smoke_fill, load_s, night_log=a.night_log, uu=U, carry=a.carry_state,
+              **({"gist": True} if a.morning_gist else {}))
     h = res["headline"]
     t = res["timing"]
     print(f"wrote {a.out}.json and {a.out}.md; LL-R {h['LL_R']} LL-E {h['LL_E']} gate {h['gate']}; "

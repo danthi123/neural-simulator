@@ -319,3 +319,29 @@ If neither moves by 12-27 EOD, the reader is killed as an in-brain method (not i
 **Skeptic (quoted).** "CARRIER NULL STANDS on the bars (C1 to C5). The write-up's explanation of why is partly refuted." The carried arms collapse to a near-constant echo of the last conversation (DC L-dev-04: 28 of 29 intact prompts get the same reply), not diffuse noise; "the NULL is a defect of this raw-state implementation, not evidence about persistent working context." Retention bins cannot test recency because replies ignore the question. Weekly host unrecorded. Damage is arm-dependent (in RC the intrusion needs the adapters). Blinding adequate, UU near floor so C1 does not depend on it.
 
 **Call for 12-27.** No CARRIER LEAD, so the six-seed lived CONFIRM of reader v2 + carried state is NOT armed and no prereg is drafted. Banked: raw-state carry is killed as a method (not the capability); `carry_state` stays OFF, no default flips; the instrument shows lived UU still has no range (all arms near 0.03). Next method, inside the hard deadline: a bounded state rebuilt each morning from the day's consolidated gist (not raw tokens), or write state only on told facts; both need a lived instrument with range (the v3 test above) before any read.
+
+## Morning gist as the carrier (12-26, built and queued; NOT YET READ)
+
+**Idea.** The reader uses facts that are in its working context (C1 +0.19 to +0.28). Raw state carry accumulates thousands of tokens and
+locks replies onto the last conversation (CARRIER NULL above). A bounded carrier rebuilt each night avoids both: at the end of every night,
+after the synapses moved, the brain's own consolidated cortex reads its stored lived episodes (the strings the night already replays;
+strongest first until 2000 tokens) and a minimal declared cue, and writes a gist greedily (<= 120 tokens, its own words). Every next
+session and every probe question starts from the birth state with that gist read in behind a declared "own note from last night" line
+(the brain's prior context, not a user turn), then the conversation. Always present (no query, no gate, no per-question selection),
+bounded, rebuilt from scratch each night from the brain's memory.
+
+**Honesty boundary.** This IS text in context: a host-held text loop (episode texts -> cortex -> gist text -> read into the morning state),
+with two host-written English frames (`GIST_WRITE`, `GIST_READ`; declared scaffold in `brain/SCAFFOLDS.md` with caps). It is closer to a
+person's morning self-recollection than to RAG (nothing is fetched per question, the same note precedes every turn, the words are the
+cortex's own), but it is not the brain-native carrier. The result is read as a test of "does an always-present, self-written, bounded
+context let the reader act in life"; a pass motivates a native carrier with the same three properties, it does not make this loop the answer.
+
+**Build.** `Brain(morning_gist=False)` (default OFF, byte-identical off vs 0c988c147, also `BRAIN_HOIST_TMIX=0`; excludes carry_state),
+`life_long --morning-gist` (+ probe arm `intact-nogist` = same trunk, switch off = the reply-level lesion; night records keep the gist),
+`weekly --morning-gist` (the shared night's gist printed). Tests `brain/tests/test_morning_gist.py` (5) and 80 neighbours pass. Bars
+`_scratch_mg/BARS.md` (committed fcb39a6e3, before the build): G1 UU(RG intact) >= 0.15 and RG - R2 >= +0.10 with CI > 0; G2 intrusion /
+broken <= R2 + 0.05; G3 LL-R not down by > 1 per life; G4 weekly not worse than D; G5 intact - intact-nogist >= +0.05, CI > 0; G6 gist
+audit (target coverage >= 0.20; invented facts in at most half the gists; `_scratch_mg/gist_audit.py`). Verdicts split NULL into WRITER
+(the gist lacks the facts) and READER (facts present, not used). Smoke and queue: `_scratch_mg/` (CPU 0.1B smokes in `_scratch_mg/smoke/`).
+Known risk seen in the 0.1B smoke, before any read: the cortex tends to copy a telling in the user's first person ("I drive a red Volvo."),
+which read back as the brain's own note is a self/user role swap; the audit's by-hand read counts these.

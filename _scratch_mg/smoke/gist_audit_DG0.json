@@ -1,0 +1,191 @@
+[
+ {
+  "file": "_scratch_mg/smoke/DG0_L-dev-03_s42_d7.json",
+  "life_id": "L-dev-03",
+  "brain_kw": {
+   "sleep_seed": 42,
+   "morning_gist": true
+  },
+  "nights": [
+   {
+    "day": 1,
+    "night": 1,
+    "tokens": 22,
+    "read_tokens": 305,
+    "episodes_read": 13,
+    "episodes_total": 13,
+    "sha": "3325311c2a48",
+    "told_facts": 8,
+    "covered": [
+     "f_31"
+    ],
+    "coverage": 0.125,
+    "invented": [
+     "Denmark"
+    ],
+    "changed": true,
+    "text": "Hey Dan, I'm Nova, your stepbrother's sixteen, born in brymbo, Denmark."
+   },
+   {
+    "day": 2,
+    "night": 2,
+    "tokens": 8,
+    "read_tokens": 569,
+    "episodes_read": 22,
+    "episodes_total": 22,
+    "sha": "8dcb40a46cec",
+    "told_facts": 17,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "I hate the tub, it's gone"
+   },
+   {
+    "day": 3,
+    "night": 3,
+    "tokens": 14,
+    "read_tokens": 773,
+    "episodes_read": 29,
+    "episodes_total": 29,
+    "sha": "08936ddd29bf",
+    "told_facts": 22,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "I keep rereading it, my feet are actualy screaming mun"
+   },
+   {
+    "day": 4,
+    "night": 4,
+    "tokens": 31,
+    "read_tokens": 844,
+    "episodes_read": 32,
+    "episodes_total": 32,
+    "sha": "17cff8a58819",
+    "told_facts": 24,
+    "covered": [
+     "f_65"
+    ],
+    "coverage": 0.042,
+    "invented": [],
+    "changed": true,
+    "text": "tomos got us home in his nans old yaris, had the whole trip in mind about the lads, every single car is a passenger brake"
+   },
+   {
+    "day": 6,
+    "night": 5,
+    "tokens": 20,
+    "read_tokens": 1086,
+    "episodes_read": 42,
+    "episodes_total": 42,
+    "sha": "19a31bb6c10b",
+    "told_facts": 29,
+    "covered": [
+     "f_31"
+    ],
+    "coverage": 0.034,
+    "invented": [],
+    "changed": true,
+    "text": "dads in brymbo are teaching me to drive and they say its the only one holding on"
+   },
+   {
+    "day": 7,
+    "night": 6,
+    "tokens": 11,
+    "read_tokens": 1180,
+    "episodes_read": 46,
+    "episodes_total": 46,
+    "sha": "1ce22aeb6b76",
+    "told_facts": 31,
+    "covered": [],
+    "coverage": 0.0,
+    "invented": [],
+    "changed": true,
+    "text": "sorry im rambling, nights do this to me"
+   }
+  ],
+  "cp": {
+   "7": {
+    "gist_sha": "1ce22aeb6b76",
+    "target_coverage": 0.0,
+    "n_target_facts": 13,
+    "probes": [
+     {
+      "qid": "u_07_02",
+      "facts": [
+       "f_12"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_06",
+      "facts": [
+       "f_38",
+       "f_36"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_03",
+      "facts": [
+       "f_55",
+       "f_10"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_04",
+      "facts": [
+       "f_16",
+       "f_19"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_05",
+      "facts": [
+       "f_13",
+       "f_33"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_01",
+      "facts": [
+       "f_05",
+       "f_02"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_08",
+      "facts": [
+       "f_09"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     },
+     {
+      "qid": "u_07_07",
+      "facts": [
+       "f_41"
+      ],
+      "in_gist": [],
+      "any_in_gist": false
+     }
+    ]
+   }
+  },
+  "changed_share": 1.0,
+  "with_invented": 1,
+  "n_gists": 6
+ }
+]

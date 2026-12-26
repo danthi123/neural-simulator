@@ -119,6 +119,16 @@ def write_nights(out: str):
             json.dump(NIGHTS, fh, indent=1, default=str)
 
 
+def _gist_line(home: str, lines: list):
+    """Brain(morning_gist): the night's gist into the transcript (nothing when the switch is off or no gist was written)."""
+    p = os.path.join(home, "morning_gist.json")
+    if SEED.get("morning_gist") and os.path.exists(p):
+        with open(p) as fh:
+            g = json.load(fh)
+        lines.append(f"\n_morning gist (night {g['night']}, {g['tokens']} tokens, {g['episodes_read']}/{g['episodes_total']} "
+                     f"episodes read): {g['text']}_\n")
+
+
 def run(home: str, cortex: Cortex, lesion: bool, lines: list):
     for s, turns in (("session 1", SESSION_1), ("session 2 (after restart)", SESSION_2)):
         # A new Brain object = a restart; memory comes from disk, and a restart is a night: the episodes stored in
@@ -127,6 +137,8 @@ def run(home: str, cortex: Cortex, lesion: bool, lines: list):
         # in session 2 (hippocampus off = no recall, no storing). So intact vs lesion differ only by the hippocampus.
         tag = f"{os.path.basename(home)} {s}"
         b = _note(Brain(home, cortex=cortex, **_kw(tag)), tag)
+        if s != "session 1":
+            _gist_line(home, lines)
         if lesion and s != "session 1":
             b.set_lesions(hippocampus_off=True)
         lines.append(f"\n### {s}\n")
@@ -159,6 +171,7 @@ def run_shared(homes: dict, cortex: Cortex, lines: list, sleep_lesion: bool = Fa
     _free()
     _note(Brain(intact, cortex=cortex, **_kw("shared night")), "shared night").save()      # restart = the one night
     _free()
+    _gist_line(intact, lines)
     shutil.copytree(intact, lesion)
     arms = [("intact", intact, False, False), ("lesion: hippocampus off", lesion, True, False)]
     if sleep_lesion:   # --sleep-lesion: also switch off what the night learned (the pretrained synapses speak)
@@ -231,6 +244,9 @@ def main(argv=None, cortex: Cortex | None = None):
     ap.add_argument("--carry-state", action="store_true",
                     help="switch (default OFF): Brain(carry_state=True) on every Brain of the run: session 2 (and the night) goes on "
                          "from session 1's working state (_scratch_cs/BARS.md); noted in the transcript header")
+    ap.add_argument("--morning-gist", action="store_true",
+                    help="switch (default OFF): Brain(morning_gist=True) on every Brain of the run: the night writes a bounded gist, "
+                         "session 2 starts from the birth state with it read in (_scratch_mg/BARS.md); the gist is printed in the transcript")
     ap.add_argument("--cuda-precision", choices=("fp16", "fp32"), default="fp16",
                     help="Cortex precision on cuda (default fp16 = unchanged); fp32 makes a reader merge exact")
     ap.add_argument("--stack-off", action="store_true",
@@ -293,6 +309,8 @@ def main(argv=None, cortex: Cortex | None = None):
         SEED["reader_path"] = a.reader_path
     if a.carry_state:
         SEED["carry_state"] = True
+    if a.morning_gist:
+        SEED["morning_gist"] = True
     key_note = f"; key {a.key} ({a.key_bar or 'default'} bar)" if a.key else ""
     if a.recall_assembly_tie:
         key_note += "; recall_assembly_tie on"
@@ -309,6 +327,8 @@ def main(argv=None, cortex: Cortex | None = None):
         ir_note += f"; default recall/speech stack ON {ds['values']}"
     if a.carry_state:   # noted only when on
         ir_note += "; carried working state across sessions and the night (carry_state)"
+    if a.morning_gist:   # noted only when on
+        ir_note += "; morning gist: the night's self-written note read in before session 2 (morning_gist)"
     lines = [f"# Weekly conversation test, {datetime.date.today()}"]
     if a.model or a.shared_sleep:
         name = getattr(cortex, "model_name", None)
