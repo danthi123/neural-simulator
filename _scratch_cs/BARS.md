@@ -77,3 +77,11 @@ the reader merge line ("[reader] merged ..."), DC and D logs do not; E4 R2 and D
 - **UNDEFINED:** an engagement check fails, or uu kappa < 0.70.
 Not claimed whatever the result: six-seed generality, test lives, identity beyond the keyed weekly rows, phenomenal anything. No brain
 default changes; carry_state stays OFF by default.
+
+## Addendum (2026-12-25, after the smokes, before any arm read; instrument wording only, no bar moved)
+E1 for intact-birth is read as: the row carries NO carry_state key (that probe copy is opened with carry_state False, so nothing is
+loaded and the question starts from the birth state; the Brain records engagement only when the switch is on). Smokes: CPU 0.1B
+L-dev-03 to day 7 (`_scratch_cs/smoke/RC0_L-dev-03_s42_d7.json`: lived rows source birth on day 1 then carried, tokens 30 -> 1930 at
+cp 7, nights 0 -> 6; intact and both-off uu rows source carried, tokens 1930; intact-birth rows no key); GPU 1.5B RC to day 2
+(`_scratch_cs/res/smoke_RC_L-dev-03_s42.json`: reader v2 merged ce68768ed739, day 2 loads the carried fp16 state, source carried).
+Weekly CPU smoke with --carry-state: `_scratch_cs/smoke/weekly_DC0_s42.md`. Smoke numbers are 0.1B mechanics, not reads.

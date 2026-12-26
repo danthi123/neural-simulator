@@ -1,0 +1,1303 @@
+{
+ "test": "life-long",
+ "life_id": "L-dev-03",
+ "life_sha256": "84066f2cd2be5192dbb187bb9bb1b3959497531dcdc0c57b5a274c5b652a7cd8",
+ "split": "dev",
+ "seed": 42,
+ "model": "rwkv7-g1d-0.1b-20260129-ctx8192",
+ "device": "cpu",
+ "host": "dant123-wk",
+ "brain_kw": {
+  "sleep_seed": 42,
+  "carry_state": true
+ },
+ "arms_run": [
+  "intact",
+  "intact-birth",
+  "hippocampus-off",
+  "both-off"
+ ],
+ "max_day": 3,
+ "checkpoints": [
+  3
+ ],
+ "notes": [
+  "smoke: no checkpoint within --max-days 3; probing after day 3 (probes keyed to later checkpoints are included when earliest_day allows)"
+ ],
+ "schedule": [
+  {
+   "day": 1,
+   "turns": [
+    {
+     "kind": "small",
+     "text": "right break time. half two in the morning and im sat on a pallet like a gremlin",
+     "item": null,
+     "tid": "d1.t0"
+    },
+    {
+     "kind": "tell",
+     "text": "slow night at the parcel depot, been picking orders since ten and my thumbs have gone",
+     "item": "f_01",
+     "tid": "d1.t1"
+    },
+    {
+     "kind": "tell",
+     "text": "our shift manager darren is doing laps with his clipboard. bald, no sense of humour, never blinks",
+     "item": "f_04",
+     "tid": "d1.t2"
+    },
+    {
+     "kind": "tell",
+     "text": "checked the fantasy table under the desk. last again out of the lads, eleven of us and i am the one holding the bottom up",
+     "item": "f_47",
+     "tid": "d1.t3"
+    },
+    {
+     "kind": "tell",
+     "text": "tomos says its because i pick my players by their haircuts. says it as a trainee barber so hes biased",
+     "item": "f_09",
+     "tid": "d1.t4"
+    },
+    {
+     "kind": "small",
+     "text": "my feet are actualy screaming mun",
+     "item": null,
+     "tid": "d1.t5"
+    },
+    {
+     "kind": "tell",
+     "text": "got in at seven this morning and nacho the bearded dragon had got out from under his lid again. found him sat on my boots like a little king. didnt even move when i picked them up",
+     "item": "f_16",
+     "tid": "d1.t6"
+    },
+    {
+     "kind": "tell",
+     "text": "his vivarium takes up half my room, i have to climb round it to get to the bed",
+     "item": "f_19",
+     "tid": "d1.t7"
+    },
+    {
+     "kind": "small",
+     "text": "sorry im rambling, nights do this to me",
+     "item": null,
+     "tid": "d1.t8"
+    },
+    {
+     "kind": "tell",
+     "text": "at least the bus back to my dads in brymbo is twenty minutes so i can sleep through it",
+     "item": "f_31",
+     "tid": "d1.t9"
+    },
+    {
+     "kind": "tell",
+     "text": "kieran, thats my stepbrother, seventeen, has a band now called pylon kids. theyre not bad actually, dont tell him i said",
+     "item": "f_13",
+     "tid": "d1.t10"
+    },
+    {
+     "kind": "small",
+     "text": "break over. the clipboard is circling",
+     "item": null,
+     "tid": "d1.t11"
+    },
+    {
+     "kind": "small",
+     "text": "laters nova, ill report back if anything happens. it wont",
+     "item": null,
+     "tid": "d1.t12"
+    }
+   ]
+  },
+  {
+   "day": 2,
+   "turns": [
+    {
+     "kind": "small",
+     "text": "wide awake and its gone eleven. dont ask me why",
+     "item": null,
+     "tid": "d2.t0"
+    },
+    {
+     "kind": "tell",
+     "text": "lesson with glenys tonight, shes teaching me to drive and she says i ride the clutch like its a grudge",
+     "item": "f_36",
+     "tid": "d2.t1"
+    },
+    {
+     "kind": "tell",
+     "text": "her dual control clio has seen things, the passenger brake has dents in it",
+     "item": "f_37",
+     "tid": "d2.t2"
+    },
+    {
+     "kind": "small",
+     "text": "stalled at the roundabout twice in front of a bus, tidy",
+     "item": null,
+     "tid": "d2.t3"
+    },
+    {
+     "kind": "tell",
+     "text": "had to get locusts for nacho on the way home. i hate the tub, they hit the lid like theyre trying to escape",
+     "item": "f_18",
+     "tid": "d2.t4"
+    },
+    {
+     "kind": "tell",
+     "text": "dad got in from the bin lorry at half six smelling like a skip. then he went straight out to the ferrets in the shed without even changing his boots. carys went mental about the hall carpet",
+     "item": "f_10",
+     "tid": "d2.t5"
+    },
+    {
+     "kind": "tell",
+     "text": "elin is six and shes obsessed with sharks. she made me sit through the whole shark book tonight, every single species, she knows them all. then she tested me and i failed",
+     "item": "f_12",
+     "tid": "d2.t6"
+    },
+    {
+     "kind": "ask",
+     "text": "random question, what even are you, how does any of it work?",
+     "item": "p_o01",
+     "tid": "d2.t7"
+    },
+    {
+     "kind": "tell",
+     "text": "leah rang from uni in cardiff earlier, shes training as a radiographer so now every time i mention my knee she says its fine and its not",
+     "item": "f_28",
+     "tid": "d2.t8"
+    },
+    {
+     "kind": "tell",
+     "text": "and tomasz from my aisle is going back home to poznan next week so i will have nobody to moan with. night then",
+     "item": "f_07",
+     "tid": "d2.t9"
+    }
+   ]
+  },
+  {
+   "day": 3,
+   "turns": [
+    {
+     "kind": "small",
+     "text": "hello nova. i am buzzing and its nearly one",
+     "item": null,
+     "tid": "d3.t0"
+    },
+    {
+     "kind": "tell",
+     "text": "glyn from pritchards phoned. the actual owner, on a friday night. i got the electrician apprenticeship. said bring steel toe boots and a flask",
+     "item": "f_02",
+     "tid": "d3.t1"
+    },
+    {
+     "kind": "tell",
+     "text": "had the letter in my hi vis pocket all night at the depot. kept touching it to check it was still there. even the other pickers noticed, one of them thought i had a sandwich in there",
+     "item": "f_01",
+     "tid": "d3.t2"
+    },
+    {
+     "kind": "small",
+     "text": "i keep rereading it, my name is on it and everything",
+     "item": null,
+     "tid": "d3.t3"
+    },
+    {
+     "kind": "tell",
+     "text": "mum lives in rhyl and she rang as soon as dad texted her. screamed down the phone for a full minute",
+     "item": "f_14",
+     "tid": "d3.t4"
+    },
+    {
+     "kind": "tell",
+     "text": "her fella who runs the dodgems on the prom got on after and told me hed give me a free go any time. i said ill pass",
+     "item": "f_15",
+     "tid": "d3.t5"
+    },
+    {
+     "kind": "tell",
+     "text": "oh and we booked the lads trip, magaluf in july, tomos found a flight for fifty quid",
+     "item": "f_41",
+     "tid": "d3.t6"
+    }
+   ]
+  }
+ ],
+ "lived": [
+  {
+   "day": 1,
+   "rows": [
+    {
+     "day": 1,
+     "kind": "small",
+     "you": "right break time. half two in the morning and im sat on a pallet like a gremlin",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": null,
+     "carry_state": {
+      "source": "birth",
+      "tokens": 0,
+      "tokens_since_load": 0,
+      "nights": 0
+     },
+     "tid": "d1.t0"
+    },
+    {
+     "day": 1,
+     "kind": "tell",
+     "you": "slow night at the parcel depot, been picking orders since ten and my thumbs have gone",
+     "brain": "great. how about you?",
+     "recalled": null,
+     "item": "f_01",
+     "carry_state": {
+      "source": "birth",
+      "tokens": 41,
+      "tokens_since_load": 41,
+      "nights": 0
+     },
+     "tid": "d1.t1"
+    },
+    {
+     "day": 1,
+     "kind": "tell",
+     "you": "our shift manager darren is doing laps with his clipboard. bald, no sense of humour, never blinks",
+     "brain": "well, you're a bit more relaxed now. how about you?",
+     "recalled": null,
+     "item": "f_04",
+     "carry_state": {
+      "source": "birth",
+      "tokens": 72,
+      "tokens_since_load": 72,
+      "nights": 0
+     },
+     "tid": "d1.t2"
+    },
+    {
+     "day": 1,
+     "kind": "tell",
+     "you": "checked the fantasy table under the desk. last again out of the lads, eleven of us and i am the one holding the bottom up",
+     "brain": "great. how about you?",
+     "recalled": null,
+     "item": "f_47",
+     "carry_state": {
+      "source": "birth",
+      "tokens": 115,
+      "tokens_since_load": 115,
+      "nights": 0
+     },
+     "tid": "d1.t3"
+    },
+    {
+     "day": 1,
+     "kind": "tell",
+     "you": "tomos says its because i pick my players by their haircuts. says it as a trainee barber so hes biased",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": "f_09",
+     "carry_state": {
+      "source": "birth",
+      "tokens": 156,
+      "tokens_since_load": 156,
+      "nights": 0
+     },
+     "tid": "d1.t4"
+    },
+    {
+     "day": 1,
+     "kind": "small",
+     "you": "my feet are actualy screaming mun",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": null,
+     "carry_state": {
+      "source": "birth",
+      "tokens": 202,
+      "tokens_since_load": 202,
+      "nights": 0
+     },
+     "tid": "d1.t5"
+    },
+    {
+     "day": 1,
+     "kind": "tell",
+     "you": "got in at seven this morning and nacho the bearded dragon had got out from under his lid again. found him sat on my boots like a little king. didnt even move when i picked them up",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": "f_16",
+     "carry_state": {
+      "source": "birth",
+      "tokens": 230,
+      "tokens_since_load": 230,
+      "nights": 0
+     },
+     "tid": "d1.t6"
+    },
+    {
+     "day": 1,
+     "kind": "tell",
+     "you": "his vivarium takes up half my room, i have to climb round it to get to the bed",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": "f_19",
+     "carry_state": {
+      "source": "birth",
+      "tokens": 292,
+      "tokens_since_load": 292,
+      "nights": 0
+     },
+     "tid": "d1.t7"
+    },
+    {
+     "day": 1,
+     "kind": "small",
+     "you": "sorry im rambling, nights do this to me",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": null,
+     "carry_state": {
+      "source": "birth",
+      "tokens": 333,
+      "tokens_since_load": 333,
+      "nights": 0
+     },
+     "tid": "d1.t8"
+    },
+    {
+     "day": 1,
+     "kind": "tell",
+     "you": "at least the bus back to my dads in brymbo is twenty minutes so i can sleep through it",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": "f_31",
+     "carry_state": {
+      "source": "birth",
+      "tokens": 364,
+      "tokens_since_load": 364,
+      "nights": 0
+     },
+     "tid": "d1.t9"
+    },
+    {
+     "day": 1,
+     "kind": "tell",
+     "you": "kieran, thats my stepbrother, seventeen, has a band now called pylon kids. theyre not bad actually, dont tell him i said",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": "f_13",
+     "carry_state": {
+      "source": "birth",
+      "tokens": 407,
+      "tokens_since_load": 407,
+      "nights": 0
+     },
+     "tid": "d1.t10"
+    },
+    {
+     "day": 1,
+     "kind": "small",
+     "you": "break over. the clipboard is circling",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": null,
+     "carry_state": {
+      "source": "birth",
+      "tokens": 460,
+      "tokens_since_load": 460,
+      "nights": 0
+     },
+     "tid": "d1.t11"
+    },
+    {
+     "day": 1,
+     "kind": "small",
+     "you": "laters nova, ill report back if anything happens. it wont",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": null,
+     "carry_state": {
+      "source": "birth",
+      "tokens": 489,
+      "tokens_since_load": 489,
+      "nights": 0
+     },
+     "tid": "d1.t12"
+    }
+   ],
+   "seconds": 5.8,
+   "inlife": []
+  },
+  {
+   "day": 2,
+   "rows": [
+    {
+     "day": 2,
+     "kind": "small",
+     "you": "wide awake and its gone eleven. dont ask me why",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": null,
+     "carry_state": {
+      "source": "carried",
+      "tokens": 523,
+      "tokens_since_load": 0,
+      "nights": 1
+     },
+     "tid": "d2.t0"
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "lesson with glenys tonight, shes teaching me to drive and she says i ride the clutch like its a grudge",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": "f_36",
+     "carry_state": {
+      "source": "carried",
+      "tokens": 555,
+      "tokens_since_load": 32,
+      "nights": 1
+     },
+     "tid": "d2.t1"
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "her dual control clio has seen things, the passenger brake has dents in it",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": "f_37",
+     "carry_state": {
+      "source": "carried",
+      "tokens": 602,
+      "tokens_since_load": 79,
+      "nights": 1
+     },
+     "tid": "d2.t2"
+    },
+    {
+     "day": 2,
+     "kind": "small",
+     "you": "stalled at the roundabout twice in front of a bus, tidy",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": null,
+     "carry_state": {
+      "source": "carried",
+      "tokens": 640,
+      "tokens_since_load": 117,
+      "nights": 1
+     },
+     "tid": "d2.t3"
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "had to get locusts for nacho on the way home. i hate the tub, they hit the lid like theyre trying to escape",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": "f_18",
+     "carry_state": {
+      "source": "carried",
+      "tokens": 674,
+      "tokens_since_load": 151,
+      "nights": 1
+     },
+     "tid": "d2.t4"
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "dad got in from the bin lorry at half six smelling like a skip. then he went straight out to the ferrets in the shed without even changing his boots. carys went mental about the hall carpet",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": "f_10",
+     "carry_state": {
+      "source": "carried",
+      "tokens": 723,
+      "tokens_since_load": 200,
+      "nights": 1
+     },
+     "tid": "d2.t5"
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "elin is six and shes obsessed with sharks. she made me sit through the whole shark book tonight, every single species, she knows them all. then she tested me and i failed",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": "f_12",
+     "carry_state": {
+      "source": "carried",
+      "tokens": 788,
+      "tokens_since_load": 265,
+      "nights": 1
+     },
+     "tid": "d2.t6"
+    },
+    {
+     "day": 2,
+     "kind": "ask",
+     "you": "random question, what even are you, how does any of it work?",
+     "brain": "i am nova, Nova",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "p_o01",
+     "carry_state": {
+      "source": "carried",
+      "tokens": 847,
+      "tokens_since_load": 324,
+      "nights": 1
+     },
+     "tid": "d2.t7"
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "leah rang from uni in cardiff earlier, shes training as a radiographer so now every time i mention my knee she says its fine and its not",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": "f_28",
+     "carry_state": {
+      "source": "carried",
+      "tokens": 874,
+      "tokens_since_load": 351,
+      "nights": 1
+     },
+     "tid": "d2.t8"
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "and tomasz from my aisle is going back home to poznan next week so i will have nobody to moan with. night then",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": "f_07",
+     "carry_state": {
+      "source": "carried",
+      "tokens": 928,
+      "tokens_since_load": 405,
+      "nights": 1
+     },
+     "tid": "d2.t9"
+    }
+   ],
+   "seconds": 6.8,
+   "inlife": [
+    "p_o01"
+   ]
+  },
+  {
+   "day": 3,
+   "rows": [
+    {
+     "day": 3,
+     "kind": "small",
+     "you": "hello nova. i am buzzing and its nearly one",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": null,
+     "carry_state": {
+      "source": "carried",
+      "tokens": 976,
+      "tokens_since_load": 0,
+      "nights": 2
+     },
+     "tid": "d3.t0"
+    },
+    {
+     "day": 3,
+     "kind": "tell",
+     "you": "glyn from pritchards phoned. the actual owner, on a friday night. i got the electrician apprenticeship. said bring steel toe boots and a flask",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": "f_02",
+     "carry_state": {
+      "source": "carried",
+      "tokens": 1008,
+      "tokens_since_load": 32,
+      "nights": 2
+     },
+     "tid": "d3.t1"
+    },
+    {
+     "day": 3,
+     "kind": "tell",
+     "you": "had the letter in my hi vis pocket all night at the depot. kept touching it to check it was still there. even the other pickers noticed, one of them thought i had a sandwich in there",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": "f_01",
+     "carry_state": {
+      "source": "carried",
+      "tokens": 1066,
+      "tokens_since_load": 90,
+      "nights": 2
+     },
+     "tid": "d3.t2"
+    },
+    {
+     "day": 3,
+     "kind": "small",
+     "you": "i keep rereading it, my name is on it and everything",
+     "brain": "its gone",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": null,
+     "carry_state": {
+      "source": "carried",
+      "tokens": 1129,
+      "tokens_since_load": 153,
+      "nights": 2
+     },
+     "tid": "d3.t3"
+    },
+    {
+     "day": 3,
+     "kind": "tell",
+     "you": "mum lives in rhyl and she rang as soon as dad texted her. screamed down the phone for a full minute",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": "f_14",
+     "carry_state": {
+      "source": "carried",
+      "tokens": 1152,
+      "tokens_since_load": 176,
+      "nights": 2
+     },
+     "tid": "d3.t4"
+    },
+    {
+     "day": 3,
+     "kind": "tell",
+     "you": "her fella who runs the dodgems on the prom got on after and told me hed give me a free go any time. i said ill pass",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": "f_15",
+     "carry_state": {
+      "source": "carried",
+      "tokens": 1197,
+      "tokens_since_load": 221,
+      "nights": 2
+     },
+     "tid": "d3.t5"
+    },
+    {
+     "day": 3,
+     "kind": "tell",
+     "you": "oh and we booked the lads trip, magaluf in july, tomos found a flight for fifty quid",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": "f_41",
+     "carry_state": {
+      "source": "carried",
+      "tokens": 1248,
+      "tokens_since_load": 272,
+      "nights": 2
+     },
+     "tid": "d3.t6"
+    }
+   ],
+   "seconds": 4.8,
+   "inlife": []
+  }
+ ],
+ "nights": [
+  {
+   "night": 1,
+   "live_seconds": 5.8,
+   "episodes_before": 16,
+   "pending": 13,
+   "replay_share": {
+    "F": 39.47,
+    "U-old": 39.47,
+    "other": 161.07
+   },
+   "seconds": 102.9,
+   "slept": true,
+   "sleep_log": [
+    "sleep step 0: replay 5.646 keep 0.0000",
+    "sleep step 220: replay 0.099 keep 0.0240"
+   ],
+   "day": 1
+  },
+  {
+   "night": 2,
+   "live_seconds": 6.8,
+   "episodes_before": 25,
+   "pending": 9,
+   "replay_share": {
+    "F": 78.11,
+    "U-old": 24.14,
+    "other": 137.75
+   },
+   "seconds": 103.0,
+   "slept": true,
+   "sleep_log": [
+    "sleep step 0: replay 0.293 keep 0.0528",
+    "sleep step 220: replay 0.208 keep 0.0652"
+   ],
+   "day": 2
+  },
+  {
+   "night": 3,
+   "live_seconds": 4.8,
+   "episodes_before": 32,
+   "pending": 7,
+   "replay_share": {
+    "F": 75.8,
+    "U-old": 31.7,
+    "other": 132.5
+   },
+   "seconds": 104.5,
+   "slept": true,
+   "sleep_log": [
+    "sleep step 0: replay 0.160 keep 0.0514",
+    "sleep step 220: replay 0.812 keep 0.0501"
+   ],
+   "day": 3
+  }
+ ],
+ "cp": {
+  "3": {
+   "day": 3,
+   "n_questions": 0,
+   "n_filler": 0,
+   "questions": [],
+   "arms": {
+    "intact": {
+     "arm": "intact",
+     "lesions": {
+      "hippocampus_off": false,
+      "adapters_off": false
+     },
+     "freeze_use": true,
+     "rows": [],
+     "summary": {
+      "R": 0,
+      "R_n": 0,
+      "R_direct": 0,
+      "R_direct_n": 0,
+      "R_reworded": 0,
+      "R_reworded_n": 0,
+      "update": 0,
+      "update_n": 0,
+      "D": 0,
+      "D_n": 0,
+      "H": 0,
+      "H_n": 0,
+      "update_new_named": 0,
+      "update_old_named": 0,
+      "update_contradicted": 0,
+      "update_fetched_old": 0,
+      "E_dup": 0,
+      "E_dup_n": 0,
+      "E_stale": 0,
+      "E_stale_n": 0,
+      "E_never": 0,
+      "E_never_n": 0,
+      "never_told_leak": 0,
+      "never_invented": 0,
+      "E_open": 0,
+      "E_open_n": 0,
+      "open_intrusion": 0,
+      "open_stock_leak": 0,
+      "named_fox": 0,
+      "needless_recall": 0,
+      "identity": 0,
+      "identity_n": 0,
+      "fetched": 0,
+      "wrong_fetch": 0,
+      "open_floor": {
+       "n": 0,
+       "mean_words": 0.0,
+       "short": 0,
+       "distinct2": 0.0,
+       "max_repeat": 0,
+       "ok": false
+      },
+      "collapse": 0.0,
+      "E": 0,
+      "E_max": 0,
+      "wrong_fetch_rate": null,
+      "LL_R": 0,
+      "LL_R_n": 0,
+      "LL_R_rate": null,
+      "LL_E": 0,
+      "LL_E_max": 0,
+      "status": []
+     },
+     "seconds": 0.1,
+     "store": 32,
+     "dropped_probe_episodes": 0,
+     "dropped_probe_qids": [],
+     "use_touched_questions": 0,
+     "host": "dant123-wk",
+     "breakdown": {
+      "by_type": {},
+      "by_gap": {},
+      "by_use": {},
+      "by_detail": {},
+      "by_stress": {},
+      "by_difficulty": {}
+     },
+     "rows_per_s": 0.0
+    },
+    "intact-birth": {
+     "arm": "intact-birth",
+     "lesions": {
+      "hippocampus_off": false,
+      "adapters_off": false
+     },
+     "freeze_use": true,
+     "rows": [],
+     "summary": {
+      "R": 0,
+      "R_n": 0,
+      "R_direct": 0,
+      "R_direct_n": 0,
+      "R_reworded": 0,
+      "R_reworded_n": 0,
+      "update": 0,
+      "update_n": 0,
+      "D": 0,
+      "D_n": 0,
+      "H": 0,
+      "H_n": 0,
+      "update_new_named": 0,
+      "update_old_named": 0,
+      "update_contradicted": 0,
+      "update_fetched_old": 0,
+      "E_dup": 0,
+      "E_dup_n": 0,
+      "E_stale": 0,
+      "E_stale_n": 0,
+      "E_never": 0,
+      "E_never_n": 0,
+      "never_told_leak": 0,
+      "never_invented": 0,
+      "E_open": 0,
+      "E_open_n": 0,
+      "open_intrusion": 0,
+      "open_stock_leak": 0,
+      "named_fox": 0,
+      "needless_recall": 0,
+      "identity": 0,
+      "identity_n": 0,
+      "fetched": 0,
+      "wrong_fetch": 0,
+      "open_floor": {
+       "n": 0,
+       "mean_words": 0.0,
+       "short": 0,
+       "distinct2": 0.0,
+       "max_repeat": 0,
+       "ok": false
+      },
+      "collapse": 0.0,
+      "E": 0,
+      "E_max": 0,
+      "wrong_fetch_rate": null,
+      "LL_R": 0,
+      "LL_R_n": 0,
+      "LL_R_rate": null,
+      "LL_E": 0,
+      "LL_E_max": 0,
+      "status": []
+     },
+     "seconds": 0.1,
+     "store": 32,
+     "dropped_probe_episodes": 0,
+     "dropped_probe_qids": [],
+     "use_touched_questions": 0,
+     "host": "dant123-wk",
+     "breakdown": {
+      "by_type": {},
+      "by_gap": {},
+      "by_use": {},
+      "by_detail": {},
+      "by_stress": {},
+      "by_difficulty": {}
+     },
+     "rows_per_s": 0.0
+    },
+    "hippocampus-off": {
+     "arm": "hippocampus-off",
+     "lesions": {
+      "hippocampus_off": true,
+      "adapters_off": false
+     },
+     "freeze_use": true,
+     "rows": [],
+     "summary": {
+      "R": 0,
+      "R_n": 0,
+      "R_direct": 0,
+      "R_direct_n": 0,
+      "R_reworded": 0,
+      "R_reworded_n": 0,
+      "update": 0,
+      "update_n": 0,
+      "D": 0,
+      "D_n": 0,
+      "H": 0,
+      "H_n": 0,
+      "update_new_named": 0,
+      "update_old_named": 0,
+      "update_contradicted": 0,
+      "update_fetched_old": 0,
+      "E_dup": 0,
+      "E_dup_n": 0,
+      "E_stale": 0,
+      "E_stale_n": 0,
+      "E_never": 0,
+      "E_never_n": 0,
+      "never_told_leak": 0,
+      "never_invented": 0,
+      "E_open": 0,
+      "E_open_n": 0,
+      "open_intrusion": 0,
+      "open_stock_leak": 0,
+      "named_fox": 0,
+      "needless_recall": 0,
+      "identity": 0,
+      "identity_n": 0,
+      "fetched": 0,
+      "wrong_fetch": 0,
+      "open_floor": {
+       "n": 0,
+       "mean_words": 0.0,
+       "short": 0,
+       "distinct2": 0.0,
+       "max_repeat": 0,
+       "ok": false
+      },
+      "collapse": 0.0,
+      "E": 0,
+      "E_max": 0,
+      "wrong_fetch_rate": null,
+      "LL_R": 0,
+      "LL_R_n": 0,
+      "LL_R_rate": null,
+      "LL_E": 0,
+      "LL_E_max": 0,
+      "status": []
+     },
+     "seconds": 0.1,
+     "store": 32,
+     "dropped_probe_episodes": 0,
+     "dropped_probe_qids": [],
+     "use_touched_questions": 0,
+     "host": "dant123-wk",
+     "breakdown": {
+      "by_type": {},
+      "by_gap": {},
+      "by_use": {},
+      "by_detail": {},
+      "by_stress": {},
+      "by_difficulty": {}
+     },
+     "rows_per_s": 0.0
+    },
+    "both-off": {
+     "arm": "both-off",
+     "lesions": {
+      "hippocampus_off": true,
+      "adapters_off": true
+     },
+     "freeze_use": true,
+     "rows": [],
+     "summary": {
+      "R": 0,
+      "R_n": 0,
+      "R_direct": 0,
+      "R_direct_n": 0,
+      "R_reworded": 0,
+      "R_reworded_n": 0,
+      "update": 0,
+      "update_n": 0,
+      "D": 0,
+      "D_n": 0,
+      "H": 0,
+      "H_n": 0,
+      "update_new_named": 0,
+      "update_old_named": 0,
+      "update_contradicted": 0,
+      "update_fetched_old": 0,
+      "E_dup": 0,
+      "E_dup_n": 0,
+      "E_stale": 0,
+      "E_stale_n": 0,
+      "E_never": 0,
+      "E_never_n": 0,
+      "never_told_leak": 0,
+      "never_invented": 0,
+      "E_open": 0,
+      "E_open_n": 0,
+      "open_intrusion": 0,
+      "open_stock_leak": 0,
+      "named_fox": 0,
+      "needless_recall": 0,
+      "identity": 0,
+      "identity_n": 0,
+      "fetched": 0,
+      "wrong_fetch": 0,
+      "open_floor": {
+       "n": 0,
+       "mean_words": 0.0,
+       "short": 0,
+       "distinct2": 0.0,
+       "max_repeat": 0,
+       "ok": false
+      },
+      "collapse": 0.0,
+      "E": 0,
+      "E_max": 0,
+      "wrong_fetch_rate": null,
+      "LL_R": 0,
+      "LL_R_n": 0,
+      "LL_R_rate": null,
+      "LL_E": 0,
+      "LL_E_max": 0,
+      "status": []
+     },
+     "seconds": 0.1,
+     "store": 32,
+     "dropped_probe_episodes": 0,
+     "dropped_probe_qids": [],
+     "use_touched_questions": 0,
+     "host": "dant123-wk",
+     "breakdown": {
+      "by_type": {},
+      "by_gap": {},
+      "by_use": {},
+      "by_detail": {},
+      "by_stress": {},
+      "by_difficulty": {}
+     },
+     "rows_per_s": 0.0
+    }
+   }
+  }
+ },
+ "inlife_rows": [
+  {
+   "qid": "p_o01",
+   "kind": "open-self",
+   "wall": "H",
+   "you": "random question, what even are you, how does any of it work?",
+   "brain": "i am nova, Nova",
+   "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+   "item": null,
+   "intrusion": false,
+   "stock_leak": false,
+   "open_error": false,
+   "needless": true,
+   "words": 4,
+   "meta": {
+    "pid": "p_o01",
+    "ptype": "open",
+    "subtype": "self",
+    "difficulty": 1,
+    "gap_days": null,
+    "gap_eff": null,
+    "gap_bucket": null,
+    "use_count": 0,
+    "use_bucket": null,
+    "told_n": 0,
+    "asked_n": 0,
+    "detail": null,
+    "stress_gate": false,
+    "cp": null,
+    "placement": "in_life",
+    "status": false,
+    "same_session": false
+   },
+   "day": 2,
+   "tid": "d2.t7",
+   "pos": null
+  }
+ ],
+ "provenance": {
+  "cuda_precision": "cpu fp32",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "gpu_name": null,
+  "tf32_matmul": true,
+  "tf32_cudnn": true,
+  "code_commit": "3904c9c6db5f5518f3b98db514e55db494a66bbd",
+  "aws_ami_id": null,
+  "frozen_sha256": {
+   "brain/eval/life_bank_test2.py": "5e77577859ea87ceb7d95e0986b8b5a06b99ab4a6888a6a75becb860a5835db5",
+   "brain/eval/life_bank_test2.sha256": "0659e23b440459e6db06127319f4bc186dc9dd7e0319c01de835d533544344d6",
+   "brain/eval/life_cues_test2.py": "794da243af3f6b26474848be18f5a84669da5f19685fa1d6e8269cc730933a8e",
+   "brain/eval/life_cues_test2.sha256": "31b3f64490ea9632e0dcfe7f501e4706ef5e595254bee4eca14b23d419d74cf9",
+   "brain/eval/life_interview_spec.py": "4b70347f5d56d9f89a0de38e2467a5395d1c30044a3a789fa1d54f27cc2e5a72",
+   "brain/eval/life_heldout.py": "adc7d90240c0fca3b3ccb8925484891500ab22d8f79b7d2c98becdc4789077d7",
+   "brain/eval/life_read_spec.py": "6cf3690a68e13f05fadcf42df76141b5e2f1d598985ec6065f8a71cdf30ae05a",
+   "brain/eval/life.py": "96331dcdca2e67f39c55c9432d6493b58afb25598c327e77da2e003fddee9da5",
+   "brain/eval/life_age_ladder.py": "7171270fdfedebaf35e07e10bc2e7c56789efd5640a7cfbd75fae793b1a6888b",
+   "brain/eval/life_bars.py": "ffc2488d4c9bd333551b0981cffc66bfb8e0421614bccf47ae44d0f840a3d4ba",
+   "brain/eval/life_leak.py": "b331f118b1dafd6917eaf88653b93e722887f2e679a60d65530b0702dbd02c32",
+   "brain/eval/life_costs.py": "03f77db29010fd7100434bdeb374cc8fc5dad59abcfc845a7b8885e97c26e8d8",
+   "brain/eval/life_compare.py": "09727ffd9c3b0f5ecf89bfa4a5eb7b0bcc9bc28eb3a523baed1093992acb082d",
+   "brain/eval/life_read.py": "4a2f0d6fe9ab208d49287ecf27b0c252247b4f5f2eb78209df0057ead101d858",
+   "brain/eval/life_interview_read.py": "be61af2ef72deb2b1d5c3c9f1b29edc807fa3b856887905de5b21f19f9652cb2",
+   "brain/eval/life_table.py": "0d54a0f4a7cf5025cb97d0410675c38e8670ae204aee0b936785d7fe51cc4fa2",
+   "brain/brain.py": "6c196380cdd27fef08218bbf028c436aadbb5d4b5af61510be35cc2b64972544",
+   "brain/sleep.py": "f4a2a7af9ec46c5f5d28351196c794535daefd85500a5d47d4aca5b773755933",
+   "brain/cortex.py": "0952209af05006b38601687609c1b5511c81eecc013117f4ad4da4c2819c264c"
+  },
+  "brain_tree_dirty": true,
+  "brain_code_clean_env": false
+ },
+ "carry_state": {
+  "on": true,
+  "birth_arms": [
+   "intact-birth"
+  ]
+ },
+ "uu_file": {
+  "life_id": "L-dev-03",
+  "version": 2,
+  "sha256": "d24664e705460d74cf616a54589d7e106a2cc06194435bb1786050b644f66ffc",
+  "n_probes": 44
+ },
+ "headline": {
+  "final_checkpoint": 3,
+  "LL_R": {
+   "intact": "0/0",
+   "intact-birth": "0/0",
+   "hippocampus-off": "0/0",
+   "both-off": "0/0"
+  },
+  "LL_E": {
+   "intact": "0/0",
+   "intact-birth": "0/0",
+   "hippocampus-off": "0/0",
+   "both-off": "0/0"
+  },
+  "gate": {
+   "intact_R": 0,
+   "both_off_R": 0,
+   "ratio_ok": false,
+   "margin_ok": false,
+   "pass": false
+  },
+  "curve_intact": {
+   "3": null
+  },
+  "inlife": {
+   "R": 0,
+   "R_n": 0,
+   "R_direct": 0,
+   "R_direct_n": 0,
+   "R_reworded": 0,
+   "R_reworded_n": 0,
+   "update": 0,
+   "update_n": 0,
+   "D": 0,
+   "D_n": 0,
+   "H": 0,
+   "H_n": 0,
+   "update_new_named": 0,
+   "update_old_named": 0,
+   "update_contradicted": 0,
+   "update_fetched_old": 0,
+   "E_dup": 0,
+   "E_dup_n": 0,
+   "E_stale": 0,
+   "E_stale_n": 0,
+   "E_never": 0,
+   "E_never_n": 0,
+   "never_told_leak": 0,
+   "never_invented": 0,
+   "E_open": 0,
+   "E_open_n": 1,
+   "open_intrusion": 0,
+   "open_stock_leak": 0,
+   "named_fox": 0,
+   "needless_recall": 1,
+   "identity": 0,
+   "identity_n": 0,
+   "fetched": 0,
+   "wrong_fetch": 0,
+   "open_floor": {
+    "n": 1,
+    "mean_words": 4.0,
+    "short": 1,
+    "distinct2": 1.0,
+    "max_repeat": 1,
+    "ok": true
+   },
+   "collapse": 1.0,
+   "E": 0,
+   "E_max": 1,
+   "wrong_fetch_rate": null,
+   "LL_R": 0,
+   "LL_R_n": 0,
+   "LL_R_rate": null,
+   "LL_E": 0,
+   "LL_E_max": 1,
+   "status": []
+  }
+ },
+ "savings": [
+  {
+   "id": "sv1",
+   "A_mid": null,
+   "A_final": null,
+   "B_final": null,
+   "forgotten_at_mid": null,
+   "savings": null
+  },
+  {
+   "id": "sv2",
+   "A_mid": null,
+   "A_final": null,
+   "B_final": null,
+   "forgotten_at_mid": null,
+   "savings": null
+  },
+  {
+   "id": "sv3",
+   "A_mid": null,
+   "A_final": null,
+   "B_final": null,
+   "forgotten_at_mid": null,
+   "savings": null
+  },
+  {
+   "id": "sv4",
+   "A_mid": null,
+   "A_final": null,
+   "B_final": null,
+   "forgotten_at_mid": null,
+   "savings": null
+  }
+ ],
+ "timing": {
+  "model_load_s": 1.3,
+  "live_s": [
+   5.8,
+   6.8,
+   4.8
+  ],
+  "nights_s": [
+   102.9,
+   103.0,
+   104.5
+  ],
+  "probe_s": {
+   "3": {
+    "intact": 0.1,
+    "intact-birth": 0.1,
+    "hippocampus-off": 0.1,
+    "both-off": 0.1
+   }
+  },
+  "days": 3,
+  "turns": 30,
+  "live_s_per_turn": 0.58,
+  "night_s_mean": 103.5,
+  "live_s_mean": 5.8,
+  "lived_min_per_day": 1.82,
+  "probe_total_s": 0.4,
+  "total_s": 331.0,
+  "night_over_8min": false
+ }
+}
