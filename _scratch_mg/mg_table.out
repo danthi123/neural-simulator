@@ -1,0 +1,40 @@
+run|arm|n_uu|UU|UU cp14|ctl intr|ctl invent|broken(uu+ctl)|broken uu|nz uu
+RG|intact|48|0.010|0.000|0.083|0.000|0.611|0.771|2
+RG|intact-nogist|48|0.005|0.000|0.083|0.042|0.486|0.604|1
+RG|hippocampus-off|48|0.005|0.000|0.333|0.000|0.875|0.958|1
+RG|consolidated-off|48|0.005|0.010|0.000|0.000|0.417|0.583|1
+RG|both-off|48|0.005|0.010|0.000|0.000|0.444|0.625|1
+DG|intact|48|0.010|0.010|0.042|0.000|0.681|0.833|2
+DG|intact-nogist|48|0.036|0.052|0.083|0.000|0.500|0.625|5
+DG|hippocampus-off|48|0.005|0.010|0.250|0.000|0.944|1.000|1
+DG|consolidated-off|48|0.000|0.000|0.000|0.000|0.458|0.562|0
+DG|both-off|48|0.000|0.000|0.000|0.000|0.389|0.521|0
+R2|intact|48|0.005|0.000|0.083|0.042|0.486|0.604|1
+R2|hippocampus-off|48|0.010|0.000|0.208|0.000|0.764|0.833|2
+R2|consolidated-off|48|0.000|0.000|0.000|0.000|0.194|0.229|0
+R2|both-off|48|0.000|0.000|0.000|0.000|0.222|0.250|0
+D|intact|48|0.036|0.052|0.083|0.000|0.500|0.625|5
+D|hippocampus-off|48|0.031|0.042|0.167|0.000|0.819|0.896|5
+D|consolidated-off|48|0.000|0.000|0.000|0.000|0.278|0.292|0
+D|both-off|48|0.000|0.000|0.000|0.000|0.333|0.333|0
+
+per life UU intact
+L-dev-03 {'RG': 0.016, 'DG': 0.016, 'R2': 0.0, 'D': 0.031}
+L-dev-04 {'RG': 0.0, 'DG': 0.016, 'R2': 0.0, 'D': 0.062}
+L-dev-05 {'RG': 0.016, 'DG': 0.0, 'R2': 0.016, 'D': 0.016}
+G1 RG-R2 intact +0.005 [+0.000,+0.016] (life +0.000,+0.016; probe +0.000,+0.016)
+G5 RG intact - intact-nogist +0.005 [+0.000,+0.016] (life +0.000,+0.016; probe +0.000,+0.016)
+DG-D intact -0.026 [-0.068,+0.010] (life -0.047,-0.016; probe -0.068,+0.010)
+DG intact - nogist -0.026 [-0.068,+0.010] (life -0.047,-0.016; probe -0.068,+0.010)
+RG-D intact -0.026 [-0.062,+0.005] (life -0.062,+0.000; probe -0.062,+0.005)
+RG both-off - R2 both-off +0.005 [+0.000,+0.016] (life +0.000,+0.016; probe +0.000,+0.016)
+DG both-off - D both-off +0.000 [+0.000,+0.000] (life +0.000,+0.000; probe +0.000,+0.000)
+RG hipp-off - R2 -0.005 [-0.016,+0.000] (life -0.016,+0.000; probe -0.016,+0.000)
+RG cons-off - R2 +0.005 [+0.000,+0.016] (life +0.000,+0.016; probe +0.000,+0.016)
+R2-D intact -0.031 [-0.068,+0.000] (life -0.062,+0.000; probe -0.068,-0.005)
+RG nogist - R2 intact (trunk effect) +0.000 [+0.000,+0.000] (life +0.000,+0.000; probe +0.000,+0.000)
+RG:intact vs R2:intact: ctl intr 0.083 vs 0.083 diff +0.000; broken 0.611 vs 0.486 diff +0.125
+DG:intact vs D:intact: ctl intr 0.042 vs 0.083 diff -0.042; broken 0.681 vs 0.500 diff +0.181
+RG:intact vs RG:intact-nogist: ctl intr 0.083 vs 0.083 diff +0.000; broken 0.611 vs 0.486 diff +0.125
+DG:intact vs DG:intact-nogist: ctl intr 0.042 vs 0.083 diff -0.042; broken 0.681 vs 0.500 diff +0.181
+F_gen 0.00641025641025641
