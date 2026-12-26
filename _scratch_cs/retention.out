@@ -1,0 +1,17 @@
+
+### RWKV-7 "Goose" enabled ###
+
+DC both-off: 0-1: n 21, hit 0, UU 0.012 | 2-6: n 25, hit 2, UU 0.020 | 7+: n 2, hit 0, UU 0.000; tokens since last telling median 1323 (min 83, max 6207)
+DC consolidated-off: 0-1: n 21, hit 0, UU 0.012 | 2-6: n 25, hit 2, UU 0.020 | 7+: n 2, hit 0, UU 0.000; tokens since last telling median 1323 (min 83, max 6207)
+DC hippocampus-off: 0-1: n 21, hit 0, UU 0.012 | 2-6: n 25, hit 2, UU 0.020 | 7+: n 2, hit 0, UU 0.000; tokens since last telling median 1323 (min 83, max 6207)
+DC intact: 0-1: n 21, hit 0, UU 0.012 | 2-6: n 25, hit 2, UU 0.020 | 7+: n 2, hit 0, UU 0.000; tokens since last telling median 1323 (min 83, max 6207)
+DC intact-birth: 0-1: n 21, hit 0, UU 0.048 | 2-6: n 25, hit 2, UU 0.040 | 7+: n 2, hit 0, UU 0.000
+R2 both-off: 0-1: n 21, hit 0, UU 0.000 | 2-6: n 25, hit 2, UU 0.000 | 7+: n 2, hit 0, UU 0.000
+R2 consolidated-off: 0-1: n 21, hit 0, UU 0.000 | 2-6: n 25, hit 2, UU 0.000 | 7+: n 2, hit 0, UU 0.000
+R2 hippocampus-off: 0-1: n 21, hit 0, UU 0.000 | 2-6: n 25, hit 2, UU 0.060 | 7+: n 2, hit 0, UU 0.000
+R2 intact: 0-1: n 21, hit 1, UU 0.024 | 2-6: n 25, hit 2, UU 0.030 | 7+: n 2, hit 0, UU 0.000
+RC both-off: 0-1: n 21, hit 1, UU 0.024 | 2-6: n 25, hit 1, UU 0.010 | 7+: n 2, hit 0, UU 0.000; tokens since last telling median 1162 (min 79, max 6572)
+RC consolidated-off: 0-1: n 21, hit 1, UU 0.024 | 2-6: n 25, hit 1, UU 0.010 | 7+: n 2, hit 0, UU 0.000; tokens since last telling median 1162 (min 79, max 6572)
+RC hippocampus-off: 0-1: n 21, hit 0, UU 0.048 | 2-6: n 25, hit 3, UU 0.050 | 7+: n 2, hit 0, UU 0.000; tokens since last telling median 1162 (min 79, max 6572)
+RC intact: 0-1: n 21, hit 0, UU 0.048 | 2-6: n 25, hit 2, UU 0.030 | 7+: n 2, hit 0, UU 0.000; tokens since last telling median 1162 (min 79, max 6572)
+RC intact-birth: 0-1: n 21, hit 1, UU 0.024 | 2-6: n 25, hit 2, UU 0.030 | 7+: n 2, hit 0, UU 0.000
