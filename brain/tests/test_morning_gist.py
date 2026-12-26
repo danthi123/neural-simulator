@@ -215,3 +215,10 @@ def test_life_long_flag_off_inert_on_adds_its_keys(tmp_path, monkeypatch):
     assert set(on["cp"][next(iter(on["cp"]))]["arms"]) == {"intact", "intact-nogist", "both-off"}
     ap = LL.build_parser()
     assert ap.parse_args(["--life", "x", "--seed", "1", "--out", "o"]).morning_gist is False
+
+
+def test_gist_record_before_load_is_birth():
+    """Regression (08edb9e67): at 1.5B the birth inquiry lesson hears before _gist_load; the record must read birth, not crash."""
+    b = Brain.__new__(Brain)
+    b.morning_gist = dict(cap=120, read_cap=2000)
+    assert b.gist_record() == {"source": "birth", "night": None, "tokens": 0, "sha": None}
