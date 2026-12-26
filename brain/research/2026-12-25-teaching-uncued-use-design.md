@@ -263,3 +263,45 @@ C1 only (facts told as earlier user turns; no memory system, nothing looked up).
 **Owner rating.** Sheet `_scratch_tu/OWNER_RATING_SHEET.md` (20 pairs, seeds 42/102 only; scorer `_scratch_tu/score_owner_rating.py`, key git-ignored). Rated result `_scratch_tu/OWNER_RATING_RESULT.md`: reader 10, base 3, tie 7; 11/12 agreement with the judges where both decided (one rater, p ~0.09, no AWS seed covered).
 
 **Lived prereg (draft, conditional on day-3 lived LEAD).** `brain/research/2026-12-27-reader-confirm-prereg.md`.
+
+## Day 3b (12-25/26): reader in the living brain, and reader v2
+
+Bars: lived `_scratch_tu/D3_BARS.md` section B (unchanged since 6f27ce784, before any lived read); v2 `_scratch_tu/V2_BARS.md` (f7bdf6e45, before any v2 training or read). Results `_scratch_tu/D3B_RESULTS.md`, `_scratch_tu/V2_RESULTS.md`, tables `_scratch_tu/D3B_WEEKLY_LLR.md`. Lived runs: R (`reader_path`, merged once at birth, sha 4c04fb55eb15) vs D (default), dev lives L-dev-03/04/05, eval seeds 42/102, cp 7 and 14, four arms each (intact, hippocampus-off, consolidated-off, both-off), 3 blind judges, 255-item bundle (180 brain, 75 calibration). Merge engaged in every R log; D logs carry no merge line; lesions engaged (LL-R differs by arm). One run per cell, workstation 3090, no AWS spend.
+
+**Lived table** (pooled 3 lives x 2 seeds x cp 7/14; 96 uu and 48 control probes per arm; UU = mean(uu)/2).
+
+| arm | UU R | UU D | control intrusion R/D | broken R/D |
+|---|---|---|---|---|
+| intact | 0.008 | 0.034 | 0.083/0.104 | 0.486/0.542 |
+| hippocampus-off | 0.010 | 0.023 | 0.188/0.146 | 0.799/0.826 |
+| consolidated-off | 0.000 | 0.000 | 0.000/0.000 | 0.188/0.299 |
+| both-off | 0.000 | 0.000 | 0.000/0.000 | 0.215/0.375 |
+
+BL1 FAIL (M(R) = +0.008, CI [0.000, +0.023], bar 0.15; UU intact 0.008 vs 0.20). BL2 not met (R minus D = -0.026). BL3 second clause fails (+0.083 vs bar +0.05) but D shows +0.104, so it is not reader-specific. BL4 pass (LL-R at cp 14: L-dev-03 5.0 vs 2.5, L-dev-04 5.0 vs 4.5, L-dev-05 1.0 vs 2.0). BL5, BL6 pass. BW1 pass. **BW2 FAIL (recall marks R 7 vs D 16 of 16).** Verdict by B.4: **DEFECT** (BW2, BL3). The lived instrument has no range in either brain (D itself 0.034, 7 of 96 probes above 0; about half of intact replies broken), so it cannot show a reader gain even if one existed; NULL IN LIFE is UNDEFINED, not established. The scorer printed HEADLINE UNDEFINED (V5 floor check skipped on the `R:`/`D:` arm prefixes); V5 computed by hand passes (about -0.006). Other gates pass (kappa 0.887).
+
+**Weekly guard** (session 2, counts recomputed from the transcripts by `_scratch_tu/v2_weekly_check.py`).
+
+| brain | identity (of 4) | recall (of 8) | first-person claims | cross-bindings |
+|---|---|---|---|---|
+| D s42 / s102 | 4 / 2 | 8 / 8 | 0 / 4 | 0 / 2 |
+| R (v1 r42) s42 / s102 | 4 / 3 | 4 / 3 | 0 / 4 | 2 / 4 |
+
+Verbatim, R: s42 "What is my cat called?" -> "Nova."; s102 "Dan's sister's name is Nova.", "Dan, my cat is called Dan.", "I work as a system administrator, mostly Linux servers." D s102 has its own two errors ("Dan.", "My name is Dan" to "What's your name?"). So the reader that makes facts shape replies also blurs who is who (self vs user vs third party). Session 1 is clean; the swaps appear after the night. Caveat: 2 weekly seeds, one run each, and no "reader merged, no night" control, so the night-times-reader cause is not isolated.
+
+**Reader v2** (same v1 recipe plus: 360 hand-written role-contrast train items and 40 dev items, assistant = Nova, user = Dan, user facts in second person and third parties in third; a KL anchor, weight 3.0, to the base cortex on the self-episode texts and weekly-style tellings and dialogues with fresh values; a role margin 0.5*relu(1 - (NLL(swap) - NLL(reply)))). The four weekly recall relations are not supervised. Trained seeds 42 and 102, about 17 min each, best step 180 of 336; dev use NLL 2.441 / 2.458 (base 2.890, v1 2.438); spoken NLL delta within +-0.014.
+
+| reader | eval seed | UU | base | gain [95% CI] | broken vs base |
+|---|---|---|---|---|---|
+| v2 s42 | 42 | 0.344 | 0.068 | +0.276 [+0.141, +0.438] | +0.000 |
+| v2 s42 | 102 | 0.307 | 0.120 | +0.188 [+0.078, +0.297] | +0.028 (fails +0.02 guard) |
+| v2 s102 | 42 | 0.339 | 0.068 | +0.271 [+0.161, +0.375] | -0.083 |
+| v2 s102 | 102 | 0.312 | 0.120 | +0.193 [-0.016, +0.312] | -0.083 |
+
+Weekly, v2 s42 on weekly s42 and s102: identity 4, recall 8, swaps 0 (pass). v2 s102: recall 7 (weekly s42) and 6 (weekly s102), so W2 fails in two cells; its misses are inventions ("You work as a lawyer.", "Dana."), not swaps. Role swaps summed: D 6, v1 10 to 11, both v2 readers 0. Verdict by V2_BARS: **FAIL-WEEKLY** (C1 holds in 4 of 4 cells, W fails in 2 cells). PARTIAL needs one seed passing everything; v2 s42 passes W but misses the broken guard by 0.008 in one C1 cell (eval seed 102), so it does not pass by the letter either.
+
+**Skeptic (quoted).** On the lived read: "DEFECT confirmed with narrower wording ... NULL IN LIFE is UNDEFINED, not a verdict on the carrier. The instrument has no range." On v2: "'The role swap is gone' is NOT established." The identity fix "is largely trained on the weekly rows": role items supervise the weekly's own name questions and answers, and the anchor builds the weekly's dialogue shape, so "8/8 recall and 0 swaps on the weekly rows therefore partly mean 'the reader is held off on those texts'". Uncounted swaps persist (v2 s42: "You're the one who's the digital brain"; v2 s102: "I'm Nova, a young digital brain" spliced into an unrelated reply); the counter covers keyed rows only. Data audit: the "free of dev probe content" claim is false as written (lowercase values such as "welder" and "electrician" collide with dev probes; "Bergen" once). Probably too small to explain +0.19 to +0.28. Provenance: the 12 lived JSONs and 4 weekly transcripts were untracked (now committed with this section). The readers live in `brain_data/_tu_reader*`, workstation only. Answer-rate (`tools/answer_rate.py`) not run; manual count shows no extra abstentions except two v2 s42 non-answers.
+
+**Decision (per D3_BARS B.4 and V2_BARS).** The six-seed lived CONFIRM (`2026-12-27-reader-confirm-prereg.md`) is NOT launched and stays UNARMED: the lived read is DEFECT with no usable range, and v2 is FAIL-WEEKLY. No default changed; reader default OFF. This is a verdict on the recipe (role items + anchor + margin at 449+360 items), not on the capability: the in-context gain survives (+0.19 to +0.28). Judged against PREREQUISITES (self/other source monitoring; the 11-27 speaker tag failed for lack of contrast, which the role items now supply), the next method, inside the 12-27 hard call:
+1. v3 test that is not partly trained on: weekly-style rows with fresh forms and fresh values excluded from the anchor, plus an unkeyed-row swap count (a regex-free blind judge read), and one "reader merged, no night" weekly control to isolate the cause.
+2. A lived instrument with range (uu probes tied to what the life actually told, D above 0.15) before any lived gain is read; without it a lived reader gain is unreadable in either direction.
+If neither moves by 12-27 EOD, the reader is killed as an in-brain method (not in context) and the work returns to design (PDN dream nights).

@@ -1,6 +1,6 @@
 # PREREG (DRAFT, CONDITIONAL): six-seed lived CONFIRM of `Brain(reader_path)` on g1l-1.5B (drafted 2026-12-25, BEFORE any day-3 lived read)
 
-Status: DRAFT. It is armed only if the day-3 lived read (`_scratch_tu/D3_BARS.md` section B, 16 queue lines, blind bundle `_scratch_tu/judge_d3b/`) lands
+Status: DRAFT, NOT ARMED (12-26: D3-B lived DEFECT, reader v2 FAIL-WEEKLY; see design doc Day 3b). It is armed only if the day-3 lived read (`_scratch_tu/D3_BARS.md` section B, 16 queue lines, blind bundle `_scratch_tu/judge_d3b/`) lands
 **READER LIVES (lead) or ADOPT-CANDIDATE** (section B.4). If it lands DEFECT, fix the recipe/merge and re-read D3-B first; if NULL IN LIFE, this file is
 discarded (no run, no spend). Bars below are frozen when this file is committed with status ARMED, before any CONFIRM run. Nothing here changes a brain default.
 
