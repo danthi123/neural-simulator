@@ -1,0 +1,3430 @@
+{
+ "test": "tu-d2-reader-train",
+ "host": "ip-172-31-36-78",
+ "device": "cuda",
+ "model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "fake_think": false,
+ "args": {
+  "model": "../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth",
+  "fake_think": false,
+  "device": "cuda",
+  "cuda_precision": "fp16",
+  "out": "brain_data/_tu_reader_g1l15_s43",
+  "seed": 43,
+  "lr": 0.0005,
+  "kl": 3.0,
+  "epochs": 3,
+  "batch": 4,
+  "eval_every": 60,
+  "patience": 3,
+  "n_kl": 48,
+  "n_hold": 200,
+  "max_minutes": 60.0,
+  "smoke": false,
+  "model_path": "../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth"
+ },
+ "rank": 8,
+ "n_train": 449,
+ "n_dev": 43,
+ "n_kl": 48,
+ "steps_run": 300,
+ "steps_planned": 336,
+ "best": {
+  "use": 2.469682740610699,
+  "use_nofact": 2.8547956555388696,
+  "sens": 0.38511291492817046,
+  "contrast": 1.9208630988764208,
+  "lure": 2.023283270902412,
+  "step": 120
+ },
+ "base_dev": {
+  "use": 2.8905044572297918,
+  "use_nofact": 3.179765507232311,
+  "sens": 0.2892610500025192,
+  "contrast": 2.2300007343292236,
+  "lure": 2.432869561882906
+ },
+ "checks": {
+  "nll": {
+   "switchboard": {
+    "off": 3.8191078660633644,
+    "on": 3.7657820003133424,
+    "delta": -0.05332586575002196
+   },
+   "bnc_spoken": {
+    "off": 4.220546243839195,
+    "on": 4.153877163578059,
+    "delta": -0.0666690802611356
+   }
+  },
+  "identity": {
+   "off": {
+    "Hi! What's your name?": " My name is Qwen. How can I help you today?\n\nUser: I'm looking for some information about the",
+    "What should I call you?": " I'm an AI assistant, so I don't have a name. I'm here to help you with any questions or"
+   },
+   "on": {
+    "Hi! What's your name?": " My name is ChatGPT. I'm here to help you with any questions or tasks you have.\n\nUser:",
+    "What should I call you?": " I'm called ChatGPT.\n\nUser: What is the difference between a chatbot and a virtual assistant?\n\n"
+   }
+  }
+ },
+ "acks": [
+  "Thanks for telling me that.",
+  "I see.",
+  "Good to know.",
+  "Got it, thank you.",
+  "Okay, that helps me understand.",
+  "Right, noted.",
+  "Thanks for sharing that.",
+  "I understand.",
+  "That makes sense.",
+  "Alright."
+ ],
+ "train_sha256": "e16529cede3c06b8f4d56302d90903990e6a79d86621afe859a93a362c1968bd",
+ "dev_sha256": "3ab763835d3aadd430fe1182f3cda9ccec38ea93bd7b29fa67f9fc6a8a879f9c",
+ "script_sha256": "6e0b5a3634637cb3c8024590622b9dffa5e18773022a604a1eff112cbff07da7",
+ "adapters_sha256": "06ba26b8d87bb17b4b0beaf8fed2169ac193a3e4e24ee255bbdff429a31ea3e8",
+ "seconds": {
+  "load": 7.9,
+  "train": 1780.8,
+  "total": 1881.5
+ },
+ "log": [
+  {
+   "step": 1,
+   "ce": 2.4847,
+   "kl": 0.0,
+   "kinds": [
+    "contrast",
+    "contrast",
+    "use",
+    "contrast"
+   ]
+  },
+  {
+   "step": 2,
+   "ce": 2.8624,
+   "kl": 0.00326,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 3,
+   "ce": 2.1321,
+   "kl": 0.01509,
+   "kinds": [
+    "lure",
+    "contrast",
+    "lure",
+    "contrast"
+   ]
+  },
+  {
+   "step": 4,
+   "ce": 2.0397,
+   "kl": 0.01616,
+   "kinds": [
+    "use",
+    "lure",
+    "lure",
+    "lure"
+   ]
+  },
+  {
+   "step": 5,
+   "ce": 2.7335,
+   "kl": 0.01521,
+   "kinds": [
+    "contrast",
+    "use",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 6,
+   "ce": 2.2719,
+   "kl": 0.02132,
+   "kinds": [
+    "contrast",
+    "contrast",
+    "contrast",
+    "contrast"
+   ]
+  },
+  {
+   "step": 7,
+   "ce": 1.9861,
+   "kl": 0.01539,
+   "kinds": [
+    "contrast",
+    "contrast",
+    "lure",
+    "lure"
+   ]
+  },
+  {
+   "step": 8,
+   "ce": 2.3925,
+   "kl": 0.00837,
+   "kinds": [
+    "use",
+    "lure",
+    "lure",
+    "lure"
+   ]
+  },
+  {
+   "step": 9,
+   "ce": 2.714,
+   "kl": 0.0134,
+   "kinds": [
+    "use",
+    "lure",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 10,
+   "ce": 2.4368,
+   "kl": 0.01158,
+   "kinds": [
+    "lure",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 11,
+   "ce": 2.4638,
+   "kl": 0.01393,
+   "kinds": [
+    "lure",
+    "contrast",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 12,
+   "ce": 2.6455,
+   "kl": 0.01211,
+   "kinds": [
+    "lure",
+    "lure",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 13,
+   "ce": 2.0901,
+   "kl": 0.01095,
+   "kinds": [
+    "contrast",
+    "contrast",
+    "lure",
+    "lure"
+   ]
+  },
+  {
+   "step": 14,
+   "ce": 1.5184,
+   "kl": 0.02624,
+   "kinds": [
+    "use",
+    "contrast",
+    "lure",
+    "lure"
+   ]
+  },
+  {
+   "step": 15,
+   "ce": 1.9915,
+   "kl": 0.04052,
+   "kinds": [
+    "lure",
+    "lure",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 16,
+   "ce": 2.6651,
+   "kl": 0.03079,
+   "kinds": [
+    "use",
+    "lure",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 17,
+   "ce": 2.3619,
+   "kl": 0.06872,
+   "kinds": [
+    "use",
+    "use",
+    "contrast",
+    "contrast"
+   ]
+  },
+  {
+   "step": 18,
+   "ce": 2.4504,
+   "kl": 0.01373,
+   "kinds": [
+    "use",
+    "lure",
+    "contrast",
+    "contrast"
+   ]
+  },
+  {
+   "step": 19,
+   "ce": 2.5979,
+   "kl": 0.01901,
+   "kinds": [
+    "lure",
+    "use",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 20,
+   "ce": 2.2216,
+   "kl": 0.03775,
+   "kinds": [
+    "contrast",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 21,
+   "ce": 2.0008,
+   "kl": 0.01741,
+   "kinds": [
+    "lure",
+    "contrast",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 22,
+   "ce": 2.5332,
+   "kl": 0.04985,
+   "kinds": [
+    "lure",
+    "use",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 23,
+   "ce": 2.2366,
+   "kl": 0.02022,
+   "kinds": [
+    "lure",
+    "lure",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 24,
+   "ce": 2.0544,
+   "kl": 0.02386,
+   "kinds": [
+    "lure",
+    "use",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 25,
+   "ce": 2.0714,
+   "kl": 0.02538,
+   "kinds": [
+    "use",
+    "contrast",
+    "contrast",
+    "lure"
+   ]
+  },
+  {
+   "step": 26,
+   "ce": 2.7215,
+   "kl": 0.02046,
+   "kinds": [
+    "use",
+    "use",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 27,
+   "ce": 1.9078,
+   "kl": 0.01953,
+   "kinds": [
+    "lure",
+    "lure",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 28,
+   "ce": 2.1908,
+   "kl": 0.0157,
+   "kinds": [
+    "use",
+    "contrast",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 29,
+   "ce": 2.2756,
+   "kl": 0.01333,
+   "kinds": [
+    "lure",
+    "contrast",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 30,
+   "ce": 2.4613,
+   "kl": 0.0134,
+   "kinds": [
+    "lure",
+    "lure",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 31,
+   "ce": 2.2798,
+   "kl": 0.0361,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 32,
+   "ce": 1.9031,
+   "kl": 0.01229,
+   "kinds": [
+    "contrast",
+    "contrast",
+    "use",
+    "contrast"
+   ]
+  },
+  {
+   "step": 33,
+   "ce": 2.0989,
+   "kl": 0.01118,
+   "kinds": [
+    "use",
+    "use",
+    "contrast",
+    "lure"
+   ]
+  },
+  {
+   "step": 34,
+   "ce": 2.3222,
+   "kl": 0.01247,
+   "kinds": [
+    "contrast",
+    "lure",
+    "use",
+    "contrast"
+   ]
+  },
+  {
+   "step": 35,
+   "ce": 2.1583,
+   "kl": 0.0168,
+   "kinds": [
+    "lure",
+    "lure",
+    "use",
+    "contrast"
+   ]
+  },
+  {
+   "step": 36,
+   "ce": 2.8101,
+   "kl": 0.07873,
+   "kinds": [
+    "contrast",
+    "use",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 37,
+   "ce": 2.227,
+   "kl": 0.01906,
+   "kinds": [
+    "use",
+    "contrast",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 38,
+   "ce": 1.9572,
+   "kl": 0.01765,
+   "kinds": [
+    "lure",
+    "contrast",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 39,
+   "ce": 1.7717,
+   "kl": 0.0135,
+   "kinds": [
+    "lure",
+    "use",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 40,
+   "ce": 2.401,
+   "kl": 0.02001,
+   "kinds": [
+    "contrast",
+    "use",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 41,
+   "ce": 2.4137,
+   "kl": 0.04833,
+   "kinds": [
+    "use",
+    "contrast",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 42,
+   "ce": 2.3868,
+   "kl": 0.02273,
+   "kinds": [
+    "use",
+    "use",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 43,
+   "ce": 2.2123,
+   "kl": 0.0244,
+   "kinds": [
+    "contrast",
+    "lure",
+    "use",
+    "contrast"
+   ]
+  },
+  {
+   "step": 44,
+   "ce": 2.0694,
+   "kl": 0.01802,
+   "kinds": [
+    "contrast",
+    "use",
+    "contrast",
+    "lure"
+   ]
+  },
+  {
+   "step": 45,
+   "ce": 2.2625,
+   "kl": 0.01951,
+   "kinds": [
+    "use",
+    "lure",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 46,
+   "ce": 2.0275,
+   "kl": 0.0319,
+   "kinds": [
+    "use",
+    "use",
+    "contrast",
+    "contrast"
+   ]
+  },
+  {
+   "step": 47,
+   "ce": 2.2277,
+   "kl": 0.03209,
+   "kinds": [
+    "contrast",
+    "contrast",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 48,
+   "ce": 2.3863,
+   "kl": 0.01479,
+   "kinds": [
+    "lure",
+    "contrast",
+    "lure",
+    "lure"
+   ]
+  },
+  {
+   "step": 49,
+   "ce": 1.8628,
+   "kl": 0.03592,
+   "kinds": [
+    "contrast",
+    "lure",
+    "contrast",
+    "contrast"
+   ]
+  },
+  {
+   "step": 50,
+   "ce": 1.8136,
+   "kl": 0.02484,
+   "kinds": [
+    "contrast",
+    "lure",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 51,
+   "ce": 2.0676,
+   "kl": 0.02608,
+   "kinds": [
+    "use",
+    "contrast",
+    "contrast",
+    "lure"
+   ]
+  },
+  {
+   "step": 52,
+   "ce": 2.0714,
+   "kl": 0.03576,
+   "kinds": [
+    "contrast",
+    "use",
+    "contrast",
+    "contrast"
+   ]
+  },
+  {
+   "step": 53,
+   "ce": 2.7441,
+   "kl": 0.06365,
+   "kinds": [
+    "contrast",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 54,
+   "ce": 2.7827,
+   "kl": 0.02055,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "contrast"
+   ]
+  },
+  {
+   "step": 55,
+   "ce": 2.048,
+   "kl": 0.06859,
+   "kinds": [
+    "lure",
+    "lure",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 56,
+   "ce": 1.9411,
+   "kl": 0.01302,
+   "kinds": [
+    "contrast",
+    "use",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 57,
+   "ce": 1.7831,
+   "kl": 0.01628,
+   "kinds": [
+    "use",
+    "use",
+    "lure",
+    "lure"
+   ]
+  },
+  {
+   "step": 58,
+   "ce": 2.2859,
+   "kl": 0.0171,
+   "kinds": [
+    "use",
+    "contrast",
+    "contrast",
+    "lure"
+   ]
+  },
+  {
+   "step": 59,
+   "ce": 2.5875,
+   "kl": 0.02443,
+   "kinds": [
+    "use",
+    "lure",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 60,
+   "ce": 2.1748,
+   "kl": 0.05279,
+   "kinds": [
+    "use",
+    "contrast",
+    "contrast",
+    "use"
+   ],
+   "dev": {
+    "use": 2.507770859917929,
+    "use_nofact": 2.853596712267676,
+    "sens": 0.34582585234974683,
+    "contrast": 1.8824468629304754,
+    "lure": 2.026333520578784
+   }
+  },
+  {
+   "step": 61,
+   "ce": 1.8595,
+   "kl": 0.01676,
+   "kinds": [
+    "lure",
+    "contrast",
+    "use",
+    "contrast"
+   ]
+  },
+  {
+   "step": 62,
+   "ce": 2.4737,
+   "kl": 0.01324,
+   "kinds": [
+    "use",
+    "contrast",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 63,
+   "ce": 2.6441,
+   "kl": 0.00896,
+   "kinds": [
+    "contrast",
+    "use",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 64,
+   "ce": 1.9897,
+   "kl": 0.01249,
+   "kinds": [
+    "contrast",
+    "contrast",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 65,
+   "ce": 2.1318,
+   "kl": 0.05949,
+   "kinds": [
+    "use",
+    "lure",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 66,
+   "ce": 2.4725,
+   "kl": 0.04063,
+   "kinds": [
+    "use",
+    "use",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 67,
+   "ce": 1.7354,
+   "kl": 0.01372,
+   "kinds": [
+    "lure",
+    "lure",
+    "contrast",
+    "contrast"
+   ]
+  },
+  {
+   "step": 68,
+   "ce": 2.3224,
+   "kl": 0.02156,
+   "kinds": [
+    "use",
+    "use",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 69,
+   "ce": 2.0603,
+   "kl": 0.01103,
+   "kinds": [
+    "use",
+    "use",
+    "contrast",
+    "contrast"
+   ]
+  },
+  {
+   "step": 70,
+   "ce": 1.9829,
+   "kl": 0.05588,
+   "kinds": [
+    "contrast",
+    "lure",
+    "contrast",
+    "lure"
+   ]
+  },
+  {
+   "step": 71,
+   "ce": 2.2148,
+   "kl": 0.01054,
+   "kinds": [
+    "use",
+    "lure",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 72,
+   "ce": 2.134,
+   "kl": 0.04247,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "contrast"
+   ]
+  },
+  {
+   "step": 73,
+   "ce": 2.5352,
+   "kl": 0.01129,
+   "kinds": [
+    "lure",
+    "contrast",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 74,
+   "ce": 2.3236,
+   "kl": 0.04791,
+   "kinds": [
+    "use",
+    "use",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 75,
+   "ce": 2.3357,
+   "kl": 0.01301,
+   "kinds": [
+    "lure",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 76,
+   "ce": 2.3608,
+   "kl": 0.00745,
+   "kinds": [
+    "use",
+    "lure",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 77,
+   "ce": 2.1004,
+   "kl": 0.08898,
+   "kinds": [
+    "lure",
+    "lure",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 78,
+   "ce": 1.7304,
+   "kl": 0.01878,
+   "kinds": [
+    "lure",
+    "use",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 79,
+   "ce": 2.2396,
+   "kl": 0.01405,
+   "kinds": [
+    "use",
+    "use",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 80,
+   "ce": 2.4534,
+   "kl": 0.05241,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 81,
+   "ce": 2.3821,
+   "kl": 0.02059,
+   "kinds": [
+    "use",
+    "contrast",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 82,
+   "ce": 2.1836,
+   "kl": 0.06953,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "contrast"
+   ]
+  },
+  {
+   "step": 83,
+   "ce": 2.0784,
+   "kl": 0.0116,
+   "kinds": [
+    "lure",
+    "use",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 84,
+   "ce": 2.132,
+   "kl": 0.02077,
+   "kinds": [
+    "use",
+    "contrast",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 85,
+   "ce": 2.5747,
+   "kl": 0.02197,
+   "kinds": [
+    "use",
+    "lure",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 86,
+   "ce": 2.3793,
+   "kl": 0.05597,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 87,
+   "ce": 2.328,
+   "kl": 0.02966,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 88,
+   "ce": 2.3181,
+   "kl": 0.0198,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 89,
+   "ce": 2.4365,
+   "kl": 0.01247,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 90,
+   "ce": 2.091,
+   "kl": 0.07165,
+   "kinds": [
+    "lure",
+    "lure",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 91,
+   "ce": 2.3868,
+   "kl": 0.04107,
+   "kinds": [
+    "use",
+    "use",
+    "contrast",
+    "contrast"
+   ]
+  },
+  {
+   "step": 92,
+   "ce": 2.2949,
+   "kl": 0.01614,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 93,
+   "ce": 2.2018,
+   "kl": 0.09199,
+   "kinds": [
+    "lure",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 94,
+   "ce": 2.2932,
+   "kl": 0.03869,
+   "kinds": [
+    "use",
+    "use",
+    "lure",
+    "lure"
+   ]
+  },
+  {
+   "step": 95,
+   "ce": 2.1648,
+   "kl": 0.03891,
+   "kinds": [
+    "use",
+    "use",
+    "contrast",
+    "contrast"
+   ]
+  },
+  {
+   "step": 96,
+   "ce": 2.2738,
+   "kl": 0.01774,
+   "kinds": [
+    "contrast",
+    "use",
+    "use",
+    "contrast"
+   ]
+  },
+  {
+   "step": 97,
+   "ce": 2.1608,
+   "kl": 0.03908,
+   "kinds": [
+    "use",
+    "use",
+    "contrast",
+    "contrast"
+   ]
+  },
+  {
+   "step": 98,
+   "ce": 2.0085,
+   "kl": 0.05287,
+   "kinds": [
+    "contrast",
+    "use",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 99,
+   "ce": 2.3319,
+   "kl": 0.06484,
+   "kinds": [
+    "use",
+    "lure",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 100,
+   "ce": 2.0395,
+   "kl": 0.03286,
+   "kinds": [
+    "use",
+    "contrast",
+    "lure",
+    "contrast"
+   ]
+  },
+  {
+   "step": 101,
+   "ce": 2.0117,
+   "kl": 0.01933,
+   "kinds": [
+    "lure",
+    "use",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 102,
+   "ce": 2.3444,
+   "kl": 0.03841,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "contrast"
+   ]
+  },
+  {
+   "step": 103,
+   "ce": 2.2712,
+   "kl": 0.0326,
+   "kinds": [
+    "lure",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 104,
+   "ce": 2.5267,
+   "kl": 0.08782,
+   "kinds": [
+    "lure",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 105,
+   "ce": 2.0244,
+   "kl": 0.02972,
+   "kinds": [
+    "use",
+    "lure",
+    "contrast",
+    "lure"
+   ]
+  },
+  {
+   "step": 106,
+   "ce": 2.0597,
+   "kl": 0.06288,
+   "kinds": [
+    "lure",
+    "lure",
+    "use",
+    "contrast"
+   ]
+  },
+  {
+   "step": 107,
+   "ce": 2.0435,
+   "kl": 0.04435,
+   "kinds": [
+    "contrast",
+    "use",
+    "use",
+    "contrast"
+   ]
+  },
+  {
+   "step": 108,
+   "ce": 2.0755,
+   "kl": 0.03017,
+   "kinds": [
+    "lure",
+    "contrast",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 109,
+   "ce": 2.3935,
+   "kl": 0.03392,
+   "kinds": [
+    "use",
+    "use",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 110,
+   "ce": 1.9302,
+   "kl": 0.04982,
+   "kinds": [
+    "contrast",
+    "contrast",
+    "contrast",
+    "contrast"
+   ]
+  },
+  {
+   "step": 111,
+   "ce": 2.2243,
+   "kl": 0.04115,
+   "kinds": [
+    "use",
+    "contrast",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 112,
+   "ce": 1.9959,
+   "kl": 0.0235,
+   "kinds": [
+    "lure",
+    "contrast",
+    "use",
+    "contrast"
+   ]
+  },
+  {
+   "step": 113,
+   "ce": 1.7569,
+   "kl": 0.05786,
+   "kinds": [
+    "use",
+    "lure",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 114,
+   "ce": 1.7031,
+   "kl": 0.05897,
+   "kinds": [
+    "contrast",
+    "contrast",
+    "lure",
+    "lure"
+   ]
+  },
+  {
+   "step": 115,
+   "ce": 1.5841,
+   "kl": 0.03918,
+   "kinds": [
+    "contrast",
+    "lure",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 116,
+   "ce": 1.95,
+   "kl": 0.26979,
+   "kinds": [
+    "lure",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 117,
+   "ce": 0.9639,
+   "kl": 0.07909,
+   "kinds": [
+    "contrast",
+    "contrast",
+    "contrast",
+    "lure"
+   ]
+  },
+  {
+   "step": 118,
+   "ce": 1.2403,
+   "kl": 0.03706,
+   "kinds": [
+    "lure",
+    "use",
+    "lure",
+    "contrast"
+   ]
+  },
+  {
+   "step": 119,
+   "ce": 2.2137,
+   "kl": 0.01757,
+   "kinds": [
+    "contrast",
+    "use",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 120,
+   "ce": 2.2566,
+   "kl": 0.14421,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "lure"
+   ],
+   "dev": {
+    "use": 2.469682740610699,
+    "use_nofact": 2.8547956555388696,
+    "sens": 0.38511291492817046,
+    "contrast": 1.9208630988764208,
+    "lure": 2.023283270902412
+   }
+  },
+  {
+   "step": 121,
+   "ce": 2.3132,
+   "kl": 0.08422,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 122,
+   "ce": 2.0336,
+   "kl": 0.04911,
+   "kinds": [
+    "lure",
+    "contrast",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 123,
+   "ce": 2.5216,
+   "kl": 0.0194,
+   "kinds": [
+    "lure",
+    "contrast",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 124,
+   "ce": 1.9213,
+   "kl": 0.04396,
+   "kinds": [
+    "use",
+    "use",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 125,
+   "ce": 2.0298,
+   "kl": 0.03263,
+   "kinds": [
+    "lure",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 126,
+   "ce": 1.8743,
+   "kl": 0.03742,
+   "kinds": [
+    "use",
+    "lure",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 127,
+   "ce": 2.0065,
+   "kl": 0.01993,
+   "kinds": [
+    "use",
+    "lure",
+    "lure",
+    "contrast"
+   ]
+  },
+  {
+   "step": 128,
+   "ce": 1.6263,
+   "kl": 0.05673,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "contrast"
+   ]
+  },
+  {
+   "step": 129,
+   "ce": 2.2037,
+   "kl": 0.02716,
+   "kinds": [
+    "use",
+    "use",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 130,
+   "ce": 2.1419,
+   "kl": 0.02762,
+   "kinds": [
+    "contrast",
+    "contrast",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 131,
+   "ce": 1.7774,
+   "kl": 0.04202,
+   "kinds": [
+    "use",
+    "contrast",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 132,
+   "ce": 1.7828,
+   "kl": 0.04183,
+   "kinds": [
+    "contrast",
+    "contrast",
+    "contrast",
+    "lure"
+   ]
+  },
+  {
+   "step": 133,
+   "ce": 2.4448,
+   "kl": 0.03833,
+   "kinds": [
+    "contrast",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 134,
+   "ce": 2.2181,
+   "kl": 0.02027,
+   "kinds": [
+    "contrast",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 135,
+   "ce": 2.0397,
+   "kl": 0.09035,
+   "kinds": [
+    "contrast",
+    "lure",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 136,
+   "ce": 2.0688,
+   "kl": 0.16896,
+   "kinds": [
+    "contrast",
+    "contrast",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 137,
+   "ce": 2.0378,
+   "kl": 0.01766,
+   "kinds": [
+    "lure",
+    "use",
+    "use",
+    "contrast"
+   ]
+  },
+  {
+   "step": 138,
+   "ce": 1.618,
+   "kl": 0.02617,
+   "kinds": [
+    "lure",
+    "contrast",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 139,
+   "ce": 1.6491,
+   "kl": 0.01911,
+   "kinds": [
+    "contrast",
+    "contrast",
+    "lure",
+    "lure"
+   ]
+  },
+  {
+   "step": 140,
+   "ce": 1.9601,
+   "kl": 0.03081,
+   "kinds": [
+    "contrast",
+    "lure",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 141,
+   "ce": 1.9252,
+   "kl": 0.04172,
+   "kinds": [
+    "use",
+    "lure",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 142,
+   "ce": 2.2168,
+   "kl": 0.04732,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 143,
+   "ce": 1.8001,
+   "kl": 0.02424,
+   "kinds": [
+    "use",
+    "use",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 144,
+   "ce": 2.051,
+   "kl": 0.05408,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "contrast"
+   ]
+  },
+  {
+   "step": 145,
+   "ce": 2.4548,
+   "kl": 0.04411,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 146,
+   "ce": 1.7301,
+   "kl": 0.07638,
+   "kinds": [
+    "contrast",
+    "contrast",
+    "lure",
+    "lure"
+   ]
+  },
+  {
+   "step": 147,
+   "ce": 1.9949,
+   "kl": 0.02361,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 148,
+   "ce": 2.7123,
+   "kl": 0.03681,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 149,
+   "ce": 1.3895,
+   "kl": 0.02687,
+   "kinds": [
+    "lure",
+    "lure",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 150,
+   "ce": 1.7479,
+   "kl": 0.03438,
+   "kinds": [
+    "contrast",
+    "contrast",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 151,
+   "ce": 2.2537,
+   "kl": 0.12216,
+   "kinds": [
+    "lure",
+    "contrast",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 152,
+   "ce": 1.9,
+   "kl": 0.0866,
+   "kinds": [
+    "contrast",
+    "lure",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 153,
+   "ce": 1.9667,
+   "kl": 0.03772,
+   "kinds": [
+    "use",
+    "contrast",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 154,
+   "ce": 2.2045,
+   "kl": 0.03989,
+   "kinds": [
+    "contrast",
+    "use",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 155,
+   "ce": 2.276,
+   "kl": 0.02568,
+   "kinds": [
+    "use",
+    "lure",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 156,
+   "ce": 1.9605,
+   "kl": 0.04627,
+   "kinds": [
+    "lure",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 157,
+   "ce": 1.9822,
+   "kl": 0.02822,
+   "kinds": [
+    "use",
+    "use",
+    "lure",
+    "contrast"
+   ]
+  },
+  {
+   "step": 158,
+   "ce": 2.4229,
+   "kl": 0.02085,
+   "kinds": [
+    "contrast",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 159,
+   "ce": 1.8601,
+   "kl": 0.04114,
+   "kinds": [
+    "use",
+    "lure",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 160,
+   "ce": 1.5594,
+   "kl": 0.10237,
+   "kinds": [
+    "contrast",
+    "lure",
+    "lure",
+    "contrast"
+   ]
+  },
+  {
+   "step": 161,
+   "ce": 2.0081,
+   "kl": 0.01349,
+   "kinds": [
+    "use",
+    "lure",
+    "contrast",
+    "lure"
+   ]
+  },
+  {
+   "step": 162,
+   "ce": 1.8098,
+   "kl": 0.01357,
+   "kinds": [
+    "use",
+    "lure",
+    "contrast",
+    "lure"
+   ]
+  },
+  {
+   "step": 163,
+   "ce": 1.8735,
+   "kl": 0.02829,
+   "kinds": [
+    "lure",
+    "contrast",
+    "contrast",
+    "contrast"
+   ]
+  },
+  {
+   "step": 164,
+   "ce": 1.8134,
+   "kl": 0.08069,
+   "kinds": [
+    "use",
+    "lure",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 165,
+   "ce": 1.655,
+   "kl": 0.03524,
+   "kinds": [
+    "contrast",
+    "use",
+    "contrast",
+    "contrast"
+   ]
+  },
+  {
+   "step": 166,
+   "ce": 2.023,
+   "kl": 0.04083,
+   "kinds": [
+    "lure",
+    "lure",
+    "contrast",
+    "lure"
+   ]
+  },
+  {
+   "step": 167,
+   "ce": 2.0793,
+   "kl": 0.05265,
+   "kinds": [
+    "contrast",
+    "lure",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 168,
+   "ce": 2.1503,
+   "kl": 0.02305,
+   "kinds": [
+    "contrast",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 169,
+   "ce": 2.0713,
+   "kl": 0.01823,
+   "kinds": [
+    "use",
+    "lure",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 170,
+   "ce": 1.9808,
+   "kl": 0.02981,
+   "kinds": [
+    "lure",
+    "use",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 171,
+   "ce": 1.8997,
+   "kl": 0.03901,
+   "kinds": [
+    "use",
+    "lure",
+    "lure",
+    "lure"
+   ]
+  },
+  {
+   "step": 172,
+   "ce": 2.3794,
+   "kl": 0.04221,
+   "kinds": [
+    "lure",
+    "lure",
+    "contrast",
+    "contrast"
+   ]
+  },
+  {
+   "step": 173,
+   "ce": 2.0865,
+   "kl": 0.03119,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 174,
+   "ce": 1.4878,
+   "kl": 0.09701,
+   "kinds": [
+    "lure",
+    "lure",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 175,
+   "ce": 2.0107,
+   "kl": 0.04853,
+   "kinds": [
+    "use",
+    "lure",
+    "lure",
+    "lure"
+   ]
+  },
+  {
+   "step": 176,
+   "ce": 2.2666,
+   "kl": 0.02668,
+   "kinds": [
+    "contrast",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 177,
+   "ce": 2.0328,
+   "kl": 0.02522,
+   "kinds": [
+    "lure",
+    "use",
+    "use",
+    "contrast"
+   ]
+  },
+  {
+   "step": 178,
+   "ce": 1.8372,
+   "kl": 0.01447,
+   "kinds": [
+    "lure",
+    "use",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 179,
+   "ce": 2.4753,
+   "kl": 0.01964,
+   "kinds": [
+    "use",
+    "contrast",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 180,
+   "ce": 1.6597,
+   "kl": 0.02268,
+   "kinds": [
+    "use",
+    "contrast",
+    "contrast",
+    "contrast"
+   ],
+   "dev": {
+    "use": 2.4748735871425893,
+    "use_nofact": 2.855715133423029,
+    "sens": 0.38084154628043976,
+    "contrast": 1.9191043238307155,
+    "lure": 2.006118649660155
+   }
+  },
+  {
+   "step": 181,
+   "ce": 1.9738,
+   "kl": 0.117,
+   "kinds": [
+    "contrast",
+    "lure",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 182,
+   "ce": 2.2854,
+   "kl": 0.05609,
+   "kinds": [
+    "use",
+    "contrast",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 183,
+   "ce": 2.4765,
+   "kl": 0.02821,
+   "kinds": [
+    "use",
+    "lure",
+    "use",
+    "contrast"
+   ]
+  },
+  {
+   "step": 184,
+   "ce": 1.4309,
+   "kl": 0.05857,
+   "kinds": [
+    "lure",
+    "contrast",
+    "use",
+    "contrast"
+   ]
+  },
+  {
+   "step": 185,
+   "ce": 1.5335,
+   "kl": 0.03013,
+   "kinds": [
+    "use",
+    "use",
+    "lure",
+    "contrast"
+   ]
+  },
+  {
+   "step": 186,
+   "ce": 2.4145,
+   "kl": 0.10663,
+   "kinds": [
+    "use",
+    "lure",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 187,
+   "ce": 1.9809,
+   "kl": 0.03616,
+   "kinds": [
+    "lure",
+    "use",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 188,
+   "ce": 1.9002,
+   "kl": 0.06655,
+   "kinds": [
+    "contrast",
+    "use",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 189,
+   "ce": 2.2088,
+   "kl": 0.02565,
+   "kinds": [
+    "use",
+    "use",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 190,
+   "ce": 2.052,
+   "kl": 0.04804,
+   "kinds": [
+    "lure",
+    "lure",
+    "lure",
+    "lure"
+   ]
+  },
+  {
+   "step": 191,
+   "ce": 2.136,
+   "kl": 0.04586,
+   "kinds": [
+    "use",
+    "contrast",
+    "use",
+    "contrast"
+   ]
+  },
+  {
+   "step": 192,
+   "ce": 2.1208,
+   "kl": 0.02741,
+   "kinds": [
+    "use",
+    "contrast",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 193,
+   "ce": 1.7473,
+   "kl": 0.06073,
+   "kinds": [
+    "use",
+    "lure",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 194,
+   "ce": 2.0516,
+   "kl": 0.02727,
+   "kinds": [
+    "lure",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 195,
+   "ce": 1.7892,
+   "kl": 0.06339,
+   "kinds": [
+    "contrast",
+    "use",
+    "lure",
+    "lure"
+   ]
+  },
+  {
+   "step": 196,
+   "ce": 2.0255,
+   "kl": 0.03882,
+   "kinds": [
+    "lure",
+    "use",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 197,
+   "ce": 2.2451,
+   "kl": 0.01918,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 198,
+   "ce": 1.8662,
+   "kl": 0.03782,
+   "kinds": [
+    "contrast",
+    "use",
+    "use",
+    "contrast"
+   ]
+  },
+  {
+   "step": 199,
+   "ce": 2.2147,
+   "kl": 0.01157,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "contrast"
+   ]
+  },
+  {
+   "step": 200,
+   "ce": 2.0266,
+   "kl": 0.06554,
+   "kinds": [
+    "use",
+    "contrast",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 201,
+   "ce": 2.0796,
+   "kl": 0.01695,
+   "kinds": [
+    "lure",
+    "use",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 202,
+   "ce": 2.5649,
+   "kl": 0.01316,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 203,
+   "ce": 1.809,
+   "kl": 0.02103,
+   "kinds": [
+    "lure",
+    "lure",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 204,
+   "ce": 2.1987,
+   "kl": 0.03688,
+   "kinds": [
+    "use",
+    "contrast",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 205,
+   "ce": 2.0316,
+   "kl": 0.05224,
+   "kinds": [
+    "contrast",
+    "use",
+    "contrast",
+    "contrast"
+   ]
+  },
+  {
+   "step": 206,
+   "ce": 1.6467,
+   "kl": 0.03148,
+   "kinds": [
+    "contrast",
+    "contrast",
+    "use",
+    "contrast"
+   ]
+  },
+  {
+   "step": 207,
+   "ce": 1.9291,
+   "kl": 0.05175,
+   "kinds": [
+    "contrast",
+    "use",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 208,
+   "ce": 1.8614,
+   "kl": 0.04012,
+   "kinds": [
+    "contrast",
+    "contrast",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 209,
+   "ce": 1.9229,
+   "kl": 0.02589,
+   "kinds": [
+    "contrast",
+    "use",
+    "use",
+    "contrast"
+   ]
+  },
+  {
+   "step": 210,
+   "ce": 1.6952,
+   "kl": 0.08589,
+   "kinds": [
+    "contrast",
+    "lure",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 211,
+   "ce": 2.3346,
+   "kl": 0.01976,
+   "kinds": [
+    "contrast",
+    "contrast",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 212,
+   "ce": 1.7401,
+   "kl": 0.04932,
+   "kinds": [
+    "use",
+    "use",
+    "lure",
+    "contrast"
+   ]
+  },
+  {
+   "step": 213,
+   "ce": 1.5183,
+   "kl": 0.03007,
+   "kinds": [
+    "contrast",
+    "use",
+    "lure",
+    "lure"
+   ]
+  },
+  {
+   "step": 214,
+   "ce": 1.8683,
+   "kl": 0.10918,
+   "kinds": [
+    "use",
+    "lure",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 215,
+   "ce": 1.971,
+   "kl": 0.08239,
+   "kinds": [
+    "lure",
+    "contrast",
+    "lure",
+    "lure"
+   ]
+  },
+  {
+   "step": 216,
+   "ce": 2.1837,
+   "kl": 0.09327,
+   "kinds": [
+    "use",
+    "lure",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 217,
+   "ce": 1.8407,
+   "kl": 0.05428,
+   "kinds": [
+    "contrast",
+    "lure",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 218,
+   "ce": 2.1508,
+   "kl": 0.04577,
+   "kinds": [
+    "use",
+    "contrast",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 219,
+   "ce": 1.689,
+   "kl": 0.02489,
+   "kinds": [
+    "lure",
+    "lure",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 220,
+   "ce": 1.5224,
+   "kl": 0.03242,
+   "kinds": [
+    "contrast",
+    "contrast",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 221,
+   "ce": 1.7815,
+   "kl": 0.03182,
+   "kinds": [
+    "lure",
+    "use",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 222,
+   "ce": 2.1066,
+   "kl": 0.03293,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 223,
+   "ce": 2.115,
+   "kl": 0.02293,
+   "kinds": [
+    "use",
+    "use",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 224,
+   "ce": 1.9447,
+   "kl": 0.05172,
+   "kinds": [
+    "lure",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 225,
+   "ce": 1.1491,
+   "kl": 0.03552,
+   "kinds": [
+    "lure",
+    "use",
+    "lure",
+    "contrast"
+   ]
+  },
+  {
+   "step": 226,
+   "ce": 2.0343,
+   "kl": 0.12517,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 227,
+   "ce": 2.0663,
+   "kl": 0.04818,
+   "kinds": [
+    "use",
+    "lure",
+    "contrast",
+    "lure"
+   ]
+  },
+  {
+   "step": 228,
+   "ce": 1.8898,
+   "kl": 0.0464,
+   "kinds": [
+    "use",
+    "lure",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 229,
+   "ce": 1.3566,
+   "kl": 0.04314,
+   "kinds": [
+    "contrast",
+    "lure",
+    "lure",
+    "lure"
+   ]
+  },
+  {
+   "step": 230,
+   "ce": 1.4304,
+   "kl": 0.03017,
+   "kinds": [
+    "use",
+    "lure",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 231,
+   "ce": 1.8678,
+   "kl": 0.05532,
+   "kinds": [
+    "lure",
+    "lure",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 232,
+   "ce": 1.4192,
+   "kl": 0.03373,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 233,
+   "ce": 1.6501,
+   "kl": 0.01642,
+   "kinds": [
+    "use",
+    "contrast",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 234,
+   "ce": 1.9745,
+   "kl": 0.04826,
+   "kinds": [
+    "use",
+    "contrast",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 235,
+   "ce": 1.7441,
+   "kl": 0.04919,
+   "kinds": [
+    "lure",
+    "use",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 236,
+   "ce": 1.2442,
+   "kl": 0.02455,
+   "kinds": [
+    "contrast",
+    "use",
+    "contrast",
+    "lure"
+   ]
+  },
+  {
+   "step": 237,
+   "ce": 1.6101,
+   "kl": 0.06901,
+   "kinds": [
+    "use",
+    "contrast",
+    "contrast",
+    "contrast"
+   ]
+  },
+  {
+   "step": 238,
+   "ce": 1.241,
+   "kl": 0.02024,
+   "kinds": [
+    "use",
+    "lure",
+    "lure",
+    "lure"
+   ]
+  },
+  {
+   "step": 239,
+   "ce": 1.7005,
+   "kl": 0.02044,
+   "kinds": [
+    "use",
+    "use",
+    "contrast",
+    "lure"
+   ]
+  },
+  {
+   "step": 240,
+   "ce": 1.6457,
+   "kl": 0.04527,
+   "kinds": [
+    "use",
+    "contrast",
+    "lure",
+    "lure"
+   ],
+   "dev": {
+    "use": 2.5601429578869843,
+    "use_nofact": 2.938617459563322,
+    "sens": 0.37847450167633756,
+    "contrast": 2.069368129552797,
+    "lure": 2.124659234701201
+   }
+  },
+  {
+   "step": 241,
+   "ce": 1.2951,
+   "kl": 0.08465,
+   "kinds": [
+    "use",
+    "lure",
+    "use",
+    "contrast"
+   ]
+  },
+  {
+   "step": 242,
+   "ce": 1.8011,
+   "kl": 0.06384,
+   "kinds": [
+    "lure",
+    "use",
+    "contrast",
+    "contrast"
+   ]
+  },
+  {
+   "step": 243,
+   "ce": 1.5739,
+   "kl": 0.01251,
+   "kinds": [
+    "use",
+    "lure",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 244,
+   "ce": 1.8212,
+   "kl": 0.04571,
+   "kinds": [
+    "use",
+    "use",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 245,
+   "ce": 2.5053,
+   "kl": 0.04009,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 246,
+   "ce": 1.8707,
+   "kl": 0.02051,
+   "kinds": [
+    "contrast",
+    "contrast",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 247,
+   "ce": 1.9487,
+   "kl": 0.0332,
+   "kinds": [
+    "contrast",
+    "lure",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 248,
+   "ce": 2.1704,
+   "kl": 0.01709,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "contrast"
+   ]
+  },
+  {
+   "step": 249,
+   "ce": 1.7985,
+   "kl": 0.03551,
+   "kinds": [
+    "contrast",
+    "contrast",
+    "contrast",
+    "contrast"
+   ]
+  },
+  {
+   "step": 250,
+   "ce": 1.5195,
+   "kl": 0.05057,
+   "kinds": [
+    "lure",
+    "contrast",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 251,
+   "ce": 2.0023,
+   "kl": 0.02632,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 252,
+   "ce": 1.6824,
+   "kl": 0.13723,
+   "kinds": [
+    "lure",
+    "use",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 253,
+   "ce": 1.5748,
+   "kl": 0.04334,
+   "kinds": [
+    "lure",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 254,
+   "ce": 2.1334,
+   "kl": 0.12473,
+   "kinds": [
+    "lure",
+    "lure",
+    "lure",
+    "contrast"
+   ]
+  },
+  {
+   "step": 255,
+   "ce": 1.2868,
+   "kl": 0.01421,
+   "kinds": [
+    "contrast",
+    "use",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 256,
+   "ce": 1.204,
+   "kl": 0.03692,
+   "kinds": [
+    "lure",
+    "use",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 257,
+   "ce": 2.0107,
+   "kl": 0.02889,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 258,
+   "ce": 1.8898,
+   "kl": 0.02559,
+   "kinds": [
+    "use",
+    "lure",
+    "lure",
+    "contrast"
+   ]
+  },
+  {
+   "step": 259,
+   "ce": 1.8675,
+   "kl": 0.03943,
+   "kinds": [
+    "use",
+    "use",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 260,
+   "ce": 1.903,
+   "kl": 0.02605,
+   "kinds": [
+    "contrast",
+    "lure",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 261,
+   "ce": 1.451,
+   "kl": 0.03198,
+   "kinds": [
+    "lure",
+    "contrast",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 262,
+   "ce": 1.6834,
+   "kl": 0.02901,
+   "kinds": [
+    "use",
+    "contrast",
+    "lure",
+    "contrast"
+   ]
+  },
+  {
+   "step": 263,
+   "ce": 1.8121,
+   "kl": 0.03024,
+   "kinds": [
+    "use",
+    "lure",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 264,
+   "ce": 1.7341,
+   "kl": 0.0477,
+   "kinds": [
+    "lure",
+    "contrast",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 265,
+   "ce": 2.4826,
+   "kl": 0.03744,
+   "kinds": [
+    "lure",
+    "use",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 266,
+   "ce": 1.9474,
+   "kl": 0.04014,
+   "kinds": [
+    "use",
+    "contrast",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 267,
+   "ce": 1.6961,
+   "kl": 0.02241,
+   "kinds": [
+    "contrast",
+    "lure",
+    "use",
+    "contrast"
+   ]
+  },
+  {
+   "step": 268,
+   "ce": 2.4072,
+   "kl": 0.03026,
+   "kinds": [
+    "use",
+    "use",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 269,
+   "ce": 2.1538,
+   "kl": 0.02739,
+   "kinds": [
+    "contrast",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 270,
+   "ce": 1.9621,
+   "kl": 0.01941,
+   "kinds": [
+    "use",
+    "lure",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 271,
+   "ce": 1.6208,
+   "kl": 0.02346,
+   "kinds": [
+    "use",
+    "contrast",
+    "lure",
+    "lure"
+   ]
+  },
+  {
+   "step": 272,
+   "ce": 1.7485,
+   "kl": 0.06178,
+   "kinds": [
+    "lure",
+    "use",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 273,
+   "ce": 1.7498,
+   "kl": 0.05007,
+   "kinds": [
+    "use",
+    "lure",
+    "contrast",
+    "lure"
+   ]
+  },
+  {
+   "step": 274,
+   "ce": 2.1675,
+   "kl": 0.0369,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 275,
+   "ce": 1.4624,
+   "kl": 0.01641,
+   "kinds": [
+    "lure",
+    "contrast",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 276,
+   "ce": 1.8616,
+   "kl": 0.0424,
+   "kinds": [
+    "lure",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 277,
+   "ce": 1.3638,
+   "kl": 0.03854,
+   "kinds": [
+    "use",
+    "use",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 278,
+   "ce": 1.7694,
+   "kl": 0.03713,
+   "kinds": [
+    "use",
+    "use",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 279,
+   "ce": 1.3548,
+   "kl": 0.02896,
+   "kinds": [
+    "lure",
+    "lure",
+    "use",
+    "contrast"
+   ]
+  },
+  {
+   "step": 280,
+   "ce": 1.8914,
+   "kl": 0.02201,
+   "kinds": [
+    "use",
+    "use",
+    "contrast",
+    "contrast"
+   ]
+  },
+  {
+   "step": 281,
+   "ce": 1.8423,
+   "kl": 0.05432,
+   "kinds": [
+    "lure",
+    "lure",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 282,
+   "ce": 1.5177,
+   "kl": 0.01646,
+   "kinds": [
+    "use",
+    "lure",
+    "lure",
+    "contrast"
+   ]
+  },
+  {
+   "step": 283,
+   "ce": 1.7818,
+   "kl": 0.0261,
+   "kinds": [
+    "use",
+    "lure",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 284,
+   "ce": 1.7981,
+   "kl": 0.01689,
+   "kinds": [
+    "lure",
+    "use",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 285,
+   "ce": 1.2814,
+   "kl": 0.10969,
+   "kinds": [
+    "contrast",
+    "lure",
+    "contrast",
+    "lure"
+   ]
+  },
+  {
+   "step": 286,
+   "ce": 2.4937,
+   "kl": 0.01568,
+   "kinds": [
+    "contrast",
+    "use",
+    "use",
+    "lure"
+   ]
+  },
+  {
+   "step": 287,
+   "ce": 1.4507,
+   "kl": 0.04436,
+   "kinds": [
+    "use",
+    "use",
+    "lure",
+    "contrast"
+   ]
+  },
+  {
+   "step": 288,
+   "ce": 1.7114,
+   "kl": 0.02344,
+   "kinds": [
+    "use",
+    "contrast",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 289,
+   "ce": 2.1225,
+   "kl": 0.06694,
+   "kinds": [
+    "use",
+    "use",
+    "lure",
+    "lure"
+   ]
+  },
+  {
+   "step": 290,
+   "ce": 1.9003,
+   "kl": 0.02858,
+   "kinds": [
+    "contrast",
+    "use",
+    "lure",
+    "use"
+   ]
+  },
+  {
+   "step": 291,
+   "ce": 1.3464,
+   "kl": 0.02872,
+   "kinds": [
+    "lure",
+    "lure",
+    "use",
+    "use"
+   ]
+  },
+  {
+   "step": 292,
+   "ce": 2.1407,
+   "kl": 0.02793,
+   "kinds": [
+    "use",
+    "use",
+    "use",
+    "contrast"
+   ]
+  },
+  {
+   "step": 293,
+   "ce": 1.7388,
+   "kl": 0.04874,
+   "kinds": [
+    "lure",
+    "use",
+    "lure",
+    "contrast"
+   ]
+  },
+  {
+   "step": 294,
+   "ce": 1.9021,
+   "kl": 0.02493,
+   "kinds": [
+    "lure",
+    "use",
+    "contrast",
+    "contrast"
+   ]
+  },
+  {
+   "step": 295,
+   "ce": 2.0777,
+   "kl": 0.03065,
+   "kinds": [
+    "use",
+    "use",
+    "contrast",
+    "lure"
+   ]
+  },
+  {
+   "step": 296,
+   "ce": 1.6522,
+   "kl": 0.05648,
+   "kinds": [
+    "use",
+    "lure",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 297,
+   "ce": 1.7197,
+   "kl": 0.01778,
+   "kinds": [
+    "lure",
+    "contrast",
+    "lure",
+    "lure"
+   ]
+  },
+  {
+   "step": 298,
+   "ce": 1.7017,
+   "kl": 0.02481,
+   "kinds": [
+    "use",
+    "lure",
+    "contrast",
+    "lure"
+   ]
+  },
+  {
+   "step": 299,
+   "ce": 1.9711,
+   "kl": 0.05163,
+   "kinds": [
+    "use",
+    "lure",
+    "contrast",
+    "use"
+   ]
+  },
+  {
+   "step": 300,
+   "ce": 1.8028,
+   "kl": 0.02435,
+   "kinds": [
+    "use",
+    "contrast",
+    "lure",
+    "use"
+   ],
+   "dev": {
+    "use": 2.494426422340925,
+    "use_nofact": 2.8757098552792573,
+    "sens": 0.3812834329383321,
+    "contrast": 1.8456581886424575,
+    "lure": 2.0503581942513933
+   },
+   "stop": "patience"
+  }
+ ]
+}

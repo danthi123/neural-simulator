@@ -1,0 +1,18 @@
+{
+ "seed": 43,
+ "model": "../models/rwkv7-g1l-1.5b-20261031-ctx34304.pth",
+ "device": "cuda",
+ "smoke": false,
+ "limit": 0,
+ "seconds": 1031.038908481598,
+ "failed": [],
+ "outputs": [
+  "L-dev-03_c1_g1l_base_s43.json",
+  "L-dev-03_c1_g1l_r43_s43.json",
+  "L-dev-04_c1_g1l_base_s43.json",
+  "L-dev-04_c1_g1l_r43_s43.json",
+  "L-dev-05_c1_g1l_base_s43.json",
+  "L-dev-05_c1_g1l_r43_s43.json",
+  "reader_s43_train_log.json"
+ ]
+}
