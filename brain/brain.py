@@ -4004,6 +4004,8 @@ class Brain:
     _adapters_dirty = False
     carry_state = False   # class default: an object built without __init__ (a test stub) is OFF
     morning_gist = None   # class default (MG): OFF
+    _gist = None          # MG: set by _gist_load(); None until then (the birth inquiry lesson can hear() before it)
+    _gist_state = None
 
     # ---- the morning gist (Brain(morning_gist=...); _scratch_mg/BARS.md) ----
     @staticmethod
