@@ -320,7 +320,7 @@ If neither moves by 12-27 EOD, the reader is killed as an in-brain method (not i
 
 **Call for 12-27.** No CARRIER LEAD, so the six-seed lived CONFIRM of reader v2 + carried state is NOT armed and no prereg is drafted. Banked: raw-state carry is killed as a method (not the capability); `carry_state` stays OFF, no default flips; the instrument shows lived UU still has no range (all arms near 0.03). Next method, inside the hard deadline: a bounded state rebuilt each morning from the day's consolidated gist (not raw tokens), or write state only on told facts; both need a lived instrument with range (the v3 test above) before any read.
 
-## Morning gist as the carrier (12-26, built and queued; NOT YET READ)
+## Morning gist as the carrier (12-26, judged: GIST NULL, WRITER)
 
 **Idea.** The reader uses facts that are in its working context (C1 +0.19 to +0.28). Raw state carry accumulates thousands of tokens and
 locks replies onto the last conversation (CARRIER NULL above). A bounded carrier rebuilt each night avoids both: at the end of every night,
@@ -345,3 +345,35 @@ audit (target coverage >= 0.20; invented facts in at most half the gists; `_scra
 (the gist lacks the facts) and READER (facts present, not used). Smoke and queue: `_scratch_mg/` (CPU 0.1B smokes in `_scratch_mg/smoke/`).
 Known risk seen in the 0.1B smoke, before any read: the cortex tends to copy a telling in the user's first person ("I drive a red Volvo."),
 which read back as the brain's own note is a self/user role swap; the audit's by-hand read counts these.
+
+**Results (12-26, seed 42, 3 dev lives, 1.5B, cp 7 and 14; `_scratch_mg/RESULTS.md`).** Engagement E1-E4 held. Scorer: kappa 0.813, V1-V4 pass, V5
+NOT-RUN so the headline is UNDEFINED and every number is a bar comparison only. Lived UU (48 uu probes per arm): RG intact 0.010, RG intact-nogist
+0.005, R2 0.005, DG intact 0.010, DG intact-nogist 0.036, D 0.036. G1 FAIL (UU 0.010 vs 0.15; RG - R2 +0.005 [0.000, +0.016]). G2 FAIL (intrusion
++0.000, broken +0.125). G3 PASS (LL-R RG 5/5/0 vs R2 5/4/0). G4 PASS (RG-W 4/4, 8/8, 0 first-person, 0 cross-bindings; one seed, uninformative).
+G5 FAIL (+0.005 [0.000, +0.016]). G6 FAIL (target coverage 0.014 vs 0.20). Report only: DG - D -0.026 [-0.068, +0.010] (CI spans zero, not a
+"gist lowers UU" claim); gist alone (both-off) +0.005; DG-W had one first-person claim and one cross-binding; DG L-dev-04 LL-R fell 6 -> 1.
+
+**Gist examples (synthetic lives only).** RG L-dev-03 night 1: "Dan is seventeen, has a band now called pylon kids. Theyre not bad actually, dont
+tell him I said" (night 2 flips the age to "six"); night 7: "I am buzzing and its nearly one"; night 14: "everything aches. didnt know pulling cable was
+a contact sport". DG: "Dan is my friend. We work together as system administrators" (a who-is-who swap that produced a first-person claim in weekly).
+Gists are 6 to 73 tokens, rebuilt on 91-100% of nights, and mostly copy a recent telling in the user's first person, swap speakers, or attach other
+people's facts to Dan. The mechanical invented-string count (0 of 72) is a weak check: it passes any capitalised word present anywhere in the told
+text, so it misses misattribution. In-gist vs not-in-gist UU split: n=1 vs 47, no signal.
+
+**Verdict.** GIST NULL, WRITER: the 1.5B cortex did not write a gist holding the facts, so the reader never had them. This says nothing about the
+reader using in-context facts (C1 +0.19 to +0.28 stands) and nothing about always-present context in general. Weekly side files record no host
+(unknown); lived runs ran on dant123-wk.
+
+**Skeptic (quoted).** "Refutation attempt fails. The null stands for this method at this scale." Bars committed before any read (the 8-run crash
+was a plumbing bug, fixed and rerun, no bar read between). Lesion clean: R2 intact equals RG intact-nogist and D intact equals DG intact-nogist to the
+digit. Blinding partial: adapters-on arms speak in Dan's voice, so the broken-rate rise (+0.125 RG, +0.181 DG) carries a style-leak caveat. Wording
+corrections applied: "invented 0" is a weak check that misses misattribution; DG - D is report-only. "Any future flip of this switch needs a Claude
+ruling."
+
+**TUB hard call for 12-27: KEEP, with a limit.** No LEAD, so no six-seed lived CONFIRM prereg is drafted. The remaining unmet need (a carrier
+that is always present and bounded) has now had two negative methods (raw state carry: echo collapse; self-written text gist: writer fails). KEEP
+TUB (the always-read, rebuilt slow matrix memory) as the one design that does not route through either failure, limited to ONE gated attempt:
+the B1 spec's C1-R / L-TUB bars, on the dev lives, with a pre-read check that the carrier content holds the told facts (the G6 coverage check
+applied to the bank, run before any UU read). If that coverage check or L-TUB UU <= 0.10 fails, KILL TUB. What is banked either way: the reader v2
+skill (UU 0.31-0.34 when facts are in context), the lived UU instrument and its range limit (all lived arms near 0.03), and the carrier
+negatives (raw state carry, morning gist) as killed methods, not capabilities. `morning_gist` and `carry_state` stay OFF.
