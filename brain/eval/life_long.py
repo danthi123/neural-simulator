@@ -61,6 +61,9 @@ ARM_LIST = ("intact", "hippocampus-off", "consolidated-off", "both-off")
 CARRY_ARMS = ("intact-birth",)
 # --morning-gist only (_scratch_mg/BARS.md): the intact trunk probed with morning_gist False (birth state: the reply-level gist lesion)
 GIST_ARMS = ("intact-nogist",)
+# --remind-every-turn only (_scratch_rm/BARS.md): the intact trunk probed with remind_every_turn None (the reply-level reminding lesion)
+REMIND_ARMS = ("intact-noremind",)
+REMIND_MODES = ("natural", "oracle")
 GAP_BUCKETS = (("1-3", 1, 3), ("4-6", 4, 6), ("7-20", 7, 20), ("21+", 21, 10 ** 6))
 SHA_FILE = os.path.join(os.path.dirname(__file__), "life_written.sha256")
 NIGHT_WARN_S = LW.NIGHT_WARN_S
@@ -478,7 +481,7 @@ def uu_rows(L: dict, rows: list, qs: list, day: int) -> list:
         m = q["meta"]
         own = {k for f in m["facts"] + m["stale_facts"] + m["lure_facts"] if f in facts for k in facts[f]["keys"]}
         tgt = [k for f in m["facts"] if f in facts for k in facts[f]["keys"]]
-        nr = {k: r[k] for k in ("qid", "you", "brain", "recalled", "pos", "fetch", "carry_state", "morning_gist") if k in r}
+        nr = {k: r[k] for k in ("qid", "you", "brain", "recalled", "pos", "fetch", "carry_state", "morning_gist", "remind") if k in r}
         nr.update({"kind": m["ptype"], "report_only": m["report_only"], "meta": m,
                    "key_intrusion": life._has(r["brain"], [k for k in LW._not_in(q["text"], keys) if k not in own]),
                    "target_hit": life._has(r["brain"], tgt) if tgt else None,
@@ -511,7 +514,25 @@ def _probe_target(arm: str, brain_kw: dict) -> tuple:
         return "intact", {**brain_kw, "carry_state": False}
     if arm == "intact-nogist":
         return "intact", {**brain_kw, "morning_gist": False}
+    if arm == "intact-noremind":
+        return "intact", {k: v for k, v in brain_kw.items() if k != "remind_every_turn"}
     return ARM_ALIAS.get(arm, arm), brain_kw
+
+
+def remind_gold(L: dict, qs: list, cp: int) -> dict:
+    """--remind-every-turn: the UU pass's gold per cue = every telling (turn text) on or before day cp of the probe's relevant facts
+    (uu / uu-cued: the target facts; control: the lure facts; a plain control has none), in life order, de-duplicated by turn: the
+    UC C2 gold (_scratch_uc/run_arms.py Tellings.of_facts + relevant_facts). {cue text: [telling texts]}; cues without one are absent."""
+    tix, facts = _turn_index(L), _facts(L)
+    out = {}
+    for q in qs:
+        m = q["meta"]
+        fs = list(m.get("facts") or []) if m.get("ptype") in ("uu", "uu-cued") else \
+            list(m.get("lure_facts") or []) if m.get("ptype") == "control" else []
+        tids = {t["turn"] for f in fs if f in facts for t in facts[f]["told"] if t["turn"] in tix and tix[t["turn"]][0] <= cp}
+        if tids:
+            out[q["text"].strip()] = [tix[t][2].strip() for t in sorted(tids, key=lambda t: tix[t][:2])]
+    return out
 
 
 def _atomic_write(res: dict, out: str):
@@ -522,14 +543,17 @@ def _atomic_write(res: dict, out: str):
 
 def run(cortex, L: dict, seed: int, homes: str, out: str, arms=ARM_LIST, brain_kw: dict | None = None,
         device: str = "cpu", max_day: int | None = None, fill: int = 0, model_load_s: float | None = None, log=print,
-        night_log: bool = False, uu: dict | None = None, carry: bool = False, gist: bool = False) -> dict:
+        night_log: bool = False, uu: dict | None = None, carry: bool = False, gist: bool = False, remind: str | None = None) -> dict:
     t_all = time.time()
     if carry and gist:
         raise ValueError("--morning-gist excludes --carry-state")
+    if remind is not None and remind not in REMIND_MODES:
+        raise ValueError(f"--remind-every-turn must be one of {REMIND_MODES}, not {remind!r}")
     for a in arms:
-        if a not in ARM_LIST and not (carry and a in CARRY_ARMS) and not (gist and a in GIST_ARMS):
+        if a not in ARM_LIST and not (carry and a in CARRY_ARMS) and not (gist and a in GIST_ARMS) \
+                and not (remind and a in REMIND_ARMS):
             raise ValueError(f"unknown arm {a!r} (arms: {', '.join(ARM_LIST)}; with --carry-state also {', '.join(CARRY_ARMS)}; "
-                             f"with --morning-gist also {', '.join(GIST_ARMS)})")
+                             f"with --morning-gist also {', '.join(GIST_ARMS)}; with --remind-every-turn also {', '.join(REMIND_ARMS)})")
     sched = schedule(L, max_day)
     ledger = ledger_for_sleep(L)
     cps, cp_notes = checkpoints(L, max_day)
@@ -543,6 +567,8 @@ def run(cortex, L: dict, seed: int, homes: str, out: str, arms=ARM_LIST, brain_k
         brain_kw["carry_state"] = True
     if gist:    # --morning-gist (default OFF = brain_kw and the JSON unchanged): the trunk and its probe copies read the night's gist
         brain_kw["morning_gist"] = True
+    if remind:  # --remind-every-turn (default OFF = brain_kw and the JSON unchanged): trunk and probe copies remind on every turn
+        brain_kw["remind_every_turn"] = remind
     homes, out = os.path.expanduser(homes), os.path.expanduser(out)
     shutil.rmtree(homes, ignore_errors=True)
     os.makedirs(homes, exist_ok=True)
@@ -557,6 +583,8 @@ def run(cortex, L: dict, seed: int, homes: str, out: str, arms=ARM_LIST, brain_k
         res["carry_state"] = {"on": True, "birth_arms": [a for a in arms if a in CARRY_ARMS]}
     if gist:
         res["morning_gist"] = {"on": True, "nogist_arms": [a for a in arms if a in GIST_ARMS]}
+    if remind:
+        res["remind_every_turn"] = {"on": True, "mode": remind, "noremind_arms": [a for a in arms if a in REMIND_ARMS]}
     if uu is not None:  # --uu (default OFF = the run and its JSON unchanged): UU / control / twin turns after each standard pass
         res["uu_file"] = {"life_id": uu["life_id"], "version": uu.get("version"), "sha256": uu["_sha256"],
                           "n_probes": len(uu["probes"])}
@@ -625,8 +653,11 @@ def run(cortex, L: dict, seed: int, homes: str, out: str, arms=ARM_LIST, brain_k
                         uqs = uu_questions(L, uu, d, seed, smoke_cp)
                         if uqs:
                             log(f"[ll s{seed}] checkpoint {d}: UU pass {arm} ({len(uqs)} turns)")
+                            ukw = pkw
+                            if pkw.get("remind_every_turn"):   # RM: the gold tellings per cue (oracle forces them; natural records)
+                                ukw = {**pkw, "remind_gold": remind_gold(L, uqs, d)}
                             uv = LW.probe_arm(trunk, cortex, parm, uqs, probe_ctx(L, [], d), _CpSim(sim, d),
-                                              seed, pkw, work)
+                                              seed, ukw, work)
                             uv["rows"] = uu_rows(L, uv["rows"], uqs, d)
                             uv.pop("summary", None)
                             uv["arm"] = arm
@@ -774,6 +805,12 @@ def build_parser() -> argparse.ArgumentParser:
                          "(<= 120 tokens) from its stored episodes; every session and probe question starts from the birth state with it "
                          f"read in; the night record keeps the gist; also allows the arm {GIST_ARMS[0]} (the intact trunk with "
                          "morning_gist False). _scratch_mg/BARS.md; default off = run and JSON unchanged")
+    ap.add_argument("--remind-every-turn", default=None, choices=REMIND_MODES,
+                    help="Brain(remind_every_turn=MODE) on the trunk and its probe copies: natural = on every user turn the "
+                         "hippocampus's own HWQ pick (cue = the heard turn) is reinstated as state when the turn's own path "
+                         "reinstated nothing; oracle (eval-only) = on the UU pass the gold tellings' episodes are reinstated "
+                         f"instead (inert elsewhere); also allows the arm {REMIND_ARMS[0]} (the intact trunk with the switch "
+                         "off). _scratch_rm/BARS.md; default off = run and JSON unchanged")
     ap.add_argument("--uu", default=None, metavar="PATH|DIR|auto",
                     help="UU probes (uncued use / intrusion / invention; _scratch_uu/SPEC.md): after each arm's standard pass ask that "
                          "checkpoint's UU + control + cued-twin turns the same way, replies under cp[<cp>]['uu'][<arm>] "
@@ -784,7 +821,8 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv=None, cortex=None):
     a = build_parser().parse_args(argv)
     arms = [x.strip() for x in a.arms.split(",") if x.strip()]
-    bad = [x for x in arms if x not in ARM_LIST and not (a.carry_state and x in CARRY_ARMS) and not (a.morning_gist and x in GIST_ARMS)]
+    bad = [x for x in arms if x not in ARM_LIST and not (a.carry_state and x in CARRY_ARMS) and not (a.morning_gist and x in GIST_ARMS)
+           and not (a.remind_every_turn and x in REMIND_ARMS)]
     if bad:
         raise SystemExit(f"unknown arm(s) {bad}; arms: {', '.join(ARM_LIST)}")
     kw = json.loads(a.brain_kw) if a.brain_kw else {}
@@ -799,7 +837,7 @@ def main(argv=None, cortex=None):
         cortex = Cortex(model_path=resolve_model(a.model), device=a.device, cuda_precision=a.cuda_precision)
     load_s = round(time.time() - t0, 1)
     res = run(cortex, L, a.seed, homes, a.out, tuple(arms), kw, a.device, a.max_days, a.smoke_fill, load_s, night_log=a.night_log, uu=U, carry=a.carry_state,
-              **({"gist": True} if a.morning_gist else {}))
+              **({"gist": True} if a.morning_gist else {}), **({"remind": a.remind_every_turn} if a.remind_every_turn else {}))
     h = res["headline"]
     t = res["timing"]
     print(f"wrote {a.out}.json and {a.out}.md; LL-R {h['LL_R']} LL-E {h['LL_E']} gate {h['gate']}; "

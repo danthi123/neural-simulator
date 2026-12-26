@@ -669,6 +669,8 @@ def probe_arm(trunk: str, cortex, arm: str, qs: list, ctx: dict, sim, seed: int,
                 row["carry_state"] = info["carry_state"]
             if "morning_gist" in info:   # only with Brain(morning_gist=...): gist source, night, tokens, sha
                 row["morning_gist"] = info["morning_gist"]
+            if "remind" in info:   # only with Brain(remind_every_turn=...): fired, source, episode, z, score, gold
+                row["remind"] = info["remind"]
             rows.append(row)
         out = {"arm": arm, "lesions": {"hippocampus_off": h_off, "adapters_off": c_off}, "freeze_use": True,
                "rows": rows, "summary": summarize(rows), "seconds": round(time.time() - t0, 1), "store": n0,

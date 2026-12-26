@@ -610,7 +610,8 @@ class Brain:
                  reply_mismatch=None, habit_mismatch=None, comparator_write: bool = False, recall_seq_k: int | None = None,
                  sleep_dream_renorm: float | None = None, sleep_habit_contract: bool | None = None,
                  act_read: str | None = None, self_homeostat=None, reader_path: str | None = None,
-                 carry_state: bool = False, morning_gist: bool | dict = False):
+                 carry_state: bool = False, morning_gist: bool | dict = False, remind_every_turn=None,
+                 remind_gold: dict | None = None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -942,6 +943,17 @@ class Brain:
         text in context (declared scaffold), a test of an always-present self-written context, not a brain-native carrier.
         Episodes stay deltas from the birth base. Excludes carry_state. Engagement: info["morning_gist"] = {source: gist | birth,
         night, tokens, sha}. Runtime only (meta.json unchanged); pass it each time.
+        remind_every_turn: (switch, default OFF = None: nothing here runs, no info key; _scratch_rm/BARS.md) "natural", "oracle"
+        or {"mode": "natural", "z": float}. In _speak_turn, after the turn's own recall and reinstatement (unchanged): natural =
+        if the turn's own path reinstated nothing, the hippocampus's own HWQ choice (rule D, z0 = "z" or the chooser's Z0; without
+        a chooser the shipped competition at the question bars) runs on the heard turn as cue over the non-permanent episodes and
+        a pick is reinstated into the speaking state at the default gain (no use update, no RNG, the adapter setting the turn's
+        own); on every user turn, '?' or not, lived or probed. oracle (eval-only) = when remind_gold holds this cue, the gold
+        episodes (stored texts containing a gold telling; the C2 patch's set) are reinstated into the pre-recall state instead of
+        the turn's own pick; any cue without gold = the switch-off turn. Not a query and not text: the brain's own episodic state,
+        but still a per-turn similarity selection (the RAG boundary in the bars). remind_gold: (eval-only, default None) {cue
+        text: [telling texts]}, the harness's gold for the UU probe pass; natural mode only records whether its pick is gold.
+        Engagement: info["remind"] = {mode, fired, source, idx, z, score, n_cand, natural_idx, text, gold, gold_idx}. Runtime only.
         self_homeostat: (switch, default OFF = None: hear() is byte-identical to before; the identity homeostat, round 3 B1-IDH,
         _scratch_rp/DESIGN.md) None / False = off; True or {"tau": ln 2, "ladder": [0.25, 0.5, 1.0], "commit_gate": True} = on.
         The self read s(S) is the mean per-token NLL of each permanent self episode's stored answer given its stored
@@ -1549,6 +1561,14 @@ class Brain:
             self.morning_gist = self._gist_cfg(morning_gist)   # MG (default OFF = None: no file, no info key)
             if self.morning_gist is not None and self.carry_state:
                 raise ValueError("morning_gist excludes carry_state")
+            self.remind_every_turn = self._remind_cfg(remind_every_turn)   # RM (default OFF = None: no info key)
+            if remind_gold is not None and not (isinstance(remind_gold, dict) and all(
+                    isinstance(k, str) and isinstance(v, (list, tuple)) for k, v in remind_gold.items())):
+                raise ValueError("remind_gold must be None or a dict {cue text: [telling texts]}")
+            if remind_gold is not None and self.remind_every_turn is None:
+                raise ValueError("remind_gold needs remind_every_turn")
+            self.remind_gold = None if remind_gold is None else {k.strip(): [str(t).strip() for t in v]
+                                                                 for k, v in remind_gold.items()}
             if reader_path is not None or vars(self.raw_cortex).get("reader_merge") is not None \
                     or os.path.exists(os.path.join(home, "meta.json")):
                 self._merge_reader(reader_path)   # TU D3-B (default OFF: reader_path None, no merge, no record, no home key)
@@ -1920,6 +1940,8 @@ class Brain:
             belief = self.self_belief()
             active = self.hippocampus.reinstate(self.cortex, self.state, belief)
             info["recalled"], info["self_belief"] = belief.text, True
+        if self.remind_every_turn is not None:   # RM (default OFF: not run): every-turn reminding / the oracle (_remind)
+            active = self._remind(text, info, ep, active)
         # Below the bar no retrieval is attempted: no reinstatement, and this reply is spoken without the synapses sleep
         # consolidated (they hold what was lived). What it then says is the cortex's own continuation; no reply text
         # exists in the host (a fixed "not known" line read before answering was tried on the fitting set and dropped).
@@ -4006,6 +4028,114 @@ class Brain:
     morning_gist = None   # class default (MG): OFF
     _gist = None          # MG: set by _gist_load(); None until then (the birth inquiry lesson can hear() before it)
     _gist_state = None
+    remind_every_turn = None   # class default (RM): OFF
+    remind_gold = None
+
+    # ---- every-turn reminding (Brain(remind_every_turn=...); _scratch_rm/BARS.md) ----
+    @staticmethod
+    def _remind_cfg(v):
+        if v is None or v is False:
+            return None
+        if isinstance(v, str):
+            v = {"mode": v}
+        if isinstance(v, dict):
+            bad = set(v) - {"mode", "z"}
+            if bad:
+                raise ValueError(f"remind_every_turn: unknown keys {sorted(bad)} (keys: mode, z)")
+            cfg = {"mode": v.get("mode"), "z": v.get("z")}
+            if cfg["mode"] not in ("natural", "oracle"):
+                raise ValueError(f"remind_every_turn mode must be 'natural' or 'oracle', not {cfg['mode']!r}")
+            if cfg["z"] is not None and (isinstance(cfg["z"], bool) or not isinstance(cfg["z"], (int, float))):
+                raise ValueError(f"remind_every_turn z must be a number or None, not {cfg['z']!r}")
+            if cfg["z"] is not None and cfg["mode"] != "natural":
+                raise ValueError("remind_every_turn z is a natural-mode bar")
+            return cfg
+        raise ValueError(f"remind_every_turn must be None, 'natural', 'oracle' or a dict, not {v!r}")
+
+    def _remind_gold_idx(self, texts: list) -> dict:
+        """The C2 gold of a cue (_scratch_uc/run_arms.py Oracle): the non-permanent stored episodes whose text contains a gold
+        telling, ordered by telling (oldest first); primary = the newest episode of the last telling found (else of any)."""
+        eps = self.hippocampus.episodes
+        found, missing = {}, []
+        for t in texts:
+            hit = [i for i, e in enumerate(eps) if not e.permanent and t in e.text]
+            if hit:
+                found[t] = hit
+            else:
+                missing.append(t)
+        order = []
+        for t in texts:
+            for i in found.get(t, []):
+                if i not in order:
+                    order.append(i)
+        primary = (max(found[texts[-1]]) if texts and texts[-1] in found else max(order)) if order else None
+        return {"idx": order, "primary": primary, "missing": len(missing), "n_texts": len(texts)}
+
+    def _remind_pick(self, text: str) -> tuple:
+        """The hippocampus's own choice on the heard turn as cue, over the non-permanent episodes, with no side effect on
+        any episode (no use update) and no RNG: HWQ + rule D (z0 = cfg z or the chooser's) when the brain has a recall
+        chooser, else the shipped strength-weighted competition at the question bars. -> (index or None, z, score, n_cand)."""
+        h = self.hippocampus
+        perm = tuple(i for i, e in enumerate(h.episodes) if e.permanent)
+        n = len(h.episodes) - len(perm)
+        if n <= 0:
+            return None, None, None, 0
+        z0 = self.remind_every_turn.get("z")
+        if self._rc is not None:
+            rc = self._rc
+            saved = rc.z0
+            if z0 is not None:
+                rc.z0 = float(z0)
+            try:
+                j, inf = rc.choose(h, self.base, text, "User", perm)
+            finally:
+                rc.z0 = saved
+            z, sc = inf.get("z"), inf.get("score")
+            return j, (None if z is None else round(float(z), 4)), (None if sc is None else round(float(sc), 4)), n
+        score = h.scores(self.cortex, self.base, text).clone()
+        for i in perm:
+            score[i] = -1e9
+        order = torch.argsort(score, descending=True)
+        best = int(order[0])
+        runner = float(score[order[1]]) if n > 1 else -1.0
+        fire = float(score[best]) >= h.FAMILIARITY and float(score[best]) - runner >= h.MARGIN
+        return (best if fire else None), None, round(float(score[best]), 4), n
+
+    def _remind(self, text: str, info: dict, ep, active):
+        """RM on one speaking turn (see __init__): -> the speaking state; info["remind"] = the record."""
+        cfg, h = self.remind_every_turn, self.hippocampus
+        eps = h.episodes
+        own = None if ep is None else next((i for i, e in enumerate(eps) if e is ep), None)
+        rec = {"mode": cfg["mode"], "fired": False, "source": "none", "idx": own, "z": None, "score": None, "n_cand": 0,
+               "natural_idx": own, "text": None if ep is None else ep.text[:80]}
+        if ep is not None:
+            rec["source"] = "recall"
+        elif info.get("inquiry"):
+            rec["source"] = "inquiry"
+        elif info.get("self_belief"):
+            rec["source"] = "self_belief"
+        texts = None if self.remind_gold is None else self.remind_gold.get(text.strip())
+        gold = self._remind_gold_idx(texts) if texts is not None and h.enabled else None
+        if cfg["mode"] == "oracle":
+            if gold is not None and gold["idx"]:
+                p = gold["primary"]
+                st = h.reinstate(self.cortex, self.state, eps[p])
+                for i in gold["idx"]:
+                    if i != p:
+                        st = self.cortex.add_delta(st, eps[i].delta, h.GAIN)
+                active = st
+                rec.update(fired=True, source="oracle", idx=p, text=eps[p].text[:80], n_gold=len(gold["idx"]))
+        elif rec["source"] == "none" and h.enabled and eps:
+            j, z, sc, n = self._remind_pick(text)
+            rec.update(z=z, score=sc, n_cand=n)
+            if j is not None:
+                active = h.reinstate(self.cortex, self.state, eps[j])
+                rec.update(fired=True, source="remind", idx=j, text=eps[j].text[:80])
+        if gold is not None:
+            rec.update(gold_idx=gold["idx"], gold_missing=gold["missing"], gold=rec["idx"] in gold["idx"],
+                       natural_is_gold=own in gold["idx"])
+        info["remind"] = rec
+        return active
 
     # ---- the morning gist (Brain(morning_gist=...); _scratch_mg/BARS.md) ----
     @staticmethod

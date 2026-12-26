@@ -247,6 +247,9 @@ def main(argv=None, cortex: Cortex | None = None):
     ap.add_argument("--morning-gist", action="store_true",
                     help="switch (default OFF): Brain(morning_gist=True) on every Brain of the run: the night writes a bounded gist, "
                          "session 2 starts from the birth state with it read in (_scratch_mg/BARS.md); the gist is printed in the transcript")
+    ap.add_argument("--remind-every-turn", default=None, choices=("natural",),
+                    help="switch (default OFF): Brain(remind_every_turn='natural') on every Brain of the run: on every user turn the "
+                         "hippocampus's own pick is reinstated as state when the turn's own recall brought nothing (_scratch_rm/BARS.md)")
     ap.add_argument("--cuda-precision", choices=("fp16", "fp32"), default="fp16",
                     help="Cortex precision on cuda (default fp16 = unchanged); fp32 makes a reader merge exact")
     ap.add_argument("--stack-off", action="store_true",
@@ -311,6 +314,8 @@ def main(argv=None, cortex: Cortex | None = None):
         SEED["carry_state"] = True
     if a.morning_gist:
         SEED["morning_gist"] = True
+    if a.remind_every_turn:
+        SEED["remind_every_turn"] = a.remind_every_turn
     key_note = f"; key {a.key} ({a.key_bar or 'default'} bar)" if a.key else ""
     if a.recall_assembly_tie:
         key_note += "; recall_assembly_tie on"
@@ -329,6 +334,8 @@ def main(argv=None, cortex: Cortex | None = None):
         ir_note += "; carried working state across sessions and the night (carry_state)"
     if a.morning_gist:   # noted only when on
         ir_note += "; morning gist: the night's self-written note read in before session 2 (morning_gist)"
+    if a.remind_every_turn:   # noted only when on
+        ir_note += f"; every-turn reminding ({a.remind_every_turn}): the hippocampus's own pick reinstated on every turn"
     lines = [f"# Weekly conversation test, {datetime.date.today()}"]
     if a.model or a.shared_sleep:
         name = getattr(cortex, "model_name", None)

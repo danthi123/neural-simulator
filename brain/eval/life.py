@@ -513,6 +513,8 @@ def live_day(home: str, cortex, day: dict, ledger: dict, sim: SimClock, seed: in
             row["carry_state"] = info["carry_state"]
         if "morning_gist" in info:     # only with Brain(morning_gist=...): gist source, night, tokens, sha (MG engagement)
             row["morning_gist"] = info["morning_gist"]
+        if "remind" in info:     # only with Brain(remind_every_turn=...): fired, source, episode, z, score (RM engagement)
+            row["remind"] = info["remind"]
         rows.append(row)
     b.save()
     live_s = round(time.time() - t0, 1)
