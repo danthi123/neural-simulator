@@ -238,3 +238,28 @@ brain: "UNDEFINED, which is a fail for this claim." Also: blinding partial (styl
   write `brain/research/2026-12-27-reader-confirm-prereg.md`: seeds 42/43/44/100/101/102, dev plus frozen TEST lives, weekly, reply-level lesion (reader off), answer-rate
   check. If lived is flat or worse than default, KILL the reader as an in-brain method and return to design (PDN dream nights).
 - No brain default changed; the reader is default OFF.
+
+## Six-seed in-context confirm (12-25)
+
+C1 only (facts told as earlier user turns; no memory system, nothing looked up). g1l-1.5B, rank-8 reader, same recipe/data as local D3-A. Seeds 43/44/100/101 on AWS A10G (both arms per seed, same host); 42/102 from D3-A (local 3090). Bars `_scratch_tu/C6_BARS.md`, committed (90c59a12e) before any run. Results `_scratch_tu/C6_RESULTS.md`.
+
+**Bars.** Per seed: P1 gain UU(reader)-UU(base) >= 0.10 with wider-CI lower bound > 0; P2 control UU <= 0.05 and control intrusion <= base + 0.05; P3 broken <= base + 0.02; held-out spoken NLL delta <= +0.05 (Switchboard, BNC). CONFIRM = >= 5/6 P1 and all guards on every seed; NARROWED = 3-4 P1, or >= 5 P1 with a guard failing; REFUTED = <= 2 P1.
+
+| seed | UU base | UU reader | gain | wide CI | P1 | ctrl intrusion R/B | P2 | broken R/B | P3 | NLL |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 42 (local) | 0.068 | 0.255 | +0.188 | [+0.068, +0.312] | pass | 0.042/0.167 | pass | 0.028/0.097 | pass | pass |
+| 43 (AWS) | 0.085 | 0.261 | +0.176 | [+0.050, +0.328] | pass | 0.000/0.083 | pass | 0.042/0.239 | pass | pass |
+| 44 (AWS) | 0.090 | 0.170 | +0.080 | [+0.011, +0.149] | FAIL | 0.083/0.000 | FAIL | 0.113/0.155 | pass | pass |
+| 100 (AWS) | 0.101 | 0.309 | +0.207 | [+0.090, +0.319] | pass | 0.042/0.083 | pass | 0.099/0.197 | pass | pass |
+| 101 (AWS) | 0.069 | 0.319 | +0.250 | [+0.078, +0.367] | pass | 0.042/0.042 | pass | 0.127/0.197 | pass | pass |
+| 102 (local) | 0.125 | 0.406 | +0.281 | [+0.146, +0.411] | pass | 0.083/0.042 | pass | 0.139/0.153 | pass | pass |
+
+**Verdict: NARROWED** (5/6 P1; seed 44 misses P1 size 0.08 < 0.10 and control intrusion by 2 of 24 probes). Gain positive on all six seeds (+0.08 to +0.28), every CI lower bound > 0. uu kappa 0.858 (pass); invention kappa 0.392 (V4 fails, headline UNDEFINED, bar comparison only).
+
+**Cost.** About $4 of the $12 cap (g5.xlarge ~3.6 h at ~$1/h). Seed 43 first C1 attempt failed (PLAN.md not uploaded, ~35 min), resumed once as c6_s43b with the same trained reader. Pulled before terminate; instance terminated.
+
+**Skeptic (quoted).** "REFUTED as a confirm. NARROWED survives as the maximum claim." "'5 of 6 seeds' is replication over training noise on one tiny instrument, not over lives or probes"; same 449 training items, same 3 dev lives (3 clusters), same 48 probes. Seed 44's P2 miss is "within instrument noise" (base control intrusion swings 0.000 to 0.167 across seeds). Style leak and Claude-family judge bias unsettled; fact-dependence UNDEFINED (no facts-removed or lesion arm); 5 of 6 readers answer "I'm called ChatGPT" in the identity check (unguarded); torch 2.7.0 (AWS) vs 2.11.0 (local). "not a six-independent-seed generalization, not fact-dependence shown by lesion, not a human-verified effect beyond about 19 items from seeds 42 and 102, and not a lived-memory result."
+
+**Owner rating.** Sheet `_scratch_tu/OWNER_RATING_SHEET.md` (20 pairs, seeds 42/102 only; scorer `_scratch_tu/score_owner_rating.py`, key git-ignored). Rated result `_scratch_tu/OWNER_RATING_RESULT.md`: reader 10, base 3, tie 7; 11/12 agreement with the judges where both decided (one rater, p ~0.09, no AWS seed covered).
+
+**Lived prereg (draft, conditional on day-3 lived LEAD).** `brain/research/2026-12-27-reader-confirm-prereg.md`.
