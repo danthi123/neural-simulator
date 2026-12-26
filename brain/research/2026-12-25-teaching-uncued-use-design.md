@@ -305,3 +305,17 @@ Weekly, v2 s42 on weekly s42 and s102: identity 4, recall 8, swaps 0 (pass). v2 
 1. v3 test that is not partly trained on: weekly-style rows with fresh forms and fresh values excluded from the anchor, plus an unkeyed-row swap count (a regex-free blind judge read), and one "reader merged, no night" weekly control to isolate the cause.
 2. A lived instrument with range (uu probes tied to what the life actually told, D above 0.15) before any lived gain is read; without it a lived reader gain is unreadable in either direction.
 If neither moves by 12-27 EOD, the reader is killed as an in-brain method (not in context) and the work returns to design (PDN dream nights).
+
+## Carried state as the carrier (12-26)
+
+**Idea.** Owner 12-24: the ideal AGI does not recall facts on demand; that would be glorified RAG. In an RWKV cortex the working context is the recurrent state. Today every session and probe restarts from the birth state, so lived facts are never in context on an ordinary turn. Switch `Brain(carry_state=True)` (default OFF, byte-identical off, 5 tests): save the state at session end, load it at the next session, keep it through nights; probes start from a clone and commit nothing. No retrieval, no gate.
+
+**Bars.** C1-C5 in `_scratch_cs/BARS.md`, committed (3904c9c6d) before any read. C1 UU >= 0.15 and RC-R gain >= +0.10; C2 intrusion/broken <= +0.05 over reset; C3 lived recall not down; C4 weekly clean; C5 lesion (intact vs intact-birth) gain.
+
+**Results** (seed 42, 1.5B, 3 dev lives, 48 uu probes per arm; `_scratch_cs/RESULTS.md`, c774c456d). Verdict CARRIER NULL, C1-C5 all fail. RC intact UU 0.036 vs reset R2 0.026 (gain +0.010 [-0.036, +0.052]); control intrusion 0.375 vs 0.083; broken 0.792 vs 0.458. Default brain + carry: UU 0.016 vs 0.042. LL-R: RC 10, R2 9, D 11, DC 1. Weekly RC: identity 4/4, recall 8/8, 2 first-person claims (fox named "Pixel"), so C4 fails.
+
+**Retention curve** (hits/probes): 0-1 nights 0/21, 2-6 nights 2/25, 7+ nights 0/2, for RC and DC. No gain in any bin, so simple decay is not the explanation.
+
+**Skeptic (quoted).** "CARRIER NULL STANDS on the bars (C1 to C5). The write-up's explanation of why is partly refuted." The carried arms collapse to a near-constant echo of the last conversation (DC L-dev-04: 28 of 29 intact prompts get the same reply), not diffuse noise; "the NULL is a defect of this raw-state implementation, not evidence about persistent working context." Retention bins cannot test recency because replies ignore the question. Weekly host unrecorded. Damage is arm-dependent (in RC the intrusion needs the adapters). Blinding adequate, UU near floor so C1 does not depend on it.
+
+**Call for 12-27.** No CARRIER LEAD, so the six-seed lived CONFIRM of reader v2 + carried state is NOT armed and no prereg is drafted. Banked: raw-state carry is killed as a method (not the capability); `carry_state` stays OFF, no default flips; the instrument shows lived UU still has no range (all arms near 0.03). Next method, inside the hard deadline: a bounded state rebuilt each morning from the day's consolidated gist (not raw tokens), or write state only on told facts; both need a lived instrument with range (the v3 test above) before any read.
