@@ -94,3 +94,6 @@ recomputing norms from them was not done.
 - Lived judged data: eval seeds 42 and 102 only (c6, probe-only, has 43/44/100/101). Not a six-seed lived result. Dev lives 03/04/05 only.
 - pilot (rubric v1) is ordered after pilot-a2, so it has no primary rows. Judge files parse as concatenated JSON.
 - owner_rating key excluded. `ref:*` calibration rows excluded. pytest/smoke/killed files and re-labelled arm copies excluded.
+
+## Rebuild 12-29 (ANALYSIS)
+`build.py` gained an opt-in `BR_SIDE=<path>` side file (reply text + judge notes, row-aligned, not committed). The rebuild added 9 unjudged rows from the in-progress d1s `L-dev-04_on_s101` life (30243 rows); judged rows unchanged. Counts above are from the first build.

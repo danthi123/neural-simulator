@@ -80,6 +80,7 @@ for f, d in res.items():
         r = base(f, d, source="unjudged", bundle=None, broken=None, state=None, turn_kind=kind, arm=arm, cp=cp, qid=qid,
                  run=os.path.basename(f)[:-5], text_match=None, _n=n, **ft, **nights_at(d, cp))
         r["reply_uid"] = f"{f}|{pk[0]}|{cp}|{arm}|{qid}"
+        r["_side"] = dict(text=strip_think(text or "")[0])
         passes[pk].append(r)
     for cp, rec in d["cp"].items():
         for arm, v in (rec.get("arms") or {}).items():
@@ -175,13 +176,16 @@ for name, r, pre, arm, f, text, tm, jt, iid in judged:
     row = base(f, d, source="judged", bundle=name, broken=brk, state=r["state"], turn_kind=kind, arm=r["arm"], cp=r["cp"], qid=r["qid"],
                run=(os.path.basename(f)[:-5] if f else None), text_match=tm, _n=nn, **ft, **nights_at(d, r["cp"]))
     row["reply_uid"] = f"{f}|uu|{r['cp']}|{arm}|{r['qid']}" if f else f"{name}|{iid}|{r['arm']}"
+    row["_side"] = dict(text=strip_think(text or "")[0],
+                        notes=[(j, (r[j] or {}).get("broken"), (r[j] or {}).get("note") or (r[j] or {}).get("why")) for j in ("j1", "j2")])
     row["judge_item_sha"] = hashlib.sha256(f"{r['life']}|{r['cp']}|{r['qid']}|{_norm(jt or '')}".encode()).hexdigest()[:16]
     passes[(name, f, r["seed"], r["life"], r["cp"], r["arm"])].append(row)
 for rows in passes.values():
     add_pass(rows); table += rows
 
-first = set()
+first, side = set(), []
 for r in table:
+    side.append(r.pop("_side", None))
     r["primary"] = r["reply_uid"] not in first
     first.add(r["reply_uid"]); r.pop("_n")
 import pyarrow as pa, pyarrow.parquet as pq
@@ -191,6 +195,8 @@ for k in ("arm", "file", "qid", "run", "life", "turn_kind"):
     cols[k] = [None if v is None else str(v) for v in cols[k]]
 cols["broken"] = [None if v is None else float(v) for v in cols["broken"]]
 pq.write_table(pa.table(cols), OUT + "/table.parquet", compression="zstd")
+if os.environ.get("BR_SIDE"):   # reply text + judge notes, row-aligned with table.parquet; kept OUT of the repo
+    json.dump(side, open(os.environ["BR_SIDE"], "w"))
 
 # ---- per run
 with open(OUT + "/runs.jsonl", "w") as fh:

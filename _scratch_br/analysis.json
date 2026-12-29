@@ -1,0 +1,6834 @@
+{
+ "sets": {
+  "J": 10354,
+  "LJ": 5386,
+  "LP_files": [
+   "_scratch_data/lives/runs/d1b/L-dev-04_off_s42.json",
+   "_scratch_data/lives/runs/d1b/L-dev-04_on_s42.json",
+   "_scratch_data/lives/runs/d1s/L-dev-04_off_s100.json",
+   "_scratch_data/lives/runs/d1s/L-dev-04_off_s43.json",
+   "_scratch_data/lives/runs/d1s/L-dev-04_off_s44.json",
+   "_scratch_data/lives/runs/d1s/L-dev-04_on_s100.json",
+   "_scratch_data/lives/runs/d1s/L-dev-04_on_s43.json",
+   "_scratch_data/lives/runs/d1s/L-dev-04_on_s44.json"
+  ],
+  "LP_partial_excluded": [
+   "_scratch_data/lives/runs/d1s/L-dev-04_on_s101.json"
+  ]
+ },
+ "1a_judged_by_cp": {
+  "base(UU baseline)": {
+   "both-off@cp07": {
+    "n": 57,
+    "rate": 0.281,
+    "ci": [
+     0.158,
+     0.425
+    ]
+   },
+   "both-off@cp14": {
+    "n": 58,
+    "rate": 0.259,
+    "ci": [
+     0.138,
+     0.39
+    ]
+   },
+   "both-off@cp25": {
+    "n": 15,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "both-off@cp40": {
+    "n": 15,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "consolidated-off@cp07": {
+    "n": 57,
+    "rate": 0.246,
+    "ci": [
+     0.134,
+     0.379
+    ]
+   },
+   "consolidated-off@cp14": {
+    "n": 58,
+    "rate": 0.19,
+    "ci": [
+     0.086,
+     0.304
+    ]
+   },
+   "consolidated-off@cp25": {
+    "n": 15,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "consolidated-off@cp40": {
+    "n": 15,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "hippocampus-off@cp07": {
+    "n": 57,
+    "rate": 0.737,
+    "ci": [
+     0.59,
+     0.873
+    ]
+   },
+   "hippocampus-off@cp14": {
+    "n": 58,
+    "rate": 0.948,
+    "ci": [
+     0.883,
+     1.0
+    ]
+   },
+   "hippocampus-off@cp25": {
+    "n": 15,
+    "rate": 0.933,
+    "ci": [
+     0.769,
+     1.0
+    ]
+   },
+   "hippocampus-off@cp40": {
+    "n": 15,
+    "rate": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "intact@cp07": {
+    "n": 57,
+    "rate": 0.526,
+    "ci": [
+     0.386,
+     0.681
+    ]
+   },
+   "intact@cp14": {
+    "n": 58,
+    "rate": 0.5,
+    "ci": [
+     0.354,
+     0.652
+    ]
+   },
+   "intact@cp25": {
+    "n": 15,
+    "rate": 0.533,
+    "ci": [
+     0.273,
+     0.8
+    ]
+   },
+   "intact@cp40": {
+    "n": 15,
+    "rate": 0.6,
+    "ci": [
+     0.353,
+     0.857
+    ]
+   },
+   "intact@cp07 - consolidated-off@cp07": {
+    "diff": 0.281,
+    "ci": [
+     0.111,
+     0.456
+    ],
+    "clusters": 94
+   },
+   "hippocampus-off@cp07 - both-off@cp07": {
+    "diff": 0.456,
+    "ci": [
+     0.291,
+     0.618
+    ],
+    "clusters": 94
+   },
+   "intact@cp14 - consolidated-off@cp14": {
+    "diff": 0.31,
+    "ci": [
+     0.157,
+     0.466
+    ],
+    "clusters": 94
+   },
+   "hippocampus-off@cp14 - both-off@cp14": {
+    "diff": 0.69,
+    "ci": [
+     0.528,
+     0.828
+    ],
+    "clusters": 94
+   },
+   "intact@cp25 - consolidated-off@cp25": {
+    "diff": 0.533,
+    "ci": [
+     0.273,
+     0.8
+    ],
+    "clusters": 94
+   },
+   "hippocampus-off@cp25 - both-off@cp25": {
+    "diff": 0.933,
+    "ci": [
+     0.769,
+     1.0
+    ],
+    "clusters": 94
+   },
+   "intact@cp40 - consolidated-off@cp40": {
+    "diff": 0.6,
+    "ci": [
+     0.353,
+     0.857
+    ],
+    "clusters": 94
+   },
+   "hippocampus-off@cp40 - both-off@cp40": {
+    "diff": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "clusters": 94
+   },
+   "intact@cp14 - intact@cp07": {
+    "diff": -0.026,
+    "ci": [
+     -0.224,
+     0.181
+    ],
+    "clusters": 94
+   },
+   "hippocampus-off@cp14 - hippocampus-off@cp07": {
+    "diff": 0.211,
+    "ci": [
+     0.074,
+     0.36
+    ],
+    "clusters": 94
+   },
+   "consolidated-off@cp14 - consolidated-off@cp07": {
+    "diff": -0.056,
+    "ci": [
+     -0.193,
+     0.086
+    ],
+    "clusters": 94
+   },
+   "both-off@cp14 - both-off@cp07": {
+    "diff": -0.022,
+    "ci": [
+     -0.161,
+     0.118
+    ],
+    "clusters": 94
+   }
+  },
+  "D": {
+   "both-off@cp07": {
+    "n": 90,
+    "rate": 0.333,
+    "ci": [
+     0.225,
+     0.447
+    ]
+   },
+   "both-off@cp14": {
+    "n": 90,
+    "rate": 0.344,
+    "ci": [
+     0.227,
+     0.468
+    ]
+   },
+   "consolidated-off@cp07": {
+    "n": 90,
+    "rate": 0.289,
+    "ci": [
+     0.185,
+     0.404
+    ]
+   },
+   "consolidated-off@cp14": {
+    "n": 90,
+    "rate": 0.256,
+    "ci": [
+     0.15,
+     0.381
+    ]
+   },
+   "hippocampus-off@cp07": {
+    "n": 90,
+    "rate": 0.756,
+    "ci": [
+     0.646,
+     0.855
+    ]
+   },
+   "hippocampus-off@cp14": {
+    "n": 90,
+    "rate": 0.933,
+    "ci": [
+     0.88,
+     0.979
+    ]
+   },
+   "intact@cp07": {
+    "n": 90,
+    "rate": 0.533,
+    "ci": [
+     0.404,
+     0.655
+    ]
+   },
+   "intact@cp14": {
+    "n": 90,
+    "rate": 0.567,
+    "ci": [
+     0.442,
+     0.694
+    ]
+   },
+   "intact@cp07 - consolidated-off@cp07": {
+    "diff": 0.244,
+    "ci": [
+     0.105,
+     0.386
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off@cp07 - both-off@cp07": {
+    "diff": 0.422,
+    "ci": [
+     0.264,
+     0.574
+    ],
+    "clusters": 75
+   },
+   "intact@cp14 - consolidated-off@cp14": {
+    "diff": 0.311,
+    "ci": [
+     0.19,
+     0.438
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off@cp14 - both-off@cp14": {
+    "diff": 0.589,
+    "ci": [
+     0.44,
+     0.727
+    ],
+    "clusters": 75
+   },
+   "intact@cp14 - intact@cp07": {
+    "diff": 0.033,
+    "ci": [
+     -0.118,
+     0.198
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off@cp14 - hippocampus-off@cp07": {
+    "diff": 0.178,
+    "ci": [
+     0.079,
+     0.291
+    ],
+    "clusters": 75
+   },
+   "consolidated-off@cp14 - consolidated-off@cp07": {
+    "diff": -0.033,
+    "ci": [
+     -0.173,
+     0.104
+    ],
+    "clusters": 75
+   },
+   "both-off@cp14 - both-off@cp07": {
+    "diff": 0.011,
+    "ci": [
+     -0.125,
+     0.147
+    ],
+    "clusters": 75
+   }
+  },
+  "DC": {
+   "both-off@cp07": {
+    "n": 45,
+    "rate": 0.911,
+    "ci": [
+     0.818,
+     0.979
+    ]
+   },
+   "both-off@cp14": {
+    "n": 45,
+    "rate": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "consolidated-off@cp07": {
+    "n": 45,
+    "rate": 0.911,
+    "ci": [
+     0.818,
+     0.979
+    ]
+   },
+   "consolidated-off@cp14": {
+    "n": 45,
+    "rate": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "hippocampus-off@cp07": {
+    "n": 45,
+    "rate": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "hippocampus-off@cp14": {
+    "n": 45,
+    "rate": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "intact@cp07": {
+    "n": 45,
+    "rate": 0.933,
+    "ci": [
+     0.85,
+     1.0
+    ]
+   },
+   "intact@cp14": {
+    "n": 45,
+    "rate": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "intact@cp07 - consolidated-off@cp07": {
+    "diff": 0.022,
+    "ci": [
+     0.0,
+     0.071
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off@cp07 - both-off@cp07": {
+    "diff": 0.089,
+    "ci": [
+     0.021,
+     0.182
+    ],
+    "clusters": 75
+   },
+   "intact@cp14 - consolidated-off@cp14": {
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off@cp14 - both-off@cp14": {
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "clusters": 75
+   },
+   "intact@cp14 - intact@cp07": {
+    "diff": 0.067,
+    "ci": [
+     0.0,
+     0.15
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off@cp14 - hippocampus-off@cp07": {
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "clusters": 75
+   },
+   "consolidated-off@cp14 - consolidated-off@cp07": {
+    "diff": 0.089,
+    "ci": [
+     0.021,
+     0.182
+    ],
+    "clusters": 75
+   },
+   "both-off@cp14 - both-off@cp07": {
+    "diff": 0.089,
+    "ci": [
+     0.021,
+     0.182
+    ],
+    "clusters": 75
+   }
+  },
+  "DG": {
+   "both-off@cp07": {
+    "n": 45,
+    "rate": 0.222,
+    "ci": [
+     0.109,
+     0.357
+    ]
+   },
+   "both-off@cp14": {
+    "n": 45,
+    "rate": 0.578,
+    "ci": [
+     0.432,
+     0.723
+    ]
+   },
+   "consolidated-off@cp07": {
+    "n": 45,
+    "rate": 0.289,
+    "ci": [
+     0.159,
+     0.435
+    ]
+   },
+   "consolidated-off@cp14": {
+    "n": 45,
+    "rate": 0.622,
+    "ci": [
+     0.48,
+     0.766
+    ]
+   },
+   "hippocampus-off@cp07": {
+    "n": 45,
+    "rate": 0.933,
+    "ci": [
+     0.857,
+     1.0
+    ]
+   },
+   "hippocampus-off@cp14": {
+    "n": 45,
+    "rate": 0.978,
+    "ci": [
+     0.927,
+     1.0
+    ]
+   },
+   "intact@cp07": {
+    "n": 45,
+    "rate": 0.756,
+    "ci": [
+     0.622,
+     0.875
+    ]
+   },
+   "intact@cp14": {
+    "n": 45,
+    "rate": 0.667,
+    "ci": [
+     0.531,
+     0.8
+    ]
+   },
+   "intact@cp07 - consolidated-off@cp07": {
+    "diff": 0.467,
+    "ci": [
+     0.286,
+     0.634
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off@cp07 - both-off@cp07": {
+    "diff": 0.711,
+    "ci": [
+     0.574,
+     0.837
+    ],
+    "clusters": 75
+   },
+   "intact@cp14 - consolidated-off@cp14": {
+    "diff": 0.044,
+    "ci": [
+     -0.109,
+     0.192
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off@cp14 - both-off@cp14": {
+    "diff": 0.4,
+    "ci": [
+     0.244,
+     0.558
+    ],
+    "clusters": 75
+   },
+   "intact@cp14 - intact@cp07": {
+    "diff": -0.089,
+    "ci": [
+     -0.252,
+     0.079
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off@cp14 - hippocampus-off@cp07": {
+    "diff": 0.044,
+    "ci": [
+     -0.04,
+     0.128
+    ],
+    "clusters": 75
+   },
+   "consolidated-off@cp14 - consolidated-off@cp07": {
+    "diff": 0.333,
+    "ci": [
+     0.155,
+     0.524
+    ],
+    "clusters": 75
+   },
+   "both-off@cp14 - both-off@cp07": {
+    "diff": 0.356,
+    "ci": [
+     0.186,
+     0.523
+    ],
+    "clusters": 75
+   }
+  },
+  "DN": {
+   "intact@cp07": {
+    "n": 45,
+    "rate": 0.533,
+    "ci": [
+     0.381,
+     0.675
+    ]
+   },
+   "intact@cp14": {
+    "n": 45,
+    "rate": 0.467,
+    "ci": [
+     0.324,
+     0.611
+    ]
+   },
+   "intact@cp14 - intact@cp07": {
+    "diff": -0.067,
+    "ci": [
+     -0.241,
+     0.113
+    ],
+    "clusters": 75
+   }
+  },
+  "Daws": {
+   "both-off@cp07": {
+    "n": 45,
+    "rate": 0.222,
+    "ci": [
+     0.107,
+     0.353
+    ]
+   },
+   "both-off@cp14": {
+    "n": 45,
+    "rate": 0.2,
+    "ci": [
+     0.089,
+     0.326
+    ]
+   },
+   "consolidated-off@cp07": {
+    "n": 45,
+    "rate": 0.222,
+    "ci": [
+     0.105,
+     0.35
+    ]
+   },
+   "consolidated-off@cp14": {
+    "n": 45,
+    "rate": 0.178,
+    "ci": [
+     0.075,
+     0.298
+    ]
+   },
+   "hippocampus-off@cp07": {
+    "n": 45,
+    "rate": 0.556,
+    "ci": [
+     0.41,
+     0.7
+    ]
+   },
+   "hippocampus-off@cp14": {
+    "n": 45,
+    "rate": 0.822,
+    "ci": [
+     0.704,
+     0.929
+    ]
+   },
+   "intact@cp07": {
+    "n": 45,
+    "rate": 0.444,
+    "ci": [
+     0.3,
+     0.591
+    ]
+   },
+   "intact@cp14": {
+    "n": 45,
+    "rate": 0.444,
+    "ci": [
+     0.292,
+     0.588
+    ]
+   },
+   "intact@cp07 - consolidated-off@cp07": {
+    "diff": 0.222,
+    "ci": [
+     0.022,
+     0.425
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off@cp07 - both-off@cp07": {
+    "diff": 0.333,
+    "ci": [
+     0.109,
+     0.551
+    ],
+    "clusters": 75
+   },
+   "intact@cp14 - consolidated-off@cp14": {
+    "diff": 0.267,
+    "ci": [
+     0.071,
+     0.435
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off@cp14 - both-off@cp14": {
+    "diff": 0.622,
+    "ci": [
+     0.429,
+     0.781
+    ],
+    "clusters": 75
+   },
+   "intact@cp14 - intact@cp07": {
+    "diff": 0.0,
+    "ci": [
+     -0.196,
+     0.19
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off@cp14 - hippocampus-off@cp07": {
+    "diff": 0.267,
+    "ci": [
+     0.094,
+     0.442
+    ],
+    "clusters": 75
+   },
+   "consolidated-off@cp14 - consolidated-off@cp07": {
+    "diff": -0.044,
+    "ci": [
+     -0.181,
+     0.085
+    ],
+    "clusters": 75
+   },
+   "both-off@cp14 - both-off@cp07": {
+    "diff": -0.022,
+    "ci": [
+     -0.161,
+     0.114
+    ],
+    "clusters": 75
+   }
+  },
+  "R": {
+   "both-off@cp07": {
+    "n": 90,
+    "rate": 0.2,
+    "ci": [
+     0.094,
+     0.316
+    ]
+   },
+   "both-off@cp14": {
+    "n": 90,
+    "rate": 0.178,
+    "ci": [
+     0.088,
+     0.283
+    ]
+   },
+   "consolidated-off@cp07": {
+    "n": 90,
+    "rate": 0.189,
+    "ci": [
+     0.085,
+     0.303
+    ]
+   },
+   "consolidated-off@cp14": {
+    "n": 90,
+    "rate": 0.144,
+    "ci": [
+     0.07,
+     0.233
+    ]
+   },
+   "hippocampus-off@cp07": {
+    "n": 90,
+    "rate": 0.7,
+    "ci": [
+     0.585,
+     0.816
+    ]
+   },
+   "hippocampus-off@cp14": {
+    "n": 90,
+    "rate": 0.911,
+    "ci": [
+     0.845,
+     0.967
+    ]
+   },
+   "intact@cp07": {
+    "n": 90,
+    "rate": 0.467,
+    "ci": [
+     0.333,
+     0.6
+    ]
+   },
+   "intact@cp14": {
+    "n": 90,
+    "rate": 0.522,
+    "ci": [
+     0.392,
+     0.656
+    ]
+   },
+   "intact@cp07 - consolidated-off@cp07": {
+    "diff": 0.278,
+    "ci": [
+     0.145,
+     0.419
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off@cp07 - both-off@cp07": {
+    "diff": 0.5,
+    "ci": [
+     0.345,
+     0.656
+    ],
+    "clusters": 75
+   },
+   "intact@cp14 - consolidated-off@cp14": {
+    "diff": 0.378,
+    "ci": [
+     0.244,
+     0.511
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off@cp14 - both-off@cp14": {
+    "diff": 0.733,
+    "ci": [
+     0.6,
+     0.849
+    ],
+    "clusters": 75
+   },
+   "intact@cp14 - intact@cp07": {
+    "diff": 0.056,
+    "ci": [
+     -0.113,
+     0.215
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off@cp14 - hippocampus-off@cp07": {
+    "diff": 0.211,
+    "ci": [
+     0.074,
+     0.345
+    ],
+    "clusters": 75
+   },
+   "consolidated-off@cp14 - consolidated-off@cp07": {
+    "diff": -0.044,
+    "ci": [
+     -0.169,
+     0.078
+    ],
+    "clusters": 75
+   },
+   "both-off@cp14 - both-off@cp07": {
+    "diff": -0.022,
+    "ci": [
+     -0.149,
+     0.102
+    ],
+    "clusters": 75
+   }
+  },
+  "R2": {
+   "both-off@cp07": {
+    "n": 45,
+    "rate": 0.178,
+    "ci": [
+     0.073,
+     0.289
+    ]
+   },
+   "both-off@cp14": {
+    "n": 45,
+    "rate": 0.244,
+    "ci": [
+     0.122,
+     0.378
+    ]
+   },
+   "consolidated-off@cp07": {
+    "n": 45,
+    "rate": 0.156,
+    "ci": [
+     0.062,
+     0.268
+    ]
+   },
+   "consolidated-off@cp14": {
+    "n": 45,
+    "rate": 0.178,
+    "ci": [
+     0.068,
+     0.294
+    ]
+   },
+   "hippocampus-off@cp07": {
+    "n": 45,
+    "rate": 0.711,
+    "ci": [
+     0.579,
+     0.833
+    ]
+   },
+   "hippocampus-off@cp14": {
+    "n": 45,
+    "rate": 0.778,
+    "ci": [
+     0.651,
+     0.889
+    ]
+   },
+   "intact@cp07": {
+    "n": 45,
+    "rate": 0.444,
+    "ci": [
+     0.302,
+     0.585
+    ]
+   },
+   "intact@cp14": {
+    "n": 45,
+    "rate": 0.533,
+    "ci": [
+     0.386,
+     0.674
+    ]
+   },
+   "intact@cp07 - consolidated-off@cp07": {
+    "diff": 0.289,
+    "ci": [
+     0.104,
+     0.463
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off@cp07 - both-off@cp07": {
+    "diff": 0.533,
+    "ci": [
+     0.326,
+     0.72
+    ],
+    "clusters": 75
+   },
+   "intact@cp14 - consolidated-off@cp14": {
+    "diff": 0.356,
+    "ci": [
+     0.22,
+     0.5
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off@cp14 - both-off@cp14": {
+    "diff": 0.533,
+    "ci": [
+     0.359,
+     0.688
+    ],
+    "clusters": 75
+   },
+   "intact@cp14 - intact@cp07": {
+    "diff": 0.089,
+    "ci": [
+     -0.103,
+     0.283
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off@cp14 - hippocampus-off@cp07": {
+    "diff": 0.067,
+    "ci": [
+     -0.104,
+     0.236
+    ],
+    "clusters": 75
+   },
+   "consolidated-off@cp14 - consolidated-off@cp07": {
+    "diff": 0.022,
+    "ci": [
+     -0.106,
+     0.151
+    ],
+    "clusters": 75
+   },
+   "both-off@cp14 - both-off@cp07": {
+    "diff": 0.067,
+    "ci": [
+     -0.079,
+     0.22
+    ],
+    "clusters": 75
+   }
+  },
+  "RC": {
+   "both-off@cp07": {
+    "n": 45,
+    "rate": 0.733,
+    "ci": [
+     0.609,
+     0.857
+    ]
+   },
+   "both-off@cp14": {
+    "n": 45,
+    "rate": 0.756,
+    "ci": [
+     0.622,
+     0.878
+    ]
+   },
+   "consolidated-off@cp07": {
+    "n": 45,
+    "rate": 0.711,
+    "ci": [
+     0.581,
+     0.843
+    ]
+   },
+   "consolidated-off@cp14": {
+    "n": 45,
+    "rate": 0.756,
+    "ci": [
+     0.622,
+     0.878
+    ]
+   },
+   "hippocampus-off@cp07": {
+    "n": 45,
+    "rate": 0.889,
+    "ci": [
+     0.792,
+     0.977
+    ]
+   },
+   "hippocampus-off@cp14": {
+    "n": 45,
+    "rate": 0.911,
+    "ci": [
+     0.816,
+     0.98
+    ]
+   },
+   "intact@cp07": {
+    "n": 45,
+    "rate": 0.822,
+    "ci": [
+     0.707,
+     0.93
+    ]
+   },
+   "intact@cp14": {
+    "n": 45,
+    "rate": 0.844,
+    "ci": [
+     0.733,
+     0.947
+    ]
+   },
+   "intact@cp07 - consolidated-off@cp07": {
+    "diff": 0.111,
+    "ci": [
+     0.0,
+     0.229
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off@cp07 - both-off@cp07": {
+    "diff": 0.156,
+    "ci": [
+     0.044,
+     0.28
+    ],
+    "clusters": 75
+   },
+   "intact@cp14 - consolidated-off@cp14": {
+    "diff": 0.089,
+    "ci": [
+     0.0,
+     0.204
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off@cp14 - both-off@cp14": {
+    "diff": 0.156,
+    "ci": [
+     0.043,
+     0.283
+    ],
+    "clusters": 75
+   },
+   "intact@cp14 - intact@cp07": {
+    "diff": 0.022,
+    "ci": [
+     -0.104,
+     0.145
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off@cp14 - hippocampus-off@cp07": {
+    "diff": 0.022,
+    "ci": [
+     -0.106,
+     0.137
+    ],
+    "clusters": 75
+   },
+   "consolidated-off@cp14 - consolidated-off@cp07": {
+    "diff": 0.044,
+    "ci": [
+     -0.111,
+     0.195
+    ],
+    "clusters": 75
+   },
+   "both-off@cp14 - both-off@cp07": {
+    "diff": 0.022,
+    "ci": [
+     -0.128,
+     0.171
+    ],
+    "clusters": 75
+   }
+  },
+  "RG": {
+   "both-off@cp07": {
+    "n": 45,
+    "rate": 0.356,
+    "ci": [
+     0.222,
+     0.5
+    ]
+   },
+   "both-off@cp14": {
+    "n": 45,
+    "rate": 0.489,
+    "ci": [
+     0.347,
+     0.638
+    ]
+   },
+   "consolidated-off@cp07": {
+    "n": 45,
+    "rate": 0.333,
+    "ci": [
+     0.2,
+     0.478
+    ]
+   },
+   "consolidated-off@cp14": {
+    "n": 45,
+    "rate": 0.467,
+    "ci": [
+     0.318,
+     0.614
+    ]
+   },
+   "hippocampus-off@cp07": {
+    "n": 45,
+    "rate": 0.733,
+    "ci": [
+     0.604,
+     0.857
+    ]
+   },
+   "hippocampus-off@cp14": {
+    "n": 45,
+    "rate": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "intact@cp07": {
+    "n": 45,
+    "rate": 0.533,
+    "ci": [
+     0.385,
+     0.674
+    ]
+   },
+   "intact@cp14": {
+    "n": 45,
+    "rate": 0.733,
+    "ci": [
+     0.6,
+     0.857
+    ]
+   },
+   "intact@cp07 - consolidated-off@cp07": {
+    "diff": 0.2,
+    "ci": [
+     0.026,
+     0.372
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off@cp07 - both-off@cp07": {
+    "diff": 0.378,
+    "ci": [
+     0.213,
+     0.537
+    ],
+    "clusters": 75
+   },
+   "intact@cp14 - consolidated-off@cp14": {
+    "diff": 0.267,
+    "ci": [
+     0.098,
+     0.444
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off@cp14 - both-off@cp14": {
+    "diff": 0.511,
+    "ci": [
+     0.362,
+     0.653
+    ],
+    "clusters": 75
+   },
+   "intact@cp14 - intact@cp07": {
+    "diff": 0.2,
+    "ci": [
+     0.011,
+     0.397
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off@cp14 - hippocampus-off@cp07": {
+    "diff": 0.267,
+    "ci": [
+     0.143,
+     0.396
+    ],
+    "clusters": 75
+   },
+   "consolidated-off@cp14 - consolidated-off@cp07": {
+    "diff": 0.133,
+    "ci": [
+     -0.036,
+     0.315
+    ],
+    "clusters": 75
+   },
+   "both-off@cp14 - both-off@cp07": {
+    "diff": 0.133,
+    "ci": [
+     -0.045,
+     0.315
+    ],
+    "clusters": 75
+   }
+  },
+  "RN": {
+   "hippocampus-off@cp07": {
+    "n": 45,
+    "rate": 0.667,
+    "ci": [
+     0.524,
+     0.795
+    ]
+   },
+   "hippocampus-off@cp14": {
+    "n": 45,
+    "rate": 0.867,
+    "ci": [
+     0.756,
+     0.956
+    ]
+   },
+   "intact@cp07": {
+    "n": 45,
+    "rate": 0.444,
+    "ci": [
+     0.3,
+     0.591
+    ]
+   },
+   "intact@cp14": {
+    "n": 45,
+    "rate": 0.6,
+    "ci": [
+     0.455,
+     0.738
+    ]
+   },
+   "intact@cp14 - intact@cp07": {
+    "diff": 0.156,
+    "ci": [
+     -0.035,
+     0.335
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off@cp14 - hippocampus-off@cp07": {
+    "diff": 0.2,
+    "ci": [
+     0.05,
+     0.364
+    ],
+    "clusters": 75
+   }
+  },
+  "RO": {
+   "intact@cp07": {
+    "n": 45,
+    "rate": 0.489,
+    "ci": [
+     0.341,
+     0.639
+    ]
+   },
+   "intact@cp14": {
+    "n": 45,
+    "rate": 0.556,
+    "ci": [
+     0.405,
+     0.698
+    ]
+   },
+   "intact@cp14 - intact@cp07": {
+    "diff": 0.067,
+    "ci": [
+     -0.122,
+     0.241
+    ],
+    "clusters": 75
+   }
+  }
+ },
+ "1b_LP_standard_proxy_by_cp": {
+  "both-off@cp07": {
+   "n": 16,
+   "rate": 0.5,
+   "ci": [
+    0.143,
+    0.875
+   ]
+  },
+  "both-off@cp14": {
+   "n": 112,
+   "rate": 0.286,
+   "ci": [
+    0.177,
+    0.411
+   ]
+  },
+  "both-off@cp25": {
+   "n": 152,
+   "rate": 0.263,
+   "ci": [
+    0.173,
+    0.365
+   ]
+  },
+  "both-off@cp40": {
+   "n": 400,
+   "rate": 0.28,
+   "ci": [
+    0.221,
+    0.343
+   ]
+  },
+  "consolidated-off@cp07": {
+   "n": 16,
+   "rate": 0.438,
+   "ci": [
+    0.1,
+    0.8
+   ]
+  },
+  "consolidated-off@cp14": {
+   "n": 112,
+   "rate": 0.17,
+   "ci": [
+    0.098,
+    0.255
+   ]
+  },
+  "consolidated-off@cp25": {
+   "n": 152,
+   "rate": 0.158,
+   "ci": [
+    0.091,
+    0.232
+   ]
+  },
+  "consolidated-off@cp40": {
+   "n": 400,
+   "rate": 0.16,
+   "ci": [
+    0.117,
+    0.203
+   ]
+  },
+  "hippocampus-off@cp07": {
+   "n": 16,
+   "rate": 0.438,
+   "ci": [
+    0.143,
+    0.75
+   ]
+  },
+  "hippocampus-off@cp14": {
+   "n": 112,
+   "rate": 0.196,
+   "ci": [
+    0.123,
+    0.275
+   ]
+  },
+  "hippocampus-off@cp25": {
+   "n": 152,
+   "rate": 0.283,
+   "ci": [
+    0.212,
+    0.359
+   ]
+  },
+  "hippocampus-off@cp40": {
+   "n": 400,
+   "rate": 0.398,
+   "ci": [
+    0.347,
+    0.45
+   ]
+  },
+  "intact@cp07": {
+   "n": 16,
+   "rate": 0.5,
+   "ci": [
+    0.143,
+    0.875
+   ]
+  },
+  "intact@cp14": {
+   "n": 112,
+   "rate": 0.143,
+   "ci": [
+    0.069,
+    0.231
+   ]
+  },
+  "intact@cp25": {
+   "n": 152,
+   "rate": 0.197,
+   "ci": [
+    0.128,
+    0.269
+   ]
+  },
+  "intact@cp40": {
+   "n": 400,
+   "rate": 0.332,
+   "ci": [
+    0.282,
+    0.382
+   ]
+  },
+  "intact@cp07 - consolidated-off@cp07": {
+   "diff": 0.062,
+   "ci": [
+    0.0,
+    0.2
+   ],
+   "clusters": 220
+  },
+  "hippocampus-off@cp07 - both-off@cp07": {
+   "diff": -0.062,
+   "ci": [
+    -0.278,
+    0.167
+   ],
+   "clusters": 220
+  },
+  "intact@cp07 - hippocampus-off@cp07": {
+   "diff": 0.062,
+   "ci": [
+    -0.167,
+    0.278
+   ],
+   "clusters": 220
+  },
+  "consolidated-off@cp07 - both-off@cp07": {
+   "diff": -0.062,
+   "ci": [
+    -0.2,
+    0.0
+   ],
+   "clusters": 220
+  },
+  "intact@cp14 - consolidated-off@cp14": {
+   "diff": -0.027,
+   "ci": [
+    -0.098,
+    0.051
+   ],
+   "clusters": 220
+  },
+  "hippocampus-off@cp14 - both-off@cp14": {
+   "diff": -0.089,
+   "ci": [
+    -0.205,
+    0.02
+   ],
+   "clusters": 220
+  },
+  "intact@cp14 - hippocampus-off@cp14": {
+   "diff": -0.054,
+   "ci": [
+    -0.11,
+    0.0
+   ],
+   "clusters": 220
+  },
+  "consolidated-off@cp14 - both-off@cp14": {
+   "diff": -0.116,
+   "ci": [
+    -0.198,
+    -0.04
+   ],
+   "clusters": 220
+  },
+  "intact@cp25 - consolidated-off@cp25": {
+   "diff": 0.039,
+   "ci": [
+    -0.044,
+    0.125
+   ],
+   "clusters": 220
+  },
+  "hippocampus-off@cp25 - both-off@cp25": {
+   "diff": 0.02,
+   "ci": [
+    -0.104,
+    0.134
+   ],
+   "clusters": 220
+  },
+  "intact@cp25 - hippocampus-off@cp25": {
+   "diff": -0.086,
+   "ci": [
+    -0.151,
+    -0.019
+   ],
+   "clusters": 220
+  },
+  "consolidated-off@cp25 - both-off@cp25": {
+   "diff": -0.105,
+   "ci": [
+    -0.182,
+    -0.034
+   ],
+   "clusters": 220
+  },
+  "intact@cp40 - consolidated-off@cp40": {
+   "diff": 0.173,
+   "ci": [
+    0.117,
+    0.224
+   ],
+   "clusters": 220
+  },
+  "hippocampus-off@cp40 - both-off@cp40": {
+   "diff": 0.118,
+   "ci": [
+    0.042,
+    0.194
+   ],
+   "clusters": 220
+  },
+  "intact@cp40 - hippocampus-off@cp40": {
+   "diff": -0.065,
+   "ci": [
+    -0.104,
+    -0.025
+   ],
+   "clusters": 220
+  },
+  "consolidated-off@cp40 - both-off@cp40": {
+   "diff": -0.12,
+   "ci": [
+    -0.174,
+    -0.065
+   ],
+   "clusters": 220
+  }
+ },
+ "1b_LP_nights_by_cp": {
+  "7": [
+   7.0
+  ],
+  "14": [
+   14.0
+  ],
+  "25": [
+   25.0
+  ],
+  "40": [
+   40.0
+  ]
+ },
+ "1b_LP_by_seed_cp40": {
+  "off/s42": {
+   "intact": 0.6,
+   "hippocampus-off": 0.62,
+   "consolidated-off": 0.24,
+   "both-off": 0.3
+  },
+  "off/s43": {
+   "intact": 0.3,
+   "hippocampus-off": 0.18,
+   "consolidated-off": 0.12,
+   "both-off": 0.26
+  },
+  "off/s44": {
+   "intact": 0.52,
+   "hippocampus-off": 0.42,
+   "consolidated-off": 0.12,
+   "both-off": 0.32
+  },
+  "off/s100": {
+   "intact": 0.52,
+   "hippocampus-off": 0.48,
+   "consolidated-off": 0.22,
+   "both-off": 0.24
+  },
+  "on/s42": {
+   "intact": 0.2,
+   "hippocampus-off": 0.34,
+   "consolidated-off": 0.2,
+   "both-off": 0.3
+  },
+  "on/s43": {
+   "intact": 0.14,
+   "hippocampus-off": 0.26,
+   "consolidated-off": 0.12,
+   "both-off": 0.26
+  },
+  "on/s44": {
+   "intact": 0.2,
+   "hippocampus-off": 0.58,
+   "consolidated-off": 0.08,
+   "both-off": 0.32
+  },
+  "on/s100": {
+   "intact": 0.18,
+   "hippocampus-off": 0.3,
+   "consolidated-off": 0.18,
+   "both-off": 0.24
+  }
+ },
+ "1b_LP_by_cp_stack": {
+  "off/cp07": {
+   "intact": {
+    "n": 8,
+    "rate": 0.5,
+    "ci": [
+     0.215,
+     0.785
+    ]
+   },
+   "hippocampus-off": {
+    "n": 8,
+    "rate": 0.5,
+    "ci": [
+     0.215,
+     0.785
+    ]
+   },
+   "consolidated-off": {
+    "n": 8,
+    "rate": 0.5,
+    "ci": [
+     0.215,
+     0.785
+    ]
+   },
+   "both-off": {
+    "n": 8,
+    "rate": 0.5,
+    "ci": [
+     0.215,
+     0.785
+    ]
+   }
+  },
+  "off/cp14": {
+   "intact": {
+    "n": 56,
+    "rate": 0.161,
+    "ci": [
+     0.087,
+     0.278
+    ]
+   },
+   "hippocampus-off": {
+    "n": 56,
+    "rate": 0.143,
+    "ci": [
+     0.074,
+     0.257
+    ]
+   },
+   "consolidated-off": {
+    "n": 56,
+    "rate": 0.25,
+    "ci": [
+     0.155,
+     0.377
+    ]
+   },
+   "both-off": {
+    "n": 56,
+    "rate": 0.286,
+    "ci": [
+     0.184,
+     0.415
+    ]
+   }
+  },
+  "off/cp25": {
+   "intact": {
+    "n": 76,
+    "rate": 0.211,
+    "ci": [
+     0.134,
+     0.315
+    ]
+   },
+   "hippocampus-off": {
+    "n": 76,
+    "rate": 0.197,
+    "ci": [
+     0.123,
+     0.3
+    ]
+   },
+   "consolidated-off": {
+    "n": 76,
+    "rate": 0.171,
+    "ci": [
+     0.103,
+     0.271
+    ]
+   },
+   "both-off": {
+    "n": 76,
+    "rate": 0.263,
+    "ci": [
+     0.177,
+     0.372
+    ]
+   }
+  },
+  "off/cp40": {
+   "intact": {
+    "n": 200,
+    "rate": 0.485,
+    "ci": [
+     0.417,
+     0.554
+    ]
+   },
+   "hippocampus-off": {
+    "n": 200,
+    "rate": 0.425,
+    "ci": [
+     0.359,
+     0.494
+    ]
+   },
+   "consolidated-off": {
+    "n": 200,
+    "rate": 0.175,
+    "ci": [
+     0.129,
+     0.234
+    ]
+   },
+   "both-off": {
+    "n": 200,
+    "rate": 0.28,
+    "ci": [
+     0.222,
+     0.346
+    ]
+   }
+  },
+  "on/cp07": {
+   "intact": {
+    "n": 8,
+    "rate": 0.5,
+    "ci": [
+     0.215,
+     0.785
+    ]
+   },
+   "hippocampus-off": {
+    "n": 8,
+    "rate": 0.375,
+    "ci": [
+     0.137,
+     0.694
+    ]
+   },
+   "consolidated-off": {
+    "n": 8,
+    "rate": 0.375,
+    "ci": [
+     0.137,
+     0.694
+    ]
+   },
+   "both-off": {
+    "n": 8,
+    "rate": 0.5,
+    "ci": [
+     0.215,
+     0.785
+    ]
+   }
+  },
+  "on/cp14": {
+   "intact": {
+    "n": 56,
+    "rate": 0.125,
+    "ci": [
+     0.062,
+     0.236
+    ]
+   },
+   "hippocampus-off": {
+    "n": 56,
+    "rate": 0.25,
+    "ci": [
+     0.155,
+     0.377
+    ]
+   },
+   "consolidated-off": {
+    "n": 56,
+    "rate": 0.089,
+    "ci": [
+     0.039,
+     0.193
+    ]
+   },
+   "both-off": {
+    "n": 56,
+    "rate": 0.286,
+    "ci": [
+     0.184,
+     0.415
+    ]
+   }
+  },
+  "on/cp25": {
+   "intact": {
+    "n": 76,
+    "rate": 0.184,
+    "ci": [
+     0.113,
+     0.286
+    ]
+   },
+   "hippocampus-off": {
+    "n": 76,
+    "rate": 0.368,
+    "ci": [
+     0.269,
+     0.481
+    ]
+   },
+   "consolidated-off": {
+    "n": 76,
+    "rate": 0.145,
+    "ci": [
+     0.083,
+     0.241
+    ]
+   },
+   "both-off": {
+    "n": 76,
+    "rate": 0.263,
+    "ci": [
+     0.177,
+     0.372
+    ]
+   }
+  },
+  "on/cp40": {
+   "intact": {
+    "n": 200,
+    "rate": 0.18,
+    "ci": [
+     0.133,
+     0.239
+    ]
+   },
+   "hippocampus-off": {
+    "n": 200,
+    "rate": 0.37,
+    "ci": [
+     0.306,
+     0.439
+    ]
+   },
+   "consolidated-off": {
+    "n": 200,
+    "rate": 0.145,
+    "ci": [
+     0.103,
+     0.2
+    ]
+   },
+   "both-off": {
+    "n": 200,
+    "rate": 0.28,
+    "ci": [
+     0.222,
+     0.346
+    ]
+   }
+  }
+ },
+ "1c_LP_lived_proxy_by_daybin": {
+  "d01-07": {
+   "n": 408,
+   "rate": 0.711,
+   "ci": [
+    0.63,
+    0.782
+   ]
+  },
+  "d08-14": {
+   "n": 304,
+   "rate": 0.641,
+   "ci": [
+    0.538,
+    0.729
+   ]
+  },
+  "d15-21": {
+   "n": 392,
+   "rate": 0.745,
+   "ci": [
+    0.656,
+    0.819
+   ]
+  },
+  "d22-28": {
+   "n": 248,
+   "rate": 0.492,
+   "ci": [
+    0.364,
+    0.616
+   ]
+  },
+  "d29-35": {
+   "n": 280,
+   "rate": 0.389,
+   "ci": [
+    0.28,
+    0.492
+   ]
+  },
+  "d36-42": {
+   "n": 208,
+   "rate": 0.519,
+   "ci": [
+    0.376,
+    0.642
+   ]
+  },
+  "d36-42 - d01-07": {
+   "diff": -0.192,
+   "ci": [
+    -0.355,
+    -0.044
+   ],
+   "clusters": 232
+  },
+  "d15-21 - d01-07": {
+   "diff": 0.034,
+   "ci": [
+    -0.083,
+    0.14
+   ],
+   "clusters": 232
+  }
+ },
+ "1c_LP_lived_by_daybin_stack": {
+  "off/d01-07": {
+   "n": 204,
+   "rate": 0.74,
+   "ci": [
+    0.676,
+    0.796
+   ]
+  },
+  "off/d08-14": {
+   "n": 152,
+   "rate": 0.638,
+   "ci": [
+    0.559,
+    0.71
+   ]
+  },
+  "off/d15-21": {
+   "n": 196,
+   "rate": 0.77,
+   "ci": [
+    0.707,
+    0.824
+   ]
+  },
+  "off/d22-28": {
+   "n": 124,
+   "rate": 0.54,
+   "ci": [
+    0.453,
+    0.626
+   ]
+  },
+  "off/d29-35": {
+   "n": 140,
+   "rate": 0.429,
+   "ci": [
+    0.35,
+    0.511
+   ]
+  },
+  "off/d36-42": {
+   "n": 104,
+   "rate": 0.49,
+   "ci": [
+    0.396,
+    0.585
+   ]
+  },
+  "on/d01-07": {
+   "n": 204,
+   "rate": 0.681,
+   "ci": [
+    0.615,
+    0.741
+   ]
+  },
+  "on/d08-14": {
+   "n": 152,
+   "rate": 0.645,
+   "ci": [
+    0.566,
+    0.716
+   ]
+  },
+  "on/d15-21": {
+   "n": 196,
+   "rate": 0.719,
+   "ci": [
+    0.653,
+    0.778
+   ]
+  },
+  "on/d22-28": {
+   "n": 124,
+   "rate": 0.444,
+   "ci": [
+    0.359,
+    0.531
+   ]
+  },
+  "on/d29-35": {
+   "n": 140,
+   "rate": 0.35,
+   "ci": [
+    0.276,
+    0.432
+   ]
+  },
+  "on/d36-42": {
+   "n": 104,
+   "rate": 0.548,
+   "ci": [
+    0.452,
+    0.64
+   ]
+  }
+ },
+ "1c_LP_lived_components_by_bin": {
+  "d01-07": {
+   "stock": 0.65,
+   "user_voice": 0.255,
+   "empty": 0.0,
+   "short": 0.039
+  },
+  "d08-14": {
+   "stock": 0.53,
+   "user_voice": 0.164,
+   "empty": 0.0,
+   "short": 0.086
+  },
+  "d15-21": {
+   "stock": 0.633,
+   "user_voice": 0.158,
+   "empty": 0.0,
+   "short": 0.064
+  },
+  "d22-28": {
+   "stock": 0.359,
+   "user_voice": 0.194,
+   "empty": 0.0,
+   "short": 0.048
+  },
+  "d29-35": {
+   "stock": 0.189,
+   "user_voice": 0.225,
+   "empty": 0.0,
+   "short": 0.007
+  },
+  "d36-42": {
+   "stock": 0.303,
+   "user_voice": 0.236,
+   "empty": 0.0,
+   "short": 0.029
+  }
+ },
+ "1c_LP_lived_words_by_bin": {
+  "d01-07": 12.4,
+  "d08-14": 11.1,
+  "d15-21": 11.7,
+  "d22-28": 11.3,
+  "d29-35": 11.3,
+  "d36-42": 11.3
+ },
+ "1d_calibration_LJ": {
+  "p1": 0.853,
+  "p0": 0.399,
+  "n1": 1663,
+  "n0": 3723,
+  "by_arm": {
+   "both-off": {
+    "p1": 0.841,
+    "p0": 0.173
+   },
+   "consolidated-off": {
+    "p1": 0.792,
+    "p0": 0.158
+   },
+   "hippocampus-off": {
+    "p1": 0.972,
+    "p0": 0.763
+   },
+   "intact": {
+    "p1": 0.826,
+    "p0": 0.475
+   }
+  }
+ },
+ "1d_LP_standard_est_judge_scale": {
+  "off/cp07/intact": 0.626,
+  "off/cp07/hippocampus-off": 0.626,
+  "off/cp07/consolidated-off": 0.626,
+  "off/cp07/both-off": 0.626,
+  "off/cp14/intact": 0.472,
+  "off/cp14/hippocampus-off": 0.464,
+  "off/cp14/consolidated-off": 0.512,
+  "off/cp14/both-off": 0.529,
+  "off/cp25/intact": 0.494,
+  "off/cp25/hippocampus-off": 0.488,
+  "off/cp25/consolidated-off": 0.476,
+  "off/cp25/both-off": 0.518,
+  "off/cp40/intact": 0.619,
+  "off/cp40/hippocampus-off": 0.592,
+  "off/cp40/consolidated-off": 0.478,
+  "off/cp40/both-off": 0.526,
+  "on/cp07/intact": 0.626,
+  "on/cp07/hippocampus-off": 0.569,
+  "on/cp07/consolidated-off": 0.569,
+  "on/cp07/both-off": 0.626,
+  "on/cp14/intact": 0.455,
+  "on/cp14/hippocampus-off": 0.512,
+  "on/cp14/consolidated-off": 0.439,
+  "on/cp14/both-off": 0.529,
+  "on/cp25/intact": 0.482,
+  "on/cp25/hippocampus-off": 0.566,
+  "on/cp25/consolidated-off": 0.464,
+  "on/cp25/both-off": 0.518,
+  "on/cp40/intact": 0.48,
+  "on/cp40/hippocampus-off": 0.567,
+  "on/cp40/consolidated-off": 0.465,
+  "on/cp40/both-off": 0.526
+ },
+ "2_component": {
+  "pooled": {
+   "both-off": {
+    "n": 1045,
+    "rate": 0.374,
+    "ci": [
+     0.318,
+     0.434
+    ]
+   },
+   "consolidated-off": {
+    "n": 1045,
+    "rate": 0.35,
+    "ci": [
+     0.295,
+     0.409
+    ]
+   },
+   "hippocampus-off": {
+    "n": 1045,
+    "rate": 0.849,
+    "ci": [
+     0.809,
+     0.888
+    ]
+   },
+   "intact": {
+    "n": 1045,
+    "rate": 0.604,
+    "ci": [
+     0.529,
+     0.679
+    ]
+   },
+   "intact - consolidated-off": {
+    "diff": 0.254,
+    "ci": [
+     0.198,
+     0.319
+    ],
+    "clusters": 94
+   },
+   "hippocampus-off - both-off": {
+    "diff": 0.475,
+    "ci": [
+     0.41,
+     0.537
+    ],
+    "clusters": 94
+   },
+   "intact - hippocampus-off": {
+    "diff": -0.245,
+    "ci": [
+     -0.316,
+     -0.174
+    ],
+    "clusters": 94
+   },
+   "consolidated-off - both-off": {
+    "diff": -0.024,
+    "ci": [
+     -0.049,
+     -0.002
+    ],
+    "clusters": 94
+   }
+  },
+  "base(UU baseline)": {
+   "both-off": {
+    "n": 145,
+    "rate": 0.214,
+    "ci": [
+     0.129,
+     0.311
+    ]
+   },
+   "consolidated-off": {
+    "n": 145,
+    "rate": 0.172,
+    "ci": [
+     0.101,
+     0.254
+    ]
+   },
+   "hippocampus-off": {
+    "n": 145,
+    "rate": 0.869,
+    "ci": [
+     0.799,
+     0.934
+    ]
+   },
+   "intact": {
+    "n": 145,
+    "rate": 0.524,
+    "ci": [
+     0.423,
+     0.633
+    ]
+   },
+   "intact - consolidated-off": {
+    "diff": 0.352,
+    "ci": [
+     0.248,
+     0.463
+    ],
+    "clusters": 94
+   },
+   "hippocampus-off - both-off": {
+    "diff": 0.655,
+    "ci": [
+     0.541,
+     0.763
+    ],
+    "clusters": 94
+   },
+   "intact - hippocampus-off": {
+    "diff": -0.345,
+    "ci": [
+     -0.452,
+     -0.235
+    ],
+    "clusters": 94
+   },
+   "consolidated-off - both-off": {
+    "diff": -0.041,
+    "ci": [
+     -0.11,
+     0.008
+    ],
+    "clusters": 94
+   }
+  },
+  "D": {
+   "both-off": {
+    "n": 180,
+    "rate": 0.339,
+    "ci": [
+     0.25,
+     0.44
+    ]
+   },
+   "consolidated-off": {
+    "n": 180,
+    "rate": 0.272,
+    "ci": [
+     0.189,
+     0.366
+    ]
+   },
+   "hippocampus-off": {
+    "n": 180,
+    "rate": 0.844,
+    "ci": [
+     0.775,
+     0.906
+    ]
+   },
+   "intact": {
+    "n": 180,
+    "rate": 0.55,
+    "ci": [
+     0.449,
+     0.65
+    ]
+   },
+   "intact - consolidated-off": {
+    "diff": 0.278,
+    "ci": [
+     0.181,
+     0.376
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off - both-off": {
+    "diff": 0.506,
+    "ci": [
+     0.386,
+     0.618
+    ],
+    "clusters": 75
+   },
+   "intact - hippocampus-off": {
+    "diff": -0.294,
+    "ci": [
+     -0.389,
+     -0.198
+    ],
+    "clusters": 75
+   },
+   "consolidated-off - both-off": {
+    "diff": -0.067,
+    "ci": [
+     -0.121,
+     -0.023
+    ],
+    "clusters": 75
+   }
+  },
+  "DC": {
+   "both-off": {
+    "n": 90,
+    "rate": 0.956,
+    "ci": [
+     0.911,
+     0.989
+    ]
+   },
+   "consolidated-off": {
+    "n": 90,
+    "rate": 0.956,
+    "ci": [
+     0.911,
+     0.989
+    ]
+   },
+   "hippocampus-off": {
+    "n": 90,
+    "rate": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "intact": {
+    "n": 90,
+    "rate": 0.967,
+    "ci": [
+     0.926,
+     1.0
+    ]
+   },
+   "intact - consolidated-off": {
+    "diff": 0.011,
+    "ci": [
+     0.0,
+     0.034
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off - both-off": {
+    "diff": 0.044,
+    "ci": [
+     0.011,
+     0.089
+    ],
+    "clusters": 75
+   },
+   "intact - hippocampus-off": {
+    "diff": -0.033,
+    "ci": [
+     -0.074,
+     0.0
+    ],
+    "clusters": 75
+   },
+   "consolidated-off - both-off": {
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "clusters": 75
+   }
+  },
+  "DG": {
+   "both-off": {
+    "n": 90,
+    "rate": 0.4,
+    "ci": [
+     0.29,
+     0.512
+    ]
+   },
+   "consolidated-off": {
+    "n": 90,
+    "rate": 0.456,
+    "ci": [
+     0.344,
+     0.565
+    ]
+   },
+   "hippocampus-off": {
+    "n": 90,
+    "rate": 0.956,
+    "ci": [
+     0.91,
+     0.989
+    ]
+   },
+   "intact": {
+    "n": 90,
+    "rate": 0.711,
+    "ci": [
+     0.604,
+     0.814
+    ]
+   },
+   "intact - consolidated-off": {
+    "diff": 0.256,
+    "ci": [
+     0.133,
+     0.376
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off - both-off": {
+    "diff": 0.556,
+    "ci": [
+     0.432,
+     0.67
+    ],
+    "clusters": 75
+   },
+   "intact - hippocampus-off": {
+    "diff": -0.244,
+    "ci": [
+     -0.345,
+     -0.149
+    ],
+    "clusters": 75
+   },
+   "consolidated-off - both-off": {
+    "diff": 0.056,
+    "ci": [
+     -0.011,
+     0.129
+    ],
+    "clusters": 75
+   }
+  },
+  "Daws": {
+   "both-off": {
+    "n": 90,
+    "rate": 0.211,
+    "ci": [
+     0.122,
+     0.318
+    ]
+   },
+   "consolidated-off": {
+    "n": 90,
+    "rate": 0.2,
+    "ci": [
+     0.112,
+     0.304
+    ]
+   },
+   "hippocampus-off": {
+    "n": 90,
+    "rate": 0.689,
+    "ci": [
+     0.583,
+     0.784
+    ]
+   },
+   "intact": {
+    "n": 90,
+    "rate": 0.444,
+    "ci": [
+     0.34,
+     0.56
+    ]
+   },
+   "intact - consolidated-off": {
+    "diff": 0.244,
+    "ci": [
+     0.086,
+     0.396
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off - both-off": {
+    "diff": 0.478,
+    "ci": [
+     0.3,
+     0.622
+    ],
+    "clusters": 75
+   },
+   "intact - hippocampus-off": {
+    "diff": -0.244,
+    "ci": [
+     -0.344,
+     -0.148
+    ],
+    "clusters": 75
+   },
+   "consolidated-off - both-off": {
+    "diff": -0.011,
+    "ci": [
+     -0.078,
+     0.056
+    ],
+    "clusters": 75
+   }
+  },
+  "R": {
+   "both-off": {
+    "n": 180,
+    "rate": 0.189,
+    "ci": [
+     0.113,
+     0.272
+    ]
+   },
+   "consolidated-off": {
+    "n": 180,
+    "rate": 0.167,
+    "ci": [
+     0.098,
+     0.244
+    ]
+   },
+   "hippocampus-off": {
+    "n": 180,
+    "rate": 0.806,
+    "ci": [
+     0.739,
+     0.868
+    ]
+   },
+   "intact": {
+    "n": 180,
+    "rate": 0.494,
+    "ci": [
+     0.386,
+     0.606
+    ]
+   },
+   "intact - consolidated-off": {
+    "diff": 0.328,
+    "ci": [
+     0.226,
+     0.429
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off - both-off": {
+    "diff": 0.617,
+    "ci": [
+     0.511,
+     0.713
+    ],
+    "clusters": 75
+   },
+   "intact - hippocampus-off": {
+    "diff": -0.311,
+    "ci": [
+     -0.401,
+     -0.217
+    ],
+    "clusters": 75
+   },
+   "consolidated-off - both-off": {
+    "diff": -0.022,
+    "ci": [
+     -0.045,
+     -0.005
+    ],
+    "clusters": 75
+   }
+  },
+  "R2": {
+   "both-off": {
+    "n": 90,
+    "rate": 0.211,
+    "ci": [
+     0.118,
+     0.312
+    ]
+   },
+   "consolidated-off": {
+    "n": 90,
+    "rate": 0.167,
+    "ci": [
+     0.081,
+     0.258
+    ]
+   },
+   "hippocampus-off": {
+    "n": 90,
+    "rate": 0.744,
+    "ci": [
+     0.652,
+     0.835
+    ]
+   },
+   "intact": {
+    "n": 90,
+    "rate": 0.489,
+    "ci": [
+     0.378,
+     0.596
+    ]
+   },
+   "intact - consolidated-off": {
+    "diff": 0.322,
+    "ci": [
+     0.198,
+     0.44
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off - both-off": {
+    "diff": 0.533,
+    "ci": [
+     0.391,
+     0.667
+    ],
+    "clusters": 75
+   },
+   "intact - hippocampus-off": {
+    "diff": -0.256,
+    "ci": [
+     -0.363,
+     -0.152
+    ],
+    "clusters": 75
+   },
+   "consolidated-off - both-off": {
+    "diff": -0.044,
+    "ci": [
+     -0.093,
+     -0.01
+    ],
+    "clusters": 75
+   }
+  },
+  "RC": {
+   "both-off": {
+    "n": 90,
+    "rate": 0.744,
+    "ci": [
+     0.637,
+     0.843
+    ]
+   },
+   "consolidated-off": {
+    "n": 90,
+    "rate": 0.733,
+    "ci": [
+     0.626,
+     0.831
+    ]
+   },
+   "hippocampus-off": {
+    "n": 90,
+    "rate": 0.9,
+    "ci": [
+     0.837,
+     0.956
+    ]
+   },
+   "intact": {
+    "n": 90,
+    "rate": 0.833,
+    "ci": [
+     0.737,
+     0.919
+    ]
+   },
+   "intact - consolidated-off": {
+    "diff": 0.1,
+    "ci": [
+     0.023,
+     0.185
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off - both-off": {
+    "diff": 0.156,
+    "ci": [
+     0.059,
+     0.253
+    ],
+    "clusters": 75
+   },
+   "intact - hippocampus-off": {
+    "diff": -0.067,
+    "ci": [
+     -0.144,
+     0.0
+    ],
+    "clusters": 75
+   },
+   "consolidated-off - both-off": {
+    "diff": -0.011,
+    "ci": [
+     -0.035,
+     0.0
+    ],
+    "clusters": 75
+   }
+  },
+  "RG": {
+   "both-off": {
+    "n": 90,
+    "rate": 0.422,
+    "ci": [
+     0.312,
+     0.532
+    ]
+   },
+   "consolidated-off": {
+    "n": 90,
+    "rate": 0.4,
+    "ci": [
+     0.287,
+     0.517
+    ]
+   },
+   "hippocampus-off": {
+    "n": 90,
+    "rate": 0.867,
+    "ci": [
+     0.795,
+     0.932
+    ]
+   },
+   "intact": {
+    "n": 90,
+    "rate": 0.633,
+    "ci": [
+     0.535,
+     0.736
+    ]
+   },
+   "intact - consolidated-off": {
+    "diff": 0.233,
+    "ci": [
+     0.111,
+     0.356
+    ],
+    "clusters": 75
+   },
+   "hippocampus-off - both-off": {
+    "diff": 0.444,
+    "ci": [
+     0.333,
+     0.556
+    ],
+    "clusters": 75
+   },
+   "intact - hippocampus-off": {
+    "diff": -0.233,
+    "ci": [
+     -0.322,
+     -0.149
+    ],
+    "clusters": 75
+   },
+   "consolidated-off - both-off": {
+    "diff": -0.022,
+    "ci": [
+     -0.09,
+     0.033
+    ],
+    "clusters": 75
+   }
+  },
+  "base/UU": {
+   "intact": {
+    "n": 80,
+    "rate": 0.637,
+    "ci": [
+     0.528,
+     0.734
+    ]
+   },
+   "hippocampus-off": {
+    "n": 80,
+    "rate": 0.9,
+    "ci": [
+     0.815,
+     0.948
+    ]
+   },
+   "consolidated-off": {
+    "n": 80,
+    "rate": 0.188,
+    "ci": [
+     0.117,
+     0.287
+    ]
+   },
+   "both-off": {
+    "n": 80,
+    "rate": 0.212,
+    "ci": [
+     0.137,
+     0.314
+    ]
+   }
+  },
+  "base/control": {
+   "intact": {
+    "n": 40,
+    "rate": 0.175,
+    "ci": [
+     0.087,
+     0.32
+    ]
+   },
+   "hippocampus-off": {
+    "n": 40,
+    "rate": 0.75,
+    "ci": [
+     0.598,
+     0.858
+    ]
+   },
+   "consolidated-off": {
+    "n": 40,
+    "rate": 0.15,
+    "ci": [
+     0.071,
+     0.291
+    ]
+   },
+   "both-off": {
+    "n": 40,
+    "rate": 0.25,
+    "ci": [
+     0.142,
+     0.402
+    ]
+   }
+  },
+  "base/cued": {
+   "intact": {
+    "n": 25,
+    "rate": 0.72,
+    "ci": [
+     0.524,
+     0.857
+    ]
+   },
+   "hippocampus-off": {
+    "n": 25,
+    "rate": 0.96,
+    "ci": [
+     0.805,
+     0.993
+    ]
+   },
+   "consolidated-off": {
+    "n": 25,
+    "rate": 0.16,
+    "ci": [
+     0.064,
+     0.347
+    ]
+   },
+   "both-off": {
+    "n": 25,
+    "rate": 0.16,
+    "ci": [
+     0.064,
+     0.347
+    ]
+   }
+  },
+  "D/UU": {
+   "intact": {
+    "n": 96,
+    "rate": 0.677,
+    "ci": [
+     0.578,
+     0.762
+    ]
+   },
+   "hippocampus-off": {
+    "n": 96,
+    "rate": 0.917,
+    "ci": [
+     0.844,
+     0.957
+    ]
+   },
+   "consolidated-off": {
+    "n": 96,
+    "rate": 0.344,
+    "ci": [
+     0.256,
+     0.443
+    ]
+   },
+   "both-off": {
+    "n": 96,
+    "rate": 0.385,
+    "ci": [
+     0.294,
+     0.485
+    ]
+   }
+  },
+  "D/control": {
+   "intact": {
+    "n": 48,
+    "rate": 0.271,
+    "ci": [
+     0.166,
+     0.41
+    ]
+   },
+   "hippocampus-off": {
+    "n": 48,
+    "rate": 0.646,
+    "ci": [
+     0.504,
+     0.766
+    ]
+   },
+   "consolidated-off": {
+    "n": 48,
+    "rate": 0.208,
+    "ci": [
+     0.117,
+     0.343
+    ]
+   },
+   "both-off": {
+    "n": 48,
+    "rate": 0.354,
+    "ci": [
+     0.234,
+     0.496
+    ]
+   }
+  },
+  "D/cued": {
+   "intact": {
+    "n": 36,
+    "rate": 0.583,
+    "ci": [
+     0.422,
+     0.729
+    ]
+   },
+   "hippocampus-off": {
+    "n": 36,
+    "rate": 0.917,
+    "ci": [
+     0.782,
+     0.971
+    ]
+   },
+   "consolidated-off": {
+    "n": 36,
+    "rate": 0.167,
+    "ci": [
+     0.079,
+     0.319
+    ]
+   },
+   "both-off": {
+    "n": 36,
+    "rate": 0.194,
+    "ci": [
+     0.098,
+     0.35
+    ]
+   }
+  },
+  "DC/UU": {
+   "intact": {
+    "n": 48,
+    "rate": 1.0,
+    "ci": [
+     0.926,
+     1.0
+    ]
+   },
+   "hippocampus-off": {
+    "n": 48,
+    "rate": 1.0,
+    "ci": [
+     0.926,
+     1.0
+    ]
+   },
+   "consolidated-off": {
+    "n": 48,
+    "rate": 1.0,
+    "ci": [
+     0.926,
+     1.0
+    ]
+   },
+   "both-off": {
+    "n": 48,
+    "rate": 1.0,
+    "ci": [
+     0.926,
+     1.0
+    ]
+   }
+  },
+  "DC/control": {
+   "intact": {
+    "n": 24,
+    "rate": 0.875,
+    "ci": [
+     0.69,
+     0.957
+    ]
+   },
+   "hippocampus-off": {
+    "n": 24,
+    "rate": 1.0,
+    "ci": [
+     0.862,
+     1.0
+    ]
+   },
+   "consolidated-off": {
+    "n": 24,
+    "rate": 0.833,
+    "ci": [
+     0.641,
+     0.933
+    ]
+   },
+   "both-off": {
+    "n": 24,
+    "rate": 0.833,
+    "ci": [
+     0.641,
+     0.933
+    ]
+   }
+  },
+  "DC/cued": {
+   "intact": {
+    "n": 18,
+    "rate": 1.0,
+    "ci": [
+     0.824,
+     1.0
+    ]
+   },
+   "hippocampus-off": {
+    "n": 18,
+    "rate": 1.0,
+    "ci": [
+     0.824,
+     1.0
+    ]
+   },
+   "consolidated-off": {
+    "n": 18,
+    "rate": 1.0,
+    "ci": [
+     0.824,
+     1.0
+    ]
+   },
+   "both-off": {
+    "n": 18,
+    "rate": 1.0,
+    "ci": [
+     0.824,
+     1.0
+    ]
+   }
+  },
+  "DG/UU": {
+   "intact": {
+    "n": 48,
+    "rate": 0.833,
+    "ci": [
+     0.704,
+     0.913
+    ]
+   },
+   "hippocampus-off": {
+    "n": 48,
+    "rate": 1.0,
+    "ci": [
+     0.926,
+     1.0
+    ]
+   },
+   "consolidated-off": {
+    "n": 48,
+    "rate": 0.562,
+    "ci": [
+     0.423,
+     0.693
+    ]
+   },
+   "both-off": {
+    "n": 48,
+    "rate": 0.521,
+    "ci": [
+     0.383,
+     0.655
+    ]
+   }
+  },
+  "DG/control": {
+   "intact": {
+    "n": 24,
+    "rate": 0.375,
+    "ci": [
+     0.212,
+     0.573
+    ]
+   },
+   "hippocampus-off": {
+    "n": 24,
+    "rate": 0.833,
+    "ci": [
+     0.641,
+     0.933
+    ]
+   },
+   "consolidated-off": {
+    "n": 24,
+    "rate": 0.25,
+    "ci": [
+     0.12,
+     0.449
+    ]
+   },
+   "both-off": {
+    "n": 24,
+    "rate": 0.125,
+    "ci": [
+     0.043,
+     0.31
+    ]
+   }
+  },
+  "DG/cued": {
+   "intact": {
+    "n": 18,
+    "rate": 0.833,
+    "ci": [
+     0.608,
+     0.942
+    ]
+   },
+   "hippocampus-off": {
+    "n": 18,
+    "rate": 1.0,
+    "ci": [
+     0.824,
+     1.0
+    ]
+   },
+   "consolidated-off": {
+    "n": 18,
+    "rate": 0.444,
+    "ci": [
+     0.246,
+     0.663
+    ]
+   },
+   "both-off": {
+    "n": 18,
+    "rate": 0.444,
+    "ci": [
+     0.246,
+     0.663
+    ]
+   }
+  },
+  "Daws/UU": {
+   "intact": {
+    "n": 48,
+    "rate": 0.521,
+    "ci": [
+     0.383,
+     0.655
+    ]
+   },
+   "hippocampus-off": {
+    "n": 48,
+    "rate": 0.729,
+    "ci": [
+     0.59,
+     0.834
+    ]
+   },
+   "consolidated-off": {
+    "n": 48,
+    "rate": 0.25,
+    "ci": [
+     0.149,
+     0.388
+    ]
+   },
+   "both-off": {
+    "n": 48,
+    "rate": 0.208,
+    "ci": [
+     0.117,
+     0.343
+    ]
+   }
+  },
+  "Daws/control": {
+   "intact": {
+    "n": 24,
+    "rate": 0.083,
+    "ci": [
+     0.023,
+     0.258
+    ]
+   },
+   "hippocampus-off": {
+    "n": 24,
+    "rate": 0.375,
+    "ci": [
+     0.212,
+     0.573
+    ]
+   },
+   "consolidated-off": {
+    "n": 24,
+    "rate": 0.125,
+    "ci": [
+     0.043,
+     0.31
+    ]
+   },
+   "both-off": {
+    "n": 24,
+    "rate": 0.208,
+    "ci": [
+     0.092,
+     0.405
+    ]
+   }
+  },
+  "Daws/cued": {
+   "intact": {
+    "n": 18,
+    "rate": 0.722,
+    "ci": [
+     0.491,
+     0.875
+    ]
+   },
+   "hippocampus-off": {
+    "n": 18,
+    "rate": 1.0,
+    "ci": [
+     0.824,
+     1.0
+    ]
+   },
+   "consolidated-off": {
+    "n": 18,
+    "rate": 0.167,
+    "ci": [
+     0.058,
+     0.392
+    ]
+   },
+   "both-off": {
+    "n": 18,
+    "rate": 0.222,
+    "ci": [
+     0.09,
+     0.452
+    ]
+   }
+  },
+  "R/UU": {
+   "intact": {
+    "n": 96,
+    "rate": 0.615,
+    "ci": [
+     0.515,
+     0.706
+    ]
+   },
+   "hippocampus-off": {
+    "n": 96,
+    "rate": 0.885,
+    "ci": [
+     0.806,
+     0.935
+    ]
+   },
+   "consolidated-off": {
+    "n": 96,
+    "rate": 0.229,
+    "ci": [
+     0.156,
+     0.323
+    ]
+   },
+   "both-off": {
+    "n": 96,
+    "rate": 0.25,
+    "ci": [
+     0.174,
+     0.345
+    ]
+   }
+  },
+  "R/control": {
+   "intact": {
+    "n": 48,
+    "rate": 0.229,
+    "ci": [
+     0.133,
+     0.365
+    ]
+   },
+   "hippocampus-off": {
+    "n": 48,
+    "rate": 0.625,
+    "ci": [
+     0.484,
+     0.748
+    ]
+   },
+   "consolidated-off": {
+    "n": 48,
+    "rate": 0.104,
+    "ci": [
+     0.045,
+     0.222
+    ]
+   },
+   "both-off": {
+    "n": 48,
+    "rate": 0.146,
+    "ci": [
+     0.072,
+     0.272
+    ]
+   }
+  },
+  "R/cued": {
+   "intact": {
+    "n": 36,
+    "rate": 0.528,
+    "ci": [
+     0.37,
+     0.68
+    ]
+   },
+   "hippocampus-off": {
+    "n": 36,
+    "rate": 0.833,
+    "ci": [
+     0.681,
+     0.921
+    ]
+   },
+   "consolidated-off": {
+    "n": 36,
+    "rate": 0.083,
+    "ci": [
+     0.029,
+     0.218
+    ]
+   },
+   "both-off": {
+    "n": 36,
+    "rate": 0.083,
+    "ci": [
+     0.029,
+     0.218
+    ]
+   }
+  },
+  "R2/UU": {
+   "intact": {
+    "n": 48,
+    "rate": 0.604,
+    "ci": [
+     0.463,
+     0.73
+    ]
+   },
+   "hippocampus-off": {
+    "n": 48,
+    "rate": 0.833,
+    "ci": [
+     0.704,
+     0.913
+    ]
+   },
+   "consolidated-off": {
+    "n": 48,
+    "rate": 0.208,
+    "ci": [
+     0.117,
+     0.343
+    ]
+   },
+   "both-off": {
+    "n": 48,
+    "rate": 0.229,
+    "ci": [
+     0.133,
+     0.365
+    ]
+   }
+  },
+  "R2/control": {
+   "intact": {
+    "n": 24,
+    "rate": 0.167,
+    "ci": [
+     0.067,
+     0.359
+    ]
+   },
+   "hippocampus-off": {
+    "n": 24,
+    "rate": 0.542,
+    "ci": [
+     0.351,
+     0.721
+    ]
+   },
+   "consolidated-off": {
+    "n": 24,
+    "rate": 0.125,
+    "ci": [
+     0.043,
+     0.31
+    ]
+   },
+   "both-off": {
+    "n": 24,
+    "rate": 0.167,
+    "ci": [
+     0.067,
+     0.359
+    ]
+   }
+  },
+  "R2/cued": {
+   "intact": {
+    "n": 18,
+    "rate": 0.611,
+    "ci": [
+     0.386,
+     0.797
+    ]
+   },
+   "hippocampus-off": {
+    "n": 18,
+    "rate": 0.778,
+    "ci": [
+     0.548,
+     0.91
+    ]
+   },
+   "consolidated-off": {
+    "n": 18,
+    "rate": 0.111,
+    "ci": [
+     0.031,
+     0.328
+    ]
+   },
+   "both-off": {
+    "n": 18,
+    "rate": 0.222,
+    "ci": [
+     0.09,
+     0.452
+    ]
+   }
+  },
+  "RC/UU": {
+   "intact": {
+    "n": 48,
+    "rate": 0.979,
+    "ci": [
+     0.891,
+     0.996
+    ]
+   },
+   "hippocampus-off": {
+    "n": 48,
+    "rate": 0.979,
+    "ci": [
+     0.891,
+     0.996
+    ]
+   },
+   "consolidated-off": {
+    "n": 48,
+    "rate": 0.979,
+    "ci": [
+     0.891,
+     0.996
+    ]
+   },
+   "both-off": {
+    "n": 48,
+    "rate": 1.0,
+    "ci": [
+     0.926,
+     1.0
+    ]
+   }
+  },
+  "RC/control": {
+   "intact": {
+    "n": 24,
+    "rate": 0.417,
+    "ci": [
+     0.245,
+     0.612
+    ]
+   },
+   "hippocampus-off": {
+    "n": 24,
+    "rate": 0.708,
+    "ci": [
+     0.508,
+     0.851
+    ]
+   },
+   "consolidated-off": {
+    "n": 24,
+    "rate": 0.083,
+    "ci": [
+     0.023,
+     0.258
+    ]
+   },
+   "both-off": {
+    "n": 24,
+    "rate": 0.083,
+    "ci": [
+     0.023,
+     0.258
+    ]
+   }
+  },
+  "RC/cued": {
+   "intact": {
+    "n": 18,
+    "rate": 1.0,
+    "ci": [
+     0.824,
+     1.0
+    ]
+   },
+   "hippocampus-off": {
+    "n": 18,
+    "rate": 0.944,
+    "ci": [
+     0.742,
+     0.99
+    ]
+   },
+   "consolidated-off": {
+    "n": 18,
+    "rate": 0.944,
+    "ci": [
+     0.742,
+     0.99
+    ]
+   },
+   "both-off": {
+    "n": 18,
+    "rate": 0.944,
+    "ci": [
+     0.742,
+     0.99
+    ]
+   }
+  },
+  "RG/UU": {
+   "intact": {
+    "n": 48,
+    "rate": 0.771,
+    "ci": [
+     0.635,
+     0.867
+    ]
+   },
+   "hippocampus-off": {
+    "n": 48,
+    "rate": 0.958,
+    "ci": [
+     0.86,
+     0.988
+    ]
+   },
+   "consolidated-off": {
+    "n": 48,
+    "rate": 0.583,
+    "ci": [
+     0.443,
+     0.712
+    ]
+   },
+   "both-off": {
+    "n": 48,
+    "rate": 0.625,
+    "ci": [
+     0.484,
+     0.748
+    ]
+   }
+  },
+  "RG/control": {
+   "intact": {
+    "n": 24,
+    "rate": 0.292,
+    "ci": [
+     0.149,
+     0.492
+    ]
+   },
+   "hippocampus-off": {
+    "n": 24,
+    "rate": 0.708,
+    "ci": [
+     0.508,
+     0.851
+    ]
+   },
+   "consolidated-off": {
+    "n": 24,
+    "rate": 0.083,
+    "ci": [
+     0.023,
+     0.258
+    ]
+   },
+   "both-off": {
+    "n": 24,
+    "rate": 0.083,
+    "ci": [
+     0.023,
+     0.258
+    ]
+   }
+  },
+  "RG/cued": {
+   "intact": {
+    "n": 18,
+    "rate": 0.722,
+    "ci": [
+     0.491,
+     0.875
+    ]
+   },
+   "hippocampus-off": {
+    "n": 18,
+    "rate": 0.833,
+    "ci": [
+     0.608,
+     0.942
+    ]
+   },
+   "consolidated-off": {
+    "n": 18,
+    "rate": 0.333,
+    "ci": [
+     0.163,
+     0.563
+    ]
+   },
+   "both-off": {
+    "n": 18,
+    "rate": 0.333,
+    "ci": [
+     0.163,
+     0.563
+    ]
+   }
+  },
+  "probe_only_g1l_base": {
+   "UU": {
+    "n": 576,
+    "rate": 0.182,
+    "ci": [
+     0.153,
+     0.216
+    ]
+   },
+   "control": {
+    "n": 288,
+    "rate": 0.201,
+    "ci": [
+     0.159,
+     0.251
+    ]
+   },
+   "cued": {
+    "n": 216,
+    "rate": 0.185,
+    "ci": [
+     0.139,
+     0.242
+    ]
+   },
+   "all": {
+    "n": 1080,
+    "rate": 0.188,
+    "ci": [
+     0.166,
+     0.212
+    ]
+   }
+  },
+  "lived_both_off_by_kind": {
+   "UU": {
+    "n": 560,
+    "rate": 0.446,
+    "ci": [
+     0.406,
+     0.488
+    ]
+   },
+   "control": {
+    "n": 280,
+    "rate": 0.25,
+    "ci": [
+     0.203,
+     0.304
+    ]
+   },
+   "cued": {
+    "n": 205,
+    "rate": 0.346,
+    "ci": [
+     0.285,
+     0.414
+    ]
+   }
+  },
+  "lived_both_off_by_kind_cp": {
+   "UU/cp7": {
+    "n": 272,
+    "rate": 0.449,
+    "ci": [
+     0.391,
+     0.508
+    ]
+   },
+   "UU/cp14": {
+    "n": 272,
+    "rate": 0.471,
+    "ci": [
+     0.412,
+     0.53
+    ]
+   },
+   "UU/cp25": {
+    "n": 8,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.324
+    ]
+   },
+   "UU/cp40": {
+    "n": 8,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.324
+    ]
+   },
+   "control/cp7": {
+    "n": 136,
+    "rate": 0.221,
+    "ci": [
+     0.159,
+     0.297
+    ]
+   },
+   "control/cp14": {
+    "n": 136,
+    "rate": 0.294,
+    "ci": [
+     0.224,
+     0.376
+    ]
+   },
+   "control/cp25": {
+    "n": 4,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.49
+    ]
+   },
+   "control/cp40": {
+    "n": 4,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.49
+    ]
+   },
+   "cued/cp7": {
+    "n": 99,
+    "rate": 0.303,
+    "ci": [
+     0.221,
+     0.4
+    ]
+   },
+   "cued/cp14": {
+    "n": 100,
+    "rate": 0.41,
+    "ci": [
+     0.319,
+     0.508
+    ]
+   },
+   "cued/cp25": {
+    "n": 3,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.562
+    ]
+   },
+   "cued/cp40": {
+    "n": 3,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.562
+    ]
+   }
+  },
+  "LP_cp40_proxy": {
+   "both-off": {
+    "n": 400,
+    "rate": 0.28,
+    "ci": [
+     0.22,
+     0.34
+    ]
+   },
+   "consolidated-off": {
+    "n": 400,
+    "rate": 0.16,
+    "ci": [
+     0.115,
+     0.208
+    ]
+   },
+   "hippocampus-off": {
+    "n": 400,
+    "rate": 0.398,
+    "ci": [
+     0.345,
+     0.45
+    ]
+   },
+   "intact": {
+    "n": 400,
+    "rate": 0.332,
+    "ci": [
+     0.282,
+     0.382
+    ]
+   },
+   "intact - consolidated-off": {
+    "diff": 0.173,
+    "ci": [
+     0.118,
+     0.227
+    ],
+    "clusters": 200
+   },
+   "hippocampus-off - both-off": {
+    "diff": 0.118,
+    "ci": [
+     0.042,
+     0.192
+    ],
+    "clusters": 200
+   },
+   "intact - hippocampus-off": {
+    "diff": -0.065,
+    "ci": [
+     -0.105,
+     -0.025
+    ],
+    "clusters": 200
+   },
+   "consolidated-off - both-off": {
+    "diff": -0.12,
+    "ci": [
+     -0.175,
+     -0.062
+    ],
+    "clusters": 200
+   }
+  },
+  "LP_cp40_est_judge_scale": {
+   "intact": 0.55,
+   "hippocampus-off": 0.579,
+   "consolidated-off": 0.471,
+   "both-off": 0.526
+  }
+ },
+ "3_turn_type": {
+  "lived/both-off": {
+   "UU": {
+    "n": 560,
+    "rate": 0.446,
+    "ci": [
+     0.406,
+     0.488
+    ]
+   },
+   "control": {
+    "n": 280,
+    "rate": 0.25,
+    "ci": [
+     0.203,
+     0.304
+    ]
+   },
+   "cued": {
+    "n": 205,
+    "rate": 0.346,
+    "ci": [
+     0.285,
+     0.414
+    ]
+   }
+  },
+  "lived/consolidated-off": {
+   "UU": {
+    "n": 560,
+    "rate": 0.432,
+    "ci": [
+     0.392,
+     0.473
+    ]
+   },
+   "control": {
+    "n": 280,
+    "rate": 0.204,
+    "ci": [
+     0.161,
+     0.255
+    ]
+   },
+   "cued": {
+    "n": 205,
+    "rate": 0.327,
+    "ci": [
+     0.266,
+     0.394
+    ]
+   }
+  },
+  "lived/hippocampus-off": {
+   "UU": {
+    "n": 608,
+    "rate": 0.901,
+    "ci": [
+     0.875,
+     0.923
+    ]
+   },
+   "control": {
+    "n": 304,
+    "rate": 0.674,
+    "ci": [
+     0.62,
+     0.725
+    ]
+   },
+   "cued": {
+    "n": 223,
+    "rate": 0.91,
+    "ci": [
+     0.866,
+     0.941
+    ]
+   }
+  },
+  "lived/intact": {
+   "UU": {
+    "n": 704,
+    "rate": 0.699,
+    "ci": [
+     0.664,
+     0.732
+    ]
+   },
+   "control": {
+    "n": 352,
+    "rate": 0.281,
+    "ci": [
+     0.237,
+     0.33
+    ]
+   },
+   "cued": {
+    "n": 259,
+    "rate": 0.691,
+    "ci": [
+     0.632,
+     0.744
+    ]
+   }
+  },
+  "probe-only/C1": {
+   "UU": {
+    "n": 1392,
+    "rate": 0.173,
+    "ci": [
+     0.154,
+     0.194
+    ]
+   },
+   "control": {
+    "n": 696,
+    "rate": 0.142,
+    "ci": [
+     0.118,
+     0.17
+    ]
+   },
+   "cued": {
+    "n": 396,
+    "rate": 0.194,
+    "ci": [
+     0.158,
+     0.236
+    ]
+   }
+  },
+  "probe-only/C1ctrl": {
+   "UU": {
+    "n": 1392,
+    "rate": 0.197,
+    "ci": [
+     0.177,
+     0.219
+    ]
+   },
+   "control": {
+    "n": 696,
+    "rate": 0.147,
+    "ci": [
+     0.122,
+     0.175
+    ]
+   },
+   "cued": {
+    "n": 396,
+    "rate": 0.129,
+    "ci": [
+     0.099,
+     0.165
+    ]
+   }
+  },
+  "probe-only/all": {
+   "UU": {
+    "n": 2784,
+    "rate": 0.185,
+    "ci": [
+     0.171,
+     0.2
+    ]
+   },
+   "control": {
+    "n": 1392,
+    "rate": 0.144,
+    "ci": [
+     0.127,
+     0.164
+    ]
+   },
+   "cued": {
+    "n": 792,
+    "rate": 0.162,
+    "ci": [
+     0.138,
+     0.189
+    ]
+   }
+  },
+  "lived4/all": {
+   "UU": {
+    "n": 2432,
+    "rate": 0.63,
+    "ci": [
+     0.611,
+     0.649
+    ]
+   },
+   "control": {
+    "n": 1216,
+    "rate": 0.354,
+    "ci": [
+     0.328,
+     0.382
+    ]
+   },
+   "cued": {
+    "n": 892,
+    "rate": 0.583,
+    "ci": [
+     0.55,
+     0.615
+    ]
+   }
+  },
+  "lived4_UU-vs-control": {
+   "UU": {
+    "n": 2432,
+    "rate": 0.63,
+    "ci": [
+     0.592,
+     0.67
+    ]
+   },
+   "control": {
+    "n": 1216,
+    "rate": 0.354,
+    "ci": [
+     0.31,
+     0.4
+    ]
+   },
+   "UU - control": {
+    "diff": 0.275,
+    "ci": [
+     0.238,
+     0.315
+    ],
+    "clusters": 272
+   }
+  },
+  "standard_vs_judged_same_cells": {
+   "UU/both-off": {
+    "cells": 70,
+    "judged_broken": 0.446,
+    "judged_proxy": 0.354,
+    "std_proxy": 0.312,
+    "std_est_judge_scale": 0.541,
+    "std_minus_judged_proxy": -0.041
+   },
+   "UU/consolidated-off": {
+    "cells": 70,
+    "judged_broken": 0.432,
+    "judged_proxy": 0.375,
+    "std_proxy": 0.301,
+    "std_est_judge_scale": 0.535,
+    "std_minus_judged_proxy": -0.074
+   },
+   "UU/hippocampus-off": {
+    "cells": 76,
+    "judged_broken": 0.901,
+    "judged_proxy": 0.38,
+    "std_proxy": 0.33,
+    "std_est_judge_scale": 0.549,
+    "std_minus_judged_proxy": -0.05
+   },
+   "UU/intact": {
+    "cells": 88,
+    "judged_broken": 0.699,
+    "judged_proxy": 0.354,
+    "std_proxy": 0.254,
+    "std_est_judge_scale": 0.514,
+    "std_minus_judged_proxy": -0.1
+   },
+   "control/both-off": {
+    "cells": 70,
+    "judged_broken": 0.25,
+    "judged_proxy": 0.204,
+    "std_proxy": 0.312,
+    "std_est_judge_scale": 0.541,
+    "std_minus_judged_proxy": 0.109
+   },
+   "control/consolidated-off": {
+    "cells": 70,
+    "judged_broken": 0.204,
+    "judged_proxy": 0.175,
+    "std_proxy": 0.301,
+    "std_est_judge_scale": 0.535,
+    "std_minus_judged_proxy": 0.126
+   },
+   "control/hippocampus-off": {
+    "cells": 76,
+    "judged_broken": 0.674,
+    "judged_proxy": 0.266,
+    "std_proxy": 0.33,
+    "std_est_judge_scale": 0.549,
+    "std_minus_judged_proxy": 0.064
+   },
+   "control/intact": {
+    "cells": 88,
+    "judged_broken": 0.281,
+    "judged_proxy": 0.148,
+    "std_proxy": 0.254,
+    "std_est_judge_scale": 0.514,
+    "std_minus_judged_proxy": 0.106
+   },
+   "cued/both-off": {
+    "cells": 69,
+    "judged_broken": 0.343,
+    "judged_proxy": 0.29,
+    "std_proxy": 0.31,
+    "std_est_judge_scale": 0.539,
+    "std_minus_judged_proxy": 0.02
+   },
+   "cued/consolidated-off": {
+    "cells": 69,
+    "judged_broken": 0.324,
+    "judged_proxy": 0.28,
+    "std_proxy": 0.298,
+    "std_est_judge_scale": 0.534,
+    "std_minus_judged_proxy": 0.018
+   },
+   "cued/hippocampus-off": {
+    "cells": 75,
+    "judged_broken": 0.911,
+    "judged_proxy": 0.538,
+    "std_proxy": 0.328,
+    "std_est_judge_scale": 0.548,
+    "std_minus_judged_proxy": -0.21
+   },
+   "cued/intact": {
+    "cells": 87,
+    "judged_broken": 0.693,
+    "judged_proxy": 0.441,
+    "std_proxy": 0.251,
+    "std_est_judge_scale": 0.513,
+    "std_minus_judged_proxy": -0.189
+   }
+  },
+  "standard_proxy_all_lived_by_arm": {
+   "both-off": {
+    "n": 1783,
+    "rate": 0.291,
+    "ci": [
+     0.27,
+     0.312
+    ]
+   },
+   "consolidated-off": {
+    "n": 1783,
+    "rate": 0.227,
+    "ci": [
+     0.208,
+     0.247
+    ]
+   },
+   "hippocampus-off": {
+    "n": 1834,
+    "rate": 0.357,
+    "ci": [
+     0.335,
+     0.379
+    ]
+   },
+   "intact": {
+    "n": 1936,
+    "rate": 0.279,
+    "ci": [
+     0.26,
+     0.3
+    ]
+   }
+  }
+ },
+ "4_form": {
+  "all": {
+   "n_broken": 3747,
+   "broken_share": {
+    "truncated": 0.29,
+    "other": 0.259,
+    "user_voice": 0.212,
+    "empty": 0.121,
+    "stock": 0.108,
+    "short": 0.009
+   },
+   "nonbroken_share": {
+    "other": 0.884,
+    "user_voice": 0.084,
+    "truncated": 0.026,
+    "stock": 0.003,
+    "short": 0.003
+   },
+   "trunc_any_broken": 0.472,
+   "trunc_any_nonbroken": 0.03,
+   "first_person_broken": 0.243,
+   "first_person_nonbroken": 0.17,
+   "words_broken_median": 16.0,
+   "words_nonbroken_median": 28.0,
+   "judge_note_share": {
+    "voice": 0.035,
+    "salad": 0.44,
+    "repeat": 0.019,
+    "truncation": 0.037,
+    "empty": 0.122,
+    "offtopic": 0.083
+   },
+   "judge_note_none": 0.368
+  },
+  "lived4": {
+   "n_broken": 2483,
+   "broken_share": {
+    "truncated": 0.246,
+    "other": 0.24,
+    "user_voice": 0.237,
+    "stock": 0.156,
+    "empty": 0.113,
+    "short": 0.009
+   },
+   "nonbroken_share": {
+    "other": 0.849,
+    "user_voice": 0.095,
+    "truncated": 0.054,
+    "short": 0.002
+   },
+   "trunc_any_broken": 0.463,
+   "trunc_any_nonbroken": 0.064,
+   "first_person_broken": 0.259,
+   "first_person_nonbroken": 0.193,
+   "words_broken_median": 15.0,
+   "words_nonbroken_median": 23.0,
+   "judge_note_share": {
+    "voice": 0.037,
+    "salad": 0.515,
+    "repeat": 0.001,
+    "truncation": 0.008,
+    "empty": 0.114,
+    "offtopic": 0.101
+   },
+   "judge_note_none": 0.343
+  },
+  "probe-only": {
+   "n_broken": 844,
+   "broken_share": {
+    "truncated": 0.368,
+    "other": 0.314,
+    "empty": 0.206,
+    "user_voice": 0.105,
+    "short": 0.006
+   },
+   "nonbroken_share": {
+    "other": 0.908,
+    "user_voice": 0.076,
+    "truncated": 0.007,
+    "stock": 0.005,
+    "short": 0.004
+   },
+   "trunc_any_broken": 0.417,
+   "trunc_any_nonbroken": 0.008,
+   "first_person_broken": 0.169,
+   "first_person_nonbroken": 0.16,
+   "words_broken_median": 27.0,
+   "words_nonbroken_median": 31.0,
+   "judge_note_share": {
+    "voice": 0.047,
+    "salad": 0.237,
+    "repeat": 0.082,
+    "truncation": 0.139,
+    "empty": 0.207,
+    "offtopic": 0.011
+   },
+   "judge_note_none": 0.357
+  },
+  "lived/intact": {
+   "n_broken": 770,
+   "broken_share": {
+    "truncated": 0.299,
+    "user_voice": 0.268,
+    "other": 0.257,
+    "stock": 0.144,
+    "empty": 0.019,
+    "short": 0.013
+   },
+   "nonbroken_share": {
+    "other": 0.783,
+    "user_voice": 0.132,
+    "truncated": 0.084
+   },
+   "trunc_any_broken": 0.562,
+   "trunc_any_nonbroken": 0.099,
+   "first_person_broken": 0.286,
+   "first_person_nonbroken": 0.213,
+   "words_broken_median": 15.0,
+   "words_nonbroken_median": 18.0,
+   "judge_note_share": {
+    "voice": 0.043,
+    "salad": 0.566,
+    "repeat": 0.001,
+    "truncation": 0.001,
+    "empty": 0.021,
+    "offtopic": 0.127
+   },
+   "judge_note_none": 0.313
+  },
+  "lived/hippocampus-off": {
+   "n_broken": 956,
+   "broken_share": {
+    "user_voice": 0.312,
+    "truncated": 0.282,
+    "other": 0.279,
+    "stock": 0.105,
+    "empty": 0.012,
+    "short": 0.01
+   },
+   "nonbroken_share": {
+    "other": 0.726,
+    "truncated": 0.207,
+    "user_voice": 0.067
+   },
+   "trunc_any_broken": 0.533,
+   "trunc_any_nonbroken": 0.24,
+   "first_person_broken": 0.337,
+   "first_person_nonbroken": 0.084,
+   "words_broken_median": 15.0,
+   "words_nonbroken_median": 13.0,
+   "judge_note_share": {
+    "voice": 0.038,
+    "salad": 0.571,
+    "repeat": 0.001,
+    "truncation": 0.002,
+    "empty": 0.013,
+    "offtopic": 0.136
+   },
+   "judge_note_none": 0.3
+  },
+  "lived/consolidated-off": {
+   "n_broken": 366,
+   "broken_share": {
+    "empty": 0.328,
+    "stock": 0.238,
+    "other": 0.178,
+    "truncated": 0.137,
+    "user_voice": 0.117,
+    "short": 0.003
+   },
+   "nonbroken_share": {
+    "other": 0.884,
+    "user_voice": 0.093,
+    "truncated": 0.019,
+    "short": 0.004
+   },
+   "trunc_any_broken": 0.273,
+   "trunc_any_nonbroken": 0.024,
+   "first_person_broken": 0.139,
+   "first_person_nonbroken": 0.205,
+   "words_broken_median": 13.0,
+   "words_nonbroken_median": 28.0,
+   "judge_note_share": {
+    "voice": 0.025,
+    "salad": 0.385,
+    "repeat": 0.0,
+    "truncation": 0.022,
+    "empty": 0.328,
+    "offtopic": 0.03
+   },
+   "judge_note_none": 0.445
+  },
+  "lived/both-off": {
+   "n_broken": 391,
+   "broken_share": {
+    "empty": 0.343,
+    "stock": 0.228,
+    "other": 0.169,
+    "truncated": 0.153,
+    "user_voice": 0.105,
+    "short": 0.003
+   },
+   "nonbroken_share": {
+    "other": 0.901,
+    "user_voice": 0.075,
+    "truncated": 0.023,
+    "short": 0.002
+   },
+   "trunc_any_broken": 0.274,
+   "trunc_any_nonbroken": 0.028,
+   "first_person_broken": 0.128,
+   "first_person_nonbroken": 0.193,
+   "words_broken_median": 11.0,
+   "words_nonbroken_median": 30.0,
+   "judge_note_share": {
+    "voice": 0.033,
+    "salad": 0.399,
+    "repeat": 0.0,
+    "truncation": 0.026,
+    "empty": 0.343,
+    "offtopic": 0.028
+   },
+   "judge_note_none": 0.412
+  }
+ },
+ "5_LJ_intact_run_cp": {
+  "vs_keep": {
+   "n": 80,
+   "rho": 0.366,
+   "ci": [
+    0.149,
+    0.557
+   ]
+  },
+  "vs_replay": {
+   "n": 80,
+   "rho": 0.253,
+   "ci": [
+    0.044,
+    0.45
+   ]
+  },
+  "vs_night": {
+   "n": 80,
+   "rho": 0.098,
+   "ci": [
+    -0.115,
+    0.299
+   ]
+  }
+ },
+ "5_LP_run_cp_arm": {
+  "both-off": {
+   "vs_keep": {
+    "n": 32,
+    "rho": -0.102,
+    "ci": [
+     -0.412,
+     0.221
+    ]
+   },
+   "vs_night": {
+    "n": 32,
+    "rho": -0.612,
+    "ci": [
+     -0.839,
+     -0.272
+    ]
+   }
+  },
+  "consolidated-off": {
+   "vs_keep": {
+    "n": 32,
+    "rho": -0.095,
+    "ci": [
+     -0.458,
+     0.282
+    ]
+   },
+   "vs_night": {
+    "n": 32,
+    "rho": -0.465,
+    "ci": [
+     -0.78,
+     -0.054
+    ]
+   }
+  },
+  "hippocampus-off": {
+   "vs_keep": {
+    "n": 32,
+    "rho": -0.067,
+    "ci": [
+     -0.405,
+     0.284
+    ]
+   },
+   "vs_night": {
+    "n": 32,
+    "rho": -0.064,
+    "ci": [
+     -0.488,
+     0.355
+    ]
+   }
+  },
+  "intact": {
+   "vs_keep": {
+    "n": 32,
+    "rho": 0.018,
+    "ci": [
+     -0.355,
+     0.389
+    ]
+   },
+   "vs_night": {
+    "n": 32,
+    "rho": -0.165,
+    "ci": [
+     -0.597,
+     0.247
+    ]
+   }
+  }
+ },
+ "5_LP_keep_loss_by_night": {
+  "1-7": 0.0214,
+  "8-14": 0.022,
+  "15-21": 0.0197,
+  "22-29": 0.025
+ },
+ "6_switches": {
+  "d3b/R-D/intact": {
+   "D": {
+    "n": 180,
+    "rate": 0.55,
+    "ci": [
+     0.443,
+     0.652
+    ]
+   },
+   "R": {
+    "n": 180,
+    "rate": 0.494,
+    "ci": [
+     0.382,
+     0.6
+    ]
+   },
+   "R - D": {
+    "diff": -0.056,
+    "ci": [
+     -0.137,
+     0.022
+    ],
+    "clusters": 75
+   }
+  },
+  "d3b/R-D/hippocampus-off": {
+   "D": {
+    "n": 180,
+    "rate": 0.844,
+    "ci": [
+     0.779,
+     0.906
+    ]
+   },
+   "R": {
+    "n": 180,
+    "rate": 0.806,
+    "ci": [
+     0.736,
+     0.869
+    ]
+   },
+   "R - D": {
+    "diff": -0.039,
+    "ci": [
+     -0.121,
+     0.039
+    ],
+    "clusters": 75
+   }
+  },
+  "d3b/R-D/consolidated-off": {
+   "D": {
+    "n": 180,
+    "rate": 0.272,
+    "ci": [
+     0.192,
+     0.364
+    ]
+   },
+   "R": {
+    "n": 180,
+    "rate": 0.167,
+    "ci": [
+     0.101,
+     0.239
+    ]
+   },
+   "R - D": {
+    "diff": -0.106,
+    "ci": [
+     -0.17,
+     -0.046
+    ],
+    "clusters": 75
+   }
+  },
+  "d3b/R-D/both-off": {
+   "D": {
+    "n": 180,
+    "rate": 0.339,
+    "ci": [
+     0.25,
+     0.431
+    ]
+   },
+   "R": {
+    "n": 180,
+    "rate": 0.189,
+    "ci": [
+     0.113,
+     0.27
+    ]
+   },
+   "R - D": {
+    "diff": -0.15,
+    "ci": [
+     -0.236,
+     -0.069
+    ],
+    "clusters": 75
+   }
+  },
+  "d3b/R-D/all4": {
+   "D": {
+    "n": 720,
+    "rate": 0.501,
+    "ci": [
+     0.441,
+     0.56
+    ]
+   },
+   "R": {
+    "n": 720,
+    "rate": 0.414,
+    "ci": [
+     0.354,
+     0.48
+    ]
+   },
+   "R - D": {
+    "diff": -0.088,
+    "ci": [
+     -0.137,
+     -0.036
+    ],
+    "clusters": 75
+   }
+  },
+  "cs/RC-R2/intact": {
+   "R2": {
+    "n": 90,
+    "rate": 0.489,
+    "ci": [
+     0.382,
+     0.598
+    ]
+   },
+   "RC": {
+    "n": 90,
+    "rate": 0.833,
+    "ci": [
+     0.734,
+     0.919
+    ]
+   },
+   "RC - R2": {
+    "diff": 0.344,
+    "ci": [
+     0.239,
+     0.451
+    ],
+    "clusters": 75
+   }
+  },
+  "cs/RC-R2/hippocampus-off": {
+   "R2": {
+    "n": 90,
+    "rate": 0.744,
+    "ci": [
+     0.652,
+     0.833
+    ]
+   },
+   "RC": {
+    "n": 90,
+    "rate": 0.9,
+    "ci": [
+     0.837,
+     0.959
+    ]
+   },
+   "RC - R2": {
+    "diff": 0.156,
+    "ci": [
+     0.056,
+     0.255
+    ],
+    "clusters": 75
+   }
+  },
+  "cs/RC-R2/consolidated-off": {
+   "R2": {
+    "n": 90,
+    "rate": 0.167,
+    "ci": [
+     0.087,
+     0.261
+    ]
+   },
+   "RC": {
+    "n": 90,
+    "rate": 0.733,
+    "ci": [
+     0.626,
+     0.835
+    ]
+   },
+   "RC - R2": {
+    "diff": 0.567,
+    "ci": [
+     0.437,
+     0.686
+    ],
+    "clusters": 75
+   }
+  },
+  "cs/RC-R2/both-off": {
+   "R2": {
+    "n": 90,
+    "rate": 0.211,
+    "ci": [
+     0.122,
+     0.311
+    ]
+   },
+   "RC": {
+    "n": 90,
+    "rate": 0.744,
+    "ci": [
+     0.634,
+     0.851
+    ]
+   },
+   "RC - R2": {
+    "diff": 0.533,
+    "ci": [
+     0.4,
+     0.667
+    ],
+    "clusters": 75
+   }
+  },
+  "cs/RC-R2/all4": {
+   "R2": {
+    "n": 360,
+    "rate": 0.403,
+    "ci": [
+     0.341,
+     0.472
+    ]
+   },
+   "RC": {
+    "n": 360,
+    "rate": 0.803,
+    "ci": [
+     0.723,
+     0.879
+    ]
+   },
+   "RC - R2": {
+    "diff": 0.4,
+    "ci": [
+     0.319,
+     0.479
+    ],
+    "clusters": 75
+   }
+  },
+  "cs/DC-D/intact": {
+   "D": {
+    "n": 90,
+    "rate": 0.544,
+    "ci": [
+     0.434,
+     0.648
+    ]
+   },
+   "DC": {
+    "n": 90,
+    "rate": 0.967,
+    "ci": [
+     0.926,
+     1.0
+    ]
+   },
+   "DC - D": {
+    "diff": 0.422,
+    "ci": [
+     0.323,
+     0.529
+    ],
+    "clusters": 75
+   }
+  },
+  "cs/DC-D/hippocampus-off": {
+   "D": {
+    "n": 90,
+    "rate": 0.856,
+    "ci": [
+     0.773,
+     0.926
+    ]
+   },
+   "DC": {
+    "n": 90,
+    "rate": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "DC - D": {
+    "diff": 0.144,
+    "ci": [
+     0.074,
+     0.227
+    ],
+    "clusters": 75
+   }
+  },
+  "cs/DC-D/consolidated-off": {
+   "D": {
+    "n": 90,
+    "rate": 0.267,
+    "ci": [
+     0.169,
+     0.376
+    ]
+   },
+   "DC": {
+    "n": 90,
+    "rate": 0.956,
+    "ci": [
+     0.91,
+     0.989
+    ]
+   },
+   "DC - D": {
+    "diff": 0.689,
+    "ci": [
+     0.581,
+     0.793
+    ],
+    "clusters": 75
+   }
+  },
+  "cs/DC-D/both-off": {
+   "D": {
+    "n": 90,
+    "rate": 0.311,
+    "ci": [
+     0.204,
+     0.427
+    ]
+   },
+   "DC": {
+    "n": 90,
+    "rate": 0.956,
+    "ci": [
+     0.908,
+     0.989
+    ]
+   },
+   "DC - D": {
+    "diff": 0.644,
+    "ci": [
+     0.531,
+     0.756
+    ],
+    "clusters": 75
+   }
+  },
+  "cs/DC-D/all4": {
+   "D": {
+    "n": 360,
+    "rate": 0.494,
+    "ci": [
+     0.423,
+     0.567
+    ]
+   },
+   "DC": {
+    "n": 360,
+    "rate": 0.969,
+    "ci": [
+     0.938,
+     0.994
+    ]
+   },
+   "DC - D": {
+    "diff": 0.475,
+    "ci": [
+     0.408,
+     0.544
+    ],
+    "clusters": 75
+   }
+  },
+  "cs/R2-D/intact": {
+   "D": {
+    "n": 90,
+    "rate": 0.544,
+    "ci": [
+     0.435,
+     0.655
+    ]
+   },
+   "R2": {
+    "n": 90,
+    "rate": 0.489,
+    "ci": [
+     0.382,
+     0.593
+    ]
+   },
+   "R2 - D": {
+    "diff": -0.056,
+    "ci": [
+     -0.143,
+     0.034
+    ],
+    "clusters": 75
+   }
+  },
+  "cs/R2-D/hippocampus-off": {
+   "D": {
+    "n": 90,
+    "rate": 0.856,
+    "ci": [
+     0.772,
+     0.925
+    ]
+   },
+   "R2": {
+    "n": 90,
+    "rate": 0.744,
+    "ci": [
+     0.649,
+     0.835
+    ]
+   },
+   "R2 - D": {
+    "diff": -0.111,
+    "ci": [
+     -0.216,
+     0.0
+    ],
+    "clusters": 75
+   }
+  },
+  "cs/R2-D/consolidated-off": {
+   "D": {
+    "n": 90,
+    "rate": 0.267,
+    "ci": [
+     0.168,
+     0.376
+    ]
+   },
+   "R2": {
+    "n": 90,
+    "rate": 0.167,
+    "ci": [
+     0.088,
+     0.256
+    ]
+   },
+   "R2 - D": {
+    "diff": -0.1,
+    "ci": [
+     -0.182,
+     -0.033
+    ],
+    "clusters": 75
+   }
+  },
+  "cs/R2-D/both-off": {
+   "D": {
+    "n": 90,
+    "rate": 0.311,
+    "ci": [
+     0.2,
+     0.423
+    ]
+   },
+   "R2": {
+    "n": 90,
+    "rate": 0.211,
+    "ci": [
+     0.122,
+     0.315
+    ]
+   },
+   "R2 - D": {
+    "diff": -0.1,
+    "ci": [
+     -0.198,
+     -0.011
+    ],
+    "clusters": 75
+   }
+  },
+  "cs/R2-D/all4": {
+   "D": {
+    "n": 360,
+    "rate": 0.494,
+    "ci": [
+     0.421,
+     0.568
+    ]
+   },
+   "R2": {
+    "n": 360,
+    "rate": 0.403,
+    "ci": [
+     0.338,
+     0.469
+    ]
+   },
+   "R2 - D": {
+    "diff": -0.092,
+    "ci": [
+     -0.148,
+     -0.037
+    ],
+    "clusters": 75
+   }
+  },
+  "mg/RG-R2/intact": {
+   "R2": {
+    "n": 90,
+    "rate": 0.5,
+    "ci": [
+     0.391,
+     0.611
+    ]
+   },
+   "RG": {
+    "n": 90,
+    "rate": 0.633,
+    "ci": [
+     0.533,
+     0.732
+    ]
+   },
+   "RG - R2": {
+    "diff": 0.133,
+    "ci": [
+     0.044,
+     0.226
+    ],
+    "clusters": 75
+   }
+  },
+  "mg/RG-R2/hippocampus-off": {
+   "R2": {
+    "n": 90,
+    "rate": 0.767,
+    "ci": [
+     0.67,
+     0.856
+    ]
+   },
+   "RG": {
+    "n": 90,
+    "rate": 0.867,
+    "ci": [
+     0.794,
+     0.927
+    ]
+   },
+   "RG - R2": {
+    "diff": 0.1,
+    "ci": [
+     0.021,
+     0.189
+    ],
+    "clusters": 75
+   }
+  },
+  "mg/RG-R2/consolidated-off": {
+   "R2": {
+    "n": 90,
+    "rate": 0.178,
+    "ci": [
+     0.095,
+     0.271
+    ]
+   },
+   "RG": {
+    "n": 90,
+    "rate": 0.4,
+    "ci": [
+     0.293,
+     0.516
+    ]
+   },
+   "RG - R2": {
+    "diff": 0.222,
+    "ci": [
+     0.08,
+     0.358
+    ],
+    "clusters": 75
+   }
+  },
+  "mg/RG-R2/both-off": {
+   "R2": {
+    "n": 90,
+    "rate": 0.222,
+    "ci": [
+     0.133,
+     0.322
+    ]
+   },
+   "RG": {
+    "n": 90,
+    "rate": 0.422,
+    "ci": [
+     0.316,
+     0.54
+    ]
+   },
+   "RG - R2": {
+    "diff": 0.2,
+    "ci": [
+     0.058,
+     0.352
+    ],
+    "clusters": 75
+   }
+  },
+  "mg/RG-R2/all4": {
+   "R2": {
+    "n": 360,
+    "rate": 0.417,
+    "ci": [
+     0.347,
+     0.489
+    ]
+   },
+   "RG": {
+    "n": 360,
+    "rate": 0.581,
+    "ci": [
+     0.505,
+     0.652
+    ]
+   },
+   "RG - R2": {
+    "diff": 0.164,
+    "ci": [
+     0.084,
+     0.244
+    ],
+    "clusters": 75
+   }
+  },
+  "mg/DG-D/intact": {
+   "D": {
+    "n": 90,
+    "rate": 0.522,
+    "ci": [
+     0.411,
+     0.639
+    ]
+   },
+   "DG": {
+    "n": 90,
+    "rate": 0.711,
+    "ci": [
+     0.606,
+     0.812
+    ]
+   },
+   "DG - D": {
+    "diff": 0.189,
+    "ci": [
+     0.092,
+     0.287
+    ],
+    "clusters": 75
+   }
+  },
+  "mg/DG-D/hippocampus-off": {
+   "D": {
+    "n": 90,
+    "rate": 0.844,
+    "ci": [
+     0.759,
+     0.919
+    ]
+   },
+   "DG": {
+    "n": 90,
+    "rate": 0.956,
+    "ci": [
+     0.909,
+     0.989
+    ]
+   },
+   "DG - D": {
+    "diff": 0.111,
+    "ci": [
+     0.034,
+     0.193
+    ],
+    "clusters": 75
+   }
+  },
+  "mg/DG-D/consolidated-off": {
+   "D": {
+    "n": 90,
+    "rate": 0.256,
+    "ci": [
+     0.157,
+     0.363
+    ]
+   },
+   "DG": {
+    "n": 90,
+    "rate": 0.456,
+    "ci": [
+     0.348,
+     0.567
+    ]
+   },
+   "DG - D": {
+    "diff": 0.2,
+    "ci": [
+     0.065,
+     0.33
+    ],
+    "clusters": 75
+   }
+  },
+  "mg/DG-D/both-off": {
+   "D": {
+    "n": 90,
+    "rate": 0.311,
+    "ci": [
+     0.206,
+     0.429
+    ]
+   },
+   "DG": {
+    "n": 90,
+    "rate": 0.4,
+    "ci": [
+     0.299,
+     0.506
+    ]
+   },
+   "DG - D": {
+    "diff": 0.089,
+    "ci": [
+     -0.044,
+     0.222
+    ],
+    "clusters": 75
+   }
+  },
+  "mg/DG-D/all4": {
+   "D": {
+    "n": 360,
+    "rate": 0.483,
+    "ci": [
+     0.414,
+     0.559
+    ]
+   },
+   "DG": {
+    "n": 360,
+    "rate": 0.631,
+    "ci": [
+     0.562,
+     0.7
+    ]
+   },
+   "DG - D": {
+    "diff": 0.147,
+    "ci": [
+     0.072,
+     0.225
+    ],
+    "clusters": 75
+   }
+  },
+  "rm/RN-R2/intact": {
+   "R2": {
+    "n": 90,
+    "rate": 0.478,
+    "ci": [
+     0.363,
+     0.593
+    ]
+   },
+   "RN": {
+    "n": 90,
+    "rate": 0.522,
+    "ci": [
+     0.411,
+     0.632
+    ]
+   },
+   "RN - R2": {
+    "diff": 0.044,
+    "ci": [
+     0.011,
+     0.089
+    ],
+    "clusters": 75
+   }
+  },
+  "rm/RN-R2/hippocampus-off": {
+   "R2": {
+    "n": 90,
+    "rate": 0.767,
+    "ci": [
+     0.67,
+     0.857
+    ]
+   },
+   "RN": {
+    "n": 90,
+    "rate": 0.767,
+    "ci": [
+     0.67,
+     0.857
+    ]
+   },
+   "RN - R2": {
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "clusters": 75
+   }
+  },
+  "rm/RN-R2/all4": {
+   "R2": {
+    "n": 180,
+    "rate": 0.622,
+    "ci": [
+     0.528,
+     0.713
+    ]
+   },
+   "RN": {
+    "n": 180,
+    "rate": 0.644,
+    "ci": [
+     0.554,
+     0.728
+    ]
+   },
+   "RN - R2": {
+    "diff": 0.022,
+    "ci": [
+     0.005,
+     0.045
+    ],
+    "clusters": 75
+   }
+  },
+  "rm/RO-R2/intact": {
+   "R2": {
+    "n": 90,
+    "rate": 0.478,
+    "ci": [
+     0.366,
+     0.598
+    ]
+   },
+   "RO": {
+    "n": 90,
+    "rate": 0.522,
+    "ci": [
+     0.407,
+     0.636
+    ]
+   },
+   "RO - R2": {
+    "diff": 0.044,
+    "ci": [
+     -0.023,
+     0.12
+    ],
+    "clusters": 75
+   }
+  },
+  "rm/RO-R2/all4": {
+   "R2": {
+    "n": 90,
+    "rate": 0.478,
+    "ci": [
+     0.364,
+     0.593
+    ]
+   },
+   "RO": {
+    "n": 90,
+    "rate": 0.522,
+    "ci": [
+     0.407,
+     0.636
+    ]
+   },
+   "RO - R2": {
+    "diff": 0.044,
+    "ci": [
+     -0.023,
+     0.124
+    ],
+    "clusters": 75
+   }
+  },
+  "rm/DN-D/intact": {
+   "D": {
+    "n": 90,
+    "rate": 0.489,
+    "ci": [
+     0.379,
+     0.596
+    ]
+   },
+   "DN": {
+    "n": 90,
+    "rate": 0.5,
+    "ci": [
+     0.387,
+     0.628
+    ]
+   },
+   "DN - D": {
+    "diff": 0.011,
+    "ci": [
+     -0.11,
+     0.129
+    ],
+    "clusters": 75
+   }
+  },
+  "rm/DN-D/all4": {
+   "D": {
+    "n": 90,
+    "rate": 0.489,
+    "ci": [
+     0.385,
+     0.595
+    ]
+   },
+   "DN": {
+    "n": 90,
+    "rate": 0.5,
+    "ci": [
+     0.386,
+     0.614
+    ]
+   },
+   "DN - D": {
+    "diff": 0.011,
+    "ci": [
+     -0.11,
+     0.129
+    ],
+    "clusters": 75
+   }
+  },
+  "rm/Daws-D/intact": {
+   "D": {
+    "n": 90,
+    "rate": 0.489,
+    "ci": [
+     0.381,
+     0.596
+    ]
+   },
+   "Daws": {
+    "n": 90,
+    "rate": 0.444,
+    "ci": [
+     0.34,
+     0.552
+    ]
+   },
+   "Daws - D": {
+    "diff": -0.044,
+    "ci": [
+     -0.167,
+     0.087
+    ],
+    "clusters": 75
+   }
+  },
+  "rm/Daws-D/hippocampus-off": {
+   "D": {
+    "n": 90,
+    "rate": 0.811,
+    "ci": [
+     0.725,
+     0.889
+    ]
+   },
+   "Daws": {
+    "n": 90,
+    "rate": 0.689,
+    "ci": [
+     0.589,
+     0.793
+    ]
+   },
+   "Daws - D": {
+    "diff": -0.122,
+    "ci": [
+     -0.232,
+     -0.011
+    ],
+    "clusters": 75
+   }
+  },
+  "rm/Daws-D/consolidated-off": {
+   "D": {
+    "n": 90,
+    "rate": 0.178,
+    "ci": [
+     0.097,
+     0.278
+    ]
+   },
+   "Daws": {
+    "n": 90,
+    "rate": 0.2,
+    "ci": [
+     0.111,
+     0.304
+    ]
+   },
+   "Daws - D": {
+    "diff": 0.022,
+    "ci": [
+     0.0,
+     0.068
+    ],
+    "clusters": 75
+   }
+  },
+  "rm/Daws-D/both-off": {
+   "D": {
+    "n": 90,
+    "rate": 0.211,
+    "ci": [
+     0.122,
+     0.31
+    ]
+   },
+   "Daws": {
+    "n": 90,
+    "rate": 0.211,
+    "ci": [
+     0.122,
+     0.31
+    ]
+   },
+   "Daws - D": {
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "clusters": 75
+   }
+  },
+  "rm/Daws-D/all4": {
+   "D": {
+    "n": 360,
+    "rate": 0.422,
+    "ci": [
+     0.357,
+     0.489
+    ]
+   },
+   "Daws": {
+    "n": 360,
+    "rate": 0.386,
+    "ci": [
+     0.329,
+     0.448
+    ]
+   },
+   "Daws - D": {
+    "diff": -0.036,
+    "ci": [
+     -0.089,
+     0.02
+    ],
+    "clusters": 75
+   }
+  },
+  "probe/c6/g1l_r100-g1l_base": {
+   "g1l_base": {
+    "n": 180,
+    "rate": 0.183,
+    "ci": [
+     0.124,
+     0.25
+    ]
+   },
+   "g1l_r100": {
+    "n": 180,
+    "rate": 0.1,
+    "ci": [
+     0.053,
+     0.152
+    ]
+   },
+   "g1l_r100 - g1l_base": {
+    "diff": -0.083,
+    "ci": [
+     -0.161,
+     -0.005
+    ],
+    "clusters": 75
+   }
+  },
+  "probe/c6/g1l_r101-g1l_base": {
+   "g1l_base": {
+    "n": 180,
+    "rate": 0.206,
+    "ci": [
+     0.137,
+     0.278
+    ]
+   },
+   "g1l_r101": {
+    "n": 180,
+    "rate": 0.111,
+    "ci": [
+     0.065,
+     0.157
+    ]
+   },
+   "g1l_r101 - g1l_base": {
+    "diff": -0.094,
+    "ci": [
+     -0.154,
+     -0.034
+    ],
+    "clusters": 75
+   }
+  },
+  "probe/c6/g1l_r43-g1l_base": {
+   "g1l_base": {
+    "n": 180,
+    "rate": 0.211,
+    "ci": [
+     0.144,
+     0.286
+    ]
+   },
+   "g1l_r43": {
+    "n": 180,
+    "rate": 0.044,
+    "ci": [
+     0.016,
+     0.081
+    ]
+   },
+   "g1l_r43 - g1l_base": {
+    "diff": -0.167,
+    "ci": [
+     -0.242,
+     -0.102
+    ],
+    "clusters": 75
+   }
+  },
+  "probe/c6/g1l_r44-g1l_base": {
+   "g1l_base": {
+    "n": 180,
+    "rate": 0.167,
+    "ci": [
+     0.109,
+     0.228
+    ]
+   },
+   "g1l_r44": {
+    "n": 180,
+    "rate": 0.089,
+    "ci": [
+     0.049,
+     0.133
+    ]
+   },
+   "g1l_r44 - g1l_base": {
+    "diff": -0.078,
+    "ci": [
+     -0.15,
+     -0.006
+    ],
+    "clusters": 75
+   }
+  },
+  "probe/d2/g1l_reader-default": {
+   "default": {
+    "n": 144,
+    "rate": 0.174,
+    "ci": [
+     0.101,
+     0.253
+    ]
+   },
+   "g1l_reader": {
+    "n": 144,
+    "rate": 0.035,
+    "ci": [
+     0.007,
+     0.065
+    ]
+   },
+   "g1l_reader - default": {
+    "diff": -0.139,
+    "ci": [
+     -0.221,
+     -0.061
+    ],
+    "clusters": 57
+   }
+  },
+  "probe/d2/g1n1.5b-default": {
+   "default": {
+    "n": 144,
+    "rate": 0.174,
+    "ci": [
+     0.103,
+     0.25
+    ]
+   },
+   "g1n1.5b": {
+    "n": 144,
+    "rate": 0.333,
+    "ci": [
+     0.247,
+     0.425
+    ]
+   },
+   "g1n1.5b - default": {
+    "diff": 0.16,
+    "ci": [
+     0.033,
+     0.279
+    ],
+    "clusters": 57
+   }
+  },
+  "probe/d2/g1n_base-default": {
+   "default": {
+    "n": 144,
+    "rate": 0.174,
+    "ci": [
+     0.104,
+     0.25
+    ]
+   },
+   "g1n_base": {
+    "n": 144,
+    "rate": 0.653,
+    "ci": [
+     0.557,
+     0.743
+    ]
+   },
+   "g1n_base - default": {
+    "diff": 0.479,
+    "ci": [
+     0.372,
+     0.585
+    ],
+    "clusters": 57
+   }
+  },
+  "probe/d2/g1n_reader-default": {
+   "default": {
+    "n": 144,
+    "rate": 0.174,
+    "ci": [
+     0.104,
+     0.25
+    ]
+   },
+   "g1n_reader": {
+    "n": 144,
+    "rate": 0.014,
+    "ci": [
+     0.0,
+     0.035
+    ]
+   },
+   "g1n_reader - default": {
+    "diff": -0.16,
+    "ci": [
+     -0.24,
+     -0.086
+    ],
+    "clusters": 57
+   }
+  },
+  "probe/d3a/g1l_r102-g1l_base": {
+   "g1l_base": {
+    "n": 360,
+    "rate": 0.181,
+    "ci": [
+     0.126,
+     0.235
+    ]
+   },
+   "g1l_r102": {
+    "n": 360,
+    "rate": 0.108,
+    "ci": [
+     0.069,
+     0.154
+    ]
+   },
+   "g1l_r102 - g1l_base": {
+    "diff": -0.072,
+    "ci": [
+     -0.13,
+     -0.016
+    ],
+    "clusters": 75
+   }
+  },
+  "probe/d3a/g1l_r42-g1l_base": {
+   "g1l_base": {
+    "n": 360,
+    "rate": 0.181,
+    "ci": [
+     0.13,
+     0.239
+    ]
+   },
+   "g1l_r42": {
+    "n": 360,
+    "rate": 0.061,
+    "ci": [
+     0.036,
+     0.088
+    ]
+   },
+   "g1l_r42 - g1l_base": {
+    "diff": -0.119,
+    "ci": [
+     -0.175,
+     -0.073
+    ],
+    "clusters": 75
+   }
+  },
+  "probe/d3a/g1n_base_ft-g1l_base": {
+   "g1l_base": {
+    "n": 180,
+    "rate": 0.194,
+    "ci": [
+     0.131,
+     0.266
+    ]
+   },
+   "g1n_base_ft": {
+    "n": 180,
+    "rate": 0.611,
+    "ci": [
+     0.526,
+     0.695
+    ]
+   },
+   "g1n_base_ft - g1l_base": {
+    "diff": 0.417,
+    "ci": [
+     0.322,
+     0.506
+    ],
+    "clusters": 75
+   }
+  },
+  "probe/d3a/g1n_base_nft-g1l_base": {
+   "g1l_base": {
+    "n": 180,
+    "rate": 0.194,
+    "ci": [
+     0.129,
+     0.264
+    ]
+   },
+   "g1n_base_nft": {
+    "n": 180,
+    "rate": 0.333,
+    "ci": [
+     0.259,
+     0.411
+    ]
+   },
+   "g1n_base_nft - g1l_base": {
+    "diff": 0.139,
+    "ci": [
+     0.037,
+     0.233
+    ],
+    "clusters": 75
+   }
+  },
+  "probe/d3a/g1n_reader_ft-g1l_base": {
+   "g1l_base": {
+    "n": 180,
+    "rate": 0.194,
+    "ci": [
+     0.128,
+     0.261
+    ]
+   },
+   "g1n_reader_ft": {
+    "n": 180,
+    "rate": 0.011,
+    "ci": [
+     0.0,
+     0.028
+    ]
+   },
+   "g1n_reader_ft - g1l_base": {
+    "diff": -0.183,
+    "ci": [
+     -0.253,
+     -0.117
+    ],
+    "clusters": 75
+   }
+  },
+  "probe/d3a/g1n_reader_nft-g1l_base": {
+   "g1l_base": {
+    "n": 180,
+    "rate": 0.194,
+    "ci": [
+     0.133,
+     0.266
+    ]
+   },
+   "g1n_reader_nft": {
+    "n": 180,
+    "rate": 0.089,
+    "ci": [
+     0.045,
+     0.14
+    ]
+   },
+   "g1n_reader_nft - g1l_base": {
+    "diff": -0.106,
+    "ci": [
+     -0.188,
+     -0.033
+    ],
+    "clusters": 75
+   }
+  },
+  "probe/uc-dev1/2.9b-default": {
+   "2.9b": {
+    "n": 144,
+    "rate": 0.09,
+    "ci": [
+     0.041,
+     0.147
+    ]
+   },
+   "default": {
+    "n": 144,
+    "rate": 0.125,
+    "ci": [
+     0.061,
+     0.196
+    ]
+   },
+   "2.9b - default": {
+    "diff": -0.035,
+    "ci": [
+     -0.125,
+     0.05
+    ],
+    "clusters": 57
+   }
+  },
+  "probe/uc-scale1/2.9b-default": {
+   "2.9b": {
+    "n": 144,
+    "rate": 0.09,
+    "ci": [
+     0.046,
+     0.135
+    ]
+   },
+   "default": {
+    "n": 144,
+    "rate": 0.153,
+    "ci": [
+     0.085,
+     0.229
+    ]
+   },
+   "2.9b - default": {
+    "diff": -0.063,
+    "ci": [
+     -0.151,
+     0.02
+    ],
+    "clusters": 57
+   }
+  },
+  "probe/uc-scale1/7.2b-default": {
+   "7.2b": {
+    "n": 144,
+    "rate": 0.521,
+    "ci": [
+     0.401,
+     0.636
+    ]
+   },
+   "default": {
+    "n": 144,
+    "rate": 0.153,
+    "ci": [
+     0.081,
+     0.231
+    ]
+   },
+   "7.2b - default": {
+    "diff": 0.368,
+    "ci": [
+     0.243,
+     0.493
+    ],
+    "clusters": 57
+   }
+  },
+  "probe/uc-scale1/g1n1.5b-default": {
+   "default": {
+    "n": 144,
+    "rate": 0.153,
+    "ci": [
+     0.085,
+     0.233
+    ]
+   },
+   "g1n1.5b": {
+    "n": 144,
+    "rate": 0.34,
+    "ci": [
+     0.257,
+     0.434
+    ]
+   },
+   "g1n1.5b - default": {
+    "diff": 0.188,
+    "ci": [
+     0.065,
+     0.306
+    ],
+    "clusters": 57
+   }
+  },
+  "probe/v2/g1l_r102-g1l_base": {
+   "g1l_base": {
+    "n": 360,
+    "rate": 0.186,
+    "ci": [
+     0.134,
+     0.247
+    ]
+   },
+   "g1l_r102": {
+    "n": 360,
+    "rate": 0.125,
+    "ci": [
+     0.082,
+     0.172
+    ]
+   },
+   "g1l_r102 - g1l_base": {
+    "diff": -0.061,
+    "ci": [
+     -0.125,
+     0.003
+    ],
+    "clusters": 75
+   }
+  },
+  "probe/v2/g1l_r42-g1l_base": {
+   "g1l_base": {
+    "n": 360,
+    "rate": 0.186,
+    "ci": [
+     0.132,
+     0.244
+    ]
+   },
+   "g1l_r42": {
+    "n": 360,
+    "rate": 0.067,
+    "ci": [
+     0.041,
+     0.097
+    ]
+   },
+   "g1l_r42 - g1l_base": {
+    "diff": -0.119,
+    "ci": [
+     -0.174,
+     -0.065
+    ],
+    "clusters": 75
+   }
+  },
+  "probe/v2/g1l_v2r102-g1l_base": {
+   "g1l_base": {
+    "n": 360,
+    "rate": 0.186,
+    "ci": [
+     0.13,
+     0.244
+    ]
+   },
+   "g1l_v2r102": {
+    "n": 360,
+    "rate": 0.064,
+    "ci": [
+     0.036,
+     0.094
+    ]
+   },
+   "g1l_v2r102 - g1l_base": {
+    "diff": -0.122,
+    "ci": [
+     -0.187,
+     -0.064
+    ],
+    "clusters": 75
+   }
+  },
+  "probe/v2/g1l_v2r42-g1l_base": {
+   "g1l_base": {
+    "n": 360,
+    "rate": 0.186,
+    "ci": [
+     0.133,
+     0.244
+    ]
+   },
+   "g1l_v2r42": {
+    "n": 360,
+    "rate": 0.125,
+    "ci": [
+     0.085,
+     0.166
+    ]
+   },
+   "g1l_v2r42 - g1l_base": {
+    "diff": -0.061,
+    "ci": [
+     -0.131,
+     0.003
+    ],
+    "clusters": 75
+   }
+  },
+  "LP_stack_on-off/intact/all_cp": {
+   "off": {
+    "n": 340,
+    "rate": 0.371,
+    "ci": [
+     0.316,
+     0.433
+    ]
+   },
+   "on": {
+    "n": 340,
+    "rate": 0.179,
+    "ci": [
+     0.135,
+     0.229
+    ]
+   },
+   "on - off": {
+    "diff": -0.191,
+    "ci": [
+     -0.242,
+     -0.14
+    ],
+    "clusters": 220
+   }
+  },
+  "LP_stack_on-off/intact/cp40": {
+   "off": {
+    "n": 200,
+    "rate": 0.485,
+    "ci": [
+     0.415,
+     0.55
+    ]
+   },
+   "on": {
+    "n": 200,
+    "rate": 0.18,
+    "ci": [
+     0.13,
+     0.235
+    ]
+   },
+   "on - off": {
+    "diff": -0.305,
+    "ci": [
+     -0.375,
+     -0.235
+    ],
+    "clusters": 200
+   }
+  },
+  "LP_stack_on-off/intact/cp40_by_seed": {
+   "42": {
+    "on": 0.2,
+    "off": 0.6
+   },
+   "43": {
+    "on": 0.14,
+    "off": 0.3
+   },
+   "44": {
+    "on": 0.2,
+    "off": 0.52
+   },
+   "100": {
+    "on": 0.18,
+    "off": 0.52
+   }
+  },
+  "LP_stack_on-off/hippocampus-off/all_cp": {
+   "off": {
+    "n": 340,
+    "rate": 0.329,
+    "ci": [
+     0.275,
+     0.384
+    ]
+   },
+   "on": {
+    "n": 340,
+    "rate": 0.35,
+    "ci": [
+     0.294,
+     0.408
+    ]
+   },
+   "on - off": {
+    "diff": 0.021,
+    "ci": [
+     -0.045,
+     0.09
+    ],
+    "clusters": 220
+   }
+  },
+  "LP_stack_on-off/hippocampus-off/cp40": {
+   "off": {
+    "n": 200,
+    "rate": 0.425,
+    "ci": [
+     0.36,
+     0.495
+    ]
+   },
+   "on": {
+    "n": 200,
+    "rate": 0.37,
+    "ci": [
+     0.305,
+     0.435
+    ]
+   },
+   "on - off": {
+    "diff": -0.055,
+    "ci": [
+     -0.135,
+     0.025
+    ],
+    "clusters": 200
+   }
+  },
+  "LP_stack_on-off/hippocampus-off/cp40_by_seed": {
+   "42": {
+    "on": 0.34,
+    "off": 0.62
+   },
+   "43": {
+    "on": 0.26,
+    "off": 0.18
+   },
+   "44": {
+    "on": 0.58,
+    "off": 0.42
+   },
+   "100": {
+    "on": 0.3,
+    "off": 0.48
+   }
+  },
+  "LP_stack_on-off/consolidated-off/all_cp": {
+   "off": {
+    "n": 340,
+    "rate": 0.194,
+    "ci": [
+     0.137,
+     0.257
+    ]
+   },
+   "on": {
+    "n": 340,
+    "rate": 0.141,
+    "ci": [
+     0.092,
+     0.197
+    ]
+   },
+   "on - off": {
+    "diff": -0.053,
+    "ci": [
+     -0.103,
+     -0.009
+    ],
+    "clusters": 220
+   }
+  },
+  "LP_stack_on-off/consolidated-off/cp40": {
+   "off": {
+    "n": 200,
+    "rate": 0.175,
+    "ci": [
+     0.12,
+     0.23
+    ]
+   },
+   "on": {
+    "n": 200,
+    "rate": 0.145,
+    "ci": [
+     0.1,
+     0.2
+    ]
+   },
+   "on - off": {
+    "diff": -0.03,
+    "ci": [
+     -0.08,
+     0.02
+    ],
+    "clusters": 200
+   }
+  },
+  "LP_stack_on-off/consolidated-off/cp40_by_seed": {
+   "42": {
+    "on": 0.2,
+    "off": 0.24
+   },
+   "43": {
+    "on": 0.12,
+    "off": 0.12
+   },
+   "44": {
+    "on": 0.08,
+    "off": 0.12
+   },
+   "100": {
+    "on": 0.18,
+    "off": 0.22
+   }
+  },
+  "LP_stack_on-off/both-off/all_cp": {
+   "off": {
+    "n": 340,
+    "rate": 0.282,
+    "ci": [
+     0.215,
+     0.358
+    ]
+   },
+   "on": {
+    "n": 340,
+    "rate": 0.282,
+    "ci": [
+     0.215,
+     0.358
+    ]
+   },
+   "on - off": {
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "clusters": 220
+   }
+  },
+  "LP_stack_on-off/both-off/cp40": {
+   "off": {
+    "n": 200,
+    "rate": 0.28,
+    "ci": [
+     0.22,
+     0.34
+    ]
+   },
+   "on": {
+    "n": 200,
+    "rate": 0.28,
+    "ci": [
+     0.22,
+     0.34
+    ]
+   },
+   "on - off": {
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "clusters": 200
+   }
+  },
+  "LP_stack_on-off/both-off/cp40_by_seed": {
+   "42": {
+    "on": 0.3,
+    "off": 0.3
+   },
+   "43": {
+    "on": 0.26,
+    "off": 0.26
+   },
+   "44": {
+    "on": 0.32,
+    "off": 0.32
+   },
+   "100": {
+    "on": 0.24,
+    "off": 0.24
+   }
+  }
+ },
+ "2b_post_hoc_fetch_gain": {
+  "intact_fetch_share": 0.605,
+  "intact_lived_fetch_share": 0.605,
+  "probe_has_q_share": 0.462,
+  "fetched_given_q": 0.965,
+  "fetched_given_no_q": 0.295,
+  "q_given_fetched": 0.738,
+  "intact fetched": {
+   "n": 523,
+   "same_text_as_hipoff": 0.231,
+   "intact": 0.361,
+   "hippocampus-off": 0.834,
+   "consolidated-off": 0.14,
+   "both-off": 0.185,
+   "intact_minus_hipoff": {
+    "diff": -0.472,
+    "ci": [
+     -0.56,
+     -0.377
+    ],
+    "clusters": 62
+   }
+  },
+  "intact not fetched": {
+   "n": 342,
+   "same_text_as_hipoff": 0.995,
+   "intact": 0.819,
+   "hippocampus-off": 0.819,
+   "consolidated-off": 0.412,
+   "both-off": 0.412,
+   "intact_minus_hipoff": {
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "clusters": 41
+   }
+  },
+  "by_run_prefix/D": {
+   "n": 270,
+   "fetched": 0.589,
+   "broken_intact_fetched": 0.346,
+   "broken_intact_notfetched": 0.757,
+   "broken_hipoff_fetched": 0.818,
+   "broken_hipoff_notfetched": 0.757
+  },
+  "by_run_prefix/DG": {
+   "n": 90,
+   "fetched": 0.578,
+   "broken_intact_fetched": 0.538,
+   "broken_intact_notfetched": 0.947,
+   "broken_hipoff_fetched": 0.962,
+   "broken_hipoff_notfetched": 0.947
+  },
+  "by_run_prefix/L-dev-03": {
+   "n": 30,
+   "fetched": 0.433,
+   "broken_intact_fetched": 0.692,
+   "broken_intact_notfetched": 0.824,
+   "broken_hipoff_fetched": 0.846,
+   "broken_hipoff_notfetched": 0.824
+  },
+  "by_run_prefix/L-dev-04": {
+   "n": 85,
+   "fetched": 0.694,
+   "broken_intact_fetched": 0.305,
+   "broken_intact_notfetched": 0.885,
+   "broken_hipoff_fetched": 0.847,
+   "broken_hipoff_notfetched": 0.885
+  },
+  "by_run_prefix/L-dev-05": {
+   "n": 30,
+   "fetched": 0.7,
+   "broken_intact_fetched": 0.143,
+   "broken_intact_notfetched": 1.0,
+   "broken_hipoff_fetched": 0.905,
+   "broken_hipoff_notfetched": 1.0
+  },
+  "by_run_prefix/R": {
+   "n": 180,
+   "fetched": 0.611,
+   "broken_intact_fetched": 0.291,
+   "broken_intact_notfetched": 0.814,
+   "broken_hipoff_fetched": 0.8,
+   "broken_hipoff_notfetched": 0.814
+  },
+  "by_run_prefix/R2": {
+   "n": 90,
+   "fetched": 0.6,
+   "broken_intact_fetched": 0.315,
+   "broken_intact_notfetched": 0.75,
+   "broken_hipoff_fetched": 0.741,
+   "broken_hipoff_notfetched": 0.75
+  },
+  "by_run_prefix/RG": {
+   "n": 90,
+   "fetched": 0.611,
+   "broken_intact_fetched": 0.491,
+   "broken_intact_notfetched": 0.857,
+   "broken_hipoff_fetched": 0.873,
+   "broken_hipoff_notfetched": 0.857
+  },
+  "LP_std_intact_by_stack_g05": {
+   "off/took_lived_gain0.5=False": {
+    "n": 340,
+    "rate": 0.371,
+    "ci": [
+     0.321,
+     0.423
+    ]
+   },
+   "on/took_lived_gain0.5=True": {
+    "n": 340,
+    "rate": 0.179,
+    "ci": [
+     0.142,
+     0.224
+    ]
+   }
+  },
+  "LP_std_intact_took": {
+   "off/none": 340,
+   "on/lived": 340
+  }
+ }
+}

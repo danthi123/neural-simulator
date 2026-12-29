@@ -1,5 +1,5 @@
 {
- "n_rows": 30234,
+ "n_rows": 30243,
  "n_result_files": 152,
  "dup_files_skipped": 30,
  "bundles": {
@@ -560,11 +560,11 @@
    "words": 29.6
   },
   "unjudged/inlife-R-direct": {
-   "n": 254,
+   "n": 255,
    "broken": null,
-   "proxy": 0.268,
-   "fp": 0.197,
-   "words": 10.6
+   "proxy": 0.267,
+   "fp": 0.196,
+   "words": 10.5
   },
   "unjudged/inlife-R-reworded": {
    "n": 71,
@@ -602,23 +602,23 @@
    "words": 14.0
   },
   "unjudged/lived-ask": {
-   "n": 675,
+   "n": 676,
    "broken": null,
-   "proxy": 0.504,
+   "proxy": 0.503,
    "fp": 0.391,
    "words": 12.0
   },
   "unjudged/lived-small": {
-   "n": 2910,
+   "n": 2912,
    "broken": null,
    "proxy": 0.653,
    "fp": 0.271,
    "words": 13.0
   },
   "unjudged/lived-tell": {
-   "n": 4391,
+   "n": 4396,
    "broken": null,
-   "proxy": 0.603,
+   "proxy": 0.604,
    "fp": 0.261,
    "words": 14.9
   },
