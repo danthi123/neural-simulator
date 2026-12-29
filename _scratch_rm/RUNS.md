@@ -39,3 +39,10 @@ Determinism check (pre-registered, reported): RO-03 vs R2-03 (both 3090) lived r
 R2 intact identical 6/6 (LL pass) and 15/15 (UU pass) at cp 7: the R2 reference is reproduced exactly under the RM code.
 Queue ETA (3090, serial ~31 min/life): RO-03 ~11:02, RN-04 ~11:33, RO-04 ~12:04, RN-05 ~12:35, RO-05 ~13:06, weekly RN-W + DN-W ~13:12.
 Then: `bash _scratch_rm/rm_bundle.sh`, 3 blind judges (A2), `uu_score --v2`, read M1-M6 per BARS.md.
+
+## All runs done; blind bundle built (2026-12-29)
+RN/RO L-dev-03/04/05 and weekly RN-W/DN-W finished on the 3090; no traceback in any run log, nothing requeued. AWS DN/D pulled earlier; the three
+RM instances are terminated (state files `.done-*`; no running/stopped instance in us-east-1).
+- Bundle: `_scratch_rm/judge/` (`bash _scratch_rm/rm_bundle.sh`; 90 brain + 75 calibration items; arms RN, RO, R2, D, DN, Daws). Key
+  (git-ignored): `_scratch_data/lives/uu/keys/rm.key.json`. Not yet judged; no UU / M1-M3 / M6 read.
+- Mechanical tables (no judge): `_scratch_rm/TABLES.md` (`python3 _scratch_rm/tabulate.py`); weekly counts `_scratch_rm/weekly_counts.json`.
