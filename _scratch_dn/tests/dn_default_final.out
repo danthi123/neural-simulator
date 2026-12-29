@@ -1,0 +1,14 @@
+[memcap] MemoryMax=6G MemoryHigh=infinity MemorySwapMax=0G :: /home/dant123/Projects/sim/.venv/bin/python -m pytest brain/tests/test_dream_nights.py --basetemp=_scratch/dn_pytest -q
+..............                                                           [100%]
+=============================== warnings summary ===============================
+../../.venv/lib/python3.11/site-packages/torch/jit/_script.py:1488: 13 warnings
+brain/tests/test_dream_nights.py: 6 warnings
+  /home/dant123/Projects/sim/.venv/lib/python3.11/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+../../.venv/lib/python3.11/site-packages/torch/jit/_script.py:365: 15 warnings
+  /home/dant123/Projects/sim/.venv/lib/python3.11/site-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+14 passed, 34 warnings in 278.84s (0:04:38)

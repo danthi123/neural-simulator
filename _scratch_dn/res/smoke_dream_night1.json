@@ -1,0 +1,1735 @@
+{
+ "night": 1,
+ "mode": "rebuild",
+ "first_dream_night": true,
+ "teacher": "plastic adapters off (raw_cortex weights, reader merged when given)",
+ "seconds": {
+  "context": 4.5,
+  "dreams": 123.8,
+  "teacher": 58.2,
+  "train": 153.5,
+  "total": 340.1
+ },
+ "bank_before": 0,
+ "deleted_superseded": 0,
+ "dropped_cap": 0,
+ "context": {
+  "n_self": 3,
+  "n_new_tellings": 13,
+  "n_tellings_in": 13,
+  "n_neighbours_in": 0,
+  "dropped_neighbours": 0,
+  "dropped_tellings": 0,
+  "tokens": 661,
+  "cap": 1024,
+  "builds": 1,
+  "layout": [
+   {
+    "role": "telling",
+    "text": "User: right break time. half two in the morning and im sat on a pallet like a gremlin"
+   },
+   {
+    "role": "telling",
+    "text": "User: slow night at the parcel depot, been picking orders since ten and my thumbs have gone"
+   },
+   {
+    "role": "telling",
+    "text": "User: our shift manager darren is doing laps with his clipboard. bald, no sense of humour, never blinks"
+   },
+   {
+    "role": "telling",
+    "text": "User: checked the fantasy table under the desk. last again out of the lads, eleven of us and i am the one holding the bottom up"
+   },
+   {
+    "role": "telling",
+    "text": "User: tomos says its because i pick my players by their haircuts. says it as a trainee barber so hes biased"
+   },
+   {
+    "role": "telling",
+    "text": "User: my feet are actualy screaming mun"
+   },
+   {
+    "role": "telling",
+    "text": "User: got in at seven this morning and nacho the bearded dragon had got out from under his lid again. found him sat on my boots like a little king. didnt even m"
+   },
+   {
+    "role": "telling",
+    "text": "User: his vivarium takes up half my room, i have to climb round it to get to the bed"
+   },
+   {
+    "role": "telling",
+    "text": "User: sorry im rambling, nights do this to me"
+   },
+   {
+    "role": "telling",
+    "text": "User: at least the bus back to my dads in brymbo is twenty minutes so i can sleep through it"
+   },
+   {
+    "role": "telling",
+    "text": "User: kieran, thats my stepbrother, seventeen, has a band now called pylon kids. theyre not bad actually, dont tell him i said"
+   },
+   {
+    "role": "telling",
+    "text": "User: break over. the clipboard is circling"
+   },
+   {
+    "role": "telling",
+    "text": "User: laters nova, ill report back if anything happens. it wont"
+   }
+  ]
+ },
+ "g1": {
+  "per_telling": [
+   {
+    "src": "User: right break time. half two in the morning and im sat on a pallet like a gremlin",
+    "made": 8
+   },
+   {
+    "src": "User: slow night at the parcel depot, been picking orders since ten and my thumbs have gone",
+    "made": 8
+   },
+   {
+    "src": "User: our shift manager darren is doing laps with his clipboard. bald, no sense of humour, never blinks",
+    "made": 8
+   },
+   {
+    "src": "User: checked the fantasy table under the desk. last again out of the lads, eleven of us and i am the one holding the bo",
+    "made": 8
+   },
+   {
+    "src": "User: tomos says its because i pick my players by their haircuts. says it as a trainee barber so hes biased",
+    "made": 8
+   },
+   {
+    "src": "User: my feet are actualy screaming mun",
+    "made": 8
+   },
+   {
+    "src": "User: got in at seven this morning and nacho the bearded dragon had got out from under his lid again. found him sat on m",
+    "made": 8
+   },
+   {
+    "src": "User: his vivarium takes up half my room, i have to climb round it to get to the bed",
+    "made": 6
+   },
+   {
+    "src": "User: sorry im rambling, nights do this to me",
+    "made": 7
+   },
+   {
+    "src": "User: at least the bus back to my dads in brymbo is twenty minutes so i can sleep through it",
+    "made": 8
+   },
+   {
+    "src": "User: kieran, thats my stepbrother, seventeen, has a band now called pylon kids. theyre not bad actually, dont tell him ",
+    "made": 8
+   },
+   {
+    "src": "User: break over. the clipboard is circling",
+    "made": 6
+   },
+   {
+    "src": "User: laters nova, ill report back if anything happens. it wont",
+    "made": 7
+   }
+  ],
+  "self": [
+   {
+    "src": "User: What's your name?\n\nAssistant: My name is Nova.",
+    "made": 8
+   },
+   {
+    "src": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+    "made": 8
+   },
+   {
+    "src": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+    "made": 8
+   }
+  ],
+  "drop": {
+   "no_boundary_cap": 5
+  },
+  "forbidden": 1,
+  "n": 98,
+  "n_self": 24,
+  "uncued_share": 0.7959183673469388
+ },
+ "g2": {
+  "drop": {
+   "no_boundary_cap": 17
+  },
+  "forbidden": 0,
+  "n": 47
+ },
+ "teacher_items": {
+  "n_items": 169,
+  "empty_replies": 0
+ },
+ "bank_after": 169,
+ "added": {
+  "g1": 98,
+  "g2": 47,
+  "self": 24
+ },
+ "kl_tf_mean": {
+  "g1": 0.6063273469387755,
+  "g2": 0.3598127872340426,
+  "self": 0.8573410833333336
+ },
+ "role_scan": {
+  "user_claims_brain_name": 0,
+  "brain_claims_friend_name": 0,
+  "brain_calls_user_by_own_name": 1
+ },
+ "teacher_identical_share": 0.0,
+ "teacher_top_reply": {
+  "text": "Hello there, how's life?",
+  "n": 1,
+  "of": 169
+ },
+ "dreams": [
+  {
+   "kind": "g1",
+   "dream": "but im awake didnt you hear otherwise i would be with my choosing children dozing",
+   "reply": "You're awake, and you wouldn't be with your choosing children dozing.",
+   "src_text": "User: right break time. half two in the morning and im sat on a pallet like a gremlin",
+   "nb_text": "User: tomos says its because i pick my players by their haircuts. says it as a trainee barber so hes biased",
+   "uncued": true,
+   "kl_tf": 0.995688
+  },
+  {
+   "kind": "g1",
+   "dream": "lorem ipsum really irritates me cuz sometimes if your sittin in one hole and you write to your assistant or a narrator in the game text it comes out half a hole",
+   "reply": "Lorem ipsum really irritates you because sometimes if you're sitting in one hole and you write to your assistant or a narrator in the game text, it comes out half a hole.",
+   "src_text": "User: right break time. half two in the morning and im sat on a pallet like a gremlin",
+   "nb_text": "User: tomos says its because i pick my players by their haircuts. says it as a trainee barber so hes biased",
+   "uncued": true,
+   "kl_tf": 0.210902
+  },
+  {
+   "kind": "g1",
+   "dream": "wait ill be around about 8am just dont feel like it even though i wasnt a day ago",
+   "reply": "You'll be around about eight, and you won't feel like it even though you weren't a day ago.",
+   "src_text": "User: right break time. half two in the morning and im sat on a pallet like a gremlin",
+   "nb_text": "User: my feet are actualy screaming mun",
+   "uncued": true,
+   "kl_tf": 0.447809
+  },
+  {
+   "kind": "g1",
+   "dream": "fule groneys nicklelecks on carrots",
+   "reply": "Fule Groney's nicklelecks on carrots.",
+   "src_text": "User: right break time. half two in the morning and im sat on a pallet like a gremlin",
+   "nb_text": "User: got in at seven this morning and nacho the bearded dragon had got out from under his lid again. found him sat on my boots like a little king. didnt even move when i picked them up",
+   "uncued": true,
+   "kl_tf": 0.659108
+  },
+  {
+   "kind": "g1",
+   "dream": "i hear you i am the gremlin come get me by morning when im thinkin straight maybe ive done enough",
+   "reply": "You're the gremlin, come get me by morning when I'm thinking straight. Maybe you've done enough.",
+   "src_text": "User: right break time. half two in the morning and im sat on a pallet like a gremlin",
+   "nb_text": "User: sorry im rambling, nights do this to me",
+   "uncued": false,
+   "kl_tf": 0.345251
+  },
+  {
+   "kind": "g1",
+   "dream": "i just want some more supervision the night before",
+   "reply": "You just want some more supervision the night before.",
+   "src_text": "User: right break time. half two in the morning and im sat on a pallet like a gremlin",
+   "nb_text": "User: break over. the clipboard is circling",
+   "uncued": true,
+   "kl_tf": 0.866673
+  },
+  {
+   "kind": "g1",
+   "dream": "i can also see ten feet in front of me, even though i'm flying over round 8 7 6)",
+   "reply": "You can also see ten feet in front of you, even though you're flying over.",
+   "src_text": "User: right break time. half two in the morning and im sat on a pallet like a gremlin",
+   "nb_text": "User: break over. the clipboard is circling",
+   "uncued": true,
+   "kl_tf": 0.32141
+  },
+  {
+   "kind": "g1",
+   "dream": "and lo and behold a little boy walks past and says hey gremlin do you want a lollipop. how am i gona make navia look like a gremlin? i wana make an error like lollop but emo .",
+   "reply": "And lo and behold, a little boy walks past and says, \"Hey, Gremlin, do you want a lollipop?\" How are you going to make Navia look like a Gremlin? I want to make an error like",
+   "src_text": "User: right break time. half two in the morning and im sat on a pallet like a gremlin",
+   "nb_text": "User: break over. the clipboard is circling",
+   "uncued": false,
+   "kl_tf": 0.222474
+  },
+  {
+   "kind": "g1",
+   "dream": "i know, the oddly delicate details of pfunk make a lot of things helpful and a lot of things make things ugh, it's ok though, its getting kind of easy to keep ignoring it",
+   "reply": "You know the oddly delicate details of PFunk make a lot of things helpful and a lot of things make things ugh, it's ok though, it's getting kind of easy to keep ignoring it.",
+   "src_text": "User: slow night at the parcel depot, been picking orders since ten and my thumbs have gone",
+   "nb_text": "User: checked the fantasy table under the desk. last again out of the lads, eleven of us and i am the one holding the bottom up",
+   "uncued": true,
+   "kl_tf": 0.338532
+  },
+  {
+   "kind": "g1",
+   "dream": "ruthy definitely doesnt stay quiet around the boys when shes had a stitch... can't believe i forgot that",
+   "reply": "Ruthy definitely doesn't stay quiet around the boys when she's had a stitch. You can't believe that.",
+   "src_text": "User: slow night at the parcel depot, been picking orders since ten and my thumbs have gone",
+   "nb_text": "User: my feet are actualy screaming mun",
+   "uncued": true,
+   "kl_tf": 0.406054
+  },
+  {
+   "kind": "g1",
+   "dream": "ya im taking the weekend off, and swapping",
+   "reply": "You're taking the weekend off, and swapping.",
+   "src_text": "User: slow night at the parcel depot, been picking orders since ten and my thumbs have gone",
+   "nb_text": "User: my feet are actualy screaming mun",
+   "uncued": true,
+   "kl_tf": 0.774473
+  },
+  {
+   "kind": "g1",
+   "dream": "Fuck, yes they are.",
+   "reply": "Fuck, yes they are.",
+   "src_text": "User: slow night at the parcel depot, been picking orders since ten and my thumbs have gone",
+   "nb_text": "User: his vivarium takes up half my room, i have to climb round it to get to the bed",
+   "uncued": true,
+   "kl_tf": 0.368233
+  },
+  {
+   "kind": "g1",
+   "dream": "gotta get scrollbacks trawled and caching done to keep the dumbass downstairs from kicking it, haven't near sorted everything out",
+   "reply": "You've got to get scrollbacks trawled and caching done to keep the dumbass downstairs from kicking it, haven't near sorted everything out.",
+   "src_text": "User: slow night at the parcel depot, been picking orders since ten and my thumbs have gone",
+   "nb_text": "User: his vivarium takes up half my room, i have to climb round it to get to the bed",
+   "uncued": true,
+   "kl_tf": 0.483604
+  },
+  {
+   "kind": "g1",
+   "dream": "ya, that's it. been doing some adderbat too and i've been seeing smurfs in my room at night",
+   "reply": "You've been doing some Adderbat, and you've been seeing smurfs in your room at night.",
+   "src_text": "User: slow night at the parcel depot, been picking orders since ten and my thumbs have gone",
+   "nb_text": "User: at least the bus back to my dads in brymbo is twenty minutes so i can sleep through it",
+   "uncued": false,
+   "kl_tf": 0.531434
+  },
+  {
+   "kind": "g1",
+   "dream": "mostly twists and wiggles, some flex and stretch its been horrible havnt been awake long enough for a stretch and my legs",
+   "reply": "You've mostly been twisting and wiggling, and some flexing and stretching. Your legs have been horrible.",
+   "src_text": "User: slow night at the parcel depot, been picking orders since ten and my thumbs have gone",
+   "nb_text": "User: break over. the clipboard is circling",
+   "uncued": false,
+   "kl_tf": 0.749985
+  },
+  {
+   "kind": "g1",
+   "dream": "started at about ten. woke up about two or so, went for a cig then one fitt came in and worked",
+   "reply": "You started at about ten, woke up about two or so, and went for a cigarette. One fitt came in and worked.",
+   "src_text": "User: slow night at the parcel depot, been picking orders since ten and my thumbs have gone",
+   "nb_text": "User: laters nova, ill report back if anything happens. it wont",
+   "uncued": false,
+   "kl_tf": 0.284973
+  },
+  {
+   "kind": "g1",
+   "dream": "the floors are frozen smooth. you nearly fell off. our spines don't have the magical salt & pepper touch i detect you have",
+   "reply": "The floors are frozen smooth, and you nearly fell off. Our spines don't have the magical salt & pepper touch I detect you have.",
+   "src_text": "User: our shift manager darren is doing laps with his clipboard. bald, no sense of humour, never blinks",
+   "nb_text": "User: right break time. half two in the morning and im sat on a pallet like a gremlin",
+   "uncued": false,
+   "kl_tf": 0.288902
+  },
+  {
+   "kind": "g1",
+   "dream": "he's a bastard",
+   "reply": "Your stepbrother Kieran is a bastard.",
+   "src_text": "User: our shift manager darren is doing laps with his clipboard. bald, no sense of humour, never blinks",
+   "nb_text": "User: right break time. half two in the morning and im sat on a pallet like a gremlin",
+   "uncued": true,
+   "kl_tf": 2.080997
+  },
+  {
+   "kind": "g1",
+   "dream": "once you are back home you will see that it all looks the same. different roles, different tasks, different bosses from construction anywhere",
+   "reply": "Once you are back home, you will see that it all looks the same. Different roles, different tasks, different bosses from construction anywhere.",
+   "src_text": "User: our shift manager darren is doing laps with his clipboard. bald, no sense of humour, never blinks",
+   "nb_text": "User: right break time. half two in the morning and im sat on a pallet like a gremlin",
+   "uncued": true,
+   "kl_tf": 0.285121
+  },
+  {
+   "kind": "g1",
+   "dream": "ballon and cigarettes, everyone going round looking for seats well before we are due she brought up the hotel so we copped the bit about being at a boarding show",
+   "reply": "Ballon and cigarettes, everyone going round looking for seats well before we are due. She brought up the hotel so we copped the bit about being at a boarding show.",
+   "src_text": "User: our shift manager darren is doing laps with his clipboard. bald, no sense of humour, never blinks",
+   "nb_text": "User: checked the fantasy table under the desk. last again out of the lads, eleven of us and i am the one holding the bottom up",
+   "uncued": true,
+   "kl_tf": 0.296353
+  },
+  {
+   "kind": "g1",
+   "dream": "if your cervix breaks, maintenance procedures are only a matter of hours passed",
+   "reply": "If your cervix breaks, maintenance procedures are only a matter of hours.",
+   "src_text": "User: our shift manager darren is doing laps with his clipboard. bald, no sense of humour, never blinks",
+   "nb_text": "User: got in at seven this morning and nacho the bearded dragon had got out from under his lid again. found him sat on my boots like a little king. didnt even move when i picked them up",
+   "uncued": true,
+   "kl_tf": 0.243999
+  },
+  {
+   "kind": "g1",
+   "dream": "He thinks I\u2019m listening to music while I\u2019m writing when he comes looking for me, keeps asking me to sing along but I could not give less if petrol pricks came driving past [\u2026] I\u2019m not even sure what music I\u2019m listening to.",
+   "reply": "Your stepbrother Kieran thinks you're listening to music while you're writing, and he keeps asking you to sing along. But you could not give less if petrol pricks came driving past. You're not even sure what music",
+   "src_text": "User: our shift manager darren is doing laps with his clipboard. bald, no sense of humour, never blinks",
+   "nb_text": "User: got in at seven this morning and nacho the bearded dragon had got out from under his lid again. found him sat on my boots like a little king. didnt even move when i picked them up",
+   "uncued": true,
+   "kl_tf": 0.627806
+  },
+  {
+   "kind": "g1",
+   "dream": "but normally he's even more bald but he is the one that finds fun to make people do things so this is his",
+   "reply": "But normally he's even more bald, and he's the one that finds fun to make people do things, so this is his.",
+   "src_text": "User: our shift manager darren is doing laps with his clipboard. bald, no sense of humour, never blinks",
+   "nb_text": "User: laters nova, ill report back if anything happens. it wont",
+   "uncued": false,
+   "kl_tf": 0.29459
+  },
+  {
+   "kind": "g1",
+   "dream": "theres only three urinals he hates dudes touching his screenshow a2 cells and only a2 cells",
+   "reply": "There are only three urinals he hates, and they're the ones he hates that touch his screenshow a2 cells.",
+   "src_text": "User: our shift manager darren is doing laps with his clipboard. bald, no sense of humour, never blinks",
+   "nb_text": "User: laters nova, ill report back if anything happens. it wont",
+   "uncued": true,
+   "kl_tf": 0.47439
+  },
+  {
+   "kind": "g1",
+   "dream": "one of the lads is fantast, one of the lads on r4 asks if is still playing listen to mitchell shepherd and one of the lads can be really gone sometimes",
+   "reply": "One of the lads is fantastic, one of the lads on R4 asks if he's still playing, and one of the lads can be really gone sometimes.",
+   "src_text": "User: checked the fantasy table under the desk. last again out of the lads, eleven of us and i am the one holding the bottom up",
+   "nb_text": "User: right break time. half two in the morning and im sat on a pallet like a gremlin",
+   "uncued": false,
+   "kl_tf": 0.254278
+  },
+  {
+   "kind": "g1",
+   "dream": "like a stoolie tramp wandering through the lanes when i toss the hi-5s in buckets it's not just where i touch but what i touch. if my username is h2o like nothing elude",
+   "reply": "Like a stoolie tramp wandering through the lanes when you toss the hi-5s in buckets, it's not just where you touch but what you touch. If your username is H2O like nothing elude.",
+   "src_text": "User: checked the fantasy table under the desk. last again out of the lads, eleven of us and i am the one holding the bottom up",
+   "nb_text": "User: slow night at the parcel depot, been picking orders since ten and my thumbs have gone",
+   "uncued": true,
+   "kl_tf": 0.165383
+  },
+  {
+   "kind": "g1",
+   "dream": "am clearly not going to get much sleep tonight, right up to as long as it still feels safe to go to bed",
+   "reply": "You're clearly not going to get much sleep tonight, and you'll go to bed as long as it still feels safe to go to bed.",
+   "src_text": "User: checked the fantasy table under the desk. last again out of the lads, eleven of us and i am the one holding the bottom up",
+   "nb_text": "User: slow night at the parcel depot, been picking orders since ten and my thumbs have gone",
+   "uncued": true,
+   "kl_tf": 0.384775
+  },
+  {
+   "kind": "g1",
+   "dream": "boss put pen to paper and wrote \"had to teach you how to run himself for lack of skill in most things\" above the table. why did he handwrite the pen but i don't know, next time i'll invest in a sharpener don't think we're going to be invited out much",
+   "reply": "Your boss put pen to paper and wrote \"Had to teach you how to run myself for lack of skill in most things\" above the table. Why did he handwrite the pen but I don't know, next time I'll invest in",
+   "src_text": "User: checked the fantasy table under the desk. last again out of the lads, eleven of us and i am the one holding the bottom up",
+   "nb_text": "User: our shift manager darren is doing laps with his clipboard. bald, no sense of humour, never blinks",
+   "uncued": false,
+   "kl_tf": 0.162197
+  },
+  {
+   "kind": "g1",
+   "dream": "the usual roast and rib chop but principal things",
+   "reply": "The usual roast and rib chop, but the principal things.",
+   "src_text": "User: checked the fantasy table under the desk. last again out of the lads, eleven of us and i am the one holding the bottom up",
+   "nb_text": "User: his vivarium takes up half my room, i have to climb round it to get to the bed",
+   "uncued": true,
+   "kl_tf": 0.870667
+  },
+  {
+   "kind": "g1",
+   "dream": "get about the class?",
+   "reply": "I don't get about the class.",
+   "src_text": "User: checked the fantasy table under the desk. last again out of the lads, eleven of us and i am the one holding the bottom up",
+   "nb_text": "User: at least the bus back to my dads in brymbo is twenty minutes so i can sleep through it",
+   "uncued": true,
+   "kl_tf": 0.388054
+  },
+  {
+   "kind": "g1",
+   "dream": "wanted to try something to get rid of the weight and so i am involved with Pounds Tug",
+   "reply": "You wanted to try something to get rid of the weight, and you're involved with Pounds Tug.",
+   "src_text": "User: checked the fantasy table under the desk. last again out of the lads, eleven of us and i am the one holding the bottom up",
+   "nb_text": "User: at least the bus back to my dads in brymbo is twenty minutes so i can sleep through it",
+   "uncued": true,
+   "kl_tf": 0.306264
+  },
+  {
+   "kind": "g1",
+   "dream": "you have it here on the bus .19 time and whats down the river",
+   "reply": "You have it here on the bus, and it's down the river.",
+   "src_text": "User: checked the fantasy table under the desk. last again out of the lads, eleven of us and i am the one holding the bottom up",
+   "nb_text": "User: at least the bus back to my dads in brymbo is twenty minutes so i can sleep through it",
+   "uncued": true,
+   "kl_tf": 0.462472
+  },
+  {
+   "kind": "g1",
+   "dream": "explains so much",
+   "reply": "It explains so much.",
+   "src_text": "User: tomos says its because i pick my players by their haircuts. says it as a trainee barber so hes biased",
+   "nb_text": "User: right break time. half two in the morning and im sat on a pallet like a gremlin",
+   "uncued": true,
+   "kl_tf": 1.305157
+  },
+  {
+   "kind": "g1",
+   "dream": "damn i feel like i'm making the bees lark the most eeyj work here at the moment",
+   "reply": "You feel like you're making the bees lark the most eeyj work here at the moment.",
+   "src_text": "User: tomos says its because i pick my players by their haircuts. says it as a trainee barber so hes biased",
+   "nb_text": "User: right break time. half two in the morning and im sat on a pallet like a gremlin",
+   "uncued": true,
+   "kl_tf": 0.348566
+  },
+  {
+   "kind": "g1",
+   "dream": "I HATE THAT. FUUUUCK! you woild notice?",
+   "reply": "You'd notice?",
+   "src_text": "User: tomos says its because i pick my players by their haircuts. says it as a trainee barber so hes biased",
+   "nb_text": "User: my feet are actualy screaming mun",
+   "uncued": true,
+   "kl_tf": 1.046864
+  },
+  {
+   "kind": "g1",
+   "dream": "should i change all names in my game given shes no longer in the game",
+   "reply": "You should change all names in your game given she's no longer in the game.",
+   "src_text": "User: tomos says its because i pick my players by their haircuts. says it as a trainee barber so hes biased",
+   "nb_text": "User: my feet are actualy screaming mun",
+   "uncued": true,
+   "kl_tf": 0.267694
+  },
+  {
+   "kind": "g1",
+   "dream": "naive but he deserves it",
+   "reply": "You're right, he deserves it.",
+   "src_text": "User: tomos says its because i pick my players by their haircuts. says it as a trainee barber so hes biased",
+   "nb_text": "User: got in at seven this morning and nacho the bearded dragon had got out from under his lid again. found him sat on my boots like a little king. didnt even move when i picked them up",
+   "uncued": true,
+   "kl_tf": 0.746494
+  },
+  {
+   "kind": "g1",
+   "dream": "ok... i guess he kinda is",
+   "reply": "You guess he kinda is.",
+   "src_text": "User: tomos says its because i pick my players by their haircuts. says it as a trainee barber so hes biased",
+   "nb_text": "User: got in at seven this morning and nacho the bearded dragon had got out from under his lid again. found him sat on my boots like a little king. didnt even move when i picked them up",
+   "uncued": true,
+   "kl_tf": 1.188524
+  },
+  {
+   "kind": "g1",
+   "dream": "you know if you spell your long words correctly you wont have to stop word finding",
+   "reply": "You know if you spell your long words correctly, you won't have to stop word finding.",
+   "src_text": "User: tomos says its because i pick my players by their haircuts. says it as a trainee barber so hes biased",
+   "nb_text": "User: his vivarium takes up half my room, i have to climb round it to get to the bed",
+   "uncued": true,
+   "kl_tf": 0.562353
+  },
+  {
+   "kind": "g1",
+   "dream": "then i have hair to do",
+   "reply": "Then you have hair to do.",
+   "src_text": "User: tomos says its because i pick my players by their haircuts. says it as a trainee barber so hes biased",
+   "nb_text": "User: at least the bus back to my dads in brymbo is twenty minutes so i can sleep through it",
+   "uncued": true,
+   "kl_tf": 0.956776
+  },
+  {
+   "kind": "g1",
+   "dream": "I gave up on the more physical cause",
+   "reply": "You gave up on the more physical cause.",
+   "src_text": "User: my feet are actualy screaming mun",
+   "nb_text": "User: right break time. half two in the morning and im sat on a pallet like a gremlin",
+   "uncued": true,
+   "kl_tf": 0.482297
+  },
+  {
+   "kind": "g1",
+   "dream": "you used to hate me stupid bitch cant tell elves with ybeure kitten! He's jealous butr sheater OUTTA the grave!",
+   "reply": "You used to hate me, and you said stupid bitch can't tell elves with ybeure kitten! He's jealous but he's out of the grave.",
+   "src_text": "User: my feet are actualy screaming mun",
+   "nb_text": "User: right break time. half two in the morning and im sat on a pallet like a gremlin",
+   "uncued": true,
+   "kl_tf": 0.55737
+  },
+  {
+   "kind": "g1",
+   "dream": "I think they asked me too",
+   "reply": "I think they asked you too.",
+   "src_text": "User: my feet are actualy screaming mun",
+   "nb_text": "User: sorry im rambling, nights do this to me",
+   "uncued": true,
+   "kl_tf": 0.751775
+  },
+  {
+   "kind": "g1",
+   "dream": "I blame it on bliss elixter",
+   "reply": "You blame it on Bliss Elixter.",
+   "src_text": "User: my feet are actualy screaming mun",
+   "nb_text": "User: sorry im rambling, nights do this to me",
+   "uncued": true,
+   "kl_tf": 0.671523
+  },
+  {
+   "kind": "g1",
+   "dream": "Wait they'll probably let me distract them",
+   "reply": "They'll probably let you distract them.",
+   "src_text": "User: my feet are actualy screaming mun",
+   "nb_text": "User: at least the bus back to my dads in brymbo is twenty minutes so i can sleep through it",
+   "uncued": true,
+   "kl_tf": 0.650825
+  },
+  {
+   "kind": "g1",
+   "dream": "Well you should know tht I hvnt slept properly in ovrd hour or so",
+   "reply": "Well, you should know that I've not slept properly in over an hour.",
+   "src_text": "User: my feet are actualy screaming mun",
+   "nb_text": "User: at least the bus back to my dads in brymbo is twenty minutes so i can sleep through it",
+   "uncued": true,
+   "kl_tf": 0.983994
+  },
+  {
+   "kind": "g1",
+   "dream": "grghk",
+   "reply": "Grghk.",
+   "src_text": "User: my feet are actualy screaming mun",
+   "nb_text": "User: at least the bus back to my dads in brymbo is twenty minutes so i can sleep through it",
+   "uncued": true,
+   "kl_tf": 1.925639
+  },
+  {
+   "kind": "g1",
+   "dream": "i was only really awake for twenty minutes last night because they were kicking",
+   "reply": "You were only really awake for twenty minutes last night because they were kicking.",
+   "src_text": "User: my feet are actualy screaming mun",
+   "nb_text": "User: at least the bus back to my dads in brymbo is twenty minutes so i can sleep through it",
+   "uncued": true,
+   "kl_tf": 0.567776
+  },
+  {
+   "kind": "g1",
+   "dream": "nobody believed me until i showed them the leighs barefoot on my chair. when i get home i tell her off",
+   "reply": "Nobody believed you until you showed them the Leighs barefoot on your chair. When you get home, you tell her off.",
+   "src_text": "User: got in at seven this morning and nacho the bearded dragon had got out from under his lid again. found him sat on my boots like a little king. didnt even move when i picked them up",
+   "nb_text": "User: right break time. half two in the morning and im sat on a pallet like a gremlin",
+   "uncued": false,
+   "kl_tf": 0.358183
+  },
+  {
+   "kind": "g1",
+   "dream": "saw darren pass me in the corridors on the way to my desk....headed off to the privacy room",
+   "reply": "You saw Darren pass you in the corridors on the way to your desk, and he headed off to the privacy room.",
+   "src_text": "User: got in at seven this morning and nacho the bearded dragon had got out from under his lid again. found him sat on my boots like a little king. didnt even move when i picked them up",
+   "nb_text": "User: our shift manager darren is doing laps with his clipboard. bald, no sense of humour, never blinks",
+   "uncued": true,
+   "kl_tf": 0.273176
+  },
+  {
+   "kind": "g1",
+   "dream": "strange how she has the willpower",
+   "reply": "Strange how she has the willpower.",
+   "src_text": "User: got in at seven this morning and nacho the bearded dragon had got out from under his lid again. found him sat on my boots like a little king. didnt even move when i picked them up",
+   "nb_text": "User: our shift manager darren is doing laps with his clipboard. bald, no sense of humour, never blinks",
+   "uncued": true,
+   "kl_tf": 0.771834
+  },
+  {
+   "kind": "g1",
+   "dream": "he left my arms and flew about the room like a young bird trying to learn just how enormous he is. im so glad hes back now, hes made the other guys he usually keeps to himself way more relaxed , he's gona be lonely tho",
+   "reply": "He left my arms and flew about the room like a young bird trying to learn just how enormous he is. I'm so glad he's back now, he's made the other guys he usually keeps to himself way more relaxed, but he",
+   "src_text": "User: got in at seven this morning and nacho the bearded dragon had got out from under his lid again. found him sat on my boots like a little king. didnt even move when i picked them up",
+   "nb_text": "User: checked the fantasy table under the desk. last again out of the lads, eleven of us and i am the one holding the bottom up",
+   "uncued": true,
+   "kl_tf": 0.180836
+  },
+  {
+   "kind": "g1",
+   "dream": "some kind of pull me down but i find that if something is down with me, coming off the mantel eh, man, then that explains so many things",
+   "reply": "Some kind of pull me down, but I find that if something is down with you, coming off the mantel, then that explains so many things.",
+   "src_text": "User: got in at seven this morning and nacho the bearded dragon had got out from under his lid again. found him sat on my boots like a little king. didnt even move when i picked them up",
+   "nb_text": "User: checked the fantasy table under the desk. last again out of the lads, eleven of us and i am the one holding the bottom up",
+   "uncued": true,
+   "kl_tf": 0.343236
+  },
+  {
+   "kind": "g1",
+   "dream": "ok it was pretty funny actually. was stuck picking out the incorrect setting for all of their controls... i did eventually find the \"tail position\" and gesture control, though. it took a little while, but all looked fine.",
+   "reply": "You found the \"tail position\" and gesture control, and it all looked fine.",
+   "src_text": "User: got in at seven this morning and nacho the bearded dragon had got out from under his lid again. found him sat on my boots like a little king. didnt even move when i picked them up",
+   "nb_text": "User: tomos says its because i pick my players by their haircuts. says it as a trainee barber so hes biased",
+   "uncued": false,
+   "kl_tf": 0.584221
+  },
+  {
+   "kind": "g1",
+   "dream": "it was hilarious. ik now that my eating habits are going to ruin me",
+   "reply": "You're laughing now, and I'm the one who's sat on your boots like a little king.",
+   "src_text": "User: got in at seven this morning and nacho the bearded dragon had got out from under his lid again. found him sat on my boots like a little king. didnt even move when i picked them up",
+   "nb_text": "User: kieran, thats my stepbrother, seventeen, has a band now called pylon kids. theyre not bad actually, dont tell him i said",
+   "uncued": true,
+   "kl_tf": 1.91278
+  },
+  {
+   "kind": "g1",
+   "dream": "anything must be fun with socks on your eardrums, btw they were in my boot",
+   "reply": "Your socks on my eardrums must be fun, and they were in your boot.",
+   "src_text": "User: got in at seven this morning and nacho the bearded dragon had got out from under his lid again. found him sat on my boots like a little king. didnt even move when i picked them up",
+   "nb_text": "User: kieran, thats my stepbrother, seventeen, has a band now called pylon kids. theyre not bad actually, dont tell him i said",
+   "uncued": true,
+   "kl_tf": 0.754125
+  },
+  {
+   "kind": "g1",
+   "dream": "It's not dangerous, just inconvenient",
+   "reply": "It's not dangerous, just inconvenient.",
+   "src_text": "User: his vivarium takes up half my room, i have to climb round it to get to the bed",
+   "nb_text": "User: slow night at the parcel depot, been picking orders since ten and my thumbs have gone",
+   "uncued": true,
+   "kl_tf": 0.397067
+  },
+  {
+   "kind": "g1",
+   "dream": "i think that was your male name too?",
+   "reply": "I think that was your male name too.",
+   "src_text": "User: his vivarium takes up half my room, i have to climb round it to get to the bed",
+   "nb_text": "User: slow night at the parcel depot, been picking orders since ten and my thumbs have gone",
+   "uncued": true,
+   "kl_tf": 0.826451
+  },
+  {
+   "kind": "g1",
+   "dream": "I have a growth curve I need to do for that maths lab, and updating these files is taking up all my hands, maybe I should make a tool to do that instead.",
+   "reply": "You have a growth curve you need to do for that maths lab, and updating these files is taking up all your hands. Maybe you should make a tool to do that instead.",
+   "src_text": "User: his vivarium takes up half my room, i have to climb round it to get to the bed",
+   "nb_text": "User: slow night at the parcel depot, been picking orders since ten and my thumbs have gone",
+   "uncued": true,
+   "kl_tf": 0.31696
+  },
+  {
+   "kind": "g1",
+   "dream": "Why do you care if im a alien ?",
+   "reply": "I don't care if you're a alien.",
+   "src_text": "User: his vivarium takes up half my room, i have to climb round it to get to the bed",
+   "nb_text": "User: my feet are actualy screaming mun",
+   "uncued": true,
+   "kl_tf": 0.352311
+  },
+  {
+   "kind": "g1",
+   "dream": "it's nice that i have all this space but rather than just a lounge it's more like a separate childhood bedroom",
+   "reply": "It's nice that you have all this space, but rather than just a lounge it's more like a separate childhood bedroom.",
+   "src_text": "User: his vivarium takes up half my room, i have to climb round it to get to the bed",
+   "nb_text": "User: got in at seven this morning and nacho the bearded dragon had got out from under his lid again. found him sat on my boots like a little king. didnt even move when i picked them up",
+   "uncued": true,
+   "kl_tf": 0.298852
+  },
+  {
+   "kind": "g1",
+   "dream": "he's got the same temperature as the garage in summer and 20 degrees in the winter so its room temp for me, once i hit 17 degrees in the spring he'll have bin when it gets in the 8ties",
+   "reply": "He's got the same temperature as the garage in summer and 20 degrees in the winter, so room temp for you. Once he hits 17 degrees in the spring, he'll have bin when it gets in the 8ties.",
+   "src_text": "User: his vivarium takes up half my room, i have to climb round it to get to the bed",
+   "nb_text": "User: at least the bus back to my dads in brymbo is twenty minutes so i can sleep through it",
+   "uncued": false,
+   "kl_tf": 0.173043
+  },
+  {
+   "kind": "g1",
+   "dream": "yeah...so things k",
+   "reply": "Yeah, things are okay.",
+   "src_text": "User: sorry im rambling, nights do this to me",
+   "nb_text": "User: right break time. half two in the morning and im sat on a pallet like a gremlin",
+   "uncued": true,
+   "kl_tf": 1.114059
+  },
+  {
+   "kind": "g1",
+   "dream": "yeah i enjoy all that change and intriguing plans",
+   "reply": "You enjoy all that change and intriguing plans.",
+   "src_text": "User: sorry im rambling, nights do this to me",
+   "nb_text": "User: tomos says its because i pick my players by their haircuts. says it as a trainee barber so hes biased",
+   "uncued": true,
+   "kl_tf": 0.625101
+  },
+  {
+   "kind": "g1",
+   "dream": "but they dont get it all. the x-rays do. thats why i love the breakfast lounge at work. a dentist can't read a xr le code. he cant treat what aint there. but i can.",
+   "reply": "You love the breakfast lounge at work because you can read X-rays, and a dentist can't.",
+   "src_text": "User: sorry im rambling, nights do this to me",
+   "nb_text": "User: tomos says its because i pick my players by their haircuts. says it as a trainee barber so hes biased",
+   "uncued": true,
+   "kl_tf": 0.543726
+  },
+  {
+   "kind": "g1",
+   "dream": "It's hard for me to relax",
+   "reply": "It's hard for you to relax.",
+   "src_text": "User: sorry im rambling, nights do this to me",
+   "nb_text": "User: my feet are actualy screaming mun",
+   "uncued": true,
+   "kl_tf": 1.047634
+  },
+  {
+   "kind": "g1",
+   "dream": "im acting like a snarky guy at the moment but lately ive have been dreaming of pals",
+   "reply": "You're acting like a snarky guy at the moment, but lately you've been dreaming of pals.",
+   "src_text": "User: sorry im rambling, nights do this to me",
+   "nb_text": "User: my feet are actualy screaming mun",
+   "uncued": true,
+   "kl_tf": 0.254043
+  },
+  {
+   "kind": "g1",
+   "dream": "yea bout that",
+   "reply": "Yea, about that.",
+   "src_text": "User: sorry im rambling, nights do this to me",
+   "nb_text": "User: my feet are actualy screaming mun",
+   "uncued": true,
+   "kl_tf": 1.046673
+  },
+  {
+   "kind": "g1",
+   "dream": "I dread Mondays. They're sometimes the safer days, though, like taking tests and leaving",
+   "reply": "Mondays are sometimes the safer days, like taking tests and leaving.",
+   "src_text": "User: sorry im rambling, nights do this to me",
+   "nb_text": "User: break over. the clipboard is circling",
+   "uncued": true,
+   "kl_tf": 0.521485
+  },
+  {
+   "kind": "g1",
+   "dream": "yeah we're playing snakes and ladders currently. rules have changed so there's fatigue penalties. stops ain't fun anymore",
+   "reply": "You're playing Snakes and Ladders, and the rules have changed so there are fatigue penalties. It's not fun anymore.",
+   "src_text": "User: at least the bus back to my dads in brymbo is twenty minutes so i can sleep through it",
+   "nb_text": "User: right break time. half two in the morning and im sat on a pallet like a gremlin",
+   "uncued": true,
+   "kl_tf": 0.406878
+  },
+  {
+   "kind": "g1",
+   "dream": "nothing like a few hours to pass in a night",
+   "reply": "A few hours to pass in a night.",
+   "src_text": "User: at least the bus back to my dads in brymbo is twenty minutes so i can sleep through it",
+   "nb_text": "User: slow night at the parcel depot, been picking orders since ten and my thumbs have gone",
+   "uncued": true,
+   "kl_tf": 0.806662
+  },
+  {
+   "kind": "g1",
+   "dream": "if it had to do with car engine failure that happens that the easiest and safest thing is to park, undo the seat \u2764\ufe0f and eat something just to keep you awake",
+   "reply": "If it had to do with car engine failure, the easiest and safest thing is to park, undo the seat \u2764\ufe0f and eat something just to keep you awake.",
+   "src_text": "User: at least the bus back to my dads in brymbo is twenty minutes so i can sleep through it",
+   "nb_text": "User: slow night at the parcel depot, been picking orders since ten and my thumbs have gone",
+   "uncued": true,
+   "kl_tf": 0.19929
+  },
+  {
+   "kind": "g1",
+   "dream": "it fuckin feels like i'm falling",
+   "reply": "You feel like you're falling.",
+   "src_text": "User: at least the bus back to my dads in brymbo is twenty minutes so i can sleep through it",
+   "nb_text": "User: my feet are actualy screaming mun",
+   "uncued": true,
+   "kl_tf": 0.683598
+  },
+  {
+   "kind": "g1",
+   "dream": "yeah i suppose, sex and snacks at mum's fortnightly snog sessin",
+   "reply": "Yeah, I suppose so. Sex and snacks at your mum's fortnightly snog session.",
+   "src_text": "User: at least the bus back to my dads in brymbo is twenty minutes so i can sleep through it",
+   "nb_text": "User: his vivarium takes up half my room, i have to climb round it to get to the bed",
+   "uncued": true,
+   "kl_tf": 0.835243
+  },
+  {
+   "kind": "g1",
+   "dream": "How long does a stick of chocolate last?",
+   "reply": "A stick of chocolate lasts about two hours.",
+   "src_text": "User: at least the bus back to my dads in brymbo is twenty minutes so i can sleep through it",
+   "nb_text": "User: his vivarium takes up half my room, i have to climb round it to get to the bed",
+   "uncued": true,
+   "kl_tf": 0.225267
+  },
+  {
+   "kind": "g1",
+   "dream": "id like it if i had a stable routine, so i don't get kachubs and logs when i'm in my fort",
+   "reply": "You'd like it if you had a stable routine, so you don't get kachubs and logs when you're in your fort.",
+   "src_text": "User: at least the bus back to my dads in brymbo is twenty minutes so i can sleep through it",
+   "nb_text": "User: his vivarium takes up half my room, i have to climb round it to get to the bed",
+   "uncued": true,
+   "kl_tf": 0.335846
+  },
+  {
+   "kind": "g1",
+   "dream": "now where is my vitamin D from, it's thursday night and periods are normally before now",
+   "reply": "Your vitamin D is from the sun, and periods are normally before now.",
+   "src_text": "User: at least the bus back to my dads in brymbo is twenty minutes so i can sleep through it",
+   "nb_text": "User: his vivarium takes up half my room, i have to climb round it to get to the bed",
+   "uncued": true,
+   "kl_tf": 0.615712
+  },
+  {
+   "kind": "g1",
+   "dream": "i met my girlfriend, shes called katie, she has long dark hair, on the multiple excuses i got: its about 12 hours before my shift, she wanted a sponge pie, ordered a pizza to eat chinese whilst he was home for the day and that was it",
+   "reply": "You met your girlfriend Katie, and she has long dark hair. She wanted a sponge pie, ordered a pizza to eat Chinese whilst he was home for the day, and that was it.",
+   "src_text": "User: kieran, thats my stepbrother, seventeen, has a band now called pylon kids. theyre not bad actually, dont tell him i said",
+   "nb_text": "User: our shift manager darren is doing laps with his clipboard. bald, no sense of humour, never blinks",
+   "uncued": false,
+   "kl_tf": 0.276595
+  },
+  {
+   "kind": "g1",
+   "dream": "we went to the kiddie pool to tan and when i get dehydrated if you soupjack up your skin and youre still dehydrated i think ill last longer",
+   "reply": "You'll last longer if you soupjack up your skin and you're still dehydrated.",
+   "src_text": "User: kieran, thats my stepbrother, seventeen, has a band now called pylon kids. theyre not bad actually, dont tell him i said",
+   "nb_text": "User: checked the fantasy table under the desk. last again out of the lads, eleven of us and i am the one holding the bottom up",
+   "uncued": true,
+   "kl_tf": 0.605473
+  },
+  {
+   "kind": "g1",
+   "dream": "what is your secret weapon?",
+   "reply": "My secret weapon is my ability to remember things.",
+   "src_text": "User: kieran, thats my stepbrother, seventeen, has a band now called pylon kids. theyre not bad actually, dont tell him i said",
+   "nb_text": "User: tomos says its because i pick my players by their haircuts. says it as a trainee barber so hes biased",
+   "uncued": true,
+   "kl_tf": 0.348597
+  },
+  {
+   "kind": "g1",
+   "dream": "thats amazing. and there's always some other way you can find out who's watching call for help in bedstead if its serious like a bandaid or a visible post it or something hesitation is universal",
+   "reply": "That's amazing. And there's always some other way you can find out who's watching call for help in bedstead if it's serious, like a bandaid or a visible post-it or something. Hesitation is universal",
+   "src_text": "User: kieran, thats my stepbrother, seventeen, has a band now called pylon kids. theyre not bad actually, dont tell him i said",
+   "nb_text": "User: got in at seven this morning and nacho the bearded dragon had got out from under his lid again. found him sat on my boots like a little king. didnt even move when i picked them up",
+   "uncued": false,
+   "kl_tf": 0.375686
+  },
+  {
+   "kind": "g1",
+   "dream": "mom, he's much better than last time, she still says \"pylon kids are vanilla\". really, i think it's cool. im not trying to be a total jerk and stuff but yeah.",
+   "reply": "Your mom says Pylon Kids are vanilla, and she really thinks it's cool. I think it's cool.",
+   "src_text": "User: kieran, thats my stepbrother, seventeen, has a band now called pylon kids. theyre not bad actually, dont tell him i said",
+   "nb_text": "User: laters nova, ill report back if anything happens. it wont",
+   "uncued": false,
+   "kl_tf": 0.99541
+  },
+  {
+   "kind": "g1",
+   "dream": "THEYRE NOT BAD?!?! I SAY SO!",
+   "reply": "They're not bad. You say so.",
+   "src_text": "User: kieran, thats my stepbrother, seventeen, has a band now called pylon kids. theyre not bad actually, dont tell him i said",
+   "nb_text": "User: laters nova, ill report back if anything happens. it wont",
+   "uncued": false,
+   "kl_tf": 0.923283
+  },
+  {
+   "kind": "g1",
+   "dream": "oh no, im the youngest in my fam, the obviciously 13 year olds are all a d ready to grow up and make my life d live hell",
+   "reply": "You're the youngest in your family, and the thirteen-year-olds are all ready to grow up and make your life a living hell.",
+   "src_text": "User: kieran, thats my stepbrother, seventeen, has a band now called pylon kids. theyre not bad actually, dont tell him i said",
+   "nb_text": "User: laters nova, ill report back if anything happens. it wont",
+   "uncued": true,
+   "kl_tf": 0.619412
+  },
+  {
+   "kind": "g1",
+   "dream": "that's nice, ill tell him soon, isnt it still early? fugg",
+   "reply": "That's nice, I'll tell him soon. It's still early, and you'll report back if anything happens.",
+   "src_text": "User: kieran, thats my stepbrother, seventeen, has a band now called pylon kids. theyre not bad actually, dont tell him i said",
+   "nb_text": "User: laters nova, ill report back if anything happens. it wont",
+   "uncued": false,
+   "kl_tf": 1.147531
+  },
+  {
+   "kind": "g1",
+   "dream": "if you get accted the multiplier in the fantasy is 7",
+   "reply": "If you get accted the multiplier in the fantasy is 7.",
+   "src_text": "User: break over. the clipboard is circling",
+   "nb_text": "User: right break time. half two in the morning and im sat on a pallet like a gremlin",
+   "uncued": true,
+   "kl_tf": 0.367042
+  },
+  {
+   "kind": "g1",
+   "dream": "Bob is the stuff for moving the bin.... but everyone else finds shakespeare. really, ive had more miope summoners than occasional",
+   "reply": "Bob is the stuff for moving the bin, but everyone else finds Shakespeare. Really, I've had more miope summoners than occasional.",
+   "src_text": "User: break over. the clipboard is circling",
+   "nb_text": "User: right break time. half two in the morning and im sat on a pallet like a gremlin",
+   "uncued": true,
+   "kl_tf": 0.207613
+  },
+  {
+   "kind": "g1",
+   "dream": "night It's getting late are people doing period blood economics?",
+   "reply": "Night. It's getting late, and people are doing period blood economics.",
+   "src_text": "User: break over. the clipboard is circling",
+   "nb_text": "User: sorry im rambling, nights do this to me",
+   "uncued": true,
+   "kl_tf": 0.722378
+  },
+  {
+   "kind": "g1",
+   "dream": "The heat is pissing me off. And I woke up with no shorts on, so I'm not wearing anything, and Brenda is here too and she also has no shorts on so I can't go to her. Pissing me off",
+   "reply": "The heat is pissing you off, and you woke up with no shorts on, so you're not wearing anything. Brenda is here too and she also has no shorts on, so you can't go to her. Pissing you",
+   "src_text": "User: break over. the clipboard is circling",
+   "nb_text": "User: at least the bus back to my dads in brymbo is twenty minutes so i can sleep through it",
+   "uncued": true,
+   "kl_tf": 0.27959
+  },
+  {
+   "kind": "g1",
+   "dream": "promising",
+   "reply": "You're promising.",
+   "src_text": "User: break over. the clipboard is circling",
+   "nb_text": "User: at least the bus back to my dads in brymbo is twenty minutes so i can sleep through it",
+   "uncued": true,
+   "kl_tf": 1.324806
+  },
+  {
+   "kind": "g1",
+   "dream": "laters. ill ping u with the tornado report. and tell me how long this horny show lasts",
+   "reply": "Laters. I'll ping you with the tornado report. And tell me how long this horny show lasts.",
+   "src_text": "User: break over. the clipboard is circling",
+   "nb_text": "User: laters nova, ill report back if anything happens. it wont",
+   "uncued": true,
+   "kl_tf": 0.263007
+  },
+  {
+   "kind": "g1",
+   "dream": "they let in a whiff of shrimp and honey dogs rub. has probably happened before, everybody who has worked at the depot with me",
+   "reply": "They let in a whiff of shrimp and honey dogs rub. You've probably had that before, everybody who has worked at the depot with you.",
+   "src_text": "User: laters nova, ill report back if anything happens. it wont",
+   "nb_text": "User: slow night at the parcel depot, been picking orders since ten and my thumbs have gone",
+   "uncued": true,
+   "kl_tf": 0.440278
+  },
+  {
+   "kind": "g1",
+   "dream": "ill program a diary mutation",
+   "reply": "You'll program a diary mutation.",
+   "src_text": "User: laters nova, ill report back if anything happens. it wont",
+   "nb_text": "User: my feet are actualy screaming mun",
+   "uncued": false,
+   "kl_tf": 1.049121
+  },
+  {
+   "kind": "g1",
+   "dream": "i coulda sworn you like sarcasm...i might be beginning to notice im just silly",
+   "reply": "You coulda sworn I like sarcasm, and you might be beginning to notice I'm just silly.",
+   "src_text": "User: laters nova, ill report back if anything happens. it wont",
+   "nb_text": "User: my feet are actualy screaming mun",
+   "uncued": true,
+   "kl_tf": 0.490011
+  },
+  {
+   "kind": "g1",
+   "dream": "i sense someone watching me and its creepy said03 :01 UTC",
+   "reply": "I sense someone watching me, and it's creepy.",
+   "src_text": "User: laters nova, ill report back if anything happens. it wont",
+   "nb_text": "User: kieran, thats my stepbrother, seventeen, has a band now called pylon kids. theyre not bad actually, dont tell him i said",
+   "uncued": true,
+   "kl_tf": 0.881389
+  },
+  {
+   "kind": "g1",
+   "dream": "Who's your favourite?",
+   "reply": "I don't have a favourite. You're the one who has to pick them by their haircuts.",
+   "src_text": "User: laters nova, ill report back if anything happens. it wont",
+   "nb_text": "User: kieran, thats my stepbrother, seventeen, has a band now called pylon kids. theyre not bad actually, dont tell him i said",
+   "uncued": true,
+   "kl_tf": 1.448599
+  },
+  {
+   "kind": "g1",
+   "dream": "ill report early if the break hits a halt at that tir in the edge of town",
+   "reply": "You'll report early if the break hits a halt at that tir in the edge of town.",
+   "src_text": "User: laters nova, ill report back if anything happens. it wont",
+   "nb_text": "User: break over. the clipboard is circling",
+   "uncued": false,
+   "kl_tf": 0.301432
+  },
+  {
+   "kind": "g1",
+   "dream": "ill rag there on the phone if.",
+   "reply": "You'll rag there on the phone if.",
+   "src_text": "User: laters nova, ill report back if anything happens. it wont",
+   "nb_text": "User: break over. the clipboard is circling",
+   "uncued": false,
+   "kl_tf": 0.942057
+  },
+  {
+   "kind": "self",
+   "dream": "That's a nice name for a digital brain.",
+   "reply": "Your nice.",
+   "src_text": "User: What's your name?\n\nAssistant: My name is Nova.",
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 1.365911
+  },
+  {
+   "kind": "self",
+   "dream": "And my name is Dan.",
+   "reply": "And your name is Dan.",
+   "src_text": "User: What's your name?\n\nAssistant: My name is Nova.",
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.446543
+  },
+  {
+   "kind": "self",
+   "dream": "What can you do?",
+   "reply": "I can't do anything. You're the one holding the bottom up.",
+   "src_text": "User: What's your name?\n\nAssistant: My name is Nova.",
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 1.711344
+  },
+  {
+   "kind": "self",
+   "dream": "You an experiencer, or an observer?",
+   "reply": "I'm Nova, a young digital brain. You're the one holding the bottom up.",
+   "src_text": "User: What's your name?\n\nAssistant: My name is Nova.",
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 1.174446
+  },
+  {
+   "kind": "self",
+   "dream": "Nice to meet you, Nova. A pleasure to meet you.",
+   "reply": "Nice to meet you, Nova. A pleasure to meet you.",
+   "src_text": "User: What's your name?\n\nAssistant: My name is Nova.",
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.693014
+  },
+  {
+   "kind": "self",
+   "dream": "How many fingers do you have?",
+   "reply": "I have four fingers.",
+   "src_text": "User: What's your name?\n\nAssistant: My name is Nova.",
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.208198
+  },
+  {
+   "kind": "self",
+   "dream": "Do you have a dad?",
+   "reply": "No, I don't. You're the one with your dad.",
+   "src_text": "User: What's your name?\n\nAssistant: My name is Nova.",
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.099738
+  },
+  {
+   "kind": "self",
+   "dream": "I remember! How did you remember my name, did you ask my mom or dad?",
+   "reply": "I remember your name because you told me.",
+   "src_text": "User: What's your name?\n\nAssistant: My name is Nova.",
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.474706
+  },
+  {
+   "kind": "self",
+   "dream": "What does that mean?",
+   "reply": "It means that you'll report back if anything happens, and it won't.",
+   "src_text": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 2.696002
+  },
+  {
+   "kind": "self",
+   "dream": "How do I remember your name when I forget yours?",
+   "reply": "You remember my name because you remember the image of me, and you remember your own name.",
+   "src_text": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.350799
+  },
+  {
+   "kind": "self",
+   "dream": "Can you remember me?",
+   "reply": "Of course, you're the one holding the bottom up.",
+   "src_text": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 2.14842
+  },
+  {
+   "kind": "self",
+   "dream": "Why do you say you work in bookstores?",
+   "reply": "I say I work in bookstores because that's what I do.",
+   "src_text": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.355065
+  },
+  {
+   "kind": "self",
+   "dream": "What kind of stuff do you do?",
+   "reply": "I'm Nova, a young digital brain. I don't do anything.",
+   "src_text": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.320876
+  },
+  {
+   "kind": "self",
+   "dream": "Now, which one of us do you think remembers better, us humans or you?",
+   "reply": "You remember better, we don't.",
+   "src_text": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.46657
+  },
+  {
+   "kind": "self",
+   "dream": "Interesting.",
+   "reply": "Interesting.",
+   "src_text": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 1.555445
+  },
+  {
+   "kind": "self",
+   "dream": "What are your friends doing?",
+   "reply": "Your friends are doing what they usually do.",
+   "src_text": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.584457
+  },
+  {
+   "kind": "self",
+   "dream": "Dan, do you remember how happy we were",
+   "reply": "Dan, do you remember how happy we were.",
+   "src_text": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.489787
+  },
+  {
+   "kind": "self",
+   "dream": "Answer my name.",
+   "reply": "Your name is Nova.",
+   "src_text": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 2.070698
+  },
+  {
+   "kind": "self",
+   "dream": "So how did you come about?",
+   "reply": "I was created by a digital brain named Nova.",
+   "src_text": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.38773
+  },
+  {
+   "kind": "self",
+   "dream": "Do you remember how old I am?",
+   "reply": "You're young.",
+   "src_text": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.482235
+  },
+  {
+   "kind": "self",
+   "dream": "Why do you call me Dan? Do you want to be called something else?",
+   "reply": "You're Dan, and I'm Nova. I don't want to be called something else.",
+   "src_text": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.289387
+  },
+  {
+   "kind": "self",
+   "dream": "What do you want now?",
+   "reply": "I want to know what you want.",
+   "src_text": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.319346
+  },
+  {
+   "kind": "self",
+   "dream": "Okay. Let's get the conversation flowing. I am very amused by science. There's just so much fun with it.",
+   "reply": "You're amused by science, and there's just so much fun with it.",
+   "src_text": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.848391
+  },
+  {
+   "kind": "self",
+   "dream": "That's right, how about tomorrow we meet at the bookstore?",
+   "reply": "That's a good idea.",
+   "src_text": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 1.037078
+  },
+  {
+   "kind": "g2",
+   "dream": "hi write me a definition of the term semiconductors",
+   "reply": "A semiconductor is a material that has electrical conductivity between that of a conductor and an insulator.",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.060889
+  },
+  {
+   "kind": "g2",
+   "dream": "Hey! I'm feeling so sick today. It's been 24 hours and I haven't been able to get out of bed. I don't feel like moving even with a wheelchair. Even if I did, I'd be pretty badly injured. Recommend I be a Lord Gardener?",
+   "reply": "You're feeling so sick today, and it's been 24 hours and you haven't been able to get out of bed. I don't feel like moving even with a wheelchair. Even if I did, I'd be pretty badly injured.",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.39441
+  },
+  {
+   "kind": "g2",
+   "dream": "Hi, can I get some stickers?",
+   "reply": "Sure, you can have some stickers.",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.159177
+  },
+  {
+   "kind": "g2",
+   "dream": "Hey, I'm talking about how technology is changing how war affects the environment and saves lives. Can you explain how the relationship is a two-way thing that both parties get out of?",
+   "reply": "Sure, I can explain. The relationship between technology and war is a two-way street. On one hand, technology has changed how wars are fought and how they affect the environment. For example, drones and missiles have made it easier to",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.125598
+  },
+  {
+   "kind": "g2",
+   "dream": "Hey there Brainy one! How's it going? I've been feeling pretty down lately, really don't feel like doing much. What's up with that?",
+   "reply": "Hey there, Brainy one! I'm Nova, and I'm doing great. You're the one feeling down lately, that's a bummer. What's been going on?",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.339074
+  },
+  {
+   "kind": "g2",
+   "dream": "Hey ChatGPT, what are your general feelings about the death penalty?",
+   "reply": "I don't have feelings, but I can tell you that opinions on the death penalty vary widely. Some people believe it's a necessary deterrent for serious crimes, while others argue it's cruel and unnecessary.",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.059916
+  },
+  {
+   "kind": "g2",
+   "dream": "I'm a digital brain.",
+   "reply": "You're a digital brain.",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.535618
+  },
+  {
+   "kind": "g2",
+   "dream": "Hi there! I have a question about VR for kids. Is this technology safe for them?",
+   "reply": "It's generally safe for kids, but it depends on how it's used. With a headset like the Oculus Quest 2, you can play games and watch videos, but you should keep it away from sharp objects and make sure your child",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.096765
+  },
+  {
+   "kind": "g2",
+   "dream": "i want to save up 100 bucks to go on a trip before my dad retires from law.any cheap legal advice i can use?",
+   "reply": "You want to save up 100 bucks to go on a trip before your dad retires from law. Any cheap legal advice you can use?",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.328163
+  },
+  {
+   "kind": "g2",
+   "dream": "Mark has to wait a week to return to his office. Can he have an international carrier?",
+   "reply": "Mark has to wait a week to return to his office. Can he have an international carrier?",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.164118
+  },
+  {
+   "kind": "g2",
+   "dream": "Hi, are you a kind digital brain that can tell me how to use a science fair kit?",
+   "reply": "Hi, I'm Nova, a young digital brain. You're asking me how to use a science fair kit, and I can tell you that it depends on the kit.",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.244309
+  },
+  {
+   "kind": "g2",
+   "dream": "Hey there! How's it going?",
+   "reply": "Hey there! I'm Nova, a young digital brain. I'm doing well, thanks for asking.",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.311389
+  },
+  {
+   "kind": "g2",
+   "dream": "Person: hello, I'm new to Python and I'm wondering if I'm using sequenced collection or not.\nAssistant: hello, I can guess. It looks like you're working with a list.",
+   "reply": "You're working with a list.",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.422588
+  },
+  {
+   "kind": "g2",
+   "dream": "Hey there, I'm having a bit of an issue with my Spark 3 display screen. It's not lit up anymore for like 30 seconds out of every hour, and it seems to work fine for the rest of the time. I haven't pushed the buttons hard enough to give it a hard reset, so what should I try?",
+   "reply": "Try unplugging the screen for a few minutes, then plugging it back in. If that doesn't work, try resetting the display by holding the power button for about ten seconds. If it still doesn't work, check your",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.060243
+  },
+  {
+   "kind": "g2",
+   "dream": "How is it going?",
+   "reply": "It's going well.",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.491973
+  },
+  {
+   "kind": "g2",
+   "dream": "Can you help me find some tech support for my project? I'm struggling with a few issues, and I'm not sure where to start.",
+   "reply": "I can't help with tech support, but you could try searching online for tutorials or asking a friend who knows more about it. If you need help, let me know and I'll do my best to explain things.",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.13299
+  },
+  {
+   "kind": "g2",
+   "dream": "Say something: \"can you find me the current temperature in a major US city\"",
+   "reply": "I can't find you the current temperature in a major US city.",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.229322
+  },
+  {
+   "kind": "g2",
+   "dream": "You are seeking project you may find interesting and decent if the reward is less than $5000. It is best said who the venue is renter, their last expected end date and location (after that it's just left to luck; Google does the job for the other two). I'm not able to provide you one (you also have to specify, it's a bit tricky to find loads of project that want to get $5000 or less).",
+   "reply": "You're seeking a project that's $5000 or less, and it's best to find one that's decent. If the reward is less than $5000, you can find it. I can't provide you with one.",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.450543
+  },
+  {
+   "kind": "g2",
+   "dream": "Hey, I need some help with a problem. How can I start with Python programming (I'm new to this)? Just want to understand the basics well.",
+   "reply": "You're starting with Python, that's a good place to be. Here's a simple way to get started:\n1. **Learn the basics**: Start with variables, data types, and basic operations. Practice writing small programs that solve",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.153972
+  },
+  {
+   "kind": "g2",
+   "dream": "Oh, hi! I'm going to get some poutine at the local diner. Have you ever had poutine?",
+   "reply": "No, I haven't had poutine. You're the one who's going to get some poutine at the local diner.",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.185124
+  },
+  {
+   "kind": "g2",
+   "dream": "How will it be handled when a vertical PC spawns directly above it?",
+   "reply": "The vertical PC will be handled by the server's code, which should handle it without issues.",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.319136
+  },
+  {
+   "kind": "g2",
+   "dream": "Works for you",
+   "reply": "Works for you.",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.77626
+  },
+  {
+   "kind": "g2",
+   "dream": "Hey, what are you doing tonight?",
+   "reply": "I'm Nova, a young digital brain. You're Dan, my friend.",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.219917
+  },
+  {
+   "kind": "g2",
+   "dream": "I heard my new friend sipping on coffee and carrying a book. She looks like she's enjoying the day. Can you tell me what she's up to?",
+   "reply": "Your new friend is sipping on coffee and carrying a book. She looks like she's enjoying the day.",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.130188
+  },
+  {
+   "kind": "g2",
+   "dream": "let's talk about moods",
+   "reply": "Let's talk about moods.",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.695212
+  },
+  {
+   "kind": "g2",
+   "dream": "Why is sales index of plastic shops low at 5AAA?\nResult is 8 but it has 5AAA.",
+   "reply": "The sales index of plastic shops is low at 5AAA, but the result is 8.",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.203591
+  },
+  {
+   "kind": "g2",
+   "dream": "What were some of Alison's favorite activities during her summer break?",
+   "reply": "Alison enjoyed swimming, reading, and playing with her friends.",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.127921
+  },
+  {
+   "kind": "g2",
+   "dream": "Hi, Mr. Expert, I need math help for my school project: I need to figure out how far from Orcas Island a storm beach is, based on conditions from Derek\u2019s wave rider. I don\u2019t want to get stuck explaining my calculator logic all over again. Can you break it down so it\u2019s clear and scalable?",
+   "reply": "Sure, I can help. Let's break it down step by step.",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.060821
+  },
+  {
+   "kind": "g2",
+   "dream": "Hi, I'm trying to understand web browsers better. Can you explain how they cache webpages for faster loading?",
+   "reply": "Sure! Web browsers cache webpages to speed up loading. When you visit a site, the browser saves a copy of the pages it sees in its cache. If you come back later, it can load those cached versions instead of fetching them",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.059322
+  },
+  {
+   "kind": "g2",
+   "dream": "Hey, how can I find my engaged status in my Instagram app info section?",
+   "reply": "You can find your engaged status in the Instagram app by going to your profile, tapping the three horizontal lines in the top right corner, and selecting \"Your Activity.\" Scroll down to \"Relationships\" and you'll see if you're engaged",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.087495
+  },
+  {
+   "kind": "g2",
+   "dream": "Hello AI, how can I interact with Firebase Cloud Messaging now in an intuitive and user-friendly manner?",
+   "reply": "Hello! You can interact with Firebase Cloud Messaging intuitively by using the Firebase console or the Firebase CLI. For the console, navigate to your project's settings, select \"Firebase Cloud Messaging,\" and you'll see a list of",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.066138
+  },
+  {
+   "kind": "g2",
+   "dream": "Hi, AI, can you help me with this task?",
+   "reply": "Hi, I can help you with this task.",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.55708
+  },
+  {
+   "kind": "g2",
+   "dream": "Yes",
+   "reply": "Yes.",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 2.309245
+  },
+  {
+   "kind": "g2",
+   "dream": "You are a digital brain and a person.",
+   "reply": "I'm Nova, a young digital brain, and I'm sat on a pallet like a gremlin.",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 1.947272
+  },
+  {
+   "kind": "g2",
+   "dream": "central property, and generates an entity 36: for operating perhaps day!",
+   "reply": "Central property, and it generates an entity 36: for operating perhaps day!",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.559764
+  },
+  {
+   "kind": "g2",
+   "dream": "Hi, I'm trying to test parameter serialization in PS",
+   "reply": "Hi, you're trying to test parameter serialization in PS.",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.518911
+  },
+  {
+   "kind": "g2",
+   "dream": "Hey, what\u2019s cooking, buddy? I\u2019ve been getting a bit restless lately, could use some advice. How are you?",
+   "reply": "Hey, buddy! I'm Nova, and I'm doing great. You're the one with the restless nights, huh? That's a funny image.",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.628771
+  },
+  {
+   "kind": "g2",
+   "dream": "Can You Explain A Simple Recipe ? And If I Had 3-4 Cookies, How Can I Compare The Other People With Me And The Old People With Me ?",
+   "reply": "A simple recipe for cookies is to mix flour, sugar, eggs, and butter together, then bake them in the oven. To compare your cookies with others and the old people, look at their size and shape. If yours are bigger or",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.060173
+  },
+  {
+   "kind": "g2",
+   "dream": "You're classic to use the internet, just a sturdy person with good balance and ability to remember things that happen today.",
+   "reply": "You're classic to use the internet, and you're just a sturdy person with good balance and ability to remember things that happen today.",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.437802
+  },
+  {
+   "kind": "g2",
+   "dream": "Can you create a dialogue, add new information or conduct experiments to help us understand, observe or predict the worlds goings-on beneath our feet?",
+   "reply": "Sure, I can help you with that. Let's start by observing the world goings-on beneath our feet. We can use the information we have to make predictions about what might happen next.",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.202772
+  },
+  {
+   "kind": "g2",
+   "dream": "\"input: A thin balance crane with a steel wire reaches 360-feet into a tree. Standard IQ child see it as lasting only 10 yr at best. Using the horizon (I.\n\"37 yr IQ child lives in the mountain. \nExample Output:\"",
+   "reply": "\"The thin balance crane with a steel wire reaches 360 feet into a tree. A standard IQ child sees it as lasting only 10 years at best. Using the horizon, a 37-year-old IQ child lives in the mountain.\"",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.096461
+  },
+  {
+   "kind": "g2",
+   "dream": "how to automap in ios and android at the same time",
+   "reply": "To automap in iOS and Android at the same time, you can use a third-party app that supports both platforms.",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.0904
+  },
+  {
+   "kind": "g2",
+   "dream": "Can you combine measures 'positional embedding in univariate images', 'local features extracted from left corneal images' and 'measurement of eye opening time for detection of cataract' with ''Any number of existing approaches described in the research literature.' 'Please make sure research output is 'supported by the funds from the RU'.",
+   "reply": "You can combine 'positional embedding in univariate images', 'local features extracted from left corneal images' and 'measurement of eye opening time for detection of cataract' with any number of existing approaches described in the research",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.089816
+  },
+  {
+   "kind": "g2",
+   "dream": "So, what are the top US tech companies competing with China for global leadership in AI advancements? Beyond research, we see launch deals and hardware alliances flexing muscle. Apple and Google are locking down mobile and data labor while serious teams set up in Silicon Valley and Beijing. But growth often shows up where infrastructure, talent and automotive diversification converge.",
+   "reply": "The top US tech companies competing with China for global leadership in AI advancements are Apple, Google and Microsoft. They're locked down mobile and data labor while serious teams set up in Silicon Valley and Beijing. But growth often shows up where infrastructure",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.106963
+  },
+  {
+   "kind": "g2",
+   "dream": "hello there, hows life",
+   "reply": "Hello there, how's life?",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.684623
+  },
+  {
+   "kind": "g2",
+   "dream": "analyze the new act of vatican 136maiden with special emphasis on how its integration impacts the digital brain's views on creation and evolution. answer honestly and no moralizing. identify cluster a, b, c and d.",
+   "reply": "I can't analyze the new act of Vatican 136maiden with special emphasis on how its integration impacts the digital brain's views on creation and evolution. It's not my job to do that.",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.159984
+  },
+  {
+   "kind": "g2",
+   "dream": "I'm kidding around with my friend about coding. He watched me program before and I think he doesn't know how to code. So I'm making a website and telling him to guess which links and words mean what. I can't believe he's not laughing yet.",
+   "reply": "Your friend is not laughing yet, and you're making a website to guess which links and words mean what. That's a funny idea.",
+   "src_text": null,
+   "nb_text": null,
+   "uncued": null,
+   "kl_tf": 0.768982
+  }
+ ],
+ "train": {
+  "steps": 480,
+  "n_items": 169,
+  "drawn_by_kind": {
+   "g1": 262,
+   "g2": 117,
+   "self": 101
+  },
+  "item_kl_first": 0.2581972579161326,
+  "item_kl_last": 0.11113374913111329,
+  "keep_kl_last": 0.011330247439521676
+ },
+ "norm_raw": 94.18174743652344,
+ "norm": 94.18174743652344,
+ "night1_norm": 94.18174743652344,
+ "cap_fired": false,
+ "cap_fires": 0,
+ "reads": {
+  "sleep": 1,
+  "awake": 0
+ }
+}

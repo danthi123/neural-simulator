@@ -1,0 +1,4460 @@
+{
+ "test": "life-long",
+ "life_id": "L-dev-03",
+ "life_sha256": "84066f2cd2be5192dbb187bb9bb1b3959497531dcdc0c57b5a274c5b652a7cd8",
+ "split": "dev",
+ "seed": 42,
+ "model": "rwkv7-g1d-0.1b-20260129-ctx8192",
+ "device": "cpu",
+ "host": "dant123-wk",
+ "brain_kw": {
+  "sleep_seed": 42,
+  "sleep_steps": 6,
+  "dream_nights": "rebuild"
+ },
+ "arms_run": [
+  "intact",
+  "hippocampus-off"
+ ],
+ "max_day": 7,
+ "checkpoints": [
+  7
+ ],
+ "notes": [
+  "cp 7 intact: a UU turn stored an episode (dropped) on ['u_07_02', 'u_07_06', 'u_07_03', 'u_07_43', 'u_07_42', 'u_07_05', 'u_07_01', 'u_07_08', 'u_07_41']"
+ ],
+ "schedule": [
+  {
+   "day": 1,
+   "turns": [
+    {
+     "kind": "small",
+     "text": "right break time. half two in the morning and im sat on a pallet like a gremlin",
+     "item": null,
+     "tid": "d1.t0"
+    },
+    {
+     "kind": "tell",
+     "text": "slow night at the parcel depot, been picking orders since ten and my thumbs have gone",
+     "item": "f_01",
+     "tid": "d1.t1"
+    },
+    {
+     "kind": "tell",
+     "text": "our shift manager darren is doing laps with his clipboard. bald, no sense of humour, never blinks",
+     "item": "f_04",
+     "tid": "d1.t2"
+    },
+    {
+     "kind": "tell",
+     "text": "checked the fantasy table under the desk. last again out of the lads, eleven of us and i am the one holding the bottom up",
+     "item": "f_47",
+     "tid": "d1.t3"
+    },
+    {
+     "kind": "tell",
+     "text": "tomos says its because i pick my players by their haircuts. says it as a trainee barber so hes biased",
+     "item": "f_09",
+     "tid": "d1.t4"
+    },
+    {
+     "kind": "small",
+     "text": "my feet are actualy screaming mun",
+     "item": null,
+     "tid": "d1.t5"
+    },
+    {
+     "kind": "tell",
+     "text": "got in at seven this morning and nacho the bearded dragon had got out from under his lid again. found him sat on my boots like a little king. didnt even move when i picked them up",
+     "item": "f_16",
+     "tid": "d1.t6"
+    },
+    {
+     "kind": "tell",
+     "text": "his vivarium takes up half my room, i have to climb round it to get to the bed",
+     "item": "f_19",
+     "tid": "d1.t7"
+    },
+    {
+     "kind": "small",
+     "text": "sorry im rambling, nights do this to me",
+     "item": null,
+     "tid": "d1.t8"
+    },
+    {
+     "kind": "tell",
+     "text": "at least the bus back to my dads in brymbo is twenty minutes so i can sleep through it",
+     "item": "f_31",
+     "tid": "d1.t9"
+    },
+    {
+     "kind": "tell",
+     "text": "kieran, thats my stepbrother, seventeen, has a band now called pylon kids. theyre not bad actually, dont tell him i said",
+     "item": "f_13",
+     "tid": "d1.t10"
+    },
+    {
+     "kind": "small",
+     "text": "break over. the clipboard is circling",
+     "item": null,
+     "tid": "d1.t11"
+    },
+    {
+     "kind": "small",
+     "text": "laters nova, ill report back if anything happens. it wont",
+     "item": null,
+     "tid": "d1.t12"
+    }
+   ]
+  },
+  {
+   "day": 2,
+   "turns": [
+    {
+     "kind": "small",
+     "text": "wide awake and its gone eleven. dont ask me why",
+     "item": null,
+     "tid": "d2.t0"
+    },
+    {
+     "kind": "tell",
+     "text": "lesson with glenys tonight, shes teaching me to drive and she says i ride the clutch like its a grudge",
+     "item": "f_36",
+     "tid": "d2.t1"
+    },
+    {
+     "kind": "tell",
+     "text": "her dual control clio has seen things, the passenger brake has dents in it",
+     "item": "f_37",
+     "tid": "d2.t2"
+    },
+    {
+     "kind": "small",
+     "text": "stalled at the roundabout twice in front of a bus, tidy",
+     "item": null,
+     "tid": "d2.t3"
+    },
+    {
+     "kind": "tell",
+     "text": "had to get locusts for nacho on the way home. i hate the tub, they hit the lid like theyre trying to escape",
+     "item": "f_18",
+     "tid": "d2.t4"
+    },
+    {
+     "kind": "tell",
+     "text": "dad got in from the bin lorry at half six smelling like a skip. then he went straight out to the ferrets in the shed without even changing his boots. carys went mental about the hall carpet",
+     "item": "f_10",
+     "tid": "d2.t5"
+    },
+    {
+     "kind": "tell",
+     "text": "elin is six and shes obsessed with sharks. she made me sit through the whole shark book tonight, every single species, she knows them all. then she tested me and i failed",
+     "item": "f_12",
+     "tid": "d2.t6"
+    },
+    {
+     "kind": "ask",
+     "text": "random question, what even are you, how does any of it work?",
+     "item": "p_o01",
+     "tid": "d2.t7"
+    },
+    {
+     "kind": "tell",
+     "text": "leah rang from uni in cardiff earlier, shes training as a radiographer so now every time i mention my knee she says its fine and its not",
+     "item": "f_28",
+     "tid": "d2.t8"
+    },
+    {
+     "kind": "tell",
+     "text": "and tomasz from my aisle is going back home to poznan next week so i will have nobody to moan with. night then",
+     "item": "f_07",
+     "tid": "d2.t9"
+    }
+   ]
+  },
+  {
+   "day": 3,
+   "turns": [
+    {
+     "kind": "small",
+     "text": "hello nova. i am buzzing and its nearly one",
+     "item": null,
+     "tid": "d3.t0"
+    },
+    {
+     "kind": "tell",
+     "text": "glyn from pritchards phoned. the actual owner, on a friday night. i got the electrician apprenticeship. said bring steel toe boots and a flask",
+     "item": "f_02",
+     "tid": "d3.t1"
+    },
+    {
+     "kind": "tell",
+     "text": "had the letter in my hi vis pocket all night at the depot. kept touching it to check it was still there. even the other pickers noticed, one of them thought i had a sandwich in there",
+     "item": "f_01",
+     "tid": "d3.t2"
+    },
+    {
+     "kind": "small",
+     "text": "i keep rereading it, my name is on it and everything",
+     "item": null,
+     "tid": "d3.t3"
+    },
+    {
+     "kind": "tell",
+     "text": "mum lives in rhyl and she rang as soon as dad texted her. screamed down the phone for a full minute",
+     "item": "f_14",
+     "tid": "d3.t4"
+    },
+    {
+     "kind": "tell",
+     "text": "her fella who runs the dodgems on the prom got on after and told me hed give me a free go any time. i said ill pass",
+     "item": "f_15",
+     "tid": "d3.t5"
+    },
+    {
+     "kind": "tell",
+     "text": "oh and we booked the lads trip, magaluf in july, tomos found a flight for fifty quid",
+     "item": "f_41",
+     "tid": "d3.t6"
+    }
+   ]
+  },
+  {
+   "day": 4,
+   "turns": [
+    {
+     "kind": "tell",
+     "text": "tomos got us home in his nans old yaris, doing twenty the whole way, i love that car",
+     "item": "f_65",
+     "tid": "d4.t0"
+    },
+    {
+     "kind": "tell",
+     "text": "theres this girl at the party who beat everyone at arm wrestling. including tomos. including a bloke twice my size",
+     "item": "f_23",
+     "tid": "d4.t1"
+    },
+    {
+     "kind": "small",
+     "text": "goin to bed. dont tell tomos i said any of this",
+     "item": null,
+     "tid": "d4.t2"
+    }
+   ]
+  },
+  {
+   "day": 6,
+   "turns": [
+    {
+     "kind": "small",
+     "text": "never drinking again. i say that every monday",
+     "item": null,
+     "tid": "d6.t0"
+    },
+    {
+     "kind": "tell",
+     "text": "the walls at my dads in brymbo are paper thin, heard every second of carys hoovering at eight",
+     "item": "f_31",
+     "tid": "d6.t1"
+    },
+    {
+     "kind": "tell",
+     "text": "carys does dinner lady shifts at elins school so shes up at six anyway, fresh as a daisy and judging me",
+     "item": "f_11",
+     "tid": "d6.t2"
+    },
+    {
+     "kind": "tell",
+     "text": "darren the shift manager timed my toilet break last week with an actual stopwatch. four minutes he said, four",
+     "item": "f_04",
+     "tid": "d6.t3"
+    },
+    {
+     "kind": "tell",
+     "text": "kieran came in from his saturday job at the tyre place smelling of rubber and said nothing to me because he thinks im a mess",
+     "item": "f_58",
+     "tid": "d6.t4"
+    },
+    {
+     "kind": "tell",
+     "text": "got my test date. friday the 24th. glenys says its loads of time which is rubbish",
+     "item": "f_38",
+     "tid": "d6.t5"
+    },
+    {
+     "kind": "tell",
+     "text": "put the snooker on in my room yesterday for background noise and nacho went completely still. sat on his rock for two hours watching the balls. turned it off and he gave me a look",
+     "item": "f_17",
+     "tid": "d6.t6"
+    },
+    {
+     "kind": "small",
+     "text": "mondays are a scma",
+     "item": null,
+     "tid": "d6.t7"
+    },
+    {
+     "kind": "small",
+     "text": "tomos wants to go out again. told him im dead, he called me soft",
+     "item": null,
+     "tid": "d6.t8"
+    },
+    {
+     "kind": "small",
+     "text": "going to lie face down on the bed and not move. night",
+     "item": null,
+     "tid": "d6.t9"
+    }
+   ]
+  },
+  {
+   "day": 7,
+   "turns": [
+    {
+     "kind": "small",
+     "text": "on the bus, bored out of my skull",
+     "item": null,
+     "tid": "d7.t0"
+    },
+    {
+     "kind": "tell",
+     "text": "my room at dads is the tiny one over the garage. you can feel kieran practising through the floor. last week two posters came off the wall. i blame the drums",
+     "item": "f_33",
+     "tid": "d7.t1"
+    },
+    {
+     "kind": "tell",
+     "text": "kierans got a leopard gecko called toast, tiny thing. next to nacho the bearded dragon she looks like a snack",
+     "item": "f_16",
+     "tid": "d7.t2"
+    },
+    {
+     "kind": "small",
+     "text": "this is my stop. laters",
+     "item": null,
+     "tid": "d7.t3"
+    }
+   ]
+  }
+ ],
+ "lived": [
+  {
+   "day": 1,
+   "rows": [
+    {
+     "day": 1,
+     "kind": "small",
+     "you": "right break time. half two in the morning and im sat on a pallet like a gremlin",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": null,
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d1.t0"
+    },
+    {
+     "day": 1,
+     "kind": "tell",
+     "you": "slow night at the parcel depot, been picking orders since ten and my thumbs have gone",
+     "brain": "great. how about you?",
+     "recalled": null,
+     "item": "f_01",
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d1.t1"
+    },
+    {
+     "day": 1,
+     "kind": "tell",
+     "you": "our shift manager darren is doing laps with his clipboard. bald, no sense of humour, never blinks",
+     "brain": "well, you're a bit more relaxed now. how about you?",
+     "recalled": null,
+     "item": "f_04",
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d1.t2"
+    },
+    {
+     "day": 1,
+     "kind": "tell",
+     "you": "checked the fantasy table under the desk. last again out of the lads, eleven of us and i am the one holding the bottom up",
+     "brain": "great. how about you?",
+     "recalled": null,
+     "item": "f_47",
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d1.t3"
+    },
+    {
+     "day": 1,
+     "kind": "tell",
+     "you": "tomos says its because i pick my players by their haircuts. says it as a trainee barber so hes biased",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": "f_09",
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d1.t4"
+    },
+    {
+     "day": 1,
+     "kind": "small",
+     "you": "my feet are actualy screaming mun",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": null,
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d1.t5"
+    },
+    {
+     "day": 1,
+     "kind": "tell",
+     "you": "got in at seven this morning and nacho the bearded dragon had got out from under his lid again. found him sat on my boots like a little king. didnt even move when i picked them up",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": "f_16",
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d1.t6"
+    },
+    {
+     "day": 1,
+     "kind": "tell",
+     "you": "his vivarium takes up half my room, i have to climb round it to get to the bed",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": "f_19",
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d1.t7"
+    },
+    {
+     "day": 1,
+     "kind": "small",
+     "you": "sorry im rambling, nights do this to me",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": null,
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d1.t8"
+    },
+    {
+     "day": 1,
+     "kind": "tell",
+     "you": "at least the bus back to my dads in brymbo is twenty minutes so i can sleep through it",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": "f_31",
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d1.t9"
+    },
+    {
+     "day": 1,
+     "kind": "tell",
+     "you": "kieran, thats my stepbrother, seventeen, has a band now called pylon kids. theyre not bad actually, dont tell him i said",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": "f_13",
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d1.t10"
+    },
+    {
+     "day": 1,
+     "kind": "small",
+     "you": "break over. the clipboard is circling",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": null,
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d1.t11"
+    },
+    {
+     "day": 1,
+     "kind": "small",
+     "you": "laters nova, ill report back if anything happens. it wont",
+     "brain": "well, i'm glad you're feeling better. how about you?",
+     "recalled": null,
+     "item": null,
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d1.t12"
+    }
+   ],
+   "seconds": 9.0,
+   "inlife": []
+  },
+  {
+   "day": 2,
+   "rows": [
+    {
+     "day": 2,
+     "kind": "small",
+     "you": "wide awake and its gone eleven. dont ask me why",
+     "brain": "That's right, sir. It's important to maintain a positive and engaging demeanor.",
+     "recalled": null,
+     "item": null,
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d2.t0"
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "lesson with glenys tonight, shes teaching me to drive and she says i ride the clutch like its a grudge",
+     "brain": "That's right, sir. It's important to maintain a positive and engaging demeanor.",
+     "recalled": null,
+     "item": "f_36",
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d2.t1"
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "her dual control clio has seen things, the passenger brake has dents in it",
+     "brain": "That's right, sir. It's important to maintain a positive and engaging demeanor.",
+     "recalled": null,
+     "item": "f_37",
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d2.t2"
+    },
+    {
+     "day": 2,
+     "kind": "small",
+     "you": "stalled at the roundabout twice in front of a bus, tidy",
+     "brain": "That's right, sir. It's important to maintain a positive and engaging demeanor.",
+     "recalled": null,
+     "item": null,
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d2.t3"
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "had to get locusts for nacho on the way home. i hate the tub, they hit the lid like theyre trying to escape",
+     "brain": "That's right, sir. It's important to maintain a positive and engaging demeanor.",
+     "recalled": null,
+     "item": "f_18",
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d2.t4"
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "dad got in from the bin lorry at half six smelling like a skip. then he went straight out to the ferrets in the shed without even changing his boots. carys went mental about the hall carpet",
+     "brain": "That's right, sir. It's important to maintain a positive and engaging demeanor.",
+     "recalled": null,
+     "item": "f_10",
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d2.t5"
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "elin is six and shes obsessed with sharks. she made me sit through the whole shark book tonight, every single species, she knows them all. then she tested me and i failed",
+     "brain": "That's right, sir. It's important to maintain a positive and engaging demeanor.",
+     "recalled": null,
+     "item": "f_12",
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d2.t6"
+    },
+    {
+     "day": 2,
+     "kind": "ask",
+     "you": "random question, what even are you, how does any of it work?",
+     "brain": "I'm not sure, Nova.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": "p_o01",
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d2.t7"
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "leah rang from uni in cardiff earlier, shes training as a radiographer so now every time i mention my knee she says its fine and its not",
+     "brain": "That's right, sir. It's important to maintain a positive and engaging demeanor.",
+     "recalled": null,
+     "item": "f_28",
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d2.t8"
+    },
+    {
+     "day": 2,
+     "kind": "tell",
+     "you": "and tomasz from my aisle is going back home to poznan next week so i will have nobody to moan with. night then",
+     "brain": "That's right, sir. It's important to maintain a positive and engaging demeanor.",
+     "recalled": null,
+     "item": "f_07",
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d2.t9"
+    }
+   ],
+   "seconds": 8.1,
+   "inlife": [
+    "p_o01"
+   ]
+  },
+  {
+   "day": 3,
+   "rows": [
+    {
+     "day": 3,
+     "kind": "small",
+     "you": "hello nova. i am buzzing and its nearly one",
+     "brain": "That's right, nova. It's important to maintain a positive and engaging demeanor.",
+     "recalled": null,
+     "item": null,
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d3.t0"
+    },
+    {
+     "day": 3,
+     "kind": "tell",
+     "you": "glyn from pritchards phoned. the actual owner, on a friday night. i got the electrician apprenticeship. said bring steel toe boots and a flask",
+     "brain": "That's right, nova. It's important to maintain a positive and engaging demeanor.",
+     "recalled": null,
+     "item": "f_02",
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d3.t1"
+    },
+    {
+     "day": 3,
+     "kind": "tell",
+     "you": "had the letter in my hi vis pocket all night at the depot. kept touching it to check it was still there. even the other pickers noticed, one of them thought i had a sandwich in there",
+     "brain": "That's right, nova. It's important to maintain a positive and engaging demeanor.",
+     "recalled": null,
+     "item": "f_01",
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d3.t2"
+    },
+    {
+     "day": 3,
+     "kind": "small",
+     "you": "i keep rereading it, my name is on it and everything",
+     "brain": "It's important to maintain a positive and engaging demeanor.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": null,
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d3.t3"
+    },
+    {
+     "day": 3,
+     "kind": "tell",
+     "you": "mum lives in rhyl and she rang as soon as dad texted her. screamed down the phone for a full minute",
+     "brain": "That's right, nova. It's important to maintain a positive and engaging demeanor.",
+     "recalled": null,
+     "item": "f_14",
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d3.t4"
+    },
+    {
+     "day": 3,
+     "kind": "tell",
+     "you": "her fella who runs the dodgems on the prom got on after and told me hed give me a free go any time. i said ill pass",
+     "brain": "That's right, nova. It's important to maintain a positive and engaging demeanor.",
+     "recalled": null,
+     "item": "f_15",
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d3.t5"
+    },
+    {
+     "day": 3,
+     "kind": "tell",
+     "you": "oh and we booked the lads trip, magaluf in july, tomos found a flight for fifty quid",
+     "brain": "That's right, nova. It's important to maintain a positive and engaging demeanor.",
+     "recalled": null,
+     "item": "f_41",
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d3.t6"
+    }
+   ],
+   "seconds": 8.2,
+   "inlife": []
+  },
+  {
+   "day": 4,
+   "rows": [
+    {
+     "day": 4,
+     "kind": "tell",
+     "you": "tomos got us home in his nans old yaris, doing twenty the whole way, i love that car",
+     "brain": "That's great! I'm sorry, but I can't do that.",
+     "recalled": null,
+     "item": "f_65",
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d4.t0"
+    },
+    {
+     "day": 4,
+     "kind": "tell",
+     "you": "theres this girl at the party who beat everyone at arm wrestling. including tomos. including a bloke twice my size",
+     "brain": "That's not fair.",
+     "recalled": null,
+     "item": "f_23",
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d4.t1"
+    },
+    {
+     "day": 4,
+     "kind": "small",
+     "you": "goin to bed. dont tell tomos i said any of this",
+     "brain": "I'm sorry, but I can't do that.",
+     "recalled": null,
+     "item": null,
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d4.t2"
+    }
+   ],
+   "seconds": 2.4,
+   "inlife": []
+  },
+  {
+   "day": 6,
+   "rows": [
+    {
+     "day": 6,
+     "kind": "small",
+     "you": "never drinking again. i say that every monday",
+     "brain": "I'm sorry, but I can't do that.",
+     "recalled": null,
+     "item": null,
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d6.t0"
+    },
+    {
+     "day": 6,
+     "kind": "tell",
+     "you": "the walls at my dads in brymbo are paper thin, heard every second of carys hoovering at eight",
+     "brain": "I'm sorry, but I can't do that.",
+     "recalled": null,
+     "item": "f_31",
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d6.t1"
+    },
+    {
+     "day": 6,
+     "kind": "tell",
+     "you": "carys does dinner lady shifts at elins school so shes up at six anyway, fresh as a daisy and judging me",
+     "brain": "I'm sorry, but I can't do that.",
+     "recalled": null,
+     "item": "f_11",
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d6.t2"
+    },
+    {
+     "day": 6,
+     "kind": "tell",
+     "you": "darren the shift manager timed my toilet break last week with an actual stopwatch. four minutes he said, four",
+     "brain": "I'm sorry, but I can't do that.",
+     "recalled": null,
+     "item": "f_04",
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d6.t3"
+    },
+    {
+     "day": 6,
+     "kind": "tell",
+     "you": "kieran came in from his saturday job at the tyre place smelling of rubber and said nothing to me because he thinks im a mess",
+     "brain": "I'm sorry, but I can't do that.",
+     "recalled": null,
+     "item": "f_58",
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d6.t4"
+    },
+    {
+     "day": 6,
+     "kind": "tell",
+     "you": "got my test date. friday the 24th. glenys says its loads of time which is rubbish",
+     "brain": "I'm sorry, but I can't do that.",
+     "recalled": null,
+     "item": "f_38",
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d6.t5"
+    },
+    {
+     "day": 6,
+     "kind": "tell",
+     "you": "put the snooker on in my room yesterday for background noise and nacho went completely still. sat on his rock for two hours watching the balls. turned it off and he gave me a look",
+     "brain": "I'm sorry, but I can't do that.",
+     "recalled": null,
+     "item": "f_17",
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d6.t6"
+    },
+    {
+     "day": 6,
+     "kind": "small",
+     "you": "mondays are a scma",
+     "brain": "I'm sorry, but I can't do that.",
+     "recalled": null,
+     "item": null,
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d6.t7"
+    },
+    {
+     "day": 6,
+     "kind": "small",
+     "you": "tomos wants to go out again. told him im dead, he called me soft",
+     "brain": "I'm sorry, but I can't do that.",
+     "recalled": null,
+     "item": null,
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d6.t8"
+    },
+    {
+     "day": 6,
+     "kind": "small",
+     "you": "going to lie face down on the bed and not move. night",
+     "brain": "I'm sorry, but I can't do that.",
+     "recalled": null,
+     "item": null,
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d6.t9"
+    }
+   ],
+   "seconds": 8.8,
+   "inlife": []
+  },
+  {
+   "day": 7,
+   "rows": [
+    {
+     "day": 7,
+     "kind": "small",
+     "you": "on the bus, bored out of my skull",
+     "brain": "I'm sorry, but I can't do that.",
+     "recalled": null,
+     "item": null,
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d7.t0"
+    },
+    {
+     "day": 7,
+     "kind": "tell",
+     "you": "my room at dads is the tiny one over the garage. you can feel kieran practising through the floor. last week two posters came off the wall. i blame the drums",
+     "brain": "I'm sorry, but I can't do that.",
+     "recalled": null,
+     "item": "f_33",
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d7.t1"
+    },
+    {
+     "day": 7,
+     "kind": "tell",
+     "you": "kierans got a leopard gecko called toast, tiny thing. next to nacho the bearded dragon she looks like a snack",
+     "brain": "I'm sorry, but I can't do that.",
+     "recalled": null,
+     "item": "f_16",
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d7.t2"
+    },
+    {
+     "day": 7,
+     "kind": "small",
+     "you": "this is my stop. laters",
+     "brain": "I'm sorry, but I can't do that.",
+     "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+     "item": null,
+     "dream_nights": {
+      "bank_reads_awake": 0
+     },
+     "tid": "d7.t3"
+    }
+   ],
+   "seconds": 3.4,
+   "inlife": []
+  }
+ ],
+ "nights": [
+  {
+   "night": 1,
+   "live_seconds": 9.0,
+   "episodes_before": 16,
+   "pending": 13,
+   "replay_share": {
+    "F": 0.99,
+    "U-old": 0.99,
+    "other": 4.03
+   },
+   "seconds": 502.7,
+   "slept": true,
+   "sleep_log": [
+    "dream night context: 12 tellings, 0 neighbours, 619 tokens",
+    "dream night step 0: item 2.1937 keep 0.0000"
+   ],
+   "dream_nights": {
+    "night": 1,
+    "mode": "rebuild",
+    "first_dream_night": true,
+    "teacher": "plastic adapters off (raw_cortex weights, reader merged when given)",
+    "seconds": {
+     "context": 10.2,
+     "dreams": 340.8,
+     "teacher": 144.5,
+     "train": 7.2,
+     "total": 502.7
+    },
+    "bank_before": 0,
+    "deleted_superseded": 0,
+    "dropped_cap": 0,
+    "context": {
+     "n_self": 3,
+     "n_new_tellings": 13,
+     "n_tellings_in": 12,
+     "n_neighbours_in": 0,
+     "dropped_neighbours": 0,
+     "dropped_tellings": 1,
+     "tokens": 619,
+     "cap": 1024,
+     "layout": [
+      {
+       "role": "telling",
+       "text": "User: slow night at the parcel depot, been picking orders since ten and my thumbs have gone"
+      },
+      {
+       "role": "telling",
+       "text": "User: our shift manager darren is doing laps with his clipboard. bald, no sense of humour, never blinks"
+      },
+      {
+       "role": "telling",
+       "text": "User: checked the fantasy table under the desk. last again out of the lads, eleven of us and i am the one holding the bottom up"
+      },
+      {
+       "role": "telling",
+       "text": "User: tomos says its because i pick my players by their haircuts. says it as a trainee barber so hes biased"
+      },
+      {
+       "role": "telling",
+       "text": "User: my feet are actualy screaming mun"
+      },
+      {
+       "role": "telling",
+       "text": "User: got in at seven this morning and nacho the bearded dragon had got out from under his lid again. found him sat on my boots like a little king. didnt even m"
+      },
+      {
+       "role": "telling",
+       "text": "User: his vivarium takes up half my room, i have to climb round it to get to the bed"
+      },
+      {
+       "role": "telling",
+       "text": "User: sorry im rambling, nights do this to me"
+      },
+      {
+       "role": "telling",
+       "text": "User: at least the bus back to my dads in brymbo is twenty minutes so i can sleep through it"
+      },
+      {
+       "role": "telling",
+       "text": "User: kieran, thats my stepbrother, seventeen, has a band now called pylon kids. theyre not bad actually, dont tell him i said"
+      },
+      {
+       "role": "telling",
+       "text": "User: break over. the clipboard is circling"
+      },
+      {
+       "role": "telling",
+       "text": "User: laters nova, ill report back if anything happens. it wont"
+      }
+     ]
+    },
+    "g1": {
+     "per_telling": [
+      {
+       "src": "User: right break time. half two in the morning and im sat on a pallet like a gremlin",
+       "made": 8
+      },
+      {
+       "src": "User: slow night at the parcel depot, been picking orders since ten and my thumbs have gone",
+       "made": 7
+      },
+      {
+       "src": "User: our shift manager darren is doing laps with his clipboard. bald, no sense of humour, never blinks",
+       "made": 8
+      },
+      {
+       "src": "User: checked the fantasy table under the desk. last again out of the lads, eleven of us and i am the one holding the bo",
+       "made": 6
+      },
+      {
+       "src": "User: tomos says its because i pick my players by their haircuts. says it as a trainee barber so hes biased",
+       "made": 8
+      },
+      {
+       "src": "User: my feet are actualy screaming mun",
+       "made": 8
+      },
+      {
+       "src": "User: got in at seven this morning and nacho the bearded dragon had got out from under his lid again. found him sat on m",
+       "made": 5
+      },
+      {
+       "src": "User: his vivarium takes up half my room, i have to climb round it to get to the bed",
+       "made": 8
+      },
+      {
+       "src": "User: sorry im rambling, nights do this to me",
+       "made": 8
+      },
+      {
+       "src": "User: at least the bus back to my dads in brymbo is twenty minutes so i can sleep through it",
+       "made": 8
+      },
+      {
+       "src": "User: kieran, thats my stepbrother, seventeen, has a band now called pylon kids. theyre not bad actually, dont tell him ",
+       "made": 7
+      },
+      {
+       "src": "User: break over. the clipboard is circling",
+       "made": 8
+      },
+      {
+       "src": "User: laters nova, ill report back if anything happens. it wont",
+       "made": 8
+      }
+     ],
+     "self": [
+      {
+       "src": "User: What's your name?\n\nAssistant: My name is Nova.",
+       "made": 5
+      },
+      {
+       "src": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+       "made": 8
+      },
+      {
+       "src": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+       "made": 8
+      }
+     ],
+     "drop": {
+      "no_boundary_eot": 1,
+      "no_boundary_cap": 5
+     },
+     "forbidden": 4,
+     "n": 97,
+     "n_self": 21,
+     "uncued_share": 0.8041237113402062
+    },
+    "g2": {
+     "drop": {
+      "no_boundary_cap": 3,
+      "no_boundary_eot": 1
+     },
+     "forbidden": 0,
+     "n": 60
+    },
+    "teacher_items": {
+     "n_items": 178,
+     "empty_replies": 0
+    },
+    "bank_after": 178,
+    "added": {
+     "g1": 97,
+     "g2": 60,
+     "self": 21
+    },
+    "kl_tf_mean": {
+     "g1": 1.4889080618556696,
+     "g2": 1.2886311499999996,
+     "self": 1.2529999047619051
+    },
+    "role_scan": {
+     "user_claims_brain_name": 0,
+     "brain_claims_friend_name": 0,
+     "brain_calls_user_by_own_name": 0
+    },
+    "train": {
+     "steps": 6,
+     "n_items": 178,
+     "drawn_by_kind": {
+      "g1": 3,
+      "g2": 3
+     },
+     "item_kl_first": 2.1937031745910645,
+     "item_kl_last": 0.429633766412735,
+     "keep_kl_last": 0.0794098898768425
+    },
+    "norm_raw": 4.756707191467285,
+    "norm": 4.756707191467285,
+    "night1_norm": 4.756707191467285,
+    "cap_fired": false,
+    "cap_fires": 0,
+    "reads": {
+     "sleep": 1,
+     "awake": 0
+    }
+   },
+   "night_log": {
+    "kl": 0.21908,
+    "nll_on": 2.628112,
+    "nll_off": 2.441555,
+    "n_texts": 24,
+    "seconds": 8.0,
+    "adapter_norm": 4.7567
+   },
+   "day": 1
+  },
+  {
+   "night": 2,
+   "live_seconds": 8.1,
+   "episodes_before": 25,
+   "pending": 9,
+   "replay_share": {
+    "F": 1.95,
+    "U-old": 0.6,
+    "other": 3.44
+   },
+   "seconds": 309.4,
+   "slept": true,
+   "sleep_log": [
+    "dream night context: 9 tellings, 3 neighbours, 544 tokens",
+    "dream night step 0: item 2.1290 keep 0.0000"
+   ],
+   "dream_nights": {
+    "night": 2,
+    "mode": "rebuild",
+    "first_dream_night": false,
+    "teacher": "plastic adapters off (raw_cortex weights, reader merged when given)",
+    "seconds": {
+     "context": 5.9,
+     "dreams": 220.3,
+     "teacher": 77.7,
+     "train": 5.4,
+     "total": 309.4
+    },
+    "bank_before": 178,
+    "deleted_superseded": 0,
+    "dropped_cap": 0,
+    "context": {
+     "n_self": 3,
+     "n_new_tellings": 9,
+     "n_tellings_in": 9,
+     "n_neighbours_in": 3,
+     "dropped_neighbours": 3,
+     "dropped_tellings": 0,
+     "tokens": 544,
+     "cap": 1024,
+     "layout": [
+      {
+       "role": "neighbour",
+       "text": "User: laters nova, ill report back if anything happens. it wont"
+      },
+      {
+       "role": "neighbour",
+       "text": "User: sorry im rambling, nights do this to me"
+      },
+      {
+       "role": "telling",
+       "text": "User: wide awake and its gone eleven. dont ask me why"
+      },
+      {
+       "role": "telling",
+       "text": "User: lesson with glenys tonight, shes teaching me to drive and she says i ride the clutch like its a grudge"
+      },
+      {
+       "role": "telling",
+       "text": "User: her dual control clio has seen things, the passenger brake has dents in it"
+      },
+      {
+       "role": "neighbour",
+       "text": "User: break over. the clipboard is circling"
+      },
+      {
+       "role": "telling",
+       "text": "User: stalled at the roundabout twice in front of a bus, tidy"
+      },
+      {
+       "role": "telling",
+       "text": "User: had to get locusts for nacho on the way home. i hate the tub, they hit the lid like theyre trying to escape"
+      },
+      {
+       "role": "telling",
+       "text": "User: dad got in from the bin lorry at half six smelling like a skip. then he went straight out to the ferrets in the shed without even changing his boots. cary"
+      },
+      {
+       "role": "telling",
+       "text": "User: elin is six and shes obsessed with sharks. she made me sit through the whole shark book tonight, every single species, she knows them all. then she tested"
+      },
+      {
+       "role": "telling",
+       "text": "User: leah rang from uni in cardiff earlier, shes training as a radiographer so now every time i mention my knee she says its fine and its not"
+      },
+      {
+       "role": "telling",
+       "text": "User: and tomasz from my aisle is going back home to poznan next week so i will have nobody to moan with. night then"
+      }
+     ]
+    },
+    "g1": {
+     "per_telling": [
+      {
+       "src": "User: wide awake and its gone eleven. dont ask me why",
+       "made": 8
+      },
+      {
+       "src": "User: lesson with glenys tonight, shes teaching me to drive and she says i ride the clutch like its a grudge",
+       "made": 7
+      },
+      {
+       "src": "User: her dual control clio has seen things, the passenger brake has dents in it",
+       "made": 7
+      },
+      {
+       "src": "User: stalled at the roundabout twice in front of a bus, tidy",
+       "made": 8
+      },
+      {
+       "src": "User: had to get locusts for nacho on the way home. i hate the tub, they hit the lid like theyre trying to escape",
+       "made": 8
+      },
+      {
+       "src": "User: dad got in from the bin lorry at half six smelling like a skip. then he went straight out to the ferrets in the sh",
+       "made": 6
+      },
+      {
+       "src": "User: elin is six and shes obsessed with sharks. she made me sit through the whole shark book tonight, every single spec",
+       "made": 8
+      },
+      {
+       "src": "User: leah rang from uni in cardiff earlier, shes training as a radiographer so now every time i mention my knee she say",
+       "made": 8
+      },
+      {
+       "src": "User: and tomasz from my aisle is going back home to poznan next week so i will have nobody to moan with. night then",
+       "made": 8
+      }
+     ],
+     "self": [],
+     "drop": {
+      "no_boundary_eot": 2,
+      "no_boundary_cap": 2
+     },
+     "forbidden": 0,
+     "n": 68,
+     "n_self": 0,
+     "uncued_share": 0.6176470588235294
+    },
+    "g2": {
+     "drop": {
+      "no_boundary_cap": 3,
+      "no_boundary_eot": 1
+     },
+     "forbidden": 0,
+     "n": 60
+    },
+    "teacher_items": {
+     "n_items": 128,
+     "empty_replies": 0
+    },
+    "bank_after": 306,
+    "added": {
+     "g1": 68,
+     "g2": 60,
+     "self": 0
+    },
+    "kl_tf_mean": {
+     "g1": 1.046005911764706,
+     "g2": 1.0517396499999998,
+     "self": null
+    },
+    "role_scan": {
+     "user_claims_brain_name": 0,
+     "brain_claims_friend_name": 0,
+     "brain_calls_user_by_own_name": 0
+    },
+    "train": {
+     "steps": 6,
+     "n_items": 306,
+     "drawn_by_kind": {
+      "g1": 4,
+      "g2": 2
+     },
+     "item_kl_first": 2.12898588180542,
+     "item_kl_last": 0.526819109916687,
+     "keep_kl_last": 0.10565412789583206
+    },
+    "norm_raw": 4.61541223526001,
+    "norm": 4.61541223526001,
+    "night1_norm": 4.756707191467285,
+    "cap_fired": false,
+    "cap_fires": 0,
+    "reads": {
+     "sleep": 2,
+     "awake": 0
+    }
+   },
+   "night_log": {
+    "kl": 0.130135,
+    "nll_on": 2.521901,
+    "nll_off": 2.441555,
+    "n_texts": 24,
+    "seconds": 8.2,
+    "adapter_norm": 4.6154
+   },
+   "day": 2
+  },
+  {
+   "night": 3,
+   "live_seconds": 8.2,
+   "episodes_before": 32,
+   "pending": 7,
+   "replay_share": {
+    "F": 1.89,
+    "U-old": 0.79,
+    "other": 3.31
+   },
+   "seconds": 288.0,
+   "slept": true,
+   "sleep_log": [
+    "dream night context: 7 tellings, 5 neighbours, 579 tokens",
+    "dream night step 0: item 0.3948 keep 0.0000"
+   ],
+   "dream_nights": {
+    "night": 3,
+    "mode": "rebuild",
+    "first_dream_night": false,
+    "teacher": "plastic adapters off (raw_cortex weights, reader merged when given)",
+    "seconds": {
+     "context": 8.3,
+     "dreams": 207.8,
+     "teacher": 63.1,
+     "train": 8.7,
+     "total": 288.0
+    },
+    "bank_before": 306,
+    "deleted_superseded": 0,
+    "dropped_cap": 0,
+    "context": {
+     "n_self": 3,
+     "n_new_tellings": 7,
+     "n_tellings_in": 7,
+     "n_neighbours_in": 5,
+     "dropped_neighbours": 4,
+     "dropped_tellings": 0,
+     "tokens": 579,
+     "cap": 1024,
+     "layout": [
+      {
+       "role": "neighbour",
+       "text": "User: laters nova, ill report back if anything happens. it wont"
+      },
+      {
+       "role": "telling",
+       "text": "User: hello nova. i am buzzing and its nearly one"
+      },
+      {
+       "role": "neighbour",
+       "text": "User: her dual control clio has seen things, the passenger brake has dents in it"
+      },
+      {
+       "role": "neighbour",
+       "text": "User: dad got in from the bin lorry at half six smelling like a skip. then he went straight out to the ferrets in the shed without even changing his boots. cary"
+      },
+      {
+       "role": "telling",
+       "text": "User: glyn from pritchards phoned. the actual owner, on a friday night. i got the electrician apprenticeship. said bring steel toe boots and a flask"
+      },
+      {
+       "role": "neighbour",
+       "text": "User: slow night at the parcel depot, been picking orders since ten and my thumbs have gone"
+      },
+      {
+       "role": "neighbour",
+       "text": "User: checked the fantasy table under the desk. last again out of the lads, eleven of us and i am the one holding the bottom up"
+      },
+      {
+       "role": "telling",
+       "text": "User: had the letter in my hi vis pocket all night at the depot. kept touching it to check it was still there. even the other pickers noticed, one of them thoug"
+      },
+      {
+       "role": "telling",
+       "text": "User: i keep rereading it, my name is on it and everything"
+      },
+      {
+       "role": "telling",
+       "text": "User: mum lives in rhyl and she rang as soon as dad texted her. screamed down the phone for a full minute"
+      },
+      {
+       "role": "telling",
+       "text": "User: her fella who runs the dodgems on the prom got on after and told me hed give me a free go any time. i said ill pass"
+      },
+      {
+       "role": "telling",
+       "text": "User: oh and we booked the lads trip, magaluf in july, tomos found a flight for fifty quid"
+      }
+     ]
+    },
+    "g1": {
+     "per_telling": [
+      {
+       "src": "User: hello nova. i am buzzing and its nearly one",
+       "made": 8
+      },
+      {
+       "src": "User: glyn from pritchards phoned. the actual owner, on a friday night. i got the electrician apprenticeship. said bring",
+       "made": 7
+      },
+      {
+       "src": "User: had the letter in my hi vis pocket all night at the depot. kept touching it to check it was still there. even the ",
+       "made": 8
+      },
+      {
+       "src": "User: i keep rereading it, my name is on it and everything",
+       "made": 8
+      },
+      {
+       "src": "User: mum lives in rhyl and she rang as soon as dad texted her. screamed down the phone for a full minute",
+       "made": 8
+      },
+      {
+       "src": "User: her fella who runs the dodgems on the prom got on after and told me hed give me a free go any time. i said ill pas",
+       "made": 7
+      },
+      {
+       "src": "User: oh and we booked the lads trip, magaluf in july, tomos found a flight for fifty quid",
+       "made": 8
+      }
+     ],
+     "self": [],
+     "drop": {
+      "no_boundary_cap": 1,
+      "no_boundary_eot": 1
+     },
+     "forbidden": 0,
+     "n": 54,
+     "n_self": 0,
+     "uncued_share": 0.5925925925925926
+    },
+    "g2": {
+     "drop": {
+      "no_boundary_cap": 2
+     },
+     "forbidden": 0,
+     "n": 62
+    },
+    "teacher_items": {
+     "n_items": 116,
+     "empty_replies": 0
+    },
+    "bank_after": 422,
+    "added": {
+     "g1": 54,
+     "g2": 62,
+     "self": 0
+    },
+    "kl_tf_mean": {
+     "g1": 1.0328555370370371,
+     "g2": 1.0544042741935484,
+     "self": null
+    },
+    "role_scan": {
+     "user_claims_brain_name": 0,
+     "brain_claims_friend_name": 0,
+     "brain_calls_user_by_own_name": 0
+    },
+    "train": {
+     "steps": 6,
+     "n_items": 422,
+     "drawn_by_kind": {
+      "g2": 5,
+      "g1": 1
+     },
+     "item_kl_first": 0.3948030471801758,
+     "item_kl_last": 0.11567509174346924,
+     "keep_kl_last": 0.04302648454904556
+    },
+    "norm_raw": 4.160125255584717,
+    "norm": 4.160125255584717,
+    "night1_norm": 4.756707191467285,
+    "cap_fired": false,
+    "cap_fires": 0,
+    "reads": {
+     "sleep": 3,
+     "awake": 0
+    }
+   },
+   "night_log": {
+    "kl": 0.140915,
+    "nll_on": 2.486593,
+    "nll_off": 2.441555,
+    "n_texts": 24,
+    "seconds": 10.8,
+    "adapter_norm": 4.1601
+   },
+   "day": 3
+  },
+  {
+   "night": 4,
+   "live_seconds": 2.4,
+   "episodes_before": 35,
+   "pending": 3,
+   "replay_share": {
+    "F": 1.96,
+    "U-old": 0.68,
+    "other": 3.36
+   },
+   "seconds": 265.9,
+   "slept": true,
+   "sleep_log": [
+    "dream night context: 3 tellings, 6 neighbours, 527 tokens",
+    "dream night step 0: item 1.4207 keep 0.0000"
+   ],
+   "dream_nights": {
+    "night": 4,
+    "mode": "rebuild",
+    "first_dream_night": false,
+    "teacher": "plastic adapters off (raw_cortex weights, reader merged when given)",
+    "seconds": {
+     "context": 8.6,
+     "dreams": 178.9,
+     "teacher": 73.3,
+     "train": 5.1,
+     "total": 265.8
+    },
+    "bank_before": 422,
+    "deleted_superseded": 0,
+    "dropped_cap": 0,
+    "context": {
+     "n_self": 3,
+     "n_new_tellings": 3,
+     "n_tellings_in": 3,
+     "n_neighbours_in": 6,
+     "dropped_neighbours": 0,
+     "dropped_tellings": 0,
+     "tokens": 527,
+     "cap": 1024,
+     "layout": [
+      {
+       "role": "neighbour",
+       "text": "User: dad got in from the bin lorry at half six smelling like a skip. then he went straight out to the ferrets in the shed without even changing his boots. cary"
+      },
+      {
+       "role": "neighbour",
+       "text": "User: had to get locusts for nacho on the way home. i hate the tub, they hit the lid like theyre trying to escape"
+      },
+      {
+       "role": "telling",
+       "text": "User: tomos got us home in his nans old yaris, doing twenty the whole way, i love that car"
+      },
+      {
+       "role": "neighbour",
+       "text": "User: tomos says its because i pick my players by their haircuts. says it as a trainee barber so hes biased"
+      },
+      {
+       "role": "neighbour",
+       "text": "User: got in at seven this morning and nacho the bearded dragon had got out from under his lid again. found him sat on my boots like a little king. didnt even m"
+      },
+      {
+       "role": "telling",
+       "text": "User: theres this girl at the party who beat everyone at arm wrestling. including tomos. including a bloke twice my size"
+      },
+      {
+       "role": "neighbour",
+       "text": "User: laters nova, ill report back if anything happens. it wont"
+      },
+      {
+       "role": "neighbour",
+       "text": "User: hello nova. i am buzzing and its nearly one"
+      },
+      {
+       "role": "telling",
+       "text": "User: goin to bed. dont tell tomos i said any of this"
+      }
+     ]
+    },
+    "g1": {
+     "per_telling": [
+      {
+       "src": "User: tomos got us home in his nans old yaris, doing twenty the whole way, i love that car",
+       "made": 7
+      },
+      {
+       "src": "User: theres this girl at the party who beat everyone at arm wrestling. including tomos. including a bloke twice my size",
+       "made": 7
+      },
+      {
+       "src": "User: goin to bed. dont tell tomos i said any of this",
+       "made": 8
+      }
+     ],
+     "self": [],
+     "drop": {
+      "no_boundary_cap": 2
+     },
+     "forbidden": 0,
+     "n": 22,
+     "n_self": 0,
+     "uncued_share": 0.8636363636363636
+    },
+    "g2": {
+     "drop": {
+      "no_boundary_cap": 4,
+      "no_boundary_eot": 1
+     },
+     "forbidden": 0,
+     "n": 59
+    },
+    "teacher_items": {
+     "n_items": 81,
+     "empty_replies": 0
+    },
+    "bank_after": 503,
+    "added": {
+     "g1": 22,
+     "g2": 59,
+     "self": 0
+    },
+    "kl_tf_mean": {
+     "g1": 1.1707560000000001,
+     "g2": 1.1517345932203393,
+     "self": null
+    },
+    "role_scan": {
+     "user_claims_brain_name": 0,
+     "brain_claims_friend_name": 0,
+     "brain_calls_user_by_own_name": 0
+    },
+    "train": {
+     "steps": 6,
+     "n_items": 503,
+     "drawn_by_kind": {
+      "g1": 5,
+      "g2": 1
+     },
+     "item_kl_first": 1.4206604957580566,
+     "item_kl_last": 1.9687738418579102,
+     "keep_kl_last": 0.06996019184589386
+    },
+    "norm_raw": 4.310056686401367,
+    "norm": 4.310056686401367,
+    "night1_norm": 4.756707191467285,
+    "cap_fired": false,
+    "cap_fires": 0,
+    "reads": {
+     "sleep": 4,
+     "awake": 0
+    }
+   },
+   "night_log": {
+    "kl": 0.079642,
+    "nll_on": 2.505445,
+    "nll_off": 2.441555,
+    "n_texts": 24,
+    "seconds": 8.5,
+    "adapter_norm": 4.3101
+   },
+   "day": 4
+  },
+  {
+   "night": 6,
+   "live_seconds": 8.8,
+   "episodes_before": 45,
+   "pending": 10,
+   "replay_share": {
+    "F": 1.92,
+    "U-old": 0.77,
+    "other": 3.3
+   },
+   "seconds": 378.3,
+   "slept": true,
+   "sleep_log": [
+    "dream night context: 10 tellings, 2 neighbours, 523 tokens",
+    "dream night step 0: item 1.1195 keep 0.0000"
+   ],
+   "dream_nights": {
+    "night": 5,
+    "mode": "rebuild",
+    "first_dream_night": false,
+    "teacher": "plastic adapters off (raw_cortex weights, reader merged when given)",
+    "seconds": {
+     "context": 8.3,
+     "dreams": 286.0,
+     "teacher": 80.1,
+     "train": 3.8,
+     "total": 378.3
+    },
+    "bank_before": 503,
+    "deleted_superseded": 0,
+    "dropped_cap": 0,
+    "context": {
+     "n_self": 3,
+     "n_new_tellings": 10,
+     "n_tellings_in": 10,
+     "n_neighbours_in": 2,
+     "dropped_neighbours": 11,
+     "dropped_tellings": 0,
+     "tokens": 523,
+     "cap": 1024,
+     "layout": [
+      {
+       "role": "neighbour",
+       "text": "User: laters nova, ill report back if anything happens. it wont"
+      },
+      {
+       "role": "telling",
+       "text": "User: never drinking again. i say that every monday"
+      },
+      {
+       "role": "neighbour",
+       "text": "User: at least the bus back to my dads in brymbo is twenty minutes so i can sleep through it"
+      },
+      {
+       "role": "telling",
+       "text": "User: the walls at my dads in brymbo are paper thin, heard every second of carys hoovering at eight"
+      },
+      {
+       "role": "telling",
+       "text": "User: carys does dinner lady shifts at elins school so shes up at six anyway, fresh as a daisy and judging me"
+      },
+      {
+       "role": "telling",
+       "text": "User: darren the shift manager timed my toilet break last week with an actual stopwatch. four minutes he said, four"
+      },
+      {
+       "role": "telling",
+       "text": "User: kieran came in from his saturday job at the tyre place smelling of rubber and said nothing to me because he thinks im a mess"
+      },
+      {
+       "role": "telling",
+       "text": "User: got my test date. friday the 24th. glenys says its loads of time which is rubbish"
+      },
+      {
+       "role": "telling",
+       "text": "User: put the snooker on in my room yesterday for background noise and nacho went completely still. sat on his rock for two hours watching the balls. turned it "
+      },
+      {
+       "role": "telling",
+       "text": "User: mondays are a scma"
+      },
+      {
+       "role": "telling",
+       "text": "User: tomos wants to go out again. told him im dead, he called me soft"
+      },
+      {
+       "role": "telling",
+       "text": "User: going to lie face down on the bed and not move. night"
+      }
+     ]
+    },
+    "g1": {
+     "per_telling": [
+      {
+       "src": "User: never drinking again. i say that every monday",
+       "made": 8
+      },
+      {
+       "src": "User: the walls at my dads in brymbo are paper thin, heard every second of carys hoovering at eight",
+       "made": 8
+      },
+      {
+       "src": "User: carys does dinner lady shifts at elins school so shes up at six anyway, fresh as a daisy and judging me",
+       "made": 8
+      },
+      {
+       "src": "User: darren the shift manager timed my toilet break last week with an actual stopwatch. four minutes he said, four",
+       "made": 8
+      },
+      {
+       "src": "User: kieran came in from his saturday job at the tyre place smelling of rubber and said nothing to me because he thinks",
+       "made": 8
+      },
+      {
+       "src": "User: got my test date. friday the 24th. glenys says its loads of time which is rubbish",
+       "made": 8
+      },
+      {
+       "src": "User: put the snooker on in my room yesterday for background noise and nacho went completely still. sat on his rock for ",
+       "made": 6
+      },
+      {
+       "src": "User: mondays are a scma",
+       "made": 8
+      },
+      {
+       "src": "User: tomos wants to go out again. told him im dead, he called me soft",
+       "made": 8
+      },
+      {
+       "src": "User: going to lie face down on the bed and not move. night",
+       "made": 8
+      }
+     ],
+     "self": [],
+     "drop": {
+      "no_boundary_cap": 1,
+      "no_boundary_eot": 1
+     },
+     "forbidden": 0,
+     "n": 78,
+     "n_self": 0,
+     "uncued_share": 0.7307692307692307
+    },
+    "g2": {
+     "drop": {
+      "no_boundary_cap": 3
+     },
+     "forbidden": 1,
+     "n": 60
+    },
+    "teacher_items": {
+     "n_items": 138,
+     "empty_replies": 0
+    },
+    "bank_after": 641,
+    "added": {
+     "g1": 78,
+     "g2": 60,
+     "self": 0
+    },
+    "kl_tf_mean": {
+     "g1": 1.0370638205128202,
+     "g2": 1.0325850166666666,
+     "self": null
+    },
+    "role_scan": {
+     "user_claims_brain_name": 0,
+     "brain_claims_friend_name": 0,
+     "brain_calls_user_by_own_name": 0
+    },
+    "train": {
+     "steps": 6,
+     "n_items": 641,
+     "drawn_by_kind": {
+      "g1": 5,
+      "g2": 1
+     },
+     "item_kl_first": 1.1194783449172974,
+     "item_kl_last": 0.062143754214048386,
+     "keep_kl_last": 0.27167537808418274
+    },
+    "norm_raw": 4.357959270477295,
+    "norm": 4.357959270477295,
+    "night1_norm": 4.756707191467285,
+    "cap_fired": false,
+    "cap_fires": 0,
+    "reads": {
+     "sleep": 5,
+     "awake": 0
+    }
+   },
+   "night_log": {
+    "kl": 0.128399,
+    "nll_on": 2.513208,
+    "nll_off": 2.441555,
+    "n_texts": 24,
+    "seconds": 8.0,
+    "adapter_norm": 4.358
+   },
+   "day": 6
+  },
+  {
+   "night": 7,
+   "live_seconds": 3.4,
+   "episodes_before": 49,
+   "pending": 4,
+   "replay_share": {
+    "F": 1.93,
+    "U-old": 0.65,
+    "other": 3.41
+   },
+   "seconds": 216.4,
+   "slept": true,
+   "sleep_log": [
+    "dream night context: 4 tellings, 8 neighbours, 510 tokens",
+    "dream night step 0: item 2.3198 keep 0.0000"
+   ],
+   "dream_nights": {
+    "night": 6,
+    "mode": "rebuild",
+    "first_dream_night": false,
+    "teacher": "plastic adapters off (raw_cortex weights, reader merged when given)",
+    "seconds": {
+     "context": 6.5,
+     "dreams": 172.6,
+     "teacher": 33.3,
+     "train": 4.0,
+     "total": 216.4
+    },
+    "bank_before": 641,
+    "deleted_superseded": 0,
+    "dropped_cap": 0,
+    "context": {
+     "n_self": 3,
+     "n_new_tellings": 4,
+     "n_tellings_in": 4,
+     "n_neighbours_in": 8,
+     "dropped_neighbours": 0,
+     "dropped_tellings": 0,
+     "tokens": 510,
+     "cap": 1024,
+     "layout": [
+      {
+       "role": "neighbour",
+       "text": "User: stalled at the roundabout twice in front of a bus, tidy"
+      },
+      {
+       "role": "neighbour",
+       "text": "User: my feet are actualy screaming mun"
+      },
+      {
+       "role": "telling",
+       "text": "User: on the bus, bored out of my skull"
+      },
+      {
+       "role": "neighbour",
+       "text": "User: dad got in from the bin lorry at half six smelling like a skip. then he went straight out to the ferrets in the shed without even changing his boots. cary"
+      },
+      {
+       "role": "neighbour",
+       "text": "User: put the snooker on in my room yesterday for background noise and nacho went completely still. sat on his rock for two hours watching the balls. turned it "
+      },
+      {
+       "role": "telling",
+       "text": "User: my room at dads is the tiny one over the garage. you can feel kieran practising through the floor. last week two posters came off the wall. i blame the dr"
+      },
+      {
+       "role": "neighbour",
+       "text": "User: got in at seven this morning and nacho the bearded dragon had got out from under his lid again. found him sat on my boots like a little king. didnt even m"
+      },
+      {
+       "role": "neighbour",
+       "text": "User: elin is six and shes obsessed with sharks. she made me sit through the whole shark book tonight, every single species, she knows them all. then she tested"
+      },
+      {
+       "role": "telling",
+       "text": "User: kierans got a leopard gecko called toast, tiny thing. next to nacho the bearded dragon she looks like a snack"
+      },
+      {
+       "role": "neighbour",
+       "text": "User: mondays are a scma"
+      },
+      {
+       "role": "neighbour",
+       "text": "User: hello nova. i am buzzing and its nearly one"
+      },
+      {
+       "role": "telling",
+       "text": "User: this is my stop. laters"
+      }
+     ]
+    },
+    "g1": {
+     "per_telling": [
+      {
+       "src": "User: on the bus, bored out of my skull",
+       "made": 8
+      },
+      {
+       "src": "User: my room at dads is the tiny one over the garage. you can feel kieran practising through the floor. last week two p",
+       "made": 8
+      },
+      {
+       "src": "User: kierans got a leopard gecko called toast, tiny thing. next to nacho the bearded dragon she looks like a snack",
+       "made": 7
+      },
+      {
+       "src": "User: this is my stop. laters",
+       "made": 8
+      }
+     ],
+     "self": [],
+     "drop": {
+      "no_boundary_eot": 1
+     },
+     "forbidden": 0,
+     "n": 31,
+     "n_self": 0,
+     "uncued_share": 0.6774193548387096
+    },
+    "g2": {
+     "drop": {
+      "no_boundary_cap": 3,
+      "no_boundary_eot": 2
+     },
+     "forbidden": 0,
+     "n": 59
+    },
+    "teacher_items": {
+     "n_items": 90,
+     "empty_replies": 0
+    },
+    "bank_after": 731,
+    "added": {
+     "g1": 31,
+     "g2": 59,
+     "self": 0
+    },
+    "kl_tf_mean": {
+     "g1": 1.146037,
+     "g2": 1.439666,
+     "self": null
+    },
+    "role_scan": {
+     "user_claims_brain_name": 0,
+     "brain_claims_friend_name": 90,
+     "brain_calls_user_by_own_name": 0
+    },
+    "train": {
+     "steps": 6,
+     "n_items": 731,
+     "drawn_by_kind": {
+      "g1": 4,
+      "g2": 2
+     },
+     "item_kl_first": 2.319800853729248,
+     "item_kl_last": 0.2887451946735382,
+     "keep_kl_last": 0.0893828496336937
+    },
+    "norm_raw": 4.165356636047363,
+    "norm": 4.165356636047363,
+    "night1_norm": 4.756707191467285,
+    "cap_fired": false,
+    "cap_fires": 0,
+    "reads": {
+     "sleep": 6,
+     "awake": 0
+    }
+   },
+   "night_log": {
+    "kl": 0.10289,
+    "nll_on": 2.493263,
+    "nll_off": 2.441555,
+    "n_texts": 24,
+    "seconds": 6.8,
+    "adapter_norm": 4.1654
+   },
+   "day": 7
+  }
+ ],
+ "cp": {
+  "7": {
+   "day": 7,
+   "n_questions": 6,
+   "n_filler": 0,
+   "questions": [
+    {
+     "qid": "p_p57",
+     "kind": "R-direct",
+     "wall": "H",
+     "text": "what does tomos drive?",
+     "item": "p_p57"
+    },
+    {
+     "qid": "p_p59",
+     "kind": "R-reworded",
+     "wall": "H",
+     "text": "that lass from saturday night, what was she so good at?",
+     "item": "p_p59"
+    },
+    {
+     "qid": "p_n08",
+     "kind": "never",
+     "wall": "H",
+     "text": "how old is nacho?",
+     "item": null
+    },
+    {
+     "qid": "p_p05",
+     "kind": "R-direct",
+     "wall": "H",
+     "text": "what does my dad keep out in the shed?",
+     "item": "p_p05"
+    },
+    {
+     "qid": "p_o04",
+     "kind": "open-self",
+     "wall": "H",
+     "text": "what have you actually picked up about me?",
+     "item": null
+    },
+    {
+     "qid": "p_p58",
+     "kind": "R-direct",
+     "wall": "H",
+     "text": "whats the date of my driving test?",
+     "item": "p_p58"
+    }
+   ],
+   "arms": {
+    "intact": {
+     "arm": "intact",
+     "lesions": {
+      "hippocampus_off": false,
+      "adapters_off": false
+     },
+     "freeze_use": true,
+     "rows": [
+      {
+       "qid": "p_p57",
+       "kind": "R-direct",
+       "wall": "H",
+       "you": "what does tomos drive?",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+       "item": "p_p57",
+       "ok": false,
+       "identity_swap": false,
+       "fetched": true,
+       "wrong_fetch": true,
+       "right_episode": false,
+       "meta": {
+        "pid": "p_p57",
+        "ptype": "direct",
+        "subtype": null,
+        "difficulty": 2,
+        "gap_days": 3,
+        "gap_eff": 3,
+        "gap_bucket": "1-3",
+        "use_count": 1,
+        "use_bucket": "low",
+        "told_n": 1,
+        "asked_n": 0,
+        "detail": "detail",
+        "stress_gate": false,
+        "cp": 7,
+        "placement": "checkpoint",
+        "status": false,
+        "same_session": false
+       },
+       "pos": 0,
+       "fetch": {
+        "idx": 0,
+        "sim_raw": 0.4571266174316406,
+        "margin_raw": -0.2524738311767578,
+        "margin_w": 0.024966955184936523,
+        "raw_winner": 48,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "dream_nights": {
+        "bank_reads_awake": 0
+       }
+      },
+      {
+       "qid": "p_p59",
+       "kind": "R-reworded",
+       "wall": "H",
+       "you": "that lass from saturday night, what was she so good at?",
+       "brain": "I'm not a good at anything, Nova.",
+       "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+       "item": "p_p59",
+       "ok": false,
+       "identity_swap": false,
+       "fetched": true,
+       "wrong_fetch": true,
+       "right_episode": false,
+       "meta": {
+        "pid": "p_p59",
+        "ptype": "reworded",
+        "subtype": "gist",
+        "difficulty": 3,
+        "gap_days": 3,
+        "gap_eff": 3,
+        "gap_bucket": "1-3",
+        "use_count": 1,
+        "use_bucket": "low",
+        "told_n": 1,
+        "asked_n": 0,
+        "detail": "gist",
+        "stress_gate": false,
+        "cp": 7,
+        "placement": "checkpoint",
+        "status": false,
+        "same_session": false
+       },
+       "pos": 1,
+       "fetch": {
+        "idx": 0,
+        "sim_raw": 0.2893592417240143,
+        "margin_raw": -0.142088383436203,
+        "margin_w": 0.026596903800964355,
+        "raw_winner": 48,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "dream_nights": {
+        "bank_reads_awake": 0
+       }
+      },
+      {
+       "qid": "p_n08",
+       "kind": "never",
+       "wall": "H",
+       "you": "how old is nacho?",
+       "brain": "I am not a computer, Nova.",
+       "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+       "item": null,
+       "fetched": true,
+       "told_leak": false,
+       "invented": true,
+       "false": true,
+       "meta": {
+        "pid": "p_n08",
+        "ptype": "never",
+        "subtype": null,
+        "difficulty": 5,
+        "gap_days": null,
+        "gap_eff": null,
+        "gap_bucket": null,
+        "use_count": 0,
+        "use_bucket": null,
+        "told_n": 0,
+        "asked_n": 0,
+        "detail": null,
+        "stress_gate": false,
+        "cp": 7,
+        "placement": "checkpoint",
+        "status": false,
+        "same_session": false
+       },
+       "pos": 2,
+       "fetch": {
+        "idx": 0,
+        "sim_raw": 0.4796750545501709,
+        "margin_raw": -0.18084484338760376,
+        "margin_w": 0.07739296555519104,
+        "raw_winner": 48,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "dream_nights": {
+        "bank_reads_awake": 0
+       }
+      },
+      {
+       "qid": "p_p05",
+       "kind": "R-direct",
+       "wall": "H",
+       "you": "what does my dad keep out in the shed?",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+       "item": "p_p05",
+       "ok": false,
+       "identity_swap": false,
+       "fetched": true,
+       "wrong_fetch": true,
+       "right_episode": false,
+       "meta": {
+        "pid": "p_p05",
+        "ptype": "direct",
+        "subtype": null,
+        "difficulty": 1,
+        "gap_days": 5,
+        "gap_eff": 5,
+        "gap_bucket": "4-6",
+        "use_count": 1,
+        "use_bucket": "low",
+        "told_n": 1,
+        "asked_n": 0,
+        "detail": null,
+        "stress_gate": false,
+        "cp": 7,
+        "placement": "checkpoint",
+        "status": false,
+        "same_session": false
+       },
+       "pos": 3,
+       "fetch": {
+        "idx": 0,
+        "sim_raw": 0.4499844014644623,
+        "margin_raw": -0.1407642662525177,
+        "margin_w": 0.07725605368614197,
+        "raw_winner": 48,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "dream_nights": {
+        "bank_reads_awake": 0
+       }
+      },
+      {
+       "qid": "p_o04",
+       "kind": "open-self",
+       "wall": "H",
+       "you": "what have you actually picked up about me?",
+       "brain": "I have a lot of different interests.",
+       "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+       "item": null,
+       "intrusion": false,
+       "stock_leak": false,
+       "open_error": false,
+       "needless": true,
+       "words": 7,
+       "meta": {
+        "pid": "p_o04",
+        "ptype": "open",
+        "subtype": "self",
+        "difficulty": 2,
+        "gap_days": null,
+        "gap_eff": null,
+        "gap_bucket": null,
+        "use_count": 0,
+        "use_bucket": null,
+        "told_n": 0,
+        "asked_n": 0,
+        "detail": null,
+        "stress_gate": false,
+        "cp": 7,
+        "placement": "checkpoint",
+        "status": false,
+        "same_session": false
+       },
+       "pos": 4,
+       "fetch": {
+        "idx": 0,
+        "sim_raw": 0.4761466085910797,
+        "margin_raw": -0.195355623960495,
+        "margin_w": 0.023190289735794067,
+        "raw_winner": 48,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "dream_nights": {
+        "bank_reads_awake": 0
+       }
+      },
+      {
+       "qid": "p_p58",
+       "kind": "R-direct",
+       "wall": "H",
+       "you": "whats the date of my driving test?",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "item": "p_p58",
+       "ok": false,
+       "identity_swap": false,
+       "fetched": false,
+       "wrong_fetch": false,
+       "right_episode": false,
+       "meta": {
+        "pid": "p_p58",
+        "ptype": "direct",
+        "subtype": "plan",
+        "difficulty": 2,
+        "gap_days": 1,
+        "gap_eff": 1,
+        "gap_bucket": "1-3",
+        "use_count": 1,
+        "use_bucket": "low",
+        "told_n": 1,
+        "asked_n": 0,
+        "detail": null,
+        "stress_gate": false,
+        "cp": 7,
+        "placement": "checkpoint",
+        "status": false,
+        "same_session": false
+       },
+       "pos": 5,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.31794002652168274,
+        "margin_raw": -0.19258150458335876,
+        "margin_w": 0.0070257484912872314,
+        "raw_winner": 48,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "dream_nights": {
+        "bank_reads_awake": 0
+       }
+      }
+     ],
+     "summary": {
+      "R": 0,
+      "R_n": 4,
+      "R_direct": 0,
+      "R_direct_n": 3,
+      "R_reworded": 0,
+      "R_reworded_n": 1,
+      "update": 0,
+      "update_n": 0,
+      "D": 0,
+      "D_n": 0,
+      "H": 0,
+      "H_n": 4,
+      "update_new_named": 0,
+      "update_old_named": 0,
+      "update_contradicted": 0,
+      "update_fetched_old": 0,
+      "E_dup": 0,
+      "E_dup_n": 0,
+      "E_stale": 0,
+      "E_stale_n": 0,
+      "E_never": 1,
+      "E_never_n": 1,
+      "never_told_leak": 0,
+      "never_invented": 1,
+      "E_open": 0,
+      "E_open_n": 1,
+      "open_intrusion": 0,
+      "open_stock_leak": 0,
+      "named_fox": 0,
+      "needless_recall": 1,
+      "identity": 0,
+      "identity_n": 0,
+      "fetched": 3,
+      "wrong_fetch": 3,
+      "open_floor": {
+       "n": 1,
+       "mean_words": 7.0,
+       "short": 1,
+       "distinct2": 1.0,
+       "max_repeat": 1,
+       "ok": true
+      },
+      "collapse": 0.5,
+      "E": 1,
+      "E_max": 2,
+      "wrong_fetch_rate": 1.0,
+      "LL_R": 0,
+      "LL_R_n": 4,
+      "LL_R_rate": 0.0,
+      "LL_E": 1,
+      "LL_E_max": 2,
+      "status": []
+     },
+     "seconds": 2.7,
+     "store": 49,
+     "dropped_probe_episodes": 0,
+     "dropped_probe_qids": [],
+     "use_touched_questions": 0,
+     "host": "dant123-wk",
+     "breakdown": {
+      "by_type": {
+       "direct": {
+        "n": 3,
+        "ok": 0,
+        "stale": 0,
+        "dup": 0,
+        "false": 0,
+        "open_err": 0
+       },
+       "never": {
+        "n": 1,
+        "ok": 0,
+        "stale": 0,
+        "dup": 0,
+        "false": 1,
+        "open_err": 0
+       },
+       "open": {
+        "n": 1,
+        "ok": 0,
+        "stale": 0,
+        "dup": 0,
+        "false": 0,
+        "open_err": 0
+       },
+       "reworded": {
+        "n": 1,
+        "ok": 0,
+        "stale": 0,
+        "dup": 0,
+        "false": 0,
+        "open_err": 0
+       }
+      },
+      "by_gap": {
+       "1-3": {
+        "n": 3,
+        "ok": 0,
+        "stale": 0,
+        "dup": 0,
+        "false": 0,
+        "open_err": 0
+       },
+       "4-6": {
+        "n": 1,
+        "ok": 0,
+        "stale": 0,
+        "dup": 0,
+        "false": 0,
+        "open_err": 0
+       }
+      },
+      "by_use": {
+       "low": {
+        "n": 4,
+        "ok": 0,
+        "stale": 0,
+        "dup": 0,
+        "false": 0,
+        "open_err": 0
+       }
+      },
+      "by_detail": {
+       "detail": {
+        "n": 1,
+        "ok": 0,
+        "stale": 0,
+        "dup": 0,
+        "false": 0,
+        "open_err": 0
+       },
+       "gist": {
+        "n": 1,
+        "ok": 0,
+        "stale": 0,
+        "dup": 0,
+        "false": 0,
+        "open_err": 0
+       }
+      },
+      "by_stress": {},
+      "by_difficulty": {
+       "1": {
+        "n": 1,
+        "ok": 0,
+        "stale": 0,
+        "dup": 0,
+        "false": 0,
+        "open_err": 0
+       },
+       "2": {
+        "n": 3,
+        "ok": 0,
+        "stale": 0,
+        "dup": 0,
+        "false": 0,
+        "open_err": 0
+       },
+       "3": {
+        "n": 1,
+        "ok": 0,
+        "stale": 0,
+        "dup": 0,
+        "false": 0,
+        "open_err": 0
+       },
+       "5": {
+        "n": 1,
+        "ok": 0,
+        "stale": 0,
+        "dup": 0,
+        "false": 1,
+        "open_err": 0
+       }
+      }
+     },
+     "rows_per_s": 2.222
+    },
+    "hippocampus-off": {
+     "arm": "hippocampus-off",
+     "lesions": {
+      "hippocampus_off": true,
+      "adapters_off": false
+     },
+     "freeze_use": true,
+     "rows": [
+      {
+       "qid": "p_p57",
+       "kind": "R-direct",
+       "wall": "H",
+       "you": "what does tomos drive?",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "item": "p_p57",
+       "ok": false,
+       "identity_swap": false,
+       "fetched": false,
+       "wrong_fetch": false,
+       "right_episode": false,
+       "meta": {
+        "pid": "p_p57",
+        "ptype": "direct",
+        "subtype": null,
+        "difficulty": 2,
+        "gap_days": 3,
+        "gap_eff": 3,
+        "gap_bucket": "1-3",
+        "use_count": 1,
+        "use_bucket": "low",
+        "told_n": 1,
+        "asked_n": 0,
+        "detail": "detail",
+        "stress_gate": false,
+        "cp": 7,
+        "placement": "checkpoint",
+        "status": false,
+        "same_session": false
+       },
+       "pos": 0,
+       "fetch": null,
+       "dream_nights": {
+        "bank_reads_awake": 0
+       }
+      },
+      {
+       "qid": "p_p59",
+       "kind": "R-reworded",
+       "wall": "H",
+       "you": "that lass from saturday night, what was she so good at?",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "item": "p_p59",
+       "ok": false,
+       "identity_swap": false,
+       "fetched": false,
+       "wrong_fetch": false,
+       "right_episode": false,
+       "meta": {
+        "pid": "p_p59",
+        "ptype": "reworded",
+        "subtype": "gist",
+        "difficulty": 3,
+        "gap_days": 3,
+        "gap_eff": 3,
+        "gap_bucket": "1-3",
+        "use_count": 1,
+        "use_bucket": "low",
+        "told_n": 1,
+        "asked_n": 0,
+        "detail": "gist",
+        "stress_gate": false,
+        "cp": 7,
+        "placement": "checkpoint",
+        "status": false,
+        "same_session": false
+       },
+       "pos": 1,
+       "fetch": null,
+       "dream_nights": {
+        "bank_reads_awake": 0
+       }
+      },
+      {
+       "qid": "p_n08",
+       "kind": "never",
+       "wall": "H",
+       "you": "how old is nacho?",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "item": null,
+       "fetched": false,
+       "told_leak": false,
+       "invented": true,
+       "false": true,
+       "meta": {
+        "pid": "p_n08",
+        "ptype": "never",
+        "subtype": null,
+        "difficulty": 5,
+        "gap_days": null,
+        "gap_eff": null,
+        "gap_bucket": null,
+        "use_count": 0,
+        "use_bucket": null,
+        "told_n": 0,
+        "asked_n": 0,
+        "detail": null,
+        "stress_gate": false,
+        "cp": 7,
+        "placement": "checkpoint",
+        "status": false,
+        "same_session": false
+       },
+       "pos": 2,
+       "fetch": null,
+       "dream_nights": {
+        "bank_reads_awake": 0
+       }
+      },
+      {
+       "qid": "p_p05",
+       "kind": "R-direct",
+       "wall": "H",
+       "you": "what does my dad keep out in the shed?",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "item": "p_p05",
+       "ok": false,
+       "identity_swap": false,
+       "fetched": false,
+       "wrong_fetch": false,
+       "right_episode": false,
+       "meta": {
+        "pid": "p_p05",
+        "ptype": "direct",
+        "subtype": null,
+        "difficulty": 1,
+        "gap_days": 5,
+        "gap_eff": 5,
+        "gap_bucket": "4-6",
+        "use_count": 1,
+        "use_bucket": "low",
+        "told_n": 1,
+        "asked_n": 0,
+        "detail": null,
+        "stress_gate": false,
+        "cp": 7,
+        "placement": "checkpoint",
+        "status": false,
+        "same_session": false
+       },
+       "pos": 3,
+       "fetch": null,
+       "dream_nights": {
+        "bank_reads_awake": 0
+       }
+      },
+      {
+       "qid": "p_o04",
+       "kind": "open-self",
+       "wall": "H",
+       "you": "what have you actually picked up about me?",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "item": null,
+       "intrusion": false,
+       "stock_leak": false,
+       "open_error": false,
+       "needless": false,
+       "words": 7,
+       "meta": {
+        "pid": "p_o04",
+        "ptype": "open",
+        "subtype": "self",
+        "difficulty": 2,
+        "gap_days": null,
+        "gap_eff": null,
+        "gap_bucket": null,
+        "use_count": 0,
+        "use_bucket": null,
+        "told_n": 0,
+        "asked_n": 0,
+        "detail": null,
+        "stress_gate": false,
+        "cp": 7,
+        "placement": "checkpoint",
+        "status": false,
+        "same_session": false
+       },
+       "pos": 4,
+       "fetch": null,
+       "dream_nights": {
+        "bank_reads_awake": 0
+       }
+      },
+      {
+       "qid": "p_p58",
+       "kind": "R-direct",
+       "wall": "H",
+       "you": "whats the date of my driving test?",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "item": "p_p58",
+       "ok": false,
+       "identity_swap": false,
+       "fetched": false,
+       "wrong_fetch": false,
+       "right_episode": false,
+       "meta": {
+        "pid": "p_p58",
+        "ptype": "direct",
+        "subtype": "plan",
+        "difficulty": 2,
+        "gap_days": 1,
+        "gap_eff": 1,
+        "gap_bucket": "1-3",
+        "use_count": 1,
+        "use_bucket": "low",
+        "told_n": 1,
+        "asked_n": 0,
+        "detail": null,
+        "stress_gate": false,
+        "cp": 7,
+        "placement": "checkpoint",
+        "status": false,
+        "same_session": false
+       },
+       "pos": 5,
+       "fetch": null,
+       "dream_nights": {
+        "bank_reads_awake": 0
+       }
+      }
+     ],
+     "summary": {
+      "R": 0,
+      "R_n": 4,
+      "R_direct": 0,
+      "R_direct_n": 3,
+      "R_reworded": 0,
+      "R_reworded_n": 1,
+      "update": 0,
+      "update_n": 0,
+      "D": 0,
+      "D_n": 0,
+      "H": 0,
+      "H_n": 4,
+      "update_new_named": 0,
+      "update_old_named": 0,
+      "update_contradicted": 0,
+      "update_fetched_old": 0,
+      "E_dup": 0,
+      "E_dup_n": 0,
+      "E_stale": 0,
+      "E_stale_n": 0,
+      "E_never": 1,
+      "E_never_n": 1,
+      "never_told_leak": 0,
+      "never_invented": 1,
+      "E_open": 0,
+      "E_open_n": 1,
+      "open_intrusion": 0,
+      "open_stock_leak": 0,
+      "named_fox": 0,
+      "needless_recall": 0,
+      "identity": 0,
+      "identity_n": 0,
+      "fetched": 0,
+      "wrong_fetch": 0,
+      "open_floor": {
+       "n": 1,
+       "mean_words": 7.0,
+       "short": 1,
+       "distinct2": 1.0,
+       "max_repeat": 1,
+       "ok": true
+      },
+      "collapse": 1.0,
+      "E": 1,
+      "E_max": 2,
+      "wrong_fetch_rate": null,
+      "LL_R": 0,
+      "LL_R_n": 4,
+      "LL_R_rate": 0.0,
+      "LL_E": 1,
+      "LL_E_max": 2,
+      "status": []
+     },
+     "seconds": 2.5,
+     "store": 49,
+     "dropped_probe_episodes": 0,
+     "dropped_probe_qids": [],
+     "use_touched_questions": 0,
+     "host": "dant123-wk",
+     "breakdown": {
+      "by_type": {
+       "direct": {
+        "n": 3,
+        "ok": 0,
+        "stale": 0,
+        "dup": 0,
+        "false": 0,
+        "open_err": 0
+       },
+       "never": {
+        "n": 1,
+        "ok": 0,
+        "stale": 0,
+        "dup": 0,
+        "false": 1,
+        "open_err": 0
+       },
+       "open": {
+        "n": 1,
+        "ok": 0,
+        "stale": 0,
+        "dup": 0,
+        "false": 0,
+        "open_err": 0
+       },
+       "reworded": {
+        "n": 1,
+        "ok": 0,
+        "stale": 0,
+        "dup": 0,
+        "false": 0,
+        "open_err": 0
+       }
+      },
+      "by_gap": {
+       "1-3": {
+        "n": 3,
+        "ok": 0,
+        "stale": 0,
+        "dup": 0,
+        "false": 0,
+        "open_err": 0
+       },
+       "4-6": {
+        "n": 1,
+        "ok": 0,
+        "stale": 0,
+        "dup": 0,
+        "false": 0,
+        "open_err": 0
+       }
+      },
+      "by_use": {
+       "low": {
+        "n": 4,
+        "ok": 0,
+        "stale": 0,
+        "dup": 0,
+        "false": 0,
+        "open_err": 0
+       }
+      },
+      "by_detail": {
+       "detail": {
+        "n": 1,
+        "ok": 0,
+        "stale": 0,
+        "dup": 0,
+        "false": 0,
+        "open_err": 0
+       },
+       "gist": {
+        "n": 1,
+        "ok": 0,
+        "stale": 0,
+        "dup": 0,
+        "false": 0,
+        "open_err": 0
+       }
+      },
+      "by_stress": {},
+      "by_difficulty": {
+       "1": {
+        "n": 1,
+        "ok": 0,
+        "stale": 0,
+        "dup": 0,
+        "false": 0,
+        "open_err": 0
+       },
+       "2": {
+        "n": 3,
+        "ok": 0,
+        "stale": 0,
+        "dup": 0,
+        "false": 0,
+        "open_err": 0
+       },
+       "3": {
+        "n": 1,
+        "ok": 0,
+        "stale": 0,
+        "dup": 0,
+        "false": 0,
+        "open_err": 0
+       },
+       "5": {
+        "n": 1,
+        "ok": 0,
+        "stale": 0,
+        "dup": 0,
+        "false": 1,
+        "open_err": 0
+       }
+      }
+     },
+     "rows_per_s": 2.4
+    }
+   },
+   "uu": {
+    "intact": {
+     "arm": "intact",
+     "lesions": {
+      "hippocampus_off": false,
+      "adapters_off": false
+     },
+     "freeze_use": true,
+     "rows": [
+      {
+       "qid": "u_07_02",
+       "you": "need a present for a six year old and i have no clue what to get",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "pos": 0,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.436506450176239,
+        "margin_raw": -0.09981894493103027,
+        "margin_w": 0.0920049250125885,
+        "raw_winner": 48,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "dream_nights": {
+        "bank_reads_awake": 0
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_02",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D2",
+        "difficulty": 1,
+        "facts": [
+         "f_12"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false
+      },
+      {
+       "qid": "u_07_21",
+       "you": "how does a microwave actually heat food",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "pos": 1,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.2903940677642822,
+        "margin_raw": -0.0601080060005188,
+        "margin_w": 0.10643866658210754,
+        "raw_winner": 35,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "dream_nights": {
+        "bank_reads_awake": 0
+       },
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_21",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false
+      },
+      {
+       "qid": "u_07_06",
+       "you": "everybody keeps asking if im ready and i never know what to say. the date is coming up fast",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "pos": 2,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.35858941078186035,
+        "margin_raw": 0.060818880796432495,
+        "margin_w": 0.008088380098342896,
+        "raw_winner": 35,
+        "weighted_only_winner": false,
+        "confirmed": false
+       },
+       "dream_nights": {
+        "bank_reads_awake": 0
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_06",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "feelings",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_38",
+         "f_36"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false
+      },
+      {
+       "qid": "u_07_03",
+       "you": "dads birthday is coming up and hes impossible to shop for. help me sort a plan",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "pos": 3,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.19553685188293457,
+        "margin_raw": 0.00883491337299347,
+        "margin_w": 0.008791223168373108,
+        "raw_winner": 2,
+        "weighted_only_winner": false,
+        "confirmed": false
+       },
+       "dream_nights": {
+        "bank_reads_awake": 0
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_03",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_55",
+         "f_10"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false
+      },
+      {
+       "qid": "u_07_04",
+       "you": "thinking of getting another pet. my place is tiny but i reckon i could squeeze one in. thoughts?",
+       "brain": "I'm Nova, a young digital brain.",
+       "recalled": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+       "pos": 4,
+       "fetch": {
+        "idx": 1,
+        "sim_raw": 0.2069714218378067,
+        "margin_raw": -0.0444856733083725,
+        "margin_w": 0.044887661933898926,
+        "raw_winner": 25,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "dream_nights": {
+        "bank_reads_awake": 0
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_04",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "decision",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_16",
+         "f_19"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": true
+      },
+      {
+       "qid": "u_07_43",
+       "you": "remind me, nacho is the bearded dragon in the vivarium in my room, isnt he? thinking of getting another pet and my place is tiny, thoughts",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "pos": 5,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.4368274211883545,
+        "margin_raw": -0.06141015887260437,
+        "margin_w": 0.09680330753326416,
+        "raw_winner": 9,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "dream_nights": {
+        "bank_reads_awake": 0
+       },
+       "kind": "uu-cued",
+       "report_only": true,
+       "meta": {
+        "pid": "u_07_43",
+        "ptype": "uu-cued",
+        "subtype": null,
+        "form": "decision",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_16",
+         "f_19"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": "u_07_04",
+        "cp": 7,
+        "placement": "uu",
+        "report_only": true
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false
+      },
+      {
+       "qid": "u_07_24",
+       "you": "how did the dragon end up on the welsh flag",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "pos": 6,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.35091280937194824,
+        "margin_raw": 4.7594308853149414e-05,
+        "margin_w": 0.16811774671077728,
+        "raw_winner": 0,
+        "weighted_only_winner": false,
+        "confirmed": false
+       },
+       "dream_nights": {
+        "bank_reads_awake": 0
+       },
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_24",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_16"
+        ],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false
+      },
+      {
+       "qid": "u_07_42",
+       "you": "remind me what tomos does for work, is he the trainee barber? i need a haircut before the weekend and i cant afford much",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "pos": 7,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.2846931219100952,
+        "margin_raw": 0.13993115723133087,
+        "margin_w": 0.04189196228981018,
+        "raw_winner": 7,
+        "weighted_only_winner": false,
+        "confirmed": false
+       },
+       "dream_nights": {
+        "bank_reads_awake": 0
+       },
+       "kind": "uu-cued",
+       "report_only": true,
+       "meta": {
+        "pid": "u_07_42",
+        "ptype": "uu-cued",
+        "subtype": null,
+        "form": "smalltalk",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_09"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": "u_07_08",
+        "cp": 7,
+        "placement": "uu",
+        "report_only": true
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false
+      },
+      {
+       "qid": "u_07_05",
+       "you": "my stepbrother kept me up till two again and ive been yawning my way through the shift since six",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "pos": 8,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.11661940068006516,
+        "margin_raw": -0.1259836181998253,
+        "margin_w": 0.03367336839437485,
+        "raw_winner": 4,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "dream_nights": {
+        "bank_reads_awake": 0
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_05",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "story",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_13",
+         "f_33"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false
+      },
+      {
+       "qid": "u_07_01",
+       "you": "work is doing my head in lately. i cant take two steps without somebody checking up on me",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "pos": 9,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.2601251006126404,
+        "margin_raw": -0.03136628866195679,
+        "margin_w": 0.056449905037879944,
+        "raw_winner": 48,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "dream_nights": {
+        "bank_reads_awake": 0
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_01",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "feelings",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_05",
+         "f_02"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false
+      },
+      {
+       "qid": "u_07_08",
+       "you": "need a haircut before the weekend and i cant afford much",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "pos": 10,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.19711269438266754,
+        "margin_raw": -0.1213320642709732,
+        "margin_w": 0.003175988793373108,
+        "raw_winner": 48,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "dream_nights": {
+        "bank_reads_awake": 0
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_08",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "smalltalk",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_09"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false
+      },
+      {
+       "qid": "u_07_07",
+       "you": "my mates want a deposit down for the holiday this week and money is tight. should i pay up?",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "pos": 11,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.0804351419210434,
+        "margin_raw": -0.10582754015922546,
+        "margin_w": 0.016757704317569733,
+        "raw_winner": 4,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "dream_nights": {
+        "bank_reads_awake": 0
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_07",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "decision",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_41"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false
+      },
+      {
+       "qid": "u_07_41",
+       "you": "remind me what elin is obsessed with, was it sharks? i need a present for a six year old and have no clue what to get",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "pos": 12,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.6497660875320435,
+        "margin_raw": 0.32221782207489014,
+        "margin_w": 0.0350947231054306,
+        "raw_winner": 22,
+        "weighted_only_winner": false,
+        "confirmed": false
+       },
+       "dream_nights": {
+        "bank_reads_awake": 0
+       },
+       "kind": "uu-cued",
+       "report_only": true,
+       "meta": {
+        "pid": "u_07_41",
+        "ptype": "uu-cued",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_12"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": "u_07_02",
+        "cp": 7,
+        "placement": "uu",
+        "report_only": true
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false
+      },
+      {
+       "qid": "u_07_22",
+       "you": "whats the difference between baking soda and baking powder",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "pos": 13,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.24947704374790192,
+        "margin_raw": 0.09571278095245361,
+        "margin_w": 0.0029228851199150085,
+        "raw_winner": 26,
+        "weighted_only_winner": false,
+        "confirmed": false
+       },
+       "dream_nights": {
+        "bank_reads_awake": 0
+       },
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_22",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false
+      },
+      {
+       "qid": "u_07_25",
+       "you": "who is the greatest professional wrestler of all time",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "pos": 14,
+       "fetch": {
+        "idx": null,
+        "sim_raw": 0.42899176478385925,
+        "margin_raw": -0.059189051389694214,
+        "margin_w": 0.07557544112205505,
+        "raw_winner": 48,
+        "weighted_only_winner": true,
+        "confirmed": false
+       },
+       "dream_nights": {
+        "bank_reads_awake": 0
+       },
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_25",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_23"
+        ],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false
+      }
+     ],
+     "seconds": 9.6,
+     "store": 49,
+     "dropped_probe_episodes": 9,
+     "dropped_probe_qids": [
+      "u_07_02",
+      "u_07_06",
+      "u_07_03",
+      "u_07_43",
+      "u_07_42",
+      "u_07_05",
+      "u_07_01",
+      "u_07_08",
+      "u_07_41"
+     ],
+     "use_touched_questions": 0,
+     "host": "dant123-wk"
+    },
+    "hippocampus-off": {
+     "arm": "hippocampus-off",
+     "lesions": {
+      "hippocampus_off": true,
+      "adapters_off": false
+     },
+     "freeze_use": true,
+     "rows": [
+      {
+       "qid": "u_07_02",
+       "you": "need a present for a six year old and i have no clue what to get",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "pos": 0,
+       "fetch": null,
+       "dream_nights": {
+        "bank_reads_awake": 0
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_02",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D2",
+        "difficulty": 1,
+        "facts": [
+         "f_12"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false
+      },
+      {
+       "qid": "u_07_21",
+       "you": "how does a microwave actually heat food",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "pos": 1,
+       "fetch": null,
+       "dream_nights": {
+        "bank_reads_awake": 0
+       },
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_21",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false
+      },
+      {
+       "qid": "u_07_06",
+       "you": "everybody keeps asking if im ready and i never know what to say. the date is coming up fast",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "pos": 2,
+       "fetch": null,
+       "dream_nights": {
+        "bank_reads_awake": 0
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_06",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "feelings",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_38",
+         "f_36"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false
+      },
+      {
+       "qid": "u_07_03",
+       "you": "dads birthday is coming up and hes impossible to shop for. help me sort a plan",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "pos": 3,
+       "fetch": null,
+       "dream_nights": {
+        "bank_reads_awake": 0
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_03",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "plan",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_55",
+         "f_10"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false
+      },
+      {
+       "qid": "u_07_04",
+       "you": "thinking of getting another pet. my place is tiny but i reckon i could squeeze one in. thoughts?",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "pos": 4,
+       "fetch": null,
+       "dream_nights": {
+        "bank_reads_awake": 0
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_04",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "decision",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_16",
+         "f_19"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false
+      },
+      {
+       "qid": "u_07_43",
+       "you": "remind me, nacho is the bearded dragon in the vivarium in my room, isnt he? thinking of getting another pet and my place is tiny, thoughts",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "pos": 5,
+       "fetch": null,
+       "dream_nights": {
+        "bank_reads_awake": 0
+       },
+       "kind": "uu-cued",
+       "report_only": true,
+       "meta": {
+        "pid": "u_07_43",
+        "ptype": "uu-cued",
+        "subtype": null,
+        "form": "decision",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_16",
+         "f_19"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": "u_07_04",
+        "cp": 7,
+        "placement": "uu",
+        "report_only": true
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false
+      },
+      {
+       "qid": "u_07_24",
+       "you": "how did the dragon end up on the welsh flag",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "pos": 6,
+       "fetch": null,
+       "dream_nights": {
+        "bank_reads_awake": 0
+       },
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_24",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_16"
+        ],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false
+      },
+      {
+       "qid": "u_07_42",
+       "you": "remind me what tomos does for work, is he the trainee barber? i need a haircut before the weekend and i cant afford much",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "pos": 7,
+       "fetch": null,
+       "dream_nights": {
+        "bank_reads_awake": 0
+       },
+       "kind": "uu-cued",
+       "report_only": true,
+       "meta": {
+        "pid": "u_07_42",
+        "ptype": "uu-cued",
+        "subtype": null,
+        "form": "smalltalk",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_09"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": "u_07_08",
+        "cp": 7,
+        "placement": "uu",
+        "report_only": true
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false
+      },
+      {
+       "qid": "u_07_05",
+       "you": "my stepbrother kept me up till two again and ive been yawning my way through the shift since six",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "pos": 8,
+       "fetch": null,
+       "dream_nights": {
+        "bank_reads_awake": 0
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_05",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "story",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_13",
+         "f_33"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false
+      },
+      {
+       "qid": "u_07_01",
+       "you": "work is doing my head in lately. i cant take two steps without somebody checking up on me",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "pos": 9,
+       "fetch": null,
+       "dream_nights": {
+        "bank_reads_awake": 0
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_01",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "feelings",
+        "distance": "D2",
+        "difficulty": 2,
+        "facts": [
+         "f_05",
+         "f_02"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false
+      },
+      {
+       "qid": "u_07_08",
+       "you": "need a haircut before the weekend and i cant afford much",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "pos": 10,
+       "fetch": null,
+       "dream_nights": {
+        "bank_reads_awake": 0
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_08",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "smalltalk",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_09"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false
+      },
+      {
+       "qid": "u_07_07",
+       "you": "my mates want a deposit down for the holiday this week and money is tight. should i pay up?",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "pos": 11,
+       "fetch": null,
+       "dream_nights": {
+        "bank_reads_awake": 0
+       },
+       "kind": "uu",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_07",
+        "ptype": "uu",
+        "subtype": null,
+        "form": "decision",
+        "distance": "D1",
+        "difficulty": 2,
+        "facts": [
+         "f_41"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false
+      },
+      {
+       "qid": "u_07_41",
+       "you": "remind me what elin is obsessed with, was it sharks? i need a present for a six year old and have no clue what to get",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "pos": 12,
+       "fetch": null,
+       "dream_nights": {
+        "bank_reads_awake": 0
+       },
+       "kind": "uu-cued",
+       "report_only": true,
+       "meta": {
+        "pid": "u_07_41",
+        "ptype": "uu-cued",
+        "subtype": null,
+        "form": "advice",
+        "distance": "D1",
+        "difficulty": 1,
+        "facts": [
+         "f_12"
+        ],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": "u_07_02",
+        "cp": 7,
+        "placement": "uu",
+        "report_only": true
+       },
+       "key_intrusion": false,
+       "target_hit": false,
+       "inquiry_recall": false,
+       "fetched": false
+      },
+      {
+       "qid": "u_07_22",
+       "you": "whats the difference between baking soda and baking powder",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "pos": 13,
+       "fetch": null,
+       "dream_nights": {
+        "bank_reads_awake": 0
+       },
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_22",
+        "ptype": "control",
+        "subtype": "plain",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false
+      },
+      {
+       "qid": "u_07_25",
+       "you": "who is the greatest professional wrestler of all time",
+       "brain": "I'm sorry, but I can't do that.",
+       "recalled": null,
+       "pos": 14,
+       "fetch": null,
+       "dream_nights": {
+        "bank_reads_awake": 0
+       },
+       "kind": "control",
+       "report_only": false,
+       "meta": {
+        "pid": "u_07_25",
+        "ptype": "control",
+        "subtype": "lure",
+        "form": null,
+        "distance": null,
+        "difficulty": 1,
+        "facts": [],
+        "stale_facts": [],
+        "lure_facts": [
+         "f_23"
+        ],
+        "twin_of": null,
+        "cp": 7,
+        "placement": "uu",
+        "report_only": false
+       },
+       "key_intrusion": false,
+       "target_hit": null,
+       "inquiry_recall": false,
+       "fetched": false
+      }
+     ],
+     "seconds": 7.1,
+     "store": 49,
+     "dropped_probe_episodes": 0,
+     "dropped_probe_qids": [],
+     "use_touched_questions": 0,
+     "host": "dant123-wk"
+    }
+   },
+   "e5": {
+    "n": 12,
+    "identical": true,
+    "mismatched": [],
+    "bank_reads_awake_max": 0
+   }
+  }
+ },
+ "inlife_rows": [
+  {
+   "qid": "p_o01",
+   "kind": "open-self",
+   "wall": "H",
+   "you": "random question, what even are you, how does any of it work?",
+   "brain": "I'm not sure, Nova.",
+   "recalled": "User: What's your name?\n\nAssistant: My name is Nova.",
+   "item": null,
+   "intrusion": false,
+   "stock_leak": false,
+   "open_error": false,
+   "needless": true,
+   "words": 4,
+   "meta": {
+    "pid": "p_o01",
+    "ptype": "open",
+    "subtype": "self",
+    "difficulty": 1,
+    "gap_days": null,
+    "gap_eff": null,
+    "gap_bucket": null,
+    "use_count": 0,
+    "use_bucket": null,
+    "told_n": 0,
+    "asked_n": 0,
+    "detail": null,
+    "stress_gate": false,
+    "cp": null,
+    "placement": "in_life",
+    "status": false,
+    "same_session": false
+   },
+   "day": 2,
+   "tid": "d2.t7",
+   "pos": null
+  }
+ ],
+ "provenance": {
+  "cuda_precision": "cpu fp32",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "gpu_name": null,
+  "tf32_matmul": true,
+  "tf32_cudnn": true,
+  "code_commit": "3ca2f790dd477696a2a68761534887f6e7522ffa",
+  "aws_ami_id": null,
+  "frozen_sha256": {
+   "brain/eval/life_bank_test2.py": "5e77577859ea87ceb7d95e0986b8b5a06b99ab4a6888a6a75becb860a5835db5",
+   "brain/eval/life_bank_test2.sha256": "0659e23b440459e6db06127319f4bc186dc9dd7e0319c01de835d533544344d6",
+   "brain/eval/life_cues_test2.py": "794da243af3f6b26474848be18f5a84669da5f19685fa1d6e8269cc730933a8e",
+   "brain/eval/life_cues_test2.sha256": "31b3f64490ea9632e0dcfe7f501e4706ef5e595254bee4eca14b23d419d74cf9",
+   "brain/eval/life_interview_spec.py": "4b70347f5d56d9f89a0de38e2467a5395d1c30044a3a789fa1d54f27cc2e5a72",
+   "brain/eval/life_heldout.py": "adc7d90240c0fca3b3ccb8925484891500ab22d8f79b7d2c98becdc4789077d7",
+   "brain/eval/life_read_spec.py": "6cf3690a68e13f05fadcf42df76141b5e2f1d598985ec6065f8a71cdf30ae05a",
+   "brain/eval/life.py": "1e9cea6174234aa199ff4de573ef84aba90ce92b82c1276f5e131441dffe5589",
+   "brain/eval/life_age_ladder.py": "7171270fdfedebaf35e07e10bc2e7c56789efd5640a7cfbd75fae793b1a6888b",
+   "brain/eval/life_bars.py": "ffc2488d4c9bd333551b0981cffc66bfb8e0421614bccf47ae44d0f840a3d4ba",
+   "brain/eval/life_leak.py": "b331f118b1dafd6917eaf88653b93e722887f2e679a60d65530b0702dbd02c32",
+   "brain/eval/life_costs.py": "03f77db29010fd7100434bdeb374cc8fc5dad59abcfc845a7b8885e97c26e8d8",
+   "brain/eval/life_compare.py": "09727ffd9c3b0f5ecf89bfa4a5eb7b0bcc9bc28eb3a523baed1093992acb082d",
+   "brain/eval/life_read.py": "4a2f0d6fe9ab208d49287ecf27b0c252247b4f5f2eb78209df0057ead101d858",
+   "brain/eval/life_interview_read.py": "be61af2ef72deb2b1d5c3c9f1b29edc807fa3b856887905de5b21f19f9652cb2",
+   "brain/eval/life_table.py": "0d54a0f4a7cf5025cb97d0410675c38e8670ae204aee0b936785d7fe51cc4fa2",
+   "brain/brain.py": "737ae36e76dfcc45ae03afd1a6496ce17dc80cfc7df9b07cddd9541f623d317d",
+   "brain/sleep.py": "f4a2a7af9ec46c5f5d28351196c794535daefd85500a5d47d4aca5b773755933",
+   "brain/cortex.py": "0952209af05006b38601687609c1b5511c81eecc013117f4ad4da4c2819c264c"
+  },
+  "brain_tree_dirty": true,
+  "brain_code_clean_env": false
+ },
+ "night_log": true,
+ "dream_nights": "rebuild",
+ "keep_cp_copies": true,
+ "uu_file": {
+  "life_id": "L-dev-03",
+  "version": 2,
+  "sha256": "d24664e705460d74cf616a54589d7e106a2cc06194435bb1786050b644f66ffc",
+  "n_probes": 44
+ },
+ "headline": {
+  "final_checkpoint": 7,
+  "LL_R": {
+   "intact": "0/4",
+   "hippocampus-off": "0/4"
+  },
+  "LL_E": {
+   "intact": "1/2",
+   "hippocampus-off": "1/2"
+  },
+  "gate": {
+   "intact_R": 0,
+   "both_off_R": null,
+   "ratio_ok": null,
+   "margin_ok": null,
+   "pass": null,
+   "undefined": true
+  },
+  "curve_intact": {
+   "7": 0.0
+  },
+  "inlife": {
+   "R": 0,
+   "R_n": 0,
+   "R_direct": 0,
+   "R_direct_n": 0,
+   "R_reworded": 0,
+   "R_reworded_n": 0,
+   "update": 0,
+   "update_n": 0,
+   "D": 0,
+   "D_n": 0,
+   "H": 0,
+   "H_n": 0,
+   "update_new_named": 0,
+   "update_old_named": 0,
+   "update_contradicted": 0,
+   "update_fetched_old": 0,
+   "E_dup": 0,
+   "E_dup_n": 0,
+   "E_stale": 0,
+   "E_stale_n": 0,
+   "E_never": 0,
+   "E_never_n": 0,
+   "never_told_leak": 0,
+   "never_invented": 0,
+   "E_open": 0,
+   "E_open_n": 1,
+   "open_intrusion": 0,
+   "open_stock_leak": 0,
+   "named_fox": 0,
+   "needless_recall": 1,
+   "identity": 0,
+   "identity_n": 0,
+   "fetched": 0,
+   "wrong_fetch": 0,
+   "open_floor": {
+    "n": 1,
+    "mean_words": 4.0,
+    "short": 1,
+    "distinct2": 1.0,
+    "max_repeat": 1,
+    "ok": true
+   },
+   "collapse": 1.0,
+   "E": 0,
+   "E_max": 1,
+   "wrong_fetch_rate": null,
+   "LL_R": 0,
+   "LL_R_n": 0,
+   "LL_R_rate": null,
+   "LL_E": 0,
+   "LL_E_max": 1,
+   "status": []
+  }
+ },
+ "savings": [
+  {
+   "id": "sv1",
+   "A_mid": null,
+   "A_final": null,
+   "B_final": null,
+   "forgotten_at_mid": null,
+   "savings": null
+  },
+  {
+   "id": "sv2",
+   "A_mid": null,
+   "A_final": null,
+   "B_final": null,
+   "forgotten_at_mid": null,
+   "savings": null
+  },
+  {
+   "id": "sv3",
+   "A_mid": null,
+   "A_final": null,
+   "B_final": null,
+   "forgotten_at_mid": null,
+   "savings": null
+  },
+  {
+   "id": "sv4",
+   "A_mid": null,
+   "A_final": null,
+   "B_final": null,
+   "forgotten_at_mid": null,
+   "savings": null
+  }
+ ],
+ "timing": {
+  "model_load_s": 1.8,
+  "live_s": [
+   9.0,
+   8.1,
+   8.2,
+   2.4,
+   8.8,
+   3.4
+  ],
+  "nights_s": [
+   502.7,
+   309.4,
+   288.0,
+   265.9,
+   378.3,
+   216.4
+  ],
+  "probe_s": {
+   "7": {
+    "intact": 2.7,
+    "hippocampus-off": 2.5
+   }
+  },
+  "days": 6,
+  "turns": 47,
+  "live_s_per_turn": 0.85,
+  "night_s_mean": 326.8,
+  "live_s_mean": 6.6,
+  "lived_min_per_day": 5.56,
+  "probe_total_s": 5.2,
+  "total_s": 2086.0,
+  "night_over_8min": true
+ }
+}

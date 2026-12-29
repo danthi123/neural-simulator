@@ -33,7 +33,7 @@ def main():
             prev = r["bank_after"]
             n1 = r["night1_norm"]
             ratio = r["norm"] / n1 if n1 else None
-            kl = (n.get("night_log") or {}).get("heldout_kl")
+            kl = (n.get("night_log") or {}).get("kl")
             fires = r["cap_fires"]
             if ratio is not None and not (0.67 <= ratio <= 1.5):
                 e4 = False
