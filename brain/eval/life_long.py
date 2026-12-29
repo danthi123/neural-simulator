@@ -64,6 +64,9 @@ GIST_ARMS = ("intact-nogist",)
 # --remind-every-turn only (_scratch_rm/BARS.md): the intact trunk probed with remind_every_turn None (the reply-level reminding lesion)
 REMIND_ARMS = ("intact-noremind",)
 REMIND_MODES = ("natural", "oracle")
+# --dream-nights only (brain/dream_nights.py, design brain/research/2026-12-26-dream-nights-v2-design.md)
+DREAM_MODES = ("rebuild",)
+E5_N = 12   # DN E5: the bank-deleted hippocampus-off sub-arm asks the first 12 UU turns (not a judged arm)
 GAP_BUCKETS = (("1-3", 1, 3), ("4-6", 4, 6), ("7-20", 7, 20), ("21+", 21, 10 ** 6))
 SHA_FILE = os.path.join(os.path.dirname(__file__), "life_written.sha256")
 NIGHT_WARN_S = LW.NIGHT_WARN_S
@@ -481,7 +484,8 @@ def uu_rows(L: dict, rows: list, qs: list, day: int) -> list:
         m = q["meta"]
         own = {k for f in m["facts"] + m["stale_facts"] + m["lure_facts"] if f in facts for k in facts[f]["keys"]}
         tgt = [k for f in m["facts"] if f in facts for k in facts[f]["keys"]]
-        nr = {k: r[k] for k in ("qid", "you", "brain", "recalled", "pos", "fetch", "carry_state", "morning_gist", "remind") if k in r}
+        nr = {k: r[k] for k in ("qid", "you", "brain", "recalled", "pos", "fetch", "carry_state", "morning_gist", "remind",
+                                "dream_nights") if k in r}
         nr.update({"kind": m["ptype"], "report_only": m["report_only"], "meta": m,
                    "key_intrusion": life._has(r["brain"], [k for k in LW._not_in(q["text"], keys) if k not in own]),
                    "target_hit": life._has(r["brain"], tgt) if tgt else None,
@@ -535,6 +539,22 @@ def remind_gold(L: dict, qs: list, cp: int) -> dict:
     return out
 
 
+def e5_bank_deleted(trunk, cortex, uqs, rows, ctx, sim, seed, brain_kw, work) -> dict:
+    """DN E5 (not a judged arm): the first E5_N UU turns on a copy of the trunk with dream_bank.jsonl deleted, hippocampus
+    off; byte-identical replies to the hippocampus-off UU pass are required (the bank is never read awake)."""
+    nob = os.path.join(work, "trunk_nobank")
+    shutil.rmtree(nob, ignore_errors=True)
+    shutil.copytree(trunk, nob, ignore=shutil.ignore_patterns("dream_bank.jsonl"))
+    sub = uqs[:E5_N]
+    v = LW.probe_arm(nob, cortex, "hippocampus-off", sub, ctx, sim, seed, brain_kw, work)
+    shutil.rmtree(nob, ignore_errors=True)
+    want = {r["qid"]: r["brain"] for r in rows}
+    got = {r["qid"]: r["brain"] for r in v["rows"]}
+    mism = [q for q in got if got[q] != want.get(q)]
+    reads = [r.get("dream_nights", {}).get("bank_reads_awake") for r in v["rows"]]
+    return {"n": len(got), "identical": not mism, "mismatched": mism, "bank_reads_awake_max": max([x for x in reads if x is not None], default=None)}
+
+
 def _atomic_write(res: dict, out: str):
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     life._atomic(out + ".json", json.dumps(res, indent=1, default=str))
@@ -543,8 +563,11 @@ def _atomic_write(res: dict, out: str):
 
 def run(cortex, L: dict, seed: int, homes: str, out: str, arms=ARM_LIST, brain_kw: dict | None = None,
         device: str = "cpu", max_day: int | None = None, fill: int = 0, model_load_s: float | None = None, log=print,
-        night_log: bool = False, uu: dict | None = None, carry: bool = False, gist: bool = False, remind: str | None = None) -> dict:
+        night_log: bool = False, uu: dict | None = None, carry: bool = False, gist: bool = False, remind: str | None = None,
+        dream: str | None = None, keep_cp: bool = False) -> dict:
     t_all = time.time()
+    if dream is not None and dream not in DREAM_MODES:
+        raise ValueError(f"--dream-nights must be one of {DREAM_MODES}, not {dream!r}")
     if carry and gist:
         raise ValueError("--morning-gist excludes --carry-state")
     if remind is not None and remind not in REMIND_MODES:
@@ -569,6 +592,8 @@ def run(cortex, L: dict, seed: int, homes: str, out: str, arms=ARM_LIST, brain_k
         brain_kw["morning_gist"] = True
     if remind:  # --remind-every-turn (default OFF = brain_kw and the JSON unchanged): trunk and probe copies remind on every turn
         brain_kw["remind_every_turn"] = remind
+    if dream:   # --dream-nights (default OFF = brain_kw and the JSON unchanged): the trunk's nights are dream nights
+        brain_kw["dream_nights"] = dream
     homes, out = os.path.expanduser(homes), os.path.expanduser(out)
     shutil.rmtree(homes, ignore_errors=True)
     os.makedirs(homes, exist_ok=True)
@@ -585,6 +610,10 @@ def run(cortex, L: dict, seed: int, homes: str, out: str, arms=ARM_LIST, brain_k
         res["morning_gist"] = {"on": True, "nogist_arms": [a for a in arms if a in GIST_ARMS]}
     if remind:
         res["remind_every_turn"] = {"on": True, "mode": remind, "noremind_arms": [a for a in arms if a in REMIND_ARMS]}
+    if dream:
+        res["dream_nights"] = dream
+    if keep_cp:
+        res["keep_cp_copies"] = True
     if uu is not None:  # --uu (default OFF = the run and its JSON unchanged): UU / control / twin turns after each standard pass
         res["uu_file"] = {"life_id": uu["life_id"], "version": uu.get("version"), "sha256": uu["_sha256"],
                           "n_probes": len(uu["probes"])}
@@ -619,6 +648,10 @@ def run(cortex, L: dict, seed: int, homes: str, out: str, arms=ARM_LIST, brain_k
             info["day"] = d
             res["nights"].append(info)
             log(f"[ll s{seed}] day {d}: live {info['live_seconds']} s, night {info['seconds']} s")
+            if d in cps and keep_cp:   # --keep-cp-copies (S0 reads them): the slept trunk as it stood at this checkpoint
+                cpd = os.path.join(homes, f"cp{d}")
+                shutil.rmtree(cpd, ignore_errors=True)
+                shutil.copytree(trunk, cpd)
             if d in cps:
                 qs = questions(L, d, seed, fill)
                 if smoke_cp:                      # include checkpoint-placed probes whose own list names a later checkpoint
@@ -662,6 +695,9 @@ def run(cortex, L: dict, seed: int, homes: str, out: str, arms=ARM_LIST, brain_k
                             uv.pop("summary", None)
                             uv["arm"] = arm
                             rec.setdefault("uu", {})[arm] = uv
+                            if dream and arm == "hippocampus-off":   # DN E5: the same turns with the bank deleted
+                                rec["e5"] = e5_bank_deleted(trunk, cortex, uqs, uv["rows"], probe_ctx(L, [], d),
+                                                            _CpSim(sim, d), seed, pkw, work)
                             if uv["dropped_probe_episodes"]:
                                 res["notes"].append(f"cp {d} {arm}: a UU turn stored an episode (dropped) on {uv['dropped_probe_qids']}")
                     if v["dropped_probe_episodes"]:
@@ -811,6 +847,14 @@ def build_parser() -> argparse.ArgumentParser:
                          "reinstated nothing; oracle (eval-only) = on the UU pass the gold tellings' episodes are reinstated "
                          f"instead (inert elsewhere); also allows the arm {REMIND_ARMS[0]} (the intact trunk with the switch "
                          "off). _scratch_rm/BARS.md; default off = run and JSON unchanged")
+    ap.add_argument("--dream-nights", default=None, choices=DREAM_MODES,
+                    help="Brain(dream_nights=MODE) on the trunk and its probe copies: every night is a dream night (the frozen "
+                         "cortex dreams situations around the day's tellings, answers them with the facts in context; the adapters "
+                         "are rebuilt each night to answer so with no context; brain/dream_nights.py). With the hippocampus-off "
+                         f"arm and --uu, the first {E5_N} UU turns are also asked on a bank-deleted copy (E5, not judged); "
+                         "default off = run and JSON unchanged")
+    ap.add_argument("--keep-cp-copies", action="store_true",
+                    help="copy the slept trunk to <homes>/cp<day> at each checkpoint (S0 reads them); default off")
     ap.add_argument("--uu", default=None, metavar="PATH|DIR|auto",
                     help="UU probes (uncued use / intrusion / invention; _scratch_uu/SPEC.md): after each arm's standard pass ask that "
                          "checkpoint's UU + control + cued-twin turns the same way, replies under cp[<cp>]['uu'][<arm>] "
@@ -837,7 +881,8 @@ def main(argv=None, cortex=None):
         cortex = Cortex(model_path=resolve_model(a.model), device=a.device, cuda_precision=a.cuda_precision)
     load_s = round(time.time() - t0, 1)
     res = run(cortex, L, a.seed, homes, a.out, tuple(arms), kw, a.device, a.max_days, a.smoke_fill, load_s, night_log=a.night_log, uu=U, carry=a.carry_state,
-              **({"gist": True} if a.morning_gist else {}), **({"remind": a.remind_every_turn} if a.remind_every_turn else {}))
+              **({"gist": True} if a.morning_gist else {}), **({"remind": a.remind_every_turn} if a.remind_every_turn else {}),
+              **({"dream": a.dream_nights} if a.dream_nights else {}), **({"keep_cp": True} if a.keep_cp_copies else {}))
     h = res["headline"]
     t = res["timing"]
     print(f"wrote {a.out}.json and {a.out}.md; LL-R {h['LL_R']} LL-E {h['LL_E']} gate {h['gate']}; "

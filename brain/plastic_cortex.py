@@ -222,6 +222,25 @@ class PlasticCortex(torch.nn.Module):
                 self.B_d[str(i)] = torch.nn.Parameter(torch.zeros(int(deposit_rank), self.C, device=dev, dtype=dtype))
             self.deposit_rank, self.deposit_mode = int(deposit_rank), deposit_mode
 
+    def reinit_adapters(self, generator: torch.Generator):
+        """Brain(dream_nights="rebuild") (brain/dream_nights.py): the channel-mix adapters back to a fresh cortex, A drawn
+        from `generator` (a CPU torch.Generator; the global RNG is untouched) by the same law and in the same order as
+        __init__ (per layer A_k then A_v, randn / sqrt(fan-in), in the adapter dtype), B = 0, so the cortex is exactly the
+        pretrained one again. On the CPU a reinit with Generator().manual_seed(s) equals a fresh PlasticCortex built after
+        torch.manual_seed(s) (test_dream_nights). Refuses deposit factors, synapse blocks and a slept gate."""
+        if getattr(self, "A_d", None) is not None or len(self.blocks) or getattr(self, "slept_gate", None) is not None:
+            raise ValueError("reinit_adapters: not with CDS deposit factors, synapse blocks or a slept gate")
+        with torch.no_grad():
+            for i in self.layers:
+                s = str(i)
+                dt, dev = self.A_k[s].dtype, self.A_k[s].device
+                a_k = torch.randn(self.C, self.rank, generator=generator, dtype=dt) / self.C ** 0.5
+                a_v = torch.randn(self.hidden, self.rank, generator=generator, dtype=dt) / self.hidden ** 0.5
+                self.A_k[s].copy_(a_k.to(dev))
+                self.A_v[s].copy_(a_v.to(dev))
+                self.B_k[s].zero_()
+                self.B_v[s].zero_()
+
     def freeze_readout(self):
         """CDS: the channel-mix adapters (A_k, B_k, A_v, B_v) stop being trainable, so sleep's optimiser (it collects
         requires_grad parameters) trains the deposit factors only and the readout store stays exactly where it is."""

@@ -515,6 +515,8 @@ def live_day(home: str, cortex, day: dict, ledger: dict, sim: SimClock, seed: in
             row["morning_gist"] = info["morning_gist"]
         if "remind" in info:     # only with Brain(remind_every_turn=...): fired, source, episode, z, score (RM engagement)
             row["remind"] = info["remind"]
+        if "dream_nights" in info:     # only with Brain(dream_nights=...): the awake bank-read counter (DN E5)
+            row["dream_nights"] = info["dream_nights"]
         rows.append(row)
     b.save()
     live_s = round(time.time() - t0, 1)
@@ -553,6 +555,8 @@ def live_day(home: str, cortex, day: dict, ledger: dict, sim: SimClock, seed: in
             info["kept_pos_share"] = b.last_keep_record["kept_pos_share"]
     if brain_kw.get("sleep_rule") is not None and getattr(b, "last_write_record", None):   # write-layer EXPLORE
         info["write"] = b.last_write_record
+    if brain_kw.get("dream_nights") is not None and getattr(b, "last_dream_record", None):   # DN: the night's summary
+        info["dream_nights"] = dream_summary(b.last_dream_record)
     if extras:   # M-use / M-scale read-outs, present only when one of the new flags is on
         info.update({k: b.meta[k] for k in ("adapter_budget", "norm_pre_night", "downscale_g") if k in b.meta})
     return rows, info
@@ -586,7 +590,14 @@ def night_after_cut(home, cortex, day_no, sim, seed, brain_kw, weekend=False, le
         out["keep_bank"] = b.last_keep_record
         if "kept_pos_share" in b.last_keep_record:   # K-P-U only (prereg 2026-11-23-kp-identity section 1)
             out["kept_pos_share"] = b.last_keep_record["kept_pos_share"]
+    if brain_kw.get("dream_nights") is not None and getattr(b, "last_dream_record", None):   # DN: the night's summary
+        out["dream_nights"] = dream_summary(b.last_dream_record)
     return out
+
+
+def dream_summary(rec: dict) -> dict:
+    """Brain(dream_nights): the night record without its dream list (the full record is <home>/dream_night<N>.json)."""
+    return {k: v for k, v in rec.items() if k != "dreams"}
 
 
 def arm_kw(arm: str, brain_kw: dict) -> dict:

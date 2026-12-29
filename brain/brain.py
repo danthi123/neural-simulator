@@ -611,7 +611,7 @@ class Brain:
                  sleep_dream_renorm: float | None = None, sleep_habit_contract: bool | None = None,
                  act_read: str | None = None, self_homeostat=None, reader_path: str | None = None,
                  carry_state: bool = False, morning_gist: bool | dict = False, remind_every_turn=None,
-                 remind_gold: dict | None = None):
+                 remind_gold: dict | None = None, dream_nights: str | None = None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -954,6 +954,18 @@ class Brain:
         but still a per-turn similarity selection (the RAG boundary in the bars). remind_gold: (eval-only, default None) {cue
         text: [telling texts]}, the harness's gold for the UU probe pass; natural mode only records whether its pick is gold.
         Engagement: info["remind"] = {mode, fired, source, idx, z, score, n_cand, natural_idx, text, gold, gold_idx}. Runtime only.
+        dream_nights: (switch, default OFF = None: nothing here runs, no file, no meta key, no info key; brain/dream_nights.py,
+        brain/research/2026-12-26-dream-nights-v2-design.md) "rebuild": every night runs the dream night INSTEAD of the episode
+        replay: the frozen (reader-merged) cortex, adapters off, reads the self episodes + tonight's new tellings (each with
+        its top-2 hippocampal neighbours, C1 layout, 1024-token cap) once; it dreams user turns (G1: 8 per new telling after
+        a neighbour exchange and the telling; G2: 64 spontaneous SIRH dreams; first night also 8 per permanent episode) and
+        answers each with the speak sampler from that context; the top-64 targets go to <home>/dream_bank.jsonl (night-only,
+        strength-weighted, superseded items deleted, cap 6000). Then the adapters are re-initialised (A from
+        Generator(sleep_seed + night), B = 0) and trained for the size steps on KL(teacher || student) over the reply
+        positions with NO context, plus the ORDINARY keep KL; norm cap 1.5 x the night-1 norm (counted). Awake: unchanged,
+        the bank is never read (counted: info["dream_nights"] = {bank_reads_awake}). Record: <home>/dream_night<N>.json and
+        self.last_dream_record; meta["dream_nights"] = {night1_norm, cap_fires, nights, reader}. Refuses the other night
+        levers (DN_CLASH) and a home whose dream nights ran on another reader; a home with dream nights refuses an OFF night.
         self_homeostat: (switch, default OFF = None: hear() is byte-identical to before; the identity homeostat, round 3 B1-IDH,
         _scratch_rp/DESIGN.md) None / False = off; True or {"tau": ln 2, "ladder": [0.25, 0.5, 1.0], "commit_gate": True} = on.
         The self read s(S) is the mean per-token NLL of each permanent self episode's stored answer given its stored
@@ -1569,6 +1581,10 @@ class Brain:
                 raise ValueError("remind_gold needs remind_every_turn")
             self.remind_gold = None if remind_gold is None else {k.strip(): [str(t).strip() for t in v]
                                                                  for k, v in remind_gold.items()}
+            if dream_nights is not None:   # DN (default OFF = None: nothing set, no info key, no file)
+                from brain import dream_nights as _dn
+                self.dream_nights = _dn.check_cfg(dream_nights)
+                self._dn_check_clash()
             if reader_path is not None or vars(self.raw_cortex).get("reader_merge") is not None \
                     or os.path.exists(os.path.join(home, "meta.json")):
                 self._merge_reader(reader_path)   # TU D3-B (default OFF: reader_path None, no merge, no record, no home key)
@@ -1794,6 +1810,9 @@ class Brain:
         if self.act_read is not None:   # engagement record: the read is made once, before anything else
             self._act_cache = {}
             info["act"] = dict(self._act(text))
+        if self.dream_nights is not None:   # DN engagement (E5): the bank is never read awake
+            from brain import dream_nights as _dn
+            info["dream_nights"] = {"bank_reads_awake": _dn.READS["awake"]}
         known = True
         if (getattr(self, "default_stack", None) or {}).get("on"):
             self._stack_turn_check()
@@ -2873,6 +2892,11 @@ class Brain:
         self.last_basin_record = None
         if not self.hippocampus.episodes:
             return []
+        if self.dream_nights is not None:   # DN: the dream night replaces the episode replay (default OFF: never entered)
+            return self._dream_night(steps)
+        if self.meta.get("dream_nights") is not None:
+            raise ValueError(f"{self.home} slept dream nights (meta dream_nights); an episode-replay night is refused "
+                             f"(open it with dream_nights='rebuild')")
         plastic = self._plastic()
         self._rc_made_plastic = False   # a night ran: the shipped adapter-save rule from here on
         if self.synapse_blocks is not None and len(plastic.blocks) >= BLOCK_CAP:
@@ -4030,6 +4054,58 @@ class Brain:
     _gist_state = None
     remind_every_turn = None   # class default (RM): OFF
     remind_gold = None
+    dream_nights = None   # class default (DN): OFF
+    last_dream_record = None
+
+    # ---- dream nights (Brain(dream_nights="rebuild"); brain/dream_nights.py) ----
+    # the levers a dream night cannot run with (design section 9 item 3, plus the other episode-replay night levers)
+    DN_CLASH = ("sleep_rule", "_reply_hold", "sleep_habit_contract", "sleep_write_stream", "_uncoupled", "_frame_bind",
+                "_keep_bank_mode", "synapse_blocks", "sleep_dream_renorm", "sleep_downscale", "carry_state", "morning_gist",
+                "sleep_route", "slept_gate", "_sleep_hold", "replay_release", "near_miss", "sleep_rehearse",
+                "sleep_assembly_replay", "_replay_priority", "sleep_basin_homeostasis", "sleep_trace", "expression_mode",
+                "replay_strengthen", "strength_setpoint", "block_recog", "teacher_context")
+
+    def _dn_check_clash(self):
+        on = [k.lstrip("_") for k in self.DN_CLASH if getattr(self, k, None) not in (None, False, 0)]
+        if on:
+            raise ValueError(f"dream_nights is a separate night: not with {on}")
+
+    def _dream_night(self, steps: int | None = None):
+        """Brain(dream_nights="rebuild"): one dream night (brain/dream_nights.run_night) inside its own RNG forks, then the
+        night's shared tail (meta, adapters dirty, the live cortex refreshed, the recall-choice night builds)."""
+        import numpy as np
+        from brain import dream_nights as _dn
+        self._dn_check_clash()   # also the levers a home restored in load()
+        dn = self.meta.get("dream_nights")
+        if dn is not None and dn.get("reader") != (None if self.reader_info is None else self.reader_info["sha256"]):
+            raise ValueError(f"{self.home}: dream nights ran on reader {str(dn.get('reader'))[:12]}, not this one: refused")
+        plastic = self._plastic()
+        self._rc_made_plastic = False
+        now = clock.now()
+        nps = np.random.get_state()
+        pys = random.getstate()
+        devs = list(range(torch.cuda.device_count())) if torch.cuda.is_available() else []
+        try:
+            with torch.random.fork_rng(devices=devs):
+                losses, rec = _dn.run_night(self, plastic, now, log=self.sleep_log, steps=steps)
+        finally:
+            np.random.set_state(nps)
+            random.setstate(pys)
+        self.last_dream_record = rec
+        self._write_json(_dn.RECORD_FILE.format(rec["night"]), rec)
+        self.meta["sleeps"] = self.meta.get("sleeps", 0) + 1
+        self.meta["last_sleep"] = clock.now()
+        self._adapters_dirty = True
+        self.cortex.refresh()
+        if self._rc is not None and self._rc.tie is not None:   # as sleep(): the night's pair table
+            self.assembly_tie["night"] = self._rc.tie.night_build(self._rc, self.hippocampus, self.base,
+                                                                  self.meta["sleeps"])
+            self.assembly_tie["nights_built"] += 1
+        if self._rc is not None and self._rc.schema:
+            from brain import recall_schema as _rs
+            self.last_schema_record = _rs.night_links(self._rc, self.hippocampus, self.base, self.meta["sleeps"])
+            self.recall_schema_info["nights_built"] += 1
+        return losses
 
     # ---- every-turn reminding (Brain(remind_every_turn=...); _scratch_rm/BARS.md) ----
     @staticmethod

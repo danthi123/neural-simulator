@@ -1,0 +1,19 @@
+[memcap] MemoryMax=6G MemoryHigh=infinity MemorySwapMax=0G :: /home/dant123/Projects/sim/.venv/bin/python -m pytest brain/tests/test_reader_merge.py brain/tests/test_morning_gist.py brain/tests/test_remind_every_turn.py brain/tests/test_default_stack.py brain/tests/test_life_long.py --basetemp=_scratch/dn_pytest_nb -q
+..............................................                           [100%]
+=============================== warnings summary ===============================
+../../.venv/lib/python3.11/site-packages/torch/jit/_script.py:1488: 13 warnings
+brain/tests/test_reader_merge.py: 6 warnings
+  /home/dant123/Projects/sim/.venv/lib/python3.11/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+../../.venv/lib/python3.11/site-packages/torch/jit/_script.py:365: 15 warnings
+  /home/dant123/Projects/sim/.venv/lib/python3.11/site-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+brain/tests/test_reader_merge.py::test_brain_night_trains_on_top_and_home_guards
+  /home/dant123/Projects/sim/_scratch/wt-mixday/brain/tests/test_reader_merge.py:176: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+  Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+    assert p is not None and sum(float(x.abs().sum()) for x in p.B_k.values()) > 0   # the night changed ITS adapters
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+46 passed, 35 warnings in 128.91s (0:02:08)
