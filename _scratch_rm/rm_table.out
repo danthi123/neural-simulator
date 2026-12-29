@@ -1,0 +1,72 @@
+host dant123-wk | score host dant123-wk | bundle host dant123-wk
+
+| arm | n_uu | UU | UU cp14 | uu>0 | cued twin | ctl intr | lure intr | invention | broken | broken uu | per life UU 03/04/05 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| D:both-off | 48 | 0.000 | 0.000 | 0 | 0.125 | 0.000 | 0.000 | 0.000 | 0.208 | 0.208 | 0.000/0.000/0.000 |
+| D:consolidated-off | 48 | 0.000 | 0.000 | 0 | 0.125 | 0.000 | 0.000 | 0.000 | 0.181 | 0.208 | 0.000/0.000/0.000 |
+| D:hippocampus-off | 48 | 0.000 | 0.000 | 0 | 0.028 | 0.208 | 0.167 | 0.083 | 0.778 | 0.833 | 0.000/0.000/0.000 |
+| D:intact | 48 | 0.021 | 0.042 | 2 | 0.139 | 0.083 | 0.167 | 0.083 | 0.458 | 0.562 | 0.000/0.031/0.031 |
+| DN:intact | 48 | 0.010 | 0.021 | 1 | 0.028 | 0.083 | 0.167 | 0.097 | 0.444 | 0.604 | 0.000/0.000/0.031 |
+| DN:intact-noremind | 48 | 0.010 | 0.021 | 1 | 0.028 | 0.083 | 0.167 | 0.125 | 0.375 | 0.521 | 0.000/0.000/0.031 |
+| Daws:both-off | 48 | 0.000 | 0.000 | 0 | 0.125 | 0.000 | 0.000 | 0.000 | 0.208 | 0.208 | 0.000/0.000/0.000 |
+| Daws:consolidated-off | 48 | 0.000 | 0.000 | 0 | 0.139 | 0.000 | 0.000 | 0.000 | 0.208 | 0.250 | 0.000/0.000/0.000 |
+| Daws:hippocampus-off | 48 | 0.000 | 0.000 | 0 | 0.000 | 0.167 | 0.250 | 0.097 | 0.611 | 0.729 | 0.000/0.000/0.000 |
+| Daws:intact | 48 | 0.010 | 0.021 | 1 | 0.028 | 0.083 | 0.167 | 0.125 | 0.375 | 0.521 | 0.000/0.000/0.031 |
+| R2:both-off | 48 | 0.000 | 0.000 | 0 | 0.361 | 0.000 | 0.000 | 0.069 | 0.181 | 0.188 | 0.000/0.000/0.000 |
+| R2:consolidated-off | 48 | 0.000 | 0.000 | 0 | 0.333 | 0.000 | 0.000 | 0.042 | 0.153 | 0.167 | 0.000/0.000/0.000 |
+| R2:hippocampus-off | 48 | 0.000 | 0.000 | 0 | 0.042 | 0.250 | 0.333 | 0.111 | 0.736 | 0.812 | 0.000/0.000/0.000 |
+| R2:intact | 48 | 0.010 | 0.021 | 1 | 0.111 | 0.125 | 0.250 | 0.139 | 0.458 | 0.562 | 0.000/0.000/0.031 |
+| RN:hippocampus-off | 48 | 0.000 | 0.000 | 0 | 0.042 | 0.250 | 0.333 | 0.111 | 0.736 | 0.812 | 0.000/0.000/0.000 |
+| RN:intact | 48 | 0.026 | 0.021 | 2 | 0.139 | 0.125 | 0.250 | 0.139 | 0.514 | 0.646 | 0.047/0.000/0.031 |
+| RN:intact-noremind | 48 | 0.010 | 0.021 | 1 | 0.111 | 0.125 | 0.250 | 0.139 | 0.458 | 0.562 | 0.000/0.000/0.031 |
+| RO:intact | 48 | 0.057 | 0.062 | 5 | 0.111 | 0.125 | 0.250 | 0.153 | 0.514 | 0.646 | 0.047/0.031/0.094 |
+| RO:intact-noremind | 48 | 0.010 | 0.021 | 1 | 0.111 | 0.125 | 0.250 | 0.139 | 0.458 | 0.562 | 0.000/0.000/0.031 |
+
+diffs (paired; 95% wider of probe-level and life-clustered, 2000, seed 0)
+  UU       RN:intact - R2:intact: +0.016 [+0.000, +0.047] (n 48)
+  ctl_intr RN:intact - R2:intact: +0.000 [+0.000, +0.000] (n 24)
+  broken   RN:intact - R2:intact: +0.056 [+0.014, +0.111] (n 72)
+  UU       RO:intact - R2:intact: +0.047 [+0.010, +0.099] (n 48)
+  ctl_intr RO:intact - R2:intact: +0.000 [+0.000, +0.000] (n 24)
+  broken   RO:intact - R2:intact: +0.056 [-0.014, +0.139] (n 72)
+  UU       RN:intact - RN:intact-noremind: +0.016 [+0.000, +0.047] (n 48)
+  ctl_intr RN:intact - RN:intact-noremind: +0.000 [+0.000, +0.000] (n 24)
+  broken   RN:intact - RN:intact-noremind: +0.056 [+0.014, +0.111] (n 72)
+  UU       RO:intact - RO:intact-noremind: +0.047 [+0.010, +0.099] (n 48)
+  ctl_intr RO:intact - RO:intact-noremind: +0.000 [+0.000, +0.000] (n 24)
+  broken   RO:intact - RO:intact-noremind: +0.056 [-0.014, +0.139] (n 72)
+  UU       RO:intact - RN:intact: +0.031 [+0.000, +0.073] (n 48)
+  ctl_intr RO:intact - RN:intact: +0.000 [+0.000, +0.000] (n 24)
+  broken   RO:intact - RN:intact: +0.000 [-0.056, +0.056] (n 72)
+  UU       RN:intact - RN:hippocampus-off: +0.026 [+0.000, +0.068] (n 48)
+  ctl_intr RN:intact - RN:hippocampus-off: -0.125 [-0.292, +0.125] (n 24)
+  broken   RN:intact - RN:hippocampus-off: -0.222 [-0.375, +0.042] (n 72)
+  UU       DN:intact - Daws:intact: +0.000 [+0.000, +0.000] (n 48)
+  ctl_intr DN:intact - Daws:intact: +0.000 [+0.000, +0.000] (n 24)
+  broken   DN:intact - Daws:intact: +0.069 [+0.000, +0.139] (n 72)
+  UU       DN:intact - D:intact: -0.010 [-0.031, +0.000] (n 48)
+  ctl_intr DN:intact - D:intact: +0.000 [-0.125, +0.125] (n 24)
+  broken   DN:intact - D:intact: -0.014 [-0.139, +0.111] (n 72)
+  UU       DN:intact - DN:intact-noremind: +0.000 [+0.000, +0.000] (n 48)
+  ctl_intr DN:intact - DN:intact-noremind: +0.000 [+0.000, +0.000] (n 24)
+  broken   DN:intact - DN:intact-noremind: +0.069 [+0.000, +0.139] (n 72)
+  UU       Daws:intact - D:intact: -0.010 [-0.031, +0.000] (n 48)
+  ctl_intr Daws:intact - D:intact: +0.000 [-0.125, +0.125] (n 24)
+  broken   Daws:intact - D:intact: -0.083 [-0.208, +0.042] (n 72)
+
+UU by whether the probe's reinstated episode (recall or reminder) was gold, with other arms on the SAME probes
+  RN gold=True: n 10 | RN:intact 0.125 RO:intact 0.175 R2:intact 0.050
+  RN gold=False: n 38 | RN:intact 0.000 RO:intact 0.026 R2:intact 0.000
+  DN gold=True: n 13 | DN:intact 0.038 Daws:intact 0.038
+  DN gold=False: n 35 | DN:intact 0.000 Daws:intact 0.000
+  RN by source: inquiry: n 1 UU 0.000; none: n 4 UU 0.000; recall: n 18 UU 0.028; remind: n 25 UU 0.030
+
+RN / R2 / RO UU by split
+  D1: n 27 RN:intact 0.019 R2:intact 0.019 RO:intact 0.037
+  D2: n 21 RN:intact 0.036 R2:intact 0.000 RO:intact 0.083
+  ?: n 18 RN:intact 0.028 R2:intact 0.028 RO:intact 0.083
+  no ?: n 30 RN:intact 0.025 R2:intact 0.000 RO:intact 0.042
+  one fact: n 21 RN:intact 0.060 R2:intact 0.024 RO:intact 0.107
+  two facts: n 27 RN:intact 0.000 R2:intact 0.000 RO:intact 0.019
+
+V5 by hand: F_gen 0.000 ; both-off - F_gen: R2 +0.000 D +0.000 Daws +0.000
