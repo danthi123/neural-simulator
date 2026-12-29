@@ -71,3 +71,5 @@ Addressing is also weak (about 1 probe in 4 or 5), but raising it to 1.0 moves U
 One seed, 3 dev lives, no test lives. No fresh-context skeptic was run on this scoring (the scoring agent could not spawn one). Judge 2's note fields
 are templated (category + first 60 characters of the reply); per-judge means agree (RO .062/.052/.042, R2 .010/.010/.010, RN .031/.021/.021).
 Judges are not fully blind to register (bundle style_caveat). No default changes; `remind_every_turn` stays OFF.
+
+Skeptic (run after this scoring): NULL on the bars survives; "carrier is the limit" NOT established (broken voice, summed delta). See `brain/research/2026-12-26-every-turn-reminding.md`.
