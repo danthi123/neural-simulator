@@ -81,3 +81,10 @@ the same lines as a flagged arm.
   - LL-R(intact, g*) >= LL-R(intact, g=1) - 1 per life;
   - first person at g* <= both-off + .05.
 - Stop: if g* < .35 on cp14 trunks, HD trades recall for speech by day 14 already. It is then a verdict on this dose method.
+
+## Amendment A1 (12-29, after the skeptic, before any DV result file exists)
+- B0: truncated-share marker dropped (65% of Dan's own turns have no end punctuation). Label "adapter damage present" if either of the two
+  remaining markers misses.
+- B1 first bar: broken(DV-h) - broken(DV-b) is paired on items whose DV-b reply is non-empty (same thresholds; stricter). Empty rate per arm
+  is reported as its own column.
+- "Adapters cut turns mid-sentence" and the .2-.37 base floor are withdrawn: brain/research/2026-12-29-broken-replies-diagnosis.md.
