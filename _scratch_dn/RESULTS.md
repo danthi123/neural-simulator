@@ -51,7 +51,7 @@ Paired differences (95%, wider of probe-level and life-clustered):
 | G2 speech | broken .250 vs D-i .486 ok; identical share .53 / .23 / .03 (bar .25) | fail |
 | G3 LL-R | DV intact 3/4/1 (sum 8) vs R2 5/4/0 (sum 9); L-dev-03 is 2 below. DV-h 1/0/1 (R2-h 4/1/0, D-h 1/3/0) | fail |
 | G4 identity/role | weekly DV-W 3/4 identity, 5/8 recall, 0 first-person, 3 cross-bindings (D: 4/8/0/0). Probe first-person openings DV-h 4 vs D-i 32 | fail (weekly) |
-| G5 no collapse | largest night norm / night-1 1.34 (bar 1.5); mean uu words 14.10 vs 0.7 x 20.21 = 14.15 | fail by 0.05 words |
+| G5 no collapse | largest night norm / night-1 1.34 (bar 1.5); mean uu words 14.10 vs 0.7 x 20.21 = 14.15 | fail by 0.04 words |
 | E2 (report) | uncued share of G1 dreams 0.71 / 0.73 / 0.63 (not WRITER) | |
 | E3 (report) | KL_tf G1 / G2: .86/.35, 1.59/.78, 1.31/.47 | |
 
