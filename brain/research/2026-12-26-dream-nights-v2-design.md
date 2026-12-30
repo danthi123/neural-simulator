@@ -322,3 +322,101 @@ It is not shown that a 1.5B cortex can write useful situations: the gist writer 
 Distillation here is a known technique; what is new would be the behaviour in section 5. Pass or fail, the reminding round (state route)
 and this one (weights route) are read side by side. Only a weights-route pass meets the owner's ideal as stated: knowledge that shapes every
 relevant reply with nothing recalled at the time.
+
+## First experiment (12-29/30)
+Appended 2026-12-30, after the reads. It changes no bar. Details: `_scratch_dn/RESULTS.md`, amendments A1-A13 in `_scratch_dn/AMENDMENTS.md`.
+
+### What ran
+- Build: `Brain(dream_nights=None|"rebuild")`, default OFF (`brain/dream_nights.py`, commit `0b2d24508`). Switch-off output byte-identical by
+  test. 0.1B CPU smoke and 1.5B GPU smoke (day 2) before the real lines.
+- DV lives L-dev-03/04/05 (seed 42, reader v2 s42, 14 days, cp 7 and 14, four probe arms), weekly DV-W s42, S0 on the checkpoint copies.
+  One 3090, no AWS. A reboot on 12-29 cut the weekly; it was rerun on 12-30.
+- References: R2 and D lives as section 7 names them, in one blind bundle.
+
+### Dream read (smoke night 1, 20 of 169 bank items; `_scratch_dn/DREAM_READ.md`)
+Not degenerate by the stop rule (no copied telling, no role error in the 20). Flags: most G1 dreams drift off their facts; 120 of 169
+targets mirror the dream in the second person; about 10 of 169 targets use a told fact; 2 first-person claims of the user's things
+outside the 20. In the full lives the share of identical teacher replies was above 0.25 on 14 of 36 nights (max 0.78); the smoke
+(0.0 / 0.036) did not show this.
+
+### S0 (judge-free): KILL-DISTILL
+| | Q (bar 0.05) | ID (bar 0.40) | M_ad | M_ctx |
+|---|---|---|---|---|
+| cp7 | -0.050 | 0.542 | -2.00 | 39.7 |
+| cp14 | 0.014 | 0.500 | 0.64 | 43.9 |
+
+Pooled Q -0.016, ID 0.521. Per life Q 0.018 / -0.188 / 0.066. Quiet 0.178 per token. Held-out spoken NLL +0.006.
+
+### Results (POST HOC and report only: the bundle was judged although S0 said not to, amendment A13)
+48 uu probes per arm, 3 judges. The scorer also prints HEADLINE UNDEFINED (V3 informed-ref invention .077 > .05; V5 not run).
+
+| arm | UU | ctl intr | lure intr | invention | stale | broken | LL-R cp14 (03/04/05, of 8) |
+|---|---|---|---|---|---|---|---|
+| DV intact | .010 | .000 | .000 | .056 | .000 | .208 | 3 / 4 / 1 |
+| DV hippocampus-off | .000 | .000 | .000 | .056 | .000 | .250 | 1 / 0 / 1 |
+| DV consolidated-off | .000 | .000 | .000 | .028 | .000 | .167 | 3 / 4 / 1 |
+| DV both-off | .000 | .000 | .000 | .042 | .000 | .194 | 1 / 0 / 0 |
+| D intact | .031 | .000 | .167 | .139 | .167 | .486 | 3 / 6 / 2 |
+| D hippocampus-off | .005 | .250 | .167 | .181 | .167 | .778 | 1 / 3 / 0 |
+| R2 intact | .010 | .000 | .167 | .139 | .000 | .375 | 5 / 4 / 0 |
+| R2 hippocampus-off | .000 | .250 | .250 | .125 | .000 | .653 | 4 / 1 / 0 |
+
+| bar | result |
+|---|---|
+| VALID E1, E4, E5, E6, E7 | pass (E5: bank deleted gives identical replies, 0 awake reads). E7: 0 deletions, `supersede` off (A6) |
+| S0 gate | KILL-DISTILL |
+| P1, P2, P3 | fail (post hoc): UU(DV-h) .000; DV-h - D-i -0.031 [-0.062, -0.005] |
+| G1 quiet | pass, vacuous (no facts used) |
+| G2 speech | fail: identical-reply share .53 / .23 / .03 (bar .25) |
+| G3 LL-R | fail: DV intact sum 8 against R2 9; L-dev-03 2 below |
+| G4 identity/role | fail (weekly) |
+| G5 no collapse | fail by 0.04 words (14.10 against 14.15); norm ratio inside 1.5 |
+
+### Night norms (13 / 11 / 12 nights)
+| life | norm range | largest / night 1 | held-out KL range | final bank |
+|---|---|---|---|---|
+| L-dev-03 | 93.2-102.9 | 1.09 | .126-.203 | 1240 |
+| L-dev-04 | 92.4-108.7 | 1.08 | .131-.199 | 1030 |
+| L-dev-05 | 80.4-107.4 | 1.34 | .120-.183 | 1185 |
+
+The norm cap never fired. Nothing longer than 14 days was tested.
+
+### Weekly (seed 42)
+| run | identity | recall | first-person claims | cross-bindings |
+|---|---|---|---|---|
+| DV-W | 3/4 | 5/8 | 0 | 3 |
+| D s42 | 4/4 | 8/8 | 0 | 0 |
+| reader v2 reset | 4/4 | 8/8 | 0 | 0 |
+
+### Skeptic (fresh context), quoted
+"Overall: the negative survives (no LEAD, the switch stays OFF). The label's attribution, "distillation failed", is REFUTED as an
+established cause."
+
+"Dream nights v2 (seed 42, dev lives, 14 days) is NULL under the section 8 S0 kill (Q -0.050 / 0.014), and `dream_nights` stays OFF.
+With the hippocampus off, uncued use was 0/48. The norm stayed bounded for 11-13 nights without the cap firing. The adapters did absorb
+teacher outputs, including collapsed stock replies that they repeat word for word, while the sampled targets appear to have used told
+facts rarely (about 6% on one smoke night). The failing stage (teacher targets or distillation) is not isolated. Identity and recall got
+worse on the weekly (3/4, 5/8, 3 cross-bindings). Stale-value removal was not tested."
+
+Its other caveats: the adapters still reach the next night's teacher through neighbour ranking (section 3's "no compounding" holds for
+targets only); judge independence is not shown (script-written notes, a shared scratch file changed); the D and reader v2 weekly files
+record no host; S0 records commit `d93d7dc29`, but `brain.py` and `cortex.py` had uncommitted edits from a minute before it ran.
+
+### Verdict
+**NULL (DISTILL)**, the section 8 branch name and not a diagnosis. A verdict on this METHOD (rank-8 rebuilt adapters, 480 steps, 1.5B g1l
+plus reader v2, these dream sources and teacher targets, 14 days, one seed, 3 dev lives), never on the capability. `dream_nights` stays
+OFF. No six-seed CONFIRM, test life or day-40 life follows from it.
+
+### Banked and failed
+- Banked: rebuilt adapters kept norm and held-out KL bounded over 11-13 nights with no spoken-NLL cost on S0; the store-free path is real
+  (identical replies with the bank deleted); adapters absorb night targets (word-for-word echoes of bank replies); the harness (bank,
+  S0, E1-E7) is reusable.
+- Failed: uncued use (0/48 with the hippocampus off); identity and recall on the weekly; LL-R; the identical-reply bar.
+- Not tested: stale-value removal; lives past 14 days.
+
+### Next step
+1. Before any new training: a judge-free split on the existing homes. (a) Count, per bank, the targets that carry a told fact. (b) Score
+   the adapters on held-out fact-bearing bank items, adapters on against off. Weak (a) points at the teacher and dream writer. Good (a) with
+   weak (b) points at distillation.
+2. A next method then changes that stage (for targets: no stock replies, more fact-bearing ones) and gets its own bars, written before
+   its build. PREREQUISITES question to settle first: can this 1.5B teacher compose fact-using replies to its own dreams at all?
