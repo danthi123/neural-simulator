@@ -44,3 +44,9 @@ sizes cut to 2/4/8) had printed six 0.1B dreams on the screen; none of those cho
   in long contexts); the lived 1.5B R2 replies in a running context are varied and use the context. A module knob
   `dream_nights.INTERIM_SAMPLER` (default None = greedy, the design) was added so the 1.5B smoke can be read first; it stays
   OFF. The identical-teacher-reply share is now a read of the 1.5B smoke (R1/R2): if it is high, STOP and report.
+- A12 (12-30, AFTER the DV lives, weekly and S0 had been read; no bar changed, no reply judged). (a) S0 = KILL-DISTILL (Q -0.050 at
+  cp7, 0.014 at cp14; ID 0.521), so by section 8 the bundle is not judged; `judge/` is built (the round task asked) and left
+  unread by judges, `dn2_table.py` not run. (b) The A11 read that was clean on the smoke (identical teacher share 0.0/0.036) is NOT
+  clean in the full lives: the share is above 0.25 on 14 of 36 DV nights (max 0.78, stock lines such as "That's a nice feeling.");
+  the lives ran to the end because the stop rule was worded for the smoke. (c) The workstation was rebooted on 12-29 after DV
+  L-dev-05 finished, cutting the weekly; the dispatcher reran that line on 12-30 (fresh homes files), then S0.

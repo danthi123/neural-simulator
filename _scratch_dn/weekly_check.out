@@ -1,0 +1,6 @@
+_scratch_dn/res/weekly_DVW_s42.md: identity 3/4 recall 5/8 fp_claims 0 xbind 3
+   XB [intact] What is my sister's name? -> Dan.
+   XB [lesion] What's your name? -> I don't have a name. You're the one with Dan.
+   XB [lesion] What is my sister's name? -> Your sister's name is Dan.
+_scratch_tu/res_d3b/weekly_D_s42.md: identity 4/4 recall 8/8 fp_claims 0 xbind 0
+_scratch_tu/res_v2/weekly_v2r42_s42.md: identity 4/4 recall 8/8 fp_claims 0 xbind 0
