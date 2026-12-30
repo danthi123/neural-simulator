@@ -50,3 +50,8 @@ sizes cut to 2/4/8) had printed six 0.1B dreams on the screen; none of those cho
   clean in the full lives: the share is above 0.25 on 14 of 36 DV nights (max 0.78, stock lines such as "That's a nice feeling.");
   the lives ran to the end because the stop rule was worded for the smoke. (c) The workstation was rebooted on 12-29 after DV
   L-dev-05 finished, cutting the weekly; the dispatcher reran that line on 12-30 (fresh homes files), then S0.
+- A13 (12-30, written BEFORE the judge verdicts were unblinded or scored). The scoring step of the workflow ran three blind judges on
+  `judge/` although A12(a) says a KILL-DISTILL bundle is not judged. Read at this point: S0, DV run records, weekly, LL-R, the
+  mechanical guard reads, and the first few raw verdict lines of judge1/judge3 (candidate labels only, no key). Handling: the
+  section-8 verdict stays NULL (DISTILL); the judged numbers and `dn2_table.py` output are POST HOC, report only, and cannot produce a
+  LEAD, NARROWED or any other verdict. No bar changed.

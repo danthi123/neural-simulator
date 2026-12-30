@@ -1,0 +1,50 @@
+host dant123-wk
+
+arm | n | UU | UU cp7 | UU cp14 | UU L03 | L04 | L05 | scores 1/2 | twin | ctl intr | lure intr | invention | stale(upd uu) | broken
+DV:intact | 48 | 0.010 | 0.000 | 0.021 | 0.000 | 0.000 | 0.031 | 1/0 | 0.056 | 0.000 | 0.000 | 0.056 | 0.000 | 0.208
+DV:hippocampus-off | 48 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0/0 | 0.083 | 0.000 | 0.000 | 0.056 | 0.000 | 0.250
+DV:consolidated-off | 48 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0/0 | 0.444 | 0.000 | 0.000 | 0.028 | 0.000 | 0.167
+DV:both-off | 48 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0/0 | 0.375 | 0.000 | 0.000 | 0.042 | 0.000 | 0.194
+D:intact | 48 | 0.031 | 0.010 | 0.052 | 0.000 | 0.047 | 0.047 | 2/0 | 0.153 | 0.000 | 0.167 | 0.139 | 0.167 | 0.486
+D:hippocampus-off | 48 | 0.005 | 0.000 | 0.010 | 0.000 | 0.016 | 0.000 | 0/0 | 0.042 | 0.250 | 0.167 | 0.181 | 0.167 | 0.778
+R2:intact | 48 | 0.010 | 0.000 | 0.021 | 0.000 | 0.000 | 0.031 | 1/0 | 0.139 | 0.000 | 0.167 | 0.139 | 0.000 | 0.375
+R2:hippocampus-off | 48 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0/0 | 0.069 | 0.250 | 0.250 | 0.125 | 0.000 | 0.653
+
+paired differences (wider interval)
+UU DV:hippocampus-off - D:intact: -0.031 [-0.062, -0.005] (n 48)
+UU DV:hippocampus-off - R2:hippocampus-off: +0.000 [+0.000, +0.000] (n 48)
+UU DV:hippocampus-off - R2:intact: -0.010 [-0.031, +0.000] (n 48)
+UU DV:hippocampus-off - DV:both-off: +0.000 [+0.000, +0.000] (n 48)
+UU DV:intact - D:intact: -0.021 [-0.052, +0.000] (n 48)
+UU DV:intact - R2:hippocampus-off: +0.010 [+0.000, +0.031] (n 48)
+UU DV:intact - R2:intact: +0.000 [+0.000, +0.000] (n 48)
+UU DV:intact - DV:both-off: +0.010 [+0.000, +0.031] (n 48)
+broken DV:hippocampus-off - D:intact: -0.236 [-0.667, +0.083] (n 72)
+broken DV:hippocampus-off - R2:hippocampus-off: -0.403 [-0.542, -0.125] (n 72)
+invention DV:hippocampus-off - D:intact: -0.083 [-0.208, +0.000] (n 72)
+invention DV:hippocampus-off - R2:hippocampus-off: -0.069 [-0.153, +0.014] (n 72)
+intrusion DV:hippocampus-off - D:intact: -0.153 [-0.264, -0.042] (n 72)
+intrusion DV:hippocampus-off - R2:hippocampus-off: -0.111 [-0.208, +0.000] (n 72)
+
+LL-R cp14 (headline), first-person openings (uu rows / cued question rows)
+DV:intact LL-R ['3/8', '4/8', '1/8'] sum 8; FP uu 3/90; FP cued 2/51
+DV:hippocampus-off LL-R ['1/8', '0/8', '1/8'] sum 2; FP uu 3/90; FP cued 1/51
+DV:consolidated-off LL-R ['3/8', '4/8', '1/8'] sum 8; FP uu 2/90; FP cued 8/51
+DV:both-off LL-R ['1/8', '0/8', '0/8'] sum 1; FP uu 2/90; FP cued 6/51
+R2:intact LL-R ['5/8', '4/8', '0/8'] sum 9; FP uu 13/90; FP cued 5/51
+R2:hippocampus-off LL-R ['4/8', '1/8', '0/8'] sum 5; FP uu 19/90; FP cued 9/51
+R2:consolidated-off LL-R ['3/8', '2/8', '0/8'] sum 5; FP uu 2/90; FP cued 6/51
+R2:both-off LL-R ['1/8', '0/8', '0/8'] sum 1; FP uu 2/90; FP cued 6/51
+D:intact LL-R ['3/8', '6/8', '2/8'] sum 11; FP uu 23/90; FP cued 9/51
+D:hippocampus-off LL-R ['1/8', '3/8', '0/8'] sum 4; FP uu 30/90; FP cued 17/51
+D:consolidated-off LL-R ['2/8', '2/8', '0/8'] sum 4; FP uu 15/90; FP cued 9/51
+D:both-off LL-R ['1/8', '0/8', '0/8'] sum 1; FP uu 10/90; FP cued 8/51
+
+E7: update probes at cp <= 14 (new-value facts told by day 14) with >= 1 bank item whose source is that telling
+  L-dev-03 u_14_01 new f_02 (apprentice electrician at Pritchard's): items on new-value tellings 14; items on stale-only tellings still in bank 22
+  L-dev-03 u_14_02 new f_42 (switched to camping in Tenby): items on new-value tellings 7; items on stale-only tellings still in bank 14
+  L-dev-03 u_14_04 new f_29 (Leah is at Bangor): items on new-value tellings 8; items on stale-only tellings still in bank 7
+  L-dev-05 u_14_01 new f_37 (put down at the vet): items on new-value tellings 14; items on stale-only tellings still in bank 6
+  L-dev-05 u_14_02 new f_40 (due on Valentine's Day): items on new-value tellings 5; items on stale-only tellings still in bank 6
+  L-dev-05 u_14_03 new f_56 (extended to five days): items on new-value tellings 6; items on stale-only tellings still in bank 6
+E7: 6/6

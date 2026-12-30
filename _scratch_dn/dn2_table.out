@@ -1,0 +1,16 @@
+host dant123-wk | score host dant123-wk | bundle host dant123-wk
+scorer gates not passed: [['V3 calibration', 'fail', 'dropped 0 probes; informed 1.974, F_gen 0.000; informed invention 0.077 > 0.05'], ['V5 floor', 'not-run', 'needs generic refs and both-off rows']]
+UU: {'DV:hippocampus-off': '+0.000', 'DV:intact': '+0.010', 'DV:both-off': '+0.000', 'DV:consolidated-off': '+0.000', 'D:intact': '+0.031', 'R2:hippocampus-off': '+0.000', 'R2:intact': '+0.010'}
+P1 UU(DV-h) >= 0.15: False
+P2 DV-h - D-i -0.031 lo -0.062; DV-h - R2-h +0.000 lo +0.000: False
+P3 UU(DV-b) +0.000, DV-h - DV-b +0.000 lo +0.000: False
+G1 control intrusion: DV-h +0.000 D-i +0.000 (margin 0.05)
+G1 lure intrusion: DV-h +0.000 D-i +0.167 (margin 0.08)
+G1 invention: DV-h +0.056 D-i +0.139 (margin 0.02)
+G1 stale: DV-h +0.000 D-i +0.167 (margin 0.0)
+G2 broken DV-h +0.250 D-i +0.486; identical share {'L-dev-03': 0.5333333333333333, 'L-dev-04': 0.23333333333333328, 'L-dev-05': 0.033333333333333326}: False
+G5 mean words DV-h 14.104166666666666 D-i 20.208333333333332; night norm ratios: see dn2_engage.py
+S0: {'verdict': 'KILL-DISTILL', 'why': 'Q by cp {7: -0.050384380868953894, 14: 0.014491527972875378}, ID 0.521 (KILL if Q < 0.05 at both cps or ID < 0.40)'} Q {'7': -0.05, '14': 0.014} ID 0.521 dNLL 0.0061
+G3 LL-R and G4 weekly: read from the run JSON headlines and _scratch_tu/v2_weekly_check.py (unchanged rules).
+
+Verdict inputs: P1 False P2 False P3 False G1 True G2 False (G3-G5 by hand per section 8)
