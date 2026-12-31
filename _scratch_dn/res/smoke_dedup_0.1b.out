@@ -1,0 +1,19 @@
+[memcap] MemoryMax=6G MemoryHigh=infinity MemorySwapMax=0G :: /home/dant123/Projects/sim/.venv/bin/python -u _scratch_dn/smoke_dedup.py
+
+### RWKV-7 "Goose" enabled ###
+
+Loading /home/dant123/models/rwkv7/rwkv7-g1d-0.1b-20260129-ctx8192 (cpu fp32)
+
+rebuild {"night": 1, "s": 69.7, "added": {"g1": 12, "g2": 8, "self": 11}, "teacher_identical_share": 0.0, "bank_after": 31, "dedup": null, "contrast": null, "bank_unique_ids": 31, "norm": 4.6442, "item_kl_last": 0.2411}
+rebuild {"night": 2, "s": 32.0, "added": {"g1": 8, "g2": 8, "self": 0}, "teacher_identical_share": 0.0625, "bank_after": 47, "dedup": null, "contrast": null, "bank_unique_ids": 46, "norm": 4.5893, "item_kl_last": 0.2013}
+rebuild {"night": 3, "s": 38.5, "added": {"g1": 8, "g2": 7, "self": 0}, "teacher_identical_share": 0.0, "bank_after": 62, "dedup": null, "contrast": null, "bank_unique_ids": 61, "norm": 4.7116, "item_kl_last": 0.1379}
+rebuild reply after: I'll call her Marguerite Marguerite, and she lives in Bergen.
+rebuild_dedup {"night": 1, "s": 90.1, "added": {"g1": 12, "g2": 8, "self": 11}, "teacher_identical_share": 0.0, "bank_after": 31, "dedup": {"dropped_old": 0, "dropped_new": 0, "clusters": 0, "top": []}, "contrast": null, "bank_unique_ids": 31, "norm": 4.6442, "item_kl_last": 0.2411}
+rebuild_dedup {"night": 2, "s": 65.7, "added": {"g1": 8, "g2": 8, "self": 0}, "teacher_identical_share": 0.0625, "bank_after": 46, "dedup": {"dropped_old": 0, "dropped_new": 1, "clusters": 1, "top": [{"text": "Yes, you do.", "n": 2, "first_night": 2}]}, "contrast": null, "bank_unique_ids": 46, "norm": 4.4827, "item_kl_last": 0.426}
+rebuild_dedup {"night": 3, "s": 57.7, "added": {"g1": 8, "g2": 7, "self": 0}, "teacher_identical_share": 0.0, "bank_after": 61, "dedup": {"dropped_old": 0, "dropped_new": 0, "clusters": 0, "top": []}, "contrast": null, "bank_unique_ids": 61, "norm": 4.7792, "item_kl_last": 0.2191}
+rebuild_dedup reply after: I'm happy to help you with your sister Marguerite's sister Marguerite's sister M
+rebuild_contrast {"night": 1, "s": 148.1, "added": {"g1": 12, "g2": 8, "self": 11}, "teacher_identical_share": 0.0, "bank_after": 31, "dedup": {"dropped_old": 0, "dropped_new": 0, "clusters": 0, "top": []}, "contrast": {"k": 4, "n": 31, "share_pos": 1.0, "mean": 0.5659679677419357, "share_pos_s0": 1.0, "mean_s0": 0.4509441935483871, "changed": 16}, "bank_unique_ids": 31, "norm": 4.6369, "item_kl_last": 0.2575}
+rebuild_contrast {"night": 2, "s": 89.1, "added": {"g1": 8, "g2": 8, "self": 0}, "teacher_identical_share": 0.25, "bank_after": 43, "dedup": {"dropped_old": 0, "dropped_new": 4, "clusters": 3, "top": [{"text": "Yes, you do.", "n": 3, "first_night": 2}, {"text": "I don't know.", "n": 2, "first_night": 2}, {"text": "I'm not sure.", "n": 2, "first_night": 2}]}, "contrast": {"k": 4, "n": 16, "share_pos": 1.0, "mean": 0.62731575, "share_pos_s0": 0.9375, "mean_s0": 0.4618883125, "changed": 5}, "bank_unique_ids": 43, "norm": 4.7229, "item_kl_last": 0.4944}
+rebuild_contrast {"night": 3, "s": 94.7, "added": {"g1": 8, "g2": 7, "self": 0}, "teacher_identical_share": 0.06666666666666665, "bank_after": 56, "dedup": {"dropped_old": 0, "dropped_new": 2, "clusters": 1, "top": [{"text": "I'm not sure.", "n": 3, "first_night": 2}]}, "contrast": {"k": 4, "n": 15, "share_pos": 0.9333333333333333, "mean": 0.8036995333333333, "share_pos_s0": 0.9333333333333333, "mean_s0": 0.7443335333333334, "changed": 5}, "bank_unique_ids": 56, "norm": 4.728, "item_kl_last": 0.1406}
+rebuild_contrast reply after: She lives in Bergen.
+EXIT 0

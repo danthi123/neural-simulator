@@ -1,7 +1,8 @@
 # Capability: Lifelong learning / uncued use (knowledge consolidated into the cortex, shaping replies with no recall)
 # Record: brain/research/2026-12-26-dream-nights-v2-design.md (mechanism 2, bound 3, risks 6, bars 8, build list 9)
 # Expected-fail: partly: reliable situation writing at 1.5B is a MISSING prerequisite (design 4, risk R2)
-"""Dream nights v2 (switch Brain(dream_nights=None | "rebuild"), default OFF = None: nothing here runs).
+"""Dream nights v2 (switch Brain(dream_nights=None | "rebuild" | "rebuild_dedup" | "rebuild_contrast"), default OFF = None:
+nothing here runs).
 
 With "rebuild" a night practises the day's facts in self-dreamed situations and consolidates them into adapters rebuilt
 from scratch each night (design section 2):
@@ -29,6 +30,20 @@ from scratch each night (design section 2):
      NO context; the ORDINARY keep KL interleaved at the size kl_weight. Norm cap: above 1.5 x the night-1 norm the
      adapters are rescaled (B) to the cap, counted.
 
+"rebuild_dedup" (risk R1 fix, _scratch_dn/DEDUP_BARS.md; "rebuild" is byte-identical without it): the same night, but before
+the bank is maintained and written, items whose teacher reply ids are identical to an earlier item's (this night's or an
+older night's, bank order) are dropped (dedup). An identical reply to different dreams is a target the dream did not shape:
+on the seed-42 1.5B lives the teacher gave one line to up to 80% of a night's dreams (G2 included), and every stock line the
+student repeated at cp7 / cp14 was such a cluster (37-76 identical items). The night's record keeps what the teacher did
+(added, teacher_identical_share, dreams) and adds "dedup" {dropped_old, dropped_new, clusters, top}.
+
+"rebuild_contrast" (_scratch_dn/DEDUP_BARS.md; S0 found ~10/169 targets used a told fact at one sample): the frozen teacher
+samples CONTRAST_K replies per dream (sample 0 = the "rebuild" sample, same seed) and the kept target is the sample the brain's
+own cortex scores as most fact-dependent: max over samples of the per-token mean of log p(reply | night context) - log p(reply |
+self episodes only, no tellings), both from the frozen cortex (adapters off); ties go to the lower sample. Then dedup as above.
+The items carry "contrast" (the chosen) and "contrast_s0" (sample 0's); the record adds "contrast" {k, share_pos, mean,
+mean_s0, share_pos_s0, changed}.
+
 Every target comes from the frozen cortex (adapters off), never from an adapter: no night trains on a previous night's
 adapter output. RNG: own forks only (np, torch CPU/CUDA, python Random), seeds sleep_seed + night + an offset below
 (asserted distinct from every other offset); the global streams are untouched.
@@ -49,7 +64,10 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-MODES = ("rebuild",)
+MODES = ("rebuild", "rebuild_dedup", "rebuild_contrast")
+DEDUP_MODES = ("rebuild_dedup", "rebuild_contrast")   # the modes that drop identical teacher replies from the bank
+CONTRAST_MODES = ("rebuild_contrast",)   # the modes that pick the most fact-dependent of CONTRAST_K teacher samples
+CONTRAST_K = 4            # rebuild_contrast: teacher samples per dream (declared, never tuned)
 BANK_FILE = "dream_bank.jsonl"
 RECORD_FILE = "dream_night{}.json"
 # declared scaffolds (brain/SCAFFOLDS.md rows "dream nights ..."), set from the design, never tuned
@@ -70,7 +88,8 @@ G2_OFFSET = 220000013      # G2 dream sampling (sirh_stage0r.dreams)
 TEACH_OFFSET = 230000003   # teacher reply sampling (np/torch fork)
 TRAIN_OFFSET = 240000011   # training draws (item, ORDINARY text; python Random)
 INTERIM_OFFSET = 250000013   # interim replies when INTERIM_SAMPLER is set (np/torch fork)
-OFFSETS = (NB_OFFSET, G1_OFFSET, G2_OFFSET, TEACH_OFFSET, TRAIN_OFFSET, INTERIM_OFFSET)
+CONTRAST_OFFSET = 260000017   # rebuild_contrast: teacher samples 1..K-1 (np/torch fork), seed + CONTRAST_K * item + sample
+OFFSETS = (NB_OFFSET, G1_OFFSET, G2_OFFSET, TEACH_OFFSET, TRAIN_OFFSET, INTERIM_OFFSET, CONTRAST_OFFSET)
 # The night context's interim replies: None = greedy (the design's words); a sampler dict = Cortex.speak's sampler with its own
 # seeded fork per exchange (the way the reader was measured in C1, where Brain.hear spoke the replies). See AMENDMENTS.md A11.
 INTERIM_SAMPLER = None
@@ -90,11 +109,11 @@ def sleeping():
 
 
 def check_cfg(v):
-    """Brain(dream_nights=...): None (off) or "rebuild"."""
+    """Brain(dream_nights=...): None (off) or one of MODES."""
     if v is None:
         return None
     if v not in MODES:
-        raise ValueError(f"dream_nights must be None or 'rebuild', not {v!r}")
+        raise ValueError(f"dream_nights must be None or one of {MODES}, not {v!r}")
     return v
 
 
@@ -474,24 +493,47 @@ def item_loss(logits, n_prompt: int, n_reply: int, idx, t_lp, t_tail):
     return topk_kl(rows, idx, t_lp, t_tail)
 
 
-def teacher_items(b, plastic, ctx, dreams: list, night: int, log=None) -> tuple:
-    """Step 3: one bank item per dream with a non-empty teacher reply."""
+def contrast(lp_c, lp_s, ids) -> float:
+    """Per-token mean of log p(reply | night context) - log p(reply | self episodes only) at the sampled ids."""
+    t = torch.tensor([int(x) for x in ids], device=lp_c.device).unsqueeze(1)
+    return float((lp_c.gather(1, t) - lp_s.gather(1, t)).mean())
+
+
+def teacher_items(b, plastic, ctx, dreams: list, night: int, log=None, k_samples: int = 1) -> tuple:
+    """Step 3: one bank item per dream with a non-empty teacher reply. k_samples > 1 (rebuild_contrast): the teacher samples
+    k replies (sample 0 = the k=1 sample) and the one with the largest contrast() is kept."""
     pipe = plastic.cortex.pipe
     items, empty = [], 0
     for k, d in enumerate(dreams):
         prompt = f"User: {d['dream']}\n\n{b._asst}"
         p_ids = pipe.encode(prompt)
-        ids, text, rows = teacher_reply(plastic, p_ids, _clone(ctx["S_ctx"]), b.sleep_seed + night + TEACH_OFFSET + k)
-        if not ids:
+        best, c0 = None, None
+        for j in range(k_samples):
+            seed = b.sleep_seed + night + (TEACH_OFFSET + k if j == 0 else CONTRAST_OFFSET + CONTRAST_K * k + j)
+            ids, text, rows = teacher_reply(plastic, p_ids, _clone(ctx["S_ctx"]), seed)
+            if not ids:
+                continue
+            lself, _ = _full(plastic, p_ids + ids[:-1], _clone(ctx["S_self"]))
+            rself = lself[len(p_ids) - 1:len(p_ids) - 1 + len(ids)]
+            lp_c, lp_s = F.log_softmax(rows, -1), F.log_softmax(rself, -1)
+            if k_samples == 1:
+                best = (None, ids, text, rows, lp_c, lp_s)
+                break
+            c = contrast(lp_c, lp_s, ids)
+            if j == 0:
+                c0 = c
+            if best is None or c > best[0]:
+                best = (c, ids, text, rows, lp_c, lp_s)
+        if best is None:
             empty += 1
             continue
-        lself, _ = _full(plastic, p_ids + ids[:-1], _clone(ctx["S_self"]))
-        rself = lself[len(p_ids) - 1:len(p_ids) - 1 + len(ids)]
-        lp_c, lp_s = F.log_softmax(rows, -1), F.log_softmax(rself, -1)
+        c, ids, text, rows, lp_c, lp_s = best
         kl_tf = float((lp_c.exp() * (lp_c - lp_s)).sum(-1).mean())
         it = {"id": f"n{night}:{k}", "night": night, "kind": d["kind"], "dream": d["dream"], "prompt_ids": p_ids,
               "reply_ids": [int(t) for t in ids], "reply": b._spoken(text), "src": d["src"], "ctx": list(ctx["ctx_ids"]),
               "kl_tf": round(kl_tf, 6), **compress(rows)}
+        if k_samples > 1:
+            it["contrast"], it["contrast_s0"] = round(c, 6), (None if c0 is None else round(c0, 6))
         for key in ("uncued", "nb", "src_text", "nb_text", "prefix_sha"):
             if key in d:
                 it[key] = d[key]
@@ -552,6 +594,24 @@ def maintain(b, items: list, now: float) -> tuple:
         n_cap = len(drop)
         keep = [it for i, it in enumerate(keep) if i not in drop]
     return keep, {"deleted_superseded": n_sup, "dropped_cap": n_cap}
+
+
+def dedup(items: list) -> tuple:
+    """rebuild_dedup: keep the first item (bank order: older nights first, then a night's dreams in order) of every set of
+    items with identical teacher reply ids; drop the rest. Acts on the night's own training data (the bank), no host text
+    rule: the key is the token ids the frozen teacher sampled. -> (kept items, record {dropped, clusters, top})."""
+    seen, kept, n = {}, [], {}
+    for it in items:
+        k = tuple(it["reply_ids"])
+        n[k] = n.get(k, 0) + 1
+        if k in seen:
+            continue
+        seen[k] = it
+        kept.append(it)
+    multi = sorted(((c, seen[k]["reply"], seen[k]["night"]) for k, c in n.items() if c > 1), key=lambda x: (-x[0], x[2], x[1]))
+    rec = {"dropped": len(items) - len(kept), "clusters": len(multi),
+           "top": [{"text": t[:120], "n": c, "first_night": nt} for c, t, nt in multi[:3]]}
+    return kept, rec
 
 
 # ---------------------------------------------------------------- 5. rebuild and train
@@ -621,6 +681,10 @@ def run_night(b, plastic, now: float, log=None, steps: int | None = None) -> tup
     kept, mrec = maintain(b, old, now)
     rec["bank_before"] = len(old)
     rec.update(mrec)
+    dd = b.dream_nights in DEDUP_MODES
+    if dd:   # rebuild_dedup: an older bank (e.g. one written by "rebuild") is deduplicated first
+        kept, d0 = dedup(kept)
+        rec["dedup"] = {"dropped_old": d0["dropped"], "dropped_new": 0, "clusters": d0["clusters"], "top": d0["top"]}
     tells = new_tellings(b)
     new = []
     if tells or first:
@@ -634,9 +698,22 @@ def run_night(b, plastic, now: float, log=None, steps: int | None = None) -> tup
         g2, rec["g2"] = ([], {"n": 0, "skipped": "no new tellings"}) if not tells else dream_g2(b, tells, night, forbidden)
         rec["seconds"]["dreams"] = round(time.time() - t1, 1)
         t1 = time.time()
-        new, rec["teacher_items"] = teacher_items(b, plastic, ctx, g1 + g2, night, log)
+        kc = CONTRAST_K if b.dream_nights in CONTRAST_MODES else 1
+        new, rec["teacher_items"] = teacher_items(b, plastic, ctx, g1 + g2, night, log, k_samples=kc)
+        if kc > 1:
+            cs = [it["contrast"] for it in new]
+            s0 = [it["contrast_s0"] for it in new if it["contrast_s0"] is not None]
+            rec["contrast"] = {"k": kc, "n": len(cs), "share_pos": (sum(c > 0 for c in cs) / len(cs)) if cs else None,
+                               "mean": (sum(cs) / len(cs)) if cs else None,
+                               "share_pos_s0": (sum(c > 0 for c in s0) / len(s0)) if s0 else None,
+                               "mean_s0": (sum(s0) / len(s0)) if s0 else None,
+                               "changed": sum(1 for it in new if it["contrast_s0"] != it["contrast"])}
         rec["seconds"]["teacher"] = round(time.time() - t1, 1)
-        kept, mrec2 = maintain(b, kept + new, now)
+        pool = kept + new
+        if dd:   # rebuild_dedup: tonight's items whose reply repeats an earlier item's (tonight's or the bank's) go
+            pool, d1 = dedup(pool)
+            rec["dedup"].update(dropped_new=d1["dropped"], clusters=d1["clusters"], top=d1["top"])
+        kept, mrec2 = maintain(b, pool, now)
         rec["dropped_cap"] += mrec2["dropped_cap"]
     rec["bank_after"] = len(kept)
     rec["added"] = {k: sum(1 for it in new if it["kind"] == k) for k in ("g1", "g2", "self")}
@@ -650,7 +727,8 @@ def run_night(b, plastic, now: float, log=None, steps: int | None = None) -> tup
         top = max(set(reps), key=reps.count)
         rec["teacher_top_reply"] = {"text": top, "n": reps.count(top), "of": len(reps)}
     rec["dreams"] = [{"kind": it["kind"], "dream": it["dream"], "reply": it["reply"], "src_text": it.get("src_text"),
-                      "nb_text": it.get("nb_text"), "uncued": it.get("uncued"), "kl_tf": it["kl_tf"]} for it in new]
+                      "nb_text": it.get("nb_text"), "uncued": it.get("uncued"), "kl_tf": it["kl_tf"],
+                      **({"contrast": it["contrast"]} if "contrast" in it else {})} for it in new]
     with sleeping():
         bank.write(kept)
     t1 = time.time()

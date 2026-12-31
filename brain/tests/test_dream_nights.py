@@ -15,7 +15,11 @@
 (f) targets come from the frozen cortex (every plastic forward of the teacher stage has the adapters off, no grad); no
     gradient on the user's turn (item_loss); reinit_adapters equals a fresh PlasticCortex; offsets collide with no other;
 (g) refusals (bad value, clashing levers, an OFF night on a dream-night home, another reader); class default OFF;
-(h) life_long --dream-nights / --keep-cp-copies: OFF JSON unchanged, ON adds the keys, cp copies kept, E5 sub-arm recorded.
+(h) life_long --dream-nights / --keep-cp-copies: OFF JSON unchanged, ON adds the keys, cp copies kept, E5 sub-arm recorded;
+(i) the fixes (_scratch_dn/DEDUP_BARS.md): "rebuild" byte-identical to DN_REF over two nights (bank, adapters, records,
+    replies); "rebuild_dedup" drops exact teacher-reply repeats (tonight's and the bank's), records it, and otherwise equals
+    "rebuild"; "rebuild_contrast" keeps the max-contrast of CONTRAST_K samples (sample 0 = the rebuild sample), records it,
+    equals "rebuild_dedup" at K=1, and its teacher stage (all K samples and both scoring passes) runs adapters off, no grad.
 Run: CPUSIM_REMOTE=0 bash tools/cpusim.sh 6 -- python -m pytest brain/tests/test_dream_nights.py --basetemp=_scratch/dn_pytest
 (also with BRAIN_HOIST_TMIX=0)
 """
@@ -34,6 +38,7 @@ from brain.brain import Brain
 from brain.tests.test_carry_state import KW, TELL, CONV, _ticks, _seed, _talk, _ref_module, _two_sessions, cx  # noqa: F401
 
 REF = "b85d2fd99"   # the last commit without Brain(dream_nights) (pinned)
+DN_REF = "78f9fd2e1"   # the last commit with dream_nights.py before rebuild_dedup / rebuild_contrast (pinned)
 MORE = ["My brother Tomas works at the harbour.", "I started learning the cello last month."]
 
 
@@ -46,7 +51,7 @@ def small(monkeypatch):
 
 
 def _home(tmp_path, tag, cx, **kw):
-    return Brain(str(tmp_path / tag), cortex=cx, **{**KW, "sleep_steps": 3}, dream_nights="rebuild", **kw)
+    return Brain(str(tmp_path / tag), cortex=cx, **{**KW, "sleep_steps": 3, "dream_nights": "rebuild", **kw})
 
 
 def _adapters(b):
@@ -242,10 +247,12 @@ def test_superseded_items_deleted_self_items_first_night_only_and_norm_cap(cx, t
 
 
 # ---------------------------------------------------------------- (f) frozen teacher, reply-only loss, reinit, offsets
-def test_teacher_stage_runs_adapters_off_no_grad(cx, tmp_path, monkeypatch, small):
+@pytest.mark.parametrize("mode", ["rebuild", "rebuild_contrast"])
+def test_teacher_stage_runs_adapters_off_no_grad(cx, tmp_path, monkeypatch, small, mode):
     from brain.plastic_cortex import PlasticCortex
+    monkeypatch.setattr(DN, "CONTRAST_K", 2)
     try:
-        b = _night(tmp_path, "t", cx)
+        b = _night(tmp_path, "t", cx, dream_nights=mode)
         b.sleep()   # night 1: the adapters move
         assert b.cortex.active
         _talk(b, MORE)
@@ -439,3 +446,155 @@ def test_context_places_neighbours_and_holds_the_cap(cx, tmp_path, monkeypatch, 
         b.release()
     finally:
         clock.set(None)
+
+
+# ---------------------------------------------------------------- (i) the fixes: dedup and contrast
+import sys  # noqa: E402
+
+import brain as _brain_pkg  # noqa: E402
+
+SMALL = {"G1_PER_TELLING": 2, "G2_PER_NIGHT": 3, "REPLY_TOKENS": 6}
+
+
+def _nights(tmp_path, tag, cx, mode, mod=None, n=2):
+    """Two dream nights (TELL, then MORE) on a fresh home; mod: a dream_nights module to run them with (the pinned ref).
+    -> {bank lines, adapters, records (no seconds), replies, items}."""
+    _ticks()
+    old = (sys.modules["brain.dream_nights"], _brain_pkg.dream_nights)
+    if mod is not None:
+        sys.modules["brain.dream_nights"], _brain_pkg.dream_nights = mod, mod
+    try:
+        b = _home(tmp_path, tag, cx, dream_nights=mode)
+        out = {"recs": [], "replies": [], "banks": []}
+        for turns in (TELL, MORE)[:n]:
+            out["replies"].append(_talk(b, turns))
+            b.sleep()
+            r = json.loads(json.dumps(b.last_dream_record))
+            r.pop("seconds")
+            r.pop("reads")
+            out["recs"].append(r)
+            out["banks"].append(open(os.path.join(b.home, DN.BANK_FILE)).read())
+        out["replies"].append(_talk(b, CONV))
+        out["adapters"] = _adapters(b)
+        out["state"] = [x.clone() for x in b.state]
+        b.release()
+        return out
+    finally:
+        sys.modules["brain.dream_nights"], _brain_pkg.dream_nights = old
+        clock.set(None)
+
+
+def _ref_dn(monkeypatch):
+    ref = _ref_module("brain/dream_nights.py", "dn", ref=DN_REF)
+    for k, v in SMALL.items():
+        monkeypatch.setattr(ref, k, v)
+    return ref
+
+
+def _same(a, c, recs=True):
+    assert a["replies"] == c["replies"] and a["banks"] == c["banks"]
+    assert a["adapters"].keys() == c["adapters"].keys() and all(torch.equal(a["adapters"][k], c["adapters"][k]) for k in a["adapters"])
+    assert all(torch.equal(x, y) for x, y in zip(a["state"], c["state"]))
+    if recs:
+        assert a["recs"] == c["recs"]
+
+
+def test_rebuild_is_byte_identical_to_dn_ref(cx, tmp_path, monkeypatch, small):
+    ref = _ref_dn(monkeypatch)
+    a = _nights(tmp_path, "ref", cx, "rebuild", mod=ref)
+    c = _nights(tmp_path, "new", cx, "rebuild")
+    _same(a, c)
+    assert all("dedup" not in r and "contrast" not in r for r in c["recs"])
+    assert all('"contrast' not in line for bank in c["banks"] for line in bank.splitlines())
+
+
+def test_dedup_unit():
+    its = [{"reply_ids": [1, 2], "reply": "a", "night": 1, "id": "x0"}, {"reply_ids": [3], "reply": "b", "night": 1, "id": "x1"},
+           {"reply_ids": [1, 2], "reply": "a", "night": 2, "id": "x2"}, {"reply_ids": [1, 2], "reply": "a", "night": 2, "id": "x3"},
+           {"reply_ids": [3, 4], "reply": "b2", "night": 2, "id": "x4"}]
+    kept, rec = DN.dedup(its)
+    assert [i["id"] for i in kept] == ["x0", "x1", "x4"]
+    assert rec == {"dropped": 2, "clusters": 1, "top": [{"text": "a", "n": 3, "first_night": 1}]}
+    assert DN.dedup([]) == ([], {"dropped": 0, "clusters": 0, "top": []})
+
+
+def test_dedup_on_natural_nights_is_rebuild_minus_the_repeats(cx, tmp_path, small):
+    r = _nights(tmp_path, "r", cx, "rebuild")
+    d = _nights(tmp_path, "d", cx, "rebuild_dedup")
+    for night, (br, bd, rr, rd) in enumerate(zip(r["banks"], d["banks"], r["recs"], d["recs"]), 1):
+        assert rd["mode"] == "rebuild_dedup" and "dedup" in rd and "dedup" not in rr
+        assert rd["teacher_identical_share"] == rr["teacher_identical_share"] and rd["dreams"] == rr["dreams"]
+        if night == 1:   # identical banks up to the dedup on night 1 (night 2 starts from a different bank)
+            exp, seen = [], set()
+            for line in br.splitlines():
+                k = tuple(json.loads(line)["reply_ids"])
+                if k not in seen:
+                    seen.add(k)
+                    exp.append(line)
+            assert bd.splitlines() == exp
+            assert rd["dedup"]["dropped_new"] == len(br.splitlines()) - len(exp) and rd["dedup"]["dropped_old"] == 0
+        ids = [tuple(json.loads(line)["reply_ids"]) for line in bd.splitlines()]
+        assert len(ids) == len(set(ids)) == rd["bank_after"]
+    if all(x["dedup"]["dropped_new"] == 0 for x in d["recs"]):   # nothing repeated: the night is the rebuild night
+        _same(r, d, recs=False)
+
+
+def test_dedup_drops_exact_repeats_and_records_it(cx, tmp_path, monkeypatch, small):
+    """A teacher that gives ONE reply to every dream (the R1 failure, forced): rebuild keeps them all, rebuild_dedup keeps
+    the first and drops the rest tonight and every repeat of a bank item on the next night."""
+    real, cache = DN.teacher_reply, []
+
+    def one_reply(*a, **k):
+        if not cache:
+            cache.append(real(*a, **k))
+        ids, text, rows = cache[0]
+        return list(ids), text, rows.clone()
+    monkeypatch.setattr(DN, "teacher_reply", one_reply)
+    r = _nights(tmp_path, "r", cx, "rebuild")
+    cache.clear()
+    d = _nights(tmp_path, "d", cx, "rebuild_dedup")
+    r1, d1, d2 = r["recs"][0], d["recs"][0], d["recs"][1]
+    n1, n2 = d1["teacher_items"]["n_items"], d2["teacher_items"]["n_items"]
+    assert n1 > 1 and n2 > 0 and r1["bank_after"] == n1
+    assert abs(d1["teacher_identical_share"] - (1 - 1 / n1)) < 1e-12
+    assert d1["bank_after"] == 1 and d1["dedup"]["dropped_new"] == n1 - 1 and d1["dedup"]["clusters"] == 1
+    assert d1["dedup"]["top"][0]["n"] == n1 and d1["dedup"]["top"][0]["first_night"] == 1
+    assert d2["dedup"]["dropped_old"] == 0 and d2["dedup"]["dropped_new"] == n2 and d2["bank_after"] == 1
+    assert d2["dedup"]["top"][0]["n"] == n2 + 1
+    assert len(d["banks"][1].splitlines()) == 1 and len(r["banks"][1].splitlines()) == r["recs"][1]["bank_after"] > n1
+
+
+def test_contrast_k1_equals_dedup(cx, tmp_path, monkeypatch, small):
+    monkeypatch.setattr(DN, "CONTRAST_K", 1)
+    d = _nights(tmp_path, "d", cx, "rebuild_dedup")
+    c = _nights(tmp_path, "c", cx, "rebuild_contrast")
+    _same(d, c, recs=False)
+    for rd, rc in zip(d["recs"], c["recs"]):
+        assert {**rc, "mode": "rebuild_dedup"} == rd
+
+
+def test_contrast_keeps_the_max_contrast_sample(cx, tmp_path, monkeypatch, small):
+    monkeypatch.setattr(DN, "CONTRAST_K", 3)
+    r = _nights(tmp_path, "r", cx, "rebuild", n=1)
+    c = _nights(tmp_path, "c", cx, "rebuild_contrast", n=1)
+    rc = c["recs"][0]
+    reb = {json.loads(line)["id"]: json.loads(line) for line in r["banks"][0].splitlines()}
+    items = [json.loads(line) for line in c["banks"][0].splitlines()]
+    assert items and all("contrast" in it and "contrast_s0" in it for it in items)
+    for it in items:
+        assert it["contrast_s0"] is None or it["contrast"] >= it["contrast_s0"]
+        if it["contrast_s0"] is not None and it["contrast"] == it["contrast_s0"] and it["id"] in reb:
+            assert it["reply_ids"] == reb[it["id"]]["reply_ids"]   # sample 0 is the rebuild sample (same seed)
+    con = rc["contrast"]
+    assert con["k"] == 3 and con["n"] == rc["teacher_items"]["n_items"]
+    cs = [d["contrast"] for d in rc["dreams"]]
+    assert abs(con["mean"] - sum(cs) / len(cs)) < 1e-9 and con["share_pos"] == sum(x > 0 for x in cs) / len(cs)
+    assert con["mean"] >= con["mean_s0"]
+    assert "dedup" in rc
+
+
+def test_contrast_score_is_the_per_token_log_ratio():
+    lp_c = torch.log_softmax(torch.tensor([[2.0, 0.0, 0.0], [0.0, 1.0, 0.0]]), -1)
+    lp_s = torch.log_softmax(torch.zeros(2, 3), -1)
+    want = float(((lp_c[0, 0] - lp_s[0, 0]) + (lp_c[1, 2] - lp_s[1, 2])) / 2)
+    assert abs(DN.contrast(lp_c, lp_s, [0, 2]) - want) < 1e-6

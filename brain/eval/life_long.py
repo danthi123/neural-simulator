@@ -65,7 +65,7 @@ GIST_ARMS = ("intact-nogist",)
 REMIND_ARMS = ("intact-noremind",)
 REMIND_MODES = ("natural", "oracle")
 # --dream-nights only (brain/dream_nights.py, design brain/research/2026-12-26-dream-nights-v2-design.md)
-DREAM_MODES = ("rebuild",)
+DREAM_MODES = ("rebuild", "rebuild_dedup", "rebuild_contrast")   # the two fixes: _scratch_dn/DEDUP_BARS.md
 E5_N = 12   # DN E5: the bank-deleted hippocampus-off sub-arm asks the first 12 UU turns (not a judged arm)
 GAP_BUCKETS = (("1-3", 1, 3), ("4-6", 4, 6), ("7-20", 7, 20), ("21+", 21, 10 ** 6))
 SHA_FILE = os.path.join(os.path.dirname(__file__), "life_written.sha256")
