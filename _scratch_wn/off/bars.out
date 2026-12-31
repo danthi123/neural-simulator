@@ -1,0 +1,39 @@
+O0 PASS: LL-R prod == rows.json 406/406; rbench prod TOP1 0.9583, U-NEW 45/48, SIB-ERR 0.0349, OLD-ERR 0; choices equal to rbench_score.json on 8/8 trunks
+O1 PASS: good 204/406 (50.2%) vs production 166 (net +38; fixes 56, breaks 18); bar >= 186
+O2 FAIL: unique-probe net +4.62 over 94 probes; L-dev-03 +0.12, L-dev-04 +4.50, L-dev-05 +0.00; bar >= +5.0, every life >= 0, >= 2 lives > 0
+O3 PASS: DR set (24 rows) good 13 vs 10; lost 0; bar good >= 11 and lost <= 1
+O4 FAIL: superseded picks 13 (production 8); update probes picking the last telling 17/82 (production 7); bar <= 9 and >= 7
+O5 PASS: rbench pooled TOP1 1.0000 (production 0.9583), U-NEW 48/48, SIB-ERR 0.0000, OLD-ERR 0; bar TOP1 >= prod-.02, U-NEW >= 44, SIB-ERR <= prod+.02, OLD-ERR <= 1
+O6 FAIL: (a) rule D's newest is b's partner on 4/60 (7%; bar < 50%) of the (b) rank-1 rows; (b) argmax breaks 25 rows, RGR keeps the production pick on 7 (good under RGR 7); bar >= 10
+LABEL: NULL
+
+-- report only --
+columns (good / superseded / update-last): {'prod': (166, 8, 7), 'rgr': (204, 13, 17), 'argmax': (201, 13, 11), 'kap0.25': (192, 8, 11)}
+argmax fixes/breaks: 60 25 ; kap0.25: 38 12
+  D s42+s102 cp7/14    rows  56 prod  24 rgr  30 argmax  30 kap0.25  28 moved  16 fix   6 lost   0
+  D s42 cp14           rows  24 prod  10 rgr  13 argmax  13 kap0.25  12 moved   7 fix   3 lost   0
+  d1s s43/44/100/101   rows 232 prod  96 rgr 120 argmax 116 kap0.25 112 moved  84 fix  36 lost  12
+  d1b s42              rows 118 prod  46 rgr  54 argmax  55 kap0.25  52 moved  41 fix  14 lost   6
+  cp<=14               rows 108 prod  50 rgr  67 argmax  62 kap0.25  59 moved  34 fix  17 lost   0
+  cp>14                rows 298 prod 116 rgr 137 argmax 139 kap0.25 133 moved 107 fix  39 lost  18
+  L-dev-03             rows  84 prod  34 rgr  38 argmax  40 kap0.25  36 moved  26 fix   7 lost   3
+  L-dev-04             rows 306 prod 128 rgr 162 argmax 155 kap0.25 150 moved 111 fix  49 lost  15
+  L-dev-05             rows  16 prod   4 rgr   4 argmax   6 kap0.25   6 moved   4 fix   0 lost   0
+  cp7                  rows  12 prod   6 rgr   6 argmax   6 kap0.25   6 moved   3 fix   0 lost   0
+  cp14                 rows  96 prod  44 rgr  61 argmax  56 kap0.25  53 moved  31 fix  17 lost   0
+  cp22                 rows  15 prod   5 rgr   6 argmax   7 kap0.25   7 moved   4 fix   2 lost   1
+  cp25                 rows  55 prod  20 rgr  25 argmax  25 kap0.25  25 moved  25 fix  10 lost   5
+  cp30                 rows  33 prod  11 rgr  11 argmax  12 kap0.25  11 moved  13 fix   2 lost   2
+  cp40                 rows 195 prod  80 rgr  95 argmax  95 kap0.25  90 moved  65 fix  25 lost  10
+tables: 27 stores (all lazy); pairs 1035-20301; assemblies 6-24; share of lived traces in an assembly 0.22-0.34 (mean 0.26)
+moved rows 141: to b 136, to p 5; link z of moved-to-p rows: [7.71, 7.71, 7.71, 7.71, 7.71]
+has partner / partner in G (all rows): 121 36 ; permanent winners prod/rgr/argmax: [0, 2, 2]
+  rbench s42       prod TOP1 1.000 U 6 SIB 0.00 OLD 0 | rgr TOP1 1.000 U 6 SIB 0.00 OLD 0 | moved 0 assemblies 5
+  rbench s102      prod TOP1 0.933 U 5 SIB 0.09 OLD 0 | rgr TOP1 1.000 U 6 SIB 0.00 OLD 0 | moved 3 assemblies 4
+  rbench ss1_s42   prod TOP1 1.000 U 6 SIB 0.00 OLD 0 | rgr TOP1 1.000 U 6 SIB 0.00 OLD 0 | moved 0 assemblies 5
+  rbench ss1_s102  prod TOP1 0.933 U 5 SIB 0.09 OLD 0 | rgr TOP1 1.000 U 6 SIB 0.00 OLD 0 | moved 3 assemblies 4
+  rbench s43       prod TOP1 1.000 U 6 SIB 0.00 OLD 0 | rgr TOP1 1.000 U 6 SIB 0.00 OLD 0 | moved 0 assemblies 5
+  rbench s44       prod TOP1 0.933 U 5 SIB 0.11 OLD 0 | rgr TOP1 1.000 U 6 SIB 0.00 OLD 0 | moved 2 assemblies 4
+  rbench s100      prod TOP1 0.867 U 6 SIB 0.00 OLD 0 | rgr TOP1 1.000 U 6 SIB 0.00 OLD 0 | moved 4 assemblies 4
+  rbench s101      prod TOP1 1.000 U 6 SIB 0.00 OLD 0 | rgr TOP1 1.000 U 6 SIB 0.00 OLD 0 | moved 3 assemblies 4
+rbench pooled argmax/kap0.25: {'argmax': (0.8, 24), 'kap0.25': (0.7833, 24)} ; judge-trunk mean TOP1: {'prod': 0.9667, 'rgr': 1.0, 'argmax': 0.8, 'kap0.25': 0.8}
