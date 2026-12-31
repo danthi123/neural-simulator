@@ -144,3 +144,12 @@ Caveats: derived key written after the data; one seed, 3 lives; D's own both-off
 dd bundle (d3b judges, seed 42: D both-off UU .000, report only); the floor is 0 against 0, so V5 bounds leakage and does not show
 the instrument can detect a positive; the bundle's style-leak caveat applies to broken. No fresh-context skeptic run.
 Host: dant123-wk (scoring, CPU).
+
+## DV-contrast (DC, `rebuild_contrast`) L-dev-03 seed 42 (12-31, report only, one life, unjudged)
+- Engaged: 13/13 nights carry `dedup` (mode rebuild_contrast). Teacher raw identical share per night is NOT lowered by picking the
+  highest-fact-contrast of k=4 samples: 0, .07, .58, .63, .66, .59, 0, .01, .04, 0, 0, 0, .66 (DD/DV same life: up to .63).
+- LL-R cp14: intact 3/8, hippocampus-off 1/8, consolidated-off 3/8, both-off 1/8 (= DD on this life).
+- Judge-free proxy cp14: intact identical share .17 (top "you're dan, my friend." x2, the role-mix family), hippocampus-off .00,
+  user-voice 0 in both.
+- Read: contrast adds nothing over dedup on this life; the collapse is in the teacher's sampling, not in which of 4 samples is kept.
+  Not extended to L-dev-04/05. The recall loss is addressed by MX (`DR_DESIGN.md`), not by target choice.
