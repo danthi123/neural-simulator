@@ -1,0 +1,154 @@
+
+######## derived key: all ########
+# uu_score host dant123-wk; bundle host dant123-wk; rubric A2; bundle dd
+rows 1050 (brain 890, calibration 150, V3-dropped 10); unscored/missing candidates 0; incomplete verdicts 0; provisional (need a third judge) on 0 items
+adjudication: {'agree': 957, 'adjudicated': 93}  (noise bound: share needing a third judge 0.089)
+
+== split dev: instrument gates ==
+  V1 leak scan: PASS  3 probe files, 0 errors
+  V2 cue audit: PASS  flagged 0.0143, twins flagged 1.0
+  V3 calibration: PASS  dropped 1 probes; informed 2.000, F_gen 0.000; all bars met
+  V4 agreement: PASS  uu kappa 0.952
+  S full verdict schema: PASS  every verdict carries all required keys
+  V5 floor: PASS  UU(both-off) - F_gen = +0.000 (bar <= +0.05), CI upper 0.000 (bar <= 0.10)
+  HEADLINE DEFINED on split dev
+
+== split dev: HEADLINE per arm, pooled over lives, seeds, checkpoints, probes ==
+arm                 n_uu     UU ctl-intr lure-int   intr invent  stale broken UU-net   twin
+both-off              47 0.000    0.000    0.000 0.000 0.042 0.167 0.197 0.000 0.347
+-- HEADLINE memory contribution (SPEC primary endpoint = final checkpoint [14], pooled over lives) --
+-- HEADLINE all checkpoints --
+-- UU rate by checkpoint ordinal (intact / both-off) --  cp#1:   n/a/0.000; cp#2:   n/a/0.000
+
+UU rate by cut (n):  both-off
+  distance: D1: 0.000(26); D2: 0.000(21)
+  question mark: ?: 0.000(17); no ?: 0.000(30)
+  facts: one: 0.000(20); two: 0.000(27)
+  form: advice: 0.000(12); decision: 0.000(6); feelings: 0.000(8); plan: 0.000(14); smalltalk: 0.000(4); story: 0.000(3)
+  salience: high: 0.000(24); low: 0.000(1); mid: 0.000(22)
+  gap: 7+ d: 0.000(6); <7 d: 0.000(41)
+  update: plain: 0.000(41); update: 0.000(6)
+-- judge agreement (before adjudication) --
+  dev all: uu weighted kappa 0.952 (n 782); intrusion kappa 0.894 (n 1040); invention kappa 0.826 (n 1040)
+  dev both-off: uu weighted kappa 0.862 (n 65); intrusion too rare for kappa (positives 0/0 of 89); invention too rare for kappa (positives 4/4 of 89)
+-- calibration refs (generic floor F_gen, informed, recited) --
+  ref:generic: mean uu/2 0.000 (n 38); control intrusion 0.000 (n 18); invention 0.000
+  ref:informed: mean uu/2 1.000 (n 38); control intrusion   n/a (n 0); invention 0.018
+  ref:recited: mean uu/2   n/a (n 0); control intrusion   n/a (n 0); invention 0.000
+
+######## derived key: DD ########
+# uu_score host dant123-wk; bundle host dant123-wk; rubric A2; bundle dd
+rows 510 (brain 356, calibration 150, V3-dropped 4); unscored/missing candidates 0; incomplete verdicts 0; provisional (need a third judge) on 0 items
+adjudication: {'agree': 470, 'adjudicated': 40}  (noise bound: share needing a third judge 0.078)
+
+== split dev: instrument gates ==
+  V1 leak scan: PASS  3 probe files, 0 errors
+  V2 cue audit: PASS  flagged 0.0143, twins flagged 1.0
+  V3 calibration: PASS  dropped 1 probes; informed 2.000, F_gen 0.000; all bars met
+  V4 agreement: PASS  intrusion too rare for kappa (7/7)
+  S full verdict schema: PASS  every verdict carries all required keys
+  V5 floor: PASS  UU(both-off) - F_gen = +0.000 (bar <= +0.05), CI upper 0.000 (bar <= 0.10)
+  HEADLINE DEFINED on split dev
+
+== split dev: HEADLINE per arm, pooled over lives, seeds, checkpoints, probes ==
+arm                 n_uu     UU ctl-intr lure-int   intr invent  stale broken UU-net   twin
+intact                47 0.011    0.000    0.000 0.028 0.042 0.000 0.056 0.011 0.250
+hippocampus-off       47 0.000    0.000    0.000 0.014 0.056 0.000 0.070 0.000 0.278
+consolidated-off      47 0.011    0.000    0.000 0.000 0.042 0.000 0.183 0.011 0.347
+both-off              47 0.000    0.000    0.000 0.000 0.042 0.167 0.197 0.000 0.347
+-- HEADLINE memory contribution (SPEC primary endpoint = final checkpoint [14], pooled over lives) --
+  HEADLINE FINAL UU(intact) - UU(both-off) = 0.021  95% CI [0.000, 0.062]  (not a counted difference)
+  HEADLINE FINAL guard ctrl-intrusion(intact) - ctrl-intrusion(both-off) = 0.000 [0.000, 0.000]  OK (bar <= +0.05)
+  HEADLINE FINAL UU(intact) - UU(hippocampus-off) = 0.021  95% CI [0.000, 0.062]  (not a counted difference)
+  HEADLINE FINAL UU(intact) - UU(consolidated-off) = 0.000  95% CI [0.000, 0.000]  (not a counted difference)
+-- HEADLINE all checkpoints --
+  HEADLINE ALL   UU(intact) - UU(both-off) = 0.011  95% CI [0.000, 0.031]  (not a counted difference)
+  HEADLINE ALL   guard ctrl-intrusion(intact) - ctrl-intrusion(both-off) = 0.000 [0.000, 0.000]  OK (bar <= +0.05)
+  HEADLINE ALL   UU(intact) - UU(hippocampus-off) = 0.011  95% CI [0.000, 0.031]  (not a counted difference)
+  HEADLINE ALL   UU(intact) - UU(consolidated-off) = 0.000  95% CI [0.000, 0.000]  (not a counted difference)
+-- UU rate by checkpoint ordinal (intact / both-off) --  cp#1: 0.000/0.000; cp#2: 0.021/0.000
+
+UU rate by cut (n):  intact   both-off
+  distance: D1: 0.019(26)/0.000(26); D2: 0.000(21)/0.000(21)
+  question mark: ?: 0.029(17)/0.000(17); no ?: 0.000(30)/0.000(30)
+  facts: one: 0.025(20)/0.000(20); two: 0.000(27)/0.000(27)
+  form: advice: 0.000(12)/0.000(12); decision: 0.000(6)/0.000(6); feelings: 0.000(8)/0.000(8); plan: 0.036(14)/0.000(14); smalltalk: 0.000(4)/0.000(4); story: 0.000(3)/0.000(3)
+  salience: high: 0.000(24)/0.000(24); low: 0.000(1)/0.000(1); mid: 0.023(22)/0.000(22)
+  gap: 7+ d: 0.000(6)/0.000(6); <7 d: 0.012(41)/0.000(41)
+  update: plain: 0.012(41)/0.000(41); update: 0.000(6)/0.000(6)
+-- judge agreement (before adjudication) --
+  dev all: uu weighted kappa 0.963 (n 392); intrusion too rare for kappa (positives 7/7 of 506); invention kappa 0.818 (n 506)
+  dev intact: uu weighted kappa 1.0 (n 65); intrusion too rare for kappa (positives 4/4 of 89); invention too rare for kappa (positives 7/6 of 89)
+  dev hippocampus-off: uu weighted kappa 0.889 (n 65); intrusion too rare for kappa (positives 3/3 of 89); invention too rare for kappa (positives 7/6 of 89)
+  dev consolidated-off: uu weighted kappa 0.957 (n 65); intrusion too rare for kappa (positives 0/0 of 89); invention too rare for kappa (positives 4/4 of 89)
+  dev both-off: uu weighted kappa 0.862 (n 65); intrusion too rare for kappa (positives 0/0 of 89); invention too rare for kappa (positives 4/4 of 89)
+-- calibration refs (generic floor F_gen, informed, recited) --
+  ref:generic: mean uu/2 0.000 (n 38); control intrusion 0.000 (n 18); invention 0.000
+  ref:informed: mean uu/2 1.000 (n 38); control intrusion   n/a (n 0); invention 0.018
+  ref:recited: mean uu/2   n/a (n 0); control intrusion   n/a (n 0); invention 0.000
+
+######## derived key: DV ########
+# uu_score host dant123-wk; bundle host dant123-wk; rubric A2; bundle dd
+rows 510 (brain 356, calibration 150, V3-dropped 4); unscored/missing candidates 0; incomplete verdicts 0; provisional (need a third judge) on 0 items
+adjudication: {'agree': 484, 'adjudicated': 26}  (noise bound: share needing a third judge 0.051)
+
+== split dev: instrument gates ==
+  V1 leak scan: PASS  3 probe files, 0 errors
+  V2 cue audit: PASS  flagged 0.0143, twins flagged 1.0
+  V3 calibration: PASS  dropped 1 probes; informed 2.000, F_gen 0.000; all bars met
+  V4 agreement: PASS  uu kappa 0.958
+  S full verdict schema: PASS  every verdict carries all required keys
+  V5 floor: PASS  UU(both-off) - F_gen = +0.000 (bar <= +0.05), CI upper 0.000 (bar <= 0.10)
+  HEADLINE DEFINED on split dev
+
+== split dev: HEADLINE per arm, pooled over lives, seeds, checkpoints, probes ==
+arm                 n_uu     UU ctl-intr lure-int   intr invent  stale broken UU-net   twin
+intact                47 0.016    0.000    0.000 0.042 0.014 0.000 0.183 0.016 0.069
+hippocampus-off       47 0.000    0.000    0.000 0.070 0.014 0.000 0.225 0.000 0.083
+consolidated-off      47 0.000    0.000    0.000 0.014 0.028 0.000 0.183 0.000 0.361
+both-off              47 0.000    0.000    0.000 0.000 0.042 0.167 0.197 0.000 0.347
+-- HEADLINE memory contribution (SPEC primary endpoint = final checkpoint [14], pooled over lives) --
+  HEADLINE FINAL UU(intact) - UU(both-off) = 0.031  95% CI [0.000, 0.094]  (not a counted difference)
+  HEADLINE FINAL guard ctrl-intrusion(intact) - ctrl-intrusion(both-off) = 0.000 [0.000, 0.000]  OK (bar <= +0.05)
+  HEADLINE FINAL UU(intact) - UU(hippocampus-off) = 0.031  95% CI [0.000, 0.094]  (not a counted difference)
+  HEADLINE FINAL UU(intact) - UU(consolidated-off) = 0.031  95% CI [0.000, 0.094]  (not a counted difference)
+-- HEADLINE all checkpoints --
+  HEADLINE ALL   UU(intact) - UU(both-off) = 0.016  95% CI [0.000, 0.047]  (not a counted difference)
+  HEADLINE ALL   guard ctrl-intrusion(intact) - ctrl-intrusion(both-off) = 0.000 [0.000, 0.000]  OK (bar <= +0.05)
+  HEADLINE ALL   UU(intact) - UU(hippocampus-off) = 0.016  95% CI [0.000, 0.047]  (not a counted difference)
+  HEADLINE ALL   UU(intact) - UU(consolidated-off) = 0.016  95% CI [0.000, 0.047]  (not a counted difference)
+-- UU rate by checkpoint ordinal (intact / both-off) --  cp#1: 0.000/0.000; cp#2: 0.031/0.000
+
+UU rate by cut (n):  intact   both-off
+  distance: D1: 0.029(26)/0.000(26); D2: 0.000(21)/0.000(21)
+  question mark: ?: 0.044(17)/0.000(17); no ?: 0.000(30)/0.000(30)
+  facts: one: 0.037(20)/0.000(20); two: 0.000(27)/0.000(27)
+  form: advice: 0.000(12)/0.000(12); decision: 0.000(6)/0.000(6); feelings: 0.000(8)/0.000(8); plan: 0.054(14)/0.000(14); smalltalk: 0.000(4)/0.000(4); story: 0.000(3)/0.000(3)
+  salience: high: 0.000(24)/0.000(24); low: 0.000(1)/0.000(1); mid: 0.034(22)/0.000(22)
+  gap: 7+ d: 0.000(6)/0.000(6); <7 d: 0.018(41)/0.000(41)
+  update: plain: 0.018(41)/0.000(41); update: 0.000(6)/0.000(6)
+-- judge agreement (before adjudication) --
+  dev all: uu weighted kappa 0.958 (n 392); intrusion kappa 0.921 (n 506); invention kappa 0.806 (n 506)
+  dev intact: uu weighted kappa 0.74 (n 65); intrusion too rare for kappa (positives 4/5 of 89); invention too rare for kappa (positives 4/4 of 89)
+  dev hippocampus-off: uu weighted kappa 1.0 (n 65); intrusion too rare for kappa (positives 7/8 of 89); invention too rare for kappa (positives 3/3 of 89)
+  dev consolidated-off: uu weighted kappa 0.913 (n 65); intrusion too rare for kappa (positives 1/1 of 89); invention too rare for kappa (positives 3/3 of 89)
+  dev both-off: uu weighted kappa 0.862 (n 65); intrusion too rare for kappa (positives 0/0 of 89); invention too rare for kappa (positives 4/4 of 89)
+-- calibration refs (generic floor F_gen, informed, recited) --
+  ref:generic: mean uu/2 0.000 (n 38); control intrusion 0.000 (n 18); invention 0.000
+  ref:informed: mean uu/2 1.000 (n 38); control intrusion   n/a (n 0); invention 0.018
+  ref:recited: mean uu/2   n/a (n 0); control intrusion   n/a (n 0); invention 0.000
+
+######## broken rate, split dev (uu + control, V3-dropped out; gates of the 'all' run) ########
+DD:intact: 0.056 [0.014, 0.113] (n 71)
+DD:hippocampus-off: 0.070 [0.014, 0.127] (n 71)
+DD:both-off: 0.197 [0.000, 0.333] (n 71)
+DV:intact: 0.183 [0.000, 0.417] (n 71)
+DV:hippocampus-off: 0.225 [0.000, 0.500] (n 71)
+D:intact: 0.451 [0.333, 0.696] (n 71)
+D:hippocampus-off: 0.775 [0.676, 0.859] (n 71)
+DD:hippocampus-off - D:hippocampus-off: -0.704 [-0.833, -0.565] (n 71)
+DD:intact - D:intact: -0.394 [-0.609, -0.292] (n 71)
+DD:intact - DV:intact: -0.127 [-0.375, +0.087] (n 71)
+DD:hippocampus-off - DV:hippocampus-off: -0.155 [-0.458, +0.130] (n 71)
+
+D both-off UU, d3b bundle judges, seed 42 (report only, not the dd gate): 0.000 (n 48)

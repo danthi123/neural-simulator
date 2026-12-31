@@ -133,3 +133,14 @@ Caveats:
 - W: the two DD cross-bindings are both in the weekly lesion arm ("Your sister's name is Dan.").
 - Dedup also shrinks the trained bank; no arm separates "fewer items" from "no repeats".
 - The DV-contrast life (DC L-dev-03) had not finished; not reported.
+
+## V5 floor on the dd bundle (12-31, `dd_v5.py` -> `score/dd_uu_score_v5.out`; no new judging, no gate or bar changed)
+The scorer said V5 NOT-RUN only because dd_bundle prefixed the arm names. With a derived key (DD:both-off renamed `both-off`; DV
+wrote the same replies) the unchanged `uu_score` passes V1-V5 and S: UU(both-off) - F_gen = +0.000, CI upper .000 -> **HEADLINE
+DEFINED on split dev**. Broken rate (uu + control, n 71, 95% CI): DD intact .056 [.014, .113], hippocampus-off .070 [.014, .127];
+D .451 [.333, .696] / .775 [.676, .859]; DV .183 [.000, .417] / .225 [.000, .500]. DD - D intact -.394 [-.609, -.292],
+hippocampus-off -.704 [-.833, -.565]; DD - DV -.127 [-.375, +.087] / -.155 [-.458, +.130]. Verdict stays PARTIAL.
+Caveats: derived key written after the data; one seed, 3 lives; D's own both-off replies differ from DD/DV's and are not in the
+dd bundle (d3b judges, seed 42: D both-off UU .000, report only); the floor is 0 against 0, so V5 bounds leakage and does not show
+the instrument can detect a positive; the bundle's style-leak caveat applies to broken. No fresh-context skeptic run.
+Host: dant123-wk (scoring, CPU).
