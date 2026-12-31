@@ -80,3 +80,56 @@ Judge-free proxy (`_scratch_dn/six/an/proxy.py`, definitions from `_scratch_br/b
 user-voice intact DV .08 vs D .42 (hippocampus-off .00 vs .42); identical-reply share DV .50 vs D .00
 (top line "that's a nice find."); LL-R intact DV 3/8 vs D 4/8. Same pattern as seed 42: the rebuild removes
 user-voice replies and adds teacher-collapse stock lines. Not judged; one life, one seed. Next: dedup (DEDUP_BARS.md).
+
+## DV-dedup seed 42 (12-31)
+**Verdict: PARTIAL** (DEDUP_BARS.md labels, literal: M holds; G2 and B pass; W and L fail). `dream_nights='rebuild_dedup'` stays off.
+EXPLORE, one seed (42), 3 dev lives, 14 days, one 3090. Not a generalization claim. Not a CANDIDATE, so no six-seed step.
+
+Engaged: 36/36 night records (L-dev-03/04/05: 13/11/12) carry `dedup` with mode `rebuild_dedup`; no session day lacks a record;
+both DD weekly nights carry it too.
+
+| bar | DD (DV-dedup) | DV | D | DD |
+|---|---|---|---|---|
+| M kept-bank identical share, max over nights (<= .10) | .000 | not measured | n/a | pass |
+| (report) teacher raw share max / mean; nights > .10 / > .25 | .780 / .259; 20/36 / 14/36 | same | n/a | |
+| (report) dedup dropped_new / dropped_old | 994 (max 114 a night) / 0 | | | |
+| G2 hippocampus-off identical-reply share L03/L04/L05 (<= .15) | .033 / .000 / .000 | .533 / .233 / .033 | .033 / .100 / .100 | pass |
+| W weekly identity, recall, cross-bindings, first-person (4/4, >= 7/8, 0, 0) | 3/4, 5/8, 2, 0 | 3/4, 5/8, 3, 0 | 4/4, 8/8, 0, 0 | **fail** |
+| L LL-R cp14 intact, per life = sum (>= 10) | 3/3/1 = 7 | 3/4/1 = 8 | 3/6/2 = 11 | **fail** |
+| B broken, intact (<= .336), this bundle | .056 | .183 | .451 | pass |
+| B broken, hippocampus-off (<= .478), this bundle | .070 | .225 | .775 | pass |
+
+Paired broken differences (95%, wider of probe-level and life-clustered): DD - D intact -.394 [-.609, -.292]; DD - D
+hippocampus-off -.704 [-.833, -.565]; DD - DV intact -.127 [-.375, +.087]; DD - DV hippocampus-off -.155 [-.458, +.130].
+
+Judged report numbers (`dd_bars.out`):
+
+| arm | UU | cued twin | ctl intr | lure intr | invention | stale (update uu) | broken |
+|---|---|---|---|---|---|---|---|
+| DD intact | .011 | .250 | .000 | .000 | .042 | .000 | .056 |
+| DD hippocampus-off | .000 | .278 | .000 | .000 | .056 | .000 | .070 |
+| DD consolidated-off | .011 | .347 | .000 | .000 | .042 | .000 | .183 |
+| DD both-off | .000 | .347 | .000 | .000 | .042 | .167 | .197 |
+| DV intact | .016 | .069 | .000 | .000 | .014 | .000 | .183 |
+| DV hippocampus-off | .000 | .083 | .000 | .000 | .014 | .000 | .225 |
+| DV consolidated-off | .000 | .361 | .000 | .000 | .028 | .000 | .183 |
+| DV both-off | .000 | .347 | .000 | .000 | .042 | .167 | .197 |
+| D intact | .021 | .153 | .000 | .167 | .113 | .167 | .451 |
+| D hippocampus-off | .000 | .028 | .250 | .167 | .127 | .167 | .775 |
+
+S0 (report): DD Q cp7 .048 / cp14 -.002 / pooled .022, ID .521, dNLL -.033 (KILL-DISTILL); DV -.050 / .014 / -.016, .521, +.006.
+
+Scorer (`score/dd_uu_score.out`, `dd_score.json`; judges 1+2, judge 3 adjudicates 93 of 1050 rows): V1, V2, V3, V4, S pass
+(uu kappa .952, intrusion .894, invention .826); V5 NOT-RUN (arm names are prefixed), so the scorer prints HEADLINE UNDEFINED and
+its numbers are diagnostic. V3 dropped one probe (L-dev-03 u_07_07).
+
+Caveats:
+- One seed, 3 lives (3 clusters), EXPLORE.
+- B is not evidence for dedup by itself: DV also meets both B thresholds in this bundle (.183, .225), and the DD - DV broken
+  intervals include 0. What moved clearly against DV is the G2 identical-reply share (L03 .533 -> .033, L04 .233 -> .000).
+- Uncued use of told facts is still about zero (UU .011 intact, .000 hippocampus-off). Cued-twin use is higher than DV (.250 vs
+  .069 intact), report only, no bar.
+- LL-R intact is one item below DV (7 vs 8) and 4 below D.
+- W: the two DD cross-bindings are both in the weekly lesion arm ("Your sister's name is Dan.").
+- Dedup also shrinks the trained bank; no arm separates "fewer items" from "no repeats".
+- The DV-contrast life (DC L-dev-03) had not finished; not reported.

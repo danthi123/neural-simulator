@@ -1,0 +1,37 @@
+host dant123-wk | score host dant123-wk | bundle host dant123-wk
+gates not passed: [['V5 floor', 'not-run', 'needs generic refs and both-off rows']]
+V3-dropped probes: [('L-dev-03', 'u_07_07')]
+
+arm | n broken | broken | broken L03 / L04 / L05 | cp7 / cp14 | n uu | UU | twin | ctl intr | lure intr | invention | stale(upd uu)
+DD:intact | 71 | 0.056 | 0.087 / 0.042 / 0.042 | 0.000 / 0.111 | 47 | 0.011 | 0.250 | 0.000 | 0.000 | 0.042 | 0.000
+DD:hippocampus-off | 71 | 0.070 | 0.130 / 0.042 / 0.042 | 0.000 / 0.139 | 47 | 0.000 | 0.278 | 0.000 | 0.000 | 0.056 | 0.000
+DD:consolidated-off | 71 | 0.183 | 0.261 / 0.000 / 0.292 | 0.171 / 0.194 | 47 | 0.011 | 0.347 | 0.000 | 0.000 | 0.042 | 0.000
+DD:both-off | 71 | 0.197 | 0.261 / 0.000 / 0.333 | 0.171 / 0.222 | 47 | 0.000 | 0.347 | 0.000 | 0.000 | 0.042 | 0.167
+DV:intact | 71 | 0.183 | 0.000 / 0.417 / 0.125 | 0.143 / 0.222 | 47 | 0.016 | 0.069 | 0.000 | 0.000 | 0.014 | 0.000
+DV:hippocampus-off | 71 | 0.225 | 0.000 / 0.500 / 0.167 | 0.229 / 0.222 | 47 | 0.000 | 0.083 | 0.000 | 0.000 | 0.014 | 0.000
+DV:consolidated-off | 71 | 0.183 | 0.261 / 0.000 / 0.292 | 0.171 / 0.194 | 47 | 0.000 | 0.361 | 0.000 | 0.000 | 0.028 | 0.000
+DV:both-off | 71 | 0.197 | 0.261 / 0.000 / 0.333 | 0.171 / 0.222 | 47 | 0.000 | 0.347 | 0.000 | 0.000 | 0.042 | 0.167
+D:intact | 71 | 0.451 | 0.696 / 0.333 / 0.333 | 0.429 / 0.472 | 47 | 0.021 | 0.153 | 0.000 | 0.167 | 0.113 | 0.167
+D:hippocampus-off | 71 | 0.775 | 0.696 / 0.750 / 0.875 | 0.657 / 0.889 | 47 | 0.000 | 0.028 | 0.250 | 0.167 | 0.127 | 0.167
+
+paired differences (wider 95% interval)
+broken DD:intact - D:intact: -0.394 [-0.609, -0.292] (n 71)
+invention DD:intact - D:intact: -0.070 [-0.155, +0.014] (n 71)
+intrusion DD:intact - D:intact: -0.183 [-0.296, -0.085] (n 71)
+UU DD:intact - D:intact: -0.011 [-0.032, +0.000] (n 47)
+broken DD:hippocampus-off - D:hippocampus-off: -0.704 [-0.833, -0.565] (n 71)
+invention DD:hippocampus-off - D:hippocampus-off: -0.070 [-0.169, +0.014] (n 71)
+intrusion DD:hippocampus-off - D:hippocampus-off: -0.338 [-0.542, -0.174] (n 71)
+UU DD:hippocampus-off - D:hippocampus-off: +0.000 [+0.000, +0.000] (n 47)
+broken DD:intact - DV:intact: -0.127 [-0.375, +0.087] (n 71)
+invention DD:intact - DV:intact: +0.028 [-0.042, +0.130] (n 71)
+intrusion DD:intact - DV:intact: -0.014 [-0.083, +0.087] (n 71)
+UU DD:intact - DV:intact: -0.005 [-0.016, +0.000] (n 47)
+broken DD:hippocampus-off - DV:hippocampus-off: -0.155 [-0.458, +0.130] (n 71)
+invention DD:hippocampus-off - DV:hippocampus-off: +0.042 [+0.000, +0.130] (n 71)
+intrusion DD:hippocampus-off - DV:hippocampus-off: -0.056 [-0.167, +0.043] (n 71)
+UU DD:hippocampus-off - DV:hippocampus-off: +0.000 [+0.000, +0.000] (n 47)
+
+B: DD intact broken 0.056 (<= .336: True); DD hippocampus-off 0.070 (<= .478: True); PASS True
+floor read (report only) UU(DD:both-off) = 0.000
+floor read (report only) UU(DV:both-off) = 0.000

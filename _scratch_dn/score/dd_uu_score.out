@@ -1,0 +1,33 @@
+# uu_score host dant123-wk; bundle host dant123-wk; rubric A2; bundle dd
+rows 1050 (brain 890, calibration 150, V3-dropped 10); unscored/missing candidates 0; incomplete verdicts 0; provisional (need a third judge) on 0 items
+adjudication: {'agree': 957, 'adjudicated': 93}  (noise bound: share needing a third judge 0.089)
+
+== split dev: instrument gates ==
+  V1 leak scan: PASS  3 probe files, 0 errors
+  V2 cue audit: PASS  flagged 0.0143, twins flagged 1.0
+  V3 calibration: PASS  dropped 1 probes; informed 2.000, F_gen 0.000; all bars met
+  V4 agreement: PASS  uu kappa 0.952
+  S full verdict schema: PASS  every verdict carries all required keys
+  V5 floor: NOT-RUN  needs generic refs and both-off rows
+  HEADLINE UNDEFINED on split dev (gates failing or not run: V5 floor). The numbers below are DIAGNOSTIC ONLY, not a result.
+
+== split dev: DIAGNOSTIC (UNDEFINED) per arm, pooled over lives, seeds, checkpoints, probes ==
+arm                 n_uu     UU ctl-intr lure-int   intr invent  stale broken UU-net   twin
+-- DIAGNOSTIC (UNDEFINED) memory contribution (SPEC primary endpoint = final checkpoint [14], pooled over lives) --
+-- DIAGNOSTIC (UNDEFINED) all checkpoints --
+-- UU rate by checkpoint ordinal (intact / both-off) --  cp#1:   n/a/  n/a; cp#2:   n/a/  n/a
+
+UU rate by cut (n):  
+  distance: D1: ; D2: 
+  question mark: ?: ; no ?: 
+  facts: one: ; two: 
+  form: advice: ; decision: ; feelings: ; plan: ; smalltalk: ; story: 
+  salience: high: ; low: ; mid: 
+  gap: 7+ d: ; <7 d: 
+  update: plain: ; update: 
+-- judge agreement (before adjudication) --
+  dev all: uu weighted kappa 0.952 (n 782); intrusion kappa 0.894 (n 1040); invention kappa 0.826 (n 1040)
+-- calibration refs (generic floor F_gen, informed, recited) --
+  ref:generic: mean uu/2 0.000 (n 38); control intrusion 0.000 (n 18); invention 0.000
+  ref:informed: mean uu/2 1.000 (n 38); control intrusion   n/a (n 0); invention 0.018
+  ref:recited: mean uu/2   n/a (n 0); control intrusion   n/a (n 0); invention 0.000
