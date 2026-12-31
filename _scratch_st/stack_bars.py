@@ -156,6 +156,8 @@ def evaluate(docs: dict, donor: str = "R", life_files: dict | None = None, out=p
         out(f"  S4b          FAIL  {ref} missing on a life")
     if not bars["S4a"]:
         return done("VOID", "S4a: REF-MX does not reproduce")
+    if not have_ref and asserts_ok:
+        return done("VOID", f"{ref} missing on a life: fix and rerun (A2: not a fallback trigger)")
     if not asserts_ok or not bars["S4b"]:
         return done("VOID", f"{donor} arms: {'home asserts' if not asserts_ok else 'S4b'}; {other}")
     if not bars["S4c"]:
@@ -198,6 +200,8 @@ def evaluate(docs: dict, donor: str = "R", life_files: dict | None = None, out=p
             cls[(l, q)] = winner_class(L, q, r)
     wrong = [k for k, c in cls.items() if c in "W0"]
     out(f"  wrong-winner items (REF-MX at HEAD): {len(wrong)} of {len(cls)} (bars: 14)")
+    if len(wrong) != 14:
+        out(f"  FLAG (A2): wrong-winner set is {len(wrong)}, not 14: S1c needs an amendment before it is read")
 
     # ---- T, S1, S2
     t = llr_sum(docs, xfer, "intact")[0]

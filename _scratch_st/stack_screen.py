@@ -249,7 +249,7 @@ def worker(a):
                     continue
             doc["arms"][arm] = run_arm(a, arm, cortex, L, U, sim, src)
             write_json(paths(a)["combined"], doc)
-            write_json(os.path.join(a.out_dir, f"{arm}_{a.life}_s{a.seed}.json"), doc["arms"][arm])
+            write_json(os.path.join(a.out_dir, "arms", f"{a.donor}_{arm}_{a.life}_s{a.seed}.json"), doc["arms"][arm])
     finally:
         clock.set(None)
 
@@ -275,7 +275,7 @@ def parser():
     ap.add_argument("--life-file", default=None)
     ap.add_argument("--data-root", default="brain_data")
     ap.add_argument("--out-dir", default="_scratch_st/res")
-    ap.add_argument("--deadline-s", type=float, default=900.0, help="per life: 3 lives = the 45-min hard stop")
+    ap.add_argument("--deadline-s", type=float, default=1800.0, help="per life wall stop (A2: raised from 900 for L-dev-05 probe times)")
     ap.add_argument("--deadline-at", type=float, default=None, help=argparse.SUPPRESS)
     ap.add_argument("--sources", default=None, help="JSON file replacing the source homes (dry run)")
     ap.add_argument("--no-gate", action="store_true", help="dry run only: run every arm whatever the REF numbers say")

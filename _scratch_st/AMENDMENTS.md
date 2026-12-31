@@ -20,3 +20,10 @@
 Checked on CPU before launch: `test_stack_blob.py` (synthetic tensors and the real MX / R / D adapter files),
 `test_stack_bars.py` (the stored reference table and each label), `dryrun.py` (the full screen on a synthetic 2-layer
 RWKV-7 with random weights; no cortex weights loaded).
+
+## A2 (2026-12-31, before any screen data; skeptic FLAGS on cc281018e)
+- File layout only: per-arm files move to `res/arms/<donor>_<arm>_<life>_s42.json` (the "STACK" arm's per-arm file had the combined file's path; a D fallback would also have overwritten R-run files).
+- Per-life wall stop raised 900 s -> 1800 s (L-dev-05 MX probes ~109 s/arm vs ~50 s on L-dev-03); no bar depends on it.
+- A missing donor arm with home asserts passing is plain VOID (fix and rerun), not an S4b fallback trigger, as STACK_BARS.md already says.
+- If the recomputed wrong-winner set is not 14 items, stack_bars.py flags it and S1c is not read until an amendment.
+No bar, threshold or label changes.
