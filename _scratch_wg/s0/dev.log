@@ -1,0 +1,32 @@
+[memcap] MemoryMax=6G MemoryHigh=infinity MemorySwapMax=0G :: /home/dant123/Projects/sim/.venv/bin/python -u _scratch_wg/wg_offline.py --part dev --out _scratch_wg/s0/dev.json
+
+### RWKV-7 "Goose" enabled ###
+
+D_L-dev-03_s42 cp7: rows 4 eps 49 edges 25/46 moved 1 new_tok 0 t 0s
+D_L-dev-03_s42 cp14: rows 12 eps 94 edges 66/91 moved 2 new_tok 0 t 1s
+D_L-dev-04_s42 cp14: rows 20 eps 84 edges 60/81 moved 5 new_tok 0 t 1s
+D_L-dev-05_s42 cp14: rows 28 eps 103 edges 81/100 moved 7 new_tok 0 t 1s
+D_L-dev-03_s102 cp7: rows 32 eps 49 edges 25/46 moved 8 new_tok 0 t 0s
+D_L-dev-03_s102 cp14: rows 40 eps 94 edges 66/91 moved 9 new_tok 0 t 1s
+D_L-dev-04_s102 cp14: rows 48 eps 84 edges 60/81 moved 12 new_tok 0 t 1s
+D_L-dev-05_s102 cp14: rows 56 eps 103 edges 81/100 moved 14 new_tok 0 t 1s
+d1s_L-dev-04_on_s43 cp14: rows 64 eps 84 edges 60/81 moved 17 new_tok 0 t 1s
+d1s_L-dev-04_on_s43 cp25: rows 75 eps 154 edges 126/151 moved 22 new_tok 0 t 2s
+d1s_L-dev-04_on_s43 cp40: rows 114 eps 205 edges 173/202 moved 35 new_tok 0 t 6s
+d1s_L-dev-04_on_s44 cp14: rows 122 eps 84 edges 60/81 moved 38 new_tok 0 t 1s
+d1s_L-dev-04_on_s44 cp25: rows 133 eps 154 edges 126/151 moved 43 new_tok 0 t 2s
+d1s_L-dev-04_on_s44 cp40: rows 172 eps 205 edges 173/202 moved 56 new_tok 0 t 5s
+d1s_L-dev-04_on_s100 cp14: rows 180 eps 84 edges 60/81 moved 59 new_tok 0 t 1s
+d1s_L-dev-04_on_s100 cp25: rows 191 eps 154 edges 126/151 moved 64 new_tok 0 t 2s
+d1s_L-dev-04_on_s100 cp40: rows 230 eps 205 edges 173/202 moved 77 new_tok 0 t 5s
+d1s_L-dev-04_on_s101 cp14: rows 238 eps 84 edges 60/81 moved 80 new_tok 0 t 1s
+d1s_L-dev-04_on_s101 cp25: rows 249 eps 154 edges 126/151 moved 85 new_tok 0 t 2s
+d1s_L-dev-04_on_s101 cp40: rows 288 eps 205 edges 173/202 moved 98 new_tok 0 t 5s
+d1b_L-dev-03_on_s42 cp7: rows 292 eps 49 edges 25/46 moved 99 new_tok 0 t 0s
+d1b_L-dev-03_on_s42 cp14: rows 300 eps 94 edges 66/91 moved 100 new_tok 0 t 1s
+d1b_L-dev-03_on_s42 cp22: rows 315 eps 129 edges 98/126 moved 103 new_tok 0 t 1s
+d1b_L-dev-03_on_s42 cp30: rows 348 eps 179 edges 148/176 moved 114 new_tok 0 t 3s
+d1b_L-dev-04_on_s42 cp14: rows 356 eps 84 edges 60/81 moved 117 new_tok 0 t 1s
+d1b_L-dev-04_on_s42 cp25: rows 367 eps 154 edges 126/151 moved 122 new_tok 0 t 2s
+d1b_L-dev-04_on_s42 cp40: rows 406 eps 205 edges 173/202 moved 135 new_tok 0 t 5s
+DONE 406 uncached 0

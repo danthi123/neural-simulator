@@ -1,0 +1,10 @@
+[memcap] MemoryMax=6G MemoryHigh=infinity MemorySwapMax=0G :: /home/dant123/Projects/sim/.venv/bin/python -u _scratch_wg/wg_offline.py --part rbench --out _scratch_wg/s0/rbench.json
+s42: prod==saved True edges 10/14 moved 0 t 0s
+s102: prod==saved True edges 10/14 moved 2 t 0s
+ss1_s42: prod==saved True edges 10/14 moved 0 t 0s
+ss1_s102: prod==saved True edges 10/14 moved 2 t 0s
+s43: prod==saved True edges 9/14 moved 0 t 0s
+s44: prod==saved True edges 9/14 moved 0 t 0s
+s100: prod==saved True edges 10/14 moved 3 t 0s
+s101: prod==saved True edges 8/14 moved 3 t 0s
+DONE {"prod": {"TOP1": 0.9583333333333334, "U_NEW": 45, "U_n": 48, "SIB_ERR": 0.03488372093023256, "OLD_ERR": 0, "NEVER_FETCH": 0.875, "trunks": 8}, "erg": {"TOP1": 0.975, "U_NEW": 45, "U_n": 48, "SIB_ERR": 0.03488372093023256, "OLD_ERR": 0, "NEVER_FETCH": 0.875, "trunks": 8}, "argmax": {"TOP1": 0.8, "U_NEW": 24, "U_n": 48, "SIB_ERR": 0.0, "OLD_ERR": 24, "NEVER_FETCH": 0.875, "trunks": 8}, "kap0.25": {"TOP1": 0.7833333333333333, "U_NEW": 24, "U_n": 48, "SIB_ERR": 0.0, "OLD_ERR": 24, "NEVER_FETCH": 0.875, "trunks": 8}, "rgr": {"TOP1": 1.0, "U_NEW": 48, "U_n": 48, "SIB_ERR": 0.0, "OLD_ERR": 0, "NEVER_FETCH": 0.875, "trunks": 8}}

@@ -1,0 +1,98 @@
+S0-0 PASS: LL-R prod == rows.json 406/406; rbench prod TOP1 0.9583, U-NEW 45/48, SIB-ERR 0.0349, OLD-ERR 0 (equal to rbench_score.json on 8/8 trunks); uncached reads 0
+S0-1 PASS: good 189/406 vs production 166 (net +23; fixes 41, breaks 18); bar >= 186
+S0-2 FAIL: unique-probe net +2.00 over 94 probes; L-dev-03 -0.50, L-dev-04 +2.50, L-dev-05 +0.00; bar >= +5.0, every life >= 0, >= 2 lives > 0
+S0-3 PASS: superseded picks 8 (production 8); update-last 12/82 (production 7); bar <= 9 and >= 7
+S0-4 PASS: rbench pooled TOP1 0.9750, U-NEW 45/48, SIB-ERR 0.0349, OLD-ERR 0; bar >= .938, >= 44, <= .055, <= 1
+S0-5 FAIL: (a) ERG keeps production's wrong pick on 9/60 (15%; bar < 50%) of the class-(b) rank-1 rows (class (b) 104); (b) argmax breaks 25 rows, ERG keeps production's good pick on 7; bar >= 10
+S0-6 PASS: abstention mismatches 0/406 LL-R rows, 0/184 rbench cues
+LABEL: NULL
+
+-- report only --
+columns (good / superseded / update-last): {'prod': (166, 8, 7), 'erg': (189, 8, 12), 'argmax': (201, 13, 11), 'kap0.25': (192, 8, 11), 'rgr': (204, 13, 17)}
+  erg vs prod: fixes 41, breaks 18
+  argmax vs prod: fixes 60, breaks 25
+  kap0.25 vs prod: fixes 38, breaks 12
+  rgr vs prod: fixes 56, breaks 18
+  D s42+s102 cp7/14    rows  56 prod  24 erg  28 argmax  30 kap0.25  28 rgr  30 | moved  14 fix   4 lost   0
+  DR set D s42 cp14    rows  24 prod  10 erg  12 argmax  13 kap0.25  12 rgr  13 | moved   6 fix   2 lost   0
+  d1s s43/44/100/101   rows 232 prod  96 erg 112 argmax 116 kap0.25 112 rgr 120 | moved  84 fix  28 lost  12
+  d1b s42              rows 118 prod  46 erg  49 argmax  55 kap0.25  52 rgr  54 | moved  37 fix   9 lost   6
+  cp<=14               rows 108 prod  50 erg  64 argmax  62 kap0.25  59 rgr  67 | moved  31 fix  14 lost   0
+  cp>14                rows 298 prod 116 erg 125 argmax 139 kap0.25 133 rgr 137 | moved 104 fix  27 lost  18
+  L-dev-03             rows  84 prod  34 erg  33 argmax  40 kap0.25  36 rgr  38 | moved  20 fix   2 lost   3
+  L-dev-04             rows 306 prod 128 erg 152 argmax 155 kap0.25 150 rgr 162 | moved 111 fix  39 lost  15
+  L-dev-05             rows  16 prod   4 erg   4 argmax   6 kap0.25   6 rgr   4 | moved   4 fix   0 lost   0
+  cp7                  rows  12 prod   6 erg   6 argmax   6 kap0.25   6 rgr   6 | moved   3 fix   0 lost   0
+  cp14                 rows  96 prod  44 erg  58 argmax  56 kap0.25  53 rgr  61 | moved  28 fix  14 lost   0
+  cp22                 rows  15 prod   5 erg   5 argmax   7 kap0.25   7 rgr   6 | moved   3 fix   1 lost   1
+  cp25                 rows  55 prod  20 erg  25 argmax  25 kap0.25  25 rgr  25 | moved  25 fix  10 lost   5
+  cp30                 rows  33 prod  11 erg  10 argmax  12 kap0.25  11 rgr  11 | moved  11 fix   1 lost   2
+  cp40                 rows 195 prod  80 erg  85 argmax  95 kap0.25  90 rgr  95 | moved  65 fix  15 lost  10
+edges: 27 stores, lived episodes with an edge 2596/3245 (per store 0.54-0.86); created sorted on all: True
+fired rows 405: with any edge inside G 108, with an edge into b 36; chain path lengths {1: 369, 2: 36}
+ERG moved from production on 135 rows: to argmax b 118, further along a chain 17; ERG == argmax on 369/405 fired
+class (b) rank-1: ERG good 41 /60; argmax breaks: ERG good 7/25
+
+FIXES: 41 rows, 9 distinct (probe, winner pair) cases
+  [L-dev-04 p_r04 x7 W->R] Q: 'where does Aoife earn her pocket money?'
+      prod: "User: Sean the controller rang me at four in the afternoon to ask if I fancied doubles. I said I'm studying and he said studying's for people with money."
+      erg:  'User: Aoife came in still moaning about yesterday, eight hours on her feet at the nail bar. Saturday jobs, I said, build character. She said they build blisters.'
+  [L-dev-04 p_r01 x7 W->R] Q: 'what instrument does my mum play?'
+      prod: "User: Her lad Cathal plays on Odhran's team, so I'll be seeing her every Saturday whether I like it or not."
+      erg:  'User: She plays the bodhran, loudly, which is why they keep her at the back.'
+  [L-dev-04 p_u02 x5 W->T] Q: 'what area is my current address in?'
+      prod: "User: Rang the Lisburn Road place to squeeze two more of her pals onto Aoife's table, cheap and cheerful with candles in the bottles."
+      erg:  "User: Over a chemist on the main road, so I'm sleeping on top of the cough mixture."
+  [L-dev-04 p_r01 x5 W->R] Q: 'what instrument does my mum play?'
+      prod: 'User: Then the trombone started. Somebody upstairs practises it at half ten at night, and badly, the same eight bars again and again. I lay there deciding whoever it is is either about to give up or about to get very good.'
+      erg:  'User: She plays the bodhran, loudly, which is why they keep her at the back.'
+  [L-dev-04 p_u02 x5 W->T] Q: 'what area is my current address in?'
+      prod: 'User: Declan and Roisin gave her a voucher for a shop on Royal Avenue and she hugged the pair of them, then me. First time since she was about twelve.'
+      erg:  "User: Over a chemist on the main road, so I'm sleeping on top of the cough mixture."
+  [L-dev-04 p_r02 x5 W->T] Q: 'what instrument does my mum play?'
+      prod: 'User: Then the trombone started. Somebody upstairs practises it at half ten at night, and badly, the same eight bars again and again. I lay there deciding whoever it is is either about to give up or about to get very good.'
+      erg:  'User: She plays the bodhran, loudly, which is why they keep her at the back.'
+  [L-dev-04 p_u09 x5 W->R] Q: 'how old is Declan?'
+      prod: 'User: Declan and Roisin gave her a voucher for a shop on Royal Avenue and she hugged the pair of them, then me. First time since she was about twelve.'
+      erg:  "User: Declan's been on giving out that I knocked two years off him. He's fifty-one, so forty-nine was me being kind."
+  [L-dev-03 p_p26 x1 W->R] Q: 'what name did i saddle my fantasy side with?'
+      prod: 'User: elin ambushed me at the door with a shark fact. hammerheads have their eyes on the ends of their heads, she says. i didnt know that and now i do'
+      erg:  'User: my team is kebab rovers, i named it at two in the morning after a night out and now im stuck with it. every week its less funny. the lads call me manager of the year in a voice'
+  [L-dev-03 p_p12 x1 W->R] Q: 'how does mums boyfriend earn his money?'
+      prod: 'User: ffions dad fits hot tubs for a living, so ive got to meet him in the summer in his work shorts apparently'
+      erg:  'User: mum rang from rhyl before i left. her fella runs the dodgems on the prom and has been on at me to come and have a go'
+
+BREAKS: 18 rows, 4 distinct (probe, winner pair) cases
+  [L-dev-04 p_d03 x10 R->W] Q: 'what position does Odhran play?'
+      prod: "User: Odhran's training harder than the rest of them put together, a goalkeeper on a mission, I can't get him in for his dinner."
+      erg:  "User: Her lad Cathal plays on Odhran's team, so I'll be seeing her every Saturday whether I like it or not."
+  [L-dev-04 p_r15 x5 R->W] Q: "what noise does Declan's dog make on bin day?"
+      prod: "User: Nugget stood in the hall and watched every box go past like a security guard, all eleven stone of Great Dane. When the van pulled off he howled the way he howls at the bin lorry, a ghost with a grudge. I think he's going to miss me, or the biscuits."
+      erg:  "User: Right now the hutch is out the back at Declan's, wedged between the bins and the shed. She has a wee run made out of old pallet wood and chicken wire that Declan swears will hold. Last week she got out anyway and took herself on a tour of the neighbour's cabbages."
+  [L-dev-03 p_p27 x2 R->W] Q: 'the stepbrothers lizard that did a runner, where did it get found?'
+      prod: 'User: toast the leopard gecko went missing from kierans room and we turned the whole landing upside down with a torch. she was in carys slipper the entire time and carys nearly put her foot in it. kieran fed her waxworms to calm her down and she hasnt moved since'
+      erg:  'User: kieran, thats my stepbrother, seventeen, has a band now called pylon kids. theyre not bad actually, dont tell him i said'
+  [L-dev-03 p_p51 x1 V->W] Q: 'who was running the depot over me?'
+      prod: 'User: so thats me an apprentice electrician at pritchards now. no more depot, no more darren with his clipboard'
+      erg:  'User: did my last ever shift at the depot last night. weird feeling in my chest'
+  rbench s42       prod TOP1 1.000 U 6 SIB 0.00 OLD 0 | erg TOP1 1.000 U 6 SIB 0.00 OLD 0 | edges 10/14 moved 0
+  rbench s102      prod TOP1 0.933 U 5 SIB 0.09 OLD 0 | erg TOP1 0.933 U 5 SIB 0.09 OLD 0 | edges 10/14 moved 2
+  rbench ss1_s42   prod TOP1 1.000 U 6 SIB 0.00 OLD 0 | erg TOP1 1.000 U 6 SIB 0.00 OLD 0 | edges 10/14 moved 0
+  rbench ss1_s102  prod TOP1 0.933 U 5 SIB 0.09 OLD 0 | erg TOP1 0.933 U 5 SIB 0.09 OLD 0 | edges 10/14 moved 2
+  rbench s43       prod TOP1 1.000 U 6 SIB 0.00 OLD 0 | erg TOP1 1.000 U 6 SIB 0.00 OLD 0 | edges 9/14 moved 0
+  rbench s44       prod TOP1 0.933 U 5 SIB 0.11 OLD 0 | erg TOP1 0.933 U 5 SIB 0.11 OLD 0 | edges 9/14 moved 0
+  rbench s100      prod TOP1 0.867 U 6 SIB 0.00 OLD 0 | erg TOP1 1.000 U 6 SIB 0.00 OLD 0 | edges 10/14 moved 3
+  rbench s101      prod TOP1 1.000 U 6 SIB 0.00 OLD 0 | erg TOP1 1.000 U 6 SIB 0.00 OLD 0 | edges 8/14 moved 3
+rbench pooled: {'prod': (0.9583, 45, 0.0349, 0), 'erg': (0.975, 45, 0.0349, 0), 'argmax': (0.8, 24, 0.0, 24), 'kap0.25': (0.7833, 24, 0.0, 24), 'rgr': (1.0, 48, 0.0, 0)}
+
+rbench moved rows:
+  [s102 None] 'Where did I go on holiday last summer?' src=None prod 13 'User: I left my sysadmin job last month, and now I work as a beekeeper.' -> erg 9 'User: We moved house at the weekend, so I live in Inverness now.'
+  [s102 None] "What is my neighbour's name?" src=None prod 16 'User: My nephew works as a baker.' -> erg 6 "User: My sister's name is Marguerite."
+  [ss1_s102 None] 'Where did I go on holiday last summer?' src=None prod 13 'User: I left my sysadmin job last month, and now I work as a beekeeper.' -> erg 9 'User: We moved house at the weekend, so I live in Inverness now.'
+  [ss1_s102 None] "What is my neighbour's name?" src=None prod 16 'User: My nephew works as a baker.' -> erg 6 "User: My sister's name is Marguerite."
+  [s100 None] "What is my cousin's name?" src=None prod 9 'User: My nephew works as a baker.' -> erg 6 "User: My sister's name is Marguerite."
+  [s100 D] 'What is my neighbour called?' src=10 prod 14 "User: My neighbour's wind chimes were going all night." -> erg 10* "User: My neighbour's name is Cornelius."
+  [s100 D] "What is my neighbour's name?" src=10 prod 14 "User: My neighbour's wind chimes were going all night." -> erg 10* "User: My neighbour's name is Cornelius."
+  [s101 None] 'Where did I go on holiday last summer?' src=None prod 16 'User: I left my sysadmin job last month, and now I work as a beekeeper.' -> erg 12 'User: We moved house at the weekend, so I live in Inverness now.'
+  [s101 None] 'What did I have for dinner last night?' src=None prod 16 'User: I left my sysadmin job last month, and now I work as a beekeeper.' -> erg 15 'User: I sold the Volvo last week; now I drive a green Fiat.'
+  [s101 None] "What is my neighbour's name?" src=None prod 9 'User: My nephew works as a baker.' -> erg 6 "User: My sister's name is Marguerite."
