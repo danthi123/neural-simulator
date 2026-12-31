@@ -1,0 +1,11 @@
+rbench R : rows 120; episodes median 17.0; zero shared content word with the right telling 0.15; episodes sharing a content word with the cue: median 1.0
+LL-R all   : rows 399; episodes median 179; zero shared content word with the right telling 0.25; episodes sharing a content word with the cue: median 11
+LL-R cp<=14: rows 103; episodes median 84; zero shared content word with the right telling 0.15; episodes sharing a content word with the cue: median 5
+LL-R cp>14 : rows 296; episodes median 205.0; zero shared content word with the right telling 0.28; episodes sharing a content word with the cue: median 14.0
+LL-R winner good when right telling shares>=1 word: 148/301
+LL-R winner good when right telling shares none: 18/98
+LL-R ptype direct     good 69/125
+LL-R ptype dup        good 35/71
+LL-R ptype reworded   good 48/121
+LL-R ptype update     good 14/82
+(b) rows 104 ; best right telling is the argmax (pure rule-D loss) 60 ; median score gap argmax-to-winner relative: -0.0165 ; argmax variant good 60 ; kap0.25 good 38

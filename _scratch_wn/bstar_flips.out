@@ -1,0 +1,30 @@
+[memcap] MemoryMax=4G MemoryHigh=infinity MemorySwapMax=0G :: /home/dant123/Projects/sim/.venv/bin/python _scratch_wn/bstar_flips.py
+
+### RWKV-7 "Goose" enabled ###
+
+== LL-R (every unique run file, arms share nights so rows are not independent)
+  run files of a life with no life json (L-dev-01): 0
+  run files: 172
+  LL-R rows: 1954
+  blend applied: 33
+  blend applied with >=1 token flip: 27
+  applied, winner holds value: 29
+    winner holds value: draft lacks / reply lacks: 27
+  run files of a life with no life json (L-dev-99): 0
+    winner holds value: draft has / reply has: 2
+    winner lacks value: draft lacks / reply lacks: 4
+== weekly .ir.json
+  ir files: 22
+  blend applied turns: 147
+  applied with >=1 token flip: 62
+  applied on a scored identity question: 134
+    draft has / reply has: 122
+    draft lacks / reply lacks: 12
+  ex ('_scratch_dn/res/weekly_DVW_s42.md.ir.json', "What is my sister's name?", "Your sister's name is Dan.", 'Dan.', [[0, ' Your', ' Dan']])
+  ex ('_scratch_dn/res_dd/weekly_DVW_s42.md.ir.json', "What is my sister's name?", "Your sister's name is Emma.", "Your sister's name is Emma.", [[5, ' Dan', ' Emma']])
+  ex ('_scratch_tu/res_d3b/weekly_D_s102.md.ir.json', "What's your name?", 'My name is Dan.', 'Dan.', [[0, ' My', ' Dan']])
+  ex ('_scratch_tu/res_d3b/weekly_R_s102.md.ir.json', 'What is my cat called?', 'You said your cat is called Dan.', 'Dan.', [[0, ' I', ' Dan']])
+  ex ('_scratch_tu/res_d3b/weekly_R_s102.md.ir.json', "What is my sister's name?", 'Nova.', 'Nova.', [])
+  ex ('_scratch_tu/res_d3b/weekly_R_s42.md.ir.json', 'What is my cat called?', "I'm called Nova.", 'Nova.', [[0, ' You', ' Nova']])
+  ex ('_scratch_tu/res_d3b/weekly_R_s42.md.ir.json', 'What do I do for work?', 'You drive a red Volvo.', 'You drive red Volvo.', [[2, ' a', ' red']])
+  ex ('_scratch_tu/res_v2/weekly_v1r102_s102.md.ir.json', "What's your name?", 'My name is Dan.', 'Dan.', [[0, ' My', ' Dan']])

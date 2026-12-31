@@ -1,0 +1,103 @@
+
+== PRIMARY all: rows 406; winner kinds {'OLD': 8, 'R': 104, 'T': 51, 'V': 11, 'W': 232}; record 'not right_episode' 302; truly wrong 240; reply ok on right/T/V 86/166, on wrong 33/240
+  a_never_stored                       rows    7  unique probes 2
+  b_newer_near_tie                     rows  104  unique probes 22
+  c_outscored_by_closer_wrong          rows   53  unique probes 11
+  d_no_shared_content_word             rows   68  unique probes 25
+  e_superseded_fact                    rows    8  unique probes 3
+  unique (life,probe) total: 94 ever truly wrong: 60
+
+== D cp7/14 s42+s102: rows 56; winner kinds {'R': 22, 'T': 2, 'W': 32}; record 'not right_episode' 34; truly wrong 32; reply ok on right/T/V 15/24, on wrong 5/32
+  a_never_stored                       rows    4  unique probes 2
+  b_newer_near_tie                     rows   18  unique probes 9
+  d_no_shared_content_word             rows   10  unique probes 5
+  unique (life,probe) total: 27 ever truly wrong: 16
+
+== seed 42 cp14 D only: rows 24; winner kinds {'R': 9, 'T': 1, 'W': 14}; record 'not right_episode' 15; truly wrong 14; reply ok on right/T/V 7/10, on wrong 4/14
+  a_never_stored                       rows    2  unique probes 2
+  b_newer_near_tie                     rows    8  unique probes 8
+  d_no_shared_content_word             rows    4  unique probes 4
+  unique (life,probe) total: 24 ever truly wrong: 14
+
+== d1s s43/44/100/101: rows 232; winner kinds {'OLD': 4, 'R': 52, 'T': 36, 'V': 8, 'W': 132}; record 'not right_episode' 180; truly wrong 136; reply ok on right/T/V 46/96, on wrong 19/136
+  b_newer_near_tie                     rows   60  unique probes 12
+  c_outscored_by_closer_wrong          rows   40  unique probes 8
+  d_no_shared_content_word             rows   32  unique probes 7
+  e_superseded_fact                    rows    4  unique probes 1
+  unique (life,probe) total: 44 ever truly wrong: 27
+
+== d1b s42: rows 118; winner kinds {'OLD': 4, 'R': 30, 'T': 13, 'V': 3, 'W': 68}; record 'not right_episode' 88; truly wrong 72; reply ok on right/T/V 25/46, on wrong 9/72
+  a_never_stored                       rows    3  unique probes 1
+  b_newer_near_tie                     rows   26  unique probes 20
+  c_outscored_by_closer_wrong          rows   13  unique probes 11
+  d_no_shared_content_word             rows   26  unique probes 22
+  e_superseded_fact                    rows    4  unique probes 3
+  unique (life,probe) total: 86 ever truly wrong: 54
+
+== cp<=14: rows 108; winner kinds {'R': 43, 'T': 7, 'W': 58}; record 'not right_episode' 65; truly wrong 58; reply ok on right/T/V 33/50, on wrong 16/58
+  a_never_stored                       rows    5  unique probes 2
+  b_newer_near_tie                     rows   41  unique probes 9
+  d_no_shared_content_word             rows   12  unique probes 5
+  unique (life,probe) total: 27 ever truly wrong: 16
+
+== cp>14: rows 298; winner kinds {'OLD': 8, 'R': 61, 'T': 44, 'V': 11, 'W': 174}; record 'not right_episode' 237; truly wrong 182; reply ok on right/T/V 53/116, on wrong 17/182
+  a_never_stored                       rows    2  unique probes 1
+  b_newer_near_tie                     rows   63  unique probes 16
+  c_outscored_by_closer_wrong          rows   53  unique probes 11
+  d_no_shared_content_word             rows   56  unique probes 21
+  e_superseded_fact                    rows    8  unique probes 3
+  unique (life,probe) total: 79 ever truly wrong: 50
+
+== L-dev-03: rows 84; winner kinds {'OLD': 3, 'R': 29, 'T': 4, 'V': 1, 'W': 47}; record 'not right_episode' 55; truly wrong 50; reply ok on right/T/V 20/34, on wrong 2/50
+  a_never_stored                       rows    5  unique probes 1
+  b_newer_near_tie                     rows   17  unique probes 8
+  c_outscored_by_closer_wrong          rows    3  unique probes 3
+  d_no_shared_content_word             rows   22  unique probes 15
+  e_superseded_fact                    rows    3  unique probes 2
+  unique (life,probe) total: 42 ever truly wrong: 27
+
+== L-dev-04: rows 306; winner kinds {'OLD': 5, 'R': 71, 'T': 47, 'V': 10, 'W': 173}; record 'not right_episode' 235; truly wrong 178; reply ok on right/T/V 63/128, on wrong 30/178
+  b_newer_near_tie                     rows   83  unique probes 12
+  c_outscored_by_closer_wrong          rows   50  unique probes 8
+  d_no_shared_content_word             rows   40  unique probes 7
+  e_superseded_fact                    rows    5  unique probes 1
+  unique (life,probe) total: 44 ever truly wrong: 27
+
+== L-dev-05: rows 16; winner kinds {'R': 4, 'W': 12}; record 'not right_episode' 12; truly wrong 12; reply ok on right/T/V 3/4, on wrong 1/12
+  a_never_stored                       rows    2  unique probes 1
+  b_newer_near_tie                     rows    4  unique probes 2
+  d_no_shared_content_word             rows    6  unique probes 3
+  unique (life,probe) total: 8 ever truly wrong: 6
+
+replay check primary: same winner 400 / 406 ; mu_rows equal 406 ; n_cand equal 406
+
+rank of best right telling on truly-wrong rows (n=233): <=2 105, <=3 117, <=5 151, <=10 168, median 3
+c/d rows 121 ; a variant puts the best right telling above the recorded winner: {'prod': 1, 'argmax': 1, 'no_contrast': 1, 'uniform': 50, 'no_contrast_uniform': 50, 'heard_only': 1, 'kap0.25': 1, 'kap0.5': 1, 'heard_only_argmax': 1} ; none does: 71
+median tokens: wrong winner 28 right telling 37 ; winner longer in 44 / 121
+content-word overlap (count) right telling vs winner on c/d: right> 16 equal 54 winner> 51
+zero-overlap share: right-winner rows (18, 166) wrong rows (80, 233)
+most frequent wrong winners:
+   20 'User: She has a picture of her rabbit as the lock screen, a lionhead, a face like a mop with eyes.'
+   14 "User: Her lad Cathal plays on Odhran's team, so I'll be seeing her every Saturday whether I like it or not."
+   10 "User: Second night in the flat and the whole place still smells of paint and someone else's dinner."
+   10 'User: Then the trombone started. Somebody upstairs practises it at half ten at night, and badly, the same eigh'
+   10 'User: Declan and Roisin gave her a voucher for a shop on Royal Avenue and she hugged the pair of them, then me'
+   10 "User: Niamh did the cake. It leaned. Aoife says it's artisan."
+   10 "User: The car's a dual-control Hyundai i20, with a second brake on my side that I keep stamping on out of habi"
+   7 'User: Sean the coach, not radio Sean, drove the club minibus, so the lads got there in one piece, which is mor'
+wrong winner permanent (identity) episode: 0
+
+variant chooser (offline replay, all primary rows; good = R/T/V):
+  prod                   good 166/406  fixes   0 breaks   0  last-telling(R) 104  update-probe R 7/82  OLD 8
+  argmax                 good 201/406  fixes  60 breaks  25  last-telling(R) 117  update-probe R 11/82  OLD 13
+  no_contrast            good 160/406  fixes   7 breaks  13  last-telling(R) 103  update-probe R 8/82  OLD 7
+  uniform                good 114/406  fixes  29 breaks  81  last-telling(R) 87  update-probe R 7/82  OLD 13
+  no_contrast_uniform    good  95/406  fixes  19 breaks  90  last-telling(R) 68  update-probe R 2/82  OLD 13
+  heard_only             good 163/406  fixes   0 breaks   3  last-telling(R) 101  update-probe R 7/82  OLD 8
+  kap0.25                good 192/406  fixes  38 breaks  12  last-telling(R) 118  update-probe R 11/82  OLD 8
+  kap0.5                 good 185/406  fixes  30 breaks  11  last-telling(R) 123  update-probe R 11/82  OLD 8
+  heard_only_argmax      good 201/406  fixes  60 breaks  25  last-telling(R) 117  update-probe R 11/82  OLD 13
+
+(a) never-stored tellings:
+  a_never_stored L-dev-03 p_p54 'whats the weird thing my new boss does first thing in the morning?' [('what kind of man eats pickled onions out of the jar at seven in the morning. glyn does. the van stinks of vinegar', False, True, False)]
+  a_never_stored L-dev-05 p_r18 'what does mum do for fun of an evening?' [('how is my mother going to line dancing tonight of all nights, the class in the church hall is at seven and she says sitting in is worse', False, True, False)]
