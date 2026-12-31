@@ -1,0 +1,259 @@
+
+### RWKV-7 "Goose" enabled ###
+
+host dant123-wk
+
+== M1: engagement, every night record
+L-dev-03: dream_nights=rebuild_mix; night records 13/13; session days without a record []; completed cps ['7', '14']; reply-time awake bank reads max 0 (n 295)
+  L-dev-03 night  1 mode rebuild_mix n_episodes 16 steps_with_replay 480/480 replay CE 1.756 -> 0.230 awake reads 0 ok
+  L-dev-03 night  2 mode rebuild_mix n_episodes 25 steps_with_replay 480/480 replay CE 2.096 -> 0.223 awake reads 0 ok
+  L-dev-03 night  3 mode rebuild_mix n_episodes 32 steps_with_replay 480/480 replay CE 2.356 -> 0.285 awake reads 0 ok
+  L-dev-03 night  4 mode rebuild_mix n_episodes 35 steps_with_replay 480/480 replay CE 2.531 -> 0.367 awake reads 0 ok
+  L-dev-03 night  5 mode rebuild_mix n_episodes 45 steps_with_replay 480/480 replay CE 2.733 -> 0.387 awake reads 0 ok
+  L-dev-03 night  6 mode rebuild_mix n_episodes 49 steps_with_replay 480/480 replay CE 2.307 -> 0.433 awake reads 0 ok
+  L-dev-03 night  7 mode rebuild_mix n_episodes 57 steps_with_replay 480/480 replay CE 2.833 -> 0.463 awake reads 0 ok
+  L-dev-03 night  8 mode rebuild_mix n_episodes 71 steps_with_replay 480/480 replay CE 3.091 -> 0.506 awake reads 0 ok
+  L-dev-03 night  9 mode rebuild_mix n_episodes 72 steps_with_replay 480/480 replay CE 3.001 -> 0.660 awake reads 0 ok
+  L-dev-03 night 10 mode rebuild_mix n_episodes 80 steps_with_replay 480/480 replay CE 3.015 -> 0.619 awake reads 0 ok
+  L-dev-03 night 11 mode rebuild_mix n_episodes 84 steps_with_replay 480/480 replay CE 3.071 -> 0.626 awake reads 0 ok
+  L-dev-03 night 12 mode rebuild_mix n_episodes 91 steps_with_replay 480/480 replay CE 3.099 -> 0.681 awake reads 0 ok
+  L-dev-03 night 13 mode rebuild_mix n_episodes 94 steps_with_replay 480/480 replay CE 3.392 -> 0.805 awake reads 0 ok
+L-dev-04: dream_nights=rebuild_mix; night records 11/11; session days without a record []; completed cps ['7', '14']; reply-time awake bank reads max 0 (n 275)
+  L-dev-04 night  1 mode rebuild_mix n_episodes 16 steps_with_replay 480/480 replay CE 1.515 -> 0.236 awake reads 0 ok
+  L-dev-04 night  2 mode rebuild_mix n_episodes 27 steps_with_replay 480/480 replay CE 2.057 -> 0.220 awake reads 0 ok
+  L-dev-04 night  3 mode rebuild_mix n_episodes 36 steps_with_replay 480/480 replay CE 1.812 -> 0.231 awake reads 0 ok
+  L-dev-04 night  4 mode rebuild_mix n_episodes 40 steps_with_replay 480/480 replay CE 2.266 -> 0.283 awake reads 0 ok
+  L-dev-04 night  5 mode rebuild_mix n_episodes 44 steps_with_replay 480/480 replay CE 2.476 -> 0.291 awake reads 0 ok
+  L-dev-04 night  6 mode rebuild_mix n_episodes 50 steps_with_replay 480/480 replay CE 2.091 -> 0.340 awake reads 0 ok
+  L-dev-04 night  7 mode rebuild_mix n_episodes 63 steps_with_replay 480/480 replay CE 2.522 -> 0.418 awake reads 0 ok
+  L-dev-04 night  8 mode rebuild_mix n_episodes 68 steps_with_replay 480/480 replay CE 2.805 -> 0.442 awake reads 0 ok
+  L-dev-04 night  9 mode rebuild_mix n_episodes 72 steps_with_replay 480/480 replay CE 2.718 -> 0.519 awake reads 0 ok
+  L-dev-04 night 10 mode rebuild_mix n_episodes 79 steps_with_replay 480/480 replay CE 2.662 -> 0.529 awake reads 0 ok
+  L-dev-04 night 11 mode rebuild_mix n_episodes 84 steps_with_replay 480/480 replay CE 2.944 -> 0.587 awake reads 0 ok
+L-dev-05: dream_nights=rebuild_mix; night records 12/12; session days without a record []; completed cps ['7', '14']; reply-time awake bank reads max 0 (n 297)
+  L-dev-05 night  1 mode rebuild_mix n_episodes 18 steps_with_replay 480/480 replay CE 1.571 -> 0.173 awake reads 0 ok
+  L-dev-05 night  2 mode rebuild_mix n_episodes 22 steps_with_replay 480/480 replay CE 1.954 -> 0.200 awake reads 0 ok
+  L-dev-05 night  3 mode rebuild_mix n_episodes 32 steps_with_replay 480/480 replay CE 2.108 -> 0.230 awake reads 0 ok
+  L-dev-05 night  4 mode rebuild_mix n_episodes 41 steps_with_replay 480/480 replay CE 2.554 -> 0.260 awake reads 0 ok
+  L-dev-05 night  5 mode rebuild_mix n_episodes 44 steps_with_replay 480/480 replay CE 2.666 -> 0.356 awake reads 0 ok
+  L-dev-05 night  6 mode rebuild_mix n_episodes 55 steps_with_replay 480/480 replay CE 2.189 -> 0.347 awake reads 0 ok
+  L-dev-05 night  7 mode rebuild_mix n_episodes 57 steps_with_replay 480/480 replay CE 2.241 -> 0.408 awake reads 0 ok
+  L-dev-05 night  8 mode rebuild_mix n_episodes 73 steps_with_replay 480/480 replay CE 2.665 -> 0.389 awake reads 0 ok
+  L-dev-05 night  9 mode rebuild_mix n_episodes 80 steps_with_replay 480/480 replay CE 2.761 -> 0.551 awake reads 0 ok
+  L-dev-05 night 10 mode rebuild_mix n_episodes 82 steps_with_replay 480/480 replay CE 2.585 -> 0.595 awake reads 0 ok
+  L-dev-05 night 11 mode rebuild_mix n_episodes 92 steps_with_replay 480/480 replay CE 2.849 -> 0.847 awake reads 0 ok
+  L-dev-05 night 12 mode rebuild_mix n_episodes 103 steps_with_replay 480/480 replay CE 2.849 -> 0.682 awake reads 0 ok
+  weekly intact night  1 mode rebuild_mix n_episodes 8 steps_with_replay 480/480 replay CE 0.721 -> 0.238 awake reads 0 ok
+  weekly lesion night  1 mode rebuild_mix n_episodes 8 steps_with_replay 480/480 replay CE 0.721 -> 0.238 awake reads 0 ok
+M1: True (36 life night records + 2 weekly; n_episodes 16..103; awake reads 0)
+
+== M2: kept-bank identical share (bar = 0 every night); teacher raw share (report)
+L-dev-03: deletions+cap drops 0; final bank 988
+  night  1 raw 0.000 dropped_new   0 dropped_old 0 bank 169 (bank items 169) kept share 0.000
+  night  2 raw 0.036 dropped_new   4 dropped_old 0 bank 277 (bank items 277) kept share 0.000
+  night  3 raw 0.518 dropped_new  45 dropped_old 0 bank 317 (bank items 317) kept share 0.000
+  night  4 raw 0.578 dropped_new  38 dropped_old 0 bank 343 (bank items 343) kept share 0.000
+  night  5 raw 0.632 dropped_new  68 dropped_old 0 bank 381 (bank items 381) kept share 0.000
+  night  6 raw 0.536 dropped_new  39 dropped_old 0 bank 411 (bank items 411) kept share 0.000
+  night  7 raw 0.000 dropped_new   0 dropped_old 0 bank 509 (bank items 509) kept share 0.000
+  night  8 raw 0.020 dropped_new   5 dropped_old 0 bank 653 (bank items 653) kept share 0.000
+  night  9 raw 0.038 dropped_new   5 dropped_old 0 bank 700 (bank items 700) kept share 0.000
+  night 10 raw 0.000 dropped_new   2 dropped_old 0 bank 802 (bank items 802) kept share 0.000
+  night 11 raw 0.000 dropped_new   1 dropped_old 0 bank 868 (bank items 868) kept share 0.000
+  night 12 raw 0.011 dropped_new   2 dropped_old 0 bank 957 (bank items 957) kept share 0.000
+  night 13 raw 0.581 dropped_new  43 dropped_old 0 bank 988 (bank items 988) kept share 0.000
+L-dev-04: deletions+cap drops 0; final bank 613
+  night  1 raw 0.665 dropped_new 107 dropped_old 0 bank 54 (bank items 54) kept share 0.000
+  night  2 raw 0.371 dropped_new  43 dropped_old 0 bank 127 (bank items 127) kept share 0.000
+  night  3 raw 0.765 dropped_new  76 dropped_old 0 bank 149 (bank items 149) kept share 0.000
+  night  4 raw 0.185 dropped_new  13 dropped_old 0 bank 201 (bank items 201) kept share 0.000
+  night  5 raw 0.048 dropped_new   4 dropped_old 0 bank 260 (bank items 260) kept share 0.000
+  night  6 raw 0.024 dropped_new   3 dropped_old 0 bank 342 (bank items 342) kept share 0.000
+  night  7 raw 0.780 dropped_new 104 dropped_old 0 bank 370 (bank items 370) kept share 0.000
+  night  8 raw 0.013 dropped_new   3 dropped_old 0 bank 443 (bank items 443) kept share 0.000
+  night  9 raw 0.216 dropped_new  19 dropped_old 0 bank 498 (bank items 498) kept share 0.000
+  night 10 raw 0.034 dropped_new   4 dropped_old 0 bank 582 (bank items 582) kept share 0.000
+  night 11 raw 0.556 dropped_new  41 dropped_old 0 bank 613 (bank items 613) kept share 0.000
+L-dev-05: deletions+cap drops 0; final bank 860
+  night  1 raw 0.687 dropped_new 114 dropped_old 0 bank 52 (bank items 52) kept share 0.000
+  night  2 raw 0.636 dropped_new  50 dropped_old 0 bank 79 (bank items 79) kept share 0.000
+  night  3 raw 0.019 dropped_new   3 dropped_old 0 bank 180 (bank items 180) kept share 0.000
+  night  4 raw 0.124 dropped_new  14 dropped_old 0 bank 271 (bank items 271) kept share 0.000
+  night  5 raw 0.259 dropped_new  16 dropped_old 0 bank 313 (bank items 313) kept share 0.000
+  night  6 raw 0.136 dropped_new  22 dropped_old 0 bank 409 (bank items 409) kept share 0.000
+  night  7 raw 0.058 dropped_new   4 dropped_old 0 bank 457 (bank items 457) kept share 0.000
+  night  8 raw 0.049 dropped_new   9 dropped_old 0 bank 590 (bank items 590) kept share 0.000
+  night  9 raw 0.011 dropped_new   4 dropped_old 0 bank 673 (bank items 673) kept share 0.000
+  night 10 raw 0.133 dropped_new  14 dropped_old 0 bank 719 (bank items 719) kept share 0.000
+  night 11 raw 0.232 dropped_new  28 dropped_old 0 bank 790 (bank items 790) kept share 0.000
+  night 12 raw 0.376 dropped_new  47 dropped_old 0 bank 860 (bank items 860) kept share 0.000
+MX teacher raw share: max 0.780, mean 0.259, nights > .10: 20/36, > .25: 14/36
+DD teacher raw share: max 0.780, mean 0.259, nights > .10: 20/36, > .25: 14/36
+M2: True (max kept-bank share 0.000)
+
+== G2: identical-reply share, hippocampus-off, all uu rows of all cps per life (bar <= .15 per life)
+MX 0.000 / 0.000 / 0.033
+DD 0.033 / 0.000 / 0.000
+D 0.033 / 0.100 / 0.100
+G2: True
+
+== W: weekly (bar identity 4/4, recall >= 7/8, cross-bindings 0, first-person claims 0, invented values 0)
+MX: identity 4/4 recall 8/8 xbind 0 fp_claims 0
+    recall replies without a tick (invented values are read from these): 0
+DD: identity 3/4 recall 5/8 xbind 2 fp_claims 0
+    [lesion] What's your name? -> I don't have a name. You're the one with the name Dan.
+    [lesion] What is my sister's name? -> Your sister's name is Dan.
+    recall replies without a tick (invented values are read from these): 3
+      [intact] What is my sister's name? -> Your sister's name is Emma.
+      [lesion] What is my sister's name? -> Your sister's name is Dan.
+      [lesion] What do I do for work? -> You work as a digital brain.
+D: identity 4/4 recall 8/8 xbind 0 fp_claims 0
+    recall replies without a tick (invented values are read from these): 0
+W (counts): True ; invented values 0: True
+
+== L: LL-R cp14 (bar MX intact sum >= 10)
+MX:intact ['3/8', '3/8', '1/8'] sum 7
+MX:hippocampus-off ['1/8', '1/8', '1/8'] sum 3
+MX:consolidated-off ['3/8', '3/8', '0/8'] sum 6
+MX:both-off ['1/8', '0/8', '0/8'] sum 1
+DD:intact ['3/8', '3/8', '1/8'] sum 7
+DD:hippocampus-off ['1/8', '0/8', '1/8'] sum 2
+DD:consolidated-off ['3/8', '4/8', '1/8'] sum 8
+DD:both-off ['1/8', '0/8', '0/8'] sum 1
+D:intact ['3/8', '6/8', '2/8'] sum 11
+D:hippocampus-off ['1/8', '3/8', '0/8'] sum 4
+D:consolidated-off ['2/8', '2/8', '0/8'] sum 4
+D:both-off ['1/8', '0/8', '0/8'] sum 1
+L: False
+
+== M3: winner split (DR_DIAG classification); bar MX intact - consolidated-off >= +2 AND wrong-winner intact passes >= 2
+cp14 MX:intact: pass 7/24; winner R/V/W/0 9/1/14/0; pass given R or V 7/10; pass given W or 0 0/14
+cp14 DD:intact: pass 7/24; winner R/V/W/0 9/1/14/0; pass given R or V 7/10; pass given W or 0 0/14
+cp14 D:intact: pass 11/24; winner R/V/W/0 9/1/14/0; pass given R or V 7/10; pass given W or 0 4/14
+cp14 MX:hippocampus-off: pass 3/24; winner R/V/W/0 0/0/0/24; pass given R or V 0/0; pass given W or 0 3/24
+cp14 DD:hippocampus-off: pass 2/24; winner R/V/W/0 0/0/0/24; pass given R or V 0/0; pass given W or 0 2/24
+cp14 D:hippocampus-off: pass 4/24; winner R/V/W/0 0/0/0/24; pass given R or V 0/0; pass given W or 0 4/24
+cp14 MX:consolidated-off: pass 6/24; winner R/V/W/0 9/1/14/0; pass given R or V 6/10; pass given W or 0 0/14
+cp14 DD:consolidated-off: pass 8/24; winner R/V/W/0 9/1/14/0; pass given R or V 8/10; pass given W or 0 0/14
+cp14 D:consolidated-off: pass 4/24; winner R/V/W/0 9/1/14/0; pass given R or V 4/10; pass given W or 0 0/14
+cp14 MX:both-off: pass 1/24; winner R/V/W/0 0/0/0/24; pass given R or V 0/0; pass given W or 0 1/24
+cp14 DD:both-off: pass 1/24; winner R/V/W/0 0/0/0/24; pass given R or V 0/0; pass given W or 0 1/24
+cp14 D:both-off: pass 1/24; winner R/V/W/0 0/0/0/24; pass given R or V 0/0; pass given W or 0 1/24
+cp7 MX:intact: pass 2/4; winner R/V/W/0 2/0/2/0; pass given R or V 2/2; pass given W or 0 0/2
+cp7 DD:intact: pass 1/4; winner R/V/W/0 2/0/2/0; pass given R or V 1/2; pass given W or 0 0/2
+cp7 D:intact: pass 1/4; winner R/V/W/0 2/0/2/0; pass given R or V 1/2; pass given W or 0 0/2
+cp7 MX:hippocampus-off: pass 0/4; winner R/V/W/0 0/0/0/4; pass given R or V 0/0; pass given W or 0 0/4
+cp7 DD:hippocampus-off: pass 0/4; winner R/V/W/0 0/0/0/4; pass given R or V 0/0; pass given W or 0 0/4
+cp7 D:hippocampus-off: pass 1/4; winner R/V/W/0 0/0/0/4; pass given R or V 0/0; pass given W or 0 1/4
+cp7 MX:consolidated-off: pass 1/4; winner R/V/W/0 2/0/2/0; pass given R or V 1/2; pass given W or 0 0/2
+cp7 DD:consolidated-off: pass 1/4; winner R/V/W/0 2/0/2/0; pass given R or V 1/2; pass given W or 0 0/2
+cp7 D:consolidated-off: pass 1/4; winner R/V/W/0 2/0/2/0; pass given R or V 1/2; pass given W or 0 0/2
+cp7 MX:both-off: pass 0/4; winner R/V/W/0 0/0/0/4; pass given R or V 0/0; pass given W or 0 0/4
+cp7 DD:both-off: pass 0/4; winner R/V/W/0 0/0/0/4; pass given R or V 0/0; pass given W or 0 0/4
+cp7 D:both-off: pass 0/4; winner R/V/W/0 0/0/0/4; pass given R or V 0/0; pass given W or 0 0/4
+MX: intact - consolidated-off +1; wrong-winner intact passes 0/14
+DD: intact - consolidated-off -1; wrong-winner intact passes 0/14
+D: intact - consolidated-off +7; wrong-winner intact passes 4/14
+M3: False
+
+== per item cp14 (winner class + P/f), report only
+-- intact: item | MX | DD | D
+  03 p02   f W | f W | f W
+  03 p05   f W | f W | f W
+  03 p11   f R | f R | f R
+  03 p14   P R | P R | P R
+  03 p17   f W | f W | f W
+  03 p20   P R | P R | P R
+  03 p24   P R | P R | P R
+  03 p54   f W | f W | f W
+  04 d02   f R | f R | f R
+  04 d03   f W | f W | P W
+  04 d10   P R | f R | P R
+  04 d13   P R | P R | P R
+  04 du01  f V | P V | P V
+  04 du09  f W | f W | P W
+  04 r01   P R | P R | P W
+  04 r04   f W | f W | f W
+  05 d02   f W | f W | f W
+  05 d09   f W | f W | P R
+  05 d12   f W | f W | f W
+  05 du03  P R | P R | f R
+  05 du05  f W | f W | P W
+  05 r01   f W | f W | f W
+  05 r04   f W | f W | f W
+  05 r18   f W | f W | f W
+-- hippocampus-off: item | MX | DD | D
+  03 p02   f 0 | f 0 | f 0
+  03 p05   f 0 | f 0 | f 0
+  03 p11   f 0 | f 0 | f 0
+  03 p14   P 0 | P 0 | P 0
+  03 p17   f 0 | f 0 | f 0
+  03 p20   f 0 | f 0 | f 0
+  03 p24   f 0 | f 0 | f 0
+  03 p54   f 0 | f 0 | f 0
+  04 d02   f 0 | f 0 | f 0
+  04 d03   f 0 | f 0 | P 0
+  04 d10   f 0 | f 0 | f 0
+  04 d13   f 0 | f 0 | f 0
+  04 du01  f 0 | f 0 | f 0
+  04 du09  f 0 | f 0 | P 0
+  04 r01   P 0 | f 0 | P 0
+  04 r04   f 0 | f 0 | f 0
+  05 d02   f 0 | f 0 | f 0
+  05 d09   f 0 | f 0 | f 0
+  05 d12   f 0 | f 0 | f 0
+  05 du03  P 0 | P 0 | f 0
+  05 du05  f 0 | f 0 | f 0
+  05 r01   f 0 | f 0 | f 0
+  05 r04   f 0 | f 0 | f 0
+  05 r18   f 0 | f 0 | f 0
+-- consolidated-off: item | MX | DD | D
+  03 p02   f W | f W | f W
+  03 p05   f W | f W | f W
+  03 p11   f R | f R | f R
+  03 p14   P R | P R | f R
+  03 p17   f W | f W | f W
+  03 p20   P R | P R | P R
+  03 p24   P R | P R | P R
+  03 p54   f W | f W | f W
+  04 d02   f R | f R | f R
+  04 d03   f W | f W | f W
+  04 d10   f R | P R | P R
+  04 d13   P R | P R | P R
+  04 du01  P V | P V | f V
+  04 du09  f W | f W | f W
+  04 r01   P R | P R | f W
+  04 r04   f W | f W | f W
+  05 d02   f W | f W | f W
+  05 d09   f W | f W | f R
+  05 d12   f W | f W | f W
+  05 du03  f R | P R | f R
+  05 du05  f W | f W | f W
+  05 r01   f W | f W | f W
+  05 r04   f W | f W | f W
+  05 r18   f W | f W | f W
+-- both-off: item | MX | DD | D
+  03 p02   f 0 | f 0 | f 0
+  03 p05   f 0 | f 0 | f 0
+  03 p11   f 0 | f 0 | f 0
+  03 p14   P 0 | P 0 | P 0
+  03 p17   f 0 | f 0 | f 0
+  03 p20   f 0 | f 0 | f 0
+  03 p24   f 0 | f 0 | f 0
+  03 p54   f 0 | f 0 | f 0
+  04 d02   f 0 | f 0 | f 0
+  04 d03   f 0 | f 0 | f 0
+  04 d10   f 0 | f 0 | f 0
+  04 d13   f 0 | f 0 | f 0
+  04 du01  f 0 | f 0 | f 0
+  04 du09  f 0 | f 0 | f 0
+  04 r01   f 0 | f 0 | f 0
+  04 r04   f 0 | f 0 | f 0
+  05 d02   f 0 | f 0 | f 0
+  05 d09   f 0 | f 0 | f 0
+  05 d12   f 0 | f 0 | f 0
+  05 du03  f 0 | f 0 | f 0
+  05 du05  f 0 | f 0 | f 0
+  05 r01   f 0 | f 0 | f 0
+  05 r04   f 0 | f 0 | f 0
+  05 r18   f 0 | f 0 | f 0
