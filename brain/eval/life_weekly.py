@@ -671,6 +671,8 @@ def probe_arm(trunk: str, cortex, arm: str, qs: list, ctx: dict, sim, seed: int,
                 row["morning_gist"] = info["morning_gist"]
             if "remind" in info:   # only with Brain(remind_every_turn=...): fired, source, episode, z, score, gold
                 row["remind"] = info["remind"]
+            if "think_rescue" in info:   # only with Brain(think_rescue=N), on a turn whose reply was empty
+                row["think_rescue"] = info["think_rescue"]
             if "dream_nights" in info:   # only with Brain(dream_nights=...): the awake bank-read counter (DN E5)
                 row["dream_nights"] = info["dream_nights"]
             rows.append(row)

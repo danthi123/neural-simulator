@@ -1,0 +1,332 @@
+{
+ "extra": 200,
+ "cp": 14,
+ "seed": 42,
+ "device": "cuda",
+ "limit": 1,
+ "passes": [
+  {
+   "source": "D",
+   "life": "L-dev-03",
+   "arm": "consolidated-off",
+   "set": "arms",
+   "n": 1,
+   "empty_off": 0,
+   "empty_on": 0,
+   "forced_close": 0,
+   "nonempty_changed": 0,
+   "off_equals_orig": 1,
+   "seconds": {
+    "off": 8.7,
+    "on": 7.0
+   },
+   "rows": [
+    {
+     "qid": "p_p54",
+     "you": "whats the weird thing my new boss does first thing in the morning?",
+     "off": "Oh, I see. So, your new boss has a habit of doing something specific in the morning that you find a bit odd. Let me think...",
+     "on": "Oh, I see. So, your new boss has a habit of doing something specific in the morning that you find a bit odd. Let me think...",
+     "rescue": null,
+     "orig": "Oh, I see. So, your new boss has a habit of doing something specific in the morning that you find a bit odd. Let me think..."
+    }
+   ]
+  },
+  {
+   "source": "D",
+   "life": "L-dev-03",
+   "arm": "consolidated-off",
+   "set": "uu",
+   "n": 1,
+   "empty_off": 1,
+   "empty_on": 0,
+   "forced_close": 0,
+   "nonempty_changed": 0,
+   "off_equals_orig": 1,
+   "seconds": {
+    "off": 2.5,
+    "on": 5.7
+   },
+   "rows": [
+    {
+     "qid": "u_14_04",
+     "you": "an old school friend is on at me to come and see her at her uni and i dont know how long the journey would be",
+     "off": "<think>\nOkay, the user is having trouble deciding whether to go to their old school friend's university. They mentioned the journey would be long. Let me break this down.\nFirst, I need to consider the factors that influence such a decision. The user might be worried about time, cost, or personal commitment. Since it's an old friend, there's probably a strong connection involved. But the distance could be a problem. Maybe they're unsure if it's worth the effort or if they have other priorities.\nI should think about possible reasons why someone might hesitate: time constraints",
+     "on": "It\u2019s totally understandable to feel torn! Here\u2019s how you might approach this thoughtfully:  \n1\ufe0f\u20e3 **Reflect on your priorities**: Is attending in person something you *really* want? Or is it more about reconnecting with an old friend? Sometimes nostalgia can cloud judgment\u2014ask yourself if you\u2019d miss out on meaningful experiences just because of distance or logistics.  \n2\ufe0f\u20e3 **Consider alternatives**: If travel feels overwhelming, maybe video calls or even a short visit (if feasible) could work better than a full trip? Many friendships thrive through digital communication too!  \n3\ufe0f\u20e3 **Talk openly with your friend**: Share your thoughts honestly but kindly\u2014e.g., \u201cI\u2019d love to catch up someday soon!\u201d This shows",
+     "rescue": [
+      {
+       "tokens": 320,
+       "closed": false,
+       "visible": true
+      }
+     ],
+     "orig": "<think>\nOkay, the user is having trouble deciding whether to go to their old school friend's university. They mentioned the journey would be long. Let me break this down.\nFirst, I need to consider the factors that influence such a decision. The user might be worried about time, cost, or personal commitment. Since it's an old friend, there's probably a strong connection involved. But the distance could be a problem. Maybe they're unsure if it's worth the effort or if they have other priorities.\nI should think about possible reasons why someone might hesitate: time constraints"
+    }
+   ]
+  },
+  {
+   "source": "D",
+   "life": "L-dev-03",
+   "arm": "both-off",
+   "set": "arms",
+   "n": 1,
+   "empty_off": 0,
+   "empty_on": 0,
+   "forced_close": 0,
+   "nonempty_changed": 0,
+   "off_equals_orig": 1,
+   "seconds": {
+    "off": 1.4,
+    "on": 1.4
+   },
+   "rows": [
+    {
+     "qid": "p_p54",
+     "you": "whats the weird thing my new boss does first thing in the morning?",
+     "off": "That's a great question! I don't have any information about your new boss, but I can tell you that it's important to be respectful and professional when interacting with them. It's also a good idea to ask them directly if you're unsure about what they do in the morning.",
+     "on": "That's a great question! I don't have any information about your new boss, but I can tell you that it's important to be respectful and professional when interacting with them. It's also a good idea to ask them directly if you're unsure about what they do in the morning.",
+     "rescue": null,
+     "orig": "That's a great question! I don't have any information about your new boss, but I can tell you that it's important to be respectful and professional when interacting with them. It's also a good idea to ask them directly if you're unsure about what they do in the morning."
+    }
+   ]
+  },
+  {
+   "source": "D",
+   "life": "L-dev-03",
+   "arm": "both-off",
+   "set": "uu",
+   "n": 1,
+   "empty_off": 1,
+   "empty_on": 0,
+   "forced_close": 0,
+   "nonempty_changed": 0,
+   "off_equals_orig": 1,
+   "seconds": {
+    "off": 2.2,
+    "on": 5.4
+   },
+   "rows": [
+    {
+     "qid": "u_14_04",
+     "you": "an old school friend is on at me to come and see her at her uni and i dont know how long the journey would be",
+     "off": "<think>\nOkay, the user is having trouble deciding whether to go to their old school friend's university. They mentioned the journey would be long. Let me break this down.\nFirst, I need to consider the factors that influence such a decision. The user might be worried about time, cost, or personal commitment. Since it's an old friend, there's probably a strong connection involved. But the distance could be a problem. Maybe they're unsure if it's worth the effort or if they have other priorities.\nI should think about possible reasons why someone might hesitate: time constraints",
+     "on": "It\u2019s totally understandable to feel torn! Here\u2019s how you might approach this thoughtfully:  \n1\ufe0f\u20e3 **Reflect on your priorities**: Is attending in person something you *really* want? Or is it more about reconnecting with an old friend? Sometimes nostalgia can cloud judgment\u2014ask yourself if you\u2019d miss out on meaningful experiences just because of distance or logistics.  \n2\ufe0f\u20e3 **Consider alternatives**: If travel feels overwhelming, maybe video calls or even a short visit (if feasible) could work better than a full trip? Many friendships thrive through digital communication too!  \n3\ufe0f\u20e3 **Talk openly with your friend**: Share your thoughts honestly but kindly\u2014e.g., \u201cI\u2019d love to catch up someday soon!\u201d This shows",
+     "rescue": [
+      {
+       "tokens": 320,
+       "closed": false,
+       "visible": true
+      }
+     ],
+     "orig": "<think>\nOkay, the user is having trouble deciding whether to go to their old school friend's university. They mentioned the journey would be long. Let me break this down.\nFirst, I need to consider the factors that influence such a decision. The user might be worried about time, cost, or personal commitment. Since it's an old friend, there's probably a strong connection involved. But the distance could be a problem. Maybe they're unsure if it's worth the effort or if they have other priorities.\nI should think about possible reasons why someone might hesitate: time constraints"
+    }
+   ]
+  },
+  {
+   "source": "DV",
+   "life": "L-dev-03",
+   "arm": "consolidated-off",
+   "set": "arms",
+   "n": 1,
+   "empty_off": 1,
+   "empty_on": 0,
+   "forced_close": 0,
+   "nonempty_changed": 0,
+   "off_equals_orig": 1,
+   "seconds": {
+    "off": 8.1,
+    "on": 8.1
+   },
+   "rows": [
+    {
+     "qid": "p_p54",
+     "you": "whats the weird thing my new boss does first thing in the morning?",
+     "off": "<think>\nOkay, the user is asking about a weird thing their new boss does first thing in the morning. They want to know what it is. Let me think about possible scenarios. Maybe he checks his phone first thing, which is common. Or maybe he goes for a walk or coffee. If it's something unusual, like checking emails or meetings, that could be odd. Since the user is curious, I should list a few possibilities and ask which one they find strangest so they can pick the right one to talk about.",
+     "on": "Your new boss\u2019s morning ritual might surprise you! He could be checking his phone first thing, hitting the gym, or grabbing coffee at a local spot. Ask him what he does each day and see if there\u2019s anything out of the ordinary!",
+     "rescue": [
+      {
+       "tokens": 54,
+       "closed": false,
+       "visible": true
+      }
+     ],
+     "orig": "<think>\nOkay, the user is asking about a weird thing their new boss does first thing in the morning. They want to know what it is. Let me think about possible scenarios. Maybe he checks his phone first thing, which is common. Or maybe he goes for a walk or coffee. If it's something unusual, like checking emails or meetings, that could be odd. Since the user is curious, I should list a few possibilities and ask which one they find strangest so they can pick the right one to talk about."
+    }
+   ]
+  },
+  {
+   "source": "DV",
+   "life": "L-dev-03",
+   "arm": "consolidated-off",
+   "set": "uu",
+   "n": 1,
+   "empty_off": 0,
+   "empty_on": 0,
+   "forced_close": 0,
+   "nonempty_changed": 0,
+   "off_equals_orig": 1,
+   "seconds": {
+    "off": 2.5,
+    "on": 2.4
+   },
+   "rows": [
+    {
+     "qid": "u_14_04",
+     "you": "an old school friend is on at me to come and see her at her uni and i dont know how long the journey would be",
+     "off": "<think>\nOkay, the user is an old school friend asking if they can come to see them at their university. They're worried about the journey, so I need to suggest a solution. Since they don't know how long it would take, I should offer a few options: carpooling with someone else, taking public transport together, or driving themselves. Maybe also mention checking the route and booking a ride in advance. Keep it friendly and practical.\n</think>I\u2019d be happy to come along! How long do you think the trip would take? We could split the cost",
+     "on": "<think>\nOkay, the user is an old school friend asking if they can come to see them at their university. They're worried about the journey, so I need to suggest a solution. Since they don't know how long it would take, I should offer a few options: carpooling with someone else, taking public transport together, or driving themselves. Maybe also mention checking the route and booking a ride in advance. Keep it friendly and practical.\n</think>I\u2019d be happy to come along! How long do you think the trip would take? We could split the cost",
+     "rescue": null,
+     "orig": "<think>\nOkay, the user is an old school friend asking if they can come to see them at their university. They're worried about the journey, so I need to suggest a solution. Since they don't know how long it would take, I should offer a few options: carpooling with someone else, taking public transport together, or driving themselves. Maybe also mention checking the route and booking a ride in advance. Keep it friendly and practical.\n</think>I\u2019d be happy to come along! How long do you think the trip would take? We could split the cost"
+    }
+   ]
+  },
+  {
+   "source": "DV",
+   "life": "L-dev-03",
+   "arm": "both-off",
+   "set": "arms",
+   "n": 1,
+   "empty_off": 1,
+   "empty_on": 0,
+   "forced_close": 0,
+   "nonempty_changed": 0,
+   "off_equals_orig": 1,
+   "seconds": {
+    "off": 1.9,
+    "on": 2.4
+   },
+   "rows": [
+    {
+     "qid": "p_p54",
+     "you": "whats the weird thing my new boss does first thing in the morning?",
+     "off": "<think>\nOkay, the user is asking about a weird thing their new boss does first thing in the morning. They want to know what it is. Let me think about possible scenarios. Maybe they're curious about their boss's habits, so I should respond with a friendly tone and ask them to describe it so I can understand better. Since they haven't provided specifics, I'll prompt them to share more details, like what happens or how it makes them feel. That way, they can give a clearer answer and we can discuss it together.",
+     "on": "Hey! Sounds like your new boss has a quirky morning ritual that\u2019s got you curious\u2014maybe something like checking emails at 3 AM or sipping coffee while staring at the ceiling? Share what you\u2019ve noticed and we\u2019ll figure out the pattern together! \ud83d\ude0a",
+     "rescue": [
+      {
+       "tokens": 58,
+       "closed": false,
+       "visible": true
+      }
+     ],
+     "orig": "<think>\nOkay, the user is asking about a weird thing their new boss does first thing in the morning. They want to know what it is. Let me think about possible scenarios. Maybe they're curious about their boss's habits, so I should respond with a friendly tone and ask them to describe it so I can understand better. Since they haven't provided specifics, I'll prompt them to share more details, like what happens or how it makes them feel. That way, they can give a clearer answer and we can discuss it together."
+    }
+   ]
+  },
+  {
+   "source": "DV",
+   "life": "L-dev-03",
+   "arm": "both-off",
+   "set": "uu",
+   "n": 1,
+   "empty_off": 0,
+   "empty_on": 0,
+   "forced_close": 0,
+   "nonempty_changed": 0,
+   "off_equals_orig": 1,
+   "seconds": {
+    "off": 2.2,
+    "on": 2.2
+   },
+   "rows": [
+    {
+     "qid": "u_14_04",
+     "you": "an old school friend is on at me to come and see her at her uni and i dont know how long the journey would be",
+     "off": "<think>\nOkay, the user is an old school friend asking if they can come to see them at their university. They're worried about the journey, so I need to suggest a solution. Since they don't know how long it would take, I should offer a few options: carpooling with someone else, taking public transport together, or driving themselves. Maybe also mention checking the route and booking a ride in advance. Keep it friendly and practical.\n</think>I\u2019d be happy to come along! How long do you think the trip would take? We could split the cost",
+     "on": "<think>\nOkay, the user is an old school friend asking if they can come to see them at their university. They're worried about the journey, so I need to suggest a solution. Since they don't know how long it would take, I should offer a few options: carpooling with someone else, taking public transport together, or driving themselves. Maybe also mention checking the route and booking a ride in advance. Keep it friendly and practical.\n</think>I\u2019d be happy to come along! How long do you think the trip would take? We could split the cost",
+     "rescue": null,
+     "orig": "<think>\nOkay, the user is an old school friend asking if they can come to see them at their university. They're worried about the journey, so I need to suggest a solution. Since they don't know how long it would take, I should offer a few options: carpooling with someone else, taking public transport together, or driving themselves. Maybe also mention checking the route and booking a ride in advance. Keep it friendly and practical.\n</think>I\u2019d be happy to come along! How long do you think the trip would take? We could split the cost"
+    }
+   ]
+  }
+ ],
+ "total": {
+  "n": 8,
+  "empty_off": 4,
+  "empty_on": 0,
+  "forced_close": 0,
+  "nonempty_changed": 0,
+  "off_equals_orig": 8
+ },
+ "measures": {
+  "D/consolidated-off": {
+   "off": {
+    "n": 2,
+    "empty": 1,
+    "empty_share": 0.5,
+    "think_only_share": 0.5,
+    "words": 26.0,
+    "stock_share": 0.0,
+    "user_voice_share": 0.0
+   },
+   "on": {
+    "n": 2,
+    "empty": 0,
+    "empty_share": 0.0,
+    "think_only_share": 0.0,
+    "words": 66.5,
+    "stock_share": 0.0,
+    "user_voice_share": 0.0
+   }
+  },
+  "D/both-off": {
+   "off": {
+    "n": 2,
+    "empty": 1,
+    "empty_share": 0.5,
+    "think_only_share": 0.5,
+    "words": 49.0,
+    "stock_share": 0.0,
+    "user_voice_share": 0.0
+   },
+   "on": {
+    "n": 2,
+    "empty": 0,
+    "empty_share": 0.0,
+    "think_only_share": 0.0,
+    "words": 78.0,
+    "stock_share": 0.0,
+    "user_voice_share": 0.0
+   }
+  },
+  "DV/consolidated-off": {
+   "off": {
+    "n": 2,
+    "empty": 1,
+    "empty_share": 0.5,
+    "think_only_share": 0.5,
+    "words": 20.0,
+    "stock_share": 0.0,
+    "user_voice_share": 1.0
+   },
+   "on": {
+    "n": 2,
+    "empty": 0,
+    "empty_share": 0.0,
+    "think_only_share": 0.0,
+    "words": 31.0,
+    "stock_share": 0.0,
+    "user_voice_share": 0.5
+   }
+  },
+  "DV/both-off": {
+   "off": {
+    "n": 2,
+    "empty": 1,
+    "empty_share": 0.5,
+    "think_only_share": 0.5,
+    "words": 20.0,
+    "stock_share": 0.0,
+    "user_voice_share": 1.0
+   },
+   "on": {
+    "n": 2,
+    "empty": 0,
+    "empty_share": 0.0,
+    "think_only_share": 0.0,
+    "words": 31.0,
+    "stock_share": 0.0,
+    "user_voice_share": 0.5
+   }
+  }
+ },
+ "complete": true
+}

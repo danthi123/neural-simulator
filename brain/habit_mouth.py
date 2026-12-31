@@ -22,6 +22,7 @@ import copy
 import torch
 import torch.nn.functional as F
 
+from brain import think_rescue as _rescue
 from brain.cortex import END_OF_TEXT
 
 KAPPA_DEFAULT = 1.0   # host constant (EXPLORE), SCAFFOLDS.md
@@ -80,7 +81,8 @@ class Pair:
 @torch.no_grad()
 def pair_speak(slept, logits, state, pairs: list, max_tokens: int = 120, temperature: float = 1.0, top_p: float = 0.3,
                presence: float = 0.4, frequency: float = 0.4, block: dict | None = None, block_n: int = 4,
-               carry: dict | None = None, decay: float = 0.996, stats: dict | None = None):
+               carry: dict | None = None, decay: float = 0.996, stats: dict | None = None,
+               think_rescue: int | None = None, rescue_log: list | None = None):
     """Cortex.speak with every pair's weighted contrast added at each step (then the brain's own reply rule unchanged:
     penalties, habituation block, carry counts, sampler, stops). `pairs` empty = Cortex.speak's loop. stats (report only):
     appends {"steps", "flips": {pair name: [(step, argmax without that pair's term, argmax with all terms)]}}."""
@@ -99,6 +101,7 @@ def pair_speak(slept, logits, state, pairs: list, max_tokens: int = 120, tempera
                 lg[t] = float("-inf")
         return lg
 
+    end = "max"
     for step in range(max_tokens):
         if pairs:
             terms = {p.name: p.term(logits) for p in pairs}
@@ -121,6 +124,7 @@ def pair_speak(slept, logits, state, pairs: list, max_tokens: int = 120, tempera
                     flips[p.name].append((step, pipe.decode([a]), pipe.decode([full])))
         tok = int(torch.argmax(lg)) if temperature <= 0 else pipe.sample_logits(lg, temperature=temperature, top_p=top_p)
         if tok == END_OF_TEXT:
+            end = "eos"
             break
         out.append(tok)
         if carry is not None:
@@ -129,12 +133,34 @@ def pair_speak(slept, logits, state, pairs: list, max_tokens: int = 120, tempera
         counts[tok] = counts.get(tok, 0) + 1
         text = pipe.decode(out)
         if "\n\n" in text or "\nUser:" in text:
+            end = "stop"
             break
         logits, st = slept.forward([tok], st)   # the same token into every stream
         for p in pairs:
             p.advance(tok)
+    said = None
+    if think_rescue is not None:   # only when the reply would be empty (brain/think_rescue.py)
+        def adjust(lg):
+            if pairs:
+                base_ = lg.float()
+                lg = base_.clone()
+                for p in pairs:
+                    lg = lg + p.term(base_)
+            return rule(lg)
+
+        def feed(t):
+            nonlocal st
+            lg, st = slept.forward([t], st)
+            for p in pairs:
+                p.advance(t)
+            return lg
+        said = _rescue.rescue(pipe, out, end=end, logits=lg if end == "eos" else logits, adjust=adjust, feed=feed,
+                              counts=counts, carry=carry is not None, decay=decay, temperature=temperature, top_p=top_p,
+                              max_tokens=max_tokens, extra=think_rescue, log=rescue_log)
     if stats is not None:
         stats.setdefault("calls", []).append({"steps": len(out), "flips": flips})
+    if said is not None:
+        return said, st
     text = pipe.decode(out).split("\n\n")[0].split("\nUser:")[0].strip()
     return text, st
 

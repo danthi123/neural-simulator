@@ -17,6 +17,7 @@ import copy
 import torch
 import torch.nn.functional as F
 
+from brain import think_rescue as _rescue
 from brain.cortex import END_OF_TEXT
 
 
@@ -29,7 +30,7 @@ def contrast(lu, l0) -> torch.Tensor:
 def blend_speak(slept, frozen, logits, state, fu: tuple, f0: tuple, lam: float, max_tokens: int = 120,
                 temperature: float = 1.0, top_p: float = 0.3, presence: float = 0.4, frequency: float = 0.4,
                 block: dict | None = None, block_n: int = 4, carry: dict | None = None, decay: float = 0.996,
-                stats: dict | None = None):
+                stats: dict | None = None, think_rescue: int | None = None, rescue_log: list | None = None):
     """Cortex.speak with the frozen contrast added at every step. slept: the cortex whose forward continues `state`
     (Brain.cortex, a LiveCortex); frozen: Brain.raw_cortex; fu / f0: (logits, state) of the frozen streams after the
     same prompt read, with / without the trace reinstated. lam == 0 is Cortex.speak exactly (no contrast is added; the
@@ -43,6 +44,7 @@ def blend_speak(slept, frozen, logits, state, fu: tuple, f0: tuple, lam: float, 
     counts = carry if carry is not None else {}
     logits = logits.clone()
     flips = []
+    end = "max"
     for step in range(max_tokens):
         if lam:
             base_lg = logits
@@ -65,6 +67,7 @@ def blend_speak(slept, frozen, logits, state, fu: tuple, f0: tuple, lam: float, 
         tok = int(torch.argmax(logits)) if temperature <= 0 else \
             pipe.sample_logits(logits, temperature=temperature, top_p=top_p)
         if tok == END_OF_TEXT:
+            end = "eos"
             break
         out.append(tok)
         if carry is not None:
@@ -73,12 +76,36 @@ def blend_speak(slept, frozen, logits, state, fu: tuple, f0: tuple, lam: float, 
         counts[tok] = counts.get(tok, 0) + 1
         text = pipe.decode(out)
         if "\n\n" in text or "\nUser:" in text:
+            end = "stop"
             break
         logits, st = slept.forward([tok], st)        # the same token into all three streams
         lu, su = frozen.forward([tok], su)
         l0, s0 = frozen.forward([tok], s0)
+    said = None
+    if think_rescue is not None:   # only when the reply would be empty (brain/think_rescue.py)
+        def adjust(lg):
+            if lam:
+                lg = lg.float() + lam * contrast(lu, l0).to(lg.device)
+            for t, c in counts.items():
+                lg[t] -= presence + c * frequency
+            if block and len(out) >= block_n - 1:
+                for t in block.get(tuple(out[-(block_n - 1):]), ()):
+                    lg[t] = float("-inf")
+            return lg
+
+        def feed(t):
+            nonlocal st, lu, su, l0, s0
+            lg, st = slept.forward([t], st)
+            lu, su = frozen.forward([t], su)
+            l0, s0 = frozen.forward([t], s0)
+            return lg
+        said = _rescue.rescue(pipe, out, end=end, logits=logits, adjust=adjust, feed=feed, counts=counts,
+                              carry=carry is not None, decay=decay, temperature=temperature, top_p=top_p,
+                              max_tokens=max_tokens, extra=think_rescue, log=rescue_log)
     if stats is not None:
         stats.setdefault("calls", []).append({"steps": len(out), "flips": flips})
+    if said is not None:
+        return said, st
     text = pipe.decode(out).split("\n\n")[0].split("\nUser:")[0].strip()
     return text, st
 

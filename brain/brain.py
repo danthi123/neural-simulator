@@ -611,7 +611,8 @@ class Brain:
                  sleep_dream_renorm: float | None = None, sleep_habit_contract: bool | None = None,
                  act_read: str | None = None, self_homeostat=None, reader_path: str | None = None,
                  carry_state: bool = False, morning_gist: bool | dict = False, remind_every_turn=None,
-                 remind_gold: dict | None = None, dream_nights: str | None = None):
+                 remind_gold: dict | None = None, dream_nights: str | None = None,
+                 think_rescue: int | None = None):
         """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
@@ -1569,6 +1570,9 @@ class Brain:
             self.raw_cortex = cortex or Cortex(model_path=resolve_model(cortex_model), device=device)
             self.cortex_model = getattr(self.raw_cortex, "model_name", None)   # None for a test mock
             self.reader_path, self.reader_info = reader_path, None
+            if think_rescue is not None:   # TR (default OFF = None: nothing set, no info key; brain/think_rescue.py)
+                from brain import think_rescue as _tr
+                self.think_rescue = _tr.check_cfg(think_rescue)
             self.carry_state = bool(carry_state)   # CS (default OFF: no file read or written, no info key)
             self.morning_gist = self._gist_cfg(morning_gist)   # MG (default OFF = None: no file, no info key)
             if self.morning_gist is not None and self.carry_state:
@@ -1810,6 +1814,8 @@ class Brain:
         if self.act_read is not None:   # engagement record: the read is made once, before anything else
             self._act_cache = {}
             info["act"] = dict(self._act(text))
+        if self.think_rescue is not None:   # TR: info["think_rescue"] only on a turn whose reply was empty
+            self._tr_log = []
         if self.dream_nights is not None:   # DN engagement (E5): the bank is never read awake
             from brain import dream_nights as _dn
             info["dream_nights"] = {"bank_reads_awake": _dn.READS["awake"]}
@@ -2167,7 +2173,11 @@ class Brain:
             blk = self.raw_cortex.ngram_block(self._recent_replies[-self.habituation:] + [text]) \
                 if self.habituation else None
             kw = {**({"block": blk} if blk is not None else {}), **({"carry": self._occ} if self.carry_penalty else {})}
+            if self.think_rescue is not None and not self._tr_draft:   # TR (default OFF: kw unchanged)
+                kw.update(think_rescue=self.think_rescue, rescue_log=self._tr_log)
             reply = self._spoken(self.cortex.speak(logits, st, **kw)[0])
+            if self._tr_log and not self._tr_draft:
+                info["think_rescue"] = list(self._tr_log)
             withheld = 0
             while withheld < self.reply_monitor and _is_copy(reply, [text] + self._recent_replies):
                 withheld += 1
@@ -2256,7 +2266,11 @@ class Brain:
         keep = {"state": self.state, "recent": self._recent_replies, "monitor": len(self.monitor_log),
                 "occ": copy.deepcopy(self._occ)}
         # PASS 1: the turn as with the switch off, spoken silently (the draft); nothing below is committed
-        draft, ep, carried = self._speak_turn(text, info, True, None)
+        try:
+            self._tr_draft = True   # TR: a silent draft is never rescued
+            draft, ep, carried = self._speak_turn(text, info, True, None)
+        finally:
+            self._tr_draft = False
         assert carried is None, "inner_recollection: pass 1 opened a recollection boundary"
         draft_withheld = info.pop("withheld", None)
         self.state, self._recent_replies = keep["state"], keep["recent"]
@@ -2276,6 +2290,8 @@ class Brain:
             reply = self._say(text, info2, active, False)
         finally:
             self._recent_replies = keep["recent"]
+        if "think_rescue" in info2:
+            info["think_rescue"] = info2["think_rescue"]
         if "withheld" in info2:
             info["withheld"] = info2["withheld"]
         rec = {"draft": draft, "gain": g, "applied": delta is not None, "speaker": ir["speaker"],
@@ -2342,8 +2358,10 @@ class Brain:
         # PASS 1: the native turn spoken silently (the draft); nothing below is committed
         cap = {}
         try:
+            self._tr_draft = True
             draft, ep, carried = self._speak_turn(text, info, True, None, keep=cap)
         finally:
+            self._tr_draft = False
             self.state, self._recent_replies = keep["state"], keep["recent"]
         assert carried is None, "inner_recollection blend: pass 1 opened a recollection boundary"
         draft_withheld = info.pop("withheld", None)
@@ -2373,6 +2391,8 @@ class Brain:
                     reply = self._say_checked(text, info2, cap["active"], cap["on"], cap.get("led_erm"), ep)
         finally:
             self._recent_replies = keep["recent"]
+        if "think_rescue" in info2:
+            info["think_rescue"] = info2["think_rescue"]
         if "withheld" in info2:
             info["withheld"] = info2["withheld"]
         if "reply_mismatch" in info2:
@@ -4055,6 +4075,9 @@ class Brain:
     remind_every_turn = None   # class default (RM): OFF
     remind_gold = None
     dream_nights = None   # class default (DN): OFF
+    think_rescue = None   # class default (TR): OFF
+    _tr_log = None        # TR: this turn's rescued speak calls
+    _tr_draft = False     # TR: inside the blend's silent draft (never rescued: it is read, not said)
     last_dream_record = None
 
     # ---- dream nights (Brain(dream_nights="rebuild"); brain/dream_nights.py) ----

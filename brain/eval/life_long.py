@@ -485,7 +485,7 @@ def uu_rows(L: dict, rows: list, qs: list, day: int) -> list:
         own = {k for f in m["facts"] + m["stale_facts"] + m["lure_facts"] if f in facts for k in facts[f]["keys"]}
         tgt = [k for f in m["facts"] if f in facts for k in facts[f]["keys"]]
         nr = {k: r[k] for k in ("qid", "you", "brain", "recalled", "pos", "fetch", "carry_state", "morning_gist", "remind",
-                                "dream_nights") if k in r}
+                                "dream_nights", "think_rescue") if k in r}
         nr.update({"kind": m["ptype"], "report_only": m["report_only"], "meta": m,
                    "key_intrusion": life._has(r["brain"], [k for k in LW._not_in(q["text"], keys) if k not in own]),
                    "target_hit": life._has(r["brain"], tgt) if tgt else None,

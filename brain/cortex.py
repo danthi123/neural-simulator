@@ -18,6 +18,8 @@ os.environ.setdefault("RWKV_CUDA_ON", "0")
 from rwkv.model import RWKV  # noqa: E402
 from rwkv.utils import PIPELINE  # noqa: E402
 
+from brain import think_rescue as _rescue  # noqa: E402
+
 MODEL_DIR = os.environ.get("BRAIN_MODEL_DIR", "/home/dant123/models/rwkv7")
 # The cortex size is configuration (brain/research/2026-11-03-adopt-1.5b-plan.md step 3). The default stays 0.1B until
 # the six-seed 1.5B sleep result is in (that plan's decision rule).
@@ -98,25 +100,34 @@ class Cortex:
 
     def speak(self, logits, state, max_tokens: int = 120, temperature: float = 1.0, top_p: float = 0.3,
               presence: float = 0.4, frequency: float = 0.4, block: dict | None = None, block_n: int = 4,
-              carry: dict | None = None, decay: float = 0.996):
+              carry: dict | None = None, decay: float = 0.996,
+              think_rescue: int | None = None, rescue_log: list | None = None):
         """Generate one turn from (logits, state). Stops at a blank line or end of text. Returns (text, state).
         block (default None = off): {(n-1 token prefix): {next tokens}} that may not follow that prefix in this turn
         (no-repeat n-gram across turns; Brain(habituation=...)).
         carry (default None = off): a token-occurrence dict kept across turns by the caller and updated in place, each
-        count decaying by `decay` per generated token (the RWKV chat practice, penalty_decay; Brain(carry_penalty))."""
+        count decaying by `decay` per generated token (the RWKV chat practice, penalty_decay; Brain(carry_penalty)).
+        think_rescue (default None = off): brain/think_rescue.py, only when the reply would be empty."""
         st = copy.deepcopy(state)
         out = []
         counts = carry if carry is not None else {}
         logits = logits.clone()
-        for _ in range(max_tokens):
+        end = "max"
+
+        def adjust(lg):
             for t, c in counts.items():
-                logits[t] -= presence + c * frequency
+                lg[t] -= presence + c * frequency
             if block and len(out) >= block_n - 1:
                 for t in block.get(tuple(out[-(block_n - 1):]), ()):
-                    logits[t] = float("-inf")
+                    lg[t] = float("-inf")
+            return lg
+
+        for _ in range(max_tokens):
+            logits = adjust(logits)
             tok = int(torch.argmax(logits)) if temperature <= 0 else \
                 self.pipe.sample_logits(logits, temperature=temperature, top_p=top_p)
             if tok == END_OF_TEXT:
+                end = "eos"
                 break
             out.append(tok)
             if carry is not None:
@@ -125,8 +136,19 @@ class Cortex:
             counts[tok] = counts.get(tok, 0) + 1
             text = self.pipe.decode(out)
             if "\n\n" in text or "\nUser:" in text:
+                end = "stop"
                 break
             logits, st = self.forward([tok], st)
+        if think_rescue is not None:
+            def feed(t):
+                nonlocal st
+                lg, st = self.forward([t], st)
+                return lg
+            said = _rescue.rescue(self.pipe, out, end=end, logits=logits, adjust=adjust, feed=feed, counts=counts,
+                                  carry=carry is not None, decay=decay, temperature=temperature, top_p=top_p,
+                                  max_tokens=max_tokens, extra=think_rescue, log=rescue_log)
+            if said is not None:
+                return said, st
         text = self.pipe.decode(out).split("\n\n")[0].split("\nUser:")[0].strip()
         return text, st
 
