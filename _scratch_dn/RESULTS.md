@@ -74,3 +74,9 @@ flags come from replies that used no fact at all.
 ## Files
 `res/` (lives, S0, weekly), `engage.out`, `night_table.out`, `weekly_check.out`, `judge/`, `dn2_score.json`, `score/uu_score.out`,
 `dn2_table.out`, `dn2_extra.py` + `.out`, `AMENDMENTS.md` (A12, A13). Key (git-ignored): `_scratch_data/lives/uu/keys/dn2.key.json`.
+
+## Seed-43 replication, L-dev-03 (AWS g5, both arms on one host; pulled 12-30 06:44)
+Judge-free proxy (`_scratch_dn/six/an/proxy.py`, definitions from `_scratch_br/build.py`), cp14 uu items, n=12 per arm:
+user-voice intact DV .08 vs D .42 (hippocampus-off .00 vs .42); identical-reply share DV .50 vs D .00
+(top line "that's a nice find."); LL-R intact DV 3/8 vs D 4/8. Same pattern as seed 42: the rebuild removes
+user-voice replies and adds teacher-collapse stock lines. Not judged; one life, one seed. Next: dedup (DEDUP_BARS.md).
