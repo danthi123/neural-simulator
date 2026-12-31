@@ -1,0 +1,26 @@
+D   intact            ok 11/24  fetched 24  right_ep  9  ok|right_ep  6
+D   hippocampus-off   ok  4/24  fetched  0  right_ep  0  ok|right_ep  0
+D   consolidated-off  ok  4/24  fetched 24  right_ep  9  ok|right_ep  4
+D   both-off          ok  1/24  fetched  0  right_ep  0  ok|right_ep  0
+R1  intact            ok 11/24  fetched 24  right_ep  9  ok|right_ep  7
+R1  hippocampus-off   ok  5/24  fetched  0  right_ep  0  ok|right_ep  0
+R1  consolidated-off  ok  6/24  fetched 24  right_ep  9  ok|right_ep  5
+R1  both-off          ok  1/24  fetched  0  right_ep  0  ok|right_ep  0
+R2  intact            ok  9/24  fetched 24  right_ep  9  ok|right_ep  7
+R2  hippocampus-off   ok  5/24  fetched  0  right_ep  0  ok|right_ep  0
+R2  consolidated-off  ok  5/24  fetched 24  right_ep  9  ok|right_ep  4
+R2  both-off          ok  1/24  fetched  0  right_ep  0  ok|right_ep  0
+DV  intact            ok  8/24  fetched 24  right_ep  9  ok|right_ep  7
+DV  hippocampus-off   ok  2/24  fetched  0  right_ep  0  ok|right_ep  0
+DV  consolidated-off  ok  8/24  fetched 24  right_ep  9  ok|right_ep  7
+DV  both-off          ok  1/24  fetched  0  right_ep  0  ok|right_ep  0
+DD  intact            ok  7/24  fetched 24  right_ep  9  ok|right_ep  6
+DD  hippocampus-off   ok  2/24  fetched  0  right_ep  0  ok|right_ep  0
+DD  consolidated-off  ok  8/24  fetched 24  right_ep  9  ok|right_ep  7
+DD  both-off          ok  1/24  fetched  0  right_ep  0  ok|right_ep  0
+
+paired, ok per item (intact X vs intact D): only-D, only-X
+R1 3 3
+R2 4 2
+DV 4 1
+DD 5 1
