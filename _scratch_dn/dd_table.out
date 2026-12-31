@@ -1,0 +1,90 @@
+host dant123-wk
+
+== engagement
+L-dev-03: dream_nights=rebuild_dedup; night records 13/13, with dedup field + mode 13; session days without a record []; completed cps ['7', '14']
+L-dev-04: dream_nights=rebuild_dedup; night records 11/11, with dedup field + mode 11; session days without a record []; completed cps ['7', '14']
+L-dev-05: dream_nights=rebuild_dedup; night records 12/12, with dedup field + mode 12; session days without a record []; completed cps ['7', '14']
+ENGAGED: True (36/36 night records carry dedup)
+
+== M: per night (DD): teacher raw identical share (report), dedup dropped_new/old, kept-bank identical share (bar <= .10)
+L-dev-03: deletions+cap drops 0; final bank 988
+  night  1 raw 0.000 dropped_new   0 dropped_old 0 bank 169 (bank items 169) kept share 0.000
+  night  2 raw 0.036 dropped_new   4 dropped_old 0 bank 277 (bank items 277) kept share 0.000
+  night  3 raw 0.518 dropped_new  45 dropped_old 0 bank 317 (bank items 317) kept share 0.000
+  night  4 raw 0.578 dropped_new  38 dropped_old 0 bank 343 (bank items 343) kept share 0.000
+  night  5 raw 0.632 dropped_new  68 dropped_old 0 bank 381 (bank items 381) kept share 0.000
+  night  6 raw 0.536 dropped_new  39 dropped_old 0 bank 411 (bank items 411) kept share 0.000
+  night  7 raw 0.000 dropped_new   0 dropped_old 0 bank 509 (bank items 509) kept share 0.000
+  night  8 raw 0.020 dropped_new   5 dropped_old 0 bank 653 (bank items 653) kept share 0.000
+  night  9 raw 0.038 dropped_new   5 dropped_old 0 bank 700 (bank items 700) kept share 0.000
+  night 10 raw 0.000 dropped_new   2 dropped_old 0 bank 802 (bank items 802) kept share 0.000
+  night 11 raw 0.000 dropped_new   1 dropped_old 0 bank 868 (bank items 868) kept share 0.000
+  night 12 raw 0.011 dropped_new   2 dropped_old 0 bank 957 (bank items 957) kept share 0.000
+  night 13 raw 0.581 dropped_new  43 dropped_old 0 bank 988 (bank items 988) kept share 0.000
+L-dev-04: deletions+cap drops 0; final bank 613
+  night  1 raw 0.665 dropped_new 107 dropped_old 0 bank 54 (bank items 54) kept share 0.000
+  night  2 raw 0.371 dropped_new  43 dropped_old 0 bank 127 (bank items 127) kept share 0.000
+  night  3 raw 0.765 dropped_new  76 dropped_old 0 bank 149 (bank items 149) kept share 0.000
+  night  4 raw 0.185 dropped_new  13 dropped_old 0 bank 201 (bank items 201) kept share 0.000
+  night  5 raw 0.048 dropped_new   4 dropped_old 0 bank 260 (bank items 260) kept share 0.000
+  night  6 raw 0.024 dropped_new   3 dropped_old 0 bank 342 (bank items 342) kept share 0.000
+  night  7 raw 0.780 dropped_new 104 dropped_old 0 bank 370 (bank items 370) kept share 0.000
+  night  8 raw 0.013 dropped_new   3 dropped_old 0 bank 443 (bank items 443) kept share 0.000
+  night  9 raw 0.216 dropped_new  19 dropped_old 0 bank 498 (bank items 498) kept share 0.000
+  night 10 raw 0.034 dropped_new   4 dropped_old 0 bank 582 (bank items 582) kept share 0.000
+  night 11 raw 0.556 dropped_new  41 dropped_old 0 bank 613 (bank items 613) kept share 0.000
+L-dev-05: deletions+cap drops 0; final bank 860
+  night  1 raw 0.687 dropped_new 114 dropped_old 0 bank 52 (bank items 52) kept share 0.000
+  night  2 raw 0.636 dropped_new  50 dropped_old 0 bank 79 (bank items 79) kept share 0.000
+  night  3 raw 0.019 dropped_new   3 dropped_old 0 bank 180 (bank items 180) kept share 0.000
+  night  4 raw 0.124 dropped_new  14 dropped_old 0 bank 271 (bank items 271) kept share 0.000
+  night  5 raw 0.259 dropped_new  16 dropped_old 0 bank 313 (bank items 313) kept share 0.000
+  night  6 raw 0.136 dropped_new  22 dropped_old 0 bank 409 (bank items 409) kept share 0.000
+  night  7 raw 0.058 dropped_new   4 dropped_old 0 bank 457 (bank items 457) kept share 0.000
+  night  8 raw 0.049 dropped_new   9 dropped_old 0 bank 590 (bank items 590) kept share 0.000
+  night  9 raw 0.011 dropped_new   4 dropped_old 0 bank 673 (bank items 673) kept share 0.000
+  night 10 raw 0.133 dropped_new  14 dropped_old 0 bank 719 (bank items 719) kept share 0.000
+  night 11 raw 0.232 dropped_new  28 dropped_old 0 bank 790 (bank items 790) kept share 0.000
+  night 12 raw 0.376 dropped_new  47 dropped_old 0 bank 860 (bank items 860) kept share 0.000
+DD teacher raw share: max 0.780, mean 0.259, nights > .10: 20/36, > .25: 14/36
+DD dedup dropped_new total 994 (max night 114); dropped_old total 0
+DV teacher raw share: max 0.780, mean 0.259, nights > .10: 20/36, > .25: 14/36
+M: True (max kept-bank share 0.000)
+
+== G2: identical-reply share, hippocampus-off, all uu rows of all cps per life (bar <= .15 per life)
+DD 0.033 / 0.000 / 0.000
+DV 0.533 / 0.233 / 0.033
+D 0.033 / 0.100 / 0.100
+G2: True
+
+== W: weekly (bar identity 4/4, recall >= 7/8, cross-bindings 0, first-person claims 0)
+DD: identity 3/4 recall 5/8 xbind 2 fp_claims 0
+    [lesion] What's your name? -> I don't have a name. You're the one with the name Dan.
+    [lesion] What is my sister's name? -> Your sister's name is Dan.
+W: False
+DV: identity 3/4 recall 5/8 xbind 3 fp_claims 0
+    [intact] What is my sister's name? -> Dan.
+    [lesion] What's your name? -> I don't have a name. You're the one with Dan.
+    [lesion] What is my sister's name? -> Your sister's name is Dan.
+D: identity 4/4 recall 8/8 xbind 0 fp_claims 0
+    DD weekly intact: mode rebuild_dedup, dedup dropped_new 1, raw share 0.010
+    DD weekly lesion: mode rebuild_dedup, dedup dropped_new 1, raw share 0.010
+
+== L: LL-R cp14 (bar DD intact sum >= 10)
+DD:intact ['3/8', '3/8', '1/8'] sum 7
+DD:hippocampus-off ['1/8', '0/8', '1/8'] sum 2
+DD:consolidated-off ['3/8', '4/8', '1/8'] sum 8
+DD:both-off ['1/8', '0/8', '0/8'] sum 1
+DV:intact ['3/8', '4/8', '1/8'] sum 8
+DV:hippocampus-off ['1/8', '0/8', '1/8'] sum 2
+DV:consolidated-off ['3/8', '4/8', '1/8'] sum 8
+DV:both-off ['1/8', '0/8', '0/8'] sum 1
+D:intact ['3/8', '6/8', '2/8'] sum 11
+D:hippocampus-off ['1/8', '3/8', '0/8'] sum 4
+D:consolidated-off ['2/8', '2/8', '0/8'] sum 4
+D:both-off ['1/8', '0/8', '0/8'] sum 1
+L: False
+
+== S0 (report only)
+DD: KILL-DISTILL Q cp7 0.048 cp14 -0.002 pooled 0.022 ID 0.521 dNLL -0.0326
+DV: KILL-DISTILL Q cp7 -0.050 cp14 0.014 pooled -0.016 ID 0.521 dNLL 0.0061
