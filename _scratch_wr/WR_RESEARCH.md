@@ -261,3 +261,16 @@ falsifier below, copied verbatim, plus the git sha.
   - [Schnider 2003, NRN](https://people.uncw.edu/tothj/PSY510/Schnider-Confabulation-NRN-2003.pdf)
   - [Kumaran & McClelland 2012](https://stanford.edu/%7Ejlmcc/papers/KumaranMcC12REMERGE.pdf)
   - All other entries are in `PRIOR_ART.md`. Items tagged [M] are from memory and unverified.
+
+## 7. Skeptic verdict (fresh context, sonnet): REFUTED as written; RR banked, not run (2026-12-31)
+- Premise data already on disk (`_scratch_rp/topk.json`: pretrained cortex, candidate delta at gain 0.5, greedy 12 tokens,
+  top-10, 39 questions): a candidate's own answer shares a non-question content word with its own episode on 3/24 gold vs
+  26/366 other candidates; its best-overlap episode is itself on 3/24 vs 19/366 (lexical stand-in for back()). The top-5
+  give ~3.3 distinct answers per 5 candidates. B1 (>= 60/126) needs a verifier with TP >= ~0.7 at FP <= 0.2 (simulated).
+- Relatives missed by PRIOR_ART.md: k-reciprocal re-ranking (re-ID), reciprocal-NN dense retrieval (Zerveas et al. EMNLP
+  2023), MMI backward-likelihood reranking (Li et al. 2016); in the record, A1 PHL "draft round-trip" rejected on a failed
+  precondition and r3 generate-recognise NULL.
+- Decision (Claude): RR is not run. Its precondition fails on existing data, the same way A1 PHL's did. Winner wall:
+  3 method classes now down (RGR NULL, ERG NULL, RR precondition refuted); the record shows the 1.5B cortex cannot
+  discriminate similar episodes by reading them (TOPK, duel read <= chance, B*/QCR, r3, key surgery KILL).
+  PARKED at the 01-02 cap; open classes: storage-side separation (CMT-like, needs a falsifiable CPU stage), G4 ask-or-name-both.
