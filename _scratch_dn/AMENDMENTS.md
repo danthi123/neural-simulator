@@ -55,3 +55,7 @@ sizes cut to 2/4/8) had printed six 0.1B dreams on the screen; none of those cho
   mechanical guard reads, and the first few raw verdict lines of judge1/judge3 (candidate labels only, no key). Handling: the
   section-8 verdict stays NULL (DISTILL); the judged numbers and `dn2_table.py` output are POST HOC, report only, and cannot produce a
   LEAD, NARROWED or any other verdict. No bar changed.
+- A14 (12-31, written BEFORE any MX result exists; skeptic of the DR build). DR_BARS B-a and B-h are ALSO held to the fixed
+  DEDUP_BARS numbers: broken intact <= .336 and broken hippocampus-off <= .478, in addition to the bundle-relative rules.
+  This only tightens (the stricter of the two applies). Also: the first MX life's night-1 record is checked for
+  `mix.steps_with_replay == train.steps` and `mix.n_episodes > 0` before the later MX lines are trusted (1.5B engagement).
