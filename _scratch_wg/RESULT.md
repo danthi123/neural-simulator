@@ -32,3 +32,15 @@ encoding-time reactivation edges), not on the capability.
 ## Untouched
 The `_REQUEST` prefix storage bug (`WG_DESIGN.md` section 7) is still a separate item. Held-out lives L-dev-01/02 and
 L-test-01..06 are still unlived and unread. `HANDOFF.md` was not edited by this step.
+
+## Skeptic (fresh context, sonnet): label UPHELD, readings NARROWED
+- Rerun byte-identical; ERG winner recomputed independently, 0 mismatches. Bars 4768e7feb committed before the scorer ran.
+- The +23 good rows are inflated: 10 of the 41 fixes are `p_u02`, scored T on the key "chemist" without giving the area. The 406 rows
+  are heavily duplicated across seeds (winners are identical across seeds); on 126 distinct (life, checkpoint, question) rows:
+  production 48, ERG 51, kap0.25 55, RGR 56, argmax 58. The real in-sample ERG gain is about +3, including the artifact.
+- Against plain argmax ERG is a net loss (189 vs 201): its edges rescue 7 rows but undo 19 good argmax picks, mostly newer
+  sibling turns linked by an edge. The encoding-reactivation edges are both too sparse AND often not updates.
+- Parity "406/406" is against WN's replay; against the life run records it is 400/406.
+- Lenses: (a) engagement recorded (135 rows moved, 36 chain paths); (b) abstention sets identical, reply-level answer rate
+  UNDEFINED (no replies generated; not a default-on candidate); (c) where_ran unknown=3, local CPU run from the git-ignored row cache.
+- Lever count on the winner wall: 2 methods NULL (RGR, ERG). The record gate fires before a third.
