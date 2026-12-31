@@ -1,6 +1,6 @@
 # WN: wrong recall winners on long lives. Record and prior-art check (2026-12-31)
 
-Read-only. No GPU, no model load, no builds. Post hoc CPU reads of saved D lives (`winners.py`, `ruled.py`; venv python from
+Read-only. No GPU, no model load, no builds. Post hoc CPU reads of saved D lives (`winners.py`, `ruled.py`, `dropped.py`; venv python from
 the worktree root). Dev lives L-dev-03/04/05 only. No owner data read. Not a generalization claim.
 
 ## 0. What was read
