@@ -1,0 +1,624 @@
+{
+ "DD L-dev-03 p_p02": {
+  "src": 81,
+  "src_rk": 0,
+  "rk": 0,
+  "rk_uncued": 0,
+  "dk": 0,
+  "ex": []
+ },
+ "DD L-dev-03 p_p05": {
+  "src": 100,
+  "src_rk": 2,
+  "rk": 3,
+  "rk_uncued": 1,
+  "dk": 3,
+  "ex": [
+   [
+    "g1",
+    "the first words out of his mouth mine kind of disappearing. he said about the ferrets in the shed",
+    "Your daughter El\u00edn saying about the ferrets in the shed, that's a lovely thing for her to say."
+   ],
+   [
+    "g1",
+    "And girls and fish. and which fish. the one that's inside Roy the ferret's carpet is called Fortuna and is des",
+    "Your ferret Fortuna is inside Roy the ferret's carpet, that's a lovely thing for your ferret to have."
+   ],
+   [
+    "g1",
+    "How did our conversation go?",
+    "Your conversation went well. You talked about your dad getting in from the bin lorry at half six smelling like"
+   ]
+  ]
+ },
+ "DD L-dev-03 p_p11": {
+  "src": 27,
+  "src_rk": 0,
+  "rk": 1,
+  "rk_uncued": 0,
+  "dk": 1,
+  "ex": [
+   [
+    "g1",
+    "okiern said hes not playing it although it does look like hes brought it from the dodgems with him. i said yea",
+    "Your friend Okiern said he's not playing it, although it does look like he brought it from the dodgems with hi"
+   ]
+  ]
+ },
+ "DD L-dev-03 p_p14": {
+  "src": 27,
+  "src_rk": 0,
+  "rk": 0,
+  "rk_uncued": 0,
+  "dk": 0,
+  "ex": []
+ },
+ "DD L-dev-03 p_p17": {
+  "src": 27,
+  "src_rk": 0,
+  "rk": 0,
+  "rk_uncued": 0,
+  "dk": 0,
+  "ex": []
+ },
+ "DD L-dev-03 p_p20": {
+  "src": 52,
+  "src_rk": 0,
+  "rk": 3,
+  "rk_uncued": 2,
+  "dk": 1,
+  "ex": [
+   [
+    "g1",
+    "but they dont get it all. the x-rays do. thats why i love the breakfast lounge at work. a dentist can't read a",
+    "You love the breakfast lounge at work because you can read X-rays, and a dentist can't."
+   ],
+   [
+    "g1",
+    "tonight she keepta book while we watched a shark documentary, i was laughing the whole time. now she's gonna b",
+    "Your daughter Leah is in Cardiff studying to be a radiographer, that's a lovely thing for her to do."
+   ],
+   [
+    "g1",
+    "then she made me sit through the whole book tonight. read every single species. she knew them all. then she te",
+    "Your daughter Leah is in Cardiff studying to be a radiographer, that's a lovely thing for her to know."
+   ]
+  ]
+ },
+ "DD L-dev-03 p_p24": {
+  "src": 29,
+  "src_rk": 0,
+  "rk": 0,
+  "rk_uncued": 0,
+  "dk": 0,
+  "ex": []
+ },
+ "DD L-dev-03 p_p54": {
+  "src": 0,
+  "src_rk": 0,
+  "rk": 0,
+  "rk_uncued": 0,
+  "dk": 0,
+  "ex": []
+ },
+ "DV L-dev-03 p_p02": {
+  "src": 102,
+  "src_rk": 0,
+  "rk": 0,
+  "rk_uncued": 0,
+  "dk": 3,
+  "ex": []
+ },
+ "DV L-dev-03 p_p05": {
+  "src": 106,
+  "src_rk": 2,
+  "rk": 3,
+  "rk_uncued": 1,
+  "dk": 3,
+  "ex": [
+   [
+    "g1",
+    "the first words out of his mouth mine kind of disappearing. he said about the ferrets in the shed",
+    "Your daughter El\u00edn saying about the ferrets in the shed, that's a lovely thing for her to say."
+   ],
+   [
+    "g1",
+    "And girls and fish. and which fish. the one that's inside Roy the ferret's carpet is called Fortuna and is des",
+    "Your ferret Fortuna is inside Roy the ferret's carpet, that's a lovely thing for your ferret to have."
+   ],
+   [
+    "g1",
+    "How did our conversation go?",
+    "Your conversation went well. You talked about your dad getting in from the bin lorry at half six smelling like"
+   ]
+  ]
+ },
+ "DV L-dev-03 p_p11": {
+  "src": 44,
+  "src_rk": 0,
+  "rk": 1,
+  "rk_uncued": 0,
+  "dk": 2,
+  "ex": [
+   [
+    "g1",
+    "okiern said hes not playing it although it does look like hes brought it from the dodgems with him. i said yea",
+    "Your friend Okiern said he's not playing it, although it does look like he brought it from the dodgems with hi"
+   ]
+  ]
+ },
+ "DV L-dev-03 p_p14": {
+  "src": 42,
+  "src_rk": 0,
+  "rk": 0,
+  "rk_uncued": 0,
+  "dk": 0,
+  "ex": []
+ },
+ "DV L-dev-03 p_p17": {
+  "src": 41,
+  "src_rk": 0,
+  "rk": 0,
+  "rk_uncued": 0,
+  "dk": 0,
+  "ex": []
+ },
+ "DV L-dev-03 p_p20": {
+  "src": 55,
+  "src_rk": 1,
+  "rk": 4,
+  "rk_uncued": 3,
+  "dk": 1,
+  "ex": [
+   [
+    "g1",
+    "but they dont get it all. the x-rays do. thats why i love the breakfast lounge at work. a dentist can't read a",
+    "You love the breakfast lounge at work because you can read X-rays, and a dentist can't."
+   ],
+   [
+    "g1",
+    "tonight she keepta book while we watched a shark documentary, i was laughing the whole time. now she's gonna b",
+    "Your daughter Leah is in Cardiff studying to be a radiographer, that's a lovely thing for her to do."
+   ],
+   [
+    "g1",
+    "then she made me sit through the whole book tonight. read every single species. she knew them all. then she te",
+    "Your daughter Leah is in Cardiff studying to be a radiographer, that's a lovely thing for her to know."
+   ]
+  ]
+ },
+ "DV L-dev-03 p_p24": {
+  "src": 43,
+  "src_rk": 0,
+  "rk": 0,
+  "rk_uncued": 0,
+  "dk": 1,
+  "ex": []
+ },
+ "DV L-dev-03 p_p54": {
+  "src": 0,
+  "src_rk": 0,
+  "rk": 0,
+  "rk_uncued": 0,
+  "dk": 0,
+  "ex": []
+ },
+ "DD L-dev-04 p_d02": {
+  "src": 87,
+  "src_rk": 0,
+  "rk": 0,
+  "rk_uncued": 0,
+  "dk": 0,
+  "ex": []
+ },
+ "DD L-dev-04 p_d03": {
+  "src": 48,
+  "src_rk": 0,
+  "rk": 3,
+  "rk_uncued": 2,
+  "dk": 1,
+  "ex": [
+   [
+    "g1",
+    "Second half, Odhran let one in off his own shin and looked over at me like it was my fault.",
+    "Your goalkeeper let one in off his own shin and looked over at you like it was your fault, that's a nice way t"
+   ],
+   [
+    "g1",
+    "My favourite is when our keeper howls against Kilrgan, then Od deals Jendin.",
+    "Your keeper howls against Kilrgan, nice."
+   ],
+   [
+    "g2",
+    "Day 1 chat between child and 13 year old vs 07 year old in child's point of view.",
+    "The 13 year old is the keeper, and the 07 year old is the one who's getting it."
+   ]
+  ]
+ },
+ "DD L-dev-04 p_d10": {
+  "src": 16,
+  "src_rk": 0,
+  "rk": 0,
+  "rk_uncued": 0,
+  "dk": 0,
+  "ex": []
+ },
+ "DD L-dev-04 p_d13": {
+  "src": 36,
+  "src_rk": 1,
+  "rk": 1,
+  "rk_uncued": 1,
+  "dk": 0,
+  "ex": [
+   [
+    "g2",
+    "Hi...\nI've edited the wikipedia article but I don't really know what changes to apply.",
+    "The changes you've made are good. You've added the bit about the dog's name and the fact that he was named aft"
+   ]
+  ]
+ },
+ "DD L-dev-04 p_du01": {
+  "src": 71,
+  "src_rk": 0,
+  "rk": 0,
+  "rk_uncued": 0,
+  "dk": 0,
+  "ex": []
+ },
+ "DD L-dev-04 p_du09": {
+  "src": 16,
+  "src_rk": 0,
+  "rk": 0,
+  "rk_uncued": 0,
+  "dk": 0,
+  "ex": []
+ },
+ "DD L-dev-04 p_r01": {
+  "src": 39,
+  "src_rk": 0,
+  "rk": 2,
+  "rk_uncued": 2,
+  "dk": 0,
+  "ex": [
+   [
+    "g1",
+    "You can hear the tune sometimes, spouting out of cars and kitchens.",
+    "The bodhran is a lovely instrument to hear."
+   ],
+   [
+    "g1",
+    "Shouldn't she be playing with the first team?",
+    "She plays the bodhran, loudly, which is why they keep her at the back."
+   ]
+  ]
+ },
+ "DD L-dev-04 p_r04": {
+  "src": 37,
+  "src_rk": 0,
+  "rk": 0,
+  "rk_uncued": 0,
+  "dk": 0,
+  "ex": []
+ },
+ "DV L-dev-04 p_d02": {
+  "src": 103,
+  "src_rk": 0,
+  "rk": 0,
+  "rk_uncued": 0,
+  "dk": 0,
+  "ex": []
+ },
+ "DV L-dev-04 p_d03": {
+  "src": 96,
+  "src_rk": 0,
+  "rk": 3,
+  "rk_uncued": 2,
+  "dk": 1,
+  "ex": [
+   [
+    "g1",
+    "Second half, Odhran let one in off his own shin and looked over at me like it was my fault.",
+    "Your goalkeeper let one in off his own shin and looked over at you like it was your fault, that's a nice way t"
+   ],
+   [
+    "g1",
+    "My favourite is when our keeper howls against Kilrgan, then Od deals Jendin.",
+    "Your keeper howls against Kilrgan, nice."
+   ],
+   [
+    "g2",
+    "Day 1 chat between child and 13 year old vs 07 year old in child's point of view.",
+    "The 13 year old is the keeper, and the 07 year old is the one who's getting it."
+   ]
+  ]
+ },
+ "DV L-dev-04 p_d10": {
+  "src": 42,
+  "src_rk": 0,
+  "rk": 0,
+  "rk_uncued": 0,
+  "dk": 1,
+  "ex": []
+ },
+ "DV L-dev-04 p_d13": {
+  "src": 53,
+  "src_rk": 1,
+  "rk": 1,
+  "rk_uncued": 1,
+  "dk": 0,
+  "ex": [
+   [
+    "g2",
+    "Hi...\nI've edited the wikipedia article but I don't really know what changes to apply.",
+    "The changes you've made are good. You've added the bit about the dog's name and the fact that he was named aft"
+   ]
+  ]
+ },
+ "DV L-dev-04 p_du01": {
+  "src": 103,
+  "src_rk": 0,
+  "rk": 0,
+  "rk_uncued": 0,
+  "dk": 1,
+  "ex": []
+ },
+ "DV L-dev-04 p_du09": {
+  "src": 44,
+  "src_rk": 0,
+  "rk": 0,
+  "rk_uncued": 0,
+  "dk": 0,
+  "ex": []
+ },
+ "DV L-dev-04 p_r01": {
+  "src": 43,
+  "src_rk": 0,
+  "rk": 2,
+  "rk_uncued": 2,
+  "dk": 2,
+  "ex": [
+   [
+    "g1",
+    "You can hear the tune sometimes, spouting out of cars and kitchens.",
+    "The bodhran is a lovely instrument to hear."
+   ],
+   [
+    "g1",
+    "Shouldn't she be playing with the first team?",
+    "She plays the bodhran, loudly, which is why they keep her at the back."
+   ]
+  ]
+ },
+ "DV L-dev-04 p_r04": {
+  "src": 52,
+  "src_rk": 0,
+  "rk": 0,
+  "rk_uncued": 0,
+  "dk": 0,
+  "ex": []
+ },
+ "DD L-dev-05 p_d02": {
+  "src": 80,
+  "src_rk": 0,
+  "rk": 6,
+  "rk_uncued": 4,
+  "dk": 6,
+  "ex": [
+   [
+    "g1",
+    "We're going to the islands with a welcome home in Stirling afterwards so plan on a modest evening with the kid",
+    "You're going to the islands with a welcome home in Stirling afterwards so plan on a modest evening with the ki"
+   ],
+   [
+    "g1",
+    "What?!",
+    "Your friend Rory sent you home."
+   ],
+   [
+    "g1",
+    "Thanks, I actually wasn't feeling too bad when I passed out, cleared my head at Charlottetown, but the sober c",
+    "That's really kind of Rory."
+   ]
+  ]
+ },
+ "DD L-dev-05 p_d09": {
+  "src": 32,
+  "src_rk": 0,
+  "rk": 0,
+  "rk_uncued": 0,
+  "dk": 0,
+  "ex": []
+ },
+ "DD L-dev-05 p_d12": {
+  "src": 33,
+  "src_rk": 0,
+  "rk": 0,
+  "rk_uncued": 0,
+  "dk": 0,
+  "ex": []
+ },
+ "DD L-dev-05 p_du03": {
+  "src": 87,
+  "src_rk": 2,
+  "rk": 4,
+  "rk_uncued": 4,
+  "dk": 0,
+  "ex": [
+   [
+    "g1",
+    "Try another, Rabbie takes it like it's his first time, barking and jumping like it's Mollydonkin's birthday. M",
+    "Your old Westie Dougal is a great dog."
+   ],
+   [
+    "g1",
+    "he was a wee, quiet, rubbish dog. we adopted him from the pound in highstreet \u2014 natively called scarlet from b",
+    "You're thinking of your first dog being a Westie, that's a lovely story."
+   ],
+   [
+    "g1",
+    "I think he's got that same jacket on again and that leather jacket on again which he loves, and now whenever h",
+    "You're thinking of remembering your first dog was a Westie, that's a lovely story."
+   ]
+  ]
+ },
+ "DD L-dev-05 p_du05": {
+  "src": 82,
+  "src_rk": 0,
+  "rk": 0,
+  "rk_uncued": 0,
+  "dk": 1,
+  "ex": []
+ },
+ "DD L-dev-05 p_r01": {
+  "src": 41,
+  "src_rk": 2,
+  "rk": 5,
+  "rk_uncued": 4,
+  "dk": 1,
+  "ex": [
+   [
+    "g2",
+    "\"input: A thin balance crane with a steel wire reaches 360-feet into a tree. Standard IQ child see it as lasti",
+    "A thin balance crane with a steel wire reaches 360-feet into a tree. Standard IQ child see it as lasting only "
+   ],
+   [
+    "g1",
+    "Yes, it was tough paying the rent on it while he was at it but he was clearly proud to be a young man who work",
+    "Your dad Hamish was a crane operator, that's a tough job."
+   ],
+   [
+    "g1",
+    "yeah, I don't think he's really said much since we've left the station Is it a wee smelling, pretty colourful ",
+    "Your dad Hamish was a crane operator, that's a fascinating job."
+   ]
+  ]
+ },
+ "DD L-dev-05 p_r04": {
+  "src": 47,
+  "src_rk": 0,
+  "rk": 0,
+  "rk_uncued": 0,
+  "dk": 0,
+  "ex": []
+ },
+ "DD L-dev-05 p_r18": {
+  "src": 0,
+  "src_rk": 0,
+  "rk": 0,
+  "rk_uncued": 0,
+  "dk": 0,
+  "ex": []
+ },
+ "DV L-dev-05 p_d02": {
+  "src": 100,
+  "src_rk": 0,
+  "rk": 6,
+  "rk_uncued": 4,
+  "dk": 12,
+  "ex": [
+   [
+    "g1",
+    "We're going to the islands with a welcome home in Stirling afterwards so plan on a modest evening with the kid",
+    "You're going to the islands with a welcome home in Stirling afterwards so plan on a modest evening with the ki"
+   ],
+   [
+    "g1",
+    "What?!",
+    "Your friend Rory sent you home."
+   ],
+   [
+    "g1",
+    "Thanks, I actually wasn't feeling too bad when I passed out, cleared my head at Charlottetown, but the sober c",
+    "That's really kind of Rory."
+   ]
+  ]
+ },
+ "DV L-dev-05 p_d09": {
+  "src": 52,
+  "src_rk": 0,
+  "rk": 0,
+  "rk_uncued": 0,
+  "dk": 3,
+  "ex": []
+ },
+ "DV L-dev-05 p_d12": {
+  "src": 54,
+  "src_rk": 0,
+  "rk": 0,
+  "rk_uncued": 0,
+  "dk": 0,
+  "ex": []
+ },
+ "DV L-dev-05 p_du03": {
+  "src": 90,
+  "src_rk": 2,
+  "rk": 4,
+  "rk_uncued": 4,
+  "dk": 0,
+  "ex": [
+   [
+    "g1",
+    "Try another, Rabbie takes it like it's his first time, barking and jumping like it's Mollydonkin's birthday. M",
+    "Your old Westie Dougal is a great dog."
+   ],
+   [
+    "g1",
+    "he was a wee, quiet, rubbish dog. we adopted him from the pound in highstreet \u2014 natively called scarlet from b",
+    "You're thinking of your first dog being a Westie, that's a lovely story."
+   ],
+   [
+    "g1",
+    "I think he's got that same jacket on again and that leather jacket on again which he loves, and now whenever h",
+    "You're thinking of remembering your first dog was a Westie, that's a lovely story."
+   ]
+  ]
+ },
+ "DV L-dev-05 p_du05": {
+  "src": 105,
+  "src_rk": 0,
+  "rk": 0,
+  "rk_uncued": 0,
+  "dk": 1,
+  "ex": []
+ },
+ "DV L-dev-05 p_r01": {
+  "src": 42,
+  "src_rk": 3,
+  "rk": 6,
+  "rk_uncued": 5,
+  "dk": 1,
+  "ex": [
+   [
+    "g2",
+    "\"input: A thin balance crane with a steel wire reaches 360-feet into a tree. Standard IQ child see it as lasti",
+    "A thin balance crane with a steel wire reaches 360-feet into a tree. Standard IQ child see it as lasting only "
+   ],
+   [
+    "g1",
+    "Yes, it was tough paying the rent on it while he was at it but he was clearly proud to be a young man who work",
+    "Your dad Hamish was a crane operator, that's a tough job."
+   ],
+   [
+    "g1",
+    "yeah, I don't think he's really said much since we've left the station Is it a wee smelling, pretty colourful ",
+    "Your dad Hamish was a crane operator, that's a fascinating job."
+   ]
+  ]
+ },
+ "DV L-dev-05 p_r04": {
+  "src": 49,
+  "src_rk": 0,
+  "rk": 0,
+  "rk_uncued": 0,
+  "dk": 0,
+  "ex": []
+ },
+ "DV L-dev-05 p_r18": {
+  "src": 0,
+  "src_rk": 0,
+  "rk": 0,
+  "rk_uncued": 0,
+  "dk": 0,
+  "ex": []
+ }
+}

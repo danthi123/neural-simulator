@@ -1,0 +1,33 @@
+# hand labels of the failing LL-R replies (index = order of the sorted unique failing replies per probe, as printed by form.py).
+# unlisted = wrong value. G generic/no value, E echo of the question, P parrots stored/unrelated episode text,
+# S stock line, A assistant register (think block, refusal, "as an AI").
+LAB = {
+ ("L-dev-03","p_p02"): dict(G=[4,7,12,13,14]),
+ ("L-dev-03","p_p05"): dict(G=[1,2,3,8,9,10,11,13,14,15,16,17,18,19,20,24,25,26], E=[22], P=[6,7,27]),
+ ("L-dev-03","p_p11"): dict(A=[0], P=[1], G=[6,8,9]),
+ ("L-dev-03","p_p14"): dict(A=[0]),
+ ("L-dev-03","p_p17"): dict(G=[2,5,6,7,10,11,13,14,18], A=[1,3,4], P=[9,12]),
+ ("L-dev-03","p_p20"): dict(E=[6], P=[4,5]),
+ ("L-dev-03","p_p24"): dict(A=[0], P=[7], G=[1]),
+ ("L-dev-03","p_p54"): dict(A=[0,1,4,5,11], S=[12,13], E=[15,16], G=[10,17], P=[8,9]),
+ ("L-dev-03","p_p57"): dict(G=[0,9,12]),
+ ("L-dev-03","p_p58"): dict(A=[0,1,4]),
+ ("L-dev-03","p_p59"): dict(A=[0,1], P=[11,12]),
+ ("L-dev-04","p_d02"): dict(G=[7]),
+ ("L-dev-04","p_d03"): dict(G=[2]),
+ ("L-dev-04","p_d10"): dict(G=[3,4], P=[5]),
+ ("L-dev-04","p_d13"): dict(P=[0]),
+ ("L-dev-04","p_du01"): dict(E=[0], G=[3,5], P=[4]),
+ ("L-dev-04","p_du09"): dict(E=[0]),
+ ("L-dev-04","p_r01"): dict(A=[0]),
+ ("L-dev-04","p_r04"): dict(G=[3], P=[9]),
+ ("L-dev-05","p_d02"): dict(G=[0], P=[1]),
+ ("L-dev-05","p_d09"): dict(P=[1]),
+ ("L-dev-05","p_d12"): dict(P=[0], G=[1,4,5,6]),
+ ("L-dev-05","p_du03"): dict(A=[0]),
+ ("L-dev-05","p_du05"): dict(P=[1]),
+ ("L-dev-05","p_r01"): dict(A=[0], P=[4]),
+ ("L-dev-05","p_r04"): dict(A=[1], G=[6]),
+ ("L-dev-05","p_r18"): dict(P=[8], G=[6]),
+}
+NAMES = dict(G="generic", E="echo", P="parrot", S="stock", A="assistant", W="wrong")
