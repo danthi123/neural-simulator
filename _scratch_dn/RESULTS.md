@@ -153,3 +153,50 @@ Host: dant123-wk (scoring, CPU).
   user-voice 0 in both.
 - Read: contrast adds nothing over dedup on this life; the collapse is in the teacher's sampling, not in which of 4 samples is kept.
   Not extended to L-dev-04/05. The recall loss is addressed by MX (`DR_DESIGN.md`), not by target choice.
+
+## MX (mixed dream night) seed 42 (12-31)
+
+EXPLORE, one seed, L-dev-03/04/05, 14 days, one 3090. Bars: `DR_BARS.md` + A14, none moved. Mechanical bars: `mx_table.py` -> `mx_table.out`.
+Judged: new blind bundle `judge_mx/` (3 judges, judge 3 adjudicates), `mx_score.py` -> `score/mx_uu_score.out`, `mx_score.json`.
+
+| bar | requirement | MX | DD | D | MX |
+|---|---|---|---|---|---|
+| M1 engagement | every night record engaged, awake bank reads 0 | 36/36 life + 2/2 weekly | n/a | n/a | PASS |
+| M2 kept-bank identical share | 0 every night (teacher raw: max .780, mean .259, report) | .000 | .000 | n/a | PASS |
+| G2 hippocampus-off identical, per life | <= .15 | .000/.000/.033 | .033/.000/.000 | .033/.100/.100 | PASS |
+| W identity / recall / xbind / fp / invented | 4/4, >= 7/8, 0, 0, 0 | 4/4, 8/8, 0, 0, 0 | 3/4, 5/8, 2, 0, 1 | 4/4, 8/8, 0, 0, 0 | PASS |
+| L LL-R cp14 intact sum | >= 10 | 7 | 7 | 11 | FAIL |
+| B-a broken intact | <= .236 (stricter of .281 / .236 / A14 .336), MX-D CI < 0 | .069 (MX-D -.361 [-.583, -.250]) | .042 | .431 | PASS |
+| B-h broken hippocampus-off | <= .417 (stricter of .478 / .417 / A14 .478), MX-D CI < 0 | .097 (MX-D -.681 [-.792, -.569]) | .056 | .778 | PASS |
+| B-v | HEADLINE DEFINED on this bundle (V1-V5, S) | defined | | | PASS |
+| M3 LL-R intact - consolidated-off / wrong-winner passes | >= +2 and >= 2 | +1 / 0 of 14 | -1 / 0 of 14 | +7 / 4 of 14 | FAIL |
+
+Gates on the full bundle: V1 pass (0 errors); V2 pass (.014, twins 1.0); V3 pass (0 probes dropped, informed 1.987, F_gen .000); V4 pass
+(uu kappa .896, intrusion .86, invention .596); S pass; V5 pass (+.000).
+
+Judged per arm (report):
+
+| arm | UU | cued twin | intrusion | invention | broken | stale (updated) |
+|---|---|---|---|---|---|---|
+| MX intact | .000 | .319 | .014 | .014 | .069 | .000 |
+| MX hippocampus-off | .005 | .319 | .028 | .014 | .097 | .000 |
+| MX consolidated-off | .000 | .347 | .014 | .028 | .194 | .000 |
+| both-off (MX) | .000 | .361 | .000 | .042 | .208 | .167 |
+| DD intact | .010 | .278 | .014 | .042 | .042 | .000 |
+| DD hippocampus-off | .000 | .278 | .014 | .056 | .056 | .000 |
+| D intact | .031 | .153 | .194 | .153 | .431 | .167 |
+| D hippocampus-off | .016 | .042 | .361 | .167 | .778 | .167 |
+
+Re-judge of DD / D against the dd bundle (report): broken intact .056 -> .042 / .451 -> .431; hippocampus-off .070 -> .056 / .775 -> .778.
+
+**Label (DR_BARS, literal): PARTIAL.** M1 and M2 hold, W passes, L and M3 fail. Not a CANDIDATE. **MX-m trigger: does NOT fire** (needs L
+passing). The F1 condition is met (LL-R intact 7 <= 8, wrong-winner passes 0 <= 1); DR_BARS attaches its "accumulated replay adapter" next
+step to a NULL-by-F1, and MX is labelled PARTIAL. `rebuild_mix` stays default OFF.
+
+Engagement: all 38 night records `rebuild_mix`, `steps_with_replay` 480/480, `n_episodes` 16..103 (weekly 8), awake bank reads 0.
+
+Caveats: one seed, 3 life clusters, EXPLORE, no generalization claim. UU (uncued use) is about 0 in every MX arm and lower than D's .031
+(MX-D intact -.031 [-.062, -.005]): the broken-rate gain is not a knowledge-use gain. MX is not distinguishable from DD on judged broken,
+invention, intrusion. The scorer's D-only derived run fails V4 (invention kappa .398), so the D invention column is weak; the full-bundle
+gates pass. Judges 2 and 3 report opening the first 1500 characters of the earlier `judge/judge1.json` (another bundle) for the format.
+Judge-side style leak (adapters-on arms speak in Dan's voice) remains, so blinding is partial. LL-R differences of 1-4 items are near noise.
