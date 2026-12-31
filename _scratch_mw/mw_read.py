@@ -26,6 +26,7 @@ def proxy(rows):
     out = {k: sum(x[k] for x in F) for k in ("empty", "short", "uv", "cut")}
     out["broken"] = round(sum(x["empty"] or x["short"] or x["uv"] for x in F) / n, 3)   # proxy.py's "proxy"
     out["repeat"] = round(sum(c[x["norm"]] > 1 for x in F) / n, 3)                      # proxy.py's "ident"
+    out["abstain"] = sum(bool(re.search(r"(don't|do not) know|not sure", (r["brain"] or "").replace("\u2019", "'").lower())) for r in rows)  # A1: report only
     out["n"] = len(F)
     return out
 
@@ -84,15 +85,22 @@ for p in sys.argv[1:]:
     print(f"run {arm} s{s}")
     d, R, E = show(p)
     (rlo, rhi), (elo, ehi) = bands[int(s)]
+    if arm == "plain":  # A1: bands-at-HEAD control, report only
+        print(f"    plain at HEAD vs band: R {R} in {rlo}..{rhi}: {rlo <= R <= rhi}; E {E} in {elo}..{ehi}: {elo <= E <= ehi}")
+        continue
     bad = engaged(d, p)
     gate = d["headline"]["gate"].get("pass")
-    arms[arm][int(s)] = dict(E_route=E < elo and rlo <= R, R_route=R > rhi and E <= ehi, bad=bad, gate=gate)
+    strict = (R > rhi and elo <= E <= ehi) or (E < elo and rlo <= R <= rhi)   # A1: literal A2 (= _scratch_ll/a2_score.py)
+    noharm = (R > rhi and E <= ehi) or (E < elo and R >= rlo)
+    arms[arm][int(s)] = dict(strict=strict, noharm=noharm, bad=bad, gate=gate)
     print(f"    engagement {'OK' if not bad else bad}; A4 gate {gate}")
 for arm, v in arms.items():
     if set(v) != {42, 102} or any(x["bad"] or not x["gate"] for x in v.values()):
         label = "VOID"
-    elif all(x["E_route"] for x in v.values()) or all(x["R_route"] for x in v.values()):
+    elif all(x["strict"] for x in v.values()):
         label = "EXPLORE-PASS"
+    elif all(x["noharm"] for x in v.values()):
+        label = "EXPLORE-FAIL (passes only under the no-harm reading; say so)"
     else:
         label = "EXPLORE-FAIL"
     print(f"VERDICT {arm}: {label}")

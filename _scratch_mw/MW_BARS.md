@@ -59,3 +59,16 @@ The 1-2 word count includes correct short answers ("Pixel."), so `broken` is hig
 - E-never is 3 of 3 in all six null runs. The s42 E route needs E_dup + E_stale + E_open <= 2 if E-never stays at 3.
 - The s42 E band is wide (6..11). With two seeds a FAIL does not exclude a smaller effect.
 - A 3-day life stores ~17 episodes; a PASS says nothing about the 14-day recall cost (LL-R 7 vs 11 of 24).
+
+## Amendment A1 (2026-12-31, before any MW result; skeptic on 2a62a146d)
+- The pass rule is the LITERAL A2 rule, as `_scratch_ll/a2_score.py` scores it, per seed:
+  strict = (R > null max and E inside the E band) or (E < null min and R inside the R band).
+  EXPLORE-PASS needs strict on both seeds (routes may differ across seeds). A seed better than the band on BOTH metrics is
+  NOT strict; if every seed passes only that way the label is "EXPLORE-FAIL (passes only under the no-harm reading)".
+  This replaces the "better on BOTH metrics satisfies either route" bullet above and the same-route requirement.
+- Plain default controls at HEAD (no --brain-kw, s42 and s102) are added to the queue right after the MW lines. They
+  must land inside their bands (expected R11/E11 and R11/E7); if not, the bands are stale and the MW read is VOID.
+- Reported beside any result: abstention counts ("don't know" / "not sure") per arm and null run; the A10G default runs
+  (`_scratch_ll/aws*/_ll_base_*`: s42 R 11-12 E 8-12, s102 R 11-12 E 9-10, different device, not in the band).
+- Known handicap: reader2 s102 failed recall on its weekly read (`_scratch_tu/V2_RESULTS.md`, FAIL-WEEKLY), so mxr s102
+  starts behind. No plain-night reader2 control is run; if only mxr passes, the reader stays a confound (as stated above).
