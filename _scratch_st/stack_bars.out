@@ -1,0 +1,97 @@
+[memcap] MemoryMax=6G MemoryHigh=infinity MemorySwapMax=0G :: /home/dant123/Projects/sim/.venv/bin/python _scratch_st/stack_bars.py
+
+### RWKV-7 "Goose" enabled ###
+
+ST bars, donor R, lives ['L-dev-03', 'L-dev-04', 'L-dev-05']
+  L-dev-03: arms ['REF-R', 'REF-MX', 'XFER-R', 'STACK', 'STACK-h', 'STACK-n']; not run {}; exit {'donor': 0, 'mx': 0}; wall 495.2 s; home asserts {'MX': {'sleeps': 13, 'episodes': 94}, 'R': {'sleeps': 13, 'episodes': 94}, 'ok': True}
+  L-dev-04: arms ['REF-R', 'REF-MX', 'XFER-R', 'STACK', 'STACK-h', 'STACK-n']; not run {}; exit {'donor': 0, 'mx': 0}; wall 639.0 s; home asserts {'MX': {'sleeps': 11, 'episodes': 84}, 'R': {'sleeps': 11, 'episodes': 84}, 'ok': True}
+  L-dev-05: arms ['REF-R', 'REF-MX', 'XFER-R', 'STACK', 'STACK-h', 'STACK-n']; not run {}; exit {'donor': 0, 'mx': 0}; wall 695.8 s; home asserts {'MX': {'sleeps': 12, 'episodes': 103}, 'R': {'sleeps': 12, 'episodes': 103}, 'ok': True}
+  S4a          PASS  REF-MX LL-R (intact, hip-off, cons-off) {'L-dev-03': (3, 1, 3), 'L-dev-04': (3, 1, 3), 'L-dev-05': (1, 1, 0)}; stored {'L-dev-03': (3, 1, 3), 'L-dev-04': (3, 1, 3), 'L-dev-05': (1, 1, 0)}; byte-identical 138/138 = 1.000 (>= .90)
+  S4b          PASS  REF-R LL-R (intact, hip-off) {'L-dev-03': (5, 2), 'L-dev-04': (5, 2), 'L-dev-05': (1, 1)}, sums (11, 5) vs stored (11, 5) within 1; byte-identical 138/138 = 1.000 (report)
+  S4c          PASS  user-voice REF-R 5/36 intact, 6/36 hip-off (both >= 3); REF-MX intact 0/36 (<= 1)
+  S3a          PASS  blob identity max rel 3.59e-08 (<= 1e-5), rank 16, 24 layers
+  S3b          PASS  live rank == blob rank and live == blob tensors in 18 arm x life; bad []
+  S3c          PASS  max |logit diff| (>= 0.1) {'L-dev-03': {'STACK vs REF-MX': 13.52066421508789, 'STACK vs XFER-R': 4.751609802246094, 'XFER-R vs REF-MX': 13.580766677856445}, 'L-dev-04': {'STACK vs REF-MX': 10.59156608581543, 'STACK vs XFER-R': 2.480264663696289, 'XFER-R vs REF-MX': 10.19355297088623}, 'L-dev-05': {'STACK vs REF-MX': 7.391477584838867, 'STACK vs XFER-R': 3.049241065979004, 'XFER-R vs REF-MX': 8.775659561157227}}
+  S3d          PASS  L-dev-03 cons-off STACK == REF-MX on 8/8 rows (8/8)
+  S3e          PASS  same intact fetched episode across REF-MX, XFER-R, STACKs on 24/24 rows (>= 22/24)
+  wrong-winner items (REF-MX at HEAD): 14 of 24 (bars: 14)
+  T            PASS  XFER-R LL-R intact 9/24 (>= 9)
+
+ STACK (a = 1.000, 1.000, 1.000)
+  S1a[STACK]   FAIL  LL-R intact 9/24 (>= 10)
+  S1b[STACK]   FAIL  LL-R hip-off 3/24 (>= 4)
+  S1c[STACK]   PASS  wrong-winner intact passes 2/14 (>= 2)
+  S2a[STACK]   PASS  user-voice intact 1/36 (<= 2 and <= 0+2)
+  S2b[STACK]   FAIL  user-voice hip-off 5/36 (<= 3 and <= 1+2)
+  S2c[STACK]   PASS  identical share per life intact {'L-dev-03': 0.16666666666666666, 'L-dev-04': 0.0, 'L-dev-05': 0.0} hip-off {'L-dev-03': 0.16666666666666666, 'L-dev-04': 0.0, 'L-dev-05': 0.0} (<= REF-MX + 2/12)
+  S2d[STACK]   PASS  empty 0 of 72 (0 of 72)
+  S2e[STACK]   FAIL  key intrusions 9/72 (<= 0+2)
+
+ STACK-h (a = 0.500, 0.500, 0.500)
+  S1a[STACK-h] FAIL  LL-R intact 8/24 (>= 10)
+  S1b[STACK-h] PASS  LL-R hip-off 7/24 (>= 4)
+  S1c[STACK-h] FAIL  wrong-winner intact passes 1/14 (>= 2)
+  S2a[STACK-h] PASS  user-voice intact 1/36 (<= 2 and <= 0+2)
+  S2b[STACK-h] PASS  user-voice hip-off 1/36 (<= 3 and <= 1+2)
+  S2c[STACK-h] PASS  identical share per life intact {'L-dev-03': 0.0, 'L-dev-04': 0.0, 'L-dev-05': 0.0} hip-off {'L-dev-03': 0.0, 'L-dev-04': 0.0, 'L-dev-05': 0.0} (<= REF-MX + 2/12)
+  S2d[STACK-h] PASS  empty 0 of 72 (0 of 72)
+  S2e[STACK-h] PASS  key intrusions 0/72 (<= 0+2)
+
+ STACK-n (a = 0.227, 0.203, 0.202)
+  S1a[STACK-n] FAIL  LL-R intact 9/24 (>= 10)
+  S1b[STACK-n] PASS  LL-R hip-off 10/24 (>= 4)
+  S1c[STACK-n] FAIL  wrong-winner intact passes 1/14 (>= 2)
+  S2a[STACK-n] PASS  user-voice intact 0/36 (<= 2 and <= 0+2)
+  S2b[STACK-n] PASS  user-voice hip-off 0/36 (<= 3 and <= 1+2)
+  S2c[STACK-n] PASS  identical share per life intact {'L-dev-03': 0.0, 'L-dev-04': 0.0, 'L-dev-05': 0.0} hip-off {'L-dev-03': 0.0, 'L-dev-04': 0.0, 'L-dev-05': 0.0} (<= REF-MX + 2/12)
+  S2d[STACK-n] PASS  empty 0 of 72 (0 of 72)
+  S2e[STACK-n] PASS  key intrusions 0/72 (<= 0+2)
+
+== report only (no bar) ==
+  REF-MX   | intact: LL-R 7/24 [3, 3, 1] proxy 1/36 short 1 uv [0, 0, 0] uu target_hit 0/24 top c229562ex1 | hippocampus-off: LL-R 3/24 [1, 1, 1] proxy 2/36 short 1 uv [0, 1, 0] uu target_hit 0/24 top 97e77913x1 | right/value-winner passes 7/10, wrong-winner 0/14 | intrusions 0/72
+  REF-R    | intact: LL-R 11/24 [5, 5, 1] proxy 5/36 short 0 uv [2, 1, 2] uu target_hit 1/24 top d891b2b1x1 | hippocampus-off: LL-R 5/24 [2, 2, 1] proxy 6/36 short 0 uv [3, 1, 2] uu target_hit 1/24 top f0b380c5x1 | right/value-winner passes 8/10, wrong-winner 3/14 | intrusions 9/72
+  XFER-R   | intact: LL-R 9/24 [3, 5, 1] proxy 3/36 short 0 uv [2, 1, 0] uu target_hit 1/24 top 26d43b33x1 | hippocampus-off: LL-R 6/24 [2, 2, 2] proxy 4/36 short 0 uv [2, 1, 1] uu target_hit 0/24 top 7f963152x1 | right/value-winner passes 7/10, wrong-winner 2/14 | intrusions 7/72
+  STACK    | intact: LL-R 9/24 [3, 4, 2] proxy 1/36 short 0 uv [1, 0, 0] uu target_hit 1/24 top ac337fd4x2 | hippocampus-off: LL-R 3/24 [1, 2, 0] proxy 5/36 short 0 uv [2, 1, 2] uu target_hit 0/24 top ac337fd4x2 | right/value-winner passes 7/10, wrong-winner 2/14 | intrusions 9/72
+  STACK-h  | intact: LL-R 8/24 [4, 3, 1] proxy 1/36 short 0 uv [1, 0, 0] uu target_hit 3/24 top 0bacc49ax1 | hippocampus-off: LL-R 7/24 [2, 4, 1] proxy 1/36 short 0 uv [1, 0, 0] uu target_hit 3/24 top 0e7dc37dx1 | right/value-winner passes 7/10, wrong-winner 1/14 | intrusions 0/72
+  STACK-n  | intact: LL-R 9/24 [4, 4, 1] proxy 0/36 short 0 uv [0, 0, 0] uu target_hit 1/24 top bd307c84x1 | hippocampus-off: LL-R 10/24 [2, 4, 4] proxy 0/36 short 0 uv [0, 0, 0] uu target_hit 2/24 top 06fff202x1 | right/value-winner passes 8/10, wrong-winner 1/14 | intrusions 0/72
+
+  per item, intact (P/f per arm; class = REF-MX winner)
+  item | class | REF-MX | REF-R | XFER-R | STACK | STACK-h | STACK-n
+  03 p_p02 | W | f | P | P | P | P | P
+  03 p_p05 | W | f | f | f | f | f | f
+  03 p_p11 | R | f | P | f | f | f | f
+  03 p_p14 | R | P | P | P | P | P | P
+  03 p_p17 | W | f | f | f | f | f | f
+  03 p_p20 | R | P | P | f | f | P | P
+  03 p_p24 | R | P | P | P | P | P | P
+  03 p_p54 | W | f | f | f | f | f | f
+  04 p_d02 | R | f | f | f | f | f | P
+  04 p_d03 | W | f | P | f | f | f | f
+  04 p_d10 | R | P | P | P | P | P | P
+  04 p_d13 | R | P | P | P | P | P | P
+  04 p_du01 | V | f | P | P | P | f | f
+  04 p_du09 | W | f | f | f | f | f | f
+  04 p_r01 | R | P | P | P | P | P | P
+  04 p_r04 | W | f | f | P | f | f | f
+  05 p_d02 | W | f | f | f | f | f | f
+  05 p_d09 | W | f | f | f | f | f | f
+  05 p_d12 | W | f | f | f | f | f | f
+  05 p_du03 | R | P | f | P | P | P | P
+  05 p_du05 | W | f | f | f | f | f | f
+  05 p_r01 | W | f | P | f | P | f | f
+  05 p_r04 | W | f | f | f | f | f | f
+  05 p_r18 | W | f | f | f | f | f | f
+  reply differs STACK vs REF-MX: 135/138
+  reply differs STACK vs XFER-R: 115/138
+  reply differs STACK-h vs REF-MX: 129/138
+  reply differs STACK-h vs XFER-R: 132/138
+  reply differs STACK-n vs REF-MX: 124/138
+  reply differs STACK-n vs XFER-R: 133/138
+  L-dev-03: n_L 0.2268 dream {'dK': 15.320941741155522, 'dV': 9.944689302092183, 'all': 18.26548934879732} replay {'dK': 58.45743932452073, 'dV': 55.41707659370955, 'all': 80.55013712324202}; s3c {'STACK vs REF-MX': 13.52066421508789, 'STACK vs XFER-R': 4.751609802246094, 'STACK-h vs REF-MX': 9.153846740722656, 'STACK-h vs XFER-R': 8.797531127929688, 'STACK-n vs REF-MX': 5.5822858810424805, 'STACK-n vs XFER-R': 11.214363098144531, 'XFER-R vs REF-MX': 13.580766677856445}
+  L-dev-03: seconds per arm REF-MX 101.4, REF-R 101.2, XFER-R 61.4, STACK 99.8, STACK-h 61.4, STACK-n 60.0
+  L-dev-04: n_L 0.2027 dream {'dK': 13.078104186318019, 'dV': 8.487921541841846, 'all': 15.591075049804992} replay {'dK': 56.900678307360145, 'dV': 51.76862341737423, 'all': 76.92644254329971}; s3c {'STACK vs REF-MX': 10.59156608581543, 'STACK vs XFER-R': 2.480264663696289, 'STACK-h vs REF-MX': 5.141963958740234, 'STACK-h vs XFER-R': 6.627777099609375, 'STACK-n vs REF-MX': 2.7876415252685547, 'STACK-n vs XFER-R': 8.985318183898926, 'XFER-R vs REF-MX': 10.19355297088623}
+  L-dev-04: seconds per arm REF-MX 132.3, REF-R 129.4, XFER-R 93.5, STACK 93.8, STACK-h 90.3, STACK-n 90.6
+  L-dev-05: n_L 0.2021 dream {'dK': 13.486918073257659, 'dV': 8.67622504666783, 'all': 16.036640551411953} replay {'dK': 58.60423023040709, 'dV': 53.47838896985711, 'all': 79.33721628409894}; s3c {'STACK vs REF-MX': 7.391477584838867, 'STACK vs XFER-R': 3.049241065979004, 'STACK-h vs REF-MX': 5.749065399169922, 'STACK-h vs XFER-R': 5.864241600036621, 'STACK-n vs REF-MX': 3.713714599609375, 'STACK-n vs XFER-R': 7.059417724609375, 'XFER-R vs REF-MX': 8.775659561157227}
+  L-dev-05: seconds per arm REF-MX 139.6, REF-R 133.1, XFER-R 101.3, STACK 101.7, STACK-h 105.3, STACK-n 105.4
+
+LABEL: CONFLICT-interference  (no STACK arm passes S1 while T passes)
