@@ -3538,14 +3538,16 @@ class Brain:
                 for (t, _), ids, o in zip(eps, ids_list, onsets)]
         return [(t, s, o) for (t, s), o in zip(eps, onsets)], info
 
-    def _frame_bind_episodes(self, eps, night_eps) -> tuple:
+    def _frame_bind_episodes(self, eps, night_eps, mode: str | None = None) -> tuple:
         """HFC: (text, strength, onset, end, prefix) per night episode and per-episode facts for the record. Eligible: the
         text is a non-permanent "other"-source episode starting "User: " (matched on the night text). end = the token
         index where the user line ends (its first "\n\n"), so the tail [onset, end) never holds the brain's reply;
         onset = _news_onsets on the user line + its separator token (UCD's rule; equal to UCD's onset for a user-line-only
         episode), kept only when it falls after the "User:" frame tokens. prefix = the brain's speaking frame
         (self._asst) + the pre-onset tokens ("bind"), the unchanged "User:" frame + pre-onset tokens ("bind_user"), None
-        ("mask"). No RNG is drawn."""
+        ("mask"). mode (None = the switch's own, self._frame_bind; dream_nights "rebuild_mix_mask" passes "mask"). No RNG is
+        drawn."""
+        mode = self._frame_bind if mode is None else mode
         pipe = self.cortex.pipe
         elig = {f"{e.text}\n\n" for e in night_eps if getattr(e, "source", "other") == "other" and not e.permanent
                 and e.text.startswith("User: ")}
@@ -3585,7 +3587,7 @@ class Brain:
                 continue
             row.update(onset=o, onset_token=pipe.decode([ids[o]]), tail=pipe.decode(ids[o:end]),
                        pre_onset=pipe.decode(ids[n_frame:o]))
-            pre = None if self._frame_bind == "mask" else (asst + ids[n_frame:o] if self._frame_bind == "bind" else ids[:o])
+            pre = None if mode == "mask" else (asst + ids[n_frame:o] if mode == "bind" else ids[:o])
             on[k] = (o, end, pre)
         out = [(t, s, *on[k]) if k in on else (t, s, None, None, None) for k, (t, s) in enumerate(eps)]
         return out, rows

@@ -1,8 +1,8 @@
 # Capability: Lifelong learning / uncued use (knowledge consolidated into the cortex, shaping replies with no recall)
 # Record: brain/research/2026-12-26-dream-nights-v2-design.md (mechanism 2, bound 3, risks 6, bars 8, build list 9)
 # Expected-fail: partly: reliable situation writing at 1.5B is a MISSING prerequisite (design 4, risk R2)
-"""Dream nights v2 (switch Brain(dream_nights=None | "rebuild" | "rebuild_dedup" | "rebuild_contrast"), default OFF = None:
-nothing here runs).
+"""Dream nights v2 (switch Brain(dream_nights=None | "rebuild" | "rebuild_dedup" | "rebuild_contrast" | "rebuild_mix" |
+"rebuild_mix_mask"), default OFF = None: nothing here runs).
 
 With "rebuild" a night practises the day's facts in self-dreamed situations and consolidates them into adapters rebuilt
 from scratch each night (design section 2):
@@ -44,7 +44,16 @@ self episodes only, no tellings), both from the frozen cortex (adapters off); ti
 The items carry "contrast" (the chosen) and "contrast_s0" (sample 0's); the record adds "contrast" {k, share_pos, mean,
 mean_s0, share_pos_s0, changed}.
 
-Every target comes from the frozen cortex (adapters off), never from an adapter: no night trains on a previous night's
+"rebuild_mix" (_scratch_dn/DR_DESIGN.md, DR_BARS.md): the "rebuild_dedup" night unchanged, and every training step also adds
+MIX_REPLAY_WEIGHT x one episode-replay cross-entropy term, computed as sleep.py's plain night does it: the replay list is that
+night's [(episode text, effective strength)] over Brain._night_episodes(), one episode drawn by weight per step from its own
+python Random (seed sleep_seed + night + REPLAY_OFFSET; the item and keep draws are those of "rebuild_dedup"), the CE from the
+birth state with the adapters on. No new buffer: the bank file holds dream items only. "rebuild_mix_mask": the same, but for a
+heard telling the CE covers only positions >= its news onset (HFC's "mask" rule, Brain._frame_bind_episodes). The night's record
+adds "mix" {mode, n_episodes, steps_with_replay, replay_ce_first, replay_ce_last, eligible, masked_share, top_drawn}.
+
+Every target comes from the frozen cortex (adapters off), never from an adapter (the "rebuild_mix" modes also replay the
+hippocampus's own episode texts, as sleep.py does): no night trains on a previous night's
 adapter output. RNG: own forks only (np, torch CPU/CUDA, python Random), seeds sleep_seed + night + an offset below
 (asserted distinct from every other offset); the global streams are untouched.
 """
@@ -64,8 +73,11 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-MODES = ("rebuild", "rebuild_dedup", "rebuild_contrast")
-DEDUP_MODES = ("rebuild_dedup", "rebuild_contrast")   # the modes that drop identical teacher replies from the bank
+MODES = ("rebuild", "rebuild_dedup", "rebuild_contrast", "rebuild_mix", "rebuild_mix_mask")
+MIX_MODES = ("rebuild_mix", "rebuild_mix_mask")   # the modes that add one episode-replay CE term per training step
+MASK_MODES = ("rebuild_mix_mask",)   # the mix mode whose replay CE starts at a telling's news onset
+DEDUP_MODES = ("rebuild_dedup", "rebuild_contrast") + MIX_MODES   # the modes that drop identical teacher replies
+MIX_REPLAY_WEIGHT = 1.0   # rebuild_mix: weight of the replay CE term (declared, never tuned)
 CONTRAST_MODES = ("rebuild_contrast",)   # the modes that pick the most fact-dependent of CONTRAST_K teacher samples
 CONTRAST_K = 4            # rebuild_contrast: teacher samples per dream (declared, never tuned)
 BANK_FILE = "dream_bank.jsonl"
@@ -89,7 +101,8 @@ TEACH_OFFSET = 230000003   # teacher reply sampling (np/torch fork)
 TRAIN_OFFSET = 240000011   # training draws (item, ORDINARY text; python Random)
 INTERIM_OFFSET = 250000013   # interim replies when INTERIM_SAMPLER is set (np/torch fork)
 CONTRAST_OFFSET = 260000017   # rebuild_contrast: teacher samples 1..K-1 (np/torch fork), seed + CONTRAST_K * item + sample
-OFFSETS = (NB_OFFSET, G1_OFFSET, G2_OFFSET, TEACH_OFFSET, TRAIN_OFFSET, INTERIM_OFFSET, CONTRAST_OFFSET)
+REPLAY_OFFSET = 270000023    # rebuild_mix: replay episode draws (python Random)
+OFFSETS = (NB_OFFSET, G1_OFFSET, G2_OFFSET, TEACH_OFFSET, TRAIN_OFFSET, INTERIM_OFFSET, CONTRAST_OFFSET, REPLAY_OFFSET)
 # The night context's interim replies: None = greedy (the design's words); a sampler dict = Cortex.speak's sampler with its own
 # seeded fork per exchange (the way the reader was measured in C1, where Brain.hear spoke the replies). See AMENDMENTS.md A11.
 INTERIM_SAMPLER = None
@@ -615,16 +628,41 @@ def dedup(items: list) -> tuple:
 
 
 # ---------------------------------------------------------------- 5. rebuild and train
+def mix_replay(b, now: float, mode: str) -> dict:
+    """rebuild_mix: the night's replay list, exactly the plain night's (Brain.sleep): (episode text, effective strength) over
+    every non-silent stored episode. "rebuild_mix_mask": also each episode's news onset (HFC's "mask" rule; None = full CE)."""
+    night_eps = b._night_episodes()
+    eps = [(f"{e.text}\n\n", b.hippocampus.effective_strength(e, now)) for e in night_eps]
+    onsets = [None] * len(eps)
+    if mode in MASK_MODES:
+        f_eps, _ = b._frame_bind_episodes(eps, night_eps, mode="mask")
+        onsets = [x[2] for x in f_eps]
+    return {"mode": mode, "episodes": eps, "onsets": onsets}
+
+
+def replay_ce(logits, ids: list, onset) -> torch.Tensor:
+    """sleep.py's replay cross-entropy: every next token of the episode, or (onset given) the tokens ids[onset:] only."""
+    o = 1 if onset is None else onset
+    return F.cross_entropy(logits[o - 1:-1], torch.tensor(ids[o:], device=logits.device))
+
+
 def rebuild_and_train(b, plastic, base, items: list, w: list, night: int, steps: int, lr: float, kl_weight: float,
-                      log=None) -> tuple:
+                      log=None, replay: dict | None = None) -> tuple:
     """Re-initialise the adapters (A from torch.Generator(sleep_seed + night), B = 0), then `steps` steps: one item drawn
     by weight, KL(teacher || student) on its reply positions, plus kl_weight x the ORDINARY keep KL (as sleep.py's).
+    replay (rebuild_mix, mix_replay(); None = off, the loop unchanged): each step also draws one episode by strength (own
+    RNG) and adds MIX_REPLAY_WEIGHT x its replay CE; the record gets "mix".
     -> (per-step (item KL, keep KL), record)."""
     from brain.brain import ORDINARY
     pipe = plastic.cortex.pipe
     plastic.reinit_adapters(torch.Generator().manual_seed(int(b.sleep_seed + night)))
+    mix = None
+    if replay is not None:
+        mix = {"mode": replay["mode"], "n_episodes": len(replay["episodes"]), "steps_with_replay": 0,
+               "replay_ce_first": None, "replay_ce_last": None,
+               "eligible": sum(o is not None for o in replay["onsets"]), "masked_share": None, "top_drawn": []}
     if not items:
-        return [], {"steps": 0, "n_items": 0}
+        return [], {"steps": 0, "n_items": 0, **({} if mix is None else {"mix": mix})}
     dev = plastic.z["emb.weight"].device
     base_st = [s.detach() for s in base]
     gen_ids = [pipe.encode(g) for g in ORDINARY]
@@ -636,6 +674,11 @@ def rebuild_and_train(b, plastic, base, items: list, w: list, night: int, steps:
     rng = random.Random(b.sleep_seed + night + TRAIN_OFFSET)
     opt = torch.optim.Adam([p for p in plastic.parameters() if p.requires_grad], lr=lr)
     losses, drawn = [], {}
+    if replay is not None:
+        rp_rng = random.Random(b.sleep_seed + night + REPLAY_OFFSET)   # own fork: item and keep draws unchanged
+        rp_ids = [pipe.encode(t) for t, _ in replay["episodes"]]
+        rp_w = [max(s, 1e-3) for _, s in replay["episodes"]]
+        ces, rp_n, n_masked = [], {}, 0
     for step in range(steps):
         i = rng.choices(range(len(items)), weights=w)[0]
         it = items[i]
@@ -647,12 +690,21 @@ def rebuild_and_train(b, plastic, base, items: list, w: list, night: int, steps:
         g_logits, _ = plastic(gen_ids[j], base_st)
         keep = F.kl_div(F.log_softmax(g_logits, -1), ref[j], log_target=True, reduction="batchmean")
         loss = loss_i + kl_weight * keep
+        if replay is not None and rp_ids:
+            e = rp_rng.choices(range(len(rp_ids)), weights=rp_w)[0]
+            rp_logits, _ = plastic(rp_ids[e], base_st)
+            ce = replay_ce(rp_logits, rp_ids[e], replay["onsets"][e])
+            loss = loss + MIX_REPLAY_WEIGHT * ce
+            ces.append(ce.detach())
+            rp_n[e] = rp_n.get(e, 0) + 1
+            n_masked += replay["onsets"][e] is not None
         opt.zero_grad()
         loss.backward()
         opt.step()
         losses.append((loss_i.detach(), keep.detach()))
         if log and step % 40 == 0:
-            log(f"dream night step {step}: item {float(loss_i):.4f} keep {float(keep):.4f}")
+            log(f"dream night step {step}: item {float(loss_i):.4f} keep {float(keep):.4f}"
+                + ("" if replay is None or not ces else f" replay {float(ces[-1]):.4f}"))
     for prm in plastic.parameters():
         prm.grad = None
     out = [(float(a), float(c)) for a, c in losses]
@@ -660,6 +712,14 @@ def rebuild_and_train(b, plastic, base, items: list, w: list, night: int, steps:
     rec = {"steps": steps, "n_items": len(items), "drawn_by_kind": drawn,
            "item_kl_first": sum(a for a, _ in out[:q]) / q, "item_kl_last": sum(a for a, _ in out[-q:]) / q,
            "keep_kl_last": sum(c for _, c in out[-q:]) / q}
+    if replay is not None:
+        cf = [float(c) for c in ces]
+        m = max(len(cf) // 10, 1)
+        mix.update(steps_with_replay=len(cf), replay_ce_first=(sum(cf[:m]) / m) if cf else None,
+                   replay_ce_last=(sum(cf[-m:]) / m) if cf else None, masked_share=(n_masked / len(cf)) if cf else None,
+                   top_drawn=[{"text": replay["episodes"][e][0].strip()[:120], "n": n}
+                              for e, n in sorted(rp_n.items(), key=lambda x: (-x[1], x[0]))[:3]])
+        rec["mix"] = mix
     return out, rec
 
 
@@ -733,8 +793,11 @@ def run_night(b, plastic, now: float, log=None, steps: int | None = None) -> tup
         bank.write(kept)
     t1 = time.time()
     w = weights(b, kept, now)
+    rp = mix_replay(b, now, b.dream_nights) if b.dream_nights in MIX_MODES else None
     losses, rec["train"] = rebuild_and_train(b, plastic, base, kept, w, night, steps or b.sleep_cfg["steps"], b.sleep_cfg["lr"],
-                                             b.sleep_cfg["kl_weight"], log)
+                                             b.sleep_cfg["kl_weight"], log, replay=rp)
+    if rp is not None:
+        rec["mix"] = rec["train"].pop("mix")
     rec["seconds"]["train"] = round(time.time() - t1, 1)
     norm = plastic.adapter_norm()
     dn = dict(dn or {"night1_norm": None, "cap_fires": 0, "nights": 0})

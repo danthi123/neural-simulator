@@ -143,6 +143,6 @@ def test_refusals_and_cli_choices(cx, tmp_path):
     for bad in ("dedup", "rebuild-dedup", True):
         with pytest.raises(ValueError, match="dream_nights must be"):
             Brain(str(tmp_path / "x"), cortex=cx, **KW, dream_nights=bad)
-    assert DN.check_cfg("rebuild_dedup") == "rebuild_dedup" and DN.DEDUP_MODES == ("rebuild_dedup", "rebuild_contrast")
+    assert DN.check_cfg("rebuild_dedup") == "rebuild_dedup" and DN.DEDUP_MODES == ("rebuild_dedup", "rebuild_contrast") + DN.MIX_MODES
     from brain.eval import life_long
     assert "rebuild_dedup" in life_long.DREAM_MODES

@@ -1,0 +1,8 @@
+== BRAIN_HOIST_TMIX=default
+[memcap] MemoryMax=6G MemoryHigh=infinity MemorySwapMax=0G :: /home/dant123/Projects/sim/.venv/bin/python -m pytest -q -p no:cacheprovider -W ignore brain/tests/test_dream_nights.py brain/tests/test_dream_dedup.py brain/tests/test_dream_renorm.py --basetemp=_scratch_dn/dm_pytest_default
+..............................                                           [100%]
+30 passed in 908.67s (0:15:08)
+== BRAIN_HOIST_TMIX=0
+[memcap] MemoryMax=6G MemoryHigh=infinity MemorySwapMax=0G :: /home/dant123/Projects/sim/.venv/bin/python -m pytest -q -p no:cacheprovider -W ignore brain/tests/test_dream_nights.py brain/tests/test_dream_dedup.py brain/tests/test_dream_renorm.py brain/tests/test_dream_mix.py --basetemp=_scratch_dn/dm_pytest_0
+.....................................                                    [100%]
+37 passed in 1202.64s (0:20:02)

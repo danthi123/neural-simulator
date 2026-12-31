@@ -250,7 +250,7 @@ def main(argv=None, cortex: Cortex | None = None):
     ap.add_argument("--remind-every-turn", default=None, choices=("natural",),
                     help="switch (default OFF): Brain(remind_every_turn='natural') on every Brain of the run: on every user turn the "
                          "hippocampus's own pick is reinstated as state when the turn's own recall brought nothing (_scratch_rm/BARS.md)")
-    ap.add_argument("--dream-nights", default=None, choices=("rebuild", "rebuild_dedup", "rebuild_contrast"),
+    ap.add_argument("--dream-nights", default=None, choices=("rebuild", "rebuild_dedup", "rebuild_contrast", "rebuild_mix", "rebuild_mix_mask"),
                     help="switch (default OFF): Brain(dream_nights='rebuild') on every Brain of the run: the night is a dream night "
                          "(brain/dream_nights.py; the adapters rebuilt each night from the dream bank)")
     ap.add_argument("--cuda-precision", choices=("fp16", "fp32"), default="fp16",

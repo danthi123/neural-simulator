@@ -1,0 +1,239 @@
+{
+ "rebuild_dedup": [
+  {
+   "night": 1,
+   "mode": "rebuild_dedup",
+   "s": 53.8,
+   "steps": 24,
+   "bank_after": 31,
+   "mix": null,
+   "bank_reads_awake": 0,
+   "item_kl_last": 0.1454,
+   "norm": 7.3542
+  },
+  {
+   "night": 2,
+   "mode": "rebuild_dedup",
+   "s": 36.5,
+   "steps": 24,
+   "bank_after": 46,
+   "mix": null,
+   "bank_reads_awake": 0,
+   "item_kl_last": 0.2884,
+   "norm": 7.3669
+  },
+  {
+   "night": 3,
+   "mode": "rebuild_dedup",
+   "s": 36.4,
+   "steps": 24,
+   "bank_after": 61,
+   "mix": null,
+   "bank_reads_awake": 0,
+   "item_kl_last": 0.578,
+   "norm": 7.5703
+  }
+ ],
+ "rebuild_mix": [
+  {
+   "night": 1,
+   "mode": "rebuild_mix",
+   "s": 69.2,
+   "steps": 24,
+   "bank_after": 31,
+   "mix": {
+    "mode": "rebuild_mix",
+    "n_episodes": 6,
+    "steps_with_replay": 24,
+    "replay_ce_first": 1.1239319145679474,
+    "replay_ce_last": 0.6616030037403107,
+    "eligible": 0,
+    "masked_share": 0.0,
+    "top_drawn": [
+     {
+      "text": "User: What's your name?\n\nAssistant: My name is Nova.",
+      "n": 7
+     },
+     {
+      "text": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+      "n": 6
+     },
+     {
+      "text": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+      "n": 6
+     }
+    ]
+   },
+   "bank_reads_awake": 0,
+   "item_kl_last": 0.2207,
+   "norm": 8.714
+  },
+  {
+   "night": 2,
+   "mode": "rebuild_mix",
+   "s": 65.0,
+   "steps": 24,
+   "bank_after": 46,
+   "mix": {
+    "mode": "rebuild_mix",
+    "n_episodes": 8,
+    "steps_with_replay": 24,
+    "replay_ce_first": 3.355356216430664,
+    "replay_ce_last": 0.4155702590942383,
+    "eligible": 0,
+    "masked_share": 0.0,
+    "top_drawn": [
+     {
+      "text": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+      "n": 5
+     },
+     {
+      "text": "User: I started learning the cello last month.",
+      "n": 5
+     },
+     {
+      "text": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+      "n": 4
+     }
+    ]
+   },
+   "bank_reads_awake": 0,
+   "item_kl_last": 0.6277,
+   "norm": 8.6722
+  },
+  {
+   "night": 3,
+   "mode": "rebuild_mix",
+   "s": 39.2,
+   "steps": 24,
+   "bank_after": 61,
+   "mix": {
+    "mode": "rebuild_mix",
+    "n_episodes": 10,
+    "steps_with_replay": 24,
+    "replay_ce_first": 2.261006772518158,
+    "replay_ce_last": 2.1209783256053925,
+    "eligible": 0,
+    "masked_share": 0.0,
+    "top_drawn": [
+     {
+      "text": "User: My cat is called Pixel.",
+      "n": 6
+     },
+     {
+      "text": "User: What's your name?\n\nAssistant: My name is Nova.",
+      "n": 4
+     },
+     {
+      "text": "User: I sold the red Volvo and bought a bike.",
+      "n": 4
+     }
+    ]
+   },
+   "bank_reads_awake": 0,
+   "item_kl_last": 0.3007,
+   "norm": 8.8634
+  }
+ ],
+ "rebuild_mix_mask": [
+  {
+   "night": 1,
+   "mode": "rebuild_mix_mask",
+   "s": 56.6,
+   "steps": 24,
+   "bank_after": 31,
+   "mix": {
+    "mode": "rebuild_mix_mask",
+    "n_episodes": 6,
+    "steps_with_replay": 24,
+    "replay_ce_first": 1.1239319145679474,
+    "replay_ce_last": 0.5319829136133194,
+    "eligible": 3,
+    "masked_share": 0.20833333333333334,
+    "top_drawn": [
+     {
+      "text": "User: What's your name?\n\nAssistant: My name is Nova.",
+      "n": 7
+     },
+     {
+      "text": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+      "n": 6
+     },
+     {
+      "text": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+      "n": 6
+     }
+    ]
+   },
+   "bank_reads_awake": 0,
+   "item_kl_last": 0.2553,
+   "norm": 8.7001
+  },
+  {
+   "night": 2,
+   "mode": "rebuild_mix_mask",
+   "s": 39.4,
+   "steps": 24,
+   "bank_after": 46,
+   "mix": {
+    "mode": "rebuild_mix_mask",
+    "n_episodes": 8,
+    "steps_with_replay": 24,
+    "replay_ce_first": 3.879063129425049,
+    "replay_ce_last": 0.38141393661499023,
+    "eligible": 5,
+    "masked_share": 0.5,
+    "top_drawn": [
+     {
+      "text": "User: Who are you?\n\nAssistant: I'm Nova, a young digital brain.",
+      "n": 5
+     },
+     {
+      "text": "User: I started learning the cello last month.",
+      "n": 5
+     },
+     {
+      "text": "User: Do you remember my name?\n\nAssistant: Of course, you're Dan, my friend.",
+      "n": 4
+     }
+    ]
+   },
+   "bank_reads_awake": 0,
+   "item_kl_last": 0.5153,
+   "norm": 8.7122
+  },
+  {
+   "night": 3,
+   "mode": "rebuild_mix_mask",
+   "s": 39.2,
+   "steps": 24,
+   "bank_after": 61,
+   "mix": {
+    "mode": "rebuild_mix_mask",
+    "n_episodes": 10,
+    "steps_with_replay": 24,
+    "replay_ce_first": 2.5596699118614197,
+    "replay_ce_last": 0.8021880388259888,
+    "eligible": 7,
+    "masked_share": 0.6666666666666666,
+    "top_drawn": [
+     {
+      "text": "User: My cat is called Pixel.",
+      "n": 6
+     },
+     {
+      "text": "User: What's your name?\n\nAssistant: My name is Nova.",
+      "n": 4
+     },
+     {
+      "text": "User: I sold the red Volvo and bought a bike.",
+      "n": 4
+     }
+    ]
+   },
+   "bank_reads_awake": 0,
+   "item_kl_last": 0.6152,
+   "norm": 8.8661
+  }
+ ]
+}
