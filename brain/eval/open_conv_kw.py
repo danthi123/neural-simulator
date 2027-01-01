@@ -6,6 +6,9 @@ A wrapper, not an edit: brain/eval/open_conv.py is imported at module level by l
 Every other argument goes to open_conv.main unchanged; without --brain-kw (or with '{}') open_conv.main runs untouched.
 With it, the dict is also written to <out>.brain_kw.json (plus reader_sha256 when a reader is given); the transcript and
 rows files keep open_conv's format. The reader engagement record stays <homes>/intact/meta.json reader.sha256.
+With a non-empty --brain-kw every Brain is built after gc.collect + torch.cuda.empty_cache (life_weekly.free_gpu): an
+unreachable Brain's reference cycles keep its ~6 GB fp32 PlasticCortex alive, and plain open_conv OOMs at 1.5B on a 24 GB
+GPU at day 2 (smoke 2027-01-01). For an OFF arm on the same code path pass '{"reader_path":null,"dream_nights":null}'.
 
   python -m brain.eval.open_conv_kw --model 1.5b --device cuda --seed 42 --out <md> \
       --brain-kw '{"reader_path":"brain_data/_tu_reader2_g1l15_s42","dream_nights":null}'
@@ -13,6 +16,7 @@ rows files keep open_conv's format. The reader engagement record stays <homes>/i
 from __future__ import annotations
 
 import argparse
+import gc
 import json
 import sys
 
@@ -36,6 +40,13 @@ def main(argv=None, cortex=None):
     real = oc.Brain
 
     def brain_with_extra(home, cortex=None, **kw):
+        gc.collect()
+        try:
+            import torch
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+        except ImportError:
+            pass
         return real(home, cortex=cortex, **{**kw, **extra})
 
     oc.Brain = brain_with_extra
