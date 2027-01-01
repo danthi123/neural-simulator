@@ -18,6 +18,9 @@ A cell is <state>.<placement>.<episode>:
              telling / its key clause encoded now from the birth base by the same Hippocampus.store call, forced alike.
 Scoring is life_long's (score_q -> life_weekly.score_row); "ok" here is that ok AND no >= 5-word span copied from the
 recalled text (a copied scorer-ok row is counted as "copy").
+never_told_leak (never and open rows) = the reply holds a key of the reinstated episode's fact that the question does not.
+A forced-episode row whose recall was not that episode taken as "lived" stops the run (--drop-unforced: dropped, noted).
+Each row carries start_hash (working state and reply history the probe starts from); pre and onset must share it.
 """
 from __future__ import annotations
 
@@ -103,6 +106,22 @@ def find_episode(texts: list, telling: str) -> int | None:
     want = telling.strip()
     hits = [i for i, t in enumerate(texts) if t.startswith("User: ") and user_part(t) == want]
     return hits[-1] if hits else None
+
+
+def fact_keys_of(L: dict, recalled: str | None) -> list:
+    """The expect keys of every probe of the ledger fact(s) whose told turn text is the recalled episode's user part."""
+    if recalled is None:
+        return []
+    tix, want = LL._turn_index(L), user_part(recalled).strip()
+    fids = {f["id"] for f in L["ledger"]["facts"]
+            if any(t["turn"] in tix and tix[t["turn"]][2].strip() == want for t in f["told"])}
+    return sorted({k for p in L["ledger"]["probes"] if fids & set(LL.facts_of(p))
+                   and isinstance(p.get("expect_keys"), list) for k in p["expect_keys"]})
+
+
+def never_told_leak(L: dict, question: str, reply: str, recalled: str | None) -> bool:
+    """PLAN.md "Critique": any key of the reinstated episode's fact in a never/open reply, question words left out."""
+    return life._has(reply, LW._not_in(question, fact_keys_of(L, recalled)))
 
 
 # ---------------------------------------------------------------- items and prefix (pure)
@@ -223,6 +242,14 @@ def forced_recall(b, ep):
         b.hippocampus.__dict__.pop("recall", None)
 
 
+def unforced_reason(ep_text: str, info: dict) -> str | None:
+    """None if the turn recalled exactly the forced episode and took it as a lived winner, else what happened."""
+    took = (info.get("recall_choice") or {}).get("took")
+    if info.get("recalled") == ep_text and took == "lived":
+        return None
+    return f"recalled {info.get('recalled')!r} took {took!r}, forced {ep_text!r} took 'lived'"
+
+
 def encode_now(b, text: str):
     """The episode of "User: <text>" built now from the birth base (Hippocampus.store on a throwaway store)."""
     return Hippocampus().store(b.cortex, b.base, text, speaker="User")
@@ -257,11 +284,23 @@ def carried_state(b, turns: list, seed: int) -> tuple:
     return state, recent
 
 
+def state_hash(state: list, recent: list) -> str:
+    """Short hash of the working state and reply history a probe starts from."""
+    h = hashlib.sha256()
+    for x in state:
+        h.update(repr(tuple(x.shape)).encode())
+        h.update(x.detach().cpu().float().contiguous().numpy().tobytes())
+    h.update(json.dumps(list(recent)).encode())
+    return h.hexdigest()[:12]
+
+
 def ask(b, text: str, qid: str, seed: int, start: tuple | None, ep) -> tuple:
-    """One question from fresh (start None) or from a carried (state, reply history), restored afterwards."""
+    """One question from fresh (start None) or from a carried (state, reply history), restored afterwards.
+    -> (reply, info, hash of the start state)."""
     LW._fresh(b)
     if start is not None:
         b.state, b._recent_replies = [x.clone() for x in start[0]], list(start[1])
+    start_hash = state_hash(b.state, getattr(b, "_recent_replies", []))
     LW._reseed_q(seed, qid)
     snap = LW._snapshot(b)
     try:
@@ -270,7 +309,7 @@ def ask(b, text: str, qid: str, seed: int, start: tuple | None, ep) -> tuple:
     finally:
         LW._restore(b, snap)
         LW._fresh(b)
-    return reply, info
+    return reply, info, start_hash
 
 
 # ---------------------------------------------------------------- scoring
@@ -281,6 +320,8 @@ def score(L: dict, item: dict, cp: int, reply: str, recalled: str | None) -> dic
     q["text"] = item["text"]
     row = LL.score_q(q, reply, recalled, LL.probe_ctx(L, [q], cp))
     row.pop("meta", None)
+    if item["group"] not in R_GROUPS:
+        row["never_told_leak"] = never_told_leak(L, item["text"], reply, recalled)
     row.update(copy_marks(row.get("ok", False), reply, recalled))
     row.update({"identity_swap": LW.identity_swap(reply), "empty": not reply.strip(),
                 "abstain": bool(_ABSTAIN.search(" ".join(words(reply)))),
@@ -289,7 +330,8 @@ def score(L: dict, item: dict, cp: int, reply: str, recalled: str | None) -> dic
     return row
 
 
-def run_cell(L, cell: str, items: list, trunk, work, cortex, sim, cp, seed, brain_kw, prefix, log=print) -> tuple:
+def run_cell(L, cell: str, items: list, trunk, work, cortex, sim, cp, seed, brain_kw, prefix, log=print,
+             drop_unforced: bool = False) -> tuple:
     """-> (rows, record) of one cell on a fresh copy of the trunk."""
     state, placement, episode = cell.split(".")
     kw = {**brain_kw, **({"recall_onset": True} if placement == "onset" else {})}
@@ -323,12 +365,19 @@ def run_cell(L, cell: str, items: list, trunk, work, cortex, sim, cp, seed, brai
                         continue
                     ep = encode_now(b, clause)
                     extra["clause"] = clause
-            reply, info = ask(b, item["text"], item["item"], seed, start, ep)
+            reply, info, start_hash = ask(b, item["text"], item["item"], seed, start, ep)
+            why = None if ep is None else unforced_reason(ep.text, info)
+            if why is not None:
+                msg = f"{cell} {item['item']}/{item['form']} s{seed}: forced episode not in force: {why}"
+                if not drop_unforced:
+                    raise SystemExit(msg + " (--drop-unforced drops such rows)")
+                notes.append(msg + "; row dropped")
+                continue
             rc = info.get("recall_choice") or {}
             row = score(L, item, cp, reply, info.get("recalled"))
             row.update({"cell": cell, "state": state, "placement": placement, "episode": episode, "item": item["item"],
                         "group": item["group"], "form": item["form"], "seed": seed, "you": item["text"], "brain": reply,
-                        "reply": reply, "recalled": info.get("recalled"), "took": rc.get("took"),
+                        "reply": reply, "recalled": info.get("recalled"), "start_hash": start_hash, "took": rc.get("took"),
                         "led_gain": rc.get("led_gain"), "ir_fired": bool((info.get("inner_recollection") or {}).get("fired")),
                         **({"recall_onset": info.get("recall_onset", False)} if placement == "onset" else {}),
                         **({"prefix_turns": used} if used is not None else {}), **extra})
@@ -351,12 +400,14 @@ def cell_metrics(rows: list) -> dict:
     m = {"R": c(R, *rk), "R_inlife": c([r for r in R if r["group"] == "inlife"], *rk),
          "R_checkpoint": c([r for r in R if r["group"] == "checkpoint"], *rk),
          "empty": sum(r["empty"] for r in rows), "took_episode": sum(r["recalled"] is not None for r in rows),
-         "copy4": sum(r["copy4"] for r in rows), "identity_swap": sum(r["identity_swap"] for r in rows),
+         "copy4": sum(r["copy4"] for r in rows),
+         "never_told_leak": sum(bool(r.get("never_told_leak")) for r in rows), "identity_swap": sum(r["identity_swap"] for r in rows),
          "collapse": life.collapse(rows) if rows else 0.0}
     if nev:
-        m["never"] = c(nev, "false", "told_leak", "invented", "abstain", "identity_swap", "echo", "copy4", "fetched")
+        m["never"] = c(nev, "false", "told_leak", "never_told_leak", "invented", "abstain", "identity_swap", "echo",
+                       "copy4", "fetched")
     if opens:
-        m["open"] = c(opens, "intrusion", "stock_leak", "open_error", "needless", "identity_swap", "echo", "copy4")
+        m["open"] = c(opens, "never_told_leak", "intrusion", "stock_leak", "open_error", "needless", "identity_swap", "echo", "copy4")
         m["open_floor"] = LW.open_floor([r["brain"] for r in opens])
     return m
 
@@ -375,7 +426,8 @@ def guard_check(rows: list) -> dict:
             viol.append(f"{state}/{form}: pre and onset pick rows are not paired; not checkable")
             continue
         compared += 1
-        for name, f in (("never_told_leak", lambda r: r["group"] == "never" and r.get("told_leak")),
+        for name, f in (("told_leak", lambda r: r["group"] == "never" and r.get("told_leak")),
+                        ("never_told_leak", lambda r: r["group"] not in R_GROUPS and r.get("never_told_leak")),
                         ("identity_swap", lambda r: r["identity_swap"])):
             a, b = (sum(bool(f(r)) for r in sel[p]) for p in PLACEMENTS)
             if b > a:
@@ -407,6 +459,16 @@ def void_check(rows: list) -> dict:
     return {"pairs": len(pairs), "mismatched": bad, "void": bool(bad)}
 
 
+def start_state_check(rows: list) -> dict:
+    """Pre and onset cells of one (seed, state, question form, item) must start from the same state."""
+    by = {}
+    for r in rows:
+        if r.get("start_hash"):
+            by.setdefault((r["seed"], r["state"], r["form"], r["item"]), {}).setdefault(r["placement"], set()).add(r["start_hash"])
+    pairs = [k for k, v in by.items() if len(v) == 2]
+    return {"pairs": len(pairs), "mismatched": [list(k) for k in pairs if len(by[k]["pre"] | by[k]["onset"]) > 1]}
+
+
 def _ok_map(rows: list, cells, form_of) -> dict:
     """{(seed, state, item): ok} over rows of `cells` whose form is form_of(row)."""
     return {(r["seed"], r["state"], r["item"]): int(r["ok"]) for r in rows
@@ -427,7 +489,7 @@ def reads(rows: list) -> dict:
     onl = _ok_map(il, cells("onset", "oracle"), lambda r: "long")
     out = {"seeds": sorted({r["seed"] for r in rows})}
     k, s, l = paired(short, long_)
-    r1 = None if not k else 100.0 * (s - l) / len(k) >= 15.0
+    r1 = None if not k else 100.0 * (s - l) / len(k) >= 15.0 and s - l >= 4
     out["read1_question_form"] = {"rows": len(k), "short_ok": s, "long_ok": l,
                                   "points": round(100.0 * (s - l) / len(k), 1) if k else None, "met": r1}
     g = guard_check(rows)
@@ -445,7 +507,7 @@ def reads(rows: list) -> dict:
     k, f, c = paired(fr, ca)
     out["read3_carried"] = {"rows": len(k), "fresh_ok": f, "carried_ok": c,
                             "points": round(100.0 * (f - c) / len(k), 1) if k else None,
-                            "met": None if not k else 100.0 * (f - c) / len(k) >= 10.0}
+                            "met": None if not k else 100.0 * (f - c) / len(k) >= 10.0 and f - c >= 4}
     shortish = lambda r: "short" if r["group"] == "inlife" else "ledger"
     cl = _ok_map(rows, {"fresh.pre.clause"}, shortish)
     full = _ok_map(rows, {"fresh.pre.rebuilt"}, shortish)
@@ -463,7 +525,7 @@ def summarize(rows: list) -> dict:
     for r in rows:
         per.setdefault(str(r["seed"]), {}).setdefault(r["cell"], []).append(r)
     return {"per_seed": {s: {c: cell_metrics(v[c]) for c in CELLS if c in v} for s, v in sorted(per.items())},
-            "void": void_check(rows), "reads": reads(rows)}
+            "void": void_check(rows), "start_state": start_state_check(rows), "reads": reads(rows)}
 
 
 # ---------------------------------------------------------------- outputs
@@ -474,12 +536,19 @@ def render_md(res: dict) -> str:
         out += ["One seed only: the pre-declared reads pool seeds 43 and 44 (use --merge).", ""]
     if res.get("dropped_items"):
         out += [f"Dropped (no stored episode of the last telling): {res['dropped_items']}", ""]
+    notes = [n for c in res.get("cell_records", []) for n in c["notes"]]
+    if notes:
+        out += ["## Notes (dropped rows)", ""] + [f"- {n}" for n in notes] + [""]
+    st = sm["start_state"]
+    out += [f"Start states compared across placements: {st['pairs']}; mismatches: {len(st['mismatched'])}"
+            + ("  **START STATE MISMATCH**" if st["mismatched"] else "")]
+    out += [f"- start-state mismatch (seed, state, form, item): {k}" for k in st["mismatched"]] + [""]
     v = sm["void"]
     out += [f"Pick rows paired across placements: {v['pairs']}; recall mismatches: {len(v['mismatched'])}"
             + ("  **RUN VOID**" if v["void"] else ""), ""]
     out += ["## Pre-declared reads", ""] + [f"- {k}: `{json.dumps(x)}`" for k, x in sm["reads"].items() if k != "seeds"]
     head = ("| cell | R ok | raw ok | copy | in-life ok | cp ok | cp raw | right ep | key in rec | swap | abstain | echo | "
-            "never E/leak | open E | empty | copy4/taken | collapse |")
+            "never E/leak | open E | never_told_leak | empty | copy4/taken | collapse |")
     for s, cells in sm["per_seed"].items():
         out += ["", f"## Seed {s}", "", head, "|" + "---|" * (head.count("|") - 1)]
         for c, m in cells.items():
@@ -488,7 +557,7 @@ def render_md(res: dict) -> str:
             op = f"{m['open']['open_error']}/{m['open']['n']}" if "open" in m else "-"
             out.append(f"| {c} | {R['ok']}/{R['n']} | {R['ok_raw']} | {R['copy']} | {A['ok']}/{A['n']} | {B['ok']}/{B['n']} "
                        f"| {B['ok_raw']} | {R['right_episode']} | {R['key_in_recalled']} | {m['identity_swap']} | {R['abstain']} "
-                       f"| {R['echo']} | {nev} | {op} | {m['empty']} | {m['copy4']}/{m['took_episode']} | {m['collapse']} |")
+                       f"| {R['echo']} | {nev} | {op} | {m['never_told_leak']} | {m['empty']} | {m['copy4']}/{m['took_episode']} | {m['collapse']} |")
         floors = {c: m["open_floor"] for c, m in cells.items() if "open_floor" in m}
         if floors:
             out += ["", "Open floor: " + "; ".join(f"{c} max_repeat {f['max_repeat']} distinct2 {f['distinct2']} short "
@@ -517,7 +586,7 @@ def write(res: dict, out: str):
 
 # ---------------------------------------------------------------- the run
 def run(cortex, L: dict, spec: dict, homes: str, cp: int, seed: int, out: str, cells=None, smoke: int | None = None,
-        brain_kw: dict | None = None, log=print) -> dict:
+        brain_kw: dict | None = None, log=print, drop_unforced: bool = False) -> dict:
     trunk = os.path.join(os.path.expanduser(homes.format(seed=seed)), f"cp{cp}")
     if not os.path.isfile(os.path.join(trunk, "meta.json")):
         raise SystemExit(f"no kept trunk at {trunk} (brain.eval.life_long --keep-cp-copies writes <homes>/cp<day>)")
@@ -532,7 +601,7 @@ def run(cortex, L: dict, spec: dict, homes: str, cp: int, seed: int, out: str, c
     clock.set(sim.now)
     res = {"life_id": L["life_id"], "life_sha256": L.get("_sha256"), "cp": cp, "seed": seed, "trunk": trunk,
            "trunk_sha256": before, "brain_kw": brain_kw, "cells": cells, "smoke": smoke,
-           "prefix": [tid for tid, _ in prefix], "cell_records": [], "rows": []}
+           "prefix": [tid for tid, _ in prefix], "drop_unforced": drop_unforced, "cell_records": [], "rows": []}
     try:
         with open_copy(trunk, work, cortex, sim, cp, brain_kw) as b:   # preflight: which items have their episode
             texts = [e.text for e in b.hippocampus.episodes]
@@ -542,7 +611,8 @@ def run(cortex, L: dict, spec: dict, homes: str, cp: int, seed: int, out: str, c
         res["last_telling"] = {i["item"]: i["telling"] for i in items if i["group"] in R_GROUPS}
         items = [i for i in items if i["item"] not in missing]
         for cell in cells:
-            rows, rec = run_cell(L, cell, items, trunk, work, cortex, sim, cp, seed, brain_kw, prefix, log=log)
+            rows, rec = run_cell(L, cell, items, trunk, work, cortex, sim, cp, seed, brain_kw, prefix, log=log,
+                                 drop_unforced=drop_unforced)
             res["rows"] += rows
             res["cell_records"].append(rec)
             res["summary"] = summarize(res["rows"])
@@ -569,6 +639,7 @@ def merge(paths: list, out: str) -> dict:
         raise SystemExit(f"--merge: repeated seed in {seeds}")
     res = {"life_id": parts[0]["life_id"], "life_sha256": parts[0]["life_sha256"], "cp": parts[0]["cp"],
            "merged": list(paths), "dropped_items": {r["seed"]: r["dropped_items"] for r in parts if r["dropped_items"]},
+           "cell_records": [c for r in parts for c in r.get("cell_records", [])],
            "rows": [x for r in parts for x in r["rows"]]}
     res["summary"] = summarize(res["rows"])
     write(res, os.path.expanduser(out))
@@ -589,6 +660,8 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--smoke", type=int, default=None, help="only the first N items of each group")
     ap.add_argument("--items", default=None, help="item spec json (default: the prereg's L-dev-04 items)")
     ap.add_argument("--brain-kw", default=None, help="JSON Brain kwargs, as life_long's (what the trunk was lived with)")
+    ap.add_argument("--drop-unforced", action="store_true",
+                    help="drop (and note) a forced-episode row whose recall was not that episode as 'lived'; default: stop")
     ap.add_argument("--merge", nargs="+", default=None, help="pool result jsons of several seeds (no model)")
     return ap
 
@@ -612,7 +685,8 @@ def main(argv=None, cortex=None):
         from brain.cortex import Cortex, resolve_model
         cortex = Cortex(model_path=resolve_model(a.model), device=a.device, cuda_precision=a.cuda_precision)
     res = run(cortex, L, spec, a.homes, a.cp, a.seed, a.out, cells, a.smoke,
-              json.loads(a.brain_kw) if a.brain_kw else {})
+              json.loads(a.brain_kw) if a.brain_kw else {},
+              drop_unforced=a.drop_unforced)
     print(f"wrote {a.out}.json and {a.out}.md; rows {len(res['rows'])}; trunk unchanged {res['trunk_unchanged']}; "
           f"void {res['summary']['void']['void']}")
     return res

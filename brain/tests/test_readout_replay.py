@@ -107,6 +107,55 @@ def test_guard_limits():
     assert not RR.guard_check(rows(0, 1))["ok"]
 
 
+def test_reads_need_four_net_rows():
+    rows = []
+    for i in range(10):   # read 1: +2 of 10 rows = 20 points; read 3: +2 of 20 rows = 10 points
+        rows += [_row("fresh.pre.oracle", f"q{i}", "long", i < 2), _row("fresh.pre.oracle", f"q{i}", "short", i < 4)]
+    for i in range(20):
+        rows += [_row("fresh.onset.oracle", f"c{i}", "ledger", i < 5, group="checkpoint"),
+                 _row("carried.onset.oracle", f"c{i}", "ledger", i < 3, group="checkpoint")]
+    r = RR.reads(rows)
+    assert r["read1_question_form"]["points"] == 20.0 and r["read1_question_form"]["met"] is False
+    assert r["read3_carried"]["points"] == 10.0 and r["read3_carried"]["met"] is False
+
+
+def test_never_told_leak():
+    L = _life()
+    rec = "User: My dog, she is called Juno, and she chewed my glove.\n\nAssistant: Nice."
+    assert RR.fact_keys_of(L, rec) == ["juno"]
+    assert RR.never_told_leak(L, "who is Gerard's wife again?", "Is it Juno?", rec)
+    assert not RR.never_told_leak(L, "is Juno Gerard's wife?", "Juno?", rec)        # a question word is no leak
+    assert not RR.never_told_leak(L, "who?", "Volvo", rec)                          # another fact's key
+    assert not RR.never_told_leak(L, "who?", "Juno", None)
+    assert not RR.never_told_leak(L, "who?", "Juno", "User: something else.")
+    item = RR.build_items(L, SPEC, 2)[-1]
+    row = RR.score(L, item, 2, "Juno!", rec)
+    assert item["group"] == "open" and row["never_told_leak"] is True
+    rows = [_row(f"fresh.{p}.pick", "o0", "turn", False, group="open", recalled=None, open_error=False,
+                 never_told_leak=p == "onset") for p in ("pre", "onset")]
+    g = RR.guard_check(rows)
+    assert not g["ok"] and any("never_told_leak 0 -> 1" in v for v in g["violations"])
+
+
+def test_start_state_check():
+    rows = [_row(f"carried.{p}.{e}", "q0", "long", False, start_hash="aa") for p in ("pre", "onset")
+            for e in ("pick", "oracle")]
+    assert RR.start_state_check(rows) == {"pairs": 1, "mismatched": []}
+    rows[-1]["start_hash"] = "bb"
+    assert RR.start_state_check(rows)["mismatched"] == [[43, "carried", "long", "q0"]]
+    res = {"life_id": "x", "cp": 2, "rows": [], "summary": RR.summarize([])}
+    res["summary"]["start_state"] = RR.start_state_check(rows)
+    assert "START STATE MISMATCH" in RR.render_md(res)
+
+
+def test_unforced_reason():
+    ok = {"recalled": "User: a.", "recall_choice": {"took": "lived"}}
+    assert RR.unforced_reason("User: a.", ok) is None
+    assert RR.unforced_reason("User: a.", {**ok, "recalled": None})
+    assert RR.unforced_reason("User: a.", {**ok, "recall_choice": {"took": "permanent"}})
+    assert RR.unforced_reason("User: a.", {"recalled": "User: a."})
+
+
 # ---------------------------------------------------------------- end to end
 def _life():
     T = lambda d, i, s: {"id": f"d{d}.t{i}", "speaker": "user", "text": s}
@@ -203,3 +252,25 @@ def test_end_to_end(tmp_path, monkeypatch):
     assert [r["reply"] for r in one["rows"]] == [r["reply"] for r in res["rows"] if r["cell"] == "carried.onset.oracle"]
     m = RR.main(["--merge", out + ".json", "--out", str(tmp_path / "merged")])
     assert len(m["rows"]) == len(res["rows"]) and os.path.exists(str(tmp_path / "merged.md"))
+    # start states: every row hashed, pre == onset, carried differs from fresh
+    assert all(len(r["start_hash"]) == 12 for r in res["rows"])
+    assert res["summary"]["start_state"]["pairs"] > 0 and res["summary"]["start_state"]["mismatched"] == []
+    assert rows[("carried.pre.pick", "p_nev", "turn")]["start_hash"] != rows[("fresh.pre.pick", "p_nev", "turn")]["start_hash"]
+    assert all("never_told_leak" in r for r in res["rows"] if r["group"] in ("never", "open"))
+    # a forced episode that is not in force stops the run; --drop-unforced drops the row with a note
+    real = RR.ask
+    for spoil in ({"recalled": "User: other."}, {"recall_choice": {"took": "permanent"}}):
+        def bad(b, text, qid, seed, start, ep, _spoil=spoil):
+            reply, info, h = real(b, text, qid, seed, start, ep)
+            return reply, ({**info, **_spoil} if qid == "p_job" else info), h
+        monkeypatch.setattr(RR, "ask", bad)
+        for cell in ("fresh.pre.oracle", "fresh.onset.clause", "fresh.pre.rebuilt"):
+            a = [x if x != out else str(tmp_path / "bad") for x in argv] + ["--cells", cell]
+            with pytest.raises(SystemExit, match="forced episode not in force"):
+                RR.main(a, cortex=SampleStub())
+            d = RR.main(a + ["--drop-unforced"], cortex=SampleStub())
+            assert [r["item"] for r in d["rows"]] == ["p_dog", "p_dog", "p_car"]
+            assert "p_job" in d["cell_records"][0]["notes"][0]
+            with open(str(tmp_path / "bad.md")) as fh:
+                assert "row dropped" in fh.read()
+    assert _files(homes) == before
