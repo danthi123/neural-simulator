@@ -42,13 +42,18 @@ GATE_B0 = 4.0
 # each matmul (_FrozenMM); vectors (x_*, w0, a0, norms) and emb.weight stay fp32. Activations, adapters, optimiser and
 # loss stay fp32, so the only numerical change is the rounding of those weights. The released checkpoints are stored in
 # bf16, so on them nothing is rounded (the fp16 / fp32 cortex holds bf16 values); a reader-merged cortex is rounded.
-FROZEN_DTYPES = ("fp32", "bf16")
+# "shared": NO copy of the matrices: self.z holds the cortex's own tensors (same storage, detached), so a cortex resident in
+# fp16 (GPU) costs no second set of matrices; each matmul upcasts per call through _FrozenMM, which saves only the fp16
+# tensor. Every fp16 value is exact in fp32, so the numbers are the fp32 path's (GPU kernels: not yet measured). An fp32
+# cortex (CPU, cuda_precision="fp32") is simply aliased. Vectors and emb.weight are fp32 as under "bf16". Nothing in a
+# night writes self.z; an in-place write to a shared matrix would change the cortex itself.
+FROZEN_DTYPES = ("fp32", "bf16", "shared")
 BF16_SUFFIXES = ("receptance.weight", "key.weight", "value.weight", "output.weight", "head.weight",
                  ".att.w1", ".att.w2", ".att.a1", ".att.a2", ".att.g1", ".att.g2", ".att.v1", ".att.v2")
 
 
 class _FrozenMM(torch.autograd.Function):
-    """x @ W for a frozen bf16 W, in fp32 arithmetic. The graph saves the bf16 W itself (the stored tensor, no copy); the
+    """x @ W for a frozen bf16 / fp16 W, in fp32 arithmetic. The graph saves the half-size W itself (the stored tensor, no copy); the
     fp32 casts are transient in forward and in backward. (A plain x @ W.float() would keep every cast alive until
     backward, i.e. the full fp32 copy again.)"""
 
@@ -64,8 +69,8 @@ class _FrozenMM(torch.autograd.Function):
 
 
 def _mm(x, W):
-    """x @ W with a frozen weight W; any dtype but bf16 is the plain matmul."""
-    if W.dtype is torch.bfloat16:
+    """x @ W with a frozen weight W; bf16 W, or fp16 W under fp32 x ("shared"), upcasts; else the plain matmul."""
+    if W.dtype is torch.bfloat16 or (W.dtype is torch.float16 and x.dtype is torch.float32):
         return _FrozenMM.apply(x, W)
     return x @ W
 
@@ -168,8 +173,9 @@ class PlasticCortex(torch.nn.Module):
     # SPEED-EXACT X1 (default OFF = the original per-token ops; BRAIN_HOIST_TMIX=1 or set the attribute): hoisted time loop,
     # bit-identical outputs and grads (see _wkv_hoisted).
     hoist_tmix = os.environ.get("BRAIN_HOIST_TMIX", "1") == "1"   # ON 12-24: GPU proof PASS EXACT (adapters sha, losses, greedy replies equal; 2.30x)
-    # Frozen-copy dtype, "fp32" (default = the original copy in `dtype`) or "bf16" (see FROZEN_DTYPES above); read at
-    # construction. A subclass with its own matmuls on self.z fails loudly (dtype mismatch) under "bf16".
+    # Frozen-copy dtype, "fp32" (default = the original copy in `dtype`), "bf16" or "shared" (see FROZEN_DTYPES above);
+    # read at construction. A subclass with its own matmuls on self.z fails loudly (dtype mismatch) under "bf16", and
+    # under "shared" on an fp16 cortex (on an fp32 cortex "shared" hands it the same fp32 values).
     frozen_dtype = os.environ.get("BRAIN_PLASTIC_DTYPE") or "fp32"
     # Deposit tap (default None = off): a list; every forward on the deposit path then appends (layer, dv, k) with dv the
     # (T, C) deposit change of each token and k the (T, C) key its write uses (after k_a), so the state increment is
@@ -216,8 +222,12 @@ class PlasticCortex(torch.nn.Module):
             self.z = {k: v.to(dtype) for k, v in cortex.model.z.items()}  # frozen copy in a trainable dtype
         else:
             if dtype != torch.float32:
-                raise ValueError("frozen_dtype 'bf16' needs dtype float32 (adapters and activations)")
-            self.z = {k: v.to(torch.bfloat16 if k.endswith(BF16_SUFFIXES) else dtype) for k, v in cortex.model.z.items()}
+                raise ValueError(f"frozen_dtype {self.frozen_dtype!r} needs dtype float32 (adapters and activations)")
+            if self.frozen_dtype == "bf16":
+                self.z = {k: v.to(torch.bfloat16 if k.endswith(BF16_SUFFIXES) else dtype) for k, v in cortex.model.z.items()}
+            else:   # "shared": the matrices are the cortex's own tensors (no copy); vectors and emb.weight in fp32
+                self.z = {k: v.detach() if k.endswith(BF16_SUFFIXES) else v.detach().to(dtype)
+                          for k, v in cortex.model.z.items()}
         self.H, self.N = cortex.model.n_head, cortex.model.head_size
         self.C, self.L = cortex.model.n_embd, cortex.model.n_layer
         self.layers = list(range(self.L)) if layers is None else list(layers)
@@ -265,7 +275,7 @@ class PlasticCortex(torch.nn.Module):
             self.deposit_rank, self.deposit_mode = int(deposit_rank), deposit_mode
 
     def frozen_bytes(self) -> int:
-        """Bytes held by the frozen copy self.z (tensors shared with the cortex when no cast was needed count too)."""
+        """Bytes referenced by self.z (tensors shared with the cortex, as all matrices under "shared", count too)."""
         return sum(v.numel() * v.element_size() for v in self.z.values())
 
     def reinit_adapters(self, generator: torch.Generator):
