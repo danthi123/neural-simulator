@@ -87,3 +87,49 @@ Rule 2's new 4-of-6 threshold is disclosed and marked to confirm; fix it before 
 - Required before any ON arm counts: record in `info` when the fix changed the decision; add the cases above to the tests
   as known false positives; count flips on held-out turns (all turns of the dev lives, not the 5), questions against
   tellings.
+
+## Recheck v2 (fresh context, CPU only; reviews the prereg at 398d25d8b; nothing fixed here)
+
+Recomputed from the 30 null JSONs, all six seeds (more than the two asked): the section 4 table, test2 totals, the noise
+floor (dR 0.83 / 1.33 E on six seeds, 1.25 / 1.25 on four), every 6a broken count and the 6b loop count (0 everywhere)
+match. Reader sha matches the file. Section 7 arithmetic matches.
+
+| s2 fault | recheck | reason |
+|---|---|---|
+| 1 seen data | FIXED | stated in section 0; dev count on 43/44/100/101. Residual: rule 4 six-seed means include seen 42/102 |
+| 2 invention guard | FIXED | dropped (its stated reason is wrong on test2, see N3) |
+| 3 "falls back on OFF" | FIXED | removed and said why |
+| 4 shuffled control | FIXED | per route, six seeds, against the noise floor (see N1) |
+| 5 test2 no band | FIXED | band, minimum total, other-metric bound |
+| 6 MX confounded | FIXED | RO on dev, test2, long life; R fallback has data; shuffled nights stated |
+| 7 seed-matched label | FIXED | rdrx_s102 artifact check (A3) and stated limit |
+| 8 sha not recorded | FIXED | trunk meta.json `reader.sha256` (brain.py:4052; present in mxr s42/s102 homes, absent in mxn) |
+| 9 answer rate | FIXED | one rule, regex covers the "don't have information" form (residual N6) |
+| 10 broken bar | FIXED | life_weekly dev and test2 bars; weekly, long life, open_conv still have none |
+| 11 nulls/time | FIXED | committed c8 copies used; OFF not counted twice |
+| 4-of-6 note | FIXED | now 4/4 of 43/44/100/101, committed with no rdr file in res/ |
+
+### New faults (open; fix before arming)
+- N1 (control missing): the shuffled-reader arm has no validity requirement (broken bar, loop bar). A shuffle that
+  wrecks the cortex gives dR <= 0.83 and passes the R-route content control by itself. Require the shuffled arm to meet
+  6a/6b, else the control is UNDEFINED.
+- N2 (bar punishes a real gain): literal A2 strict fails a seed better than the band on both metrics. Seed 101 (E band
+  7..7, R max 15) passes the R route only with R = 15/15 and E exactly 7; R 15 with E 6 FAILS. With 4/4 required, one such
+  seed blocks the flip. Seeds 43/44/100 have the same property. The rule is inherited from Amendment A1; state the
+  consequence and decide before rdr is read.
+- N3 (number wrong): 6c says E_never is "3 of 3 in every null run". It is 2 of 3 in both test2 s101 nulls.
+- N4 (commands): weekly, long life and open_conv rows omit `--model 1.5b --device cuda`. weekly defaults to the 0.1B
+  cortex on CPU.
+- N5 (ambiguous stop): "run the MX long-life pair for s42 first and stop if it fails" has no one-pair criterion (the
+  long-life bars are pooled over six).
+- N6 (minor): the abstain regex misses "I don't have access to ..." and "I don't have your brother's name" (both-off
+  rows of mxr/mxn). The answer-rate rule names no arm (intact, lived, lesions). 6b misses two-word loops.
+
+### Lenses
+- (a) Engagement: mxr s42 meta reader ce68768e (also dream_nights.reader); mxr s102 cce0faad; mxn s42 no reader. No
+  shuffled or six-seed ON arm exists yet: UNDEFINED.
+- (b) Answer rate (regex of 6c, intact): mxr s42 0, s102 0, mxn s42 1 (adapters-off 2); null intact 0 or 1. No rise for
+  mxr. No default-on candidate armed, so no NEEDS line.
+- (c) Where run: `tools/where_ran.py` on 30 nulls + mxr s42/s102 + mxn s42: workstation=33 (dant123-wk). Validity
+  depends on it: bands are 3090, and the reader sits in gitignored `brain_data/` there; an AWS long-life split must
+  upload it.
