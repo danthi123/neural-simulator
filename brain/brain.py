@@ -587,6 +587,7 @@ class Brain:
     # SCAFFOLDS.md). Hippocampus on: its familiarity score; off: the cortex's cue response in the consolidated synapses.
     KNOW_BAR_HIPPOCAMPUS = 0.22
     KNOW_BAR_CORTEX = 1.0
+    recall_onset = None   # class default (Brain(recall_onset)): OFF
 
     def __init__(self, home: str, name: str = "Nova", friend: str = "Dan", device: str = "cpu", cortex: Cortex = None,
                  sleep_on_restart: bool = True, sleep_steps: int | None = None, sleep_lr: float | None = None,
@@ -624,8 +625,16 @@ class Brain:
                  act_read: str | None = None, self_homeostat=None, reader_path: str | None = None,
                  carry_state: bool = False, morning_gist: bool | dict = False, remind_every_turn=None,
                  remind_gold: dict | None = None, dream_nights: str | None = None,
-                 think_rescue: int | None = None, telling_prefix_fix: bool = False):
-        """telling_prefix_fix: (switch, default OFF = False: _is_telling is the old rule; not saved in the home) True: a
+                 think_rescue: int | None = None, telling_prefix_fix: bool = False, recall_onset: bool | None = None):
+        """recall_onset: (switch, default OFF = None: _speak_turn and _say run as before, no info key; runtime only, not saved
+        in the home) speech-onset reinstatement (_scratch_ro/REPLAY_PREREG.md, placement "onset"). True: on a turn where the
+        hwq_led choice takes a LIVED winner whose episode would be reinstated into the speaking state before the heard turn
+        is read, "User: <text>\\n\\n" is read from the state WITHOUT the episode, the same delta is then added at the same gain
+        (Hippocampus.reinstate), and the reply frame is read and spoken from there. Only the placement differs: the recall,
+        the lived-take adapter setting and the commit of the exchange are unchanged. Inert without recall_choice 'hwq_led'
+        (so a both-off probe arm can carry the keyword). Not with recall_seq_k, remind_every_turn or habit_mismatch (each
+        builds its own speaking state). Engagement: info["recall_onset"] = True / False on every spoken turn.
+        telling_prefix_fix: (switch, default OFF = False: _is_telling is the old rule; not saved in the home) True: a
         turn with no '?' that starts with a wh-word is still a telling when it has at least 8 words and goes on after a
         clause break ('.', '!', ';', ','), and "please" is matched as a whole word ("Pleased ..." is a telling).
 
@@ -1287,6 +1296,14 @@ class Brain:
         if recall_seq_k is not None and recall_choice != "hwq_led":
             raise ValueError(f"recall_seq_k needs recall_choice='hwq_led' (resolved: {recall_choice!r})")
         self.recall_seq_k = recall_seq_k
+        if recall_onset not in (None, False, True):
+            raise ValueError(f"recall_onset must be None or a bool, not {recall_onset!r}")
+        if recall_onset:
+            clash = [k for k, v in (("recall_seq_k", recall_seq_k), ("remind_every_turn", remind_every_turn),
+                                    ("habit_mismatch", habit_mismatch)) if v not in (None, False)]
+            if clash:
+                raise ValueError(f"recall_onset is not with {clash}")
+        self.recall_onset = True if recall_onset else None
         self.seq_log = []   # one record per SEQ-composed question turn while recall_seq_k is on
         self.reply_mismatch = _check_reply_mismatch(reply_mismatch)
         self.reply_mismatch_log = []   # one record per checked question turn while reply_mismatch is on
@@ -1959,6 +1976,7 @@ class Brain:
             self.state, self._recent_replies = [x.clone() for x in self.base], []
         # Recall is a transient reactivation for THIS reply; it does not accumulate in the ongoing state.
         active = self.state
+        onset = None   # Brain(recall_onset): (the state without the episode, the episode) for _say; None = as before
         if ep is not None:
             active = self.hippocampus.reinstate(self.cortex, self.state, ep)
             info["recalled"] = ep.text
@@ -2008,8 +2026,16 @@ class Brain:
                     erm = {"mode": "hwq_led", "g": float(g_), "R": None, "E": None, "S": None}
                     led.last["led_gain"] = erm["g"]
             led.last["adapters_on"] = bool(on)
+        if self.recall_onset:   # default OFF: not run
+            if led is not None and led.last is not None and led.last is not led_pre and ep is not None \
+                    and led.last.get("took") == "lived":
+                onset = (self.state, ep)
+            info["recall_onset"] = onset is not None
+        onset_kw = {} if onset is None else {"onset": onset}
         if keep is not None:   # blend mode: pass 2 continues this exact speaking state (no second recall)
             keep["active"], keep["on"] = active, on
+            if onset is not None:
+                keep["onset"] = onset
             keep["state0"] = self.state
             if erm is not None and erm.get("mode") == "hwq_led":   # recall_led_gain: pass 2 speaks at the same gain
                 keep["led_erm"] = erm
@@ -2020,7 +2046,7 @@ class Brain:
             if keep is None:   # a blend pass-1 draft is not recorded (pass 2 is)
                 self._habit_record(text, info, hm)
             return reply, ep, carried
-        return self._say_checked(text, info, active, on, erm, ep if keep is None else None), ep, carried
+        return self._say_checked(text, info, active, on, erm, ep if keep is None else None, **onset_kw), ep, carried
 
     # ---- the identity homeostat (switch, default OFF; Brain(self_homeostat); _scratch_rp/DESIGN.md section 3) ----
     def _idh_self_eps(self):
@@ -2125,16 +2151,17 @@ class Brain:
         (superseded). One seam, so a probe's sham arm can move the same gain onto other turns."""
         return bool(rec.get("superseded"))
 
-    def _say_checked(self, text: str, info: dict, active, on: bool, erm, ep) -> str:
+    def _say_checked(self, text: str, info: dict, active, on: bool, erm, ep, onset=None) -> str:
         """_say, then (Brain(reply_mismatch) only) the comparator: a reply the reinstated episode contradicts is discarded
         and the same speaking state re-speaks it with the slept synapses off. OFF: _say verbatim."""
         rm = self.reply_mismatch
+        onset_kw = {} if onset is None else {"onset": onset}
         if rm is None or not on or ep is None or not self._turn_q(text):
-            return self._say(text, info, active, on, erm)
+            return self._say(text, info, active, on, erm, **onset_kw)
         import copy
         from brain import reply_mismatch as RM
         occ, n_mon = copy.deepcopy(self._occ), len(self.monitor_log)
-        reply = self._say(text, info, active, on, erm)
+        reply = self._say(text, info, active, on, erm, **onset_kw)
         rng = _rng_get()
         c, word, sup = RM.contradiction(self.raw_cortex, self.base, ep.delta, self.hippocampus.GAIN, reply)
         _rng_set(rng)   # the read draws nothing; put back anyway
@@ -2150,11 +2177,15 @@ class Brain:
         self._occ.update(occ)
         info.pop("erm", None)
         info.pop("withheld", None)
-        return self._say(text, info, active, False, None)
+        return self._say(text, info, active, False, None, **onset_kw)
 
-    def _say(self, text: str, info: dict, active, on: bool, erm=None) -> str:
+    def _say(self, text: str, info: dict, active, on: bool, erm=None, onset=None) -> str:
         """Read the heard turn into `active` and speak the reply (reply monitor, habituation, carry counts), with the
-        consolidated synapses set to `on` for this read and reply only. Commits nothing."""
+        consolidated synapses set to `on` for this read and reply only. Commits nothing. onset (Brain(recall_onset) only):
+        (state, episode) - the heard turn is read from `state` and the episode is reinstated AFTER it, before the reply
+        frame (`active`, the episode-first state, is then not used)."""
+        if onset is not None:
+            active = onset[0]
         retrieval = self.cortex.consolidated_on
         self.cortex.consolidated_on = on
         try:
@@ -2173,18 +2204,27 @@ class Brain:
                 p_ = self.cortex.plastic
                 p_.expr_gain = None if self.heard_gain == 1.0 else self.heard_gain
                 _, su = self.cortex.read(f"User: {text}\n\n", active)
+                if onset is not None:
+                    su = self.hippocampus.reinstate(self.cortex, su, onset[1])
                 p_.expr_gain = 0.0   # the reply frame and the reply are the brain's own production (efference); the
                 logits, st = self.cortex.read(self._asst, su)   # finally below restores None after the reply is spoken
                 self.hsw_wake["replies"] += 1
                 info["hsw"] = {"reply_gain": 0.0, "heard_gain": self.heard_gain}
             elif self.arousal_gain is None:
-                logits, st = self.cortex.read(f"User: {text}\n\n{self._asst}", active)
+                if onset is None:
+                    logits, st = self.cortex.read(f"User: {text}\n\n{self._asst}", active)
+                else:
+                    _, su = self.cortex.read(f"User: {text}\n\n", active)
+                    logits, st = self.cortex.read(self._asst, self.hippocampus.reinstate(self.cortex, su, onset[1]))
             else:   # heard turn read split, with the cortex's own prediction error; its write at the arousal gain
                 from brain.affect import top2_mean
                 _, su, nll = self.cortex.read_nll(f"User: {text}\n\n", active)
                 self.arousal.drive_arousal(top2_mean(nll[1:]))
                 g = self._next_gain()
-                logits, st = self.cortex.read(self._asst, self._write_gain(active, su, g))
+                su = self._write_gain(active, su, g)
+                if onset is not None:
+                    su = self.hippocampus.reinstate(self.cortex, su, onset[1])
+                logits, st = self.cortex.read(self._asst, su)
                 self._turn_gain = g
             if erm is not None and self.expression_window == "reply" and self.cortex.plastic is not None:
                 self.cortex.plastic.expr_gain = erm["g"]   # window "reply": the heard turn was read at full gain
@@ -2406,7 +2446,8 @@ class Brain:
                                       for c in bl.stats.get("calls", [])]}
             else:
                 with BL.Blend(self, fu, f0, lam) as bl:
-                    reply = self._say_checked(text, info2, cap["active"], cap["on"], cap.get("led_erm"), ep)
+                    reply = self._say_checked(text, info2, cap["active"], cap["on"], cap.get("led_erm"), ep,
+                                              **({"onset": cap["onset"]} if "onset" in cap else {}))
         finally:
             self._recent_replies = keep["recent"]
         if "think_rescue" in info2:
