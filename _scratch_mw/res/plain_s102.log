@@ -1,0 +1,18 @@
+[memcap] MemoryMax=16G MemoryHigh=infinity MemorySwapMax=0G :: /home/dant123/Projects/sim/.venv/bin/python -u -m brain.eval.life_weekly --seed 102 --split dev --model 1.5b --device cuda --homes brain_data/_mw_plain_s102 --out _scratch_mw/res/plain_s102
+
+### RWKV-7 "Goose" enabled ###
+
+Loading /home/dant123/models/rwkv7/rwkv7-g1l-1.5b-20261031-ctx34304 (cuda fp16)
+
+[lw s102] day 1 living
+/home/dant123/Projects/sim/_scratch/wt-mixday/brain/sleep.py:811: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  log(f"sleep step {step}: replay {float(replay):.3f} keep {float(keep):.4f}")
+[lw s102] night 1: 124.1 s
+[lw s102] day 2 living
+[lw s102] night 2: 123.0 s
+[lw s102] day 3 probe: intact
+[lw s102] day 3 probe: hippocampus-off
+[lw s102] day 3 probe: adapters-off
+[lw s102] day 3 probe: both-off
+wrote _scratch_mw/res/plain_s102.json and _scratch_mw/res/plain_s102.md; LW-R 11/15 LW-E 7/30 gate {'intact_R': 11, 'both_off_R': 0, 'ratio_ok': True, 'margin_ok': True, 'pass': True}; nights [124.1, 123.0] s; probes {'intact': 63.5, 'hippocampus-off': 8.1, 'adapters-off': 63.4, 'both-off': 9.8}

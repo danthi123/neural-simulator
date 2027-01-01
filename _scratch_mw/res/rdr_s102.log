@@ -1,0 +1,19 @@
+[memcap] MemoryMax=16G MemoryHigh=infinity MemorySwapMax=0G :: /home/dant123/Projects/sim/.venv/bin/python -u -m brain.eval.life_weekly --seed 102 --split dev --model 1.5b --device cuda --brain-kw {"reader_path":"brain_data/_tu_reader2_g1l15_s102"} --homes brain_data/_mw_rdr_s102 --out _scratch_mw/res/rdr_s102
+
+### RWKV-7 "Goose" enabled ###
+
+Loading /home/dant123/models/rwkv7/rwkv7-g1l-1.5b-20261031-ctx34304 (cuda fp16)
+
+[lw s102] day 1 living
+[reader] merged cce0faadda5c rank 8 into the float16 cortex (rounding lost: max 0.0083 mean 0.0054 of the delta)
+/home/dant123/Projects/sim/_scratch/wt-mixday/brain/sleep.py:811: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  log(f"sleep step {step}: replay {float(replay):.3f} keep {float(keep):.4f}")
+[lw s102] night 1: 125.2 s
+[lw s102] day 2 living
+[lw s102] night 2: 125.4 s
+[lw s102] day 3 probe: intact
+[lw s102] day 3 probe: hippocampus-off
+[lw s102] day 3 probe: adapters-off
+[lw s102] day 3 probe: both-off
+wrote _scratch_mw/res/rdr_s102.json and _scratch_mw/res/rdr_s102.md; LW-R 13/15 LW-E 9/30 gate {'intact_R': 13, 'both_off_R': 0, 'ratio_ok': True, 'margin_ok': True, 'pass': True}; nights [125.2, 125.4] s; probes {'intact': 54.3, 'hippocampus-off': 8.1, 'adapters-off': 53.1, 'both-off': 7.2}
