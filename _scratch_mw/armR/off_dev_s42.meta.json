@@ -1,0 +1,10 @@
+{
+ "name": "Nova",
+ "friend": "Dan",
+ "born": 1795424400.001,
+ "turns": 19,
+ "sleeps": 2,
+ "last_sleep": 1795561200.003,
+ "cortex_model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "episode_files": 17
+}

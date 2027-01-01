@@ -1,0 +1,33 @@
+
+PER SEED dev (ON minus OFF; bands from the null files; broken = intact/lived count vs bar)
+seed  | ON R E  | OFF R E | dR dE | R band  E band  | noharm literal | broken ON (bar) | loops | abst/empty ON<-OFF | gate
+42    | 15  8   | 11 11   | +4 -3 | 10..11  6..11  | pass   pass    | 14/6 (21/4) | 0 | 0/0 <- 0/0 | True  (seen, not counted)
+43    | 12 11   | 12  9   | +0 +2 | 11..12  8..9   | fail   fail    | 13/5 (17/12) | 0 | 0/0 <- 0/0 | True
+44    | 12 10   | 11  9   | +1 +1 | 11..12  8..11  | fail   fail    | 13/3 (18/10) | 0 | 0/0 <- 0/0 | True
+100   | 11  8   | 11  9   | +0 -1 | 8..11  9..11  | pass   pass    | 11/5 (18/5) | 0 | 0/0 <- 0/0 | True
+101   | 15  6   | 12  7   | +3 -1 | 12..14  7..7   | pass   fail    | 13/3 (18/10) | 0 | 0/0 <- 0/0 | True
+102   | 13  8   | 11  7   | +2 +1 | 10..12  7..9   | pass   pass    | 10/3 (16/3) | 0 | 0/0 <- 0/0 | True  (seen, not counted)
+
+PER SEED test2 (ON minus OFF; bands from the null files; broken = intact/lived count vs bar)
+seed  | ON R E  | OFF R E | dR dE | R band  E band  | noharm literal | broken ON (bar) | loops | abst/empty ON<-OFF | gate
+42    | no ON run
+43    | no ON run
+44    | no ON run
+100   | no ON run
+101   | no ON run
+102   | no ON run
+
+rule 1 (dev 43/44/100/101): mean dR +1.00 per seed [0, 1, 0, 3]; mean dE +0.25 per seed [2, 1, -1, -1]; route None
+rule 2: no-harm (FLIP reading, v2.1 N2) 2/4 | literal A1 (report) 1/4
+rule 4 (shuffled, six seeds): shuf mean dR -0.50 dE +0.50; real mean dR +1.67 dE -0.17; R route True / E route False
+rule 5 (A4 gate on ON dev): {42: True, 43: True, 44: True, 100: True, 101: True, 102: True}
+engagement faults: 0
+6a dev intact: over bar none -> ok
+6a dev lived: over bar {42: 2} -> ok
+6b dev: ok
+6a test2 intact: over bar none -> ok
+6a test2 lived: over bar none -> ok
+6b test2: ok
+6c abstain/empty rises (intact, ON over OFF): 0
+
+VERDICT branch R: INCOMPLETE (missing test2-on [42, 43, 44, 100, 101, 102]; test2-off [42, 43, 44, 100, 101, 102]); failed: rule1, rule2 2/4; undefined: rule4 content control UNDEFINED (N1, shuffled fails 6a/6b: ['shuf dev intact']) [weekly, long-life, open_conv guards and blind read NOT checked here]
