@@ -214,3 +214,8 @@ MX 77 min (`_scratch_dn/res_arm_mx`). Weekly 2.4 min, MX 8.5. open_conv NOT meas
 - F2 (stale-null path hard-coded) and F4 (same commit/host not checked by the script): checked by hand at arming, with
   `tools/where_ran.py` and the provenance commit of each file, and stated in the landing.
 - open_conv runs use `python -m brain.eval.open_conv_kw --brain-kw ...` with one GPU smoke first (four Brains, no gc step).
+
+## Stage 3/5/6 lines (prepared 2027-01-01 06:40, NOT queued until stage 1 is read)
+`armR_stage356.txt` (38): GPU smokes first (open_conv_kw ON s42; life_long ON s42 3 days), then stage 3 test2 ON/OFF x6,
+stage 5 long life 14 days ON/OFF x6 (lives per section 6c), stage 6 open_conv ON (open_conv_kw) / OFF (plain) x6.
+A failed smoke stops its stage; no bar changes.
