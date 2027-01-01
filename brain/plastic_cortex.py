@@ -37,6 +37,38 @@ SLEPT_GATE_MODES = ("ungated", "wkv", "wkv_frame", "hist", "bow", "hid")
 GATE_FEATURE = {"wkv": "wkv", "wkv_frame": "wkv", "hist": "hist", "bow": "bow", "hid": "hid"}
 GATE_B0 = 4.0
 
+# Frozen-copy dtype (BRAIN_PLASTIC_DTYPE, default "fp32" = unchanged; 12-25 feasibility: _scratch_sc/FEASIBILITY.md).
+# "bf16": the frozen matrices the forward multiplies by (BF16_SUFFIXES) are STORED in bfloat16 and upcast to fp32 for
+# each matmul (_FrozenMM); vectors (x_*, w0, a0, norms) and emb.weight stay fp32. Activations, adapters, optimiser and
+# loss stay fp32, so the only numerical change is the rounding of those weights. The released checkpoints are stored in
+# bf16, so on them nothing is rounded (the fp16 / fp32 cortex holds bf16 values); a reader-merged cortex is rounded.
+FROZEN_DTYPES = ("fp32", "bf16")
+BF16_SUFFIXES = ("receptance.weight", "key.weight", "value.weight", "output.weight", "head.weight",
+                 ".att.w1", ".att.w2", ".att.a1", ".att.a2", ".att.g1", ".att.g2", ".att.v1", ".att.v2")
+
+
+class _FrozenMM(torch.autograd.Function):
+    """x @ W for a frozen bf16 W, in fp32 arithmetic. The graph saves the bf16 W itself (the stored tensor, no copy); the
+    fp32 casts are transient in forward and in backward. (A plain x @ W.float() would keep every cast alive until
+    backward, i.e. the full fp32 copy again.)"""
+
+    @staticmethod
+    def forward(ctx, x, W):
+        ctx.save_for_backward(W)
+        return x @ W.float()
+
+    @staticmethod
+    def backward(ctx, g):
+        W, = ctx.saved_tensors
+        return g @ W.float().t(), None
+
+
+def _mm(x, W):
+    """x @ W with a frozen weight W; any dtype but bf16 is the plain matmul."""
+    if W.dtype is torch.bfloat16:
+        return _FrozenMM.apply(x, W)
+    return x @ W
+
 
 class FrozenBlock(torch.nn.Module):
     """Night-allocated synapse block (Brain(synapse_blocks="night"), declared scaffold, brain/SCAFFOLDS.md): the
@@ -136,6 +168,9 @@ class PlasticCortex(torch.nn.Module):
     # SPEED-EXACT X1 (default OFF = the original per-token ops; BRAIN_HOIST_TMIX=1 or set the attribute): hoisted time loop,
     # bit-identical outputs and grads (see _wkv_hoisted).
     hoist_tmix = os.environ.get("BRAIN_HOIST_TMIX", "1") == "1"   # ON 12-24: GPU proof PASS EXACT (adapters sha, losses, greedy replies equal; 2.30x)
+    # Frozen-copy dtype, "fp32" (default = the original copy in `dtype`) or "bf16" (see FROZEN_DTYPES above); read at
+    # construction. A subclass with its own matmuls on self.z fails loudly (dtype mismatch) under "bf16".
+    frozen_dtype = os.environ.get("BRAIN_PLASTIC_DTYPE") or "fp32"
     # Deposit tap (default None = off): a list; every forward on the deposit path then appends (layer, dv, k) with dv the
     # (T, C) deposit change of each token and k the (T, C) key its write uses (after k_a), so the state increment is
     # dv (x) k per head. Read-only instrument for the CDS attachment map (deposit_map below).
@@ -175,7 +210,14 @@ class PlasticCortex(torch.nn.Module):
         self.gate_feature = self._gate_u = self.gate_override = self.last_gate_u = self.gate_tap = None
         self.gate_u_keep, self.gate_u_grad, self.gate_override_count = False, False, 0
         self.cortex = cortex
-        self.z = {k: v.to(dtype) for k, v in cortex.model.z.items()}  # frozen copy in a trainable dtype
+        if self.frozen_dtype not in FROZEN_DTYPES:
+            raise ValueError(f"BRAIN_PLASTIC_DTYPE / frozen_dtype must be one of {FROZEN_DTYPES}, not {self.frozen_dtype!r}")
+        if self.frozen_dtype == "fp32":
+            self.z = {k: v.to(dtype) for k, v in cortex.model.z.items()}  # frozen copy in a trainable dtype
+        else:
+            if dtype != torch.float32:
+                raise ValueError("frozen_dtype 'bf16' needs dtype float32 (adapters and activations)")
+            self.z = {k: v.to(torch.bfloat16 if k.endswith(BF16_SUFFIXES) else dtype) for k, v in cortex.model.z.items()}
         self.H, self.N = cortex.model.n_head, cortex.model.head_size
         self.C, self.L = cortex.model.n_embd, cortex.model.n_layer
         self.layers = list(range(self.L)) if layers is None else list(layers)
@@ -222,6 +264,10 @@ class PlasticCortex(torch.nn.Module):
                 self.B_d[str(i)] = torch.nn.Parameter(torch.zeros(int(deposit_rank), self.C, device=dev, dtype=dtype))
             self.deposit_rank, self.deposit_mode = int(deposit_rank), deposit_mode
 
+    def frozen_bytes(self) -> int:
+        """Bytes held by the frozen copy self.z (tensors shared with the cortex when no cast was needed count too)."""
+        return sum(v.numel() * v.element_size() for v in self.z.values())
+
     def reinit_adapters(self, generator: torch.Generator):
         """Brain(dream_nights="rebuild") (brain/dream_nights.py): the channel-mix adapters back to a fresh cortex, A drawn
         from `generator` (a CPU torch.Generator; the global RNG is untouched) by the same law and in the same order as
@@ -263,14 +309,14 @@ class PlasticCortex(torch.nn.Module):
         xx = torch.cat((x_prev.unsqueeze(0), x[:-1, :])) - x
         xr, xw, xk = x + xx * z[a_ + "x_r"], x + xx * z[a_ + "x_w"], x + xx * z[a_ + "x_k"]
         xv, xa, xg = x + xx * z[a_ + "x_v"], x + xx * z[a_ + "x_a"], x + xx * z[a_ + "x_g"]
-        r = xr @ z[a_ + "receptance.weight"]
+        r = _mm(xr, z[a_ + "receptance.weight"])
         if self.r_tap is not None:
             self.r_tap.append((i, r.detach().view(T, H, N).clone()))
-        w = torch.tanh(xw @ z[a_ + "w1"]) @ z[a_ + "w2"]
-        k = xk @ z[a_ + "key.weight"]
-        v = xv @ z[a_ + "value.weight"]
-        a = torch.sigmoid(z[a_ + "a0"] + (xa @ z[a_ + "a1"]) @ z[a_ + "a2"])
-        g = torch.sigmoid(xg @ z[a_ + "g1"]) @ z[a_ + "g2"]
+        w = _mm(torch.tanh(_mm(xw, z[a_ + "w1"])), z[a_ + "w2"])
+        k = _mm(xk, z[a_ + "key.weight"])
+        v = _mm(xv, z[a_ + "value.weight"])
+        a = torch.sigmoid(z[a_ + "a0"] + _mm(_mm(xa, z[a_ + "a1"]), z[a_ + "a2"]))
+        g = _mm(torch.sigmoid(_mm(xg, z[a_ + "g1"])), z[a_ + "g2"])
         kk = F.normalize((k * z[a_ + "k_k"]).view(T, H, N), dim=-1, p=2.0).view(T, H * N)
         k = k * (1 + (a - 1) * z[a_ + "k_a"])
         dv = None
@@ -284,7 +330,7 @@ class PlasticCortex(torch.nn.Module):
         if i == 0:
             v_first = v
         else:
-            v = v + (v_first - v) * torch.sigmoid(z[a_ + "v0"] + (xv @ z[a_ + "v1"]) @ z[a_ + "v2"])
+            v = v + (v_first - v) * torch.sigmoid(z[a_ + "v0"] + _mm(_mm(xv, z[a_ + "v1"]), z[a_ + "v2"]))
         w = torch.exp(-0.606531 * torch.sigmoid((z[a_ + "w0"] + w).float()))
         kvt = getattr(self, "kv_tap", None)
         if kvt is not None:   # TU W2 replay tap (default OFF: never entered): the write-side tensors of this layer
@@ -332,7 +378,7 @@ class PlasticCortex(torch.nn.Module):
             y = y + (self.bank_gain[i] * torch.einsum("hij,thj->thi", bank[str(i)], r.view(T, H, N).float())).to(y.dtype).reshape(T, H * N)
         y = F.group_norm(y, num_groups=H, weight=z[a_ + "ln_x.weight"], bias=z[a_ + "ln_x.bias"], eps=64e-5)
         y = y + ((r * k * z[a_ + "r_k"]).view(T, H, N).sum(dim=-1, keepdim=True) * v.view(T, H, N)).view(T, H * N)
-        return (y * g) @ z[a_ + "output.weight"], x[-1, :], state, v_first
+        return _mm(y * g, z[a_ + "output.weight"]), x[-1, :], state, v_first
 
     def _wkv_hoisted(self, v, k, kk, a, w, r, state, out_dtype):
         """The default _tmix time loop with its loop-invariant ops batched over T (EXACT: every hoisted product is a K=1
@@ -366,9 +412,9 @@ class PlasticCortex(torch.nn.Module):
                 else:
                     U = self._gate_u[i]
                 gk, gv = sg.gate(s, U)
-                pre = k_in @ K + ((k_in @ self.A_k[s]) * gk) @ self.B_k[s]
+                pre = _mm(k_in, K) + ((k_in @ self.A_k[s]) * gk) @ self.B_k[s]
                 h = torch.relu(pre) ** 2
-                out = h @ V + ((h @ self.A_v[s]) * gv) @ self.B_v[s]
+                out = _mm(h, V) + ((h @ self.A_v[s]) * gv) @ self.B_v[s]
                 if self.gate_tap is not None:
                     self.gate_tap.append((i, gk.detach(), gv.detach()))
                 return out, x[-1, :]
@@ -376,27 +422,27 @@ class PlasticCortex(torch.nn.Module):
             if self.expr_gain is not None:
                 return self._cmix_expr(s, k_in, K, V, live, self.expr_gain), x[-1, :]
             if not live:
-                h = torch.relu(k_in @ K + (k_in @ self.A_k[s]) @ self.B_k[s]) ** 2
-                return h @ V + (h @ self.A_v[s]) @ self.B_v[s], x[-1, :]
+                h = torch.relu(_mm(k_in, K) + (k_in @ self.A_k[s]) @ self.B_k[s]) ** 2
+                return _mm(h, V) + (h @ self.A_v[s]) @ self.B_v[s], x[-1, :]
             # synapse blocks: the same two terms, then one separate low-rank term per live block (gain per rank unit)
-            pre = k_in @ K + (k_in @ self.A_k[s]) @ self.B_k[s]
+            pre = _mm(k_in, K) + (k_in @ self.A_k[s]) @ self.B_k[s]
             for b in live:
                 pre = pre + ((k_in @ b.factor("A_k", s)) * b.gk[s]) @ b.factor("B_k", s)
             h = torch.relu(pre) ** 2
-            out = h @ V + (h @ self.A_v[s]) @ self.B_v[s]
+            out = _mm(h, V) + (h @ self.A_v[s]) @ self.B_v[s]
             for b in live:
                 out = out + ((h @ b.factor("A_v", s)) * b.gv[s]) @ b.factor("B_v", s)
             return out, x[-1, :]
-        return (torch.relu(k_in @ K) ** 2) @ V, x[-1, :]
+        return _mm(torch.relu(_mm(k_in, K)) ** 2, V), x[-1, :]
 
     def _cmix_expr(self, s, k_in, K, V, live, g):
         """_cmix's slept path with every slept low-rank term scaled by the expression gain g (g = 1.0 is _cmix exactly:
         x * 1.0 == x in IEEE floats; g = 0.0 leaves the pretrained terms alone)."""
-        pre = k_in @ K + ((k_in @ self.A_k[s]) @ self.B_k[s]) * g
+        pre = _mm(k_in, K) + ((k_in @ self.A_k[s]) @ self.B_k[s]) * g
         for b in live:
             pre = pre + (((k_in @ b.factor("A_k", s)) * b.gk[s]) @ b.factor("B_k", s)) * g
         h = torch.relu(pre) ** 2
-        out = h @ V + ((h @ self.A_v[s]) @ self.B_v[s]) * g
+        out = _mm(h, V) + ((h @ self.A_v[s]) @ self.B_v[s]) * g
         for b in live:
             out = out + (((h @ b.factor("A_v", s)) * b.gv[s]) @ b.factor("B_v", s)) * g
         return out
@@ -452,7 +498,7 @@ class PlasticCortex(torch.nn.Module):
             if tag is not None and i == self.tag_layer:
                 x = x + tag_add
         x = F.layer_norm(x, (self.C,), weight=z["ln_out.weight"], bias=z["ln_out.bias"])
-        return x @ z["head.weight"], state
+        return _mm(x, z["head.weight"]), state
 
     # ---------------------------------------------------------------- ACS-2 slept gate (default OFF)
     def _gate_input_from_embeddings(self, e: torch.Tensor):

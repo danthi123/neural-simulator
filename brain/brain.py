@@ -2946,6 +2946,15 @@ class Brain:
                     self.cortex.plastic.freeze_readout()
         return self.cortex.plastic
 
+    def _note_plastic_dtype(self):
+        """meta["plastic_dtype"]: the frozen-copy dtype of the last night, written ONLY when not fp32
+        (BRAIN_PLASTIC_DTYPE); an fp32 night removes a stale value."""
+        d = getattr(self.cortex.plastic, "frozen_dtype", "fp32")
+        if d != "fp32":
+            self.meta["plastic_dtype"] = d
+        else:
+            self.meta.pop("plastic_dtype", None)
+
     _rc_made_plastic = False   # Brain(recall_choice): the plastic cortex was built for the read, no night yet
 
     def _rc_plastic(self) -> PlasticCortex:
@@ -2972,12 +2981,15 @@ class Brain:
         if not self.hippocampus.episodes:
             return []
         if self.dream_nights is not None:   # DN: the dream night replaces the episode replay (default OFF: never entered)
-            return self._dream_night(steps)
+            losses = self._dream_night(steps)
+            self._note_plastic_dtype()
+            return losses
         if self.meta.get("dream_nights") is not None:
             raise ValueError(f"{self.home} slept dream nights (meta dream_nights); an episode-replay night is refused "
                              f"(open it with dream_nights='rebuild')")
         plastic = self._plastic()
         self._rc_made_plastic = False   # a night ran: the shipped adapter-save rule from here on
+        self._note_plastic_dtype()
         if self.synapse_blocks is not None and len(plastic.blocks) >= BLOCK_CAP:
             raise RuntimeError(f"synapse_blocks: {len(plastic.blocks)} blocks = BLOCK_CAP; no block recycling (prereg "
                                f"prerequisite (d) missing)")
