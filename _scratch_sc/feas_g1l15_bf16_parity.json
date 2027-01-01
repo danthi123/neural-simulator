@@ -1,0 +1,55 @@
+{
+ "tag": "g1l15_bf16_parity",
+ "model": "1.5b",
+ "steps": 480,
+ "rank": 8,
+ "load_s": 5.9,
+ "vram_after_load_GiB": 6.54,
+ "hoist_tmix": true,
+ "nvsmi_note": "torch max_memory_allocated (GiB)",
+ "decode_ms_per_token_raw": 13.8,
+ "turns": [
+  {
+   "user": "Hi, my sister is called Maya and she lives in Leeds.",
+   "reply": "Hi, my sister is called Maya and she lives in Leeds.",
+   "n_tok": 13,
+   "s": 0.49
+  },
+  {
+   "user": "What do you like to do on a rainy day?",
+   "reply": "I like to go for a walk in the park.",
+   "n_tok": 11,
+   "s": 2.17
+  },
+  {
+   "user": "I work as a nurse and I love long walks.",
+   "reply": "I work as a nurse and I love long walks.",
+   "n_tok": 11,
+   "s": 0.41
+  },
+  {
+   "user": "Do you remember where my sister lives?",
+   "reply": "I remember where my sister lives.",
+   "n_tok": 7,
+   "s": 2.58
+  },
+  {
+   "user": "Tell me something interesting about the sea.",
+   "reply": "I remember where my sister lives.",
+   "n_tok": 7,
+   "s": 0.28
+  }
+ ],
+ "turn_s_mean": 1.19,
+ "tok_total": 49,
+ "empty_replies": 0,
+ "vram_peak_chat_GiB": 6.54,
+ "episodes": 5,
+ "sleep_s": 152.4,
+ "vram_peak_sleep_GiB": 8.51,
+ "sleep_steps_run": 480,
+ "loss_first": "(3.196688652038574, 0.0)",
+ "loss_last": "(0.13746322691440582, 0.01462507527321577)",
+ "sleep_ok": true,
+ "post_sleep_reply": "I remember where my sister lives."
+}

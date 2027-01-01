@@ -1,0 +1,55 @@
+{
+ "tag": "g1l29_shared",
+ "model": "2.9b",
+ "steps": 480,
+ "rank": 8,
+ "load_s": 6.9,
+ "vram_after_load_GiB": 5.8,
+ "hoist_tmix": true,
+ "nvsmi_note": "torch max_memory_allocated (GiB)",
+ "decode_ms_per_token_raw": 24.6,
+ "turns": [
+  {
+   "user": "Hi, my sister is called Maya and she lives in Leeds.",
+   "reply": "Oh, that's cool. What does she do?",
+   "n_tok": 11,
+   "s": 0.57
+  },
+  {
+   "user": "What do you like to do on a rainy day?",
+   "reply": "I like to stay inside and watch movies.",
+   "n_tok": 9,
+   "s": 0.37
+  },
+  {
+   "user": "I work as a nurse and I love long walks.",
+   "reply": "That sounds like a great way to stay healthy.",
+   "n_tok": 10,
+   "s": 0.45
+  },
+  {
+   "user": "Do you remember where my sister lives?",
+   "reply": "Yes, I remember. She lives in Leeds.",
+   "n_tok": 10,
+   "s": 0.41
+  },
+  {
+   "user": "Tell me something interesting about the sea.",
+   "reply": "The sea is a very large body of salt water that covers most of the Earth's surface.",
+   "n_tok": 19,
+   "s": 0.59
+  }
+ ],
+ "turn_s_mean": 0.48,
+ "tok_total": 59,
+ "empty_replies": 0,
+ "vram_peak_chat_GiB": 5.66,
+ "episodes": 5,
+ "sleep_s": 246.3,
+ "vram_peak_sleep_GiB": 10.18,
+ "sleep_steps_run": 480,
+ "loss_first": "(2.8053224086761475, 0.0)",
+ "loss_last": "(0.15102744102478027, 0.012518825009465218)",
+ "sleep_ok": true,
+ "post_sleep_reply": "She lives in Leeds."
+}

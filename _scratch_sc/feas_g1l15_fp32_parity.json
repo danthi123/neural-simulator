@@ -1,0 +1,55 @@
+{
+ "tag": "g1l15_fp32_parity",
+ "model": "1.5b",
+ "steps": 480,
+ "rank": 8,
+ "load_s": 5.7,
+ "vram_after_load_GiB": 8.66,
+ "hoist_tmix": true,
+ "nvsmi_note": "torch max_memory_allocated (GiB)",
+ "decode_ms_per_token_raw": 12.6,
+ "turns": [
+  {
+   "user": "Hi, my sister is called Maya and she lives in Leeds.",
+   "reply": "Hi, Maya! How are you doing?",
+   "n_tok": 9,
+   "s": 0.38
+  },
+  {
+   "user": "What do you like to do on a rainy day?",
+   "reply": "I like to read and watch movies.",
+   "n_tok": 8,
+   "s": 1.98
+  },
+  {
+   "user": "I work as a nurse and I love long walks.",
+   "reply": "That sounds like a great way to spend a rainy day.",
+   "n_tok": 12,
+   "s": 0.41
+  },
+  {
+   "user": "Do you remember where my sister lives?",
+   "reply": "Leeds is a city in England.",
+   "n_tok": 8,
+   "s": 2.48
+  },
+  {
+   "user": "Tell me something interesting about the sea.",
+   "reply": "The sea is a large body of salt water that covers most of the Earth's surface.",
+   "n_tok": 18,
+   "s": 0.43
+  }
+ ],
+ "turn_s_mean": 1.14,
+ "tok_total": 55,
+ "empty_replies": 0,
+ "vram_peak_chat_GiB": 8.71,
+ "episodes": 5,
+ "sleep_s": 135.3,
+ "vram_peak_sleep_GiB": 10.63,
+ "sleep_steps_run": 480,
+ "loss_first": "(3.196688652038574, 0.0)",
+ "loss_last": "(0.14261643588542938, 0.011584298685193062)",
+ "sleep_ok": true,
+ "post_sleep_reply": "Leeds is a city in England."
+}
