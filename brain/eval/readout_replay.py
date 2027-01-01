@@ -209,6 +209,7 @@ def open_copy(trunk: str, work: str, cortex, sim, cp: int, brain_kw: dict):
     shutil.rmtree(home, ignore_errors=True)
     shutil.copytree(trunk, home)
     sim.to(life.day_start(cp + 1))
+    LW.free_gpu()   # the previous cell's Brain is still bound in its caller when that cell's finally runs (smoke OOM 01-01)
     b = Brain(home, cortex=cortex, lock=True, **life.arm_kw("intact", brain_kw))
     try:
         assert not b.pending(), "the trunk has an unslept day: a probe copy must start from a slept home"
