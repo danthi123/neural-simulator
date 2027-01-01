@@ -82,3 +82,10 @@ Attribution (fixed now): MX CONTRIBUTES only if mxr R >= rdr R + 2 on BOTH seeds
 READER-CARRIED if rdr is itself EXPLORE-PASS and |mxr R - rdr R| <= 1 on both seeds; else MIXED (report, no claim).
 A reader-carried pass re-opens reader2 (12-26 FAIL-WEEKLY was on brain/eval/weekly.py, a different test) as the
 flip candidate, not MX. The killed mxn s102 partial run is kept as res/mxn_s102.killed.* (owner reboot), rerun in full.
+
+## A3 (2027-01-01, before any rdr/rdrx data)
+Skeptic SKEPTIC_PREP.md s2 fault 7: a flip ships ONE reader file, but the A2 label uses seed-matched readers. Added
+rdrx_s102 = plain nights + the s42 reader2 file on life seed 102 (_scratch_mw/rdrx_line.txt), queued after rdr.
+It is report-only for the A2 label (label unchanged) and is the shipped-artifact check for the six-seed prereg.
+The prereg draft stays REFUTED until its 11 faults are fixed; it is rewritten after the A2 label is read.
+telling_prefix_fix stays OFF (skeptic: ON stores ordinary 8-word questions as tellings); not a flip candidate.
