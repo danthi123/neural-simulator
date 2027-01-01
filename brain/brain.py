@@ -13,6 +13,7 @@ import hashlib
 import json
 import os
 import random
+import re
 
 import torch
 import torch.nn.functional as F
@@ -32,6 +33,10 @@ BIRTH = "System: A friendly conversation between a young digital brain and a per
 
 # Scaffold (SCAFFOLDS.md): which turns are experiences worth storing. Questions and requests are not stored.
 _REQUEST = ("tell me", "can you", "could you", "please", "let's", "what", "how", "why", "who", "where", "when", "do you")
+# Brain(telling_prefix_fix=True) only (SCAFFOLDS.md): the wh-starts of _REQUEST, and the shape that makes one a telling.
+_WH = ("what", "how", "why", "who", "where", "when")
+_WH_TELL_MIN_WORDS = 8
+_WH_TELL_BREAK = re.compile(r"[.!;,]\s+\S")   # more text after a clause break
 
 
 def _check_supersede(v):
@@ -319,9 +324,16 @@ def _rng_set(s):
         torch.cuda.set_rng_state_all(s[3])
 
 
-def _is_telling(text: str) -> bool:
+def _is_telling(text: str, prefix_fix: bool = False) -> bool:
     t = text.strip().lower()
-    return not t.endswith("?") and not t.startswith(_REQUEST)
+    old = not t.endswith("?") and not t.startswith(_REQUEST)
+    if old or not prefix_fix or t.endswith("?"):
+        return old
+    if t.startswith("please"):   # "Pleased with myself ..." is not "please ..."
+        return re.match(r"please(?![a-z])", t) is None
+    if t.startswith(_WH):   # an exclamative or a wh-clause telling: long, and it goes on after a clause break
+        return len(t.split()) >= _WH_TELL_MIN_WORDS and _WH_TELL_BREAK.search(t) is not None
+    return False
 
 
 # Scaffold (SCAFFOLDS.md, sleep row): ordinary experience interleaved into every replay batch and held to the
@@ -612,8 +624,12 @@ class Brain:
                  act_read: str | None = None, self_homeostat=None, reader_path: str | None = None,
                  carry_state: bool = False, morning_gist: bool | dict = False, remind_every_turn=None,
                  remind_gold: dict | None = None, dream_nights: str | None = None,
-                 think_rescue: int | None = None):
-        """inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
+                 think_rescue: int | None = None, telling_prefix_fix: bool = False):
+        """telling_prefix_fix: (switch, default OFF = False: _is_telling is the old rule; not saved in the home) True: a
+        turn with no '?' that starts with a wh-word is still a telling when it has at least 8 words and goes on after a
+        clause break ('.', '!', ';', ','), and "please" is matched as a whole word ("Pleased ..." is a telling).
+
+        inquiry: novelty gate for "it asks about what is new to it". Default ON since 2026-11-19 = "auto": the size bar
         (INQUIRY_BAR_BY_SIZE; a size with no row, e.g. 0.1B, stays off) and, in a new home, the lesson lived at birth.
         Six-seed PASS NARROWED + weekly-with-sleep guard (results/2026-11-19-inquiry-{test,weekly}-1.5b.md). None = off
         (the lesion). A float is the bar in
@@ -1256,6 +1272,7 @@ class Brain:
         # _scratch_sa/DESIGN.md): the raw cortex's own expectation of how each clause closes decides ask vs tell; an
         # abstain falls back to the host rule; "cae2" = a typed trailing '?' stays ASK, else s* >= THETA2 (one dev-calibrated
         # threshold, no abstain, no host fallback; brain/research/2026-12-24-cae2.md); "cae3" = cae2, and on a turn cae2 reads TELL a second read r3 (1 - the reply-start mass on the cortex's own acknowledgement tokens, brain/act_ack.json) >= THETA3 is ASK. Engagement: info["act"] per heard turn, act_log. Runtime only (not saved).
+        self.telling_prefix_fix = bool(telling_prefix_fix)
         self.act_read = act_read
         self.act_log = []
         self._act_cache = {}
@@ -1797,10 +1814,11 @@ class Brain:
         return rec["decision"] == "ask"
 
     def _turn_tell(self, text: str) -> bool:
-        """Is this turn a telling (store mode)? OFF: _is_telling. ON: the act read; abstain = the old rule."""
+        """Is this turn a telling (store mode)? OFF: _is_telling. ON: the act read; abstain = the old rule.
+        Brain(telling_prefix_fix=True) changes the _is_telling rule used here."""
         rec = self._act(text)
         if rec is None or rec["decision"] == "abstain":
-            return _is_telling(text)
+            return _is_telling(text, self.telling_prefix_fix)
         return rec["decision"] == "tell"
 
     def hear(self, text: str):
