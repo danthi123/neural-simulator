@@ -1,0 +1,1 @@
+- 01-01 12:46: 2.9B life_weekly OOM in night 1 (19.8 GiB process + ~1.2 GiB desktop; fp32 frozen copy). Remaining 2.9B lines pulled. Building default-OFF BRAIN_PLASTIC_DTYPE=bf16 switch (wf_277ac58a-7bc).
