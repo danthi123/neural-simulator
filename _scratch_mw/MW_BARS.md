@@ -72,3 +72,13 @@ The 1-2 word count includes correct short answers ("Pixel."), so `broken` is hig
   (`_scratch_ll/aws*/_ll_base_*`: s42 R 11-12 E 8-12, s102 R 11-12 E 9-10, different device, not in the band).
 - Known handicap: reader2 s102 failed recall on its weekly read (`_scratch_tu/V2_RESULTS.md`, FAIL-WEEKLY), so mxr s102
   starts behind. No plain-night reader2 control is run; if only mxr passes, the reader stays a confound (as stated above).
+
+## A2 (2027-01-01, before any rdr data; written AFTER mxr s42/s102 and mxn s42 were seen)
+Interim (unscored, not skeptic-read): mxr s42 R13 E6, mxr s102 R14 E8 (strict on both seeds); mxn s42 R9 E6 (below band).
+Because mxn falls below band while mxr passes, the reader2 adapter is the likeliest cause. Added control arm
+rdr = plain nights + reader2 (`{"reader_path":"brain_data/_tu_reader2_g1l15_sS"}`), seeds 42/102, queued after plain
+(_scratch_mw/rdr_lines.txt). The A2 rule and bands are unchanged; rdr is read with the same mw_read.py.
+Attribution (fixed now): MX CONTRIBUTES only if mxr R >= rdr R + 2 on BOTH seeds with mxr E <= rdr E + 1;
+READER-CARRIED if rdr is itself EXPLORE-PASS and |mxr R - rdr R| <= 1 on both seeds; else MIXED (report, no claim).
+A reader-carried pass re-opens reader2 (12-26 FAIL-WEEKLY was on brain/eval/weekly.py, a different test) as the
+flip candidate, not MX. The killed mxn s102 partial run is kept as res/mxn_s102.killed.* (owner reboot), rerun in full.
