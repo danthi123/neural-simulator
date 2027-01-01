@@ -89,3 +89,9 @@ rdrx_s102 = plain nights + the s42 reader2 file on life seed 102 (_scratch_mw/rd
 It is report-only for the A2 label (label unchanged) and is the shipped-artifact check for the six-seed prereg.
 The prereg draft stays REFUTED until its 11 faults are fixed; it is rewritten after the A2 label is read.
 telling_prefix_fix stays OFF (skeptic: ON stores ordinary 8-word questions as tellings); not a flip candidate.
+
+## A4 (2027-01-01, POST-DATA amendment, written after rdr and rdrx were read)
+The A2 label is MIXED (pre-written outcome: report, no claim). Branch R is nevertheless armed on rdr's per-arm
+EXPLORE-PASS: a reading CHOSEN AFTER DATA. The attribution rule did not choose R. The mw_read VOID for rdr
+(`brain_kw has no dream_nights`) is overridden because engagement is the reader sha (log line and trunk meta.json).
+The claim rests only on the confirm in FLIP_PREREG_R.md (unseen seeds, frozen bars, shuffled control). MX is not armed.

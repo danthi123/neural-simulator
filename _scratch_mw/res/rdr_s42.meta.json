@@ -1,0 +1,19 @@
+{
+ "name": "Nova",
+ "friend": "Dan",
+ "born": 1795424400.001,
+ "turns": 19,
+ "sleeps": 2,
+ "last_sleep": 1795561200.003,
+ "cortex_model": "rwkv7-g1l-1.5b-20261031-ctx34304",
+ "episode_files": 17,
+ "reader": {
+  "sha256": "ce68768ed7390dcfe110c0d477b69128fbf22b927c52c4ca5383d0e968171fb0",
+  "path": "/home/dant123/Projects/sim/_scratch/wt-mixday/brain_data/_tu_reader2_g1l15_s42/cortex_adapters.pt",
+  "rank": 8,
+  "layers": 24,
+  "lost_max": 0.009319765229144109,
+  "lost_mean": 0.005511664633892744,
+  "dtype": "float16"
+ }
+}
