@@ -36,3 +36,10 @@ New defect target: 12 in-life told-fact abstentions ON (vs 4) — the store hold
 
 Verdict: flip #1's long-life gain REPLICATES on six seeds (5/6, +3.3/39), NARROWED: absolute recall stays low (<= 8/39),
 the gain is retrieval-only, it costs more told-fact abstentions in-life, and recall decays over the life in both arms.
+
+## Read-out split of in-life told-fact probes (Claude, offline, 6 seeds x 13 probes per arm)
+Does the one recalled episode contain the expected answer key, and does the reply say it?
+ON: episode holds the answer on 36/78; reply says it on 5 of those (7 abstain, 24 say something else); 2 hits without it.
+OFF: the recalled field never holds the key (0/78; 24 empty); 8 hits come from elsewhere.
+So in-life the bottleneck is READ-OUT (right episode in hand, not spoken: 31/36), while at day 40 it is RETRIEVAL
+(wrong_fetch 32/39). This is exactly what the reader2 adapter (branch R, queued now) is meant to fix.
