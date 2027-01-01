@@ -172,3 +172,16 @@ MX 77 min (`_scratch_dn/res_arm_mx`). Weekly 2.4 min, MX 8.5. open_conv NOT meas
   workstation and any AWS hosts, dev count on four unseen seeds, no recipe claim, no uncued-knowledge-use claim).
 - **EXPLORE-KEEP** = rule 2 at 3/4, or 4/4 with rule 1 not met: no flip, the switch stays available, default OFF.
 - Anything else: no flip; report which rule failed.
+
+## v2.1 (2027-01-01, Claude, fixes recheck N1-N6; written while res/ holds no rdr/rdrx file; still DRAFT)
+- N1: the shuffled-reader arm must itself meet 6a (broken) and 6b (loop) on every seed it runs; otherwise the content
+  control is UNDEFINED and no flip lands.
+- N2 (decided now, before any rdr data): the FLIP rule uses the no-harm reading: a seed passes if (R > R-max and E <= E-max)
+  or (E < E-min and R >= R-min). Beating the band on both metrics passes. The MW EXPLORE label keeps the literal A1 rule and
+  both readings are reported side by side, as A1 already requires.
+- N3: section 6c text corrected: E_never is 2 of 3 in both test2 seed-101 nulls (3 of 3 elsewhere); the guard stays dropped.
+- N4: every weekly, long-life and open_conv command carries `--model 1.5b --device cuda` (weekly defaults to 0.1B on CPU).
+- N5: MX long-life stop: stop the MX long-life block if the s42 pair gives ON intact LL-R < OFF intact LL-R - 2.
+- N6: abstain regex also matches `(don't|do not) have (access|your|any record|a record)`; the answer-rate rule compares ON
+  vs OFF intact rows per seed per run type; a loop is also a two-word pair repeated 3 times in a row. Bar from 20 null
+  files (c8 dev six seeds + c6 test2 twelve + 2 MW nulls): 0 one-word and 0 two-word loops in every arm.
