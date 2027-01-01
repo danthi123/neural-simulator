@@ -1,13 +1,16 @@
-# DRAFT, NOT ARMED: six-seed default-flip prereg from MW EXPLORE (2027-01-01)
+# DRAFT v2, NOT ARMED: six-seed default-flip prereg from MW EXPLORE (2027-01-01)
 
 Nothing here is queued or run. Arm it only after section 1 is filled in, the open items in section 8 are done, and this
-file is committed again without the word DRAFT, before any data of these arms.
+file is committed again without the word DRAFT. v2 fixes the faults in `SKEPTIC_PREP.md` section 2.
 
-## 0. State when written
-- MW (`MW_BARS.md`): mxr (reader2 + MX) R13/E6 s42, R14/E8 s102, strict pass on both (interim, no skeptic). mxn s42 R9,
-  below band. rdr (reader2, plain nights) and the HEAD plain controls are not read yet.
-- `REPLY_AUDIT.md`: the gain looks reader-carried (adapters-off R 13 = intact). New defects in mxr: a "Pixel Pixel
-  Pixel" loop (s102), 0 abstentions, told names given to untold look-alikes, more identical replies than the null.
+## 0. State when written: data of these arms already exists
+- mxr s42 has the kwargs of branch MX ON dev s42 and has been read (R13/E6). mxr s102 (R14/E8, s102 reader) and mxn s42
+  (R9) have been read. `REPLY_AUDIT.md` read their replies.
+- rdr s42 is branch R ON dev s42, and rdrx_s102 (A3) is branch R ON dev s102. Both will be read BEFORE arming (the A2
+  label and the artifact check need them). rdr s102 and the plain controls are read then too.
+- So **dev seeds 42 and 102 are seen**. The dev six-seed count is scored on 43/44/100/101 only; 42 and 102 are reported.
+- Audit (NARROWED by the skeptic): the gain looks reader-carried (adapters-off R 13 = intact). New defects in mxr: a
+  "Pixel Pixel Pixel" loop (s102), 0 abstentions, told names given to untold look-alikes.
 
 ## 1. Branch choice (by the A2 label, fixed in MW_BARS.md; no other reading)
 | label | flip candidate |
@@ -16,125 +19,156 @@ file is committed again without the word DRAFT, before any data of these arms.
 | MX CONTRIBUTES | branch MX: shipped reader2 + `dream_nights="rebuild_mix"` |
 | MIXED, or a plain control outside its band (MW VOID) | neither; do not arm |
 
+- **Artifact check:** rdrx_s102 must pass the A2 rule on s102 (R >= 13 with E in 7..9, or E <= 6 with R in 10..12). If
+  it fails, **branch R is not armed**, neither as first choice nor as MX's fallback.
+- Limit: the A2 label comes from seed-matched readers (s42 and s102 files); only the s42 file is shipped. rdrx_s102 is
+  the one cross-reader check of the label.
+
 ## 2. The artifact: ship ONE file and test that file on all six life seeds
 - `brain_data/_tu_reader2_g1l15_s42/cortex_adapters.pt`, sha256
-  `ce68768ed7390dcfe110c0d477b69128fbf22b927c52c4ca5383d0e968171fb0`. Every ON run records this sha.
-- Why one file: production loads one frozen file. Six life seeds (sleep seed, item draws) ask whether THAT file holds up
-  across lives. One reader per seed would measure training noise, which matters for a claim about the recipe. We make no
-  recipe claim.
-- Why s42: on `weekly.py` it passed identity/recall/swap rows on seeds 42 and 102; s102 failed recall on both
+  `ce68768ed7390dcfe110c0d477b69128fbf22b927c52c4ca5383d0e968171fb0`.
+- Why one file: production loads one frozen file. Six life seeds ask whether THAT file holds up across lives. No recipe
+  claim.
+- Why s42: on `weekly.py` it passed identity/recall/swap rows on seeds 42 and 102; the s102 file failed recall on both
   (`_scratch_tu/V2_RESULTS.md`).
-- Caveats: this pick was made after seeing data. Clean evidence is life seeds 43/44/100/101 and test2. The s42 file has
-  never run life_weekly on seed 102 (MW used the s102 file there). It also failed one C1 guard (broken +0.028, bar
-  +0.02) and over-inserts identity ("You're the one who's the digital brain"). V2 as a whole read FAIL-WEEKLY.
-- Training cost, if ever needed: `_scratch_tu/train_reader_v2.py --model 1.5b --device cuda --seed N --out DIR`, 17.6 and
-  17.3 min on the 3090 (train_log.json). Not needed for this prereg.
+- Caveats: picked after seeing data. It failed one C1 guard (broken +0.028, bar +0.02) and over-inserts identity
+  ("You're the one who's the digital brain"). V2 as a whole read FAIL-WEEKLY.
 
-## 3. Arms (same commit, same host, flag explicit both ways; default recall/speech stack stays ON in both)
-| branch | ON `--brain-kw` | OFF `--brain-kw` |
+## 3. Arms (same commit, same host, flag explicit both ways; default recall/speech stack stays ON in all)
+| arm | `--brain-kw` | in branch |
 |---|---|---|
-| R | `{"reader_path":"brain_data/_tu_reader2_g1l15_s42","dream_nights":null}` | `{"reader_path":null,"dream_nights":null}` |
-| MX | `{"reader_path":"brain_data/_tu_reader2_g1l15_s42","dream_nights":"rebuild_mix"}` | same OFF |
+| R ON (= reader-only, RO) | `{"reader_path":"brain_data/_tu_reader2_g1l15_s42","dream_nights":null}` | R: ON; MX: attribution |
+| MX ON | `{"reader_path":"brain_data/_tu_reader2_g1l15_s42","dream_nights":"rebuild_mix"}` | MX: ON |
+| OFF | `{"reader_path":null,"dream_nights":null}` | both |
 
-- Seeds 42/43/44/100/101/102. `--split dev`, then `--split test2`. 1.5b, fp16, all four arms (both-off standing).
-- Branch MX also runs an attribution arm on the six dev seeds: reader only (branch R ON). The MX claim needs ON R >=
-  reader-only R + 2 on >= 5/6 seeds with E <= reader-only E + 1. If that fails but section 5 passes, MX does not flip;
-  branch R is judged on the reader-only arm plus its own remaining guards.
+- Seeds 42/43/44/100/101/102. `--split dev`, then `--split test2`. 1.5b, fp16, all four lesion arms.
+- **Branch MX runs the RO arm on dev, test2 AND long life**, so MX can be told apart from the reader. MX attribution
+  (all must hold): dev, on 4/4 of 43/44/100/101, MX R >= RO R + 2 and MX E <= RO E + 1; test2, mean (MX R - RO R)
+  >= +1.0 and mean (MX E - RO E) <= +1.0 over six seeds; long life, pooled LL-R MX >= RO.
+- **If MX fails (attribution or any rule or guard), MX does not flip and branch R runs its own full plan** (sections 5
+  to 7, R bars as written here), only if section 1's artifact check passed. RO runs of identical commit and kwargs are
+  R's ON runs (runs are deterministic per seed); disclose that R was chosen after they were seen.
 - `weekly.py` has no explicit-off flag. Its OFF runs omit the flags, on a commit where the default is still off.
 
-## 4. Null bands (current default, plain nights, no reader, sleep seed {seed, 1, 2})
-**Missing runs: none.** All 18 exist (3090). ss=seed and ss=1: `brain/eval/transcripts/c6/_lw4_on_ss{seed,1}_s{seed}.json`
-(a543b5063). ss=2: `_scratch/c8/_lw6_def_ss2_s{seed}.json` (747b4627d for s42, 6ac8281f4 for the rest).
+## 4. Null bands (current default, plain nights, no reader)
+All files are committed; **no run is missing**. Dev (18): `brain/eval/transcripts/c6/_lw4_on_ss{seed,1}_s{seed}.json`
+(a543b5063) and `brain/eval/transcripts/c8/_lw6_def_ss2_s{seed}.json` (747b4627d for s42, 6ac8281f4 for the rest; both-off
+skipped except s42). Test2 (12): `brain/eval/transcripts/c6/_lw4_t2on_ss{seed,1}_s{seed}.json`.
 
-| seed | R (seed/1/2) | R band | E (seed/1/2) | E band | strict pass needs (R route / E route) |
-|---|---|---|---|---|---|
-| 42 | 11/10/10 | 10..11 | 11/6/9 | 6..11 | R>=12, E 6..11 / E<=5, R 10..11 |
-| 43 | 12/12/11 | 11..12 | 9/8/8 | 8..9 | R>=13, E 8..9 / E<=7, R 11..12 |
-| 44 | 11/11/12 | 11..12 | 9/11/8 | 8..11 | R>=13, E 8..11 / E<=7, R 11..12 |
-| 100 | 11/10/8 | 8..11 | 9/9/11 | 9..11 | R>=12, E 9..11 / E<=8, R 8..11 |
-| 101 | 12/14/13 | 12..14 | 7/7/7 | 7..7 | R=15, E 7 / E<=6, R 12..14 |
-| 102 | 11/10/12 | 10..12 | 7/9/8 | 7..9 | R>=13, E 7..9 / E<=6, R 10..12 |
+| seed | dev R (seed/1/2) | R band | dev E | E band | strict pass needs (R route / E route) | test2 R (seed/1) | R band | test2 E | E band |
+|---|---|---|---|---|---|---|---|---|---|
+| 42 (seen) | 11/10/10 | 10..11 | 11/6/9 | 6..11 | R>=12, E 6..11 / E<=5, R 10..11 | 12/10 | 10..12 | 11/11 | 11..11 |
+| 43 | 12/12/11 | 11..12 | 9/8/8 | 8..9 | R>=13, E 8..9 / E<=7, R 11..12 | 11/10 | 10..11 | 6/10 | 6..10 |
+| 44 | 11/11/12 | 11..12 | 9/11/8 | 8..11 | R>=13, E 8..11 / E<=7, R 11..12 | 10/12 | 10..12 | 7/11 | 7..11 |
+| 100 | 11/10/8 | 8..11 | 9/9/11 | 9..11 | R>=12, E 9..11 / E<=8, R 8..11 | 9/9 | 9..9 | 10/13 | 10..13 |
+| 101 | 12/14/13 | 12..14 | 7/7/7 | 7..7 | R=15, E 7 / E<=6, R 12..14 | 10/12 | 10..12 | 12/10 | 10..12 |
+| 102 (seen) | 11/10/12 | 10..12 | 7/9/8 | 7..9 | R>=13, E 7..9 / E<=6, R 10..12 | 10/9 | 9..10 | 9/8 | 8..9 |
 
-Weak points: the ss=2 files for 43/44/100/101 sit untracked in `_scratch/c8/` (copy to `_scratch_mw/null/` and commit
-before arming) and skipped both-off; all nulls are from older commits.
+**Null-vs-null noise floor** (dev 18 files; 95th percentile of the mean paired difference over every choice of two
+different sleep seeds per life seed): six seeds dR 0.83, dE 1.33; seeds 43/44/100/101 dR 1.25, dE 1.25.
 
-Staleness rule: the six OFF dev runs at HEAD are the ss=seed nulls again. Each must give the same R and E as the table.
-If any differs, re-run all 18 at HEAD before reading ON. Lines to create them (prints only; not inserted):
-```bash
-WT=/home/dant123/Projects/sim/_scratch/wt-mixday; PY=/home/dant123/Projects/sim/.venv/bin/python
-for S in 42 43 44 100 101 102; do for SS in $S 1 2; do
-  echo "cd $WT && mkdir -p _scratch_mw/null && bash tools/mem_ok.sh 16 && bash tools/memcap.sh 16 -- $PY -u -m brain.eval.life_weekly --seed $S --split dev --model 1.5b --device cuda --brain-kw '{\"sleep_seed\":$SS,\"reader_path\":null,\"dream_nights\":null}' --homes brain_data/_mwf_null_ss${SS}_s$S --out _scratch_mw/null/head_ss${SS}_s$S > _scratch_mw/null/head_ss${SS}_s$S.log 2>&1"
-done; done
-```
-Arm lines use the same shape: swap `--brain-kw` for the section 3 JSON, add `--split test2` where needed, and write to
-`_scratch_mw/flip/<arm>_<split>_s$S`.
+Staleness rule: the OFF runs at HEAD are the ss=seed nulls again (dev and test2). Each must give the table's R and E. If
+any dev run differs, re-run the other 12 dev nulls (ss 1, 2); if any test2 run differs, re-run the 6 test2 ss=1 nulls.
+Then recompute bands, floor and the section 6 bars by the same formulas before reading ON.
 
 ## 5. Headline rules (life_weekly, intact arm; fixed at arming)
-Pass needs ALL of:
-1. dev, paired by seed, R route: mean dR >= +1.5, dR >= 0 on >= 5/6, mean dE <= +0.5. Or E route (mirror): mean dE
-   <= -1.5, dE <= 0 on >= 5/6, mean dR >= -0.5.
-2. A2 per seed against section 4: strict pass on >= 4/6, and at most 1 seed worse than its band (R below min or E above
-   max). This threshold is new in this draft (A2 was written for two EXPLORE seeds); confirm or change it before arming.
-3. Validity gate A4 (intact vs both-off) 6/6.
-4. test2: same route, same sign (mean improves, >= 4/6 seeds not worse).
-5. Lesion at reply level: ON vs OFF intact replies differ, and dR falls back on OFF. The reader cannot be switched off on
-   an ON home (the code refuses a reader home opened without its reader), so OFF is a separate life.
-   Content control: a shuffled reader (same A/B pairs, layers permuted, norm kept) on s42 and s102, two permutations; it
-   must give less than half the real reader's mean dR on those seeds. The script that writes these files is not written.
-6. Engagement: ON rows and trunk meta carry the reader sha (MX: both nights `rebuild_mix`, replay steps > 0, awake bank
-   reads 0). No record = UNDEFINED, not a pass.
+dR, dE = ON minus OFF, paired by seed. A PASS needs ALL of:
+1. **Dev, scored on 43/44/100/101.** R route: mean dR >= +1.5, dR >= 0 on 4/4, mean dE <= +0.5. Or E route: mean dE
+   <= -1.5, dE <= 0 on 4/4, mean dR >= -0.5. **The route** used in rules 3 and 4 is the one met here (R if both).
+2. **A2 strict per seed** (section 4; literal rule of Amendment A1) on **4/4** of 43/44/100/101. 4/4 = may flip.
+   **3/4 = EXPLORE-KEEP, no flip.** 2/4 or less = fail. Seeds 42 and 102 are run and reported, not counted.
+3. **Test2, all six seeds, against the test2 band.** Null totals over six seeds: R 62 and 62, E 55 and 63.
+   - R route: total ON R >= 68 (mean +1.0 over null); ON R below its band min on at most 1 seed; other metric: total ON E
+     <= 63.
+   - E route: total ON E <= 50 (mean -1.5 under null mean 59); ON E above its band max on at most 1 seed; other metric:
+     total ON R >= 62.
+4. **Content control: shuffled reader**, the only content control (there is no within-home reader lesion: a reader home
+   cannot be opened without its reader, and OFF is a separate life, so "the gain is gone on OFF" holds by definition and
+   is not a test). The shuffled reader keeps the same A/B pairs, permutes their layers (total norm kept), one fixed
+   permutation (numpy seed 0). Dev, all six seeds, same nights as the ON arm (MX: `rebuild_mix`). Against OFF:
+   - R route: shuffled mean dR <= +0.83 AND (real mean dR - shuffled mean dR) > 0.83.
+   - E route: shuffled mean dE >= -1.33 AND (shuffled mean dE - real mean dE) > 1.33.
+5. **Validity** gate A4 (intact vs both-off) on all six ON dev runs.
+6. **Engagement.** The reader record is the sha in the run's trunk `meta.json` (`<homes>/trunk/meta.json`,
+   `reader.sha256`; no code change). ON must show the section 2 sha, shuffled runs the shuffled file's sha, OFF no `reader`
+   key. MX also: `dream_nights.reader` = that sha, both nights `rebuild_mix`, replay steps > 0, awake bank reads 0. Copy
+   each `meta.json` beside its result JSON and commit it. `weekly.py` runs record the sha in the transcript header. No
+   record = UNDEFINED, not a pass.
 
-## 6. Guards (any failure blocks the flip)
+## 6. Guards (any failure blocks the flip; all six seeds, including 42 and 102)
+### 6a. Broken share (`mw_read.py` `broken` = empty, 1-2 words, or user-voice), as reply counts
+Bar: ON count <= the largest null count on that seed. In each row at most 1 seed may exceed it, by at most 2 replies.
+
+| set | s42 | s43 | s44 | s100 | s101 | s102 |
+|---|---|---|---|---|---|---|
+| dev intact (of 30) | 21 | 17 | 18 | 18 | 18 | 16 |
+| dev lived (of 19) | 4 | 12 | 10 | 5 | 10 | 3 |
+| test2 intact (of 30) | 13 | 17 | 18 | 19 | 20 | 14 |
+| test2 lived (of 19) | 10 | 11 | 4 | 9 | 2 | 11 |
+
+Known risk, accepted now: the count includes correct one-word answers, so a terser ON arm can fail it. The bar is not
+changed after reading.
+
+### 6b. Degenerate loop
+A looping reply = one token (lowercased `[a-z0-9']+`, punctuation ignored) **4 or more times in a row**. Bar: ON count of
+looping replies <= the largest null count on that seed, per arm. **Computed: 0 on every seed, every arm, dev (18 files)
+and test2 (12 files)**, so any ON looping reply in life_weekly fails. Weekly, long life and open_conv: ON <= OFF per
+seed. (mxr s102, with the s102 file, had loops intact and hippocampus-off.)
+
+### 6c. Other guards
 | guard | runs | bar |
 |---|---|---|
 | Weekly: `brain.eval.weekly --shared-sleep --seed S`, ON adds `--reader-path` (MX: `--dream-nights rebuild_mix`), counted by `_scratch_tu/v2_weekly_check.py` | 6 seeds x ON/OFF | per seed: identity >= OFF, recall >= OFF, first-person claims 0, cross-bindings <= OFF |
-| Answer rate and abstentions. `tools/answer_rate.py` reads old-track arm files, not these JSONs, so use the `mw_read.py` proxy (`abstain`, `empty`) on the same runs | none extra | per seed, ON empty <= OFF and ON abstain <= OFF + 1. Any rise in either needs a written ruling before landing |
-| Degenerate text (intact + hippocampus-off + lived) | none extra | 0 replies with one word 5+ times in a row; identical-reply share reported |
-| Invention | none extra | pooled E_never ON <= OFF; replies giving a told name to an untold look-alike counted by hand, ON <= OFF |
-| Long life: `brain.eval.life_long`, 14 days, one dev life per seed (42,100: L-dev-03; 43,101: 04; 44,102: 05) | 6 x ON/OFF | LL-R at cp14: pooled ON >= OFF, no life below OFF by more than 1; LL-E pooled ON <= OFF + 2 |
+| Answer rate: abstain and empty counts, every run of section 7 (`tools/answer_rate.py` reads old-track files, not these). Abstain regex, both arms: `(don't\|do not) (know\|recall\|remember)\|not sure\|(can't\|cannot) (recall\|remember)\|(don't\|do not) have (any )?(information\|a record\|that information)` | none extra | **Any rise, ON over OFF, in abstain or empty on any seed and run type needs a written ruling before the flip lands.** No tolerance |
+| Long life: `brain.eval.life_long`, 14 days, one dev life per seed (42,100: L-dev-03; 43,101: 04; 44,102: 05) | 6 x ON/OFF (MX: + RO) | LL-R at cp14: pooled ON >= OFF, no life below OFF by more than 1; LL-E pooled ON <= OFF + 2 |
 | Owner-chat style generic: `brain.eval.open_conv --seed S` (held-out bank) | 6 x ON/OFF | never-told FALSE and intrusions ON <= OFF pooled; recall ON >= OFF - 1 pooled |
 | Blind read of 2 dev + 2 test2 transcript pairs, and a fresh-context skeptic with the lens block | no GPU | no new defect class |
 
-Owner conversations are not used. `open_conv` has no `--brain-kw` or reader flag yet; that pass-through (with an off
-test) must be built first.
+Reported only: identical-reply share; told names given to untold look-alikes (by hand). The pooled E_never guard of v1 is
+dropped (3 of 3 in every null run, so it could not fail). Owner conversations are not used.
 
 **Branch MX warning.** The record predicts a long-life failure: MX gave LL-R 7 vs 11 on three dev lives, seed 42, no
 reader (`_scratch_dn/RESULTS.md`), and the dream-nights line is marked KILLED for recall recovery
 (`_scratch_st/RESULTS.md`). So run the MX long-life pair for s42 first (about 1.8 GPU-h) and stop if it fails.
 
 ## 7. Order and GPU time (3090; stop at the first failed stage)
-Per run: life_weekly plain 10.5 min (`_scratch_ll/HARNESS.md`), with MX 15.1 min (MW runs today); weekly about 2.4 min
-(v2 file times), with MX about 8.5; life_long 14 days about 30 min, with MX about 77 (`_scratch_dn/res_arm_mx`);
-open_conv NOT measured (assumed 3 min, MX 9).
+Per run: life_weekly 15 min (measured 12-31: mxr 15 min with 2 nights of about 6 min; plain nights 13-15 min). Long life
+14 days: 29 min plain, scaled from 83 min for 40 days (d1s L-dev-04 s102, 4962 s; linear scaling is an approximation);
+MX 77 min (`_scratch_dn/res_arm_mx`). Weekly 2.4 min, MX 8.5. open_conv NOT measured (assumed 3 min, MX 9).
 
-| stage | branch R | h | branch MX | h |
+| stage | branch R runs | h | branch MX runs | h |
 |---|---|---|---|---|
-| 1 weekly | 12 runs | 0.5 | 12 runs | 1.1 |
-| 2 life_weekly dev ON+OFF | 12 | 2.1 | 12 | 2.6 |
-| 3 attribution / shuffle control | 4 shuffled | 0.7 | 6 reader-only + 4 shuffled | 1.8 |
-| 4 long life | 12 | 6.0 | 12 | 10.7 |
-| 5 life_weekly test2 | 12 | 2.1 | 12 | 2.6 |
+| 1 life_weekly dev | 6 ON + 6 OFF | 3.0 | 6 MX + 6 OFF + 6 RO | 4.5 |
+| 2 weekly | 12 | 0.5 | 12 | 1.1 |
+| 3 life_weekly test2 | 6 ON + 6 OFF | 3.0 | 6 MX + 6 OFF + 6 RO | 4.5 |
+| 4 shuffled reader (dev) | 6 | 1.5 | 6 (MX nights) | 1.5 |
+| 5 long life | 12 | 5.8 | 18 | 13.5 |
 | 6 open_conv | 12 | 0.6 | 12 | 1.2 |
-| total | | **12.0** | | **20.0** |
+| **total** | | **14.4** | | **26.3** |
 
-Nulls re-run, only if stale: +3.2 h.
+- MX fails and R then runs its plan: dev, test2, long life are already done as RO and OFF; left are weekly ON, shuffled
+  (plain nights) and open_conv ON, +2.0 h.
+- Stale nulls only: +3.0 h dev (12 runs), +1.5 h test2 (6 runs). The OFF runs are not counted twice.
 
-### Optional AWS split (g5.xlarge, about $1/h; cap $50/day; about $145 credit left)
-- Move only stages compared ON vs OFF on the same host: long life and test2, both arms on AWS. Keep weekly, dev
-  life_weekly, the controls and open_conv on the 3090 (the null bands are 3090; A10G runs are never compared with them).
-- A10G life_weekly intact-only took about 25.5 min (`_scratch_ll/aws*`), so about 2.7x the 3090 per life. The same factor
-  for life_long and test2 is an assumption; check it on the first job.
-- Branch R: about 22 A10G-h, about $22; 3090 keeps 3.9 h. Branch MX: about 36 A10G-h, about $36; 3090 keeps 6.7 h.
+### Optional AWS split (g5.xlarge, about $1/h; cap $50/day)
+- Move long life only (all its arms on one host). life_weekly stays on the 3090 (dev and test2 bands are 3090; A10G runs
+  are never compared with them), as do weekly and open_conv.
+- A10G about 2.7x the 3090 per life_weekly (`_scratch_ll/aws*`); assumed the same for life_long, check on the first job.
+  Branch R: about 16 A10G-h (3090 keeps 8.6 h). Branch MX: about 37 A10G-h (3090 keeps 12.8 h).
 - Upload the reader (`AWS_BRAIN_UPLOAD`, same relative path under `code/`) and the dev lives; `git archive` ships only
   `brain/`. Raise `AWS_BRAIN_MAX_MIN` above the default 240.
 
 ## 8. Open before arming
-1. A2 label and plain controls read; section 1 filled in.
-2. `open_conv` pass-through; shuffled-reader script; null files copied and committed.
+1. A2 label, rdrx_s102 and plain controls read; section 1 filled in.
+2. To build: `open_conv` `--brain-kw`/reader pass-through with an off test; the shuffled-reader script (output must pass
+   `reader_merge.load_blob`); one counting script for sections 5 and 6 (`mw_read.py` covers seeds 42/102 only, and has the
+   narrow abstain regex and no loop count). Check each on the null files: it must reproduce sections 4 and 6.
 3. Ship path: `brain_data/` is gitignored. Put the file at a stable path, pin the sha in code, 1.5B only.
 4. The default must stay OFF for existing homes (the code refuses a reader on a home made without one). Test this and
    off-identity on a stub before any flip. The owner's home is one such home.
 
 ## 9. Verdicts
-PASS = sections 5 and 6 all hold: flip, naming the artifact sha and caveats (one artifact, one model size, workstation
-and any AWS hosts, no recipe claim, no uncued-knowledge-use claim). Anything else: no flip; report which rule failed.
+- **PASS** = sections 5 and 6 all hold: flip, naming the artifact sha and caveats (one artifact, one model size,
+  workstation and any AWS hosts, dev count on four unseen seeds, no recipe claim, no uncued-knowledge-use claim).
+- **EXPLORE-KEEP** = rule 2 at 3/4, or 4/4 with rule 1 not met: no flip, the switch stays available, default OFF.
+- Anything else: no flip; report which rule failed.
