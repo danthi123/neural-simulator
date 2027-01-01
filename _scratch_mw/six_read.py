@@ -18,7 +18,7 @@ SEEDS = (42, 43, 44, 100, 101, 102)
 SCORED = (43, 44, 100, 101)
 C6, C8 = "brain/eval/transcripts/c6", "brain/eval/transcripts/c8"
 SHA = "ce68768ed7390dcfe110c0d477b69128fbf22b927c52c4ca5383d0e968171fb0"
-FLOOR_R, FLOOR_E = 0.83, 1.33
+FLOOR_R, FLOOR_E = 5/6, 4/3  # exact null-vs-null floors (SKEPTIC_PREARM F3, fixed before rdr data)
 ARMS = ("intact", "hippocampus-off", "adapters-off", "both-off")
 
 # mw_read.py definitions (6a)
@@ -458,7 +458,7 @@ def main():
     ap.add_argument("--branch", choices=("R", "MX"), default="R")
     for f in ("dev-on", "dev-off", "dev-shuf", "dev-ro", "test2-on", "test2-off", "test2-ro"):
         ap.add_argument("--" + f, nargs="*", default=[])
-    ap.add_argument("--shuf-sha", default=None, help="sha256 of the shuffled reader file")
+    ap.add_argument("--shuf-sha", default="f73809c67034bb7c2c2ae059e145b0b189b4fb638b4da3dd8eeb389c2748fb25", help="sha256 of the shuffled reader file")
     ap.add_argument("--homes", default="brain_data/_mw_{stem}")
     a = ap.parse_args()
     if a.selfcheck:

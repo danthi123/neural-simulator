@@ -185,3 +185,10 @@ MX 77 min (`_scratch_dn/res_arm_mx`). Weekly 2.4 min, MX 8.5. open_conv NOT meas
 - N6: abstain regex also matches `(don't|do not) have (access|your|any record|a record)`; the answer-rate rule compares ON
   vs OFF intact rows per seed per run type; a loop is also a two-word pair repeated 3 times in a row. Bar from 20 null
   files (c8 dev six seeds + c6 test2 twelve + 2 MW nulls): 0 one-word and 0 two-word loops in every arm.
+
+## v2.2 (2027-01-01, SKEPTIC_PREARM fixes, before any rdr data)
+- F3: noise floors are the exact fractions dR 5/6, dE 4/3 (0.83/1.33 were roundings); six_read.py uses the fractions.
+- F1: the shuffled control must carry the shuffled reader sha f73809c6... (six_read.py default); any other sha is UNDEFINED.
+- F2 (stale-null path hard-coded) and F4 (same commit/host not checked by the script): checked by hand at arming, with
+  `tools/where_ran.py` and the provenance commit of each file, and stated in the landing.
+- open_conv runs use `python -m brain.eval.open_conv_kw --brain-kw ...` with one GPU smoke first (four Brains, no gc step).
