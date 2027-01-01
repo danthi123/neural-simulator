@@ -26,7 +26,7 @@ REQUESTS = ["what is my cat called", "whats my cat called", "what's the capital 
 OTHER = ["My cat is called Pixel.", "I drive a red Volvo.", "Now I drive a green Fiat.", "I live in Norwich.",
          "Who is my sister?", "What is my cat called?", "what a day, my cat knocked the tree over, can you believe it?",
          "", "   ", "?", "what", "please", "Pleased.", "pleasant walk today", "Whole day gone. Nothing done.",
-         "However, I finally finished the fence today, all of it", "Whatever.", "  HOW ODD.  ", "Remind me what I drive.",
+         "However, I finally finished the fence today, all of it", "Whatever.", "  HOW ODD.  ", "How nice.", "Remind me what I drive.",
          "Name three colours of the rainbow.", "I wonder what my cat is doing.", "So what, I missed the bus.",
          "Where I grew up, nobody locked a door.", "whenever it rains the gutter leaks",
          "What a mess. The dog got into the flour and then the sofa."]
@@ -39,7 +39,7 @@ def _old(text):
 
 
 def test_off_equals_old_rule():
-    assert len(VARIED) >= 49 and len(set(VARIED)) == len(VARIED)
+    assert len(VARIED) >= 50 and len(set(VARIED)) == len(VARIED)
     for s in VARIED + ["  " + x.upper() for x in VARIED]:
         assert _is_telling(s) is _old(s), s
         assert _is_telling(s, False) is _old(s), s

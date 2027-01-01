@@ -27,7 +27,7 @@ Null right, mxr wrong:
 
 Other nulls, s102: mxr also beats ss1 on u_job reworded and u_city ("You live in Norwich." vs "Inverness."), and ss=seed on u_city.
 
-Note: the d05 wins are mostly pronoun and wording, not new knowledge. The null replies already hold "baker"; the scorer
+Note: the d05 wins are mostly pronoun and wording, not new knowledge. The null replies already hold the baking fact; the scorer
 rejects "My nephew" and "bakes". Of the +3 (s42) and +2 (s102) over ss2, 2 on each seed are this. The one real memory gain
 is the s42 car update.
 
@@ -44,7 +44,7 @@ is the s42 car update.
 | mxr lived (19) | 0 / 0 / 1 / 0 / 1 / 0 | 0 / 0 / 1 / 0 / 0 / 0 |
 
 - ChatGPT: 0 anywhere. Empty or think-only: 0 anywhere.
-- User-voice replies ("My...", "I work..." as the user): same rows as column 1 in intact arms; mxr 0, lived 0 in every run.
+- User-voice replies (opening "My ..." or "I work ..." as if the user): null intact 3-8 (s42), overlapping column 1; mxr 0; lived 0 in every run.
 - Abstain: mxr intact 0 of 30 on both seeds, although each seed has 3 never-told questions and all 3 get invented answers.
 - Repeats: mxr intact 15/30 (s42) and 12/30 (s102) replies share their text with another (null 8-10). Mostly the direct and
   reworded pairs ("Pixel.", "Marguerite."). Open feeling lines are stock: s102 "I'm feeling great, thanks for asking." twice.
