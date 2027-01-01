@@ -1,2 +1,3 @@
 - 01-01 12:46: 2.9B life_weekly OOM in night 1 (19.8 GiB process + ~1.2 GiB desktop; fp32 frozen copy). Remaining 2.9B lines pulled. Building default-OFF BRAIN_PLASTIC_DTYPE=bf16 switch (wf_277ac58a-7bc).
 - 01-01: bf16 switch merged (4bd4bd2e9 cherry-picked; opus review MERGE; CPU OFF byte-identical). Queued: feas 1.5b fp32 vs bf16 parity (loss + post-night replies must match), then feas 2.9b bf16 (sleep_ok, peak VRAM). If both pass: re-queue 4 life_weekly 2.9B lines with env BRAIN_PLASTIC_DTYPE=bf16. 7.2B needs a further 'shared' mode (no weight copy), not built.
+- 01-01: 'shared' mode merged (ad6e64f4c; opus MERGE; no weight copy, emb.weight fp32 copy remains = 1 GiB at 7.2B; est 7.2B night 20.5-23.5 GiB, marginal). Queued 1.5b shared parity + 2.9b shared feas.
