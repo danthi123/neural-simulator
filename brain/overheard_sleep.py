@@ -65,6 +65,7 @@ def exchanges(n: int = N_EXCHANGES, seed: int = BANK_SEED) -> list:
     rb = _bank()
     pools, rng, out, seen = _pools(rb), random.Random(seed), [], set()
     labels = pools["names"] + pools["user"]
+    an_job = re.compile(rf"\ba (?=(?:{'|'.join(j for j in rb.JOBS if j[0] in 'aeiou')})\b)")   # the bank writes "a accountant"
     for _ in range(50 * n):
         if len(out) == n:
             break
@@ -83,6 +84,7 @@ def exchanges(n: int = N_EXCHANGES, seed: int = BANK_SEED) -> list:
             v = (rng.choice(rb.COLORS), rng.choice(pools["bike"])) if kind == "bike" else rng.choice(pools[kind])
             d = rb.user_fact(rng, kind, v)
             turns = [d["tell"], rng.choice([d["ack"], rng.choice(rb.ACKS2)]), d["q"], d["a"]]
+        turns = [an_job.sub("an ", t) for t in turns]
         text = "\n".join(turns)
         if text in seen or _word("Nova", text) or _word("Dan", text):
             continue
