@@ -225,6 +225,8 @@ STACK_OFF = {"recall_choice": None, "recall_led_gain": None, "inner_recollection
 # The constructor switches that raise ValueError beside a stack part (inner_recollection's _check_ir_clash; expression_mode
 # also clashes with recall_led_gain). Given explicitly, each turns the DEFAULTED stack parts off instead. know_rule (an
 # attribute, never a kwarg) and abstain set after construction are re-checked at each turn (Brain._stack_turn_check).
+OWN_FATIGUE_LAMBDA = 0.5   # Brain(own_fatigue): leaky mean of the own / heard matrix writes (hand-set, SCAFFOLDS.md)
+OWN_FATIGUE_THETA = 0.0    # the perseveration index above which the own trace is fatigued (a priori, not fitted)
 STACK_CLASH_KW = ("abstain", "recollection_boundary", "owner_recall", "expression_mode", "arousal_gain")
 
 
@@ -626,8 +628,22 @@ class Brain:
                  act_read: str | None = None, self_homeostat=None, reader_path: str | None = None, turn_labels=None,
                  carry_state: bool = False, morning_gist: bool | dict = False, remind_every_turn=None,
                  remind_gold: dict | None = None, dream_nights: str | None = None,
-                 think_rescue: int | None = None, telling_prefix_fix: bool = False, recall_onset: bool | None = None):
-        """recall_onset: (switch, default OFF = None: _speak_turn and _say run as before, no info key; runtime only, not saved
+                 think_rescue: int | None = None, telling_prefix_fix: bool = False, recall_onset: bool | None = None,
+                 own_fatigue: str | float | None = None):
+        """own_fatigue: (switch, default OFF = None: hear() is byte-identical to before, no info key) own-trace fatigue
+        with a persistence gate (BET-0102 loop wall; use-dependent synaptic depression of the brain's recent own output).
+        Matrix-memory slots only (i % 3 == 1). At each commit two extra split reads from the pre-turn state S give the
+        heard write dH = read("User: <text>\n\n", S) - S and the own write dO = read(" <reply>\n\n", su) - su (su = the
+        state after "Assistant:"); E_O and E_H are their leaky means (lambda OWN_FATIGUE_LAMBDA = 0.5). The perseveration
+        index pi = cos(dO, E_O before) - cos(dH, E_H before) is high when the brain's own writes stay alike while the
+        heard lines change; a = clip(pi - OWN_FATIGUE_THETA, 0, 1) (theta 0.0, set a priori; the first turn has pi None
+        and a 0). The NEXT turn is spoken from a copy of the state, S - k * a * E_O; the committed exchange is read into
+        the UNADAPTED state, so memory and turn structure are never altered. None = off; "meter" = measure and log only
+        (replies and state as off); a float = k; "sham" = k 1.0 and the same a, but the subtracted vector is Gaussian noise
+        (seeded by the turn index) rescaled per slot to the norm of k * a * E_O. Engagement: info["own_fatigue"] = {pi,
+        gate (a, applied from the next turn), e_norm}. The trace lives as long as the Brain object. Not with own_decay,
+        own_gain or arousal_gain. Not saved: pass it each time.
+        recall_onset: (switch, default OFF = None: _speak_turn and _say run as before, no info key; runtime only, not saved
         in the home) speech-onset reinstatement (_scratch_ro/REPLAY_PREREG.md, placement "onset"). True: on a turn where the
         hwq_led choice takes a LIVED winner whose episode would be reinstated into the speaking state before the heard turn
         is read, "User: <text>\\n\\n" is read from the state WITHOUT the episode, the same delta is then added at the same gain
@@ -1558,6 +1574,18 @@ class Brain:
             raise ValueError("self_homeostat excludes own_decay")
         if self.own_decay is not None and (self.own_gain is not None or self.arousal_gain is not None):
             raise ValueError("own_decay excludes own_gain and arousal_gain")
+        if own_fatigue is not None:
+            if isinstance(own_fatigue, str):
+                if own_fatigue not in ("meter", "sham"):
+                    raise ValueError(f"own_fatigue: None, 'meter', 'sham' or a float k, not {own_fatigue!r}")
+            elif isinstance(own_fatigue, bool) or not own_fatigue >= 0:
+                raise ValueError(f"own_fatigue: None, 'meter', 'sham' or a float k >= 0, not {own_fatigue!r}")
+            else:
+                own_fatigue = float(own_fatigue)
+            if self.own_decay is not None or self.own_gain is not None or self.arousal_gain is not None:
+                raise ValueError("own_fatigue excludes own_decay, own_gain and arousal_gain")
+        self.own_fatigue = own_fatigue
+        self._of = None             # own_fatigue: {"E_O", "E_H" (per matrix slot), "a" (the gate for the next turn)}
         self._noown = None          # own_decay: the no-reply track, and the state object it belongs to
         self._noown_of = None
         self.carry_penalty = bool(carry_penalty)
@@ -1880,6 +1908,10 @@ class Brain:
             self._rc.chain = self.corefer_supersede is not None   # r1_math2: resolve to the version-chain head
             self._rc.active = True
             rc_c0 = (self._rc.cost["read_s"], self._rc.cost["choose_s"])
+        pre = adapted = None
+        if self.own_fatigue is not None:   # speak from the adapted copy; commit from the unadapted pre-turn state
+            pre = self.state
+            self.state = adapted = self._of_adapt(pre)
         try:
             if self.abstain and not self._turn_tell(text):
                 known, sig = self.knows(text)
@@ -1898,6 +1930,10 @@ class Brain:
         finally:
             if self._rc is not None:
                 self._rc.active = False
+            if adapted is not pre and self.state is adapted:
+                self.state = pre
+        if adapted is not pre and carried is not None and carried[0] is adapted:   # a recollection-boundary turn
+            carried = (pre, carried[1])
         self._bstar_turn = None
         if idh is not None:   # the homeostat's commit gate: a reply that pushes the drift up is said, not believed
             self.state = self._idh_commit(text, reply, carried[0] if carried is not None else self.state, idh, info)
@@ -1908,6 +1944,8 @@ class Brain:
         else:
             self.state = self.commit_exchange(text, reply, self.state)
             self._recent_replies.append(reply)
+        if self.own_fatigue is not None:
+            info["own_fatigue"] = self._of_measure(text, reply, pre)
         if self.hippocampus.enabled and self._turn_tell(text):
             lived = self.episode_format in ("lived", "lived_key") and reply.strip()
             eo_kw = {}
@@ -2722,6 +2760,51 @@ class Brain:
         self._noown = self.cortex.read("\n\n", sn)[1]
         self._noown_of = sp
         return sp
+
+    def _of_adapt(self, S):
+        """own_fatigue: the copy of S the next reply is spoken from (S itself when off, metering, or the gate is shut):
+        S - k * a * E_O on the matrix slots; "sham": noise of the same per-slot norm in place of E_O's direction."""
+        of = self._of
+        if self.own_fatigue == "meter" or of is None or not of["a"] > 0 or self.own_fatigue == 0:
+            return S
+        sham = self.own_fatigue == "sham"
+        k = 1.0 if sham else self.own_fatigue
+        gen = torch.Generator().manual_seed(self.meta["turns"]) if sham else None
+        out = list(S)
+        for i, e in of["E_O"].items():
+            d = k * of["a"] * e
+            if sham:
+                z = torch.randn(d.shape, generator=gen).to(d.device)
+                d = z * (d.norm() / z.norm())
+            out[i] = S[i] - d.to(S[i].device, S[i].dtype)
+        return out
+
+    @torch.no_grad()
+    def _of_measure(self, text: str, reply: str, S) -> dict:
+        """own_fatigue: this turn's heard and own matrix writes, read from the pre-turn state S (reads only: nothing is
+        committed), the perseveration index against the traces of the earlier turns, then the traces' update."""
+        head, sep = ("Assistant: <think></think>", "") if self.fake_think else ("Assistant:", " ")
+        _, sh = self.cortex.read(f"User: {text}\n\n", S)
+        _, su = self.cortex.read(f"User: {text}\n\n{head}", S)
+        _, sp = self.cortex.read(f"{sep}{reply}\n\n", su)
+        slots = [i for i in range(len(S)) if i % 3 == 1]
+        dh = {i: sh[i].float() - S[i].float() for i in slots}
+        do = {i: sp[i].float() - su[i].float() for i in slots}
+
+        def cos(x, y):
+            u, v = (torch.cat([d[i].flatten() for i in slots]) for d in (x, y))
+            return float(torch.nn.functional.cosine_similarity(u, v, dim=0))
+
+        of, lam = self._of, OWN_FATIGUE_LAMBDA
+        if of is None:
+            pi, a, e_o, e_h = None, 0.0, do, dh
+        else:
+            pi = cos(do, of["E_O"]) - cos(dh, of["E_H"])
+            a = min(max(pi - OWN_FATIGUE_THETA, 0.0), 1.0)
+            e_o = {i: lam * of["E_O"][i] + (1 - lam) * do[i] for i in slots}
+            e_h = {i: lam * of["E_H"][i] + (1 - lam) * dh[i] for i in slots}
+        self._of = {"E_O": e_o, "E_H": e_h, "a": a}
+        return {"pi": pi, "gate": a, "e_norm": float(sum(float(e.pow(2).sum()) for e in e_o.values()) ** 0.5)}
 
     def knows(self, text: str):
         """The gate's decision for a request turn: (known, read-outs) under know_rule. "B": _knows_bstar."""

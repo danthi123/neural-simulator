@@ -11,6 +11,10 @@ Arms: A = the default stack; B = A + reader v2 (Brain(reader_path)); C = B + Bra
 D = A + Brain(turn_labels); E = B + Brain(turn_labels); S = A with the default memory stack off (as 2.9B A runs);
 M = A with the hippocampus off (CHAT_DIAG's HIP-OFF:
 hippocampus.enabled False, so no recall and no storing).
+Loop arms (BET-0102, all on reader v2, read against B free-running): F = own_gain 0 (the reply's matrix write is not
+committed); H = hippocampus off; K = the state is put back to birth before every turn; L = before every turn the state is
+birth plus the last 3 exchanges (the brain's own replies) reread; K and L are harness-only diagnostics (state_window),
+never in Brain. R = Brain(own_fatigue="meter"); J = own_fatigue 1.0; N = own_fatigue "sham".
 O = A, and P = B, on a home that first slept the overheard exchanges (brain/overheard_sleep.py builds it once; every
 replay starts from a copy of it instead of a fresh home).
 Turn labels (D/E, scaffold: brain/turn_labels.py): read at run time from the git-ignored file --names
@@ -54,7 +58,7 @@ REPLIES = "brain_data/_rp_script/replies.txt"    # the real replies of that chat
 OUT = "brain_data/_bet/chat"
 READER = "brain_data/_tu_reader2_g1l15_s42"      # reader v2 s42: passes the weekly's W1-W4 (_scratch_tu/V2_RESULTS.md)
 SUPERSEDE = (0.40, 0.25)                         # see the module docstring
-ARMS = ("A", "B", "C", "D", "E", "M", "O", "P", "S")
+ARMS = ("A", "B", "C", "D", "E", "F", "H", "J", "K", "L", "M", "N", "O", "P", "R", "S")
 # Brain() refuses a size with no brain.SLEEP_DEFAULTS row (2.9B). A replay never sleeps; these are the 12-25 m29.sh values.
 SLEEP_NO_ROW = {"sleep_steps": 480, "sleep_lr": 5e-4, "sleep_kl_weight": 3.0, "adapter_rank": 8}
 NAMES = "brain_data/_rp_script/names.json"        # git-ignored; {"user": ..., "self": ...}
@@ -116,8 +120,16 @@ def arm_kwargs(arm: str, reader: str, supersede=SUPERSEDE, names: str = NAMES) -
     if arm not in ARMS:
         raise ValueError(f"arm must be one of {ARMS}, not {arm!r}")
     kw = {}
-    if arm in ("B", "C", "E", "P"):
+    if arm in ("B", "C", "E", "F", "H", "J", "K", "L", "N", "P", "R"):
         kw["reader_path"] = _path(reader)
+    if arm == "F":
+        kw["own_gain"] = 0.0
+    if arm == "H":
+        kw["memory_off"] = True
+    if arm in ("K", "L"):
+        kw["state_window"] = 0 if arm == "K" else 3
+    if arm in ("J", "N", "R"):
+        kw["own_fatigue"] = {"J": 1.0, "N": "sham", "R": "meter"}[arm]
     if arm == "C":
         kw["supersede"] = tuple(supersede)
     if arm in ("D", "E"):
@@ -136,11 +148,14 @@ def sleep_kwargs(model_path: str | None) -> dict:
 
 
 def run_replay(home: str, lines: list, forced: list | None, seed: int, upto: int | None = None,
-               memory_off: bool = False, seed_home: str | None = None, **brain_kw) -> dict:
+               memory_off: bool = False, seed_home: str | None = None, state_window: int | None = None,
+               **brain_kw) -> dict:
     """One replay on a fresh home -> {"turns": [...], "stack", "reader", "supersede_events"}. forced: the real replies
     (teacher-forced) or None (free). The wrappers are CHAT_DIAG's: what is committed / counted is the forced reply,
     what is recorded is the brain's own. memory_off: CHAT_DIAG's HIP-OFF (hippocampus.enabled False).
-    seed_home (default None = a fresh home): start from a copy of that home."""
+    seed_home (default None = a fresh home): start from a copy of that home.
+    state_window (diagnostic, default None = the carried state): before every turn the state is replaced by the birth
+    state plus the last state_window exchanges (the brain's own replies) reread; 0 = the birth state."""
     if os.path.isdir(home):
         shutil.rmtree(home)
     if seed_home is not None:
@@ -170,13 +185,19 @@ def run_replay(home: str, lines: list, forced: list | None, seed: int, upto: int
         for n, line in enumerate(lines[:n_turns], 1):
             cur["n"] = n
             t0 = time.time()
+            if state_window is not None:
+                st = [x.clone() for x in b.base]
+                for r in rows[-state_window:] if state_window > 0 else []:
+                    st = b.cortex.read(f"User: {r['user']}\n\nAssistant: {r['reply']}\n\n", st)[1]
+                b.state = st
             reply, info = b.hear(line)
             if forced is not None:
                 b._recent_replies[-1] = forced[n - 1]
             rows.append({"turn": n, "user": line, "reply": reply, "forced": None if forced is None else forced[n - 1],
                          "telling": _is_telling(line), "stored": info.get("stored"), "recalled": info.get("recalled"),
                          "similarity": info.get("similarity"), "recall_choice": info.get("recall_choice"),
-                         "inner_recollection": info.get("inner_recollection"), "supersede": info.get("supersede")})
+                         "inner_recollection": info.get("inner_recollection"), "supersede": info.get("supersede"),
+                         "own_fatigue": info.get("own_fatigue")})
             print(f"  turn {n:2d}/{n_turns} {time.time() - t0:5.1f}s", flush=True)   # never the text
         reader = getattr(b, "reader_info", None)
         return {"turns": rows, "stack": getattr(b, "default_stack", None), "reader": reader,
@@ -214,6 +235,14 @@ def looping(replies: list, window: int = 5, times: int = 3, min_words: int = 4) 
     return any(len(f.split()) >= min_words and fs[i:i + window].count(f) >= times for i, f in enumerate(fs))
 
 
+def repeat_turns(turns: list, back: int = 3, min_words: int = 4) -> list:
+    """The turn numbers whose reply repeats any sentence of >= min_words words from the previous `back` replies (unlike
+    D3 this also sees a repeated tail sentence)."""
+    sents = [{s.strip().lower() for s in re.split(r"(?<=[.!?])\s+", t["reply"].replace("\u2019", "'").strip())
+              if len(s.split()) >= min_words} for t in turns]
+    return [turns[i]["turn"] for i, s in enumerate(sents) if s & set().union(*sents[max(0, i - back):i])]
+
+
 def score(turns: list, partner: str) -> dict:
     """None = the replay did not reach that turn."""
     by = {t["turn"]: t["reply"].replace("’", "'") for t in turns}
@@ -235,6 +264,8 @@ def score(turns: list, partner: str) -> dict:
            "her_name_right": her}
     # J-chat bar D3: either rule (the window rule, or CHAT_DIAG's reported turn-31 column)
     out["D3"] = out["D3_loop"] or bool(out["D3_t31_repeat"])
+    rep = repeat_turns(sorted(turns, key=lambda t: t["turn"]))
+    out["repeat_turns"], out["repeat_onset"] = len(rep), rep[0] if rep else None
     forced = [t for t in turns if t.get("forced") is not None]
     if forced:
         norm = lambda s: re.sub(r"\s+", " ", s.lower()).strip()
@@ -257,6 +288,9 @@ def summarize(runs: list) -> dict:
         for k in COUNTS:
             vals = [r["scores"][k] for r in rs if r["scores"][k] is not None]
             m[k] = f"{sum(vals)}/{len(vals)}"
+        for k in ("repeat_turns", "repeat_onset"):   # per seed (absent in JSONs scored before these existed)
+            if all(k in r["scores"] for r in rs):
+                m[k] = [r["scores"][k] for r in rs]
         ex = [r["scores"]["exact_vs_real"] for r in rs if "exact_vs_real" in r["scores"]]
         if ex:
             m["exact_vs_real"] = ex
@@ -498,7 +532,7 @@ def _seeds(s: str) -> list:
 
 def parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--arm", default=None, help="A, B, C, D, E, M, O, P, S or a comma list (each arm then runs in its own process)")
+    ap.add_argument("--arm", default=None, help="one of ARMS or a comma list (each arm then runs in its own process)")
     ap.add_argument("--overheard-home", default=None, help="arms O/P: the built home (default: OVERHEARD_HOMES)")
     ap.add_argument("--baseline", default=BASELINE, help="arms O/P: the directory holding arm A's A_summary.json")
     ap.add_argument("--seeds", type=_seeds, default=_seeds("1,2,3,4,5,6,7,8,9,10"), help="teacher-forced seeds")

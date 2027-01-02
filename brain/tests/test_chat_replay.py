@@ -137,3 +137,72 @@ def test_run_arm_0p1b(tmp_path, capsys):
     assert a["reader"] is None and c["reader"]["sha256"] and c["supersede_events"] is not None
     assert len(a["turns"]) == 3 and os.path.exists(out / "A_summary.json")
     assert "Synthetic filler" not in capsys.readouterr().out
+
+
+def test_loop_arms():
+    b = CR.arm_kwargs("B", "r")
+    extra = {"F": {"own_gain": 0.0}, "H": {"memory_off": True}, "K": {"state_window": 0}, "L": {"state_window": 3},
+             "R": {"own_fatigue": "meter"}, "J": {"own_fatigue": 1.0}, "N": {"own_fatigue": "sham"}}
+    for arm, kw in extra.items():
+        assert CR.arm_kwargs(arm, "r") == {**b, **kw}
+    assert CR.ARMS == ("A", "B", "C", "D", "E", "F", "H", "J", "K", "L", "M", "N", "O", "P", "R", "S")
+
+
+@pytest.mark.parametrize("window", [0, 3])
+def test_state_window(tmp_path, monkeypatch, window):
+    seen, reads = [], []
+    real_hear = CR.Brain.hear
+
+    def hear(self, text):
+        cortex_read = self.cortex.read
+        want = [x.clone() for x in self.base]
+        for u, r in seen[-window:] if window else []:
+            want = cortex_read(f"User: {u}\n\nAssistant: {r}\n\n", want)[1]
+        assert all((x == y).all() for x, y in zip(self.state, want))
+        reply, info = real_hear(self, text)
+        seen.append((text, reply))
+        return reply, info
+    monkeypatch.setattr(CR.Brain, "hear", hear)
+    cortex = StubCortex()
+    read = cortex.read
+
+    def spy(text, state=None):
+        reads.append(text)
+        return read(text, state)
+    cortex.read = spy
+    kw = dict(KW, cortex=cortex)
+    kw.pop("sleep_on_restart")
+    lines = _lines()[:6]
+    CR.run_replay(str(tmp_path / "h"), lines, None, 1, state_window=window, **kw)
+    assert len(seen) == 6
+    if window:   # the exchange of turn 1 is reread before turns 2, 3, 4 only (plus its commit and hear()'s own check)
+        ex = [f"User: {u}\n\nAssistant: {r}\n\n" for u, r in seen]
+        assert [reads.count(x) for x in ex[:2]] == [1 + 3 + 3, 1 + 3 + 3]
+
+
+def test_meter_rows(tmp_path):
+    kw = dict(KW, cortex=StubCortex())
+    kw.pop("sleep_on_restart")
+    out = CR.run_replay(str(tmp_path / "h"), _lines()[:3], None, 1, own_fatigue="meter", **kw)
+    assert all(set(t["own_fatigue"]) == {"pi", "gate", "e_norm"} for t in out["turns"])
+    off = CR.run_replay(str(tmp_path / "h"), _lines()[:3], None, 1, **kw)
+    assert [t["reply"] for t in off["turns"]] == [t["reply"] for t in out["turns"]]
+    assert all(t["own_fatigue"] is None for t in off["turns"])
+
+
+def test_repeat_turns():
+    tail = "You are the one with it."
+    r = ["Hello to you my friend.", f"That is a new idea. {tail}", "No. No. No.", f"Something else entirely now. {tail}",
+         "No. No. No.", "A fresh reply goes here.", "Another one over here.", "A third one of these.",
+         f"Back again after a gap. {tail}"]
+    assert CR.repeat_turns(_turns(r)) == [4]          # a tail-sentence loop; short sentences and old replies do not count
+    s = CR.score(_turns(r), "Zorblat")
+    assert s["repeat_turns"] == 1 and s["repeat_onset"] == 4 and not s["D3_loop"]
+    clean = CR.score(_turns([f"Reply number {i} is here." for i in range(1, 8)]), "Zorblat")
+    assert clean["repeat_turns"] == 0 and clean["repeat_onset"] is None
+
+
+def test_load_runs_new_letters(tmp_path):
+    for arm in "FHJKLNR":
+        (tmp_path / f"{arm}_free_s1.json").write_text(json.dumps(_fake_run(arm, "free", 1)))
+    assert sorted(CR.load_runs(str(tmp_path))) == list("FHJKLNR")
