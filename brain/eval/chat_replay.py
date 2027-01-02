@@ -466,6 +466,11 @@ def run_arm(a, arm: str, out: str) -> None:
             raise FileNotFoundError(f"arm {arm}: no finished overheard home at {seed_home} (brain.overheard_sleep)")
     from brain.cortex import Cortex, resolve_model
     cortex = Cortex(model_path=resolve_model(a.model), device=a.device)   # loaded once; the reader merge is idempotent
+    if a.hip_gain is not None:   # harness only (default None = unchanged): a reinstatement gain for a size with no row
+        size = model_size(cortex.model_path)
+        if size in Brain.GAIN_BY_SIZE:
+            raise ValueError(f"--hip-gain: size {size!r} has a fitted row {Brain.GAIN_BY_SIZE[size]}; not overridden")
+        Brain.GAIN_BY_SIZE = {**Brain.GAIN_BY_SIZE, size: float(a.hip_gain)}
     os.makedirs(out, exist_ok=True)
     plan = [("tf", s) for s in a.seeds] + [("free", s) for s in a.free_seeds]
     for mode, seed in plan:   # a killed job keeps every finished replay
@@ -506,6 +511,8 @@ def parser() -> argparse.ArgumentParser:
     ap.add_argument("--supersede", type=lambda s: tuple(float(x) for x in s.split(",")), default=SUPERSEDE,
                     help="arm C: sim_bar,demote")
     ap.add_argument("--model", default="1.5b")
+    ap.add_argument("--hip-gain", type=float, default=None,
+                    help="harness only: reinstatement gain for a cortex size with no GAIN_BY_SIZE row (e.g. 7.2b); refused for a fitted size")
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--out", default=OUT)
     ap.add_argument("--report", action="store_true")
