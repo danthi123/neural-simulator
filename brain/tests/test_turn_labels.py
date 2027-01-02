@@ -160,3 +160,13 @@ def test_blend_stops_with_and_without_labels():
         lg, st = cx.read("User: hi\n\nAssistant:", None)
         text, _ = blend_speak(cx, cx, lg, st, (lg, st), (lg, st), 1.0, max_tokens=5, temperature=0.0)
         assert isinstance(text, str)
+
+
+def test_sleep_sampler_stops_on_the_new_user_tag():
+    pipe = types.SimpleNamespace(decode=lambda ids: "hi\nFriend: more", sample_logits=lambda *a, **k: 1)
+    fwd = lambda toks, st: (torch.zeros(4), st)
+    plain = SL._sample_reply(pipe, fwd, torch.zeros(4), None, max_tokens=3)
+    pipe.turn_stops = TL.DEFAULT_STOPS + ("\nFriend:",)
+    named = SL._sample_reply(pipe, fwd, torch.zeros(4), None, max_tokens=3)
+    assert len(plain[0]) == 3 and plain[1] == "hi\nFriend: more"
+    assert len(named[0]) == 1 and named[1] == "hi"

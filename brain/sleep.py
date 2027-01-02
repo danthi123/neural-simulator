@@ -168,6 +168,7 @@ def _sample_reply(pipe, fwd, logits, state, max_tokens=REPLY_HOLD_TOKENS, temper
     """SIRH: a copy of Cortex.speak's loop (block and carry off, the brain's defaults) that also returns the token ids:
     (ids, text, state). fwd(tokens, state) -> (last logits, new state). test_reply_hold checks it against Cortex.speak
     token for token. Draws only through pipe.sample_logits (np on the CPU, torch on CUDA); the caller forks and seeds."""
+    stops = getattr(pipe, "turn_stops", ("\nUser:",))   # as Cortex.speak: Brain(turn_labels) adds its user tag
     st = copy.deepcopy(state)
     out = []
     counts = {}
@@ -182,11 +183,13 @@ def _sample_reply(pipe, fwd, logits, state, max_tokens=REPLY_HOLD_TOKENS, temper
         out.append(tok)
         counts[tok] = counts.get(tok, 0) + 1
         text = pipe.decode(out)
-        if "\n\n" in text or "\nUser:" in text:
+        if "\n\n" in text or any(x in text for x in stops):
             break
         logits, st = fwd([tok], st)
-    text = pipe.decode(out).split("\n\n")[0].split("\nUser:")[0].strip()
-    return out, text, st
+    text = pipe.decode(out).split("\n\n")[0]
+    for x in stops:
+        text = text.split(x)[0]
+    return out, text.strip(), st
 
 
 def _plastic_fwd(plastic, enabled):
