@@ -7,7 +7,11 @@
   python -m brain.eval.chat_replay --report           # summaries, AB.md, judge bundle from the saved JSONs
   python -m brain.eval.chat_replay --score v1.jsonl v2.jsonl   # D5/D6 counts from the two judges
 
-Arms: A = the default stack; B = A + reader v2 (Brain(reader_path)); C = B + Brain(supersede=(sim_bar, demote)).
+Arms: A = the default stack; B = A + reader v2 (Brain(reader_path)); C = B + Brain(supersede=(sim_bar, demote));
+D = A + Brain(turn_labels); E = B + Brain(turn_labels); M = A with the hippocampus off (CHAT_DIAG's HIP-OFF:
+hippocampus.enabled False, so no recall and no storing).
+Turn labels (D/E, scaffold: brain/turn_labels.py): read at run time from the git-ignored file --names
+({"user": ..., "self": ...}); a missing file or key gives the neutral pair ("Friend", "Nova"). No real name is in code.
 Supersede values (EXPLORE): demote 0.25 is the plan's (brain/research/2026-12-17-reset-explore-week1-plan.md L1). NO
 sim_bar ever passed (its Step 0 is a STOP: brain/experiments/results/supersede_step0/s42_43.json). 0.40 is picked here
 from that file: just above the unrelated-pair maximum (0.397), below the highest update pair (0.48 / 0.52).
@@ -46,7 +50,10 @@ REPLIES = "brain_data/_rp_script/replies.txt"    # the real replies of that chat
 OUT = "brain_data/_bet/chat"
 READER = "brain_data/_tu_reader2_g1l15_s42"      # reader v2 s42: passes the weekly's W1-W4 (_scratch_tu/V2_RESULTS.md)
 SUPERSEDE = (0.40, 0.25)                         # see the module docstring
-ARMS = ("A", "B", "C")
+ARMS = ("A", "B", "C", "D", "E", "M")
+NAMES = "brain_data/_rp_script/names.json"        # git-ignored; {"user": ..., "self": ...}
+NEUTRAL_LABELS = ("Friend", "Nova")              # used when --names has no entry
+AB_PAIRS = (("A", "B"), ("D", "E"))              # AB.md compares the first pair that was run
 N_LINES = 37                                     # the turn numbers below belong to that one chat (CHAT_DIAG)
 T_TIRED, T_LEARN, T_TELL, T_YOUR, T_HER, T_YOURS = 3, 7, 12, 15, 17, 18
 T_PARTNER_Q, T_TRAIN = (32, 33), (7, 8, 9, 10, 31)
@@ -87,21 +94,36 @@ def partner_name(lines: list) -> str:
     raise ValueError("no '<partner>'s name is X' telling in the lines file")
 
 
-def arm_kwargs(arm: str, reader: str, supersede=SUPERSEDE) -> dict:
+def turn_labels(names: str) -> tuple:
+    """(user_label, self_label) from the git-ignored names file, else NEUTRAL_LABELS."""
+    got = {}
+    if os.path.exists(_path(names)):
+        with open(_path(names)) as fh:
+            got = json.load(fh)
+    return (got.get("user") or NEUTRAL_LABELS[0], got.get("self") or NEUTRAL_LABELS[1])
+
+
+def arm_kwargs(arm: str, reader: str, supersede=SUPERSEDE, names: str = NAMES) -> dict:
+    """run_replay keyword arguments of an arm."""
     if arm not in ARMS:
         raise ValueError(f"arm must be one of {ARMS}, not {arm!r}")
     kw = {}
-    if arm in ("B", "C"):
+    if arm in ("B", "C", "E"):
         kw["reader_path"] = _path(reader)
     if arm == "C":
         kw["supersede"] = tuple(supersede)
+    if arm in ("D", "E"):
+        kw["turn_labels"] = turn_labels(names)
+    if arm == "M":
+        kw["memory_off"] = True
     return kw
 
 
-def run_replay(home: str, lines: list, forced: list | None, seed: int, upto: int | None = None, **brain_kw) -> dict:
+def run_replay(home: str, lines: list, forced: list | None, seed: int, upto: int | None = None,
+               memory_off: bool = False, **brain_kw) -> dict:
     """One replay on a fresh home -> {"turns": [...], "stack", "reader", "supersede_events"}. forced: the real replies
     (teacher-forced) or None (free). The wrappers are CHAT_DIAG's: what is committed / counted is the forced reply,
-    what is recorded is the brain's own."""
+    what is recorded is the brain's own. memory_off: CHAT_DIAG's HIP-OFF (hippocampus.enabled False)."""
     if os.path.isdir(home):
         shutil.rmtree(home)
     random.seed(seed)
@@ -114,6 +136,8 @@ def run_replay(home: str, lines: list, forced: list | None, seed: int, upto: int
         raise ValueError(f"{len(forced)} real replies for {n_turns} turns")
     b = Brain(home, name="Nova", friend="Dan", sleep_on_restart=False, lock=True, **brain_kw)
     try:
+        if memory_off:
+            b.hippocampus.enabled = False
         cur = {"n": 0}
         if forced is not None:
             commit = b.commit_exchange
@@ -224,7 +248,7 @@ def summarize(runs: list) -> dict:
 
 def load_runs(out: str) -> dict:
     runs = {}
-    for f in sorted(glob.glob(os.path.join(out, "[ABC]_*_s*.json"))):
+    for f in sorted(glob.glob(os.path.join(out, f"[{''.join(ARMS)}]_*_s*.json"))):
         with open(f) as fh:
             r = json.load(fh)
         runs.setdefault(r["arm"], []).append(r)
@@ -234,23 +258,24 @@ def load_runs(out: str) -> dict:
 # ---- AB.md and the judge bundle ----
 
 def ab_markdown(runs: dict) -> str | None:
-    """His turns with arm A's and arm B's replies side by side, labels blinded (key at the bottom). Seeds are fixed in
+    """His turns with the replies of the first run pair of AB_PAIRS (A and B, else D and E) side by side, labels blinded (key at the bottom). Seeds are fixed in
     advance (the lowest of each mode), not chosen by reading."""
     sections, seen = [], ""
+    pair = next((p for p in AB_PAIRS if all(runs.get(x) for x in p)), AB_PAIRS[0])
     for mode, title in (("tf", "Your real chat fed in (each reply is what that version would have said at that point)"),
                         ("free", "Free-running (each version answers on top of its own earlier replies)")):
         pick = {}
-        for arm in ("A", "B"):
+        for arm in pair:
             rs = sorted((r for r in runs.get(arm, []) if r["mode"] == mode), key=lambda r: r["seed"])
             if rs:
                 pick[arm] = rs[0]
         if len(pick) == 2:
             sections.append((title, pick))
-            seen += "".join(t["reply"] for arm in ("A", "B") for t in pick[arm]["turns"])
+            seen += "".join(t["reply"] for arm in pair for t in pick[arm]["turns"])
     if not sections:
         return None
     flip = hashlib.sha256(seen.encode()).digest()[0] & 1
-    labels = {"X": "B", "Y": "A"} if flip else {"X": "A", "Y": "B"}
+    labels = {"X": pair[1], "Y": pair[0]} if flip else {"X": pair[0], "Y": pair[1]}
     cell = lambda s: s.replace("|", "\\|").replace("\r", "").replace("\n", " ")
     md = ["# Your 12-24 chat, replayed: two versions, X and Y", "",
           "Write which is better (X, Y or same). The key is at the very bottom.", ""]
@@ -265,7 +290,8 @@ def ab_markdown(runs: dict) -> str | None:
             md += [f"| {n} | {cell(rows['X'][n]['user'])} | {cell(rows['X'][n]['reply'])} | {cell(rows['Y'][n]['reply'])} |"
                    for n in have]
             md.append("")
-    arm_name = {"A": "arm A, the current default", "B": "arm B, reader v2 installed"}
+    arm_name = {"A": "arm A, the current default", "B": "arm B, reader v2 installed",
+                "D": "arm D, the default with named turn labels", "E": "arm E, reader v2 with named turn labels"}
     md += ["", "---", "", "Key (read after judging):", f"- X = {arm_name[labels['X']]}", f"- Y = {arm_name[labels['Y']]}", ""]
     return "\n".join(md)
 
@@ -371,7 +397,7 @@ def run_arm(a, arm: str, out: str) -> None:
     if len(real) != N_LINES:
         raise ValueError(f"{len(real)} real replies, not {N_LINES}")
     partner = partner_name(lines)
-    kw = arm_kwargs(arm, a.reader, a.supersede)
+    kw = arm_kwargs(arm, a.reader, a.supersede, a.names)
     if "reader_path" in kw and not os.path.exists(kw["reader_path"]):
         raise FileNotFoundError(f"reader {kw['reader_path']}")
     from brain.cortex import Cortex, resolve_model
@@ -384,7 +410,7 @@ def run_arm(a, arm: str, out: str) -> None:
         print(f"{name} ...", flush=True)
         res = run_replay(os.path.join(out, "homes", name), lines, real if mode == "tf" else None, seed, upto=a.upto,
                          cortex=cortex, device=a.device, **kw)
-        if arm != "A" and not res["reader"]:
+        if "reader_path" in kw and not res["reader"]:
             raise RuntimeError(f"{name}: no reader record; the reader was not merged")
         res.update(arm=arm, mode=mode, seed=seed, arm_kw=kw, upto=a.upto, seconds=round(time.time() - t0, 1),
                    scores=score(res["turns"], partner))
@@ -401,13 +427,14 @@ def _seeds(s: str) -> list:
 
 def parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--arm", default=None, help="A, B, C or a comma list (each arm then runs in its own process)")
+    ap.add_argument("--arm", default=None, help="A, B, C, D, E, M or a comma list (each arm then runs in its own process)")
     ap.add_argument("--seeds", type=_seeds, default=_seeds("1,2,3,4,5,6,7,8,9,10"), help="teacher-forced seeds")
     ap.add_argument("--free-seeds", type=_seeds, default=_seeds("1,2"))
     ap.add_argument("--upto", type=int, default=None, help="only the first N lines (smoke)")
     ap.add_argument("--lines", default=LINES)
     ap.add_argument("--replies", default=REPLIES)
     ap.add_argument("--reader", default=READER)
+    ap.add_argument("--names", default=NAMES, help="arms D/E: json with the turn labels")
     ap.add_argument("--supersede", type=lambda s: tuple(float(x) for x in s.split(",")), default=SUPERSEDE,
                     help="arm C: sim_bar,demote")
     ap.add_argument("--model", default="1.5b")

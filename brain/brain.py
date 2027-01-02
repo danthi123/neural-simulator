@@ -19,6 +19,7 @@ import torch
 import torch.nn.functional as F
 
 from brain import clock
+from brain import turn_labels as _tl
 from brain.cortex import END_OF_TEXT, Cortex, model_size, resolve_model
 from brain.hippocampus import Episode, Hippocampus
 from brain.hippocampus_keys import KeyedHippocampus
@@ -622,7 +623,7 @@ class Brain:
                  sleep_rule: str | None = None, sleep_rule_kw: dict | None = None, corefer_supersede=None,
                  reply_mismatch=None, habit_mismatch=None, comparator_write: bool = False, recall_seq_k: int | None = None,
                  sleep_dream_renorm: float | None = None, sleep_habit_contract: bool | None = None,
-                 act_read: str | None = None, self_homeostat=None, reader_path: str | None = None,
+                 act_read: str | None = None, self_homeostat=None, reader_path: str | None = None, turn_labels=None,
                  carry_state: bool = False, morning_gist: bool | dict = False, remind_every_turn=None,
                  remind_gold: dict | None = None, dream_nights: str | None = None,
                  think_rescue: int | None = None, telling_prefix_fix: bool = False, recall_onset: bool | None = None):
@@ -949,6 +950,13 @@ class Brain:
         (adapters off) references that base, so sleep neither erases nor fights the reader; the consolidated_off lesion leaves it on;
         raw-cortex reads (inner recollection, B*, HWQ off-pass, blend) see it. Refused: a Cortex already merged with another reader (or a
         default Brain on a merged Cortex), a home made without / with another reader. meta.json records meta["reader"] when on.
+        turn_labels: (switch, default OFF = None: no view of the cortex is made, no home key, byte-identical) declared
+        scaffold (SCAFFOLDS.md, brain/turn_labels.py): (user_label, self_label) replace the speaker tags "User:" /
+        "Assistant:" in every text this Brain's cortex reads (heard turn, reply frame, committed exchange, episode write,
+        recall reads, sleep replay); a None entry = "User" / the brain's own name. Stored episode text keeps the canonical
+        tags; replies are never rewritten (the new user tag is also a turn-boundary stop, as "\nUser:" is). Saved in
+        meta.json when on and restored; a lived home keeps one pair. Calibrations a caller makes on its own Cortex
+        (brain.affect) stay "User:". Refused with keep_bank, sleep_frame_bind, uncoupled, reply_hold, think_rescue, habit_mismatch.
         carry_state: (switch, default OFF = False: nothing here runs, no file, no info key; every session starts from the birth
         state exactly as before; _scratch_cs/BARS.md) the working context persists. In an RWKV cortex the conversation's
         context IS the recurrent state; on, save() also writes self.state (every tensor exactly, dtype kept, on CPU) and the
@@ -1626,6 +1634,14 @@ class Brain:
             if reader_path is not None or vars(self.raw_cortex).get("reader_merge") is not None \
                     or os.path.exists(os.path.join(home, "meta.json")):
                 self._merge_reader(reader_path)   # TU D3-B (default OFF: reader_path None, no merge, no record, no home key)
+            self.turn_labels = self._resolve_turn_labels(turn_labels, name)   # default OFF = None: no view
+            if self.turn_labels is not None:
+                on_ = [k for k, v in {"keep_bank": keep_bank, "sleep_frame_bind": sleep_frame_bind,
+                                      "uncoupled": uncoupled, "reply_hold": reply_hold, "think_rescue": think_rescue,
+                                      "habit_mismatch": habit_mismatch}.items() if v is not None and v is not False]
+                if on_:
+                    raise ValueError(f"turn_labels: not with {on_} (they parse the 'User:' tag or stop on it)")
+                self.raw_cortex = _tl.view(self.raw_cortex, self.turn_labels)   # after the reader merge: same weights
             self.cortex = LiveCortex(self.raw_cortex)
             if self.recollection_boundary is not None:   # the B* bar is fitted per cortex size; no row = an error
                 from brain import recollection
@@ -4101,6 +4117,10 @@ class Brain:
             meta["supersede"] = list(self.supersede)
         else:
             meta.pop("supersede", None)
+        if self.turn_labels is not None:   # the value only when on (an OFF home is written without the key)
+            meta["turn_labels"] = list(self.turn_labels)
+        else:
+            meta.pop("turn_labels", None)
         if self.reader_info is not None:   # TU D3-B: the merged reader's identity, only when set (an OFF home has no key)
             meta["reader"] = {k: self.reader_info[k] for k in ("sha256", "path", "rank", "layers", "lost_max", "lost_mean", "dtype")}
         else:
@@ -4460,6 +4480,23 @@ class Brain:
             return [Episode(**e) for e in blob["episodes"]]
         return None
 
+    def _resolve_turn_labels(self, given, name):
+        """The labels this Brain runs with: the given pair, else the home's saved pair, else None. A home that has lived
+        turns keeps the pair it lived them with (its episode traces were read under it)."""
+        given = _tl.check(given)
+        meta, path = {}, os.path.join(self.home, "meta.json")
+        if os.path.exists(path):
+            with open(path) as fh:
+                meta = json.load(fh)
+        saved = meta.get("turn_labels")
+        saved = None if saved is None else tuple(saved)
+        if given is None:
+            return saved
+        got = _tl.resolve(given, meta.get("name", name))
+        if got != saved and meta.get("turns", 0) > 0:
+            raise ValueError(f"resume: {self.home} lived {meta['turns']} turns with other turn labels; a life keeps one pair")
+        return got
+
     def _merge_reader(self, reader_path):
         """Brain(reader_path): merge the reader into raw_cortex (once), or refuse a mismatch between this Brain, its Cortex and its home.
         Called only when a reader is given, the Cortex carries one, or the home has a meta.json (then it only checks)."""
@@ -4593,6 +4630,7 @@ class Brain:
                                              or self.replay_release is not None or self._replay_priority is not None):
             raise ValueError("reply_hold is a separate condition: not with sleep_rehearse, near_miss, sleep_hold, "
                              "uncoupled, sleep_frame_bind, replay_release or replay_priority")
+        meta.pop("turn_labels", None)   # resolved before the cortex was wrapped (_resolve_turn_labels)
         sp = meta.pop("supersede", None)   # L1: a given value wins, else the saved one
         self.supersede = self._supersede_arg if self._supersede_arg is not None else _check_supersede(sp)
         cf = meta.pop("corefer_supersede", None)   # r1_math2: a given value wins, else the saved one

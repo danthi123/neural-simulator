@@ -113,6 +113,7 @@ class Cortex:
         counts = carry if carry is not None else {}
         logits = logits.clone()
         end = "max"
+        stops = getattr(self.pipe, "turn_stops", ("\nUser:",))   # Brain(turn_labels) adds its user tag
 
         def adjust(lg):
             for t, c in counts.items():
@@ -135,7 +136,7 @@ class Cortex:
                     counts[t] *= decay
             counts[tok] = counts.get(tok, 0) + 1
             text = self.pipe.decode(out)
-            if "\n\n" in text or "\nUser:" in text:
+            if "\n\n" in text or any(s in text for s in stops):
                 end = "stop"
                 break
             logits, st = self.forward([tok], st)
@@ -149,8 +150,10 @@ class Cortex:
                                   max_tokens=max_tokens, extra=think_rescue, log=rescue_log)
             if said is not None:
                 return said, st
-        text = self.pipe.decode(out).split("\n\n")[0].split("\nUser:")[0].strip()
-        return text, st
+        text = self.pipe.decode(out).split("\n\n")[0]
+        for s in stops:
+            text = text.split(s)[0]
+        return text.strip(), st
 
     def ngram_block(self, texts, n: int = 4) -> dict:
         """{(n-1 prefix): {next}} for every token n-gram in texts (for speak(block=...))."""

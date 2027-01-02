@@ -37,6 +37,7 @@ def blend_speak(slept, frozen, logits, state, fu: tuple, f0: tuple, lam: float, 
     frozen streams still advance, so the sync is the same). stats (report only): appends {"steps", "flips"} per call,
     flips = (step, argmax without the blend, argmax with it) where they differ. Returns (text, slept state)."""
     pipe = slept.pipe
+    stops = getattr(pipe, "turn_stops", ("\nUser:",))   # Brain(turn_labels) adds its user tag
     st = copy.deepcopy(state)
     lu, su = fu[0].clone(), copy.deepcopy(fu[1])
     l0, s0 = f0[0].clone(), copy.deepcopy(f0[1])
@@ -75,7 +76,7 @@ def blend_speak(slept, frozen, logits, state, fu: tuple, f0: tuple, lam: float, 
                 counts[t] *= decay
         counts[tok] = counts.get(tok, 0) + 1
         text = pipe.decode(out)
-        if "\n\n" in text or "\nUser:" in text:
+        if "\n\n" in text or any(s in text for s in stops):
             end = "stop"
             break
         logits, st = slept.forward([tok], st)        # the same token into all three streams
@@ -106,8 +107,10 @@ def blend_speak(slept, frozen, logits, state, fu: tuple, f0: tuple, lam: float, 
         stats.setdefault("calls", []).append({"steps": len(out), "flips": flips})
     if said is not None:
         return said, st
-    text = pipe.decode(out).split("\n\n")[0].split("\nUser:")[0].strip()
-    return text, st
+    text = pipe.decode(out).split("\n\n")[0]
+    for s in stops:
+        text = text.split(s)[0]
+    return text.strip(), st
 
 
 def frozen_streams(b, text: str, delta, g: float) -> tuple:
