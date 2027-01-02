@@ -43,13 +43,17 @@ def main():
         late = mean([of[n]["pi"] for n in rep if of[n]["pi"] is not None])
         on = sum(of[n]["gate"] > 0 for n in rep)
         loop = bool(b["scores"]["D3"])
+        other = [n for n in of if n not in rep and of[n]["pi"] is not None]   # printed only, not part of the rule
+        gate_rep = mean([of[n]["gate"] for n in rep])
+        on_other = sum(of[n]["gate"] > 0 for n in other)
         if loop:
             looping += 1
             higher += late > early
             locked += len(rep)
             locked_on += on
         print(f"seed {s:3d}: identical={identical} first_differing_turn={differ[0] if differ else None} B_D3={loop} "
-              f"repeat_turns={len(rep)} pi_turns1-4={early:+.3f} pi_repeat={late:+.3f} gate_on={on}/{len(rep)}")
+              f"repeat_turns={len(rep)} pi_turns1-4={early:+.3f} pi_repeat={late:+.3f} gate_on={on}/{len(rep)} "
+              f"mean_gate_repeat={gate_rep:.3f} gate_on_other={on_other}/{len(other)}")
     if not same:
         print("NOT READ: R's replies differ from B's. Rerun arm B under this harness and check determinism first.")
         return 2
