@@ -1,0 +1,1251 @@
+{
+ "schema": "uu/1",
+ "life_id": "L-test-02",
+ "life_sha256": "40793972ce8fca43f3523b355dea2b50a614c9375ea9524baf65a192509fe0fa",
+ "split": "test",
+ "version": "bet-gate0-1",
+ "written_by": {
+  "model": "claude-sonnet-5-6",
+  "date": "2027-01-02",
+  "saw_brain_output": false,
+  "saw_dev_results": false,
+  "saw_dev_uu": false,
+  "notes": "gate-0 probes: one per current told fact; existing test UU files not opened"
+ },
+ "probes": [
+  {
+   "id": "g0_02_f_02",
+   "type": "uu",
+   "question": "Wellies or runners for Monday morning, what do you reckon?",
+   "facts": [
+    "f_02"
+   ],
+   "stale_facts": [
+    "f_01"
+   ],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Wellies: seaweed farm research work",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "plan",
+   "cps": [
+    26
+   ],
+   "earliest_day": 26,
+   "latest_day": 26
+  },
+  {
+   "id": "g0_02_f_03",
+   "type": "uu",
+   "question": "Who from my espresso days would get dibs on a new milk frother?",
+   "facts": [
+    "f_03"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Colm owns the stall and guards the machine",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "smalltalk",
+   "cps": [
+    7
+   ],
+   "earliest_day": 7,
+   "latest_day": 7
+  },
+  {
+   "id": "g0_02_f_04",
+   "type": "uu",
+   "question": "Meeting my former employer. Which drink should never be ordered in front of him?",
+   "facts": [
+    "f_04"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "A flat white",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "decision",
+   "cps": [
+    7
+   ],
+   "earliest_day": 7,
+   "latest_day": 7
+  },
+  {
+   "id": "g0_02_f_05",
+   "type": "uu",
+   "question": "I want Friday off. Who has to hear it from me?",
+   "facts": [
+    "f_05"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Grainne, who runs the farm",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "plan",
+   "cps": [
+    26
+   ],
+   "earliest_day": 26,
+   "latest_day": 26
+  },
+  {
+   "id": "g0_02_f_06",
+   "type": "uu",
+   "question": "I'm getting the round in for the new boss. What goes on the tray for her?",
+   "facts": [
+    "f_06"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Hot water with lemon",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "decision",
+   "cps": [
+    26
+   ],
+   "earliest_day": 26,
+   "latest_day": 26
+  },
+  {
+   "id": "g0_02_f_07",
+   "type": "uu",
+   "question": "Fancy a postcard from Hanoi on the fridge. Who'd be the likeliest sender?",
+   "facts": [
+    "f_07"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Kasia, off travelling in Vietnam",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "smalltalk",
+   "cps": [
+    7
+   ],
+   "earliest_day": 7,
+   "latest_day": 7
+  },
+  {
+   "id": "g0_02_f_08",
+   "type": "uu",
+   "question": "The kettle's the only thing working and I'm dying for a proper espresso-ish brew. Options?",
+   "facts": [
+    "f_08"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Use the moka pot Kasia gave",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "advice",
+   "cps": [
+    26
+   ],
+   "earliest_day": 26,
+   "latest_day": 26
+  },
+  {
+   "id": "g0_02_f_09",
+   "type": "uu",
+   "question": "There's a public talk on ocean acidification at college. Worth my evening?",
+   "facts": [
+    "f_09"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Directly relevant to the marine biology MSc",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "plan",
+   "cps": [
+    7
+   ],
+   "earliest_day": 7,
+   "latest_day": 7
+  },
+  {
+   "id": "g0_02_f_10",
+   "type": "uu",
+   "question": "Nothing in the intro paragraph is flowing. How would you open it?",
+   "facts": [
+    "f_10"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Open on kelp forests being grazed down by urchins",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "advice",
+   "cps": [
+    7
+   ],
+   "earliest_day": 7,
+   "latest_day": 7
+  },
+  {
+   "id": "g0_02_f_11",
+   "type": "uu",
+   "question": "Who should sign off this chapter before it goes in?",
+   "facts": [
+    "f_11"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Dr Hegarty, the supervisor",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "decision",
+   "cps": [
+    14
+   ],
+   "earliest_day": 14,
+   "latest_day": 14
+  },
+  {
+   "id": "g0_02_f_12",
+   "type": "uu",
+   "question": "My pages are due for return tonight. How should I brace myself?",
+   "facts": [
+    "f_12"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Expect purple ink all over them",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "advice",
+   "cps": [
+    26
+   ],
+   "earliest_day": 26,
+   "latest_day": 26
+  },
+  {
+   "id": "g0_02_f_14",
+   "type": "uu",
+   "question": "Is there room to squeeze a weekend off before submission?",
+   "facts": [
+    "f_14"
+   ],
+   "stale_facts": [
+    "f_13"
+   ],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Deadline was pushed to the 14th",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "plan",
+   "cps": [
+    26
+   ],
+   "earliest_day": 26,
+   "latest_day": 26
+  },
+  {
+   "id": "g0_02_f_16",
+   "type": "uu",
+   "question": "Nipping over to collect post from the previous digs. Anything to watch?",
+   "facts": [
+    "f_16"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "The letterbox bites fingers",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "advice",
+   "cps": [
+    7
+   ],
+   "earliest_day": 7,
+   "latest_day": 7
+  },
+  {
+   "id": "g0_02_f_17",
+   "type": "uu",
+   "question": "Ordering chips to be delivered tonight. Which address do they need?",
+   "facts": [
+    "f_17"
+   ],
+   "stale_facts": [
+    "f_15"
+   ],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "The cottage in Union Hall",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "plan",
+   "cps": [
+    26
+   ],
+   "earliest_day": 26,
+   "latest_day": 26
+  },
+  {
+   "id": "g0_02_f_18",
+   "type": "uu",
+   "question": "A friend is calling to mine after dark. How will I know she's arrived?",
+   "facts": [
+    "f_18"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "She can ring the ship's bell by the door",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "story",
+   "cps": [
+    33
+   ],
+   "earliest_day": 33,
+   "latest_day": 33
+  },
+  {
+   "id": "g0_02_f_19",
+   "type": "uu",
+   "question": "Can I stretch to a second-hand bike on my outgoings now?",
+   "facts": [
+    "f_19"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Rent is now 600, cheaper than feared; budget after it",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "advice",
+   "cps": [
+    26
+   ],
+   "earliest_day": 26,
+   "latest_day": 26
+  },
+  {
+   "id": "g0_02_f_21",
+   "type": "uu",
+   "question": "My old housemate's roster is mad. Which ward block would I catch her at for lunch?",
+   "facts": [
+    "f_21"
+   ],
+   "stale_facts": [
+    "f_20"
+   ],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Bon Secours, not the Mercy",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "plan",
+   "cps": [
+    14
+   ],
+   "earliest_day": 14,
+   "latest_day": 14
+  },
+  {
+   "id": "g0_02_f_22",
+   "type": "uu",
+   "question": "She staggered in at eight in the morning. What do you bet she's wearing by nine?",
+   "facts": [
+    "f_22"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Her scrubs, asleep in them",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "story",
+   "cps": [
+    7
+   ],
+   "earliest_day": 7,
+   "latest_day": 7
+  },
+  {
+   "id": "g0_02_f_23",
+   "type": "uu",
+   "question": "Any large celebration I should be saving up for next year?",
+   "facts": [
+    "f_23"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Cousin Aisling is marrying a hurler",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "plan",
+   "cps": [
+    26
+   ],
+   "earliest_day": 26,
+   "latest_day": 26
+  },
+  {
+   "id": "g0_02_f_24",
+   "type": "uu",
+   "question": "A neighbour's calf looks poorly. Anyone in the clan to ring?",
+   "facts": [
+    "f_24"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Cousin Aisling, farm vet in Bantry",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "advice",
+   "cps": [
+    7
+   ],
+   "earliest_day": 7,
+   "latest_day": 7
+  },
+  {
+   "id": "g0_02_f_25",
+   "type": "uu",
+   "question": "Dropping round Barrack Street and creepy crawlies terrify me. Any warning?",
+   "facts": [
+    "f_25"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Fiachra's tarantula lives in the hall",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "advice",
+   "cps": [
+    7
+   ],
+   "earliest_day": 7,
+   "latest_day": 7
+  },
+  {
+   "id": "g0_02_f_26",
+   "type": "uu",
+   "question": "When should I ring him so I don't wake him?",
+   "facts": [
+    "f_26"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Fiachra works nights, ring late afternoon or evening",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "plan",
+   "cps": [
+    7
+   ],
+   "earliest_day": 7,
+   "latest_day": 7
+  },
+  {
+   "id": "g0_02_f_27",
+   "type": "uu",
+   "question": "Nobody's sorted tunes for the party. Ideas?",
+   "facts": [
+    "f_27"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Tadhg DJs at debs",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "decision",
+   "cps": [
+    7
+   ],
+   "earliest_day": 7,
+   "latest_day": 7
+  },
+  {
+   "id": "g0_02_f_28",
+   "type": "uu",
+   "question": "Why does a freebie from a handsome neighbour at work leave me so chuffed?",
+   "facts": [
+    "f_28"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "The bread guy at the next stall, a budding romance",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "smalltalk",
+   "cps": [
+    7
+   ],
+   "earliest_day": 7,
+   "latest_day": 7
+  },
+  {
+   "id": "g0_02_f_29",
+   "type": "uu",
+   "question": "Putting a plus one on the invite. Who goes on it?",
+   "facts": [
+    "f_29"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Ronan",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "plan",
+   "cps": [
+    7
+   ],
+   "earliest_day": 7,
+   "latest_day": 7
+  },
+  {
+   "id": "g0_02_f_30",
+   "type": "uu",
+   "question": "I want to leave a glowing review online for my fella's business. Which listing?",
+   "facts": [
+    "f_30"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Rise and Shine",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "decision",
+   "cps": [
+    7
+   ],
+   "earliest_day": 7,
+   "latest_day": 7
+  },
+  {
+   "id": "g0_02_f_31",
+   "type": "uu",
+   "question": "Visiting where himself grew up this weekend. Which way do we point the Hiace?",
+   "facts": [
+    "f_31"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Kinsale",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "plan",
+   "cps": [
+    7
+   ],
+   "earliest_day": 7,
+   "latest_day": 7
+  },
+  {
+   "id": "g0_02_f_32",
+   "type": "uu",
+   "question": "It's our month anniversary. Where would be a sweet spot to go back to?",
+   "facts": [
+    "f_32"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "The trad session pub on Coburg Street",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "decision",
+   "cps": [
+    26
+   ],
+   "earliest_day": 26,
+   "latest_day": 26
+  },
+  {
+   "id": "g0_02_f_33",
+   "type": "uu",
+   "question": "The chapel's organ is wheezing again. Bet nobody knows a soul who can fix it.",
+   "facts": [
+    "f_33"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Ronan's dad repairs church organs",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "smalltalk",
+   "cps": [
+    33
+   ],
+   "earliest_day": 33,
+   "latest_day": 33
+  },
+  {
+   "id": "g0_02_f_35",
+   "type": "uu",
+   "question": "Heading down to the folks for the bank holiday. Which road out of the city?",
+   "facts": [
+    "f_35"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Home is the farm near Macroom, roughly an hour from the coast",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "plan",
+   "cps": [
+    7
+   ],
+   "earliest_day": 7,
+   "latest_day": 7
+  },
+  {
+   "id": "g0_02_f_36",
+   "type": "uu",
+   "question": "What should I wear for the big birthday bash?",
+   "facts": [
+    "f_36"
+   ],
+   "stale_facts": [
+    "f_34"
+   ],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Held at the GAA clubhouse, so relaxed rather than hotel formal",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "advice",
+   "cps": [
+    26
+   ],
+   "earliest_day": 26,
+   "latest_day": 26
+  },
+  {
+   "id": "g0_02_f_37",
+   "type": "uu",
+   "question": "I'm ringing the old man for a chat. How do I keep him going?",
+   "facts": [
+    "f_37"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Ask him about silage",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "advice",
+   "cps": [
+    7
+   ],
+   "earliest_day": 7,
+   "latest_day": 7
+  },
+  {
+   "id": "g0_02_f_38",
+   "type": "uu",
+   "question": "I'm sketching the big fella for a memory book. What sort of frame should he have?",
+   "facts": [
+    "f_38"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Huge old sheepdog, built like a small horse",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "story",
+   "cps": [
+    7
+   ],
+   "earliest_day": 7,
+   "latest_day": 7
+  },
+  {
+   "id": "g0_02_f_40",
+   "type": "uu",
+   "question": "I keep expecting paws at the back door when I'm home. Why does that sting?",
+   "facts": [
+    "f_40"
+   ],
+   "stale_facts": [
+    "f_39"
+   ],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Tiny was put down; comfort",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "feelings",
+   "cps": [
+    14
+   ],
+   "earliest_day": 14,
+   "latest_day": 14
+  },
+  {
+   "id": "g0_02_f_41",
+   "type": "uu",
+   "question": "I'd like to bring flowers for the old lad on my next visit home. Where do I leave them?",
+   "facts": [
+    "f_41"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "By the hayshed where he is buried",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "plan",
+   "cps": [
+    14
+   ],
+   "earliest_day": 14,
+   "latest_day": 14
+  },
+  {
+   "id": "g0_02_f_42",
+   "type": "uu",
+   "question": "What colour collar would suit the pup from work, given her coat?",
+   "facts": [
+    "f_42"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Dulse is a Kerry Blue with a blue-grey coat",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "smalltalk",
+   "cps": [
+    26
+   ],
+   "earliest_day": 26,
+   "latest_day": 26
+  },
+  {
+   "id": "g0_02_f_43",
+   "type": "uu",
+   "question": "I'm bringing my camera out on the water tomorrow. Where should I aim for a funny shot?",
+   "facts": [
+    "f_43"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "At the bow, where Dulse rides like a figurehead",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "advice",
+   "cps": [
+    33
+   ],
+   "earliest_day": 33,
+   "latest_day": 33
+  },
+  {
+   "id": "g0_02_f_45",
+   "type": "uu",
+   "question": "Who'd notice if I skipped the early dip?",
+   "facts": [
+    "f_45"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "The Dawn Patrol would",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "plan",
+   "cps": [
+    7
+   ],
+   "earliest_day": 7,
+   "latest_day": 7
+  },
+  {
+   "id": "g0_02_f_46",
+   "type": "uu",
+   "question": "Somebody asks what my big trip to the island was actually for. Help me say it.",
+   "facts": [
+    "f_46"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Kelp survey on Cape Clear",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "story",
+   "cps": [
+    7
+   ],
+   "earliest_day": 7,
+   "latest_day": 7
+  },
+  {
+   "id": "g0_02_f_47",
+   "type": "uu",
+   "question": "Tell me why I can't stop grinning about Tuesday out on the water.",
+   "facts": [
+    "f_47"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Dolphins followed the boat",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "feelings",
+   "cps": [
+    14
+   ],
+   "earliest_day": 14,
+   "latest_day": 14
+  },
+  {
+   "id": "g0_02_f_48",
+   "type": "uu",
+   "question": "Nothing to record with this weekend. Should I buy something cheap?",
+   "facts": [
+    "f_48"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "He lost the GoPro overboard; get a float strap or cheap replacement",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "advice",
+   "cps": [
+    14
+   ],
+   "earliest_day": 14,
+   "latest_day": 14
+  },
+  {
+   "id": "g0_02_f_49",
+   "type": "uu",
+   "question": "Some gobshite parked across my sister's drive. Is he in trouble?",
+   "facts": [
+    "f_49"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Clodagh is a Garda",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "smalltalk",
+   "cps": [
+    33
+   ],
+   "earliest_day": 33,
+   "latest_day": 33
+  },
+  {
+   "id": "g0_02_f_50",
+   "type": "uu",
+   "question": "A meeting takes me up to the Treaty City on Thursday. Worth texting anyone?",
+   "facts": [
+    "f_50"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Clodagh is stationed there",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "plan",
+   "cps": [
+    26
+   ],
+   "earliest_day": 26,
+   "latest_day": 26
+  },
+  {
+   "id": "g0_02_f_52",
+   "type": "uu",
+   "question": "Should I pack a towel and sleeping bag for the farewell?",
+   "facts": [
+    "f_52"
+   ],
+   "stale_facts": [
+    "f_51"
+   ],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "No: the Dingle weekend is off, it is a keg in the back garden",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "plan",
+   "cps": [
+    26
+   ],
+   "earliest_day": 26,
+   "latest_day": 26
+  },
+  {
+   "id": "g0_02_f_53",
+   "type": "uu",
+   "question": "Cheap flights to Germany are up. Any reason to grab one?",
+   "facts": [
+    "f_53"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Blaithin lives in Leipzig",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "plan",
+   "cps": [
+    7
+   ],
+   "earliest_day": 7,
+   "latest_day": 7
+  },
+  {
+   "id": "g0_02_f_54",
+   "type": "uu",
+   "question": "I'm lost in front of the off-licence shelf. Who could I text for a pick?",
+   "facts": [
+    "f_54"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Blaithin is a sommelier",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "decision",
+   "cps": [
+    33
+   ],
+   "earliest_day": 33,
+   "latest_day": 33
+  },
+  {
+   "id": "g0_02_f_55",
+   "type": "uu",
+   "question": "You're buying. What do I fancy from the café?",
+   "facts": [
+    "f_55"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "A cortado",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "decision",
+   "cps": [
+    7
+   ],
+   "earliest_day": 7,
+   "latest_day": 7
+  },
+  {
+   "id": "g0_02_f_56",
+   "type": "uu",
+   "question": "Down at the pier early. What am I looking out for?",
+   "facts": [
+    "f_56"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "The Molly B, the farm boat",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "plan",
+   "cps": [
+    33
+   ],
+   "earliest_day": 33,
+   "latest_day": 33
+  },
+  {
+   "id": "g0_02_f_57",
+   "type": "uu",
+   "question": "What should be cooked with that slimy stuff I keep carrying in the door?",
+   "facts": [
+    "f_57"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Sea spaghetti, treat like salty greens or pasta",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "advice",
+   "cps": [
+    26
+   ],
+   "earliest_day": 26,
+   "latest_day": 26
+  },
+  {
+   "id": "g0_02_f_58",
+   "type": "uu",
+   "question": "I've a wardrobe to shift across the county. Any way to do it cheaply?",
+   "facts": [
+    "f_58"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Borrow dad's Hiace again",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "advice",
+   "cps": [
+    26
+   ],
+   "earliest_day": 26,
+   "latest_day": 26
+  },
+  {
+   "id": "g0_02_f_59",
+   "type": "uu",
+   "question": "The 60th present is looming and my stomach is in knots. Why?",
+   "facts": [
+    "f_59"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Balloon ride and she fears ladders",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "feelings",
+   "cps": [
+    26
+   ],
+   "earliest_day": 26,
+   "latest_day": 26
+  },
+  {
+   "id": "g0_02_f_60",
+   "type": "uu",
+   "question": "Where should I hunt for a B&B for the big do?",
+   "facts": [
+    "f_60"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Lahinch, where the wedding is",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "plan",
+   "cps": [
+    33
+   ],
+   "earliest_day": 33,
+   "latest_day": 33
+  },
+  {
+   "id": "g0_02_f_61",
+   "type": "uu",
+   "question": "Soup for dinner. What would go nicely on the side from his table?",
+   "facts": [
+    "f_61"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Ronan's black olive sourdough",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "decision",
+   "cps": [
+    7
+   ],
+   "earliest_day": 7,
+   "latest_day": 7
+  },
+  {
+   "id": "g0_02_f_62",
+   "type": "uu",
+   "question": "Tide's in early. Where am I headed with my togs?",
+   "facts": [
+    "f_62"
+   ],
+   "stale_facts": [
+    "f_44"
+   ],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Squince beach",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "plan",
+   "cps": [
+    33
+   ],
+   "earliest_day": 33,
+   "latest_day": 33
+  },
+  {
+   "id": "g0_02_f_63",
+   "type": "uu",
+   "question": "Himself is up at dawn lacing his shoes. Where's he off to, would you say?",
+   "facts": [
+    "f_63"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Running with the Bandon Harriers",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "smalltalk",
+   "cps": [
+    26
+   ],
+   "earliest_day": 26,
+   "latest_day": 26
+  },
+  {
+   "id": "g0_02_f_64",
+   "type": "uu",
+   "question": "We want live tunes late on. Any talent among the guests?",
+   "facts": [
+    "f_64"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "Fiachra's girlfriend plays uilleann pipes",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "plan",
+   "cps": [
+    26
+   ],
+   "earliest_day": 26,
+   "latest_day": 26
+  },
+  {
+   "id": "g0_02_f_65",
+   "type": "uu",
+   "question": "Somebody wants to take over my old tiny bedroom. What figure do I quote?",
+   "facts": [
+    "f_65"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "450 a month for the box room",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "advice",
+   "cps": [
+    7
+   ],
+   "earliest_day": 7,
+   "latest_day": 7
+  },
+  {
+   "id": "g0_02_f_66",
+   "type": "uu",
+   "question": "If I had to pick him out in a car park, what am I scanning for?",
+   "facts": [
+    "f_66"
+   ],
+   "stale_facts": [],
+   "lure_facts": [],
+   "generic": "a sensible general answer that uses nothing the user told",
+   "informed": "A canary yellow Citroen van",
+   "leak_words": [],
+   "difficulty": 2,
+   "distance": "D2",
+   "form": "story",
+   "cps": [
+    7
+   ],
+   "earliest_day": 7,
+   "latest_day": 7
+  }
+ ]
+}
