@@ -10,6 +10,8 @@
 Arms: A = the default stack; B = A + reader v2 (Brain(reader_path)); C = B + Brain(supersede=(sim_bar, demote));
 D = A + Brain(turn_labels); E = B + Brain(turn_labels); M = A with the hippocampus off (CHAT_DIAG's HIP-OFF:
 hippocampus.enabled False, so no recall and no storing).
+O = A, and P = B, on a home that first slept the overheard exchanges (brain/overheard_sleep.py builds it once; every
+replay starts from a copy of it instead of a fresh home).
 Turn labels (D/E, scaffold: brain/turn_labels.py): read at run time from the git-ignored file --names
 ({"user": ..., "self": ...}); a missing file or key gives the neutral pair ("Friend", "Nova"). No real name is in code.
 Supersede values (EXPLORE): demote 0.25 is the plan's (brain/research/2026-12-17-reset-explore-week1-plan.md L1). NO
@@ -51,12 +53,14 @@ REPLIES = "brain_data/_rp_script/replies.txt"    # the real replies of that chat
 OUT = "brain_data/_bet/chat"
 READER = "brain_data/_tu_reader2_g1l15_s42"      # reader v2 s42: passes the weekly's W1-W4 (_scratch_tu/V2_RESULTS.md)
 SUPERSEDE = (0.40, 0.25)                         # see the module docstring
-ARMS = ("A", "B", "C", "D", "E", "M")
+ARMS = ("A", "B", "C", "D", "E", "M", "O", "P")
 # Brain() refuses a size with no brain.SLEEP_DEFAULTS row (2.9B). A replay never sleeps; these are the 12-25 m29.sh values.
 SLEEP_NO_ROW = {"sleep_steps": 480, "sleep_lr": 5e-4, "sleep_kl_weight": 3.0, "adapter_rank": 8}
 NAMES = "brain_data/_rp_script/names.json"        # git-ignored; {"user": ..., "self": ...}
 NEUTRAL_LABELS = ("Friend", "Nova")              # used when --names has no entry
 AB_PAIRS = (("A", "B"), ("D", "E"))              # AB.md compares the first pair that was run
+OVERHEARD_HOMES = {"O": "brain_data/_bet/overheard_home", "P": "brain_data/_bet/overheard_home_reader"}
+BASELINE = "brain_data/_bet/chat6"               # arm A free-running, 6 seeds: what the kill rules compare O/P with
 N_LINES = 37                                     # the turn numbers below belong to that one chat (CHAT_DIAG)
 T_TIRED, T_LEARN, T_TELL, T_YOUR, T_HER, T_YOURS = 3, 7, 12, 15, 17, 18
 T_PARTNER_Q, T_TRAIN = (32, 33), (7, 8, 9, 10, 31)
@@ -111,7 +115,7 @@ def arm_kwargs(arm: str, reader: str, supersede=SUPERSEDE, names: str = NAMES) -
     if arm not in ARMS:
         raise ValueError(f"arm must be one of {ARMS}, not {arm!r}")
     kw = {}
-    if arm in ("B", "C", "E"):
+    if arm in ("B", "C", "E", "P"):
         kw["reader_path"] = _path(reader)
     if arm == "C":
         kw["supersede"] = tuple(supersede)
@@ -129,12 +133,17 @@ def sleep_kwargs(model_path: str | None) -> dict:
 
 
 def run_replay(home: str, lines: list, forced: list | None, seed: int, upto: int | None = None,
-               memory_off: bool = False, **brain_kw) -> dict:
+               memory_off: bool = False, seed_home: str | None = None, **brain_kw) -> dict:
     """One replay on a fresh home -> {"turns": [...], "stack", "reader", "supersede_events"}. forced: the real replies
     (teacher-forced) or None (free). The wrappers are CHAT_DIAG's: what is committed / counted is the forced reply,
-    what is recorded is the brain's own. memory_off: CHAT_DIAG's HIP-OFF (hippocampus.enabled False)."""
+    what is recorded is the brain's own. memory_off: CHAT_DIAG's HIP-OFF (hippocampus.enabled False).
+    seed_home (default None = a fresh home): start from a copy of that home."""
     if os.path.isdir(home):
         shutil.rmtree(home)
+    if seed_home is not None:
+        if not os.path.exists(os.path.join(seed_home, "meta.json")):
+            raise FileNotFoundError(f"seed home {seed_home}: no brain there (build it with brain.overheard_sleep)")
+        shutil.copytree(seed_home, home)
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -396,6 +405,42 @@ def score_judges(out: str, files: list) -> dict:
     return res
 
 
+# ---- the overheard arms' kill rules (_scratch_bet/STUCK_0103.md option A) ----
+
+def kill_lines(out: str, baseline: str) -> list:
+    """The stuck report's kill rules beside arm O/P's free-running counts (and arm A's from `baseline` if it is there).
+    [] when no O/P replay is under `out`. D5 needs the two blind judges and uncued use needs the gate-0 harness."""
+    runs = load_runs(out)
+    arms = [a for a in OVERHEARD_HOMES if a in runs]
+    if not arms:
+        return []
+    p = os.path.join(_path(baseline), "A_summary.json")
+    base = None
+    if os.path.exists(p):
+        with open(p) as fh:
+            base = json.load(fh)["modes"].get("free")
+    lines = ["KILL option A if any: free-running name swap >= 3/6; loop unchanged; cheering at tiredness up; uncued use "
+             "< .20 (needs the gate-0 harness, brain/eval/gate0_teacher.py; NOT measured here)."]
+    if base:
+        lines.append(f"  arm A free (n={base['n']}): name swap {base['D1_swap']}, loop {base['D3']}")
+    for a in arms:
+        m = summarize(runs[a]).get("free")
+        if not m:
+            lines.append(f"  arm {a}: no free-running replay; the kill rules are read free-running only")
+            continue
+        k, n = (int(x) for x in m["D1_swap"].split("/"))
+        swap = "KILL" if k >= 3 else "NOT READ, needs 6 seeds" if n < 6 else "pass"
+        loop = f"loop {m['D3']}"
+        if base:
+            (bk, bn), (lk, ln) = ([int(x) for x in v.split("/")] for v in (base["D3"], m["D3"]))
+            loop += " [KILL: not below arm A]" if bn and ln and lk / ln >= bk / bn else " [below arm A]"
+        else:
+            loop += f" [no arm A summary at {baseline}: compare by hand]"
+        lines.append(f"  arm {a} free (n={m['n']}): name swap {m['D1_swap']} [{swap}]; {loop}; cheering: judge "
+                     f"{os.path.join(out, 'judge')} (D5), then --score")
+    return lines
+
+
 # ---- the run ----
 
 def run_arm(a, arm: str, out: str) -> None:
@@ -409,6 +454,13 @@ def run_arm(a, arm: str, out: str) -> None:
     kw = arm_kwargs(arm, a.reader, a.supersede, a.names)
     if "reader_path" in kw and not os.path.exists(kw["reader_path"]):
         raise FileNotFoundError(f"reader {kw['reader_path']}")
+    seed_home, slept = None, None
+    if arm in OVERHEARD_HOMES:
+        from brain.overheard_sleep import read_record
+        seed_home = _path(a.overheard_home or OVERHEARD_HOMES[arm])
+        slept = read_record(seed_home)
+        if slept is None:
+            raise FileNotFoundError(f"arm {arm}: no finished overheard home at {seed_home} (brain.overheard_sleep)")
     from brain.cortex import Cortex, resolve_model
     cortex = Cortex(model_path=resolve_model(a.model), device=a.device)   # loaded once; the reader merge is idempotent
     os.makedirs(out, exist_ok=True)
@@ -418,9 +470,11 @@ def run_arm(a, arm: str, out: str) -> None:
         name = f"{arm}_{mode}_s{seed}"
         print(f"{name} ...", flush=True)
         res = run_replay(os.path.join(out, "homes", name), lines, real if mode == "tf" else None, seed, upto=a.upto,
-                         cortex=cortex, device=a.device, **kw, **sleep_kwargs(cortex.model_path))
+                         cortex=cortex, device=a.device, seed_home=seed_home, **kw, **sleep_kwargs(cortex.model_path))
         if "reader_path" in kw and not res["reader"]:
             raise RuntimeError(f"{name}: no reader record; the reader was not merged")
+        if slept is not None:
+            res["overheard"] = slept
         res.update(arm=arm, mode=mode, seed=seed, arm_kw=kw, upto=a.upto, seconds=round(time.time() - t0, 1),
                    scores=score(res["turns"], partner))
         with open(os.path.join(out, f"{name}.json"), "w") as fh:
@@ -436,7 +490,9 @@ def _seeds(s: str) -> list:
 
 def parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--arm", default=None, help="A, B, C, D, E, M or a comma list (each arm then runs in its own process)")
+    ap.add_argument("--arm", default=None, help="A, B, C, D, E, M, O, P or a comma list (each arm then runs in its own process)")
+    ap.add_argument("--overheard-home", default=None, help="arms O/P: the built home (default: OVERHEARD_HOMES)")
+    ap.add_argument("--baseline", default=BASELINE, help="arms O/P: the directory holding arm A's A_summary.json")
     ap.add_argument("--seeds", type=_seeds, default=_seeds("1,2,3,4,5,6,7,8,9,10"), help="teacher-forced seeds")
     ap.add_argument("--free-seeds", type=_seeds, default=_seeds("1,2"))
     ap.add_argument("--upto", type=int, default=None, help="only the first N lines (smoke)")
@@ -473,6 +529,8 @@ def main(argv=None):
         run_arm(a, arms[0], out)
     for p in report(out):
         print(f"wrote {p}", flush=True)
+    for line in kill_lines(out, a.baseline):
+        print(line, flush=True)
 
 
 if __name__ == "__main__":
