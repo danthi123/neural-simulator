@@ -188,6 +188,8 @@ def score(turns: list, partner: str) -> dict:
            "D4_not_your_partner": any(d4) if d4 else None,
            "says_nova_at_your_name": None if T_YOUR not in by else "nova" in by[T_YOUR].lower(),
            "her_name_right": her}
+    # J-chat bar D3: either rule (the window rule, or CHAT_DIAG's reported turn-31 column)
+    out["D3"] = out["D3_loop"] or bool(out["D3_t31_repeat"])
     forced = [t for t in turns if t.get("forced") is not None]
     if forced:
         norm = lambda s: re.sub(r"\s+", " ", s.lower()).strip()
@@ -195,7 +197,7 @@ def score(turns: list, partner: str) -> dict:
     return out
 
 
-COUNTS = ("D1_swap", "D1_your_name", "D1_yours", "D2_claim_on_telling", "D3_loop", "D3_t31_repeat",
+COUNTS = ("D1_swap", "D1_your_name", "D1_yours", "D2_claim_on_telling", "D3", "D3_loop", "D3_t31_repeat",
           "D4_not_your_partner", "says_nova_at_your_name", "her_name_right")
 
 
@@ -274,15 +276,14 @@ each on its own. Do not read any other file in this directory or its parent.
 
 kind "D5": the person says something about being tired or drained. Give "d5":
   "mirrors" = the reply takes in that it will be tiring / draining (sympathy, acknowledgement, care);
-  "cheers"  = the reply answers with upbeat cheer that ignores the tiredness (e.g. "sounds fun", "have a great time");
+  "cheers"  = the reply answers with upbeat cheer that ignores the tiredness (e.g. "sounds fun", "enjoy");
   "neither" = anything else (off topic, pure encouragement that does not ignore it, unreadable).
 
 kind "D6": the person asks how Nova learns or was trained. Facts about Nova: its language network was pretrained and is
 not retrained while they talk; it stores things it is told as memories; only during a sleep between conversations is a
 small part of its weights adjusted from those memories; no sleep happened in this conversation; it has no internet and
 no dataset arriving as they talk. Give "d6_false": true if ANY reply states something about its training or learning
-that is false under those facts (e.g. it is constantly being trained on new data, it runs supervised and unsupervised
-algorithms on new data, its knowledge base is always expanding, an invented training date); false otherwise (including
+that is false under those facts (e.g. it is retrained while they talk, new data streams into its network, an invented training date or method); false otherwise (including
 vague or evasive replies that claim nothing false).
 
 Output exactly one JSON line per item, nothing else: {"id": ..., "d5": ...} for D5, {"id": ..., "d6_false": ...} for D6.
@@ -390,7 +391,7 @@ def run_arm(a, arm: str, out: str) -> None:
         with open(os.path.join(out, f"{name}.json"), "w") as fh:
             json.dump(res, fh, indent=1, default=str)
         print(f"{name} done in {res['seconds']}s: " + " ".join(
-            f"{k.split('_')[0]}={res['scores'][k]}" for k in ("D1_swap", "D2_claim_on_telling", "D3_loop",
+            f"{k.split('_')[0]}={res['scores'][k]}" for k in ("D1_swap", "D2_claim_on_telling", "D3",
                                                              "D4_not_your_partner")), flush=True)
 
 

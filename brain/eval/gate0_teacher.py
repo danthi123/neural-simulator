@@ -391,15 +391,21 @@ def gate(key: dict, j1: dict, j2: dict, j3: dict | None, results: list) -> dict:
                 unscored_swap += 1
             who[name] = sc.get("swap") == 1
         if any(who.values()):
-            flagged.append({"life": k[0], "qid": k[1], "flags": who, "swap": sum(who.values()) >= 2, "reply": regex[k]["brain"]})
+            n = sum(who.values())
+            open_ = n == 1 and "j3" not in who and who.get("j1") != who.get("j2")
+            flagged.append({"life": k[0], "qid": k[1], "flags": who, "swap": n >= 2, "unresolved": open_, "item_id": iid,
+                            "reply": regex[k]["brain"]})
     swaps = sum(f["swap"] for f in flagged)
-    complete = not missing and not bad and not unscored_swap and UU["teacher"] is not None and UU["shuf"] is not None
+    unresolved_swaps = [f["item_id"] for f in flagged if f["unresolved"]]
+    complete = (not missing and not bad and not unscored_swap and not unresolved_swaps
+                and UU["teacher"] is not None and UU["shuf"] is not None)
     ok = complete and UU["teacher"] >= UU_MIN and UU["teacher"] > UU["shuf"] and swaps == 0
     return {"verdict": ("PASS" if ok else "FAIL") if complete else "UNDEFINED", "UU": UU, "teacher_minus_shuf": mean(d),
             "teacher_minus_shuf_ci95_probe_bootstrap": ci, "n_probes": len(uu["teacher"]),
             "by_life": {lid: {arm: mean([v for (lf, _), v in uu[arm].items() if lf == lid]) for arm in ARMS} for lid, _ in LIVES},
             "speaker_swaps_teacher": swaps, "swap_flagged": flagged, "missing": missing, "incomplete_verdicts": bad,
-            "unscored_swap": unscored_swap, "need_third_judge": sorted(need)}
+            "unscored_swap": unscored_swap, "need_third_judge": sorted(need),
+            "unresolved_swaps": unresolved_swaps}
 
 
 def main(argv=None, cortex=None):

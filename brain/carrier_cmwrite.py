@@ -111,17 +111,23 @@ def write_night(plastic, base, data: dict, art: dict, dreams: list, cfg=CFG, val
     return rec
 
 
-def derangement_of(nights: dict, seed: int) -> dict:
+def derangement_of(nights: dict, seed: int, data: dict | None = None) -> dict:
     """{telling: another telling} for the shuffled-key control: a rotation within the night; a one-telling night takes a
     random other telling of the life."""
     rng = random.Random(seed)
     every = sorted(t for ts in nights.values() for t in ts)
+    T = data["tellings"] if data else None
+    clean = lambda t, u: u != t and (T is None or T[t]["exchange"] not in T[u]["ctx"])
     out = {}
     for ts in nights.values():
         ts = sorted(ts)
         for n, t in enumerate(ts):
-            others = [x for x in every if x != t]
-            out[t] = ts[(n + 1) % len(ts)] if len(ts) > 1 else (rng.choice(others) if others else t)
+            ring = [ts[(n + j) % len(ts)] for j in range(1, len(ts))]
+            pick = next((u for u in ring if clean(t, u)), None)
+            if pick is None:
+                others = [x for x in every if clean(t, x)]
+                pick = rng.choice(others) if others else t
+            out[t] = pick
     return out
 
 
@@ -131,7 +137,7 @@ def consolidate(plastic, base, data: dict, layers=None, cfg=CFG, shuffled=False,
     nights = {}
     for d in data["dreams"]:
         nights.setdefault(d["night"], set()).add(d["t"])
-    value_of = derangement_of(nights, seed) if shuffled else None
+    value_of = derangement_of(nights, seed, data) if shuffled else None
     recs = []
     for n in sorted(nights):
         ds = [i for i, d in enumerate(data["dreams"]) if d["night"] == n]

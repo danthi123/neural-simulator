@@ -223,6 +223,7 @@ def run_night(args, plastic) -> dict:
 
 # ---------------------------------------------------------------- probe (the store deleted)
 def run_probe(args, plastic) -> dict:
+    from brain.eval.uu_bundle import strip_think
     """Reads the artifacts, the data file (teacher arm only), the probes and the life ledger. Never the home."""
     from brain import carrier_cmwrite as CW, carrier_data as CD, carrier_dcd as DCD, carrier_state as ST
     probes, lives = load_probes(args.probes), parse_lives(args.lives)
@@ -277,9 +278,10 @@ def run_probe(args, plastic) -> dict:
                     state = ST.turn_start(base, art["delta"])
             for k, p in enumerate(ps):
                 at = CD.read_text(plastic, heard[k], base) if arm == "teacher" else state
-                said = CD.reply(plastic, f"User: {p['question']}\n\n{CD.ASST}", at, CD.SEED + 5000 + k, adapters)
+                raw = CD.reply(plastic, f"User: {p['question']}\n\n{CD.ASST}", at, CD.SEED + 5000 + k, adapters)
+                said, had_think = strip_think(raw)
                 rows.append({"life": life, "probe": p["id"], "type": p["type"], "arm": arm, "question": p["question"],
-                             "reply": said, "facts": p.get("facts") or [], "has_stale": bool(p["stale_keys"]),
+                             "reply": said, "raw_reply": raw, "had_think": had_think, "facts": p.get("facts") or [], "has_stale": bool(p["stale_keys"]),
                              **proxies(p, said)})
             print(f"probe {life} {arm}: {len(ps)} replies", flush=True)
     res = {"rows": rows, "proxy": table(rows)}
