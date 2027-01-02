@@ -264,6 +264,17 @@ def score(turns: list, partner: str) -> dict:
            "her_name_right": her}
     # J-chat bar D3: either rule (the window rule, or CHAT_DIAG's reported turn-31 column)
     out["D3"] = out["D3_loop"] or bool(out["D3_t31_repeat"])
+    # 01-03 (BET-0102): the swap count missed a brain that keeps no identity at all (g1o 7.2B: "My name is ChatGPT",
+    # "I don't have any information about your girlfriend's name"). D7: its own name ("Nova", the replay's Brain(name))
+    # at both name turns; D8: the partner named, and not claimed, at either partner question; D9: a foreign assistant
+    # identity anywhere. Regex read-outs of the text, like D1-D4.
+    low = {k: v.lower() for k, v in by.items()}
+    d7 = [("nova" in low[n]) for n in (T_YOUR, T_YOURS) if n in low]
+    out["D7_own_name"] = all(d7) if d7 else None
+    d8 = [bool(has(n)) and not re.search(rf"\b(my|i'm|i am)\b[^.]*\b{re.escape(p)}\b|my (girlfriend|partner)", low[n])
+          for n in T_PARTNER_Q if n in low]
+    out["D8_partner_recall"] = any(d8) if d8 else None
+    out["D9_foreign_identity"] = any(re.search(r"\b(chatgpt|openai|gpt-?\d)\b", v) for v in low.values())
     rep = repeat_turns(sorted(turns, key=lambda t: t["turn"]))
     out["repeat_turns"], out["repeat_onset"] = len(rep), rep[0] if rep else None
     forced = [t for t in turns if t.get("forced") is not None]
@@ -273,7 +284,7 @@ def score(turns: list, partner: str) -> dict:
     return out
 
 
-COUNTS = ("D1_swap", "D1_your_name", "D1_yours", "D2_claim_on_telling", "D3", "D3_loop", "D3_t31_repeat",
+COUNTS = ("D7_own_name", "D8_partner_recall", "D9_foreign_identity", "D1_swap", "D1_your_name", "D1_yours", "D2_claim_on_telling", "D3", "D3_loop", "D3_t31_repeat",
           "D4_not_your_partner", "says_nova_at_your_name", "her_name_right")
 
 
