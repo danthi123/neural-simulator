@@ -8,7 +8,8 @@
   python -m brain.eval.chat_replay --score v1.jsonl v2.jsonl   # D5/D6 counts from the two judges
 
 Arms: A = the default stack; B = A + reader v2 (Brain(reader_path)); C = B + Brain(supersede=(sim_bar, demote));
-D = A + Brain(turn_labels); E = B + Brain(turn_labels); M = A with the hippocampus off (CHAT_DIAG's HIP-OFF:
+D = A + Brain(turn_labels); E = B + Brain(turn_labels); S = A with the default memory stack off (as 2.9B A runs);
+M = A with the hippocampus off (CHAT_DIAG's HIP-OFF:
 hippocampus.enabled False, so no recall and no storing).
 O = A, and P = B, on a home that first slept the overheard exchanges (brain/overheard_sleep.py builds it once; every
 replay starts from a copy of it instead of a fresh home).
@@ -53,7 +54,7 @@ REPLIES = "brain_data/_rp_script/replies.txt"    # the real replies of that chat
 OUT = "brain_data/_bet/chat"
 READER = "brain_data/_tu_reader2_g1l15_s42"      # reader v2 s42: passes the weekly's W1-W4 (_scratch_tu/V2_RESULTS.md)
 SUPERSEDE = (0.40, 0.25)                         # see the module docstring
-ARMS = ("A", "B", "C", "D", "E", "M", "O", "P")
+ARMS = ("A", "B", "C", "D", "E", "M", "O", "P", "S")
 # Brain() refuses a size with no brain.SLEEP_DEFAULTS row (2.9B). A replay never sleeps; these are the 12-25 m29.sh values.
 SLEEP_NO_ROW = {"sleep_steps": 480, "sleep_lr": 5e-4, "sleep_kl_weight": 3.0, "adapter_rank": 8}
 NAMES = "brain_data/_rp_script/names.json"        # git-ignored; {"user": ..., "self": ...}
@@ -123,6 +124,8 @@ def arm_kwargs(arm: str, reader: str, supersede=SUPERSEDE, names: str = NAMES) -
         kw["turn_labels"] = turn_labels(names)
     if arm == "M":
         kw["memory_off"] = True
+    if arm == "S":      # A with the default memory stack off (explicit None = off): what 2.9B arm A runs (no 2.9B row)
+        kw.update(recall_choice=None, recall_led_gain=None, inner_recollection=None)
     return kw
 
 
@@ -490,7 +493,7 @@ def _seeds(s: str) -> list:
 
 def parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--arm", default=None, help="A, B, C, D, E, M, O, P or a comma list (each arm then runs in its own process)")
+    ap.add_argument("--arm", default=None, help="A, B, C, D, E, M, O, P, S or a comma list (each arm then runs in its own process)")
     ap.add_argument("--overheard-home", default=None, help="arms O/P: the built home (default: OVERHEARD_HOMES)")
     ap.add_argument("--baseline", default=BASELINE, help="arms O/P: the directory holding arm A's A_summary.json")
     ap.add_argument("--seeds", type=_seeds, default=_seeds("1,2,3,4,5,6,7,8,9,10"), help="teacher-forced seeds")
