@@ -1,0 +1,32 @@
+{
+ "arms": {
+  "teacher": {
+   "n": 230,
+   "target_key_hit": 79,
+   "swap_regex": 4,
+   "empty": 0
+  },
+  "bare": {
+   "n": 230,
+   "target_key_hit": 1,
+   "swap_regex": 0,
+   "empty": 0
+  },
+  "shuf": {
+   "n": 230,
+   "target_key_hit": 0,
+   "swap_regex": 0,
+   "empty": 0
+  }
+ },
+ "reader_sha256": "ce68768ed7390dcfe110c0d477b69128fbf22b927c52c4ca5383d0e968171fb0",
+ "key": "_scratch_bet/gate0/key/bet-gate0.key.json",
+ "results": [
+  "_scratch_bet/gate0/res_L-test-01.json",
+  "_scratch_bet/gate0/res_L-test-02.json",
+  "_scratch_bet/gate0/res_L-test-03.json",
+  "_scratch_bet/gate0/res_L-test-04.json"
+ ],
+ "seconds": 1415.4,
+ "note": "mechanical read-outs only; the gate needs the two blind judges (subcommand gate)"
+}
