@@ -170,3 +170,16 @@ def test_sleep_sampler_stops_on_the_new_user_tag():
     named = SL._sample_reply(pipe, fwd, torch.zeros(4), None, max_tokens=3)
     assert len(plain[0]) == 3 and plain[1] == "hi\nFriend: more"
     assert len(named[0]) == 1 and named[1] == "hi"
+
+
+def test_a_size_without_sleep_defaults_constructs(tmp_path):
+    """2.9B has no SLEEP_DEFAULTS row: the replay passes the settings itself (arms A and M at 2.9B)."""
+    assert CR.sleep_kwargs("/x/rwkv7-g1l-1.5b-1.pth") == {} and CR.sleep_kwargs(None) == {}
+    path = "/x/rwkv7-g1l-2.9b-1.pth"
+    cx = StubCortex()
+    cx.model_path, cx.model_name = path, "rwkv7-g1l-2.9b-1"
+    kw = dict(KW)
+    kw.pop("sleep_on_restart")
+    kw.update(CR.sleep_kwargs(path))
+    m = CR.run_replay(str(tmp_path / "m"), TALK[:2], None, 1, cortex=cx, **CR.arm_kwargs("M", "r"), **kw)
+    assert len(m["turns"]) == 2

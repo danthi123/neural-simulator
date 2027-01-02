@@ -42,7 +42,8 @@ import time
 import numpy as np
 import torch
 
-from brain.brain import Brain, _is_telling
+from brain.brain import SLEEP_DEFAULTS, Brain, _is_telling
+from brain.cortex import model_size
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LINES = "brain_data/_rp_script/lines.txt"        # reconstructed user lines (CHAT_DIAG), git-ignored
@@ -51,6 +52,8 @@ OUT = "brain_data/_bet/chat"
 READER = "brain_data/_tu_reader2_g1l15_s42"      # reader v2 s42: passes the weekly's W1-W4 (_scratch_tu/V2_RESULTS.md)
 SUPERSEDE = (0.40, 0.25)                         # see the module docstring
 ARMS = ("A", "B", "C", "D", "E", "M")
+# Brain() refuses a size with no brain.SLEEP_DEFAULTS row (2.9B). A replay never sleeps; these are the 12-25 m29.sh values.
+SLEEP_NO_ROW = {"sleep_steps": 480, "sleep_lr": 5e-4, "sleep_kl_weight": 3.0, "adapter_rank": 8}
 NAMES = "brain_data/_rp_script/names.json"        # git-ignored; {"user": ..., "self": ...}
 NEUTRAL_LABELS = ("Friend", "Nova")              # used when --names has no entry
 AB_PAIRS = (("A", "B"), ("D", "E"))              # AB.md compares the first pair that was run
@@ -117,6 +120,12 @@ def arm_kwargs(arm: str, reader: str, supersede=SUPERSEDE, names: str = NAMES) -
     if arm == "M":
         kw["memory_off"] = True
     return kw
+
+
+def sleep_kwargs(model_path: str | None) -> dict:
+    """The explicit sleep settings a Brain needs for a cortex size without a row; {} otherwise."""
+    size = model_size(model_path)
+    return {} if size is None or size in SLEEP_DEFAULTS else dict(SLEEP_NO_ROW)
 
 
 def run_replay(home: str, lines: list, forced: list | None, seed: int, upto: int | None = None,
@@ -409,7 +418,7 @@ def run_arm(a, arm: str, out: str) -> None:
         name = f"{arm}_{mode}_s{seed}"
         print(f"{name} ...", flush=True)
         res = run_replay(os.path.join(out, "homes", name), lines, real if mode == "tf" else None, seed, upto=a.upto,
-                         cortex=cortex, device=a.device, **kw)
+                         cortex=cortex, device=a.device, **kw, **sleep_kwargs(cortex.model_path))
         if "reader_path" in kw and not res["reader"]:
             raise RuntimeError(f"{name}: no reader record; the reader was not merged")
         res.update(arm=arm, mode=mode, seed=seed, arm_kw=kw, upto=a.upto, seconds=round(time.time() - t0, 1),
